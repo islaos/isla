@@ -43,6 +43,11 @@ PanelWindow {
     // notification goes to the history only, so the island never changes
     // under the user (NotificationCenter.setBusy).
     readonly property bool busy: current !== null && current !== banner && current.priority >= expanded.priority
+    // An app view or the launcher (anything ranked above the hover panel
+    // that is not a banner). The pointer sits over it while it is open, so
+    // hover must not arm the panel underneath: closing it goes back to the
+    // resting pill, and the panel opens again only on a fresh hover.
+    readonly property bool appOpen: current !== null && current !== banner && current.priority > expanded.priority
 
     readonly property int compactHeight: 32
 
@@ -87,6 +92,10 @@ PanelWindow {
     WlrLayershell.keyboardFocus: current && current.keyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     onLauncherHereChanged: hoverOpen = false
+    onAppOpenChanged: {
+        expand.stop();
+        hoverOpen = false;
+    }
     onBusyChanged: NotificationCenter.setBusy(modelData.name, busy)
     Component.onDestruction: NotificationCenter.setBusy(modelData.name, false)
 
@@ -308,7 +317,7 @@ PanelWindow {
         id: expand
 
         interval: 110
-        onTriggered: win.hoverOpen = true
+        onTriggered: if (!win.appOpen) win.hoverOpen = true
     }
     Timer {
         id: collapse

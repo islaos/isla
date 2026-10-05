@@ -4,8 +4,11 @@
 
   const G = window.Isla.G;
 
-  // The Isla icon theme's app tiles, two folders up from this script.
-  const ICONS = new URL('../../img/icons/', (document.currentScript && document.currentScript.src) || location.href).href;
+  // The Isla icon theme's app tiles in assets/img/icons/, found from the
+  // assets/js/ folder holding this script: the same for the split scripts
+  // (assets/js/island/) and the deployed bundle (assets/js/island.js).
+  const SCRIPT = (document.currentScript && document.currentScript.src) || location.href;
+  const ICONS = new URL('../img/icons/', SCRIPT.replace(/\/js\/(?!.*\/js\/).*$/, '/js/')).href;
   function appIcon(name, size) {
     const img = document.createElement('img');
     img.className = 'i-appicon';

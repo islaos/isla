@@ -87,6 +87,7 @@
     { id: 'tray', label: 'Tray menus' },
     { id: 'screens', label: 'Every screen' },
     { id: 'theming', label: 'Theming' },
+    { id: 'lighter', label: 'Lighter' },
     { id: 'built', label: 'How it is built' },
   ];
   const goTo = (id) => document.getElementById(id).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
@@ -1283,6 +1284,19 @@
       drawGraph();
     })
   );
+
+  /* --------------------------------------------------------- lighter chart */
+
+  {
+    const chart = $('#weigh-chart');
+    const views = $$('.weigh-view button');
+    views.forEach((b) =>
+      b.addEventListener('click', () => {
+        chart.dataset.view = b.dataset.view;
+        views.forEach((o) => o.setAttribute('aria-checked', o === b ? 'true' : 'false'));
+      })
+    );
+  }
   document.fonts.ready.then(() => {
     islands.forEach((i) => i.remeasure());
     drawGraph();

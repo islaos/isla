@@ -287,7 +287,8 @@ kbd {
 }
 .tour-states,
 .music-steps,
-.hz {
+.hz,
+.weigh-view {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -299,7 +300,8 @@ kbd {
 }
 .tour-states button,
 .music-steps button,
-.hz button {
+.hz button,
+.weigh-view button {
   padding: 4px 12px;
   border: 0;
   border-radius: 9999px;
@@ -313,13 +315,15 @@ kbd {
 }
 .tour-states button:hover,
 .music-steps button:hover,
-.hz button:hover {
+.hz button:hover,
+.weigh-view button:hover {
   color: var(--text);
   background: #262626;
 }
 .tour-states button[aria-pressed='true'],
 .music-steps button[aria-pressed='true'],
-.hz button[aria-checked='true'] {
+.hz button[aria-checked='true'],
+.weigh-view button[aria-checked='true'] {
   background: #000;
   color: var(--text);
 }
@@ -816,6 +820,124 @@ kbd {
   color: var(--text-faint);
 }
 
+/* ---------------------------------------------------------------- lighter */
+
+/* Memory per app: Isla's bar is a black pill, the app it replaces a window. */
+.weigh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+.weigh-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-dim);
+}
+.weigh-copy h2 {
+  margin-bottom: 8px;
+  font-size: 36px;
+  line-height: 40px;
+  font-stretch: 86%;
+  color: var(--text);
+}
+.weigh-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.weigh-view {
+  align-self: flex-start;
+}
+.weigh-app-head {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+}
+.weigh-app-head img {
+  border-radius: 8px;
+}
+.weigh-app-head h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.weigh-app-head p {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-faint);
+}
+.weigh-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.weigh-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.weigh-bars .who {
+  color: var(--text-dim);
+}
+.weigh-bars .num {
+  display: flex;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.weigh-bars .num b {
+  font-weight: 600;
+  color: var(--text);
+}
+.weigh-bars .cpu {
+  min-width: 72px;
+  text-align: right;
+  color: var(--text-faint);
+}
+.weigh-bars .track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 28px;
+}
+.weigh-bars .bar {
+  display: block;
+  width: var(--open);
+  height: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--window);
+  transition: width 500ms var(--ease);
+}
+.weigh-bars .is-isla .who {
+  color: var(--text);
+  font-weight: 600;
+}
+.weigh-bars .is-isla .bar {
+  border-color: #000;
+  border-radius: 9999px;
+  background: #000;
+}
+.weigh-chart[data-view='bg'] .bar {
+  width: var(--bg);
+}
+.weigh-chart[data-view='open'] .v-bg,
+.weigh-chart[data-view='bg'] .v-open {
+  display: none;
+}
+.weigh-method {
+  max-width: 640px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-faint);
+}
+
 /* ------------------------------------------------------------------ built */
 
 .built {
@@ -892,52 +1014,6 @@ kbd {
   font-variant-numeric: tabular-nums;
 }
 
-.real {
-  margin-top: 96px;
-}
-.real h3 {
-  font-size: 20px;
-  line-height: 28px;
-}
-.real > p {
-  margin-top: 8px;
-  color: var(--text-dim);
-}
-.real-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 32px;
-  align-items: start;
-}
-.real-grid figure {
-  margin: 0;
-}
-.real-grid figure:nth-child(1) {
-  grid-column: 1 / span 8;
-}
-.real-grid figure:nth-child(2) {
-  grid-column: 1 / span 5;
-  grid-row: 2 / span 2;
-}
-.real-grid figure:nth-child(3) {
-  grid-column: 6 / span 7;
-  grid-row: 2;
-}
-.real-grid figure:nth-child(4) {
-  grid-column: 6 / span 4;
-  grid-row: 3;
-}
-.real-grid img {
-  border-radius: 12px;
-}
-.real-grid figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-faint);
-}
-
 /* ------------------------------------------------------------------ outro */
 
 .outro {
@@ -975,6 +1051,13 @@ kbd {
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 1080px) {
+  .weigh-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .weigh-copy {
+    max-width: 640px;
+  }
   :root {
     --gutter: 32px;
   }
@@ -1025,6 +1108,16 @@ kbd {
 }
 
 @media (max-width: 640px) {
+  .weigh-copy h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .weigh-bars .num {
+    gap: 8px;
+  }
+  .weigh-bars .cpu {
+    min-width: 0;
+  }
   :root {
     --gutter: 16px;
     --isla-hero-room: 280px;
@@ -1107,13 +1200,6 @@ kbd {
   .built-grid {
     grid-template-columns: 1fr;
   }
-  .real-grid {
-    grid-template-columns: 1fr;
-  }
-  .real-grid figure:nth-child(n) {
-    grid-column: 1;
-    grid-row: auto;
-  }
   .stage figcaption {
     left: 12px;
     right: 12px;
@@ -1130,6 +1216,9 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .weigh-bars .bar {
+    transition: none;
   }
   .flash.is-on {
     animation: none;

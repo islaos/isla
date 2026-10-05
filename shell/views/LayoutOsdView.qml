@@ -1,0 +1,57 @@
+import QtQuick
+import qs.components
+import qs.services
+
+// Keyboard layout switch (Super+Space): the pill widens briefly into a
+// keyboard glyph, the layout code and its full name, then tucks back in.
+Activity {
+    id: osd
+
+    required property string screenName
+
+    name: "layout"
+    priority: 40
+    wanted: Osd.kind === "layout" && Osd.screen === screenName
+    radius: implicitHeight / 2
+    implicitWidth: Math.max(220, row.implicitWidth + 32)
+    implicitHeight: 40
+
+    Reveal {
+        anchors.fill: parent
+        shown: osd.shown
+        delay: 60
+        fromScale: 0.92
+
+        Row {
+            id: row
+
+            anchors.centerIn: parent
+            spacing: 10
+
+            Glyph {
+                anchors.verticalCenter: parent.verticalCenter
+                size: 17
+                color: Theme.ink
+                // nf-md-keyboard
+                text: String.fromCodePoint(0xF030C)
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Osd.layoutCode
+                font.family: Theme.font
+                font.pixelSize: 14
+                font.weight: Font.Bold
+                color: Theme.accent
+                renderType: Text.NativeRendering
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Osd.layoutName
+                font.family: Theme.font
+                font.pixelSize: 13
+                color: Theme.inkDim
+                renderType: Text.NativeRendering
+            }
+        }
+    }
+}

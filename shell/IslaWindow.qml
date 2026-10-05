@@ -25,7 +25,9 @@ PanelWindow {
     required property ShellScreen modelData
 
     readonly property var monitor: Hyprland.monitorFor(modelData)
-    readonly property bool primary: modelData.name === IslaState.primaryScreen
+    // The full compact layout (workspaces, status, clock) shows on the main
+    // screen, or on every screen when IslaState.fullEverywhere is on.
+    readonly property bool primary: IslaState.fullEverywhere || modelData.name === IslaState.primaryScreen
     readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === modelData.name
     property bool hoverOpen: false
     // Opened from the keyboard: stays until toggled again, the pointer
@@ -177,6 +179,10 @@ PanelWindow {
             }
 
             VolumeOsdView {
+                screenName: win.modelData.name
+            }
+
+            LayoutOsdView {
                 screenName: win.modelData.name
             }
 

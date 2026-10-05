@@ -12,10 +12,22 @@ import Quickshell.Hyprland
 Singleton {
     id: root
 
-    // "volume", "track", or "" when nothing is on display.
+    // "volume", "track", "layout", or "" when nothing is on display.
     property string kind: ""
     // Output the display is on.
     property string screen: ""
+    // Active keyboard layout name (Hyprland's keymap name, e.g.
+    // "English (US)", "Portuguese (Brazil)") and its short code.
+    property string layoutName: ""
+    readonly property string layoutCode: {
+        const n = layoutName.toLowerCase();
+        if (n.indexOf("brazil") >= 0)
+            return "BR";
+        if (n.indexOf("english (us)") >= 0 || n === "english")
+            return "US";
+        const m = layoutName.match(/\(([^)]+)\)/);
+        return (m ? m[1] : layoutName).slice(0, 3).toUpperCase();
+    }
 
     // State settling at startup (the sink appearing, a player's first
     // metadata) is not a change worth announcing.
@@ -27,7 +39,7 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         screen = focused ? focused.name : IslaState.primaryScreen;
         kind = what;
-        hide.interval = what === "volume" ? 1500 : 2600;
+        hide.interval = what === "volume" ? 1500 : what === "layout" ? 1100 : 2600;
         hide.restart();
     }
 
@@ -48,6 +60,22 @@ Singleton {
         function onTitleChanged() {
             if (Media.playing && Media.title !== "")
                 root.show("track");
+        }
+    }
+
+    // Hyprland reports layout switches as `activelayout>>keyboard,layout`.
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event) {
+            if (event.name !== "activelayout")
+                return;
+            const data = event.data;
+            const name = data.slice(data.lastIndexOf(",") + 1);
+            if (name === "" || name === root.layoutName)
+                return;
+            root.layoutName = name;
+            root.show("layout");
         }
     }
 

@@ -52,6 +52,12 @@ ShellRoot {
             IslaState.toggleDnd();
         }
 
+        // Full compact layout (workspaces, status, clock) on every monitor,
+        // or only on the main one with the clock alone elsewhere. Persisted.
+        function toggleFullEverywhere(): void {
+            IslaState.toggleFullEverywhere();
+        }
+
         // Opens the expanded island on the focused monitor, as a hover
         // would; closes on the next call or when the pointer moves away.
         function togglePeek(): void {

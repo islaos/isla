@@ -27,6 +27,8 @@ Singleton {
     // a strip the height of the resting pill free of windows.
     readonly property bool reserve: saved.reserve
     readonly property bool dnd: saved.dnd
+    // Full compact layout on every monitor instead of only the main one.
+    readonly property bool fullEverywhere: saved.full_everywhere
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 
@@ -112,6 +114,10 @@ Singleton {
         saved.dnd = !saved.dnd;
     }
 
+    function toggleFullEverywhere() {
+        saved.full_everywhere = !saved.full_everywhere;
+    }
+
     // Focuses the app's existing window, or starts it, through the session
     // helper so the launcher and the keybinds share one behavior. The
     // entry's command is its Exec split into words, field codes removed.
@@ -147,6 +153,7 @@ Singleton {
 
             property bool reserve: false
             property bool dnd: false
+            property bool full_everywhere: true
         }
     }
 

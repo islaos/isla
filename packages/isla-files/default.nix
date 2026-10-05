@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage {
     makeWrapper
     pkg-config
   ];
-  # Extract and compress (src/fs/jobs/archive.rs) link libarchive.
+  # Extract and compress (src/fs/jobs/archive/) link libarchive.
   buildInputs = [ libarchive ];
 
   postInstall = ''

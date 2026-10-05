@@ -1,7 +1,7 @@
 //! isla-files: the file manager and picker core of the Isla island shell.
 //! Reads JSON requests from stdin, one per line, and writes replies and
 //! events to stdout (PROTOCOL.md). The island starts it with the shell; it
-//! also serves other apps on the session bus (bus.rs).
+//! also serves other apps on the session bus (bus/).
 //!
 //! `isla-files open [PATH|URI...]` and `isla-files wake NAME` are the
 //! command lines of the desktop entry and the D-Bus activation files.

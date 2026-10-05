@@ -1,4 +1,4 @@
-//! Links libarchive (archives in `fs/jobs/archive.rs`). pkg-config finds
+//! Links libarchive (archives in `fs/jobs/archive/`). pkg-config finds
 //! it when it is on PKG_CONFIG_PATH; the Nix build's cc wrapper finds it
 //! either way.
 

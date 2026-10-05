@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // Running file jobs (copy, move, trash, extract...) with progress and cancel, at the Desk's foot.
 import QtQuick
 import qs.apps.files
@@ -17,6 +19,16 @@ Column {
         for (const id in Files.jobs)
             list.push(Files.jobs[id]);
         return list.sort((a, b) => a.job - b.job);
+    }
+
+    // "3 files", "1 file", or "" when the job has no file count.
+    function fileCount(job) {
+        return job.totalFiles > 0 ? job.totalFiles + (job.totalFiles === 1 ? " file" : " files") : "";
+    }
+
+    // Where a running job is: "2 of 5 files", the current file's name, or "".
+    function position(job, files) {
+        return job.totalFiles > 1 ? " " + Math.min(job.files + 1, job.totalFiles) + " of " + files : (job.current ? " " + Files.baseName(job.current) : "");
     }
 
     function verb(job) {
@@ -40,7 +52,7 @@ Column {
             "extract": "Extracted",
             "compress": "Compressed"
         };
-        const files = job.totalFiles > 0 ? job.totalFiles + (job.totalFiles === 1 ? " file" : " files") : "";
+        const files = strip.fileCount(job);
         switch (job.state) {
         case "done":
             return (finished[job.kind] || "Done") + (files && job.kind !== "emptyTrash" ? " " + files : "");
@@ -51,10 +63,7 @@ Column {
         case "conflict":
             return (running[job.kind] || "Working") + ": waiting for an answer";
         default:
-            {
-                const at = job.totalFiles > 1 ? " " + Math.min(job.files + 1, job.totalFiles) + " of " + files : (job.current ? " " + Files.baseName(job.current) : "");
-                return (running[job.kind] || "Working") + at;
-            }
+            return (running[job.kind] || "Working") + strip.position(job, files);
         }
     }
 

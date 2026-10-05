@@ -76,6 +76,41 @@ Item {
             item.action();
     }
 
+    // True while the keyboard is on a submenu row.
+    function inSub() {
+        return subFor >= 0 && sub.current >= 0;
+    }
+
+    // Escape: closes the submenu first, then the menu.
+    function back() {
+        if (subFor >= 0)
+            closeSub();
+        else
+            close();
+    }
+
+    // Right: opens the current main row's submenu on its first row.
+    function enterSub() {
+        if (!inSub() && main.current >= 0 && items[main.current].sub) {
+            openSub(main.current);
+            sub.step(1);
+        }
+    }
+
+    // Left: back from the submenu to the main panel.
+    function leaveSub() {
+        if (inSub()) {
+            sub.current = -1;
+            closeSub();
+        }
+    }
+
+    // Return, Enter or Space: triggers the panel's current row.
+    function activate(panel) {
+        if (panel.current >= 0)
+            trigger(panel, panel.current);
+    }
+
     anchors.fill: parent
     visible: open
     z: 60
@@ -93,14 +128,10 @@ Item {
         anchors.fill: parent
 
         Keys.onPressed: event => {
-            const inSub = menu.subFor >= 0 && sub.current >= 0;
-            const panel = inSub ? sub : main;
+            const panel = menu.inSub() ? sub : main;
             switch (event.key) {
             case Qt.Key_Escape:
-                if (menu.subFor >= 0)
-                    menu.closeSub();
-                else
-                    menu.close();
+                menu.back();
                 break;
             case Qt.Key_Up:
                 panel.step(-1);
@@ -109,22 +140,15 @@ Item {
                 panel.step(1);
                 break;
             case Qt.Key_Right:
-                if (!inSub && main.current >= 0 && menu.items[main.current].sub) {
-                    menu.openSub(main.current);
-                    sub.step(1);
-                }
+                menu.enterSub();
                 break;
             case Qt.Key_Left:
-                if (inSub) {
-                    sub.current = -1;
-                    menu.closeSub();
-                }
+                menu.leaveSub();
                 break;
             case Qt.Key_Return:
             case Qt.Key_Enter:
             case Qt.Key_Space:
-                if (panel.current >= 0)
-                    menu.trigger(panel, panel.current);
+                menu.activate(panel);
                 break;
             default:
                 return;

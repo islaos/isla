@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // One column of a ContextMenu, built from plain item objects.
 import QtQuick
 import qs.apps.files

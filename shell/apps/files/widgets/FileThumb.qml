@@ -18,7 +18,13 @@ Item {
     // Fills the tile behind the glyph; off for list rows.
     property bool tile: true
 
-    readonly property string source: glyphOnly ? "" : (Files.thumbRevision, Files.thumbFor(entry, size))
+    // Reads `Files.thumbRevision` so it re-evaluates when a thumbnail arrives.
+    readonly property string source: {
+        if (glyphOnly)
+            return "";
+        Files.thumbRevision;
+        return Files.thumbFor(entry, size);
+    }
     readonly property bool hasImage: image.status === Image.Ready
 
     Rectangle {

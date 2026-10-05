@@ -28,16 +28,16 @@ Activity {
 
     name: "whatsapp"
     priority: 95
-    // While a file dialog is up the island lets go of the keyboard and its
-    // focus grab, so the dialog has them and using it does not count as a
-    // click outside; answering it hands both back.
-    keyboard: WhatsApp.pendingFile === null
+    // While a file dialog is up the panel tucks back into the pill: the
+    // dialog is a normal window, under the island's layer, so the open
+    // panel would cover it and a click in it would count as outside.
+    // Answering it brings the same page back.
+    keyboard: true
     radius: 28
-    wanted: IslaState.whatsappScreen === output.name
+    wanted: IslaState.whatsappScreen === output.name && WhatsApp.pendingFile === null
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: IslaState.closeWhatsApp()
-    onKeyboardChanged: if (keyboard && shown && WhatsApp.view) WhatsApp.view.forceActiveFocus()
 
     onShownChanged: {
         if (shown)

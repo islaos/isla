@@ -22,13 +22,32 @@ Activity {
     readonly property real trayY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
     readonly property real historyY: trayY + 40 + gap
 
+    // The tray item whose menu the panel shows in place of the history,
+    // drawn by the island (TrayMenu) instead of the app's toolkit.
+    property var menuItem: null
+
+    function showMenu(item) {
+        menuItem = item;
+        trayMenu.forceActiveFocus();
+    }
+
+    function toggleMenu(item) {
+        if (menuItem === item)
+            menuItem = null;
+        else
+            showMenu(item);
+    }
+
     name: "expanded"
     priority: 50
-    // A tray menu open under the island keeps it expanded.
-    wanted: hoverOpen || trayMenu.visible
+    // An open tray menu keeps the panel up, and like the launcher holds the
+    // keyboard (Esc) and closes on a click outside the island.
+    wanted: hoverOpen || menuItem !== null
+    keyboard: menuItem !== null
+    onDismissRequested: menuItem = null
     radius: 34
     implicitWidth: 420
-    implicitHeight: historyY + history.implicitHeight + gap
+    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap
 
     Reveal {
         id: header
@@ -201,17 +220,17 @@ Activity {
                     width: 30
                     height: 30
 
+                    // A left click on an app without a window to raise
+                    // falls back to its menu.
                     function openMenu() {
-                        trayMenu.anchor.item = trayItem;
-                        trayMenu.menu = modelData.menu;
-                        trayMenu.open();
+                        expanded.showMenu(modelData);
                     }
 
                     Rectangle {
                         anchors.fill: parent
                         radius: width / 2
                         color: Theme.fillHover
-                        opacity: trayMouse.containsMouse ? 1 : 0
+                        opacity: trayMouse.containsMouse || expanded.menuItem === trayItem.modelData ? 1 : 0
 
                         Behavior on opacity {
                             NumberAnimation {
@@ -239,7 +258,7 @@ Activity {
                             if (event.button === Qt.MiddleButton)
                                 item.secondaryActivate();
                             else if (event.button === Qt.RightButton && item.hasMenu)
-                                trayItem.openMenu();
+                                expanded.toggleMenu(item);
                             else if (event.button === Qt.LeftButton)
                                 Windows.activateTrayItem(item, () => trayItem.openMenu());
                         }
@@ -296,7 +315,7 @@ Activity {
     }
 
     Reveal {
-        shown: expanded.shown
+        shown: expanded.shown && expanded.menuItem === null
         delay: 200
         x: 12
         y: expanded.historyY
@@ -311,10 +330,24 @@ Activity {
         }
     }
 
-    QsMenuAnchor {
-        id: trayMenu
+    Reveal {
+        shown: expanded.shown && expanded.menuItem !== null
+        delay: 40
+        x: 12
+        y: expanded.historyY
+        width: expanded.width - 24
+        height: trayMenu.implicitHeight
+        fromScale: 0.97
+        transformOrigin: Item.Top
 
-        anchor.edges: Edges.Bottom
-        anchor.gravity: Edges.Bottom
+        TrayMenu {
+            id: trayMenu
+
+            anchors.fill: parent
+            item: expanded.menuItem
+            focus: true
+            onClosed: expanded.menuItem = null
+            Keys.onEscapePressed: back()
+        }
     }
 }

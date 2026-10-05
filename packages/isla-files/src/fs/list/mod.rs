@@ -1,5 +1,8 @@
 //! Browsing: `list`, `stat`, `du`, `complete`.
 
+#[cfg(test)]
+mod tests;
+
 use std::ffi::CString;
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::MetadataExt;
@@ -55,28 +58,29 @@ fn list_dir(dir: &Path, hidden: bool) -> Result<Value> {
     }))
 }
 
+/// Per class (user, group, other): its read, write and execute bits, the
+/// special bit shown in the execute column, and that bit's letter.
+const MODE_CLASSES: [(u32, u32, u32, u32, char); 3] = [
+    (0o400, 0o200, 0o100, 0o4000, 's'),
+    (0o040, 0o020, 0o010, 0o2000, 's'),
+    (0o004, 0o002, 0o001, 0o1000, 't'),
+];
+
 /// `ls -l` style permission bits.
 pub fn mode_string(mode: u32) -> String {
-    let bit = |mask: u32, c: char| if mode & mask != 0 { c } else { '-' };
-    let exec = |x: u32, special: u32, set: char, unset: char| match (mode & x != 0, mode & special != 0) {
-        (true, true) => set,
-        (false, true) => unset,
-        (true, false) => 'x',
-        (false, false) => '-',
-    };
-    [
-        bit(0o400, 'r'),
-        bit(0o200, 'w'),
-        exec(0o100, 0o4000, 's', 'S'),
-        bit(0o040, 'r'),
-        bit(0o020, 'w'),
-        exec(0o010, 0o2000, 's', 'S'),
-        bit(0o004, 'r'),
-        bit(0o002, 'w'),
-        exec(0o001, 0o1000, 't', 'T'),
-    ]
-    .iter()
-    .collect()
+    let set = |bit: u32| mode & bit != 0;
+    let mut out = String::with_capacity(9);
+    for (read, write, exec, special, letter) in MODE_CLASSES {
+        out.push(if set(read) { 'r' } else { '-' });
+        out.push(if set(write) { 'w' } else { '-' });
+        out.push(match (set(exec), set(special)) {
+            (true, true) => letter,
+            (false, true) => letter.to_ascii_uppercase(),
+            (true, false) => 'x',
+            (false, false) => '-',
+        });
+    }
+    out
 }
 
 fn user_name(uid: u32) -> String {
@@ -203,56 +207,4 @@ pub fn complete(prefix: &str) -> Result<Value> {
     let matches: Vec<Value> =
         dirs.into_iter().chain(files).take(50).filter_map(|(_, path)| entry(&path, false)).collect();
     Ok(json!({ "dir": dir.to_string_lossy(), "matches": matches }))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn modes() {
-        assert_eq!(mode_string(0o755), "rwxr-xr-x");
-        assert_eq!(mode_string(0o644), "rw-r--r--");
-        assert_eq!(mode_string(0o4755), "rwsr-xr-x");
-        assert_eq!(mode_string(0o1777), "rwxrwxrwt");
-        assert_eq!(mode_string(0o2640), "rw-r-S---");
-    }
-
-    #[test]
-    fn listing_and_completion() {
-        let dir = tempfile::tempdir().unwrap();
-        let d = dir.path();
-        std::fs::create_dir(d.join("Docs")).unwrap();
-        std::fs::create_dir(d.join("downloads")).unwrap();
-        std::fs::write(d.join("dog.txt"), "woof").unwrap();
-        std::fs::write(d.join(".dotfile"), "").unwrap();
-        std::fs::write(d.join("other"), "").unwrap();
-
-        let listed = list(d.to_str().unwrap(), false).unwrap();
-        assert_eq!(listed["entries"].as_array().unwrap().len(), 4);
-        assert_eq!(listed["writable"], true);
-        let listed = list(d.to_str().unwrap(), true).unwrap();
-        assert_eq!(listed["entries"].as_array().unwrap().len(), 5);
-        assert!(
-            list(d.join("nope").to_str().unwrap(), false).unwrap_err().to_string().contains("No such file")
-        );
-
-        let done = complete(&format!("{}/do", d.display())).unwrap();
-        let names: Vec<&str> =
-            done["matches"].as_array().unwrap().iter().map(|m| m["name"].as_str().unwrap()).collect();
-        assert_eq!(names, vec!["Docs", "downloads", "dog.txt"]);
-        assert_eq!(done["dir"], d.to_str().unwrap());
-        let done = complete(&format!("{}/.", d.display())).unwrap();
-        assert_eq!(done["matches"][0]["name"], ".dotfile");
-
-        let usage = du(d).unwrap();
-        assert_eq!(usage["files"], 3);
-        assert_eq!(usage["dirs"], 2);
-        assert_eq!(usage["size"], 4);
-
-        let info = stat(&d.join("dog.txt")).unwrap();
-        assert_eq!(info["mode"].as_str().unwrap().len(), 9);
-        assert!(!info["owner"].as_str().unwrap().is_empty());
-        assert_eq!(info["target"], "");
-    }
 }

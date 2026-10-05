@@ -28,7 +28,13 @@ pub fn start() {
     watch::start();
 }
 
+/// Serves the commands of this module; `Err(req)` for any other.
 pub fn handle(req: Req) -> Handled {
+    browse(req).or_else(operate).or_else(job_control).or_else(open).or_else(shelf_cmd)
+}
+
+/// Browsing: places, listings, details, recents and watched directories.
+fn browse(req: Req) -> Handled {
     match req.cmd.as_str() {
         "places" => req.spawn(|_| Ok(places::places())),
         "list" => req.spawn(|r| list::list(&r.str("path")?, r.bool("hidden", false))),
@@ -42,45 +48,37 @@ pub fn handle(req: Req) -> Handled {
         "stat" => req.spawn(|r| list::stat(&path_arg(r, "path")?)),
         "du" => req.spawn(|r| list::du(&path_arg(r, "path")?)),
         "complete" => req.spawn(|r| list::complete(&r.str("prefix")?)),
-        "copy" | "move" => {
-            let result = start_transfer(&req, req.cmd == "move");
-            req.finish(result);
-        }
-        "extract" => {
-            let result = start_extract(&req);
-            req.finish(result);
-        }
-        "compress" => {
-            let result = start_compress(&req);
-            req.finish(result);
-        }
-        "trash" => {
-            let result = paths_arg(&req, "paths").map(|paths| {
-                job(jobs::spawn("trash", Policy::Ask, move |run| jobs::trash_paths(run, &paths)))
-            });
-            req.finish(result);
-        }
-        "delete" => {
-            let result = paths_arg(&req, "paths").map(|paths| {
-                job(jobs::spawn("delete", Policy::Ask, move |run| jobs::delete_paths(run, &paths)))
-            });
-            req.finish(result);
-        }
-        "restore" => {
-            let result = paths_arg(&req, "paths").map(|paths| {
-                job(jobs::spawn("restore", Policy::Ask, move |run| jobs::restore_paths(run, &paths)))
-            });
-            req.finish(result);
-        }
+        "recents" => req.spawn(|r| Ok(json!({ "entries": recents::recents(r.u64("limit", 50) as usize) }))),
+        _ => return Err(req),
+    }
+    Ok(())
+}
+
+/// Operations: copy, move, archives, trash, delete, rename and create.
+fn operate(req: Req) -> Handled {
+    let result = match req.cmd.as_str() {
+        "copy" | "move" => start_transfer(&req, req.cmd == "move"),
+        "extract" => start_extract(&req),
+        "compress" => start_compress(&req),
+        "trash" => paths_arg(&req, "paths")
+            .map(|paths| job(jobs::spawn("trash", Policy::Ask, move |run| jobs::trash_paths(run, &paths)))),
+        "delete" => paths_arg(&req, "paths")
+            .map(|paths| job(jobs::spawn("delete", Policy::Ask, move |run| jobs::delete_paths(run, &paths)))),
+        "restore" => paths_arg(&req, "paths").map(|paths| {
+            job(jobs::spawn("restore", Policy::Ask, move |run| jobs::restore_paths(run, &paths)))
+        }),
+        "rename" => rename(&req),
+        "mkdir" | "newFile" => create(&req, req.cmd == "mkdir"),
+        _ => return Err(req),
+    };
+    req.finish(result);
+    Ok(())
+}
+
+/// Running jobs: emptying the trash, cancelling, answering conflicts.
+fn job_control(req: Req) -> Handled {
+    match req.cmd.as_str() {
         "emptyTrash" => req.ok(job(jobs::spawn("emptyTrash", Policy::Ask, jobs::empty_trash))),
-        "rename" => {
-            let result = rename(&req);
-            req.finish(result);
-        }
-        "mkdir" | "newFile" => {
-            let result = create(&req, req.cmd == "mkdir");
-            req.finish(result);
-        }
         "cancel" => {
             let result = jobs::cancel(req.u64("job", 0)).map(|_| json!({}));
             req.finish(result);
@@ -90,7 +88,14 @@ pub fn handle(req: Req) -> Handled {
                 .map(|_| json!({}));
             req.finish(result);
         }
-        "recents" => req.spawn(|r| Ok(json!({ "entries": recents::recents(r.u64("limit", 50) as usize) }))),
+        _ => return Err(req),
+    }
+    Ok(())
+}
+
+/// Opening: apps, the clipboard, and mounting drives.
+fn open(req: Req) -> Handled {
+    match req.cmd.as_str() {
         "apps" => req.spawn(|r| Ok(openwith::apps_for(&path_arg(r, "path")?))),
         "open" => req.spawn(|r| {
             openwith::open(&paths_arg(r, "paths")?, r.opt_str("app").as_deref())?;
@@ -112,6 +117,14 @@ pub fn handle(req: Req) -> Handled {
             places::unmount(&r.str("device")?, r.bool("eject", false))?;
             Ok(json!({}))
         }),
+        _ => return Err(req),
+    }
+    Ok(())
+}
+
+/// The shelf: listing, adding, removing and clearing its items.
+fn shelf_cmd(req: Req) -> Handled {
+    match req.cmd.as_str() {
         "shelf" => req.ok(shelf::current()),
         "shelfAdd" => {
             let now = chrono::Utc::now().timestamp();

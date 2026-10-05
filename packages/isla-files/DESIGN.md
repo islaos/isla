@@ -131,7 +131,8 @@ intent back.
 - Super+E opens Files. Under Hyprland, Files is the folder handler
   (`xdg.mimeApps`), and `xdg.portal` adds the package and prefers `isla`
   for FileChooser (x-d-p reads both at start: relogin or restart
-  `xdg-desktop-portal` after a switch).
+  `xdg-desktop-portal` after a switch). Nautilus and Sushi are gone
+  under Hyprland (Quick Look covers Sushi); GNOME keeps its own.
 - No NixOS change for scanning (eSCL is direct); printing is already on.
 
 ## Plan

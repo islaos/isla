@@ -16,10 +16,11 @@ import qs.services
 // cache and granted permissions live in $XDG_DATA_HOME/isla/whatsapp.
 //
 // Around the page: isla.css restyles it into the island's black with the
-// palette from Theme (pushed again live on every theme change), page
-// notifications go to the session's notification daemon (the island
-// itself), attachments open a file dialog, and links leave for the default
-// browser instead of navigating inside the pill.
+// palette from Theme (pushed again live on every theme change) and isla.js
+// reshapes it (the folding chat list, the Ctrl+K switcher, recent chats in
+// the header), page notifications go to the session's notification daemon
+// (the island itself), attachments open a file dialog, and links leave for
+// the default browser instead of navigating inside the pill.
 Singleton {
     id: root
 
@@ -35,10 +36,11 @@ Singleton {
     property WebEngineView view: null
     property WebEngineProfile profile: null
 
-    // The island palette as the --isla-* custom properties isla.css reads.
-    // The page is the pill's black, so everything is derived the way the
-    // island draws on black: the accent made legible, raised surfaces as
-    // ink fills, the outgoing bubble as accent tinted into black.
+    // The island palette as the --isla-* custom properties isla.css reads,
+    // with the island font as --isla-font. The page is the pill's black, so
+    // everything is derived the way the island draws on black: the accent
+    // made legible, raised surfaces as ink fills, the outgoing bubble as
+    // accent tinted into black.
     readonly property var palette: ({
             "black": "#000000",
             "primary": hex(Theme.accent),
@@ -57,9 +59,11 @@ Singleton {
             const rgb = [c.r, c.g, c.b].map(v => Math.round(v * 255)).join(", ");
             decls.push(`--isla-${name}: ${value} !important;`, `--isla-${name}-rgb: ${rgb} !important;`);
         }
+        decls.push(`--isla-font: ${JSON.stringify(Theme.font)} !important;`);
         return `html:root { ${decls.join(" ")} }`;
     }
     readonly property string stylesheet: cssFile.loaded ? cssFile.text() : ""
+    readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
 
     // A file dialog the page asked for, until the user answers it.
     property FileDialogRequest pendingFile: null
@@ -133,16 +137,24 @@ Singleton {
 })();`;
     }
 
-    // Injected into every load: once as the document is created, so the
-    // splash is black from the first frame, and again when it is ready in
-    // case the page replaced <html>'s children meanwhile.
+    // isla.js with its saved state in front: whether the chat list is
+    // folded lives in IslaState (state.json), because the page's own storage
+    // is not flushed reliably when the shell stops.
+    function behaviorSource() {
+        return behavior === "" ? "" : `window.__islaFolded = ${IslaState.whatsappFolded};\n${behavior}`;
+    }
+
+    // Injected into every load: the styles once as the document is created,
+    // so the splash is black from the first frame, and again when it is
+    // ready in case the page replaced <html>'s children meanwhile; the
+    // behavior once it is ready (it waits for the app itself).
     function userScripts() {
-        const source = styleScript("isla-css", stylesheet) + styleScript("isla-colors", paletteCss);
+        const styles = styleScript("isla-css", stylesheet) + styleScript("isla-colors", paletteCss);
         const scripts = [];
         for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
             const script = WebEngine.script();
             script.name = point === WebEngineScript.DocumentCreation ? "isla-early" : "isla-ready";
-            script.sourceCode = source;
+            script.sourceCode = point === WebEngineScript.DocumentReady ? styles + behaviorSource() : styles;
             script.injectionPoint = point;
             script.worldId = WebEngineScript.MainWorld;
             script.runsOnSubFrames = false;
@@ -158,8 +170,32 @@ Singleton {
         view.runJavaScript(styleScript("isla-css", stylesheet) + styleScript("isla-colors", paletteCss));
     }
 
+    // isla.js disposes of its previous run, so a changed file applies live.
+    function rerunBehavior() {
+        if (view === null)
+            return;
+        view.userScripts.collection = userScripts();
+        if (!view.loading && behavior !== "")
+            view.runJavaScript(behaviorSource());
+    }
+
+    // isla.js reports its state as console messages ("isla:folded:1").
+    function pageMessage(message) {
+        const m = /^isla:folded:([01])$/.exec(message);
+        if (m)
+            IslaState.setWhatsappFolded(m[1] === "1");
+    }
+
     onPaletteCssChanged: restyle()
     onStylesheetChanged: restyle()
+    onBehaviorChanged: rerunBehavior()
+
+    // The running page already knows; the next load must too.
+    readonly property bool folded: IslaState.whatsappFolded
+    onFoldedChanged: {
+        if (view !== null)
+            view.userScripts.collection = userScripts();
+    }
 
     function openExternally(url) {
         Quickshell.execDetached(["xdg-open", String(url)]);
@@ -284,7 +320,7 @@ Singleton {
             onFullScreenRequested: request => request.reject()
             // WhatsApp's own console chatter stays out of the shell's log;
             // with a handler connected the engine no longer prints it.
-            onJavaScriptConsoleMessage: (level, message, line, source) => {}
+            onJavaScriptConsoleMessage: (level, message, line, source) => root.pageMessage(message)
             // Aborted loads (-3, a newer navigation took over) are not
             // failures.
             onLoadingChanged: request => {
@@ -305,6 +341,14 @@ Singleton {
         id: cssFile
 
         path: Quickshell.shellPath("whatsapp/isla.css")
+        watchChanges: true
+        onFileChanged: reload()
+    }
+
+    FileView {
+        id: jsFile
+
+        path: Quickshell.shellPath("whatsapp/isla.js")
         watchChanges: true
         onFileChanged: reload()
     }

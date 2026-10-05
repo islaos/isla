@@ -30,6 +30,8 @@ Singleton {
     // Minimal pill on every monitor: the clock (and media while playing)
     // only, without the workspace strip and status glyphs.
     readonly property bool minimal: saved.minimal
+    // WhatsApp's chat list folded away (Ctrl+B in the page).
+    readonly property bool whatsappFolded: saved.whatsappFolded
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 
@@ -119,6 +121,11 @@ Singleton {
         saved.minimal = !saved.minimal;
     }
 
+    function setWhatsappFolded(folded) {
+        if (saved.whatsappFolded !== folded)
+            saved.whatsappFolded = folded;
+    }
+
     // Focuses the app's existing window, or starts it, through the session
     // helper so the launcher and the keybinds share one behavior. The
     // entry's command is its Exec split into words, field codes removed.
@@ -155,6 +162,7 @@ Singleton {
             property bool reserve: false
             property bool dnd: false
             property bool minimal: false
+            property bool whatsappFolded: false
         }
     }
 

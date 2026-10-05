@@ -1,0 +1,70 @@
+// Print sheet body: the scrolling sections for printer, options, files and jobs.
+import QtQuick
+import qs.apps.files.print.lists
+import qs.apps.files.print.options
+
+Flickable {
+    id: body
+
+    required property PrintController controller
+
+    // The page range field gave the keyboard back (Enter or Esc).
+    signal editingFinished
+
+    // The jobs list is the last section: bring it into view.
+    function showEnd() {
+        contentY = Math.max(0, contentHeight - height);
+    }
+
+    contentHeight: content.implicitHeight
+    boundsBehavior: Flickable.StopAtBounds
+    clip: true
+
+    Column {
+        id: content
+
+        x: 20
+        width: body.width - 40
+        spacing: 16
+
+        PrintSection {
+            title: "Printer"
+        }
+
+        PrinterList {
+            width: parent.width
+            controller: body.controller
+        }
+
+        PrintOptions {
+            width: parent.width
+            controller: body.controller
+            onEditingFinished: body.editingFinished()
+        }
+
+        PrintSection {
+            title: body.controller.files.length === 1 ? "File" : body.controller.files.length + " files"
+        }
+
+        FileList {
+            width: parent.width
+            files: body.controller.files
+        }
+
+        PrintSection {
+            visible: body.controller.jobs.length > 0
+            title: "Jobs"
+        }
+
+        JobList {
+            width: parent.width
+            visible: body.controller.jobs.length > 0
+            controller: body.controller
+        }
+
+        Item {
+            width: 1
+            height: 4
+        }
+    }
+}

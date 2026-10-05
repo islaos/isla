@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 // Segmented control picking one of a few options, for the print and scan sheets.
 import QtQuick
 import qs.services.state

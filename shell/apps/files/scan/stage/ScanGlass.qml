@@ -1,0 +1,106 @@
+// The scan view's glass: the preview or a scanned page shown large, a hint when empty, a busy overlay.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.picker
+import qs.apps.files.scan
+import qs.services.state
+import qs.ui
+
+Rectangle {
+    id: glassArea
+
+    required property ScanController controller
+
+    radius: 18
+    color: Theme.fill
+    clip: true
+
+    Image {
+        id: glassImage
+
+        anchors.fill: parent
+        anchors.margins: 18
+        source: glassArea.controller.glass !== "" ? "file://" + glassArea.controller.glass : ""
+        fillMode: Image.PreserveAspectFit
+        asynchronous: true
+        smooth: true
+        mipmap: true
+        // The cached file of a new scan keeps its name; never show
+        // a stale decode.
+        cache: false
+    }
+
+    Column {
+        anchors.centerIn: parent
+        width: parent.width - 48
+        spacing: 10
+        visible: glassArea.controller.glass === "" && !glassArea.controller.busy
+
+        Glyph {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: FileIcons.scan
+            size: 54
+            color: Theme.inkFaint
+        }
+        Text {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            text: glassArea.controller.url === "" ? "Pick a scanner" : "Put the page on the glass, then Preview to see it or Scan to keep it"
+            font.family: Theme.font
+            font.pixelSize: 13
+            color: Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    // Busy: dims the glass with what is happening.
+    Rectangle {
+        anchors.fill: parent
+        visible: glassArea.controller.busy
+        color: Qt.alpha("#000000", glassArea.controller.glass !== "" ? 0.55 : 0)
+
+        Column {
+            anchors.centerIn: parent
+            spacing: 12
+
+            PickSpinner {
+                anchors.horizontalCenter: parent.horizontalCenter
+                size: 30
+                color: Theme.ink
+            }
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: glassArea.controller.saving ? "Saving" : (glassArea.controller.previewing ? "Previewing" : "Scanning page " + (glassArea.controller.pages.length + 1))
+                font.family: Theme.font
+                font.pixelSize: 14
+                font.weight: Font.Bold
+                color: Theme.ink
+                renderType: Text.NativeRendering
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: 12
+        visible: glassArea.controller.glass !== "" && !glassArea.controller.busy
+        width: glassLabel.implicitWidth + 18
+        height: 24
+        radius: 12
+        color: Qt.alpha("#000000", 0.6)
+
+        Text {
+            id: glassLabel
+
+            anchors.centerIn: parent
+            text: glassArea.controller.shownPage >= 0 ? "Page " + (glassArea.controller.shownPage + 1) : "Preview"
+            font.family: Theme.font
+            font.pixelSize: 12
+            font.weight: Font.Bold
+            color: Theme.ink
+            renderType: Text.NativeRendering
+        }
+    }
+}

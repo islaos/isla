@@ -1,0 +1,86 @@
+pragma ComponentBehavior: Bound
+// The picker tray's header: the title, the crumb back out of a folder, the place chips and the type filter.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.picker
+import qs.services.state
+
+Item {
+    id: header
+
+    required property TrayController controller
+    required property real factor
+
+    // The filter was clicked; the tray takes the keyboard back.
+    signal focusRequested
+
+    Text {
+        id: title
+
+        anchors.verticalCenter: parent.verticalCenter
+        text: "Attach"
+        font.family: Theme.font
+        font.pixelSize: Math.round(14.5 * header.factor)
+        font.weight: Font.Bold
+        color: Theme.ink
+        renderType: Text.NativeRendering
+    }
+
+    // Inside a folder entered from a chip: its name, a click goes back.
+    PickChip {
+        id: crumb
+
+        anchors.left: title.right
+        anchors.leftMargin: Math.round(12 * header.factor)
+        anchors.verticalCenter: parent.verticalCenter
+        visible: header.controller.stack.length > 0
+        size: Math.round(28 * header.factor)
+        on: true
+        glyph: FileIcons.back
+        text: Files.baseName(header.controller.folder)
+        onClicked: header.controller.back()
+    }
+
+    ListView {
+        id: chipRow
+
+        anchors.left: crumb.visible ? crumb.right : title.right
+        anchors.leftMargin: Math.round((crumb.visible ? 6 : 10) * header.factor)
+        anchors.right: filter.left
+        anchors.rightMargin: Math.round(8 * header.factor)
+        anchors.verticalCenter: parent.verticalCenter
+        height: Math.round(28 * header.factor)
+        orientation: ListView.Horizontal
+        spacing: Math.round(2 * header.factor)
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        model: header.controller.chips
+
+        delegate: PickChip {
+            required property var modelData
+
+            size: Math.round(28 * header.factor)
+            text: modelData.label
+            on: header.controller.place === modelData.key && header.controller.stack.length === 0
+            outline: header.controller.place === modelData.key && header.controller.stack.length > 0
+            onClicked: header.controller.go(modelData.key)
+        }
+    }
+
+    PickChip {
+        id: filter
+
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        size: Math.round(30 * header.factor)
+        glyph: FileIcons.filter
+        text: header.controller.filtering ? header.controller.typesLabel : "All files"
+        tinted: header.controller.filtering
+        outline: !header.controller.filtering
+        enabled: header.controller.types.length > 0
+        onClicked: {
+            header.controller.showAll = !header.controller.showAll;
+            header.focusRequested();
+        }
+    }
+}

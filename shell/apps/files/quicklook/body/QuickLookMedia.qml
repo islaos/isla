@@ -7,7 +7,7 @@ import qs.services.state
 import qs.ui
 
 // Video and audio for Quick Look. A file of its own because QtMultimedia
-// is optional: QuickLook loads it through a Loader, so when the module is
+// is optional: MediaBody loads it through a Loader, so when the module is
 // missing only this file fails and the card says so. Plays with sound at
 // once; a click or K pauses, the scrubber seeks.
 Item {

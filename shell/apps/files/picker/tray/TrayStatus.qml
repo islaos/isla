@@ -1,0 +1,27 @@
+// Over the picker strip: a spinner while loading, else why it is empty or what failed.
+import QtQuick
+import qs.apps.files.picker
+import qs.services.state
+
+Item {
+    id: status
+
+    required property TrayController controller
+    required property real factor
+
+    PickSpinner {
+        anchors.centerIn: parent
+        visible: status.controller.loading
+        size: Math.round(22 * status.factor)
+    }
+
+    Text {
+        anchors.centerIn: parent
+        visible: !status.controller.loading && status.controller.entries.length === 0
+        text: status.controller.error !== "" ? status.controller.error : (status.controller.filtering && status.controller.raw.length > 0 ? "No " + status.controller.typesLabel.toLowerCase() + " here. F shows every file." : "Nothing here")
+        font.family: Theme.font
+        font.pixelSize: Math.round(13 * status.factor)
+        color: Theme.inkFaint
+        renderType: Text.NativeRendering
+    }
+}

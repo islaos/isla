@@ -1,0 +1,48 @@
+// The scan tray's outcome line: where the saved scan went with a way there, or the error.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.picker
+import qs.apps.files.scan
+import qs.services.state
+import qs.ui
+
+Row {
+    id: result
+
+    required property ScanController controller
+
+    signal openFolder(string path)
+
+    spacing: 12
+
+    Glyph {
+        id: savedGlyph
+
+        anchors.verticalCenter: parent.verticalCenter
+        text: result.controller.error !== "" ? FileIcons.info : FileIcons.check
+        color: result.controller.error !== "" ? Theme.danger : Theme.accent
+        size: 22
+    }
+    Text {
+        anchors.verticalCenter: parent.verticalCenter
+        width: parent.width - savedGlyph.width - openButton.width - 24
+        wrapMode: Text.WordWrap
+        maximumLineCount: 3
+        elide: Text.ElideMiddle
+        text: result.controller.error !== "" ? result.controller.error : (result.controller.saved.length === 1 ? "Saved " + Files.tilde(result.controller.saved[0]) : "Saved " + result.controller.saved.length + " pages into " + Files.tilde(result.controller.folder))
+        font.family: Theme.font
+        font.pixelSize: 13
+        color: result.controller.error !== "" ? Theme.danger : Theme.ink
+        renderType: Text.NativeRendering
+    }
+    PickButton {
+        id: openButton
+
+        anchors.verticalCenter: parent.verticalCenter
+        visible: result.controller.error === "" && result.controller.saved.length > 0
+        size: 32
+        glyph: FileIcons.folderOpen
+        text: "Open folder"
+        onClicked: result.openFolder(Files.parentOf(result.controller.saved[0]))
+    }
+}

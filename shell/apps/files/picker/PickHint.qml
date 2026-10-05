@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 // Footer key hint for the picker: key caps, then what they do.
 import QtQuick
 import qs.services.state

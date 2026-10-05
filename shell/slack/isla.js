@@ -638,6 +638,19 @@
             event.preventDefault();
             event.stopImmediatePropagation();
             toggleFolded();
+            return;
+        }
+        // Ctrl+= / Ctrl++ / Ctrl+- / Ctrl+0 zoom the view, like a browser;
+        // the shell owns the zoom (it is saved), so it is only told.
+        if (event.ctrlKey && !event.altKey && !event.metaKey) {
+            const step = ["=", "+"].includes(event.key) || event.code === "NumpadAdd" ? "in"
+                : event.key === "-" || event.code === "NumpadSubtract" ? "out"
+                : event.key === "0" || event.code === "Numpad0" ? "reset" : "";
+            if (step) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                console.info(`isla:zoom:${step}`);
+            }
         }
     }, true);
 

@@ -171,6 +171,11 @@ Singleton {
             IslaState.slackUnread = titleCount + othersCount;
             return;
         }
+        m = /^isla:zoom:(in|out|reset)$/.exec(message);
+        if (m) {
+            IslaState.zoomSlack(m[1]);
+            return;
+        }
         m = /^isla:folded:([01])$/.exec(message);
         if (m) {
             IslaState.setSlackPref("slackFolded", m[1] === "1");

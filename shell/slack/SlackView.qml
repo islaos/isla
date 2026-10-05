@@ -3,10 +3,11 @@ import Quickshell
 import qs.components
 import qs.services
 
-// Slack inside the island, opened from IPC (toggleSlack, Super+A). Sized
-// and zoomed like the WhatsApp view: a 900x620 screen on a 1440p monitor,
-// scaled with the monitor's logical height, never narrower than Slack's
-// sidebar plus a readable conversation.
+// Slack inside the island, opened from IPC (toggleSlack, Super+A). Larger
+// than the WhatsApp view, since it is a work tool read for long stretches:
+// 1180x780 on a 1440p monitor, scaled with the monitor's logical height.
+// The page zoom is that scale times IslaState.slackZoom (Ctrl+= / Ctrl+- /
+// Ctrl+0 in the view), clamped so Slack keeps its full desktop layout.
 //
 // The page belongs to the Slack singleton: showing this activity moves it
 // into this monitor's frame; hidden, it keeps running (and notifying). Esc
@@ -17,10 +18,13 @@ Activity {
 
     required property ShellScreen output
 
-    readonly property int baseWidth: 900
-    readonly property int baseHeight: 620
-    readonly property int minWidth: 760
+    readonly property int baseWidth: 1180
+    readonly property int baseHeight: 780
+    readonly property int minWidth: 860
     readonly property real factor: Math.max(minWidth / baseWidth, output.height / 1440)
+    // Slack falls back to a narrow layout below about 1000 CSS pixels, so
+    // the zoom never makes the page narrower than that.
+    readonly property real zoom: Math.min(factor * IslaState.slackZoom, (width - 2 * inset) / 1000)
     readonly property int inset: 10
 
     name: "slack"
@@ -62,7 +66,7 @@ Activity {
     Reveal {
         id: frame
 
-        readonly property real webZoom: view.factor
+        readonly property real webZoom: view.zoom
 
         shown: view.shown
         delay: 60

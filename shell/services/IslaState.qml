@@ -43,6 +43,22 @@ Singleton {
     readonly property bool slackFolded: saved.slackFolded
     readonly property bool slackPillCount: saved.slackPillCount
     readonly property bool slackChannelBanners: saved.slackChannelBanners
+    // Text size in the Slack view on top of the monitor scale, changed with
+    // Ctrl+= / Ctrl+- / Ctrl+0 there.
+    readonly property real slackZoom: saved.slackZoom
+
+    function zoomSlack(step) {
+        const steps = [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.75];
+        let i = steps.findIndex(s => s >= saved.slackZoom - 0.001);
+        if (i < 0)
+            i = steps.length - 1;
+        if (step === "reset")
+            saved.slackZoom = 1.2;
+        else if (step === "in")
+            saved.slackZoom = steps[Math.min(steps.length - 1, i + 1)];
+        else
+            saved.slackZoom = steps[Math.max(0, i - 1)];
+    }
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.
     readonly property string filesView: saved.filesView
@@ -340,6 +356,7 @@ Singleton {
             property bool slackFolded: false
             property bool slackPillCount: true
             property bool slackChannelBanners: true
+            property real slackZoom: 1.2
             property string filesView: "list"
             property string filesSort: "name"
             property bool filesSortDesc: false

@@ -25,7 +25,10 @@ import qs.whatsapp
 // the mouse's side buttons on Slack's history arrows).
 // Page notifications go to the island, attachments open the island's
 // picker, links leave for the default browser, and Slack's own windows
-// (huddles) stay in this profile.
+// (huddles) stay in this profile, with the microphone, the camera and
+// screen sharing (chooseDesktopMedia). Every signed-in workspace lives in
+// the one page, Slack's client keeps them all connected: SlackView draws
+// their rail from `teams`.
 Singleton {
     id: root
 
@@ -191,15 +194,54 @@ Singleton {
         IslaState.slackUnread = titleCount + othersCount;
     }
 
+    // The signed-in workspaces as isla.js reads them off Slack's own rail
+    // ("isla:teams:<json>"), in Slack's order: {id, name, icon (an https
+    // image or ""), initials, active, mentions, unread, signedOut}. Slack's
+    // one client keeps every workspace connected, so their counts and
+    // notifications arrive while another is open; SlackView draws its rail
+    // from this when there are several.
+    property var teams: []
+
+    function readTeams(json) {
+        let list;
+        try {
+            list = JSON.parse(json);
+        } catch (e) {
+            return;
+        }
+        if (!Array.isArray(list))
+            return;
+        teams = list.filter(t => t && /^[TE][A-Z0-9]+$/.test(t.id)).map(t => ({
+                    id: t.id,
+                    name: String(t.name || ""),
+                    icon: /^https:\/\//.test(t.icon) ? t.icon : "",
+                    initials: String(t.initials || "").slice(0, 2),
+                    active: t.active === true,
+                    mentions: Math.max(0, Number(t.mentions) || 0),
+                    unread: t.unread === true,
+                    signedOut: t.signedOut === true
+                }));
+    }
+
+    function switchTeam(id) {
+        if (view !== null && /^[TE][A-Z0-9]+$/.test(id))
+            view.runJavaScript(`window.__isla && window.__isla.switchTeam(${JSON.stringify(id)})`);
+    }
+
     // isla.js reports through console messages: "isla:folded:N" for the
     // sidebar, "isla:others:N" for the other workspaces' mentions,
-    // "isla:pref:<key>:N" for the island toggles in its status menu and
-    // "isla:quit" from that menu's Quit.
+    // "isla:teams:<json>" for the workspaces (readTeams), "isla:pref:
+    // <key>:N" for the island toggles in its status menu and "isla:quit"
+    // from that menu's Quit.
     function pageMessage(message) {
         let m = /^isla:others:(\d+)$/.exec(message);
         if (m) {
             othersCount = Number(m[1]);
             IslaState.slackUnread = titleCount + othersCount;
+            return;
+        }
+        if (message.startsWith("isla:teams:")) {
+            readTeams(message.slice(11));
             return;
         }
         m = /^isla:zoom:(in|out|reset)$/.exec(message);
@@ -230,6 +272,7 @@ Singleton {
             failed = false;
             titleCount = 0;
             othersCount = 0;
+            teams = [];
             IslaState.slackUnread = 0;
         }
     }
@@ -436,14 +479,34 @@ Singleton {
         fileDialog.open();
     }
 
-    // Huddles need the microphone and camera. Granted to Slack's own hosts
-    // only; the profile remembers the answer.
+    // Huddles need the microphone, the camera and, to share a screen, the
+    // desktop (asked after the source is chosen, see chooseDesktopMedia).
+    // Granted to Slack's own hosts only; the profile remembers the answer.
     function answerPermission(permission) {
-        const wanted = [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite];
+        const wanted = [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.DesktopVideoCapture, WebEnginePermission.PermissionType.DesktopAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite];
         if (wanted.includes(permission.permissionType) && isSlackHost(WhatsApp.hostOf(permission.origin)))
             permission.grant();
         else
             permission.deny();
+    }
+
+    // getDisplayMedia, a huddle's screen share. On Wayland Chromium captures
+    // through the xdg-desktop-portal ScreenCast and PipeWire: the request
+    // lists one placeholder screen and no real windows, and the portal's
+    // own picker (hyprland-share-picker: a screen, a window or a region)
+    // chooses once capture starts, after the DesktopVideoCapture grant.
+    // The island's view sits on the overlay layer above that picker and
+    // holds the keyboard, so it closes first; the page keeps running and
+    // so does the share. No system audio: QtWebEngine captures desktop
+    // audio on Windows only.
+    function chooseDesktopMedia(request) {
+        const screens = request.screensModel;
+        if (screens.rowCount() === 0) {
+            request.cancel();
+            return;
+        }
+        IslaState.closeSlack();
+        request.selectScreen(screens.index(0, 0));
     }
 
     // Slack asks for notifications from a banner over the sidebar and stays
@@ -484,6 +547,8 @@ Singleton {
             onNewWindowRequested: request => root.openWindow(request)
             onNavigationRequested: request => root.navigate(request)
             onFullScreenRequested: request => request.reject()
+            onDesktopMediaRequested: request => root.chooseDesktopMedia(request)
+            settings.screenCaptureEnabled: true
             onJavaScriptConsoleMessage: (level, message, line, source) => root.pageMessage(message)
             onTitleChanged: root.readTitle(title)
             onLoadingChanged: request => {
@@ -543,6 +608,8 @@ Singleton {
                 profile: root.profile
 
                 onPermissionRequested: permission => root.answerPermission(permission)
+                onDesktopMediaRequested: request => root.chooseDesktopMedia(request)
+                settings.screenCaptureEnabled: true
                 onNewWindowRequested: request => root.openWindow(request)
                 onNavigationRequested: request => root.navigate(request)
                 onFullScreenRequested: request => request.accept()

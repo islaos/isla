@@ -27,6 +27,12 @@
  *            workspace's count is in the page title, which Slack.qml reads.
  *   History  back() and forward() press Slack's history arrows, for the
  *            mouse's side buttons (Slack.qml).
+ *   Teams    Every signed-in workspace (Slack's one client keeps them all
+ *            connected) with its icon and counts, read off Slack's own
+ *            workspace rail, which renders even while hidden: the island
+ *            draws its rail from it ("isla:teams:<json>") and switches with
+ *            switchTeam. Ctrl+1..9 opens a workspace, Ctrl+Shift+[ and ]
+ *            the one before or after.
  */
 (() => {
     if (window.__isla)
@@ -79,6 +85,7 @@
     const homeTab = () => document.querySelector("[data-qa='tab_rail_home_button']");
     const rows = () => Array.from(document.querySelectorAll("[data-qa='channel-sidebar-channel']"));
     const statusItem = () => document.querySelector("[data-qa='main-menu-custom-status-item']");
+    const teamItems = () => Array.from(document.querySelectorAll("[data-qa='team_sidebar_item']"));
 
     const focusComposer = () => document.querySelector(".p-view_contents--primary .ql-editor")?.focus();
 
@@ -99,7 +106,7 @@
     // Mentions in the other workspaces: their icons on the workspace rail
     // when it shows, else the badge on the switcher.
     const otherCount = () => {
-        const teams = document.querySelectorAll("[data-qa='team_sidebar_item']");
+        const teams = teamItems();
         if (teams.length > 0) {
             let total = 0;
             for (const team of teams)
@@ -108,6 +115,36 @@
             return total;
         }
         return digits(switcherButton()?.querySelector(".c-badge"));
+    };
+
+    // --- Teams -----------------------------------------------------------
+
+    // Slack's rail item: the icon (an image, or initials), the mentions
+    // badge or the unread dot, and a warning when signed out.
+    const teams = () => teamItems().map(item => {
+        const icon = item.querySelector(".c-team_icon");
+        const image = /url\(["']?(https:[^"')]+)/.exec(icon?.style.backgroundImage || "");
+        return {
+            id: item.getAttribute("data-team") || "",
+            name: icon?.getAttribute("aria-label") || "",
+            icon: image ? image[1] : "",
+            initials: image ? "" : (icon?.textContent || "").trim().slice(0, 2),
+            active: item.getAttribute("data-team-active") === "true",
+            mentions: digits(item.querySelector(".p-team_sidebar__mentions_badge")),
+            unread: !!item.querySelector(".p-team_sidebar__unread_dot"),
+            signedOut: !!item.querySelector(".p-team_sidebar__signed_out_badge, .p-team_sidebar__locked_badge")
+        };
+    }).filter(team => team.id !== "");
+
+    // A click on Slack's own item, which switches as Slack does.
+    const switchTeam = id => {
+        teamItems().find(item => item.getAttribute("data-team") === id)?.click();
+    };
+
+    const switchTeamBy = step => {
+        const items = teamItems();
+        const at = items.findIndex(item => item.getAttribute("data-team-active") === "true");
+        items[(Math.max(at, 0) + step + items.length) % items.length]?.click();
     };
 
     // --- Drawer ----------------------------------------------------------
@@ -560,6 +597,7 @@
     let scheduled = 0;
     let recentsTimer = 0;
     let lastOthers = -1;
+    let lastTeams = "";
 
     function sync() {
         if (client())
@@ -575,6 +613,12 @@
         if (others !== lastOthers) {
             lastOthers = others;
             console.info(`isla:others:${others}`);
+        }
+
+        const teamList = JSON.stringify(teams());
+        if (teamList !== lastTeams) {
+            lastTeams = teamList;
+            console.info(`isla:teams:${teamList}`);
         }
 
         const nav = topNav();
@@ -663,6 +707,22 @@
             toggleFolded();
             return;
         }
+        // Ctrl+1..9 and Ctrl+Shift+[ / ] (the two keys after P) switch
+        // workspaces while there are several.
+        if (event.ctrlKey && !event.altKey && !event.metaKey && teamItems().length > 1) {
+            const digit = /^Digit([1-9])$/.exec(event.code);
+            const step = !event.shiftKey ? 0 : event.code === "BracketLeft" ? -1 : event.code === "BracketRight" ? 1 : 0;
+            const target = digit && !event.shiftKey ? teamItems()[Number(digit[1]) - 1] : null;
+            if (target || step) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (target)
+                    target.click();
+                else
+                    switchTeamBy(step);
+                return;
+            }
+        }
         // Ctrl+= / Ctrl++ / Ctrl+- / Ctrl+0 zoom the view, like a browser;
         // the shell owns the zoom (it is saved), so it is only told.
         if (event.ctrlKey && !event.altKey && !event.metaKey) {
@@ -696,6 +756,7 @@
         toggleFolded,
         openStatusMenu,
         back: () => walk("back"),
-        forward: () => walk("forward")
+        forward: () => walk("forward"),
+        switchTeam
     };
 })();

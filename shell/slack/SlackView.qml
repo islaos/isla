@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Widgets
 import qs.components
 import qs.services
 
@@ -10,6 +11,11 @@ import qs.services
 // Ctrl+0 in the view). Zoom only makes things bigger: the view grows with
 // it so the page keeps the same layout width, never a narrower page with
 // scroll bars.
+//
+// Signed in to several workspaces, a rail of their icons runs down the
+// left (Slack.teams): mention badges and unread dots, a click switches
+// (so do Ctrl+1..9 and Ctrl+Shift+[ / ] in the page). The panel widens by
+// the rail; the page keeps its width.
 //
 // The page belongs to the Slack singleton: showing this activity moves it
 // into this monitor's frame; hidden, it keeps running (and notifying). Esc
@@ -32,8 +38,12 @@ Activity {
     readonly property int maxWidth: Math.round(output.width * 0.9)
     // The window under the view also holds the picker tray; both fit.
     readonly property int maxHeight: Math.round(output.height * 0.8)
+    // The workspace rail, while there are several (Slack.teams).
+    readonly property bool hasRail: Slack.teams.length > 1
+    readonly property int iconSize: Math.round(34 * factor)
+    readonly property int railWidth: hasRail ? iconSize + Math.round(14 * factor) : 0
     // Past the widest view the monitor allows, the zoom stops growing.
-    readonly property real zoom: Math.min(factor * IslaState.slackZoom, (maxWidth - 2 * inset) / pageWidth)
+    readonly property real zoom: Math.min(factor * IslaState.slackZoom, (maxWidth - 2 * inset - railWidth) / pageWidth)
     readonly property int fitWidth: Math.ceil(pageWidth * zoom) + 2 * inset
 
     name: "slack"
@@ -42,7 +52,7 @@ Activity {
     keyboard: true
     radius: 28
     wanted: IslaState.slackScreen === output.name && Slack.pendingFile === null
-    implicitWidth: fitWidth
+    implicitWidth: fitWidth + railWidth
     // Taller in step; past the monitor's limit the page scrolls vertically
     // inside Slack, as it always does.
     implicitHeight: Math.min(maxHeight, Math.round(fitWidth * baseHeight / baseWidth))
@@ -75,6 +85,139 @@ Activity {
     Component.onCompleted: if (preload && Slack.view === null) Slack.attach(frame)
 
     Reveal {
+        id: rail
+
+        shown: view.shown && view.hasRail
+        delay: 60
+        inDuration: 340
+        fromScale: 0.97
+        transformOrigin: Item.Top
+        x: view.inset
+        y: frame.y + Math.round(10 * view.factor)
+        width: view.railWidth
+        height: frame.height - Math.round(10 * view.factor)
+
+        ListView {
+            id: teamList
+
+            anchors.fill: parent
+            spacing: Math.round(8 * view.factor)
+            interactive: contentHeight > height
+            boundsBehavior: Flickable.StopAtBounds
+            model: Slack.teams
+
+            delegate: Item {
+                id: team
+
+                required property var modelData
+                required property int index
+
+                width: teamList.width
+                height: view.iconSize + 6
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData.name + (modelData.mentions > 0 ? `, ${modelData.mentions} mentions` : modelData.unread ? ", unread" : "")
+
+                // The open workspace: a ring around its icon.
+                Rectangle {
+                    anchors.centerIn: icon
+                    width: icon.width + 6
+                    height: width
+                    radius: width / 2
+                    color: "transparent"
+                    border.width: 2
+                    border.color: team.modelData.active ? Theme.ink : teamMouse.containsMouse ? Theme.inkFaint : "transparent"
+                }
+
+                ClippingRectangle {
+                    id: icon
+
+                    anchors.centerIn: parent
+                    width: view.iconSize
+                    height: width
+                    radius: width / 2
+                    color: Theme.fillHover
+                    opacity: team.modelData.active || teamMouse.containsMouse ? 1 : 0.82
+                    scale: teamMouse.pressed ? 0.94 : 1
+
+                    Text {
+                        anchors.centerIn: parent
+                        visible: picture.status !== Image.Ready
+                        text: team.modelData.initials || team.modelData.name.slice(0, 1)
+                        font.family: Theme.font
+                        font.pixelSize: Math.round(view.iconSize * 0.38)
+                        font.weight: Font.Bold
+                        color: Theme.ink
+                        renderType: Text.NativeRendering
+                    }
+
+                    Image {
+                        id: picture
+
+                        anchors.fill: parent
+                        source: team.modelData.icon
+                        sourceSize.width: view.iconSize * 2
+                        sourceSize.height: view.iconSize * 2
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                        smooth: true
+                        mipmap: true
+                    }
+
+                    Behavior on scale {
+                        NumberAnimation {
+                            duration: 140
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+                }
+
+                // Mentions as a count, other unreads as a dot, a signed-out
+                // workspace as a warning mark.
+                Rectangle {
+                    readonly property string label: team.modelData.signedOut ? "!" : team.modelData.mentions > 99 ? "99+" : team.modelData.mentions > 0 ? String(team.modelData.mentions) : ""
+
+                    visible: label !== "" || (team.modelData.unread && !team.modelData.active)
+                    anchors.right: icon.right
+                    anchors.top: icon.top
+                    anchors.rightMargin: label !== "" ? -5 : -1
+                    anchors.topMargin: label !== "" ? -4 : -1
+                    width: label !== "" ? Math.max(height, badgeText.implicitWidth + 8) : 10
+                    height: label !== "" ? 17 : 10
+                    radius: height / 2
+                    color: label !== "" ? Theme.danger : Theme.ink
+                    border.width: 2
+                    border.color: Theme.pill
+
+                    Text {
+                        id: badgeText
+
+                        anchors.centerIn: parent
+                        text: parent.label
+                        font.family: Theme.font
+                        font.pixelSize: 11
+                        font.weight: Font.Bold
+                        color: "#ffffff"
+                        renderType: Text.NativeRendering
+                    }
+                }
+
+                MouseArea {
+                    id: teamMouse
+
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        Slack.switchTeam(team.modelData.id);
+                        if (Slack.view !== null)
+                            Slack.view.forceActiveFocus();
+                    }
+                }
+            }
+        }
+    }
+
+    Reveal {
         id: frame
 
         readonly property real webZoom: view.zoom
@@ -84,9 +227,9 @@ Activity {
         inDuration: 340
         fromScale: 0.97
         transformOrigin: Item.Top
-        x: view.inset
+        x: view.inset + view.railWidth
         y: 4
-        width: parent.width - 2 * view.inset
+        width: parent.width - 2 * view.inset - view.railWidth
         height: parent.height - y - view.inset
 
         Rectangle {

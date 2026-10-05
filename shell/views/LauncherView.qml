@@ -8,10 +8,14 @@ import qs.services
 // apps that already have a window, and grows a row per match while typing.
 // Enter hands the entry to hypr-focus-or-launch, so an open app is focused
 // instead of started twice; the selected row says which will happen.
-Item {
+Activity {
     id: launcher
 
-    property bool shown: false
+    name: "launcher"
+    priority: 100
+    keyboard: true
+    radius: 28
+    onDismissRequested: IslaState.closeLauncher()
 
     readonly property int searchHeight: 56
     readonly property int rowHeight: 46
@@ -35,7 +39,7 @@ Item {
 
     function activate(index) {
         if (index >= 0 && index < results.length)
-            IslandState.launch(results[index].entry);
+            IslaState.launch(results[index].entry);
     }
 
     onResultsChanged: {
@@ -90,7 +94,7 @@ Item {
             Keys.onPressed: event => {
                 const ctrl = event.modifiers & Qt.ControlModifier;
                 if (event.key === Qt.Key_Escape) {
-                    IslandState.closeLauncher();
+                    IslaState.closeLauncher();
                 } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                     launcher.activate(launcher.selected);
                 } else if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab || (ctrl && (event.key === Qt.Key_N || event.key === Qt.Key_J))) {

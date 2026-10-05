@@ -5,20 +5,30 @@ import qs.components
 import qs.services
 
 // Hover presentation. The time grows where the compact clock sat in
-// spirit, the status trio becomes buttons into Noctalia's control center,
-// and tray apps live in an inset tray concentric with the pill.
-Item {
+// spirit, with the weather beside it; the status trio becomes buttons into
+// Noctalia's control center. Below, inset sections concentric with the pill
+// stack up: what is playing, the tray apps, and recent notifications.
+Activity {
     id: expanded
 
-    property bool shown: false
-    // True while a tray menu is open, so the island stays expanded under it.
-    readonly property bool holding: trayMenu.visible
+    // Hover asks for the panel; the window owns that state.
+    property bool hoverOpen: false
 
     readonly property int pad: 16
-    readonly property int outerRadius: 34
+    readonly property int gap: 12
+    readonly property bool hasMedia: Media.active
 
+    readonly property real mediaY: pad + 50 + gap
+    readonly property real trayY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
+    readonly property real historyY: trayY + 40 + gap
+
+    name: "expanded"
+    priority: 50
+    // A tray menu open under the island keeps it expanded.
+    wanted: hoverOpen || trayMenu.visible
+    radius: 34
     implicitWidth: 420
-    implicitHeight: pad + 50 + 12 + 40 + 12
+    implicitHeight: historyY + history.implicitHeight + gap
 
     Reveal {
         id: header
@@ -35,14 +45,50 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 1
 
-            Text {
-                text: Clock.time
-                font.family: Theme.font
-                font.pixelSize: 30
-                font.weight: Font.Bold
-                font.letterSpacing: -0.5
-                color: Theme.ink
-                renderType: Text.NativeRendering
+            Row {
+                spacing: 12
+
+                Text {
+                    id: time
+
+                    text: Clock.time
+                    font.family: Theme.font
+                    font.pixelSize: 30
+                    font.weight: Font.Bold
+                    font.letterSpacing: -0.5
+                    color: Theme.ink
+                    renderType: Text.NativeRendering
+                }
+
+                Row {
+                    // A Row's own baseline is its top; lend it the
+                    // temperature's so it sits on the clock's baseline.
+                    baselineOffset: temperature.y + temperature.baselineOffset
+                    anchors.baseline: time.baseline
+                    visible: Weather.ready
+                    spacing: 5
+
+                    Glyph {
+                        anchors.baseline: temperature.baseline
+                        size: 17
+                        color: Theme.inkDim
+                        text: Weather.glyph
+                    }
+                    Text {
+                        id: temperature
+
+                        text: Weather.temperatureLabel
+                        font.family: Theme.font
+                        font.pixelSize: 17
+                        font.features: { "tnum": 1 }
+                        color: Theme.inkDim
+                        renderType: Text.NativeRendering
+                    }
+
+                    HoverHandler {
+                        id: weatherHover
+                    }
+                }
             }
 
             // Doubles as the caption for whichever status button is hovered.
@@ -52,6 +98,7 @@ Item {
                 text: network.hovered ? SystemStatus.networkLabel
                     : volume.hovered ? "Volume " + SystemStatus.volumeLabel
                     : bluetooth.hovered ? SystemStatus.bluetoothLabel
+                    : weatherHover.hovered && Weather.ready ? Weather.condition + (Weather.place ? " in " + Weather.place : "")
                     : Clock.date
                 font.family: Theme.font
                 font.pixelSize: 13
@@ -82,7 +129,7 @@ Item {
                 label: "Network: " + SystemStatus.networkLabel
                 glyph: SystemStatus.networkGlyph
                 on: SystemStatus.online
-                onClicked: IslandState.noctalia(["panel-toggle", "control-center", "network"])
+                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "network"])
             }
             CircleButton {
                 id: volume
@@ -90,7 +137,9 @@ Item {
                 label: "Volume " + SystemStatus.volumeLabel
                 glyph: SystemStatus.volumeGlyph
                 level: SystemStatus.audioReady && !SystemStatus.muted ? SystemStatus.volume : -1
-                onClicked: IslandState.noctalia(["panel-toggle", "control-center", "audio"])
+                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "audio"])
+
+                VolumeWheel {}
             }
             CircleButton {
                 id: bluetooth
@@ -98,16 +147,33 @@ Item {
                 label: SystemStatus.bluetoothLabel
                 glyph: SystemStatus.bluetoothGlyph
                 on: SystemStatus.bluetoothDevice !== null
-                onClicked: IslandState.noctalia(["panel-toggle", "control-center", "bluetooth"])
+                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "bluetooth"])
             }
         }
     }
 
     Reveal {
-        shown: expanded.shown
-        delay: 150
+        shown: expanded.shown && expanded.hasMedia
+        delay: 140
         x: 12
-        y: expanded.pad + 50 + 12
+        y: expanded.mediaY
+        width: expanded.width - 24
+        height: media.implicitHeight
+        fromScale: 0.97
+
+        MediaCard {
+            id: media
+
+            anchors.fill: parent
+            live: expanded.shown
+        }
+    }
+
+    Reveal {
+        shown: expanded.shown
+        delay: 170
+        x: 12
+        y: expanded.trayY
         width: expanded.width - 24
         height: 40
         fromScale: 0.97
@@ -134,6 +200,12 @@ Item {
 
                     width: 30
                     height: 30
+
+                    function openMenu() {
+                        trayMenu.anchor.item = trayItem;
+                        trayMenu.menu = modelData.menu;
+                        trayMenu.open();
+                    }
 
                     Rectangle {
                         anchors.fill: parent
@@ -164,17 +236,17 @@ Item {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: event => {
                             const item = trayItem.modelData;
-                            if (event.button === Qt.MiddleButton) {
+                            if (event.button === Qt.MiddleButton)
                                 item.secondaryActivate();
-                            } else if ((event.button === Qt.RightButton || item.onlyMenu) && item.hasMenu) {
-                                trayMenu.anchor.item = trayItem;
-                                trayMenu.menu = item.menu;
-                                trayMenu.open();
-                            } else {
-                                item.activate();
-                            }
+                            else if (event.button === Qt.RightButton && item.hasMenu)
+                                trayItem.openMenu();
+                            else if (event.button === Qt.LeftButton)
+                                Windows.activateTrayItem(item, () => trayItem.openMenu());
                         }
                     }
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: modelData.tooltipTitle || modelData.title || modelData.id
                 }
             }
         }
@@ -202,15 +274,31 @@ Item {
                 quiet: true
                 label: "Settings"
                 glyph: Theme.glyph.settings
-                onClicked: IslandState.noctalia(["settings-toggle"])
+                onClicked: IslaState.noctalia(["settings-toggle"])
             }
             CircleButton {
                 diameter: 30
                 quiet: true
                 label: "Power"
                 glyph: Theme.glyph.power
-                onClicked: IslandState.noctalia(["panel-toggle", "session"])
+                onClicked: IslaState.noctalia(["panel-toggle", "session"])
             }
+        }
+    }
+
+    Reveal {
+        shown: expanded.shown
+        delay: 200
+        x: 12
+        y: expanded.historyY
+        width: expanded.width - 24
+        height: history.implicitHeight
+        fromScale: 0.97
+
+        NotificationHistory {
+            id: history
+
+            anchors.fill: parent
         }
     }
 

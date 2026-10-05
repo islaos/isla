@@ -31,6 +31,17 @@ Singleton {
         : Theme.glyph.volumeHigh
     readonly property string volumeLabel: !audioReady ? "No output" : muted ? "Muted" : Math.round(volume * 100) + "%"
 
+    // Moves the default sink by `steps` 5% notches, snapped to the grid
+    // and kept within 0..100%. Turning it up also unmutes.
+    function stepVolume(steps) {
+        if (!audioReady || steps === 0)
+            return;
+        const next = Math.round((Math.min(1, volume) + 0.05 * steps) * 20) / 20;
+        sink.audio.volume = Math.max(0, Math.min(1, next));
+        if (steps > 0 && muted)
+            sink.audio.muted = false;
+    }
+
     // Bluetooth: on/off, plus the first connected device.
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property bool bluetoothOn: adapter !== null && adapter.enabled

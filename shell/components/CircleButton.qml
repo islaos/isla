@@ -52,6 +52,16 @@ Item {
         }
     }
 
+    // The ring chases the level, so a volume step sweeps instead of jumping.
+    Spring {
+        id: levelSpring
+
+        target: Math.min(1, Math.max(0, button.level))
+        response: 0.32
+        dampingFraction: 0.86
+        epsilon: 0.001
+    }
+
     Shape {
         anchors.fill: parent
         visible: button.level >= 0
@@ -69,7 +79,7 @@ Item {
                 radiusX: button.diameter / 2 - 1.5
                 radiusY: button.diameter / 2 - 1.5
                 startAngle: -90
-                sweepAngle: 360 * Math.min(1, Math.max(0, button.level))
+                sweepAngle: 360 * Math.min(1, Math.max(0, levelSpring.value))
             }
         }
     }

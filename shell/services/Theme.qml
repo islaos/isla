@@ -14,11 +14,11 @@ Singleton {
     id: root
 
     readonly property string colorsPath: {
-        const explicit = Quickshell.env("ISLAND_COLORS");
+        const explicit = Quickshell.env("ISLA_COLORS");
         if (explicit)
             return explicit;
         const config = Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config");
-        return config + "/quickshell-island/colors.json";
+        return config + "/isla/colors.json";
     }
 
     readonly property color pill: "#000000"
@@ -53,6 +53,29 @@ Singleton {
         readonly property string power: String.fromCodePoint(0xF0425)
         readonly property string enter: String.fromCodePoint(0xF0311)
         readonly property string tray: String.fromCodePoint(0xF01D8)
+        readonly property string play: String.fromCodePoint(0xF040A)
+        readonly property string pause: String.fromCodePoint(0xF03E4)
+        readonly property string next: String.fromCodePoint(0xF04AD)
+        readonly property string previous: String.fromCodePoint(0xF04AE)
+        readonly property string music: String.fromCodePoint(0xF0387)
+        readonly property string bell: String.fromCodePoint(0xF009A)
+        readonly property string bellOff: String.fromCodePoint(0xF009B)
+        readonly property string close: String.fromCodePoint(0xF0156)
+        readonly property string clearAll: String.fromCodePoint(0xF039F)
+
+        // Weather, keyed by Open-Meteo's WMO groups in Weather.qml.
+        readonly property string sunny: String.fromCodePoint(0xF0599)
+        readonly property string night: String.fromCodePoint(0xF0594)
+        readonly property string partlyCloudy: String.fromCodePoint(0xF0595)
+        readonly property string nightPartlyCloudy: String.fromCodePoint(0xF0F31)
+        readonly property string cloudy: String.fromCodePoint(0xF0590)
+        readonly property string fog: String.fromCodePoint(0xF0591)
+        readonly property string rainy: String.fromCodePoint(0xF0597)
+        readonly property string pouring: String.fromCodePoint(0xF0596)
+        readonly property string snowy: String.fromCodePoint(0xF0598)
+        readonly property string snowyRainy: String.fromCodePoint(0xF067F)
+        readonly property string lightning: String.fromCodePoint(0xF0593)
+        readonly property string lightningRainy: String.fromCodePoint(0xF067E)
     }
 
     function luminance(c) {

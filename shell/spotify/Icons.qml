@@ -1,0 +1,38 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+
+// Material Design glyphs (shipped in every Nerd Font) for the Spotify views.
+Singleton {
+    readonly property string play: String.fromCodePoint(0xF040A)
+    readonly property string pause: String.fromCodePoint(0xF03E4)
+    readonly property string next: String.fromCodePoint(0xF04AD)
+    readonly property string previous: String.fromCodePoint(0xF04AE)
+    readonly property string shuffle: String.fromCodePoint(0xF049D)
+    readonly property string repeat: String.fromCodePoint(0xF0456)
+    readonly property string repeatOnce: String.fromCodePoint(0xF0458)
+    readonly property string heart: String.fromCodePoint(0xF02D1)
+    readonly property string heartOutline: String.fromCodePoint(0xF02D5)
+    readonly property string spotify: String.fromCodePoint(0xF04C7)
+    readonly property string note: String.fromCodePoint(0xF0387)
+    readonly property string album: String.fromCodePoint(0xF0025)
+    readonly property string artist: String.fromCodePoint(0xF0803)
+    readonly property string playlist: String.fromCodePoint(0xF0CB8)
+    readonly property string speaker: String.fromCodePoint(0xF04C3)
+    readonly property string phone: String.fromCodePoint(0xF011C)
+    readonly property string computer: String.fromCodePoint(0xF0379)
+    readonly property string back: String.fromCodePoint(0xF0141)
+    readonly property string open: String.fromCodePoint(0xF0142)
+    readonly property string queue: String.fromCodePoint(0xF0411)
+    readonly property string alert: String.fromCodePoint(0xF05D6)
+    readonly property string external: String.fromCodePoint(0xF03CC)
+
+    function forDevice(type) {
+        return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker;
+    }
+
+    function forKind(kind) {
+        return kind === "album" ? album : kind === "artist" ? artist : kind === "playlist" ? playlist : note;
+    }
+}

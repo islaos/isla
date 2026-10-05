@@ -7,8 +7,9 @@ import qs.services
 // than the WhatsApp view, since it is a work tool read for long stretches:
 // 1180x780 on a 1440p monitor, scaled with the monitor's logical height.
 // The page zoom is that scale times IslaState.slackZoom (Ctrl+= / Ctrl+- /
-// Ctrl+0 in the view), and the view grows with the zoom so the page keeps
-// Slack's full layout.
+// Ctrl+0 in the view). Zoom only makes things bigger: the view grows with
+// it so the page keeps the same layout width, never a narrower page with
+// scroll bars.
 //
 // The page belongs to the Slack singleton: showing this activity moves it
 // into this monitor's frame; hidden, it keeps running (and notifying). Esc
@@ -24,17 +25,16 @@ Activity {
     readonly property int minWidth: 860
     readonly property real factor: Math.max(minWidth / baseWidth, output.height / 1440)
     readonly property int inset: 10
-    // With a thread, profile or other side view open, Slack drops the
-    // conversation under 960 CSS pixels of page width (measured on the
-    // logged-in client), so the page is never narrower than that: the
-    // view widens with the zoom, up to most of the monitor, and only past
-    // that the zoom stops growing.
-    readonly property int slackMinWidth: 960
-    readonly property int maxWidth: Math.round(output.width * 0.8)
+    // The page's layout width in CSS pixels, the same at every zoom. Slack
+    // drops the conversation under 960 with a side view open (measured on
+    // the logged-in client); 1160 leaves room for a thread beside it.
+    readonly property int pageWidth: baseWidth - 2 * inset
+    readonly property int maxWidth: Math.round(output.width * 0.9)
     // The window under the view also holds the picker tray; both fit.
-    readonly property int maxHeight: Math.round(output.height * 0.76)
-    readonly property real zoom: Math.min(factor * IslaState.slackZoom, (maxWidth - 2 * inset) / slackMinWidth)
-    readonly property int fitWidth: Math.max(Math.round(baseWidth * factor), Math.ceil(slackMinWidth * zoom) + 2 * inset)
+    readonly property int maxHeight: Math.round(output.height * 0.8)
+    // Past the widest view the monitor allows, the zoom stops growing.
+    readonly property real zoom: Math.min(factor * IslaState.slackZoom, (maxWidth - 2 * inset) / pageWidth)
+    readonly property int fitWidth: Math.ceil(pageWidth * zoom) + 2 * inset
 
     name: "slack"
     priority: 95
@@ -43,7 +43,8 @@ Activity {
     radius: 28
     wanted: IslaState.slackScreen === output.name && Slack.pendingFile === null
     implicitWidth: fitWidth
-    // Taller in step, so a zoomed page keeps its proportions.
+    // Taller in step; past the monitor's limit the page scrolls vertically
+    // inside Slack, as it always does.
     implicitHeight: Math.min(maxHeight, Math.round(fitWidth * baseHeight / baseWidth))
     onDismissRequested: {
         Slack.answerPick(null);

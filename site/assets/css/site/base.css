@@ -1,0 +1,173 @@
+/* Base of the page: the font face, design tokens, base elements and buttons. */
+/*
+ * Colors are Adwaita dark, the palette Isla itself reads: the page is the
+ * desktop surface, the pill is true black.
+ * Spacing: 4 8 12 16 24 32 40 48 64 80 96. Type: Tailwind steps.
+ */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../../fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --page: #1e1e1e;
+  --stage: #242424;
+  --window: #2c2c2c;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.66);
+  --text-faint: rgba(255, 255, 255, 0.48);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --wrap: 1200px;
+  --gutter: 48px;
+  --isla-hero-room: 472px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Instrument Sans', 'TeX Gyre Heros', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus {
+  top: 56px;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #2a2a2a;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  font: 600 12px/16px 'Instrument Sans', sans-serif;
+  color: var(--text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9999px;
+  font: 600 16px/24px 'Instrument Sans', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease),
+    transform 300ms var(--ease),
+    color 300ms var(--ease);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  padding-inline: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, #fff);
+}
+.btn-quiet {
+  background: #2e2e2e;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  padding: 4px 12px 4px 4px;
+}
+.btn-quiet kbd {
+  height: 24px;
+}
+.btn-quiet:hover {
+  background: #383838;
+}
+.btn-quiet[aria-pressed='true'] {
+  background: rgba(var(--accent-rgb), 0.24);
+}
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 14px/20px 'Instrument Sans', sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-btn:hover {
+  color: var(--text);
+}

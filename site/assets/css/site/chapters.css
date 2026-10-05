@@ -1,0 +1,140 @@
+/* The WhatsApp section, the Isla Files chapter buttons and the icon row. */
+
+/* The WhatsApp section: copy across the top, the panel full width below,
+   so the pill can grow to its real size. */
+.feature-wide .feature-grid {
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+.feature-wide .feature-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px 64px;
+  max-width: none;
+}
+.feature-head,
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-body {
+  max-width: 600px;
+}
+.wa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn-quiet:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-quiet:disabled:hover {
+  background: #2e2e2e;
+}
+.btn-quiet:disabled:active {
+  transform: none;
+}
+.btn-plain {
+  padding-left: 6px;
+}
+.btn-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 300ms var(--ease);
+}
+.btn-quiet[aria-pressed='true'] .btn-mark {
+  transform: rotate(45deg);
+}
+
+/* Isla Files: one button per part of it under the stage. Each runs that
+   part in the recreation above; the lit rule marks the one on screen. */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 32px;
+  margin-top: -16px;
+}
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0 12px;
+  border: 0;
+  border-top: 2px solid var(--line-strong);
+  background: none;
+  color: var(--text-dim);
+  font: 400 14px/20px 'Instrument Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 300ms var(--ease),
+    color 300ms var(--ease);
+}
+.chapter:hover {
+  border-top-color: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+}
+.chapter[aria-pressed='true'] {
+  border-top-color: var(--accent);
+  color: var(--text);
+}
+.chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chapter-head b {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+.chapter-keys {
+  display: flex;
+  gap: 4px;
+}
+.chapter-keys kbd {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+}
+
+/* The icon theme, under the theming stage. */
+.icon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 64px;
+  align-items: center;
+  margin-top: 64px;
+}
+.icon-copy h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.icon-copy p {
+  max-width: 480px;
+  margin-top: 8px;
+  color: var(--text-dim);
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-grid img {
+  width: 100%;
+  max-width: 56px;
+  height: auto;
+}

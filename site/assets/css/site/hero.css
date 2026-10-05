@@ -1,0 +1,174 @@
+/* The top of the page: the bezel with its island and the hero below it. */
+
+/* ------------------------------------------------------------------ bezel */
+
+.topisla {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 50;
+  translate: -50% 0;
+}
+
+.bezel {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  padding-inline: 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.bezel-mark {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 28px;
+  font-stretch: 88%;
+  text-decoration: none;
+}
+.bezel-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 300ms var(--ease);
+}
+.bezel-link:hover {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------- hero */
+
+.hero {
+  position: relative;
+  min-height: max(100svh, 860px);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--isla-hero-room) 0 64px;
+}
+.hero-sentinel {
+  position: absolute;
+  top: 62%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 48px;
+}
+.hero-copy {
+  max-width: 680px;
+}
+.hero h1 {
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.025em;
+  background: linear-gradient(90deg, #ffffff, #9b9b9b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 4px;
+}
+.lede {
+  max-width: 600px;
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--text-dim);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 32px;
+}
+.proof {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-faint);
+}
+
+.tour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 360px;
+}
+.tour-hint {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-dim);
+  text-align: right;
+}
+.tour-hint kbd {
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+}
+.tour-states,
+.music-steps,
+.hz,
+.weigh-view {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: #181818;
+}
+.tour-states button,
+.music-steps button,
+.hz button,
+.weigh-view button {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: var(--text-dim);
+  font: 500 14px/20px 'Instrument Sans', sans-serif;
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease);
+}
+.tour-states button:hover,
+.music-steps button:hover,
+.hz button:hover,
+.weigh-view button:hover {
+  color: var(--text);
+  background: #262626;
+}
+.tour-states button[aria-pressed='true'],
+.music-steps button[aria-pressed='true'],
+.hz button[aria-checked='true'],
+.weigh-view button[aria-checked='true'] {
+  background: #000;
+  color: var(--text);
+}
+.tour-states {
+  border-radius: 20px;
+}
+.tour-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font: 500 14px/20px 'Instrument Sans', sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tour-toggle:hover {
+  color: var(--text);
+}

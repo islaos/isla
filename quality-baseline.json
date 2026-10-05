@@ -12,10 +12,8 @@
   "file-size": {
     "site/assets/css/files.css": 2419,
     "site/assets/css/island.css": 1565,
-    "site/assets/css/site.css": 1168,
     "site/assets/js/files.js": 2324,
-    "site/assets/js/island.js": 1213,
-    "site/assets/js/site.js": 1243
+    "site/assets/js/island.js": 1213
   },
   "function-size": {
     "site/assets/js/files.js:(anonymous)": 80,
@@ -24,16 +22,13 @@
     "site/assets/js/island.js:(anonymous)": 82,
     "site/assets/js/island.js:Views.expanded": 70,
     "site/assets/js/island.js:Views.whatsapp": 105,
-    "site/assets/js/island.js:paint": 162,
-    "site/assets/js/site.js:appList": 178
+    "site/assets/js/island.js:paint": 162
   },
   "header": {},
   "loose-files": {},
   "naming": {},
   "qmllint": {},
   "rustfmt": {},
-  "shellcheck": {
-    "site/assets/fonts/subset.sh": 1
-  },
+  "shellcheck": {},
   "statix": {}
 }

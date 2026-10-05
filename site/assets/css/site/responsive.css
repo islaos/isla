@@ -1,0 +1,189 @@
+/* Breakpoints for narrower screens, then the reduced motion overrides. */
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 1080px) {
+  .weigh-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .weigh-copy {
+    max-width: 640px;
+  }
+  :root {
+    --gutter: 32px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .tour {
+    align-items: flex-start;
+    max-width: none;
+  }
+  .tour-hint {
+    text-align: left;
+  }
+  .tour-states {
+    justify-content: flex-start;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .feature-copy {
+    max-width: 640px;
+  }
+  .fact-spring {
+    grid-template-columns: 1fr;
+  }
+  .graph {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .built-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feature-wide .feature-copy,
+  .icon-row {
+    grid-template-columns: 1fr;
+  }
+  .feature-wide .feature-copy {
+    max-width: 640px;
+  }
+  .chapters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .icon-grid {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 640px) {
+  .weigh-copy h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .weigh-bars .num {
+    gap: 8px;
+  }
+  .weigh-bars .cpu {
+    min-width: 0;
+  }
+  :root {
+    --gutter: 16px;
+    --isla-hero-room: 280px;
+  }
+  /* The pill takes the whole top edge of a phone; the wordmark would sit
+     under it once music slots open. */
+  .bezel {
+    display: none;
+  }
+  .hero {
+    min-height: 100svh;
+    padding-bottom: 48px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-stretch: 78%;
+  }
+  .hero h1 br {
+    display: none;
+  }
+  .lede {
+    font-size: 18px;
+    line-height: 28px;
+    margin-top: 16px;
+  }
+  .tour-hint {
+    display: none;
+  }
+  .tagline {
+    padding: 64px 0;
+  }
+  .tagline-text {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .feature,
+  .built,
+  .outro {
+    padding: 64px 0;
+  }
+  .stage-whatsapp {
+    min-height: calc(620px * var(--s) + 176px);
+  }
+  .stage-files {
+    min-height: calc(680px * var(--s) + 128px);
+  }
+  .stage-attach {
+    min-height: calc(722px * var(--s) + 128px);
+  }
+  .chapters {
+    grid-template-columns: 1fr;
+    margin-top: -24px;
+  }
+  .icon-row {
+    margin-top: 48px;
+  }
+  .icon-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stage-shot {
+    min-height: calc(130px * var(--s) + 360px);
+  }
+  .stage-screens {
+    min-height: 560px;
+  }
+  .screens {
+    inset: 16px 16px auto;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .feature-copy h2,
+  .built h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .outro h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+  .built-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage figcaption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .stage-whatsapp figcaption .note {
+    width: 100%;
+  }
+  .foot-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .weigh-bars .bar {
+    transition: none;
+  }
+  .flash.is-on {
+    animation: none;
+  }
+  .btn,
+  .swatch,
+  .tagline-text .w,
+  .tour-states button,
+  .music-steps button,
+  .hz button {
+    transition: none;
+  }
+  .tagline-text .w {
+    color: var(--text);
+  }
+}

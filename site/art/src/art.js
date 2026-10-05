@@ -1,8 +1,7 @@
-/*
- * Builds still islands for the artwork exports. Each art page lists its
- * islands as data-isla hosts; this settles every spring and skips the
- * reveal so a headless screenshot catches the resting frame.
- */
+// Builds still islands for the artwork exports.
+// Each art page lists its islands as data-isla hosts; this settles every
+// spring and skips the reveal so a headless screenshot catches the resting
+// frame.
 (function () {
   'use strict';
 

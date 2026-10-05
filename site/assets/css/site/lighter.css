@@ -1,0 +1,119 @@
+/* The lighter section: memory per app, Isla against the apps it replaces. */
+
+/* ---------------------------------------------------------------- lighter */
+
+/* Memory per app: Isla's bar is a black pill, the app it replaces a window. */
+.weigh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+.weigh-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-dim);
+}
+.weigh-copy h2 {
+  margin-bottom: 8px;
+  font-size: 36px;
+  line-height: 40px;
+  font-stretch: 86%;
+  color: var(--text);
+}
+.weigh-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.weigh-view {
+  align-self: flex-start;
+}
+.weigh-app-head {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+}
+.weigh-app-head img {
+  border-radius: 8px;
+}
+.weigh-app-head h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.weigh-app-head p {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-faint);
+}
+.weigh-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.weigh-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.weigh-bars .who {
+  color: var(--text-dim);
+}
+.weigh-bars .num {
+  display: flex;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.weigh-bars .num b {
+  font-weight: 600;
+  color: var(--text);
+}
+.weigh-bars .cpu {
+  min-width: 72px;
+  text-align: right;
+  color: var(--text-faint);
+}
+.weigh-bars .track {
+  grid-column: 1 / -1;
+  display: block;
+  height: 28px;
+}
+.weigh-bars .bar {
+  display: block;
+  width: var(--open);
+  height: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--window);
+  transition: width 500ms var(--ease);
+}
+.weigh-bars .is-isla .who {
+  color: var(--text);
+  font-weight: 600;
+}
+.weigh-bars .is-isla .bar {
+  border-color: #000;
+  border-radius: 9999px;
+  background: #000;
+}
+.weigh-chart[data-view='bg'] .bar {
+  width: var(--bg);
+}
+.weigh-chart[data-view='open'] .v-bg,
+.weigh-chart[data-view='bg'] .v-open {
+  display: none;
+}
+.weigh-method {
+  max-width: 640px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-faint);
+}

@@ -542,6 +542,39 @@ Singleton {
             withDevice(go);
     }
 
+    // The Spotify URI a link names: spotify:track:<id> (also the
+    // spotify://track/<id> and spotify:user:<name>:playlist:<id> forms) or
+    // https://open.spotify.com/[intl-xx/]track/<id>; "" for anything that
+    // is not a track, episode, album, playlist, artist or show.
+    function uriOf(link) {
+        const s = String(link).trim();
+        const m = /^spotify:(?:\/\/)?([^?#]*)/i.exec(s) || /^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?([^?#]*)/i.exec(s);
+        if (!m)
+            return "";
+        let parts = m[1].split(/[:/]/).filter(p => p !== "");
+        if (parts.length >= 4 && parts[0] === "user" && parts[2] === "playlist")
+            parts = parts.slice(2);
+        const kind = (parts[0] || "").toLowerCase();
+        const id = parts[1] || "";
+        if (!["track", "episode", "album", "playlist", "artist", "show"].includes(kind) || !/^[A-Za-z0-9]+$/.test(id))
+            return "";
+        return "spotify:" + kind + ":" + id;
+    }
+
+    // Plays what a link names (see uriOf): a track or an episode alone, an
+    // album, playlist, artist or show as the context. Returns "playing",
+    // "signed-out" (nothing played) or "unsupported".
+    function openUri(link) {
+        const uri = uriOf(link);
+        if (uri === "")
+            return "unsupported";
+        if (!ready)
+            return "signed-out";
+        const kind = uri.split(":")[1];
+        play(kind === "track" || kind === "episode" ? { uris: [uri] } : { context_uri: uri });
+        return "playing";
+    }
+
     function addToQueue(row) {
         if (!ready || !row || !row.uri)
             return;

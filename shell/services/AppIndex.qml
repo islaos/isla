@@ -10,8 +10,11 @@ import Quickshell.Wayland
 Singleton {
     id: root
 
+    // Isla's own entries (isla-*: Spotify, Slack and WhatsApp for the rest
+    // of the desktop) are left out: the launcher lists those apps from
+    // IslaState.apps.
     readonly property var entries: DesktopEntries.applications.values
-        .filter(e => !e.noDisplay)
+        .filter(e => !e.noDisplay && !e.id.startsWith("isla-"))
         .sort((a, b) => a.name.localeCompare(b.name))
 
     readonly property var openAppIds: {

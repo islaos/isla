@@ -38,6 +38,9 @@ Singleton {
     // The page, once some monitor has shown it, and its profile.
     property WebEngineView view: null
     property WebEngineProfile profile: null
+    // What the page loads first instead of `home`: a link opened (openUrl)
+    // before the page existed.
+    property string startUrl: ""
 
     // The island palette as the --isla-* custom properties isla.css reads,
     // with the island font as --isla-font. The page is the pill's black, so
@@ -231,6 +234,84 @@ Singleton {
         Quickshell.execDetached(["xdg-open", String(url)]);
     }
 
+    function decodeComponent(s) {
+        try {
+            return decodeURIComponent(s.replace(/\+/g, " "));
+        } catch (e) {
+            return s;
+        }
+    }
+
+    // A link's query string as an object of decoded values.
+    function queryOf(query) {
+        const out = {};
+        for (const pair of String(query).split("&")) {
+            if (pair === "")
+                continue;
+            const at = pair.indexOf("=");
+            out[decodeComponent(at < 0 ? pair : pair.substring(0, at))] = at < 0 ? "" : decodeComponent(pair.substring(at + 1));
+        }
+        return out;
+    }
+
+    // The WhatsApp Web page for a link the desktop app would take:
+    // whatsapp://send?phone=&text=, wa.me/<phone>?text= and
+    // api.whatsapp.com/send?phone= open that chat with the text in the
+    // composer (never sent); whatsapp://chat?code= and chat.whatsapp.com/
+    // <code> ask to join the group. "" opens WhatsApp as it is (a bare
+    // whatsapp:// or web.whatsapp.com itself, which would otherwise take
+    // the session over in a browser tab); null is a link it has no page
+    // for.
+    function webUrlOf(link) {
+        const s = String(link).trim();
+        const send = q => {
+            const phone = String(q.phone || "").replace(/\D/g, "");
+            const parts = [];
+            if (phone !== "")
+                parts.push("phone=" + phone);
+            if (q.text)
+                parts.push("text=" + encodeURIComponent(q.text));
+            return "https://web.whatsapp.com/send" + (parts.length > 0 ? "?" + parts.join("&") : "");
+        };
+        const join = code => /^[A-Za-z0-9]+$/.test(code) ? "https://web.whatsapp.com/accept?code=" + code : null;
+        let m = /^whatsapp:(?:\/\/)?([^?#]*)\??([^#]*)/i.exec(s);
+        if (m) {
+            const action = m[1].replace(/\/+$/, "").toLowerCase();
+            const q = queryOf(m[2]);
+            if (action === "send")
+                return send(q);
+            if (action === "chat" && q.code)
+                return join(q.code);
+            return action === "" || action === "app" ? "" : null;
+        }
+        m = /^https?:\/\/(?:www\.)?wa\.me\/(\d*)\/?(?:\?([^#]*))?(?:#.*)?$/i.exec(s);
+        if (m)
+            return send(Object.assign(queryOf(m[2] || ""), { phone: m[1] }));
+        m = /^https?:\/\/(?:api|web)\.whatsapp\.com\/send\/?(?:\?([^#]*))?(?:#.*)?$/i.exec(s);
+        if (m)
+            return send(queryOf(m[1] || ""));
+        if (/^https?:\/\/web\.whatsapp\.com\/?(?:[?#].*)?$/i.test(s))
+            return "";
+        m = /^https?:\/\/chat\.whatsapp\.com\/(?:invite\/)?([A-Za-z0-9]+)\/?(?:[?#].*)?$/i.exec(s);
+        return m ? join(m[1]) : null;
+    }
+
+    // Opens a link (see webUrlOf) in the view, shown on the focused
+    // monitor. False, with nothing opened, for a link it has no page for.
+    function openUrl(link) {
+        const target = webUrlOf(link);
+        if (target === null)
+            return false;
+        if (target !== "") {
+            if (view !== null)
+                view.url = target;
+            else
+                startUrl = target;
+        }
+        IslaState.openWhatsApp();
+        return true;
+    }
+
     // window.open from the page. WhatsApp's own popups (the call window at
     // /call/popout) must stay in this profile and keep their opener: the
     // page renders the call UI into them through that reference, so they
@@ -258,11 +339,12 @@ Singleton {
 
     // The page's notifications become the island's: a banner and a history
     // entry through org.freedesktop.Notifications, whose click opens
-    // WhatsApp on the focused monitor and the chat it came from.
+    // WhatsApp on the focused monitor and the chat it came from. The
+    // desktop-entry hint names Isla's own WhatsApp, as Slack's does.
     function present(notification) {
         const sender = notifier.createObject(root, {
             notification: notification,
-            command: ["notify-send", "--app-name=WhatsApp", "--hint=string:desktop-entry:webapp-whatsapp", "--action=default=Open", "--", notification.title, notification.message]
+            command: ["notify-send", "--app-name=WhatsApp", "--hint=string:desktop-entry:isla-whatsapp", "--action=default=Open", "--", notification.title, notification.message]
         });
         sender.running = true;
         notification.show();
@@ -416,7 +498,8 @@ Singleton {
 
             Component.onCompleted: {
                 userScripts.collection = root.userScripts();
-                url = root.home;
+                url = root.startUrl || root.home;
+                root.startUrl = "";
             }
         }
     }

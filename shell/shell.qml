@@ -23,6 +23,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services
+import qs.slack
+import qs.spotify
+import qs.whatsapp
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -86,6 +89,18 @@ ShellRoot {
             IslaState.closeSpotify();
         }
 
+        // Plays a Spotify link (spotify:track:<id>, an album, playlist,
+        // artist, episode or show, or its open.spotify.com page) and shows
+        // Spotify. Prints "playing", "signed-out" (shown, nothing played) or
+        // "unsupported" (nothing done). isla-open is the handler that calls
+        // it.
+        function openSpotifyUri(uri: string): string {
+            const result = Spotify.openUri(uri);
+            if (result !== "unsupported")
+                IslaState.openSpotify();
+            return result;
+        }
+
         // WhatsApp Web on the focused monitor. Loaded on first open and
         // kept alive afterwards, so chats stay loaded between toggles.
         function toggleWhatsApp(): void {
@@ -98,6 +113,13 @@ ShellRoot {
 
         function closeWhatsApp(): void {
             IslaState.closeWhatsApp();
+        }
+
+        // Opens a WhatsApp link (whatsapp://send?phone=, wa.me, a group
+        // invite) in the WhatsApp view: the chat with any text in the
+        // composer, never sent. Prints "opened" or "unsupported".
+        function openWhatsAppUrl(url: string): string {
+            return WhatsApp.openUrl(url) ? "opened" : "unsupported";
         }
 
         // Stops the background WhatsApp page until the next open.
@@ -113,6 +135,13 @@ ShellRoot {
 
         function openSlack(): void {
             IslaState.openSlack();
+        }
+
+        // Opens a Slack link (slack://channel?team=&id=, a workspace's
+        // archives link, app.slack.com/client) in the Slack view. Prints
+        // "opened" or "unsupported".
+        function openSlackUrl(url: string): string {
+            return Slack.openUrl(url) ? "opened" : "unsupported";
         }
 
         function closeSlack(): void {

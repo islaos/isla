@@ -38,6 +38,9 @@ Singleton {
 
     property WebEngineView view: null
     property WebEngineProfile profile: null
+    // What the page loads first instead of `home`: a link opened (openUrl)
+    // before the page existed.
+    property string startUrl: ""
 
     readonly property string stylesheet: cssFile.loaded ? cssFile.text() : ""
     readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
@@ -114,6 +117,31 @@ Singleton {
                 mark();
             }
         }).observe(document, { childList: true });
+})();`
+
+    // Slack's "Launching <workspace>" page, which archives, profile and
+    // file links pass through on their way to the desktop app (its
+    // slack:// hand-off goes nowhere here): takes its "use Slack in your
+    // browser" link at once, as a click on it would, so every such link
+    // lands in the client. Run after each load: the user scripts do not
+    // reach that page.
+    readonly property string redirectFollower: `(() => {
+    if (!document.querySelector("[data-qa=ssb_redirect_loading_page]"))
+        return;
+    const follow = () => {
+        const link = [...document.querySelectorAll("[data-qa=loading_messages] a")].find(a => a.origin === location.origin && /^\\/(messages|client)\\//.test(a.pathname));
+        if (link)
+            link.click();
+        return !!link;
+    };
+    if (follow())
+        return;
+    const observer = new MutationObserver(() => {
+        if (follow())
+            observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 15000);
 })();`
 
     function userScripts() {
@@ -218,6 +246,66 @@ Singleton {
 
     function openExternally(url) {
         Quickshell.execDetached(["xdg-open", String(url)]);
+    }
+
+    // The web client's page for a link the desktop app would take, "" for
+    // anything else. The slack:// deep links: open, channel (Slack's own
+    // permalinks send slack://channel?team=&id=&message=&thread_ts=&host=),
+    // user (that person's profile, where Message starts the DM) and app,
+    // with team and id; anything else opens the team's client. Slack's
+    // https links (isSlackLink) load as they are.
+    function webUrlOf(link) {
+        const s = String(link).trim();
+        const m = /^slack:(?:\/\/)?([^?#]*)\??([^#]*)/i.exec(s);
+        if (m === null)
+            return isSlackLink(s) ? s : "";
+        const q = WhatsApp.queryOf(m[2]);
+        const safe = v => /^[A-Za-z0-9]+$/.test(v || "") ? v : "";
+        const path = m[1].split("/").filter(p => p !== "");
+        const action = (path[0] || "").toLowerCase();
+        // slack://T123/magic-login/..., the sign-in links' form.
+        const team = safe(q.team) || (/^[TE][A-Z0-9]+$/.test(path[0] || "") ? path[0] : "");
+        const id = safe(q.id);
+        const client = "https://app.slack.com/client" + (team ? "/" + team : "");
+        if (action === "channel" && id) {
+            const ts = v => /^\d+\.\d+$/.test(v || "") ? v : "";
+            const thread = ts(q.thread_ts);
+            const message = ts(q.message) || thread;
+            // The path Slack's "use Slack in your browser" takes.
+            if (message !== "")
+                return "https://app.slack.com/messages/" + id + "/p" + message.replace(".", "") + (thread ? "?thread_ts=" + thread : "");
+            return client + "/" + id;
+        }
+        if (action === "user" && id)
+            return "https://app.slack.com/team/" + id;
+        if (action === "app" && id)
+            return "https://slack.com/app_redirect?app=" + id + (team ? "&team=" + team : "");
+        return client;
+    }
+
+    // A Slack web link the client opens in the view: a workspace's
+    // conversations, messages, files and profiles, not its sign-in, help
+    // or marketing pages.
+    function isSlackLink(url) {
+        const m = /^https:\/\/([^/?#]+)(\/[^?#]*)?/i.exec(String(url));
+        if (m === null || !(m[1].toLowerCase() === "slack.com" || m[1].toLowerCase().endsWith(".slack.com")) || /^(api|status|docs|slackhq)\./i.test(m[1]))
+            return false;
+        return /^\/(archives|messages|client|app_redirect|team|files)(\/|$)/.test(m[2] || "/");
+    }
+
+    // Opens a link (see webUrlOf) in the view, shown on the focused
+    // monitor; the page reloads to it. False, with nothing opened, for a
+    // link it has no page for.
+    function openUrl(link) {
+        const target = webUrlOf(link);
+        if (target === "")
+            return false;
+        if (view !== null)
+            view.url = target;
+        else
+            startUrl = target;
+        IslaState.openSlack();
+        return true;
     }
 
     // window.open from the page. Slack's own windows (a huddle, a canvas or
@@ -382,13 +470,16 @@ Singleton {
             onLoadingChanged: request => {
                 if (request.status === WebEngineView.LoadFailedStatus && request.errorCode !== -3)
                     root.failed = true;
-                else if (request.status === WebEngineView.LoadSucceededStatus)
+                else if (request.status === WebEngineView.LoadSucceededStatus) {
                     root.failed = false;
+                    runJavaScript(root.redirectFollower);
+                }
             }
 
             Component.onCompleted: {
                 userScripts.collection = root.userScripts();
-                url = root.home;
+                url = root.startUrl || root.home;
+                root.startUrl = "";
             }
         }
     }

@@ -1,0 +1,68 @@
+/* WhatsApp attachments: the attach button and the picture grid inside a bubble. */
+/* The + opens the island's own picker under the panel. */
+.i-wa .wa-attach {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
+  border-radius: 50%;
+  color: var(--wa-dim);
+  transition:
+    background-color 140ms linear,
+    transform 200ms var(--out-cubic);
+}
+.i-wa .wa-attach:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+.i-wa .wa-attach[aria-expanded='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(45deg);
+}
+/* Pictures sent from the picker: a grid of up to four in one bubble. */
+.wa-msg.has-media {
+  width: 280px;
+  padding: 3px 3px 8px;
+}
+.wa-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.wa-media-1 {
+  grid-template-columns: 1fr;
+}
+.wa-media-cell {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.wa-media-1 .wa-media-cell {
+  aspect-ratio: 4 / 3;
+}
+.wa-media-3 .wa-media-cell:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+}
+.wa-media-cell > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wa-media-more {
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 22px;
+  font-weight: 700;
+}
+.wa-msg.has-media .wa-meta {
+  margin-right: 6px;
+}

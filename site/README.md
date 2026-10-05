@@ -7,7 +7,7 @@ so the page must never link to code, the repo or GitHub.
 
 All paths below are relative to `site/`.
 
-- `index.html`, `assets/`: the page. `assets/js/island.js` recreates the
+- `index.html`, `assets/`: the page. `assets/js/island/` recreates the
   pill and its states; `assets/js/files.js` (with `assets/css/files.css`)
   recreates Isla Files and the WhatsApp picker on sample files;
   `assets/js/site.js` wires the page.
@@ -16,7 +16,7 @@ All paths below are relative to `site/`.
 - `art/`: exported artwork (the OG image is `art/og-1200x630.png`).
   `art/render.sh` re-renders it from `art/src/` with headless Chrome.
 - `assets/fonts/subset.sh`: rebuilds `isla-glyphs.woff2` from the glyphs
-  listed in `island.js`, after adding one there.
+  listed in `island/glyphs.js`, after adding one there.
 - `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
 
 ## Run locally

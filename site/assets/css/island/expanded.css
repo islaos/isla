@@ -1,0 +1,190 @@
+/* The expanded island: clock and weather header, round buttons, the media card, the tray row and history. */
+.i-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px 12px;
+}
+.i-x-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  padding: 0 4px;
+}
+.i-x-time {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.i-x-clockrow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.i-x-clock {
+  font-size: 30px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.i-x-weather {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 17px;
+  color: var(--ink-dim);
+}
+.i-x-weather .ig {
+  font-size: 16px;
+}
+.i-x-date {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.i-x-buttons {
+  display: flex;
+  gap: 8px;
+}
+.i-circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 17px;
+  flex: none;
+}
+.i-circle.is-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.i-ring {
+  position: absolute;
+  inset: 0;
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+.i-ring circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.i-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 106px;
+  padding: 10px 14px 12px 12px;
+  border-radius: 22px;
+  background: var(--fill);
+  box-sizing: border-box;
+}
+.i-media-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.i-media-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.i-media-text b {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.i-media-text span {
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.i-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.i-transport > .ig {
+  width: 30px;
+  text-align: center;
+}
+.i-circle-sm {
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+}
+.i-media-progress {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.i-media-progress span:last-child {
+  text-align: right;
+}
+.i-bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill-hover);
+  overflow: hidden;
+}
+.i-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+.i-tray,
+.i-history {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--fill);
+  box-sizing: border-box;
+}
+.i-tray {
+  padding: 0 12px 0 14px;
+}
+.i-tray-apps,
+.i-tray-sys {
+  display: flex;
+  gap: 14px;
+  font-size: 16px;
+}
+.i-tray-sys {
+  font-size: 14px;
+  gap: 18px;
+}
+.i-tray-slack {
+  color: #36c5f0;
+}
+.i-tray-spotify {
+  color: #1ed760;
+}
+.i-history {
+  padding: 0 14px 0 16px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.i-history .ig {
+  color: var(--ink);
+  font-size: 14px;
+}

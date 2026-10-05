@@ -1,0 +1,153 @@
+/* The island shell: fonts, palette, the pill body and its shoulders, reveals and the music wave. */
+@font-face {
+  font-family: 'Isla Heros';
+  src: url('../../fonts/heros-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Isla Heros';
+  src: url('../../fonts/heros-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Isla Glyphs';
+  src: url('../../fonts/isla-glyphs.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  --accent: #3584e4;
+  --accent-rgb: 53, 132, 228;
+  --on-accent: #ffffff;
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.6);
+  --ink-faint: rgba(255, 255, 255, 0.34);
+  --fill: rgba(255, 255, 255, 0.09);
+  --fill-hover: rgba(255, 255, 255, 0.15);
+  --pill: #000000;
+  --out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --in-quad: cubic-bezier(0.11, 0, 0.5, 0);
+}
+
+.isla {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: max-content;
+  margin-inline: auto;
+  transform-origin: 50% 0;
+  font-family: 'Isla Heros', 'TeX Gyre Heros', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+  user-select: none;
+}
+
+.isla-body {
+  --shadow: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--pill);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, var(--shadow));
+  cursor: default;
+}
+
+/* Concave fillets where the body meets the top edge (IslaShape.qml). */
+.isla-shoulder {
+  flex: none;
+  width: 9px;
+  height: 9px;
+}
+.isla-shoulder-l {
+  background: radial-gradient(circle at 0 100%, transparent 8.6px, var(--pill) 9.2px);
+}
+.isla-shoulder-r {
+  background: radial-gradient(circle at 100% 100%, transparent 8.6px, var(--pill) 9.2px);
+}
+
+.isla-view {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.isla-view:not(.is-shown) {
+  pointer-events: none;
+}
+
+/* Reveal.qml: in 300 ms OutCubic after a stagger, out 130 ms InQuad. */
+.rv {
+  opacity: 0;
+  transform: scale(var(--from, 0.94));
+  filter: blur(7px);
+  transition:
+    opacity 130ms var(--in-quad),
+    transform 130ms var(--in-quad),
+    filter 130ms var(--in-quad);
+}
+.is-shown .rv {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 300ms var(--out-cubic) var(--d, 0ms),
+    transform 300ms var(--out-cubic) var(--d, 0ms),
+    filter 300ms var(--out-cubic) var(--d, 0ms);
+}
+.isla-still .rv,
+.isla-still .is-shown .rv {
+  transition: none;
+}
+
+.ig {
+  font-family: 'Isla Glyphs';
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+}
+.i-accent {
+  color: var(--accent);
+}
+.i-dim {
+  color: var(--ink-dim);
+}
+.i-faint {
+  color: var(--ink-faint);
+}
+
+.i-art {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: color-mix(in srgb, var(--tone) 72%, #000);
+  color: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+.i-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.i-wave i {
+  width: 3px;
+  height: 14px;
+  border-radius: 1.5px;
+  background: var(--accent);
+  transform-origin: 50% 50%;
+  animation: i-wave 0.9s var(--out-cubic) infinite alternate;
+}
+.i-wave i:nth-child(1) { animation-duration: 0.62s; }
+.i-wave i:nth-child(2) { animation-duration: 0.81s; animation-delay: -0.3s; }
+.i-wave i:nth-child(3) { animation-duration: 0.54s; animation-delay: -0.2s; }
+.i-wave i:nth-child(4) { animation-duration: 0.73s; animation-delay: -0.45s; }
+@keyframes i-wave {
+  from { transform: scaleY(0.22); }
+  to { transform: scaleY(1); }
+}

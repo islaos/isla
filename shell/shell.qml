@@ -1,10 +1,15 @@
 //@ pragma UseQApplication
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
-// quickshell-webengine.patch). Pages see prefers-color-scheme: dark, so
-// WhatsApp's "System default" theme is the dark one the island restyles.
+// quickshell-webengine.patch). Chromium flags:
+// - preferredColorScheme=0: pages see prefers-color-scheme: dark, so
+//   WhatsApp's "System default" theme is the dark one the island restyles.
+// - SharedArrayBuffer: WhatsApp gates calling on it, and its page is not
+//   cross-origin isolated, so Chromium would not expose it otherwise.
+// - smooth scrolling: QtWebEngine turns Chromium's animated wheel
+//   scrolling off by default, which makes every page jump line by line.
 //@ pragma UseWebEngine
-//@ pragma Env QTWEBENGINE_CHROMIUM_FLAGS = --blink-settings=preferredColorScheme=0
+//@ pragma Env QTWEBENGINE_CHROMIUM_FLAGS = --blink-settings=preferredColorScheme=0 --enable-features=SharedArrayBuffer --enable-smooth-scrolling
 // Attachment pickers for WhatsApp are the desktop's own (GTK, through
 // xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
 // the island draws platform widgets.

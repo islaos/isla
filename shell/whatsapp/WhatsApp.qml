@@ -201,6 +201,24 @@ Singleton {
         Quickshell.execDetached(["xdg-open", String(url)]);
     }
 
+    // window.open from the page. WhatsApp's own popups (the call window at
+    // /call/popout) must stay in this profile and keep their opener: the
+    // page renders the call UI into them through that reference, so they
+    // get a window of their own here. Anything else is a link for the
+    // default browser.
+    function openWindow(request) {
+        if (hostOf(request.requestedUrl) !== homeHost) {
+            openExternally(request.requestedUrl);
+            return;
+        }
+        const geometry = request.requestedGeometry;
+        const popup = popupComponent.createObject(root, {
+            implicitWidth: geometry.width > 0 ? geometry.width : 420,
+            implicitHeight: geometry.height > 0 ? geometry.height : 640
+        });
+        request.openIn(popup.page);
+    }
+
     // A desktop Chrome user agent for the engine's own Chromium: WhatsApp
     // turns away anything that names QtWebEngine. The major version comes
     // from the engine, so it never claims a Chrome it is not.
@@ -309,7 +327,7 @@ Singleton {
             onPermissionRequested: permission => root.answerPermission(permission)
             onFileDialogRequested: request => root.openFileDialog(request)
             // target=_blank links and window.open.
-            onNewWindowRequested: request => root.openExternally(request.requestedUrl)
+            onNewWindowRequested: request => root.openWindow(request)
             // Links that would navigate the pill away from the app.
             onNavigationRequested: request => {
                 if (request.isMainFrame && request.navigationType === WebEngineNavigationRequest.LinkClickedNavigation && root.hostOf(request.url) !== root.homeHost) {
@@ -333,6 +351,41 @@ Singleton {
             Component.onCompleted: {
                 userScripts.collection = root.userScripts();
                 url = root.home;
+            }
+        }
+    }
+
+    // A window WhatsApp opened for itself, as a normal floating window
+    // (Hyprland centers it by its title). Gone when the page closes it or
+    // the user does.
+    Component {
+        id: popupComponent
+
+        FloatingWindow {
+            id: popup
+
+            property alias page: popupView
+
+            title: "WhatsApp call"
+            color: "#000000"
+            visible: true
+            onVisibleChanged: {
+                if (!visible)
+                    popup.destroy();
+            }
+
+            WebEngineView {
+                id: popupView
+
+                anchors.fill: parent
+                backgroundColor: "#000000"
+                profile: root.profile
+
+                onPermissionRequested: permission => root.answerPermission(permission)
+                onNewWindowRequested: request => root.openWindow(request)
+                onFullScreenRequested: request => request.accept()
+                onJavaScriptConsoleMessage: (level, message, line, source) => {}
+                onWindowCloseRequested: popup.visible = false
             }
         }
     }

@@ -37,6 +37,12 @@ Singleton {
     readonly property string redirectUri: "http://127.0.0.1:" + redirectPort + "/callback"
     // Name of the Spotify Connect device to wake when nothing is active.
     readonly property string deviceName: config.device_name
+    readonly property string settingsPath: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla/spotify-settings.json"
+    // When on, starting playback from Isla pulls it onto the Isla device
+    // (spotifyd) even if another device (TV, phone, the official app) was
+    // active. Pausing, skipping and seeking never move playback.
+    readonly property bool playHere: settings.play_here
+    readonly property bool deviceIsHere: device !== null && device.name === deviceName
 
     property var token: null
     property bool authorizing: false
@@ -384,6 +390,26 @@ Singleton {
         });
     }
 
+    // Calls back with the id of this machine's Connect device (`device_name`).
+    function withHere(cb) {
+        request("GET", "/me/player/devices", {}, (status, body) => {
+            const list = (body && body.devices) || [];
+            const here = list.find(d => d.name === root.deviceName && !d.is_restricted);
+            if (!here) {
+                say(status === 200 ? "\u201c" + root.deviceName + "\u201d is offline. Is spotifyd running?" : errorText(status, body), true);
+                return;
+            }
+            cb(here.id);
+        });
+    }
+
+    function setPlayHere(on) {
+        settings.play_here = on;
+        settingsFile.writeAdapter();
+        if (on && device && !deviceIsHere && isPlaying)
+            withHere(id => transfer(id, true));
+    }
+
     // Sends a player command; when Spotify says no device is active, wakes
     // one and sends it again targeted at that device.
     function command(method, path, query, body, done) {
@@ -406,9 +432,10 @@ Singleton {
     function togglePlay() {
         if (!ready)
             return;
-        if (!device || !track) {
-            // Nothing active: wake the device and resume where Spotify left off.
-            withDevice(id => command("PUT", "/me/player", {}, { device_ids: [id], play: true }));
+        if (!device || !track || (!isPlaying && playHere && !deviceIsHere)) {
+            // Nothing active, or paused elsewhere while "play here" is on:
+            // move playback to the device and resume where Spotify left off.
+            (playHere ? withHere : withDevice)(id => transfer(id, true, true));
             hold();
             return;
         }
@@ -507,7 +534,9 @@ Singleton {
         });
         isPlaying = true;
         hold();
-        if (device)
+        if (playHere && !deviceIsHere)
+            withHere(go);
+        else if (device)
             go("");
         else
             withDevice(go);
@@ -535,9 +564,15 @@ Singleton {
         hold();
     }
 
-    function transfer(deviceId) {
-        command("PUT", "/me/player", {}, { device_ids: [deviceId], play: isPlaying || !track }, ok => {
-            if (ok)
+    // Moves playback to `deviceId`. spotifyd takes the transfer but ignores
+    // its `play: true` and lands paused, so resuming is a separate play
+    // aimed at the device, sent once the transfer is accepted.
+    function transfer(deviceId, resume, quiet) {
+        const play = resume !== undefined ? resume : (isPlaying || !track);
+        command("PUT", "/me/player", {}, { device_ids: [deviceId], play: play }, ok => {
+            if (ok && play)
+                command("PUT", "/me/player/play", { device_id: deviceId }, null);
+            if (ok && !quiet)
                 say("Playing on the selected device");
             return false;
         });
@@ -808,6 +843,21 @@ Singleton {
             property string client_id: ""
             property int redirect_port: 8974
             property string device_name: "Isla"
+        }
+    }
+
+    FileView {
+        id: settingsFile
+
+        path: root.mock ? "" : root.settingsPath
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+
+        adapter: JsonAdapter {
+            id: settings
+
+            property bool play_here: true
         }
     }
 

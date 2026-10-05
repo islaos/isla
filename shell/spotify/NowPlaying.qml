@@ -68,12 +68,12 @@ Item {
                 renderType: Text.NativeRendering
             }
 
-            // Device, or a passing notice in its place.
+            // Device, or a passing notice in its place. Click to pick a device.
             Row {
                 width: parent.width
                 spacing: 5
                 topPadding: 2
-
+                opacity: deviceMouse.containsMouse && Spotify.notice === "" ? 1 : 0.92
                 Glyph {
                     anchors.verticalCenter: parent.verticalCenter
                     size: 12
@@ -89,14 +89,27 @@ Item {
                     text: Icons.alert
                 }
                 Text {
+                    id: deviceLine
+
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - 17
                     elide: Text.ElideRight
-                    text: Spotify.notice !== "" ? Spotify.notice : (Spotify.device ? Spotify.device.name : "No active device")
+                    text: Spotify.notice !== "" ? Spotify.notice : (Spotify.device ? Spotify.device.name : "No active device") + "  \u203a"
                     font.family: Theme.font
                     font.pixelSize: 12
+                    font.underline: deviceMouse.containsMouse && Spotify.notice === ""
                     color: Spotify.notice !== "" ? (Spotify.noticeIsError ? Theme.danger : Theme.inkDim) : Theme.inkFaint
                     renderType: Text.NativeRendering
+
+                    MouseArea {
+                        id: deviceMouse
+
+                        anchors.fill: parent
+                        anchors.margins: -3
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: card.browse("devices")
+                    }
                 }
             }
         }
@@ -191,6 +204,14 @@ Item {
                 label: "Queue"
                 glyph: Icons.queue
                 onClicked: card.browse("queue")
+            }
+            CircleButton {
+                diameter: 34
+                quiet: !Spotify.playHere
+                on: Spotify.playHere
+                label: Spotify.playHere ? "Always play on " + Spotify.deviceName + " (on)" : "Always play on " + Spotify.deviceName + " (off)"
+                glyph: Icons.computer
+                onClicked: Spotify.setPlayHere(!Spotify.playHere)
             }
         }
 

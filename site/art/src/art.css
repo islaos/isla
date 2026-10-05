@@ -1,0 +1,89 @@
+/* Shared by every artwork. Same tokens as the page (assets/css/site.css). */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../../assets/fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: block;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  background: #1e1e1e;
+  color: #fff;
+  font-family: 'Instrument Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Freeze the waveform at uneven heights for a still frame. */
+.i-wave i {
+  animation: none;
+}
+.i-wave i:nth-child(1) { transform: scaleY(0.55); }
+.i-wave i:nth-child(2) { transform: scaleY(1); }
+.i-wave i:nth-child(3) { transform: scaleY(0.35); }
+.i-wave i:nth-child(4) { transform: scaleY(0.75); }
+
+/* The launcher caret, drawn since a headless capture has no focus. */
+.i-l-input {
+  caret-color: transparent;
+}
+
+.hang {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.display {
+  margin: 0;
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  background: linear-gradient(90deg, #ffffff, #9b9b9b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.quiet {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.faint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.win {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  background: #2a2a2a;
+}
+.win::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 36%;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Isla cover, 1600 by 900</title>
+    <link rel="stylesheet" href="../../assets/css/island.css" />
+    <link rel="stylesheet" href="art.css" />
+    <style>
+      body {
+        width: 1600px;
+        height: 900px;
+      }
+      .w1 { left: 96px; top: 300px; width: 520px; height: 520px; }
+      .w2 { left: 1000px; top: 400px; width: 504px; height: 420px; }
+      .w3 { left: 660px; top: 600px; width: 300px; height: 220px; }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: rgba(30, 30, 30, 0.72);
+      }
+      .copy {
+        position: absolute;
+        left: 96px;
+        bottom: 80px;
+        right: 96px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .display {
+        font-size: 160px;
+      }
+      .side {
+        max-width: 440px;
+        text-align: right;
+      }
+      .side .quiet {
+        font-size: 30px;
+        line-height: 36px;
+        font-weight: 500;
+        color: #fff;
+        text-wrap: balance;
+      }
+      .side .faint {
+        margin-top: 16px;
+        font-size: 20px;
+        line-height: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="win w1"></span><span class="win w2"></span><span class="win w3"></span>
+    <span class="shade"></span>
+    <div class="hang" data-isla="launcher" data-query="s" data-scale="1.45"></div>
+    <div class="copy">
+      <h1 class="display">Isla</h1>
+      <div class="side">
+        <p class="quiet">A Dynamic Island for my Linux desktop.</p>
+        <p class="faint">Hyprland, Quickshell and NixOS</p>
+      </div>
+    </div>
+    <script src="../../assets/js/island.js"></script>
+    <script src="art.js"></script>
+  </body>
+</html>

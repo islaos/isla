@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isla, a Dynamic Island for Hyprland</title>
+    <meta
+      name="description"
+      content="Isla is a desktop shell for Hyprland on NixOS. One black pill hangs from the top of every screen and springs open into a launcher, notifications, Spotify, WhatsApp, tray menus and screenshots."
+    />
+    <link rel="canonical" href="https://isla.aly.engineer/" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://isla.aly.engineer/" />
+    <meta property="og:site_name" content="Isla" />
+    <meta property="og:title" content="Isla, a Dynamic Island for Hyprland" />
+    <meta
+      property="og:description"
+      content="One black pill at the top of every screen. It springs open into a launcher, notifications, Spotify and WhatsApp, then tucks back in."
+    />
+    <meta property="og:image" content="https://isla.aly.engineer/art/og-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Isla pill hanging from the top edge of a dark screen, next to the Isla wordmark." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://isla.aly.engineer/art/og-1200x630.png" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/island.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script src="assets/js/island.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- The island hangs from the top of the browser like it hangs from the
+         top of the screen. In the hero it runs the tour; further down it is
+         the page navigation, one workspace per section. -->
+    <div class="topisla" id="topisla" role="region" aria-label="Isla, live recreation"></div>
+
+    <header class="bezel">
+      <a class="bezel-mark" href="#top" aria-label="Isla, back to top">Isla</a>
+      <a class="bezel-link" href="https://github.com/alysnnix/host-config">Source on GitHub</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <span class="hero-sentinel" aria-hidden="true"></span>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">A Dynamic Island <br />for my Linux desktop.</h1>
+            <p class="lede">
+              Isla is the shell I built for Hyprland on NixOS. One black pill hangs from the top of every screen and
+              springs open into a launcher, notifications, Spotify, WhatsApp and the menus of your tray apps, then
+              tucks back in.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/alysnnix/host-config/tree/main/home/features/desktop/hyprland/isla">Read the source</a>
+              <p class="proof">Written in QML on Quickshell, with WhatsApp running in QtWebEngine. Used every day at 155 Hz and 240 Hz.</p>
+            </div>
+          </div>
+
+          <div class="tour" aria-label="Isla states">
+            <p class="tour-hint" id="tour-hint">Hover the pill to open it. Press <kbd>/</kbd> to search.</p>
+            <div class="tour-states" role="group" aria-label="Show a state">
+              <button type="button" data-state="compact">Compact</button>
+              <button type="button" data-state="music">Music</button>
+              <button type="button" data-state="expanded">Expanded</button>
+              <button type="button" data-state="volume">Volume</button>
+              <button type="button" data-state="layout">Layout</button>
+              <button type="button" data-state="notification">Notification</button>
+              <button type="button" data-state="launcher">Launcher</button>
+              <button type="button" data-state="spotify">Spotify</button>
+            </div>
+            <button type="button" class="tour-toggle" id="tour-toggle" aria-pressed="false">Pause the tour</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tagline" aria-label="What Isla is for">
+        <p class="wrap tagline-text" id="tagline">
+          It sits where a notch would be and keeps out of the way. Reach for it and it becomes the desktop.
+        </p>
+      </section>
+
+      <section class="feature" id="launcher" aria-labelledby="launcher-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="keys"><kbd>Super</kbd></p>
+            <h2 id="launcher-title">Tap Super. The pill becomes a launcher.</h2>
+            <p>
+              Type to search your apps. With nothing typed it lists only what is already open, so the same field
+              doubles as a window switcher.
+            </p>
+            <p>
+              Enter on an app that is already running jumps to its window instead of opening a second one. The
+              workspace lens slides over to where it lives.
+            </p>
+          </div>
+          <figure class="stage stage-launcher">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
+            </div>
+            <div class="stage-isla" id="isla-launcher"></div>
+            <figcaption>
+              <span id="launcher-status" aria-live="polite">Type, use the arrow keys, press Enter.</span>
+              <button type="button" class="link-btn" id="launcher-reopen" hidden>Open the launcher again</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="notifications" aria-labelledby="notifications-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <h2 id="notifications-title">Notifications arrive as Live Activities.</h2>
+            <p>
+              The pill swells into a banner with the app's picture, two lines of text and its actions, then tucks
+              back in when its time is up. Hovering holds it there.
+            </p>
+            <p>When more are waiting, a badge counts them, and the next one follows as soon as you act on this one.</p>
+          </div>
+          <figure class="stage stage-notification">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-wide"></span>
+            </div>
+            <div class="stage-isla" id="isla-notification"></div>
+            <figcaption>
+              <span id="notification-status" aria-live="polite">Act on the banner to see the queue move.</span>
+              <button type="button" class="link-btn" id="notification-again" hidden>Send them again</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd></p>
+            <h2 id="screenshots-title">Screenshots the way GNOME takes them.</h2>
+            <p>
+              The screen freezes. Drag across it to take a region, or click a window to take just that window. The
+              shot is copied and saved to Pictures/Screenshots in one go.
+            </p>
+            <p>
+              Then the pill shows it, thumbnail first. Edit opens it in Satty to annotate and crop, Folder opens
+              where it went. Print takes a region, Shift+Print the whole monitor, Alt+Print the focused window.
+            </p>
+          </div>
+          <figure class="stage stage-shot" id="shot-stage">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
+            </div>
+            <div class="freeze" id="freeze" aria-hidden="true">
+              <span class="freeze-box" id="freeze-box"></span>
+            </div>
+            <span class="flash" id="flash" aria-hidden="true"></span>
+            <div class="stage-isla" id="isla-shot"></div>
+            <figcaption>
+              <button type="button" class="btn btn-quiet" id="shot-take">
+                <kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd><span>Take a screenshot</span>
+              </button>
+              <span id="shot-status" aria-live="polite">Then drag across the screen, or click a window.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="music" aria-labelledby="music-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="keys"><kbd>Super</kbd><kbd>S</kbd></p>
+            <h2 id="music-title">A whole Spotify client, inside the pill.</h2>
+            <p>
+              While something plays, album art and a small waveform slide into the resting pill, and a track change
+              peeks for a moment. Super+S opens the player itself: now playing, search, playlists, liked songs, the
+              queue and your devices.
+            </p>
+            <p>
+              Press play in Isla and the music plays here, even if a TV or a phone had it a minute ago. Pausing,
+              skipping and seeking never move it.
+            </p>
+            <p class="aside">
+              Sound comes from spotifyd, a Spotify Connect daemon written in Rust that uses about 38 MB of memory.
+              The official app never has to be installed.
+            </p>
+          </div>
+          <figure class="stage stage-music">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-c"></span>
+            </div>
+            <div class="stage-isla" id="isla-music"></div>
+            <figcaption>
+              <div class="music-steps" role="group" aria-label="Show a music state">
+                <button type="button" data-music="compact">Playing</button>
+                <button type="button" data-music="peek">Track change</button>
+                <button type="button" data-music="spotify">Player</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="wrap shot-row">
+          <figure class="shot shot-spotify">
+            <img
+              src="assets/img/shot-spotify-browse.png"
+              width="580"
+              height="438"
+              alt="Screenshot of Isla's Spotify browser: a search field, tabs for search, playlists, liked songs, queue and devices, a list of recently played tracks with one selected, and a mini player at the bottom."
+              loading="lazy"
+            />
+            <figcaption>Screenshot. Search with recently played and the mini player.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature feature-wide" id="whatsapp" aria-labelledby="whatsapp-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <div class="feature-head">
+              <p class="keys"><kbd>Super</kbd><kbd>W</kbd></p>
+              <h2 id="whatsapp-title">WhatsApp, inside the pill.</h2>
+            </div>
+            <div class="feature-body">
+              <p>
+                Super+W grows the pill into WhatsApp Web. It runs inside the shell, not in a browser window, and Isla
+                repaints it: true black, your accent instead of WhatsApp green, and no rail, banners or promos.
+              </p>
+              <p>
+                Ctrl+B folds the chat list away so the open chat gets the whole panel, with your four most recent
+                chats up in its header. Ctrl+K opens a switcher: type a name, press Enter.
+              </p>
+              <p>
+                Voice and video calls work, and scrolling is smooth. Close the panel and WhatsApp keeps running, so
+                messages still arrive as notifications. Quit in its menu stops it.
+              </p>
+            </div>
+          </div>
+          <figure class="stage stage-whatsapp" id="wa-stage">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-wide"></span>
+            </div>
+            <div class="stage-isla" id="isla-whatsapp"></div>
+            <figcaption>
+              <div class="wa-controls" role="group" aria-label="WhatsApp demo">
+                <button type="button" class="btn btn-quiet" id="wa-toggle" aria-pressed="false">
+                  <kbd>Super</kbd><kbd>W</kbd><span id="wa-label">Open WhatsApp</span>
+                </button>
+                <button type="button" class="btn btn-quiet" id="wa-fold" aria-pressed="false" disabled>
+                  <kbd>Ctrl</kbd><kbd>B</kbd><span id="wa-fold-label">Fold the list</span>
+                </button>
+                <button type="button" class="btn btn-quiet" id="wa-switch" aria-pressed="false" disabled>
+                  <kbd>Ctrl</kbd><kbd>K</kbd><span>Switch chat</span>
+                </button>
+              </div>
+              <span class="note" id="wa-status" aria-live="polite">Sample chats, not real conversations.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="tray" aria-labelledby="tray-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <h2 id="tray-title">Tray menus, drawn by Isla.</h2>
+            <p>
+              Right-click an app in the tray and its menu opens inside the pill, where the notification history
+              was. Every app's menu looks the same: rows on the pill's black, hairline separators, a check next to
+              whatever is on.
+            </p>
+            <p>
+              A submenu takes the menu's place with a back row instead of cascading off to the side. Esc goes back
+              one level, a click outside closes it.
+            </p>
+          </div>
+          <figure class="stage stage-tray">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-b"></span>
+            </div>
+            <div class="stage-isla" id="isla-tray"></div>
+            <figcaption>
+              <span id="tray-status" aria-live="polite">Right-click Slack in the tray.</span>
+              <button type="button" class="link-btn" id="tray-reopen" hidden>Open the menu again</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="screens" aria-labelledby="screens-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="keys"><kbd>Super</kbd><kbd>I</kbd></p>
+            <h2 id="screens-title">A pill on every screen.</h2>
+            <p>
+              Each monitor gets the full pill with its own workspaces. Super+I trades it for a minimal one on all of
+              them: the clock, and whatever is playing.
+            </p>
+            <p>
+              Super+Space switches the keyboard layout and says so in the pill. The desktop shell's own popups for
+              Caps Lock, Wi-Fi, Bluetooth, night light and the rest are switched off, so nothing pops up outside
+              the island.
+            </p>
+          </div>
+          <figure class="stage stage-screens">
+            <div class="screens" aria-hidden="true">
+              <div class="screen" id="screen-a">
+                <span class="win win-a"></span><span class="win win-b"></span>
+                <div class="stage-isla" id="isla-screen-a"></div>
+              </div>
+              <div class="screen" id="screen-b">
+                <span class="win win-wide"></span>
+                <div class="stage-isla" id="isla-screen-b"></div>
+              </div>
+            </div>
+            <figcaption>
+              <div class="wa-controls" role="group" aria-label="Pill demo">
+                <button type="button" class="btn btn-quiet" id="screens-minimal" aria-pressed="false">
+                  <kbd>Super</kbd><kbd>I</kbd><span id="screens-minimal-label">Minimal pill</span>
+                </button>
+                <button type="button" class="btn btn-quiet" id="screens-layout">
+                  <kbd>Super</kbd><kbd>Space</kbd><span>Switch layout</span>
+                </button>
+              </div>
+              <span class="note" id="screens-status" aria-live="polite">Two monitors, each with its own workspaces.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature" id="theming" aria-labelledby="theming-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <h2 id="theming-title">One palette, every surface.</h2>
+            <p>
+              Text and accents come from the desktop theme's palette file and change the moment it does, inside
+              WhatsApp too. The pill itself stays true black, so it reads as part of the bezel.
+            </p>
+            <p>
+              An accent that is too dark to read on black gets lightened until it holds 4.5:1 contrast. Try one:
+              this page follows the same rule.
+            </p>
+            <div class="swatches" role="radiogroup" aria-label="Accent color" id="swatches"></div>
+            <p class="swatch-readout" id="swatch-readout" aria-live="polite"></p>
+          </div>
+          <figure class="stage stage-theming">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-b"></span>
+            </div>
+            <div class="stage-isla" id="isla-theming"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="built" id="built" aria-labelledby="built-title">
+        <div class="wrap">
+          <h2 id="built-title">How it is built</h2>
+          <div class="built-grid">
+            <article class="fact">
+              <h3>Hyprland</h3>
+              <p>
+                One layer surface per monitor, above every window. It is a fixed transparent canvas sized for the
+                largest state, so the compositor never resizes it mid morph, and its input mask follows the pill so
+                everything around it stays clickable.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>Quickshell and QML</h3>
+              <p>
+                Each state is an Activity with a priority: compact, track peek, volume and layout, expanded,
+                notification, Spotify and WhatsApp, launcher. The highest one that wants the screen gets it. A new
+                state is one more Activity.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>QtWebEngine</h3>
+              <p>
+                Quickshell is patched to start Chromium's engine before the app, so WhatsApp Web runs as a view
+                inside the pill, on its own profile, with Isla's stylesheet and script injected and the palette sent
+                again on every theme change.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>Tray menus over D-Bus</h3>
+              <p>
+                Tray apps publish their menus over D-Bus. Isla reads them and draws every row itself, so a Qt, GTK or
+                Electron app's menu all come out looking alike.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>State that survives</h3>
+              <p>
+                Minimal mode, the folded chat list and whether WhatsApp was running live in one small JSON file, so
+                restarting the shell puts everything back where it was.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>NixOS</h3>
+              <p>
+                Declared in host-config, my NixOS configuration, next to spotifyd, the patched Quickshell and the screenshot
+                tool. A rebuild brings the whole thing back on any machine.
+              </p>
+            </article>
+            <article class="fact fact-spring">
+              <h3>Springs, not easing curves</h3>
+              <p>
+                Width, height and radius each follow a damped spring solved in closed form against the real frame
+                time, so the motion is the same at 155 Hz and 240 Hz. Opening, the height overshoots a little
+                (response 0.50 s, damping 0.72). Tucking back in, it settles firmly (0.40 s, 0.88).
+              </p>
+              <div class="graph">
+                <canvas id="spring-graph" width="640" height="300" role="img" aria-label="Spring response over one second. The growing curve overshoots its target by about seven percent; the shrinking curve settles without visible overshoot. Frame samples at the chosen refresh rate lie on the same curve."></canvas>
+                <div class="graph-bar">
+                  <div class="hz" role="radiogroup" aria-label="Refresh rate">
+                    <button type="button" role="radio" data-hz="60" aria-checked="false">60 Hz</button>
+                    <button type="button" role="radio" data-hz="155" aria-checked="true">155 Hz</button>
+                    <button type="button" role="radio" data-hz="240" aria-checked="false">240 Hz</button>
+                  </div>
+                  <p class="graph-readout" id="graph-readout" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="real">
+            <h3>Screenshots from the real shell</h3>
+            <p>Everything above is a recreation in HTML. These are captures of Isla running.</p>
+            <div class="real-grid">
+              <figure>
+                <img src="assets/img/shot-compact.png" width="800" height="88" alt="The resting pill: four workspaces on the left with the first one active, Wi-Fi, volume, Bluetooth and tray glyphs and the clock on the right." loading="lazy" />
+                <figcaption>Resting</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/img/shot-media.png" width="420" height="300" alt="The expanded pill: clock, date and weather, Wi-Fi, volume and Bluetooth buttons, a media card with transport controls, the tray and an empty notification history." loading="lazy" />
+                <figcaption>Expanded on hover</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/img/shot-spotify-player.png" width="580" height="182" alt="The Spotify player inside the pill with track title, artist, playback device, progress, transport and volume." loading="lazy" />
+                <figcaption>Spotify player</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/img/shot-osd.png" width="300" height="40" alt="The volume indicator: a speaker glyph, a bar at seventy percent and the value." loading="lazy" />
+                <figcaption>Volume</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="next" id="files" aria-labelledby="files-title">
+        <div class="wrap next-grid">
+          <div class="next-copy">
+            <p class="ghost" role="status"><span>In progress</span></p>
+            <h2 id="files-title">Next: Isla Files.</h2>
+            <p>
+              A file manager that opens from the pill, on a native core written in Rust. It is being built now and
+              there is nothing to show yet, so here is what it is for rather than a picture of it.
+            </p>
+          </div>
+          <dl class="plan">
+            <div>
+              <dt>Browse</dt>
+              <dd>Walk through your folders without leaving the pill.</dd>
+            </div>
+            <div>
+              <dt>Quick Look</dt>
+              <dd>Space previews a file without opening an app.</dd>
+            </div>
+            <div>
+              <dt>Search</dt>
+              <dd>Find files by name as you type.</dd>
+            </div>
+            <div>
+              <dt>Shelf</dt>
+              <dd>Keep files on a shelf while you move between apps.</dd>
+            </div>
+            <div>
+              <dt>Print and scan</dt>
+              <dd>Print a file, or scan a page into a folder.</dd>
+            </div>
+            <div>
+              <dt>A picker for WhatsApp</dt>
+              <dd>Attach files from inside the pill instead of a separate dialog.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="outro" aria-labelledby="outro-title">
+        <div class="wrap">
+          <h2 id="outro-title">The source is public.</h2>
+          <p>
+            Isla lives in host-config, my NixOS configuration, under
+            <code>home/features/desktop/hyprland/isla</code>.
+          </p>
+          <a class="btn btn-primary" href="https://github.com/alysnnix/host-config">Open alysnnix/host-config on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p>Isla, by alysnnix. Isla is Spanish for island.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

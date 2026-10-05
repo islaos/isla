@@ -1,0 +1,15 @@
+// Cloudflare Workers config: a static-asset deploy of this folder, with no
+// Worker script. .assetsignore keeps the sources, previews and tooling out
+// of the upload. The custom domain creates and owns its DNS record.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "isla-site",
+  "account_id": "c4c6b9a48d0af8cbf5b00546b388b78c",
+  "compatibility_date": "2026-10-05",
+  "assets": {
+    "directory": "./"
+  },
+  "routes": [{ "pattern": "isla.aly.engineer", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

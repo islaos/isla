@@ -22,10 +22,11 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
+|`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
-|`site/`|the landing page at isla.aly.engineer: static files, no build step, deployed by hand (see `site/README.md`)|
+|`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
 |`docs/sandbox.md`|how to test|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
@@ -44,10 +45,11 @@ import; anything else needs one.
   Noctalia (`programs.noctalia`) in the same Home Manager config.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
 - `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`, `isla-sandbox`,
-  `quality`.
+  `quality`, `site` (the landing page as deployed).
 - `apps.x86_64-linux`: `isla-sandbox`, `quality`.
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
-  pre-commit hook; `nix develop` installs it.
+  pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`
+  builds the landing page.
 
 ## Testing
 
@@ -67,9 +69,11 @@ To try uncommitted changes in the real session, the user runs
 ## Landing page
 
 `site/` is the promotional page, a Cloudflare static-assets Worker
-(`site/wrangler.jsonc`). It is deployed manually with `wrangler deploy` from
-`site/`, never from CI. The repo is private, so the page never links to code
-or GitHub.
+(`site/wrangler.jsonc`). The repo keeps its sources split into small files;
+`site/build.sh` bundles them into `site/dist/` (gitignored), one css and one
+js file per area, and wrangler uploads only `dist/`. It is deployed manually
+with `wrangler deploy` from `site/`, which runs the build first, never from
+CI. The repo is private, so the page never links to code or GitHub.
 
 ## Code quality
 

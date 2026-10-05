@@ -1,13 +1,15 @@
 # Isla landing page
 
 The page at https://isla.aly.engineer for Isla, the Quickshell "dynamic
-island" desktop shell. Plain static files, no build step. The page is
-promotional: it links to nothing outside itself. The Isla repo is private,
-so the page must never link to code, the repo or GitHub.
+island" desktop shell. Static files: the repo keeps them split into small
+sources, and `build.sh` bundles them for deploy. The page is promotional:
+it links to nothing outside itself. The Isla repo is private, so the page
+must never link to code, the repo or GitHub.
 
 All paths below are relative to `site/`.
 
-- `index.html`, `assets/`: the page. `assets/js/island/` recreates the
+- `index.html`, `assets/`: the page. `assets/js/island/` (with
+  `assets/css/island.css` and its partials in `assets/css/island/`) recreates the
   pill and its states; `assets/js/files/` (with `assets/css/files.css` and
   its partials in `assets/css/files/`) recreates Isla Files and the
   WhatsApp picker on sample files;
@@ -21,6 +23,13 @@ All paths below are relative to `site/`.
 - `assets/fonts/subset.sh`: rebuilds `isla-glyphs.woff2` from the glyphs
   listed in `island/glyphs.js`, after adding one there.
 - `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
+- `build.sh`: bundles the page into `dist/` (see below).
+
+Each area (`island`, `files`, `site`) has one stylesheet entry,
+`assets/css/<area>.css`, made of `@import`s of its partials in cascade
+order, and an ordered run of classic `defer` scripts in `index.html`. Add a
+partial to its entry and a script tag next to its area's other tags; the
+build picks both up from there.
 
 ## Run locally
 
@@ -30,22 +39,46 @@ From `site/`:
 python3 -m http.server 8765    # then open http://127.0.0.1:8765/
 ```
 
-The page also opens straight from `file://`.
+The page also opens straight from `file://`. This serves the split
+sources, one request per partial and script.
+
+## Build
+
+`./build.sh` writes `dist/` (ignored by git), what the deploy uploads:
+
+- `assets/css/<area>.css`: the entry with its `@import`s inlined in order
+  by esbuild, and its `url()`s rebased onto the fonts copied next to it.
+- `assets/js/<area>.js`: the area's scripts joined in the order of their
+  tags in `index.html`, under one `'use strict'` (every part is strict
+  already; the build fails on one that is not).
+- `index.html`, with each area's run of script tags replaced in place by
+  one tag for its bundle.
+- the fonts, `assets/img/` and the exported artwork in `art/`.
+
+It takes esbuild from `PATH`, or else from the flake's pinned nixpkgs
+through `nix shell`. `nix build .#site` (from the repo root) runs the same
+script in a clean build, and `nix flake check` builds it too. To preview
+the deployed page:
+
+```sh
+./build.sh && python3 -m http.server 8765 -d dist
+```
 
 ## Deploy
 
 Cloudflare Workers static assets, configured in `wrangler.jsonc`: the
-`isla-site` Worker serves `site/` (minus `.assetsignore`) on the custom
-domain `isla.aly.engineer`, which Cloudflare manages the DNS record and
-certificate for.
+`isla-site` Worker serves `dist/` on the custom domain
+`isla.aly.engineer`, which Cloudflare manages the DNS record and
+certificate for. Its `build.command` runs `./build.sh`, so every wrangler
+command that uploads builds `dist/` first from the working tree.
 
 Deploys are manual, never from CI. From `site/`:
 
 ```sh
 wrangler login     # once, if `wrangler whoami` says you are logged out
-wrangler deploy --dry-run    # optional: check what would be uploaded
+wrangler deploy --dry-run    # optional: build and check what would be uploaded
 wrangler deploy
 ```
 
 Wrangler writes its cache to `site/.wrangler/`, ignored by the repo's
-`.gitignore` and by `.assetsignore`.
+`.gitignore`; it is outside `dist/`, so it is never uploaded.

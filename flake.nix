@@ -32,6 +32,8 @@
           isla-files = pkgs.callPackage ./packages/isla-files { };
           quickshell-webengine = pkgs.callPackage ./packages/quickshell-webengine { };
           isla-sandbox = pkgs.callPackage ./sandbox { };
+          # The landing page as deployed, see site/README.md.
+          site = pkgs.callPackage ./packages/isla-site { };
 
           # The full checker, see scripts/quality and AGENTS.md, "Code quality".
           quality = import ./scripts/quality {
@@ -100,6 +102,8 @@
               };
             };
           };
+          # Proves the landing page still bundles.
+          inherit (self.packages.${system}) site;
         }
       );
 

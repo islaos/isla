@@ -3,3 +3,4 @@ result-*
 .pre-commit-config.yaml
 __pycache__
 site/.wrangler/
+site/dist/

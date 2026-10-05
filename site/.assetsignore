@@ -1,8 +1,0 @@
-.assetsignore
-.wrangler
-wrangler.jsonc
-README.md
-preview
-art/src
-art/render.sh
-assets/fonts/subset.sh

@@ -1,0 +1,147 @@
+import QtQuick
+import Quickshell
+import qs.components
+import qs.services
+
+// WhatsApp inside the island, opened from IPC (toggleWhatsApp). The pill
+// grows into a 900x620 screen on a 1440p monitor, scaled with the monitor's
+// logical height but never narrower than WhatsApp's two-pane layout. The
+// page is zoomed by the same factor, so it lays out identically everywhere.
+//
+// The page itself belongs to the WhatsApp singleton: showing this activity
+// moves it into this monitor's frame. Hidden, the frame is invisible and
+// disabled, so the page keeps running (and notifying) without drawing or
+// taking input. Esc stays with WhatsApp (it closes chats and panels);
+// Super+W or a click outside the island closes the view.
+Activity {
+    id: view
+
+    required property ShellScreen output
+
+    readonly property int baseWidth: 900
+    readonly property int baseHeight: 620
+    readonly property int minWidth: 760
+    readonly property real factor: Math.max(minWidth / baseWidth, output.height / 1440)
+    // Keeps the page's square corners inside the rounded bottom corners
+    // (an inset of at least radius * (1 - 1/sqrt 2)).
+    readonly property int inset: 10
+
+    name: "whatsapp"
+    priority: 95
+    // While a file dialog is up the island lets go of the keyboard and its
+    // focus grab, so the dialog has them and using it does not count as a
+    // click outside; answering it hands both back.
+    keyboard: WhatsApp.pendingFile === null
+    radius: 28
+    wanted: IslaState.whatsappScreen === output.name
+    implicitWidth: Math.round(baseWidth * factor)
+    implicitHeight: Math.round(baseHeight * factor)
+    onDismissRequested: IslaState.closeWhatsApp()
+    onKeyboardChanged: if (keyboard && shown && WhatsApp.view) WhatsApp.view.forceActiveFocus()
+
+    onShownChanged: {
+        if (shown)
+            WhatsApp.attach(frame).forceActiveFocus();
+    }
+
+    Reveal {
+        id: frame
+
+        readonly property real webZoom: view.factor
+
+        shown: view.shown
+        delay: 60
+        inDuration: 340
+        fromScale: 0.97
+        transformOrigin: Item.Top
+        x: view.inset
+        y: 4
+        width: parent.width - 2 * view.inset
+        height: parent.height - y - view.inset
+
+        // The page failed to load (offline, DNS): say so and offer a retry
+        // instead of Chromium's error page.
+        Rectangle {
+            anchors.fill: parent
+            visible: WhatsApp.failed
+            color: Theme.pill
+            z: 1
+
+            Column {
+                anchors.centerIn: parent
+                width: Math.min(parent.width - 64, 360)
+                spacing: 10
+
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: "WhatsApp didn\u2019t load"
+                    font.family: Theme.font
+                    font.pixelSize: 17
+                    font.weight: Font.Bold
+                    color: Theme.ink
+                    renderType: Text.NativeRendering
+                }
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: "Check the internet connection, then try again."
+                    font.family: Theme.font
+                    font.pixelSize: 13
+                    color: Theme.inkDim
+                    renderType: Text.NativeRendering
+                }
+                Item {
+                    width: parent.width
+                    height: 34 + 8
+
+                    Rectangle {
+                        id: retry
+
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        width: retryLabel.implicitWidth + 32
+                        height: 34
+                        radius: height / 2
+                        color: Theme.accent
+                        scale: retryMouse.pressed ? 0.96 : 1
+                        border.width: retryMouse.activeFocus ? 2 : 0
+                        border.color: Theme.ink
+                        Accessible.role: Accessible.Button
+                        Accessible.name: retryLabel.text
+
+                        Text {
+                            id: retryLabel
+
+                            anchors.centerIn: parent
+                            text: "Try again"
+                            font.family: Theme.font
+                            font.pixelSize: 14
+                            font.weight: Font.Bold
+                            color: Theme.onAccent
+                            renderType: Text.NativeRendering
+                        }
+
+                        MouseArea {
+                            id: retryMouse
+
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            activeFocusOnTab: true
+                            onClicked: WhatsApp.reload()
+                            Keys.onReturnPressed: WhatsApp.reload()
+                        }
+
+                        Behavior on scale {
+                            NumberAnimation {
+                                duration: 140
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

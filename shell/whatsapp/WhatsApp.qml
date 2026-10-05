@@ -1,0 +1,349 @@
+pragma Singleton
+
+import QtQuick
+import QtQuick.Dialogs
+import QtWebEngine
+import Quickshell
+import Quickshell.Io
+import qs.services
+
+// WhatsApp Web for the island: one page shared by every monitor.
+//
+// The WebEngineView is created the first time a monitor shows WhatsApp
+// (`attach`) and lives for the rest of the session; showing it on another
+// monitor moves the same view there, so chats never reload on a toggle and
+// WhatsApp never sees a second tab. Its profile is persistent: the login,
+// cache and granted permissions live in $XDG_DATA_HOME/isla/whatsapp.
+//
+// Around the page: isla.css restyles it into the island's black with the
+// palette from Theme (pushed again live on every theme change), page
+// notifications go to the session's notification daemon (the island
+// itself), attachments open a file dialog, and links leave for the default
+// browser instead of navigating inside the pill.
+Singleton {
+    id: root
+
+    // ISLA_WHATSAPP_URL loads another page in the same view, e.g. a local
+    // file to try the file picker or link handling without WhatsApp.
+    readonly property url home: Quickshell.env("ISLA_WHATSAPP_URL") || "https://web.whatsapp.com/"
+    readonly property string homeHost: hostOf(home)
+
+    readonly property string dataDir: (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/isla/whatsapp"
+    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/isla/whatsapp"
+
+    // The page, once some monitor has shown it, and its profile.
+    property WebEngineView view: null
+    property WebEngineProfile profile: null
+
+    // The island palette as the --isla-* custom properties isla.css reads.
+    // The page is the pill's black, so everything is derived the way the
+    // island draws on black: the accent made legible, raised surfaces as
+    // ink fills, the outgoing bubble as accent tinted into black.
+    readonly property var palette: ({
+            "black": "#000000",
+            "primary": hex(Theme.accent),
+            "on-primary": hex(Theme.onAccent),
+            "secondary": over(Theme.accent, 0.34),
+            "surface-container": over(Theme.ink, 0.09),
+            "surface-container-high": over(Theme.ink, 0.15),
+            "on-surface": hex(Theme.ink),
+            "on-surface-variant": over(Theme.ink, 0.6),
+            "outline": over(Theme.ink, 0.34)
+        })
+    readonly property string paletteCss: {
+        const decls = [];
+        for (const [name, value] of Object.entries(palette)) {
+            const c = Qt.color(value);
+            const rgb = [c.r, c.g, c.b].map(v => Math.round(v * 255)).join(", ");
+            decls.push(`--isla-${name}: ${value} !important;`, `--isla-${name}-rgb: ${rgb} !important;`);
+        }
+        return `html:root { ${decls.join(" ")} }`;
+    }
+    readonly property string stylesheet: cssFile.loaded ? cssFile.text() : ""
+
+    // A file dialog the page asked for, until the user answers it.
+    property FileDialogRequest pendingFile: null
+    // The last load of the page failed (offline, DNS); the view offers a
+    // retry.
+    property bool failed: false
+
+    // Puts the page into `frame`, creating it on the first call. The frame
+    // sets `webZoom` so the layout keeps its proportions on every monitor.
+    // Nothing of Chromium runs before that: completing a profile starts
+    // its processes, so even the profile is made here.
+    function attach(frame) {
+        if (profile === null) {
+            profile = prototype.createObject(root).instance();
+            profile.httpUserAgent = chromeUserAgent(profile.httpUserAgent);
+            profile.presentNotification.connect(present);
+            profile.downloadRequested.connect(download => download.accept());
+        }
+        if (view === null)
+            view = viewComponent.createObject(frame);
+        else if (view.parent !== frame)
+            view.parent = frame;
+        return view;
+    }
+
+    function reload() {
+        failed = false;
+        if (view !== null)
+            view.reload();
+    }
+
+    function hostOf(url) {
+        const m = /^[a-z][a-z0-9+.-]*:\/\/([^/:?#]*)/i.exec(String(url));
+        return m ? m[1].toLowerCase() : "";
+    }
+
+    function hex(c) {
+        const to = v => Math.round(v * 255).toString(16).padStart(2, "0");
+        return "#" + to(c.r) + to(c.g) + to(c.b);
+    }
+
+    // `c` at `alpha` over black, as an opaque color.
+    function over(c, alpha) {
+        return hex(Qt.rgba(c.r * alpha, c.g * alpha, c.b * alpha, 1));
+    }
+
+    // JS that puts `text` in the <style id=`id`> on <html>, creating it if
+    // needed. A <style> rather than inline properties: WhatsApp owns the
+    // style attribute of <html> (it writes its splash colors there).
+    function styleScript(id, text) {
+        return `(() => {
+    const put = () => {
+        let el = document.getElementById(${JSON.stringify(id)});
+        if (!el) {
+            el = document.createElement("style");
+            el.id = ${JSON.stringify(id)};
+            document.documentElement.appendChild(el);
+        }
+        if (el.textContent !== ${JSON.stringify(text)})
+            el.textContent = ${JSON.stringify(text)};
+    };
+    if (document.documentElement)
+        put();
+    else
+        new MutationObserver((_, observer) => {
+            if (document.documentElement) {
+                observer.disconnect();
+                put();
+            }
+        }).observe(document, { childList: true });
+})();`;
+    }
+
+    // Injected into every load: once as the document is created, so the
+    // splash is black from the first frame, and again when it is ready in
+    // case the page replaced <html>'s children meanwhile.
+    function userScripts() {
+        const source = styleScript("isla-css", stylesheet) + styleScript("isla-colors", paletteCss);
+        const scripts = [];
+        for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
+            const script = WebEngine.script();
+            script.name = point === WebEngineScript.DocumentCreation ? "isla-early" : "isla-ready";
+            script.sourceCode = source;
+            script.injectionPoint = point;
+            script.worldId = WebEngineScript.MainWorld;
+            script.runsOnSubFrames = false;
+            scripts.push(script);
+        }
+        return scripts;
+    }
+
+    function restyle() {
+        if (view === null)
+            return;
+        view.userScripts.collection = userScripts();
+        view.runJavaScript(styleScript("isla-css", stylesheet) + styleScript("isla-colors", paletteCss));
+    }
+
+    onPaletteCssChanged: restyle()
+    onStylesheetChanged: restyle()
+
+    function openExternally(url) {
+        Quickshell.execDetached(["xdg-open", String(url)]);
+    }
+
+    // A desktop Chrome user agent for the engine's own Chromium: WhatsApp
+    // turns away anything that names QtWebEngine. The major version comes
+    // from the engine, so it never claims a Chrome it is not.
+    function chromeUserAgent(agent) {
+        return agent.replace(/ QtWebEngine\/\S+/, "").replace(/Chrome\/(\d+)[\d.]*/, "Chrome/$1.0.0.0");
+    }
+
+    // The page's notifications become the island's: a banner and a history
+    // entry through org.freedesktop.Notifications, whose click opens
+    // WhatsApp on the focused monitor and the chat it came from.
+    function present(notification) {
+        const sender = notifier.createObject(root, {
+            notification: notification,
+            command: ["notify-send", "--app-name=WhatsApp", "--hint=string:desktop-entry:webapp-whatsapp", "--action=default=Open", "--", notification.title, notification.message]
+        });
+        sender.running = true;
+        notification.show();
+    }
+
+    function answerFile(files) {
+        const request = pendingFile;
+        pendingFile = null;
+        if (request === null)
+            return;
+        if (files === null)
+            request.dialogReject();
+        else
+            request.dialogAccept(files.map(url => decodeURIComponent(String(url).replace(/^file:\/\//, ""))));
+    }
+
+    // Globs for the MIME types an <input type=file accept=...> names. An
+    // unknown type shows every file rather than hide what the page takes.
+    readonly property var mimeGlobs: ({
+            "image/*": ["*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.heic", "*.avif", "*.bmp"],
+            "video/*": ["*.mp4", "*.mkv", "*.webm", "*.mov", "*.3gp"],
+            "video/mp4": ["*.mp4"],
+            "video/3gpp": ["*.3gp"],
+            "video/quicktime": ["*.mov"],
+            "audio/*": ["*.mp3", "*.ogg", "*.opus", "*.m4a", "*.wav", "*.aac"]
+        })
+
+    function nameFilters(types) {
+        const globs = [];
+        for (const type of types) {
+            if (type.startsWith("."))
+                globs.push("*" + type);
+            else if (mimeGlobs[type])
+                globs.push(...mimeGlobs[type]);
+            else
+                return [];
+        }
+        return globs.length > 0 ? [`Supported files (${[...new Set(globs)].join(" ")})`, "All files (*)"] : [];
+    }
+
+    function openFileDialog(request) {
+        request.accepted = true;
+        if (pendingFile !== null)
+            pendingFile.dialogReject();
+        pendingFile = request;
+        if (request.mode === FileDialogRequest.FileModeUploadFolder) {
+            folderDialog.open();
+            return;
+        }
+        fileDialog.fileMode = request.mode === FileDialogRequest.FileModeSave ? FileDialog.SaveFile : request.mode === FileDialogRequest.FileModeOpenMultiple ? FileDialog.OpenFiles : FileDialog.OpenFile;
+        fileDialog.nameFilters = nameFilters(request.acceptedMimeTypes);
+        // Only a save has a file to suggest; open modes refuse a missing one.
+        if (request.mode === FileDialogRequest.FileModeSave && request.defaultFileName)
+            fileDialog.selectedFile = "file://" + request.defaultFileName;
+        fileDialog.open();
+    }
+
+    // Calls and voice notes need the microphone and camera, and WhatsApp
+    // asks for notifications once. Granted for the app's own origin only;
+    // with the profile's permission store they are asked once per install.
+    function answerPermission(permission) {
+        const wanted = [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite];
+        if (wanted.includes(permission.permissionType) && hostOf(permission.origin) === homeHost)
+            permission.grant();
+        else
+            permission.deny();
+    }
+
+    Component {
+        id: prototype
+
+        WebEngineProfilePrototype {
+            storageName: "whatsapp"
+            persistentStoragePath: root.dataDir
+            cachePath: root.cacheDir
+            httpCacheType: WebEngineProfile.DiskHttpCache
+            persistentCookiesPolicy: WebEngineProfile.ForcePersistentCookies
+            persistentPermissionsPolicy: WebEngineProfile.StoreOnDisk
+        }
+    }
+
+    Component {
+        id: viewComponent
+
+        WebEngineView {
+            anchors.fill: parent
+            zoomFactor: parent && parent.webZoom ? parent.webZoom : 1
+            // No white flash before the injected styles land.
+            backgroundColor: "#000000"
+            profile: root.profile
+
+            onPermissionRequested: permission => root.answerPermission(permission)
+            onFileDialogRequested: request => root.openFileDialog(request)
+            // target=_blank links and window.open.
+            onNewWindowRequested: request => root.openExternally(request.requestedUrl)
+            // Links that would navigate the pill away from the app.
+            onNavigationRequested: request => {
+                if (request.isMainFrame && request.navigationType === WebEngineNavigationRequest.LinkClickedNavigation && root.hostOf(request.url) !== root.homeHost) {
+                    request.reject();
+                    root.openExternally(request.url);
+                }
+            }
+            onFullScreenRequested: request => request.reject()
+            // WhatsApp's own console chatter stays out of the shell's log;
+            // with a handler connected the engine no longer prints it.
+            onJavaScriptConsoleMessage: (level, message, line, source) => {}
+            // Aborted loads (-3, a newer navigation took over) are not
+            // failures.
+            onLoadingChanged: request => {
+                if (request.status === WebEngineView.LoadFailedStatus && request.errorCode !== -3)
+                    root.failed = true;
+                else if (request.status === WebEngineView.LoadSucceededStatus)
+                    root.failed = false;
+            }
+
+            Component.onCompleted: {
+                userScripts.collection = root.userScripts();
+                url = root.home;
+            }
+        }
+    }
+
+    FileView {
+        id: cssFile
+
+        path: Quickshell.shellPath("whatsapp/isla.css")
+        watchChanges: true
+        onFileChanged: reload()
+    }
+
+    FileDialog {
+        id: fileDialog
+
+        parentWindow: root.view ? root.view.Window.window : null
+        onAccepted: root.answerFile(selectedFiles)
+        onRejected: root.answerFile(null)
+    }
+
+    FolderDialog {
+        id: folderDialog
+
+        parentWindow: root.view ? root.view.Window.window : null
+        onAccepted: root.answerFile([selectedFolder])
+        onRejected: root.answerFile(null)
+    }
+
+    Component {
+        id: notifier
+
+        Process {
+            id: sender
+
+            property WebEngineNotification notification
+
+            // notify-send prints the action's name when it is invoked and
+            // exits once the notification is closed either way.
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    if (text.trim() === "default" && sender.notification) {
+                        IslaState.openWhatsApp();
+                        sender.notification.click();
+                    }
+                    sender.destroy();
+                }
+            }
+        }
+    }
+}

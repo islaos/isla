@@ -1,5 +1,8 @@
 /*
- * WhatsApp Web, restyled to hang under the island.
+ * WhatsApp Web, restyled to live inside the island.
+ *
+ * Injected by WhatsApp.qml into every load of the page, as a <style> on
+ * <html>, together with the palette.
  *
  * WhatsApp ships atomic (StyleX) class names that change every build, so
  * nothing here targets a class. Two stable hooks are used instead:
@@ -8,8 +11,9 @@
  *      whose id outranks the hashed theme classes on the same element.
  *   2. data-testid / data-icon attributes for the login screen, which is
  *      hardcoded light and ignores the WDS variables.
- * Palette: --isla-* properties, injected by colors.js from colors.json.
- * The fallbacks below match the island's default dark palette.
+ * Palette: --isla-* properties, derived from the island Theme by
+ * WhatsApp.qml and pushed again on every theme change. The fallbacks below
+ * match the island's default dark palette.
  */
 
 :root {
@@ -44,9 +48,9 @@ html#whatsapp-web {
   --splashscreen-progress-background: var(--isla-surface-container-high) !important;
 }
 
-/* Logged-in app. Only in dark mode: the launcher passes --force-dark-mode
- * and WhatsApp's "System default" theme follows it. A light theme picked
- * by hand inside WhatsApp keeps its own colors instead of dark text on
+/* Logged-in app. Only in dark mode: shell.qml makes pages prefer dark and
+ * WhatsApp's "System default" theme follows it. A light theme picked by
+ * hand inside WhatsApp keeps its own colors instead of dark text on
  * black. */
 @media (prefers-color-scheme: dark) {
   html#whatsapp-web {
@@ -101,17 +105,17 @@ html#whatsapp-web {
 
 /* --- Login (QR) screen ------------------------------------------------ */
 /* The page root is the element whose header holds the wordmark. The card
- * is taller than the window, so the whole screen is scaled down to fit. */
+ * is taller than the pill, so the whole screen is scaled down to fit. */
 #app div:has(> div > div > div > span[data-testid="wa-wordmark"]) {
   background: var(--isla-black) !important;
   zoom: 0.8;
-  height: 125% !important; /* 1 / zoom: fill the window again */
+  height: 125% !important; /* 1 / zoom: fill the pill again */
   padding-top: 24px !important;
   scrollbar-width: none;
 }
 
 /* WhatsApp branding row above the card: the island already says where we
- * are, and the window is short. */
+ * are, and the pill is short. */
 #app div:has(> div > div > span[data-testid="wa-wordmark"]) {
   display: none !important;
 }

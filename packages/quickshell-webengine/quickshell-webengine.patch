@@ -1,0 +1,59 @@
+diff --git a/src/launch/CMakeLists.txt b/src/launch/CMakeLists.txt
+index 4db11bf..d0baab7 100644
+--- a/src/launch/CMakeLists.txt
++++ b/src/launch/CMakeLists.txt
+@@ -1,4 +1,5 @@
+ find_package(CLI11 CONFIG REQUIRED)
++find_package(Qt6 REQUIRED COMPONENTS WebEngineQuick)
+ 
+ qt_add_library(quickshell-launch STATIC
+ 	parsecommand.cpp
+@@ -8,7 +9,7 @@ qt_add_library(quickshell-launch STATIC
+ )
+ 
+ target_link_libraries(quickshell-launch PRIVATE
+-	Qt::Quick Qt::Widgets CLI11::CLI11 quickshell-build
++	Qt::Quick Qt::Widgets Qt6::WebEngineQuick CLI11::CLI11 quickshell-build
+ )
+ 
+ qs_add_pchset(launch
+diff --git a/src/launch/launch.cpp b/src/launch/launch.cpp
+index 71d9983..610139d 100644
+--- a/src/launch/launch.cpp
++++ b/src/launch/launch.cpp
+@@ -15,6 +15,7 @@
+ #include <qstring.h>
+ #include <qtenvironmentvariables.h>
+ #include <qtextstream.h>
++#include <qtwebenginequickglobal.h>
+ #include <unistd.h>
+ 
+ #include "../core/common.hpp"
+@@ -82,6 +83,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+ 		QString dataDir;
+ 		QString stateDir;
+ 		QString cacheDir;
++		bool useWebEngine = false;
+ 	} pragmas;
+ 
+ 	auto stream = QTextStream(&file);
+@@ -108,6 +110,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+ 				if (isDefaultEnv) pragmas.defaultEnv.insert(var, val);
+ 				else pragmas.envOverrides.insert(var, val);
+ 			} else if (pragma == "UseQApplication") pragmas.useQApplication = true;
++			else if (pragma == "UseWebEngine") pragmas.useWebEngine = true;
+ 			else if (pragma == "NativeTextRendering") pragmas.nativeTextRendering = true;
+ 			else if (pragma == "IgnoreSystemSettings") pragmas.desktopSettingsAware = false;
+ 			else if (pragma == "RespectSystemStyle") pragmas.useSystemStyle = true;
+@@ -282,7 +285,10 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+ 	delete coreApplication;
+ 
+ 	QGuiApplication* app = nullptr;
+-	auto qArgC = 0;
++	// Chromium reads the program name from argv; with no arguments at all
++	// QtWebEngine aborts. Its shared GL context must exist before the app.
++	auto qArgC = pragmas.useWebEngine ? 1 : 0;
++	if (pragmas.useWebEngine) QtWebEngineQuick::initialize();
+ 
+ 	if (pragmas.useQApplication) {
+ 		app = new QApplication(qArgC, argv);

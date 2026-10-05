@@ -1,4 +1,14 @@
 //@ pragma UseQApplication
+// The WhatsApp view is a WebEngineView: Quickshell has to prepare
+// QtWebEngine before it creates the app (needs the patched build, see
+// quickshell-webengine.patch). Pages see prefers-color-scheme: dark, so
+// WhatsApp's "System default" theme is the dark one the island restyles.
+//@ pragma UseWebEngine
+//@ pragma Env QTWEBENGINE_CHROMIUM_FLAGS = --blink-settings=preferredColorScheme=0
+// Attachment pickers for WhatsApp are the desktop's own (GTK, through
+// xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
+// the island draws platform widgets.
+//@ pragma Env QT_QPA_PLATFORMTHEME = xdgdesktopportal
 
 import QtQuick
 import Quickshell
@@ -59,6 +69,20 @@ ShellRoot {
 
         function closeSpotify(): void {
             IslaState.closeSpotify();
+        }
+
+        // WhatsApp Web on the focused monitor. Loaded on first open and
+        // kept alive afterwards, so chats stay loaded between toggles.
+        function toggleWhatsApp(): void {
+            IslaState.toggleWhatsApp();
+        }
+
+        function openWhatsApp(): void {
+            IslaState.openWhatsApp();
+        }
+
+        function closeWhatsApp(): void {
+            IslaState.closeWhatsApp();
         }
     }
 }

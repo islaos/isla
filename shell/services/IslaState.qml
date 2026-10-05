@@ -19,6 +19,8 @@ Singleton {
     property string peekScreen: ""
     // Output the Spotify app view is open on; empty when closed.
     property string spotifyScreen: ""
+    // Output the WhatsApp view is open on; empty when closed.
+    property string whatsappScreen: ""
 
     // Persisted in $XDG_STATE_HOME/isla/state.json.
     // Off: the island floats over windows like Apple's. On: Hyprland keeps
@@ -45,6 +47,7 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         launcherScreen = focused ? focused.name : primaryScreen;
         spotifyScreen = "";
+        whatsappScreen = "";
         launcherOpen = true;
     }
 
@@ -68,6 +71,7 @@ Singleton {
     function openSpotify() {
         const focused = Hyprland.focusedMonitor;
         launcherOpen = false;
+        whatsappScreen = "";
         spotifyScreen = focused ? focused.name : primaryScreen;
     }
 
@@ -80,6 +84,24 @@ Singleton {
             closeSpotify();
         else
             openSpotify();
+    }
+
+    function openWhatsApp() {
+        const focused = Hyprland.focusedMonitor;
+        launcherOpen = false;
+        spotifyScreen = "";
+        whatsappScreen = focused ? focused.name : primaryScreen;
+    }
+
+    function closeWhatsApp() {
+        whatsappScreen = "";
+    }
+
+    function toggleWhatsApp() {
+        if (whatsappScreen !== "")
+            closeWhatsApp();
+        else
+            openWhatsApp();
     }
 
     function toggleReserve() {

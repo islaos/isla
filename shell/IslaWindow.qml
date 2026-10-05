@@ -7,6 +7,7 @@ import qs.components
 import qs.services
 import qs.spotify
 import qs.views
+import qs.whatsapp
 
 // One island per monitor. The layer surface is a fixed transparent canvas
 // big enough for the largest state, so the compositor never resizes it while
@@ -45,8 +46,9 @@ PanelWindow {
 
     screen: modelData
     anchors.top: true
-    implicitWidth: 760
-    implicitHeight: 520
+    // Room for the largest state (WhatsApp) and the shadow under it.
+    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80)
+    implicitHeight: Math.max(520, whatsapp.implicitHeight + 48)
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -161,8 +163,9 @@ PanelWindow {
 
             // The states, by priority: compact 0 (always wanted), track
             // peek 30, volume OSD 40, expanded 50, notification 90, Spotify
-            // 95, launcher 100. A transient display ranks under the hover
-            // panel so it never yanks the panel away from the pointer.
+            // and WhatsApp 95 (never open together), launcher 100. A
+            // transient display ranks under the hover panel so it never
+            // yanks the panel away from the pointer.
 
             CompactView {
                 monitor: win.monitor
@@ -205,6 +208,14 @@ PanelWindow {
                     shown: parent.shown
                     onClose: IslaState.closeSpotify()
                 }
+            }
+
+            // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
+            // activity like Spotify; the page stays loaded while hidden.
+            WhatsAppView {
+                id: whatsapp
+
+                output: win.modelData
             }
 
             LauncherView {

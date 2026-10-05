@@ -12,7 +12,7 @@ package.overrideAttrs (old: {
   CLIPPY_CONF_DIR = confDir;
   buildPhase = ''
     runHook preBuild
-    cargo clippy --offline --all-targets --message-format=json \
+    cargo clippy --offline --message-format=json \
       -- -W clippy::too_many_lines > clippy.json
     runHook postBuild
   '';

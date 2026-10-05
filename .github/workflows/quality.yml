@@ -25,5 +25,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Evaluate the flake
         run: nix flake check --no-build
+      - name: Formatting (nixfmt)
+        run: nix fmt && git diff --exit-code
       - name: Quality gates
         run: nix run .#quality

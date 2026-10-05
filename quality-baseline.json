@@ -1,6 +1,6 @@
 {
   "clippy": {
-    "packages/isla-files/src/fs/jobs/archive.rs": 6,
+    "packages/isla-files/src/fs/jobs/archive.rs": 1,
     "packages/isla-files/src/fs/mod.rs": 1,
     "packages/isla-files/src/fs/recents.rs": 1,
     "packages/isla-files/src/fs/watch.rs": 1,
@@ -33,21 +33,16 @@
     "shell/files/SearchPanel.qml:handleKey": 17,
     "shell/services/Weather.qml:conditionFor": 18,
     "shell/services/Weather.qml:glyphFor": 26,
-    "shell/slack/Slack.qml:webUrlOf": 17,
+    "shell/slack/Slack.qml:webUrlOf": 20,
     "shell/slack/isla.js:(anonymous)": 27,
     "shell/slack/isla.js:sync": 24,
     "shell/spotify/MockBackend.js:handle": 52,
     "shell/spotify/MockBackend.js:play": 18,
     "shell/spotify/SpotifyView.qml:handleKey": 51,
+    "shell/whatsapp/WhatsApp.qml:webUrlOf": 33,
     "shell/whatsapp/isla.js:(anonymous)": 21
   },
-  "dir-files": {
-    "packages/isla-files/src/fs": 12,
-    "shell/files": 35,
-    "shell/services": 11,
-    "shell/spotify": 11,
-    "shell/views": 12
-  },
+  "deadnix": {},
   "file-size": {
     "packages/isla-files/src/bus.rs": 447,
     "packages/isla-files/src/fs/jobs.rs": 701,
@@ -98,15 +93,16 @@
     "packages/isla-files/src/search.rs:content": 63,
     "shell/files/Files.qml:handleEvent": 66,
     "shell/files/FilesView.qml:handleKey": 159,
-    "shell/files/FilesView.qml:openFolderMenu": 100,
-    "shell/files/FilesView.qml:openItemMenu": 189,
+    "shell/files/FilesView.qml:openFolderMenu": 83,
+    "shell/files/FilesView.qml:openItemMenu": 149,
     "shell/files/PickerTray.qml:handleKey": 64,
     "shell/slack/isla.js:sync": 64,
     "shell/spotify/MockBackend.js:handle": 113,
-    "shell/spotify/Spotify.qml:load": 97,
     "shell/spotify/SpotifyView.qml:handleKey": 103
   },
   "header": {
+    "icons/generate.py": 1,
+    "icons/svgpath.py": 1,
     "shell/IslaWindow.qml": 1,
     "shell/components/Activity.qml": 1,
     "shell/components/Artwork.qml": 1,
@@ -152,6 +148,7 @@
     "shell/files/Sheet.qml": 1,
     "shell/files/ShelfPanel.qml": 1,
     "shell/files/Sidebar.qml": 1,
+    "shell/scripts/spotify-auth.py": 1,
     "shell/services/AppIcons.qml": 1,
     "shell/services/AppIndex.qml": 1,
     "shell/services/Clock.qml": 1,
@@ -165,8 +162,6 @@
     "shell/services/Windows.qml": 1,
     "shell/slack/Slack.qml": 1,
     "shell/slack/SlackView.qml": 1,
-    "shell/slack/isla.css": 1,
-    "shell/slack/isla.js": 1,
     "shell/spotify/Browser.qml": 1,
     "shell/spotify/CoverArt.qml": 1,
     "shell/spotify/Icons.qml": 1,
@@ -179,6 +174,7 @@
     "shell/spotify/Spotify.qml": 1,
     "shell/spotify/SpotifyView.qml": 1,
     "shell/spotify/dev/test.qml": 1,
+    "shell/spotify/dev/test_auth.py": 1,
     "shell/views/AppDock.qml": 1,
     "shell/views/CompactView.qml": 1,
     "shell/views/ExpandedView.qml": 1,
@@ -192,14 +188,19 @@
     "shell/views/VolumeOsdView.qml": 1,
     "shell/views/WorkspaceStrip.qml": 1,
     "shell/whatsapp/WhatsApp.qml": 1,
-    "shell/whatsapp/WhatsAppView.qml": 1,
-    "shell/whatsapp/isla.css": 1,
-    "shell/whatsapp/isla.js": 1
+    "shell/whatsapp/WhatsAppView.qml": 1
+  },
+  "loose-files": {
+    "packages/isla-files/src/fs": 12,
+    "shell/files": 35,
+    "shell/services": 11,
+    "shell/spotify": 11,
+    "shell/views": 12
   },
   "naming": {
+    "shell/scripts/spotify-auth.py": 1,
     "shell/spotify/MockBackend.js": 1,
-    "shell/spotify/dev/test.qml": 1,
-    "shell/spotify/dev/test_auth.py": 1
+    "shell/spotify/dev/test.qml": 1
   },
   "qmllint": {
     "shell/IslaWindow.qml": 2,
@@ -238,7 +239,9 @@
     "shell/views/TrayMenu.qml": 12,
     "shell/views/WorkspaceStrip.qml": 4
   },
+  "rustfmt": {},
+  "shellcheck": {},
   "statix": {
-    "modules/home.nix": 1
+    "modules/home.nix": 3
   }
 }

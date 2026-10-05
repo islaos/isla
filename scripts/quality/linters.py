@@ -1,160 +1,165 @@
-# External linters, each reduced to a warning count per file.
+# Linter adapters: run each external linter and count its findings per file.
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 from collections import Counter
+from pathlib import Path
 
-import config
+import qml_imports
 
-SLOW = {"qmllint", "clippy"}
-SINGLETON = re.compile(r"^\s*pragma\s+Singleton\b", re.M)
-
-
-def run(cmd, root, ok=(0, 1)):
-    proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
-    if proc.returncode not in ok:
-        raise SystemExit(f"{cmd[0]} failed ({proc.returncode}):\n{proc.stderr}{proc.stdout}")
-    return proc
+from repo import Repo
 
 
-def by_ext(sources, *exts):
-    return [p for p in sources if config.ext(p) in exts]
+class LinterError(Exception):
+    """A linter could not run or produced output the checker cannot read."""
 
 
-def nixfmt(root, sources, _cfg):
-    files = by_ext(sources, "nix")
-    err = run(["nixfmt", "--check", *files], root).stderr if files else ""
-    return {m: 1 for m in re.findall(r"^(.+): not formatted$", err, re.M)}
+def run_tool(repo: Repo, argv: list[str], cwd: Path | None = None) -> str:
+    try:
+        done = subprocess.run(argv, cwd=cwd or repo.root, capture_output=True, text=True)
+    except FileNotFoundError as err:
+        raise LinterError(f"{argv[0]} is not on PATH") from err
+    if done.returncode != 0 and not done.stdout.strip():
+        raise LinterError(f"{' '.join(argv[:3])} failed:\n{done.stderr.strip()}")
+    return done.stdout
 
 
-def statix(root, sources, _cfg):
-    found = {}
-    for path in by_ext(sources, "nix"):
-        out = run(["statix", "check", "-o", "json", path], root).stdout.strip()
-        if out:
-            found[path] = len(json.loads(out)["report"])
-    return found
+def json_stream(text: str):
+    """Parse concatenated or line-separated JSON documents."""
+    decoder = json.JSONDecoder()
+    i = 0
+    while (i := skip_space(text, i)) < len(text):
+        value, i = decoder.raw_decode(text, i)
+        yield value
 
 
-def deadnix(root, sources, _cfg):
-    files = by_ext(sources, "nix")
-    out = run(["deadnix", "-o", "json", *files], root).stdout if files else ""
-    reports = [json.loads(line) for line in out.splitlines() if line.strip()]
-    return {r["file"]: len(r["results"]) for r in reports if r["results"]}
+def skip_space(text: str, i: int) -> int:
+    while i < len(text) and text[i].isspace():
+        i += 1
+    return i
 
 
-def shellcheck(root, sources, _cfg):
-    files = by_ext(sources, "sh")
-    out = run(["shellcheck", "-f", "json1", *files], root).stdout if files else ""
-    return dict(Counter(c["file"] for c in json.loads(out or "{}").get("comments", [])))
+def relative(repo: Repo, name: str, base: Path | None = None) -> str:
+    path = Path(name) if Path(name).is_absolute() else (base or repo.root) / name
+    return os.path.relpath(path.resolve(), repo.root.resolve())
 
 
-def rustfmt(root, _sources, cfg):
-    found = Counter()
-    for crate in cfg.get("rust", {}).get("crates", []):
-        manifest = os.path.join(crate, "Cargo.toml")
-        out = run(["cargo", "fmt", "--check", "--manifest-path", manifest], root).stdout
-        for path in re.findall(r"^Diff in (.+?)(?::\d+:| at line \d+:)", out, re.M):
-            found[os.path.relpath(path, root)] += 1
-    return dict(found)
+def args(repo: Repo, linter: str) -> list[str]:
+    return list(repo.config.get("linter_args", {}).get(linter, []))
 
 
-def clippy(root, _sources, cfg):
-    """Reads the reports the flake builds (clippy.nix): crate=report;..."""
+def files_for(repo: Repo, linter: str, lang: str) -> list[str]:
+    return sorted(p for p, kind in repo.checked(linter).items() if kind == lang)
+
+
+def statix(repo: Repo) -> Counter:
+    out = run_tool(repo, ["statix", "check", "-o", "json", *args(repo, "statix"), "."])
+    counts: Counter = Counter()
+    for doc in json_stream(out):
+        for report in doc.get("report", []):
+            counts[relative(repo, doc["file"])] += len(report.get("diagnostics", [])) or 1
+    return counts
+
+
+def deadnix(repo: Repo) -> Counter:
+    files = files_for(repo, "deadnix", "nix")
+    out = run_tool(repo, ["deadnix", "-o", "json", *args(repo, "deadnix"), *files]) if files else ""
+    return Counter({relative(repo, d["file"]): len(d["results"]) for d in json_stream(out)})
+
+
+def shellcheck(repo: Repo) -> Counter:
+    files = files_for(repo, "shellcheck", "shell")
+    out = run_tool(repo, ["shellcheck", "-f", "json1", *args(repo, "shellcheck"), *files]) if files else ""
+    comments = json.loads(out)["comments"] if out else []
+    return Counter(relative(repo, c["file"]) for c in comments)
+
+
+def qmllint(repo: Repo) -> Counter:
+    files = files_for(repo, "qmllint", "qml")
+    if not files:
+        return Counter()
+    filters = qmllint_filters(repo)
+    with tempfile.TemporaryDirectory() as tmp:
+        where = qml_imports.mirror(repo, files, Path(tmp))
+        paths = [a for p in [tmp, *qml_imports.import_paths()] for a in ("-I", p)]
+        argv = ["qmllint", "--json", "-", *paths, *args(repo, "qmllint"), *where.values()]
+        out = run_tool(repo, argv, cwd=Path(tmp))
+    back = {os.path.normpath(v): k for k, v in where.items()}
+    counts: Counter = Counter()
+    for entry in json.loads(out).get("files", []):
+        found = [
+            w
+            for w in entry.get("warnings", [])
+            if w.get("type") != "info" and not any(f.search(w.get("message", "")) for f in filters)
+        ]
+        if found:
+            name = os.path.normpath(os.path.join(tmp, entry["filename"]))
+            counts[back.get(name) or relative(repo, entry["filename"])] += len(found)
+    return counts
+
+
+def qmllint_filters(repo: Repo) -> list[re.Pattern]:
+    """`[[qmllint_filter]]` patterns dropping tool noise, each with a reason."""
+    out = []
+    for entry in repo.config.get("qmllint_filter", []):
+        if "pattern" not in entry or not str(entry.get("reason", "")).strip():
+            raise LinterError(f"qmllint_filter needs `pattern` and a one-line `reason`: {entry}")
+        out.append(re.compile(entry["pattern"]))
+    return out
+
+
+def crates(repo: Repo) -> list[str]:
+    return list(repo.config.get("rust_crates", []))
+
+
+def clippy_output(repo: Repo, crate: str) -> str:
+    """A report built by Nix (QUALITY_CLIPPY_REPORTS=crate=file;...), else a live run."""
     env = os.environ.get("QUALITY_CLIPPY_REPORTS", "")
     reports = dict(item.split("=", 1) for item in env.split(";") if item)
-    found = Counter()
-    for crate in cfg.get("rust", {}).get("crates", []):
-        if crate not in reports:
-            raise SystemExit(f"clippy: no report for {crate}; run `nix run .#quality`")
-        seen = set()
-        with open(reports[crate], encoding="utf-8") as f:
-            for line in f:
-                for key in clippy_warnings(line):
-                    if key not in seen:
-                        seen.add(key)
-                        found[os.path.join(crate, key[0])] += 1
-    return dict(found)
+    if crate in reports:
+        return Path(reports[crate]).read_text(encoding="utf-8")
+    argv = ["cargo", "clippy", "--quiet", "--message-format=json", *args(repo, "clippy")]
+    return run_tool(repo, argv, cwd=repo.root / crate)
 
 
-def clippy_warnings(line):
-    msg = json.loads(line) if line.startswith("{") else {}
-    if msg.get("reason") != "compiler-message":
-        return []
-    diag = msg["message"]
-    spans = [s for s in diag["spans"] if s["is_primary"]]
-    if diag["level"] not in ("warning", "error") or not spans:
-        return []
-    code = (diag.get("code") or {}).get("code", "")
-    return [(spans[0]["file_name"], spans[0]["line_start"], code, diag["message"])]
+def clippy(repo: Repo) -> Counter:
+    counts: Counter = Counter()
+    for crate in crates(repo):
+        for doc in json_stream(clippy_output(repo, crate)):
+            message = doc.get("message") or {}
+            spans = [s for s in message.get("spans", []) if s.get("is_primary")]
+            if doc.get("reason") == "compiler-message" and spans and message.get("level") in ("warning", "error"):
+                counts[relative(repo, spans[0]["file_name"], repo.root / crate)] += 1
+    return counts
 
 
-def qmllint(root, sources, cfg):
-    files = by_ext(sources, "qml")
-    if not files:
-        return {}
-    opts = cfg.get("qmllint", {})
-    paths = [p for p in os.environ.get("QUALITY_QML_IMPORT_PATHS", "").split(":") if p]
-    if not paths or not shutil.which("qmllint"):
-        raise SystemExit("qmllint: no QML import paths; run `nix run .#quality`")
-    with tempfile.TemporaryDirectory() as tmp:
-        where = mirror(root, files, opts.get("modules", {}), tmp)
-        args = ["qmllint", "--json", os.path.join(tmp, "out.json")]
-        for p in [tmp, *paths]:
-            args += ["-I", p]
-        run([*args, *where.values()], tmp, ok=(0, 1, 255))
-        with open(os.path.join(tmp, "out.json"), encoding="utf-8") as f:
-            report = json.load(f)
-    back = {v: k for k, v in where.items()}
-    filters = [re.compile(f["pattern"]) for f in opts.get("filter", [])]
-    found = Counter()
-    for entry in report["files"]:
-        for w in entry["warnings"]:
-            if w["type"] != "info" and not any(r.search(w["message"]) for r in filters):
-                found[back[os.path.normpath(os.path.join(tmp, entry["filename"]))]] += 1
-    return dict(found)
+def rustfmt(repo: Repo) -> Counter:
+    counts: Counter = Counter()
+    for crate in crates(repo):
+        out = run_tool(repo, ["cargo", "fmt", "--", "--check", "-l"], cwd=repo.root / crate)
+        counts.update(relative(repo, line, repo.root / crate) for line in out.splitlines() if line.strip())
+    return counts
 
 
-def mirror(root, files, modules, tmp):
-    """Copies each module root to <tmp>/<prefix> with a generated qmldir per
-    directory, so `import <prefix>.dir` and singletons resolve as at runtime.
-    Returns the path qmllint sees for each file."""
-    where = {p: os.path.join(root, p) for p in files}
-    for prefix, src in modules.items():
-        dest = os.path.join(tmp, *prefix.split("."))
-        shutil.copytree(os.path.join(root, src), dest, symlinks=True)
-        for d, _, names in os.walk(dest):
-            qml = sorted(n for n in names if n.endswith(".qml") and n[0].isupper())
-            write_qmldir(d, qml, prefix, dest)
-        for p in files:
-            if p.startswith(src.rstrip("/") + "/"):
-                where[p] = os.path.join(dest, os.path.relpath(p, src))
-    return where
-
-
-def write_qmldir(d, names, prefix, dest):
-    qmldir = os.path.join(d, "qmldir")
-    if os.path.exists(qmldir):
-        return
-    rel = os.path.relpath(d, dest)
-    lines = [f"module {prefix}" + ("" if rel == "." else "." + rel.replace(os.sep, "."))]
-    for name in names:
-        with open(os.path.join(d, name), encoding="utf-8", errors="replace") as f:
-            single = "singleton " if SINGLETON.search(f.read()) else ""
-        lines.append(f"{single}{name[:-4]} 1.0 {name}")
-    with open(qmldir, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-
-ALL = {
-    "qmllint": qmllint,
-    "clippy": clippy,
-    "rustfmt": rustfmt,
-    "nixfmt": nixfmt,
+LINTERS = {
     "statix": statix,
     "deadnix": deadnix,
     "shellcheck": shellcheck,
+    "qmllint": qmllint,
+    "clippy": clippy,
+    "rustfmt": rustfmt,
 }
+
+
+def run(repo: Repo, names: list[str]) -> dict[str, dict[str, int]]:
+    results = {}
+    for name in names:
+        if name not in LINTERS:
+            raise LinterError(f"unknown linter `{name}` in config (known: {', '.join(LINTERS)})")
+        counts = LINTERS[name](repo)
+        results[name] = {
+            p: n for p, n in counts.items() if p in repo.sources and not repo.exempt(name, p)
+        }
+    return results

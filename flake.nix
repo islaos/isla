@@ -34,7 +34,9 @@
           isla-sandbox = pkgs.callPackage ./sandbox { };
 
           # The full checker, see scripts/quality and AGENTS.md, "Code quality".
-          quality = pkgs.callPackage ./scripts/quality {
+          quality = import ./scripts/quality {
+            inherit pkgs;
+            configFile = ./.quality.toml;
             # What qmllint resolves imports against. Plain quickshell: the
             # webengine patch only touches startup, not the QML types, and
             # the plain build comes from the binary cache instead of CI.
@@ -78,12 +80,24 @@
         system: pkgs: {
           pre-commit = git-hooks.lib.${system}.run {
             src = ./.;
-            hooks.quality = {
-              enable = true;
-              name = "quality";
-              entry = "${lib.getExe (pkgs.callPackage ./scripts/quality { })} --fast";
-              pass_filenames = false;
-              always_run = true;
+            hooks = {
+              nixfmt.enable = true;
+              # statix, deadnix, shellcheck and rustfmt run inside the
+              # checker, which ratchets their findings against the baseline.
+              quality = {
+                enable = true;
+                name = "quality";
+                entry = "${
+                  lib.getExe (
+                    import ./scripts/quality {
+                      inherit pkgs;
+                      configFile = ./.quality.toml;
+                    }
+                  )
+                } --fast";
+                pass_filenames = false;
+                always_run = true;
+              };
             };
           };
         }

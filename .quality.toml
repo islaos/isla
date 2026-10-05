@@ -1,0 +1,61 @@
+# Config for the quality checker in scripts/quality (`nix run .#quality`).
+# The checker is shared with other repos; only this file differs between them.
+
+# Source languages: file size, naming, header and index rules apply to these.
+languages = ["qml", "rust", "js", "css", "nix", "shell", "python"]
+
+# Linters run and ratcheted per file. `slow_linters` are skipped by `--fast`
+# (the pre-commit hook) and only run in CI. nixfmt runs as its own hook.
+linters = ["qmllint", "clippy", "rustfmt", "statix", "deadnix", "shellcheck"]
+slow_linters = ["qmllint", "clippy"]
+
+# Cargo crates for clippy and rustfmt. The flake builds the clippy report
+# offline (scripts/quality/clippy.nix) and passes it in.
+rust_crates = ["packages/isla-files"]
+
+# Quickshell resolves `import qs.<dir>` to the config directory: qmllint gets
+# a copy of shell/ as module `qs`, with a qmldir per directory.
+qml_modules = { qs = "shell" }
+
+baseline = "quality-baseline.json"
+index = "INDEX.md"
+
+[limits]
+code_lines = 250
+function_lines = 60
+complexity = 15
+loose_files = 10
+
+# Every exemption carries a one-line reason. `rules` defaults to every rule.
+[[exempt]]
+path = "icons/glyphs"
+rules = ["loose-files"]
+reason = "icon assets: one SVG glyph per app"
+
+[[exempt]]
+path = "icons/*/scalable"
+rules = ["loose-files"]
+reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
+
+[[exempt]]
+path = "icons/*/small"
+rules = ["loose-files"]
+reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
+
+# Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
+# runtime, qmllint just cannot see them. Each filter drops matching messages.
+[[qmllint_filter]]
+pattern = 'incomplete type "FileViewAdapter"'
+reason = "Quickshell.Io does not export FileView's adapter type to qmltypes"
+
+[[qmllint_filter]]
+pattern = 'Type QProcess::ExitStatus of parameter'
+reason = "Quickshell.Io Process.exited uses QProcess::ExitStatus, absent from qmltypes"
+
+[[qmllint_filter]]
+pattern = 'Type "BluetoothAdapter" of property "defaultAdapter" not found'
+reason = "Quickshell.Bluetooth registers BluetoothAdapter without a qmltypes entry"
+
+[[qmllint_filter]]
+pattern = 'Type PanelWindow is not creatable'
+reason = "Quickshell registers PanelWindow through a proxy qmllint reads as uncreatable"

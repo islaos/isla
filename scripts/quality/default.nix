@@ -1,42 +1,39 @@
-# The quality checker as one command, `quality`, with every tool it calls.
-# Without qmlImportPaths and clippyReports it only runs `quality --fast`
-# (the pre-commit hook); the full app gets both from the flake.
+# Packages the quality checker with the linters the repo's .quality.toml names.
+# Optional: `qmlImportPaths` (QML dirs qmllint resolves imports against) and
+# `clippyReports` (crate -> clippy JSON built offline by ./clippy.nix).
 {
-  lib,
-  writeShellApplication,
-  python3,
-  git,
-  tokei,
-  statix,
-  deadnix,
-  shellcheck,
-  nixfmt,
-  cargo,
-  rustfmt,
-  qt6,
+  pkgs,
+  configFile,
   qmlImportPaths ? [ ],
   clippyReports ? { },
 }:
 let
-  src = lib.fileset.toSource {
-    root = ./.;
-    fileset = lib.fileset.fileFilter (file: file.hasExt "py") ./.;
+  inherit (pkgs) lib;
+  config = builtins.fromTOML (builtins.readFile configFile);
+  toolsFor = {
+    statix = [ pkgs.statix ];
+    deadnix = [ pkgs.deadnix ];
+    shellcheck = [ pkgs.shellcheck ];
+    qmllint = [ pkgs.qt6.qtdeclarative ];
+    clippy = [
+      pkgs.cargo
+      pkgs.clippy
+      pkgs.rustc
+    ];
+    rustfmt = [
+      pkgs.cargo
+      pkgs.rustfmt
+    ];
   };
 in
-writeShellApplication {
+pkgs.writeShellApplication {
   name = "quality";
   runtimeInputs = [
-    (python3.withPackages (ps: [ ps.lizard ]))
-    git
-    tokei
-    statix
-    deadnix
-    shellcheck
-    nixfmt
-    cargo
-    rustfmt
+    (pkgs.python3.withPackages (ps: [ ps.lizard ]))
+    pkgs.tokei
+    pkgs.git
   ]
-  ++ lib.optional (qmlImportPaths != [ ]) qt6.qtdeclarative;
+  ++ lib.concatMap (linter: toolsFor.${linter}) (config.linters or [ ]);
   runtimeEnv = {
     QUALITY_QML_IMPORT_PATHS = lib.concatStringsSep ":" qmlImportPaths;
     QUALITY_CLIPPY_REPORTS = lib.concatStringsSep ";" (
@@ -44,7 +41,6 @@ writeShellApplication {
     );
   };
   text = ''
-    exec python3 ${src}/check.py "$@"
+    exec python3 -B ${./.}/main.py "$@"
   '';
-  meta.description = "Isla quality gates: structure rules and linters, ratcheted";
 }

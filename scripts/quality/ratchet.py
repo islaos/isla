@@ -1,49 +1,64 @@
-# The baseline: known violations may stay, but only ever shrink.
+# Ratchet: compare current violations with quality-baseline.json, which may only shrink.
 import json
-import os
+from pathlib import Path
 
-BASELINE = "quality-baseline.json"
+Violations = dict[str, dict[str, int]]
 
-
-def load(root):
-    path = os.path.join(root, BASELINE)
-    if not os.path.exists(path):
-        return None
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+UPDATE_HINT = "run `nix run .#quality -- --update-baseline`"
 
 
-def save(root, baseline):
-    clean = {rule: dict(sorted(v.items())) for rule, v in sorted(baseline.items()) if v}
-    with open(os.path.join(root, BASELINE), "w", encoding="utf-8") as f:
-        json.dump(clean, f, indent=2, sort_keys=True)
-        f.write("\n")
+def load(path: Path) -> Violations:
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def compare(baseline, current):
-    """(kind, rule, key, now, before) for every difference, kind being
-    `new` or `worse` (blocking) or `better` (the baseline must shrink).
-    Only the rules in `current` (the ones that ran) are compared."""
+def save(path: Path, baseline: Violations) -> None:
+    ordered = {rule: dict(sorted(entries.items())) for rule, entries in sorted(baseline.items())}
+    path.write_text(json.dumps(ordered, indent=2) + "\n", encoding="utf-8")
+
+
+def regressions(current: Violations, baseline: Violations) -> list[str]:
+    """New violations and baselined values that got worse."""
     out = []
-    for rule, now in sorted(current.items()):
-        before = baseline.get(rule, {})
-        for key in sorted(set(now) | set(before)):
-            n, b = now.get(key, 0), before.get(key, 0)
-            if key not in before:
-                out.append(("new", rule, key, n, None))
-            elif n > b:
-                out.append(("worse", rule, key, n, b))
-            elif n < b:
-                out.append(("better", rule, key, n, b))
+    for rule, entries in sorted(current.items()):
+        known = baseline.get(rule, {})
+        for key, value in sorted(entries.items()):
+            if key not in known:
+                out.append(f"{rule}: {key} = {value} (new violation)")
+            elif value > known[key]:
+                out.append(f"{rule}: {key} worsened {known[key]} -> {value}")
     return out
 
 
-def shrink(baseline, current):
-    """The baseline lowered to `current`; refuses anything new or worse."""
-    blocking = [d for d in compare(baseline, current) if d[0] != "better"]
-    if blocking:
-        return None, blocking
-    merged = dict(baseline)
+def improvements(current: Violations, baseline: Violations) -> list[str]:
+    """Baselined entries that are fixed or better, so the baseline must shrink."""
+    out = []
+    for rule in sorted(current):
+        now = current[rule]
+        for key, old in sorted(baseline.get(rule, {}).items()):
+            value = now.get(key, 0)
+            if value < old:
+                state = "fixed" if value == 0 else f"{old} -> {value}"
+                out.append(f"{rule}: {key} improved ({state}); {UPDATE_HINT}")
+    return out
+
+
+def stray_rules(baseline: Violations, known_rules: set[str]) -> list[str]:
+    return [
+        f"baseline rule `{rule}` is not checked here; remove it from the baseline"
+        for rule in sorted(set(baseline) - known_rules)
+        if baseline[rule]
+    ]
+
+
+def shrink(current: Violations, baseline: Violations) -> Violations:
+    """Lower or drop baselined entries for the rules that ran; never add or raise."""
+    updated = {rule: dict(entries) for rule, entries in baseline.items()}
     for rule, now in current.items():
-        merged[rule] = {k: v for k, v in now.items() if k in baseline.get(rule, {})}
-    return merged, []
+        kept = {}
+        for key, old in baseline.get(rule, {}).items():
+            if now.get(key, 0) > 0:
+                kept[key] = min(old, now[key])
+        updated[rule] = kept
+    return updated

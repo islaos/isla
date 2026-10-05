@@ -21,7 +21,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
 |`docs/sandbox.md`|how to test|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
-|`quality.toml`|its settings: limits, exemptions, qmllint filters|
+|`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|
 |`INDEX.md`|generated map of the source files|
 
@@ -55,19 +55,23 @@ To try uncommitted changes in the real session, the user runs
 ## Code quality
 
 `nix run .#quality` runs every gate; CI (`.github/workflows/quality.yml`) runs
-it on pushes to `main` and `ci/*` branches and on pull requests to `main`.
-The pre-commit hook runs `quality --fast`: everything but qmllint and clippy.
+it, plus a `nix fmt` check, on pushes to `main` and `ci/*` branches and on
+pull requests to `main`. The pre-commit hook runs nixfmt and
+`quality --fast` (everything but qmllint and clippy). The checker in
+`scripts/quality` is shared with other repos; only `.quality.toml` differs.
 
-- Files: at most 250 code lines (tokei) and 10 files per directory (icon
-  directories exempt, see `quality.toml`).
+- Files: at most 250 code lines (tokei) and 10 loose files per directory
+  (icon directories exempt, see `.quality.toml`).
 - Functions: at most 60 code lines and complexity 15 (lizard for Rust, JS,
   Python; QML `function` bodies and `onFoo: { ... }` handlers too).
-- Names: `PascalCase.qml`, `snake_case.rs`, `kebab-case` for everything else.
+- Names: `PascalCase.qml`, `snake_case` for Rust and Python, `kebab-case`
+  for everything else.
 - Every source file starts with a one-line comment saying what it does
   (after any shebang or pragma). `INDEX.md` is built from these; run
   `nix run .#quality -- --write-index` after adding, moving or
   re-describing a file.
-- Linters: qmllint, clippy, rustfmt, nixfmt, statix, deadnix, shellcheck.
+- Linters: qmllint, clippy, rustfmt, statix, deadnix, shellcheck (ratcheted
+  per file), nixfmt (must be clean).
 
 The ratchet: `quality-baseline.json` lists the violations that predate the
 gates. The check fails on any new violation, on a listed one getting worse,

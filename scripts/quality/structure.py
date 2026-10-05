@@ -1,109 +1,133 @@
-# Structure rules: files per directory, naming, file headers and INDEX.md.
-import os
+# Structure rules: loose files per directory, naming conventions, file headers, INDEX.md.
+import posixpath
 import re
 from collections import Counter
 
-import config
+from repo import Repo, ancestors
 
-KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-SNAKE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
-PASCAL = re.compile(r"^[A-Z][A-Za-z0-9]*$")
-INDEX = "INDEX.md"
+KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+PASCAL = re.compile(r"[A-Z][A-Za-z0-9]*")
+SNAKE = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*")
+
+UPPER_DOCS = {
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "DESIGN.md",
+    "PROTOCOL.md",
+    "INDEX.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+}
+QML_SPECIAL = {"shell.qml", "qmldir"}
+
+# Languages whose file stem follows its own convention; everything else is kebab-case.
+# Python modules must be importable, so snake_case (`__init__.py` included).
+STEM_RULES = {"qml": PASCAL, "rust": SNAKE, "go": SNAKE, "python": SNAKE}
+
+COMMENT_MARKERS = {
+    "nix": ("#",),
+    "shell": ("#",),
+    "python": ("#",),
+    "lua": ("--",),
+    "js": ("//", "/*"),
+    "ts": ("//", "/*"),
+    "go": ("//", "/*"),
+    "css": ("/*",),
+    "qml": ("//", "/*"),
+    "rust": ("//", "/*"),
+}
+PREAMBLE = re.compile(r"#!|pragma\s|//@ ?pragma\s|//go:build|// \+build|.*SPDX-License-Identifier|#\s*-\*-")
 
 
-def dir_files(root, files, limit):
-    counts = Counter(os.path.dirname(p) or "." for p in files if not config.is_dir(root, p))
-    return {d: n for d, n in counts.items() if n > limit}
+def loose_files(repo: Repo) -> dict[str, int]:
+    counts = Counter(
+        posixpath.dirname(p) or "."
+        for p in repo.files
+        if not posixpath.basename(p).startswith(".")
+    )
+    limit = repo.limits["loose_files"]
+    return {
+        d: n for d, n in counts.items() if n > limit and not repo.exempt("loose-files", d)
+    }
 
 
-def naming(root, files, cfg):
-    rules = cfg.get("naming", {})
-    allow = set(rules.get("allow", []))
-    dirs = {os.path.dirname(p) for p in files} | {p for p in files if config.is_dir(root, p)}
-    dirs.discard("")
-    found = {}
-    for d in list(dirs):
-        while d:
-            dirs.add(d)
-            d = os.path.dirname(d)
-    for d in dirs:
-        if not KEBAB.match(os.path.basename(d)):
-            found[d] = 1
-    for p in files:
-        name = os.path.basename(p)
-        if name in allow or config.is_dir(root, p):
+def file_name_ok(name: str, lang: str | None) -> bool:
+    if name in UPPER_DOCS or name in QML_SPECIAL:
+        return True
+    parts = name.lstrip(".").split(".")
+    rule = STEM_RULES.get(lang or "")
+    if rule is None:
+        return all(KEBAB.fullmatch(part) for part in parts)
+    stem = parts[0].strip("_") if lang == "python" else parts[0]
+    return bool(rule.fullmatch(stem))
+
+
+def naming(repo: Repo) -> dict[str, int]:
+    bad = {}
+    dirs = set()
+    for path in repo.files:
+        dirs.update(ancestors(path)[1:])
+        lang = repo.sources.get(path)
+        if lang is None and not path.endswith(".md"):
             continue
-        if not name_ok(name, rules):
-            found[p] = 1
-    return found
+        if not file_name_ok(posixpath.basename(path), lang):
+            bad[path] = 1
+    for directory in dirs:
+        if not KEBAB.fullmatch(posixpath.basename(directory).lstrip(".")):
+            bad[directory] = 1
+    return {p: v for p, v in bad.items() if not repo.exempt("naming", p)}
 
 
-def name_ok(name, rules):
-    stem, ext = name.split(".", 1)[0], config.ext(name)
-    if ext in rules.get("pascal", []):
-        return bool(PASCAL.match(stem))
-    if ext in rules.get("snake", []):
-        return bool(SNAKE.match(stem))
-    return bool(KEBAB.match(stem))
+def comment_body(line: str, lang: str) -> str | None:
+    """The text of `line` if it is a comment in `lang`, else None."""
+    marker = next((m for m in COMMENT_MARKERS[lang] if line.startswith(m)), None)
+    if marker is None:
+        return None
+    return line[len(marker) :].removesuffix("*/").lstrip("!*/#- ").strip()
 
 
-def header(root, path, cfg):
-    """The file's one-line description, or None when it has no header comment."""
-    src = cfg["source"]
-    markers = src["headers"][config.ext(path)]
-    skip = [re.compile(r) for r in src.get("preamble", [])]
-    with open(os.path.join(root, path), encoding="utf-8", errors="replace") as f:
-        for line in f:
-            text = line.strip()
-            if any(r.search(line) for r in skip):
-                continue
-            return describe(text, markers)
-    return None
+def header_line(text: str, lang: str) -> str | None:
+    """The one-line description a file opens with, or None if it has none."""
+    lines = [line.strip() for line in text.splitlines()]
+    i = 0
+    while i < len(lines) and PREAMBLE.match(lines[i]):
+        i += 1
+        while i < len(lines) and not lines[i]:
+            i += 1
+    if i == len(lines):
+        return None
+    body = comment_body(lines[i], lang)
+    if body == "" and lines[i].startswith("/*") and i + 1 < len(lines):
+        # A doc block whose opener stands alone (`/**`): its first text line.
+        body = lines[i + 1].lstrip("*/ ").strip()
+    return body or None
 
 
-def describe(text, markers):
-    for marker in sorted(markers, key=len, reverse=True):
-        if text.startswith(marker):
-            desc = text[len(marker) :].strip()
-            for tail in ("*/", '"""', "'''", "-->"):
-                desc = desc.removesuffix(tail).strip()
-            return desc or None
-    return None
+def headers(repo: Repo) -> dict[str, str | None]:
+    return {p: header_line(repo.text(p), lang) for p, lang in repo.checked("header").items()}
 
 
-def headers(root, sources, cfg):
-    """Descriptions by path (None when missing) and the missing-header violations."""
-    descs = {p: header(root, p, cfg) for p in sources}
-    return descs, {p: 1 for p, d in descs.items() if d is None}
+def missing_headers(found: dict[str, str | None]) -> dict[str, int]:
+    return {p: 1 for p, desc in found.items() if desc is None}
 
 
-def render_index(descs):
-    by_dir = {}
-    for path, desc in sorted(descs.items()):
-        by_dir.setdefault(os.path.dirname(path) or ".", []).append((path, desc))
+def render_index(found: dict[str, str | None]) -> str:
     lines = [
         "# Index",
         "",
-        "Map of the source files, one line each from the file's header comment.",
-        "Generated: run `nix run .#quality -- --write-index` after adding,",
-        "moving or re-describing a file. Do not edit by hand.",
+        "Agent map of the source tree: every source file with the one-line header",
+        "comment it opens with. Read this first to find where things live.",
+        "Generated by `nix run .#quality -- --write-index`; do not edit by hand.",
     ]
-    for d in sorted(by_dir):
-        lines += ["", f"## {d}", ""]
-        for path, desc in by_dir[d]:
-            lines.append(f"- `{os.path.basename(path)}`: {desc or '(no header yet)'}")
+    by_dir: dict[str, list[str]] = {}
+    for path in sorted(found):
+        by_dir.setdefault(posixpath.dirname(path) or ".", []).append(path)
+    for directory in sorted(by_dir):
+        lines += ["", f"## `{directory}`", ""]
+        for path in by_dir[directory]:
+            desc = found[path] or "*(no header yet)*"
+            desc = desc.replace("\u2014", "-").replace("\u2013", "-")
+            lines.append(f"- `{posixpath.basename(path)}`: {desc}")
     return "\n".join(lines) + "\n"
-
-
-def index_state(root, descs, write):
-    """Returns an error message when INDEX.md is stale (after rewriting it if asked)."""
-    want = render_index(descs)
-    path = os.path.join(root, INDEX)
-    have = open(path, encoding="utf-8").read() if os.path.exists(path) else None
-    if have == want:
-        return None
-    if write:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(want)
-        return None
-    return f"{INDEX} is stale: run `nix run .#quality -- --write-index`"

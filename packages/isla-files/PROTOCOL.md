@@ -1,0 +1,179 @@
+# isla-files protocol
+
+JSON lines over stdio. The island writes one request per line to the core's
+stdin; the core writes replies and events, one per line, to stdout. Logs go
+to stderr. Paths are absolute, UTF-8 (non UTF-8 names are skipped).
+Timestamps are Unix seconds. Sizes are bytes.
+
+```
+request  {"id": 7, "cmd": "list", "path": "/home/u"}
+reply    {"id": 7, "ok": true, "result": {...}}
+error    {"id": 7, "ok": false, "error": "No such file or directory"}
+event    {"event": "dirChanged", "path": "/home/u"}
+```
+
+Replies can arrive in any order. Work that takes time (copy, search,
+thumbnails, print, scan) replies at once with an id and reports through
+events.
+
+At start the core emits `{"event": "ready", "version": "0.1.0", "home": "/home/u"}`.
+
+## Entry
+
+Every file the core reports has this shape:
+
+```
+{"name": "a.png", "path": "/home/u/a.png", "parent": "/home/u",
+ "dir": false, "size": 1234, "mtime": 1700000000, "kind": "image",
+ "mime": "image/png", "hidden": false, "link": false,
+ "items": -1, "thumb": ""}
+```
+
+- `kind`: `folder image video audio pdf text code archive document
+  spreadsheet presentation font executable other`.
+- `items`: entry count of a directory (capped at 9999), -1 for files.
+- `thumb`: a valid cached freedesktop thumbnail path, or "" (ask `thumbs`).
+
+Some commands add fields (noted below).
+
+## Browsing
+
+| cmd | args | result |
+|---|---|---|
+| `places` | | `{"places": [Place], "trashCount": n}` |
+| `list` | `path`, `hidden` (bool) | `{"path", "entries": [Entry], "free", "total", "writable"}` |
+| `watch` | `paths` ([string]) | `{}`; replaces the watched set |
+| `stat` | `path` | Entry plus `mode` ("rwxr-xr-x"), `owner`, `group`, `atime`, `ctime` (change), `btime` (birth or 0), `target` (symlink target or "") |
+| `du` | `path` | `{"size", "files", "dirs"}` (recursive, may take a while) |
+| `readText` | `path`, `max` (bytes, default 65536) | `{"text", "truncated", "binary"}` |
+| `complete` | `prefix` ("~/Doc", "/us") | `{"dir", "matches": [Entry]}` directories first, at most 50 |
+
+`list` paths: an absolute directory, `recent:` (recent files, newest
+first, adds `used`), or `trash:` (adds `origin`, the original path, and
+`deleted`; `path` is the item inside the trash `files/` directory).
+
+Place: `{"name", "path", "icon", "kind", "device", "removable", "mounted",
+"canEject", "free", "total"}`; `kind` is `home recent user trash drive
+mount`; `icon` is one of `home recent desktop documents downloads music
+pictures screenshots videos public templates trash usb drive network`.
+Unmounted drives have `path` "" and `mounted` false.
+
+Events: `dirChanged {path}` (debounced 150 ms, for watched paths, also
+`trash:` when the trash changes), `placesChanged {}`.
+
+## Operations
+
+| cmd | args | result |
+|---|---|---|
+| `copy` | `sources`, `dest` (dir), `conflict` (`ask` default, `replace`, `skip`, `rename`) | `{"job"}` |
+| `move` | same as copy | `{"job"}` |
+| `trash` | `paths` | `{"job"}` |
+| `delete` | `paths` (forever; also items under `trash:`) | `{"job"}` |
+| `restore` | `paths` (items in the trash `files/` directory) | `{"job"}` |
+| `emptyTrash` | | `{"job"}` |
+| `rename` | `path`, `name` | `{"path"}` (error if the name exists) |
+| `mkdir` | `dir`, `name` | `{"path"}` (adds " 2", " 3" if taken) |
+| `newFile` | `dir`, `name` | `{"path"}` (empty file, same naming) |
+| `cancel` | `job` | `{}` |
+| `resolve` | `job`, `action` (`replace` `skip` `rename` `cancel`), `all` (bool) | `{}` |
+
+Job events:
+
+```
+{"event": "job", "job": 3, "kind": "copy", "state": "running",
+ "bytes": 1000, "totalBytes": 9000, "files": 1, "totalFiles": 4,
+ "current": "/src/b.png", "error": ""}
+```
+
+`state`: `running`, `conflict` (waiting for `resolve`), `done`, `failed`,
+`cancelled`. The last event of a job is `done`, `failed` or `cancelled`;
+`done` adds `"results": [paths created]`. A `conflict` event adds
+`"source": Entry, "target": Entry`.
+
+## Thumbnails
+
+| cmd | args | result |
+|---|---|---|
+| `thumbs` | `paths`, `size` (`large` 256 default, `x-large` 512) | `{}` |
+
+Each path then gets `{"event": "thumb", "path", "size", "thumb"}` with the
+PNG path, or `"thumb": ""` if none can be made (SVG included: QML draws SVG
+itself). Requests are queued; asking again for a queued path does not
+duplicate work.
+
+## Search, recents
+
+| cmd | args | result |
+|---|---|---|
+| `search` | `query`, `root` (default home), `content` (bool), `hidden` (bool), `limit` (default 200) | `{"search"}` |
+| `cancelSearch` | `search` | `{}` |
+| `recents` | `limit` (default 50) | `{"entries": [Entry + used]}` |
+
+Search events, batched every ~60 ms:
+
+```
+{"event": "searchResults", "search": 2, "hits": [Hit], "done": false}
+```
+
+Hit: Entry plus `score` (higher is better), `ranges` ([[start, end)] in
+Unicode code points, end exclusive, of the match in `name`), and for
+content hits `line` (text of the line, trimmed to 160 chars) and `lineNo`.
+Content hits (one per file, its first matching line) come after name hits
+and score lower. Hits are sorted within a batch only, so the UI sorts the
+whole list. The walk stops at `limit` in walk order. The final event has
+`done: true`.
+
+## Opening
+
+| cmd | args | result |
+|---|---|---|
+| `apps` | `path` | `{"mime", "apps": [{"id", "name", "icon", "default"}]}` |
+| `open` | `paths`, `app` (desktop id, optional: the default app) | `{}` |
+| `clipboard` | `paths`, `cut` (bool) | `{}` (text/uri-list on the Wayland clipboard) |
+| `copyText` | `text` | `{}` |
+| `mount` | `device` | `{"path"}` |
+| `unmount` | `device`, `eject` (bool) | `{}` |
+
+## Shelf
+
+| cmd | args | result |
+|---|---|---|
+| `shelf` | | `{"items": [Entry + from]}` |
+| `shelfAdd` | `paths` | same |
+| `shelfRemove` | `paths` | same |
+| `shelfClear` | | same |
+
+`from` is the parent directory, home shortened to `~`. Missing files are
+dropped. Every change emits `{"event": "shelfChanged", "items": [...]}`.
+
+## Print
+
+| cmd | args | result |
+|---|---|---|
+| `printers` | | `{"printers": [{"name", "info", "model", "state", "reasons", "default", "accepting"}]}` |
+| `printerOptions` | `printer` | `{"copies": [1, 99], "colors": ["color", "monochrome"], "sides": [...], "media": [...], "mediaDefault", "qualities": [...], "pageRanges": bool, "formats": [...]}` |
+| `print` | `printer`, `path`, `copies`, `pages` ("1-3,5" or ""), `color`, `sides`, `media`, `quality`, `hold` (bool) | `{"job"}` (CUPS job id) |
+| `printJobs` | `printer` | `{"jobs": [PrintJob]}` |
+| `cancelPrint` | `job` | `{}` |
+
+`state` of a printer: `idle`, `processing`, `stopped`. PrintJob:
+`{"job", "name", "state", "reasons", "printer"}` with `state` one of
+`pending held processing stopped canceled aborted completed`. After
+`print` the core polls the job and emits `{"event": "printJob", ...PrintJob}`
+on every change until it ends.
+
+## Scan
+
+| cmd | args | result |
+|---|---|---|
+| `scanners` | | `{"scanners": [{"name", "url", "model"}]}` (`url` is the eSCL root, e.g. `http://192.168.1.6:8080/eSCL`) |
+| `scannerCaps` | `url` | `{"model", "sources": ["platen"], "colors": ["color", "gray", "bw"], "resolutions": [75, 150, 300, 600], "formats": ["image/jpeg", "application/pdf"], "maxWidth", "maxHeight"}` (300 dpi units, as eSCL) |
+| `scannerStatus` | `url` | `{"state": "Idle" or "Processing", "adf": ""}` |
+| `scan` | `url`, `preview` (bool), `resolution`, `color`, `session` (id or 0 for a new one) | `{"session", "job"}` |
+| `scanFinish` | `session`, `dir`, `name`, `format` (`pdf`, `jpeg`, `png`) | `{"paths"}` |
+| `scanDiscard` | `session` | `{}` |
+
+Scan events: `{"event": "scanJob", "job", "session", "state", "page", "image", "error"}`
+with `state` `scanning`, `done` (`image` is the page JPEG in the cache),
+`failed`. A preview scan is a 75 dpi page in its own session that is not
+kept.

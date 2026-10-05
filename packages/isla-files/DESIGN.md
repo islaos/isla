@@ -1,0 +1,112 @@
+# Isla Files
+
+A file manager and file picker that lives inside the island. The UI is QML
+in `home/features/desktop/hyprland/isla/files/`; everything that touches the
+file system, devices or the network is `isla-files`, the Rust core in this
+directory. QML stays thin: it renders what the core reports and sends user
+intent back.
+
+## Shape
+
+```
+ Isla (Quickshell, QML)                    isla-files (Rust)
+ ┌───────────────────────────┐  stdin    ┌──────────────────────────────┐
+ │ files/Files.qml singleton │ ───────▶  │ main: line reader, dispatch  │
+ │  (Process, request/reply, │  JSON     │ fs: list, watch, jobs, trash │
+ │   events, shelf, places)  │  lines    │ thumbs, search, recents      │
+ │ FilesView  (Super+E)      │ ◀───────  │ places (user dirs, udisks2)  │
+ │ QuickLook, Search, Shelf  │  stdout   │ openwith (desktop entries)   │
+ │ PickerTray (WhatsApp)     │           │ print (IPP to CUPS)          │
+ │ PrintSheet, ScanView      │           │ scan (eSCL to the scanner)   │
+ └───────────────────────────┘           └──────────────────────────────┘
+```
+
+- Transport: JSON lines over the child's stdio (`PROTOCOL.md`). Files.qml
+  starts the core on first use (Super+E, a picker request, the shelf) and
+  keeps it for the session; it restarts it if it exits. Apps the core opens
+  run in their own `systemd-run --user --scope`, so restarting the island
+  (and with it the core) never takes them down.
+- The binary reaches the island through the `quickshell` unit's PATH
+  (`isla-files`); `ISLA_FILES_BIN` overrides it for development. When it is
+  missing, WhatsApp falls back to the GTK portal dialog.
+
+## Decisions
+
+- **Browse** is mock concept 5 (Desk): a full window in the pill, 1040x680
+  on a 1440p monitor, scaled by `height / 1440` (never below 0.85). Places,
+  path bar, list and grid, sorting, multi-select, context menu, keyboard
+  navigation, drag to move onto folders and places (Shift copies).
+- **Quick Look** (Space) is one component for browse, search and pick:
+  images (`Image`/`AnimatedImage`), video and audio (QtMultimedia, loaded
+  lazily so a Quickshell without it still runs), PDF (`QtQuick.Pdf`, ships
+  with QtWebEngine), text and code (`readText` from the core).
+- **Search** is concept 2 (Find): typing anywhere in Files opens it.
+  Filename search walks from the chosen root with `ignore` (gitignore and
+  hidden rules) and streams scored hits; content search uses the ripgrep
+  libraries (`grep-searcher`, `grep-regex`). `/` or `~` switches to path
+  mode with completion. Empty query shows recents (`recently-used.xbel`).
+- **Shelf** is concept 6: files collected from anywhere (Ctrl+D, drag onto
+  the shelf button, context menu), persisted by the core in
+  `$XDG_STATE_HOME/isla/shelf.json`; move or copy them all into the current
+  folder, put them on the clipboard as a file list, print them, clear.
+- **Pick in WhatsApp** is concept 4 (Tray), with the second body: a rounded
+  black panel under the WhatsApp pill joined by a neck, part of the same
+  layer surface (the input mask covers both shapes, the focus grab is the
+  same window). The page's `FileDialogRequest` stays pending while the tray
+  is up; Attach answers it with the picked paths in selection order, Esc
+  rejects it. The panel never tucks away. Accepted types filter the files
+  (MIME globs and extensions); shelf items come first; numbered selection;
+  big thumbnails for media; Space previews; folders navigate in place.
+  The GTK dialog stays only for folder uploads and when the core is
+  unavailable.
+- **Print** speaks IPP to the local CUPS (`localhost:631`) from Rust with a
+  small IPP codec: printers, their attributes (copies, color modes, sides,
+  media, quality, page ranges), Print-Job with the file (PDF, JPEG, PNG and
+  text go as is; other images convert to PNG natively; office documents
+  convert with `soffice --headless` when it is installed), job state polled
+  until it ends, cancel, `job-hold-until` for held jobs.
+- **Scan** speaks eSCL (AirScan) to the scanner directly from Rust over
+  HTTP. Scanners are found with `avahi-browse` (`_uscan._tcp`), which the
+  desktop already runs. This needs no SANE, no `scanner`/`lp` group, no
+  `switch` and no reboot, and the HP only offers eSCL on the network anyway,
+  so `sane-airscan` would be the same protocol behind another daemon.
+  Preview is a 75 dpi color scan; a scan session collects pages and writes
+  one PDF (JPEG pages embedded with DCTDecode by the core) or one image per
+  page.
+- **Thumbnails** follow the freedesktop spec in `$XDG_CACHE_HOME/thumbnails`
+  (`large` 256 px, `x-large` 512 px; PNG with `Thumb::URI`/`Thumb::MTime`),
+  so Nautilus and Isla share them. Images natively (`image` crate), video
+  through `ffmpeg`, PDF through `pdftoppm`; failures go to `fail/isla-files`.
+- **Trash** follows the freedesktop trash spec: home trash for the home
+  file system, `$topdir/.Trash/$uid` (sticky, not a symlink) or
+  `$topdir/.Trash-$uid` elsewhere. Restore, delete forever, empty.
+- **Copy/move** run as jobs with byte progress, cancel, and conflicts that
+  ask (replace, skip, keep both; once or for all). Moves rename within a
+  file system and copy then delete across them. Keep-both names follow
+  Nautilus: `name (2).ext`.
+- **Drives**: udisks2 over D-Bus (zbus) for removable block devices (mount,
+  unmount, eject) plus `/proc/self/mountinfo` for other user mounts; a
+  change of either emits `placesChanged`.
+- **Open with**: desktop entries from `XDG_DATA_DIRS`/`XDG_DATA_HOME`,
+  `mimeapps.list` defaults and associations, `mimeinfo.cache`.
+
+## System changes
+
+- `quickshell` is built with `qt6.qtmultimedia` (Quick Look video/audio).
+- The `quickshell` unit's PATH gains `isla-files`; the package wraps the
+  core with `ffmpeg-headless`, `poppler-utils`, `wl-clipboard` and `avahi`.
+- Super+E opens Files instead of Nautilus.
+- No NixOS change for scanning (eSCL is direct); printing is already on.
+
+## Plan
+
+1. Contract: this file, `PROTOCOL.md`, crate skeleton (`main.rs`
+   dispatch, `proto.rs`, `entry.rs`), `files/Files.qml` client.
+2. Core in parallel: fs (list, watch, jobs, trash, places, open with,
+   recents, shelf, clipboard); media (thumbnails, search, readText);
+   devices (print, scan). `cargo test` covers trash, conflict names,
+   search scoring, IPP encoding, eSCL parsing, the PDF writer.
+3. QML in parallel: the Desk (browse, search, shelf, menus, properties);
+   Quick Look, the WhatsApp tray, print and scan sheets.
+4. Nix: package, unit PATH, qtmultimedia, Super+E.
+5. Live test on both monitors, then commit.

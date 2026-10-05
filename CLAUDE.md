@@ -25,6 +25,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
+|`site/`|the landing page at isla.aly.engineer: static files, no build step, deployed by hand (see `site/README.md`)|
 |`docs/sandbox.md`|how to test|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
@@ -62,6 +63,13 @@ nice -n 19 nix build --max-jobs 2 --cores 4 .#isla-files .#isla-sandbox
 
 To try uncommitted changes in the real session, the user runs
 `switch --isla-local` in host-config, which builds against this checkout.
+
+## Landing page
+
+`site/` is the promotional page, a Cloudflare static-assets Worker
+(`site/wrangler.jsonc`). It is deployed manually with `wrangler deploy` from
+`site/`, never from CI. The repo is private, so the page never links to code
+or GitHub.
 
 ## Code quality
 

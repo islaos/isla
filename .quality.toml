@@ -42,6 +42,15 @@ path = "icons/*/small"
 rules = ["loose-files"]
 reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
 
+[[exempt]]
+path = "site/assets/img/icons"
+rules = ["loose-files"]
+reason = "site assets: one SVG tile per app, copied from the icon theme"
+
+[[exempt]]
+path = "site/preview"
+reason = "generated screenshots of the landing page, not sources and never deployed"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

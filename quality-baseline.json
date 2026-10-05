@@ -1,14 +1,39 @@
 {
   "clippy": {},
-  "complexity": {},
+  "complexity": {
+    "site/assets/js/files.js:(anonymous)": 35,
+    "site/assets/js/files.js:draw": 16,
+    "site/assets/js/files.js:handleKey": 69,
+    "site/assets/js/files.js:runSearch": 19,
+    "site/assets/js/files.js:transfer": 18,
+    "site/assets/js/island.js:paint": 47
+  },
   "deadnix": {},
-  "file-size": {},
-  "function-size": {},
+  "file-size": {
+    "site/assets/css/files.css": 2419,
+    "site/assets/css/island.css": 1565,
+    "site/assets/css/site.css": 1168,
+    "site/assets/js/files.js": 2324,
+    "site/assets/js/island.js": 1213,
+    "site/assets/js/site.js": 1243
+  },
+  "function-size": {
+    "site/assets/js/files.js:(anonymous)": 80,
+    "site/assets/js/files.js:makeTree": 108,
+    "site/assets/js/files.js:picker": 68,
+    "site/assets/js/island.js:(anonymous)": 82,
+    "site/assets/js/island.js:Views.expanded": 70,
+    "site/assets/js/island.js:Views.whatsapp": 105,
+    "site/assets/js/island.js:paint": 162,
+    "site/assets/js/site.js:appList": 178
+  },
   "header": {},
   "loose-files": {},
   "naming": {},
   "qmllint": {},
   "rustfmt": {},
-  "shellcheck": {},
+  "shellcheck": {
+    "site/assets/fonts/subset.sh": 1
+  },
   "statix": {}
 }

@@ -2,7 +2,10 @@
 
 The page at https://isla.aly.engineer for Isla, the Quickshell "dynamic
 island" desktop shell. Plain static files, no build step. The page is
-promotional: it links to nothing outside itself.
+promotional: it links to nothing outside itself. The Isla repo is private,
+so the page must never link to code, the repo or GitHub.
+
+All paths below are relative to `site/`.
 
 - `index.html`, `assets/`: the page. `assets/js/island.js` recreates the
   pill and its states; `assets/js/files.js` (with `assets/css/files.css`)
@@ -18,6 +21,8 @@ promotional: it links to nothing outside itself.
 
 ## Run locally
 
+From `site/`:
+
 ```sh
 python3 -m http.server 8765    # then open http://127.0.0.1:8765/
 ```
@@ -27,11 +32,17 @@ The page also opens straight from `file://`.
 ## Deploy
 
 Cloudflare Workers static assets, configured in `wrangler.jsonc`: the
-`isla-site` Worker serves this folder (minus `.assetsignore`) on the custom
+`isla-site` Worker serves `site/` (minus `.assetsignore`) on the custom
 domain `isla.aly.engineer`, which Cloudflare manages the DNS record and
 certificate for.
 
+Deploys are manual, never from CI. From `site/`:
+
 ```sh
 wrangler login     # once, if `wrangler whoami` says you are logged out
+wrangler deploy --dry-run    # optional: check what would be uploaded
 wrangler deploy
 ```
+
+Wrangler writes its cache to `site/.wrangler/`, ignored by the repo's
+`.gitignore` and by `.assetsignore`.

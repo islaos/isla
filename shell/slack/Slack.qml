@@ -50,11 +50,21 @@ Singleton {
     readonly property bool pickMultiple: pickRequest !== null && pickRequest.mode === FileDialogRequest.FileModeOpenMultiple
     property bool failed: false
 
+    // Slack shows "This browser won't be supported" for QtWebEngine's
+    // Chromium, judging by the Chrome version in the user agent, so the
+    // view reports the installed Chrome's major (ISLA_CHROME_MAJOR, from
+    // Nix) when it is newer than the engine's.
+    function slackUserAgent(agent) {
+        const major = parseInt(Quickshell.env("ISLA_CHROME_MAJOR") || "0");
+        const m = /Chrome\/(\d+)/.exec(agent);
+        return m && major > parseInt(m[1]) ? agent.replace(/Chrome\/\d+/, "Chrome/" + major) : agent;
+    }
+
     function attach(frame) {
         Files.start();
         if (profile === null) {
             profile = prototype.createObject(root).instance();
-            profile.httpUserAgent = WhatsApp.chromeUserAgent(profile.httpUserAgent);
+            profile.httpUserAgent = slackUserAgent(WhatsApp.chromeUserAgent(profile.httpUserAgent));
             profile.presentNotification.connect(present);
             profile.downloadRequested.connect(download => download.accept());
             grantNotifications();

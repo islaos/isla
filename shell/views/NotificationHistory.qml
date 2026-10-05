@@ -7,12 +7,25 @@ import qs.services
 Item {
     id: section
 
+    // While the panel is open the section keeps the rows it opened with: a
+    // notification arriving then lands at the top of the list without
+    // growing the island. Dismissing still shrinks it.
+    property bool hold: false
+    property int heldRows: 0
+
     readonly property var items: NotificationCenter.history
     readonly property int rowHeight: 52
     readonly property int maxRows: 3
-    readonly property int rows: Math.min(items.length, maxRows)
+    readonly property int fit: Math.min(items.length, maxRows)
+    readonly property int rows: hold ? heldRows : fit
 
     implicitHeight: 40 + (rows > 0 ? rows * rowHeight + 6 : 0)
+
+    onHoldChanged: heldRows = fit
+    onFitChanged: {
+        if (fit < heldRows)
+            heldRows = fit;
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -25,6 +38,7 @@ Item {
         height: 40
         verticalAlignment: Text.AlignVCenter
         text: IslaState.dnd ? (section.items.length > 0 ? "Notifications, silenced" : "Do Not Disturb is on")
+            : section.rows === 0 && section.items.length > 0 ? (section.items.length === 1 ? "1 new notification" : section.items.length + " new notifications")
             : section.items.length > 0 ? "Notifications"
             : "No notifications"
         font.family: Theme.font

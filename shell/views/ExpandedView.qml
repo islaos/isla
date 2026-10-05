@@ -483,6 +483,7 @@ Activity {
             id: history
 
             anchors.fill: parent
+            hold: expanded.shown
         }
     }
 

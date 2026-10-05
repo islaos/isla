@@ -37,6 +37,11 @@ PanelWindow {
 
     readonly property Activity current: body.current
     readonly property string mode: current ? current.name : "compact"
+    // Open: on screen is the hover panel or anything ranked above it (the
+    // launcher, an app view, any view added later), not a banner. Then a
+    // notification goes to the history only, so the island never changes
+    // under the user (NotificationCenter.setBusy).
+    readonly property bool busy: current !== null && current !== banner && current.priority >= expanded.priority
 
     readonly property int compactHeight: 32
 
@@ -80,6 +85,8 @@ PanelWindow {
     WlrLayershell.keyboardFocus: current && current.keyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     onLauncherHereChanged: hoverOpen = false
+    onBusyChanged: NotificationCenter.setBusy(modelData.name, busy)
+    Component.onDestruction: NotificationCenter.setBusy(modelData.name, false)
 
     // A click anywhere outside the island ends the grab, which closes the
     // keyboard activity; Esc and launching close it from the inside.
@@ -223,11 +230,15 @@ PanelWindow {
             }
 
             ExpandedView {
+                id: expanded
+
                 screenName: win.modelData.name
                 hoverOpen: win.hoverOpen || win.peeking
             }
 
             NotificationView {
+                id: banner
+
                 screenName: win.modelData.name
             }
 

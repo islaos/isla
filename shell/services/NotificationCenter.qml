@@ -7,17 +7,30 @@ import Quickshell.Services.Notifications
 
 // The session's notification daemon (org.freedesktop.Notifications).
 //
-// Every notification lands in the history, newest first, capped at
-// `historyLimit` (older ones are dismissed). Unless Do Not Disturb holds it
-// back, it also joins the banner queue: the head of the queue is presented
-// by the island on the monitor that had focus when it arrived, for as long
-// as its timeout says, then the next one takes its place.
+// Every notification lands in the history, newest first (critical ones
+// pinned above the rest until dismissed), capped at `historyLimit` (older
+// ones are dismissed). Unless Do Not Disturb holds it back, it also joins
+// the banner queue: the head of the queue is presented by the island on the
+// monitor that had focus when it arrived, for as long as its timeout says,
+// then the next one takes its place.
+//
+// An island the user has open (the hover panel, the launcher, an app view:
+// see IslaWindow.busy) never changes for a notification. One routed there
+// goes to the history only, critical ones included, which is why those sit
+// at the top of it; banners already queued there are dropped (they are in
+// the history too) so closing the view replays nothing stale. Transient
+// notifications, which ask not to be kept, are expired instead, as under Do
+// Not Disturb.
 Singleton {
     id: root
 
     readonly property int historyLimit: 20
 
-    readonly property var history: server.trackedNotifications.values.slice().reverse()
+    readonly property var history: {
+        const all = server.trackedNotifications.values.slice().reverse();
+        const critical = n => n.urgency === NotificationUrgency.Critical;
+        return all.filter(critical).concat(all.filter(n => !critical(n)));
+    }
     property var queue: []
     readonly property var current: queue.length > 0 ? queue[0] : null
     // Output the banner is presented on.
@@ -26,6 +39,8 @@ Singleton {
     property bool paused: false
     // Arrival times by notification id, for the history.
     property var arrived: ({})
+    // Outputs whose island is open, by name (setBusy).
+    property var busyScreens: ({})
 
     // Critical banners stay until acted on; otherwise the sender's timeout
     // (clamped so a banner can be read and never camps), else 4 s for low
@@ -140,12 +155,37 @@ Singleton {
             n.dismiss();
     }
 
+    // Each island reports whether it is open. Opening one over a banner
+    // drops the queue routed to it: the history already has those.
+    function setBusy(output, busy) {
+        if ((busyScreens[output] === true) === busy)
+            return;
+        const next = Object.assign({}, busyScreens);
+        if (busy)
+            next[output] = true;
+        else
+            delete next[output];
+        busyScreens = next;
+        if (busy && output === screen) {
+            const dropped = queue;
+            queue = [];
+            for (const n of dropped)
+                if (n.transient && n.tracked)
+                    n.expire();
+        }
+    }
+
     function present(n) {
         if (queue.includes(n))
             return;
         if (queue.length === 0) {
             const focused = Hyprland.focusedMonitor;
             screen = focused ? focused.name : IslaState.primaryScreen;
+        }
+        if (busyScreens[screen] === true) {
+            if (n.transient)
+                n.expire();
+            return;
         }
         queue = queue.concat([n]);
     }

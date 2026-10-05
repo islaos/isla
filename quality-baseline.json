@@ -1,26 +1,7 @@
 {
-  "clippy": {
-    "packages/isla-files/src/fs/jobs/archive.rs": 1,
-    "packages/isla-files/src/fs/mod.rs": 1,
-    "packages/isla-files/src/fs/recents.rs": 1,
-    "packages/isla-files/src/fs/watch.rs": 1,
-    "packages/isla-files/src/scan/escl.rs": 1
-  },
+  "clippy": {},
   "complexity": {
     "icons/svgpath.py:parse": 20,
-    "packages/isla-files/src/bus.rs:open_cli": 17,
-    "packages/isla-files/src/bus.rs:wake": 16,
-    "packages/isla-files/src/fs/jobs.rs:copy_tree": 16,
-    "packages/isla-files/src/fs/jobs.rs:transfer": 18,
-    "packages/isla-files/src/fs/jobs/archive.rs:add_tree": 22,
-    "packages/isla-files/src/fs/jobs/archive.rs:compress": 24,
-    "packages/isla-files/src/fs/jobs/archive.rs:unpack": 37,
-    "packages/isla-files/src/fs/places.rs:unmount": 16,
-    "packages/isla-files/src/fs/recents.rs:add_bookmark": 22,
-    "packages/isla-files/src/fs/trash.rs:trash_into": 17,
-    "packages/isla-files/src/print/mod.rs:print": 16,
-    "packages/isla-files/src/scan/escl.rs:discover": 18,
-    "packages/isla-files/src/scan/escl.rs:parse_caps": 16,
     "shell/apps/files/Files.qml:handleEvent": 18,
     "shell/apps/files/FilesView.qml:handleKey": 67,
     "shell/apps/files/FilesView.qml:handlePickKey": 24,
@@ -44,20 +25,6 @@
   },
   "deadnix": {},
   "file-size": {
-    "packages/isla-files/src/bus.rs": 447,
-    "packages/isla-files/src/fs/jobs.rs": 701,
-    "packages/isla-files/src/fs/jobs/archive.rs": 1092,
-    "packages/isla-files/src/fs/openwith.rs": 499,
-    "packages/isla-files/src/fs/places.rs": 389,
-    "packages/isla-files/src/fs/recents.rs": 313,
-    "packages/isla-files/src/fs/trash.rs": 345,
-    "packages/isla-files/src/fs/watch.rs": 252,
-    "packages/isla-files/src/print/ipp.rs": 405,
-    "packages/isla-files/src/print/mod.rs": 452,
-    "packages/isla-files/src/scan/escl.rs": 567,
-    "packages/isla-files/src/scan/mod.rs": 295,
-    "packages/isla-files/src/search.rs": 684,
-    "packages/isla-files/src/thumbs.rs": 519,
     "sandbox/isla-sandbox.sh": 393,
     "shell/apps/files/Files.qml": 475,
     "shell/apps/files/FilesView.qml": 2132,
@@ -82,15 +49,6 @@
     "shell/services/state/IslaState.qml": 270
   },
   "function-size": {
-    "packages/isla-files/src/fs/jobs/archive.rs:compress": 65,
-    "packages/isla-files/src/fs/jobs/archive.rs:unpack": 88,
-    "packages/isla-files/src/fs/list.rs:mode_string": 142,
-    "packages/isla-files/src/fs/mod.rs:handle": 99,
-    "packages/isla-files/src/fs/recents.rs:add_bookmark": 94,
-    "packages/isla-files/src/fs/watch.rs:run": 67,
-    "packages/isla-files/src/scan/escl.rs:parse_caps": 70,
-    "packages/isla-files/src/scan/escl.rs:settings_xml": 93,
-    "packages/isla-files/src/search.rs:content": 63,
     "shell/apps/files/Files.qml:handleEvent": 66,
     "shell/apps/files/FilesView.qml:handleKey": 159,
     "shell/apps/files/FilesView.qml:openFolderMenu": 83,
@@ -104,9 +62,7 @@
     "icons/generate.py": 1,
     "icons/svgpath.py": 1
   },
-  "loose-files": {
-    "packages/isla-files/src/fs": 12
-  },
+  "loose-files": {},
   "naming": {},
   "qmllint": {
     "shell/apps/files/browser/FileGrid.qml": 17,

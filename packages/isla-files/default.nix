@@ -1,5 +1,5 @@
 # isla-files: the Rust core of Isla Files, the island's file manager and
-# picker (home/features/desktop/hyprland/isla/files). See DESIGN.md and
+# picker (shell/files). See DESIGN.md and
 # PROTOCOL.md next to this file.
 #
 # It shells out for what a native decoder would not earn its keep for:

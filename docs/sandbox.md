@@ -8,11 +8,11 @@ session and XDG dirs under `/tmp/isla-XXXXXX`. It runs the same Quickshell
 binary and environment as the service, minus the service's NVIDIA pins
 (`__EGL_VENDOR_LIBRARY_FILENAMES`, `VK_DRIVER_FILES`), with `-p <config dir>`.
 
-`isla-sandbox` is on PATH after `switch`. From a worktree that changes it:
-`nix run .#isla-sandbox -- <command>`.
+`isla-sandbox` is on PATH after `switch` in host-config. From a checkout of this
+repo (or a worktree) that changes it: `nix run .#isla-sandbox -- <command>`.
 
 ```bash
-isla-sandbox start <worktree>/home/features/desktop/hyprland/isla   # prints export lines
+isla-sandbox start <checkout>/shell     # prints export lines
 S="isla-sandbox -s /tmp/isla-XXXXXX"   # or export ISLA_SANDBOX
 $S shot DP-2 full.png                  # whole monitor
 $S shot DP-2 "980,0 600x120" pill.png  # x,y relative to that monitor

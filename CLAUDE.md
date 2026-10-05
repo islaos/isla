@@ -19,7 +19,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index)|
 |`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
-|`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing|
+|`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|

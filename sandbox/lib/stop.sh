@@ -1,0 +1,63 @@
+# isla-sandbox lifecycle of a running sandbox: find what it started, stop it,
+# restart its Quickshell, list the running sandboxes.
+# sandbox and prog are globals of isla-sandbox.sh and common.sh.
+# shellcheck shell=bash disable=SC2154
+
+# Everything the sandbox starts carries ISLA_SANDBOX_OWNED=<dir>; the
+# export lines do not set it, so a shell that sourced them is never matched.
+owned_pids() {
+  local env_file pid
+  for env_file in /proc/[0-9]*/environ; do
+    pid=${env_file#/proc/}
+    pid=${pid%/environ}
+    [ "$pid" = $$ ] && continue
+    [ -O "/proc/$pid" ] || continue
+    if { tr '\0' '\n' <"$env_file"; } 2>/dev/null | grep -qxF "ISLA_SANDBOX_OWNED=$1"; then
+      echo "$pid"
+    fi
+  done
+}
+
+kill_owned() {
+  local pids
+  for _ in $(seq 50); do
+    pids=$(owned_pids "$1")
+    [ -z "$pids" ] && return 0
+    # shellcheck disable=SC2086
+    kill $pids 2>/dev/null || true
+    sleep 0.1
+  done
+  pids=$(owned_pids "$1")
+  # shellcheck disable=SC2086
+  [ -z "$pids" ] || kill -9 $pids 2>/dev/null || true
+}
+
+cmd_stop() {
+  need_sandbox
+  [[ $sandbox == /tmp/isla-* && -O $sandbox ]] || die "refusing to stop $sandbox"
+  # Quickshell first, so it exits with its compositor still up.
+  pkill -TERM -f "^$(cat "$sandbox/quickshell") -p $(cat "$sandbox/configdir")\$" 2>/dev/null || true
+  kill_owned "$sandbox"
+  rm -rf "$sandbox"
+}
+
+cmd_restart() {
+  need_sandbox
+  local pid
+  for pid in $(owned_pids "$sandbox"); do
+    if [ "$(readlink "/proc/$pid/exe" 2>/dev/null)" = "$(dirname "$(cat "$sandbox/quickshell")")/.quickshell-wrapped" ]; then
+      kill "$pid" 2>/dev/null || true
+    fi
+  done
+  sleep 0.5
+  start_quickshell
+}
+
+cmd_list() {
+  local d
+  for d in /tmp/isla-*/; do
+    if [ -f "$d/env" ] && [ -O "$d" ]; then
+      echo "${d%/} $(cat "$d/configdir")"
+    fi
+  done
+}

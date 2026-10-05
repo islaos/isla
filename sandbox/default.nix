@@ -4,6 +4,9 @@
 # from PATH, the session's own. Usage: `isla-sandbox help`.
 {
   stdenv,
+  runCommand,
+  runtimeShell,
+  shellcheck,
   writeShellApplication,
   pkg-config,
   wayland,
@@ -57,6 +60,18 @@ let
       runHook postInstall
     '';
   };
+
+  # The entrypoint and the lib/ it sources, side by side in the store; the
+  # entrypoint finds lib/ from its own path. Checked like writeShellApplication
+  # checks its text, following the sources.
+  scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
+    share=$out/share/isla-sandbox
+    mkdir -p "$share"
+    cp ${./isla-sandbox.sh} "$share/isla-sandbox.sh"
+    cp -r ${./lib} "$share/lib"
+    chmod -R u+w "$share"
+    shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh
+  '';
 in
 writeShellApplication {
   name = "isla-sandbox";
@@ -74,5 +89,7 @@ writeShellApplication {
     systemd
     util-linux
   ];
-  text = builtins.readFile ./isla-sandbox.sh;
+  text = ''
+    exec ${runtimeShell} ${scripts}/share/isla-sandbox/isla-sandbox.sh "$@"
+  '';
 }

@@ -1,0 +1,51 @@
+# isla-sandbox help text, printed by `isla-sandbox help` and on a bad command.
+# sandbox and prog are globals of isla-sandbox.sh and common.sh.
+# shellcheck shell=bash disable=SC2154
+
+usage() {
+  cat <<EOF
+usage: $prog [-s DIR] COMMAND [ARGS]
+
+Runs an Isla config (Quickshell, the same binary and environment as the
+user's quickshell service) inside a headless Hyprland with two virtual
+monitors, DP-2 2560x1440 at 0,0 and DP-4 1920x1080 at 2560,0, on its own
+D-Bus session bus and its own XDG dirs under DIR (/tmp/isla-XXXXXX).
+Nothing shows on the real screens and no real input reaches it.
+
+Commands:
+  start CONFIG_DIR [OPTIONS]
+                         start a sandbox; prints export lines to eval
+      --with-logins      copy the WhatsApp/Slack web profiles and the
+                         Spotify token and client id into the sandbox
+      --devtools PORT    QtWebEngine remote debugging on 127.0.0.1:PORT
+      --env KEY=VALUE    extra environment for Quickshell (repeatable;
+                         ISLA_* variables of the caller pass on their own)
+  stop                   stop the sandbox, kill what it started, remove DIR
+  list                   list running sandboxes
+  env                    print the export lines again
+  run CMD [ARGS]         run CMD inside the sandbox (bus, display, dirs)
+  qs ARGS                quickshell -p CONFIG_DIR ARGS, e.g.
+                         qs ipc call isla toggleLauncher
+  restart                restart Quickshell (after editing the QML)
+  hyprctl ARGS           hyprctl against the sandbox compositor
+  notify ARGS            notify-send ARGS on the sandbox bus
+  shot MONITOR [GEOM] FILE
+                         grim of MONITOR, or of GEOM "x,y wxh" relative to
+                         that monitor's top left corner
+  move X Y               put the pointer at layout coordinates X,Y
+                         (DP-4 starts at x 2560); hover follows
+  click [BUTTON]         click left (default), right, middle, back or
+                         forward (the side buttons)
+  press|release [BUTTON] hold or let go of a button (drags)
+  hold [MODS]            keep modifiers down for the clicks and drags that
+                         follow: ctrl, ctrl+shift; none (default) lets go
+  scroll DY              scroll DY wheel steps, positive is down
+  key COMBO              tap a key: Return, Escape, ctrl+a, super
+  type TEXT              type ASCII TEXT on the virtual keyboard
+  log                    print the Quickshell log path
+
+The sandbox is picked with -s DIR or \$ISLA_SANDBOX (set by the export
+lines). ISLA_SANDBOX_DRM_DEVICE forces the DRM card the compositor renders
+with (default: a card with no connected monitor).
+EOF
+}

@@ -10,7 +10,6 @@
   },
   "deadnix": {},
   "file-size": {
-    "sandbox/isla-sandbox.sh": 393,
     "shell/apps/files/Files.qml": 475,
     "shell/apps/files/FilesView.qml": 2132,
     "shell/apps/files/browser/Sidebar.qml": 254

@@ -8,7 +8,7 @@
 # the package; systemd-run (launching apps in their own scope) is the
 # system's.
 #
-# It also ships the desktop integration (bus.rs): the xdg-desktop-portal
+# It also ships the desktop integration (bus/): the xdg-desktop-portal
 # FileChooser backend `isla.portal`, D-Bus activation files for it and for
 # org.freedesktop.FileManager1 (both wake the running island, whose core
 # owns the names), and `isla-files.desktop`, the folder handler.

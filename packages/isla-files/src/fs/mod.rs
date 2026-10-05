@@ -21,7 +21,7 @@ use anyhow::{Result, anyhow, bail};
 use serde_json::{Value, json};
 
 use crate::proto::{Handled, Req};
-use jobs::Policy;
+use jobs::{Policy, archive};
 
 /// Background watchers (directories, trash, mounts, drives), started once.
 pub fn start() {
@@ -44,6 +44,14 @@ pub fn handle(req: Req) -> Handled {
         "complete" => req.spawn(|r| list::complete(&r.str("prefix")?)),
         "copy" | "move" => {
             let result = start_transfer(&req, req.cmd == "move");
+            req.finish(result);
+        }
+        "extract" => {
+            let result = start_extract(&req);
+            req.finish(result);
+        }
+        "compress" => {
+            let result = start_compress(&req);
             req.finish(result);
         }
         "trash" => {
@@ -152,6 +160,32 @@ fn start_transfer(req: &Req, mv: bool) -> Result<Value> {
     let policy = Policy::parse(&req.str_or("conflict", "ask"))?;
     let kind = if mv { "move" } else { "copy" };
     Ok(job(jobs::spawn(kind, policy, move |run| jobs::transfer(run, &sources, &dest, mv))))
+}
+
+fn start_extract(req: &Req) -> Result<Value> {
+    let paths = paths_arg(req, "paths")?;
+    let dest = req.opt_str("dest").map(absolute).transpose()?;
+    let folder = match req.str_or("mode", "smart").as_str() {
+        "smart" => false,
+        "folder" => true,
+        other => bail!("unknown extract mode `{other}`"),
+    };
+    let policy = Policy::parse(&req.str_or("conflict", "ask"))?;
+    Ok(job(jobs::spawn("extract", policy, move |run| archive::extract(run, &paths, dest.as_deref(), folder))))
+}
+
+fn start_compress(req: &Req) -> Result<Value> {
+    let paths = paths_arg(req, "paths")?;
+    let dest = match req.opt_str("dest") {
+        Some(dest) => absolute(dest)?,
+        None => paths[0].parent().ok_or_else(|| anyhow!("cannot compress /"))?.to_path_buf(),
+    };
+    let name = req.opt_str("name").filter(|name| !name.is_empty());
+    let format = archive::Format::parse(&req.str_or("format", "zip"))?;
+    let policy = Policy::parse(&req.str_or("conflict", "ask"))?;
+    Ok(job(jobs::spawn("compress", policy, move |run| {
+        archive::compress(run, &paths, &dest, name.as_deref(), format)
+    })))
 }
 
 fn rename(req: &Req) -> Result<Value> {

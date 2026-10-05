@@ -292,6 +292,8 @@ Activity {
             navigate(e.path);
         else if (folderModel.isTrash)
             showProperties(e);
+        else if (isArchive(e))
+            extract([e.path], "smart");
         else
             openPaths([e.path]);
     }
@@ -307,11 +309,20 @@ Activity {
             return;
         }
         const dirs = entries.filter(e => e.dir);
-        const files = entries.filter(e => !e.dir);
+        const files = entries.filter(e => !e.dir && !view.isArchive(e));
+        const archives = entries.filter(e => !e.dir && view.isArchive(e));
+        if (archives.length)
+            extract(archives.map(e => e.path), "smart");
         if (files.length)
             openPaths(files.map(e => e.path));
-        else if (dirs.length)
+        else if (dirs.length && !archives.length)
             navigate(dirs[0].path);
+    }
+
+    // Archives Enter and double-click unpack instead of handing them to
+    // another app (Open with still does that).
+    function isArchive(e) {
+        return !e.dir && /\.(zip|7z|rar|tar|tgz|tbz2?|txz|tzst|gz|bz2|xz|zst)$/i.test(e.name);
     }
 
     function openPaths(paths, app) {
@@ -470,6 +481,41 @@ Activity {
 
     function canWrite() {
         return !folderModel.isVirtual && folderModel.path.startsWith("/");
+    }
+
+    // Unpacks next to each archive (`smart` or `folder`, PROTOCOL.md
+    // "Archives"); what it made gets selected if it is on screen.
+    function extract(paths, mode) {
+        if (paths.length === 0)
+            return;
+        follow("extract", {
+            "paths": paths,
+            "mode": mode
+        }, job => {
+            if (job.state === "done" && job.results && job.results.length && Files.parentOf(job.results[0]) === folderModel.path) {
+                view.pendingPaths = job.results;
+                view.refresh();
+            }
+        });
+    }
+
+    // Packs `paths` into this folder (zip or tar.gz), then selects the
+    // archive and starts renaming it like New folder.
+    function compress(paths, format) {
+        const dir = folderModel.path;
+        if (paths.length === 0 || !canWrite())
+            return;
+        follow("compress", {
+            "paths": paths,
+            "dest": dir,
+            "format": format
+        }, job => {
+            if (job.state === "done" && job.results && job.results.length && dir === folderModel.path) {
+                view.pendingPaths = job.results;
+                view.pendingRename = true;
+                view.refresh();
+            }
+        });
     }
 
     function startRename() {
@@ -738,6 +784,41 @@ Activity {
                 "glyph": FileIcons.eye,
                 "shortcut": "Space",
                 "action": () => view.quickLookSelection()
+            });
+        // Archives: unpack (all selected are archives) and pack anything.
+        const unpack = files.length === entries.length && files.every(e => e.kind === "archive");
+        if (unpack || canWrite())
+            items.push({
+                "separator": true
+            });
+        if (unpack)
+            items.push({
+                "text": "Extract here",
+                "glyph": FileIcons.kinds.archive,
+                "action": () => view.extract(paths, "smart")
+            }, {
+                "text": "Extract to folder",
+                "glyph": FileIcons.newFolder,
+                "action": () => view.extract(paths, "folder")
+            });
+        if (canWrite())
+            items.push({
+                "text": "Compress",
+                "glyph": FileIcons.kinds.archive,
+                "sub": () => [
+                    {
+                        "text": "Zip archive",
+                        "glyph": FileIcons.kinds.archive,
+                        "shortcut": ".zip",
+                        "action": () => view.compress(paths, "zip")
+                    },
+                    {
+                        "text": "Tar archive",
+                        "glyph": FileIcons.kinds.archive,
+                        "shortcut": ".tar.gz",
+                        "action": () => view.compress(paths, "tar.gz")
+                    }
+                ]
             });
         items.push({
             "separator": true

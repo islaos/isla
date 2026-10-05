@@ -26,12 +26,18 @@ rustPlatform.buildRustPackage {
     fileset = lib.fileset.unions [
       ./Cargo.toml
       ./Cargo.lock
+      ./build.rs
       ./src
     ];
   };
   cargoLock.lockFile = ./Cargo.lock;
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
+  # Extract and compress (src/fs/jobs/archive.rs) link libarchive.
+  buildInputs = [ libarchive ];
 
   postInstall = ''
     wrapProgram $out/bin/isla-files \

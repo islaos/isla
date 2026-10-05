@@ -84,6 +84,15 @@ intent back.
   ask (replace, skip, keep both; once or for all). Moves rename within a
   file system and copy then delete across them. Keep-both names follow
   Nautilus: `name (2).ext`.
+- **Archives**: extract and compress are jobs like copy. Both go through
+  libarchive (BSD, reads RAR4/RAR5 and 7z, which no free Rust crate does
+  fully) with a few dozen `extern "C"` calls instead of `compress-tools`,
+  whose iterator drops symlink targets and the encryption flag and copies
+  every chunk. Entries land in a hidden staging folder in the destination
+  (paths checked, symlinks never followed) and move into place with the
+  copy/move conflict machinery; "Extract here" is smart like Nautilus (one
+  top-level item goes in as is, several get a folder). Writing zip and
+  tar.gz through the same library adds no crate.
 - **Drives**: udisks2 over D-Bus (zbus) for removable block devices (mount,
   unmount, eject) plus `/proc/self/mountinfo` for other user mounts; a
   change of either emits `placesChanged`.

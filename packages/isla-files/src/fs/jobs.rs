@@ -1,6 +1,9 @@
-//! Long file operations (copy, move, trash, delete, restore, empty trash)
-//! as jobs: one thread each, `job` events with byte progress, cancel, and
-//! conflicts that wait for `resolve`. PROTOCOL.md, "Operations".
+//! Long file operations (copy, move, trash, delete, restore, empty trash,
+//! and in `archive` extract and compress) as jobs: one thread each, `job`
+//! events with byte progress, cancel, and conflicts that wait for
+//! `resolve`. PROTOCOL.md, "Operations" and "Archives".
+
+pub mod archive;
 
 use std::collections::HashMap;
 use std::fs::{File, FileTimes, Metadata, OpenOptions};

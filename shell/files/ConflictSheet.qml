@@ -2,10 +2,10 @@ import QtQuick
 import qs.components
 import qs.services
 
-// A copy or move found a file with the same name at the destination: shows
-// both (size, date) and answers the job with `resolve`: Replace, Skip or
-// Keep both (the core names the copy "name (2).ext"), once or for every
-// conflict left in the job.
+// A copy, move, extract or compress found a file with the same name at the
+// destination: shows both (size, date) and answers the job with `resolve`:
+// Replace, Skip or Keep both (the core names the copy "name (2).ext"), once
+// or for every conflict left in the job.
 Sheet {
     id: sheet
 
@@ -42,7 +42,11 @@ Sheet {
     }
     Text {
         width: parent.width
-        text: sheet.target ? "in " + Files.tilde(sheet.target.parent) + ". Replace it with the one you are " + (sheet.job && sheet.job.kind === "move" ? "moving" : "copying") + "?" : ""
+        text: sheet.target ? "in " + Files.tilde(sheet.target.parent) + ". Replace it with the one you are " + (({
+                    "move": "moving",
+                    "extract": "extracting",
+                    "compress": "creating"
+                })[sheet.job ? sheet.job.kind : ""] || "copying") + "?" : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
         font.pixelSize: 13

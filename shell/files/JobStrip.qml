@@ -2,9 +2,10 @@ import QtQuick
 import qs.components
 import qs.services
 
-// Copy, move, trash and delete jobs from `Files.jobs`: one line each with
-// what is happening, a progress bar and a cancel button. Finished jobs
-// linger for a moment (Files sweeps them) showing done or the error.
+// Copy, move, trash, delete, extract and compress jobs from `Files.jobs`:
+// one line each with what is happening, a progress bar and a cancel
+// button. Finished jobs linger for a moment (Files sweeps them) showing
+// done or the error.
 Column {
     id: strip
 
@@ -22,7 +23,9 @@ Column {
             "trash": "Moving to Trash",
             "delete": "Deleting",
             "restore": "Restoring",
-            "emptyTrash": "Emptying Trash"
+            "emptyTrash": "Emptying Trash",
+            "extract": "Extracting",
+            "compress": "Compressing"
         };
         const finished = {
             "copy": "Copied",
@@ -30,7 +33,9 @@ Column {
             "trash": "Moved to Trash",
             "delete": "Deleted",
             "restore": "Restored",
-            "emptyTrash": "Emptied Trash"
+            "emptyTrash": "Emptied Trash",
+            "extract": "Extracted",
+            "compress": "Compressed"
         };
         const files = job.totalFiles > 0 ? job.totalFiles + (job.totalFiles === 1 ? " file" : " files") : "";
         switch (job.state) {
@@ -81,7 +86,7 @@ Column {
 
                 x: 14
                 anchors.verticalCenter: parent.verticalCenter
-                text: line.job.state === "done" ? FileIcons.check : (line.job.state === "failed" ? FileIcons.close : (line.job.kind === "trash" ? FileIcons.trash : FileIcons.copy))
+                text: line.job.state === "done" ? FileIcons.check : (line.job.state === "failed" ? FileIcons.close : (line.job.kind === "trash" ? FileIcons.trash : (line.job.kind === "extract" || line.job.kind === "compress" ? FileIcons.kinds.archive : FileIcons.copy)))
                 size: 15
                 color: line.job.state === "failed" ? Theme.danger : (line.job.state === "done" ? Theme.accent : Theme.inkDim)
             }

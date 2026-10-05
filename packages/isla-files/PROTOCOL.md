@@ -74,6 +74,8 @@ Events: `dirChanged {path}` (debounced 150 ms, for watched paths, also
 | `rename` | `path`, `name` | `{"path"}` (error if the name exists) |
 | `mkdir` | `dir`, `name` | `{"path"}` (adds " 2", " 3" if taken) |
 | `newFile` | `dir`, `name` | `{"path"}` (empty file, same naming) |
+| `extract` | `paths` (archives), `dest` (dir; default each archive's folder), `mode` (`smart` default, `folder`), `conflict` | `{"job"}` (see Archives) |
+| `compress` | `paths`, `dest` (dir; default the first path's folder), `name` (default the single item's name, else "Archive"), `format` (`zip` default, `tar.gz`), `conflict` | `{"job"}` (see Archives) |
 | `cancel` | `job` | `{}` |
 | `resolve` | `job`, `action` (`replace` `skip` `rename` `cancel`), `all` (bool) | `{}` |
 
@@ -85,10 +87,37 @@ Job events:
  "current": "/src/b.png", "error": ""}
 ```
 
-`state`: `running`, `conflict` (waiting for `resolve`), `done`, `failed`,
-`cancelled`. The last event of a job is `done`, `failed` or `cancelled`;
-`done` adds `"results": [paths created]`. A `conflict` event adds
-`"source": Entry, "target": Entry`.
+`kind` is the command: `copy`, `move`, `trash`, `delete`, `restore`,
+`emptyTrash`, `extract`, `compress`. `state`: `running`, `conflict`
+(waiting for `resolve`), `done`, `failed`, `cancelled`. The last event of
+a job is `done`, `failed` or `cancelled`; `done` adds `"results": [paths
+created]`. A `conflict` event adds `"source": Entry, "target": Entry`.
+
+## Archives
+
+`extract` reads whatever libarchive does: zip, tar (plain, gz, xz, zst,
+bz2, lz4, lzma), 7z, rar (4 and 5), iso, cpio, deb, and single compressed
+files (`notes.txt.gz` gives `notes.txt`). Each archive unpacks into a
+hidden `.isla-extract-*` folder inside its destination, then the
+top-level items move into place like a `move` (same conflicts and
+`resolve`); the staging folder is removed whatever happens. `smart` puts a
+single top-level item straight into the destination and wraps several in
+a folder named after the archive without its extensions
+(`photos.tar.gz` -> `photos`); `folder` always makes that folder.
+`results` are the created top-level paths. Progress `bytes`/`totalBytes`
+are of the archive files read; `totalFiles` is only known at `done`.
+
+Entries with absolute paths or `..` fail the job, as does writing through
+a symlink an earlier entry made; links are made as links, never followed.
+Modes are kept without setuid/setgid/sticky (the owner always keeps read,
+and rwx on folders). Devices, pipes and sockets are skipped.
+Password-protected archives fail with "... is password-protected; encrypted
+archives are not supported".
+
+`compress` writes `<name>.zip` (deflate) or `<name>.tar.gz` (pax) with
+folders, symlinks as symlinks, modes and mtimes, to a hidden temp file in
+`dest` that takes its name at the end. An existing target is a conflict
+(`source` is the new archive): `rename` gives `name (2).zip`.
 
 ## Thumbnails
 

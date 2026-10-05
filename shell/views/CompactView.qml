@@ -61,6 +61,9 @@ Activity {
 
                 anchors.verticalCenter: parent.verticalCenter
                 active: compact.primary
+                // An unloaded Loader keeps its last item's size; hidden, the
+                // Row skips it, so the minimal pill centers the clock.
+                visible: active
                 sourceComponent: WorkspaceStrip {
                     monitor: compact.monitor
                 }

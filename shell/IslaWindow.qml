@@ -9,6 +9,7 @@ import qs.spotify
 import qs.views
 import qs.whatsapp
 import qs.files
+import qs.slack
 
 // One island per monitor. The layer surface is a fixed transparent canvas
 // big enough for the largest state, so the compositor never resizes it while
@@ -54,10 +55,11 @@ PanelWindow {
 
     screen: modelData
     anchors.top: true
-    // Room for the largest state (Files or WhatsApp) and the shadow under it.
-    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80, files.implicitWidth + 80)
-    // WhatsApp counts its picker tray hanging under it.
-    implicitHeight: Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)
+    // Room for the largest state (Files, WhatsApp or Slack) and the shadow
+    // under it.
+    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80, slack.implicitWidth + 80, files.implicitWidth + 80)
+    // WhatsApp and Slack count their picker tray hanging under them.
+    implicitHeight: Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, slack.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -132,29 +134,35 @@ PanelWindow {
         opacity: 0.55 * Math.max(0, Math.min(1, (heightSpring.value - win.compactHeight) / 40))
     }
 
-    // WhatsApp's file picker: a second body budding under the pill while
-    // the page waits for files (WhatsApp.pickRequest). Part of this
-    // surface, so the focus grab and the input mask cover it too; drawn
-    // before the pill so the neck tucks under its edge.
+    // The web apps' file picker (WhatsApp's or Slack's): a second body
+    // budding under the pill while the page on screen waits for files
+    // (its pickRequest). Part of this surface, so the focus grab and the
+    // input mask cover it too; drawn before the pill so the neck tucks
+    // under its edge.
     PickBud {
         id: pick
 
-        open: whatsapp.shown && WhatsApp.pickRequest !== null
+        // The web view on screen and its page, or null.
+        readonly property Item host: whatsapp.shown ? whatsapp : slack.shown ? slack : null
+        readonly property var page: host === whatsapp ? WhatsApp : host === slack ? Slack : null
+
+        open: page !== null && page.pickRequest !== null
         x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
         y: shape.bodyHeight
-        width: whatsapp.implicitWidth
-        trayHeight: Math.round(230 * whatsapp.factor)
-        tray.request: WhatsApp.pickRequest
-        tray.multiple: WhatsApp.pickMultiple
-        tray.factor: whatsapp.factor
-        tray.previewHost: whatsapp
+        width: (host || whatsapp).implicitWidth
+        trayHeight: Math.round(230 * (host || whatsapp).factor)
+        tray.request: page ? page.pickRequest : null
+        tray.multiple: page ? page.pickMultiple : true
+        tray.factor: (host || whatsapp).factor
+        tray.previewHost: host || whatsapp
     }
 
     Connections {
         target: pick.tray
 
         function onAnswered(paths) {
-            WhatsApp.answerPick(paths);
+            if (pick.page)
+                pick.page.answerPick(paths);
         }
     }
 
@@ -208,9 +216,9 @@ PanelWindow {
 
             // The states, by priority: compact 0 (always wanted), track
             // peek 30, volume OSD 40, expanded 50, notification 90, Spotify,
-            // WhatsApp and Files 95 (never open together), launcher 100. A
-            // transient display ranks under the hover panel so it never
-            // yanks the panel away from the pointer.
+            // WhatsApp, Slack and Files 95 (never open together), launcher
+            // 100. A transient display ranks under the hover panel so it
+            // never yanks the panel away from the pointer.
 
             CompactView {
                 monitor: win.monitor
@@ -268,6 +276,16 @@ PanelWindow {
             // activity like Spotify; the page stays loaded while hidden.
             WhatsAppView {
                 id: whatsapp
+
+                output: win.modelData
+                picker: pick.tray
+            }
+
+            // Slack's web client, opened from IPC (toggleSlack, Super+A).
+            // Keyboard activity like WhatsApp; the page stays loaded while
+            // hidden.
+            SlackView {
+                id: slack
 
                 output: win.modelData
                 picker: pick.tray

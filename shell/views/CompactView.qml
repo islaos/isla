@@ -24,9 +24,12 @@ Activity {
     readonly property real artSlot: media ? artSize + mediaGap : 0
     readonly property real waveSlot: media ? waveWidth + mediaGap + 2 : 0
     readonly property real waveWidth: 18
+    // Slack's mentions and direct messages waiting, while its status
+    // menu's "Mention count in the pill" is on: a chip beside the clock.
+    readonly property bool slack: IslaState.slackPillCount && IslaState.slackUnread > 0
     readonly property real contentWidth: primary
         ? strip.implicitWidth + trailing.implicitWidth + middle + 2 * pad + artSlot + waveSlot
-        : clockText.implicitWidth + 2 * pad + 8 + artSlot + waveSlot
+        : clockText.implicitWidth + 2 * pad + 8 + artSlot + waveSlot + (slack ? minimalChip.width + 8 : 0)
 
     name: "compact"
     wanted: true
@@ -69,6 +72,18 @@ Activity {
                 }
             }
 
+            SlackChip {
+                id: minimalChip
+
+                visible: !compact.primary && compact.slack
+            }
+
+            Item {
+                width: 8
+                height: 1
+                visible: minimalChip.visible
+            }
+
             Text {
                 id: clockText
 
@@ -105,6 +120,10 @@ Activity {
 
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 9
+
+                SlackChip {
+                    visible: compact.slack
+                }
 
                 Row {
                     anchors.verticalCenter: parent.verticalCenter
@@ -164,6 +183,37 @@ Activity {
                     anchors.verticalCenter: parent.verticalCenter
                     playing: compact.media
                 }
+            }
+        }
+    }
+
+    component SlackChip: Rectangle {
+        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+        width: chipRow.implicitWidth + 12
+        height: 20
+        radius: height / 2
+        color: Theme.accent
+
+        Row {
+            id: chipRow
+
+            anchors.centerIn: parent
+            spacing: 4
+
+            Glyph {
+                size: 12
+                color: Theme.onAccent
+                text: Theme.glyph.slack
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: IslaState.slackUnread > 99 ? "99+" : IslaState.slackUnread
+                font.family: Theme.font
+                font.pixelSize: 12
+                font.weight: Font.Bold
+                font.features: { "tnum": 1 }
+                color: Theme.onAccent
+                renderType: Text.NativeRendering
             }
         }
     }

@@ -113,12 +113,15 @@ Singleton {
     // the sending app's window, started if it isn't running. The action
     // alone is not enough: on Wayland an app cannot raise its own window
     // (Slack and other Electron apps get the click but stay behind, or
-    // minimized), so focus would stay wherever it was.
+    // minimized), so focus would stay wherever it was. Isla's own apps
+    // (desktop entry "isla-...", e.g. the Slack view) have no window: their
+    // action opens them in the island.
     function open(n) {
         const fallback = n.actions.find(a => a.identifier === "default");
         if (fallback)
             fallback.invoke();
-        if (!Windows.focusApp([n.desktopEntry, n.appName]) && !fallback) {
+        const own = fallback && n.desktopEntry.startsWith("isla-");
+        if (!own && !Windows.focusApp([n.desktopEntry, n.appName]) && !fallback) {
             const entry = entryFor(n);
             if (entry)
                 IslaState.focusOrLaunch(entry);
@@ -232,7 +235,10 @@ Singleton {
             for (let i = 0; i < all.length - root.historyLimit; i++)
                 all[i].dismiss();
 
-            if (!IslaState.dnd || n.urgency === NotificationUrgency.Critical)
+            // The hint x-isla-quiet (Isla's Slack for channel messages)
+            // asks for the history only, like Do Not Disturb.
+            const quiet = IslaState.dnd || n.hints["x-isla-quiet"] === true;
+            if (!quiet || n.urgency === NotificationUrgency.Critical)
                 root.present(n);
             else if (n.transient)
                 n.expire();

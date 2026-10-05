@@ -105,6 +105,25 @@ ShellRoot {
             IslaState.quitWhatsApp();
         }
 
+        // Slack (the web client) on the focused monitor. Bound to Super+A.
+        // Loaded on first open and kept running afterwards, like WhatsApp.
+        function toggleSlack(): void {
+            IslaState.toggleSlack();
+        }
+
+        function openSlack(): void {
+            IslaState.openSlack();
+        }
+
+        function closeSlack(): void {
+            IslaState.closeSlack();
+        }
+
+        // Stops the background Slack page until the next open.
+        function quitSlack(): void {
+            IslaState.quitSlack();
+        }
+
         // Isla Files (the file manager) on the focused monitor. Bound to
         // Super+E.
         function toggleFiles(): void {

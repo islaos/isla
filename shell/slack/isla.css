@@ -1,0 +1,516 @@
+/*
+ * Slack's web client, restyled to live inside the island.
+ *
+ * Injected by Slack.qml into every load of the page, as a <style> on
+ * <html>, together with the island palette (--isla-* properties, the same
+ * ones the WhatsApp view gets).
+ *
+ * Slack's own CSS is BEM-like and stable (.p-ia4_client, .p-tab_rail,
+ * .p-view_contents--sidebar, data-qa attributes), so those are the hooks;
+ * hashed class names (foo__AbC12) are never used. Colors go through
+ * Slack's design tokens (--dt_color-*, --sk_*), redefined for the dark
+ * theme only: a light theme picked in Slack keeps its own colors.
+ *
+ * Classes isla.js and Slack.qml set on <html>:
+ *   isla-client       the web client itself (app.slack.com/client), not a
+ *                     sign-in page
+ *   isla-has-sidebar  the open tab has a sidebar (Home, DMs, Activity)
+ *   isla-folded       the sidebar card is folded away (Ctrl+B)
+ *   isla-sliding      a fold is animating
+ *   isla-has-avatar   the status button sits in the top bar, so the tab
+ *                     rail's own avatar steps back
+ */
+
+html {
+  --isla-list-width: 260px;
+  --isla-rail-width: 52px;
+  --isla-gap: 6px;
+  --isla-card-radius: 22px;
+  --isla-sheet-width: min(420px, 52%);
+}
+
+/* --- Sign-in pages ---------------------------------------------------------
+ * Slack's sign-in, workspace picker and redirect pages are drawn dark on a
+ * transparent page; the view behind them is black. */
+
+html:not(.isla-client),
+html:not(.isla-client) body {
+  background: #ffffff !important;
+  color-scheme: light;
+}
+
+/* --- Palette ---------------------------------------------------------------
+ * The island's black for the surfaces, ink fills for raised ones, the
+ * island accent for Slack's blue (links, selection, mentions). */
+
+html .sk-client-theme--dark,
+html.sk-client-theme--dark,
+html .sk-client-theme--dark :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
+  --dt_color-base-pry: var(--isla-black) !important;
+  --dt_color-base-sec: var(--isla-black) !important;
+  --dt_color-base-ter: var(--isla-surface-container) !important;
+  --dt_color-base-inv-pry: var(--isla-surface-container-high) !important;
+  --dt_color-base-hgl-1: var(--isla-secondary) !important;
+  --dt_color-base-inv-hgl-1: var(--isla-primary) !important;
+  --dt_color-content-pry: var(--isla-on-surface) !important;
+  --dt_color-content-sec: var(--isla-on-surface-variant) !important;
+  --dt_color-content-ter: var(--isla-outline) !important;
+  --dt_color-content-inv-pry: var(--isla-on-surface) !important;
+  --dt_color-content-inv-sec: var(--isla-on-surface-variant) !important;
+  --dt_color-content-hgl-1: var(--isla-primary) !important;
+  --dt_color-content-inv-hgl-1: var(--isla-primary) !important;
+  --dt_color-otl-hgl-1: var(--isla-primary) !important;
+  --dt_color-otl-ter: rgba(var(--isla-on-surface-rgb), 0.1) !important;
+  --dt_color-theme-base-inv-pry: var(--isla-surface-container) !important;
+  --dt_color-theme-base-inv-sec: var(--isla-surface-container) !important;
+  --dt_color-theme-surf-inv-pry: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+  --dt_color-theme-surf-inv-sec: var(--isla-surface-container) !important;
+  --dt_color-theme-surf-inv-ter: var(--isla-surface-container-high) !important;
+  --dt_color-theme-content-inv-pry: var(--isla-on-surface) !important;
+  --dt_color-theme-content-inv-sec: var(--isla-on-surface-variant) !important;
+  --dt_color-theme-content-inv-ter: var(--isla-outline) !important;
+  --dt_color-theme-otl-inv-pry: rgba(var(--isla-on-surface-rgb), 0.12) !important;
+  --sk_primary_background: 0, 0, 0 !important;
+  --sk_inverted_foreground: 0, 0, 0 !important;
+  --sk_foreground_min_solid: var(--isla-surface-container-rgb) !important;
+  --sk_foreground_soft_solid: var(--isla-surface-container-rgb) !important;
+  --sk_highlight: var(--isla-primary-rgb) !important;
+  --sk_highlight_accent: var(--isla-primary-rgb) !important;
+}
+
+/* The island font, except where Slack means monospace. */
+html.isla-client body :not(code, pre, code *, pre *, .c-mrkdwn__pre, .c-mrkdwn__pre *) {
+  font-family: var(--isla-font), "Slack-Lato", "Lato", sans-serif !important;
+}
+
+/* --- Frame -----------------------------------------------------------------
+ * The client is the top bar (search, history, and the island's own fold
+ * toggle, recents and status button) over a grid: the tab rail, then the
+ * workspace (sidebar card, conversation, the thread as a sheet). */
+
+html.isla-client .p-ia4_client,
+html.isla-client .p-ia4_client .p-client_workspace_wrapper,
+html.isla-client .p-ia4_client .p-client_workspace,
+html.isla-client .p-ia4_client .p-client_workspace__layout,
+html.isla-client .p-ia4_client .p-ia4_top_nav {
+  background: var(--isla-black) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-ia4_client .p-client_workspace_wrapper {
+  grid-template-columns: var(--isla-rail-width) minmax(0, 1fr) !important;
+  border-radius: 0 !important;
+}
+
+html.isla-client .p-ia4_client .p-client_workspace {
+  padding: 0 var(--isla-gap) var(--isla-gap) 0 !important;
+}
+
+/* Top bar: no window chrome, no help button. */
+html.isla-client [data-qa="top-nav-help-button"],
+html.isla-client [data-qa="top-nav_windows-controls"],
+html.isla-client .p-ia4_top_nav__native_ui_spacer {
+  display: none !important;
+}
+
+html.isla-client .p-ia4_top_nav {
+  gap: 6px;
+  padding: 0 var(--isla-gap) !important;
+}
+
+/* --- Tab rail --------------------------------------------------------------
+ * Slack's own: the workspace switcher on top, Home, DMs, Activity and the
+ * rest, icons only. */
+
+html.isla-client .p-tab_rail {
+  width: var(--isla-rail-width) !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-tab_rail__button__label,
+html.isla-client .p-tab_rail__shortcut_hint {
+  display: none !important;
+}
+
+html.isla-client .p-tab_rail__button {
+  border-radius: 14px !important;
+  color: var(--isla-on-surface-variant) !important;
+}
+
+html.isla-client .p-tab_rail__button:hover {
+  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-tab_rail__button--active,
+html.isla-client .p-tab_rail__button--active:hover {
+  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-tab_rail .c-badge {
+  border: 2px solid var(--isla-black) !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+/* With the status button in the top bar, the rail's avatar only anchors
+ * Slack's menu (isla.js moves the menu under the top bar's button). */
+html.isla-client.isla-has-avatar .p-tab_rail [data-qa="user-button"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Panes -----------------------------------------------------------------
+ * The island owns the workspace grid: the sidebar card and the
+ * conversation, nothing else. Slack's own sizes (and its resizers) do not
+ * apply; the thread and other secondary views become a sheet. */
+
+html.isla-client .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace__layout,
+html.isla-client .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace__tabpanel {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "p-view_contents--primary" !important;
+  column-gap: 0 !important;
+}
+
+html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace__layout,
+html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace__tabpanel {
+  grid-template-columns: var(--isla-list-width) minmax(0, 1fr) !important;
+  grid-template-areas: "p-view_contents--sidebar p-view_contents--primary" !important;
+  column-gap: var(--isla-gap) !important;
+}
+
+html.isla-client .p-ia4_client .p-client_workspace__layout .p-resizer,
+html.isla-client .p-ia4_client .p-client_workspace__layout [class*="resizer--"] {
+  display: none !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar,
+html.isla-client .p-ia4_client .p-view_contents--primary {
+  max-height: none !important;
+}
+
+/* The sidebar: a rounded card. */
+html.isla-client .p-ia4_client .p-view_contents--sidebar {
+  border: 0 !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-surface-container) !important;
+}
+
+/* Folded: the card slides out to the left and stays rendered (hidden), so
+ * isla.js can still read the conversations for the recents. */
+html.isla-client.isla-folded .p-ia4_client .p-view_contents--sidebar {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--isla-list-width) !important;
+  transform: translateX(calc(-100% - var(--isla-gap)));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.isla-sliding .p-ia4_client .p-view_contents--sidebar {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 240ms;
+}
+
+html.isla-sliding:not(.isla-folded) .p-ia4_client .p-view_contents--sidebar {
+  transition-delay: 0s;
+}
+
+/* Sidebar rows: rounded, the open one in the accent. */
+html.isla-client .p-channel_sidebar__channel,
+html.isla-client .p-channel_sidebar__link {
+  border-radius: 10px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--selected,
+html.isla-client .p-channel_sidebar__link--selected {
+  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* The conversation: straight on the island's black. */
+html.isla-client .p-ia4_client .p-view_contents--primary {
+  border: 0 !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-black) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--primary .p-view_header {
+  background: var(--isla-black) !important;
+  box-shadow: inset 0 -1px 0 rgba(var(--isla-on-surface-rgb), 0.08) !important;
+}
+
+/* The thread (and profiles, channel details, canvases): a sheet on the
+ * right edge, over the conversation. */
+html.isla-client .p-ia4_client .p-view_contents--secondary {
+  position: absolute !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300 !important;
+  width: var(--isla-sheet-width) !important;
+  max-height: none !important;
+  border: 0 !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-surface-container) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;
+  --sk_primary_background: var(--isla-surface-container-rgb) !important;
+  --dt_color-base-pry: var(--isla-surface-container) !important;
+  --dt_color-base-sec: var(--isla-surface-container) !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--secondary .p-view_header {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The composer: a rounded field like the island's own inputs. */
+html.isla-client .c-wysiwyg_container,
+html.isla-client .p-message_input_field {
+  border-radius: 18px !important;
+}
+
+/* --- Menus and dialogs -----------------------------------------------------
+ * Popovers (menus, the workspace switcher, Slack's user menu) and modals
+ * on raised ink, rounded like the island. */
+
+html.isla-client .c-popover__content,
+html.isla-client .c-menu,
+html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
+  border-radius: 18px !important;
+}
+
+html.isla-client .c-menu {
+  background: var(--isla-surface-container-high) !important;
+  border: 1px solid rgba(var(--isla-on-surface-rgb), 0.08) !important;
+}
+
+html.isla-client .c-menu_item__button {
+  border-radius: 10px !important;
+}
+
+html.isla-client .c-menu_item__button.c-menu_item__button--highlighted,
+html.isla-client .c-menu_item__button:hover {
+  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* --- The island's own parts ------------------------------------------------ */
+
+.isla-button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--isla-on-surface);
+  cursor: pointer;
+}
+
+.isla-button:hover,
+.isla-button:focus-visible {
+  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  outline: none;
+}
+
+#isla-drawer-toggle {
+  order: -1;
+}
+
+html.isla-folded #isla-drawer-toggle {
+  background: rgba(var(--isla-on-surface-rgb), 0.09);
+}
+
+html:not(.isla-has-sidebar) #isla-drawer-toggle {
+  display: none;
+}
+
+#isla-avatar {
+  order: 99;
+  margin-left: auto;
+}
+
+#isla-avatar > img,
+#isla-avatar > .isla-initials {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+#isla-avatar > .isla-initials {
+  display: grid;
+  place-items: center;
+  background: var(--isla-surface-container-high);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Presence: Slack's own dot, read off the rail's avatar. */
+#isla-avatar::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--isla-black);
+  border-radius: 50%;
+  background: var(--isla-outline);
+}
+
+#isla-avatar[data-presence="active"]::after {
+  background: #2bac76;
+}
+
+#isla-avatar[data-presence=""]::after {
+  display: none;
+}
+
+.isla-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--isla-black);
+  border-radius: 9px;
+  background: var(--isla-primary);
+  color: var(--isla-on-primary);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.isla-badge[hidden] {
+  display: none;
+}
+
+.isla-badge.isla-muted {
+  background: var(--isla-surface-container-high);
+  color: var(--isla-on-surface);
+}
+
+/* Recents: conversations with something new, only while folded. */
+#isla-recents {
+  display: none;
+  order: 98;
+}
+
+html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--isla-surface-container);
+  overflow: hidden;
+}
+
+.isla-recent {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 150px;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--isla-on-surface);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.isla-recent:hover {
+  background: rgba(var(--isla-on-surface-rgb), 0.09);
+}
+
+.isla-recent > img,
+.isla-recent > .isla-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.isla-recent > .isla-glyph {
+  display: grid;
+  place-items: center;
+  background: var(--isla-surface-container-high);
+  color: var(--isla-on-surface-variant);
+  font-size: 12px;
+}
+
+.isla-recent > .isla-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.isla-recent > .isla-badge {
+  position: static;
+  border: 0;
+}
+
+/* Rows the island adds to Slack's user menu: presets, the island toggles
+ * and Quit. They are copies of Slack's own rows; the toggles get a
+ * switch. */
+.isla-menu-row .isla-switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: 10px;
+  background: rgba(var(--isla-on-surface-rgb), 0.2);
+  transition: background 160ms ease;
+}
+
+.isla-menu-row .isla-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--isla-on-surface);
+  transition: transform 160ms ease;
+}
+
+.isla-menu-row[aria-checked="true"] .isla-switch {
+  background: var(--isla-primary);
+}
+
+.isla-menu-row[aria-checked="true"] .isla-switch::after {
+  transform: translateX(14px);
+  background: var(--isla-on-primary);
+}
+
+.isla-menu-row .isla-hint {
+  margin-left: auto;
+  color: var(--isla-on-surface-variant);
+  font-size: 12px;
+}

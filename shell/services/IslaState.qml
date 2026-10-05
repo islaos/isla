@@ -23,6 +23,8 @@ Singleton {
     property string whatsappScreen: ""
     // Output the Files view is open on; empty when closed.
     property string filesScreen: ""
+    // Output the Slack view is open on; empty when closed.
+    property string slackScreen: ""
 
     // Persisted in $XDG_STATE_HOME/isla/state.json.
     // Off: the island floats over windows like Apple's. On: Hyprland keeps
@@ -34,6 +36,13 @@ Singleton {
     readonly property bool minimal: saved.minimal
     // WhatsApp's chat list folded away (Ctrl+B in the page).
     readonly property bool whatsappFolded: saved.whatsappFolded
+    // Slack's sidebar folded away (Ctrl+B in the page), the mention count
+    // in the resting pill, and banners for channel messages (off: they go
+    // to the history only). The last two are toggles in Slack's status
+    // menu.
+    readonly property bool slackFolded: saved.slackFolded
+    readonly property bool slackPillCount: saved.slackPillCount
+    readonly property bool slackChannelBanners: saved.slackChannelBanners
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.
     readonly property string filesView: saved.filesView
@@ -63,6 +72,7 @@ Singleton {
         spotifyScreen = "";
         whatsappScreen = "";
         filesScreen = "";
+        slackScreen = "";
         launcherOpen = true;
     }
 
@@ -97,6 +107,7 @@ Singleton {
         launcherOpen = false;
         whatsappScreen = "";
         filesScreen = "";
+        slackScreen = "";
         spotifyScreen = targetScreen(screen);
     }
 
@@ -123,6 +134,7 @@ Singleton {
         launcherOpen = false;
         spotifyScreen = "";
         filesScreen = "";
+        slackScreen = "";
         saved.whatsappRunning = true;
         whatsappScreen = targetScreen(screen);
     }
@@ -148,6 +160,7 @@ Singleton {
         launcherOpen = false;
         spotifyScreen = "";
         whatsappScreen = "";
+        slackScreen = "";
         filesScreen = targetScreen(screen);
     }
 
@@ -163,6 +176,44 @@ Singleton {
     }
 
     function setFilesPref(key, value) {
+        if (saved[key] !== value)
+            saved[key] = value;
+    }
+
+    // Slack runs in the background like WhatsApp: from its first open on,
+    // until quitSlack (its status menu's Quit item).
+    readonly property bool slackRunning: saved.slackRunning
+    // Mentions and direct messages waiting, read off the page; 0 while
+    // Slack is not running.
+    property int slackUnread: 0
+
+    function openSlack(screen) {
+        launcherOpen = false;
+        spotifyScreen = "";
+        whatsappScreen = "";
+        filesScreen = "";
+        saved.slackRunning = true;
+        slackScreen = targetScreen(screen);
+    }
+
+    function closeSlack() {
+        slackScreen = "";
+    }
+
+    function toggleSlack() {
+        if (slackScreen !== "")
+            closeSlack();
+        else
+            openSlack();
+    }
+
+    function quitSlack() {
+        slackScreen = "";
+        saved.slackRunning = false;
+    }
+
+    // slackFolded, slackPillCount or slackChannelBanners.
+    function setSlackPref(key, value) {
         if (saved[key] !== value)
             saved[key] = value;
     }
@@ -199,6 +250,16 @@ Singleton {
             keywords: ["chat", "messages"]
             unread: root.whatsappUnread
             onOpenRequested: screen => root.openWhatsApp(screen)
+        },
+        App {
+            name: "Slack"
+            glyph: Theme.glyph.slack
+            icon: "slack"
+            shortcut: "Super+A"
+            description: "Workspaces in the island"
+            keywords: ["chat", "messages", "work"]
+            unread: root.slackUnread
+            onOpenRequested: screen => root.openSlack(screen)
         },
         App {
             name: "Spotify"
@@ -275,6 +336,10 @@ Singleton {
             property bool minimal: false
             property bool whatsappFolded: false
             property bool whatsappRunning: false
+            property bool slackRunning: false
+            property bool slackFolded: false
+            property bool slackPillCount: true
+            property bool slackChannelBanners: true
             property string filesView: "list"
             property string filesSort: "name"
             property bool filesSortDesc: false

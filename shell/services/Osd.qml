@@ -54,11 +54,13 @@ Singleton {
         }
     }
 
+    // Track changes are announced for music players only: a browser tab
+    // starting a video is not news.
     Connections {
         target: Media
 
         function onTitleChanged() {
-            if (Media.playing && Media.title !== "")
+            if (Media.playing && Media.title !== "" && Media.isMusic)
                 root.show("track");
         }
     }

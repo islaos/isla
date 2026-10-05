@@ -23,6 +23,9 @@ Singleton {
     readonly property string art: active ? (player.trackArtUrl || "") : ""
     readonly property real length: active && player.lengthSupported ? player.length : 0
     readonly property bool canSeek: active && player.canSeek && length > 0
+    // A music app (spotifyd, Spotify, Spotifast), as opposed to a browser
+    // or video player; only these get the track announcement.
+    readonly property bool isMusic: active && /spotif/i.test([player.identity, player.desktopEntry, player.dbusName].join(" "))
 
     onPlayingPlayerChanged: {
         if (playingPlayer !== null)

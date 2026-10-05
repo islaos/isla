@@ -13,7 +13,6 @@ let
   # web app entries (webapp-<slug>) and the names Isla's own buttons use.
   aliases = {
     "google-chrome" = [ "google-chrome-stable" ];
-    whatsapp = [ "webapp-whatsapp" ];
     spotify = [
       "spotify-client"
       "com.spotify.Client"

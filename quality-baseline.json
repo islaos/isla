@@ -6,32 +6,20 @@
     "shell/apps/files/FilesView.qml:handlePickKey": 24,
     "shell/apps/files/FilesView.qml:openItemMenu": 25,
     "shell/apps/files/jobs/JobStrip.qml:verb": 16,
-    "shell/apps/files/sheets/ContextMenu.qml:onPressed": 17,
-    "shell/apps/slack/Slack.qml:webUrlOf": 20,
-    "shell/apps/slack/web/isla.js:(anonymous)": 27,
-    "shell/apps/slack/web/isla.js:sync": 24,
-    "shell/apps/whatsapp/WhatsApp.qml:webUrlOf": 33,
-    "shell/apps/whatsapp/web/isla.js:(anonymous)": 21
+    "shell/apps/files/sheets/ContextMenu.qml:onPressed": 17
   },
   "deadnix": {},
   "file-size": {
     "sandbox/isla-sandbox.sh": 393,
     "shell/apps/files/Files.qml": 475,
     "shell/apps/files/FilesView.qml": 2132,
-    "shell/apps/files/browser/Sidebar.qml": 254,
-    "shell/apps/slack/Slack.qml": 488,
-    "shell/apps/slack/web/isla.css": 1393,
-    "shell/apps/slack/web/isla.js": 612,
-    "shell/apps/whatsapp/WhatsApp.qml": 465,
-    "shell/apps/whatsapp/web/isla.css": 384,
-    "shell/apps/whatsapp/web/isla.js": 525
+    "shell/apps/files/browser/Sidebar.qml": 254
   },
   "function-size": {
     "shell/apps/files/Files.qml:handleEvent": 66,
     "shell/apps/files/FilesView.qml:handleKey": 159,
     "shell/apps/files/FilesView.qml:openFolderMenu": 83,
-    "shell/apps/files/FilesView.qml:openItemMenu": 149,
-    "shell/apps/slack/web/isla.js:sync": 64
+    "shell/apps/files/FilesView.qml:openItemMenu": 149
   },
   "header": {},
   "loose-files": {},
@@ -44,9 +32,7 @@
     "shell/apps/files/jobs/JobStrip.qml": 3,
     "shell/apps/files/sheets/MenuPanel.qml": 9,
     "shell/apps/files/shelf/ShelfPanel.qml": 9,
-    "shell/apps/files/widgets/FileThumb.qml": 1,
-    "shell/apps/slack/Slack.qml": 26,
-    "shell/apps/slack/SlackView.qml": 6
+    "shell/apps/files/widgets/FileThumb.qml": 1
   },
   "rustfmt": {},
   "shellcheck": {},

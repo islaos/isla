@@ -17,7 +17,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
 |`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index)|
-|`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders|
+|`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|

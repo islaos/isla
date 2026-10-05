@@ -44,6 +44,14 @@ Activity {
             WhatsApp.attach(frame).forceActiveFocus();
     }
 
+    // Running in the background (opened before, not quit): the primary
+    // monitor's hidden frame loads the page at startup, so notifications
+    // arrive before the first Super+W. It waits for isla.css and isla.js,
+    // or the page would load without them.
+    readonly property bool preload: IslaState.whatsappRunning && WhatsApp.sourcesLoaded && output.name === IslaState.primaryScreen
+    onPreloadChanged: if (preload && WhatsApp.view === null) WhatsApp.attach(frame)
+    Component.onCompleted: if (preload && WhatsApp.view === null) WhatsApp.attach(frame)
+
     Reveal {
         id: frame
 

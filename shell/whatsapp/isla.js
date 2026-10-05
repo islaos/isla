@@ -18,8 +18,9 @@
  *            opens, Esc closes.
  *   Recents  While the list is folded the conversation header carries the
  *            four most recent other chats, with their unread counts.
- *   Settings The nav rail is hidden; the chat list menu gains a Settings
- *            entry that presses the rail's profile button.
+ *   Menu     The nav rail is hidden; the chat list menu gains a Settings
+ *            entry that presses the rail's profile button, and Quit
+ *            WhatsApp ("isla:quit"), which stops the background page.
  */
 (() => {
     if (window.__isla)
@@ -36,6 +37,7 @@
 
     const svg = (paths) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
     const ICON_SIDEBAR = svg('<rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M9.5 5v14"/>');
+    const ICON_QUIT = svg('<path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>');
     const ICON_SETTINGS = svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>');
 
     // --- WhatsApp's parts ------------------------------------------------
@@ -349,34 +351,43 @@
             renderRecents(bar);
     };
 
-    // --- Settings entry in the list menu ---------------------------------
+    // --- Settings and Quit entries in the list menu ----------------------
 
-    const addSettingsItem = () => {
-        const button = listMenuButton();
-        if (!button || button.getAttribute("aria-expanded") !== "true")
-            return;
-        const menu = document.querySelector("[role=menu]");
-        const items = menu ? menu.querySelectorAll("button[role=menuitem]") : [];
-        if (items.length === 0 || menu.querySelector("#isla-settings-item") || !settingsButton())
-            return;
-        const last = items[items.length - 1];
+    // A copy of the menu's last item, relabelled.
+    const menuItemLike = (last, id, text, icon, onClick) => {
         const item = last.cloneNode(true);
-        item.id = "isla-settings-item";
-        item.setAttribute("aria-label", "Settings");
+        item.id = id;
+        item.setAttribute("aria-label", text);
         item.tabIndex = -1;
-        const icon = item.querySelector("svg");
-        if (icon)
-            icon.outerHTML = ICON_SETTINGS;
+        const glyph = item.querySelector("svg");
+        if (glyph)
+            glyph.outerHTML = icon;
         const label = Array.from(item.querySelectorAll("span, div")).reverse().find(el => el.children.length === 0 && el.textContent.trim());
         if (label)
-            label.textContent = "Settings";
+            label.textContent = text;
         item.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
             listMenuButton()?.click();
-            settingsButton()?.click();
+            onClick();
         });
-        last.before(item);
+        return item;
+    };
+
+    const addMenuItems = () => {
+        const button = listMenuButton();
+        if (!button || button.getAttribute("aria-expanded") !== "true")
+            return;
+        const menu = document.querySelector("[role=menu]");
+        const items = menu ? menu.querySelectorAll("button[role=menuitem]:not([id^=isla-])") : [];
+        if (items.length === 0 || menu.querySelector("#isla-quit-item"))
+            return;
+        const last = items[items.length - 1];
+        if (settingsButton())
+            last.before(menuItemLike(last, "isla-settings-item", "Settings", ICON_SETTINGS, () => settingsButton()?.click()));
+        // Stops the background page (and its notifications) until the next
+        // Super+W; the shell owns that, so it is only told.
+        last.after(menuItemLike(last, "isla-quit-item", "Quit WhatsApp", ICON_QUIT, () => console.info("isla:quit")));
     };
 
     // --- Keeping up with WhatsApp's renders ------------------------------
@@ -425,7 +436,7 @@
             else
                 paintActive();
         }
-        addSettingsItem();
+        addMenuItems();
     }
 
     const schedule = () => {
@@ -532,7 +543,7 @@
             for (const cleanup of cleanups.splice(0))
                 cleanup();
             root.classList.remove("isla-has-chat", "isla-sliding");
-            for (const id of ["isla-drawer-toggle", "isla-recents", "isla-settings-item"])
+            for (const id of ["isla-drawer-toggle", "isla-recents", "isla-settings-item", "isla-quit-item"])
                 document.getElementById(id)?.remove();
             for (const row of document.querySelectorAll("[data-isla-active]"))
                 row.removeAttribute("data-isla-active");

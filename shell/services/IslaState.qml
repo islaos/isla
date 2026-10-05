@@ -91,10 +91,17 @@ Singleton {
             openSpotify();
     }
 
+    // WhatsApp keeps running in the background from its first open on, so
+    // its notifications arrive, and starts with the island again after a
+    // restart; quitWhatsApp (its menu's Quit item) stops it until the next
+    // open.
+    readonly property bool whatsappRunning: saved.whatsappRunning
+
     function openWhatsApp() {
         const focused = Hyprland.focusedMonitor;
         launcherOpen = false;
         spotifyScreen = "";
+        saved.whatsappRunning = true;
         whatsappScreen = focused ? focused.name : primaryScreen;
     }
 
@@ -107,6 +114,11 @@ Singleton {
             closeWhatsApp();
         else
             openWhatsApp();
+    }
+
+    function quitWhatsApp() {
+        whatsappScreen = "";
+        saved.whatsappRunning = false;
     }
 
     function toggleReserve() {
@@ -163,6 +175,7 @@ Singleton {
             property bool dnd: false
             property bool minimal: false
             property bool whatsappFolded: false
+            property bool whatsappRunning: false
         }
     }
 

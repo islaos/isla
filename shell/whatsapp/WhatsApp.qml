@@ -64,6 +64,7 @@ Singleton {
     }
     readonly property string stylesheet: cssFile.loaded ? cssFile.text() : ""
     readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
+    readonly property bool sourcesLoaded: cssFile.loaded && jsFile.loaded
 
     // A file dialog the page asked for, until the user answers it.
     property FileDialogRequest pendingFile: null
@@ -179,11 +180,25 @@ Singleton {
             view.runJavaScript(behaviorSource());
     }
 
-    // isla.js reports its state as console messages ("isla:folded:1").
+    // isla.js reports to the shell through console messages:
+    // "isla:folded:1" for the chat list, "isla:quit" from the menu's Quit.
     function pageMessage(message) {
         const m = /^isla:folded:([01])$/.exec(message);
         if (m)
             IslaState.setWhatsappFolded(m[1] === "1");
+        else if (message === "isla:quit")
+            IslaState.quitWhatsApp();
+    }
+
+    // Quit: the page goes away with its renderer (most of WhatsApp's
+    // memory). The profile stays, so the next open is logged in.
+    readonly property bool running: IslaState.whatsappRunning
+    onRunningChanged: {
+        if (!running && view !== null) {
+            view.destroy();
+            view = null;
+            failed = false;
+        }
     }
 
     onPaletteCssChanged: restyle()

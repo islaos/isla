@@ -95,5 +95,10 @@ ShellRoot {
         function closeWhatsApp(): void {
             IslaState.closeWhatsApp();
         }
+
+        // Stops the background WhatsApp page until the next open.
+        function quitWhatsApp(): void {
+            IslaState.quitWhatsApp();
+        }
     }
 }

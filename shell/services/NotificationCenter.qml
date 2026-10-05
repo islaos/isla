@@ -94,13 +94,16 @@ Singleton {
         return n ? n.actions.filter(a => a.identifier !== "default") : [];
     }
 
-    // A click on a notification: its default action when it has one,
-    // otherwise the sending app's window, started if it isn't running.
+    // A click on a notification: its default action when it has one, then
+    // the sending app's window, started if it isn't running. The action
+    // alone is not enough: on Wayland an app cannot raise its own window
+    // (Slack and other Electron apps get the click but stay behind, or
+    // minimized), so focus would stay wherever it was.
     function open(n) {
         const fallback = n.actions.find(a => a.identifier === "default");
-        if (fallback) {
+        if (fallback)
             fallback.invoke();
-        } else if (!Windows.focusApp([n.desktopEntry, n.appName])) {
+        if (!Windows.focusApp([n.desktopEntry, n.appName]) && !fallback) {
             const entry = entryFor(n);
             if (entry)
                 IslaState.focusOrLaunch(entry);

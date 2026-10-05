@@ -14,6 +14,9 @@ Item {
     // The chosen view. The other one keeps no delegates, so it neither
     // asks for thumbnails nor opens a second rename field.
     property bool active: true
+    // Rubber-band selection from empty space; off where only one entry
+    // may be chosen (single-select pickers).
+    property bool bandEnabled: true
     readonly property alias view: list
     readonly property int sizeWidth: 96
     readonly property int dateWidth: 116
@@ -107,20 +110,22 @@ Item {
         keyNavigationEnabled: false
         cacheBuffer: 400
 
-        // Empty space: clears the selection, right click opens the folder
-        // menu. Under the rows (z) and as tall as the view.
-        MouseArea {
-            z: -1
-            width: list.width
-            height: Math.max(list.height, list.contentHeight)
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onPressed: mouse => {
-                root.desk.focusContent();
-                root.desk.clearSelection();
-                if (mouse.button === Qt.RightButton) {
-                    const pos = mapToItem(root.desk, mouse.x, mouse.y);
-                    root.desk.openFolderMenu(pos.x, pos.y);
-                }
+        // Empty space and the rubber band, under the rows. A row's
+        // height is 40, so the band touches the rows its span crosses.
+        RubberBand {
+            id: rubberBand
+
+            view: list
+            desk: root.desk
+            bandEnabled: root.bandEnabled
+            indexesIn: (x, y, w, h) => {
+                const last = root.desk.folder.entries.length - 1;
+                const from = Math.max(0, Math.floor(y / 40));
+                const to = Math.min(last, Math.floor((y + h) / 40));
+                const hits = [];
+                for (let i = from; i <= to; i++)
+                    hits.push(i);
+                return hits;
             }
         }
 
@@ -173,6 +178,16 @@ Item {
                     font.pixelSize: 14
                     color: folderDrop.containsDrag ? Theme.onAccent : (row.entry.hidden ? Theme.inkDim : Theme.ink)
                     renderType: Text.NativeRendering
+                }
+
+                // The glyph and the name: a left press beside them goes to
+                // the rubber band.
+                Item {
+                    id: nameArea
+
+                    x: 6
+                    width: name.x + name.width + 8 - x
+                    height: parent.height
                 }
 
                 // Where a recent file lives, or where a trashed one came from.
@@ -244,6 +259,8 @@ Item {
                 enabled: !row.renaming
                 desk: root.desk
                 index: row.index
+                band: rubberBand
+                body: nameArea
             }
 
             DropArea {

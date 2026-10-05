@@ -17,6 +17,8 @@ $S shot DP-2 full.png                  # whole monitor
 $S shot DP-2 "980,0 600x120" pill.png  # x,y relative to that monitor
 $S move 1280 15                        # pointer, layout coordinates; hover follows
 $S click; $S scroll 3; $S key Escape; $S type "fire"
+$S click back; $S click forward        # mouse side buttons
+$S hold ctrl; $S press; $S move 900 700; $S release; $S hold   # Ctrl+drag
 $S qs ipc call isla toggleLauncher
 $S notify "Title" "Body"               # notify-send on the sandbox bus
 $S restart                             # Quickshell again, after QML edits

@@ -5,12 +5,17 @@ import QtQuick
 // opens the context menu, and dragging past the threshold carries the
 // selection on the desk's drag proxy. A press on an already selected item
 // keeps the selection so several files can be dragged at once; the click
-// that follows (without a drag) narrows it to the item.
+// that follows (without a drag) narrows it to the item. A left press
+// outside `body` (the glyph and name, not the gaps around them) goes down
+// to the view's RubberBand, so a drag from there draws the band.
 MouseArea {
     id: area
 
     required property var desk
     required property int index
+    // The list's or grid's RubberBand, and the part that counts as the item.
+    property var band: null
+    property Item body: null
 
     property bool dragged: false
 
@@ -21,6 +26,10 @@ MouseArea {
     drag.threshold: 8
 
     onPressed: mouse => {
+        if (mouse.button === Qt.LeftButton && band && band.bandEnabled && body && !body.contains(mapToItem(body, mouse.x, mouse.y))) {
+            mouse.accepted = false;
+            return;
+        }
         dragged = false;
         const pos = mapToItem(desk, mouse.x, mouse.y);
         desk.dragProxy.x = pos.x - 14;

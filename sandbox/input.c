@@ -7,10 +7,12 @@
 //
 //   motion X Y W H     pointer to X,Y in a W x H layout (absolute)
 //   button BTN press|release
-//   click [BTN]        BTN: left (default), right, middle
+//   click [BTN]        BTN: left (default), right, middle, back, forward
 //   scroll DY          DY wheel steps, positive is down
 //   key COMBO          e.g. Return, Escape, ctrl+a, super (a tap)
 //   type TEXT          ASCII text on a US keymap
+//   hold [MODS]        keep modifiers down (ctrl, ctrl+shift) for clicks
+//                      and drags that follow; none (default) lets go
 #define _GNU_SOURCE
 #include <linux/input-event-codes.h>
 #include <stdio.h>
@@ -118,19 +120,27 @@ static const struct modifier modifiers[] = {
     {"super", XKB_MOD_NAME_LOGO, "Super_L"},
 };
 
+// Modifiers kept down by `hold`, under every later key and button.
+static uint32_t held_mod_codes[4], held_mask;
+static int held_mods;
+
+static const struct modifier *modifier_named(const char *name) {
+    for (size_t i = 0; i < sizeof modifiers / sizeof *modifiers; i++)
+        if (strcmp(name, modifiers[i].name) == 0)
+            return &modifiers[i];
+    return NULL;
+}
+
 // Presses the held modifiers, taps the last key, releases in reverse.
 static const char *press_combo(char *combo) {
-    uint32_t held_codes[4], mods = 0;
+    uint32_t held_codes[4], mods = held_mask;
     int held = 0;
     char *last = strrchr(combo, '+');
     char *key = last ? last + 1 : combo;
     if (last)
         *last = '\0';
     for (char *part = last ? strtok(combo, "+") : NULL; part; part = strtok(NULL, "+")) {
-        const struct modifier *m = NULL;
-        for (size_t i = 0; i < sizeof modifiers / sizeof *modifiers; i++)
-            if (strcmp(part, modifiers[i].name) == 0)
-                m = &modifiers[i];
+        const struct modifier *m = modifier_named(part);
         if (!m || held == 4)
             return "unknown modifier";
         int shifted;
@@ -141,9 +151,9 @@ static const char *press_combo(char *combo) {
         set_mods(mods);
     }
     const char *name = key;
-    for (size_t i = 0; i < sizeof modifiers / sizeof *modifiers; i++)
-        if (strcmp(key, modifiers[i].name) == 0)
-            name = modifiers[i].keysym;
+    const struct modifier *alone = modifier_named(key);
+    if (alone)
+        name = alone->keysym;
     xkb_keysym_t sym = xkb_keysym_from_name(name, XKB_KEYSYM_NO_FLAGS);
     if (sym == XKB_KEY_NoSymbol)
         sym = xkb_keysym_from_name(name, XKB_KEYSYM_CASE_INSENSITIVE);
@@ -155,7 +165,30 @@ static const char *press_combo(char *combo) {
     key_event(code, 0);
     while (held > 0)
         key_event(held_codes[--held], 0);
+    set_mods(held_mask);
+    return NULL;
+}
+
+// Lets go of the modifiers held before, then holds `mods` ("none" or
+// e.g. "ctrl+shift") until the next hold.
+static const char *hold_mods(char *mods) {
+    while (held_mods > 0)
+        key_event(held_mod_codes[--held_mods], 0);
+    held_mask = 0;
     set_mods(0);
+    if (!mods || !*mods || strcmp(mods, "none") == 0)
+        return NULL;
+    for (char *part = strtok(mods, "+"); part; part = strtok(NULL, "+")) {
+        const struct modifier *m = modifier_named(part);
+        int shifted;
+        if (!m || held_mods == 4)
+            return "unknown modifier";
+        if (find_key(xkb_keysym_from_name(m->keysym, XKB_KEYSYM_NO_FLAGS), &held_mod_codes[held_mods], &shifted) < 0)
+            return "modifier not in keymap";
+        key_event(held_mod_codes[held_mods++], 1);
+        held_mask |= mod_mask(m->mod);
+        set_mods(held_mask);
+    }
     return NULL;
 }
 
@@ -192,6 +225,11 @@ static int button_code(const char *name, uint32_t *code) {
         *code = BTN_RIGHT;
     else if (strcmp(name, "middle") == 0)
         *code = BTN_MIDDLE;
+    // The side buttons, which Qt reports as BackButton and ForwardButton.
+    else if (strcmp(name, "back") == 0)
+        *code = BTN_SIDE;
+    else if (strcmp(name, "forward") == 0)
+        *code = BTN_EXTRA;
     else
         return -1;
     return 0;
@@ -217,11 +255,11 @@ static const char *run(char *line) {
     } else if (strcmp(cmd, "button") == 0) {
         char *name = strtok_r(NULL, " ", &rest), *state = strtok_r(NULL, " ", &rest);
         if (button_code(name, &code) < 0 || !state || (strcmp(state, "press") && strcmp(state, "release")))
-            return "usage: button left|right|middle press|release";
+            return "usage: button left|right|middle|back|forward press|release";
         button(code, strcmp(state, "press") == 0);
     } else if (strcmp(cmd, "click") == 0) {
         if (button_code(strtok_r(NULL, " ", &rest), &code) < 0)
-            return "usage: click [left|right|middle]";
+            return "usage: click [left|right|middle|back|forward]";
         button(code, 1);
         button(code, 0);
     } else if (strcmp(cmd, "scroll") == 0) {
@@ -238,6 +276,8 @@ static const char *run(char *line) {
         return press_combo(rest);
     } else if (strcmp(cmd, "type") == 0) {
         return type_text(rest ? rest : "");
+    } else if (strcmp(cmd, "hold") == 0) {
+        return hold_mods(rest);
     } else {
         return "unknown command";
     }

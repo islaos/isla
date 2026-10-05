@@ -49,8 +49,11 @@ Commands:
                          that monitor's top left corner
   move X Y               put the pointer at layout coordinates X,Y
                          (DP-4 starts at x 2560); hover follows
-  click [BUTTON]         click left (default), right or middle
+  click [BUTTON]         click left (default), right, middle, back or
+                         forward (the side buttons)
   press|release [BUTTON] hold or let go of a button (drags)
+  hold [MODS]            keep modifiers down for the clicks and drags that
+                         follow: ctrl, ctrl+shift; none (default) lets go
   scroll DY              scroll DY wheel steps, positive is down
   key COMBO              tap a key: Return, Escape, ctrl+a, super
   type TEXT              type ASCII TEXT on the virtual keyboard
@@ -466,6 +469,7 @@ release) need_sandbox && input_cmd button "${1:-left}" release ;;
 scroll) need_sandbox && input_cmd scroll "${1:?usage: $prog scroll DY}" ;;
 key) need_sandbox && input_cmd key "${1:?usage: $prog key COMBO}" ;;
 type) need_sandbox && input_cmd type "${1:?usage: $prog type TEXT}" ;;
+hold) need_sandbox && input_cmd hold "${1:-none}" ;;
 log) need_sandbox && echo "$sandbox/quickshell.log" ;;
 help | -h | --help) usage ;;
 *)

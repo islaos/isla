@@ -12,6 +12,9 @@ Item {
     // The chosen view. The other one keeps no delegates, so it neither
     // asks for thumbnails nor opens a second rename field.
     property bool active: true
+    // Rubber-band selection from empty space; off where only one entry
+    // may be chosen (single-select pickers).
+    property bool bandEnabled: true
     readonly property alias view: grid
     readonly property int columns: Math.max(1, Math.floor(grid.width / 138))
 
@@ -29,18 +32,32 @@ Item {
         keyNavigationEnabled: false
         cacheBuffer: 300
 
-        MouseArea {
-            z: -1
-            width: grid.width
-            height: Math.max(grid.height, grid.contentHeight)
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onPressed: mouse => {
-                root.desk.focusContent();
-                root.desk.clearSelection();
-                if (mouse.button === Qt.RightButton) {
-                    const pos = mapToItem(root.desk, mouse.x, mouse.y);
-                    root.desk.openFolderMenu(pos.x, pos.y);
+        // Empty space and the rubber band, under the tiles. The band
+        // touches a tile when it meets the cell inside its gaps.
+        RubberBand {
+            id: rubberBand
+
+            view: grid
+            desk: root.desk
+            bandEnabled: root.bandEnabled
+            indexesIn: (x, y, w, h) => {
+                const n = root.desk.folder.entries.length;
+                const cw = grid.cellWidth;
+                const ch = grid.cellHeight;
+                const cols = root.columns;
+                const hits = [];
+                const r1 = Math.floor((y + h) / ch);
+                const c1 = Math.min(cols - 1, Math.floor((x + w) / cw));
+                for (let r = Math.max(0, Math.floor(y / ch)); r <= r1; r++) {
+                    for (let c = Math.max(0, Math.floor(x / cw)); c <= c1; c++) {
+                        const i = r * cols + c;
+                        const tx = c * cw + 6;
+                        const ty = r * ch + 4;
+                        if (i < n && x < tx + cw - 12 && x + w > tx && y < ty + ch - 4 && y + h > ty)
+                            hits.push(i);
+                    }
                 }
+                return hits;
             }
         }
 
@@ -79,6 +96,8 @@ Item {
             }
 
             Text {
+                id: label
+
                 anchors.top: ring.bottom
                 anchors.topMargin: 6
                 x: 6
@@ -94,6 +113,17 @@ Item {
                 font.weight: cell.selected ? Font.Medium : Font.Normal
                 color: cell.selected ? Theme.ink : (cell.entry.hidden ? Theme.inkFaint : Theme.inkDim)
                 renderType: Text.NativeRendering
+            }
+
+            // The thumbnail and the name: a left press in the gaps around
+            // them goes to the rubber band.
+            Item {
+                id: tileArea
+
+                x: ring.x
+                y: ring.y
+                width: ring.width
+                height: label.y + label.height - y
             }
 
             Loader {
@@ -120,6 +150,8 @@ Item {
                 enabled: !cell.renaming
                 desk: root.desk
                 index: cell.index
+                band: rubberBand
+                body: tileArea
             }
 
             DropArea {

@@ -18,6 +18,9 @@
  *            opens, Esc closes.
  *   Recents  While the list is folded the conversation header carries the
  *            four most recent other chats, with their unread counts.
+ *   History  Back and Forward (the mouse's side buttons, which
+ *            WhatsApp.qml passes on, or Alt+Left and Alt+Right) reopen the
+ *            chats opened before and after, like a browser's history.
  *   Menu     The nav rail is hidden; the chat list menu gains a Settings
  *            entry that presses the rail's profile button, and Quit
  *            WhatsApp ("isla:quit"), which stops the background page.
@@ -194,29 +197,34 @@
         paintActive();
     };
 
+    // WhatsApp's own Esc in the search box: it clears the query, closes
+    // the recent searches the empty box shows and leaves the box.
+    const clearSearch = () => {
+        const input = searchInput();
+        if (!input)
+            return;
+        input.dispatchEvent(new KeyboardEvent("keydown", {
+            key: "Escape",
+            code: "Escape",
+            keyCode: 27,
+            which: 27,
+            bubbles: true,
+            cancelable: true
+        }));
+        setSearch("");
+        if (document.activeElement === input)
+            input.blur();
+    };
+
     const closePalette = (refocus = true) => {
         if (!root.classList.contains("isla-palette"))
             return;
         root.classList.remove("isla-palette");
         for (const row of document.querySelectorAll("[data-isla-active]"))
             row.removeAttribute("data-isla-active");
-        // WhatsApp's own Esc in the search box (the class is gone, so the
-        // key handler below lets it through): it clears the query, closes
-        // the recent searches the empty box shows and leaves the box.
+        // The class is gone, so the key handler below lets this Esc through.
+        clearSearch();
         const input = searchInput();
-        if (input) {
-            input.dispatchEvent(new KeyboardEvent("keydown", {
-                key: "Escape",
-                code: "Escape",
-                keyCode: 27,
-                which: 27,
-                bubbles: true,
-                cancelable: true
-            }));
-            setSearch("");
-            if (document.activeElement === input)
-                input.blur();
-        }
         if (refocus && paletteFocus && paletteFocus.isConnected && paletteFocus !== document.body && paletteFocus !== input)
             paletteFocus.focus();
         paletteFocus = null;
@@ -351,6 +359,103 @@
             renderRecents(bar);
     };
 
+    // --- History ---------------------------------------------------------
+
+    // WhatsApp's URL never changes, so the page's own history has nothing
+    // to walk. The island keeps one: the chats opened, by the name their
+    // header shows (the name their row in the list shows too).
+    const HISTORY_LIMIT = 50;
+    const backStack = [];
+    const forwardStack = [];
+    // The chat open now, or the last one while none is (closed with Esc).
+    let currentChat = "";
+    // Back or Forward is opening a chat: that is no new step.
+    let walking = false;
+
+    const openChatName = () => chatHeader()?.querySelector("[data-testid=conversation-info-header-chat-title]")?.textContent.trim() || "";
+
+    // Every chat opened, however (a click, the switcher, the recents, a
+    // notification), is a step.
+    const trackChat = () => {
+        const name = openChatName();
+        if (walking || !name || name === currentChat)
+            return;
+        if (currentChat) {
+            backStack.push(currentChat);
+            if (backStack.length > HISTORY_LIMIT)
+                backStack.shift();
+        }
+        forwardStack.length = 0;
+        currentChat = name;
+    };
+
+    // Resolves with test()'s first truthy value, or a falsy one after ms.
+    const waitFor = (test, ms) => new Promise(resolve => {
+        const end = Date.now() + ms;
+        const tick = () => {
+            const value = test();
+            if (value || Date.now() > end)
+                resolve(value);
+            else
+                setTimeout(tick, 50);
+        };
+        tick();
+    });
+
+    const rowNamed = name => chatRows().find(row => rowName(row) === name);
+
+    // Opens the chat by its row, the way a click does. The list is
+    // virtual (only the rows around the scroll position exist) and may be
+    // filtered, so a chat without a row is found through WhatsApp's
+    // search, as the switcher does, out of sight.
+    const openChat = async name => {
+        const opened = () => openChatName() === name;
+        const listed = !searchInput()?.value && rowNamed(name);
+        if (listed) {
+            openRow(listed);
+            return await waitFor(opened, 1500);
+        }
+        setSearch(name);
+        const found = await waitFor(() => rowNamed(name), 3000);
+        if (found)
+            openRow(found);
+        const ok = !!found && await waitFor(opened, 1500);
+        clearSearch();
+        return ok;
+    };
+
+    // direction -1 is Back, 1 is Forward. A chat that no longer opens
+    // (left, deleted, renamed) drops out and the next one is tried.
+    const walk = async direction => {
+        if (walking)
+            return;
+        walking = true;
+        try {
+            closePalette(false);
+            // With no chat open, Back first reopens the last one.
+            if (direction < 0 && !openChatName() && currentChat) {
+                await openChat(currentChat);
+                return;
+            }
+            const from = direction < 0 ? backStack : forwardStack;
+            const to = direction < 0 ? forwardStack : backStack;
+            while (from.length > 0) {
+                const name = from.pop();
+                if (await openChat(name)) {
+                    if (currentChat)
+                        to.push(currentChat);
+                    currentChat = name;
+                    return;
+                }
+            }
+        } finally {
+            walking = false;
+        }
+    };
+
+    const back = () => walk(-1);
+    const forward = () => walk(1);
+
     // --- Settings and Quit entries in the list menu ----------------------
 
     // A copy of the menu's last item, relabelled.
@@ -396,6 +501,7 @@
     let recentsTimer = 0;
 
     function sync() {
+        trackChat();
         const header = chatHeader();
         root.classList.toggle("isla-has-chat", !!header);
         if (header) {
@@ -472,6 +578,12 @@
     // Capture on window runs before WhatsApp's own handlers (and before the
     // composer sees Ctrl+B as bold).
     listen(window, "keydown", event => {
+        // Back and Forward, as in a browser.
+        if (event.altKey && !event.ctrlKey && !event.shiftKey && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+            swallow(event);
+            walk(event.key === "ArrowLeft" ? -1 : 1);
+            return;
+        }
         const key = event.key.toLowerCase();
         if (plainCtrl(event) && (key === "k" || event.code === "KeyK")) {
             swallow(event);
@@ -550,6 +662,8 @@
             delete window.__isla;
         },
         toggleFolded,
-        togglePalette
+        togglePalette,
+        back,
+        forward
     };
 })();

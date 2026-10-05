@@ -25,6 +25,8 @@
  *   Badge    Mentions waiting in the other signed-in workspaces, for the
  *            pill and the hover panel ("isla:others:N"); the current
  *            workspace's count is in the page title, which Slack.qml reads.
+ *   History  back() and forward() press Slack's history arrows, for the
+ *            mouse's side buttons (Slack.qml).
  */
 (() => {
     if (window.__isla)
@@ -542,6 +544,17 @@
                 content.style.setProperty(name, value, "important");
     };
 
+    // --- History ---------------------------------------------------------
+
+    // Back and Forward for the mouse's side buttons, which Slack.qml passes
+    // on: they press Slack's own history arrows in the top bar, so its
+    // history stays the one it shows. Alt+Left and Alt+Right are Slack's.
+    const walk = direction => {
+        const arrow = document.querySelector(`[data-qa='history_${direction}_button']`);
+        if (arrow && arrow.getAttribute("aria-disabled") !== "true")
+            arrow.click();
+    };
+
     // --- Keeping up with Slack's renders ---------------------------------
 
     let scheduled = 0;
@@ -681,6 +694,8 @@
             delete window.__isla;
         },
         toggleFolded,
-        openStatusMenu
+        openStatusMenu,
+        back: () => walk("back"),
+        forward: () => walk("forward")
     };
 })();

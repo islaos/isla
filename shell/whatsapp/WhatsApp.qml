@@ -19,11 +19,11 @@ import qs.files
 // Around the page: isla.css restyles it into the island's black with the
 // palette from Theme (pushed again live on every theme change) and isla.js
 // reshapes it (the folding chat list, the Ctrl+K switcher, recent chats in
-// the header), page notifications go to the session's notification daemon
-// (the island itself), attachments open the island's picker under the pill
-// (the desktop's file dialog for folders and when isla-files is missing),
-// and links leave for the default browser instead of navigating inside the
-// pill.
+// the header, Back and Forward between chats), page notifications go to the
+// session's notification daemon (the island itself), attachments open the
+// island's picker under the pill (the desktop's file dialog for folders and
+// when isla-files is missing), and links leave for the default browser
+// instead of navigating inside the pill.
 Singleton {
     id: root
 
@@ -494,6 +494,8 @@ Singleton {
         id: viewComponent
 
         WebEngineView {
+            id: page
+
             anchors.fill: parent
             zoomFactor: parent && parent.webZoom ? parent.webZoom : 1
             // No white flash before the injected styles land.
@@ -534,6 +536,19 @@ Singleton {
                 userScripts.collection = root.userScripts();
                 url = root.startUrl || root.home;
                 root.startUrl = "";
+            }
+
+            // The mouse's side buttons walk isla.js's chat history. The
+            // engine never hands them to the page, so a layer over it takes
+            // them, and only them: every other button reaches the page.
+            Item {
+                anchors.fill: parent
+                z: 1
+
+                TapHandler {
+                    acceptedButtons: Qt.BackButton | Qt.ForwardButton
+                    onTapped: (eventPoint, button) => page.runJavaScript(button === Qt.BackButton ? "window.__isla?.back()" : "window.__isla?.forward()")
+                }
             }
         }
     }

@@ -21,7 +21,8 @@ import qs.whatsapp
 // Around the page: isla.css restyles it into the island's black and
 // isla.js reshapes it (the folding sidebar card, the Home / DMs / Activity
 // tabs and the workspace switcher on it, recent conversations in the header
-// while folded, the thread as a sheet, the status menu behind the avatar).
+// while folded, the thread as a sheet, the status menu behind the avatar,
+// the mouse's side buttons on Slack's history arrows).
 // Page notifications go to the island, attachments open the island's
 // picker, links leave for the default browser, and Slack's own windows
 // (huddles) stay in this profile.
@@ -471,6 +472,8 @@ Singleton {
         id: viewComponent
 
         WebEngineView {
+            id: page
+
             anchors.fill: parent
             zoomFactor: parent && parent.webZoom ? parent.webZoom : 1
             backgroundColor: "#000000"
@@ -496,6 +499,20 @@ Singleton {
                 userScripts.collection = root.userScripts();
                 url = root.startUrl || root.home;
                 root.startUrl = "";
+            }
+
+            // The mouse's side buttons press Slack's history arrows (see
+            // isla.js; Alt+Left and Alt+Right are Slack's own). The engine
+            // never hands them to the page, so a layer over it takes them,
+            // and only them: every other button reaches the page.
+            Item {
+                anchors.fill: parent
+                z: 1
+
+                TapHandler {
+                    acceptedButtons: Qt.BackButton | Qt.ForwardButton
+                    onTapped: (eventPoint, button) => page.runJavaScript(button === Qt.BackButton ? "window.__isla?.back()" : "window.__isla?.forward()")
+                }
             }
         }
     }

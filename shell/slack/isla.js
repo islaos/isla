@@ -148,7 +148,12 @@
     let recentsKey = "";
 
     const rowId = row => row.getAttribute("data-qa-channel-sidebar-channel-id") || "";
-    const rowName = row => (row.querySelector("[data-qa='channel_name']")?.textContent || "").trim();
+    // The row's name, without the "you" label Slack adds to your own DM.
+    const rowName = row => {
+        const el = row.querySelector(".p-channel_sidebar__name");
+        const label = el?.querySelector(".p-channel_sidebar__member_label")?.textContent || "";
+        return (el?.textContent || "").replace(label, "").trim();
+    };
     const rowBadge = row => digits(row.querySelector(".p-channel_sidebar__badge, .c-mention_badge, .c-badge"));
     const rowUnread = row => row.matches(".p-channel_sidebar__channel--unread, .p-channel_sidebar__link--unread") || !!row.querySelector(".p-channel_sidebar__channel--unread, .p-channel_sidebar__link--unread");
 
@@ -166,7 +171,7 @@
             const name = rowName(row);
             if (!name)
                 return;
-            const img = row.querySelector("[data-qa='channel_prefix'] img");
+            const img = row.querySelector(".p-channel_sidebar__user_avatar img, [data-qa='channel_prefix'] img");
             found.push({
                 id: rowId(row),
                 name,
@@ -547,6 +552,11 @@
         if (client())
             root.classList.add("isla-client");
         root.classList.toggle("isla-has-sidebar", !!sidebar());
+        // The open tab (home, dms, activity, ...), for isla.css.
+        const tab = /^tab_rail_(\w+?)_button$/.exec(document.querySelector(".p-tab_rail .p-tab_rail__button--active")?.getAttribute("data-qa") || "");
+        const tabName = tab ? tab[1] : "";
+        if ((root.dataset.islaTab || "") !== tabName)
+            root.dataset.islaTab = tabName;
 
         const others = otherCount();
         if (others !== lastOthers) {
@@ -663,6 +673,7 @@
             for (const cleanup of cleanups.splice(0))
                 cleanup();
             root.classList.remove("isla-has-sidebar", "isla-has-avatar", "isla-sliding");
+            delete root.dataset.islaTab;
             for (const id of ["isla-drawer-toggle", "isla-recents", "isla-avatar"])
                 document.getElementById(id)?.remove();
             for (const row of document.querySelectorAll(".isla-menu-row"))

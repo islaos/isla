@@ -1,15 +1,23 @@
 /*
- * Slack's web client, restyled to live inside the island.
+ * Slack's web client, redrawn for the island.
  *
  * Injected by Slack.qml into every load of the page, as a <style> on
  * <html>, together with the island palette (--isla-* properties, the same
- * ones the WhatsApp view gets).
+ * ones the WhatsApp view gets; the defaults below are the island's dark
+ * palette).
  *
- * Slack's own CSS is BEM-like and stable (.p-ia4_client, .p-tab_rail,
- * .p-view_contents--sidebar, data-qa attributes), so those are the hooks;
- * hashed class names (foo__AbC12) are never used. Colors go through
- * Slack's design tokens (--dt_color-*, --sk_*), redefined for the dark
- * theme only: a light theme picked in Slack keeps its own colors.
+ * The look: the pill's black, the sidebar and the thread as rounded cards
+ * of raised ink, white type in the island font, the island accent where
+ * Slack uses its blue or the workspace theme. Slack's tab rail stays (Home,
+ * DMs, Activity and the workspace switcher are one click away) as a column
+ * of round icons.
+ *
+ * Hooks: Slack's BEM-like structural classes (.p-ia4_client, .p-tab_rail,
+ * .p-view_contents--sidebar, .c-message_kit__*, .c-reaction), data-qa
+ * attributes and roles; hashed class names (foo__AbC12) are never used.
+ * Colors go through Slack's design tokens (--dt_color-*, --sk_*), redefined
+ * for the dark theme only, so a light theme picked in Slack keeps its own
+ * colors. A selector that stops matching leaves Slack's own look there.
  *
  * Classes isla.js and Slack.qml set on <html>:
  *   isla-client       the web client itself (app.slack.com/client), not a
@@ -21,12 +29,47 @@
  *                     rail's own avatar steps back
  */
 
+:root {
+  --isla-black: #000000;
+  --isla-primary: #3584e4;
+  --isla-primary-rgb: 53, 132, 228;
+  --isla-on-primary: #ffffff;
+  --isla-on-primary-rgb: 255, 255, 255;
+  --isla-secondary: #1b467c;
+  --isla-secondary-rgb: 27, 70, 124;
+  --isla-surface-container: #171717;
+  --isla-surface-container-rgb: 23, 23, 23;
+  --isla-surface-container-high: #262626;
+  --isla-surface-container-high-rgb: 38, 38, 38;
+  --isla-on-surface: #ffffff;
+  --isla-on-surface-rgb: 255, 255, 255;
+  --isla-on-surface-variant: #999999;
+  --isla-outline: #575757;
+}
+
+/* Derived from the palette, the way the island draws on black: ink fills
+ * for raised things, the accent tinted into black for selection. */
 html {
-  --isla-list-width: 260px;
-  --isla-rail-width: 52px;
-  --isla-gap: 6px;
-  --isla-card-radius: 22px;
-  --isla-sheet-width: min(420px, 52%);
+  --isla-ink-2: rgba(var(--isla-on-surface-rgb), 0.9);
+  --isla-dim: rgba(var(--isla-on-surface-rgb), 0.6);
+  --isla-faint: rgba(var(--isla-on-surface-rgb), 0.38);
+  --isla-fill: rgba(var(--isla-on-surface-rgb), 0.09);
+  --isla-fill-2: rgba(var(--isla-on-surface-rgb), 0.15);
+  --isla-line: rgba(var(--isla-on-surface-rgb), 0.08);
+  --isla-tint: rgba(var(--isla-primary-rgb), 0.2);
+  --isla-tint-2: rgba(var(--isla-primary-rgb), 0.32);
+  --isla-link: color-mix(in srgb, var(--isla-primary) 55%, var(--isla-on-surface));
+  --isla-card: var(--isla-surface-container);
+  --isla-raised: color-mix(in srgb, var(--isla-on-surface) 11%, var(--isla-black));
+  --isla-green: #2ec27e;
+  --isla-danger: #ef6a72;
+
+  --isla-gap: 8px;
+  --isla-radius: 22px;
+  --isla-rail-width: 56px;
+  --isla-list-width: 280px;
+  --isla-sheet-width: min(400px, 46%);
+  --isla-shadow: 0 26px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.06);
 }
 
 /* --- Sign-in pages ---------------------------------------------------------
@@ -39,37 +82,77 @@ html:not(.isla-client) body {
   color-scheme: light;
 }
 
-/* --- Palette ---------------------------------------------------------------
- * The island's black for the surfaces, ink fills for raised ones, the
- * island accent for Slack's blue (links, selection, mentions). */
+/* --- Type ------------------------------------------------------------------
+ * Slack reads its text faces from these; monospace and the icon font are
+ * left alone. */
 
-html .sk-client-theme--dark,
-html.sk-client-theme--dark,
-html .sk-client-theme--dark :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
+html.isla-client {
+  --font-family-lato: var(--isla-font), "Slack-Lato", "Slack-Fractions", "appleLogo", sans-serif !important;
+  --font-family-default: var(--font-family-lato) !important;
+}
+
+html.isla-client body {
+  font-family: var(--font-family-lato) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Palette ---------------------------------------------------------------
+ * Slack's neutral tokens become the island's black and ink fills; its blue
+ * and the workspace theme (the sidebar, the rail, selection) become the
+ * island accent or plain ink. */
+
+html.isla-client .sk-client-theme--dark,
+html.isla-client .sk-client-theme--dark :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
   --dt_color-base-pry: var(--isla-black) !important;
   --dt_color-base-sec: var(--isla-black) !important;
-  --dt_color-base-ter: var(--isla-surface-container) !important;
-  --dt_color-base-inv-pry: var(--isla-surface-container-high) !important;
-  --dt_color-base-hgl-1: var(--isla-secondary) !important;
+  --dt_color-base-ter: var(--isla-card) !important;
+  --dt_color-base-inv-pry: var(--isla-raised) !important;
+  --dt_color-base-hgl-1: var(--isla-tint) !important;
   --dt_color-base-inv-hgl-1: var(--isla-primary) !important;
+  --dt_color-surf-pry: rgba(var(--isla-on-surface-rgb), 0.06) !important;
+  --dt_color-surf-sec: var(--isla-fill-2) !important;
+  --dt_color-surf-hgl-1: var(--isla-tint) !important;
   --dt_color-content-pry: var(--isla-on-surface) !important;
-  --dt_color-content-sec: var(--isla-on-surface-variant) !important;
-  --dt_color-content-ter: var(--isla-outline) !important;
+  --dt_color-content-sec: var(--isla-dim) !important;
+  --dt_color-content-ter: var(--isla-faint) !important;
   --dt_color-content-inv-pry: var(--isla-on-surface) !important;
-  --dt_color-content-inv-sec: var(--isla-on-surface-variant) !important;
-  --dt_color-content-hgl-1: var(--isla-primary) !important;
-  --dt_color-content-inv-hgl-1: var(--isla-primary) !important;
+  --dt_color-content-inv-sec: var(--isla-dim) !important;
+  --dt_color-content-hgl-1: var(--isla-link) !important;
+  --dt_color-content-inv-hgl-1: var(--isla-link) !important;
+  --dt_color-otl-pry: var(--isla-fill-2) !important;
+  --dt_color-otl-sec: var(--isla-line) !important;
+  --dt_color-otl-ter: var(--isla-line) !important;
   --dt_color-otl-hgl-1: var(--isla-primary) !important;
-  --dt_color-otl-ter: rgba(var(--isla-on-surface-rgb), 0.1) !important;
-  --dt_color-theme-base-inv-pry: var(--isla-surface-container) !important;
-  --dt_color-theme-base-inv-sec: var(--isla-surface-container) !important;
-  --dt_color-theme-surf-inv-pry: rgba(var(--isla-on-surface-rgb), 0.09) !important;
-  --dt_color-theme-surf-inv-sec: var(--isla-surface-container) !important;
-  --dt_color-theme-surf-inv-ter: var(--isla-surface-container-high) !important;
+
+  --dt_color-theme-base-pry: var(--isla-tint-2) !important;
+  --dt_color-theme-base-sec: var(--isla-fill-2) !important;
+  --dt_color-theme-base-inv-pry: var(--isla-card) !important;
+  --dt_color-theme-base-inv-sec: var(--isla-fill-2) !important;
+  --dt_color-theme-base-hgl-1: var(--isla-primary) !important;
+  --dt_color-theme-base-hgl-2: var(--isla-primary) !important;
+  --dt_color-theme-base-imp: var(--isla-primary) !important;
+  --dt_color-theme-base-inv-imp: var(--isla-primary) !important;
+  --dt_color-theme-base-inv-hgl-1: var(--isla-tint-2) !important;
+  --dt_color-theme-content-pry: var(--isla-on-surface) !important;
+  --dt_color-theme-content-sec: rgba(var(--isla-on-surface-rgb), 0.68) !important;
+  --dt_color-theme-content-ter: var(--isla-on-surface) !important;
+  --dt_color-theme-content-hgl-1: var(--isla-on-surface) !important;
+  --dt_color-theme-content-imp: var(--isla-on-primary) !important;
+  --dt_color-theme-content-inv-imp: var(--isla-on-primary) !important;
+  --dt_color-theme-content-inv-imp-sec: var(--isla-on-primary) !important;
   --dt_color-theme-content-inv-pry: var(--isla-on-surface) !important;
-  --dt_color-theme-content-inv-sec: var(--isla-on-surface-variant) !important;
-  --dt_color-theme-content-inv-ter: var(--isla-outline) !important;
-  --dt_color-theme-otl-inv-pry: rgba(var(--isla-on-surface-rgb), 0.12) !important;
+  --dt_color-theme-content-inv-sec: var(--isla-dim) !important;
+  --dt_color-theme-content-inv-ter: var(--isla-faint) !important;
+  --dt_color-theme-surf-pry: var(--isla-fill-2) !important;
+  --dt_color-theme-surf-sec: var(--isla-fill) !important;
+  --dt_color-theme-surf-ter: rgba(0, 0, 0, 0.6) !important;
+  --dt_color-theme-surf-inv-pry: var(--isla-fill-2) !important;
+  --dt_color-theme-surf-inv-sec: rgba(0, 0, 0, 0.6) !important;
+  --dt_color-theme-surf-inv-ter: var(--isla-fill) !important;
+  --dt_color-theme-otl-pry: var(--isla-fill-2) !important;
+  --dt_color-theme-otl-inv-pry: var(--isla-fill-2) !important;
+  --dt_color-theme-otl-hgl-1: var(--isla-primary) !important;
+
   --sk_primary_background: 0, 0, 0 !important;
   --sk_inverted_foreground: 0, 0, 0 !important;
   --sk_foreground_min_solid: var(--isla-surface-container-rgb) !important;
@@ -78,15 +161,15 @@ html .sk-client-theme--dark :is(.p-ia4_client, .p-tab_rail, .p-view_contents--si
   --sk_highlight_accent: var(--isla-primary-rgb) !important;
 }
 
-/* The island font, except where Slack means monospace. */
-html.isla-client body :not(code, pre, code *, pre *, .c-mrkdwn__pre, .c-mrkdwn__pre *) {
-  font-family: var(--isla-font), "Slack-Lato", "Lato", sans-serif !important;
+/* The workspace theme's backdrop (a gradient behind the rail). */
+html.isla-client .p-theme_background {
+  display: none !important;
 }
 
 /* --- Frame -----------------------------------------------------------------
- * The client is the top bar (search, history, and the island's own fold
- * toggle, recents and status button) over a grid: the tab rail, then the
- * workspace (sidebar card, conversation, the thread as a sheet). */
+ * The top bar (the island's fold toggle, history, search, recents and
+ * status button) over a grid: the tab rail, then the workspace (the
+ * sidebar card, the conversation, the thread as a sheet). */
 
 html.isla-client .p-ia4_client,
 html.isla-client .p-ia4_client .p-client_workspace_wrapper,
@@ -106,7 +189,14 @@ html.isla-client .p-ia4_client .p-client_workspace {
   padding: 0 var(--isla-gap) var(--isla-gap) 0 !important;
 }
 
-/* Top bar: no window chrome, no help button. */
+html.isla-client .p-ia4_client .p-client_workspace__layout,
+html.isla-client .p-ia4_client .p-client_workspace__tabpanel {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* --- Top bar ---------------------------------------------------------------- */
+
 html.isla-client [data-qa="top-nav-help-button"],
 html.isla-client [data-qa="top-nav_windows-controls"],
 html.isla-client .p-ia4_top_nav__native_ui_spacer {
@@ -114,13 +204,80 @@ html.isla-client .p-ia4_top_nav__native_ui_spacer {
 }
 
 html.isla-client .p-ia4_top_nav {
-  gap: 6px;
-  padding: 0 var(--isla-gap) !important;
+  gap: 4px;
+  padding: 0 var(--isla-gap) 0 12px !important;
+}
+
+/* The space Slack keeps for a window's own controls. */
+html.isla-client .p-ia4_top_nav__left_container--start:empty {
+  display: none !important;
+}
+
+/* Slack sizes the left group to match the sidebar; here it holds only the
+ * history buttons. */
+html.isla-client .p-ia4_top_nav__left_container {
+  flex: none !important;
+  width: auto !important;
+}
+
+html.isla-client .p-ia4_top_nav__left_container--end {
+  margin-right: 8px !important;
+}
+
+html.isla-client .p-ia4_history_buttons__button,
+html.isla-client .p-ia4_history_menu_button__button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-ia4_history_buttons__button:hover,
+html.isla-client .p-ia4_history_menu_button__button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Search: a pill like the island's own fields. */
+html.isla-client .p-top_nav__search {
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-faint) !important;
+  padding: 0 14px !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .p-top_nav__search:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .p-top_nav__search svg {
+  color: var(--isla-dim) !important;
+}
+
+/* Slack's assistant buttons stay, in ink until hovered. */
+html.isla-client .p-ia4_top_nav__right_container button {
+  border-radius: 50% !important;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+html.isla-client .p-ia4_top_nav__right_container button:hover {
+  filter: none;
+  opacity: 1;
+}
+
+html.isla-client [data-qa="ai-apps-menu-container"] {
+  border: 0 !important;
+  background: transparent !important;
 }
 
 /* --- Tab rail --------------------------------------------------------------
  * Slack's own: the workspace switcher on top, Home, DMs, Activity and the
- * rest, icons only. */
+ * rest as round icons, the counts as accent badges. */
 
 html.isla-client .p-tab_rail {
   width: var(--isla-rail-width) !important;
@@ -132,31 +289,92 @@ html.isla-client .p-tab_rail__shortcut_hint {
   display: none !important;
 }
 
-html.isla-client .p-tab_rail__button {
-  border-radius: 14px !important;
-  color: var(--isla-on-surface-variant) !important;
+html.isla-client .p-tab_rail__button,
+html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"] {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--isla-dim) !important;
+  transition: background 120ms ease, color 120ms ease;
 }
 
-html.isla-client .p-tab_rail__button:hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+html.isla-client .p-tab_rail__button:hover,
+html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"]:hover {
+  background: var(--isla-fill) !important;
   color: var(--isla-on-surface) !important;
 }
 
 html.isla-client .p-tab_rail__button--active,
 html.isla-client .p-tab_rail__button--active:hover {
-  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+  background: var(--isla-fill-2) !important;
   color: var(--isla-on-surface) !important;
 }
 
-html.isla-client .p-tab_rail .c-badge {
-  border: 2px solid var(--isla-black) !important;
+html.isla-client .p-tab_rail__button:focus-visible,
+html.isla-client .p-account_switcher:focus-visible {
+  box-shadow: 0 0 0 2px var(--isla-primary) !important;
+  outline: none !important;
+}
+
+/* The workspace switcher: the team icon as a soft square. */
+html.isla-client .p-account_switcher,
+html.isla-client .p-account_switcher .c-team_icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+}
+
+html.isla-client .p-tab_rail .c-badge,
+html.isla-client .p-tab_rail .c-mention_badge {
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
   background: var(--isla-primary) !important;
+  box-shadow: 0 0 0 2px var(--isla-black) !important;
   color: var(--isla-on-primary) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 17px !important;
+}
+
+html.isla-client .p-tab_rail .p-unread_dot {
+  background: var(--isla-primary) !important;
+  box-shadow: 0 0 0 2px var(--isla-black) !important;
+}
+
+/* The strip under the rail (new, focus mode, the user). */
+html.isla-client .p-control_strip {
+  width: var(--isla-rail-width) !important;
+  height: auto !important;
+  gap: 8px !important;
+  padding-bottom: 14px !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-control_strip__circle_button {
+  width: 32px !important;
+  height: 32px !important;
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-control_strip__circle_button:hover {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
 }
 
 /* With the status button in the top bar, the rail's avatar only anchors
- * Slack's menu (isla.js moves the menu under the top bar's button). */
-html.isla-client.isla-has-avatar .p-tab_rail [data-qa="user-button"] {
+ * Slack's menu (isla.js moves the menu under the top bar's button), so it
+ * takes no room: zoomed in, the rail needs it. */
+html.isla-client.isla-has-avatar .p-control_strip [data-qa="user-button"] {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
   opacity: 0;
   pointer-events: none;
 }
@@ -190,12 +408,17 @@ html.isla-client .p-ia4_client .p-view_contents--primary {
   max-height: none !important;
 }
 
-/* The sidebar: a rounded card. */
+/* --- Sidebar card ---------------------------------------------------------- */
+
 html.isla-client .p-ia4_client .p-view_contents--sidebar {
   border: 0 !important;
-  border-radius: var(--isla-card-radius) !important;
+  border-radius: var(--isla-radius) !important;
   overflow: hidden !important;
-  background: var(--isla-surface-container) !important;
+  background: var(--isla-card) !important;
+  box-shadow: none !important;
+  --dt_color-base-pry: var(--isla-card) !important;
+  --dt_color-base-sec: var(--isla-card) !important;
+  --sk_primary_background: var(--isla-surface-container-rgb) !important;
 }
 
 /* Folded: the card slides out to the left and stays rendered (hidden), so
@@ -221,34 +444,561 @@ html.isla-sliding:not(.isla-folded) .p-ia4_client .p-view_contents--sidebar {
   transition-delay: 0s;
 }
 
-/* Sidebar rows: rounded, the open one in the accent. */
-html.isla-client .p-channel_sidebar__channel,
-html.isla-client .p-channel_sidebar__link {
-  border-radius: 10px !important;
+/* The card's header: the workspace (or the tab's) name, its buttons. */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header {
+  min-height: 52px !important;
+  padding: 4px 8px 0 14px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
-html.isla-client .p-channel_sidebar__channel--selected,
-html.isla-client .p-channel_sidebar__link--selected {
-  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
+  font-size: 16px !important;
+  font-weight: 700 !important;
   color: var(--isla-on-surface) !important;
 }
 
-/* The conversation: straight on the island's black. */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:hover,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* The card's filter field. */
+html.isla-client .p-view_contents--sidebar .c-filter_input {
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-filter_input:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-filter_input__input::placeholder {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-sidebar_text_filter_input_header {
+  padding: 0 10px 8px !important;
+}
+
+/* Rows: 30px, rounded, quiet until something is new. */
+html.isla-client .p-channel_sidebar__static_list__item__row_container {
+  padding: 0 6px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel,
+html.isla-client .p-channel_sidebar__link {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  border-radius: 10px !important;
+  color: rgba(var(--isla-on-surface-rgb), 0.68) !important;
+  font-size: 14px !important;
+  gap: 9px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel:hover,
+html.isla-client .p-channel_sidebar__link:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel .p-channel_sidebar__name,
+html.isla-client .p-channel_sidebar__link .p-channel_sidebar__name {
+  font-size: 14px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel_icon_prefix,
+html.isla-client .p-channel_sidebar__link__icon {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--unread,
+html.isla-client .p-channel_sidebar__link--unread {
+  color: var(--isla-on-surface) !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--unread .p-channel_sidebar__channel_icon_prefix,
+html.isla-client .p-channel_sidebar__link--unread .p-channel_sidebar__link__icon {
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--muted {
+  color: rgba(var(--isla-on-surface-rgb), 0.3) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--selected,
+html.isla-client .p-channel_sidebar__link--selected,
+html.isla-client .p-channel_sidebar__channel--selected:hover,
+html.isla-client .p-channel_sidebar__link--selected:hover {
+  background: var(--isla-tint-2) !important;
+  color: var(--isla-on-surface) !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label) {
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-channel_sidebar__user_avatar .c-avatar,
+html.isla-client .p-channel_sidebar__user_avatar img {
+  border-radius: 6px !important;
+}
+
+/* Section headings: small and faint, like the island's own labels. */
+html.isla-client .p-channel_sidebar__section_heading {
+  height: 30px !important;
+  padding: 0 10px !important;
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-channel_sidebar__section_heading * {
+  font-size: 12.5px !important;
+  color: inherit !important;
+}
+
+/* Counts in the list. */
+html.isla-client .p-view_contents--sidebar .c-mention_badge,
+html.isla-client .p-view_contents--sidebar .p-channel_sidebar__badge {
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--muted .c-mention_badge {
+  background: var(--isla-fill-2) !important;
+}
+
+/* "More unreads" floating over the list. */
+html.isla-client .p-channel_sidebar__banner {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--isla-line) !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-channel_sidebar__list__bottom_banner_fade {
+  background: linear-gradient(transparent, var(--isla-card)) !important;
+}
+
+/* Activity and DMs: their lists live in the same card; items are rows on
+ * the card, not boxed cards of their own. Their rows carry a timestamp
+ * and a preview beside the avatar, so the card is wider there (isla.js
+ * names the open tab in data-isla-tab). */
+html.isla-client:is([data-isla-tab="activity"], [data-isla-tab="dms"]) {
+  --isla-list-width: 330px;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+}
+
+/* The open item: the accent tint, as in the Home list. Slack marks it
+ * only with a hashed "--selected" modifier, matched by that suffix; if it
+ * goes, Slack's own accent ring stays. */
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div[class*="--selected"] {
+  background: var(--isla-tint-2) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] {
+  margin-left: 6px !important;
+  margin-right: 6px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div {
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel {
+  border: 0 !important;
+  border-radius: 14px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-avatar,
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-base_icon {
+  border-radius: 10px !important;
+}
+
+/* --- Conversation ---------------------------------------------------------- */
+
 html.isla-client .p-ia4_client .p-view_contents--primary {
   border: 0 !important;
-  border-radius: var(--isla-card-radius) !important;
+  border-radius: var(--isla-radius) !important;
   overflow: hidden !important;
   background: var(--isla-black) !important;
   box-shadow: none !important;
 }
 
-html.isla-client .p-ia4_client .p-view_contents--primary .p-view_header {
-  background: var(--isla-black) !important;
-  box-shadow: inset 0 -1px 0 rgba(var(--isla-on-surface-rgb), 0.08) !important;
+/* The header: title on black, no rule under it. */
+html.isla-client .p-view_contents .p-view_header {
+  min-height: 52px !important;
+  padding-left: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 
-/* The thread (and profiles, channel details, canvases): a sheet on the
- * right edge, over the conversation. */
+html.isla-client .p-view_contents .p-view_header__title,
+html.isla-client .p-view_contents .p-view_header__member_name {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__big_button {
+  border-radius: 10px !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__avatar .c-avatar,
+html.isla-client .p-view_contents .p-view_header__avatar img {
+  border-radius: 7px !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions {
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions :is(button, .p-huddle_channel_header_button__container) {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* The members stack beside a channel's title. */
+html.isla-client .p-view_contents .p-view_header__actions .p-avatar_stack--details {
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+}
+
+/* The channel's tabs (Messages, files, canvases): chips, the open one
+ * filled, instead of an underlined strip. */
+html.isla-client .p-view_header--with-channel-tabs + * {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents .p-view_header--with-channel-tabs + * .c-tabs__tab {
+  height: 30px !important;
+  margin: 4px 2px !important;
+  padding: 0 12px !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-view_contents .p-view_header--with-channel-tabs + * .c-tabs__tab:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header--with-channel-tabs + * .c-tabs__tab--active {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Messages: an avatar gutter, a name line, the text in ink; hover is a
+ * whisper of fill. Activity and DMs build their rows from the same kit,
+ * so the spacing is for the conversation panes only. */
+html.isla-client .p-message_pane .c-message_kit__gutter,
+html.isla-client .p-view_contents--secondary .c-message_kit__gutter {
+  padding: 7px 20px 7px 18px !important;
+}
+
+html.isla-client .p-message_pane .c-message_kit__gutter__right,
+html.isla-client .p-view_contents--secondary .c-message_kit__gutter__right {
+  padding-left: 11px !important;
+}
+
+html.isla-client .c-message_kit__avatar,
+html.isla-client .c-message_kit__avatar img,
+html.isla-client .c-message_kit__gutter__left .c-base_icon {
+  border-radius: 10px !important;
+}
+
+html.isla-client .c-message_kit__sender,
+html.isla-client .c-message__sender_button {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-message_kit__gutter .c-timestamp,
+html.isla-client .c-message_kit__gutter .c-timestamp__label {
+  color: var(--isla-faint) !important;
+  font-size: 11.5px !important;
+}
+
+html.isla-client .c-message_kit__blocks,
+html.isla-client .c-message__message_blocks {
+  color: var(--isla-ink-2) !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
+  background: rgba(var(--isla-on-surface-rgb), 0.045) !important;
+}
+
+/* A message that names you: a tint and the accent bar on its left edge. */
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) {
+  background: rgba(var(--isla-primary-rgb), 0.1) !important;
+  box-shadow: inset 3px 0 0 var(--isla-primary) !important;
+}
+
+html.isla-client .c-message_kit__background--app_badge,
+html.isla-client .c-app_badge {
+  border-radius: 4px !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-dim) !important;
+}
+
+/* Mentions inside text: someone in the accent; you, filled. */
+html.isla-client .c-member_slug--link,
+html.isla-client .c-mrkdwn__user_group--link {
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.18) !important;
+  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-member_slug--mention,
+html.isla-client .c-mrkdwn__broadcast--mention,
+html.isla-client .c-mrkdwn__user_group--mention,
+html.isla-client .c-member_slug--mention:hover {
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.5) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp),
+html.isla-client .c-mrkdwn__draggable-link {
+  color: var(--isla-link) !important;
+}
+
+/* Code, quotes. */
+html.isla-client .c-mrkdwn__pre {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-card) !important;
+  box-shadow: inset 0 0 0 1px var(--isla-line) !important;
+}
+
+html.isla-client .c-mrkdwn__code {
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: var(--isla-fill) !important;
+  color: color-mix(in srgb, var(--isla-primary) 25%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-mrkdwn__quote::before {
+  border-radius: 2px !important;
+  background: var(--isla-fill-2) !important;
+}
+
+/* Attachments and unfurls: a raised card without a border. */
+html.isla-client .c-message_attachment_v3,
+html.isla-client .c-message_kit__attachments .c-message_attachment {
+  border-radius: 14px !important;
+}
+
+/* Reactions: pills; yours outlined in the accent. */
+html.isla-client .c-reaction,
+html.isla-client .c-reaction_add {
+  height: 24px !important;
+  padding: 0 9px 0 7px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: rgba(var(--isla-on-surface-rgb), 0.85) !important;
+}
+
+html.isla-client .c-reaction__count {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+html.isla-client .c-reaction:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .c-reaction--reacted,
+html.isla-client .c-reaction--reacted:hover {
+  background: var(--isla-tint) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.75) !important;
+  color: color-mix(in srgb, var(--isla-primary) 20%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-reaction_add {
+  padding: 0 8px !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--isla-fill-2) !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-reaction_add:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Thread line under a message. */
+html.isla-client .c-message__reply_bar {
+  border: 0 !important;
+  border-radius: 10px !important;
+}
+
+html.isla-client .c-message__reply_bar:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-message__reply_count {
+  color: color-mix(in srgb, var(--isla-primary) 55%, var(--isla-on-surface)) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .c-message__reply_bar_last_reply,
+html.isla-client .c-message__reply_bar_description {
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .c-message__reply_bar_avatar,
+html.isla-client .c-message__reply_bar_avatar img {
+  border-radius: 6px !important;
+}
+
+/* Day dividers: a hairline with a pill; the new-messages line in the
+ * accent. */
+html.isla-client .c-message_list__day_divider__line {
+  border-color: var(--isla-line) !important;
+  background: var(--isla-line) !important;
+}
+
+html.isla-client .c-message_list__day_divider__label__pill {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-message_list__unread_divider__separator {
+  border-color: var(--isla-primary) !important;
+  background: var(--isla-primary) !important;
+}
+
+html.isla-client .c-message_list__unread_divider__label {
+  background: var(--isla-black) !important;
+  color: var(--isla-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+/* The composer: one rounded field, raised a step off the black. */
+html.isla-client .p-workspace__primary_view_footer--float {
+  padding: 0 14px 14px !important;
+}
+
+html.isla-client .c-wysiwyg_container {
+  border: 0 !important;
+  border-radius: 22px !important;
+  background: var(--isla-card) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.06) !important;
+}
+
+html.isla-client .c-wysiwyg_container--input_focused {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+html.isla-client .c-wysiwyg_container__formatting {
+  background: transparent !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+html.isla-client .c-wysiwyg_container .c-texty_input__placeholder {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button {
+  border-radius: 10px !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled) {
+  border-radius: 50% !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+/* A workflow's start button in place of the composer. */
+html.isla-client .p-workflow_start_button {
+  border-radius: 16px !important;
+}
+
+/* Empty pages (DMs with nothing open): no illustration. */
+html.isla-client .p-view_contents--primary .p-empty_page img {
+  opacity: 0.2;
+  filter: grayscale(1);
+}
+
+/* --- Thread sheet ----------------------------------------------------------
+ * The thread (and profiles, channel details, canvases): a card over the
+ * right edge of the conversation. With the sidebar folded the messages
+ * make room for it; with the sidebar open it covers their end. */
+
 html.isla-client .p-ia4_client .p-view_contents--secondary {
   position: absolute !important;
   top: 0;
@@ -258,49 +1008,156 @@ html.isla-client .p-ia4_client .p-view_contents--secondary {
   width: var(--isla-sheet-width) !important;
   max-height: none !important;
   border: 0 !important;
-  border-radius: var(--isla-card-radius) !important;
+  border-radius: var(--isla-radius) !important;
   overflow: hidden !important;
-  background: var(--isla-surface-container) !important;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important;
+  background: var(--isla-card) !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.05) !important;
   --sk_primary_background: var(--isla-surface-container-rgb) !important;
-  --dt_color-base-pry: var(--isla-surface-container) !important;
-  --dt_color-base-sec: var(--isla-surface-container) !important;
+  --dt_color-base-pry: var(--isla-card) !important;
+  --dt_color-base-sec: var(--isla-card) !important;
 }
 
-html.isla-client .p-ia4_client .p-view_contents--secondary .p-view_header {
-  background: transparent !important;
-  box-shadow: none !important;
+html.isla-client .p-ia4_client .p-view_contents--secondary .c-wysiwyg_container {
+  background: rgba(0, 0, 0, 0.45) !important;
 }
 
-/* The composer: a rounded field like the island's own inputs. */
-html.isla-client .c-wysiwyg_container,
-html.isla-client .p-message_input_field {
-  border-radius: 18px !important;
+html.isla-client .p-ia4_client .p-view_contents--secondary .c-message_kit__gutter {
+  padding: 6px 16px 6px 14px !important;
+}
+
+html.isla-client.isla-folded .p-ia4_client.p-ia4_client--with-secondary-view-showing .p-view_contents--primary {
+  margin-right: calc(var(--isla-sheet-width) + var(--isla-gap)) !important;
 }
 
 /* --- Menus and dialogs -----------------------------------------------------
  * Popovers (menus, the workspace switcher, Slack's user menu) and modals
- * on raised ink, rounded like the island. */
+ * as raised cards, rounded like the island. */
 
 html.isla-client .c-popover__content,
 html.isla-client .c-menu,
 html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
-  border-radius: 18px !important;
+  border-radius: var(--isla-radius) !important;
+}
+
+html.isla-client :is(.c-popover__content, .c-menu__items_scroller) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--isla-fill-2) transparent;
 }
 
 html.isla-client .c-menu {
-  background: var(--isla-surface-container-high) !important;
-  border: 1px solid rgba(var(--isla-on-surface-rgb), 0.08) !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-menu_item__li {
+  padding: 0 6px !important;
 }
 
 html.isla-client .c-menu_item__button {
-  border-radius: 10px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
 }
 
 html.isla-client .c-menu_item__button.c-menu_item__button--highlighted,
 html.isla-client .c-menu_item__button:hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+  background: var(--isla-tint-2) !important;
   color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-menu_item__button--danger:is(.c-menu_item__button--highlighted, :hover) {
+  background: rgba(239, 106, 114, 0.24) !important;
+}
+
+html.isla-client .c-menu_separator__li hr,
+html.isla-client .c-menu_separator__separator {
+  margin: 4px 16px !important;
+  border-color: var(--isla-line) !important;
+  background: var(--isla-line) !important;
+}
+
+/* The user menu's status field. */
+html.isla-client .p-ia__main_menu__custom_status_item {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-ia__main_menu__custom_status_item:hover {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Modals (preferences, the status dialog, confirmations). */
+html.isla-client .c-sk-modal,
+html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
+  border: 0 !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-sk-modal {
+  border-radius: var(--isla-radius) !important;
+}
+
+html.isla-client .ReactModal__Overlay--after-open:not(.c-popover) {
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Buttons in Slack's dialogs: pills, the primary one in the accent. */
+html.isla-client .c-button {
+  border-radius: 17px !important;
+}
+
+html.isla-client .c-button--primary:not(.c-button--outline, .c-button--disabled) {
+  border-color: var(--isla-primary) !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-button--outline {
+  border-color: var(--isla-fill-2) !important;
+  background: var(--isla-fill) !important;
+}
+
+/* Search and the jump-to switcher (Ctrl+K): a sheet like the island's
+ * launcher, a big field over the list. */
+html.isla-client .c-search_modal .c-popover__content {
+  border-radius: var(--isla-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-search_modal .c-popover__content > div {
+  border: 0 !important;
+  border-radius: var(--isla-radius) !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-search_modal :is(.c-search__input_box, .c-search__input_box__container) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-search_modal .c-search__input_box .ql-editor {
+  font-size: 17px !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item {
+  margin: 0 8px !important;
+  border-radius: 12px !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item:is([aria-selected="true"], .c-search_autocomplete__suggestion_item--pseudo-selected, :hover) {
+  background: var(--isla-tint-2) !important;
+}
+
+/* Scrollbars: thin ink. */
+html.isla-client .c-scrollbar__bar {
+  background: var(--isla-fill-2) !important;
+  border-radius: 4px !important;
 }
 
 /* --- The island's own parts ------------------------------------------------ */
@@ -310,70 +1167,91 @@ html.isla-client .c-menu_item__button:hover {
   flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--isla-on-surface);
   cursor: pointer;
+  transition: background 120ms ease;
 }
 
-.isla-button:hover,
+.isla-button:hover {
+  background: var(--isla-fill);
+}
+
 .isla-button:focus-visible {
-  background: rgba(var(--isla-on-surface-rgb), 0.09);
   outline: none;
+  box-shadow: 0 0 0 2px var(--isla-primary);
 }
 
 #isla-drawer-toggle {
   order: -1;
+  color: var(--isla-dim);
+}
+
+#isla-drawer-toggle:hover {
+  color: var(--isla-on-surface);
 }
 
 html.isla-folded #isla-drawer-toggle {
-  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  background: var(--isla-fill-2);
+  color: var(--isla-on-surface);
 }
 
 html:not(.isla-has-sidebar) #isla-drawer-toggle {
   display: none;
 }
 
+/* The status button: your picture, ringed in the accent, its presence
+ * dot read off Slack's own. */
 #isla-avatar {
   order: 99;
-  margin-left: auto;
+  margin-left: 6px;
 }
 
 #isla-avatar > img,
 #isla-avatar > .isla-initials {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
   object-fit: cover;
+  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary);
 }
 
 #isla-avatar > .isla-initials {
   display: grid;
   place-items: center;
-  background: var(--isla-surface-container-high);
+  background: var(--isla-fill-2);
   font-size: 11px;
   font-weight: 700;
 }
 
-/* Presence: Slack's own dot, read off the rail's avatar. */
+#isla-avatar:hover {
+  background: transparent;
+}
+
+#isla-avatar:hover > :is(img, .isla-initials) {
+  filter: brightness(1.12);
+}
+
 #isla-avatar::after {
   content: "";
   position: absolute;
-  right: 1px;
-  bottom: 1px;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--isla-black);
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--isla-outline);
+  background: var(--isla-black);
+  box-shadow: 0 0 0 2px var(--isla-black), inset 0 0 0 2px rgba(var(--isla-on-surface-rgb), 0.55);
 }
 
 #isla-avatar[data-presence="active"]::after {
-  background: #2bac76;
+  background: var(--isla-green);
+  box-shadow: 0 0 0 2px var(--isla-black);
 }
 
 #isla-avatar[data-presence=""]::after {
@@ -382,19 +1260,19 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
 
 .isla-badge {
   position: absolute;
-  top: -4px;
-  right: -6px;
+  top: -3px;
+  right: -5px;
   box-sizing: border-box;
   min-width: 18px;
   height: 18px;
-  padding: 0 4px;
-  border: 2px solid var(--isla-black);
+  padding: 0 5px;
   border-radius: 9px;
   background: var(--isla-primary);
+  box-shadow: 0 0 0 2px var(--isla-black);
   color: var(--isla-on-primary);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  line-height: 14px;
+  line-height: 18px;
   text-align: center;
 }
 
@@ -403,11 +1281,12 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
 }
 
 .isla-badge.isla-muted {
-  background: var(--isla-surface-container-high);
+  background: var(--isla-fill-2);
   color: var(--isla-on-surface);
 }
 
-/* Recents: conversations with something new, only while folded. */
+/* Recents: conversations with something new, only while folded, as one
+ * segmented pill before the status button. */
 #isla-recents {
   display: none;
   order: 98;
@@ -416,34 +1295,42 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
 html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
   display: flex;
   flex: 0 1 auto;
+  align-items: center;
   min-width: 0;
-  gap: 4px;
+  gap: 2px;
   padding: 3px;
   border-radius: 18px;
-  background: var(--isla-surface-container);
+  background: var(--isla-fill);
   overflow: hidden;
 }
 
 .isla-recent {
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
   display: flex;
   align-items: center;
-  gap: 6px;
-  max-width: 150px;
+  gap: 7px;
+  min-width: 0;
+  max-width: 160px;
   height: 28px;
   padding: 0 10px 0 4px;
   border: 0;
   border-radius: 14px;
   background: transparent;
   color: var(--isla-on-surface);
+  font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .isla-recent:hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  background: var(--isla-fill);
+}
+
+.isla-recent:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--isla-primary);
 }
 
 .isla-recent > img,
@@ -458,12 +1345,13 @@ html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
 .isla-recent > .isla-glyph {
   display: grid;
   place-items: center;
-  background: var(--isla-surface-container-high);
-  color: var(--isla-on-surface-variant);
+  background: rgba(var(--isla-on-surface-rgb), 0.12);
+  color: var(--isla-ink-2);
   font-size: 12px;
 }
 
 .isla-recent > .isla-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -471,28 +1359,34 @@ html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
 
 .isla-recent > .isla-badge {
   position: static;
-  border: 0;
+  flex: none;
+  min-width: 18px;
+  box-shadow: none;
 }
 
 /* Rows the island adds to Slack's user menu: presets, the island toggles
  * and Quit. They are copies of Slack's own rows; the toggles get a
  * switch. */
+.isla-menu-row .isla-menu-icon {
+  color: var(--isla-dim);
+}
+
 .isla-menu-row .isla-switch {
   position: relative;
   flex: none;
-  width: 34px;
-  height: 20px;
+  width: 36px;
+  height: 22px;
   margin-left: auto;
-  border-radius: 10px;
-  background: rgba(var(--isla-on-surface-rgb), 0.2);
+  border-radius: 11px;
+  background: var(--isla-fill-2);
   transition: background 160ms ease;
 }
 
 .isla-menu-row .isla-switch::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 3px;
+  left: 3px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -506,11 +1400,13 @@ html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
 
 .isla-menu-row[aria-checked="true"] .isla-switch::after {
   transform: translateX(14px);
-  background: var(--isla-on-primary);
+  background: #ffffff;
 }
 
-.isla-menu-row .isla-hint {
-  margin-left: auto;
-  color: var(--isla-on-surface-variant);
-  font-size: 12px;
+@media (prefers-reduced-motion: reduce) {
+  html.isla-sliding .p-ia4_client .p-view_contents--sidebar,
+  .isla-menu-row .isla-switch,
+  .isla-menu-row .isla-switch::after {
+    transition: none !important;
+  }
 }

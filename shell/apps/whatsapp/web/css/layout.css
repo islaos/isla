@@ -1,0 +1,184 @@
+/* WhatsApp's layout: the app row, the nav rail, the folding list card and the empty pane. */
+
+/* --- Layout: the drawer, the switcher, recent chats ------------------- */
+/* The app is one flex row (the main screen's only child): the nav rail,
+ * the list column (its header and #side), the conversation column, and
+ * absolutely placed layers for side panels. The js/ partials set the html classes:
+ *   isla-folded    the list is folded away (only while a chat is open:
+ *                  isla-has-chat), the chat takes the whole panel
+ *   isla-palette   Ctrl+K: the list column becomes a sheet over the chat
+ *   isla-sliding   a fold is animating */
+
+html#whatsapp-web {
+  --isla-list-width: 276px;
+  --isla-gap: 6px;
+  --isla-card-radius: 22px;
+}
+
+/* The island font, except where WhatsApp means monospace. */
+html#whatsapp-web body :not(code, pre, code *, pre *) {
+  font-family: var(--isla-font), "Roboto Variable", Roboto, sans-serif !important;
+}
+
+/* Nav rail (Chats, Calls, Status, Channels, Communities, Meta AI, Media,
+ * profile). Settings stays reachable from the chat list menu. */
+[data-testid="wa-web-main-screen"] header:has([data-testid="navbar-primary-section"]) {
+  display: none !important;
+}
+
+/* The app row is painted as a raised surface; it shows in the gap beside
+ * the list card. */
+[data-testid="wa-web-main-screen"] > div {
+  background: var(--isla-black) !important;
+}
+
+/* Layers that made room for the rail. */
+[data-testid="drawer-fullscreen"] {
+  left: 0 !important;
+  width: 100% !important;
+}
+
+/* Panels that slide over the list (settings, new chat, profile) take the
+ * list card's place and shape. */
+[data-testid="drawer-left"] {
+  margin-left: 0 !important;
+  flex-basis: var(--isla-list-width) !important;
+  max-width: var(--isla-list-width) !important;
+  border: 0 !important;
+  border-radius: var(--isla-card-radius);
+  overflow: hidden;
+  --WDS-surface-default: var(--isla-surface-container);
+  --WDS-surface-default-RGB: var(--isla-surface-container-rgb);
+  --WDS-background-wash-plain: var(--isla-surface-container);
+  --WDS-background-wash-plain-RGB: var(--isla-surface-container-rgb);
+}
+
+/* Panels over the conversation (contact info, media) follow the gap. */
+[data-testid="drawer-middle"] {
+  margin-left: var(--isla-gap);
+  border: 0 !important;
+}
+
+/* The list column: a rounded card on the left. */
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  flex: 0 0 var(--isla-list-width) !important;
+  max-width: var(--isla-list-width) !important;
+  margin-right: var(--isla-gap);
+  border: 0 !important;
+  border-radius: var(--isla-card-radius);
+  overflow: hidden;
+  background: var(--isla-surface-container);
+  --WDS-surface-default: var(--isla-surface-container);
+  --WDS-surface-default-RGB: var(--isla-surface-container-rgb);
+  --WDS-background-wash-plain: var(--isla-surface-container);
+  --WDS-background-wash-plain-RGB: var(--isla-surface-container-rgb);
+  --WDS-surface-emphasized: var(--isla-surface-container-high);
+  --WDS-surface-emphasized-RGB: var(--isla-surface-container-high-rgb);
+  --WDS-surface-highlight: rgba(var(--isla-on-surface-rgb), 0.06);
+  --WDS-components-active-list-row: rgba(var(--isla-primary-rgb), 0.24);
+}
+
+/* The open chat's row, in the accent. */
+#pane-side [aria-selected="true"] > div {
+  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+}
+
+/* Folded: the card slides out to the left, the chat reflows wide. */
+html.isla-folded.isla-has-chat:not(.isla-palette) [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  margin-left: calc(-1 * (var(--isla-list-width) + var(--isla-gap)));
+  visibility: hidden;
+}
+
+html.isla-sliding [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  transition:
+    margin-left 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 240ms;
+}
+
+html.isla-sliding:not(.isla-folded) [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  transition-delay: 0s;
+}
+
+/* The list header loses its title row: the menu and new chat buttons sit
+ * at the end of the search row. */
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  position: relative;
+}
+
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header {
+  position: absolute !important;
+  top: 0;
+  right: 0;
+  /* Over the search row (z-index 100). */
+  z-index: 200;
+  width: auto !important;
+  height: 52px !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header > header {
+  height: 52px !important;
+  padding: 0 6px 0 0 !important;
+  background: transparent !important;
+}
+
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header [data-testid="drawer-title-body"] {
+  display: none !important;
+}
+
+/* Menu and new chat: small neutral circles beside the search box. */
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header button {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 -2px;
+  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header button * {
+  color: var(--isla-on-surface) !important;
+}
+
+[data-testid="wa-web-main-screen"] > div > div:has(> #side) > header button:hover {
+  background: rgba(var(--isla-on-surface-rgb), 0.15) !important;
+}
+
+[data-testid="chat-list-search-container"] {
+  padding: 6px 82px 0 8px !important;
+}
+
+[data-testid="chat-list-search-container"] > div {
+  padding: 0 !important;
+}
+
+/* Filter chips: All, Unread, Groups and the user's lists. */
+#side > [role="tablist"] {
+  padding: 4px 10px 6px !important;
+}
+
+/* Promos and notices: the butterbar (background sync, notifications,
+ * desktop app), the Archived row and the encryption footer. */
+[data-testid="chat-butterbar"],
+[data-testid="chatlist-panel-archived-button"],
+[data-testid="chatlist-e2e-message"] {
+  display: none !important;
+}
+
+/* No chat open: the empty pane, without its download and Meta AI tiles. */
+section[data-testid="intro-panel"] > * {
+  display: none !important;
+}
+
+section[data-testid="intro-panel"] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--isla-black) !important;
+}
+
+section[data-testid="intro-panel"]::after {
+  content: "Ctrl K  find a chat";
+  font-size: 13px;
+  color: var(--isla-on-surface-variant);
+}

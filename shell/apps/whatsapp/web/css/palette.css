@@ -1,0 +1,116 @@
+/*
+ * WhatsApp Web's palette: the --isla-* defaults, the splash screen, the WDS colors and the wallpaper.
+ *
+ * WhatsApp Web, restyled to live inside the island. This is the first of
+ * the stylesheet partials in css/; WhatsApp.qml lists their order, joins
+ * them into one <style> and injects it on <html> on every load of the
+ * page, together with the palette.
+ *
+ * WhatsApp ships atomic (StyleX) class names that change every build, so
+ * nothing here targets a class. Two stable hooks are used instead:
+ *   1. The WDS design-system custom properties (--WDS-*) that every surface
+ *      of the logged-in app reads. They are redefined on html#whatsapp-web,
+ *      whose id outranks the hashed theme classes on the same element.
+ *   2. data-testid / data-icon attributes for the login screen, which is
+ *      hardcoded light and ignores the WDS variables.
+ * Palette: --isla-* properties, derived from the island Theme by
+ * WhatsApp.qml and pushed again on every theme change. The fallbacks below
+ * match the island's default dark palette.
+ */
+
+:root {
+  --isla-black: #000000;
+  --isla-primary: #3584e4;
+  --isla-primary-rgb: 53, 132, 228;
+  --isla-on-primary: #ffffff;
+  --isla-on-primary-rgb: 255, 255, 255;
+  --isla-secondary: #1b467c;
+  --isla-secondary-rgb: 27, 70, 124;
+  --isla-surface-container: #1e1e1e;
+  --isla-surface-container-rgb: 30, 30, 30;
+  --isla-surface-container-high: #282828;
+  --isla-surface-container-high-rgb: 40, 40, 40;
+  --isla-on-surface: #ffffff;
+  --isla-on-surface-variant: #ffffff;
+  --isla-outline: #706b7a;
+}
+
+html,
+body {
+  background: var(--isla-black) !important;
+}
+
+/* Splash screen while WhatsApp boots: WhatsApp writes these inline on
+ * <html>, so only !important outranks them. */
+html#whatsapp-web {
+  --splashscreen-startup-background: var(--isla-black) !important;
+  --splashscreen-startup-background-plain: var(--isla-black) !important;
+  --splashscreen-startup-background-rgb: 0, 0, 0 !important;
+  --splashscreen-progress-primary: var(--isla-primary) !important;
+  --splashscreen-progress-background: var(--isla-surface-container-high) !important;
+}
+
+/* Logged-in app. Only in dark mode: shell.qml makes pages prefer dark and
+ * WhatsApp's "System default" theme follows it. A light theme picked by
+ * hand inside WhatsApp keeps its own colors instead of dark text on
+ * black. */
+@media (prefers-color-scheme: dark) {
+  html#whatsapp-web {
+    /* The shell: pure black, the island's own body color. */
+    --WDS-surface-default: var(--isla-black) !important;
+    --WDS-surface-default-RGB: 0, 0, 0 !important;
+    --WDS-background-wash-plain: var(--isla-black) !important;
+    --WDS-background-wash-plain-RGB: 0, 0, 0 !important;
+    --WDS-background-wash-inset: var(--isla-black) !important;
+    --WDS-background-wash-inset-RGB: 0, 0, 0 !important;
+    --WDS-components-surface-nav-bar: var(--isla-black) !important;
+    --WDS-components-surface-nav-bar-RGB: 0, 0, 0 !important;
+    --WDS-systems-chat-surface-tray: var(--isla-black) !important;
+    --WDS-systems-chat-surface-tray-RGB: 0, 0, 0 !important;
+    --WDS-systems-chat-background-wallpaper: var(--isla-black) !important;
+    --WDS-systems-chat-background-wallpaper-RGB: 0, 0, 0 !important;
+
+    /* Raised surfaces: hover rows, menus, the composer. */
+    --WDS-surface-emphasized: var(--isla-surface-container) !important;
+    --WDS-surface-emphasized-RGB: var(--isla-surface-container-rgb) !important;
+    --WDS-surface-elevated-default: var(--isla-surface-container-high) !important;
+    --WDS-surface-elevated-default-RGB: var(--isla-surface-container-high-rgb) !important;
+    --WDS-surface-elevated-emphasized: var(--isla-surface-container-high) !important;
+    --WDS-surface-elevated-emphasized-RGB: var(--isla-surface-container-high-rgb) !important;
+    --WDS-background-elevated-wash-plain: var(--isla-surface-container) !important;
+    --WDS-background-elevated-wash-plain-RGB: var(--isla-surface-container-rgb) !important;
+    --WDS-background-elevated-wash-inset: var(--isla-surface-container) !important;
+    --WDS-background-elevated-wash-inset-RGB: var(--isla-surface-container-rgb) !important;
+    --WDS-systems-chat-surface-composer: var(--isla-surface-container) !important;
+    --WDS-systems-chat-surface-composer-RGB: var(--isla-surface-container-rgb) !important;
+
+    /* Accent: the island primary replaces WhatsApp green. */
+    --WDS-accent: var(--isla-primary) !important;
+    --WDS-accent-RGB: var(--isla-primary-rgb) !important;
+    --WDS-content-on-accent: var(--isla-on-primary) !important;
+    --WDS-content-on-accent-RGB: var(--isla-on-primary-rgb) !important;
+    /* WhatsApp green elsewhere: unread badges and times, links, the
+     * selected filter chip, the presence dot. */
+    --WDS-persistent-always-branded: var(--isla-primary) !important;
+    --WDS-content-action-emphasized: var(--isla-primary) !important;
+    --WDS-content-external-link: var(--isla-primary) !important;
+    --WDS-persistent-activity-indicator: var(--isla-primary) !important;
+    --WDS-accent-deemphasized: rgba(var(--isla-primary-rgb), 0.24) !important;
+    --WDS-components-filter-surface-selected: var(--isla-surface-container-high) !important;
+
+    /* Bubbles: outgoing in the island secondary, incoming raised. */
+    --WDS-systems-bubble-surface-outgoing: var(--isla-secondary) !important;
+    --WDS-systems-bubble-surface-outgoing-RGB: var(--isla-secondary-rgb) !important;
+    --WDS-systems-bubble-surface-incoming: var(--isla-surface-container-high) !important;
+    --WDS-systems-bubble-surface-incoming-RGB: var(--isla-surface-container-high-rgb) !important;
+  }
+}
+
+/* The chat wallpaper doodles (a masked layer, formerly an asset): keep the
+ * black flat. */
+@media (prefers-color-scheme: dark) {
+  [data-asset-chat-background-dark],
+  #main [data-testid^="conversation-background"] {
+    opacity: 0 !important;
+  }
+}

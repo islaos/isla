@@ -1,0 +1,64 @@
+// A web app's page: the WebEngineView its WebApp creates once, wired to it, with the mouse's side buttons.
+import QtQuick
+import QtWebEngine
+
+// The one page of a web app (WebApp.attach creates it), moved between the
+// monitors' frames (WebFrame), which set its zoom. Everything the page asks
+// for goes to its app: permissions, file dialogs, new windows, navigation,
+// the injected script's console messages and the title.
+WebEngineView {
+    id: page
+
+    required property WebApp app
+
+    anchors.fill: parent
+    zoomFactor: {
+        const frame = parent as WebFrame;
+        return frame && frame.webZoom ? frame.webZoom : 1;
+    }
+    // No white flash before the injected styles land.
+    backgroundColor: "#000000"
+    profile: app.profile
+    settings.screenCaptureEnabled: app.capturesScreen
+
+    onPermissionRequested: permission => app.answerPermission(permission)
+    onFileDialogRequested: request => app.files.open(request)
+    // target=_blank links and window.open.
+    onNewWindowRequested: request => app.openWindow(request)
+    // Links that would navigate the pill away from the app.
+    onNavigationRequested: request => app.navigate(request)
+    onFullScreenRequested: request => request.reject()
+    onDesktopMediaRequested: request => app.chooseDesktopMedia(request)
+    // The site's own console chatter stays out of the shell's log; with a
+    // handler connected the engine no longer prints it.
+    onJavaScriptConsoleMessage: (level, message, line, source) => app.pageMessage(message)
+    onTitleChanged: app.pageTitle(title)
+    // Aborted loads (-3, a newer navigation took over) are not failures.
+    onLoadingChanged: request => {
+        if (request.status === WebEngineView.LoadFailedStatus && request.errorCode !== -3)
+            app.failed = true;
+        else if (request.status === WebEngineView.LoadSucceededStatus) {
+            app.failed = false;
+            app.pageLoaded();
+        }
+    }
+
+    Component.onCompleted: {
+        userScripts.collection = app.userScripts();
+        url = app.startUrl || app.home;
+        app.startUrl = "";
+    }
+
+    // The mouse's side buttons call the injected script's back() and
+    // forward(). The engine never hands them to the page, so a layer over
+    // it takes them, and only them: every other button reaches the page.
+    Item {
+        anchors.fill: parent
+        z: 1
+
+        TapHandler {
+            acceptedButtons: Qt.BackButton | Qt.ForwardButton
+            onTapped: (eventPoint, button) => page.runJavaScript(button === Qt.BackButton ? "window.__isla?.back()" : "window.__isla?.forward()")
+        }
+    }
+}

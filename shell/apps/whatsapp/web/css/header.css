@@ -1,0 +1,68 @@
+/* WhatsApp's conversation header: the drawer toggle and the unread badges. */
+
+/* --- Conversation header ------------------------------------------------ */
+
+#main header[data-testid="conversation-header"] {
+  height: 54px !important;
+  min-height: 0 !important;
+  padding: 0 6px !important;
+  gap: 6px;
+  background: var(--isla-black) !important;
+  border: 0 !important;
+}
+
+#main header[data-testid="conversation-header"] > div:has([data-testid="conversation-info-header"]) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#isla-drawer-toggle {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--isla-on-surface);
+  cursor: pointer;
+}
+
+#isla-drawer-toggle:hover,
+#isla-drawer-toggle:focus-visible {
+  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  outline: none;
+}
+
+html.isla-folded #isla-drawer-toggle {
+  background: rgba(var(--isla-on-surface-rgb), 0.09);
+}
+
+.isla-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  box-sizing: border-box;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--isla-black);
+  border-radius: 10px;
+  background: var(--isla-primary);
+  color: var(--isla-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.isla-badge[hidden] {
+  display: none;
+}
+
+.isla-badge.isla-muted {
+  background: var(--isla-surface-container-high);
+  color: var(--isla-on-surface);
+}

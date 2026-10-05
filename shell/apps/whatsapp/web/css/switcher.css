@@ -1,0 +1,83 @@
+/* The Ctrl+K switcher: the list column as a sheet over the whole panel. */
+
+/* --- Switcher (Ctrl+K) -------------------------------------------------- */
+/* The list column turns into a backdrop over the whole panel, and #side
+ * (WhatsApp's own search box and results) into a sheet on it. */
+
+html.isla-palette [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 1000;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-top: 26px;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.6);
+  visibility: visible;
+  transition: none;
+}
+
+/* Only the search box and the results: no list header, filter chips or
+ * the recent searches strip the empty box shows. */
+html.isla-palette [data-testid="wa-web-main-screen"] > div > div:has(> #side) > header,
+html.isla-palette #side > [role="tablist"],
+html.isla-palette #side > div:has(> [data-testid="chat-list-search-container"]) > :not([data-testid="chat-list-search-container"]) {
+  display: none !important;
+}
+
+html.isla-palette #side {
+  flex: none !important;
+  width: 560px !important;
+  height: min(470px, calc(100% - 60px)) !important;
+  border-radius: var(--isla-card-radius);
+  overflow: hidden;
+  background: var(--isla-surface-container);
+  box-shadow:
+    0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+html.isla-palette [data-testid="chat-list-search-container"] {
+  padding: 8px 8px 6px !important;
+  border-bottom: 1px solid rgba(var(--isla-on-surface-rgb), 0.08);
+}
+
+html.isla-palette #pane-side {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+/* The highlighted result (arrows, pointer), and only it. */
+html.isla-palette #pane-side [aria-selected="true"] > div {
+  background: transparent !important;
+}
+
+html.isla-palette #pane-side [role="row"][data-isla-active] > [role="gridcell"] > [tabindex] > div {
+  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+}
+
+html.isla-palette #side::after {
+  content: "\2191  \2193   move        Enter   open        Esc   close";
+  flex: none;
+  padding: 10px 18px 12px;
+  border-top: 1px solid rgba(var(--isla-on-surface-rgb), 0.08);
+  font-size: 12px;
+  white-space: pre;
+  color: var(--isla-on-surface-variant);
+}
+
+/* With the list unfolded, a card keeps its place behind the sheet so the
+ * chat does not reflow under it. */
+html.isla-palette:is(:not(.isla-folded), :not(.isla-has-chat)) [data-testid="wa-web-main-screen"] > div::before {
+  content: "";
+  flex: 0 0 var(--isla-list-width);
+  margin-right: var(--isla-gap);
+  border-radius: var(--isla-card-radius);
+  background: var(--isla-surface-container);
+}

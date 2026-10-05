@@ -1,0 +1,314 @@
+/* The conversation's messages and its composer. */
+
+/* Messages: an avatar gutter, a name line, the text in ink; hover is a
+ * whisper of fill. Activity and DMs build their rows from the same kit,
+ * so the spacing is for the conversation panes only. */
+html.isla-client .p-message_pane .c-message_kit__gutter,
+html.isla-client .p-view_contents--secondary .c-message_kit__gutter {
+  padding: 7px 20px 7px 18px !important;
+}
+
+html.isla-client .p-message_pane .c-message_kit__gutter__right,
+html.isla-client .p-view_contents--secondary .c-message_kit__gutter__right {
+  padding-left: 11px !important;
+}
+
+html.isla-client .c-message_kit__avatar,
+html.isla-client .c-message_kit__avatar img,
+html.isla-client .c-message_kit__gutter__left .c-base_icon,
+html.isla-client .c-message_kit__gutter__left .c-base_icon__width_only_container {
+  border-radius: 10px !important;
+}
+
+html.isla-client .c-message_kit__sender,
+html.isla-client .c-message__sender_button {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-message_kit__gutter .c-timestamp,
+html.isla-client .c-message_kit__gutter .c-timestamp__label {
+  color: var(--isla-faint) !important;
+  font-size: 11.5px !important;
+}
+
+html.isla-client .c-message_kit__blocks,
+html.isla-client .c-message__message_blocks {
+  color: var(--isla-ink-2) !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
+  background: rgba(var(--isla-on-surface-rgb), 0.045) !important;
+}
+
+/* The hover actions over a message: a raised bar, its buttons rounded to
+ * match it (the bar's radius less its padding). */
+html.isla-client .c-message_actions__group {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.07) !important;
+}
+
+html.isla-client .c-message_actions__group button {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-message_actions__group button:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-message_actions__group button:active {
+  background: var(--isla-fill-2) !important;
+}
+
+/* A message that names you: a tint and the accent bar on its left edge. */
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) {
+  background: rgba(var(--isla-primary-rgb), 0.1) !important;
+  box-shadow: inset 3px 0 0 var(--isla-primary) !important;
+}
+
+html.isla-client .c-message_kit__background--app_badge,
+html.isla-client .c-app_badge {
+  border-radius: 4px !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-dim) !important;
+}
+
+/* Mentions inside text: someone in the accent; you, filled. */
+html.isla-client .c-member_slug--link,
+html.isla-client .c-mrkdwn__user_group--link {
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.18) !important;
+  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-member_slug--mention,
+html.isla-client .c-mrkdwn__broadcast--mention,
+html.isla-client .c-mrkdwn__user_group--mention,
+html.isla-client .c-member_slug--mention:hover {
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.5) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp),
+html.isla-client .c-mrkdwn__draggable-link {
+  color: var(--isla-link) !important;
+}
+
+/* Code, quotes. */
+html.isla-client .c-mrkdwn__pre {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-card) !important;
+  box-shadow: inset 0 0 0 1px var(--isla-line) !important;
+}
+
+html.isla-client .c-mrkdwn__code {
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: var(--isla-fill) !important;
+  color: color-mix(in srgb, var(--isla-primary) 25%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-mrkdwn__quote::before {
+  border-radius: 2px !important;
+  background: var(--isla-fill-2) !important;
+}
+
+/* Attachments and unfurls: a raised card without a border. */
+html.isla-client .c-message_attachment_v3,
+html.isla-client .c-message_kit__attachments .c-message_attachment {
+  border-radius: 14px !important;
+}
+
+/* Reactions: pills; yours outlined in the accent. */
+html.isla-client .c-reaction,
+html.isla-client .c-reaction_add {
+  height: 24px !important;
+  padding: 0 9px 0 7px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: rgba(var(--isla-on-surface-rgb), 0.85) !important;
+}
+
+html.isla-client .c-reaction__count {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+html.isla-client .c-reaction:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .c-reaction--reacted,
+html.isla-client .c-reaction--reacted:hover {
+  background: var(--isla-tint) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.75) !important;
+  color: color-mix(in srgb, var(--isla-primary) 20%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-reaction_add {
+  padding: 0 8px !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--isla-fill-2) !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-reaction_add:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Thread line under a message. */
+html.isla-client .c-message__reply_bar {
+  border: 0 !important;
+  border-radius: 10px !important;
+}
+
+html.isla-client .c-message__reply_bar:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-message__reply_count {
+  color: color-mix(in srgb, var(--isla-primary) 55%, var(--isla-on-surface)) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .c-message__reply_bar_last_reply,
+html.isla-client .c-message__reply_bar_description {
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .c-message__reply_bar_avatar,
+html.isla-client .c-message__reply_bar_avatar img {
+  border-radius: 6px !important;
+}
+
+/* Day dividers: a hairline with a pill; the new-messages line in the
+ * accent. */
+html.isla-client .c-message_list__day_divider__line {
+  border-color: var(--isla-line) !important;
+  background: var(--isla-line) !important;
+}
+
+html.isla-client .c-message_list__day_divider__label__pill {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-message_list__unread_divider__separator {
+  border-color: var(--isla-primary) !important;
+  background: var(--isla-primary) !important;
+}
+
+html.isla-client .c-message_list__unread_divider__label {
+  background: var(--isla-black) !important;
+  color: var(--isla-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+/* The composer: one rounded field, raised a step off the black. */
+html.isla-client .p-workspace__primary_view_footer--float {
+  padding: 0 14px 14px !important;
+}
+
+html.isla-client .c-wysiwyg_container {
+  border: 0 !important;
+  border-radius: 22px !important;
+  background: var(--isla-card) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.06) !important;
+}
+
+html.isla-client .c-wysiwyg_container--input_focused {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+html.isla-client .c-wysiwyg_container__formatting {
+  background: transparent !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+html.isla-client .c-wysiwyg_container__formatting button {
+  border-radius: 999px !important;
+}
+
+html.isla-client .c-wysiwyg_container__formatting button:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-wysiwyg_container .c-texty_input__placeholder {
+  color: var(--isla-faint) !important;
+}
+
+/* Round buttons, as in the island's fields (pills where Slack makes a
+ * button wider than tall). */
+html.isla-client .c-wysiwyg_container__button {
+  border-radius: 999px !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button:active {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--send:not(.c-wysiwyg_container__button--disabled) {
+  border-radius: 50% !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+/* Send with its schedule caret: one accent pill split in two, instead of
+ * Slack's square halves. */
+html.isla-client .c-wysiwyg_container__send_button--with_options {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-wysiwyg_container__send_button--with_options .c-wysiwyg_container__button--send {
+  border-radius: 14px 0 0 14px !important;
+}
+
+html.isla-client .c-wysiwyg_container__send_button--with_options .c-wysiwyg_container__button--send_options {
+  border-radius: 0 14px 14px 0 !important;
+}
+
+html.isla-client .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled) .c-wysiwyg_container__button--send_options {
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-wysiwyg_container__send_button--with_options:not(.c-wysiwyg_container__send_button--with_options_disabled) .c-wysiwyg_container__button:hover {
+  filter: brightness(1.12);
+}
+
+/* A workflow's start button in place of the composer. */
+html.isla-client .p-workflow_start_button {
+  border-radius: 16px !important;
+}
+
+/* Empty pages (DMs with nothing open): no illustration. */
+html.isla-client .p-view_contents--primary .p-empty_page img {
+  opacity: 0.2;
+  filter: grayscale(1);
+}

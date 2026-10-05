@@ -1,0 +1,120 @@
+/*
+ * Keeping up with Slack's renders: the sync pass, its schedule and the observer.
+ */
+let scheduled = 0;
+let recentsTimer = 0;
+let lastOthers = -1;
+let lastTeams = "";
+
+// The client, sidebar and open tab classes on <html>.
+function syncRoot() {
+    if (client())
+        root.classList.add("isla-client");
+    root.classList.toggle("isla-has-sidebar", !!sidebar());
+    // The open tab (home, dms, activity, ...), for the css/ partials.
+    const tab = /^tab_rail_(\w+?)_button$/.exec(document.querySelector(".p-tab_rail .p-tab_rail__button--active")?.getAttribute("data-qa") || "");
+    const tabName = tab ? tab[1] : "";
+    if ((root.dataset.islaTab || "") !== tabName)
+        root.dataset.islaTab = tabName;
+}
+
+// The other workspaces' mentions and the workspace list, when they change.
+function reportCounts() {
+    const others = otherCount();
+    if (others !== lastOthers) {
+        lastOthers = others;
+        console.info(`isla:others:${others}`);
+    }
+
+    const teamList = JSON.stringify(teams());
+    if (teamList !== lastTeams) {
+        lastTeams = teamList;
+        console.info(`isla:teams:${teamList}`);
+    }
+}
+
+// The drawer button at the start of the top bar, with its label and badge.
+function syncDrawerToggle(nav) {
+    let toggle = document.getElementById("isla-drawer-toggle");
+    if (!toggle || toggle.parentElement !== nav) {
+        toggle?.remove();
+        toggle = button("isla-drawer-toggle", ICON_SIDEBAR + '<span class="isla-badge" hidden></span>', toggleFolded);
+        nav.prepend(toggle);
+    }
+    const folded = root.classList.contains("isla-folded");
+    const label = folded ? "Show sidebar (Ctrl+B)" : "Hide sidebar (Ctrl+B)";
+    if (toggle.title !== label) {
+        toggle.title = label;
+        toggle.setAttribute("aria-label", label);
+    }
+    const badge = toggle.querySelector(".isla-badge");
+    const total = titleCount();
+    const text = folded && total > 0 ? String(total) : "";
+    if (badge.textContent !== text) {
+        badge.textContent = text;
+        badge.hidden = !text;
+    }
+}
+
+// The recents bar and the avatar after it, at the end of the top bar.
+function syncNavEnd(nav) {
+    let bar = document.getElementById("isla-recents");
+    if (!bar || bar.parentElement !== nav) {
+        bar?.remove();
+        bar = recentsBar();
+        renderRecents(bar);
+        nav.append(bar);
+    }
+
+    let avatar = document.getElementById("isla-avatar");
+    if (userButton()) {
+        if (!avatar || avatar.parentElement !== nav) {
+            avatar?.remove();
+            avatar = button("isla-avatar", "", openStatusMenu);
+            nav.append(avatar);
+        }
+        syncAvatar(avatar);
+    } else {
+        avatar?.remove();
+        avatar = null;
+    }
+    root.classList.toggle("isla-has-avatar", !!avatar);
+}
+
+function sync() {
+    syncRoot();
+    reportCounts();
+
+    const nav = topNav();
+    if (nav) {
+        syncDrawerToggle(nav);
+        syncNavEnd(nav);
+    }
+
+    if (statusItem())
+        enhanceUserMenu();
+    placeUserMenu();
+}
+
+// Timers rather than animation frames: the page keeps running hidden
+// (the island closed), where frames stop but the counts still matter.
+const schedule = () => {
+    if (!scheduled)
+        scheduled = setTimeout(() => {
+            scheduled = 0;
+            sync();
+        }, 50);
+    clearTimeout(recentsTimer);
+    recentsTimer = setTimeout(refreshRecents, 300);
+};
+
+const observer = new MutationObserver(schedule);
+observer.observe(document, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["class", "data-qa-channel-sidebar-channel-is-selected", "data-team-active", "src", "aria-label"]
+});
+cleanups.push(() => observer.disconnect(), () => clearTimeout(scheduled), () => clearTimeout(recentsTimer));
+listen(window, "resize", schedule);

@@ -1,0 +1,36 @@
+/* The thread sheet: secondary views as a card over the conversation. */
+
+/* --- Thread sheet ----------------------------------------------------------
+ * The thread (and profiles, channel details, canvases): a card over the
+ * right edge of the conversation. With the sidebar folded the messages
+ * make room for it; with the sidebar open it covers their end. */
+
+html.isla-client .p-ia4_client .p-view_contents--secondary {
+  position: absolute !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300 !important;
+  width: var(--isla-sheet-width) !important;
+  max-height: none !important;
+  border: 0 !important;
+  border-radius: var(--isla-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-card) !important;
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.05) !important;
+  --sk_primary_background: var(--isla-surface-container-rgb) !important;
+  --dt_color-base-pry: var(--isla-card) !important;
+  --dt_color-base-sec: var(--isla-card) !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--secondary .c-wysiwyg_container {
+  background: rgba(0, 0, 0, 0.45) !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--secondary .c-message_kit__gutter {
+  padding: 6px 16px 6px 14px !important;
+}
+
+html.isla-client.isla-folded .p-ia4_client.p-ia4_client--with-secondary-view-showing .p-view_contents--primary {
+  margin-right: calc(var(--isla-sheet-width) + var(--isla-gap)) !important;
+}

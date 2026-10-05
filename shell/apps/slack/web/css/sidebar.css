@@ -1,0 +1,233 @@
+/* The sidebar card: folding, header, filter field, rows, counts. */
+
+/* --- Sidebar card ---------------------------------------------------------- */
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar {
+  border: 0 !important;
+  border-radius: var(--isla-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-card) !important;
+  box-shadow: none !important;
+  --dt_color-base-pry: var(--isla-card) !important;
+  --dt_color-base-sec: var(--isla-card) !important;
+  --sk_primary_background: var(--isla-surface-container-rgb) !important;
+}
+
+/* Folded: the card slides out to the left and stays rendered (hidden), so
+ * the js/ partials can still read the conversations for the recents. */
+html.isla-client.isla-folded .p-ia4_client .p-view_contents--sidebar {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--isla-list-width) !important;
+  transform: translateX(calc(-100% - var(--isla-gap)));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.isla-sliding .p-ia4_client .p-view_contents--sidebar {
+  transition:
+    transform 240ms var(--isla-ease),
+    visibility 0s linear 240ms;
+}
+
+html.isla-sliding:not(.isla-folded) .p-ia4_client .p-view_contents--sidebar {
+  transition-delay: 0s;
+}
+
+/* The card's header: the workspace (or the tab's) name, its buttons. */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header {
+  min-height: 52px !important;
+  padding: 4px 8px 0 14px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:hover,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:hover,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:active,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:active,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:active {
+  background: var(--isla-fill-2) !important;
+}
+
+/* The workspace name opens its menu: a rounded row like the list's, its
+ * text still on the header's edge. */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title {
+  margin-left: -8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
+  height: 32px !important;
+  padding: 0 8px !important;
+  border-radius: 10px !important;
+}
+
+/* The card's filter field. */
+html.isla-client .p-view_contents--sidebar .c-filter_input {
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-filter_input:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-filter_input__input::placeholder {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-sidebar_text_filter_input_header {
+  padding: 0 10px 8px !important;
+}
+
+/* Rows: 30px, rounded, quiet until something is new. */
+html.isla-client .p-channel_sidebar__static_list__item__row_container {
+  padding: 0 6px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel,
+html.isla-client .p-channel_sidebar__link {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-left: 10px !important;
+  padding-right: 8px !important;
+  border-radius: 10px !important;
+  color: rgba(var(--isla-on-surface-rgb), 0.68) !important;
+  font-size: 14px !important;
+  gap: 9px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel:hover,
+html.isla-client .p-channel_sidebar__link:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel .p-channel_sidebar__name,
+html.isla-client .p-channel_sidebar__link .p-channel_sidebar__name {
+  font-size: 14px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel_icon_prefix,
+html.isla-client .p-channel_sidebar__link__icon {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--unread,
+html.isla-client .p-channel_sidebar__link--unread {
+  color: var(--isla-on-surface) !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--unread .p-channel_sidebar__channel_icon_prefix,
+html.isla-client .p-channel_sidebar__link--unread .p-channel_sidebar__link__icon {
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--muted {
+  color: rgba(var(--isla-on-surface-rgb), 0.3) !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--selected,
+html.isla-client .p-channel_sidebar__link--selected,
+html.isla-client .p-channel_sidebar__channel--selected:hover,
+html.isla-client .p-channel_sidebar__link--selected:hover {
+  background: var(--isla-tint-2) !important;
+  color: var(--isla-on-surface) !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label) {
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-channel_sidebar__user_avatar .c-avatar,
+html.isla-client .p-channel_sidebar__user_avatar img {
+  border-radius: 6px !important;
+}
+
+/* Section headings: small and faint, like the island's own labels. */
+html.isla-client .p-channel_sidebar__section_heading {
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-channel_sidebar__section_heading * {
+  font-size: 12.5px !important;
+  color: inherit !important;
+}
+
+html.isla-client .p-channel_sidebar__section_heading [data-qa^="section_heading_toggle_and_label"] {
+  border-radius: 8px !important;
+}
+
+html.isla-client .p-channel_sidebar__section_heading button {
+  border-radius: 50% !important;
+}
+
+html.isla-client .p-channel_sidebar__section_heading button:hover {
+  background: var(--isla-fill) !important;
+}
+
+/* Counts in the list. */
+html.isla-client .p-view_contents--sidebar .c-mention_badge,
+html.isla-client .p-view_contents--sidebar .p-channel_sidebar__badge {
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--muted .c-mention_badge {
+  background: var(--isla-fill-2) !important;
+}
+
+/* "More unreads" floating over the list. */
+html.isla-client .p-channel_sidebar__banner {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--isla-line) !important;
+  outline: 0 !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-channel_sidebar__list__bottom_banner_fade {
+  background: linear-gradient(transparent, var(--isla-card)) !important;
+}

@@ -1,0 +1,263 @@
+/* The island's own parts: buttons, status, recents, menu rows. */
+
+/* --- The island's own parts ------------------------------------------------ */
+
+.isla-button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--isla-on-surface);
+  cursor: pointer;
+}
+
+.isla-button:hover {
+  background: var(--isla-fill);
+}
+
+.isla-button:active {
+  background: var(--isla-fill-2);
+}
+
+html .isla-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--isla-primary);
+}
+
+#isla-drawer-toggle {
+  order: -1;
+  color: var(--isla-dim);
+}
+
+#isla-drawer-toggle:hover {
+  color: var(--isla-on-surface);
+}
+
+html.isla-folded #isla-drawer-toggle {
+  background: var(--isla-fill-2);
+  color: var(--isla-on-surface);
+}
+
+html:not(.isla-has-sidebar) #isla-drawer-toggle {
+  display: none;
+}
+
+/* The status button: your picture, ringed in the accent, its presence
+ * dot read off Slack's own. */
+#isla-avatar {
+  order: 99;
+  margin-left: 6px;
+}
+
+#isla-avatar > img,
+#isla-avatar > .isla-initials {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary);
+}
+
+#isla-avatar > .isla-initials {
+  display: grid;
+  place-items: center;
+  background: var(--isla-fill-2);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* The picture is the button's shape: no round fill behind it, and focus
+ * widens its own ring instead of drawing a circle around it. */
+#isla-avatar:is(:hover, :active, :focus-visible) {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+#isla-avatar:hover > :is(img, .isla-initials) {
+  filter: brightness(1.12);
+}
+
+#isla-avatar:active > :is(img, .isla-initials) {
+  filter: brightness(0.9);
+}
+
+#isla-avatar:focus-visible > :is(img, .isla-initials) {
+  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary), 0 0 0 6px rgba(var(--isla-primary-rgb), 0.4);
+}
+
+#isla-avatar::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--isla-black);
+  box-shadow: 0 0 0 2px var(--isla-black), inset 0 0 0 2px rgba(var(--isla-on-surface-rgb), 0.55);
+}
+
+#isla-avatar[data-presence="active"]::after {
+  background: var(--isla-green);
+  box-shadow: 0 0 0 2px var(--isla-black);
+}
+
+#isla-avatar[data-presence=""]::after {
+  display: none;
+}
+
+.isla-badge {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--isla-primary);
+  box-shadow: 0 0 0 2px var(--isla-black);
+  color: var(--isla-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.isla-badge[hidden] {
+  display: none;
+}
+
+.isla-badge.isla-muted {
+  background: var(--isla-fill-2);
+  color: var(--isla-on-surface);
+}
+
+/* Recents: conversations with something new, only while folded, as one
+ * segmented pill before the status button. */
+#isla-recents {
+  display: none;
+  order: 98;
+}
+
+html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--isla-fill);
+  overflow: hidden;
+}
+
+.isla-recent {
+  position: relative;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 160px;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--isla-on-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.isla-recent:hover {
+  background: var(--isla-fill);
+}
+
+.isla-recent:active {
+  background: var(--isla-fill-2);
+}
+
+html .isla-recent:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--isla-primary);
+}
+
+.isla-recent > img,
+.isla-recent > .isla-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.isla-recent > .isla-glyph {
+  display: grid;
+  place-items: center;
+  background: rgba(var(--isla-on-surface-rgb), 0.12);
+  color: var(--isla-ink-2);
+  font-size: 12px;
+}
+
+.isla-recent > .isla-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.isla-recent > .isla-badge {
+  position: static;
+  flex: none;
+  min-width: 18px;
+  box-shadow: none;
+}
+
+/* Rows the island adds to Slack's user menu: presets, the island toggles
+ * and Quit. They are copies of Slack's own rows; the toggles get a
+ * switch. */
+.isla-menu-row .isla-menu-icon {
+  color: var(--isla-dim);
+}
+
+.isla-menu-row .isla-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 11px;
+  background: var(--isla-fill-2);
+  transition: background 160ms ease;
+}
+
+.isla-menu-row .isla-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--isla-on-surface);
+  transition: transform 160ms ease;
+}
+
+.isla-menu-row[aria-checked="true"] .isla-switch {
+  background: var(--isla-primary);
+}
+
+.isla-menu-row[aria-checked="true"] .isla-switch::after {
+  transform: translateX(14px);
+  background: #ffffff;
+}

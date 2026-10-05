@@ -1,0 +1,31 @@
+/* WhatsApp's login (QR) screen, scaled and recolored for the island. */
+
+/* --- Login (QR) screen ------------------------------------------------ */
+/* The page root is the element whose header holds the wordmark. The card
+ * is taller than the pill, so the whole screen is scaled down to fit. */
+#app div:has(> div > div > div > span[data-testid="wa-wordmark"]) {
+  background: var(--isla-black) !important;
+  zoom: 0.8;
+  height: 125% !important; /* 1 / zoom: fill the pill again */
+  padding-top: 24px !important;
+  scrollbar-width: none;
+}
+
+/* WhatsApp branding row above the card: the island already says where we
+ * are, and the pill is short. */
+#app div:has(> div > div > span[data-testid="wa-wordmark"]) {
+  display: none !important;
+}
+
+/* The QR card stays white so the code scans, but loses its black outline
+ * and takes the island's launcher radius. */
+#app div:has(> div > div > div > span[data-testid="wa-wordmark"]) > div > div:first-child > div {
+  border-color: transparent !important;
+  border-radius: 28px !important;
+}
+
+/* Text under the card ("Don't have a WhatsApp account?", the end-to-end
+ * note, Terms) is dark on the old cream: lift it onto black. */
+#app div:has(> div > div > div > span[data-testid="wa-wordmark"]) > div > div:not(:first-child) :is(div, span) {
+  color: var(--isla-on-surface-variant) !important;
+}

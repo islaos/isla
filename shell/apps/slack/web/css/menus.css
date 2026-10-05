@@ -1,0 +1,207 @@
+/* Menus, dialogs, the search sheet, scrollbars and the focus ring. */
+
+/* --- Menus and dialogs -----------------------------------------------------
+ * Popovers (menus, the workspace switcher, Slack's user menu) and modals
+ * as raised cards, rounded like the island. */
+
+html.isla-client .c-popover__content,
+html.isla-client .c-menu,
+html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
+  border-radius: var(--isla-radius) !important;
+}
+
+html.isla-client :is(.c-popover__content, .c-menu__items_scroller) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--isla-fill-2) transparent;
+}
+
+html.isla-client .c-menu {
+  padding: 4px 0 !important;
+  border: 0 !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-menu_item__li {
+  padding: 0 6px !important;
+}
+
+html.isla-client .c-menu_item__button {
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+
+html.isla-client .c-menu_item__button.c-menu_item__button--highlighted,
+html.isla-client .c-menu_item__button:hover {
+  background: var(--isla-tint-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-menu_item__button--danger:is(.c-menu_item__button--highlighted, :hover) {
+  background: rgba(239, 106, 114, 0.24) !important;
+}
+
+html.isla-client .c-menu_separator__li hr,
+html.isla-client .c-menu_separator__separator {
+  margin: 4px 16px !important;
+  border-color: var(--isla-line) !important;
+  background: var(--isla-line) !important;
+}
+
+/* The user menu's status field. */
+html.isla-client .p-ia__main_menu__custom_status_item {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .p-ia__main_menu__custom_status_item:hover {
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* The field's button fills it: Slack gives it a square border and a
+ * black fill of its own. */
+html.isla-client .p-ia__main_menu__custom_status_button {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Icon buttons anywhere else (menus, dialogs, banners): round, pills
+ * when wider than tall. */
+html.isla-client .c-icon_button {
+  border-radius: 999px !important;
+}
+
+/* Modals (preferences, the status dialog, confirmations). */
+html.isla-client .c-sk-modal,
+html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
+  border: 0 !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-sk-modal {
+  border-radius: var(--isla-radius) !important;
+}
+
+html.isla-client .ReactModal__Overlay--after-open:not(.c-popover) {
+  background: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Buttons in Slack's dialogs: pills, the primary one in the accent. */
+html.isla-client .c-button {
+  border-radius: 17px !important;
+}
+
+html.isla-client .c-button--primary:not(.c-button--outline, .c-button--disabled) {
+  border-color: var(--isla-primary) !important;
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-button--outline {
+  border-color: var(--isla-fill-2) !important;
+  background: var(--isla-fill) !important;
+}
+
+/* Search and the jump-to switcher (Ctrl+K): a sheet like the island's
+ * launcher, a big field over the list. */
+html.isla-client .c-search_modal .c-popover__content {
+  border-radius: var(--isla-radius) !important;
+  overflow: hidden !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow) !important;
+}
+
+html.isla-client .c-search_modal .c-popover__content > div {
+  border: 0 !important;
+  border-radius: var(--isla-radius) !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-search_modal :is(.c-search__input_box, .c-search__input_box__container) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-search_modal .c-search__input_box .ql-editor {
+  font-size: 17px !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item {
+  margin: 0 8px !important;
+  border-radius: 12px !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item:is([aria-selected="true"], .c-search_autocomplete__suggestion_item--pseudo-selected, :hover) {
+  background: var(--isla-tint-2) !important;
+}
+
+/* The row is the highlight: Slack also fills the entity inside it (a
+ * square of its own blue behind the name) and the icon's square. */
+html.isla-client .c-search_autocomplete__suggestion_item .c-base_list_entity {
+  background: transparent !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item .c-base_entity__avatar-container {
+  border-radius: 7px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-search_autocomplete__footer {
+  border-color: var(--isla-line) !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-search_modal .c-search_close__container button {
+  border-radius: 50% !important;
+}
+
+html.isla-client .c-search_modal .c-search_close__container button:hover {
+  background: var(--isla-fill) !important;
+}
+
+/* Scrollbars: thin ink. */
+html.isla-client .c-scrollbar__bar {
+  background: var(--isla-fill-2) !important;
+  border-radius: 4px !important;
+}
+
+/* --- Focus -----------------------------------------------------------------
+ * One ring for keyboard focus: 2px of the accent, following the control's
+ * own shape (an outline follows the corners). It replaces the browser's
+ * orange ring and the buttons Slack leaves without one; the island's own
+ * controls ring themselves with a box-shadow and turn the outline off. */
+
+html.isla-client :focus-visible {
+  outline: 2px solid var(--isla-primary);
+  outline-offset: 1px;
+}
+
+html.isla-client :is(a, .c-link--button, .c-timestamp):focus-visible {
+  border-radius: 4px;
+}
+
+/* Text fields: the field around them shows focus (the search, filter
+ * and composer pills), not a square ring on the text. */
+html.isla-client :is(input, textarea, [contenteditable="true"], .ql-editor):focus-visible {
+  outline: none;
+}
+
+/* A list item spans the card's width; the ring goes on its rounded row. */
+html.isla-client :is(.c-virtual_list__item, button):focus-visible:has(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+  outline: none;
+}
+
+html.isla-client :is(.c-virtual_list__item, button):focus-visible :is(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+  outline: 2px solid var(--isla-primary);
+  outline-offset: -2px;
+}
+
+/* Messages are focused whole: the ring sits inside their band. */
+html.isla-client .c-message_list .c-virtual_list__item:focus-visible {
+  outline-offset: -2px;
+}

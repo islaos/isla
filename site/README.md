@@ -8,8 +8,9 @@ so the page must never link to code, the repo or GitHub.
 All paths below are relative to `site/`.
 
 - `index.html`, `assets/`: the page. `assets/js/island.js` recreates the
-  pill and its states; `assets/js/files.js` (with `assets/css/files.css`)
-  recreates Isla Files and the WhatsApp picker on sample files;
+  pill and its states; `assets/js/files/` (with `assets/css/files.css` and
+  its partials in `assets/css/files/`) recreates Isla Files and the
+  WhatsApp picker on sample files;
   `assets/js/site.js` wires the page.
 - `assets/img/icons/`: tiles from the Isla icon theme, used by the app
   buttons and the icon row.

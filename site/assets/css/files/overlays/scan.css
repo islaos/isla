@@ -1,0 +1,189 @@
+/* Isla Files scan sheet: device list, scanner glass preview and scanned pages. */
+.fd-scan {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fd-scan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 36px;
+  padding-left: 4px;
+}
+.fd-scan-head b {
+  font-size: 16px;
+}
+.fd-scan-grid {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+}
+.fd-scan-set {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 2px;
+  overflow-y: auto;
+}
+.fd-scanfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fd-scanfield > span:first-child {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.fd-scanfield .fd-field {
+  width: 100%;
+}
+.fd-scan-dev,
+.fd-scan-into {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 13px;
+}
+.fd-scan-dev .ig {
+  font-size: 22px;
+  color: var(--ink-dim);
+}
+.fd-scan-dev b {
+  display: block;
+  font-size: 13px;
+}
+.fd-scan-dev small {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.fd-scan-into .ig {
+  font-size: 16px;
+  color: #9db8e0;
+}
+.fd-scan-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.fd-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, #181818, #0b0b0b);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.fd-glass-hint {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--ink-dim);
+}
+.fd-glass-page {
+  position: relative;
+  height: 90%;
+  aspect-ratio: 210 / 297;
+  animation: fd-pop 300ms var(--out-cubic);
+}
+.fd-glass-page .paper,
+.ql-page .paper,
+.fd-scan-page .paper {
+  inset: 0;
+}
+.fd-glass-page.is-preview .paper {
+  filter: blur(1.4px) saturate(0.8);
+}
+.is-gray .paper {
+  filter: grayscale(1);
+}
+.is-bw .paper {
+  filter: grayscale(1) contrast(2.2);
+}
+.is-gray .is-preview .paper,
+.is-bw .is-preview .paper {
+  filter: grayscale(1) blur(1.4px);
+}
+.fd-glass-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.fd-glass-busy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.fd-spin {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: fd-spin 0.8s linear infinite;
+}
+@keyframes fd-spin {
+  to { transform: rotate(1turn); }
+}
+.fd-scan-pages {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.fd-scan-pages:empty {
+  display: none;
+}
+.fd-scan-page {
+  position: relative;
+  width: 52px;
+  height: 72px;
+  padding: 0;
+  border-radius: 8px;
+  background: #111;
+  overflow: hidden;
+}
+.fd-scan-page .paper {
+  inset: 5px;
+}
+.fd-scan-page span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 0;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 10px;
+}
+.fd-scan-page.is-on {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.fd-scan-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: none;
+}

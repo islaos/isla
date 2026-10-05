@@ -1,0 +1,73 @@
+/* Isla Files Desk controls: segmented toggles and pill buttons shared by the views and sheets. */
+.fd-segs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 18px;
+  background: var(--fill);
+}
+.fd-seg {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: none;
+  font-size: 17px;
+  color: var(--ink-dim) !important;
+}
+.fd-seg[aria-pressed='true'] {
+  background: var(--fill-hover);
+  color: var(--ink) !important;
+}
+
+.fd-pillbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--fill);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 140ms linear,
+    transform 160ms var(--out-cubic);
+}
+.fd-pillbtn .ig {
+  font-size: 15px;
+}
+.fd-pillbtn:hover:not(:disabled) {
+  background: var(--fill-hover);
+}
+.fd-pillbtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.fd-pillbtn:disabled {
+  opacity: 0.35;
+}
+.fd-pillbtn.is-accent {
+  background: var(--accent);
+  color: var(--on-accent) !important;
+}
+.fd-pillbtn.is-accent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, #fff);
+}
+.fd-pillbtn.is-danger {
+  color: var(--danger) !important;
+}
+.fd-pillbtn.is-danger-fill {
+  background: #c01c28;
+  color: #fff !important;
+}
+.fd-pillbtn.is-danger-fill:hover {
+  background: #d42a37;
+}
+.fd-pillbtn-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}

@@ -73,11 +73,20 @@ Singleton {
         peekScreen = peekScreen === name ? "" : name;
     }
 
-    function openSpotify() {
+    // The output an app view opens on: `screen` (an output name) when the
+    // caller knows it, as the hover panel and the launcher do, else the
+    // focused monitor.
+    function targetScreen(screen) {
+        if (screen)
+            return screen;
         const focused = Hyprland.focusedMonitor;
+        return focused ? focused.name : primaryScreen;
+    }
+
+    function openSpotify(screen) {
         launcherOpen = false;
         whatsappScreen = "";
-        spotifyScreen = focused ? focused.name : primaryScreen;
+        spotifyScreen = targetScreen(screen);
     }
 
     function closeSpotify() {
@@ -96,13 +105,14 @@ Singleton {
     // restart; quitWhatsApp (its menu's Quit item) stops it until the next
     // open.
     readonly property bool whatsappRunning: saved.whatsappRunning
+    // Unread chats, from the page title; 0 while WhatsApp is not running.
+    property int whatsappUnread: 0
 
-    function openWhatsApp() {
-        const focused = Hyprland.focusedMonitor;
+    function openWhatsApp(screen) {
         launcherOpen = false;
         spotifyScreen = "";
         saved.whatsappRunning = true;
-        whatsappScreen = focused ? focused.name : primaryScreen;
+        whatsappScreen = targetScreen(screen);
     }
 
     function closeWhatsApp() {
@@ -120,6 +130,49 @@ Singleton {
         whatsappScreen = "";
         saved.whatsappRunning = false;
     }
+
+    // The island's own apps: buttons in the hover panel and launcher
+    // results. Adding one is adding an entry here.
+    component App: QtObject {
+        required property string name
+        // Nerd Font glyph, drawn when the icon theme has no `icon`.
+        required property string glyph
+        // Icon theme name; drawn instead of the glyph when the theme has it.
+        property string icon
+        readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""
+        // Keybind hint shown on hover, e.g. "Super+W".
+        property string shortcut
+        property string description
+        // Extra launcher search terms.
+        property var keywords: []
+        // Draws a dot on the button when above 0.
+        property int unread: 0
+
+        // Emitted to open the app's view on `screen` (an output name).
+        signal openRequested(string screen)
+    }
+
+    readonly property list<App> apps: [
+        App {
+            name: "WhatsApp"
+            glyph: Theme.glyph.whatsapp
+            icon: "whatsapp"
+            shortcut: "Super+W"
+            description: "Chats in the island"
+            keywords: ["chat", "messages"]
+            unread: root.whatsappUnread
+            onOpenRequested: screen => root.openWhatsApp(screen)
+        },
+        App {
+            name: "Spotify"
+            glyph: Theme.glyph.spotify
+            icon: "spotify"
+            shortcut: "Super+S"
+            description: "Music in the island"
+            keywords: ["music", "player"]
+            onOpenRequested: screen => root.openSpotify(screen)
+        }
+    ]
 
     function toggleReserve() {
         saved.reserve = !saved.reserve;

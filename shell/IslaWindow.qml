@@ -187,6 +187,7 @@ PanelWindow {
             }
 
             ExpandedView {
+                screenName: win.modelData.name
                 hoverOpen: win.hoverOpen || win.peeking
             }
 

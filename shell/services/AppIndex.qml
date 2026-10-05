@@ -63,7 +63,10 @@ Singleton {
     }
 
     // Before anything is typed only apps with a window are listed, so the
-    // launcher doubles as a switcher; typing searches every entry.
+    // launcher doubles as a switcher; typing searches every entry and the
+    // island's own apps (IslaState.apps). A result carries either `entry`
+    // (a desktop entry) or `app` (an island app), plus the `name` and
+    // `detail` its row shows.
     function search(query) {
         const q = query.trim().toLowerCase();
         const scored = [];
@@ -86,9 +89,18 @@ Singleton {
                     continue;
             }
             // Open apps win ties.
-            scored.push({ entry: entry, open: open, score: score + (open ? 40 : 0) });
+            scored.push({ entry: entry, app: null, name: entry.name, detail: entry.genericName || entry.comment, open: open, score: score + (open ? 40 : 0) });
         }
-        scored.sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name));
+        if (q !== "") {
+            for (const app of IslaState.apps) {
+                const score = Math.max(rank(app.name, q), 0.55 * rank(app.keywords, q));
+                // Ahead of a desktop entry of the same name, even an open
+                // one: the island's app is what its keybind opens too.
+                if (score > 0)
+                    scored.push({ entry: null, app: app, name: app.name, detail: [app.description, app.shortcut].filter(s => s).join(", "), open: false, score: score + 50 });
+            }
+        }
+        scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
         return scored;
     }
 }

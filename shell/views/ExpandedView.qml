@@ -7,19 +7,23 @@ import qs.services
 // Hover presentation. The time grows where the compact clock sat in
 // spirit, with the weather beside it; the status trio becomes buttons into
 // Noctalia's control center. Below, inset sections concentric with the pill
-// stack up: what is playing, the tray apps, and recent notifications.
+// stack up: what is playing, the island's own apps, the tray apps, and
+// recent notifications.
 Activity {
     id: expanded
 
     // Hover asks for the panel; the window owns that state.
     property bool hoverOpen: false
+    // Output this island is on: the app buttons open their view here.
+    property string screenName
 
     readonly property int pad: 16
     readonly property int gap: 12
     readonly property bool hasMedia: Media.active
 
     readonly property real mediaY: pad + 50 + gap
-    readonly property real trayY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
+    readonly property real appsY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
+    readonly property real trayY: appsY + 40 + gap
     readonly property real historyY: trayY + 40 + gap
 
     // The tray item whose menu the panel shows in place of the history,
@@ -185,6 +189,158 @@ Activity {
 
             anchors.fill: parent
             live: expanded.shown
+        }
+    }
+
+    // One pill per island app (IslaState.apps), sharing the row. Hovering
+    // one lifts its name to show the keybind under it, so the shortcut is
+    // learned on the way rather than needed.
+    Reveal {
+        shown: expanded.shown
+        delay: 155
+        x: 12
+        y: expanded.appsY
+        width: expanded.width - 24
+        height: 40
+        fromScale: 0.97
+
+        Row {
+            id: apps
+
+            readonly property real buttonWidth: (width - spacing * (IslaState.apps.length - 1)) / IslaState.apps.length
+
+            anchors.fill: parent
+            spacing: 8
+
+            Repeater {
+                model: IslaState.apps
+
+                delegate: Item {
+                    id: app
+
+                    required property var modelData
+                    readonly property bool hovered: appMouse.containsMouse
+
+                    width: apps.buttonWidth
+                    height: apps.height
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: "Open " + modelData.name + (modelData.unread > 0 ? ", " + modelData.unread + " unread" : "") + (modelData.shortcut ? " (" + modelData.shortcut + ")" : "")
+
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: height / 2
+                        color: app.hovered ? Theme.fillHover : Theme.fill
+                        scale: appMouse.pressed ? 0.96 : 1
+
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 140
+                            }
+                        }
+                        Behavior on scale {
+                            NumberAnimation {
+                                duration: 160
+                                easing.type: Easing.OutBack
+                            }
+                        }
+                    }
+
+                    Item {
+                        anchors.centerIn: parent
+                        width: mark.width + 9 + label.width
+                        height: parent.height
+
+                        Item {
+                            id: mark
+
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 22
+                            height: 22
+
+                            IconImage {
+                                anchors.fill: parent
+                                visible: app.modelData.iconSource !== ""
+                                source: app.modelData.iconSource
+                                asynchronous: true
+                            }
+                            Glyph {
+                                anchors.centerIn: parent
+                                visible: app.modelData.iconSource === ""
+                                size: 18
+                                text: app.modelData.glyph
+                            }
+
+                            // Something waiting in the app.
+                            Rectangle {
+                                x: parent.width - 6
+                                y: -2
+                                width: 9
+                                height: 9
+                                radius: 4.5
+                                color: Theme.accent
+                                border.width: 1.5
+                                border.color: "#000000"
+                                visible: app.modelData.unread > 0
+                            }
+                        }
+
+                        Item {
+                            id: label
+
+                            x: mark.width + 9
+                            width: Math.max(name.implicitWidth, hint.implicitWidth)
+                            height: parent.height
+
+                            Text {
+                                id: name
+
+                                y: Math.round((parent.height - height) / 2 - (app.hovered && hint.text !== "" ? 7 : 0))
+                                text: app.modelData.name
+                                font.family: Theme.font
+                                font.pixelSize: 13
+                                font.weight: Font.Bold
+                                color: Theme.ink
+                                renderType: Text.NativeRendering
+
+                                Behavior on y {
+                                    NumberAnimation {
+                                        duration: 160
+                                        easing.type: Easing.OutCubic
+                                    }
+                                }
+                            }
+
+                            Text {
+                                id: hint
+
+                                y: name.y + name.height - 1
+                                text: app.modelData.shortcut
+                                opacity: app.hovered ? 1 : 0
+                                font.family: Theme.font
+                                font.pixelSize: 11
+                                color: Theme.inkDim
+                                renderType: Text.NativeRendering
+
+                                Behavior on opacity {
+                                    NumberAnimation {
+                                        duration: 140
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    MouseArea {
+                        id: appMouse
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: app.modelData.openRequested(expanded.screenName)
+                    }
+                }
+            }
         }
     }
 

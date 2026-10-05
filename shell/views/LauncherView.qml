@@ -7,7 +7,9 @@ import qs.services
 // The island as a launcher. It opens as a bare search capsule listing the
 // apps that already have a window, and grows a row per match while typing.
 // Enter hands the entry to hypr-focus-or-launch, so an open app is focused
-// instead of started twice; the selected row says which will happen.
+// instead of started twice; the selected row says which will happen. The
+// island's own apps (WhatsApp, Spotify) match by name too and open their
+// view here.
 Activity {
     id: launcher
 
@@ -38,8 +40,15 @@ Activity {
     }
 
     function activate(index) {
-        if (index >= 0 && index < results.length)
-            IslaState.launch(results[index].entry);
+        if (index < 0 || index >= results.length)
+            return;
+        const result = results[index];
+        if (result.app) {
+            result.app.openRequested(IslaState.launcherScreen);
+            IslaState.closeLauncher();
+        } else {
+            IslaState.launch(result.entry);
+        }
     }
 
     onResultsChanged: {
@@ -181,11 +190,29 @@ Activity {
                 IconImage {
                     id: icon
 
+                    readonly property var app: row.modelData.app
+
                     x: 16
                     anchors.verticalCenter: parent.verticalCenter
                     implicitSize: 28
-                    source: Quickshell.iconPath(row.modelData.entry.icon, "application-x-executable")
+                    visible: source != ""
+                    source: app === null ? Quickshell.iconPath(row.modelData.entry.icon, "application-x-executable") : app.iconSource
                     asynchronous: true
+                }
+
+                // An island app the icon theme lacks: its glyph on the
+                // island's fill, the size of an icon.
+                Rectangle {
+                    anchors.fill: icon
+                    radius: width / 2
+                    color: Theme.fill
+                    visible: icon.app !== null && icon.app.iconSource === ""
+
+                    Glyph {
+                        anchors.centerIn: parent
+                        size: 16
+                        text: icon.app !== null ? icon.app.glyph : ""
+                    }
                 }
 
                 Text {
@@ -195,7 +222,7 @@ Activity {
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(implicitWidth, action.x - x - 12)
                     elide: Text.ElideRight
-                    text: row.modelData.entry.name
+                    text: row.modelData.name
                     font.family: Theme.font
                     font.pixelSize: 15
                     font.weight: Font.Bold
@@ -208,7 +235,7 @@ Activity {
                     anchors.baseline: name.baseline
                     width: Math.max(0, action.x - x - 12)
                     elide: Text.ElideRight
-                    text: row.modelData.entry.genericName || row.modelData.entry.comment
+                    text: row.modelData.detail
                     font.family: Theme.font
                     font.pixelSize: 13
                     color: Theme.inkDim
@@ -232,7 +259,7 @@ Activity {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.open ? "Switch to window" : "Open"
+                        text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
                         font.family: Theme.font
                         font.pixelSize: 12
                         color: Theme.inkDim

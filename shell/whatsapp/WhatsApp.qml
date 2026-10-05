@@ -199,6 +199,7 @@ Singleton {
             view.destroy();
             view = null;
             failed = false;
+            IslaState.whatsappUnread = 0;
         }
     }
 
@@ -366,6 +367,12 @@ Singleton {
             // WhatsApp's own console chatter stays out of the shell's log;
             // with a handler connected the engine no longer prints it.
             onJavaScriptConsoleMessage: (level, message, line, source) => root.pageMessage(message)
+            // WhatsApp keeps the total of unread chats in the title,
+            // "(3) WhatsApp"; the island's WhatsApp button shows a dot for it.
+            onTitleChanged: {
+                const m = /^\((\d+)\)/.exec(title);
+                IslaState.whatsappUnread = m ? Number(m[1]) : 0;
+            }
             // Aborted loads (-3, a newer navigation took over) are not
             // failures.
             onLoadingChanged: request => {

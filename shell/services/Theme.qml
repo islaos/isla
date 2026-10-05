@@ -62,6 +62,8 @@ Singleton {
         readonly property string bellOff: String.fromCodePoint(0xF009B)
         readonly property string close: String.fromCodePoint(0xF0156)
         readonly property string clearAll: String.fromCodePoint(0xF039F)
+        readonly property string whatsapp: String.fromCodePoint(0xF05A3)
+        readonly property string spotify: String.fromCodePoint(0xF04C7)
 
         // Weather, keyed by Open-Meteo's WMO groups in Weather.qml.
         readonly property string sunny: String.fromCodePoint(0xF0599)

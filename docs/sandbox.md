@@ -1,0 +1,43 @@
+# Testing Isla in the sandbox
+
+All Isla testing happens in `isla-sandbox`, never on the live session: do not
+stop the `quickshell` service, move the real pointer, or `hyprctl reload` the
+user's Hyprland. The sandbox is a headless Hyprland of its own with monitors
+DP-2 (2560x1440 at 0,0) and DP-4 (1920x1080 at 2560,0), a private D-Bus
+session and XDG dirs under `/tmp/isla-XXXXXX`. It runs the same Quickshell
+binary and environment as the service, with `-p <config dir>`.
+
+`isla-sandbox` is on PATH after `switch`. From a worktree that changes it:
+`nix run .#isla-sandbox -- <command>`.
+
+```bash
+isla-sandbox start <worktree>/home/features/desktop/hyprland/isla   # prints export lines
+S="isla-sandbox -s /tmp/isla-XXXXXX"   # or export ISLA_SANDBOX
+$S shot DP-2 full.png                  # whole monitor
+$S shot DP-2 "980,0 600x120" pill.png  # x,y relative to that monitor
+$S move 1280 15                        # pointer, layout coordinates; hover follows
+$S click; $S scroll 3; $S key Escape; $S type "fire"
+$S qs ipc call isla toggleLauncher
+$S notify "Title" "Body"               # notify-send on the sandbox bus
+$S restart                             # Quickshell again, after QML edits
+$S run <cmd>                           # anything with the sandbox env
+$S stop                                # kills all it started, deletes the dir
+```
+
+Start options: `--with-logins` copies the WhatsApp and Slack web profiles and
+the Spotify token and client id into the sandbox (copies, deleted on stop);
+`--devtools PORT` serves QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V`
+adds environment, and `ISLA_*` variables of the caller pass through.
+Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
+
+Limits:
+
+- It needs a DRM card with no monitor connected (here the Intel iGPU) for
+  buffers, and it refuses to start if the user can read a keyboard or mouse
+  device. Override the card with `ISLA_SANDBOX_DRM_DEVICE`.
+- No audio (no PipeWire), no tray apps, no MPRIS players unless started with
+  `run`. Volume and media views show their empty states.
+- A copied WhatsApp session uses the same device identity as the live one.
+  Keep its use short, and check that the live view is still signed in after.
+- Apps it opens (`xdg-open`, launcher entries) run in the sandbox, not on
+  the real screens.

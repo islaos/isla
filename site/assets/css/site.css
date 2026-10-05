@@ -503,13 +503,19 @@ kbd {
   min-height: calc(130px * var(--s) + 330px);
 }
 .stage-tray {
-  min-height: calc(380px * var(--s) + 72px);
+  min-height: calc(440px * var(--s) + 72px);
 }
 .stage-screens {
   min-height: 400px;
 }
 .stage-theming {
-  min-height: calc(300px * var(--s) + 96px);
+  min-height: calc(352px * var(--s) + 96px);
+}
+.stage-files {
+  min-height: calc(680px * var(--s) + 84px);
+}
+.stage-attach {
+  min-height: calc(722px * var(--s) + 84px);
 }
 .music-steps {
   justify-content: flex-start;
@@ -570,6 +576,108 @@ kbd {
 }
 .btn-quiet:disabled:active {
   transform: none;
+}
+.btn-plain {
+  padding-left: 6px;
+}
+.btn-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 300ms var(--ease);
+}
+.btn-quiet[aria-pressed='true'] .btn-mark {
+  transform: rotate(45deg);
+}
+
+/* Isla Files: one button per part of it under the stage. Each runs that
+   part in the recreation above; the lit rule marks the one on screen. */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 32px;
+  margin-top: -16px;
+}
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0 12px;
+  border: 0;
+  border-top: 2px solid var(--line-strong);
+  background: none;
+  color: var(--text-dim);
+  font: 400 14px/20px 'Instrument Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 300ms var(--ease),
+    color 300ms var(--ease);
+}
+.chapter:hover {
+  border-top-color: rgba(255, 255, 255, 0.4);
+  color: var(--text);
+}
+.chapter[aria-pressed='true'] {
+  border-top-color: var(--accent);
+  color: var(--text);
+}
+.chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chapter-head b {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+.chapter-keys {
+  display: flex;
+  gap: 4px;
+}
+.chapter-keys kbd {
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+}
+
+/* The icon theme, under the theming stage. */
+.icon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 64px;
+  align-items: center;
+  margin-top: 64px;
+}
+.icon-copy h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.icon-copy p {
+  max-width: 480px;
+  margin-top: 8px;
+  color: var(--text-dim);
+}
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-grid img {
+  width: 100%;
+  max-width: 56px;
+  height: auto;
 }
 
 /* Screenshots: the frozen screen, dimmed except for the picked region. */
@@ -671,65 +779,6 @@ kbd {
   height: 5px;
 }
 
-/* Isla Files: an empty island where the pill will be, and the plan. */
-.next {
-  padding: 96px 0;
-  border-top: 1px solid var(--line);
-}
-.next-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 48px 64px;
-  align-items: start;
-}
-.next-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 480px;
-  color: var(--text-dim);
-}
-.next-copy h2 {
-  font-size: 36px;
-  line-height: 40px;
-  font-stretch: 86%;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-.ghost {
-  position: relative;
-  align-self: flex-start;
-  margin: -96px 0 32px;
-  padding: 0 9px;
-}
-.ghost span {
-  display: block;
-  padding: 12px 24px;
-  border: 1px dashed rgba(255, 255, 255, 0.32);
-  border-top: 0;
-  border-radius: 0 0 24px 24px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  color: var(--text);
-}
-.plan {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 48px;
-  margin: 0;
-  padding-top: 8px;
-}
-.plan dt {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
-.plan dd {
-  margin: 8px 0 0;
-  color: var(--text-dim);
-}
-
 /* Accent swatches. */
 .swatches {
   display: flex;
@@ -781,8 +830,8 @@ kbd {
 }
 .built-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 48px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 40px;
   margin-top: 48px;
 }
 .fact h3 {
@@ -907,15 +956,6 @@ kbd {
   margin: 24px auto 32px;
   color: var(--text-dim);
 }
-.outro code {
-  font: 500 14px/20px 'Instrument Sans', sans-serif;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: #2a2a2a;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
 .foot {
   padding: 32px 0 48px;
   border-top: 1px solid var(--line);
@@ -970,10 +1010,16 @@ kbd {
     grid-template-columns: 1fr 1fr;
   }
   .feature-wide .feature-copy,
-  .next-grid {
+  .icon-row {
     grid-template-columns: 1fr;
   }
   .feature-wide .feature-copy {
+    max-width: 640px;
+  }
+  .chapters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .icon-grid {
     max-width: 640px;
   }
 }
@@ -1016,23 +1062,27 @@ kbd {
   }
   .feature,
   .built,
-  .next,
   .outro {
     padding: 64px 0;
   }
-  .ghost {
-    margin-top: -64px;
-  }
-  .plan {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .next-copy h2 {
-    font-size: 30px;
-    line-height: 36px;
-  }
   .stage-whatsapp {
     min-height: calc(620px * var(--s) + 176px);
+  }
+  .stage-files {
+    min-height: calc(680px * var(--s) + 128px);
+  }
+  .stage-attach {
+    min-height: calc(722px * var(--s) + 128px);
+  }
+  .chapters {
+    grid-template-columns: 1fr;
+    margin-top: -24px;
+  }
+  .icon-row {
+    margin-top: 48px;
+  }
+  .icon-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .stage-shot {
     min-height: calc(130px * var(--s) + 360px);

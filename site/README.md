@@ -1,11 +1,15 @@
 # Isla landing page
 
 The page at https://isla.aly.engineer for Isla, the Quickshell "dynamic
-island" shell in [host-config](https://github.com/alysnnix/host-config)
-(`home/features/desktop/hyprland/isla`). Plain static files, no build step.
+island" desktop shell. Plain static files, no build step. The page is
+promotional: it links to nothing outside itself.
 
 - `index.html`, `assets/`: the page. `assets/js/island.js` recreates the
-  pill and its states; `assets/js/site.js` wires the page.
+  pill and its states; `assets/js/files.js` (with `assets/css/files.css`)
+  recreates Isla Files and the WhatsApp picker on sample files;
+  `assets/js/site.js` wires the page.
+- `assets/img/icons/`: tiles from the Isla icon theme, used by the app
+  buttons and the icon row.
 - `art/`: exported artwork (the OG image is `art/og-1200x630.png`).
   `art/render.sh` re-renders it from `art/src/` with headless Chrome.
 - `assets/fonts/subset.sh`: rebuilds `isla-glyphs.woff2` from the glyphs

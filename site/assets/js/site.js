@@ -26,7 +26,7 @@
     { name: 'Slack', comment: 'Slack Client for Linux', icon: 'slack', tone: '#36c5f0', open: true, ws: 1 },
     { name: 'Zathura', comment: 'Minimalistic document viewer', icon: 'document', tone: '#e6e6e6', open: true, ws: 2 },
     { name: 'Spotify', comment: 'Music Player', icon: 'spotify', tone: '#1ed760', open: false },
-    { name: 'Files', comment: 'Access and organize files', icon: 'folder', tone: '#62a0ea', open: false },
+    { name: 'Files', comment: 'Browse, search and print files', icon: 'folder', tone: '#62a0ea', open: false },
     { name: 'btop++', comment: 'System Monitor', icon: 'chart', tone: '#ef5350', open: false },
     { name: 'GTK Settings', comment: 'Adjust Look and Feel', icon: 'palette', tone: '#c061cb', open: false },
     { name: 'Sunshine', comment: 'Self hosted game stream host', icon: 'monitor', tone: '#f6a33a', open: false },
@@ -65,10 +65,11 @@
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Fits an island into its container: never wider than the room it has.
-  function fitScale(container, widest, max) {
+  // Fits an island into its container: never wider than the room it has,
+  // and never below `min` (0.4 unless a state is wider than a phone allows).
+  function fitScale(container, widest, max, min) {
     const room = container.clientWidth - 16;
-    return Math.max(0.4, Math.min(max, room / (widest + 18)));
+    return Math.max(min || 0.4, Math.min(max, room / (widest + 18)));
   }
 
   /* ------------------------------------------------------------ hero island */
@@ -81,12 +82,14 @@
     { id: 'screenshots', label: 'Screenshots' },
     { id: 'music', label: 'Music' },
     { id: 'whatsapp', label: 'WhatsApp' },
+    { id: 'files', label: 'Isla Files' },
+    { id: 'attach', label: 'Attach in WhatsApp' },
     { id: 'tray', label: 'Tray menus' },
     { id: 'screens', label: 'Every screen' },
     { id: 'theming', label: 'Theming' },
     { id: 'built', label: 'How it is built' },
-    { id: 'files', label: 'Next: Isla Files' },
   ];
+  const goTo = (id) => document.getElementById(id).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
 
   // In the hero the island is shown large; each state gets the biggest scale
   // that still fits the viewport, so the resting pill stays full size on a
@@ -110,12 +113,15 @@
     view: 'compact',
     time: now(),
     workspaces: SECTIONS.map((s, i) => ({ label: i + 1, title: s.label })),
-    onPick: (i) => {
-      const el = document.getElementById(SECTIONS[i].id);
-      el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-    },
+    onPick: (i) => goTo(SECTIONS[i].id),
   });
-  top.define('expanded', { time: now(), date: today(), track: TRACKS.happen });
+  // The app pills open their own section here, as they open the app there.
+  top.define('expanded', {
+    time: now(),
+    date: today(),
+    track: TRACKS.happen,
+    onApp: (id) => goTo({ whatsapp: 'whatsapp', spotify: 'music', files: 'files' }[id]),
+  });
   top.define('volume', { level: 0.42 });
   const LAYOUTS = [
     ['US', 'English (US)'],
@@ -253,6 +259,13 @@
   tourToggle.addEventListener('click', () => setPlaying(!tour.playing));
   setPlaying(tour.playing);
   if (!tour.playing) markState('compact');
+  // The closing button: back to the top, the tour playing from its start.
+  $('#outro-tour').addEventListener('click', () => {
+    tour.step = 0;
+    tour.manual = null;
+    setPlaying(true);
+    window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+  });
 
   // Hover opens the island after 110 ms and lets go 320 ms after the pointer
   // leaves, like IslaWindow.qml. A click on the resting pill opens it at once.
@@ -350,7 +363,7 @@
     const stage = host.closest('.stage');
     const island = new Island(host, Object.assign({ scale: 1 }, opts));
     const fit = () => {
-      const s = fitScale(stage, widest, 1);
+      const s = fitScale(stage, widest, 1, opts && opts.min);
       stage.style.setProperty('--s', s.toFixed(3));
       island.setScale(s);
       island.settle();
@@ -823,6 +836,154 @@
         set(true);
         if (!reduced()) script = setTimeout(() => wa.fold(true), 2600);
       }, 500);
+    });
+  }
+
+  /* ------------------------------------------------------------- files stage */
+
+  {
+    // The Desk is wider than a phone at 0.4; let it shrink to fit.
+    const { island, stage, fit } = stageIsland('isla-files', 1040, { min: 0.3 });
+    const toggle = $('#files-toggle');
+    const label = $('#files-label');
+    const status = $('#files-status');
+    const chapters = $$('[data-chapter]');
+    let script = 0;
+    island.define('compact', { time: now() });
+    const files = island.define('files', {
+      onStatus: (text) => (status.textContent = text),
+      onDismiss: () => set(false, true),
+    });
+    island.show('compact');
+    fit();
+    const mark = (name) => chapters.forEach((b) => b.setAttribute('aria-pressed', b.dataset.chapter === name ? 'true' : 'false'));
+    function set(on, focus) {
+      clearTimeout(script);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.textContent = on ? 'Close Files' : 'Open Files';
+      if (on === (island.current === 'files')) {
+        if (on && focus) files.focus();
+        return;
+      }
+      island.show(on ? 'files' : 'compact');
+      if (on) {
+        mark('browse');
+        status.textContent = 'Files, grown out of the pill. Right-click a file, or start typing to search.';
+        if (focus) files.focus();
+      } else {
+        mark('');
+        status.textContent = 'Closed. Super+E opens it again where you left off.';
+        if (focus) toggle.focus({ preventScroll: true });
+      }
+    }
+    const RUN = {
+      browse: () => files.browse(),
+      look: () => files.quickLook('walkthrough.mp4'),
+      search: () => files.search('pets', true),
+      shelf: () => files.shelf(),
+      print: () => files.print('lease_2026.pdf'),
+      scan: () => files.scan(),
+    };
+    chapters.forEach((b) =>
+      b.addEventListener('click', () => {
+        set(true, false);
+        mark(b.dataset.chapter);
+        RUN[b.dataset.chapter]();
+      })
+    );
+    toggle.addEventListener('click', () => set(island.current !== 'files', true));
+    island.body.addEventListener('pointerdown', () => clearTimeout(script));
+    island.body.addEventListener('click', () => island.current === 'compact' && set(true, true));
+    onceVisible(stage, () => (script = setTimeout(() => set(true, false), 500)));
+  }
+
+  /* ------------------------------------------------------------ attach stage */
+
+  {
+    const { island, stage, fit } = stageIsland('isla-attach', 900);
+    const toggle = $('#attach-toggle');
+    const label = $('#attach-label');
+    const status = $('#attach-status');
+    const say = (text) => (status.textContent = text);
+    let script = 0;
+    const chats = [
+      {
+        name: 'Marina',
+        initials: 'M',
+        tone: '#355f80',
+        time: '21:36',
+        preview: 'And the hall, I want to see where the sofa goes',
+        sub: 'online',
+        thread: [
+          { text: 'How was the visit? Is it the one?', time: '21:31' },
+          { text: 'It is! Signed the lease this morning', time: '21:33', out: true },
+          { text: 'Send me the photos of the new place', time: '21:36' },
+          { text: 'And the hall, I want to see where the sofa goes', time: '21:36' },
+        ],
+      },
+      ...waChats().filter((c) => c.name !== 'Marina'),
+    ];
+    const wa = island.define('whatsapp', {
+      chats,
+      current: 0,
+      folded: true,
+      h: 460,
+      onAttach: () => (pick.isOpen ? cancel() : open(true)),
+    });
+    const plus = () => $('.wa-attach', wa.el);
+    const mark = (on) => {
+      wa.setAttaching(on);
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      label.textContent = on ? 'Cancel' : 'Attach files';
+    };
+    const pick = window.Isla.Files.picker({
+      width: 900,
+      previewHost: () => wa.el,
+      onStatus: say,
+      onCancel: () => {
+        mark(false);
+        say('Cancelled. WhatsApp is still open, right where it was.');
+        plus().focus({ preventScroll: true });
+      },
+      onAttach: (list) => {
+        mark(false);
+        wa.send({ media: list.map((n) => () => window.Isla.Files.thumb(n)), time: now() });
+        say(`Attached ${list.length} in the order you picked ${list.length === 1 ? 'it' : 'them'}. WhatsApp never closed.`);
+        plus().focus({ preventScroll: true });
+        const reply = list.some((n) => n.kind === 'video') ? 'The hall is perfect for the sofa' : 'Love the light in there';
+        setTimeout(() => wa.send({ out: false, text: reply, time: now() }), reduced() ? 0 : 1400);
+      },
+    });
+    island.root.append(pick.el);
+    function open(focus) {
+      clearTimeout(script);
+      pick.open(focus);
+      mark(true);
+      say('Only what this chat takes, newest first. Space picks, P previews, Enter attaches.');
+    }
+    function cancel() {
+      clearTimeout(script);
+      pick.close();
+      mark(false);
+      say('Cancelled. WhatsApp is still open, right where it was.');
+    }
+    island.show('whatsapp');
+    fit();
+    island.settle();
+    toggle.addEventListener('click', () => (pick.isOpen ? cancel() : open(true)));
+    stage.addEventListener('pointerdown', () => clearTimeout(script));
+    onceVisible(stage, () => {
+      script = setTimeout(() => {
+        open(false);
+        if (reduced()) return;
+        const names = ['kitchen_before.jpg', 'walkthrough.mp4', 'paint_samples.png'];
+        const step = (i) => {
+          if (i >= names.length || !pick.isOpen) return say('Three picks, numbered in order. Attach 3 sends them; WhatsApp stays open.');
+          pick.select(names[i]);
+          script = setTimeout(() => step(i + 1), 650);
+        };
+        script = setTimeout(() => step(0), 900);
+      }, 700);
     });
   }
 

@@ -1,12 +1,12 @@
 /*
  * Isla, recreated for the web.
  *
- * The shape and its states follow the QML shell in host-config
- * (home/features/desktop/hyprland/isla): the same damped spring solved in
- * closed form against the real frame time, the same response and damping
- * pairs for growing and tucking back in, and the same reveal (outgoing
- * content blurs out fast, incoming content waits, then sharpens from a
- * slight shrink). Classic script on purpose so the page opens from file://.
+ * The shape and its states follow Isla's QML views: the same damped
+ * spring solved in closed form against the real frame time, the same
+ * response and damping pairs for growing and tucking back in, and the same
+ * reveal (outgoing content blurs out fast, incoming content waits, then
+ * sharpens from a slight shrink). Classic script on purpose so the page
+ * opens from file://.
  */
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
     partly_cloudy: '\u{F0595}', shuffle: '\u{F049D}', repeat: '\u{F0456}', heart: '\u{F02D1}',
     heart_outline: '\u{F02D5}', playlist: '\u{F0CB8}', speaker: '\u{F04C3}', monitor: '\u{F0379}',
     menu: '\u{F035C}', send: '\u{F048A}', emoticon: '\u{F01F2}', paperclip: '\u{F03E2}',
-    microphone: '\u{F036C}', check_all: '\u{F012D}', github: '\u{F02A4}', calendar: '\u{F00ED}',
+    microphone: '\u{F036C}', check_all: '\u{F012D}', calendar: '\u{F00ED}',
     message: '\u{F0369}', spotify: '\u{F04C7}', whatsapp: '\u{F05A3}', group: '\u{F0849}', plus: '\u{F0415}',
     window: '\u{F10AC}', console: '\u{F018D}', folder: '\u{F024B}', chrome: '\u{F02AF}',
     document: '\u{F0219}', palette: '\u{F03D8}', chart: '\u{F012A}', slack: '\u{F04B1}',
@@ -29,7 +29,34 @@
     keyboard: '\u{F030C}', chevron_left: '\u{F0141}', chevron_right: '\u{F0142}', radio: '\u{F09DE}',
     collapse: '\u{F084C}', video: '\u{F0567}', dots: '\u{F01D9}', chat_plus: '\u{F1412}',
     chevron_down: '\u{F0140}',
+    // Isla Files (files/FileIcons.qml): file kinds, places and actions.
+    f_image: '\u{F021F}', f_video: '\u{F022B}', f_audio: '\u{F0223}', f_pdf: '\u{F0226}', f_text: '\u{F09EE}',
+    f_archive: '\u{F05C4}', f_doc: '\u{F022C}', f_sheet: '\u{F021B}', f_other: '\u{F0214}',
+    home: '\u{F02DC}', recent: '\u{F0150}', desktop: '\u{F07C0}', downloads: '\u{F01DA}', pictures: '\u{F02E9}',
+    screenshots: '\u{F0E51}', videos: '\u{F0FCE}', trash: '\u{F0A7A}', usb: '\u{F129E}', drive: '\u{F02CA}',
+    scanner: '\u{F06AB}', back: '\u{F004D}', forward: '\u{F0054}', list: '\u{F0572}', grid: '\u{F0570}',
+    copy: '\u{F018F}', rename: '\u{F03EB}', open: '\u{F03CC}', link: '\u{F0339}', eject: '\u{F01EA}',
+    printer: '\u{F042A}', filter: '\u{F0236}', folder_open: '\u{F0770}', minus: '\u{F0374}', move: '\u{F0252}',
+    eye: '\u{F0208}',
   };
+
+  // The Isla icon theme's app tiles, next to this script.
+  const ICONS = new URL('../img/icons/', (document.currentScript && document.currentScript.src) || location.href).href;
+  function appIcon(name, size) {
+    const img = document.createElement('img');
+    img.className = 'i-appicon';
+    img.src = ICONS + name + '.svg';
+    img.alt = '';
+    img.width = img.height = size || 22;
+    img.decoding = 'async';
+    return img;
+  }
+  // IslaState.apps: the island's own apps, buttons in the hover panel.
+  const ISLA_APPS = [
+    { id: 'whatsapp', name: 'WhatsApp', shortcut: 'Super+W' },
+    { id: 'spotify', name: 'Spotify', shortcut: 'Super+S' },
+    { id: 'files', name: 'Files', shortcut: 'Super+E' },
+  ];
 
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => reducedQuery.matches;
@@ -367,10 +394,11 @@
   }
 
   // ExpandedView.qml: 420 wide, radius 34, inset sections concentric with
-  // the pill: header, media, tray, notification history. With `menus`, the
-  // tray apps are buttons and their menus (TrayMenu.qml) take the history's
-  // place: rows of 34 px in an inset card, hairline separators, a trailing
-  // check for toggles, submenus as a drill-in with a back row.
+  // the pill: header, media, the island's own apps, tray, notification
+  // history. With `menus`, the tray apps are buttons and their menus
+  // (TrayMenu.qml) take the history's place: rows of 34 px in an inset
+  // card, hairline separators, a trailing check for toggles, submenus as a
+  // drill-in with a back row.
   Views.expanded = (d) => {
     const header = rv(
       h('div', 'i-x-header', [
@@ -428,10 +456,34 @@
       180,
       '0.97'
     );
+    // One pill per island app sharing the row; hovering one lifts its name
+    // to show the keybind under it. With `onApp` they are buttons.
+    const islaApps = rv(
+      h(
+        'div',
+        'i-apps',
+        ISLA_APPS.map((app) => {
+          const mark = h('span', 'i-app-mark', appIcon(app.id, 22));
+          if (app.id === 'whatsapp' && d.unread !== false) mark.append(h('span', 'i-app-dot'));
+          const children = [mark, h('span', 'i-app-label', [h('b', null, app.name), h('small', null, app.shortcut)])];
+          if (!d.onApp) return h('span', 'i-app', children);
+          const b = h('button', 'i-app', children);
+          b.type = 'button';
+          b.setAttribute('aria-label', `Open ${app.name} (${app.shortcut})`);
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            d.onApp(app.id);
+          });
+          return b;
+        })
+      ),
+      155,
+      '0.97'
+    );
     const menuHost = h('div', 'i-menu-host');
     const children = [header];
     if (d.music !== false) children.push(mediaCard(d.track, 100));
-    children.push(tray, history, menuHost);
+    children.push(islaApps, tray, history, menuHost);
     const el = h('div', 'i-view-inner i-expanded', children);
 
     const emit = (type, detail) => d.onMenu && d.onMenu(Object.assign({ type, app: api.menuApp }, detail));
@@ -858,8 +910,14 @@
       ]),
     ]);
     const thread = h('div', 'wa-thread');
+    // With `onAttach`, the + opens the island's file picker (files/PickerTray).
+    let attach = glyph('plus');
+    if (d.onAttach) {
+      attach = button('wa-attach', glyph('plus'), 'Attach files', () => d.onAttach());
+      attach.setAttribute('aria-expanded', 'false');
+    }
     const compose = h('div', 'wa-compose', [
-      h('span', 'wa-input', [glyph('plus'), glyph('emoticon'), h('span', null, 'Type a message')]),
+      h('span', 'wa-input', [attach, glyph('emoticon'), h('span', null, 'Type a message')]),
       h('span', 'wa-mic', glyph('microphone')),
     ]);
     const chat = h('section', 'wa-chat', [head, thread, compose]);
@@ -924,13 +982,19 @@
       thread.replaceChildren(
         h('span', 'wa-day', 'Today'),
         ...(c.thread || []).map((m) =>
-          h('div', 'wa-msg ' + (m.out ? 'out' : 'in'), [
+          h('div', 'wa-msg ' + (m.out ? 'out' : 'in') + (m.media ? ' has-media' : ''), [
             m.from ? h('b', 'wa-from', m.from) : null,
-            h('span', 'wa-text', m.text),
+            m.media ? h('span', 'wa-media wa-media-' + Math.min(m.media.length, 4), m.media.slice(0, 4).map((make, i) => {
+              const cell = h('span', 'wa-media-cell', make());
+              if (i === 3 && m.media.length > 4) cell.append(h('span', 'wa-media-more', '+' + (m.media.length - 4)));
+              return cell;
+            })) : null,
+            m.text ? h('span', 'wa-text', m.text) : null,
             h('span', 'wa-meta', [m.time, m.out ? glyph('check_all', 'wa-read') : null]),
           ])
         )
       );
+      thread.scrollTop = thread.scrollHeight;
     };
     const renderSheet = () => {
       const q = state.query.trim().toLowerCase();
@@ -997,8 +1061,17 @@
     const api = {
       el,
       w: 900,
-      h: 620,
+      h: d.h || 620,
       radius: 28,
+      // Adds a message to the open chat; `media` holds picture factories.
+      send(msg) {
+        const c = chats[state.current];
+        c.thread = (c.thread || []).concat(Object.assign({ out: true }, msg));
+        renderThread();
+      },
+      setAttaching(on) {
+        if (d.onAttach) attach.setAttribute('aria-expanded', on ? 'true' : 'false');
+      },
       get folded() {
         return state.folded;
       },
@@ -1265,5 +1338,5 @@
     }
   }
 
-  window.Isla = { Island, Spring, Ticker, Views, G, glyph, h, legible, applyPalette, reduced, workspaceStrip, waveform, art };
+  window.Isla = { Island, Spring, Ticker, Views, G, glyph, h, rv, legible, applyPalette, reduced, workspaceStrip, waveform, art, appIcon };
 })();

@@ -6,7 +6,7 @@
     <title>Isla, a Dynamic Island for Hyprland</title>
     <meta
       name="description"
-      content="Isla is a desktop shell for Hyprland on NixOS. One black pill hangs from the top of every screen and springs open into a launcher, notifications, Spotify, WhatsApp, tray menus and screenshots."
+      content="Isla is a desktop shell for Hyprland on NixOS. One black pill hangs from the top of every screen and springs open into a launcher, notifications, Spotify, WhatsApp, a file manager, tray menus and screenshots."
     />
     <link rel="canonical" href="https://isla.aly.engineer/" />
     <meta name="theme-color" content="#1e1e1e" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Isla, a Dynamic Island for Hyprland" />
     <meta
       property="og:description"
-      content="One black pill at the top of every screen. It springs open into a launcher, notifications, Spotify and WhatsApp, then tucks back in."
+      content="One black pill at the top of every screen. It springs open into a launcher, notifications, Spotify, WhatsApp and Isla Files, then tucks back in."
     />
     <meta property="og:image" content="https://isla.aly.engineer/art/og-1200x630.png" />
     <meta property="og:image:width" content="1200" />
@@ -26,8 +26,10 @@
     <meta name="twitter:image" content="https://isla.aly.engineer/art/og-1200x630.png" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/island.css" />
+    <link rel="stylesheet" href="assets/css/files.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <script src="assets/js/island.js" defer></script>
+    <script src="assets/js/files.js" defer></script>
     <script src="assets/js/site.js" defer></script>
   </head>
   <body>
@@ -40,7 +42,7 @@
 
     <header class="bezel">
       <a class="bezel-mark" href="#top" aria-label="Isla, back to top">Isla</a>
-      <a class="bezel-link" href="https://github.com/alysnnix/host-config">Source on GitHub</a>
+      <a class="bezel-link" href="#files">New: Isla Files</a>
     </header>
 
     <main id="main">
@@ -51,12 +53,12 @@
             <h1 id="hero-title">A Dynamic Island <br />for my Linux desktop.</h1>
             <p class="lede">
               Isla is the shell I built for Hyprland on NixOS. One black pill hangs from the top of every screen and
-              springs open into a launcher, notifications, Spotify, WhatsApp and the menus of your tray apps, then
-              tucks back in.
+              springs open into a launcher, notifications, Spotify, WhatsApp, a file manager and the menus of your
+              tray apps, then tucks back in.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://github.com/alysnnix/host-config/tree/main/home/features/desktop/hyprland/isla">Read the source</a>
-              <p class="proof">Written in QML on Quickshell, with WhatsApp running in QtWebEngine. Used every day at 155 Hz and 240 Hz.</p>
+              <a class="btn btn-primary" href="#files">See Isla Files</a>
+              <p class="proof">Written in QML on Quickshell, with a Rust core for files. Used every day at 155 Hz and 240 Hz.</p>
             </div>
           </div>
 
@@ -258,6 +260,105 @@
         </div>
       </section>
 
+      <section class="feature feature-wide feature-files" id="files" aria-labelledby="files-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <div class="feature-head">
+              <p class="keys"><kbd>Super</kbd><kbd>E</kbd></p>
+              <h2 id="files-title">Isla Files. A whole file manager grows out of the pill.</h2>
+            </div>
+            <div class="feature-body">
+              <p>
+                Super+E stretches the pill into a full window: your places down the side, a path bar on top, and
+                the folder as a list or a grid. Right-click for a menu, walk it with the arrow keys, press Ctrl+L to
+                type a path.
+              </p>
+              <p>
+                Space shows any file large without opening an app. Start typing and you are already searching. Files
+                gathered on the shelf move together, and printers and scanners on the network just work.
+              </p>
+              <p class="aside">
+                Underneath is isla-files, a core written in Rust for Isla. It lists and watches folders, copies and
+                moves with conflict handling, keeps the freedesktop Trash and thumbnails, searches names and
+                contents, prints over IPP and scans over eSCL. The QML on top only draws what it reports.
+              </p>
+            </div>
+          </div>
+          <figure class="stage stage-files" id="files-stage">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
+            </div>
+            <div class="stage-isla" id="isla-files"></div>
+            <figcaption>
+              <button type="button" class="btn btn-quiet" id="files-toggle" aria-pressed="false">
+                <kbd>Super</kbd><kbd>E</kbd><span id="files-label">Open Files</span>
+              </button>
+              <span class="note" id="files-status" aria-live="polite">Sample files, not anyone's real home.</span>
+            </figcaption>
+          </figure>
+          <div class="chapters" role="group" aria-label="Try a part of Isla Files">
+            <button type="button" class="chapter" data-chapter="browse" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Browse</b><span class="chapter-keys"><kbd>Super</kbd><kbd>E</kbd></span></span>
+              <span class="chapter-text">Home, Recent, folders, drives, Trash and the scanner. List or grid, a menu on right-click.</span>
+            </button>
+            <button type="button" class="chapter" data-chapter="look" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Quick Look</b><span class="chapter-keys"><kbd>Space</kbd></span></span>
+              <span class="chapter-text">Photos, PDFs, text, and video with its sound. The arrow keys go on to the next file.</span>
+            </button>
+            <button type="button" class="chapter" data-chapter="search" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Search</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></span>
+              <span class="chapter-text">Or just start typing. Matches names as you type, and words inside your files.</span>
+            </button>
+            <button type="button" class="chapter" data-chapter="shelf" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Shelf</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></span>
+              <span class="chapter-text">Collect files from different folders as you go, then move them all at once.</span>
+            </button>
+            <button type="button" class="chapter" data-chapter="print" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Print</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>P</kbd></span></span>
+              <span class="chapter-text">Network printers with the options each one has, and every job's progress until it is done.</span>
+            </button>
+            <button type="button" class="chapter" data-chapter="scan" aria-pressed="false" aria-controls="files-stage">
+              <span class="chapter-head"><b>Scan</b></span>
+              <span class="chapter-text">Preview the page, then scan one or many into a PDF or images. No drivers to install.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature feature-wide" id="attach" aria-labelledby="attach-title">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <div class="feature-head">
+              <h2 id="attach-title">Attach from the pill, not a dialog.</h2>
+            </div>
+            <div class="feature-body">
+              <p>
+                Press + in a WhatsApp chat and a second black panel docks under the WhatsApp one, joined to it like
+                a drop. It holds only what the chat accepts, here photos and videos, newest first.
+              </p>
+              <p>
+                Picks are numbered in the order you make them, and Attach sends them in that order. WhatsApp never
+                closes, so the conversation stays in view the whole time.
+              </p>
+            </div>
+          </div>
+          <figure class="stage stage-attach" id="attach-stage">
+            <div class="desk" aria-hidden="true">
+              <span class="win win-wide"></span>
+            </div>
+            <div class="stage-isla" id="isla-attach"></div>
+            <figcaption>
+              <div class="wa-controls" role="group" aria-label="Picker demo">
+                <button type="button" class="btn btn-quiet btn-plain" id="attach-toggle" aria-pressed="false">
+                  <span class="btn-mark" aria-hidden="true">+</span><span id="attach-label">Attach files</span>
+                </button>
+              </div>
+              <span class="note" id="attach-status" aria-live="polite">Sample chat and files.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section class="feature" id="tray" aria-labelledby="tray-title">
         <div class="wrap feature-grid">
           <div class="feature-copy">
@@ -270,6 +371,10 @@
             <p>
               A submenu takes the menu's place with a back row instead of cascading off to the side. Esc goes back
               one level, a click outside closes it.
+            </p>
+            <p>
+              Above the tray sit Isla's own apps, WhatsApp, Spotify and Files, one pill each. Hover one and its
+              shortcut slides in under the name.
             </p>
           </div>
           <figure class="stage stage-tray">
@@ -348,6 +453,39 @@
             <div class="stage-isla" id="isla-theming"></div>
           </figure>
         </div>
+        <div class="wrap icon-row">
+          <div class="icon-copy">
+            <h3>App icons, redrawn for the pill.</h3>
+            <p>
+              The Isla icon theme draws 22 apps again as black tiles with each brand's mark in its own color, so the
+              tray, the launcher, notifications and the app buttons all sit on the same black as the island.
+            </p>
+          </div>
+          <ul class="icon-grid" aria-label="The 22 apps in the Isla icon theme">
+            <li><img src="assets/img/icons/files.svg" width="48" height="48" alt="Files" loading="lazy" /></li>
+            <li><img src="assets/img/icons/whatsapp.svg" width="48" height="48" alt="WhatsApp" loading="lazy" /></li>
+            <li><img src="assets/img/icons/spotify.svg" width="48" height="48" alt="Spotify" loading="lazy" /></li>
+            <li><img src="assets/img/icons/slack.svg" width="48" height="48" alt="Slack" loading="lazy" /></li>
+            <li><img src="assets/img/icons/firefox.svg" width="48" height="48" alt="Firefox" loading="lazy" /></li>
+            <li><img src="assets/img/icons/chrome.svg" width="48" height="48" alt="Google Chrome" loading="lazy" /></li>
+            <li><img src="assets/img/icons/ghostty.svg" width="48" height="48" alt="Ghostty" loading="lazy" /></li>
+            <li><img src="assets/img/icons/vscode.svg" width="48" height="48" alt="Visual Studio Code" loading="lazy" /></li>
+            <li><img src="assets/img/icons/zed.svg" width="48" height="48" alt="Zed" loading="lazy" /></li>
+            <li><img src="assets/img/icons/obsidian.svg" width="48" height="48" alt="Obsidian" loading="lazy" /></li>
+            <li><img src="assets/img/icons/discord.svg" width="48" height="48" alt="Discord" loading="lazy" /></li>
+            <li><img src="assets/img/icons/thunderbird.svg" width="48" height="48" alt="Thunderbird" loading="lazy" /></li>
+            <li><img src="assets/img/icons/steam.svg" width="48" height="48" alt="Steam" loading="lazy" /></li>
+            <li><img src="assets/img/icons/soundcloud.svg" width="48" height="48" alt="SoundCloud" loading="lazy" /></li>
+            <li><img src="assets/img/icons/youtube-music.svg" width="48" height="48" alt="YouTube Music" loading="lazy" /></li>
+            <li><img src="assets/img/icons/instagram.svg" width="48" height="48" alt="Instagram" loading="lazy" /></li>
+            <li><img src="assets/img/icons/x.svg" width="48" height="48" alt="X" loading="lazy" /></li>
+            <li><img src="assets/img/icons/chatgpt.svg" width="48" height="48" alt="ChatGPT" loading="lazy" /></li>
+            <li><img src="assets/img/icons/gemini.svg" width="48" height="48" alt="Gemini" loading="lazy" /></li>
+            <li><img src="assets/img/icons/paseo.svg" width="48" height="48" alt="Paseo" loading="lazy" /></li>
+            <li><img src="assets/img/icons/keychron.svg" width="48" height="48" alt="Keychron" loading="lazy" /></li>
+            <li><img src="assets/img/icons/solaar.svg" width="48" height="48" alt="Solaar" loading="lazy" /></li>
+          </ul>
+        </div>
       </section>
 
       <section class="built" id="built" aria-labelledby="built-title">
@@ -366,8 +504,8 @@
               <h3>Quickshell and QML</h3>
               <p>
                 Each state is an Activity with a priority: compact, track peek, volume and layout, expanded,
-                notification, Spotify and WhatsApp, launcher. The highest one that wants the screen gets it. A new
-                state is one more Activity.
+                notification, Spotify, WhatsApp and Files, launcher. The highest one that wants the screen gets it. A
+                new state is one more Activity.
               </p>
             </article>
             <article class="fact">
@@ -393,10 +531,24 @@
               </p>
             </article>
             <article class="fact">
+              <h3>A Rust core for files</h3>
+              <p>
+                isla-files runs beside the shell and talks to it in JSON lines. Listing, watching, copying, the
+                Trash, thumbnails, search, printing and scanning all happen there, so the QML stays a thin view.
+              </p>
+            </article>
+            <article class="fact">
+              <h3>An icon theme, not a skin</h3>
+              <p>
+                The tiles install as a GTK icon theme named Isla over Adwaita. Anything that asks the theme for an
+                icon gets the tile, the shell and every other app alike.
+              </p>
+            </article>
+            <article class="fact">
               <h3>NixOS</h3>
               <p>
-                Declared in host-config, my NixOS configuration, next to spotifyd, the patched Quickshell and the screenshot
-                tool. A rebuild brings the whole thing back on any machine.
+                Declared in my NixOS configuration, next to spotifyd, the patched Quickshell, the Files core and the
+                screenshot tool. A rebuild brings the whole thing back on any machine.
               </p>
             </article>
             <article class="fact fact-spring">
@@ -445,53 +597,14 @@
         </div>
       </section>
 
-      <section class="next" id="files" aria-labelledby="files-title">
-        <div class="wrap next-grid">
-          <div class="next-copy">
-            <p class="ghost" role="status"><span>In progress</span></p>
-            <h2 id="files-title">Next: Isla Files.</h2>
-            <p>
-              A file manager that opens from the pill, on a native core written in Rust. It is being built now and
-              there is nothing to show yet, so here is what it is for rather than a picture of it.
-            </p>
-          </div>
-          <dl class="plan">
-            <div>
-              <dt>Browse</dt>
-              <dd>Walk through your folders without leaving the pill.</dd>
-            </div>
-            <div>
-              <dt>Quick Look</dt>
-              <dd>Space previews a file without opening an app.</dd>
-            </div>
-            <div>
-              <dt>Search</dt>
-              <dd>Find files by name as you type.</dd>
-            </div>
-            <div>
-              <dt>Shelf</dt>
-              <dd>Keep files on a shelf while you move between apps.</dd>
-            </div>
-            <div>
-              <dt>Print and scan</dt>
-              <dd>Print a file, or scan a page into a folder.</dd>
-            </div>
-            <div>
-              <dt>A picker for WhatsApp</dt>
-              <dd>Attach files from inside the pill instead of a separate dialog.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
       <section class="outro" aria-labelledby="outro-title">
         <div class="wrap">
-          <h2 id="outro-title">The source is public.</h2>
+          <h2 id="outro-title">The whole desktop, in one black pill.</h2>
           <p>
-            Isla lives in host-config, my NixOS configuration, under
-            <code>home/features/desktop/hyprland/isla</code>.
+            Launcher, notifications, Spotify, WhatsApp, Files and tray menus, each a shape the pill springs into and
+            back out of. Isla is the shell I built for my own desk, and I use it every day.
           </p>
-          <a class="btn btn-primary" href="https://github.com/alysnnix/host-config">Open alysnnix/host-config on GitHub</a>
+          <button type="button" class="btn btn-primary" id="outro-tour">Watch the tour again</button>
         </div>
       </section>
     </main>

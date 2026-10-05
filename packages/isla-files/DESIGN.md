@@ -14,28 +14,32 @@ intent back.
  │ files/Files.qml singleton │ ───────▶  │ main: line reader, dispatch  │
  │  (Process, request/reply, │  JSON     │ fs: list, watch, jobs, trash │
  │   events, shelf, places)  │  lines    │ thumbs, search, recents      │
- │ FilesView  (Super+E)      │ ◀───────  │ places (user dirs, udisks2)  │
- │ QuickLook, Search, Shelf  │  stdout   │ openwith (desktop entries)   │
- │ PickerTray (WhatsApp)     │           │ print (IPP to CUPS)          │
- │ PrintSheet, ScanView      │           │ scan (eSCL to the scanner)   │
- └───────────────────────────┘           └──────────────────────────────┘
+ │ FilesView  (Super+E,      │ ◀───────  │ places (user dirs, udisks2)  │
+ │  pick mode for any app)   │  stdout   │ openwith (desktop entries)   │
+ │ QuickLook, Search, Shelf  │           │ print (IPP to CUPS)          │
+ │ PickerTray (WhatsApp)     │           │ scan (eSCL to the scanner)   │
+ │ PrintSheet, ScanView      │           │ bus: FileManager1, portal    │
+ └───────────────────────────┘           └──────────────┬───────────────┘
+                                    session D-Bus ◀─────┘ (other apps)
 ```
 
 - Transport: JSON lines over the child's stdio (`PROTOCOL.md`). Files.qml
-  starts the core on first use (Super+E, a picker request, the shelf) and
+  starts the core with the shell (it owns D-Bus names other apps call) and
   keeps it for the session; it restarts it if it exits. Apps the core opens
   run in their own `systemd-run --user --scope`, so restarting the island
   (and with it the core) never takes them down.
 - The binary reaches the island through the `quickshell` unit's PATH
   (`isla-files`); `ISLA_FILES_BIN` overrides it for development. When it is
-  missing, WhatsApp falls back to the GTK portal dialog.
+  missing, WhatsApp and Slack fall back to Qt's dialog through the portal.
 
 ## Decisions
 
 - **Browse** is mock concept 5 (Desk): a full window in the pill, 1040x680
   on a 1440p monitor, scaled by `height / 1440` (never below 0.85). Places,
-  path bar, list and grid, sorting, multi-select, context menu, keyboard
-  navigation, drag to move onto folders and places (Shift copies).
+  path bar, list and grid, sorting, multi-select (rubber band on empty
+  space, Ctrl/Shift to add, autoscroll at the edges), context menu,
+  keyboard navigation, the mouse's Back/Forward buttons, drag to move onto
+  folders and places (Shift copies).
 - **Quick Look** (Space) is one component for browse, search and pick:
   images (`Image`/`AnimatedImage`), video and audio (QtMultimedia, loaded
   lazily so a Quickshell without it still runs), PDF (`QtQuick.Pdf`, ships
@@ -57,8 +61,27 @@ intent back.
   rejects it. The panel never tucks away. Accepted types filter the files
   (MIME globs and extensions); shelf items come first; numbered selection;
   big thumbnails for media; Space previews; folders navigate in place.
-  The GTK dialog stays only for folder uploads and when the core is
-  unavailable.
+  WhatsApp's and Slack's saves and folder uploads use the Desk picker
+  below; their GTK dialog stays only when the core is unavailable.
+- **Pick for any app**: the Desk in pick mode, on the focused monitor.
+  The core is the xdg-desktop-portal FileChooser backend (`isla.portal`,
+  preferred for FileChooser only under Hyprland), so Chrome, GTK and Qt
+  apps get it with no flag (Chrome uses the portal whenever it exists).
+  A bar at the bottom holds the title, the save name (basename selected,
+  typing goes there), the filter chip (globs case-insensitive, MIME types
+  with `type/*`; folders always show), New folder, Cancel and the accept
+  button. Open: one or many files, or folders; save: Replace confirmation
+  when the name exists; SaveFiles: a folder, names made unique. Places,
+  search, Quick Look stay; trash, rename, cut, print, scan, drag and the
+  shelf are off. Closing the view cancels; one pick at a time, the rest
+  queue. The portal's choices (extra combo boxes) are not shown.
+- **File manager**: the core owns `org.freedesktop.FileManager1` (Chrome's
+  "Show in folder", other apps' "Open containing folder"): folders open,
+  items open selected, properties open the sheet. `isla-files.desktop`
+  (`isla-files open %U`, which calls the same interface) is the default
+  for `inode/directory`, so `xdg-open DIR` lands in Files. Both D-Bus names
+  have activation files running `isla-files wake`, which asks the island
+  to start the core and waits for the name.
 - **Print** speaks IPP to the local CUPS (`localhost:631`) from Rust with a
   small IPP codec: printers, their attributes (copies, color modes, sides,
   media, quality, page ranges), Print-Job with the file (PDF, JPEG, PNG and
@@ -103,8 +126,12 @@ intent back.
 
 - `quickshell` is built with `qt6.qtmultimedia` (Quick Look video/audio).
 - The `quickshell` unit's PATH gains `isla-files`; the package wraps the
-  core with `ffmpeg-headless`, `poppler-utils`, `wl-clipboard` and `avahi`.
-- Super+E opens Files instead of Nautilus.
+  core with `ffmpeg-headless`, `poppler-utils`, `wl-clipboard` and `avahi`
+  and links libarchive.
+- Super+E opens Files. Under Hyprland, Files is the folder handler
+  (`xdg.mimeApps`), and `xdg.portal` adds the package and prefers `isla`
+  for FileChooser (x-d-p reads both at start: relogin or restart
+  `xdg-desktop-portal` after a switch).
 - No NixOS change for scanning (eSCL is direct); printing is already on.
 
 ## Plan

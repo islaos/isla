@@ -46,8 +46,10 @@ Singleton {
     readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
     readonly property bool sourcesLoaded: cssFile.loaded && jsFile.loaded
 
-    // File dialogs, as in WhatsApp.qml: the island's picker answers opens
-    // (pickRequest), the desktop's dialog the rest (pendingFile).
+    // File dialogs, as in WhatsApp.qml: the docked picker answers opens
+    // (pickRequest), Isla Files' picker saves and folder uploads, the
+    // desktop's dialog everything while isla-files is missing (pendingFile
+    // for the last two).
     property FileDialogRequest pendingFile: null
     property FileDialogRequest pickRequest: null
     readonly property bool pickMultiple: pickRequest !== null && pickRequest.mode === FileDialogRequest.FileModeOpenMultiple
@@ -408,6 +410,20 @@ Singleton {
             return;
         }
         pendingFile = request;
+        // Saves and folder uploads: Isla Files' own picker, Slack back
+        // after it.
+        if (Files.available && (request.mode === FileDialogRequest.FileModeSave || request.mode === FileDialogRequest.FileModeUploadFolder)) {
+            Files.pickLocal(WhatsApp.localPickSpec(request, IslaState.slackScreen, "slack"), paths => {
+                if (root.pendingFile !== request)
+                    return;
+                root.pendingFile = null;
+                if (paths === null)
+                    request.dialogReject();
+                else
+                    request.dialogAccept(paths);
+            });
+            return;
+        }
         if (request.mode === FileDialogRequest.FileModeUploadFolder) {
             folderDialog.open();
             return;

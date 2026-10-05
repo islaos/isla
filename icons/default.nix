@@ -28,6 +28,8 @@ let
     "org.gnome.Nautilus" = [
       "nautilus"
       "system-file-manager"
+      # Isla Files' own desktop entry (packages/isla-files).
+      "isla-files"
     ];
     steam = [ "com.valvesoftware.Steam" ];
     solaar = [ ];

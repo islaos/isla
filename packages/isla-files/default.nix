@@ -7,10 +7,17 @@
 # clipboard (wl-copy) and scanner discovery (avahi-browse). Those come with
 # the package; systemd-run (launching apps in their own scope) is the
 # system's.
+#
+# It also ships the desktop integration (bus.rs): the xdg-desktop-portal
+# FileChooser backend `isla.portal`, D-Bus activation files for it and for
+# org.freedesktop.FileManager1 (both wake the running island, whose core
+# owns the names), and `isla-files.desktop`, the folder handler.
 {
   lib,
   rustPlatform,
   makeWrapper,
+  pkg-config,
+  libarchive,
   ffmpeg-headless,
   poppler-utils,
   wl-clipboard,
@@ -49,6 +56,35 @@ rustPlatform.buildRustPackage {
           avahi
         ]
       }
+
+    install -Dm644 /dev/stdin $out/share/xdg-desktop-portal/portals/isla.portal <<EOF
+    [portal]
+    DBusName=org.freedesktop.impl.portal.desktop.isla
+    Interfaces=org.freedesktop.impl.portal.FileChooser
+    UseIn=Hyprland
+    EOF
+
+    for name in org.freedesktop.FileManager1 org.freedesktop.impl.portal.desktop.isla; do
+      install -Dm644 /dev/stdin $out/share/dbus-1/services/$name.service <<EOF
+    [D-BUS Service]
+    Name=$name
+    Exec=$out/bin/isla-files wake $name
+    EOF
+    done
+
+    install -Dm644 /dev/stdin $out/share/applications/isla-files.desktop <<EOF
+    [Desktop Entry]
+    Type=Application
+    Name=Files
+    GenericName=File Manager
+    Comment=Browse files in the island
+    Icon=isla-files
+    Exec=$out/bin/isla-files open %U
+    Terminal=false
+    Categories=System;FileTools;FileManager;
+    Keywords=folder;manager;explore;disk;filesystem;
+    MimeType=inode/directory;x-directory/normal;
+    EOF
   '';
 
   meta = {

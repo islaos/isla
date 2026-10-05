@@ -10,8 +10,8 @@
 //   scrolling off by default, which makes every page jump line by line.
 //@ pragma UseWebEngine
 //@ pragma Env QTWEBENGINE_CHROMIUM_FLAGS = --blink-settings=preferredColorScheme=0 --enable-features=SharedArrayBuffer --enable-smooth-scrolling
-// WhatsApp attachments open Isla Files' own picker; folder uploads, saves
-// and a missing isla-files fall back to the desktop's dialog (GTK, through
+// WhatsApp and Slack file dialogs open Isla Files' own pickers; only a
+// missing isla-files falls back to the desktop's dialog (through
 // xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
 // the island draws platform widgets.
 //@ pragma Env QT_QPA_PLATFORMTHEME = xdgdesktopportal
@@ -22,6 +22,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.files
 import qs.services
 import qs.slack
 import qs.spotify
@@ -30,6 +31,10 @@ import qs.whatsapp
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
 ShellRoot {
+    // The Files core runs all session: it answers the file manager and
+    // file chooser D-Bus names even while no Files view is open.
+    Component.onCompleted: Files.start()
+
     Variants {
         model: Quickshell.screens
 
@@ -161,6 +166,18 @@ ShellRoot {
 
         function openFiles(): void {
             IslaState.openFiles();
+        }
+
+        // Files at `path` on the focused monitor: a folder opens there, a
+        // file opens its folder with it selected. (Quickshell IPC has no
+        // optional arguments, hence a second function.)
+        function openFilesAt(path: string): void {
+            Files.openAt(path);
+        }
+
+        // Just starts the Files core (its D-Bus activation helper).
+        function startFiles(): void {
+            Files.start();
         }
 
         function closeFiles(): void {

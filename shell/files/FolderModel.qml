@@ -13,6 +13,9 @@ QtObject {
     // "name", "modified", "size" or "kind".
     property string sortKey: "name"
     property bool sortDesc: false
+    // Entries for which this returns false stay out of `entries` (a file
+    // pick's filter); null keeps all.
+    property var filter: null
 
     property var entries: []
     property bool loading: false
@@ -110,7 +113,8 @@ QtObject {
     function resort() {
         const key = sortKey;
         const sign = sortDesc ? -1 : 1;
-        const rows = raw.map(entry => ({
+        const keep = filter;
+        const rows = (keep ? raw.filter(keep) : raw).map(entry => ({
                     "entry": entry,
                     "name": chunks(entry.name),
                     "time": timeOf(entry),
@@ -152,5 +156,6 @@ QtObject {
 
     onSortKeyChanged: resort()
     onSortDescChanged: resort()
+    onFilterChanged: resort()
     onHiddenChanged: reload()
 }

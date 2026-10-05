@@ -163,6 +163,57 @@ whole list. The walk stops at `limit` in walk order. The final event has
 | `mount` | `device` | `{"path"}` |
 | `unmount` | `device`, `eject` (bool) | `{}` |
 
+## Desktop integration
+
+After `ready` the core takes two names on the session bus (taking them
+over from an owner that allows it, else queueing):
+
+- `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1`.
+  `ShowFolders`, `ShowItems` and `ShowItemProperties` emit
+  `{"event": "show", "how": "folders" | "items" | "properties", "paths": [...]}`
+  with `file://` URIs decoded to paths (`trash:///` becomes `trash:`,
+  `recent:///` `recent:`; other schemes are dropped). `folders` opens
+  Files at `paths[0]` (just opens Files when empty); `items` opens the
+  parent of `paths[0]` with the items selected; `properties` also shows
+  the properties of `paths[0]`.
+- `org.freedesktop.impl.portal.desktop.isla` at
+  `/org/freedesktop/portal/desktop`, the xdg-desktop-portal FileChooser
+  backend (`OpenFile`, `SaveFile`, `SaveFiles`). Each call emits
+
+```
+{"event": "pick", "pick": 7, "mode": "open" | "save" | "saveFiles",
+ "title": "Save File", "acceptLabel": "", "appId": "google-chrome",
+ "multiple": false, "directory": false,
+ "filters": [{"name": "Images", "globs": ["*.png"], "mimes": ["image/*"]}],
+ "filter": 0, "folder": "/home/u/Downloads", "name": "report.pdf",
+ "files": ["a.txt"]}
+```
+
+  and waits for the island's answer. `filter` is the index of the
+  current filter (the first when the app named none, a current filter
+  outside the app's list is added to it), or -1 when there are no
+  filters; `folder` and `name` are "" when the app gave none
+  (a SaveFile `current_file` sets both); `files` are the names a
+  SaveFiles saves. Choices are not shown; their defaults go back. When
+  the app closes the request (`org.freedesktop.impl.portal.Request.Close`
+  on the handle) the core answers it and emits `{"event": "pickClosed", "pick": 7}`.
+
+| cmd | args | result |
+|---|---|---|
+| `pickAnswer` | `pick`, `paths` (null: cancelled), `filter` (index or -1) | `{}` |
+
+`paths` are absolute: the chosen files (or folders for `directory`) for
+open, the target file for save, the chosen folder for saveFiles (the core
+answers with each name in it, made unique like keep-both copies).
+
+Command lines: `isla-files open [PATH|URI...]` (the desktop entry for
+folders) calls `ShowFolders` for folders and `ShowItems` for files;
+`isla-files wake NAME` (the D-Bus activation files) runs
+`qs ipc call isla startFiles` (`-c isla` unless `QS_CONFIG_PATH` or
+`QS_CONFIG_NAME` is set; `ISLA_QS`, a command line such as
+`quickshell -p DIR`, replaces `qs -c isla`) and waits up to 20 s for NAME
+to appear.
+
 ## Shelf
 
 | cmd | args | result |

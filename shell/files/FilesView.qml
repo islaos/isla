@@ -67,6 +67,36 @@ Activity {
     // The folder changed while a name was being edited: reload after.
     property bool staleWhileRenaming: false
 
+    // Picking: Files.pick on this monitor turns the Desk into a file
+    // chooser, with a bar at the bottom (title, the name to save as, the
+    // filter, the answer) and the destructive actions off.
+    readonly property var pickSpec: Files.pick !== null && Files.pick.screen === output.name ? Files.pick : null
+    readonly property bool picking: pickSpec !== null
+    readonly property bool pickSave: picking && pickSpec.mode === "save"
+    // Folders are the answer: directory opens and saveFiles.
+    readonly property bool pickFolders: picking && (pickSpec.directory || pickSpec.mode === "saveFiles")
+    readonly property bool pickMany: picking && pickSpec.multiple
+    // The filter chosen in the bar (an index into pickSpec.filters, -1 for
+    // all files) and what is wrong with the typed name, if anything.
+    property int pickFilter: -1
+    property string pickError: ""
+    // The pick the view set itself up for, the browsing to return to after
+    // it, and the file whose name the save field took last.
+    property var pickStarted: null
+    property var pickSaved: null
+    property string pickNamedPath: ""
+    readonly property bool pickReady: {
+        if (!picking)
+            return false;
+        if (pickSave)
+            return nameInput.text.trim() !== "" && canWrite();
+        if (folderModel.isTrash)
+            return false;
+        if (pickFolders)
+            return folderModel.path.startsWith("/") || selectedEntries().some(e => e.dir);
+        return selectedCount > 0;
+    }
+
     name: "files"
     priority: 95
     keyboard: true
@@ -80,11 +110,385 @@ Activity {
         if (!shown)
             return;
         Files.start();
+        if (takeRequests())
+            return;
         if (folderModel.path === "")
             navigate(lastPath || Files.home);
         else
             refresh();
         refocus();
+    }
+
+    onPickSpecChanged: {
+        if (pickSpec === null)
+            leavePick();
+        else
+            takeRequests();
+    }
+
+    // Files another filter hides leave the selection (after the listing
+    // has been filtered again).
+    onPickFilterChanged: Qt.callLater(view.dropHiddenSelection)
+
+    function dropHiddenSelection() {
+        const kept = {};
+        for (const e of folderModel.entries)
+            if (selection[e.path])
+                kept[e.path] = true;
+        setSelection(kept);
+        setCurrent(folderModel.entries.findIndex(e => e.path === currentPath));
+    }
+
+    // A file chosen in a save lends its name to the field.
+    onSelectionChanged: {
+        if (!pickSave)
+            return;
+        const chosen = selectedEntries();
+        if (chosen.length === 1 && !chosen[0].dir && chosen[0].path !== pickNamedPath) {
+            pickNamedPath = chosen[0].path;
+            setPickName(chosen[0].name, false);
+        }
+    }
+
+    // Picks and `show` requests
+
+    // Starts a pick or applies a `show` (Files.showing) meant for this
+    // monitor once the view is up; true when one of them chose the folder.
+    function takeRequests() {
+        if (!shown)
+            return false;
+        if (picking && pickStarted !== pickSpec) {
+            beginPick();
+            return true;
+        }
+        const request = Files.showing;
+        if (request && request.screen === output.name) {
+            Files.showing = null;
+            applyShow(request);
+            return true;
+        }
+        return false;
+    }
+
+    // "folders" opens the first path; "items" opens the folder of the
+    // first with those in it selected; "properties" adds its sheet.
+    function applyShow(request) {
+        searching = false;
+        scanning = false;
+        if (request.how === "folders") {
+            navigate(request.paths[0]);
+        } else {
+            const dir = Files.parentOf(request.paths[0]);
+            pendingPaths = request.paths.filter(p => Files.parentOf(p) === dir);
+            navigate(dir);
+            if (request.how === "properties")
+                Files.request("stat", {
+                    "path": request.paths[0]
+                }, (ok, result) => {
+                    if (ok)
+                        view.showProperties(result);
+                });
+        }
+        refocus();
+    }
+
+    function beginPick() {
+        const spec = pickSpec;
+        if (pickStarted === null)
+            pickSaved = {
+                "path": folderModel.path,
+                "back": back,
+                "forward": forward
+            };
+        pickStarted = spec;
+        pickFilter = spec.filter;
+        pickError = "";
+        pickNamedPath = "";
+        shelfOpen = false;
+        menu.close();
+        quickLook.hide();
+        navigate(spec.folder);
+        back = [];
+        forward = [];
+        if (pickSave)
+            setPickName(spec.name, true);
+        refocus();
+    }
+
+    // The pick is over (answered, cancelled or dropped): back to where
+    // browsing was.
+    function leavePick() {
+        if (pickStarted === null)
+            return;
+        pickStarted = null;
+        pickError = "";
+        confirm.open = false;
+        const saved = pickSaved;
+        pickSaved = null;
+        enter(saved && saved.path !== "" ? saved.path : Files.home);
+        back = saved ? saved.back : [];
+        forward = saved ? saved.forward : [];
+    }
+
+    function pickTitle() {
+        if (!picking)
+            return "";
+        if (pickSpec.title)
+            return pickSpec.title;
+        if (pickSave)
+            return "Save File";
+        if (pickSpec.mode === "saveFiles")
+            return "Save Files";
+        if (pickSpec.directory)
+            return pickMany ? "Choose Folders" : "Choose Folder";
+        return pickMany ? "Open Files" : "Open File";
+    }
+
+    // The app's label without GTK mnemonics ("_Open"), else the mode's.
+    function pickAcceptLabel() {
+        if (!picking)
+            return "";
+        const label = pickSpec.acceptLabel.replace(/__/g, "\u0001").replace(/_/g, "").replace(/\u0001/g, "_");
+        if (label !== "")
+            return label;
+        if (pickSave)
+            return "Save";
+        if (pickSpec.mode === "saveFiles")
+            return "Save Here";
+        return pickSpec.directory ? "Select" : "Open";
+    }
+
+    function pickFilterName() {
+        if (!picking || pickFilter < 0)
+            return "All files";
+        return pickSpec.filters[pickFilter].name || "Filter " + (pickFilter + 1);
+    }
+
+    // A shell glob ("*.png", "IMG_????.[jJ]pg") as a case-insensitive
+    // regular expression for whole names.
+    function globRegex(glob) {
+        let source = "";
+        for (let i = 0; i < glob.length; i++) {
+            const c = glob[i];
+            const close = c === "[" ? glob.indexOf("]", i + 2) : -1;
+            if (c === "*") {
+                source += ".*";
+            } else if (c === "?") {
+                source += ".";
+            } else if (close > 0) {
+                const set = glob.slice(i + 1, close).replace(/\\/g, "\\\\");
+                source += "[" + (set.startsWith("!") ? "^" + set.slice(1) : set) + "]";
+                i = close;
+            } else {
+                source += c.replace(/[.+^${}()|[\]\\]/g, "\\$&");
+            }
+        }
+        return new RegExp("^" + source + "$", "i");
+    }
+
+    // What a pick lists: folders always; files only when picking files and
+    // they match the chosen filter's globs or MIME types (type/* too).
+    // Null shows everything.
+    function pickFilterFor(index, foldersOnly) {
+        if (foldersOnly)
+            return e => e.dir;
+        const filter = index >= 0 && pickSpec ? pickSpec.filters[index] : null;
+        if (!filter)
+            return null;
+        const globs = (filter.globs || []).map(globRegex);
+        const mimes = (filter.mimes || []).map(m => String(m).toLowerCase());
+        if (globs.length === 0 && mimes.length === 0)
+            return null;
+        const mimeMatches = mime => mimes.some(m => m === "*/*" || m === mime || (m.endsWith("/*") && mime.startsWith(m.slice(0, -1))));
+        return e => e.dir || globs.some(r => r.test(e.name)) || mimeMatches((e.mime || "").toLowerCase());
+    }
+
+    // The filter list, right-aligned over the chip at (x, y) in the view
+    // (MenuPanel: 236 wide, a 24 high header, 32 high rows, 12 padding).
+    function openPickFilterMenu(x, y) {
+        const items = [
+            {
+                "header": "Show"
+            }
+        ];
+        pickSpec.filters.forEach((filter, i) => items.push({
+                "text": filter.name || "Filter " + (i + 1),
+                "checked": pickFilter === i,
+                "action": () => view.pickFilter = i
+            }));
+        if (pickSpec.filter < 0)
+            items.push({
+                "text": "All files",
+                "checked": pickFilter < 0,
+                "action": () => view.pickFilter = -1
+            });
+        menu.popup(x - 236, y - 24 - 32 * (items.length - 1) - 12 - 6, items);
+    }
+
+    // The save name, the part before the extension selected.
+    function setPickName(name, focus) {
+        nameInput.text = name;
+        const dot = name.lastIndexOf(".");
+        nameInput.select(0, dot > 0 ? dot : name.length);
+        if (focus)
+            nameInput.forceActiveFocus();
+    }
+
+    // A key typed on the listing during a save goes to the name.
+    function typeName(text) {
+        nameInput.forceActiveFocus();
+        if (nameInput.selectedText !== "")
+            nameInput.remove(nameInput.selectionStart, nameInput.selectionEnd);
+        nameInput.insert(nameInput.cursorPosition, text);
+    }
+
+    // The bar's main button (Enter in the name field too).
+    function pickAccept() {
+        if (!picking)
+            return;
+        if (pickSave) {
+            pickSaveAs(nameInput.text);
+            return;
+        }
+        const chosen = selectedEntries();
+        if (pickFolders) {
+            if (folderModel.isTrash)
+                return;
+            const dirs = chosen.filter(e => e.dir).map(e => e.path);
+            if (dirs.length)
+                finishPick(pickMany ? dirs : dirs.slice(0, 1));
+            else if (folderModel.path.startsWith("/"))
+                finishPick([folderModel.path]);
+            return;
+        }
+        pickOpen(chosen);
+    }
+
+    // Opening during a pick: files are the answer (a save takes the
+    // name), a folder is entered, nothing chosen accepts what the bar
+    // would.
+    function pickOpen(entries) {
+        if (folderModel.isTrash) {
+            toast("Restore it from the Trash first");
+            return;
+        }
+        const files = pickFolders ? [] : entries.filter(e => e && !e.dir);
+        const dir = entries.find(e => e && e.dir);
+        if (files.length && pickSave) {
+            setPickName(files[0].name, false);
+            pickSaveAs(files[0].name);
+        } else if (files.length) {
+            finishPick((pickMany ? files : files.slice(0, 1)).map(e => e.path));
+        } else if (dir) {
+            navigate(dir.path);
+            // A save goes back to its name in the new folder.
+            if (pickSave)
+                refocus();
+        } else if (entries.length === 0 && (pickSave || pickFolders)) {
+            pickAccept();
+        }
+    }
+
+    // Saves as `text` in this folder: a bad name is refused in the bar,
+    // a folder's name enters it, an existing file asks first.
+    function pickSaveAs(text) {
+        const spec = pickSpec;
+        const name = text.trim();
+        if (name === "")
+            pickError = "Type a name";
+        else if (name.indexOf("/") >= 0)
+            pickError = "A name cannot contain \u201c/\u201d";
+        else if (name === "." || name === "..")
+            pickError = "Not a valid name";
+        else if (!canWrite())
+            pickError = "Choose a folder to save in";
+        if (pickError !== "") {
+            nameInput.forceActiveFocus();
+            return;
+        }
+        const dir = folderModel.path;
+        const target = (dir === "/" ? "" : dir) + "/" + name;
+        Files.request("stat", {
+            "path": target
+        }, (ok, result) => {
+            if (view.pickSpec !== spec)
+                return;
+            if (!ok) {
+                view.finishPick([target]);
+            } else if (result.dir) {
+                view.navigate(target);
+                view.setPickName(spec.name, true);
+            } else {
+                confirm.ask("Replace \u201c" + name + "\u201d?", "A file with this name already exists in \u201c" + Files.baseName(dir) + "\u201d. Replacing it overwrites what it holds.", "Replace", () => view.finishPick([target]));
+            }
+        });
+    }
+
+    function finishPick(paths) {
+        Files.answerPick(paths, pickFilter, folderModel.path);
+    }
+
+    function cancelPick() {
+        Files.answerPick(null, pickFilter);
+    }
+
+    // Keys during a pick, before the Desk's: true or false when decided
+    // here, undefined to let handleKey go on. Edits that move, delete or
+    // print are off; typing during a save goes to the name.
+    function handlePickKey(event) {
+        if (renaming !== "" || searching)
+            return undefined;
+        const key = event.key;
+        if (event.modifiers & Qt.ControlModifier) {
+            switch (key) {
+            case Qt.Key_A:
+                if (pickSave) {
+                    nameInput.forceActiveFocus();
+                    nameInput.selectAll();
+                    return true;
+                }
+                return pickMany ? undefined : true;
+            case Qt.Key_N:
+                return pickSave || pickFolders ? undefined : true;
+            case Qt.Key_C:
+            case Qt.Key_L:
+            case Qt.Key_F:
+            case Qt.Key_H:
+            case Qt.Key_R:
+            case Qt.Key_1:
+            case Qt.Key_2:
+                return undefined;
+            default:
+                return true;
+            }
+        }
+        if (event.modifiers & Qt.AltModifier)
+            return undefined;
+        if (key === Qt.Key_Delete || key === Qt.Key_F2)
+            return true;
+        if (pickSave && event.text.length === 1 && event.text.charCodeAt(0) > 32 && !(event.modifiers & Qt.MetaModifier)) {
+            typeName(event.text);
+            return true;
+        }
+        return undefined;
+    }
+
+    // Keys in the save name field: Enter saves, Esc gives the pick up,
+    // and the listing still moves from there.
+    function handleNameKey(event) {
+        const key = event.key;
+        const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
+        if (key === Qt.Key_Return || key === Qt.Key_Enter) {
+            pickAccept();
+            return true;
+        }
+        if (key === Qt.Key_Escape) {
+            IslaState.closeFiles();
+            return true;
+        }
+        if (key === Qt.Key_Up || key === Qt.Key_Down || key === Qt.Key_PageUp || key === Qt.Key_PageDown || (event.modifiers & Qt.AltModifier) || (ctrl && [Qt.Key_L, Qt.Key_H, Qt.Key_R, Qt.Key_F, Qt.Key_1, Qt.Key_2].indexOf(key) >= 0))
+            return handleKey(event);
+        return false;
     }
 
     // Navigation
@@ -209,6 +613,14 @@ Activity {
     // Selection
 
     function setSelection(map) {
+        // A pick of one thing keeps the newest of a wider selection.
+        if (picking && !pickMany) {
+            const keys = Object.keys(map);
+            if (keys.length > 1) {
+                map = {};
+                map[keys[keys.length - 1]] = true;
+            }
+        }
         selection = map;
         selectedCount = Object.keys(map).length;
     }
@@ -260,6 +672,8 @@ Activity {
     }
 
     function selectAll() {
+        if (picking && !pickMany)
+            return;
         const next = {};
         for (const e of folderModel.entries)
             next[e.path] = true;
@@ -285,6 +699,12 @@ Activity {
     // Opening
 
     function openIndex(i) {
+        if (picking) {
+            const entry = folderModel.entries[i];
+            if (entry)
+                pickOpen(pickMany && !entry.dir && isSelected(i) ? selectedEntries() : [entry]);
+            return;
+        }
         const e = folderModel.entries[i];
         if (!e)
             return;
@@ -299,6 +719,13 @@ Activity {
     }
 
     function openSelection() {
+        if (picking) {
+            const chosen = selectedEntries();
+            if (chosen.length === 0 && current >= 0 && folderModel.entries[current])
+                chosen.push(folderModel.entries[current]);
+            pickOpen(chosen);
+            return;
+        }
         const entries = selectedEntries();
         if (entries.length === 0 && current >= 0)
             entries.push(folderModel.entries[current]);
@@ -326,6 +753,15 @@ Activity {
     }
 
     function openPaths(paths, app) {
+        // Search results during a pick: files are the answer when picking
+        // files, else they show in their folder.
+        if (picking) {
+            if (pickSave || pickFolders || app)
+                showInFolder(paths[0]);
+            else
+                finishPick(pickMany ? paths : paths.slice(0, 1));
+            return;
+        }
         const args = {
             "paths": paths
         };
@@ -385,6 +821,8 @@ Activity {
     }
 
     function trashPaths(paths) {
+        if (picking)
+            return;
         if (paths.length === 0)
             return;
         if (folderModel.isTrash) {
@@ -397,6 +835,8 @@ Activity {
     }
 
     function deleteForever(paths) {
+        if (picking)
+            return;
         if (paths.length === 0)
             return;
         const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : paths.length + " items";
@@ -406,6 +846,8 @@ Activity {
     }
 
     function emptyTrash() {
+        if (picking)
+            return;
         confirm.ask("Empty the Trash?", (Files.trashCount > 0 ? Files.trashCount + (Files.trashCount === 1 ? " item" : " items") : "Everything in the Trash") + " will be deleted forever. This cannot be undone.", "Empty Trash", () => view.follow("emptyTrash", {}));
     }
 
@@ -578,6 +1020,8 @@ Activity {
     // Drag and drop
 
     function startDrag(paths, fromShelf) {
+        if (picking)
+            return;
         dragPaths = paths;
         dragFromShelf = fromShelf;
         dragging = paths.length > 0;
@@ -627,6 +1071,8 @@ Activity {
     }
 
     function printPaths(paths) {
+        if (picking)
+            return;
         if (paths.length)
             printSheet.show(paths);
     }
@@ -650,6 +1096,8 @@ Activity {
     }
 
     function openScanner() {
+        if (picking)
+            return;
         searching = false;
         scanning = true;
     }
@@ -708,6 +1156,10 @@ Activity {
     function focusNow() {
         if (menu.open || quickLook.open || printSheet.open || properties.open || confirm.open || renaming !== "")
             return;
+        if (pickSave && !searching) {
+            nameInput.forceActiveFocus();
+            return;
+        }
         if (searching)
             search.focusField();
         else
@@ -733,6 +1185,37 @@ Activity {
         const files = entries.filter(e => !e.dir);
         const one = entries.length === 1 ? entries[0] : null;
         const items = [];
+        if (picking) {
+            items.push({
+                "text": one && one.dir ? "Open" : pickAcceptLabel(),
+                "glyph": one && one.dir ? FileIcons.open : FileIcons.check,
+                "shortcut": "Enter",
+                "action": () => view.openSelection()
+            });
+            if (files.length)
+                items.push({
+                    "text": "Quick Look",
+                    "glyph": FileIcons.eye,
+                    "shortcut": "Space",
+                    "action": () => view.quickLookSelection()
+                });
+            items.push({
+                "separator": true
+            }, {
+                "text": paths.length === 1 ? "Copy path" : "Copy paths",
+                "glyph": FileIcons.link,
+                "shortcut": "Ctrl Shift C",
+                "action": () => view.copyPaths(paths)
+            }, {
+                "text": "Properties",
+                "glyph": FileIcons.info,
+                "shortcut": "Alt Enter",
+                "enabled": one !== null,
+                "action": () => view.showProperties(one)
+            });
+            menu.popup(x, y, items);
+            return;
+        }
         if (folderModel.isTrash) {
             items.push({
                 "text": "Restore",
@@ -916,6 +1399,34 @@ Activity {
 
     function openFolderMenu(x, y) {
         const items = [];
+        if (picking) {
+            if ((pickSave || pickFolders) && canWrite())
+                items.push({
+                    "text": "New folder",
+                    "glyph": FileIcons.newFolder,
+                    "shortcut": "Ctrl Shift N",
+                    "action": () => view.newFolder()
+                }, {
+                    "separator": true
+                });
+            items.push({
+                "text": "Show hidden files",
+                "checked": IslaState.filesHidden,
+                "glyph": FileIcons.eyeOff,
+                "shortcut": "Ctrl H",
+                "action": () => IslaState.setFilesPref("filesHidden", !IslaState.filesHidden)
+            });
+            if (pickMany)
+                items.push({
+                    "text": "Select all",
+                    "glyph": FileIcons.check,
+                    "shortcut": "Ctrl A",
+                    "enabled": folderModel.entries.length > 0,
+                    "action": () => view.selectAll()
+                });
+            menu.popup(x, y, items);
+            return;
+        }
         if (folderModel.isTrash) {
             items.push({
                 "text": "Empty Trash",
@@ -1047,6 +1558,12 @@ Activity {
         const grid = IslaState.filesView === "grid";
         const columns = grid ? gridView.columns : 1;
         const key = event.key;
+
+        if (picking) {
+            const decided = handlePickKey(event);
+            if (decided !== undefined)
+                return decided;
+        }
 
         // The scanner gets the keys first (Esc discards its session and
         // closes it); only shortcuts get past it, so typing never starts
@@ -1214,6 +1731,7 @@ Activity {
         hidden: IslaState.filesHidden
         sortKey: IslaState.filesSort
         sortDesc: IslaState.filesSortDesc
+        filter: view.picking ? view.pickFilterFor(view.pickFilter, view.pickFolders) : null
         onLoaded: reload => view.folderLoaded(reload)
     }
 
@@ -1229,6 +1747,10 @@ Activity {
                 view.staleWhileRenaming = true;
             else
                 view.refresh();
+        }
+
+        function onShowingChanged() {
+            view.takeRequests();
         }
 
         function onJobEvent(job) {
@@ -1438,7 +1960,7 @@ Activity {
                         onClicked: IslaState.setFilesPref("filesHidden", !IslaState.filesHidden)
                     }
                     IconButton {
-                        visible: !folderModel.isTrash
+                        visible: !folderModel.isTrash && !view.picking
                         enabled: view.canWrite()
                         glyph: FileIcons.newFolder
                         label: "New folder"
@@ -1446,7 +1968,7 @@ Activity {
                     }
                     DeskButton {
                         anchors.verticalCenter: parent.verticalCenter
-                        visible: folderModel.isTrash
+                        visible: folderModel.isTrash && !view.picking
                         enabled: folderModel.entries.length > 0
                         text: "Empty Trash"
                         danger: true
@@ -1456,6 +1978,7 @@ Activity {
                     IconButton {
                         id: shelfButton
 
+                        visible: !view.picking
                         glyph: FileIcons.shelf
                         label: "Shelf"
                         on: view.shelfOpen
@@ -1503,6 +2026,7 @@ Activity {
                     visible: !view.searching && !view.scanning && active
                     active: IslaState.filesView !== "grid"
                     desk: view
+                    bandEnabled: !view.picking || view.pickMany
                 }
 
                 FileGrid {
@@ -1512,6 +2036,7 @@ Activity {
                     visible: !view.searching && !view.scanning && active
                     active: IslaState.filesView === "grid"
                     desk: view
+                    bandEnabled: !view.picking || view.pickMany
                 }
 
                 // Empty folder, error, or the core missing.
@@ -1575,7 +2100,7 @@ Activity {
             Item {
                 id: status
 
-                anchors.bottom: parent.bottom
+                anchors.bottom: pickBar.top
                 width: parent.width
                 height: 30
                 visible: !view.searching
@@ -1609,7 +2134,7 @@ Activity {
                     anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 14
-                    visible: main.width > 560
+                    visible: main.width > 560 && !view.picking
 
                     KeyHint {
                         keys: ["Space"]
@@ -1622,6 +2147,176 @@ Activity {
                     KeyHint {
                         keys: view.shelfOpen ? ["Ctrl", "D"] : ["Ctrl", "L"]
                         text: view.shelfOpen ? "Add to shelf" : "Type a path"
+                    }
+                }
+            }
+
+            // The pick's bar: what the app asked for, the name to save as,
+            // the filter, and the answer.
+            Item {
+                id: pickBar
+
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: view.picking ? 52 : 0
+                visible: view.picking
+
+                Rectangle {
+                    width: parent.width
+                    height: 1
+                    color: Theme.fill
+                }
+
+                Text {
+                    id: pickTitle
+
+                    x: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: 3
+                    width: Math.min(implicitWidth, view.pickSave ? 160 : pickButtons.x - 24)
+                    text: view.pickTitle()
+                    elide: Text.ElideRight
+                    font.family: Theme.font
+                    font.pixelSize: 14
+                    font.weight: Font.Bold
+                    color: Theme.ink
+                    renderType: Text.NativeRendering
+                }
+
+                Rectangle {
+                    id: nameBox
+
+                    anchors.left: pickTitle.right
+                    anchors.leftMargin: 14
+                    anchors.right: pickButtons.left
+                    anchors.rightMargin: 12
+                    anchors.verticalCenter: pickTitle.verticalCenter
+                    height: 34
+                    radius: 17
+                    visible: view.pickSave
+                    color: Theme.fill
+                    border.width: view.pickError !== "" || nameInput.activeFocus ? 1 : 0
+                    border.color: view.pickError !== "" ? Theme.danger : Theme.accent
+
+                    TextInput {
+                        id: nameInput
+
+                        anchors.left: parent.left
+                        anchors.leftMargin: 14
+                        anchors.right: pickErrorText.visible ? pickErrorText.left : parent.right
+                        anchors.rightMargin: 12
+                        anchors.verticalCenter: parent.verticalCenter
+                        clip: true
+                        font.family: Theme.font
+                        font.pixelSize: 13
+                        color: Theme.ink
+                        selectionColor: Theme.accent
+                        selectedTextColor: Theme.onAccent
+                        selectByMouse: true
+                        renderType: Text.NativeRendering
+                        onTextChanged: view.pickError = ""
+                        Keys.onPressed: event => {
+                            if (view.handleNameKey(event))
+                                event.accepted = true;
+                        }
+                    }
+
+                    Text {
+                        id: pickErrorText
+
+                        anchors.right: parent.right
+                        anchors.rightMargin: 14
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: view.pickError !== ""
+                        text: view.pickError
+                        font.family: Theme.font
+                        font.pixelSize: 12
+                        color: Theme.danger
+                        renderType: Text.NativeRendering
+                    }
+                }
+
+                Row {
+                    id: pickButtons
+
+                    anchors.right: parent.right
+                    anchors.rightMargin: 2
+                    anchors.verticalCenter: pickTitle.verticalCenter
+                    spacing: 8
+
+                    // The filter, a chip that opens the app's list.
+                    Rectangle {
+                        id: filterChip
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: view.picking && view.pickSpec.filters.length > 0 && !view.pickFolders
+                        width: filterRow.implicitWidth + 28
+                        height: 34
+                        radius: 17
+                        color: filterMouse.containsMouse ? Theme.fillHover : Theme.fill
+
+                        Row {
+                            id: filterRow
+
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            Glyph {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: FileIcons.filter
+                                size: 15
+                                color: Theme.inkDim
+                            }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.min(implicitWidth, 130)
+                                text: view.pickFilterName()
+                                elide: Text.ElideRight
+                                font.family: Theme.font
+                                font.pixelSize: 13
+                                font.weight: Font.Medium
+                                color: Theme.ink
+                                renderType: Text.NativeRendering
+                            }
+                            Glyph {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: FileIcons.chevronDown
+                                size: 12
+                                color: Theme.inkDim
+                            }
+                        }
+
+                        MouseArea {
+                            id: filterMouse
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                const pos = filterChip.mapToItem(view, filterChip.width, 0);
+                                view.openPickFilterMenu(pos.x, pos.y);
+                            }
+                        }
+                    }
+                    IconButton {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: view.pickSave || view.pickFolders
+                        enabled: view.canWrite()
+                        glyph: FileIcons.newFolder
+                        label: "New folder"
+                        onClicked: view.newFolder()
+                    }
+                    DeskButton {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "Cancel"
+                        onClicked: view.cancelPick()
+                    }
+                    DeskButton {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: view.pickAcceptLabel()
+                        primary: true
+                        enabled: view.pickReady
+                        onClicked: view.pickAccept()
                     }
                 }
             }

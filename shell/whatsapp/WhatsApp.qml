@@ -72,9 +72,10 @@ Singleton {
     readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
     readonly property bool sourcesLoaded: cssFile.loaded && jsFile.loaded
 
-    // A file dialog the page asked for, until the user answers it, while
-    // the desktop's dialog (GTK portal) shows it: folder uploads, saves,
-    // and any request while isla-files is unavailable.
+    // A file dialog the page asked for, until the user answers it: saves
+    // and folder uploads in Isla Files' picker (Files.pickLocal), and any
+    // request in the desktop's dialog (GTK portal) while isla-files is
+    // unavailable.
     property FileDialogRequest pendingFile: null
     // An open request the island's own picker (files/PickerTray, under
     // the pill) answers. The panel stays open meanwhile.
@@ -397,6 +398,25 @@ Singleton {
         return globs.length > 0 ? [`Supported files (${[...new Set(globs)].join(" ")})`, "All files (*)"] : [];
     }
 
+    // The Files pick (Files.pickLocal) for a save or folder upload `request`
+    // of the app on `screen`, which `returnTo` ("whatsapp", "slack") brings
+    // back after. A save's suggestion may be a bare name or a full path.
+    function localPickSpec(request, screen, returnTo) {
+        const save = request.mode === FileDialogRequest.FileModeSave;
+        const suggested = save ? String(request.defaultFileName || "") : "";
+        const slash = suggested.lastIndexOf("/");
+        return {
+            "mode": save ? "save" : "open",
+            "directory": !save,
+            "title": save ? "Save File" : "Upload a Folder",
+            "acceptLabel": save ? "" : "Upload",
+            "name": slash >= 0 ? suggested.slice(slash + 1) : suggested,
+            "folder": slash > 0 ? suggested.slice(0, slash) : "",
+            "screen": screen,
+            "returnTo": returnTo
+        };
+    }
+
     function openFileDialog(request) {
         request.accepted = true;
         if (pendingFile !== null)
@@ -409,6 +429,20 @@ Singleton {
             return;
         }
         pendingFile = request;
+        // Saves and folder uploads: Isla Files' own picker, WhatsApp back
+        // after it.
+        if (Files.available && (request.mode === FileDialogRequest.FileModeSave || request.mode === FileDialogRequest.FileModeUploadFolder)) {
+            Files.pickLocal(localPickSpec(request, IslaState.whatsappScreen, "whatsapp"), paths => {
+                if (root.pendingFile !== request)
+                    return;
+                root.pendingFile = null;
+                if (paths === null)
+                    request.dialogReject();
+                else
+                    request.dialogAccept(paths);
+            });
+            return;
+        }
         if (request.mode === FileDialogRequest.FileModeUploadFolder) {
             folderDialog.open();
             return;

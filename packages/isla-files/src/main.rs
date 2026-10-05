@@ -1,7 +1,12 @@
 //! isla-files: the file manager and picker core of the Isla island shell.
 //! Reads JSON requests from stdin, one per line, and writes replies and
-//! events to stdout (PROTOCOL.md). The island starts it on first use.
+//! events to stdout (PROTOCOL.md). The island starts it with the shell; it
+//! also serves other apps on the session bus (bus.rs).
+//!
+//! `isla-files open [PATH|URI...]` and `isla-files wake NAME` are the
+//! command lines of the desktop entry and the D-Bus activation files.
 
+mod bus;
 mod entry;
 mod fs;
 mod preview;
@@ -17,9 +22,24 @@ use proto::{Handled, Req};
 
 /// Every module's request handler, tried in order until one takes it.
 const HANDLERS: &[fn(Req) -> Handled] =
-    &[fs::handle, thumbs::handle, search::handle, preview::handle, print::handle, scan::handle];
+    &[fs::handle, thumbs::handle, search::handle, preview::handle, print::handle, scan::handle, bus::handle];
 
 fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(command) = args.first() {
+        let run = match command.as_str() {
+            "open" => bus::open_cli(&args[1..]),
+            "wake" => bus::wake(&args[1..]),
+            other => {
+                Err(anyhow::anyhow!("unknown command `{other}`; usage: isla-files [open PATH...|wake NAME]"))
+            }
+        };
+        if let Err(error) = run {
+            eprintln!("isla-files: {error:#}");
+            std::process::exit(1);
+        }
+        return;
+    }
     fs::start();
     proto::event(
         "ready",
@@ -28,6 +48,8 @@ fn main() {
             "home": entry::home().to_string_lossy(),
         }),
     );
+    // After `ready`, so the island knows the core before a pick arrives.
+    bus::start();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };
         if line.trim().is_empty() {

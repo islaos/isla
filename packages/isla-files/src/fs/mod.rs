@@ -4,12 +4,12 @@
 mod clip;
 mod jobs;
 mod list;
-mod names;
+pub mod names;
 mod openwith;
 mod places;
 mod recents;
 mod shelf;
-mod sys;
+pub mod sys;
 mod trash;
 mod watch;
 

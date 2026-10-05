@@ -1,7 +1,7 @@
+pragma ComponentBehavior: Bound
+
 // The launcher activity: a search capsule that lists matching apps and focuses or launches them.
 import QtQuick
-import Quickshell
-import Quickshell.Widgets
 import qs.pill
 import qs.services.desktop
 import qs.services.state
@@ -169,122 +169,12 @@ Activity {
                 color: Qt.alpha(Theme.accent, 0.2)
             }
 
-            delegate: Item {
-                id: row
-
-                required property var modelData
-                required property int index
-                readonly property bool current: index === launcher.selected
-
+            delegate: LauncherRow {
                 width: list.width
                 height: launcher.rowHeight
-
-                // Already has a window: Enter will switch to it.
-                Rectangle {
-                    x: 6
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 5
-                    height: 5
-                    radius: 2.5
-                    color: Theme.accent
-                    visible: row.modelData.open
-                }
-
-                IconImage {
-                    id: icon
-
-                    readonly property var app: row.modelData.app
-
-                    x: 16
-                    anchors.verticalCenter: parent.verticalCenter
-                    implicitSize: 28
-                    visible: source != ""
-                    source: app === null ? Quickshell.iconPath(row.modelData.entry.icon, "application-x-executable") : app.iconSource
-                    asynchronous: true
-                }
-
-                // An island app the icon theme lacks: its glyph on the
-                // island's fill, the size of an icon.
-                Rectangle {
-                    anchors.fill: icon
-                    radius: width / 2
-                    color: Theme.fill
-                    visible: icon.app !== null && icon.app.iconSource === ""
-
-                    Glyph {
-                        anchors.centerIn: parent
-                        size: 16
-                        text: icon.app !== null ? icon.app.glyph : ""
-                    }
-                }
-
-                Text {
-                    id: name
-
-                    x: icon.x + icon.width + 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, action.x - x - 12)
-                    elide: Text.ElideRight
-                    text: row.modelData.name
-                    font.family: Theme.font
-                    font.pixelSize: 15
-                    font.weight: Font.Bold
-                    color: Theme.ink
-                    renderType: Text.NativeRendering
-                }
-
-                Text {
-                    x: name.x + name.width + 10
-                    anchors.baseline: name.baseline
-                    width: Math.max(0, action.x - x - 12)
-                    elide: Text.ElideRight
-                    text: row.modelData.detail
-                    font.family: Theme.font
-                    font.pixelSize: 13
-                    color: Theme.inkDim
-                    renderType: Text.NativeRendering
-                }
-
-                Row {
-                    id: action
-
-                    x: parent.width - width - 16
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 6
-                    opacity: row.current ? 1 : 0
-
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: 140
-                            easing.type: Easing.OutCubic
-                        }
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
-                        font.family: Theme.font
-                        font.pixelSize: 12
-                        color: Theme.inkDim
-                        renderType: Text.NativeRendering
-                    }
-                    Glyph {
-                        anchors.verticalCenter: parent.verticalCenter
-                        size: 14
-                        color: Theme.inkDim
-                        text: Theme.glyph.enter
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    // Only real pointer motion selects, so a list scrolling
-                    // under a resting cursor doesn't steal the selection.
-                    onPositionChanged: launcher.selected = row.index
-                    onClicked: launcher.activate(row.index)
-                }
+                current: index === launcher.selected
+                onHovered: launcher.selected = index
+                onClicked: launcher.activate(index)
             }
         }
 

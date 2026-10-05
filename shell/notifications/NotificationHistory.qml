@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // Recent notifications list inside the hover panel, with Do Not Disturb and Clear.
 import QtQuick
 import qs.services.state

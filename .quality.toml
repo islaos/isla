@@ -49,6 +49,10 @@ pattern = 'incomplete type "FileViewAdapter"'
 reason = "Quickshell.Io does not export FileView's adapter type to qmltypes"
 
 [[qmllint_filter]]
+pattern = 'No type found for property "adapter"'
+reason = "Quickshell.Io FileView.adapter is typed FileViewAdapter, absent from qmltypes"
+
+[[qmllint_filter]]
 pattern = 'Type QProcess::ExitStatus of parameter'
 reason = "Quickshell.Io Process.exited uses QProcess::ExitStatus, absent from qmltypes"
 

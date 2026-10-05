@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // Notification banner activity: the pill swells to show one notification and its actions.
 import QtQuick
 import qs.pill

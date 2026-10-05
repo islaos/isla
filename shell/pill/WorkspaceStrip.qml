@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The pill's workspace numbers, with a spring-driven accent lens on the active one.
 import QtQuick
 import Quickshell.Hyprland
@@ -48,6 +50,8 @@ Item {
                 height: strip.cell
 
                 Digit {
+                    width: strip.cell
+                    height: strip.cell
                     workspace: slot.modelData
                     color: slot.modelData.urgent ? Theme.danger : Theme.inkDim
                 }
@@ -89,6 +93,8 @@ Item {
                 delegate: Digit {
                     required property var modelData
 
+                    width: strip.cell
+                    height: strip.cell
                     workspace: modelData
                     color: Theme.onAccent
                 }
@@ -99,8 +105,6 @@ Item {
     component Digit: Text {
         property var workspace
 
-        width: strip.cell
-        height: strip.cell
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: workspace ? workspace.id : ""

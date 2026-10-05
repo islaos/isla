@@ -1,0 +1,24 @@
+// One of the island's own apps (IslaState.apps): a dock button and a launcher result.
+
+import QtQuick
+import Quickshell
+
+QtObject {
+    required property string name
+    // Nerd Font glyph, drawn when the icon theme has no `icon`.
+    required property string glyph
+    // Icon theme name; drawn instead of the glyph when the theme has it.
+    // The hover panel's dock draws its white "isla-mono-<icon>" twin.
+    property string icon
+    readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""
+    // Keybind hint shown on hover, e.g. "Super+W".
+    property string shortcut
+    property string description
+    // Extra launcher search terms.
+    property var keywords: []
+    // Count badge on the dock button when above 0.
+    property int unread: 0
+
+    // Emitted to open the app's view on `screen` (an output name).
+    signal openRequested(string screen)
+}

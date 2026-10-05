@@ -37,10 +37,12 @@ Item {
 
     Shoulder {
         x: 0
+        size: shape.shoulder
     }
 
     Shoulder {
         x: shape.width
+        size: shape.shoulder
         transform: Scale {
             xScale: -1
         }
@@ -49,8 +51,12 @@ Item {
     // Fills the corner between the top edge and the body's left side, cut
     // by a quarter circle centered on (0, shoulder).
     component Shoulder: Shape {
-        width: shape.shoulder
-        height: shape.shoulder
+        id: corner
+
+        property real size
+
+        width: corner.size
+        height: corner.size
         preferredRendererType: Shape.CurveRenderer
 
         ShapePath {
@@ -60,18 +66,18 @@ Item {
             startY: 0
 
             PathLine {
-                x: shape.shoulder
+                x: corner.size
                 y: 0
             }
             PathLine {
-                x: shape.shoulder
-                y: shape.shoulder
+                x: corner.size
+                y: corner.size
             }
             PathArc {
                 x: 0
                 y: 0
-                radiusX: shape.shoulder
-                radiusY: shape.shoulder
+                radiusX: corner.size
+                radiusY: corner.size
                 direction: PathArc.Counterclockwise
             }
         }

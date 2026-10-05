@@ -1,0 +1,47 @@
+// Material Design glyphs shipped in every Nerd Font, as `Theme.glyph`.
+
+import QtQuick
+
+QtObject {
+    readonly property string wifi: String.fromCodePoint(0xF05A9)
+    readonly property string wifiOff: String.fromCodePoint(0xF05AA)
+    readonly property string ethernet: String.fromCodePoint(0xF0200)
+    readonly property string volumeHigh: String.fromCodePoint(0xF057E)
+    readonly property string volumeMedium: String.fromCodePoint(0xF0580)
+    readonly property string volumeLow: String.fromCodePoint(0xF057F)
+    readonly property string volumeOff: String.fromCodePoint(0xF0581)
+    readonly property string bluetooth: String.fromCodePoint(0xF00AF)
+    readonly property string bluetoothConnected: String.fromCodePoint(0xF00B1)
+    readonly property string bluetoothOff: String.fromCodePoint(0xF00B2)
+    readonly property string search: String.fromCodePoint(0xF0349)
+    readonly property string settings: String.fromCodePoint(0xF0493)
+    readonly property string power: String.fromCodePoint(0xF0425)
+    readonly property string enter: String.fromCodePoint(0xF0311)
+    readonly property string tray: String.fromCodePoint(0xF01D8)
+    readonly property string play: String.fromCodePoint(0xF040A)
+    readonly property string pause: String.fromCodePoint(0xF03E4)
+    readonly property string next: String.fromCodePoint(0xF04AD)
+    readonly property string previous: String.fromCodePoint(0xF04AE)
+    readonly property string music: String.fromCodePoint(0xF0387)
+    readonly property string bell: String.fromCodePoint(0xF009A)
+    readonly property string bellOff: String.fromCodePoint(0xF009B)
+    readonly property string close: String.fromCodePoint(0xF0156)
+    readonly property string clearAll: String.fromCodePoint(0xF039F)
+    readonly property string whatsapp: String.fromCodePoint(0xF05A3)
+    readonly property string slack: String.fromCodePoint(0xF04B1)
+    readonly property string spotify: String.fromCodePoint(0xF04C7)
+
+    // Weather, keyed by Open-Meteo's WMO groups in Weather.qml.
+    readonly property string sunny: String.fromCodePoint(0xF0599)
+    readonly property string night: String.fromCodePoint(0xF0594)
+    readonly property string partlyCloudy: String.fromCodePoint(0xF0595)
+    readonly property string nightPartlyCloudy: String.fromCodePoint(0xF0F31)
+    readonly property string cloudy: String.fromCodePoint(0xF0590)
+    readonly property string fog: String.fromCodePoint(0xF0591)
+    readonly property string rainy: String.fromCodePoint(0xF0597)
+    readonly property string pouring: String.fromCodePoint(0xF0596)
+    readonly property string snowy: String.fromCodePoint(0xF0598)
+    readonly property string snowyRainy: String.fromCodePoint(0xF067F)
+    readonly property string lightning: String.fromCodePoint(0xF0593)
+    readonly property string lightningRainy: String.fromCodePoint(0xF067E)
+}

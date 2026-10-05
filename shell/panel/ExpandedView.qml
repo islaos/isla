@@ -1,11 +1,7 @@
 // The hover panel activity: clock, weather, status buttons, media, app dock, tray and notifications.
 import QtQuick
-import Quickshell
-import Quickshell.Widgets
 import qs.notifications
 import qs.pill
-import qs.services.desktop
-import qs.services.state
 import qs.services.system
 import qs.ui
 
@@ -69,70 +65,10 @@ Activity {
         height: 50
         transformOrigin: Item.Left
 
-        Column {
+        PanelHeader {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 1
-
-            Row {
-                spacing: 12
-
-                Text {
-                    id: time
-
-                    text: Clock.time
-                    font.family: Theme.font
-                    font.pixelSize: 30
-                    font.weight: Font.Bold
-                    font.letterSpacing: -0.5
-                    color: Theme.ink
-                    renderType: Text.NativeRendering
-                }
-
-                Row {
-                    // A Row's own baseline is its top; lend it the
-                    // temperature's so it sits on the clock's baseline.
-                    baselineOffset: temperature.y + temperature.baselineOffset
-                    anchors.baseline: time.baseline
-                    visible: Weather.ready
-                    spacing: 5
-
-                    Glyph {
-                        anchors.baseline: temperature.baseline
-                        size: 17
-                        color: Theme.inkDim
-                        text: Weather.glyph
-                    }
-                    Text {
-                        id: temperature
-
-                        text: Weather.temperatureLabel
-                        font.family: Theme.font
-                        font.pixelSize: 17
-                        font.features: { "tnum": 1 }
-                        color: Theme.inkDim
-                        renderType: Text.NativeRendering
-                    }
-
-                    HoverHandler {
-                        id: weatherHover
-                    }
-                }
-            }
-
-            // Doubles as the caption for whichever status button is hovered.
-            Text {
-                width: 220
-                elide: Text.ElideRight
-                text: network.hovered ? SystemStatus.networkLabel
-                    : volume.hovered ? "Volume " + SystemStatus.volumeLabel
-                    : bluetooth.hovered ? SystemStatus.bluetoothLabel
-                    : weatherHover.hovered && Weather.ready ? Weather.condition + (Weather.place ? " in " + Weather.place : "")
-                    : Clock.date
-                font.family: Theme.font
-                font.pixelSize: 13
-                color: Theme.inkDim
-                renderType: Text.NativeRendering
-            }
+            statusHovered: buttons.hovered
+            statusCaption: buttons.caption
         }
     }
 
@@ -146,37 +82,8 @@ Activity {
         height: 40
         transformOrigin: Item.Right
 
-        Row {
+        StatusButtons {
             id: buttons
-
-            spacing: 8
-
-            CircleButton {
-                id: network
-
-                label: "Network: " + SystemStatus.networkLabel
-                glyph: SystemStatus.networkGlyph
-                on: SystemStatus.online
-                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "network"])
-            }
-            CircleButton {
-                id: volume
-
-                label: "Volume " + SystemStatus.volumeLabel
-                glyph: SystemStatus.volumeGlyph
-                level: SystemStatus.audioReady && !SystemStatus.muted ? SystemStatus.volume : -1
-                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "audio"])
-
-                VolumeWheel {}
-            }
-            CircleButton {
-                id: bluetooth
-
-                label: SystemStatus.bluetoothLabel
-                glyph: SystemStatus.bluetoothGlyph
-                on: SystemStatus.bluetoothDevice !== null
-                onClicked: IslaState.noctalia(["panel-toggle", "control-center", "bluetooth"])
-            }
         }
     }
 
@@ -222,89 +129,11 @@ Activity {
         height: 40
         fromScale: 0.97
 
-        Rectangle {
+        TrayRow {
             anchors.fill: parent
-            radius: height / 2
-            color: Theme.fill
-        }
-
-        Row {
-            anchors.left: parent.left
-            anchors.leftMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
-
-            Repeater {
-                model: SystemStatus.trayItems
-
-                delegate: Item {
-                    id: trayItem
-
-                    required property var modelData
-
-                    width: 30
-                    height: 30
-
-                    // A left click on an app without a window to raise
-                    // falls back to its menu.
-                    function openMenu() {
-                        expanded.showMenu(modelData);
-                    }
-
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: width / 2
-                        color: Theme.fillHover
-                        opacity: trayMouse.containsMouse || expanded.menuItem === trayItem.modelData ? 1 : 0
-
-                        Behavior on opacity {
-                            NumberAnimation {
-                                duration: 120
-                            }
-                        }
-                    }
-
-                    IconImage {
-                        anchors.centerIn: parent
-                        implicitSize: 18
-                        source: AppIcons.tray(trayItem.modelData)
-                        asynchronous: true
-                    }
-
-                    MouseArea {
-                        id: trayMouse
-
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: event => {
-                            const item = trayItem.modelData;
-                            if (event.button === Qt.MiddleButton)
-                                item.secondaryActivate();
-                            else if (event.button === Qt.RightButton && item.hasMenu)
-                                expanded.toggleMenu(item);
-                            else if (event.button === Qt.LeftButton)
-                                Windows.activateTrayItem(item, () => trayItem.openMenu());
-                        }
-                    }
-
-                    Accessible.role: Accessible.Button
-                    Accessible.name: modelData.tooltipTitle || modelData.title || modelData.id
-                }
-            }
-        }
-
-        Text {
-            anchors.left: parent.left
-            anchors.leftMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-            visible: SystemStatus.trayItems.length === 0
-            text: "No tray apps running"
-            font.family: Theme.font
-            font.pixelSize: 13
-            color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            menuItem: expanded.menuItem
+            onShowMenuRequested: item => expanded.showMenu(item)
+            onToggleMenuRequested: item => expanded.toggleMenu(item)
         }
     }
 

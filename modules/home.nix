@@ -182,71 +182,100 @@ in
       pkgs.adwaita-icon-theme
     ];
 
-    # The island's Spotify, Slack and WhatsApp for the rest of the desktop:
-    # other launchers list them, and their links open in the island
-    # (isla-open). The island's own launcher skips isla-* entries, it lists
-    # these apps already.
-    xdg.desktopEntries = {
-      isla-spotify = {
-        name = "Spotify";
-        genericName = "Music Player";
-        exec = "${lib.getExe islaOpen} spotify %u";
-        icon = "spotify";
-        categories = [
-          "Audio"
-          "Music"
-          "Player"
-          "AudioVideo"
-        ];
-        mimeType = [ "x-scheme-handler/spotify" ];
+    xdg = {
+      # The island's Spotify, Slack and WhatsApp for the rest of the desktop:
+      # other launchers list them, and their links open in the island
+      # (isla-open). The island's own launcher skips isla-* entries, it lists
+      # these apps already.
+      desktopEntries = {
+        isla-spotify = {
+          name = "Spotify";
+          genericName = "Music Player";
+          exec = "${lib.getExe islaOpen} spotify %u";
+          icon = "spotify";
+          categories = [
+            "Audio"
+            "Music"
+            "Player"
+            "AudioVideo"
+          ];
+          mimeType = [ "x-scheme-handler/spotify" ];
+        };
+        isla-slack = {
+          name = "Slack";
+          genericName = "Team Chat";
+          exec = "${lib.getExe islaOpen} slack %u";
+          icon = "slack";
+          categories = [
+            "Network"
+            "InstantMessaging"
+          ];
+          mimeType = [ "x-scheme-handler/slack" ];
+        };
+        isla-whatsapp = {
+          name = "WhatsApp";
+          genericName = "Messenger";
+          exec = "${lib.getExe islaOpen} whatsapp %u";
+          icon = "whatsapp";
+          categories = [
+            "Network"
+            "InstantMessaging"
+          ];
+          mimeType = [ "x-scheme-handler/whatsapp" ];
+        };
+        # The default web browser: Chrome, but for the links above.
+        isla-browser = {
+          name = "Chrome (Isla links)";
+          exec = "${lib.getExe islaOpen} browser %U";
+          icon = "google-chrome";
+          noDisplay = true;
+          mimeType = [
+            "x-scheme-handler/http"
+            "x-scheme-handler/https"
+          ];
+        };
       };
-      isla-slack = {
-        name = "Slack";
-        genericName = "Team Chat";
-        exec = "${lib.getExe islaOpen} slack %u";
-        icon = "slack";
-        categories = [
-          "Network"
-          "InstantMessaging"
-        ];
-        mimeType = [ "x-scheme-handler/slack" ];
-      };
-      isla-whatsapp = {
-        name = "WhatsApp";
-        genericName = "Messenger";
-        exec = "${lib.getExe islaOpen} whatsapp %u";
-        icon = "whatsapp";
-        categories = [
-          "Network"
-          "InstantMessaging"
-        ];
-        mimeType = [ "x-scheme-handler/whatsapp" ];
-      };
-      # The default web browser: Chrome, but for the links above.
-      isla-browser = {
-        name = "Chrome (Isla links)";
-        exec = "${lib.getExe islaOpen} browser %U";
-        icon = "google-chrome";
-        noDisplay = true;
-        mimeType = [
-          "x-scheme-handler/http"
-          "x-scheme-handler/https"
-        ];
-      };
-    };
 
-    # Ahead of the apps the island replaces, and of Chrome for web links,
-    # which isla-browser falls back to. Folders (xdg-open, Chrome's
-    # Downloads, Noctalia) open in Isla Files, whose entry comes with its
-    # package (xdg.portal below).
-    xdg.mimeApps.defaultApplications = {
-      "x-scheme-handler/spotify" = "isla-spotify.desktop";
-      "x-scheme-handler/slack" = "isla-slack.desktop";
-      "x-scheme-handler/whatsapp" = "isla-whatsapp.desktop";
-      "x-scheme-handler/http" = lib.mkBefore [ "isla-browser.desktop" ];
-      "x-scheme-handler/https" = lib.mkBefore [ "isla-browser.desktop" ];
-      "inode/directory" = "isla-files.desktop";
-      "x-directory/normal" = "isla-files.desktop";
+      # Ahead of the apps the island replaces, and of Chrome for web links,
+      # which isla-browser falls back to. Folders (xdg-open, Chrome's
+      # Downloads, Noctalia) open in Isla Files, whose entry comes with its
+      # package (xdg.portal below).
+      mimeApps.defaultApplications = {
+        "x-scheme-handler/spotify" = "isla-spotify.desktop";
+        "x-scheme-handler/slack" = "isla-slack.desktop";
+        "x-scheme-handler/whatsapp" = "isla-whatsapp.desktop";
+        "x-scheme-handler/http" = lib.mkBefore [ "isla-browser.desktop" ];
+        "x-scheme-handler/https" = lib.mkBefore [ "isla-browser.desktop" ];
+        "inode/directory" = "isla-files.desktop";
+        "x-directory/normal" = "isla-files.desktop";
+      };
+
+      # Isla Files is the file manager and every app's file dialog. Its core
+      # owns org.freedesktop.FileManager1 ("Show in folder") and the portal
+      # FileChooser backend `isla` while the island runs; the package's D-Bus
+      # activation files wake the island when either is called first. The
+      # rest of the portal interfaces stay with Hyprland's and GTK's.
+      # x-d-p reads portals and this file at start: changes need a relogin
+      # (or `systemctl --user restart xdg-desktop-portal`).
+      portal = {
+        extraPortals = [ islaFiles ];
+        config.hyprland = {
+          default = [
+            "hyprland"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "isla" ];
+        };
+      };
+
+      # Screen sharing (ScreenCast) goes to Hyprland's portal, which asks
+      # through isla-share-picker. xdph reads this at start: after a change,
+      # `systemctl --user restart xdg-desktop-portal-hyprland`.
+      configFile."hypr/xdph.conf".text = ''
+        screencopy {
+          custom_picker_binary = ${lib.getExe sharePicker}
+        }
+      '';
     };
 
     programs.noctalia.settings = {
@@ -325,33 +354,6 @@ in
       "__EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json"
       "VK_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json"
     ];
-
-    # Isla Files is the file manager and every app's file dialog. Its core
-    # owns org.freedesktop.FileManager1 ("Show in folder") and the portal
-    # FileChooser backend `isla` while the island runs; the package's D-Bus
-    # activation files wake the island when either is called first. The
-    # rest of the portal interfaces stay with Hyprland's and GTK's.
-    # x-d-p reads portals and this file at start: changes need a relogin
-    # (or `systemctl --user restart xdg-desktop-portal`).
-    xdg.portal = {
-      extraPortals = [ islaFiles ];
-      config.hyprland = {
-        default = [
-          "hyprland"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "isla" ];
-      };
-    };
-
-    # Screen sharing (ScreenCast) goes to Hyprland's portal, which asks
-    # through isla-share-picker. xdph reads this at start: after a change,
-    # `systemctl --user restart xdg-desktop-portal-hyprland`.
-    xdg.configFile."hypr/xdph.conf".text = ''
-      screencopy {
-        custom_picker_binary = ${lib.getExe sharePicker}
-      }
-    '';
 
     # Spotify Connect device the island's Spotify view plays on, so music
     # does not depend on the official app being open. Logs in once with

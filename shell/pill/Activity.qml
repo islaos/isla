@@ -27,7 +27,7 @@ Item {
     // and holds it with a focus grab, like the launcher.
     property bool keyboard: false
     // True on the one activity the island is showing.
-    readonly property bool shown: parent !== null && parent.current === activity
+    readonly property bool shown: (parent as ActivityStage)?.current === activity
 
     // A click outside the island ended the focus grab of a keyboard
     // activity; it should close itself.

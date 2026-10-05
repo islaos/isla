@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The hover panel's dock: Isla's apps with badges, plus search, minimal pill, settings and power.
 import QtQuick
 import Quickshell

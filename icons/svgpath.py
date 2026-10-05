@@ -1,3 +1,4 @@
+# Minimal SVG path parser for generate.py: subpaths and baked affine transforms.
 """Minimal SVG path parser: split into subpaths and bake an affine
 (scale + translate, optional y flip) into the coordinates."""
 import re
@@ -37,6 +38,27 @@ def tokenize(d):
     return out
 
 
+def _absolute(x, y, rel, cx, cy):
+    return (x + cx, y + cy) if rel else (x, y)
+
+
+def _segment(U, a, rel, cx, cy):
+    """One non-Z command as (CMD, args) in absolute coordinates."""
+    if U in ("M", "L", "T"):
+        return (U, list(_absolute(a[0], a[1], rel, cx, cy)))
+    if U == "H":
+        return ("L", [a[0] + (cx if rel else 0), cy])
+    if U == "V":
+        return ("L", [cx, a[0] + (cy if rel else 0)])
+    if U == "A":
+        x, y = _absolute(a[5], a[6], rel, cx, cy)
+        return ("A", [*a[:5], x, y])
+    pts = list(a)  # C, S, Q
+    if rel:
+        pts = [v + (cx if j % 2 == 0 else cy) for j, v in enumerate(pts)]
+    return (U, pts)
+
+
 def parse(d):
     """Returns a list of (CMD, args) in absolute coordinates."""
     toks = tokenize(d)
@@ -56,44 +78,13 @@ def parse(d):
         U = cmd.upper()
         rel = cmd.islower()
         k = ARITY[U]
-        a = toks[i : i + k]
+        seg = _segment(U, toks[i : i + k], rel, cx, cy)
         i += k
+        res.append(seg)
+        cx, cy = seg[1][-2], seg[1][-1]
         if U == "M":
-            x, y = a
-            if rel:
-                x += cx
-                y += cy
-            res.append(("M", [x, y]))
-            cx, cy = sx, sy = x, y
+            sx, sy = cx, cy
             cmd = "l" if rel else "L"
-        elif U == "L" or U == "T":
-            x, y = a
-            if rel:
-                x += cx
-                y += cy
-            res.append((U, [x, y]))
-            cx, cy = x, y
-        elif U == "H":
-            x = a[0] + (cx if rel else 0)
-            res.append(("L", [x, cy]))
-            cx = x
-        elif U == "V":
-            y = a[0] + (cy if rel else 0)
-            res.append(("L", [cx, y]))
-            cy = y
-        elif U in ("C", "S", "Q"):
-            pts = list(a)
-            if rel:
-                pts = [v + (cx if j % 2 == 0 else cy) for j, v in enumerate(pts)]
-            res.append((U, pts))
-            cx, cy = pts[-2], pts[-1]
-        elif U == "A":
-            rx, ry, rot, large, sweep, x, y = a
-            if rel:
-                x += cx
-                y += cy
-            res.append(("A", [rx, ry, rot, large, sweep, x, y]))
-            cx, cy = x, y
     return res
 
 

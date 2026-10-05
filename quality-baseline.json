@@ -1,7 +1,6 @@
 {
   "clippy": {},
   "complexity": {
-    "icons/svgpath.py:parse": 20,
     "shell/apps/files/Files.qml:handleEvent": 18,
     "shell/apps/files/FilesView.qml:handleKey": 67,
     "shell/apps/files/FilesView.qml:handlePickKey": 24,
@@ -19,9 +18,7 @@
     "shell/apps/spotify/dev/mock-backend.js:handle": 52,
     "shell/apps/spotify/dev/mock-backend.js:play": 18,
     "shell/apps/whatsapp/WhatsApp.qml:webUrlOf": 33,
-    "shell/apps/whatsapp/web/isla.js:(anonymous)": 21,
-    "shell/services/system/Weather.qml:conditionFor": 18,
-    "shell/services/system/Weather.qml:glyphFor": 26
+    "shell/apps/whatsapp/web/isla.js:(anonymous)": 21
   },
   "deadnix": {},
   "file-size": {
@@ -44,9 +41,7 @@
     "shell/apps/spotify/setup/SetupCard.qml": 261,
     "shell/apps/whatsapp/WhatsApp.qml": 465,
     "shell/apps/whatsapp/web/isla.css": 384,
-    "shell/apps/whatsapp/web/isla.js": 525,
-    "shell/panel/ExpandedView.qml": 277,
-    "shell/services/state/IslaState.qml": 270
+    "shell/apps/whatsapp/web/isla.js": 525
   },
   "function-size": {
     "shell/apps/files/Files.qml:handleEvent": 66,
@@ -58,10 +53,7 @@
     "shell/apps/spotify/SpotifyView.qml:handleKey": 103,
     "shell/apps/spotify/dev/mock-backend.js:handle": 113
   },
-  "header": {
-    "icons/generate.py": 1,
-    "icons/svgpath.py": 1
-  },
+  "header": {},
   "loose-files": {},
   "naming": {},
   "qmllint": {
@@ -78,32 +70,10 @@
     "shell/apps/files/widgets/FileThumb.qml": 1,
     "shell/apps/slack/Slack.qml": 26,
     "shell/apps/slack/SlackView.qml": 6,
-    "shell/apps/spotify/browse/Browser.qml": 16,
-    "shell/apps/spotify/browse/ResultRow.qml": 1,
-    "shell/apps/spotify/player/NowPlaying.qml": 5,
-    "shell/apps/spotify/setup/SetupCard.qml": 5,
-    "shell/launcher/LauncherView.qml": 8,
-    "shell/notifications/NotificationHistory.qml": 7,
-    "shell/notifications/NotificationView.qml": 7,
-    "shell/panel/AppDock.qml": 7,
-    "shell/panel/ExpandedView.qml": 3,
-    "shell/panel/MediaCard.qml": 4,
-    "shell/panel/TrayMenu.qml": 12,
-    "shell/pill/Activity.qml": 1,
-    "shell/pill/CompactView.qml": 5,
-    "shell/pill/IslaWindow.qml": 2,
-    "shell/pill/WorkspaceStrip.qml": 4,
-    "shell/services/state/IslaState.qml": 37,
-    "shell/services/state/Theme.qml": 5,
-    "shell/services/system/SystemStatus.qml": 10,
-    "shell/ui/Artwork.qml": 1,
-    "shell/ui/IslaShape.qml": 7,
-    "shell/ui/Reveal.qml": 1,
-    "shell/ui/Waveform.qml": 9
+    "shell/apps/spotify/browse/Browser.qml": 15,
+    "shell/apps/spotify/setup/SetupCard.qml": 4
   },
   "rustfmt": {},
   "shellcheck": {},
-  "statix": {
-    "modules/home.nix": 3
-  }
+  "statix": {}
 }

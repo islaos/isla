@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // A tray app's menu drawn by the island, with drill-in submenus.
 import QtQuick
 import Quickshell
@@ -73,6 +75,7 @@ Item {
 
             // Back row inside a submenu, titled with the submenu's name.
             MenuRow {
+                height: root.rowHeight
                 visible: root.stack.length > 0
                 glyph: String.fromCodePoint(0xF0141) // nf-md-chevron_left
                 label: root.stack.length > 0 ? root.stack[root.stack.length - 1].text.replace(/_/g, "") : ""
@@ -111,6 +114,7 @@ Item {
                         id: entryRow
 
                         MenuRow {
+                            height: root.rowHeight
                             entry: row.modelData
                             // Mnemonic underscores ("_Quit") are for menubars.
                             label: row.modelData.text.replace(/_(?!_)/g, "")
@@ -142,7 +146,6 @@ Item {
         signal clicked
 
         width: parent ? parent.width : 0
-        height: root.rowHeight
         opacity: enabled ? 1 : 0.4
 
         Rectangle {

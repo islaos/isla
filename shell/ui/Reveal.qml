@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // Wrapper that blurs and fades content in and out as the island swaps presentations.
 import QtQuick
 import QtQuick.Effects

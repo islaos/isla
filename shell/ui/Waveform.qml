@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // Now-playing equalizer bars that bob while playing and flatten when paused.
 import QtQuick
 import qs.services.state

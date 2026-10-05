@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generates Isla's app icons (tile, mono, color) from one glyph registry.
 """Generates Isla's app icons in three styles from one glyph registry.
 
 Glyphs are drawn on a 24-unit box: Simple Icons' CC0 brand paths in

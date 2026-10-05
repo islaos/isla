@@ -236,30 +236,11 @@ Singleton {
             saved[key] = value;
     }
 
-    // The island's own apps: buttons in the hover panel and launcher
-    // results. Adding one is adding an entry here.
-    component App: QtObject {
-        required property string name
-        // Nerd Font glyph, drawn when the icon theme has no `icon`.
-        required property string glyph
-        // Icon theme name; drawn instead of the glyph when the theme has it.
-        // The hover panel's dock draws its white "isla-mono-<icon>" twin.
-        property string icon
-        readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""
-        // Keybind hint shown on hover, e.g. "Super+W".
-        property string shortcut
-        property string description
-        // Extra launcher search terms.
-        property var keywords: []
-        // Count badge on the dock button when above 0.
-        property int unread: 0
-
-        // Emitted to open the app's view on `screen` (an output name).
-        signal openRequested(string screen)
-    }
-
-    readonly property list<App> apps: [
-        App {
+    // The island's own apps (IslaApp): buttons in the hover panel and
+    // launcher results. Adding one is adding an entry here. Typed QtObject
+    // because the linter loses `list<IslaApp>` when it also lints IslaApp.qml.
+    readonly property list<QtObject> apps: [
+        IslaApp {
             name: "WhatsApp"
             glyph: Theme.glyph.whatsapp
             icon: "whatsapp"
@@ -269,7 +250,7 @@ Singleton {
             unread: root.whatsappUnread
             onOpenRequested: screen => root.openWhatsApp(screen)
         },
-        App {
+        IslaApp {
             name: "Slack"
             glyph: Theme.glyph.slack
             icon: "slack"
@@ -279,7 +260,7 @@ Singleton {
             unread: root.slackUnread
             onOpenRequested: screen => root.openSlack(screen)
         },
-        App {
+        IslaApp {
             name: "Spotify"
             glyph: Theme.glyph.spotify
             icon: "spotify"
@@ -288,7 +269,7 @@ Singleton {
             keywords: ["music", "player"]
             onOpenRequested: screen => root.openSpotify(screen)
         },
-        App {
+        IslaApp {
             name: "Files"
             glyph: String.fromCodePoint(0xF024B)
             icon: "org.gnome.Nautilus"
@@ -333,43 +314,12 @@ Singleton {
         Quickshell.execDetached(["noctalia", "msg"].concat(args));
     }
 
-    FileView {
-        id: stateFile
+    // The persisted settings; read them through the properties above and
+    // change them through the functions, not directly.
+    readonly property IslaSettings saved: IslaSettings {}
 
-        path: root.stateDir + "/state.json"
-        printErrors: false
-        // A first run has no file yet: write the defaults so the next
-        // toggle has something to update.
-        onLoadFailed: error => {
-            if (error === FileViewError.FileNotFound)
-                mkdir.running = true;
-        }
-        onAdapterUpdated: writeAdapter()
-
-        adapter: JsonAdapter {
-            id: saved
-
-            property bool reserve: false
-            property bool dnd: false
-            property bool minimal: false
-            property bool whatsappFolded: false
-            property bool whatsappRunning: false
-            property bool slackRunning: false
-            property bool slackFolded: false
-            property bool slackPillCount: true
-            property bool slackChannelBanners: true
-            property real slackZoom: 1.4
-            property string filesView: "list"
-            property string filesSort: "name"
-            property bool filesSortDesc: false
-            property bool filesHidden: false
-        }
-    }
-
-    Process {
-        id: mkdir
-
-        command: ["mkdir", "-p", root.stateDir]
-        onExited: stateFile.writeAdapter()
+    SettingsFile {
+        dir: root.stateDir
+        adapter: root.saved
     }
 }

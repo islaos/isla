@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.state
+import "wmo-codes.js" as Wmo
 
 // Current conditions from Open-Meteo (no key), every 20 minutes.
 //
@@ -33,52 +34,11 @@ Singleton {
 
     // WMO weather interpretation codes, grouped the way Open-Meteo documents them.
     function glyphFor(c, isDay) {
-        const g = Theme.glyph;
-        if (c === 0 || c === 1)
-            return isDay ? g.sunny : g.night;
-        if (c === 2)
-            return isDay ? g.partlyCloudy : g.nightPartlyCloudy;
-        if (c === 3)
-            return g.cloudy;
-        if (c === 45 || c === 48)
-            return g.fog;
-        if (c >= 51 && c <= 57)
-            return g.rainy;
-        if (c === 61 || c === 63 || c === 80 || c === 81)
-            return g.rainy;
-        if (c === 65 || c === 82)
-            return g.pouring;
-        if (c === 66 || c === 67)
-            return g.snowyRainy;
-        if ((c >= 71 && c <= 77) || c === 85 || c === 86)
-            return g.snowy;
-        if (c === 95)
-            return g.lightning;
-        if (c === 96 || c === 99)
-            return g.lightningRainy;
-        return g.cloudy;
+        return Theme.glyph[Wmo.glyphKey(c, isDay)];
     }
 
     function conditionFor(c) {
-        if (c === 0)
-            return "Clear";
-        if (c === 1)
-            return "Mostly clear";
-        if (c === 2)
-            return "Partly cloudy";
-        if (c === 3)
-            return "Overcast";
-        if (c === 45 || c === 48)
-            return "Fog";
-        if (c >= 51 && c <= 57)
-            return "Drizzle";
-        if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82))
-            return "Rain";
-        if ((c >= 71 && c <= 77) || c === 85 || c === 86)
-            return "Snow";
-        if (c >= 95)
-            return "Thunderstorm";
-        return "";
+        return Wmo.condition(c);
     }
 
     function get(url, done) {

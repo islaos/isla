@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The resting pill activity: workspaces, status and time, widening for now playing.
 import QtQuick
 import qs.services.state
@@ -53,6 +55,7 @@ Activity {
 
             MediaSlot {
                 slot: compact.artSlot
+                height: compact.implicitHeight
 
                 Artwork {
                     anchors.verticalCenter: parent.verticalCenter
@@ -103,6 +106,7 @@ Activity {
             MediaSlot {
                 visible: !compact.primary
                 slot: compact.waveSlot
+                height: compact.implicitHeight
 
                 Waveform {
                     anchors.right: parent.right
@@ -179,6 +183,7 @@ Activity {
 
             MediaSlot {
                 slot: compact.waveSlot
+                height: compact.implicitHeight
 
                 Waveform {
                     anchors.right: parent.right
@@ -227,7 +232,6 @@ Activity {
 
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
         width: slot
-        height: compact.implicitHeight
         clip: true
         opacity: slot > 0 ? 1 : 0
 

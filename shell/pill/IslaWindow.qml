@@ -41,7 +41,7 @@ PanelWindow {
     // leaves it, or a few seconds pass without the pointer coming.
     readonly property bool peeking: IslaState.peekScreen === modelData.name
 
-    readonly property Activity current: body.current
+    readonly property Activity current: body.current as Activity
     readonly property string mode: current ? current.name : "compact"
     // Open: on screen is the hover panel or anything ranked above it (the
     // launcher, an app view, any view added later), not a banner. Then a
@@ -159,15 +159,17 @@ PanelWindow {
         // The web view on screen and its page, or null.
         readonly property Item host: whatsapp.shown ? whatsapp : slack.shown ? slack : null
         readonly property var page: host === whatsapp ? WhatsApp : host === slack ? Slack : null
+        // The zoom of the web view on screen, or WhatsApp's while none is.
+        readonly property real hostFactor: host === slack ? slack.factor : whatsapp.factor
 
         open: page !== null && page.pickRequest !== null
         x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
         y: shape.bodyHeight
         width: (host || whatsapp).implicitWidth
-        trayHeight: Math.round(230 * (host || whatsapp).factor)
+        trayHeight: Math.round(230 * hostFactor)
         tray.request: page ? page.pickRequest : null
         tray.multiple: page ? page.pickMultiple : true
-        tray.factor: (host || whatsapp).factor
+        tray.factor: hostFactor
         tray.previewHost: host || whatsapp
     }
 
@@ -210,18 +212,8 @@ PanelWindow {
             onClicked: if (win.mode === "compact") win.hoverOpen = true
         }
 
-        Item {
+        ActivityStage {
             id: body
-
-            // Every Activity child, and the one on screen.
-            readonly property var activities: Array.from(children).filter(c => c.isActivity === true)
-            readonly property Activity current: {
-                let best = null;
-                for (const a of activities)
-                    if (a.wanted && (best === null || a.priority > best.priority))
-                        best = a;
-                return best;
-            }
 
             x: shape.shoulder
             width: shape.bodyWidth

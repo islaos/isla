@@ -271,6 +271,15 @@ Activity {
 
             CircleButton {
                 diameter: 30
+                quiet: !IslaState.minimal
+                on: IslaState.minimal
+                label: IslaState.minimal ? "Show full pill (Super+I)" : "Minimal pill (Super+I)"
+                // nf-md-arrow_collapse_horizontal / arrow_expand_horizontal
+                glyph: IslaState.minimal ? String.fromCodePoint(0xF084E) : String.fromCodePoint(0xF084C)
+                onClicked: IslaState.toggleMinimal()
+            }
+            CircleButton {
+                diameter: 30
                 quiet: true
                 label: "Settings"
                 glyph: Theme.glyph.settings

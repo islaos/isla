@@ -5,6 +5,8 @@ at the top center that is the bar, the app launcher, notifications, Spotify,
 WhatsApp, Slack and a file manager (Isla Files). Private flake, consumed by the
 `host-config` NixOS config as its optional `isla` input.
 
+Read `INDEX.md` first: the map of every source file, one line each.
+
 ## Layout
 
 |Path|What|
@@ -18,6 +20,10 @@ WhatsApp, Slack and a file manager (Isla Files). Private flake, consumed by the
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
 |`docs/sandbox.md`|how to test|
+|`scripts/quality/`|the quality checker (`nix run .#quality`)|
+|`quality.toml`|its settings: limits, exemptions, qmllint filters|
+|`quality-baseline.json`|known violations, which may only shrink|
+|`INDEX.md`|generated map of the source files|
 
 ## Flake outputs
 
@@ -25,8 +31,11 @@ WhatsApp, Slack and a file manager (Isla Files). Private flake, consumed by the
   `modules.isla.iconStyle` (`tile`, `mono`, `color`). Expects Hyprland and
   Noctalia (`programs.noctalia`) in the same Home Manager config.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
-- `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`, `isla-sandbox`.
-- `apps.x86_64-linux.isla-sandbox`.
+- `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`, `isla-sandbox`,
+  `quality`.
+- `apps.x86_64-linux`: `isla-sandbox`, `quality`.
+- `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
+  pre-commit hook; `nix develop` installs it.
 
 ## Testing
 
@@ -42,6 +51,37 @@ nice -n 19 nix build --max-jobs 2 --cores 4 .#isla-files .#isla-sandbox
 
 To try uncommitted changes in the real session, the user runs
 `switch --isla-local` in host-config, which builds against this checkout.
+
+## Code quality
+
+`nix run .#quality` runs every gate; CI (`.github/workflows/quality.yml`) runs
+it on pushes to `main` and `ci/*` branches and on pull requests to `main`.
+The pre-commit hook runs `quality --fast`: everything but qmllint and clippy.
+
+- Files: at most 250 code lines (tokei) and 10 files per directory (icon
+  directories exempt, see `quality.toml`).
+- Functions: at most 60 code lines and complexity 15 (lizard for Rust, JS,
+  Python; QML `function` bodies and `onFoo: { ... }` handlers too).
+- Names: `PascalCase.qml`, `snake_case.rs`, `kebab-case` for everything else.
+- Every source file starts with a one-line comment saying what it does
+  (after any shebang or pragma). `INDEX.md` is built from these; run
+  `nix run .#quality -- --write-index` after adding, moving or
+  re-describing a file.
+- Linters: qmllint, clippy, rustfmt, nixfmt, statix, deadnix, shellcheck.
+
+The ratchet: `quality-baseline.json` lists the violations that predate the
+gates. The check fails on any new violation, on a listed one getting worse,
+and on a listed one that improved while the baseline still has the old value:
+run `nix run .#quality -- --update-baseline`, which only lowers or drops
+entries. Never add to the baseline by hand; fix the code instead.
+
+Review guideline (not lintable, checked by a reviewer before merge):
+
+- One responsibility per file and component; no god components.
+- Small interfaces: few properties and functions exposed, the rest private.
+- Views depend on services (`shell/services`, the app singletons), never on
+  other concrete views' internals.
+- Split a growing file by responsibility, not by line count.
 
 ## Rules
 

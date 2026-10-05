@@ -1,0 +1,29 @@
+# Quality gates: `nix run .#quality` (see AGENTS.md, "Code quality").
+name: quality
+
+on:
+  push:
+    # ci/* branches run the gates without opening a pull request.
+    branches: [main, "ci/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Evaluate the flake
+        run: nix flake check --no-build
+      - name: Quality gates
+        run: nix run .#quality

@@ -398,7 +398,7 @@ Activity {
                     IconImage {
                         anchors.centerIn: parent
                         implicitSize: 18
-                        source: trayItem.modelData.icon
+                        source: AppIcons.tray(trayItem.modelData)
                         asynchronous: true
                     }
 

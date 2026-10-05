@@ -11,14 +11,17 @@ ClippingRectangle {
     property string source
     property string fallback: Theme.glyph.music
     property real size: 40
-    // App icons sit inset on the fill; pictures fill the tile edge to edge.
+    // App icons are tiles of their own (the Isla theme draws them so): once
+    // one loads it takes the whole square, shape included, and the fill
+    // steps aside. Pictures are cropped to the rounded tile.
     property bool icon: false
     readonly property bool loaded: image.status === Image.Ready
+    readonly property bool bare: icon && loaded
 
     implicitWidth: size
     implicitHeight: size
-    radius: Math.round(size * 0.24)
-    color: Theme.fill
+    radius: bare ? 0 : Math.round(size * 0.24)
+    color: bare ? "transparent" : Theme.fill
 
     Glyph {
         anchors.centerIn: parent
@@ -32,10 +35,11 @@ ClippingRectangle {
         id: image
 
         anchors.fill: parent
-        anchors.margins: tile.icon ? Math.round(tile.size * 0.12) : 0
         source: tile.source
-        sourceSize.width: Math.ceil(tile.size * 2)
-        sourceSize.height: Math.ceil(tile.size * 2)
+        // Icons are drawn at their exact size so the vector stays crisp;
+        // pictures load at twice it and mipmap down.
+        sourceSize.width: tile.icon ? tile.size : Math.ceil(tile.size * 2)
+        sourceSize.height: tile.icon ? tile.size : Math.ceil(tile.size * 2)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         smooth: true

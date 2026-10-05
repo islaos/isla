@@ -38,15 +38,19 @@ Singleton {
         return n.urgency === NotificationUrgency.Low ? 4000 : 6000;
     }
 
-    // A picture sent with it (an avatar, a cover), else its icon (a theme
-    // name, a path or a URL), else the desktop entry's icon. Empty when
-    // nothing resolves, so the view can draw its own fallback instead of
-    // the icon provider's missing-icon checkerboard.
+    // A picture sent with it (an avatar, a cover), else Isla's own icon for
+    // the app, else its icon (a theme name, a path or a URL), else the
+    // desktop entry's icon. Empty when nothing resolves, so the view can
+    // draw its own fallback instead of the icon provider's missing-icon
+    // checkerboard.
     function iconFor(n) {
         if (!n)
             return "";
         if (hasPicture(n))
             return n.image;
+        const own = AppIcons.lookup([n.desktopEntry, n.appName]);
+        if (own)
+            return own;
         for (const icon of [themedName(n.image), n.appIcon]) {
             if (!icon)
                 continue;

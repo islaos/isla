@@ -14,6 +14,9 @@
 // xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
 // the island draws platform widgets.
 //@ pragma Env QT_QPA_PLATFORMTHEME = xdgdesktopportal
+// App icons come from the Isla icon theme (../isla-icons, installed by Home
+// Manager), whatever theme the platform plugin would report.
+//@ pragma IconTheme Isla
 
 import QtQuick
 import Quickshell

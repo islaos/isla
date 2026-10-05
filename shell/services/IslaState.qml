@@ -56,9 +56,10 @@ Singleton {
         return first ? first.name : "";
     }
 
-    function openLauncher() {
-        const focused = Hyprland.focusedMonitor;
-        launcherScreen = focused ? focused.name : primaryScreen;
+    // On `screen` (an output name) when the caller knows it, as the hover
+    // panel does, else on the focused monitor.
+    function openLauncher(screen) {
+        launcherScreen = targetScreen(screen);
         spotifyScreen = "";
         whatsappScreen = "";
         filesScreen = "";
@@ -173,6 +174,7 @@ Singleton {
         // Nerd Font glyph, drawn when the icon theme has no `icon`.
         required property string glyph
         // Icon theme name; drawn instead of the glyph when the theme has it.
+        // The hover panel's dock draws its white "isla-mono-<icon>" twin.
         property string icon
         readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""
         // Keybind hint shown on hover, e.g. "Super+W".
@@ -180,7 +182,7 @@ Singleton {
         property string description
         // Extra launcher search terms.
         property var keywords: []
-        // Draws a dot on the button when above 0.
+        // Count badge on the dock button when above 0.
         property int unread: 0
 
         // Emitted to open the app's view on `screen` (an output name).

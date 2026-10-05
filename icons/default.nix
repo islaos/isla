@@ -64,6 +64,10 @@ runCommand "isla-icon-theme-${style}" { } ''
   mkdir -p "$theme/scalable/apps" "$theme/18x18/apps"
   cp ${./${style}/scalable}/*.svg "$theme/scalable/apps/"
   cp ${./${style}/small}/*.svg "$theme/18x18/apps/"
+  # The white glyphs again as isla-mono-<icon>, whatever the style: the
+  # island's app dock draws them on its own dark buttons.
+  for f in ${./mono/scalable}/*.svg; do cp "$f" "$theme/scalable/apps/isla-mono-''${f##*/}"; done
+  for f in ${./mono/small}/*.svg; do cp "$f" "$theme/18x18/apps/isla-mono-''${f##*/}"; done
   ${links}
   cat > "$theme/index.theme" <<'EOF'
   [Icon Theme]

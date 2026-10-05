@@ -1,4 +1,6 @@
 //@ pragma UseQApplication
+// Isla's entrypoint: the per-monitor islands, the Files core start and the `isla` IPC handler.
+//
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
 // quickshell-webengine.patch). Chromium flags:
@@ -22,11 +24,12 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.files
-import qs.services
-import qs.slack
-import qs.spotify
-import qs.whatsapp
+import qs.apps.files
+import qs.apps.slack
+import qs.apps.spotify
+import qs.apps.whatsapp
+import qs.pill
+import qs.services.state
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.

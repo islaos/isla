@@ -150,7 +150,7 @@ let
   # Isla's app icons, the GTK icon theme under Hyprland, so the island, the
   # Noctalia switcher and GTK apps all draw the same ones.
   islaIcons = pkgs.callPackage ../icons { style = cfg.iconStyle; };
-  # The core of Isla Files (../shell/files): listing, file operations,
+  # The core of Isla Files (../shell/apps/files): listing, file operations,
   # thumbnails, search, printing and scanning, spoken to over stdio.
   islaFiles = pkgs.callPackage ../packages/isla-files { };
   # Headless Hyprland harness for testing Isla away from the live session.
@@ -299,11 +299,11 @@ in
       # Restart on switch when the QML changes, like the noctalia unit does.
       X-Restart-Triggers = [ "${shell}" ];
     };
-    # The Spotify view runs shell/scripts/spotify-auth.py (OAuth PKCE); the
-    # WhatsApp view hands page notifications to notify-send; Isla Files
-    # starts isla-files. ISLA_CHROME_MAJOR is the installed Chrome's major
-    # version, which the Slack view reports: Slack warns that QtWebEngine's
-    # older Chromium will stop being supported.
+    # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
+    # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
+    # Files starts isla-files. ISLA_CHROME_MAJOR is the installed Chrome's
+    # major version, which the Slack view reports: Slack warns that
+    # QtWebEngine's older Chromium will stop being supported.
     systemd.user.services.quickshell.Service.Environment = [
       "PATH=${
         lib.makeBinPath [

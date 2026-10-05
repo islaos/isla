@@ -1,0 +1,71 @@
+// Small rounded toggle label for picker places, filters and print options.
+import QtQuick
+import qs.services.state
+import qs.ui
+
+// A small rounded label that picks something: a place, a filter, a paper
+// size. `on` raises it onto a fill, `tinted` washes it with the accent (an
+// active filter), `outline` rings it (an option that is off).
+Rectangle {
+    id: chip
+
+    property string text
+    property string glyph
+    property bool on: false
+    property bool tinted: false
+    property bool outline: false
+    property real size: 28
+    readonly property bool hovered: mouse.containsMouse
+
+    signal clicked
+
+    implicitWidth: row.implicitWidth + Math.round(size * 0.86)
+    implicitHeight: size
+    radius: height / 2
+    color: tinted ? Qt.alpha(Theme.accent, hovered ? 0.3 : 0.22) : (on ? Theme.fillHover : (hovered ? Theme.fill : "transparent"))
+    border.width: outline ? 1 : 0
+    border.color: Theme.fillHover
+    Accessible.role: Accessible.Button
+    Accessible.name: text
+
+    Row {
+        id: row
+
+        anchors.centerIn: parent
+        spacing: Math.round(chip.size * 0.2)
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: chip.glyph !== ""
+            text: chip.glyph
+            size: Math.round(chip.size * 0.54)
+            color: label.color
+        }
+
+        Text {
+            id: label
+
+            anchors.verticalCenter: parent.verticalCenter
+            text: chip.text
+            font.family: Theme.font
+            font.pixelSize: Math.round(chip.size * 0.45)
+            color: chip.on || chip.tinted || chip.outline || chip.hovered ? Theme.ink : Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    MouseArea {
+        id: mouse
+
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: chip.clicked()
+    }
+
+    Behavior on color {
+        ColorAnimation {
+            duration: 120
+        }
+    }
+}

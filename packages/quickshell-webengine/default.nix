@@ -1,5 +1,5 @@
 # Quickshell with QtWebEngine, for the island's WhatsApp view
-# (shell/whatsapp). Upstream builds the app with an empty argv, which
+# (shell/apps/whatsapp). Upstream builds the app with an empty argv, which
 # Chromium aborts on, and creates it before WebEngine can set up its
 # shared GL context; the patch fixes both behind `//@ pragma UseWebEngine`.
 # Same Qt as quickshell, so the wrapper also gains WebEngine's QML modules

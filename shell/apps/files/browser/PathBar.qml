@@ -192,7 +192,7 @@ Item {
                             keys: ["isla-files"]
                             enabled: !bar.desk.folder.isVirtual || crumb.modelData.path.startsWith("/")
                             onDropped: drag => {
-                                bar.desk.dropOn(crumb.modelData.path);
+                                bar.desk.dnd.dropOn(crumb.modelData.path);
                                 drag.accept();
                             }
                         }

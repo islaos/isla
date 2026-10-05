@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The shelf panel: files collected from anywhere, to move, copy, send or print together.
 import QtQuick
 import qs.apps.files
@@ -39,9 +41,9 @@ Rectangle {
 
         anchors.fill: parent
         keys: ["isla-files"]
-        enabled: !panel.desk.dragFromShelf
+        enabled: !panel.desk.dnd.fromShelf
         onDropped: drag => {
-            Files.shelfAdd(panel.desk.dragPaths);
+            Files.shelfAdd(panel.desk.dnd.paths);
             drag.accept();
         }
     }
@@ -168,12 +170,12 @@ Rectangle {
                 drag.onActiveChanged: {
                     if (drag.active) {
                         dragged = true;
-                        panel.desk.startDrag([row.item.path], true);
+                        panel.desk.dnd.start([row.item.path], true);
                     }
                 }
                 onReleased: mouse => {
-                    if (panel.desk.dragging)
-                        panel.desk.finishDrag(mouse.modifiers & Qt.ShiftModifier);
+                    if (panel.desk.dnd.active)
+                        panel.desk.dnd.finish(mouse.modifiers & Qt.ShiftModifier);
                 }
                 onDoubleClicked: panel.desk.quickLookEntries([row.item], 0)
             }
@@ -210,7 +212,7 @@ Rectangle {
             glyph: FileIcons.move
             text: "Move " + panel.count + " to " + panel.folderName
             enabled: panel.canDrop
-            onClicked: panel.desk.dropShelf(false)
+            onClicked: panel.desk.ops.dropShelf(false)
         }
         Row {
             width: parent.width
@@ -221,7 +223,7 @@ Rectangle {
                 glyph: FileIcons.copy
                 text: "Copy here"
                 enabled: panel.canDrop
-                onClicked: panel.desk.dropShelf(true)
+                onClicked: panel.desk.ops.dropShelf(true)
             }
             DeskButton {
                 width: (parent.width - 8) / 2

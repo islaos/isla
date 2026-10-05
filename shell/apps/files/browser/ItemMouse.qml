@@ -37,40 +37,40 @@ MouseArea {
         desk.dragProxy.y = pos.y - 14;
         desk.focusContent();
         if (mouse.button === Qt.RightButton) {
-            if (!desk.isSelected(index))
-                desk.selectOnly(index);
-            desk.openItemMenu(pos.x, pos.y);
+            if (!desk.selection.isSelected(index))
+                desk.selection.selectOnly(index);
+            desk.menus.openItemMenu(pos.x, pos.y);
             return;
         }
-        if (!(mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) && !desk.isSelected(index))
-            desk.selectOnly(index);
+        if (!(mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) && !desk.selection.isSelected(index))
+            desk.selection.selectOnly(index);
     }
 
     onClicked: mouse => {
         if (dragged || mouse.button !== Qt.LeftButton)
             return;
         if (mouse.modifiers & Qt.ControlModifier)
-            desk.toggleSelect(index);
+            desk.selection.toggle(index);
         else if (mouse.modifiers & Qt.ShiftModifier)
-            desk.selectRange(index);
+            desk.selection.selectRange(index);
         else
-            desk.selectOnly(index);
+            desk.selection.selectOnly(index);
     }
 
     onDoubleClicked: mouse => {
         if (mouse.button === Qt.LeftButton)
-            desk.openIndex(index);
+            desk.opener.openIndex(index);
     }
 
     drag.onActiveChanged: {
         if (drag.active) {
             dragged = true;
-            desk.startDrag(desk.selectedPaths(), false);
+            desk.dnd.start(desk.selection.selectedPaths(), false);
         }
     }
 
     onReleased: mouse => {
-        if (desk.dragging)
-            desk.finishDrag(mouse.modifiers & Qt.ShiftModifier);
+        if (desk.dnd.active)
+            desk.dnd.finish(mouse.modifiers & Qt.ShiftModifier);
     }
 }

@@ -1,0 +1,168 @@
+// The Desk's navigation: the folder on screen, back and forward history, reloads and what to select after them.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.browser
+
+QtObject {
+    id: root
+
+    required property FolderModel folder
+    required property DeskSelection selection
+    required property DeskRename rename
+    // The list or grid on screen, whose scroll a reload keeps.
+    property Flickable scroller: null
+    // Folder changes on disk reload the listing only while this is set.
+    property bool watching: false
+
+    // History of visited paths, newest last.
+    property var back: []
+    property var forward: []
+    // The folder this view showed last, reopened on the next open.
+    property string lastPath: ""
+    // Paths to select (and maybe rename) when the next listing arrives,
+    // after a new folder, a rename, a paste or "show in folder".
+    property var pendingPaths: []
+    property bool pendingRename: false
+    property real savedScroll: 0
+
+    // The folder is about to change: panels over the listing close.
+    signal leaving
+    // A `show` request asked for the properties of `entry`.
+    signal propertiesWanted(var entry)
+
+    readonly property Connections dirWatch: Connections {
+        target: Files
+
+        function onDirChanged(path) {
+            if (path !== root.folder.path || !root.watching)
+                return;
+            // A reload with changes resets the views and would drop the
+            // rename field; it waits for the edit to end.
+            if (root.rename.path !== "")
+                root.rename.stale = true;
+            else
+                root.refresh();
+        }
+    }
+
+    function navigate(path) {
+        if (!path)
+            return;
+        leaving();
+        rename.path = "";
+        if (path === folder.path) {
+            refresh();
+            return;
+        }
+        if (folder.path !== "") {
+            back = back.concat([folder.path]).slice(-50);
+            forward = [];
+        }
+        enter(path);
+    }
+
+    // Shows `path` without touching history.
+    function enter(path) {
+        selection.reset();
+        savedScroll = 0;
+        folder.load(path);
+        if (path.startsWith("/")) {
+            lastPath = path;
+            Files.request("watch", {
+                "paths": [path]
+            });
+        }
+    }
+
+    function goBack() {
+        if (back.length === 0)
+            return;
+        const path = back[back.length - 1];
+        back = back.slice(0, -1);
+        forward = forward.concat([folder.path]);
+        leaving();
+        enter(path);
+    }
+
+    function goForward() {
+        if (forward.length === 0)
+            return;
+        const path = forward[forward.length - 1];
+        forward = forward.slice(0, -1);
+        back = back.concat([folder.path]);
+        leaving();
+        enter(path);
+    }
+
+    function goUp() {
+        const path = folder.path;
+        if (!path.startsWith("/") || path === "/")
+            return;
+        pendingPaths = [path];
+        navigate(Files.parentOf(path));
+    }
+
+    function refresh() {
+        savedScroll = scroller ? scroller.contentY : 0;
+        folder.reload();
+    }
+
+    // Applies a `show` request (Files.showing): "folders" opens the first
+    // path; "items" opens the folder of the first with those in it
+    // selected; "properties" adds its sheet.
+    function show(request) {
+        leaving();
+        if (request.how === "folders") {
+            navigate(request.paths[0]);
+            return;
+        }
+        const dir = Files.parentOf(request.paths[0]);
+        pendingPaths = request.paths.filter(p => Files.parentOf(p) === dir);
+        navigate(dir);
+        if (request.how === "properties")
+            Files.request("stat", {
+                "path": request.paths[0]
+            }, (ok, result) => {
+                if (ok)
+                    root.propertiesWanted(result);
+            });
+    }
+
+    function showInFolder(path) {
+        pendingPaths = [path];
+        navigate(Files.parentOf(path));
+    }
+
+    // Selects `paths` once a reload lists them (a job's results, a new
+    // name), with a rename of the only one when `renaming`.
+    function reloadSelecting(paths, renaming) {
+        pendingPaths = paths;
+        if (renaming)
+            pendingRename = true;
+        refresh();
+    }
+
+    // A listing arrived: keep (or apply pending) selection and scroll.
+    function folderLoaded(reload) {
+        const index = {};
+        folder.entries.forEach((e, i) => index[e.path] = i);
+        // Pending paths not there yet (the watcher may beat the reply)
+        // keep waiting for the next listing.
+        if (pendingPaths.length && selection.selectListed(pendingPaths, index)) {
+            if (pendingRename && pendingPaths.length === 1)
+                rename.path = pendingPaths[0];
+            pendingPaths = [];
+            pendingRename = false;
+            return;
+        }
+        if (!reload)
+            return;
+        selection.keepListed(index);
+        const target = savedScroll;
+        Qt.callLater(() => {
+            const v = root.scroller;
+            if (v)
+                v.contentY = Math.min(target, Math.max(0, v.contentHeight - v.height));
+        });
+    }
+}

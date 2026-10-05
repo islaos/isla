@@ -17,7 +17,7 @@ import qs.services.state
 MouseArea {
     id: band
 
-    required property Flickable view
+    required property ItemView view
     required property var desk
     // (x, y, width, height) in content coordinates => entry indexes.
     required property var indexesIn
@@ -59,18 +59,18 @@ MouseArea {
     onPressed: mouse => {
         desk.focusContent();
         if (mouse.button === Qt.RightButton) {
-            desk.clearSelection();
+            desk.selection.clear();
             const pos = mapToItem(desk, mouse.x, mouse.y);
-            desk.openFolderMenu(pos.x, pos.y);
+            desk.menus.openFolderMenu(pos.x, pos.y);
             return;
         }
         additive = (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) !== 0;
         pressIndex = view.indexAt(mouse.x + x, mouse.y + y);
         if (pressIndex < 0) {
             if (!additive)
-                desk.clearSelection();
-        } else if (!additive && !desk.isSelected(pressIndex)) {
-            desk.selectOnly(pressIndex);
+                desk.selection.clear();
+        } else if (!additive && !desk.selection.isSelected(pressIndex)) {
+            desk.selection.selectOnly(pressIndex);
         }
         const at = mapToItem(view, mouse.x, mouse.y);
         pressX = at.x;
@@ -85,7 +85,7 @@ MouseArea {
         if (!dragging) {
             if (!bandEnabled || Math.hypot(at.x - pressX, at.y - pressY) < threshold)
                 return;
-            base = additive ? Object.assign({}, desk.selection) : ({});
+            base = additive ? Object.assign({}, desk.selection.paths) : ({});
             originX = pressX + view.contentX;
             originY = pressY + view.contentY;
             touched = "";
@@ -104,16 +104,16 @@ MouseArea {
         if (banded || mouse.button !== Qt.LeftButton || pressIndex < 0)
             return;
         if (mouse.modifiers & Qt.ControlModifier)
-            desk.toggleSelect(pressIndex);
+            desk.selection.toggle(pressIndex);
         else if (mouse.modifiers & Qt.ShiftModifier)
-            desk.selectRange(pressIndex);
+            desk.selection.selectRange(pressIndex);
         else
-            desk.selectOnly(pressIndex);
+            desk.selection.selectOnly(pressIndex);
     }
 
     onDoubleClicked: mouse => {
         if (mouse.button === Qt.LeftButton && pressIndex >= 0)
-            desk.openIndex(pressIndex);
+            desk.opener.openIndex(pressIndex);
     }
 
     // The band in content coordinates, kept inside the content.
@@ -144,7 +144,7 @@ MouseArea {
             if (entries[i])
                 next[entries[i].path] = true;
         }
-        desk.setSelection(next);
+        desk.selection.set(next);
     }
 
     // Over the rows: this area sits under them.

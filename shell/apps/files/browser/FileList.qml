@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The Desk's list view: a sortable header (name, size, modified) over one row per entry.
 import QtQuick
 import qs.apps.files
@@ -25,11 +27,20 @@ Item {
     readonly property int dateWidth: 116
 
     function dateLabel() {
-        if (desk.folder.isTrash)
+        if (root.desk.folder.isTrash)
             return "Deleted";
-        if (desk.folder.isRecent)
+        if (root.desk.folder.isRecent)
             return "Used";
         return "Modified";
+    }
+
+    function sortBy(key) {
+        if (IslaState.filesSort === key)
+            IslaState.setFilesPref("filesSortDesc", !IslaState.filesSortDesc);
+        else {
+            IslaState.setFilesPref("filesSort", key);
+            IslaState.setFilesPref("filesSortDesc", key === "modified" || key === "size");
+        }
     }
 
     Item {
@@ -93,7 +104,7 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.desk.sortBy(column.modelData.key)
+                    onClicked: root.sortBy(column.modelData.key)
                 }
             }
         }
@@ -138,9 +149,9 @@ Item {
             required property var modelData
             required property int index
             readonly property var entry: modelData
-            readonly property bool selected: root.desk.selection[entry.path] === true
-            readonly property bool current: root.desk.current === index
-            readonly property bool renaming: root.desk.renaming === entry.path
+            readonly property bool selected: root.desk.selection.paths[entry.path] === true
+            readonly property bool current: root.desk.selection.current === index
+            readonly property bool renaming: root.desk.rename.path === entry.path
 
             width: list.width
             height: 40
@@ -153,7 +164,7 @@ Item {
                 color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Qt.alpha(Theme.accent, 0.2) : (mouse.containsMouse ? Qt.alpha(Theme.ink, 0.05) : "transparent"))
                 border.width: row.current && root.desk.contentFocused ? 1 : 0
                 border.color: Qt.alpha(Theme.accent, 0.7)
-                opacity: root.desk.isCut(row.entry.path) ? 0.5 : 1
+                opacity: root.desk.ops.isCut(row.entry.path) ? 0.5 : 1
 
                 FileThumb {
                     id: icon
@@ -221,8 +232,8 @@ Item {
 
                     sourceComponent: RenameField {
                         name: row.entry.name
-                        onCommit: text => root.desk.commitRename(row.entry.path, text)
-                        onCancel: root.desk.cancelRename()
+                        onCommit: text => root.desk.rename.commit(row.entry.path, text)
+                        onCancel: root.desk.rename.cancel()
                     }
                 }
 
@@ -271,9 +282,9 @@ Item {
 
                 anchors.fill: parent
                 keys: ["isla-files"]
-                enabled: row.entry.dir && !root.desk.folder.isTrash && root.desk.dragPaths.indexOf(row.entry.path) < 0
+                enabled: row.entry.dir && !root.desk.folder.isTrash && root.desk.dnd.paths.indexOf(row.entry.path) < 0
                 onDropped: drag => {
-                    root.desk.dropOn(row.entry.path);
+                    root.desk.dnd.dropOn(row.entry.path);
                     drag.accept();
                 }
             }
@@ -281,11 +292,11 @@ Item {
     }
 
     Connections {
-        target: root.desk
+        target: root.desk.selection
 
         function onCurrentChanged() {
-            if (root.visible && root.desk.current >= 0)
-                list.positionViewAtIndex(root.desk.current, ListView.Contain);
+            if (root.visible && root.desk.selection.current >= 0)
+                list.positionViewAtIndex(root.desk.selection.current, ListView.Contain);
         }
     }
 }

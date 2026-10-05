@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 // The Desk's grid view: thumbnail tiles with names, stretched to fill each row, folders taking drops.
 import QtQuick
 import qs.apps.files.widgets
@@ -69,13 +71,13 @@ Item {
             required property var modelData
             required property int index
             readonly property var entry: modelData
-            readonly property bool selected: root.desk.selection[entry.path] === true
-            readonly property bool current: root.desk.current === index
-            readonly property bool renaming: root.desk.renaming === entry.path
+            readonly property bool selected: root.desk.selection.paths[entry.path] === true
+            readonly property bool current: root.desk.selection.current === index
+            readonly property bool renaming: root.desk.rename.path === entry.path
 
             width: grid.cellWidth
             height: grid.cellHeight
-            opacity: root.desk.isCut(entry.path) ? 0.5 : 1
+            opacity: root.desk.ops.isCut(entry.path) ? 0.5 : 1
 
             Rectangle {
                 id: ring
@@ -140,8 +142,8 @@ Item {
                     name: cell.entry.name
                     fontSize: 12
                     alignment: TextInput.AlignHCenter
-                    onCommit: text => root.desk.commitRename(cell.entry.path, text)
-                    onCancel: root.desk.cancelRename()
+                    onCommit: text => root.desk.rename.commit(cell.entry.path, text)
+                    onCancel: root.desk.rename.cancel()
                 }
             }
 
@@ -161,9 +163,9 @@ Item {
 
                 anchors.fill: parent
                 keys: ["isla-files"]
-                enabled: cell.entry.dir && !root.desk.folder.isTrash && root.desk.dragPaths.indexOf(cell.entry.path) < 0
+                enabled: cell.entry.dir && !root.desk.folder.isTrash && root.desk.dnd.paths.indexOf(cell.entry.path) < 0
                 onDropped: drag => {
-                    root.desk.dropOn(cell.entry.path);
+                    root.desk.dnd.dropOn(cell.entry.path);
                     drag.accept();
                 }
             }
@@ -171,11 +173,11 @@ Item {
     }
 
     Connections {
-        target: root.desk
+        target: root.desk.selection
 
         function onCurrentChanged() {
-            if (root.visible && root.desk.current >= 0)
-                grid.positionViewAtIndex(root.desk.current, GridView.Contain);
+            if (root.visible && root.desk.selection.current >= 0)
+                grid.positionViewAtIndex(root.desk.selection.current, GridView.Contain);
         }
     }
 }

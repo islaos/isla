@@ -1,0 +1,112 @@
+pragma ComponentBehavior: Bound
+
+// The Desk's content: the folder as a list or grid (or why it is empty), the search panel or the scanner; takes the keys.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.browser
+import qs.apps.files.scan
+import qs.apps.files.search
+import qs.services.state
+import qs.ui
+
+// A plain Item, not a FocusScope: forceActiveFocus must land on it, not
+// on whichever child had focus last (a list delegate would let ListView
+// eat the arrow keys).
+Item {
+    id: content
+
+    // The Desk (FilesView): its controllers and panels.
+    required property var desk
+    // The list or grid on screen, and the grid's columns (arrow keys).
+    readonly property Flickable activeView: IslaState.filesView === "grid" ? grid.view : list.view
+    readonly property int columns: grid.columns
+    readonly property alias search: search
+
+    // The scanner takes the keys first while it is up.
+    function scanKey(event) {
+        const scan = scanner.item as ScanView;
+        return scan !== null && scan.handleKey(event);
+    }
+
+    focus: true
+
+    Keys.onPressed: event => {
+        if (content.desk.shortcuts.handleKey(event))
+            event.accepted = true;
+    }
+
+    FileList {
+        id: list
+
+        anchors.fill: parent
+        visible: !content.desk.searching && !content.desk.scanning && active
+        active: IslaState.filesView !== "grid"
+        desk: content.desk
+        bandEnabled: !content.desk.pick.picking || content.desk.pick.many
+    }
+
+    FileGrid {
+        id: grid
+
+        anchors.fill: parent
+        visible: !content.desk.searching && !content.desk.scanning && active
+        active: IslaState.filesView === "grid"
+        desk: content.desk
+        bandEnabled: !content.desk.pick.picking || content.desk.pick.many
+    }
+
+    // Empty folder, error, or the core missing.
+    Column {
+        id: empty
+
+        readonly property FolderModel folder: content.desk.folder
+
+        anchors.centerIn: parent
+        width: Math.min(parent.width - 40, 360)
+        spacing: 8
+        visible: !content.desk.searching && !content.desk.scanning && folder.entries.length === 0 && (!folder.loading || Files.failed)
+
+        Glyph {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Files.failed || empty.folder.error !== "" ? FileIcons.info : (empty.folder.isTrash ? FileIcons.trash : FileIcons.kinds.folder)
+            size: 40
+            color: Theme.inkFaint
+        }
+        Text {
+            readonly property FolderModel folder: empty.folder
+
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            text: Files.failed ? "Files could not start its helper (isla-files)." : (folder.error !== "" ? folder.error : (folder.isTrash ? "The Trash is empty" : (folder.isRecent ? "Nothing opened recently" : "This folder is empty")))
+            font.family: Theme.font
+            font.pixelSize: 14
+            color: Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    SearchPanel {
+        id: search
+
+        anchors.fill: parent
+        visible: content.desk.searching
+        desk: content.desk
+    }
+
+    Loader {
+        id: scanner
+
+        anchors.fill: parent
+        active: content.desk.scanning
+
+        sourceComponent: ScanView {
+            folder: content.desk.folder.path.startsWith("/") && content.desk.folder.writable ? content.desk.folder.path : Files.home + "/Documents"
+            onOpenFolder: path => content.desk.navigate(path)
+            onClosed: {
+                content.desk.scanning = false;
+                content.desk.refocus();
+            }
+        }
+    }
+}

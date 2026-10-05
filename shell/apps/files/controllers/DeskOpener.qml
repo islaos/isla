@@ -1,0 +1,119 @@
+// What opening does on the Desk: enter folders, unpack archives, hand files to apps, preview, answer a pick.
+import QtQuick
+import qs.apps.files
+import qs.apps.files.browser
+
+QtObject {
+    id: root
+
+    required property FolderModel folder
+    required property DeskSelection selection
+    required property DeskHistory history
+    required property DeskOps ops
+    required property DeskPick pick
+
+    signal toast(string text)
+    // Quick Look on `files`, starting at `index`.
+    signal previewWanted(var files, int index)
+    signal propertiesWanted(var entry)
+
+    function openIndex(i) {
+        const e = folder.entries[i];
+        if (pick.picking) {
+            if (e)
+                pick.open(pick.many && !e.dir && selection.isSelected(i) ? selection.entries() : [e]);
+            return;
+        }
+        if (!e)
+            return;
+        if (e.dir && !folder.isTrash)
+            history.navigate(e.path);
+        else if (folder.isTrash)
+            propertiesWanted(e);
+        else if (isArchive(e))
+            ops.extract([e.path], "smart");
+        else
+            openPaths([e.path]);
+    }
+
+    // The selection, or the entry under the cursor when none.
+    function chosen() {
+        const entries = selection.entries();
+        if (entries.length === 0 && selection.current >= 0 && folder.entries[selection.current])
+            entries.push(folder.entries[selection.current]);
+        return entries;
+    }
+
+    function openSelection() {
+        const entries = chosen();
+        if (pick.picking) {
+            pick.open(entries);
+            return;
+        }
+        if (entries.length === 0)
+            return;
+        if (folder.isTrash) {
+            propertiesWanted(entries[0]);
+            return;
+        }
+        const dirs = entries.filter(e => e.dir);
+        const files = entries.filter(e => !e.dir && !root.isArchive(e));
+        const archives = entries.filter(e => !e.dir && root.isArchive(e));
+        if (archives.length)
+            ops.extract(archives.map(e => e.path), "smart");
+        if (files.length)
+            openPaths(files.map(e => e.path));
+        else if (dirs.length && !archives.length)
+            history.navigate(dirs[0].path);
+    }
+
+    // Archives Enter and double-click unpack instead of handing them to
+    // another app (Open with still does that).
+    function isArchive(e) {
+        return !e.dir && /\.(zip|7z|rar|tar|tgz|tbz2?|txz|tzst|gz|bz2|xz|zst)$/i.test(e.name);
+    }
+
+    function openPaths(paths, app) {
+        // Search results during a pick: files are the answer when picking
+        // files, else they show in their folder.
+        if (pick.picking) {
+            if (pick.save || pick.folders || app)
+                history.showInFolder(paths[0]);
+            else
+                pick.finish(pick.many ? paths : paths.slice(0, 1));
+            return;
+        }
+        const args = {
+            "paths": paths
+        };
+        if (app)
+            args.app = app;
+        Files.request("open", args, (ok, result) => {
+            if (!ok)
+                root.toast("Could not open: " + result);
+        });
+    }
+
+    function preview(entries, index) {
+        const files = entries.filter(e => e && !e.dir);
+        if (files.length === 0)
+            return;
+        previewWanted(files, Math.max(0, Math.min(index, files.length - 1)));
+    }
+
+    // Quick Look shows the selected files, or every file in the folder
+    // starting at the cursor when one or none is selected.
+    function previewSelection() {
+        const picked = selection.entries().filter(e => !e.dir);
+        if (picked.length > 1) {
+            const at = picked.findIndex(e => e.path === root.selection.currentPath);
+            preview(picked, Math.max(0, at));
+            return;
+        }
+        const files = folder.entries.filter(e => !e.dir);
+        const path = picked.length === 1 ? picked[0].path : selection.currentPath;
+        const at = files.findIndex(e => e.path === path);
+        if (at >= 0)
+            preview(files, at);
+    }
+}

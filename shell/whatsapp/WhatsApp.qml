@@ -6,6 +6,7 @@ import QtWebEngine
 import Quickshell
 import Quickshell.Io
 import qs.services
+import qs.files
 
 // WhatsApp Web for the island: one page shared by every monitor.
 //
@@ -19,8 +20,10 @@ import qs.services
 // palette from Theme (pushed again live on every theme change) and isla.js
 // reshapes it (the folding chat list, the Ctrl+K switcher, recent chats in
 // the header), page notifications go to the session's notification daemon
-// (the island itself), attachments open a file dialog, and links leave for
-// the default browser instead of navigating inside the pill.
+// (the island itself), attachments open the island's picker under the pill
+// (the desktop's file dialog for folders and when isla-files is missing),
+// and links leave for the default browser instead of navigating inside the
+// pill.
 Singleton {
     id: root
 
@@ -66,8 +69,14 @@ Singleton {
     readonly property string behavior: jsFile.loaded ? jsFile.text() : ""
     readonly property bool sourcesLoaded: cssFile.loaded && jsFile.loaded
 
-    // A file dialog the page asked for, until the user answers it.
+    // A file dialog the page asked for, until the user answers it, while
+    // the desktop's dialog (GTK portal) shows it: folder uploads, saves,
+    // and any request while isla-files is unavailable.
     property FileDialogRequest pendingFile: null
+    // An open request the island's own picker (files/PickerTray, under
+    // the pill) answers. The panel stays open meanwhile.
+    property FileDialogRequest pickRequest: null
+    readonly property bool pickMultiple: pickRequest !== null && pickRequest.mode === FileDialogRequest.FileModeOpenMultiple
     // The last load of the page failed (offline, DNS); the view offers a
     // retry.
     property bool failed: false
@@ -77,6 +86,9 @@ Singleton {
     // Nothing of Chromium runs before that: completing a profile starts
     // its processes, so even the profile is made here.
     function attach(frame) {
+        // The picker needs the core; starting it with the page means it is
+        // ready by the first attachment.
+        Files.start();
         if (profile === null) {
             profile = prototype.createObject(root).instance();
             profile.httpUserAgent = chromeUserAgent(profile.httpUserAgent);
@@ -196,6 +208,7 @@ Singleton {
     readonly property bool running: IslaState.whatsappRunning
     onRunningChanged: {
         if (!running && view !== null) {
+            answerPick(null);
             view.destroy();
             view = null;
             failed = false;
@@ -266,6 +279,18 @@ Singleton {
             request.dialogAccept(files.map(url => decodeURIComponent(String(url).replace(/^file:\/\//, ""))));
     }
 
+    // The island picker's answer: plain paths in pick order, or null.
+    function answerPick(paths) {
+        const request = pickRequest;
+        pickRequest = null;
+        if (request === null)
+            return;
+        if (paths === null)
+            request.dialogReject();
+        else
+            request.dialogAccept(paths);
+    }
+
     // Globs for the MIME types an <input type=file accept=...> names. An
     // unknown type shows every file rather than hide what the page takes.
     readonly property var mimeGlobs: ({
@@ -293,7 +318,14 @@ Singleton {
     function openFileDialog(request) {
         request.accepted = true;
         if (pendingFile !== null)
-            pendingFile.dialogReject();
+            answerFile(null);
+        if (pickRequest !== null)
+            answerPick(null);
+        const open = request.mode === FileDialogRequest.FileModeOpen || request.mode === FileDialogRequest.FileModeOpenMultiple;
+        if (open && Files.available) {
+            pickRequest = request;
+            return;
+        }
         pendingFile = request;
         if (request.mode === FileDialogRequest.FileModeUploadFolder) {
             folderDialog.open();

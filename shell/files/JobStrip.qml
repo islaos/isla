@@ -1,0 +1,147 @@
+import QtQuick
+import qs.components
+import qs.services
+
+// Copy, move, trash and delete jobs from `Files.jobs`: one line each with
+// what is happening, a progress bar and a cancel button. Finished jobs
+// linger for a moment (Files sweeps them) showing done or the error.
+Column {
+    id: strip
+
+    readonly property var jobs: {
+        const list = [];
+        for (const id in Files.jobs)
+            list.push(Files.jobs[id]);
+        return list.sort((a, b) => a.job - b.job);
+    }
+
+    function verb(job) {
+        const running = {
+            "copy": "Copying",
+            "move": "Moving",
+            "trash": "Moving to Trash",
+            "delete": "Deleting",
+            "restore": "Restoring",
+            "emptyTrash": "Emptying Trash"
+        };
+        const finished = {
+            "copy": "Copied",
+            "move": "Moved",
+            "trash": "Moved to Trash",
+            "delete": "Deleted",
+            "restore": "Restored",
+            "emptyTrash": "Emptied Trash"
+        };
+        const files = job.totalFiles > 0 ? job.totalFiles + (job.totalFiles === 1 ? " file" : " files") : "";
+        switch (job.state) {
+        case "done":
+            return (finished[job.kind] || "Done") + (files && job.kind !== "emptyTrash" ? " " + files : "");
+        case "failed":
+            return (running[job.kind] || "Job") + " failed: " + job.error;
+        case "cancelled":
+            return (running[job.kind] || "Job") + " cancelled";
+        case "conflict":
+            return (running[job.kind] || "Working") + ": waiting for an answer";
+        default:
+            {
+                const at = job.totalFiles > 1 ? " " + Math.min(job.files + 1, job.totalFiles) + " of " + files : (job.current ? " " + Files.baseName(job.current) : "");
+                return (running[job.kind] || "Working") + at;
+            }
+        }
+    }
+
+    function fraction(job) {
+        if (job.state === "done")
+            return 1;
+        if (job.totalBytes > 0)
+            return job.bytes / job.totalBytes;
+        if (job.totalFiles > 0)
+            return job.files / job.totalFiles;
+        return 0;
+    }
+
+    spacing: 2
+    visible: jobs.length > 0
+
+    Repeater {
+        model: strip.jobs
+
+        Item {
+            id: line
+
+            required property var modelData
+            readonly property var job: modelData
+            readonly property bool active: job.state === "running" || job.state === "conflict"
+
+            width: strip.width
+            height: 34
+
+            Glyph {
+                id: mark
+
+                x: 14
+                anchors.verticalCenter: parent.verticalCenter
+                text: line.job.state === "done" ? FileIcons.check : (line.job.state === "failed" ? FileIcons.close : (line.job.kind === "trash" ? FileIcons.trash : FileIcons.copy))
+                size: 15
+                color: line.job.state === "failed" ? Theme.danger : (line.job.state === "done" ? Theme.accent : Theme.inkDim)
+            }
+
+            Text {
+                id: label
+
+                anchors.left: mark.right
+                anchors.leftMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, parent.width * 0.5)
+                text: strip.verb(line.job)
+                elide: Text.ElideRight
+                font.family: Theme.font
+                font.pixelSize: 12
+                color: line.job.state === "failed" ? Theme.danger : Theme.ink
+                renderType: Text.NativeRendering
+            }
+
+            Rectangle {
+                id: track
+
+                anchors.left: label.right
+                anchors.leftMargin: 14
+                anchors.right: cancel.left
+                anchors.rightMargin: 10
+                anchors.verticalCenter: parent.verticalCenter
+                height: 4
+                radius: 2
+                color: Theme.fill
+                visible: line.job.state !== "failed"
+
+                Rectangle {
+                    width: parent.width * Math.max(0, Math.min(1, strip.fraction(line.job)))
+                    height: parent.height
+                    radius: 2
+                    color: Theme.accent
+
+                    Behavior on width {
+                        NumberAnimation {
+                            duration: 200
+                        }
+                    }
+                }
+            }
+
+            IconButton {
+                id: cancel
+
+                anchors.right: parent.right
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                diameter: 26
+                glyph: FileIcons.close
+                label: "Cancel"
+                visible: line.active
+                onClicked: Files.request("cancel", {
+                    "job": line.job.job
+                })
+            }
+        }
+    }
+}

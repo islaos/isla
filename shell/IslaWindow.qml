@@ -8,6 +8,7 @@ import qs.services
 import qs.spotify
 import qs.views
 import qs.whatsapp
+import qs.files
 
 // One island per monitor. The layer surface is a fixed transparent canvas
 // big enough for the largest state, so the compositor never resizes it while
@@ -48,15 +49,24 @@ PanelWindow {
 
     screen: modelData
     anchors.top: true
-    // Room for the largest state (WhatsApp) and the shadow under it.
-    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80)
-    implicitHeight: Math.max(520, whatsapp.implicitHeight + 48)
+    // Room for the largest state (Files or WhatsApp) and the shadow under it.
+    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80, files.implicitWidth + 80)
+    // WhatsApp counts its picker tray hanging under it.
+    implicitHeight: Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
     exclusiveZone: IslaState.reserve ? compactHeight : 0
+    // The pill, and the picker's neck and body while they are out.
     mask: Region {
         item: shape
+
+        Region {
+            item: pick.visible ? pick.neckItem : null
+        }
+        Region {
+            item: pick.visible ? pick.bodyItem : null
+        }
     }
 
     WlrLayershell.namespace: "isla"
@@ -115,6 +125,32 @@ PanelWindow {
         opacity: 0.55 * Math.max(0, Math.min(1, (heightSpring.value - win.compactHeight) / 40))
     }
 
+    // WhatsApp's file picker: a second body budding under the pill while
+    // the page waits for files (WhatsApp.pickRequest). Part of this
+    // surface, so the focus grab and the input mask cover it too; drawn
+    // before the pill so the neck tucks under its edge.
+    PickBud {
+        id: pick
+
+        open: whatsapp.shown && WhatsApp.pickRequest !== null
+        x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
+        y: shape.bodyHeight
+        width: whatsapp.implicitWidth
+        trayHeight: Math.round(230 * whatsapp.factor)
+        tray.request: WhatsApp.pickRequest
+        tray.multiple: WhatsApp.pickMultiple
+        tray.factor: whatsapp.factor
+        tray.previewHost: whatsapp
+    }
+
+    Connections {
+        target: pick.tray
+
+        function onAnswered(paths) {
+            WhatsApp.answerPick(paths);
+        }
+    }
+
     IslaShape {
         id: shape
 
@@ -164,8 +200,8 @@ PanelWindow {
             clip: true
 
             // The states, by priority: compact 0 (always wanted), track
-            // peek 30, volume OSD 40, expanded 50, notification 90, Spotify
-            // and WhatsApp 95 (never open together), launcher 100. A
+            // peek 30, volume OSD 40, expanded 50, notification 90, Spotify,
+            // WhatsApp and Files 95 (never open together), launcher 100. A
             // transient display ranks under the hover panel so it never
             // yanks the panel away from the pointer.
 
@@ -221,6 +257,14 @@ PanelWindow {
             // activity like Spotify; the page stays loaded while hidden.
             WhatsAppView {
                 id: whatsapp
+
+                output: win.modelData
+                picker: pick.tray
+            }
+
+            // Isla Files, opened from IPC (toggleFiles, Super+E).
+            FilesView {
+                id: files
 
                 output: win.modelData
             }

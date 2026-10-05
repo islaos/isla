@@ -10,7 +10,8 @@
 //   scrolling off by default, which makes every page jump line by line.
 //@ pragma UseWebEngine
 //@ pragma Env QTWEBENGINE_CHROMIUM_FLAGS = --blink-settings=preferredColorScheme=0 --enable-features=SharedArrayBuffer --enable-smooth-scrolling
-// Attachment pickers for WhatsApp are the desktop's own (GTK, through
+// WhatsApp attachments open Isla Files' own picker; folder uploads, saves
+// and a missing isla-files fall back to the desktop's dialog (GTK, through
 // xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
 // the island draws platform widgets.
 //@ pragma Env QT_QPA_PLATFORMTHEME = xdgdesktopportal
@@ -102,6 +103,20 @@ ShellRoot {
         // Stops the background WhatsApp page until the next open.
         function quitWhatsApp(): void {
             IslaState.quitWhatsApp();
+        }
+
+        // Isla Files (the file manager) on the focused monitor. Bound to
+        // Super+E.
+        function toggleFiles(): void {
+            IslaState.toggleFiles();
+        }
+
+        function openFiles(): void {
+            IslaState.openFiles();
+        }
+
+        function closeFiles(): void {
+            IslaState.closeFiles();
         }
     }
 }

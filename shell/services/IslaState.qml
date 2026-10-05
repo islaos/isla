@@ -21,6 +21,8 @@ Singleton {
     property string spotifyScreen: ""
     // Output the WhatsApp view is open on; empty when closed.
     property string whatsappScreen: ""
+    // Output the Files view is open on; empty when closed.
+    property string filesScreen: ""
 
     // Persisted in $XDG_STATE_HOME/isla/state.json.
     // Off: the island floats over windows like Apple's. On: Hyprland keeps
@@ -32,6 +34,12 @@ Singleton {
     readonly property bool minimal: saved.minimal
     // WhatsApp's chat list folded away (Ctrl+B in the page).
     readonly property bool whatsappFolded: saved.whatsappFolded
+    // Files: "list" or "grid", the sort key ("name", "modified", "size",
+    // "kind"), its direction, and whether hidden files show.
+    readonly property string filesView: saved.filesView
+    readonly property string filesSort: saved.filesSort
+    readonly property bool filesSortDesc: saved.filesSortDesc
+    readonly property bool filesHidden: saved.filesHidden
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 
@@ -53,6 +61,7 @@ Singleton {
         launcherScreen = focused ? focused.name : primaryScreen;
         spotifyScreen = "";
         whatsappScreen = "";
+        filesScreen = "";
         launcherOpen = true;
     }
 
@@ -86,6 +95,7 @@ Singleton {
     function openSpotify(screen) {
         launcherOpen = false;
         whatsappScreen = "";
+        filesScreen = "";
         spotifyScreen = targetScreen(screen);
     }
 
@@ -111,6 +121,7 @@ Singleton {
     function openWhatsApp(screen) {
         launcherOpen = false;
         spotifyScreen = "";
+        filesScreen = "";
         saved.whatsappRunning = true;
         whatsappScreen = targetScreen(screen);
     }
@@ -129,6 +140,30 @@ Singleton {
     function quitWhatsApp() {
         whatsappScreen = "";
         saved.whatsappRunning = false;
+    }
+
+    // Files on `screen` (an output name), or on the focused monitor.
+    function openFiles(screen) {
+        launcherOpen = false;
+        spotifyScreen = "";
+        whatsappScreen = "";
+        filesScreen = targetScreen(screen);
+    }
+
+    function closeFiles() {
+        filesScreen = "";
+    }
+
+    function toggleFiles() {
+        if (filesScreen !== "")
+            closeFiles();
+        else
+            openFiles();
+    }
+
+    function setFilesPref(key, value) {
+        if (saved[key] !== value)
+            saved[key] = value;
     }
 
     // The island's own apps: buttons in the hover panel and launcher
@@ -171,6 +206,15 @@ Singleton {
             description: "Music in the island"
             keywords: ["music", "player"]
             onOpenRequested: screen => root.openSpotify(screen)
+        },
+        App {
+            name: "Files"
+            glyph: String.fromCodePoint(0xF024B)
+            icon: "org.gnome.Nautilus"
+            shortcut: "Super+E"
+            description: "Browse, search and print files"
+            keywords: ["files", "folders", "documents"]
+            onOpenRequested: screen => root.openFiles(screen)
         }
     ]
 
@@ -229,6 +273,10 @@ Singleton {
             property bool minimal: false
             property bool whatsappFolded: false
             property bool whatsappRunning: false
+            property string filesView: "list"
+            property string filesSort: "name"
+            property bool filesSortDesc: false
+            property bool filesHidden: false
         }
     }
 

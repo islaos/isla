@@ -28,20 +28,41 @@ Activity {
 
     name: "whatsapp"
     priority: 95
-    // While a file dialog is up the panel tucks back into the pill: the
-    // dialog is a normal window, under the island's layer, so the open
-    // panel would cover it and a click in it would count as outside.
-    // Answering it brings the same page back.
+    // While the desktop's file dialog is up (folder uploads, or no
+    // isla-files) the panel tucks back into the pill: that dialog is a
+    // normal window, under the island's layer, so the open panel would
+    // cover it and a click in it would count as outside. Answering it
+    // brings the same page back. The island's own picker hangs under the
+    // panel instead, so the panel stays.
     keyboard: true
     radius: 28
     wanted: IslaState.whatsappScreen === output.name && WhatsApp.pendingFile === null
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
-    onDismissRequested: IslaState.closeWhatsApp()
+    // A click outside the island also cancels the picker.
+    onDismissRequested: {
+        WhatsApp.answerPick(null);
+        IslaState.closeWhatsApp();
+    }
+
+    // The picker body under the pill (IslaWindow sets it): it has the
+    // keyboard while it is up, and the page gets it back after.
+    property Item picker: null
+    readonly property bool picking: shown && WhatsApp.pickRequest !== null
+    onPickingChanged: {
+        if (picking && picker)
+            picker.forceActiveFocus();
+        else if (shown && WhatsApp.view !== null)
+            WhatsApp.view.forceActiveFocus();
+    }
 
     onShownChanged: {
         if (shown)
             WhatsApp.attach(frame).forceActiveFocus();
+        else
+            // Hidden (Super+W, another view) with the picker up: the page
+            // gets its cancel instead of waiting unseen.
+            WhatsApp.answerPick(null);
     }
 
     // Running in the background (opened before, not quit): the primary

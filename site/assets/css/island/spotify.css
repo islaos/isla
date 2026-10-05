@@ -1,0 +1,95 @@
+/* The Spotify player: track text, progress bar and the transport and volume controls. */
+.i-spotify {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 14px;
+  gap: 12px;
+}
+.i-s-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.i-s-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.i-s-text b {
+  font-size: 17px;
+}
+.i-s-text span {
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+.i-s-text small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+.i-s-like {
+  font-size: 17px;
+  margin-right: 8px;
+}
+.i-s-progress {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 0;
+  font-size: 12px;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.i-s-progress span:last-child {
+  text-align: right;
+}
+.i-s-progress .i-bar {
+  margin: 0 4px 0 0;
+}
+.i-s-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 17px;
+}
+.i-s-side {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-left: 4px;
+}
+.i-s-vol {
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0;
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+.i-bar-vol {
+  width: 78px;
+}
+.i-s-center {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.i-s-center > .ig:first-child,
+.i-s-center > .ig:last-child {
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+.i-s-play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #000;
+  font-size: 20px;
+}

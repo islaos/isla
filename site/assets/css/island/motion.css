@@ -1,0 +1,26 @@
+/* Reduced motion: drops the island's transitions and freezes the music wave. */
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .is-shown .rv,
+  .i-slot,
+  .has-media .i-slot,
+  .i-ws-cell,
+  .i-l-action,
+  .i-m-row,
+  .i-tray-app,
+  .wa-list,
+  .is-folded .wa-list,
+  .wa-thread,
+  .wa-sheet,
+  .wa-sheet-back,
+  .has-sheet .wa-sheet-back {
+    transition: none;
+  }
+  .i-wave i {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+  .i-wave i:nth-child(2n) {
+    transform: scaleY(0.35);
+  }
+}

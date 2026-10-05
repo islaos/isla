@@ -1,0 +1,100 @@
+/* The compact pill: status, clock, media slots and the workspace cells with their lens. */
+.i-compact {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.i-c-left,
+.i-c-right {
+  display: flex;
+  align-items: center;
+}
+.i-c-middle {
+  width: 56px;
+  flex: none;
+}
+.i-c-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink-dim);
+  margin-right: 9px;
+}
+.i-c-status .i-faint {
+  font-size: 13px;
+}
+.i-c-clock {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.i-slot {
+  display: inline-flex;
+  align-items: center;
+  width: 0;
+  height: 32px;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width 240ms var(--out-cubic),
+    opacity 240ms var(--out-cubic);
+}
+.i-slot-wave {
+  justify-content: flex-end;
+}
+.has-media .i-slot {
+  width: 28px;
+  opacity: 1;
+  transition:
+    width 320ms var(--out-cubic),
+    opacity 320ms var(--out-cubic);
+}
+.isla-still-slots .i-slot {
+  transition: none !important;
+}
+
+.i-ws {
+  position: relative;
+  display: inline-flex;
+  gap: 1px;
+  height: 20px;
+}
+.i-ws-lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+.i-ws-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 700 13px/1 'Isla Heros', 'TeX Gyre Heros', sans-serif;
+  color: var(--ink-dim);
+  transition: color 160ms var(--out-cubic);
+}
+.i-ws-cell.is-active {
+  color: var(--on-accent);
+}
+button.i-ws-cell {
+  cursor: pointer;
+}
+button.i-ws-cell:hover:not(.is-active) {
+  color: var(--ink);
+}
+button.i-ws-cell:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}

@@ -1,0 +1,88 @@
+/* The tray menu: tray app buttons and the menu rows that open from them. */
+.i-tray-app {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px -7px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: background-color 100ms var(--out-cubic);
+}
+.i-tray-app:hover,
+.i-tray-app[aria-expanded='true'] {
+  background: var(--fill-hover);
+}
+.i-tray-app:focus-visible,
+.i-m-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.i-expanded.has-menu .i-history,
+.i-menu-host:empty {
+  display: none;
+}
+.i-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--fill);
+  transform-origin: 50% 0;
+}
+.is-shown .rv.is-entering {
+  opacity: 0;
+  transform: scale(var(--from, 0.94));
+  filter: blur(7px);
+  transition: none;
+}
+.i-m-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 13px/1 'Isla Heros', 'TeX Gyre Heros', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms linear;
+}
+.i-m-row:hover {
+  background: var(--fill-hover);
+}
+.i-m-row.is-bold {
+  font-weight: 700;
+}
+.i-m-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.i-m-lead {
+  font-size: 16px;
+  color: var(--ink-dim);
+}
+.i-m-trail {
+  font-size: 15px;
+  color: var(--ink-faint);
+}
+.i-m-trail.is-on {
+  color: var(--accent);
+}
+.i-m-sep {
+  height: 9px;
+  margin: 0 12px;
+  background: linear-gradient(var(--fill), var(--fill)) center / 100% 1px no-repeat;
+}

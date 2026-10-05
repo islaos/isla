@@ -10,7 +10,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 src=${1:-$(fc-list : file family style | grep 'JetBrainsMono Nerd Font Propo' | grep 'style=Regular' | head -1 | cut -d: -f1)}
 [ -f "$src" ] || { echo "JetBrainsMono Nerd Font Propo Regular not found; pass its path" >&2; exit 1; }
 
-codes=$(grep -o "'\\\\u{F[0-9A-F]*}'" "$here/../js/island.js" | grep -o 'F[0-9A-F]*' | sort -u | sed 's/^/U+/' | paste -sd, -)
+codes=$(grep -o "'\\\\u{F[0-9A-F]*}'" "$here/../js/island/glyphs.js" | grep -o 'F[0-9A-F]*' | sort -u | sed 's/^/U+/' | paste -sd, -)
 
 nix shell --impure --expr \
   '(builtins.getFlake "nixpkgs").legacyPackages.${builtins.currentSystem}.python3.withPackages (p: [ p.fonttools p.brotli ])' \

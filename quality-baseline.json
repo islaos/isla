@@ -1,38 +1,13 @@
 {
   "clippy": {},
-  "complexity": {
-    "shell/apps/files/Files.qml:handleEvent": 18,
-    "shell/apps/files/FilesView.qml:handleKey": 67,
-    "shell/apps/files/FilesView.qml:handlePickKey": 24,
-    "shell/apps/files/FilesView.qml:openItemMenu": 25,
-    "shell/apps/files/jobs/JobStrip.qml:verb": 16,
-    "shell/apps/files/sheets/ContextMenu.qml:onPressed": 17
-  },
+  "complexity": {},
   "deadnix": {},
-  "file-size": {
-    "shell/apps/files/Files.qml": 475,
-    "shell/apps/files/FilesView.qml": 2132,
-    "shell/apps/files/browser/Sidebar.qml": 254
-  },
-  "function-size": {
-    "shell/apps/files/Files.qml:handleEvent": 66,
-    "shell/apps/files/FilesView.qml:handleKey": 159,
-    "shell/apps/files/FilesView.qml:openFolderMenu": 83,
-    "shell/apps/files/FilesView.qml:openItemMenu": 149
-  },
+  "file-size": {},
+  "function-size": {},
   "header": {},
   "loose-files": {},
   "naming": {},
-  "qmllint": {
-    "shell/apps/files/browser/FileGrid.qml": 17,
-    "shell/apps/files/browser/FileList.qml": 38,
-    "shell/apps/files/browser/RubberBand.qml": 1,
-    "shell/apps/files/browser/Sidebar.qml": 8,
-    "shell/apps/files/jobs/JobStrip.qml": 3,
-    "shell/apps/files/sheets/MenuPanel.qml": 9,
-    "shell/apps/files/shelf/ShelfPanel.qml": 9,
-    "shell/apps/files/widgets/FileThumb.qml": 1
-  },
+  "qmllint": {},
   "rustfmt": {},
   "shellcheck": {},
   "statix": {}

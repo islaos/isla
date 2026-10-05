@@ -5,7 +5,8 @@ stop the `quickshell` service, move the real pointer, or `hyprctl reload` the
 user's Hyprland. The sandbox is a headless Hyprland of its own with monitors
 DP-2 (2560x1440 at 0,0) and DP-4 (1920x1080 at 2560,0), a private D-Bus
 session and XDG dirs under `/tmp/isla-XXXXXX`. It runs the same Quickshell
-binary and environment as the service, with `-p <config dir>`.
+binary and environment as the service, minus the service's NVIDIA pins
+(`__EGL_VENDOR_LIBRARY_FILENAMES`, `VK_DRIVER_FILES`), with `-p <config dir>`.
 
 `isla-sandbox` is on PATH after `switch`. From a worktree that changes it:
 `nix run .#isla-sandbox -- <command>`.

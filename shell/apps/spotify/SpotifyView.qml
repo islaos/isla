@@ -76,55 +76,51 @@ Item {
     function handleKey(event, inField) {
         if (mode === "setup")
             return setup.handleKey(event);
-
-        const key = event.key;
-        const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
         const shift = (event.modifiers & Qt.ShiftModifier) !== 0;
-        const alt = (event.modifiers & Qt.AltModifier) !== 0;
-        const enter = key === Qt.Key_Return || key === Qt.Key_Enter;
-
-        if (ctrl) {
-            if (key === Qt.Key_Right)
-                Spotify.next();
-            else if (key === Qt.Key_Left)
-                Spotify.previous();
-            else if (key === Qt.Key_Up)
-                Spotify.setVolume(Spotify.volume + 5);
-            else if (key === Qt.Key_Down)
-                Spotify.setVolume(Spotify.volume - 5);
-            else if (key === Qt.Key_S)
-                Spotify.toggleShuffle();
-            else if (key === Qt.Key_R)
-                Spotify.cycleRepeat();
-            else if (key === Qt.Key_L)
-                Spotify.toggleLike();
-            else if (key === Qt.Key_Space)
-                Spotify.togglePlay();
-            else if (key === Qt.Key_F)
-                openSearch();
-            else if (key === Qt.Key_N || key === Qt.Key_J)
-                moveOrBrowse(1);
-            else if (key === Qt.Key_P || key === Qt.Key_K)
-                moveOrBrowse(-1);
-            else if (enter && browsing)
-                browser.queueSelected();
-            else
-                return false;
-            return true;
-        }
-
-        if (key === Qt.Key_Escape) {
+        if ((event.modifiers & Qt.ControlModifier) !== 0)
+            return handleCtrlKey(event.key);
+        if (event.key === Qt.Key_Escape) {
             stepBack(inField);
             return true;
         }
+        if (handleNavKey(event.key, shift))
+            return true;
+        return !inField && handlePlainKey(event, shift);
+    }
+
+    // Ctrl shortcuts work everywhere, the search field included.
+    function handleCtrlKey(key) {
+        const actions = {
+            [Qt.Key_Right]: () => Spotify.next(),
+            [Qt.Key_Left]: () => Spotify.previous(),
+            [Qt.Key_Up]: () => Spotify.setVolume(Spotify.volume + 5),
+            [Qt.Key_Down]: () => Spotify.setVolume(Spotify.volume - 5),
+            [Qt.Key_S]: () => Spotify.toggleShuffle(),
+            [Qt.Key_R]: () => Spotify.cycleRepeat(),
+            [Qt.Key_L]: () => Spotify.toggleLike(),
+            [Qt.Key_Space]: () => Spotify.togglePlay(),
+            [Qt.Key_F]: () => openSearch(),
+            [Qt.Key_N]: () => moveOrBrowse(1),
+            [Qt.Key_J]: () => moveOrBrowse(1),
+            [Qt.Key_P]: () => moveOrBrowse(-1),
+            [Qt.Key_K]: () => moveOrBrowse(-1)
+        };
+        const action = actions[key];
+        if (action) {
+            action();
+            return true;
+        }
+        if ((key === Qt.Key_Return || key === Qt.Key_Enter) && browsing) {
+            browser.queueSelected();
+            return true;
+        }
+        return false;
+    }
+
+    // Keys that move and act, also while the search field has focus.
+    function handleNavKey(key, shift) {
         if (key === Qt.Key_Tab || key === Qt.Key_Backtab) {
-            if (!browsing) {
-                browsing = true;
-                browser.setSection(key === Qt.Key_Backtab ? "devices" : "playlists");
-            } else {
-                browser.cycleSection(key === Qt.Key_Backtab || shift ? -1 : 1);
-            }
-            content.forceActiveFocus();
+            switchList(key === Qt.Key_Backtab, shift);
             return true;
         }
         if (key === Qt.Key_Down || key === Qt.Key_Up) {
@@ -135,7 +131,7 @@ Item {
             browser.move(key === Qt.Key_PageDown ? 5 : -5);
             return true;
         }
-        if (enter) {
+        if (key === Qt.Key_Return || key === Qt.Key_Enter) {
             if (!browsing)
                 Spotify.togglePlay();
             else if (shift)
@@ -144,23 +140,18 @@ Item {
                 browser.activate();
             return true;
         }
-        if (inField)
-            return false;
+        return false;
+    }
 
+    // Keys the search field would otherwise take: Space, arrows, Backspace, typing.
+    function handlePlainKey(event, shift) {
+        const key = event.key;
         if (key === Qt.Key_Space) {
             Spotify.togglePlay();
             return true;
         }
         if (key === Qt.Key_Left || key === Qt.Key_Right) {
-            const forward = key === Qt.Key_Right;
-            if (browsing && !shift) {
-                if (forward)
-                    browser.open(browser.selected);
-                else
-                    browser.back();
-            } else {
-                Spotify.seekBy(forward ? 10000 : -10000);
-            }
+            stepSideways(key === Qt.Key_Right, shift);
             return true;
         }
         if (key === Qt.Key_Backspace) {
@@ -174,11 +165,35 @@ Item {
             openSearch("");
             return true;
         }
+        const alt = (event.modifiers & Qt.AltModifier) !== 0;
         if (event.text !== "" && !alt && event.text.charCodeAt(0) >= 32) {
             openSearch(event.text);
             return true;
         }
         return false;
+    }
+
+    // Tab opens the library (Backtab: devices), then cycles its lists.
+    function switchList(backtab, shift) {
+        if (!browsing) {
+            browsing = true;
+            browser.setSection(backtab ? "devices" : "playlists");
+        } else {
+            browser.cycleSection(backtab || shift ? -1 : 1);
+        }
+        content.forceActiveFocus();
+    }
+
+    // Left/Right: back and open while browsing, otherwise (or with Shift) seek 10 s.
+    function stepSideways(forward, shift) {
+        if (browsing && !shift) {
+            if (forward)
+                browser.open(browser.selected);
+            else
+                browser.back();
+        } else {
+            Spotify.seekBy(forward ? 10000 : -10000);
+        }
     }
 
     function moveOrBrowse(delta) {

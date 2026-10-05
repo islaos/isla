@@ -29,6 +29,12 @@ Singleton {
     readonly property string queue: String.fromCodePoint(0xF0411)
     readonly property string alert: String.fromCodePoint(0xF05D6)
     readonly property string external: String.fromCodePoint(0xF03CC)
+    readonly property string search: String.fromCodePoint(0xF0349)
+    readonly property string enter: String.fromCodePoint(0xF0311)
+    readonly property string volumeHigh: String.fromCodePoint(0xF057E)
+    readonly property string volumeMedium: String.fromCodePoint(0xF0580)
+    readonly property string volumeLow: String.fromCodePoint(0xF057F)
+    readonly property string volumeOff: String.fromCodePoint(0xF0581)
 
     function forDevice(type) {
         return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker;

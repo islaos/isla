@@ -161,7 +161,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     size: 13
                     color: Theme.inkDim
-                    text: Theme.glyph.enter
+                    text: Icons.enter
                 }
             }
 

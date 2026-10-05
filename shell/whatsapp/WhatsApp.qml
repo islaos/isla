@@ -82,6 +82,7 @@ Singleton {
             profile.httpUserAgent = chromeUserAgent(profile.httpUserAgent);
             profile.presentNotification.connect(present);
             profile.downloadRequested.connect(download => download.accept());
+            grantNotifications();
         }
         if (view === null)
             view = viewComponent.createObject(frame);
@@ -305,15 +306,26 @@ Singleton {
         fileDialog.open();
     }
 
-    // Calls and voice notes need the microphone and camera, and WhatsApp
-    // asks for notifications once. Granted for the app's own origin only;
-    // with the profile's permission store they are asked once per install.
+    // Calls and voice notes need the microphone and camera. Granted for the
+    // app's own origin only; with the profile's permission store they are
+    // asked once per install.
     function answerPermission(permission) {
         const wanted = [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite];
         if (wanted.includes(permission.permissionType) && hostOf(permission.origin) === homeHost)
             permission.grant();
         else
             permission.deny();
+    }
+
+    // WhatsApp asks for notifications only from a one-time opt-in dialog and
+    // its "Turn on desktop notifications" butterbar (which isla.css hides
+    // with the other notices), and while Notification.permission is not
+    // "granted" it drops every message banner. So the app's origin is
+    // granted up front, before the page loads.
+    function grantNotifications() {
+        const permission = profile.queryPermission(home, WebEnginePermission.PermissionType.Notifications);
+        if (permission.state !== WebEnginePermission.State.Granted)
+            permission.grant();
     }
 
     Component {

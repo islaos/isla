@@ -2,20 +2,13 @@
   "clippy": {},
   "complexity": {},
   "deadnix": {},
-  "file-size": {
-    "site/assets/css/site.css": 1168,
-    "site/assets/js/site.js": 1243
-  },
-  "function-size": {
-    "site/assets/js/site.js:appList": 178
-  },
+  "file-size": {},
+  "function-size": {},
   "header": {},
   "loose-files": {},
   "naming": {},
   "qmllint": {},
   "rustfmt": {},
-  "shellcheck": {
-    "site/assets/fonts/subset.sh": 1
-  },
+  "shellcheck": {},
   "statix": {}
 }

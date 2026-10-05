@@ -11,7 +11,9 @@ All paths below are relative to `site/`.
   pill and its states; `assets/js/files/` (with `assets/css/files.css` and
   its partials in `assets/css/files/`) recreates Isla Files and the
   WhatsApp picker on sample files;
-  `assets/js/site.js` wires the page.
+  `assets/js/site/` wires the page (helpers and sample data, the hero
+  island, one script per feature stage, the spring graph), styled by
+  `assets/css/site.css` and its partials in `assets/css/site/`.
 - `assets/img/icons/`: tiles from the Isla icon theme, used by the app
   buttons and the icon row.
 - `art/`: exported artwork (the OG image is `art/og-1200x630.png`).

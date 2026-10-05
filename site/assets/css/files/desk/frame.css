@@ -1,0 +1,108 @@
+/* Isla Files Desk frame: the sidebar with places, eject buttons and drive usage. */
+.fd-frame {
+  position: absolute;
+  inset: 6px 10px 10px;
+  display: flex;
+  gap: 12px;
+}
+
+.fd-side {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 200px;
+  padding: 10px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.fd-side-label {
+  display: block;
+  padding: 14px 10px 6px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-faint);
+}
+.fd-place-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fd-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+  transition: background-color 140ms linear;
+}
+.fd-place:hover {
+  background: var(--fill);
+}
+.fd-place.is-current {
+  background: var(--fill-hover);
+}
+.fd-place-g {
+  flex: none;
+  width: 18px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--ink-dim);
+}
+.fd-place.is-current .fd-place-g {
+  color: var(--ink);
+}
+.fd-place-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fd-side-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.fd-eject {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: none;
+  font-size: 13px;
+  color: var(--ink-dim) !important;
+}
+.fd-eject:hover {
+  background: var(--fill-hover);
+  color: var(--ink) !important;
+}
+.fd-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 10px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.fd-usage-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.fd-usage-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink-dim);
+}

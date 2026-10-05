@@ -1,0 +1,111 @@
+/* WhatsApp picker bud: the body under the pill, its neck, corner fillets and kind chips. */
+/* PickBud.qml: under the pill, drawn before it so the neck tucks under its
+   edge. */
+.bud {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: -1;
+  translate: -50% 0;
+  pointer-events: none;
+  color: var(--ink);
+}
+.bud-neck {
+  --r: 16px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+.bud-neck i {
+  position: absolute;
+  display: block;
+}
+.bud-core {
+  top: 0;
+  bottom: 0;
+  left: var(--r);
+  right: var(--r);
+  background: #000;
+}
+.bud-f {
+  width: var(--r);
+  height: var(--r);
+}
+.bud-f-tl {
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.6px), #000 var(--r));
+}
+.bud-f-tr {
+  top: 0;
+  right: 0;
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - 0.6px), #000 var(--r));
+}
+.bud-f-bl {
+  bottom: 0;
+  left: 0;
+  background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.6px), #000 var(--r));
+}
+.bud-f-br {
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.6px), #000 var(--r));
+}
+.bud-body {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  height: 230px;
+  border-radius: 28px;
+  background: #000;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  transform-origin: 50% 0;
+  pointer-events: auto;
+  overflow: hidden;
+}
+.bud-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 54px;
+  padding: 0 12px 0 20px;
+}
+.bud-title {
+  font-size: 15px;
+}
+.bud-chips {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.bud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: none;
+  font-size: 13px;
+  color: var(--ink-dim) !important;
+  white-space: nowrap;
+}
+.bud-chip:hover {
+  background: var(--fill);
+  color: var(--ink) !important;
+}
+.bud-chip.is-on {
+  background: var(--fill-hover);
+  color: var(--ink) !important;
+}
+.bud-chip .ig {
+  font-size: 14px;
+}

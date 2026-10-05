@@ -1,0 +1,70 @@
+/* Isla Files Desk status: running jobs, the status line and key hints. */
+/* Jobs and the status line. */
+.fd-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  padding-top: 6px;
+}
+.fd-jobs:empty {
+  display: none;
+}
+.fd-job {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(80px, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding: 0 4px 0 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 12px;
+}
+.fd-job-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.fd-job.is-done .i-bar-fill {
+  background: var(--accent);
+}
+.fd-job-cancel {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: none;
+  font-size: 14px;
+}
+.fd-job-cancel:hover {
+  background: var(--fill-hover);
+}
+.fd-job-done {
+  justify-self: center;
+  font-size: 16px;
+  color: var(--accent);
+}
+.fd-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  height: 30px;
+  padding: 0 6px 0 12px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.is-searching .fd-status {
+  visibility: hidden;
+}
+.fd-hints {
+  display: flex;
+  gap: 14px;
+}
+.has-shelf .fd-hints .fk-hint:first-child {
+  display: none;
+}

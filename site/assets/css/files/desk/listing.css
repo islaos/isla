@@ -1,0 +1,196 @@
+/* Isla Files Desk listing: list rows, inline rename, grid tiles and the empty state. */
+.fd-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+}
+.fd-browse,
+.fd-searchhost,
+.fd-scanhost {
+  position: absolute;
+  inset: 0;
+}
+.fd-browse {
+  display: flex;
+  flex-direction: column;
+}
+.fd-searchhost,
+.fd-scanhost,
+.is-searching .fd-browse,
+.is-scanning .fd-browse {
+  display: none;
+}
+.is-searching .fd-searchhost,
+.is-scanning .fd-scanhost {
+  display: block;
+}
+.fd-header,
+.fd-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 104px 122px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 0 12px;
+}
+.fd-header {
+  flex: none;
+  height: 28px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.fd-header span:first-child {
+  grid-column: 1 / 3;
+}
+.fd-items {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  outline: none;
+}
+.fd-items:focus-visible {
+  outline: none;
+}
+.fd-row {
+  height: 40px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: default;
+}
+.fd-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.fd-row.is-selected,
+.fd-tile.is-selected {
+  background: rgba(var(--accent-rgb), 0.24);
+}
+.fd-row.is-cursor,
+.fd-tile.is-cursor {
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.6);
+}
+.fd-items:focus-visible .is-cursor {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.fd-kind {
+  font-size: 18px;
+}
+.fd-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.fd-name-text,
+.fd-where {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fd-name-text {
+  flex: none;
+  max-width: 100%;
+}
+.fd-where {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.fd-col-size,
+.fd-col-when {
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+.fd-header .fd-col-size,
+.fd-header .fd-col-when {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.fd-row.is-fresh,
+.fd-tile.is-fresh {
+  animation: fd-fresh 1.4s var(--out-cubic);
+}
+@keyframes fd-fresh {
+  from { background: rgba(var(--accent-rgb), 0.55); }
+}
+.fd-rename {
+  min-width: 0;
+  height: 28px;
+  margin: -4px 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #000;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-size: 14px;
+  outline: none;
+}
+.fd-tile .fd-rename {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.fd-browse.is-grid .fd-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  align-content: start;
+  gap: 6px;
+  padding: 4px;
+}
+.fd-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  cursor: default;
+}
+.fd-tile:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.fd-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+.fd-tile-name {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.fd-empty {
+  position: absolute;
+  inset: 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+.fd-empty:empty {
+  display: none;
+}
+.fd-empty-g {
+  font-size: 40px;
+  color: var(--ink-faint);
+}

@@ -1,0 +1,151 @@
+/* Isla Files shelf: the side tray of gathered files and its actions. */
+.fd-shelf {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 300px;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: fd-shelf-in 300ms var(--out-cubic);
+}
+@keyframes fd-shelf-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+.fd-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fd-shelf-head b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.fd-shelf-head .ig {
+  font-size: 18px;
+}
+.fd-shelf-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-faint);
+}
+.fd-shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  margin: 10px -6px;
+  overflow-y: auto;
+}
+.fd-shelf-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 12px;
+}
+.fd-shelf-item:hover {
+  background: var(--fill);
+}
+.fd-shelf-thumb,
+.fd-clash-thumb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+.fd-shelf-thumb .kindtile,
+.fd-clash-thumb .kindtile {
+  font-size: 20px;
+}
+.fd-shelf-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.fd-shelf-text b,
+.fd-shelf-text span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fd-shelf-text b {
+  font-size: 13px;
+}
+.fd-shelf-text span {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.fd-shelf-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: none;
+  font-size: 14px;
+  color: var(--ink-faint) !important;
+}
+.fd-shelf-x:hover {
+  background: var(--fill-hover);
+  color: var(--ink) !important;
+}
+.fd-shelf-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fd-shelf-move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 21px;
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fd-shelf-move:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, #fff);
+}
+.fd-shelf-move:disabled {
+  background: var(--fill);
+  color: var(--ink-faint) !important;
+}
+.fd-shelf-move .ig {
+  font-size: 17px;
+}
+.fd-shelf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.fd-shelf-row .fd-pillbtn {
+  height: 38px;
+  border-radius: 19px;
+}
+.fd-shelf-clear {
+  height: 28px;
+  background: none;
+  font-size: 13px;
+  color: var(--ink-dim) !important;
+}
+.fd-shelf-clear:hover:not(:disabled) {
+  color: var(--ink) !important;
+}
+.fd-shelf-clear:disabled {
+  visibility: hidden;
+}

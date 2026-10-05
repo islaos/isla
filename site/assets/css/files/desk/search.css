@@ -1,0 +1,159 @@
+/* Isla Files search: the field, kind chips and grouped results. */
+.fd-search {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fd-sfield {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--fill);
+}
+.fd-sfield:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.fd-sfield-g {
+  font-size: 22px;
+  color: var(--ink-dim);
+}
+.fd-sinput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  outline: none;
+}
+.fd-sinput::placeholder {
+  color: var(--ink-faint);
+}
+.i-files .fd-sinput:focus-visible {
+  outline: none;
+}
+.fd-schips {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  margin: 10px 0 2px;
+}
+.fd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+}
+.fd-chip .ig {
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+.fd-chip.is-on {
+  background: rgba(var(--accent-rgb), 0.24);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.fd-chip.is-on .ig {
+  color: var(--ink);
+}
+.fd-sresults {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.fd-sgroup {
+  display: block;
+  padding: 12px 12px 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.fd-shit {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.fd-shit.is-active {
+  background: rgba(var(--accent-rgb), 0.22);
+}
+.fd-sicon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fill);
+  font-size: 18px;
+}
+.fd-stext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.fd-sline1 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.fd-sline1 b {
+  font-size: 14px;
+}
+.fd-swhere {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.fd-sline2 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.fd-sat {
+  margin-right: 8px;
+  color: var(--ink-faint);
+}
+.fd-stext mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb), 0.4);
+  color: var(--ink);
+}
+.fd-swhen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.fd-shit.is-active .fd-swhen {
+  color: var(--ink-dim);
+}
+.fd-snone {
+  padding: 24px 12px;
+  font-size: 14px;
+  color: var(--ink-dim);
+}

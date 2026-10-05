@@ -1,0 +1,64 @@
+/* Isla Files base: shared resets, focus rings and footer key caps for the Desk and the picker. */
+.i-files,
+.bud {
+  color-scheme: dark;
+  --danger: #ff7b86;
+}
+.i-files [hidden],
+.bud [hidden] {
+  display: none !important;
+}
+.i-files button,
+.i-files input,
+.i-files select,
+.bud button {
+  font-family: inherit;
+  color: inherit;
+}
+.i-files button,
+.bud button {
+  border: 0;
+  cursor: pointer;
+}
+.i-files button:disabled,
+.bud button:disabled {
+  cursor: default;
+}
+.i-files :focus-visible,
+.bud :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+/* The open card itself is the focus indicator, like a dialog. */
+.i-files .ql-card:focus-visible,
+.i-wa .ql-card:focus-visible,
+.i-files .fd-sheet:focus-visible,
+.i-files .fd-menu:focus-visible {
+  outline: none;
+}
+
+/* Key caps in footers (KeyHint.qml). */
+.fk-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.fk-hint span {
+  margin-left: 2px;
+}
+kbd.fk {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--fill-hover);
+  box-shadow: none;
+  font: 700 10.5px/1 'Isla Heros', 'TeX Gyre Heros', sans-serif;
+  color: var(--ink-dim);
+}

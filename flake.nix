@@ -31,6 +31,7 @@
         system: pkgs: {
           isla-files = pkgs.callPackage ./packages/isla-files { };
           quickshell-webengine = pkgs.callPackage ./packages/quickshell-webengine { };
+          web-dictionaries = pkgs.callPackage ./packages/web-dictionaries { };
           isla-sandbox = pkgs.callPackage ./sandbox { };
           # The landing page as deployed, see site/README.md.
           site = pkgs.callPackage ./packages/isla-site { };

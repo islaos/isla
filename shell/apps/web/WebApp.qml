@@ -130,6 +130,7 @@ Singleton {
         if (profile === null) {
             profile = (prototype.createObject(root) as WebEngineProfilePrototype).instance();
             profile.httpUserAgent = adjustUserAgent(WebPage.chromeUserAgent(profile.httpUserAgent));
+            WebPage.checkSpelling(profile);
             profile.presentNotification.connect(present);
             profile.downloadRequested.connect(download => download.accept());
             grantNotifications();

@@ -46,8 +46,11 @@ make_sandbox_dir() {
 write_env() {
   local k dir=$sandbox
   # The service's GPU pins (NVIDIA's EGL vendor and Vulkan ICD) would
-  # leave the sandbox, which renders on another card, with no driver.
-  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES)='
+  # leave the sandbox, which renders on another card, with no driver. Its
+  # spell checking dictionaries give way to the checkout's (default.nix).
+  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH)='
+  [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
+    printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

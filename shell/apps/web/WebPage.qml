@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Page helpers shared by the web apps: URL parts, style injection and the user agent.
+// Page helpers shared by the web apps: URL parts, style injection, the user agent and spell checking.
 
 import QtQuick
 import Quickshell
@@ -63,5 +63,13 @@ Singleton {
     // from the engine, so it never claims a Chrome it is not.
     function chromeUserAgent(agent) {
         return agent.replace(/ QtWebEngine\/\S+/, "").replace(/Chrome\/(\d+)[\d.]*/, "Chrome/$1.0.0.0");
+    }
+
+    // Spell checks `profile`'s pages in Brazilian Portuguese and US English
+    // at once: a word is marked only when neither knows it. The dictionaries
+    // come from QTWEBENGINE_DICTIONARIES_PATH (packages/web-dictionaries).
+    function checkSpelling(profile) {
+        profile.spellCheckLanguages = ["pt-BR", "en-US"];
+        profile.spellCheckEnabled = true;
     }
 }

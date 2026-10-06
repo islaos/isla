@@ -22,6 +22,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
+|`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
@@ -44,8 +45,9 @@ import; anything else needs one.
   `modules.isla.iconStyle` (`tile`, `mono`, `color`). Expects Hyprland and
   Noctalia (`programs.noctalia`) in the same Home Manager config.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
-- `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`, `isla-sandbox`,
-  `quality`, `site` (the landing page as deployed).
+- `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`,
+  `web-dictionaries`, `isla-sandbox`, `quality`, `site` (the landing page
+  as deployed).
 - `apps.x86_64-linux`: `isla-sandbox`, `quality`.
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`

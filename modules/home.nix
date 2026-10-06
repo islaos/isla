@@ -153,6 +153,8 @@ let
   # The core of Isla Files (../shell/apps/files): listing, file operations,
   # thumbnails, search, printing and scanning, spoken to over stdio.
   islaFiles = pkgs.callPackage ../packages/isla-files { };
+  # Spell checking dictionaries for the web views (Slack, WhatsApp).
+  webDictionaries = pkgs.callPackage ../packages/web-dictionaries { };
   # Headless Hyprland harness for testing Isla away from the live session.
   islaSandbox = pkgs.callPackage ../sandbox { };
 in
@@ -332,7 +334,8 @@ in
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
     # Files starts isla-files. ISLA_CHROME_MAJOR is the installed Chrome's
     # major version, which the Slack view reports: Slack warns that
-    # QtWebEngine's older Chromium will stop being supported.
+    # QtWebEngine's older Chromium will stop being supported. The web views
+    # spell check with the dictionaries under QTWEBENGINE_DICTIONARIES_PATH.
     systemd.user.services.quickshell.Service.Environment = [
       "PATH=${
         lib.makeBinPath [
@@ -342,6 +345,7 @@ in
         ]
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
+      "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
     ]
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would

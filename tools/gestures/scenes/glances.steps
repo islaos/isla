@@ -28,20 +28,41 @@ wait 550
 scroll 1
 wait 900
 
+# The mock's history (data.js notifications, oldest first so Ana is on top),
+# quiet so they land in the history only, not as temporary glances. The
+# mock's media card has no lyric line: the fake's lyrics go offline until
+# the shot.
 scene open-home
+ipc isladevpanel clearHistory
+ipc isladevpanel lyrics offline
+notify --app-name=Sistema -h boolean:x-isla-quiet:true "Atualizações prontas" "12 pacotes, reinicie quando puder"
+notify --app-name=GitHub -h boolean:x-isla-quiet:true "PR #482 aprovado" "Diego: pode fazer o merge do retry no webhook"
+notify --app-name=Slack -h string:desktop-entry:isla-slack -h boolean:x-isla-quiet:true "#plataforma" "Bruno: build verde no main, staging liberado"
+notify --app-name=WhatsApp -h string:desktop-entry:isla-whatsapp -h boolean:x-isla-quiet:true Ana "o deploy passou? queria subir a release antes da daily"
 move @pill
 wait 400
 click
 wait 900
+shot
+ipc isladevpanel lyrics ok
 
-# The Notifications header's expand button, measured on shots/open-home.png (panel at its SPEC numbers).
+# The same history with #plataforma also in Pendentes (the mock's data step).
+# The Notifications header's expand button sits at 1393,349 on the shell's
+# panel (the media card's lyric line puts it 30 px under the mock's 320).
 scene panel-notifications
-ipc isladevnotif pendingFill 1
+ipc isladevpanel clearHistory
+notify --app-name=Sistema -h boolean:x-isla-quiet:true "Atualizações prontas" "12 pacotes, reinicie quando puder"
+notify --app-name=GitHub -h boolean:x-isla-quiet:true "PR #482 aprovado" "Diego: pode fazer o merge do retry no webhook"
+notify --app-name=Slack -h string:desktop-entry:isla-slack -h boolean:x-isla-quiet:true "#plataforma" "Bruno: build verde no main, staging liberado"
+notify --app-name=WhatsApp -h string:desktop-entry:isla-whatsapp -h boolean:x-isla-quiet:true Ana "o deploy passou? queria subir a release antes da daily"
+wait 300
+ipc isladevpanel pend "#plataforma"
 move @pill
 click
 wait 900
-move 1393 320
+move 1393 349
 click
+move 1600 700
 wait 900
 
 scene open-calendar

@@ -8,19 +8,17 @@ import qs.services.state
 import qs.ui
 
 // Gestures mock `.f-set-glances`: padding 12 12 12 16, 10 apart. The chips
-// follow IslaState.glanceOrder (registered glances missing from it at the
-// end); a hidden one is at 40%. Editar closes the card and opens the
-// chips row on the pill (`editRequested`).
+// are the carousel's own glances, in IslaState.glanceOrder (temporary,
+// live and Pendentes kinds are not in it); a hidden one is at 40%. Editar
+// closes the card and opens the chips row on the pill (`editRequested`).
 Reveal {
     id: section
 
     signal editRequested
 
     readonly property var ordered: {
-        const order = IslaState.glanceOrder;
         const defs = Glances.defs.map(d => d as GlanceDef);
-        const known = order.map(id => defs.find(d => d.name === id)).filter(d => d);
-        return known.concat(defs.filter(d => !order.includes(d.name)));
+        return IslaState.glanceOrder.map(id => defs.find(d => d.name === id)).filter(d => d);
     }
 
     width: parent ? parent.width : 0
@@ -55,7 +53,11 @@ Reveal {
             }
             Text {
                 width: parent.width
+                // 16 px lines, as SettingRow's (the last one included).
+                height: lineCount * lineHeight
                 wrapMode: Text.WordWrap
+                lineHeightMode: Text.FixedHeight
+                lineHeight: 16
                 text: "Ordem e quais aparecem; segurar a pílula também edita"
                 font.family: Theme.font
                 font.pixelSize: 12

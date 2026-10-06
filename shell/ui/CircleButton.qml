@@ -5,6 +5,14 @@ import qs.services.state
 
 // Circular toggle-style button. `on` fills it with the accent; `level`
 // (0..1, or -1 for none) draws a progress ring around the edge.
+//
+// Refined looks, all off by default: `dim` (a quiet glyph in ink dim that
+// lights to ink on hover, fill press when pressed), `faint` (ink faint at
+// rest: something unavailable), `toggled` (accent glyph and a 4 px accent
+// dot, no fill), `lit` (accent glyph only), `solid` (the ink disc with a
+// black glyph: the one play button). `available: false` fades it to 34% and
+// ignores the pointer. With keyboard focus, Enter and Space click it; put a
+// FocusRing inside to show that focus.
 Item {
     id: button
 
@@ -15,23 +23,68 @@ Item {
     property string label
     // Quiet buttons sit on an inset fill already, so they only light up on hover.
     property bool quiet: false
-    readonly property bool hovered: mouse.containsMouse
+    property bool dim: false
+    property bool toggled: false
+    property bool faint: false
+    property bool lit: false
+    property bool solid: false
+    property bool available: true
+    // Toggles announce a checked state to screen readers.
+    property bool checkable: false
+    property real glyphSize: Math.round(diameter * 0.43)
+    property real glyphOffset: 0
+    property real glyphScale: 1
+    // Pins the hover look (scenes, a key hint showing the press).
+    property bool pinHover: false
+    readonly property bool hovered: mouse.containsMouse || pinHover
 
     signal clicked
 
     implicitWidth: diameter
     implicitHeight: diameter
+    opacity: available ? 1 : 0.34
 
-    Accessible.role: Accessible.Button
+    Accessible.role: checkable ? Accessible.CheckBox : Accessible.Button
     Accessible.name: label
+    Accessible.checkable: checkable
+    Accessible.checked: toggled
+    Accessible.onPressAction: button.clicked()
+
+    Keys.onReturnPressed: button.clicked()
+    Keys.onEnterPressed: button.clicked()
+    Keys.onSpacePressed: button.clicked()
+
+    function faceColor() {
+        if (solid)
+            return Theme.ink;
+        if (on)
+            return Theme.accent;
+        if (dim && mouse.pressed)
+            return Theme.fillPress;
+        if (hovered)
+            return Theme.fillHover;
+        return quiet || dim || toggled || lit ? "transparent" : Theme.fill;
+    }
+
+    function glyphColor() {
+        if (solid)
+            return Theme.pill;
+        if (on)
+            return Theme.onAccent;
+        if (toggled || lit)
+            return Theme.accent;
+        if (faint && !hovered)
+            return Theme.inkFaint;
+        return dim && !hovered ? Theme.inkDim : Theme.ink;
+    }
 
     Rectangle {
         id: face
 
         anchors.fill: parent
         radius: width / 2
-        color: button.on ? Theme.accent : (button.hovered ? Theme.fillHover : (button.quiet ? "transparent" : Theme.fill))
-        scale: mouse.pressed ? 0.92 : 1
+        color: button.faceColor()
+        scale: mouse.pressed ? 0.92 : (button.solid && button.hovered ? 1.04 : 1)
 
         Behavior on color {
             ColorAnimation {
@@ -47,9 +100,28 @@ Item {
 
         Glyph {
             anchors.centerIn: parent
-            size: Math.round(button.diameter * 0.43)
+            anchors.horizontalCenterOffset: button.glyphOffset
+            size: button.glyphSize
             text: button.glyph
-            color: button.on ? Theme.onAccent : Theme.ink
+            color: button.glyphColor()
+            scale: button.glyphScale
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 140
+                }
+            }
+        }
+
+        // The toggled dot, 3 px over the bottom edge.
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height - 7
+            width: 4
+            height: 4
+            radius: 2
+            color: Theme.accent
+            visible: button.toggled
         }
     }
 
@@ -89,6 +161,7 @@ Item {
         id: mouse
 
         anchors.fill: parent
+        enabled: button.available
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: button.clicked()

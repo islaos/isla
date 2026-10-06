@@ -12,7 +12,7 @@
 #   draghold P0 P1 MS        the same without the release (frames in the middle of a gesture)
 #   scroll N, key COMBO, type TEXT, hold MODS    the sandbox input helper
 #   wait MS                  sleep
-#   shot                     DP-2 "480,0 1600x800" to $step_out/shell-$step_id.png
+#   shot                     DP-2 "480,0 1600x800" to $step_out/shell-$step_id.png (run-scenes.sh shoots at the end when a scene has none)
 #   twomon                   DP-2 "880,0 800x800" and DP-4 "560,0 800x800" side by side, same file
 #   expect-unsupported WHY   mark the scene unsupported (the lines after it still run)
 # Points: "X,Y" (layout px; also "X Y" for move and "X0 Y0 X1 Y1 MS" for drags),

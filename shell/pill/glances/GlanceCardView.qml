@@ -28,23 +28,41 @@ Activity {
     implicitHeight: card ? card.implicitHeight : 120
     onDismissRequested: deck.close("outside")
 
+    // Takes the deck's open entry while a glance card is open; the last
+    // one stays while the card fades out. Deck.open() sets the entry
+    // before the view, so both changes call it.
+    function take() {
+        if (deck.openView === "glance" && deck.openEntry)
+            entry = deck.openEntry;
+    }
+
     Connections {
         target: view.deck
 
-        // Deck.open() sets openEntry before openView: catch both.
         function onOpenEntryChanged() {
-            if (view.deck.openView === "glance" && view.deck.openEntry)
-                view.entry = view.deck.openEntry;
+            view.take();
         }
+
         function onOpenViewChanged() {
-            onOpenEntryChanged();
+            view.take();
         }
+    }
+
+    PushClose {
+        id: push
+
+        anchors.fill: parent
+        enabled: view.shown
+        deck: view.deck
     }
 
     Loader {
         id: loader
 
         anchors.fill: parent
+        transform: Translate {
+            y: push.stretch
+        }
         sourceComponent: view.def ? view.def.card : null
         onLoaded: {
             item.deck = view.deck;

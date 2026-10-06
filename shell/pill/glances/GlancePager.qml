@@ -22,6 +22,17 @@ Activity {
 
     property var pages: ({})
     readonly property var shape: shapeAt(deck.pos.value)
+    // The content's vertical push while a refused pull or an up drag
+    // stretches the pill; eases back on release.
+    property real stretch: input.stretch
+
+    Behavior on stretch {
+        enabled: !input.pressed
+        NumberAnimation {
+            duration: 200
+            easing.type: Easing.OutCubic
+        }
+    }
 
     name: "glances"
     priority: 0
@@ -94,6 +105,22 @@ Activity {
         }
     }
 
+    // Under the pages, so a row's own buttons and wheel handlers (the
+    // volume glyph) take their input first.
+    PillWheel {
+        anchors.fill: parent
+        enabled: pager.shown
+        deck: pager.deck
+    }
+
+    PillInput {
+        id: input
+
+        anchors.fill: parent
+        enabled: pager.shown
+        deck: pager.deck
+    }
+
     // Fades with the island's presentation swaps, like every activity.
     Reveal {
         anchors.fill: parent
@@ -101,6 +128,9 @@ Activity {
         delay: 120
         outDuration: 110
         fromScale: 0.9
+        transform: Translate {
+            y: pager.stretch
+        }
 
         Item {
             id: stage
@@ -119,12 +149,4 @@ Activity {
         }
     }
 
-    // Skeleton input: a click activates the glance on screen. The full
-    // gesture layer (drag, wheel, long press, right click) replaces it.
-    MouseArea {
-        anchors.fill: parent
-        enabled: pager.shown
-        acceptedButtons: Qt.LeftButton
-        onClicked: pager.deck.activate("click")
-    }
 }

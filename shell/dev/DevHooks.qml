@@ -11,4 +11,5 @@ Scope {
     TraceDev {}
     GlancesDev {}
     PanelDev {}
+    InputDev {}
 }

@@ -2,6 +2,7 @@
 import QtQuick
 import qs.pill.bubbles
 import qs.pill.menu
+import qs.pill.glances
 
 // Fills the window. IslaWindow adds `maskItems` to its input mask, so the
 // pointer reaches each bubble, ear and the menu card and nothing else.
@@ -18,6 +19,12 @@ Item {
     BubbleLayer {
         id: bubbles
 
+        anchors.fill: parent
+        deck: around.deck
+        shape: around.shape
+    }
+
+    GlanceDots {
         anchors.fill: parent
         deck: around.deck
         shape: around.shape

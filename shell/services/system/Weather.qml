@@ -1,14 +1,16 @@
 pragma Singleton
 
-// Current weather from Open-Meteo, for a configured place or IP geolocation.
+// Current weather and the next hours from Open-Meteo, for a configured place or IP geolocation.
 
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.state
 import "wmo-codes.js" as Wmo
+import "forecast.js" as Forecast
 
-// Current conditions from Open-Meteo (no key), every 20 minutes.
+// Current conditions and the hourly forecast from Open-Meteo (no key),
+// every 20 minutes.
 //
 // The place comes from $XDG_CONFIG_HOME/isla/weather.json,
 // {"latitude": .., "longitude": .., "name": ".."}, when it exists, and
@@ -27,10 +29,25 @@ Singleton {
     property real temperature: 0
     property int code: 0
     property bool day: true
+    // The next six hours: [{ hour, code, day, temp, chance }].
+    property var hours: []
+    // The first hour with rain in the next 12 (-1: none), the highest
+    // chance of rain over them (%), today's range.
+    property int rainHour: -1
+    property int rainChance: 0
+    property real min: NaN
+    property real max: NaN
+    // When the last answer arrived (ms since the epoch).
+    property real updatedAt: 0
+    // Dev hooks set the data themselves; refresh() leaves it alone then.
+    property bool fake: false
 
     readonly property string temperatureLabel: Math.round(temperature) + "\u00b0"
     readonly property string glyph: glyphFor(code, day)
     readonly property string condition: conditionFor(code)
+    // pt-BR, for the Clima glance: "Nublado", "chuva às 17h".
+    readonly property string conditionPt: Forecast.conditionPt(code)
+    readonly property string rainLine: rainHour >= 0 ? "chuva \u00e0s " + rainHour + "h" : ""
 
     // WMO weather interpretation codes, grouped the way Open-Meteo documents them.
     function glyphFor(c, isDay) {
@@ -82,18 +99,31 @@ Singleton {
     }
 
     function refresh() {
-        if (isNaN(latitude) || isNaN(longitude))
+        if (fake || isNaN(latitude) || isNaN(longitude))
             return;
         get("https://api.open-meteo.com/v1/forecast?latitude=" + latitude.toFixed(3)
             + "&longitude=" + longitude.toFixed(3)
-            + "&current=temperature_2m,weather_code,is_day&timezone=auto", data => {
-            if (!data || !data.current)
+            + "&current=temperature_2m,weather_code,is_day"
+            + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day"
+            + "&daily=temperature_2m_min,temperature_2m_max&forecast_days=2&timezone=auto", data => {
+            if (fake || !data || !data.current)
                 return;
             temperature = data.current.temperature_2m;
             code = data.current.weather_code;
             day = data.current.is_day === 1;
+            if (data.hourly)
+                applyForecast(Forecast.parse(data, 6));
+            updatedAt = Date.now();
             ready = true;
         });
+    }
+
+    function applyForecast(f) {
+        hours = f.hours;
+        rainHour = f.rainHour;
+        rainChance = f.rainChance;
+        min = f.min;
+        max = f.max;
     }
 
     FileView {

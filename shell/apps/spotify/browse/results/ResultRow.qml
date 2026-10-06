@@ -1,215 +1,247 @@
-// One browser row: a section header, or an item with art, two lines and a trailing detail.
+// One browser item row (track, numbered track, episode, album, artist, playlist, show) in all its states.
 import QtQuick
-import qs.apps.spotify
-import qs.apps.spotify.player
+import QtQuick.Effects
+import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
-// One row of the browser: a section header, or an item with its art, two
-// lines of text and a trailing detail. The selected row trades the detail
-// for what Enter will do, like the launcher's rows.
+// 48 tall: art 40 at x 8 (or the track number), title 14 and subtitle 12.5
+// at x 60, the trail at the right. The list draws the highlight; the row
+// shows what depends on it: the Enter hint (keyboard selection, or the
+// pointer on Spotify's queue rows), the queue grip and remove button, the
+// playing equalizer. Isla's queued rows also lift while dragged, collapse
+// when removed and slide by `shift` to make room.
 Item {
-    id: row
+    id: item
 
-    required property var modelData
-    required property int index
-    property bool current: false
+    property var row: ({})
+    property int index: -1
+    property bool selected: false
+    property bool byKeyboard: false
     property bool playing: false
+    property bool paused: false
+    property bool queued: false
+    property real shift: 0
+    property bool lifted: false
+    property real dragDy: 0
+    property bool collapsing: false
 
-    readonly property bool isHeader: modelData.kind === "header"
-    readonly property string action: !modelData.play ? ""
-        : modelData.play.skip !== undefined ? "Skip to"
-        : modelData.play.device !== undefined ? "Play here"
-        : "Play"
+    readonly property bool inQueue: row.inQueue !== undefined
+    readonly property bool hoverHint: row.play !== null && row.play !== undefined && row.play.skip !== undefined
+    readonly property string action: row.action || (row.play ? "Play" : "Open")
 
+    signal hovered(int index)
     signal picked(int index)
     signal opened(int index)
-    signal hovered(int index)
+    signal removed
+    signal dragMoved(real dy)
+    signal dragDropped
 
-    height: isHeader ? 30 : 46
-
-    Text {
-        x: 12
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 6
-        visible: row.isHeader
-        text: row.modelData.title
-        font.family: Theme.font
-        font.pixelSize: 12
-        font.weight: Font.Bold
-        color: Theme.inkFaint
-        renderType: Text.NativeRendering
+    function flash() {
+        flashAnim.restart();
     }
 
-    Item {
+    height: 48
+    z: lifted ? 3 : 0
+    scale: lifted ? 1.02 : collapsing ? 0.96 : 1
+    opacity: collapsing ? 0 : 1
+    transform: Translate {
+        y: item.lifted ? item.dragDy : shiftSpring.value
+    }
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: 200
+            easing.type: Easing.InQuad
+        }
+    }
+    Behavior on scale {
+        NumberAnimation {
+            duration: 200
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    Spring {
+        id: shiftSpring
+
+        target: item.shift
+        response: 0.3
+        dampingFraction: 0.8
+    }
+
+    // The lifted card while dragging: inset 6 px so it stays in the pane.
+    RectangularShadow {
+        anchors.fill: liftedCard
+        visible: item.lifted
+        radius: 12
+        blur: 24
+        offset.y: 10
+        color: Qt.rgba(0, 0, 0, 0.55)
+    }
+    Rectangle {
+        id: liftedCard
+
+        x: 6
+        width: parent.width - 12
+        height: parent.height
+        visible: item.lifted
+        radius: 12
+        color: Theme.tip
+        border.width: 1
+        border.color: Qt.alpha(Theme.ink, 0.06)
+    }
+
+    // Shift Enter flash: an accent veil fading out.
+    Rectangle {
+        id: flashVeil
+
         anchors.fill: parent
-        visible: !row.isHeader
+        radius: 12
+        color: Qt.alpha(Theme.accent, 0.3)
+        opacity: 0
 
-        CoverArt {
-            id: art
+        NumberAnimation {
+            id: flashAnim
 
-            x: 8
-            anchors.verticalCenter: parent.verticalCenter
-            width: 34
-            height: 34
-            visible: row.modelData.kind !== "device"
-            round: row.modelData.kind === "artist"
-            source: row.modelData.image || ""
-            seed: row.modelData.title || ""
-            glyph: Icons.forKind(row.modelData.kind)
-        }
-
-        // Devices get their glyph instead of art.
-        Rectangle {
-            x: 8
-            anchors.verticalCenter: parent.verticalCenter
-            width: 34
-            height: 34
-            radius: 17
-            visible: row.modelData.kind === "device"
-            color: row.modelData.active ? Theme.accent : Theme.fill
-
-            Glyph {
-                anchors.centerIn: parent
-                size: 17
-                color: row.modelData.active ? Theme.inkOnAccent : Theme.ink
-                text: Icons.forDevice(row.modelData.deviceType || "")
-            }
-        }
-
-        Column {
-            x: art.x + art.width + 12
-            width: trailing.x - x - 12
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 1
-
-            Text {
-                width: parent.width
-                elide: Text.ElideRight
-                text: row.modelData.title || ""
-                font.family: Theme.font
-                font.pixelSize: 14
-                font.weight: Font.Bold
-                color: row.playing ? Theme.accent : Theme.ink
-                renderType: Text.NativeRendering
-            }
-            Text {
-                width: parent.width
-                elide: Text.ElideRight
-                text: row.modelData.subtitle || ""
-                font.family: Theme.font
-                font.pixelSize: 12
-                color: Theme.inkDim
-                renderType: Text.NativeRendering
-            }
-        }
-
-        Item {
-            id: trailing
-
-            x: parent.width - width - 10
-            width: Math.max(detail.implicitWidth, hint.implicitWidth) + (chevron.visible ? chevron.width + 4 : 0)
-            height: parent.height
-
-            Text {
-                id: detail
-
-                anchors.right: chevron.visible ? chevron.left : parent.right
-                anchors.rightMargin: chevron.visible ? 4 : 0
-                anchors.verticalCenter: parent.verticalCenter
-                text: row.modelData.meta || ""
-                font.family: Theme.font
-                font.pixelSize: 12
-                font.features: { "tnum": 1 }
-                color: Theme.inkFaint
-                opacity: row.current && row.action !== "" ? 0 : 1
-                renderType: Text.NativeRendering
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 140
-                        easing.type: Easing.OutCubic
-                    }
-                }
-            }
-
-            Row {
-                id: hint
-
-                anchors.right: chevron.visible ? chevron.left : parent.right
-                anchors.rightMargin: chevron.visible ? 4 : 0
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 5
-                opacity: row.current && row.action !== "" ? 1 : 0
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 140
-                        easing.type: Easing.OutCubic
-                    }
-                }
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: row.action
-                    font.family: Theme.font
-                    font.pixelSize: 12
-                    color: Theme.inkDim
-                    renderType: Text.NativeRendering
-                }
-                Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 13
-                    color: Theme.inkDim
-                    text: Icons.enter
-                }
-            }
-
-            // Albums, artists and readable playlists open into their tracks.
-            Item {
-                id: chevron
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                width: 26
-                height: 26
-                visible: row.modelData.open !== null && row.modelData.open !== undefined
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: width / 2
-                    color: Theme.fillHover
-                    opacity: chevronMouse.containsMouse ? 1 : 0
-                }
-                Glyph {
-                    anchors.centerIn: parent
-                    size: 16
-                    color: row.current ? Theme.ink : Theme.inkFaint
-                    text: Icons.open
-                }
-                MouseArea {
-                    id: chevronMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: row.opened(row.index)
-                    Accessible.role: Accessible.Button
-                    Accessible.name: "Open " + (row.modelData.title || "")
-                }
-            }
+            target: flashVeil
+            property: "opacity"
+            from: 1
+            to: 0
+            duration: 900
+            easing.type: Easing.OutCubic
         }
     }
 
     MouseArea {
         anchors.fill: parent
-        anchors.rightMargin: 40
-        enabled: !row.isHeader
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         // Only real pointer motion selects, so a list scrolling under a
-        // resting cursor doesn't steal the selection.
-        onPositionChanged: row.hovered(row.index)
-        onClicked: row.modelData.play ? row.picked(row.index) : row.opened(row.index)
+        // resting pointer does not steal the selection.
+        onPositionChanged: item.hovered(item.index)
+        onClicked: item.picked(item.index)
+    }
+
+    Item {
+        x: 8
+        y: 4
+        width: 40
+        height: 40
+        visible: item.row.num !== undefined
+
+        Text {
+            anchors.centerIn: parent
+            visible: !item.playing
+            text: item.row.num !== undefined ? String(item.row.num) : ""
+            font.family: Theme.font
+            font.pixelSize: 12
+            font.features: {
+                "tnum": 1
+            }
+            color: Theme.inkFaint
+            renderType: Text.NativeRendering
+        }
+        Bars {
+            anchors.centerIn: parent
+            visible: item.playing
+            playing: !item.paused
+        }
+    }
+
+    RowArt {
+        x: 8
+        y: 4
+        visible: item.row.num === undefined
+        image: item.row.image || ""
+        mosaic: item.row.mosaic || []
+        round: item.row.round === true
+        glyph: item.row.glyph || "note"
+        seed: item.row.title || ""
+        playing: item.playing
+        paused: item.paused
+    }
+
+    QueueGrip {
+        x: 8
+        y: 4
+        visible: item.inQueue
+        revealed: item.selected
+        onMoved: dy => item.dragMoved(dy)
+        onDropped: item.dragDropped()
+    }
+
+    Column {
+        x: 60
+        width: trail.x - x - 12
+        y: 7
+        spacing: 1
+
+        Row {
+            width: parent.width
+            spacing: 6
+
+            Rectangle {
+                id: explicitBadge
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: item.row.explicit === true
+                width: 15
+                height: 15
+                radius: 3
+                color: Qt.alpha(Theme.ink, 0.5)
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "E"
+                    font.family: Theme.font
+                    font.pixelSize: 10
+                    font.weight: Font.Bold
+                    color: "#000000"
+                    renderType: Text.NativeRendering
+                }
+            }
+            Text {
+                width: parent.width - (explicitBadge.visible ? 21 : 0)
+                elide: Text.ElideRight
+                text: item.row.title || ""
+                font.family: Theme.font
+                font.pixelSize: 14
+                height: 18
+                verticalAlignment: Text.AlignVCenter
+                color: item.playing ? Theme.accent : Theme.ink
+                renderType: Text.NativeRendering
+            }
+        }
+        Text {
+            width: parent.width
+            elide: Text.ElideRight
+            text: item.row.subtitle || ""
+            font.family: Theme.font
+            font.pixelSize: 13
+            height: 16
+            verticalAlignment: Text.AlignVCenter
+            color: Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    RowTrail {
+        id: trail
+
+        anchors.right: parent.right
+        anchors.rightMargin: 10
+        height: parent.height
+        meta: item.row.meta || ""
+        action: item.action
+        showHint: item.selected && (item.byKeyboard || item.hoverHint)
+        queued: item.queued
+        removable: item.inQueue
+        openable: item.row.open !== null && item.row.open !== undefined
+        selected: item.selected
+        revealed: item.selected && !item.lifted
+        title: item.row.title || ""
+        onOpened: item.opened(item.index)
+        onRemoved: item.removed()
     }
 }

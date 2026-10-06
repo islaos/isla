@@ -14,8 +14,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/`|the Quickshell config; `shell.qml` is the entrypoint|
 |`shell/pill/`|the island window and the Activity priority machinery; `deck/` is each monitor's state machine (carousel, open view, idle return, bubbles, temporary glances, menu, edit), `glances/` the pager with its input and dots, `bubbles/`, `menu/` and `edit/` what hangs around the pill|
 |`shell/glances/`|the carousel's glances, one folder per kind (`home`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
-|`shell/panel/`|the panel a click on Início opens (ExpandedView) and its dock, media card and tray menu|
-|`shell/settings/`|the island settings card (Configurações da ilha)|
+|`shell/panel/`|the panel a click on Home opens (ExpandedView) and its dock, media card and tray menu|
+|`shell/settings/`|the island settings card (Island settings)|
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
@@ -39,6 +39,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
+|`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|
@@ -133,6 +134,8 @@ Review guideline (not lintable, checked by a reviewer before merge):
 ## Rules
 
 - English for all code, comments, docs and commits. No em or en dashes.
+- User-facing text is English too, in the terms of `docs/terms.md`; dates
+  and times use Qt's formatting, never hand-written names.
 - No employer names, no personal data.
 - Commit titles are `type(scope): lowercase imperative`, at most 50
   characters, with a `- ` bullet body and the last line exactly

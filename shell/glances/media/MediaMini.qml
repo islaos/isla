@@ -1,4 +1,4 @@
-// The Mídia bubble: round art 20 and the wave.
+// The Media bubble: round art 20 and the wave.
 import QtQuick
 import qs.services.system
 import qs.ui

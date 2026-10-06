@@ -1,18 +1,5 @@
-// Open-Meteo hourly forecast into the island's shape: the next hours, today's range, when rain comes; pt-BR condition names.
+// Open-Meteo hourly forecast into the island's shape: the next hours, today's range, when rain comes.
 .pragma library
-
-// pt-BR condition names for WMO codes (the Clima glance's copy), as
-// [first code, last code, name] spans.
-const NAMES = [
-    [0, 0, "Céu limpo"], [1, 1, "Poucas nuvens"], [2, 2, "Parcialmente nublado"], [3, 3, "Nublado"],
-    [45, 48, "Neblina"], [51, 57, "Garoa"], [61, 67, "Chuva"], [71, 77, "Neve"], [80, 82, "Chuva"],
-    [85, 86, "Neve"], [95, 99, "Tempestade"]
-];
-
-function conditionPt(code) {
-    const hit = NAMES.find(n => code >= n[0] && code <= n[1]);
-    return hit ? hit[2] : "";
-}
 
 // Rain-ish codes: drizzle, rain, showers, thunderstorms.
 function rainy(code) {

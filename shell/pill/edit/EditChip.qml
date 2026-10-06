@@ -5,7 +5,7 @@ import qs.glances
 import qs.services.state
 import qs.ui
 
-// The mock's .f-chip: 36 px, radius 18, fill, padding 0 6 0 11 (Início,
+// The mock's .f-chip: 36 px, radius 18, fill, padding 0 6 0 11 (Home,
 // which has no eye, 0 12 0 11), gap 5, glyph 15, name 13 bold, the eye a
 // 26 px round button. Hidden: transparent with a 1 px ring, glyph and
 // name at 0.38. Jiggles ±1.3 deg (250 ms alternate, a random phase; still

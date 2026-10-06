@@ -8,7 +8,7 @@ import qs.services.state
 import qs.services.system
 import qs.ui
 
-// SPEC 5 Faixa: 56 / 26, padding 0 16 0 10, gap 12: the cover 36, the
+// SPEC 5 Track: 56 / 26, padding 0 16 0 10, gap 12: the cover 36, the
 // title 14 bold over the artist 12 dim (plus the Connect device in accent
 // when it plays elsewhere), the wave, or a badge of the media key pressed,
 // then the 18 px ring. About 214 wide and up. Spotify polls while it is on

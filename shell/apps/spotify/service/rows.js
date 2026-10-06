@@ -5,7 +5,6 @@
 // Art sizes: list rows, and cards and heroes.
 const ROW_ART = 64;
 const BIG_ART = 300;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Every row: { kind, key, title, subtitle, meta, image, mosaic, round, glyph,
 // uri, play, open, queueable }, plus optional num, explicit, action, context,
@@ -39,13 +38,14 @@ function mins(ms) {
     return m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
 }
 
-// A release date as "Oct 2" (day precision), "Oct 2026" (month) or "2026".
+// A release date as "Oct 2" (day precision), "Oct 2026" (month) or "2026",
+// in the system locale.
 function shortDate(date) {
     const parts = (date || "").split("-");
     if (parts.length === 3)
-        return MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]);
+        return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])), "MMM d");
     if (parts.length === 2)
-        return MONTHS[Number(parts[1]) - 1] + " " + parts[0];
+        return Qt.formatDate(new Date(Number(parts[0]), Number(parts[1]) - 1, 1), "MMM yyyy");
     return parts[0];
 }
 

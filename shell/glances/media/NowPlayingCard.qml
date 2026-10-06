@@ -1,4 +1,4 @@
-// The Mídia card: "Tocando agora", the now playing box (art, titles, transport, progress) and the foot (shuffle, repeat, like, up next).
+// The Media card: "Now playing", the now playing box (art, titles, transport, progress) and the foot (shuffle, repeat, like, up next).
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
@@ -23,7 +23,7 @@ CardBody {
 
     function source() {
         const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.player ? Media.player.identity : "";
-        return where + (Media.playing ? "" : ", pausado");
+        return where + (Media.playing ? "" : ", paused");
     }
 
     ActiveHold {
@@ -44,7 +44,7 @@ CardBody {
 
         CardHead {
             glyph: String.fromCodePoint(0xF075A)
-            title: "Tocando agora"
+            title: "Now playing"
             sub: card.source()
             onFold: card.closeRequested()
         }
@@ -65,19 +65,19 @@ CardBody {
         delay: 140
 
         Foot {
-            note: card.upNext !== "" ? "A seguir: " + card.upNext : ""
+            note: card.upNext !== "" ? "Up next: " + card.upNext : ""
 
             FootIcon {
                 on: Spotify.shuffle
                 text: String.fromCodePoint(0xF049D)
-                label: "Aleat\u00f3rio"
+                label: "Shuffle"
                 visible: Media.fromSpotify
                 onClicked: Spotify.toggleShuffle()
             }
             FootIcon {
                 on: Spotify.repeat !== "off"
                 text: String.fromCodePoint(Spotify.repeat === "track" ? 0xF0458 : 0xF0456)
-                label: "Repetir"
+                label: "Repeat"
                 visible: Media.fromSpotify
                 onClicked: Spotify.cycleRepeat()
             }
@@ -87,7 +87,7 @@ CardBody {
                 bare: true
                 on: Media.liked
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5)
-                label: Media.liked ? "Curtida" : "Curtir"
+                label: Media.liked ? "Liked" : "Like"
                 visible: Media.canLike
                 onClicked: Media.toggleLike()
             }

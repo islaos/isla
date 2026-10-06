@@ -1,18 +1,18 @@
-// Início's forms on one island: wake into the expanded or flash layer, rest, pin, and the rest target.
+// Home's forms on one island: wake into the expanded or flash layer, rest, pin, and the rest target.
 import QtQuick
 import qs.services.state
 
 // The rest form is the minimal pill, or the expanded composition while
 // Super+I pinned it (IslaState.pinned). The rest target is the first live
-// activity in the carousel, else Início in its rest form. Off screen after
-// a far jump, Início goes back to its rest form, so it never comes back
+// activity in the carousel, else Home in its rest form. Off screen after
+// a far jump, Home goes back to its rest form, so it never comes back
 // showing a stale flash.
 QtObject {
     id: home
 
     required property var deck
 
-    // Início's awake level in its rest form.
+    // Home's awake level in its rest form.
     readonly property real restAwake: IslaState.pinned ? 1 : 0
     // The crossfade between two upper layers, in place.
     readonly property int swapMs: Theme.reducedMotion ? 140 : 220
@@ -28,7 +28,7 @@ QtObject {
         return IslaState.pinned ? d.awake.target === 1 && d.upper === "expanded" : d.awake.target === 0;
     }
 
-    // Wakes Início into its upper layer (growing pair 0.44 / 0.74), or
+    // Wakes Home into its upper layer (growing pair 0.44 / 0.74), or
     // rests it (shrinking pair 0.38 / 0.86). Reduced motion snaps it.
     function wake(on) {
         const a = deck.awake;
@@ -37,7 +37,7 @@ QtObject {
         a.target = on ? 1 : 0;
     }
 
-    // Início's form: "rest", "expanded" or "flash". Between two upper
+    // Home's form: "rest", "expanded" or "flash". Between two upper
     // layers the content crossfades in place (220 ms) while the pill
     // springs to the new width (a jump to the same glance).
     function set(form) {
@@ -54,7 +54,7 @@ QtObject {
         wake(true);
     }
 
-    // The island starts on Início in its rest form, without motion.
+    // The island starts on Home in its rest form, without motion.
     function place() {
         const d = deck;
         const i = d.indexOf("home");
@@ -92,12 +92,12 @@ QtObject {
         }
     }
 
-    // Super+I (or the menu's Fixar) on this monitor, after the setting
-    // flipped: pinning from another glance crossfades to Início. Every
-    // monitor on Início follows the setting (onPinnedChanged).
+    // Super+I (or the menu's Pin expanded pill) on this monitor, after the setting
+    // flipped: pinning from another glance crossfades to Home. Every
+    // monitor on Home follows the setting (onPinnedChanged).
     function pinHere() {
         const d = deck;
-        d.say(IslaState.pinned ? "Início expandido fixado" : "Início mínimo");
+        d.say(IslaState.pinned ? "Expanded pill pinned" : "Minimal pill");
         if (!IslaState.pinned || d.currentKey === "home")
             return;
         d.upper = "expanded";

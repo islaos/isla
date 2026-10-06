@@ -1,20 +1,20 @@
 pragma ComponentBehavior: Bound
 
-// The call card's controls, spaced around: Microfone, Câmera, Compartilhar tela, Sair; or Recusar, Mensagem, Atender.
+// The call card's controls, spaced around: Microphone, Camera, Share screen, Leave; or Decline, Message, Answer.
 import QtQuick
 import qs.apps.slack
 import qs.glances.call.parts
 import qs.services.state
 
 // Each control presses Slack's own button through SlackCalls.action.
-// Mensagem declines and opens Slack, where the answer is typed. Once the
-// call ended only Abrir no Slack is left.
+// Message declines and opens Slack, where the answer is typed. Once the
+// call ended only Open in Slack is left.
 Item {
     id: controls
 
     property bool ringing: false
 
-    // Sair, Recusar or Atender: the card closes.
+    // Leave, Decline or Answer: the card closes.
     signal ended
 
     readonly property var items: {
@@ -22,19 +22,19 @@ Item {
             return [
                 {
                     id: "decline",
-                    label: "Recusar",
+                    label: "Decline",
                     glyph: LiveStyle.hangup,
                     tone: "danger"
                 },
                 {
                     id: "message",
-                    label: "Mensagem",
+                    label: "Message",
                     glyph: LiveStyle.reply,
                     tone: ""
                 },
                 {
                     id: "join",
-                    label: "Atender",
+                    label: "Answer",
                     glyph: LiveStyle.phone,
                     tone: "accept"
                 }
@@ -43,7 +43,7 @@ Item {
             return [
                 {
                     id: "open",
-                    label: "Abrir no Slack",
+                    label: "Open in Slack",
                     glyph: LiveStyle.openInNew,
                     tone: ""
                 }
@@ -51,25 +51,25 @@ Item {
         return [
             {
                 id: "mute",
-                label: Calls.muted ? "Mudo" : "Microfone",
+                label: Calls.muted ? "Muted" : "Microphone",
                 glyph: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone,
                 tone: Calls.muted ? "off" : ""
             },
             {
                 id: "video",
-                label: "Câmera",
+                label: "Camera",
                 glyph: Calls.video ? LiveStyle.video : LiveStyle.videoOff,
                 tone: Calls.video ? "on" : ""
             },
             {
                 id: "share",
-                label: Calls.sharing ? "Compartilhando" : "Compartilhar tela",
+                label: Calls.sharing ? "Sharing" : "Share screen",
                 glyph: LiveStyle.share,
                 tone: Calls.sharing ? "on" : ""
             },
             {
                 id: "leave",
-                label: "Sair",
+                label: "Leave",
                 glyph: LiveStyle.hangup,
                 tone: "danger"
             }

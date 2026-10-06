@@ -7,11 +7,11 @@ import qs.services.state
 
 // Available while a huddle runs and for its 2.6 s ended note; the rest
 // target while it lives, never collapsed by the idle return (SPEC 2.4).
-// Quick actions (SPEC 4.4, Chamada ao vivo): Silenciar microfone (keeps
-// the card open), Sair da chamada, Abrir no Slack.
+// Quick actions (SPEC 4.4, live Call): Mute microphone (keeps the card
+// open), Leave call, Open in Slack.
 GlanceDef {
     name: "call"
-    label: "Chamada"
+    label: "Call"
     glyph: LiveStyle.phone
     liveRank: 30
     available: Calls.state !== ""
@@ -29,7 +29,7 @@ GlanceDef {
         if (Calls.state !== "live")
             return {
                 glyph: LiveStyle.hangup,
-                text: "Chamada encerrada, ",
+                text: "Call ended, ",
                 bold: Calls.endedMin + " min"
             };
         return {
@@ -41,7 +41,7 @@ GlanceDef {
 
     function actions(entry) {
         const open = {
-            label: "Abrir no " + Calls.appName,
+            label: "Open in " + Calls.appName,
             glyph: LiveStyle.openInNew,
             run: (deck, e) => IslaState.openSlack(deck.screenName)
         };
@@ -49,14 +49,14 @@ GlanceDef {
             return [open];
         return [
             {
-                label: Calls.muted ? "Ativar microfone" : "Silenciar microfone",
+                label: Calls.muted ? "Unmute microphone" : "Mute microphone",
                 glyph: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone,
                 keep: true,
                 on: Calls.muted,
                 run: (deck, e) => SlackCalls.action("mute")
             },
             {
-                label: "Sair da chamada",
+                label: "Leave call",
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("leave")
             },

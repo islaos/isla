@@ -4,7 +4,6 @@
 .import "join.js" as Join
 
 const DAY_MS = 86400000;
-const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function pad(n) {
     return String(n).padStart(2, "0");
@@ -21,7 +20,7 @@ function dayLabel(at, now) {
         return "Today";
     if (days === 1)
         return "Yesterday";
-    return days < 7 ? WEEKDAYS[at.getDay()] : Rows.shortDate([at.getFullYear(), at.getMonth() + 1, at.getDate()].join("-"));
+    return days < 7 ? Qt.formatDate(at, "dddd") : Rows.shortDate([at.getFullYear(), at.getMonth() + 1, at.getDate()].join("-"));
 }
 
 // "4 min ago" under an hour, "2 h ago" under a day, else the local "22:14".

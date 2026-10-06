@@ -1,4 +1,4 @@
-// A section label on the notifications screen ("Pendentes", "Anteriores"), revealed with the rest.
+// A section label on the notifications screen ("Pending", "Earlier"), revealed with the rest.
 import QtQuick
 import qs.services.state
 import qs.ui

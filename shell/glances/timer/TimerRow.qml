@@ -1,4 +1,4 @@
-// The Timer row: idle (Timer and the presets), counting (ring, mm:ss, label, pause) or ringing (56 px, Parar and +1 min).
+// The Timer row: idle (Timer and the presets), counting (ring, mm:ss, label, pause) or ringing (56 px, Stop and +1 min).
 import QtQuick
 import qs.glances.kit
 import qs.glances.parts
@@ -97,13 +97,13 @@ GlanceRow {
 
             Label {
                 bold: true
-                text: TimerService.label + " pronto"
+                text: TimerService.label + " done"
             }
             Label {
                 size: 12
                 tnum: true
                 color: Theme.inkDim
-                text: Fmt.clock(TimerService.duration / 1000) + " terminado \u00e0s " + Fmt.hm(TimerService.doneAt)
+                text: Fmt.clock(TimerService.duration / 1000) + " finished at " + Fmt.hm(TimerService.doneAt)
             }
         }
         Row {
@@ -114,7 +114,7 @@ GlanceRow {
             PillButton {
                 size: "sm"
                 accent: true
-                text: "Parar"
+                text: "Stop"
                 onClicked: TimerService.stopAlarm()
             }
             PillButton {

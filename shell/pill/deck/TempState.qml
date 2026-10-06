@@ -12,8 +12,8 @@ import qs.services.system
 // 5 s on its own, a peek after 3 s; a ringing call and a finished timer
 // never by time. The count pauses while the pointer is over the island, a
 // press holds it, or a view is open. Paged away, a notification goes to
-// Pendentes and a peek ends; one that runs out off screen goes to
-// Pendentes too. A flick up (or Super+Alt+Up) dismisses it: it rises 18 px
+// Pending and a peek ends; one that runs out off screen goes to
+// Pending too. A flick up (or Super+Alt+Up) dismisses it: it rises 18 px
 // and fades while the pager springs back to its origin.
 QtObject {
     id: temps
@@ -30,7 +30,7 @@ QtObject {
     property var elapsed: ({})
     property int clock: 0
     // The arrival the pager is sliding to: reaching it keeps the temp it
-    // left (a stack), instead of sending it to Pendentes.
+    // left (a stack), instead of sending it to Pending.
     property string arriving: ""
     readonly property bool passive: !deck.busy && !deck.gesture
     readonly property var dwells: ({
@@ -89,14 +89,14 @@ QtObject {
         deck.say(e.spoken || deck.labelOf(e));
     }
 
-    // Flick up, Super+Alt+Up, Marcar como lida: gone, not kept.
+    // Flick up, Super+Alt+Up, Mark as read: gone, not kept.
     function dismiss(key) {
         lift = 0;
         if (has(key))
             leave(key, "dismiss");
     }
 
-    // Every temp out at once, without motion or Pendentes (dev reset).
+    // Every temp out at once, without motion or Pending (dev reset).
     function clear() {
         lift = 0;
         arriving = "";
@@ -106,7 +106,7 @@ QtObject {
     }
 
     // Paged away or run out off screen: a notification is kept in
-    // Pendentes (a transient one, which asks not to be kept, expires).
+    // Pending (a transient one, which asks not to be kept, expires).
     function keep(key) {
         const e = entry(key);
         const n = e && e.data ? e.data.n : null;
@@ -115,7 +115,7 @@ QtObject {
         else if (n) {
             Pending.add(n);
             drop(key, "keep");
-            deck.say("Guardada em Pendentes, " + Pending.count);
+            deck.say("Saved to Pending, " + Pending.count);
         } else
             drop(key, "away");
     }
@@ -181,7 +181,7 @@ QtObject {
             drop(key, how);
             return;
         }
-        deck.say(how === "dismiss" ? "Dispensada" : "Saiu");
+        deck.say(how === "dismiss" ? "Dismissed" : "Gone");
         local();
         deck.go(deck.indexOf(originOf(key)));
     }
@@ -255,7 +255,7 @@ QtObject {
             id: "peek",
             kind: "temp",
             data: data ?? null,
-            spoken: "Tocando " + (data ? data.title : Media.title)
+            spoken: "Playing " + (data ? data.title : Media.title)
         });
     }
 
@@ -271,7 +271,7 @@ QtObject {
             id: "timerdone",
             kind: "temp",
             data: null,
-            spoken: "Timer terminou"
+            spoken: "Timer done"
         }, {
             key: "timerdone",
             glyph: Theme.glyph.bell,

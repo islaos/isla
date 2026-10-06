@@ -1,11 +1,11 @@
-// Início at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them.
+// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them.
 import QtQuick
 import qs.services.state
 import qs.services.system
 import qs.ui
 
 // The mock's `.i-compact-minimal`: padding 0 16, the art slot, the clock,
-// the wave slot (28 px each while music plays and Mídia is not in a
+// the wave slot (28 px each while music plays and Media is not in a
 // bubble). With `workspaces` and `wsNumber` on, a 16 px number of the
 // monitor's workspace leads, 8 px before the art, and the left padding
 // drops to 10. Slack's count chip sits before the clock while its "Mention

@@ -8,7 +8,7 @@ import qs.services.state
 // and glanceHidden, one chip per registered static glance (live ones
 // rank themselves). Leaving always applies (Esc and a click outside too:
 // nothing is lost) and keeps the glance on screen if it is still visible,
-// else Início.
+// else Home.
 QtObject {
     id: edit
 
@@ -32,7 +32,7 @@ QtObject {
         });
         hidden = IslaState.glanceHidden.filter(n => order.includes(n) && n !== "home");
         on = true;
-        d.say("Modo de edição: arraste para reordenar, o olho oculta, Pronto aplica");
+        d.say("Edit mode: drag to reorder, the eye hides, Done applies");
     }
 
     // Moves the chip `name` to slot `to`; the others close ranks.
@@ -50,7 +50,7 @@ QtObject {
             return;
         const was = hidden.includes(name);
         hidden = was ? hidden.filter(n => n !== name) : hidden.concat([name]);
-        deck.say(def.label + (was ? " visível" : " oculto"));
+        deck.say(def.label + (was ? " shown" : " hidden"));
     }
 
     // Applies the order (always: Esc applies too) and leaves. Names the
@@ -70,6 +70,6 @@ QtObject {
         if (d.indexOf(was) < 0)
             d.jumpTo("home");
         const shown = order.filter(n => !hidden.includes(n)).map(n => Glances.def(n).label);
-        d.say("Glances salvos: " + shown.join(", "));
+        d.say("Glances saved: " + shown.join(", "));
     }
 }

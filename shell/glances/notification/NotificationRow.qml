@@ -4,11 +4,11 @@ import qs.notifications
 import qs.services.state
 import qs.ui
 
-// SPEC 5 Notificação, at 100% notification size (every metric here is
+// SPEC 5 Notification, at 100% notification size (every metric here is
 // multiplied by k, Theme.notice): 56 / 26, padding 0 16 0 10, gap 12; the
 // picture 36 (the sender's face with the app's mark, as the banner draws
 // it), the summary 14 bold with the app 11 faint beside it, the body 12 dim
-// on one line (at most 300 wide), "agora" 12 faint, then the 18 px ring in
+// on one line (at most 300 wide), "now" 12 faint, then the 18 px ring in
 // the app's tone emptying over the dwell.
 TempRow {
     id: row
@@ -114,7 +114,7 @@ TempRow {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             leftPadding: Math.round(4 * row.k)
-            text: "agora"
+            text: "now"
             font.family: Theme.font
             font.pixelSize: Theme.fs(12 * row.k)
             color: Theme.inkFaint

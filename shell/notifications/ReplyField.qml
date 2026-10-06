@@ -16,7 +16,7 @@ Item {
     id: field
 
     property var notification: null
-    property string placeholder: "Responder"
+    property string placeholder: "Reply"
     // Size multiplier: the sizes in the comment above are at 1.
     property real k: 1
     readonly property int maxLines: 4
@@ -145,9 +145,9 @@ Item {
         anchors.rightMargin: text === "" ? 0 : Math.round(8 * field.k)
         anchors.verticalCenter: sendButton.verticalCenter
         text: ({
-                sending: "Enviando",
-                sent: "Enviada",
-                failed: "Não enviada"
+                sending: "Sending",
+                sent: "Sent",
+                failed: "Not sent"
             })[field.status] ?? ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(12 * field.k)
@@ -165,7 +165,7 @@ Item {
         anchors.bottomMargin: Math.round((field.lineBox - diameter) / 2)
         diameter: Math.round(26 * field.k)
         glyphSize: Math.round(14 * field.k)
-        label: field.status === "failed" ? "Tentar de novo" : "Enviar resposta"
+        label: field.status === "failed" ? "Try again" : "Send reply"
         on: field.ready || field.status === "sent"
         available: field.ready || field.status !== "editing"
         glyph: ({

@@ -9,9 +9,9 @@ import Quickshell
 //   state      idle | running | paused | done (the alarm rings)
 //   mode       timer | stopwatch | alarm: what rang or runs last
 //   remaining  ms left (whole seconds shown rounded up), duration the total
-//   doneAt     Date it rang, for "5:00 terminado às 13:47"
+//   doneAt     Date it rang, for "5:00 finished at 13:47"
 // The stopwatch (swElapsed, swRunning) and the alarms (in memory, empty by
-// default: { time "07:00", days "Dias úteis", weekdays [1..5], on }) are
+// default: { time "07:00", days "Weekdays", weekdays [1..5], on }) are
 // independent of the timer; an alarm that fires rings like a timer
 // (state done, mode alarm). finished() fires once per ring.
 Singleton {
@@ -82,14 +82,14 @@ Singleton {
         duration = Math.max(duration, remaining);
     }
 
-    // Zerar: back to idle with the last duration.
+    // Reset: back to idle with the last duration.
     function reset() {
         state = "idle";
         mode = "timer";
         remaining = duration;
     }
 
-    // Parar o alarme.
+    // Stop the alarm.
     function stopAlarm() {
         if (state === "done")
             reset();
@@ -152,7 +152,7 @@ Singleton {
             if (!a.on || a.time !== hm || (a.weekdays && a.weekdays.indexOf(now.getDay()) < 0))
                 continue;
             _lastAlarm = key;
-            label = "Alarme";
+            label = "Alarm";
             duration = 60000;
             ring("alarm");
             return;

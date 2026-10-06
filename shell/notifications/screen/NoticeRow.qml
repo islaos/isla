@@ -1,4 +1,4 @@
-// One notification on the notifications screen: picture, summary, body, app and time; a click opens it, Responder answers in place.
+// One notification on the notifications screen: picture, summary, body, app and time; a click opens it, Reply answers in place.
 import QtQuick
 import qs.notifications
 import qs.services.state
@@ -7,7 +7,7 @@ import qs.ui
 // 52 tall on the fill, radius 18 (gestures mock `.x-pitem`): the picture
 // 36 at x 8, summary 13 bold and body 12 dim, the app 12 dim over the
 // relative time 11 faint at the right. One its app can answer
-// (NotificationCenter.replyTarget) shows Responder on hover or keyboard
+// (NotificationCenter.replyTarget) shows Reply on hover or keyboard
 // focus; the row then grows a ReplyField under the text. Keys: Enter opens,
 // R answers, Delete dismisses.
 Item {
@@ -16,7 +16,7 @@ Item {
     required property var n
     // For the relative time; the screen bumps it every half minute.
     property var now: new Date()
-    // Anteriores rows sit a step back.
+    // Earlier rows sit a step back.
     property bool faded: false
     // The screen says which row shows its ReplyField.
     property bool replying: false
@@ -57,16 +57,16 @@ Item {
         field.focusInput();
     }
 
-    // "agora", "há 5 min", else the time it arrived.
+    // "now", "5 min ago", else the time it arrived.
     function when() {
         if (!n)
             return "";
         const at = NotificationCenter.arrivedAt(n);
         const min = Math.floor((now - at) / 60000);
         if (min < 1)
-            return "agora";
+            return "now";
         if (min < 60)
-            return "há " + min + " min";
+            return min + " min ago";
         return Qt.formatTime(at, "HH:mm");
     }
 
@@ -148,7 +148,7 @@ Item {
         }
     }
 
-    // The app over the time; Responder takes its place while lit.
+    // The app over the time; Reply takes its place while lit.
     Column {
         id: side
 
@@ -197,7 +197,7 @@ Item {
         y: 11
         width: 108
         visible: side.replyShown
-        text: "Responder"
+        text: "Reply"
         glyph: Theme.glyph.reply
         onClicked: row.replyRequested()
 
@@ -214,7 +214,7 @@ Item {
         width: row.width - x - 12
         visible: row.replying
         notification: row.n
-        placeholder: "Responder"
+        placeholder: "Reply"
         onCancelled: row.replyClosed()
         onSent: {
             NotificationCenter.dismiss(row.n);

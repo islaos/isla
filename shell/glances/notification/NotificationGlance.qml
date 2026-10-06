@@ -9,7 +9,7 @@ import qs.services.state
 // (NotificationView), opened as the deck's "notification" screen.
 GlanceDef {
     name: "notification"
-    label: "Notificação"
+    label: "Notification"
     glyph: Theme.glyph.bell
     bubbleable: false
     hideable: false
@@ -36,8 +36,8 @@ GlanceDef {
         };
     }
 
-    // SPEC 4.4: Responder (only when its app can answer it here), Marcar
-    // como lida, Silenciar o app por 1 h.
+    // SPEC 4.4: Reply (only when its app can answer it here), Mark as
+    // read, Mute the app for 1 h.
     function actions(entry) {
         const n = notificationOf(entry);
         if (!n)
@@ -45,17 +45,17 @@ GlanceDef {
         const rows = [];
         if (NotificationCenter.replyTarget(n) !== "")
             rows.push({
-                label: "Responder",
+                label: "Reply",
                 glyph: Theme.glyph.reply,
                 run: deck => NotificationCenter.show(deck, n, true)
             });
         rows.push({
-            label: "Marcar como lida",
+            label: "Mark as read",
             glyph: String.fromCodePoint(0xF0139),
             run: () => NotificationCenter.markRead(n)
         });
         rows.push({
-            label: "Silenciar " + (n.appName || "o app") + " por 1 h",
+            label: "Mute " + (n.appName || "the app") + " for 1 h",
             glyph: Theme.glyph.bellOff,
             keep: true,
             on: NotificationCenter.isMuted(n),

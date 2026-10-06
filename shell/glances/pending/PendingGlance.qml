@@ -1,4 +1,4 @@
-// The Pendentes glance: what was kept for later, with its count, always last; a click opens the notifications screen.
+// The Pending glance: what was kept for later, with its count, always last; a click opens the notifications screen.
 import QtQuick
 import qs.glances.kit
 import qs.services.island
@@ -8,7 +8,7 @@ import qs.services.state
 // last). Never bubbles, never hidden by hand.
 GlanceDef {
     name: "pending"
-    label: "Pendentes"
+    label: "Pending"
     glyph: Theme.glyph.tray
     bubbleable: false
     hideable: false
@@ -22,19 +22,19 @@ GlanceDef {
             glyph: glyph,
             text: "",
             bold: String(Pending.count),
-            tail: Pending.count === 1 ? " pendente" : " pendentes"
+            tail: " pending"
         };
     }
 
     function actions(entry) {
         return [
             {
-                label: "Marcar tudo como lido",
+                label: "Mark all as read",
                 glyph: String.fromCodePoint(0xF0139),
                 run: () => Pending.clear()
             },
             {
-                label: "Abrir pendentes",
+                label: "Open pending",
                 glyph: Theme.glyph.openInNew,
                 run: deck => deck.openScreen("notifications")
             }

@@ -7,11 +7,11 @@ import qs.services.state
 import qs.ui
 
 // The deck's "notification" screen (gestures SPEC 2.2), opened by a click
-// on a notification glance, its ear, a Pendentes row or Responder: the
+// on a notification glance, its ear, a Pending row or Reply: the
 // pill grows into a banner with the sender's picture, the summary, two
 // lines of body and its actions, until Esc, a click outside or an action
 // closes it. One its app can answer (NotificationCenter.replyTarget) has
-// Responder, which turns the actions into a ReplyField (focused at once
+// Reply, which turns the actions into a ReplyField (focused at once
 // when opened from the quick actions); the banner closes once the reply
 // is sent. At 100% notification size it is 440 wide, padding 14, radius
 // 30, the picture 40 and 12 from the text, lines of 17 and a 30 tall
@@ -191,7 +191,7 @@ Activity {
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !hover.hovered
-                                text: "agora"
+                                text: "now"
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fs(12 * banner.k)
                                 color: Theme.inkFaint
@@ -205,7 +205,7 @@ Activity {
                                 diameter: Math.round(22 * banner.k)
                                 quiet: true
                                 visible: hover.hovered
-                                label: "Fechar"
+                                label: "Close"
                                 glyph: Theme.glyph.close
                                 onClicked: {
                                     if (banner.n)
@@ -277,7 +277,7 @@ Activity {
                     k: banner.k
                     visible: banner.canReply
                     width: actions.slotWidth
-                    text: "Responder"
+                    text: "Reply"
                     glyph: Theme.glyph.reply
                     onClicked: banner.startReply()
                 }

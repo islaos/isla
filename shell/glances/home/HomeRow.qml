@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Início's row: the resting pill crossfading into its upper layer (expanded or workspace flash) as the deck wakes.
+// Home's row: the resting pill crossfading into its upper layer (expanded or workspace flash) as the deck wakes.
 import QtQuick
 import QtQuick.Effects
 import qs.glances.kit
@@ -22,7 +22,7 @@ GlanceRow {
     readonly property real awake: deck ? Math.max(0, Math.min(1.2, deck.awake.value)) : 0
     readonly property string upper: deck ? deck.upper : "expanded"
     readonly property var monitor: deck ? deck.monitor : null
-    // Music in the rest pill: something plays and Mídia is not bubbled.
+    // Music in the rest pill: something plays and Media is not bubbled.
     readonly property bool media: Media.playing && !(deck && deck.bubbles.names.includes("media"))
     readonly property real inK: Math.max(0, Math.min(1, (awake - 0.25) / 0.75))
     readonly property real outK: Math.max(0, Math.min(1, 1 - awake / 0.6))

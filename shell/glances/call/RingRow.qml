@@ -1,13 +1,13 @@
-// The ringing call's temporary glance row: app tile, who and where, Recusar and Atender (64 tall, 420 wide).
+// The ringing call's temporary glance row: app tile, who and where, Decline and Answer (64 tall, 420 wide).
 import QtQuick
 import qs.apps.slack
 import qs.glances.call.parts
 import qs.glances.kit
 import qs.services.state
 
-// SPEC 5, Chamada tocando: 64 tall, radius 32, at least 420 wide, padding
+// SPEC 5, ringing Call: 64 tall, radius 32, at least 420 wide, padding
 // 0 12 0 14, gap 12: the app tile 36, the caller (15 bold) over where
-// (12.5 dim), then two 40 px buttons 10 apart: Recusar (red) and Atender
+// (12.5 dim), then two 40 px buttons 10 apart: Decline (red) and Answer
 // (green, breathing). No time ring: it never leaves by time.
 GlanceRow {
     id: row
@@ -64,13 +64,13 @@ GlanceRow {
         RingButton {
             face: Theme.danger
             glyph: LiveStyle.hangup
-            label: "Recusar"
+            label: "Decline"
             onClicked: SlackCalls.action("decline")
         }
         RingButton {
             face: LiveStyle.ok
             glyph: LiveStyle.phone
-            label: "Atender"
+            label: "Answer"
             breathing: true
             onClicked: SlackCalls.action("join")
         }

@@ -14,7 +14,7 @@ Rectangle {
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Recolher"
+    Accessible.name: "Close"
 
     Glyph {
         anchors.centerIn: parent

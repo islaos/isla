@@ -299,6 +299,6 @@ Item {
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
-    Accessible.name: bubble.def ? (bubble.cardOn ? bubble.def.label + ", aberto na bolha" : bubble.def.label + ", bolha") : ""
+    Accessible.name: bubble.def ? (bubble.cardOn ? bubble.def.label + ", open in bubble" : bubble.def.label + ", bubble") : ""
     Keys.onPressed: event => input.keyPressed(event)
 }

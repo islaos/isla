@@ -1,4 +1,4 @@
-// Início's clock: the time in bold 14 with tabular digits, as every form of the pill shows it.
+// Home's clock: the time in bold 14 with tabular digits, as every form of the pill shows it.
 import QtQuick
 import qs.services.state
 import qs.services.system

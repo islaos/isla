@@ -97,7 +97,7 @@ Item {
             diameter: 28
             glyphSize: 16
             dim: true
-            label: "Fechar"
+            label: "Close"
             glyph: String.fromCodePoint(0xF0143)
             onClicked: head.fold()
 

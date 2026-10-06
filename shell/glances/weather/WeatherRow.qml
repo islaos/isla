@@ -1,4 +1,4 @@
-// The Clima row in the pill: glyph, temperature, the condition and when rain comes.
+// The Weather row in the pill: glyph, temperature, the condition and when rain comes.
 import QtQuick
 import qs.glances.kit
 import qs.glances.parts
@@ -30,7 +30,7 @@ GlanceRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.inkDim
-            text: [Weather.conditionPt, Weather.rainLine].filter(s => s !== "").join(", ")
+            text: [Weather.condition, Weather.rainLine].filter(s => s !== "").join(", ")
         }
     }
 }

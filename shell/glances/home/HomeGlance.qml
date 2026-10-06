@@ -1,4 +1,4 @@
-// The Início glance: the resting pill, its expanded and workspace flash forms, its quick actions; a click opens the panel.
+// The Home glance: the resting pill, its expanded and workspace flash forms, its quick actions; a click opens the panel.
 import QtQuick
 import qs.glances.kit
 import qs.services.state
@@ -6,7 +6,7 @@ import qs.services.system
 
 GlanceDef {
     name: "home"
-    label: "Início"
+    label: "Home"
     glyph: Theme.glyph.monitor
     bubbleable: false
     hideable: false
@@ -14,7 +14,7 @@ GlanceDef {
         HomeRow {}
     }
 
-    // Início opens the panel (ExpandedView), not a card.
+    // Home opens the panel (ExpandedView), not a card.
     function activate(deck, entry) {
         deck.openScreen("panel");
         return true;
@@ -23,7 +23,7 @@ GlanceDef {
     function menuHead(entry) {
         return {
             glyph: Theme.glyph.monitor,
-            text: "Início, ",
+            text: "Home, ",
             bold: Clock.time
         };
     }
@@ -32,19 +32,19 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: "Editar glances",
+                label: "Edit glances",
                 glyph: String.fromCodePoint(0xF03EB),
                 run: deck => deck.edit.enter()
             },
             {
-                label: "Não perturbe",
+                label: "Do not disturb",
                 glyph: IslaState.dnd ? Theme.glyph.bellOff : String.fromCodePoint(0xF009C),
                 on: IslaState.dnd,
                 keep: true,
                 run: deck => IslaState.toggleDnd()
             },
             {
-                label: "Fixar a pílula expandida",
+                label: "Pin expanded pill",
                 glyph: String.fromCodePoint(IslaState.pinned ? 0xF0403 : 0xF0931),
                 hint: "Super+I",
                 on: IslaState.pinned,
@@ -55,12 +55,12 @@ GlanceDef {
                 }
             },
             {
-                label: "Notificações",
+                label: "Notifications",
                 glyph: Theme.glyph.bell,
                 run: deck => deck.openScreen("notifications")
             },
             {
-                label: "Configurações da ilha",
+                label: "Island settings",
                 glyph: Theme.glyph.settings,
                 run: deck => deck.openScreen("settings")
             }

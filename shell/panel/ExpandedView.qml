@@ -1,4 +1,4 @@
-// The Início panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
+// The Home panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
 import QtQuick
 import qs.apps.slack
 import qs.apps.slack.calls
@@ -7,7 +7,7 @@ import qs.pill
 import qs.services.system
 import qs.ui
 
-// The panel a click on Início opens. The time grows where the compact
+// The panel a click on Home opens. The time grows where the compact
 // clock sat in spirit, with the weather beside it; the status trio becomes
 // buttons into Noctalia's control center. Below, inset sections concentric
 // with the pill stack up: the Slack huddle you are in, what is playing,
@@ -18,7 +18,7 @@ Activity {
     // The deck opened the panel; the window owns that state.
     property bool open: false
 
-    // Esc or a click outside the island: back to Início.
+    // Esc or a click outside the island: back to Home.
     signal closeRequested
     // Output this island is on: the app buttons open their view here.
     property string screenName

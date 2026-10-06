@@ -1,4 +1,4 @@
-// The Cronômetro tab: the elapsed time large, start or pause, Zerar.
+// The Stopwatch tab: the elapsed time large, start or pause, Reset.
 import QtQuick
 import qs.glances.parts
 import qs.services.island
@@ -35,7 +35,7 @@ Item {
                 size: "lg"
                 accent: true
                 glyph: TimerService.swRunning ? Theme.glyph.pause : Theme.glyph.play
-                text: TimerService.swRunning ? "Pausar" : TimerService.swElapsed > 0 ? "Retomar" : "Iniciar"
+                text: TimerService.swRunning ? "Pause" : TimerService.swElapsed > 0 ? "Resume" : "Start"
                 onClicked: TimerService.swToggle()
             }
             PillButton {
@@ -43,7 +43,7 @@ Item {
 
                 size: "lg"
                 glyph: String.fromCodePoint(0xF0709)
-                text: "Zerar"
+                text: "Reset"
                 onClicked: TimerService.swReset()
             }
         }

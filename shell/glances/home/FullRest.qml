@@ -1,4 +1,4 @@
-// Início at rest with workspaces on: today's compact pill, the workspace strip leading, status glyphs and the clock trailing, media slots at both ends.
+// Home at rest with workspaces on: today's compact pill, the workspace strip leading, status glyphs and the clock trailing, media slots at both ends.
 import QtQuick
 import qs.services.state
 import qs.services.system

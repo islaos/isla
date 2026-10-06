@@ -1,4 +1,4 @@
-// Edit mode's accent Pronto button: a check and the word, 36 px, applying the new order.
+// Edit mode's accent Done button: a check and the word, 36 px, applying the new order.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -30,7 +30,7 @@ Rectangle {
 
         x: 11 + glyph.implicitWidth + 6
         anchors.verticalCenter: parent.verticalCenter
-        text: "Pronto"
+        text: "Done"
         color: Theme.inkOnAccent
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

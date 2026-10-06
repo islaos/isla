@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// "Pílula expandida mostra": the expanded Início's modules as chips, an ordered multi-select written to expandWith.
+// "Expanded pill shows": the expanded Home's modules as chips, an ordered multi-select written to expandWith.
 import QtQuick
 import qs.services.state
 
@@ -14,22 +14,22 @@ Flow {
     readonly property var modules: [
         {
             id: "clock",
-            label: "Relógio",
+            label: "Clock",
             glyph: String.fromCodePoint(0xF0150)
         },
         {
             id: "media",
-            label: "Mídia",
+            label: "Media",
             glyph: String.fromCodePoint(0xF075A)
         },
         {
             id: "event",
-            label: "Próximo evento",
+            label: "Next event",
             glyph: String.fromCodePoint(0xF00F6)
         },
         {
             id: "weather",
-            label: "Clima",
+            label: "Weather",
             glyph: String.fromCodePoint(0xF0590)
         },
         {
@@ -39,7 +39,7 @@ Flow {
         },
         {
             id: "status",
-            label: "Rede e som",
+            label: "Network and sound",
             glyph: String.fromCodePoint(0xF05A9)
         }
     ]

@@ -12,14 +12,14 @@ import QtQuick
 QtObject {
     // Stable id (QML reserves `id`, hence `name`): the carousel order and
     // hidden list name it; temporary glances use their kind
-    // ("notification", "peek", "ring", "timerdone"), and Pendentes is
+    // ("notification", "peek", "ring", "timerdone"), and Pending is
     // "pending".
     property string name
-    // pt-BR UI name: the quick actions head, edit chips, the screen reader.
+    // UI name: the quick actions head, edit chips, the screen reader.
     property string label
     property string glyph
     property bool bubbleable: true
-    // Edit mode's eye; Início cannot be hidden.
+    // Edit mode's eye; Home cannot be hidden.
     property bool hideable: true
     // False: the carousel skips it (no provider, nothing to show).
     property bool available: true

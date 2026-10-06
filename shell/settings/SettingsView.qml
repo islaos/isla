@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The "Configurações da ilha" activity: the island's settings (gestures SPEC 8) as one card.
+// The "Island settings" activity: the island's settings (gestures SPEC 8) as one card.
 import QtQuick
 import qs.notifications.screen
 import qs.pill
@@ -102,8 +102,8 @@ Activity {
                     ScreenHead {
                         width: parent.width
                         glyph: Theme.glyph.settings
-                        title: "Configurações da ilha"
-                        sub: "Valem para todos os monitores"
+                        title: "Island settings"
+                        sub: "Applies to every monitor"
                     }
                 }
 
@@ -117,20 +117,20 @@ Activity {
                     delay: 100
 
                     SettingRow {
-                        title: "Ao passar o mouse"
-                        sub: "Clicar sempre abre"
+                        title: "On hover"
+                        sub: "Clicking always opens"
 
                         Segmented {
-                            label: "Ao passar o mouse"
-                            options: [["none", "Nada"], ["expand", "Expandir"]]
+                            label: "On hover"
+                            options: [["none", "Nothing"], ["expand", "Expand"]]
                             current: IslaState.hover
                             onPicked: value => view.set("hover", value)
                         }
                     }
                     SettingRow {
                         stacked: true
-                        title: "Pílula expandida mostra"
-                        sub: "Na ordem escolhida. Aparece ao passar o mouse (se ligado) e com Super+I"
+                        title: "Expanded pill shows"
+                        sub: "In the chosen order. Shows on hover (if on) and with Super+I"
 
                         ModuleChips {
                             width: parent.width
@@ -143,11 +143,11 @@ Activity {
                     delay: 140
 
                     SettingRow {
-                        title: "Mostrar workspaces na ilha"
-                        sub: "Desligado: só aparecem por 1,2 s ao trocar"
+                        title: "Show workspaces on the island"
+                        sub: "Off: they only show for 1.2 s when switching"
 
                         Toggle {
-                            label: "Mostrar workspaces na ilha"
+                            label: "Show workspaces on the island"
                             checked: IslaState.workspaces
                             onToggled: value => view.set("workspaces", value)
                         }
@@ -155,11 +155,11 @@ Activity {
                     SettingRow {
                         indent: true
                         off: !IslaState.workspaces
-                        title: "Só o número na pílula mínima"
-                        sub: "Em vez da faixa com todos"
+                        title: "Only the number on the minimal pill"
+                        sub: "Instead of the full strip"
 
                         Toggle {
-                            label: "Só o número na pílula mínima"
+                            label: "Only the number on the minimal pill"
                             available: IslaState.workspaces
                             checked: IslaState.wsNumber
                             onToggled: value => view.set("wsNumber", value)
@@ -172,22 +172,22 @@ Activity {
                     delay: 180
 
                     SettingRow {
-                        title: "Voltar ao repouso depois de"
-                        sub: "Sem tocar, com o ponteiro fora da ilha"
+                        title: "Return to rest after"
+                        sub: "With no input and the pointer off the island"
 
                         Segmented {
-                            label: "Voltar ao repouso depois de"
-                            options: [[5000, "5 s"], [8000, "8 s"], [15000, "15 s"], [30000, "30 s"], [0, "Nunca"]]
+                            label: "Return to rest after"
+                            options: [[5000, "5 s"], [8000, "8 s"], [15000, "15 s"], [30000, "30 s"], [0, "Never"]]
                             current: IslaState.idleDelay
                             onPicked: value => view.set("idleDelay", value)
                         }
                     }
                     SettingRow {
-                        title: "Glances nos monitores"
+                        title: "Glances on monitors"
 
                         Segmented {
-                            label: "Glances nos monitores"
-                            options: [["monitor", "Cada um o seu"], ["sync", "Sincronizados"]]
+                            label: "Glances on monitors"
+                            options: [["monitor", "Each its own"], ["sync", "Synced"]]
                             current: IslaState.sync
                             onPicked: value => view.set("sync", value)
                         }
@@ -199,21 +199,21 @@ Activity {
                     delay: 220
 
                     SettingRow {
-                        title: "Espiar a faixa ao trocar de música"
-                        sub: "A música nova aparece na pílula por 3 s"
+                        title: "Peek at the track on song change"
+                        sub: "The new song shows in the pill for 3 s"
 
                         Toggle {
-                            label: "Espiar a faixa ao trocar de música"
+                            label: "Peek at the track on song change"
                             checked: IslaState.trackPeek
                             onToggled: value => view.set("trackPeek", value)
                         }
                     }
                     SettingRow {
-                        title: "Movimento reduzido"
-                        sub: "Sem molas, deslizes nem desfoque"
+                        title: "Reduced motion"
+                        sub: "No springs, slides or blur"
 
                         Toggle {
-                            label: "Movimento reduzido"
+                            label: "Reduced motion"
                             checked: IslaState.reducedMotion
                             onToggled: value => view.set("reducedMotion", value)
                         }

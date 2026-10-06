@@ -1,10 +1,10 @@
-// The notifications screen's foot: "Marcar tudo como lido" with the double check, empties Pendentes.
+// The notifications screen's foot: "Mark all as read" with the double check, empties Pending.
 import QtQuick
 import qs.services.state
 import qs.ui
 
 // 40 tall, radius 20 on the fill, text 13 at 16, the accent check 17 at 14
-// from the right (gestures mock `.x-pclear`). `more` counts Pendentes the
+// from the right (gestures mock `.x-pclear`). `more` counts Pending the
 // list above does not show. Unavailable (nothing pending) it fades to 45%.
 Rectangle {
     id: foot
@@ -48,7 +48,7 @@ Rectangle {
 
         x: 16
         anchors.verticalCenter: parent.verticalCenter
-        text: foot.more > 0 ? "Marcar tudo como lido (mais " + foot.more + ")" : "Marcar tudo como lido"
+        text: foot.more > 0 ? "Mark all as read (" + foot.more + " more)" : "Mark all as read"
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.ink

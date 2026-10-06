@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Timer card: Timer, Cronômetro and Alarme tabs over the shared TimerService; idle, counting or ringing.
+// The Timer card: Timer, Stopwatch and Alarm tabs over the shared TimerService; idle, counting or ringing.
 import QtQuick
 import qs.glances.parts
 import qs.glances.timer.card
@@ -17,15 +17,15 @@ CardBody {
     property int tab: 0
     readonly property string timerState: TimerService.state
     readonly property var subs: ({
-            idle: TimerService.label + ", escolha um tempo",
-            done: "o alarme est\u00e1 tocando",
-            stopwatch: TimerService.swRunning ? "cron\u00f4metro rodando" : "cron\u00f4metro parado",
+            idle: TimerService.label + ", pick a time",
+            done: "the alarm is ringing",
+            stopwatch: TimerService.swRunning ? "stopwatch running" : "stopwatch stopped",
             alarm: alarmLine()
         })
 
     function alarmLine() {
         const on = TimerService.alarms.filter(a => a.on).length;
-        return on ? on + (on > 1 ? " alarmes ligados" : " alarme ligado") : "nenhum alarme ligado";
+        return on ? on + (on > 1 ? " alarms on" : " alarm on") : "no alarms on";
     }
 
     function sub() {
@@ -64,7 +64,7 @@ CardBody {
                 spacing: 2
 
                 Repeater {
-                    model: ["Timer", "Cron\u00f4metro", "Alarme"]
+                    model: ["Timer", "Stopwatch", "Alarm"]
 
                     Rectangle {
                         id: tabItem

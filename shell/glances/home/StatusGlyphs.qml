@@ -1,4 +1,4 @@
-// Início's status glyphs: network, volume (the wheel over it steps the volume), Bluetooth, and in the full rest pill the tray and Do not disturb.
+// Home's status glyphs: network, volume (the wheel over it steps the volume), Bluetooth, and in the full rest pill the tray and Do not disturb.
 import QtQuick
 import qs.services.state
 import qs.services.system

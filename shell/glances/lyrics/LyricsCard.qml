@@ -1,12 +1,12 @@
-// The Letra card: the song on top, then five synced lines around the current one, scrolling with the song.
+// The Lyrics card: the song on top, then five synced lines around the current one, scrolling with the song.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.glances.parts
 import qs.services.system
 
-// Mock x_lyrics (420 x 236, r34): head with art 40, "<artist>, letra
-// sincronizada", then LyricScroll.
+// Mock x_lyrics (420 x 236, r34): head with art 40, "<artist>, synced
+// lyrics", then LyricScroll.
 CardBody {
     id: card
 
@@ -22,7 +22,7 @@ CardBody {
             useArt: true
             art: Media.art
             title: Media.title
-            sub: (Media.artist ? Media.artist + ", " : "") + "letra sincronizada"
+            sub: (Media.artist ? Media.artist + ", " : "") + "synced lyrics"
             onFold: card.closeRequested()
         }
     }

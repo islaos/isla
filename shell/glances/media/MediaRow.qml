@@ -1,4 +1,4 @@
-// The Mídia row in the pill: art 20, the title, the artist dim and the wave.
+// The Media row in the pill: art 20, the title, the artist dim and the wave.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
@@ -10,7 +10,7 @@ import qs.ui
 
 // Mock .f-media: 32 tall, padding 0 14, 8 between parts (about 246 wide);
 // title and artist elide at 150. On screen it holds Spotify's polling,
-// so a Spotify song's state and lyrics (the Letra glance) come in.
+// so a Spotify song's state and lyrics (the Lyrics glance) come in.
 GlanceRow {
     id: row
 

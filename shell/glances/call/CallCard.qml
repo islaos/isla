@@ -9,11 +9,11 @@ import qs.services.state
 import qs.ui
 
 // Mock x_call: padding 14 12 12, gap 10. Head (48): the app's 40 px tile,
-// "Huddle em #plataforma" (16 bold) over "Ao vivo, 5:12" in green (or
-// "Bruno está chamando..." dim while it rings) and the fold chevron. The
+// "Huddle in #plataforma" (16 bold) over "Live, 5:12" in green (or
+// "Bruno is calling..." dim while it rings) and the fold chevron. The
 // people on the fill (radius 22, padding 14 6 12, four columns). Controls:
-// Microfone, Câmera, Compartilhar tela and Sair live; Recusar, Mensagem
-// and Atender ringing. Every control presses Slack's own (SlackCalls).
+// Microphone, Camera, Share screen and Leave live; Decline, Message and
+// Answer ringing. Every control presses Slack's own (SlackCalls).
 GlanceCard {
     id: card
 
@@ -43,7 +43,7 @@ GlanceCard {
                 width: parent.width
                 icon: Calls.icon
                 title: card.ringing ? Calls.inviteWhere : Calls.heading
-                sub: card.ringing ? Calls.caller + " está chamando..." : Calls.state === "ended" ? "Encerrada, " + Calls.endedMin + " min" : "Ao vivo, " + Calls.elapsed + (Calls.muted ? ", microfone mudo" : "")
+                sub: card.ringing ? Calls.caller + " is calling..." : Calls.state === "ended" ? "Ended, " + Calls.endedMin + " min" : "Live, " + Calls.elapsed + (Calls.muted ? ", microphone muted" : "")
                 subColor: card.ringing || Calls.state === "ended" ? Theme.inkDim : LiveStyle.ok
                 onFold: card.closeRequested()
             }

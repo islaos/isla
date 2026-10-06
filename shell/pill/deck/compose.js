@@ -1,11 +1,11 @@
-// Builds one island's carousel: live activities first, the user's glances, temporary glances after their origin, Pendentes last.
+// Builds one island's carousel: live activities first, the user's glances, temporary glances after their origin, Pending last.
 .pragma library
 
 // defs: { name, available, liveRank } per GlanceDef. order, hidden: glance
 // names (IslaState.glanceOrder, glanceHidden). bubbled: names out in
 // bubbles. temps: temporary entries { key, id, kind: "temp", data, after }
 // in arrival order, `after` the key of the entry they arrived on.
-// Returns entries { key, id, kind, data }; Início is always there.
+// Returns entries { key, id, kind, data }; Home is always there.
 function compose(defs, order, hidden, bubbled, temps) {
     const list = [];
     for (const entry of lives(defs, bubbled).concat(statics(defs, order, hidden, bubbled))) {
@@ -30,7 +30,7 @@ function lives(defs, bubbled) {
     return live.map(d => entryFor(d, "live"));
 }
 
-// The user's glances in order; Início first unless placed.
+// The user's glances in order; Home first unless placed.
 function statics(defs, order, hidden, bubbled) {
     const names = order.includes("home") ? order : ["home"].concat(order);
     const out = [];

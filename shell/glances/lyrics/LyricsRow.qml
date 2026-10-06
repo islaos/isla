@@ -1,4 +1,4 @@
-// The Letra row in the pill: the microphone and the current line, rolling as the song goes.
+// The Lyrics row in the pill: the microphone and the current line, rolling as the song goes.
 import QtQuick
 import qs.apps.spotify.lyrics
 import qs.glances.kit

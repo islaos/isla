@@ -8,8 +8,8 @@ import qs.services.state
 import qs.ui
 
 // SPEC 4.4 (mock src/engine/menu.js, engine.css .f-qa). The rows are the
-// def's actions(entry) plus "Destacar em bolha" (a bubbleable glance on
-// the pill) or "Devolver à ilha" (on a bubble), each run as
+// def's actions(entry) plus "Pop out as bubble" (a bubbleable glance on
+// the pill) or "Return to island" (on a bubble), each run as
 // run(deck, entry); `keep` rows flash and leave the card open. The card
 // (min 220 wide, radius 20, padding 4 6 6, a 30 px dim head) springs from
 // scale 0.86 in 340 ms with a back-out after 40 ms, the neck (40 x 12)
@@ -63,15 +63,15 @@ Item {
         if (where === "bubble")
             list.push({
                 glyph: String.fromCodePoint(0xF005D),
-                label: "Devolver à ilha",
+                label: "Return to island",
                 hint: "Delete",
                 run: (dk, en) => dk.bubbles.merge(en.key)
             });
         else if (d.bubbleable && (typeof b.canBubble !== "function" || b.canBubble(e.key)))
             list.push({
                 glyph: String.fromCodePoint(0xF0403),
-                label: "Destacar em bolha",
-                hint: "arraste \u2193",
+                label: "Pop out as bubble",
+                hint: "drag \u2193",
                 run: (dk, en) => dk.bubbles.detach(en.key)
             });
         return list;
@@ -125,7 +125,7 @@ Item {
         target = menu.target;
         focusIndex = menu.how === "key" ? 0 : -1;
         if (def)
-            deck.say("Ações de " + def.label + ", " + rows.length + " itens");
+            deck.say(def.label + " actions, " + rows.length + (rows.length === 1 ? " item" : " items"));
         Qt.callLater(() => card.forceActiveFocus());
     }
 

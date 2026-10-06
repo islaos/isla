@@ -6,7 +6,7 @@ import qs.services.state
 import qs.ui
 
 // Passes the row signals up with the notification they are about.
-// `empty` (e.g. "Tudo lido") shows a 52 px line with the check when the
+// `empty` (e.g. "All read") shows a 52 px line with the check when the
 // model is empty; without it an empty list takes no room.
 Column {
     id: list

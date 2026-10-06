@@ -1,4 +1,4 @@
-// The settings card's Tamanho group: the interface size, the text size on top of it, and how large notifications open.
+// The settings card's Size group: the interface size, the text size on top of it, and how large notifications open.
 import QtQuick
 import qs.services.state
 
@@ -13,11 +13,11 @@ SettingsCard {
 
     SettingRow {
         stacked: true
-        title: "Tamanho da interface"
-        sub: "A ilha inteira. Super+Alt+= e Super+Alt+- mudam, Super+Alt+0 volta a 100%"
+        title: "Interface size"
+        sub: "The whole island. Super+Alt+= and Super+Alt+- change it, Super+Alt+0 resets to 100%"
 
         Segmented {
-            label: "Tamanho da interface"
+            label: "Interface size"
             options: section.percent(IslaState.uiScales)
             current: IslaState.uiScale
             onPicked: value => IslaState.setIslandPref("uiScale", value)
@@ -25,23 +25,23 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
-        title: "Tamanho do texto"
-        sub: "Por cima do tamanho da interface"
+        title: "Text size"
+        sub: "On top of the interface size"
 
         Segmented {
-            label: "Tamanho do texto"
+            label: "Text size"
             options: section.percent([0.9, 1, 1.15, 1.3, 1.5])
             current: IslaState.textScale
             onPicked: value => IslaState.setIslandPref("textScale", value)
         }
     }
     SettingRow {
-        title: "Notificações"
-        sub: "O quanto chegam maiores que o resto"
+        title: "Notifications"
+        sub: "How much larger than the rest they open"
 
         Segmented {
-            label: "Notificações"
-            options: [[1, "Normal"], [1.2, "Maior"], [1.4, "Grande"]]
+            label: "Notifications"
+            options: [[1, "Normal"], [1.2, "Large"], [1.4, "Larger"]]
             current: IslaState.noticeScale
             onPicked: value => IslaState.setIslandPref("noticeScale", value)
         }

@@ -8,12 +8,12 @@ import qs.services.state
 // Never a carousel glance of its own (available false): Calls hands
 // decks the temporary entry { key: "ring", id: "ring" } or an ear while
 // a huddle invite rings, and drops it when the invite goes. It never
-// leaves by time and never bubbles. Quick actions (SPEC 4.4, Chamada
-// tocando): Atender, Recusar, Responder com mensagem (declines and opens
+// leaves by time and never bubbles. Quick actions (SPEC 4.4, ringing
+// Call): Answer, Decline, Reply with a message (declines and opens
 // Slack, where the message is typed).
 GlanceDef {
     name: "ring"
-    label: "Chamada"
+    label: "Call"
     glyph: LiveStyle.phone
     bubbleable: false
     hideable: false
@@ -31,24 +31,24 @@ GlanceDef {
             glyph: LiveStyle.inTalk,
             text: "",
             bold: Calls.caller,
-            tail: ", " + Calls.inviteWhere.toLowerCase()
+            tail: ", " + Calls.inviteWhere.charAt(0).toLowerCase() + Calls.inviteWhere.slice(1)
         };
     }
 
     function actions(entry) {
         return [
             {
-                label: "Atender",
+                label: "Answer",
                 glyph: LiveStyle.phone,
                 run: (deck, e) => SlackCalls.action("join")
             },
             {
-                label: "Recusar",
+                label: "Decline",
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("decline")
             },
             {
-                label: "Responder com mensagem",
+                label: "Reply with a message",
                 glyph: LiveStyle.reply,
                 run: (deck, e) => {
                     SlackCalls.action("decline");

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The settings card's Glances group: the carousel's order as chips (hidden ones faded) and Editar, which enters edit mode.
+// The settings card's Glances group: the carousel's order as chips (hidden ones faded) and Edit, which enters edit mode.
 import QtQuick
 import qs.glances
 import qs.glances.kit
@@ -9,7 +9,7 @@ import qs.ui
 
 // Gestures mock `.f-set-glances`: padding 12 12 12 16, 10 apart. The chips
 // are the carousel's own glances, in IslaState.glanceOrder (temporary,
-// live and Pendentes kinds are not in it); a hidden one is at 40%. Editar
+// live and Pending kinds are not in it); a hidden one is at 40%. Edit
 // closes the card and opens the chips row on the pill (`editRequested`).
 Reveal {
     id: section
@@ -58,7 +58,7 @@ Reveal {
                 wrapMode: Text.WordWrap
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Math.round(16 * Theme.text)
-                text: "Ordem e quais aparecem; segurar a pílula também edita"
+                text: "Order and which ones show; holding the pill also edits"
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
@@ -93,7 +93,7 @@ Reveal {
             activeFocusOnTab: true
 
             Accessible.role: Accessible.Button
-            Accessible.name: "Editar glances"
+            Accessible.name: "Edit glances"
             Accessible.onPressAction: section.editRequested()
             Keys.onSpacePressed: section.editRequested()
             Keys.onReturnPressed: section.editRequested()
@@ -124,7 +124,7 @@ Reveal {
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "Editar"
+                    text: "Edit"
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
                     color: Theme.ink

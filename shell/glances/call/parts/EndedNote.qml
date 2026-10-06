@@ -3,7 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 
-// "Chamada encerrada, 8 min" and "Reunião encerrada, 32 min" (SPEC 5):
+// "Call ended, 8 min" and "Meeting ended, 32 min" (SPEC 5):
 // padding 0 18, gap 8, 13.5 px (in points at 96 dpi: pixelSize takes whole
 // pixels), glyph 17.
 Item {

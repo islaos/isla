@@ -16,7 +16,7 @@ Rectangle {
     color: mouse.containsMouse ? Theme.fillHover : "transparent"
 
     Accessible.role: Accessible.Button
-    Accessible.name: muted ? "Ativar microfone" : "Silenciar microfone"
+    Accessible.name: muted ? "Unmute microphone" : "Mute microphone"
 
     Glyph {
         anchors.centerIn: parent

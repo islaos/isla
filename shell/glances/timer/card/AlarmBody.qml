@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Alarme tab: each alarm's time, its days and an on switch (TimerService.alarms).
+// The Alarm tab: each alarm's time, its days and an on switch (TimerService.alarms).
 import QtQuick
 import qs.glances.parts
 import qs.services.island
@@ -57,7 +57,7 @@ Item {
                     color: alarm.modelData.on ? Theme.accent : Theme.fillHover
 
                     Accessible.role: Accessible.CheckBox
-                    Accessible.name: "Alarme das " + alarm.modelData.time
+                    Accessible.name: "Alarm at " + alarm.modelData.time
                     Accessible.checked: alarm.modelData.on
 
                     Rectangle {
@@ -90,7 +90,7 @@ Item {
         anchors.centerIn: parent
         size: 13.5
         color: Theme.inkDim
-        text: "Nenhum alarme"
+        text: "No alarms"
         visible: TimerService.alarms.length === 0
     }
 }

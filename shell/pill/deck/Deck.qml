@@ -10,9 +10,9 @@ import qs.ui
 import "compose.js" as Compose
 
 // Per monitor (gestures SPEC 2): the carousel `entries` ({ key, id, kind,
-// data }), the pager position `pos` (a fractional index), Início's
+// data }), the pager position `pos` (a fractional index), Home's
 // `awake` and `upper` layer, and the open view. Sub-objects own the rest:
-// `home` (Início's forms, rest, pin), `idle` (rest return, hover
+// `home` (Home's forms, rest, pin), `idle` (rest return, hover
 // expansion, workspace flash), `bubbles`, `temps` (temporary glances),
 // `menu` (quick actions) and `edit`.
 Item {
@@ -29,7 +29,7 @@ Item {
     readonly property string currentKey: current ? current.key : ""
     readonly property int count: entries.length
 
-    // "expanded" or "flash": which upper layer Início wakes into.
+    // "expanded" or "flash": which upper layer Home wakes into.
     property string upper: "expanded"
     // A far jump's crossfade is running (idle return, Super+Alt+N).
     property bool jumping: false
@@ -62,7 +62,7 @@ Item {
         dampingFraction: 0.8
         epsilon: 0.0005
     }
-    // 0 Início at rest, 1 its upper layer.
+    // 0 Home at rest, 1 its upper layer.
     readonly property Spring awake: Spring {
         response: 0.44
         dampingFraction: 0.74
@@ -131,7 +131,7 @@ Item {
 
     // Replaces the carousel, keeping the glance on screen where it is.
     // `keepNext`: the key to stay on through the next rebuild when the one
-    // on screen leaves it (a detached glance hands the pill to Início at
+    // on screen leaves it (a detached glance hands the pill to Home at
     // once, as the mock's compose(keep) does).
     property string keepNext: ""
 
@@ -211,7 +211,7 @@ Item {
         const local = localMove;
         localMove = false;
         index = i;
-        say(labelOf(current) + ", " + (index + 1) + " de " + entries.length);
+        say(labelOf(current) + ", " + (index + 1) + " of " + entries.length);
         changed(current, from);
         if (!local && IslaState.sync === "sync")
             for (const other of Decks.all)
@@ -248,7 +248,7 @@ Item {
         prepareOpen();
         openEntry = entry;
         openView = "glance";
-        say(labelOf(entry) + ", aberto");
+        say(labelOf(entry) + ", open");
         opened("glance");
     }
 
@@ -258,7 +258,7 @@ Item {
         prepareOpen();
         openEntry = entry ?? current;
         openView = view;
-        say((view === "panel" ? "Painel" : labelOf(openEntry)) + ", aberto");
+        say((view === "panel" ? "Panel" : labelOf(openEntry)) + ", open");
         opened(view);
     }
 
@@ -277,7 +277,7 @@ Item {
         const was = openView;
         openView = "";
         openEntry = null;
-        say("Fechado, " + labelOf(current));
+        say("Closed, " + labelOf(current));
         closed(was);
     }
 

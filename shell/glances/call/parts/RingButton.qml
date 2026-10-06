@@ -1,10 +1,10 @@
-// A solid round call button (Recusar red, Atender green) that brightens on hover, dips when pressed and may breathe.
+// A solid round call button (Decline red, Answer green) that brightens on hover, dips when pressed and may breathe.
 import QtQuick
 import qs.services.state
 import qs.ui
 
 // The ringing answers: a solid circle with one glyph, 10% brighter on
-// hover and scaled down while pressed. `breathing` (Atender) swells it to
+// hover and scaled down while pressed. `breathing` (Answer) swells it to
 // 1.06 with a halo that grows 8 px and fades, 1.4 s a cycle; still under
 // reduced motion.
 Item {

@@ -6,8 +6,8 @@ import qs.services.state
 import "../../parts/format.js" as Fmt
 
 // Mock .x-tm-run: ring 112 (stroke 6), 18 px to the side column; counting:
-// "termina às 13:46", pause (44, accent), +1 min (40), reset (44); ringing:
-// the bell and 00:00 in the ring, "Chá pronto", Parar and +1 min.
+// "ends at 13:46", pause (44, accent), +1 min (40), reset (44); ringing:
+// the bell and 00:00 in the ring, "Tea done", Stop and +1 min.
 Item {
     id: body
 
@@ -82,7 +82,7 @@ Item {
             tnum: true
             color: Theme.inkDim
             visible: !body.done
-            text: body.running ? "termina \u00e0s " + Fmt.hm(new Date(Date.now() + TimerService.remaining)) : "pausado"
+            text: body.running ? "ends at " + Fmt.hm(new Date(Date.now() + TimerService.remaining)) : "paused"
         }
         Column {
             spacing: 3
@@ -91,13 +91,13 @@ Item {
             Label {
                 size: 19
                 bold: true
-                text: TimerService.label + " pronto"
+                text: TimerService.label + " done"
             }
             Label {
                 size: 12.5
                 tnum: true
                 color: Theme.inkDim
-                text: Fmt.clock(TimerService.duration / 1000) + " terminado \u00e0s " + Fmt.hm(TimerService.doneAt)
+                text: Fmt.clock(TimerService.duration / 1000) + " finished at " + Fmt.hm(TimerService.doneAt)
             }
         }
         Row {
@@ -109,7 +109,7 @@ Item {
                 size: "lg"
                 round: true
                 accent: true
-                label: body.running ? "Pausar" : "Retomar"
+                label: body.running ? "Pause" : "Resume"
                 glyph: String.fromCodePoint(body.running ? 0xF03E4 : 0xF040A)
                 onClicked: TimerService.togglePause()
             }
@@ -124,7 +124,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 size: "lg"
                 round: true
-                label: "Zerar"
+                label: "Reset"
                 glyph: String.fromCodePoint(0xF0709)
                 onClicked: TimerService.reset()
             }
@@ -137,7 +137,7 @@ Item {
                 size: "pill"
                 accent: true
                 glyph: String.fromCodePoint(0xF04DB)
-                text: "Parar"
+                text: "Stop"
                 onClicked: TimerService.stopAlarm()
             }
             PillButton {

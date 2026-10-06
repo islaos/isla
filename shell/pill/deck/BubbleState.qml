@@ -62,11 +62,11 @@ QtObject {
         const e = deck.entryAt(deck.indexOf(key));
         const d = deck.defOf(e);
         if (!e || !d || !d.bubbleable || (e.kind !== "glance" && e.kind !== "live"))
-            return (d ? d.label : key) + " não vira bolha";
+            return (d ? d.label : key) + " can't become a bubble";
         if (has(key))
-            return "já está numa bolha";
+            return "already in a bubble";
         if (list.length >= max)
-            return "já tem 2 bolhas, devolva uma antes";
+            return "already 2 bubbles, return one first";
         return "";
     }
 
@@ -103,7 +103,7 @@ QtObject {
                 from: how === "pull" ? "pull" : "edge"
             }
         ]);
-        deck.say(deck.labelOf(e) + " virou bolha " + (side === "r" ? "à direita" : "à esquerda"));
+        deck.say(deck.labelOf(e) + " popped out as a bubble " + (side === "r" ? "on the right" : "on the left"));
         return true;
     }
 
@@ -128,7 +128,7 @@ QtObject {
         deck.menu.hide();
         list = list.filter(x => x.key !== key);
         jumpHere(key);
-        deck.say(deck.labelOf(b) + " voltou para a ilha");
+        deck.say(deck.labelOf(b) + " returned to the island");
     }
 
     // Grows the bubble `key` into its card, in place (never over an open
@@ -138,7 +138,7 @@ QtObject {
             return;
         deck.menu.hide();
         cardKey = key;
-        deck.say(labelOf(key) + ", aberto na bolha");
+        deck.say(labelOf(key) + ", open in bubble");
     }
 
     function closeCard() {
@@ -146,7 +146,7 @@ QtObject {
             return;
         const key = cardKey;
         cardKey = "";
-        deck.say(labelOf(key) + ", bolha");
+        deck.say(labelOf(key) + ", bubble");
     }
 
     // The card does not fit beside the pill: the bubble merges and the

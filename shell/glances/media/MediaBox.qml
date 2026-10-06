@@ -1,4 +1,4 @@
-// The now playing box of the Mídia card: art 56, title and artist, previous, play and next, the seekable progress row.
+// The now playing box of the Media card: art 56, title and artist, previous, play and next, the seekable progress row.
 import QtQuick
 import qs.glances.parts
 import qs.panel
@@ -65,7 +65,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             bare: true
             opacity: Media.canGoPrevious ? 1 : 0.4
-            label: "Anterior"
+            label: "Previous"
             glyph: Theme.glyph.previous
             onClicked: Media.previous()
         }
@@ -73,7 +73,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 40
             glyphSize: 17
-            label: Media.playing ? "Pausar" : "Tocar"
+            label: Media.playing ? "Pause" : "Play"
             glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
             onClicked: Media.togglePlaying()
 
@@ -88,7 +88,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             bare: true
             opacity: Media.canGoNext ? 1 : 0.4
-            label: "Pr\u00f3xima"
+            label: "Next"
             glyph: Theme.glyph.next
             onClicked: Media.next()
         }

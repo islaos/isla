@@ -6,10 +6,10 @@ import qs.services.system
 
 // TempState.peek() pushes { key: "peek", id: "peek", kind: "temp", data }
 // on a track change (Media.announce: a new song, a media key) while
-// IslaState.trackPeek is on. Never an ear, never kept in Pendentes.
+// IslaState.trackPeek is on. Never an ear, never kept in Pending.
 GlanceDef {
     name: "peek"
-    label: "Faixa"
+    label: "Track"
     glyph: Theme.glyph.music
     bubbleable: false
     hideable: false
@@ -29,20 +29,20 @@ GlanceDef {
     function actions(entry) {
         const rows = [
             {
-                label: Media.playing ? "Pausar" : "Tocar",
+                label: Media.playing ? "Pause" : "Play",
                 glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play,
                 keep: true,
                 run: () => Media.togglePlaying()
             },
             {
-                label: "Próxima",
+                label: "Next",
                 glyph: Theme.glyph.next,
                 run: () => Media.next()
             }
         ];
         if (Media.canLike)
             rows.push({
-                label: Media.liked ? "Curtida" : "Curtir",
+                label: Media.liked ? "Liked" : "Like",
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5),
                 on: Media.liked,
                 keep: true,
@@ -51,7 +51,7 @@ GlanceDef {
         return rows;
     }
 
-    // Opens the Mídia glance's card when there is one.
+    // Opens the Media glance's card when there is one.
     function activate(deck, entry) {
         const media = {
             key: "media",

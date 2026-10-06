@@ -10,7 +10,7 @@ import qs.ui
 // 4, radius 7), one 5 px dot per entry; the current one is 16 px wide,
 // the width and opacity (0.4 to 1) blend by distance from the position.
 // In 220 ms OutCubic (sliding down 6 px from scale 0.9), out 180 ms
-// InQuad. A def with `attention`, a temporary glance and Pendentes get
+// InQuad. A def with `attention`, a temporary glance and Pending get
 // the accent, a live activity green. Hidden while a view, an app, the
 // menu or edit mode is up, and during far jumps.
 Item {

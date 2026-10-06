@@ -5,11 +5,11 @@ import qs.services.state
 // SPEC 3.1: the idle timer runs only while every guard holds, restarts
 // from zero when they hold again, and sends the island to its rest target
 // (idleDelay 0: never). Hover does nothing unless IslaState.hover is
-// "expand": then 150 ms over Início (no view, not pinned) shows the
+// "expand": then 150 ms over Home (no view, not pinned) shows the
 // expanded composition and 400 ms away rests it. A workspace switch
 // flashes the strip and clock for 1.2 s (held while hovered or pressed),
 // unless a view, a bubble card or a temporary glance is up or workspaces
-// are already on screen; from another glance Início flashes in its place
+// are already on screen; from another glance Home flashes in its place
 // and the glance comes back, crossfading 220 ms each way.
 Item {
     id: idle
@@ -29,10 +29,10 @@ Item {
         const def = d.defOf(e);
         return !(def && def.busyGuard);
     }
-    // The glance a flash took the pill from ("" when it flashed on Início).
+    // The glance a flash took the pill from ("" when it flashed on Home).
     property string flashBack: ""
     readonly property bool flashing: flashTimer.running
-    // Início is expanded because the pointer rests on it.
+    // Home is expanded because the pointer rests on it.
     property bool hoverWoke: false
 
     // The rest return, as when the timer fires; false when a guard holds.
@@ -40,11 +40,11 @@ Item {
         if (!wanted)
             return false;
         deck.home.rest();
-        deck.say("Repouso");
+        deck.say("At rest");
         return true;
     }
 
-    // Workspaces are on screen in Início's form `form`.
+    // Workspaces are on screen in Home's form `form`.
     function stripShown(form) {
         if (form === "rest")
             return IslaState.workspaces && !IslaState.wsNumber;
@@ -85,7 +85,7 @@ Item {
         flashBack = "";
     }
 
-    // The flash is over: back to the glance it came from, else Início's
+    // The flash is over: back to the glance it came from, else Home's
     // rest form. It waits while the pointer is on the island.
     function restore() {
         const d = deck;
@@ -117,7 +117,7 @@ Item {
     Connections {
         target: idle.deck
 
-        // Only the pill wakes Início, not a bubble beside it.
+        // Only the pill wakes Home, not a bubble beside it.
         function onPillHoveredChanged() {
             if (IslaState.hover !== "expand")
                 return;
@@ -174,7 +174,7 @@ Item {
             idle.endFlash();
             idle.hoverWoke = true;
             d.home.set("expanded");
-            d.say("Início expandido");
+            d.say("Expanded pill");
         }
     }
 

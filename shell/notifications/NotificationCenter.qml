@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Notification daemon service: history, Do Not Disturb, and routing new ones to the island's temporary glances, ears and Pendentes.
+// Notification daemon service: history, Do Not Disturb, and routing new ones to the island's temporary glances, ears and Pending.
 
 import QtQuick
 import Quickshell
@@ -19,7 +19,7 @@ import qs.services.system
 // the island of the focused monitor (gestures SPEC 2.4, 2.5): a passive
 // island takes it as a temporary glance (5 s; a critical one stays until
 // acted on); a busy one (a view, an app, the launcher, a bubble card, edit,
-// the menu) shows an ear beside it and keeps it in Pendentes at once.
+// the menu) shows an ear beside it and keeps it in Pending at once.
 // Transient notifications, which ask not to be kept, are expired instead
 // of kept.
 Singleton {
@@ -33,7 +33,7 @@ Singleton {
         return all.filter(critical).concat(all.filter(n => !critical(n)));
     }
 
-    // Muted apps (Silenciar o app por 1 h): app key to the time it ends.
+    // Muted apps (Mute {app} for 1 h): app key to the time it ends.
     property var muted: ({})
     // Arrival times by notification id, for the history.
     property var arrived: ({})
@@ -57,7 +57,7 @@ Singleton {
                 reply: reply === true
             },
             dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
-            spoken: "Notificação, " + who + (n.body ? ": " + n.body : "")
+            spoken: "Notification, " + who + (n.body ? ": " + n.body : "")
         };
     }
 
@@ -189,7 +189,7 @@ Singleton {
             n.dismiss();
     }
 
-    // Off the island (its glance, its ear, Pendentes); it stays in the
+    // Off the island (its glance, its ear, Pending); it stays in the
     // history unless it is transient.
     function hide(n) {
         release(n);
@@ -197,7 +197,7 @@ Singleton {
             n.expire();
     }
 
-    // Marcar como lida: its glance flies up and away; history keeps it.
+    // Mark as read: its glance flies up and away; history keeps it.
     function markRead(n) {
         Pending.remove(n);
         for (const d of Decks.all) {
@@ -221,8 +221,8 @@ Singleton {
     }
 
     // Opens its banner on `deck` (the "notification" screen), from its
-    // glance, its ear, Pendentes or the notifications screen; `reply`
-    // focuses the reply field. Seen there, it leaves Pendentes.
+    // glance, its ear, Pending or the notifications screen; `reply`
+    // focuses the reply field. Seen there, it leaves Pending.
     function show(deck, n, reply) {
         const e = glanceEntry(n, reply);
         Pending.remove(n);
@@ -240,7 +240,7 @@ Singleton {
         return (muted[appKey(n)] ?? 0) > Date.now();
     }
 
-    // Silenciar o app por `ms`: its notifications go to the history only;
+    // Mute {app} for `ms`: its notifications go to the history only;
     // again lifts it.
     function mute(n, ms) {
         const next = Object.assign({}, muted);
@@ -252,7 +252,7 @@ Singleton {
     }
 
     // On the focused island: a temporary glance when it is passive, else
-    // an ear and Pendentes.
+    // an ear and Pending.
     function present(n) {
         const deck = Decks.focused();
         if (!deck)

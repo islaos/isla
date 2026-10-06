@@ -1,13 +1,13 @@
 pragma ComponentBehavior: Bound
 
-// Edit mode on the island: a 56 px row of glance chips to reorder by dragging and hide with the eye, and an accent Pronto.
+// Edit mode on the island: a 56 px row of glance chips to reorder by dragging and hide with the eye, and an accent Done.
 import QtQuick
 import qs.pill
 import qs.services.state
 import qs.ui
 
 // SPEC 4.6 (mock src/engine/edit.js, engine.css .f-edit). Wanted while
-// deck.edit.on; padding 0 10, chips 6 apart, Pronto 8 after them. A
+// deck.edit.on; padding 0 10, chips 6 apart, Done 8 after them. A
 // dragged chip follows the pointer and swaps slots once its centre
 // crosses a neighbour's centre; the others slide 220 ms OutCubic. Keys:
 // Left/Right move the focused chip, Tab picks one, H or Space hides,

@@ -8,7 +8,7 @@ import "pill-gesture.js" as G
 // and springs on release; down pulls a bubble bud (slice D draws it from
 // bubbles.pullKey/pullDx/pullDy); up lifts a temporary glance. Held
 // 450 ms without passing the slop it enters edit mode. A click that ends a
-// drag is swallowed. Middle click jumps to Início, right click opens the
+// drag is swallowed. Middle click jumps to Home, right click opens the
 // quick actions. Coordinates are the window's: the pill resizes under the
 // pointer while it drags.
 MouseArea {

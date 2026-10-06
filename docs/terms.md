@@ -1,0 +1,82 @@
+# User-facing terms
+
+Isla's own UI is English: labels, tooltips, placeholders, spoken
+(screen reader) text, toasts and the notifications the shell posts. Pages
+of the web apps (Slack, WhatsApp) follow their account's language and are
+not translated. Dates and times use Qt's formatting (`Qt.formatTime`,
+`Qt.locale().toString`), never hand-written month or weekday names.
+
+Keep one term per concept. Sentence case everywhere ("Pin expanded pill",
+not "Pin Expanded Pill"), except the product names.
+
+## Parts of the shell
+
+|Term|Meaning|
+|---|---|
+|island|the whole shell at the top center, on every monitor|
+|pill|the island's shape; "expanded pill" and "minimal pill" are its forms|
+|glance|one item of the pill's carousel|
+|bubble|a glance popped out beside the pill|
+|card|what a glance opens|
+|quick actions|the menu of a glance (right click)|
+|edit mode|reordering and hiding glances|
+|panel|what a click on Home opens|
+|rest|the pill when nothing is happening ("Return to rest after")|
+
+## Glances
+
+|Name|Was|
+|---|---|
+|Home|Início|
+|Calendar|Calendário|
+|Timer|Timer|
+|Media|Mídia|
+|Lyrics|Letra|
+|Weather|Clima|
+|Track|Faixa (the track peek)|
+|Notification|Notificação|
+|Pending|Pendentes|
+|Call|Chamada|
+|Meeting|Reunião|
+
+## Actions and states
+
+|Term|Use|
+|---|---|
+|Island settings|the settings card and its quick action|
+|Edit glances|enter edit mode; "Done" leaves it|
+|Pin expanded pill|Super+I, Home's quick action|
+|Pop out as bubble / Return to island|bubble quick actions|
+|Do not disturb|the switch; "Turn on Do not disturb" as a button|
+|Notifications|the notifications screen and the notification size|
+|Reply, Send reply, Sending, Sent, Not sent, Try again|reply field|
+|Mark as read, Mark all as read|notifications and Pending|
+|Mute {app} for 1 h|notification quick action|
+|Close, Back, Back to panel|card and screen heads|
+|Pending, Earlier, All read|notifications screen sections|
+|Play, Pause, Previous, Next, Like, Liked, Repeat, Shuffle|media|
+|Now playing, Up next|media card|
+|Start, Pause, Resume, Reset, Stop, +1 min|timer and stopwatch|
+|Stopwatch, Alarm, Weekdays|timer card tabs and alarm days|
+|Answer, Decline, Message, Leave, Leave call|calls|
+|Mute microphone, Unmute microphone, Camera, Share screen, Sharing|calls|
+
+## Settings rows
+
+|Title|Subtitle or options|
+|---|---|
+|Island settings|Applies to every monitor|
+|On hover|Nothing, Expand|
+|Expanded pill shows|Clock, Media, Next event, Weather, Workspaces, Network and sound|
+|Show workspaces on the island|Off: they only show for 1.2 s when switching|
+|Only the number on the minimal pill|Instead of the full strip|
+|Return to rest after|With no input and the pointer off the island|
+|Glances on monitors|Each its own, Synced|
+|Peek at the track on song change|The new song shows in the pill for 3 s|
+|Reduced motion|No springs, slides or blur|
+|Interface size, Text size, Notifications|the size rows (Normal, Large, Larger)|
+
+## Relative time
+
+"now", "5 min ago", "in 18 min", "at 14:00", "until 14:15"; past a day,
+the time or date in Qt's format.

@@ -7,7 +7,7 @@ import qs.services.state
 import qs.ui
 
 // The last notifications, newest first, inside the expanded island. The
-// header row carries the notifications screen (Pendentes and today's
+// header row carries the notifications screen (Pending and today's
 // history, on this island's deck), Do Not Disturb and Clear; a click on a
 // row opens it.
 Item {
@@ -46,7 +46,7 @@ Item {
         x: 16
         height: 40
         verticalAlignment: Text.AlignVCenter
-        text: IslaState.dnd ? (section.items.length > 0 ? "Notifications, silenced" : "Do Not Disturb is on")
+        text: IslaState.dnd ? (section.items.length > 0 ? "Notifications, silenced" : "Do not disturb is on")
             : section.rows === 0 && section.items.length > 0 ? (section.items.length === 1 ? "1 new notification" : section.items.length + " new notifications")
             : section.items.length > 0 ? "Notifications"
             : "No notifications"
@@ -76,7 +76,7 @@ Item {
             diameter: 30
             quiet: !IslaState.dnd
             on: IslaState.dnd
-            label: IslaState.dnd ? "Turn off Do Not Disturb" : "Turn on Do Not Disturb"
+            label: IslaState.dnd ? "Turn off Do not disturb" : "Turn on Do not disturb"
             glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bell
             onClicked: IslaState.toggleDnd()
         }

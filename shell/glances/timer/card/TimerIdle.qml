@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Timer tab while idle: the chosen time large, the presets and Pomodoro, Iniciar.
+// The Timer tab while idle: the chosen time large, the presets and Pomodoro, Start.
 import QtQuick
 import qs.glances.parts
 import qs.services.island
@@ -8,7 +8,7 @@ import qs.services.state
 import "../../parts/format.js" as Fmt
 
 // Mock .x-tm-idle: 46 px face, chips 1, 5, 10, 25 min and Pomodoro (the
-// chosen one ringed in the accent), a full width accent Iniciar.
+// chosen one ringed in the accent), a full width accent Start.
 Item {
     id: body
 
@@ -65,7 +65,7 @@ Item {
             size: "lg"
             accent: true
             glyph: Theme.glyph.play
-            text: "Iniciar"
+            text: "Start"
             onClicked: TimerService.start(body.minutes * 60000)
         }
     }

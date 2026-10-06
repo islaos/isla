@@ -1,4 +1,4 @@
-// The Clima bubble: the weather glyph and the temperature.
+// The Weather bubble: the weather glyph and the temperature.
 import QtQuick
 import qs.glances.parts
 import qs.services.system

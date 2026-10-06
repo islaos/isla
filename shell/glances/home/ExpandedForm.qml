@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Início expanded: the user's modules (clock, media, next event, weather, workspaces, status) in their order, dot separated.
+// Home expanded: the user's modules (clock, media, next event, weather, workspaces, status) in their order, dot separated.
 import QtQuick
 import qs.services.calendar
 import qs.services.state

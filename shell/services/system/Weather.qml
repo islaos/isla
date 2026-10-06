@@ -45,9 +45,15 @@ Singleton {
     readonly property string temperatureLabel: Math.round(temperature) + "\u00b0"
     readonly property string glyph: glyphFor(code, day)
     readonly property string condition: conditionFor(code)
-    // pt-BR, for the Clima glance: "Nublado", "chuva às 17h".
-    readonly property string conditionPt: Forecast.conditionPt(code)
-    readonly property string rainLine: rainHour >= 0 ? "chuva \u00e0s " + rainHour + "h" : ""
+    // For the Weather glance: "rain at 17:00".
+    readonly property string rainLine: rainHour >= 0 ? "rain at " + hourLabel(rainHour) : ""
+
+    // An hour of today (0 to 23) as the shell's time, "17:00".
+    function hourLabel(h) {
+        const d = new Date();
+        d.setHours(h, 0, 0, 0);
+        return Qt.formatTime(d, "HH:mm");
+    }
 
     // WMO weather interpretation codes, grouped the way Open-Meteo documents them.
     function glyphFor(c, isDay) {

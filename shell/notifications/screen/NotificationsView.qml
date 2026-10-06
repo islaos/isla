@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The notifications screen activity: Pendentes, then today's history, mark all read, and a back chevron to the panel.
+// The notifications screen activity: Pending, then today's history, mark all read, and a back chevron to the panel.
 import QtQuick
 import qs.notifications
 import qs.pill
@@ -10,10 +10,10 @@ import qs.ui
 
 // Gestures SPEC 2.2 (mock `x_pending`): 420 wide, radius 34, padding 14
 // 12 12, sections 10 apart. Opened from the panel's Notifications header
-// the head has a chevron back to the panel; from the Pendentes glance or
-// the quick actions it has none. Up to four Pendentes (the rest counted
-// on the foot), then up to three of today's others, then Marcar tudo como
-// lido. A click on a row opens it and closes the island; Responder answers
+// the head has a chevron back to the panel; from the Pending glance or
+// the quick actions it has none. Up to four Pending (the rest counted
+// on the foot), then up to three of today's others, then Mark all as
+// read. A click on a row opens it and closes the island; Reply answers
 // in place (the activity always holds the keyboard).
 Activity {
     id: view
@@ -36,7 +36,7 @@ Activity {
 
     function subLine() {
         const p = pending.length;
-        return (p === 0 ? "nada pendente" : p + (p > 1 ? " pendentes" : " pendente")) + ", " + today.length + " hoje";
+        return (p === 0 ? "nothing pending" : p + " pending") + ", " + today.length + " today";
     }
 
     function openRow(n) {
@@ -112,10 +112,10 @@ Activity {
 
                     width: parent.width
                     glyph: String.fromCodePoint(0xF1296)
-                    title: "Notificações"
+                    title: "Notifications"
                     sub: view.subLine()
                     back: view.fromPanel
-                    backLabel: "Voltar ao painel"
+                    backLabel: "Back to panel"
                     onBackRequested: view.deck.openScreen("panel")
                 }
             }
@@ -123,7 +123,7 @@ Activity {
             ScreenSection {
                 shown: view.shown
                 delay: 90
-                text: "Pendentes"
+                text: "Pending"
             }
 
             Reveal {
@@ -140,7 +140,7 @@ Activity {
                     model: view.pendingShown
                     now: view.now
                     replying: view.replying
-                    empty: "Tudo lido"
+                    empty: "All read"
                     onOpenRequested: n => view.openRow(n)
                     onReplyRequested: n => view.replying = n
                     onReplyClosed: n => view.closeReply(n)
@@ -150,7 +150,7 @@ Activity {
             ScreenSection {
                 shown: view.shown && view.older.length > 0
                 delay: 130
-                text: "Anteriores"
+                text: "Earlier"
             }
 
             Reveal {

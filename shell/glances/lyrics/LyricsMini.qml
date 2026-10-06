@@ -1,4 +1,4 @@
-// The Letra bubble: the microphone and the current line, up to 420 wide.
+// The Lyrics bubble: the microphone and the current line, up to 420 wide.
 import QtQuick
 import qs.apps.spotify.lyrics
 import qs.services.state

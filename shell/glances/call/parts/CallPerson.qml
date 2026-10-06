@@ -63,7 +63,7 @@ Item {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
-        text: cell.person ? (cell.person.me ? "Você" : cell.person.name.trim().split(/\s+/)[0]) : ""
+        text: cell.person ? (cell.person.me ? "You" : cell.person.name.trim().split(/\s+/)[0]) : ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: cell.speaking ? Theme.ink : Theme.inkDim

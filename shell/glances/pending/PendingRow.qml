@@ -1,13 +1,13 @@
-// Pendentes in the pill: a bell, the count on an accent badge and the word, 32 tall.
+// Pending in the pill: a bell, the count on an accent badge and the word, 32 tall.
 import QtQuick
 import qs.glances.kit
 import qs.services.island
 import qs.services.state
 import qs.ui
 
-// SPEC 5 Pendentes: 32 / 16, padding 0 14, gap 8 (the word 3 px closer to
+// SPEC 5 Pending: 32 / 16, padding 0 14, gap 8 (the word 3 px closer to
 // the badge): the accent bell 15, the badge 18 tall (radius 9, 11 bold on
-// the accent), "pendentes" 14 bold. About 141 wide.
+// the accent), "pending" 14 bold. About 141 wide.
 GlanceRow {
     id: row
 
@@ -63,7 +63,7 @@ GlanceRow {
                 id: word
 
                 x: -3
-                text: row.count === 1 ? "pendente" : "pendentes"
+                text: "pending"
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold

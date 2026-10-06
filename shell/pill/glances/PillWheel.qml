@@ -8,7 +8,7 @@ import "pill-gesture.js" as G
 // settles 150 ms after the last delta on the nearest glance, at most one
 // from where it started. The larger axis wins. A MouseArea without
 // buttons under the pages: a row's own WheelHandler (VolumeWheel over
-// Início's volume glyph) takes the wheel first and keeps it.
+// Home's volume glyph) takes the wheel first and keeps it.
 MouseArea {
     id: wheel
 

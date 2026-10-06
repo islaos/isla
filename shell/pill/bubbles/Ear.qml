@@ -211,5 +211,5 @@ Item {
     }
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Chegou: " + (ear.entry.title || "")
+    Accessible.name: "Arrived: " + (ear.entry.title || "")
 }

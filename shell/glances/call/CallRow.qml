@@ -6,10 +6,10 @@ import qs.glances.kit
 import qs.services.state
 import qs.ui
 
-// Live (SPEC 5, Chamada ao vivo): 32 tall, padding 0 14, gap 8, 14 px:
+// Live (SPEC 5, live Call): 32 tall, padding 0 14, gap 8, 14 px:
 // the green dot with its halo, the title bold, the elapsed time in green,
 // the speaking wave and the mic button (24, red and crossed when muted;
-// a click mutes through Slack). Ended: "Chamada encerrada, 8 min", 40
+// a click mutes through Slack). Ended: "Call ended, 8 min", 40
 // tall, radius 20, for the 2.6 s note.
 GlanceRow {
     id: row
@@ -26,7 +26,7 @@ GlanceRow {
         visible: row.ended
         glyph: LiveStyle.hangup
         tint: Theme.inkDim
-        title: "Chamada encerrada"
+        title: "Call ended"
         minutes: Calls.endedMin
     }
 

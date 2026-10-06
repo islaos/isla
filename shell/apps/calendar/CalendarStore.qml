@@ -79,7 +79,7 @@ Singleton {
         return Queries.search(events, query, Clock.ms());
     }
     function guests(accountId) {
-        return Queries.guests(db.rawEvents(accountId));
+        return db.guests(accountId);
     }
     function account(id) {
         return accounts.find(a => a.id === id) ?? null;

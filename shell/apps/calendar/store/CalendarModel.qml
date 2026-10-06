@@ -1,12 +1,17 @@
 // The helper's data as it arrives (accounts, calendars, per-account snapshots, offline) and the island's shapes built from it.
 import QtQuick
+import qs.services.demo
 import qs.services.state
 import "shape.js" as Shape
+import "disguise.js" as Disguise
+import "queries.js" as Queries
 
 // Fed by `handle(message)` with the helper's events (PROTOCOL.md) and by
 // the replies the store routes here. `prefs` are Isla's choices
 // (IslaState.calendarPrefs). Every change rebuilds `accounts`,
 // `calendars` and `events` once (Qt.callLater) and bumps `revision`.
+// In demo mode the three carry invented names, addresses and text
+// (disguise.js); the raw data stays real.
 QtObject {
     id: model
 
@@ -28,6 +33,8 @@ QtObject {
     property var calendars: []
     property var events: []
     property int revision: 0
+    // Demo mode's real to invented addresses (Disguise.mask), else null.
+    property var mask: null
 
     // A new invite (shaped), not on an account's first sync.
     signal invited(var event)
@@ -68,6 +75,8 @@ QtObject {
     }
 
     onPrefsChanged: changed()
+    readonly property bool demo: Demo.active
+    onDemoChanged: changed()
     // Calendar colours are made legible for the active theme: a theme
     // change re-derives them once its crossfade has settled.
     readonly property string themeKey: String(Theme.sheet) + String(Theme.ink)
@@ -150,11 +159,21 @@ QtObject {
     }
 
     // One raw event in the island's shape (no overlaps), or null when its
-    // calendar or account is unknown.
+    // calendar or account is unknown. In demo mode with the title the
+    // list shows (Disguise.spread).
     function shapeOne(raw) {
         const cal = calendars.find(c => c.id === raw.calendar && c.accountId === raw.account);
         const acc = accounts.find(a => a.id === raw.account);
-        return cal && acc ? Shape.event(raw, cal, acc) : null;
+        const e = cal && acc ? shape(raw, cal, acc) : null;
+        const shown = mask && e ? events.find(x => x.id === e.id) : null;
+        if (shown)
+            e.title = shown.title;
+        return e;
+    }
+
+    function shape(raw, cal, acc) {
+        const e = Shape.event(raw, cal, acc);
+        return mask ? Disguise.event(e, mask) : e;
     }
 
     // Replaces (or adds) one raw event in its account's snapshot: a write
@@ -183,14 +202,19 @@ QtObject {
             colors: prefs.colors || {},
             shown: prefs.shown || {}
         };
-        const accs = Shape.accounts(rawAccounts, p);
+        const real = Shape.accounts(rawAccounts, p);
+        const accs = demo ? Disguise.accounts(real) : real;
         const cals = [];
         for (const a of accs)
-            for (const c of rawCalendars[a.id] || [])
-                cals.push(Shape.calendar(c, a, p, hue => Theme.legibleTint(hue, 3)));
+            for (const c of rawCalendars[a.id] || []) {
+                const cal = Shape.calendar(c, a, p, hue => Theme.legibleTint(hue, 3));
+                cals.push(demo ? Disguise.calendar(cal, a) : cal);
+            }
+        mask = demo ? Disguise.mask(real, accs) : null;
         accounts = accs;
         calendars = cals;
-        events = Shape.merge(visibleEvents(accs, cals));
+        const list = visibleEvents(accs, cals);
+        events = Shape.merge(mask ? Disguise.spread(list) : list);
         revision++;
         const held = waiting;
         waiting = [];
@@ -209,14 +233,15 @@ QtObject {
                     byId[c.id] = c;
             for (const e of snapshots[a.id].events)
                 if (byId[e.calendar] && e.status !== "cancelled")
-                    out.push(Shape.event(e, byId[e.calendar], a));
+                    out.push(shape(e, byId[e.calendar], a));
         }
         return out;
     }
 
-    // Raw events of one account (guests autocomplete).
-    function rawEvents(accountId) {
+    // People to invite from one account's events (guests autocomplete);
+    // invented ones in demo mode.
+    function guests(accountId) {
         const snap = snapshots[accountId];
-        return snap ? snap.events : [];
+        return demo ? Disguise.guests() : Queries.guests(snap ? snap.events : []);
     }
 }

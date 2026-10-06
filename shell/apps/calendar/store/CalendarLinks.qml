@@ -4,7 +4,9 @@ import Quickshell
 
 // Links open through xdg-open, as the web apps' do, so the session's link
 // policy (the Chrome profile per account) applies. `authuser` makes Meet
-// and Google Calendar open as the event's own account (SPEC 7).
+// and Google Calendar open as the event's own account (SPEC 7). In demo
+// mode Join and the browser open the real call and account (`real`,
+// disguise.js); what they copy and toast is what the screen shows.
 QtObject {
     id: links
 
@@ -16,8 +18,9 @@ QtObject {
     }
 
     function meetUrl(e) {
-        const base = e.meetCode ? "https://meet.google.com/" + e.meetCode : e.meetUrl;
-        return base + (base.includes("?") ? "&" : "?") + "authuser=" + encodeURIComponent(e.account);
+        const r = e.real || e;
+        const base = r.meetCode ? "https://meet.google.com/" + r.meetCode : r.meetUrl;
+        return base + (base.includes("?") ? "&" : "?") + "authuser=" + encodeURIComponent(r.account);
     }
 
     // Opens the event's call; true when it has one.
@@ -52,7 +55,7 @@ QtObject {
         const e = store.find(id);
         if (!e || !e.htmlLink)
             return;
-        open(e.htmlLink + (e.htmlLink.includes("?") ? "&" : "?") + "authuser=" + encodeURIComponent(e.account));
+        open(e.htmlLink + (e.htmlLink.includes("?") ? "&" : "?") + "authuser=" + encodeURIComponent((e.real || e).account));
         store.saved("Opening the event in the browser · " + e.account);
     }
 }

@@ -1,11 +1,14 @@
 // The store's writes: RSVP, create, update, remove and undo through the helper, shown at once and toasted with the mock's copy.
 import QtQuick
+import qs.services.demo
 import "../core/dates.js" as Dates
 
 // Each write calls cb(ok, result): the saved Event (the island's shape),
 // { undo } for remove, or { error, message } on failure. On success the
 // event is patched into its snapshot (the sync after the write confirms
-// it) and `store.saved(text)` carries the toast.
+// it) and `store.saved(text)` carries the toast. In demo mode nothing is
+// written (the events on screen are invented): every write fails with
+// { error: "demo" } and toasts so.
 QtObject {
     id: writes
 
@@ -13,6 +16,19 @@ QtObject {
     required property var store
     required property var core
     required property var model
+
+    function blocked(cb) {
+        if (!Demo.active)
+            return false;
+        const text = "Not saved: demo mode is on";
+        store.saved(text);
+        if (cb)
+            cb(false, {
+                error: "demo",
+                message: text
+            });
+        return true;
+    }
 
     function send(cmd, args, cb, done) {
         core.request(cmd, args, (ok, result, message) => {
@@ -53,6 +69,8 @@ QtObject {
 
     function rsvp(eventId, response, comment, accountId, cb, text) {
         const e = store.find(eventId);
+        if (blocked(cb))
+            return;
         if (!e)
             return cb && cb(false, {
                 error: "notFound",
@@ -94,6 +112,8 @@ QtObject {
 
     function create(draft, cb) {
         const cal = store.calendar(draft.calendarId) || store.defaultCalendar();
+        if (blocked(cb))
+            return;
         if (!cal)
             return cb && cb(false, {
                 error: "invalid",
@@ -119,6 +139,8 @@ QtObject {
 
     function update(eventId, draft, scope, cb) {
         const e = store.find(eventId);
+        if (blocked(cb))
+            return;
         if (!e)
             return cb && cb(false, {
                 error: "notFound",
@@ -154,6 +176,8 @@ QtObject {
 
     function remove(eventId, scope, notify, cb) {
         const e = store.find(eventId);
+        if (blocked(cb))
+            return;
         if (!e)
             return cb && cb(false, {
                 error: "notFound",
@@ -177,6 +201,8 @@ QtObject {
     }
 
     function undo(token, cb) {
+        if (blocked(cb))
+            return;
         send("restore", {
             undo: token
         }, cb, r => {

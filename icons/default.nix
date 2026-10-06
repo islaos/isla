@@ -12,6 +12,8 @@ let
   # Other names the same apps go by: desktop ids, Flatpak ids, the Chrome
   # web app entries (webapp-<slug>) and the names Isla's own buttons use.
   aliases = {
+    # Isla's own icon, the notch on a Laguna tile.
+    isla = [ ];
     "google-chrome" = [ "google-chrome-stable" ];
     spotify = [
       "spotify-client"

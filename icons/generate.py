@@ -12,7 +12,9 @@ baked so the SVGs carry no transforms.
     python3 generate.py <out-dir>  # writes <out-dir>/<style>/{scalable,small}
 
 An app is one APPS entry; give it aliases in default.nix if it goes by
-other icon names.
+other icon names. Isla's own icon is generated too, not hand-drawn: its
+entry has `draw` (shapes.isla_mark, the notch laid on the canvas instead of
+a 24-unit glyph) and `tile`, a fill for the dark tile in place of black.
 """
 import math
 import os
@@ -20,6 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import svgpath as P  # noqa: E402
+from shapes import LAGUNA, isla_mark, squircle  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SI = os.path.join(HERE, "glyphs")
@@ -109,11 +112,14 @@ def g_traced(name, flip_h):
 # tile (style "color"). A color is "#rrggbb" or a gradient
 # ("lin", x1, y1, x2, y2, [(offset, color), ...]) in bounding-box units.
 # scale: optical size, so a circle and a thin letter read as equal.
+# draw(doc, style, m): an app drawn on the canvas, no glyph, colors or scale.
+# tile: the dark tile's fill when it is not black.
 
 W = "#ffffff"
 K = "#000000"
 
 APPS = [
+    dict(id="isla", name="Isla", draw=isla_mark, tile=LAGUNA),
     dict(id="google-chrome", name="Google Chrome", glyph=lambda: g_si("googlechrome", [[0], [1], [2], [3]]),
          dark=["#ea4335", "#34a853", "#fbbc04", "#4285f4"], scale=0.94),
     dict(id="whatsapp", name="WhatsApp", glyph=lambda: g_si("whatsapp"), dark=["#25d366"], scale=0.94),
@@ -162,42 +168,6 @@ def light_of(app):
 
 # ---------------------------------------------------------------- styles
 
-
-def squircle(x, y, S, R, xi=0.6):
-    """Figma-style smoothed rounded square (continuous corners)."""
-    p = (1 + xi) * R
-    arc = math.radians(90 * (1 - xi))
-    asl = math.sin(arc / 2) * R * math.sqrt(2)
-    alpha = math.radians((90 - 90 * (1 - xi)) / 2)
-    p34 = R * math.tan(alpha / 2)
-    beta = math.radians(45 * xi)
-    c = p34 * math.cos(beta)
-    d = c * math.tan(beta)
-    b = (p - asl - c - d) / 3
-    a = 2 * b
-    f = P.fmt
-    W_, H_ = S, S
-    s = (
-        f"M{f(x + W_ - p)} {f(y)}"
-        f"c{f(a)} 0 {f(a + b)} 0 {f(a + b + c)} {f(d)}"
-        f"a{f(R)} {f(R)} 0 0 1 {f(asl)} {f(asl)}"
-        f"c{f(d)} {f(c)} {f(d)} {f(b + c)} {f(d)} {f(a + b + c)}"
-        f"L{f(x + W_)} {f(y + H_ - p)}"
-        f"c0 {f(a)} 0 {f(a + b)} {f(-d)} {f(a + b + c)}"
-        f"a{f(R)} {f(R)} 0 0 1 {f(-asl)} {f(asl)}"
-        f"c{f(-c)} {f(d)} {f(-(b + c))} {f(d)} {f(-(a + b + c))} {f(d)}"
-        f"L{f(x + p)} {f(y + H_)}"
-        f"c{f(-a)} 0 {f(-(a + b))} 0 {f(-(a + b + c))} {f(-d)}"
-        f"a{f(R)} {f(R)} 0 0 1 {f(-asl)} {f(-asl)}"
-        f"c{f(-d)} {f(-c)} {f(-d)} {f(-(b + c))} {f(-d)} {f(-(a + b + c))}"
-        f"L{f(x)} {f(y + p)}"
-        f"c0 {f(-a)} 0 {f(-(a + b))} {f(d)} {f(-(a + b + c))}"
-        f"a{f(R)} {f(R)} 0 0 1 {f(asl)} {f(-asl)}"
-        f"c{f(c)} {f(-d)} {f(b + c)} {f(-d)} {f(a + b + c)} {f(-d)}Z"
-    )
-    return P.serialize(P.parse(s))
-
-
 # Per master: canvas, tile radius, glyph box on a tile, glyph box bare.
 MASTERS = {
     "scalable": dict(S=48, R=10.8, box=30, bare=38),
@@ -211,6 +181,12 @@ class Doc:
         self.defs = []
         self.body = []
         self.n = 0
+
+    def clip(self, d):
+        gid = "g%d" % self.n
+        self.n += 1
+        self.defs.append('<clipPath id="%s"><path d="%s"/></clipPath>' % (gid, d))
+        return "url(#%s)" % gid
 
     def paint(self, color):
         if isinstance(color, str):
@@ -254,9 +230,9 @@ def place_glyph(doc, layers, colors, box, scale, opacities=None):
             )
 
 
-def tile_dark(doc, m):
+def tile_dark(doc, m, fill="#000"):
     S, R = m["S"], m["R"]
-    doc.body.append('<path d="%s" fill="#000"/>' % squircle(0, 0, S, R))
+    doc.body.append('<path d="%s" fill="%s"/>' % (squircle(0, 0, S, R), fill))
     sheen = doc.paint(("lin", 0, 0, 0, 1, [(0, "#ffffff")]))
     # opacity stops: Qt SVG honours stop-opacity
     doc.defs[-1] = doc.defs[-1].replace(
@@ -285,12 +261,17 @@ def tile_light(doc, m):
 def render(app, style, master):
     m = MASTERS[master]
     doc = Doc(m["S"])
-    layers = app["glyph"]()
     if style == "tile":
-        tile_dark(doc, m)
-        place_glyph(doc, layers, app["dark"], m["box"], app["scale"])
+        tile_dark(doc, m, app.get("tile", "#000"))
     elif style == "color":
         tile_light(doc, m)
+    if "draw" in app:
+        app["draw"](doc, style, m)
+        return doc.svg()
+    layers = app["glyph"]()
+    if style == "tile":
+        place_glyph(doc, layers, app["dark"], m["box"], app["scale"])
+    elif style == "color":
         place_glyph(doc, layers, light_of(app), m["box"], app["scale"])
     elif style == "mono":
         place_glyph(doc, layers, [W], m["bare"], app["scale"], app.get("mono"))

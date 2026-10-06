@@ -83,14 +83,16 @@ wait 1500
 ipc isladevnotif notify slack "#plataforma" "Bruno: build verde no main, staging liberado"
 wait 3700
 
+# The mock's four notifications today, the three newest in Pendentes; the
+# reference is the settled screen (the height spring takes about 1.2 s).
 scene pending
-ipc isladevnotif pendingFill 3
-wait 300
+ipc isladevnotif inboxFill 3
+wait 800
 glance pending
 move @pill
 wait 500
 click
-wait 900
+wait 1500
 
 scene track-peek
 ipc isladevnotif peek "Vento Sul" "Os Vagalumes"

@@ -1,1 +1,2 @@
 # Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status matched, partial, not matched, unsupported).
+pending	matched	same screen, rows and edges (mock island bottom at y 424, shell 424); the mock box reads 428 because its dark backdrop seam under the shadow joins the island; mock app glyph tiles vs Isla app icons

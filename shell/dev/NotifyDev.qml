@@ -14,7 +14,12 @@ import qs.services.island
 // - peek(title, artist): a track change on the focused island with that
 //   song (a cover from the Spotify mocks), as Media.announce would.
 // - pendingFill(n): n fake items (the mock's Ana, #plataforma, PR #482,
-//   Atualizações prontas, cycled) added to Pendentes.
+//   Atualizações prontas, cycled) added to Pendentes, the first newest,
+//   dated like the mock (agora, agora, há 2 min, há 5 min).
+// - inboxFill(n): the history cleared, then the mock's four notifications
+//   sent through the daemon in order, quiet (x-isla-quiet, so none takes
+//   the island) and dated like the mock; the n newest also go to
+//   Pendentes. The notifications screen then reads as the mock's.
 // - pendingClear(): empties Pendentes.
 // - fakeReplier(app): replies to app ("whatsapp"/"slack") succeed at once
 //   instead of going through its web page (signed out in the sandbox).
@@ -31,36 +36,50 @@ Scope {
             summary: "Ana",
             body: "o deploy passou? queria subir a release antes da daily",
             appName: "WhatsApp",
-            desktopEntry: "isla-whatsapp"
+            desktopEntry: "isla-whatsapp",
+            age: 0
         },
         {
             summary: "#plataforma",
             body: "Bruno: build verde no main, staging liberado",
             appName: "Slack",
-            desktopEntry: "isla-slack"
+            desktopEntry: "isla-slack",
+            age: 0
         },
         {
             summary: "PR #482 aprovado",
             body: "Diego: pode fazer o merge do retry no webhook",
             appName: "GitHub",
-            desktopEntry: ""
+            desktopEntry: "",
+            age: 2
         },
         {
             summary: "Atualizações prontas",
             body: "12 pacotes, reinicie quando puder",
             appName: "Sistema",
-            desktopEntry: ""
+            desktopEntry: "",
+            age: 5
         }
     ]
     property int fakeId: -1
+    // inboxFill: how many of the mock's notifications go to Pendentes, and
+    // the ids already handled.
+    property int inboxPending: 0
+    property var inboxSeen: ({})
 
     // A Spotify mock cover as a file: URL (a picture to the server).
     function cover(name) {
         return Qt.resolvedUrl("../apps/spotify/dev/mock/covers/" + name + "-300.png").toString();
     }
 
+    function backdate(id, minutes) {
+        NotificationCenter.arrived = Object.assign({}, NotificationCenter.arrived, {
+            [id]: new Date(Date.now() - minutes * 60000)
+        });
+    }
+
     function fake(sample) {
-        return Object.assign({
+        const n = Object.assign({
             id: fakeId--,
             image: "",
             appIcon: "",
@@ -71,6 +90,39 @@ Scope {
             transient: false,
             resident: false
         }, sample);
+        backdate(n.id, sample.age);
+        return n;
+    }
+
+    // One notify-send line for sample i, marked with its index.
+    function inboxLine(i) {
+        const s = samples[i];
+        const own = s.desktopEntry !== "";
+        const args = ["notify-send", "--app-name=" + s.appName, "--hint=boolean:x-isla-quiet:true", "--hint=int:x-isla-dev-inbox:" + i];
+        if (own)
+            args.push("--hint=string:desktop-entry:" + s.desktopEntry, "--hint=string:x-isla-reply:dev:" + s.summary);
+        return args.concat(["--", s.summary, s.body]).map(a => "'" + a.replace(/'/g, "'\\''") + "'").join(" ");
+    }
+
+    // A notification from inboxFill arrived: dated like the mock (after
+    // NotificationCenter stamps it) and, if it is one of the newest, kept.
+    function inboxArrived(n) {
+        const i = n.hints["x-isla-dev-inbox"];
+        if (i === undefined || inboxSeen[n.id])
+            return;
+        inboxSeen[n.id] = true;
+        Qt.callLater(() => dev.backdate(n.id, dev.samples[i].age));
+        if (i < inboxPending)
+            Pending.add(n);
+    }
+
+    Connections {
+        target: NotificationCenter
+
+        function onHistoryChanged() {
+            for (const n of NotificationCenter.history)
+                dev.inboxArrived(n);
+        }
     }
 
     IpcHandler {
@@ -100,9 +152,21 @@ Scope {
         }
 
         function pendingFill(n: int): string {
-            for (let i = 0; i < n; i++)
+            for (let i = n - 1; i >= 0; i--)
                 Pending.add(dev.fake(dev.samples[i % dev.samples.length]));
             return String(Pending.count);
+        }
+
+        // Oldest first, one after the other, so the history reads newest
+        // first as the mock's list.
+        function inboxFill(n: int): string {
+            NotificationCenter.clearHistory();
+            dev.inboxPending = n;
+            const lines = [];
+            for (let i = dev.samples.length - 1; i >= 0; i--)
+                lines.push(dev.inboxLine(i));
+            Quickshell.execDetached(["sh", "-c", lines.join(" && ")]);
+            return "ok";
         }
 
         function pendingClear(): string {

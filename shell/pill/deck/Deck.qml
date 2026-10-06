@@ -307,7 +307,11 @@ Item {
     }
 
     onComposedChanged: apply(composed)
-    onAppOpenChanged: {
+    // Later, not inside the change: the window's current activity decides
+    // appOpen, and closing the view now would change what it is choosing
+    // from while it chooses (a binding loop on ActivityStage.current).
+    onAppOpenChanged: Qt.callLater(closeForApp)
+    function closeForApp() {
         if (appOpen)
             close("app");
     }

@@ -10,4 +10,5 @@ Scope {
     NotifyDev {}
     TraceDev {}
     GlancesDev {}
+    PanelDev {}
 }

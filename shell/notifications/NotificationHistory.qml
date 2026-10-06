@@ -1,12 +1,15 @@
 pragma ComponentBehavior: Bound
 
-// Recent notifications list inside the hover panel, with Do Not Disturb and Clear.
+// Recent notifications list inside the hover panel, with the notifications screen, Do Not Disturb and Clear.
 import QtQuick
+import qs.services.island
 import qs.services.state
 import qs.ui
 
 // The last notifications, newest first, inside the expanded island. The
-// header row carries Do Not Disturb and Clear; a click on a row opens it.
+// header row carries the notifications screen (Pendentes and today's
+// history, on this island's deck), Do Not Disturb and Clear; a click on a
+// row opens it.
 Item {
     id: section
 
@@ -15,6 +18,9 @@ Item {
     // growing the island. Dismissing still shrinks it.
     property bool hold: false
     property int heldRows: 0
+    // Output of the island the panel is on: the expand button opens the
+    // notifications screen on its deck.
+    property string screenName
 
     readonly property var items: NotificationCenter.history
     readonly property int rowHeight: 52
@@ -56,6 +62,15 @@ Item {
         anchors.rightMargin: 5
         y: 5
         spacing: 2
+
+        CircleButton {
+            diameter: 30
+            quiet: true
+            label: "Open all notifications"
+            // nf-md-arrow_expand
+            glyph: String.fromCodePoint(0xF0616)
+            onClicked: Decks.deck(section.screenName)?.openScreen("notifications")
+        }
 
         CircleButton {
             diameter: 30

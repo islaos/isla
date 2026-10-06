@@ -1,11 +1,55 @@
+pragma ComponentBehavior: Bound
+
 // The notifications screen activity: Pendentes, then today's history, mark all read, and a back chevron to the panel.
 import QtQuick
+import qs.notifications
 import qs.pill
+import qs.services.island
+import qs.services.state
+import qs.ui
 
-// Stub owned by the panel slice (gestures SPEC 2.2, 2.2.1).
+// Gestures SPEC 2.2 (mock `x_pending`): 420 wide, radius 34, padding 14
+// 12 12, sections 10 apart. Opened from the panel's Notifications header
+// the head has a chevron back to the panel; from the Pendentes glance or
+// the quick actions it has none. Up to four Pendentes (the rest counted
+// on the foot), then up to three of today's others, then Marcar tudo como
+// lido. A click on a row opens it and closes the island; Responder answers
+// in place (the activity always holds the keyboard).
 Activity {
+    id: view
+
     required property var deck
     required property string screenName
+
+    // The view the deck showed before this one opened.
+    property string lastView: ""
+    property bool fromPanel: false
+    // The notification whose row shows its ReplyField.
+    property var replying: null
+    property var now: new Date()
+
+    readonly property var pending: Pending.items
+    readonly property var today: NotificationCenter.history.filter(n => NotificationCenter.arrivedAt(n).toDateString() === now.toDateString())
+    readonly property var pendingShown: pending.slice(0, 4)
+    readonly property var older: today.filter(n => !pending.includes(n)).slice(0, fromPanel ? 3 : 2)
+    readonly property int more: pending.length - pendingShown.length
+
+    function subLine() {
+        const p = pending.length;
+        return (p === 0 ? "nada pendente" : p + (p > 1 ? " pendentes" : " pendente")) + ", " + today.length + " hoje";
+    }
+
+    function openRow(n) {
+        Pending.remove(n);
+        NotificationCenter.open(n);
+        deck.close("action");
+    }
+
+    function closeReply(n) {
+        if (replying === n)
+            replying = null;
+        keys.forceActiveFocus();
+    }
 
     name: "notifications"
     priority: 50
@@ -13,6 +57,137 @@ Activity {
     keyboard: true
     radius: 34
     implicitWidth: 420
-    implicitHeight: 200
+    implicitHeight: 14 + column.implicitHeight + 12
     onDismissRequested: deck.close("outside")
+    onShownChanged: {
+        replying = null;
+        now = new Date();
+        if (shown)
+            keys.forceActiveFocus();
+    }
+    Component.onCompleted: lastView = deck.openView
+
+    Connections {
+        target: view.deck
+
+        function onOpenViewChanged() {
+            if (view.deck.openView === "notifications")
+                view.fromPanel = view.lastView === "panel";
+            view.lastView = view.deck.openView;
+        }
+    }
+
+    Timer {
+        running: view.shown
+        repeat: true
+        interval: 30000
+        onTriggered: view.now = new Date()
+    }
+
+    // A plain Item, not a FocusScope: focusing it must not hand the keys
+    // back to a ReplyField that just closed. Esc from a row bubbles here.
+    Item {
+        id: keys
+
+        anchors.fill: parent
+        Keys.onEscapePressed: view.deck.pressEscape()
+
+        Column {
+            id: column
+
+            x: 12
+            y: 14
+            width: parent.width - 24
+            spacing: 10
+
+            Reveal {
+                shown: view.shown
+                delay: 60
+                width: parent.width
+                height: head.implicitHeight
+                transformOrigin: Item.Left
+
+                ScreenHead {
+                    id: head
+
+                    width: parent.width
+                    glyph: String.fromCodePoint(0xF1296)
+                    title: "Notificações"
+                    sub: view.subLine()
+                    back: view.fromPanel
+                    backLabel: "Voltar ao painel"
+                    onBackRequested: view.deck.openScreen("panel")
+                }
+            }
+
+            ScreenSection {
+                shown: view.shown
+                delay: 90
+                text: "Pendentes"
+            }
+
+            Reveal {
+                shown: view.shown
+                delay: 100
+                fromScale: 0.97
+                width: parent.width
+                height: pendingList.implicitHeight
+
+                NoticeList {
+                    id: pendingList
+
+                    width: parent.width
+                    model: view.pendingShown
+                    now: view.now
+                    replying: view.replying
+                    empty: "Tudo lido"
+                    onOpenRequested: n => view.openRow(n)
+                    onReplyRequested: n => view.replying = n
+                    onReplyClosed: n => view.closeReply(n)
+                }
+            }
+
+            ScreenSection {
+                shown: view.shown && view.older.length > 0
+                delay: 130
+                text: "Anteriores"
+            }
+
+            Reveal {
+                shown: view.shown && view.older.length > 0
+                delay: 140
+                fromScale: 0.97
+                width: parent.width
+                height: olderList.implicitHeight
+
+                NoticeList {
+                    id: olderList
+
+                    width: parent.width
+                    model: view.older
+                    now: view.now
+                    faded: true
+                    replying: view.replying
+                    onOpenRequested: n => view.openRow(n)
+                    onReplyRequested: n => view.replying = n
+                    onReplyClosed: n => view.closeReply(n)
+                }
+            }
+
+            Reveal {
+                shown: view.shown
+                delay: 170
+                fromScale: 0.97
+                width: parent.width
+                height: 40
+
+                MarkAllRead {
+                    anchors.fill: parent
+                    available: view.pending.length > 0
+                    more: view.more
+                    onClicked: Pending.clear()
+                }
+            }
+        }
+    }
 }

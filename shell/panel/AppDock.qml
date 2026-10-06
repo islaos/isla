@@ -1,18 +1,20 @@
 pragma ComponentBehavior: Bound
 
-// The panel's dock: Isla's apps with badges and running marks, plus search, the expanded pill pin, settings and power.
+// The panel's dock: Isla's apps with badges and running marks, plus search, the expanded pill pin, island settings and power.
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import qs.services.island
 import qs.services.state
 import qs.ui
 
 // The island's own apps (IslaState.apps) as a dock: round, icon-only
 // buttons drawing the Isla theme's white glyphs on an inset pill, a count
 // badge on any app with something waiting, a dot under one running in the
-// background, and at the other end search,
-// the expanded pill pin (Super+I), settings and power. A tooltip names the hovered
-// button and its keybind, so the shortcut is learned on the way.
+// background, and at the other end search, the expanded pill pin
+// (Super+I), the island's settings (a right click: the system's) and
+// power. A tooltip names the hovered button and its keybind, so the
+// shortcut is learned on the way.
 Item {
     id: dock
 
@@ -222,23 +224,30 @@ Item {
             quiet: !IslaState.pinned
             on: IslaState.pinned
             label: tipTitle + " (Super+I)"
-            // nf-md-arrow_expand_horizontal / arrow_collapse_horizontal
-            glyph: IslaState.pinned ? String.fromCodePoint(0xF084C) : String.fromCodePoint(0xF084E)
+            // nf-md-arrow_collapse_horizontal / arrow_expand_horizontal
+            glyph: IslaState.pinned ? String.fromCodePoint(0xF084E) : String.fromCodePoint(0xF084C)
             onHoveredChanged: dock.track(pin, hovered)
             onClicked: IslaState.togglePinned()
         }
         CircleButton {
             id: settings
 
-            readonly property string tipTitle: "Settings"
-            readonly property string tipHint: ""
+            readonly property string tipTitle: "Island settings"
+            readonly property string tipHint: "Right click: system"
 
             diameter: dock.diameter
             quiet: true
-            label: "Settings"
+            label: "Island settings"
             glyph: Theme.glyph.settings
             onHoveredChanged: dock.track(settings, hovered)
-            onClicked: IslaState.noctalia(["settings-toggle"])
+            onClicked: Decks.deck(dock.screenName)?.openScreen("settings")
+
+            // Noctalia's own settings, as the button opened before.
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                onClicked: IslaState.noctalia(["settings-toggle"])
+            }
         }
         CircleButton {
             id: power
@@ -255,67 +264,8 @@ Item {
         }
     }
 
-    // Opaque, since it floats over whatever sits above the dock.
-    Rectangle {
-        id: tip
-
-        readonly property var target: dock.tipButton
-
-        x: target ? Math.round(Math.max(0, Math.min(dock.width - width, target.mapToItem(dock, 0, 0).x + (target.width - width) / 2))) : 0
-        y: -height - 6
-        width: tipRow.implicitWidth + 20
-        height: 26
-        radius: height / 2
-        color: Qt.tint(Theme.pill, Theme.fillHover)
-        opacity: dock.tipShown ? 1 : 0
-        scale: dock.tipShown ? 1 : 0.94
-        transformOrigin: Item.Bottom
-        visible: opacity > 0
-
-        Behavior on x {
-            enabled: tip.visible
-
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutCubic
-            }
-        }
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 120
-            }
-        }
-        Behavior on scale {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutCubic
-            }
-        }
-
-        Row {
-            id: tipRow
-
-            anchors.centerIn: parent
-            spacing: 7
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: tip.target ? tip.target.tipTitle : ""
-                font.family: Theme.font
-                font.pixelSize: 12
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Text.NativeRendering
-            }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: text !== ""
-                text: tip.target ? tip.target.tipHint : ""
-                font.family: Theme.font
-                font.pixelSize: 11
-                color: Theme.inkDim
-                renderType: Text.NativeRendering
-            }
-        }
+    DockTip {
+        target: dock.tipButton
+        shown: dock.tipShown
     }
 }

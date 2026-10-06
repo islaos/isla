@@ -179,6 +179,7 @@ Activity {
 
             anchors.fill: parent
             hold: expanded.shown
+            screenName: expanded.screenName
         }
     }
 

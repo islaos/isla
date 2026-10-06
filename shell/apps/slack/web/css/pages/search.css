@@ -1,0 +1,108 @@
+/* Search results: the results across the whole workspace at full width, hits as pill rows. */
+
+/* --- Layout ----------------------------------------------------------------
+ * Slack mounts the results in the sidebar's slot (280 wide, names wrapping
+ * letter by letter) and unmounts the channel list and the primary view.
+ * So the workspace becomes one column for the search view (the contract's
+ * fallback), on black like the primary view, folded or not. */
+
+html.isla-client.isla-has-sidebar .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__tabpanel,
+html.isla-client.isla-has-sidebar .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "p-view_contents--sidebar" !important;
+  column-gap: 0 !important;
+}
+
+html.isla-client .p-ia4_client .p-client_workspace__tabpanel .p-view_contents--sidebar:has([data-qa="search_view"]) {
+  position: relative !important;
+  width: auto !important;
+  transform: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background: var(--isla-black) !important;
+  --dt_color-base-pry: var(--isla-black) !important;
+  --dt_color-base-sec: var(--isla-black) !important;
+  --sk_primary_background: 0, 0, 0 !important;
+}
+
+/* --- Header and filters ----------------------------------------------------
+ * The query as an 18/700 title; the sources, type tabs, filters and sort
+ * are the chips and select pills of tabs.css and fields.css. */
+
+html.isla-client [data-qa="search_view"] [class*="headerContainer__"] {
+  min-height: 56px !important;
+  padding: 6px 12px 0 20px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="search_view"] [class*="titleContent__"] {
+  color: var(--isla-on-surface) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="search_view"] [class*="filtersContainer__"] {
+  gap: 6px !important;
+  padding: 0 16px 8px !important;
+  border: 0 !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="search_filters"] {
+  gap: 6px !important;
+}
+
+/* --- Results ---------------------------------------------------------------
+ * Slack's cards (a hairline on a raw gray) give way to the pill rows of
+ * lists.css: the card around each hit is bare. */
+
+html.isla-client [data-qa="search_view"] div:has(> .c-message_kit__hover > .c-message_kit__actions > [data-qa="search_result"]) {
+  margin: 0 0 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="search_result"] {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="search_result"] .c-search_message__avatar {
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="message_sender_name"] {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="search_result_channel_name"],
+html.isla-client [data-qa="search_view"] [data-qa="timestamp_label"] {
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client [data-qa="search_view"] [data-qa="message-text"] {
+  color: var(--isla-ink-2) !important;
+  font-size: 13.5px !important;
+}
+
+/* A file attached to a hit: the same pill with its type tile. */
+html.isla-client [data-qa="search_view"] [data-qa="search_result_file"] {
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+}
+
+/* Hits: an accent tint instead of Slack's amber square. */
+html.isla-client .c-mrkdwn__highlight {
+  margin: 0 -1px !important;
+  padding: 0 2px !important;
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.28) !important;
+  color: var(--isla-on-surface) !important;
+}

@@ -1,0 +1,116 @@
+/* Page headers: titles, the Activity and explorer headers, page tab strips and the archived footer. */
+
+/* --- Page titles -----------------------------------------------------------
+ * The pages in the primary view (Unreads, Threads, Huddles, Drafts, the
+ * explorers, Highlights): an 18/700 title in a 56px header, 20px in, on
+ * black. A page's title is not a button: no hover fill. */
+
+html.isla-client .p-view_contents .p-view_header:has(.p-view_header__big_button--page) {
+  min-height: 56px !important;
+  padding: 6px 12px 0 20px !important;
+}
+
+/* Doubled class: conversation/ (later) pads and fills the title button. */
+html.isla-client .p-view_contents .p-view_header__big_button--page.p-view_header__big_button--page,
+html.isla-client .p-view_contents .p-view_header__big_button--page.p-view_header__big_button--page:hover {
+  display: flex !important;
+  align-items: center !important;
+  padding-left: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__big_button--page :is(.p-view_header__title, .p-ia__view_header__title),
+html.isla-client .p-view_contents--primary :is(.p-explorer_header__title, .p-recap_page_header__title, [class*="unifiedDirectoryViewHeaderTitle__"]) {
+  color: var(--isla-on-surface) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__big_button--page .p-view_header__title {
+  flex: 1 !important;
+}
+
+/* The explorers draw their own header bands (Files, Directories). */
+html.isla-client .p-view_contents--primary :is(.p-explorer_header, [class*="unifiedDirectoryViewHeader__"], .p-recap_page_header) {
+  min-height: 56px !important;
+  padding: 6px 12px 0 20px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-explorer_header__container {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html.isla-client .p-view_contents--primary :is(.p-explorer_header--tinted, .p-explorer_search__container--tinted, .p-explorer_results--tinted) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* --- Page tab strips -------------------------------------------------------
+ * Threads, Drafts and the Directories tabs: Slack's underlined strips lose
+ * the line; tabs.css draws the chips. */
+
+html.isla-client .p-view_contents--primary :is(
+  .p-activity_ia4_page__tab_menu,
+  .p-outbox_page__tab-menu,
+  [class*="unifiedDirectoryTabsMenu__"],
+  .p-explorer_header .c-tabs__tab_menu
+) {
+  gap: 4px !important;
+  height: auto !important;
+  padding: 0 16px 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--primary :is(
+  .p-activity_ia4_page__tab_menu,
+  .p-outbox_page__tab-menu,
+  [class*="unifiedDirectoryTabsMenu__"],
+  .p-explorer_header .c-tabs__tab_menu
+) .c-tabs__tab {
+  margin: 0 !important;
+}
+
+html.isla-client .p-view_contents--primary .p-activity_ia4_page__tab_container,
+html.isla-client .p-view_contents--primary .p-activity_ia4_page__tab_menu--primary-background {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--primary .c-tabs__tab_count {
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+}
+
+/* --- Activity header -------------------------------------------------------
+ * Slack rules it in full ink, the hardest line on screen. */
+
+html.isla-client .p-home_header--activity_inbox,
+html.isla-client .p-home_header--no_border {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --- Archived conversation footer ------------------------------------------
+ * Where the composer pill would be: the same pill, a card at radius 22
+ * with its text dim and the button a fill. */
+
+html.isla-client [data-qa^="disabled_footer"].p-message_pane_input__disabled,
+html.isla-client .p-message_pane_input__disabled {
+  margin: 0 var(--isla-gap) var(--isla-gap) !important;
+  padding: 14px 20px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-card) !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font-size: 13.5px !important;
+}

@@ -1,0 +1,134 @@
+/* Profile hover card: Slack's member card over a message name as one raised Isla surface. */
+
+/* --- Hover card ------------------------------------------------------------
+ * Slack's card is .p-member_profile_hover_card__popover (the trigger names
+ * in messages carry .p-member_profile_hover_card). 320 wide, padding 16,
+ * one raised surface radius 22 with the pop shadow: the container's black
+ * square and the lower half's rule go, 14px between the parts. */
+
+html.isla-client .c-popover__content:has(.p-member_profile_hover_card__popover) {
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-pop) !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  width: 320px !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity {
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity > button,
+html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity__avatar {
+  flex: none !important;
+  margin: 0 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity__avatar :is(.c-base_icon__width_only_container, .c-base_icon) {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: var(--isla-r-group) !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container .c-base_entity__text-contents {
+  gap: 3px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container [data-qa="member_name"] {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__container [data-qa="member_title"] {
+  color: var(--isla-dim) !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary > :is(.margin_top_100, .margin_top_75):empty {
+  display: none !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profile_field__local_time"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profile_field__local_time"] > :first-child {
+  display: flex !important;
+  width: 15px !important;
+  margin: 0 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profile_field__local_time"] > :first-child svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Buttons: 30px fill pills, 6px apart, after an 8px step from the info. */
+html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons {
+  gap: 6px !important;
+  margin-top: 8px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button {
+  flex: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-chip) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+/* Past the first two, buttons (VIP, More) are 30 round: their glyph only. */
+html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:not([data-qa="member_profile_message_btn"], [data-qa="member_profile_huddle_btn"]) {
+  width: 30px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:not([data-qa="member_profile_message_btn"], [data-qa="member_profile_huddle_btn"]) .p-member_profile_buttons__button_body_label {
+  display: none !important;
+}
+

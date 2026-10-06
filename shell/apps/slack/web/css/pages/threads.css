@@ -1,0 +1,250 @@
+/* Threads page: each thread on black without Slack's ruled boxes, the reply rail and the reply pill. */
+
+/* --- Page ------------------------------------------------------------------
+ * The page on black, not the card. Slack draws each thread as a box split
+ * over several list items (header, root, replies, footer) with 1px rules
+ * and a light theme border on the footer: they all go, the thread reads
+ * as one block with a 36px header line. */
+
+html.isla-client .p-threads_view,
+html.isla-client .p-threads_view .c-virtual_list,
+html.isla-client .p-threads_view__top_banners,
+html.isla-client .p-threads_view__bottom_banners {
+  background: var(--isla-black) !important;
+}
+
+/* The tabs sit at the right of the title, in the 56px header row (Slack
+ * gives them a row of their own under it). The box keeps a width: Slack
+ * folds the tabs that do not fit into its overflow menu. */
+html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-activity_ia4_page__tab_container {
+  position: absolute !important;
+  top: 0 !important;
+  right: 12px !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 50% !important;
+  height: 56px !important;
+  padding-top: 6px !important;
+  pointer-events: none !important;
+}
+
+html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-activity_ia4_page__tab_container .p-activity_ia4_page__tab_menu {
+  flex: 1 !important;
+  justify-content: flex-end !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-view_contents--primary:has([data-qa="threads_view"]) > .p-activity_ia4_page__tab_container .c-tabs__tab {
+  pointer-events: auto !important;
+}
+
+/* The open thread's card is its focus mark; the item ring goes. */
+html.isla-client .p-threads_view .c-virtual_list__item:focus {
+  outline: none !important;
+}
+
+/* A thread's head: one 36px line, the channel 14/700 then who takes
+ * part, 12.5px faint; 4px above it inside the thread's card. */
+html.isla-client [data-qa="threads_view_header"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 40px !important;
+  margin: 8px 12px 0 !important;
+  padding: 4px 10px 0 18px !important;
+  border-radius: var(--isla-r-card) var(--isla-r-card) 0 0 !important;
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+/* The list's first thread starts right under the page header. */
+html.isla-client .p-threads_view .c-virtual_list__item[style*="top: 0px"] > [data-qa="threads_view_header"] {
+  margin-top: 0 !important;
+}
+
+html.isla-client [data-qa="threads_view_header"] .p-threads_view_header__permalink {
+  flex: none !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="threads_view_header"] .p-threads_view_header__participant_list {
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+/* The root right under the head (Slack pads the first message 20). */
+html.isla-client .p-threads_view .p-multi_thread_background--first .c-message_kit__thread_message :is(.c-message_kit__gutter, .c-message_kit__gutter__right) {
+  padding-top: 5px !important;
+}
+
+/* The thread in focus is one card radius 22 over its list items: the item
+ * holding focus, the items before it back to its head and the ones after
+ * it up to the next head. The others stay on black. */
+html.isla-client .p-threads_view .c-virtual_list__item:focus-within > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
+html.isla-client .p-threads_view .c-virtual_list__item:has(~ .c-virtual_list__item:focus-within):not(:has(~ [data-item-key^="heading-"] ~ .c-virtual_list__item:focus-within)) > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
+html.isla-client .p-threads_view .c-virtual_list__item:focus-within ~ .c-virtual_list__item:not([data-item-key^="heading-"], .c-virtual_list__item:focus-within ~ [data-item-key^="heading-"] ~ .c-virtual_list__item) > [data-qa="multi_thread_background"] {
+  background: var(--isla-card) !important;
+}
+
+html.isla-client [data-qa="multi_thread_background"] {
+  margin: 0 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="multi_thread_background"].p-multi_thread_background--last {
+  padding-bottom: 12px !important;
+  border-radius: 0 0 var(--isla-r-card) var(--isla-r-card) !important;
+}
+
+html.isla-client [data-qa="multi_thread_background"] [data-qa="message_container"] {
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The replies hang off a 3px rail under the root's avatar, indented 46. */
+html.isla-client [data-qa="multi_thread_background"] .p-threads_view_reply {
+  position: relative !important;
+  margin-left: 46px !important;
+}
+
+html.isla-client [data-qa="multi_thread_background"] .p-threads_view_reply::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  left: -11px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--isla-fill-2);
+}
+
+html.isla-client [data-qa="multi_thread_background"] .p-threads_view_reply .c-avatar {
+  border-radius: 8px !important;
+}
+
+/* The footer: no box; the reply composer one 40px pill on fill (attach,
+ * text, emoji, mention, send), its formatting row gone. Slack's "also
+ * send to the channel" box shows under it once there is text. */
+html.isla-client [data-qa="threads_footer"] {
+  padding: 8px 16px 0 54px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .p-threads_footer__input_container {
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container {
+  border: 0 !important;
+  border-radius: 20px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  transition: box-shadow var(--isla-t-hover) var(--isla-out-cubic) !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container .c-basic_container__body {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 2px !important;
+  min-height: 40px !important;
+  padding: 0 5px !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container :is(.c-wysiwyg_container__formatting, [data-qa="texty_composer_button"], [data-qa="slash_commands_overflow_button"]),
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container:not(:has(.ql-editor:not(.ql-blank))) .p-threads_footer__input_container__broadcast_controls {
+  display: none !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container__footer {
+  display: contents !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container__prefix {
+  order: -1 !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-texty_input_unstyled__container {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container :is(.ql-editor, .ql-placeholder) {
+  padding: 9px 8px !important;
+  font-size: 14.5px !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container .ql-placeholder {
+  top: 0 !important;
+}
+
+/* The typing line takes room only while someone types. */
+html.isla-client [data-qa="threads_footer"] .p-thread_footer_typing_indicator:empty {
+  display: none !important;
+}
+
+html.isla-client [data-qa="threads_footer"] :is(.c-wysiwyg_container__toolbar_buttons, .c-wysiwyg_container__suffix) {
+  order: 1 !important;
+  width: auto !important;
+}
+
+html.isla-client [data-qa="threads_footer"] .p-threads_footer__input_container__broadcast_controls {
+  flex-basis: 100% !important;
+  order: 2 !important;
+  padding: 0 0 6px 10px !important;
+}
+
+/* Slack's context line over the composer (do not disturb, notices). */
+html.isla-client [data-qa="threads_footer"] .p-context_bar_v2 {
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+  background: transparent !important;
+  color: var(--isla-faint) !important;
+}
+
+/* A forwarded or quoted message in a thread: a card radius 14. */
+html.isla-client .p-threads_view [data-qa="forwarded_message_card"] {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--isla-card) !important;
+  box-shadow: none !important;
+}
+
+/* "More replies": a link in link color, 13/700. */
+html.isla-client .p-threads_view .p-threads_view__show_more,
+html.isla-client .p-threads_view [data-qa="threads_view_show_more"] {
+  color: var(--isla-link) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* The page's error and its retry (a failed load). */
+html.isla-client .p-message_container_error {
+  background: transparent !important;
+  color: var(--isla-dim) !important;
+}

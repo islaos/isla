@@ -1,0 +1,106 @@
+/* Confirmation dialogs: leave, delete and the like, and their confirm buttons. */
+
+/* --- Confirmations -----------------------------------------------------------
+ * Leave, delete and the like (their confirm is dialog_go, or alert_dialog_go
+ * in Slack's alert dialogs): 400 wide and centered, the title 19/700 with
+ * 24 24 6, the text 13.5 dim; a quoted message sits in an inset card. */
+
+html.isla-client .c-sk-modal:not(.p-about_modal, .p-prefs_dialog__modal, .p-create_channel_modal):has(.c-sk-modal_footer :is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])),
+html.isla-client .c-sk-modal[data-qa="delete_message_modal"] {
+  width: 400px !important;
+  max-width: calc(100vw - 48px) !important;
+  align-self: center !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_title_bar {
+  padding: 24px 24px 6px !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_title_bar__text h1 {
+  line-height: 26.6px !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_content__inner {
+  padding-top: 2px !important;
+  color: var(--isla-dim) !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_content_section > p:last-child {
+  margin-bottom: 0 !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_footer {
+  padding: 22px 20px 20px 24px !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_footer_actions {
+  gap: 8px !important;
+}
+
+html.isla-client .c-sk-modal:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"])) .c-sk-modal_footer_actions > .c-button {
+  margin: 0 !important;
+}
+
+html.isla-client .c-sk-modal .c-message_kit__message,
+html.isla-client .c-sk-modal .c-message_kit__background {
+  border: 0 !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-field-raised) !important;
+  box-shadow: none !important;
+}
+
+/* The danger confirm: solid danger with white ink. */
+html.isla-client .c-sk-modal .c-button--danger:not(.c-button--outline, .c-button--disabled) {
+  border: 0 !important;
+  background: var(--isla-danger) !important;
+  color: #ffffff !important;
+}
+
+html.isla-client .c-sk-modal .c-button--danger:not(.c-button--outline, .c-button--disabled):hover {
+  filter: brightness(1.1);
+}
+
+html.isla-client .c-sk-modal .c-button--danger:not(.c-button--outline, .c-button--disabled):active {
+  background: color-mix(in srgb, var(--isla-danger) 82%, #000000) !important;
+  filter: none;
+}
+
+/* Leaving a channel is reversible: its confirm (a title naming the
+ * channel) is the accent primary, not Slack's danger. */
+html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger {
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+/* Slack's other confirmation shell (delete message): .c-dialog__content
+ * with its own header, body and quoted message. */
+html.isla-client .c-dialog__content:has([data-qa="dialog_go"]) {
+  width: 400px !important;
+  max-width: calc(100vw - 48px) !important;
+}
+
+html.isla-client .c-dialog__content:has([data-qa="dialog_go"]) [data-qa="dialog_header"] {
+  padding: 24px 24px 6px !important;
+}
+
+html.isla-client .c-dialog__content:has([data-qa="dialog_go"]) [data-qa="dialog_body"] {
+  color: var(--isla-dim) !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .c-dialog__content [data-qa="contextual-message-pillow"] {
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-field-raised) !important;
+}
+
+html.isla-client .c-dialog__content [data-qa="contextual-message-pillow"] .c-message_kit__avatar {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+html.isla-client .c-dialog__content [data-qa="contextual-message-pillow"] :is(.c-message_kit__blocks, .c-message__body, .p-rich_text_section) {
+  color: var(--isla-ink-2) !important;
+}

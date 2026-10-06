@@ -1,12 +1,12 @@
 pragma Singleton
 
-// Notification daemon service: history, Do Not Disturb, and the queue of banners to show.
+// Notification daemon service: history, Do Not Disturb, and routing new ones to the island's temporary glances, ears and Pendentes.
 
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import qs.services.desktop
+import qs.services.island
 import qs.services.state
 import qs.services.system
 
@@ -14,18 +14,14 @@ import qs.services.system
 //
 // Every notification lands in the history, newest first (critical ones
 // pinned above the rest until dismissed), capped at `historyLimit` (older
-// ones are dismissed). Unless Do Not Disturb holds it back, it also joins
-// the banner queue: the head of the queue is presented by the island on the
-// monitor that had focus when it arrived, for as long as its timeout says,
-// then the next one takes its place.
-//
-// An island the user has open (the hover panel, the launcher, an app view:
-// see IslaWindow.busy) never changes for a notification. One routed there
-// goes to the history only, critical ones included, which is why those sit
-// at the top of it; banners already queued there are dropped (they are in
-// the history too) so closing the view replays nothing stale. Transient
-// notifications, which ask not to be kept, are expired instead, as under Do
-// Not Disturb.
+// ones are dismissed). Unless Do Not Disturb, the x-isla-quiet hint or a
+// muted app holds it back (critical ones always pass), it is presented on
+// the island of the focused monitor (gestures SPEC 2.4, 2.5): a passive
+// island takes it as a temporary glance (5 s; a critical one stays until
+// acted on); a busy one (a view, an app, the launcher, a bubble card, edit,
+// the menu) shows an ear beside it and keeps it in Pendentes at once.
+// Transient notifications, which ask not to be kept, are expired instead
+// of kept.
 Singleton {
     id: root
 
@@ -36,28 +32,33 @@ Singleton {
         const critical = n => n.urgency === NotificationUrgency.Critical;
         return all.filter(critical).concat(all.filter(n => !critical(n)));
     }
-    property var queue: []
-    readonly property var current: queue.length > 0 ? queue[0] : null
-    // Output the banner is presented on.
-    property string screen: ""
-    // A hovered banner holds still.
-    property bool paused: false
+
+    // Muted apps (Silenciar o app por 1 h): app key to the time it ends.
+    property var muted: ({})
     // Arrival times by notification id, for the history.
     property var arrived: ({})
-    // Outputs whose island is open, by name (setBusy).
-    property var busyScreens: ({})
     // Who answers replies, by desktop entry (addReplier).
     property var repliers: ({})
 
-    // Critical banners stay until acted on; otherwise the sender's timeout
-    // (clamped so a banner can be read and never camps), else 4 s for low
-    // urgency and 6 s for normal.
-    function dwellFor(n) {
-        if (n.urgency === NotificationUrgency.Critical)
-            return 0;
-        if (n.expireTimeout > 0)
-            return Math.max(3000, Math.min(20000, n.expireTimeout * 1000));
-        return n.urgency === NotificationUrgency.Low ? 4000 : 6000;
+    function keyOf(n) {
+        return "notif:" + n.id;
+    }
+
+    // Its temporary glance entry; `reply` opens its banner with the reply
+    // field focused.
+    function glanceEntry(n, reply) {
+        const who = n.summary || n.appName;
+        return {
+            key: keyOf(n),
+            id: "notification",
+            kind: "temp",
+            data: {
+                n: n,
+                reply: reply === true
+            },
+            dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
+            spoken: "Notificação, " + who + (n.body ? ": " + n.body : "")
+        };
     }
 
     // A picture sent with it (an avatar, a cover), else Isla's own icon for
@@ -181,79 +182,96 @@ Singleton {
             repliers[n.desktopEntry](target, text, done);
     }
 
-    // Closes it for good: off the banner and out of the history.
+    // Closes it for good: off the island and out of the history.
     function dismiss(n) {
         hide(n);
         if (n.tracked)
             n.dismiss();
     }
 
-    // Ends its banner; it stays in the history.
+    // Off the island (its glance, its ear, Pendentes); it stays in the
+    // history unless it is transient.
     function hide(n) {
-        const wasCurrent = n === current;
-        queue = queue.filter(q => q !== n);
-        if (wasCurrent && n.transient && n.tracked)
+        release(n);
+        if (n.transient && n.tracked)
             n.expire();
     }
 
+    // Marcar como lida: its glance flies up and away; history keeps it.
+    function markRead(n) {
+        Pending.remove(n);
+        for (const d of Decks.all) {
+            d.temps.dismiss(keyOf(n));
+            d.bubbles.dropEar(keyOf(n));
+        }
+    }
+
+    function release(n) {
+        Pending.remove(n);
+        for (const d of Decks.all) {
+            d.temps.gone(keyOf(n));
+            d.bubbles.dropEar(keyOf(n));
+        }
+    }
+
     function clearHistory() {
-        queue = [];
+        Pending.clear();
         for (const n of server.trackedNotifications.values.slice())
             n.dismiss();
     }
 
-    // Each island reports whether it is open. Opening one over a banner
-    // drops the queue routed to it: the history already has those.
-    function setBusy(output, busy) {
-        if ((busyScreens[output] === true) === busy)
-            return;
-        const next = Object.assign({}, busyScreens);
-        if (busy)
-            next[output] = true;
+    // Opens its banner on `deck` (the "notification" screen), from its
+    // glance, its ear, Pendentes or the notifications screen; `reply`
+    // focuses the reply field. Seen there, it leaves Pendentes.
+    function show(deck, n, reply) {
+        const e = glanceEntry(n, reply);
+        Pending.remove(n);
+        if (deck.temps.has(e.key))
+            deck.temps.open(e.key, "notification", e);
         else
-            delete next[output];
-        busyScreens = next;
-        if (busy && output === screen) {
-            const dropped = queue;
-            queue = [];
-            for (const n of dropped)
-                if (n.transient && n.tracked)
-                    n.expire();
-        }
+            deck.openScreen("notification", e);
     }
 
+    function appKey(n) {
+        return n.desktopEntry || n.appName || "";
+    }
+
+    function isMuted(n) {
+        return (muted[appKey(n)] ?? 0) > Date.now();
+    }
+
+    // Silenciar o app por `ms`: its notifications go to the history only;
+    // again lifts it.
+    function mute(n, ms) {
+        const next = Object.assign({}, muted);
+        if (isMuted(n))
+            delete next[appKey(n)];
+        else
+            next[appKey(n)] = Date.now() + ms;
+        muted = next;
+    }
+
+    // On the focused island: a temporary glance when it is passive, else
+    // an ear and Pendentes.
     function present(n) {
-        if (queue.includes(n))
+        const deck = Decks.focused();
+        if (!deck)
             return;
-        if (queue.length === 0) {
-            const focused = Hyprland.focusedMonitor;
-            screen = focused ? focused.name : IslaState.primaryScreen;
-        }
-        if (busyScreens[screen] === true) {
-            if (n.transient)
-                n.expire();
+        const e = glanceEntry(n, false);
+        const took = deck.temps.announce(e, {
+            key: e.key,
+            glyph: Theme.glyph.bell,
+            icon: iconFor(n),
+            title: n.summary || n.appName,
+            open: () => root.show(deck, n, false)
+        });
+        if (took)
             return;
-        }
-        queue = queue.concat([n]);
+        if (n.transient)
+            n.expire();
+        else
+            Pending.add(n);
     }
-
-    // A new head, or a banner let go after hovering, gets its full time.
-    function rearm() {
-        dwell.stop();
-        if (current === null || paused)
-            return;
-        const ms = dwellFor(current);
-        if (ms > 0) {
-            dwell.interval = ms;
-            dwell.start();
-        }
-    }
-
-    onCurrentChanged: {
-        paused = false;
-        rearm();
-    }
-    onPausedChanged: rearm()
 
     NotificationServer {
         id: server
@@ -271,7 +289,7 @@ Singleton {
                 [n.id]: new Date()
             });
             n.closed.connect(() => {
-                root.queue = root.queue.filter(q => q !== n);
+                root.release(n);
                 delete root.arrived[n.id];
             });
 
@@ -280,21 +298,13 @@ Singleton {
                 all[i].dismiss();
 
             // The hint x-isla-quiet (Isla's Slack for channel messages)
-            // asks for the history only, like Do Not Disturb.
-            const quiet = IslaState.dnd || n.hints["x-isla-quiet"] === true;
+            // asks for the history only, like Do Not Disturb and a muted
+            // app.
+            const quiet = IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n);
             if (!quiet || n.urgency === NotificationUrgency.Critical)
                 root.present(n);
             else if (n.transient)
                 n.expire();
-        }
-    }
-
-    Timer {
-        id: dwell
-
-        onTriggered: {
-            if (root.current)
-                root.hide(root.current);
         }
     }
 }

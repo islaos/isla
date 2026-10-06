@@ -1,38 +1,38 @@
 pragma ComponentBehavior: Bound
 
-// Notification banner activity: the pill swells to show one notification and its actions.
+// Notification banner view: the island opens into one notification with its actions and the reply field.
 import QtQuick
 import qs.pill
 import qs.services.state
 import qs.ui
 
-// A notification as a Live Activity: the pill swells into a banner with the
-// sender's picture, the summary, two lines of body and its actions, then
-// tucks back in when its time is up. Hovering holds it; a click opens it.
-// One its app can answer (NotificationCenter.replyTarget) has Reply, which
-// turns the actions into a ReplyField: the island takes the keyboard, the
-// banner holds until the reply is sent (then closes), cancelled with Esc,
-// or a click outside.
+// The deck's "notification" screen (gestures SPEC 2.2), opened by a click
+// on a notification glance, its ear, a Pendentes row or Responder: the
+// pill grows into a banner with the sender's picture, the summary, two
+// lines of body and its actions, until Esc, a click outside or an action
+// closes it. One its app can answer (NotificationCenter.replyTarget) has
+// Reply, which turns the actions into a ReplyField (focused at once when
+// opened from Responder); the banner closes once the reply is sent.
 Activity {
     id: banner
 
-    // Output this island is on; the banner shows where it was routed.
+    // This island's Deck: the open entry carries the notification.
+    required property var deck
     required property string screenName
 
-    // Last presented notification, kept while the banner fades out so the
+    // Last opened notification, kept while the banner fades out so the
     // content does not blank under the closing pill.
     property var n: null
     readonly property var buttons: NotificationCenter.buttonsFor(n)
     readonly property bool canReply: NotificationCenter.replyTarget(n) !== ""
     readonly property bool hasActions: buttons.length > 0 || canReply
     property bool replying: false
-    readonly property int waiting: NotificationCenter.queue.length - 1
     readonly property int pad: 14
 
     name: "notification"
     priority: 90
-    wanted: NotificationCenter.current !== null && NotificationCenter.screen === screenName
-    keyboard: replying
+    wanted: deck.openView === "notification"
+    keyboard: true
     radius: 30
     implicitWidth: 440
     implicitHeight: pad + Math.max(picture.height, textBlock.implicitHeight) + (replying ? 10 + replyField.implicitHeight : hasActions ? 10 + 30 : 0) + pad
@@ -43,22 +43,30 @@ Activity {
         replyField.focusInput();
     }
 
-    onDismissRequested: replying = false
-    // A banner being answered holds still, the pointer on it or not.
-    onReplyingChanged: if (shown) NotificationCenter.paused = replying || hover.hovered
+    // Done with it: the island closes back to the glance under it.
+    function finish() {
+        replying = false;
+        deck.close("action");
+    }
+
+    onDismissRequested: finish()
+    onShownChanged: if (shown && !replying) forceActiveFocus()
+    Keys.onEscapePressed: finish()
 
     Connections {
-        target: NotificationCenter
+        target: banner.deck
 
-        function onCurrentChanged() {
-            const next = NotificationCenter.current;
-            if (next === null)
+        function onOpened(view) {
+            const e = banner.deck.openEntry;
+            if (view !== "notification" || !e || !e.data)
                 return;
-            // A queued one replacing the one on screen cross-fades in place.
-            if (banner.n !== null && banner.shown)
+            // Another one replacing the one on screen cross-fades in place.
+            if (banner.n !== null && banner.shown && banner.n !== e.data.n)
                 swap.restart();
-            banner.n = next;
+            banner.n = e.data.n;
             banner.replying = false;
+            if (e.data.reply && banner.canReply)
+                Qt.callLater(banner.startReply);
         }
     }
 
@@ -68,16 +76,6 @@ Activity {
         // Hidden, the banner still sits over the resting pill: it must
         // not take the pointer from what is drawn there.
         enabled: banner.shown
-
-        onHoveredChanged: {
-            if (banner.shown)
-                NotificationCenter.paused = hovered || banner.replying;
-        }
-    }
-
-    onShownChanged: {
-        if (!shown && NotificationCenter.screen === screenName)
-            NotificationCenter.paused = false;
     }
 
     Reveal {
@@ -115,6 +113,7 @@ Activity {
                         NotificationCenter.hide(banner.n);
                     else
                         NotificationCenter.open(banner.n);
+                    banner.finish();
                 }
             }
 
@@ -173,29 +172,6 @@ Activity {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 6
 
-                        // More banners wait behind this one.
-                        Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
-                            visible: banner.waiting > 0
-                            width: count.implicitWidth + 12
-                            height: 18
-                            radius: 9
-                            color: Qt.alpha(Theme.accent, 0.22)
-
-                            Text {
-                                id: count
-
-                                anchors.centerIn: parent
-                                text: "+" + banner.waiting
-                                font.family: Theme.font
-                                font.pixelSize: 11
-                                font.weight: Font.Bold
-                                font.features: { "tnum": 1 }
-                                color: Theme.accent
-                                renderType: Text.NativeRendering
-                            }
-                        }
-
                         Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.max(now.implicitWidth, 22)
@@ -221,7 +197,11 @@ Activity {
                                 visible: hover.hovered
                                 label: "Close banner"
                                 glyph: Theme.glyph.close
-                                onClicked: if (banner.n) NotificationCenter.hide(banner.n)
+                                onClicked: {
+                                    if (banner.n)
+                                        NotificationCenter.hide(banner.n);
+                                    banner.finish();
+                                }
                             }
                         }
                     }
@@ -273,7 +253,10 @@ Activity {
 
                         width: actions.slotWidth
                         text: modelData.text
-                        onClicked: NotificationCenter.invoke(banner.n, modelData)
+                        onClicked: {
+                            NotificationCenter.invoke(banner.n, modelData);
+                            banner.finish();
+                        }
                     }
                 }
 
@@ -294,8 +277,15 @@ Activity {
                 width: textBlock.width
                 visible: banner.replying
                 notification: banner.n
-                onCancelled: banner.replying = false
-                onSent: if (banner.n) NotificationCenter.dismiss(banner.n)
+                onCancelled: {
+                    banner.replying = false;
+                    banner.forceActiveFocus();
+                }
+                onSent: {
+                    if (banner.n)
+                        NotificationCenter.dismiss(banner.n);
+                    banner.finish();
+                }
             }
         }
     }

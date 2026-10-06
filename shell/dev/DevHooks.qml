@@ -7,4 +7,5 @@ import Quickshell
 Scope {
     DeckDev {}
     StateDev {}
+    NotifyDev {}
 }

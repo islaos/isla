@@ -1,0 +1,73 @@
+// The notification glance: a new notification as a temporary row; a click opens its banner, right click its quick actions.
+import QtQuick
+import qs.glances.kit
+import qs.notifications
+import qs.services.state
+
+// Entries come from NotificationCenter.present ({ key: "notif:<id>", id:
+// "notification", kind: "temp", data: { n } }). Its card is the banner
+// (NotificationView), opened as the deck's "notification" screen.
+GlanceDef {
+    name: "notification"
+    label: "Notificação"
+    glyph: Theme.glyph.bell
+    bubbleable: false
+    hideable: false
+    row: Component {
+        NotificationRow {}
+    }
+
+    function notificationOf(entry) {
+        return entry && entry.data ? entry.data.n : null;
+    }
+
+    function menuHead(entry) {
+        const n = notificationOf(entry);
+        if (!n)
+            return {
+                glyph: glyph,
+                text: label
+            };
+        return {
+            glyph: glyph,
+            text: "",
+            bold: n.summary || n.appName,
+            tail: n.summary && n.appName ? ", " + n.appName : ""
+        };
+    }
+
+    // SPEC 4.4: Responder (only when its app can answer it here), Marcar
+    // como lida, Silenciar o app por 1 h.
+    function actions(entry) {
+        const n = notificationOf(entry);
+        if (!n)
+            return [];
+        const rows = [];
+        if (NotificationCenter.replyTarget(n) !== "")
+            rows.push({
+                label: "Responder",
+                glyph: Theme.glyph.reply,
+                run: deck => NotificationCenter.show(deck, n, true)
+            });
+        rows.push({
+            label: "Marcar como lida",
+            glyph: String.fromCodePoint(0xF0139),
+            run: () => NotificationCenter.markRead(n)
+        });
+        rows.push({
+            label: "Silenciar " + (n.appName || "o app") + " por 1 h",
+            glyph: Theme.glyph.bellOff,
+            keep: true,
+            on: NotificationCenter.isMuted(n),
+            run: () => NotificationCenter.mute(n, 3600000)
+        });
+        return rows;
+    }
+
+    function activate(deck, entry) {
+        const n = notificationOf(entry);
+        if (n)
+            NotificationCenter.show(deck, n, false);
+        return true;
+    }
+}

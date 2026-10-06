@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Decides when the OSDs show: volume and track changes, on the focused monitor.
+// Decides when the OSDs show: volume and layout changes, on the focused monitor.
 
 import QtQuick
 import Quickshell
@@ -9,13 +9,14 @@ import qs.services.state
 
 // The island is the session's only on-screen display. It reacts to state,
 // not to keys: whatever moved the default sink (media keys through
-// Noctalia, a scroll on the island, pavucontrol) or changed the track, the
-// focused monitor's island briefly shows it, and every new change restarts
-// the clock.
+// Noctalia, a scroll on the island, pavucontrol) or the keyboard layout,
+// the focused monitor's island briefly shows it, and every new change
+// restarts the clock. Track changes are the deck's track peek
+// (pill/deck/TempState), which waits for `armed` too.
 Singleton {
     id: root
 
-    // "volume", "track", "layout", or "" when nothing is on display.
+    // "volume", "layout", or "" when nothing is on display.
     property string kind: ""
     // Output the display is on.
     property string screen: ""
@@ -42,7 +43,7 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         screen = focused ? focused.name : IslaState.primaryScreen;
         kind = what;
-        hide.interval = what === "volume" ? 1500 : what === "layout" ? 1100 : 3000;
+        hide.interval = what === "volume" ? 1500 : 1100;
         hide.restart();
     }
 
@@ -54,17 +55,6 @@ Singleton {
         }
         function onMutedChanged() {
             root.show("volume");
-        }
-    }
-
-    // Track changes are announced by Media (music players and Spotify,
-    // including a Spotify Connect change on another device, and media keys):
-    // a browser tab starting a video is not news.
-    Connections {
-        target: Media
-
-        function onAnnounce() {
-            root.show("track");
         }
     }
 

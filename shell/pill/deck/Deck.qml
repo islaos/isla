@@ -46,8 +46,10 @@ Item {
     // SPEC 2.5: a view, an app, a bubble card, edit mode or the menu.
     readonly property bool busy: openView !== "" || appOpen || bubbles.cardKey !== "" || edit.on || menu.open
 
-    // The pointer is over the island or a bubble; a press or drag is on.
-    property bool hovered: false
+    // The pointer is over the pill, a bubble or ear, or the menu card; a
+    // press or drag is on.
+    property bool pillHovered: false
+    readonly property bool hovered: pillHovered || bubbles.hovered || menu.hovered
     property bool gesture: false
 
     readonly property Spring pos: Spring {

@@ -89,11 +89,12 @@ Item {
     Connections {
         target: idle.deck
 
-        function onHoveredChanged() {
+        // Only the pill wakes Início, not a bubble beside it.
+        function onPillHoveredChanged() {
             const d = idle.deck;
             if (IslaState.hover !== "expand")
                 return;
-            if (d.hovered) {
+            if (d.pillHovered) {
                 leave.stop();
                 enter.restart();
             } else {

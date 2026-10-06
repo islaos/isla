@@ -8,6 +8,8 @@ QtObject {
 
     required property var deck
 
+    property bool hovered: false
+
     property string key: ""
     property string target: "pill"
     readonly property bool open: key !== ""

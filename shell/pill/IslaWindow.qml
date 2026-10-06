@@ -12,11 +12,13 @@ import qs.apps.spotify
 import qs.apps.whatsapp
 import qs.launcher
 import qs.notifications
+import qs.notifications.screen
 import qs.osd
 import qs.panel
 import qs.pill.deck
 import qs.pill.glances
 import qs.services.state
+import qs.settings
 import qs.share
 import qs.ui
 
@@ -85,7 +87,8 @@ PanelWindow {
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
     exclusiveZone: IslaState.reserve ? compactHeight : 0
-    // The pill, and the picker's neck and body while they are out.
+    // The pill, the picker's neck and body while they are out, and what
+    // hangs around the island (bubbles, ears, the menu card).
     mask: Region {
         item: shape
 
@@ -94,6 +97,24 @@ PanelWindow {
         }
         Region {
             item: pick.visible ? pick.bodyItem : null
+        }
+        Region {
+            item: around.maskItems[0] ?? null
+        }
+        Region {
+            item: around.maskItems[1] ?? null
+        }
+        Region {
+            item: around.maskItems[2] ?? null
+        }
+        Region {
+            item: around.maskItems[3] ?? null
+        }
+        Region {
+            item: around.maskItems[4] ?? null
+        }
+        Region {
+            item: around.maskItems[5] ?? null
         }
     }
 
@@ -166,6 +187,16 @@ PanelWindow {
         }
     }
 
+    // Bubbles, ears and the quick actions card, drawn under the pill so
+    // their necks tuck under its edge.
+    IslandAround {
+        id: around
+
+        anchors.fill: parent
+        deck: deck
+        shape: shape
+    }
+
     IslaShape {
         id: shape
 
@@ -181,7 +212,7 @@ PanelWindow {
         HoverHandler {
             id: shapeHover
 
-            onHoveredChanged: deck.hovered = hovered
+            onHoveredChanged: deck.pillHovered = hovered
         }
 
         ActivityStage {
@@ -233,6 +264,16 @@ PanelWindow {
                 screenName: win.modelData.name
             }
 
+            NotificationsView {
+                deck: deck
+                screenName: win.modelData.name
+            }
+
+            SettingsView {
+                deck: deck
+                screenName: win.modelData.name
+            }
+
             NotificationView {
                 id: banner
 
@@ -247,38 +288,8 @@ PanelWindow {
                 screenName: win.modelData.name
             }
 
-            // The Spotify app, opened from IPC (toggleSpotify). It owns the
-            // keyboard while open and sits above banners so typing a search
-            // is never interrupted.
-            Activity {
-                name: "spotify"
-                priority: 95
-                wanted: IslaState.spotifyScreen === win.modelData.name
-                keyboard: true
-                implicitWidth: spotifyView.preferredWidth
-                implicitHeight: spotifyView.preferredHeight
-                radius: spotifyView.outerRadius
-                onDismissRequested: IslaState.closeSpotify()
-
-                SpotifyView {
-                    id: spotifyView
-
-                    anchors.fill: parent
-                    shown: parent.shown
-                    onClose: IslaState.closeSpotify()
-                }
-
-                // Dev only: the `spotifydev` IPC (apps/spotify/dev/ipc) while the
-                // mock backend is on; nothing loads otherwise.
-                Loader {
-                    Component.onCompleted: {
-                        if (Spotify.mock)
-                            setSource("../apps/spotify/dev/ipc/SpotifyDevHook.qml", {
-                                view: spotifyView,
-                                hostName: win.modelData.name
-                            });
-                    }
-                }
+            SpotifyActivity {
+                screenName: win.modelData.name
             }
 
             // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard

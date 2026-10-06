@@ -9,6 +9,9 @@ import QtQuick
 QtObject {
     required property var deck
 
+    // The pointer is over a bubble or an ear.
+    property bool hovered: false
+
     property var list: []
     property string cardKey: ""
     property var ears: []

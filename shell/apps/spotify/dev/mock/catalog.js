@@ -1,113 +1,119 @@
-// Mock Spotify fixtures: artists, albums, tracks, playlists and liked songs.
+// Mock Spotify fixtures, ported from the design mock's data.js: artists, albums, the show, playlists, history.
 .pragma library
 
-function ms(m, s) {
-    return (m * 60 + s) * 1000;
-}
+// The design mock (isla-mocks spotify-final, assets/js/data.js) is the source
+// of every name, id and duration here: track ids are `<album id>-<number>`,
+// so frames of the real client match the mock's shots. Invented names only.
+// Covers are the mock's generated drawings, rendered to covers/ by
+// render-covers.js. Objects in Spotify's JSON shapes are built by objects.js.
 
 var artists = {
-    daft: { id: "daft", name: "Daft Punk" },
-    tame: { id: "tame", name: "Tame Impala" },
-    radio: { id: "radio", name: "Radiohead" },
-    frank: { id: "frank", name: "Frank Ocean" },
-    khru: { id: "khru", name: "Khruangbin" },
-    rosalia: { id: "rosalia", name: "Rosalía" }
+    mare: { id: "mare", name: "Maré Alta", genres: ["MPB", "indie"], tone: "#2b6f7a" },
+    lumen: { id: "lumen", name: "Lumen Drift", genres: ["synthwave", "dream pop"], tone: "#8a3a6a" },
+    pines: { id: "pines", name: "Hollow Pines", genres: ["folk", "ambient"], tone: "#5d6f66" },
+    vera: { id: "vera", name: "Vera Sol", genres: ["bossa", "pop"], tone: "#c48a1e" },
+    calangos: { id: "calangos", name: "Os Calangos", genres: ["rock regional"], tone: "#a4472a" },
+    nadia: { id: "nadia", name: "Nadia Kroll", genres: ["art pop"], tone: "#33498c" },
+    ciranda: { id: "ciranda", name: "Ciranda Elétrica", genres: ["eletrônica"], tone: "#1f6b57" }
 };
 
+// tracks: [title, minutes, seconds].
 var albumDefs = [
-    { id: "ram", name: "Random Access Memories", artist: "daft", year: "2013", tracks: [
-        ["Give Life Back to Music", 4, 34], ["The Game of Love", 5, 21], ["Giorgio by Moroder", 9, 4],
-        ["Within", 3, 48], ["Instant Crush", 5, 37], ["Lose Yourself to Dance", 5, 53], ["Get Lucky", 6, 9]] },
-    { id: "currents", name: "Currents", artist: "tame", year: "2015", tracks: [
-        ["Let It Happen", 7, 47], ["Nangs", 1, 47], ["The Moment", 4, 15], ["Yes I'm Changing", 4, 30],
-        ["Eventually", 5, 18], ["The Less I Know the Better", 3, 36], ["New Person, Same Old Mistakes", 6, 3]] },
-    { id: "rainbows", name: "In Rainbows", artist: "radio", year: "2007", tracks: [
-        ["15 Step", 3, 58], ["Bodysnatchers", 4, 2], ["Nude", 4, 15], ["Weird Fishes/Arpeggi", 5, 18], ["Reckoner", 4, 50]] },
-    { id: "blonde", name: "Blonde", artist: "frank", year: "2016", tracks: [
-        ["Nikes", 5, 14], ["Ivy", 4, 9], ["Pink + White", 3, 4], ["Self Control", 4, 9], ["Nights", 5, 7]] },
-    { id: "discovery", name: "Discovery", artist: "daft", year: "2001", tracks: [
-        ["One More Time", 5, 20], ["Aerodynamic", 3, 27], ["Digital Love", 4, 58], ["Harder, Better, Faster, Stronger", 3, 44]] },
-    { id: "mordechai", name: "Mordechai", artist: "khru", year: "2020", tracks: [
-        ["First Class", 4, 31], ["Time (You and I)", 4, 22], ["So We Won't Forget", 4, 15], ["Pelota", 3, 17]] },
-    { id: "motomami", name: "MOTOMAMI", artist: "rosalia", year: "2022", tracks: [
-        ["SAOKO", 2, 17], ["CANDY", 3, 13], ["LA FAMA", 3, 8], ["DESPECHÁ", 2, 37]] }
+    { id: "correnteza", name: "Correnteza", artist: "mare", year: 2024, type: "album", tracks: [
+        ["Sal na Pele", 4, 12], ["Correnteza", 5, 3], ["Farol Apagado", 3, 47], ["Ventania", 4, 31],
+        ["Noite de Maré", 6, 2], ["Água Parada", 3, 18], ["Volta", 4, 55]] },
+    { id: "neon-coast", name: "Neon Coast", artist: "lumen", year: 2023, type: "album", tracks: [
+        ["Glass Horizon", 4, 44], ["Afterglow Avenue", 3, 58], ["Static Bloom", 5, 12], ["Night Ferry", 4, 6],
+        ["Low Tide Radio", 3, 39], ["Paper Lanterns", 5, 1], ["Coastline", 6, 9]] },
+    { id: "quiet-weather", name: "Quiet Weather", artist: "pines", year: 2019, type: "album", tracks: [
+        ["Fog Line", 4, 40], ["Cedar", 3, 52], ["Quiet Weather", 5, 15], ["Lantern Hill", 4, 8], ["Moss", 4, 50]] },
+    { id: "girassol", name: "Girassol", artist: "vera", year: 2022, type: "album", tracks: [
+        ["Girassol", 3, 21], ["Café Frio", 2, 58], ["Varanda", 4, 10], ["Domingo Lento", 3, 45], ["Quintal", 5, 7]] },
+    { id: "signal-park", name: "Signal Park", artist: "lumen", year: 2020, type: "album", tracks: [
+        ["Neon Rain", 5, 20], ["Arcade Heart", 3, 27], ["Soft Machine", 4, 58], ["Late Bloomer", 3, 44]] },
+    { id: "cerrado", name: "Cerrado", artist: "calangos", year: 2021, type: "album", tracks: [
+        ["Poeira Vermelha", 3, 33], ["Pequi", 2, 49], ["Seca", 4, 20], ["Ipê Roxo", 3, 57]] },
+    { id: "paper-satellites", name: "Paper Satellites", artist: "nadia", year: 2025, type: "album", tracks: [
+        ["Orbit Song", 3, 44], ["Paper Satellites", 4, 18], ["Weightless", 3, 2], ["Signal Lost", 5, 27]] },
+    { id: "faisca", name: "Faísca", artist: "ciranda", year: 2026, type: "single", tracks: [["Faísca", 2, 44]] },
+    { id: "mare-cheia", name: "Maré Cheia", artist: "mare", year: 2025, type: "single", tracks: [["Maré Cheia", 3, 26]] }
 ];
 
-var albums = {};
-var tracks = [];
+// A feature, so artist lines with two names exist.
+var features = { "neon-coast-4": ["lumen", "nadia"] };
 
-function artistObj(key) {
-    var a = artists[key];
-    return { id: a.id, name: a.name, uri: "spotify:artist:" + a.id, type: "artist", images: [] };
-}
+var show = {
+    id: "varanda", name: "Conversa de Varanda", publisher: "Estúdio Quintal", tone: "#7a5532",
+    description: "Conversas sem pressa sobre som, cidade e memória."
+};
 
-function albumObj(def) {
-    return { id: def.id, name: def.name, uri: "spotify:album:" + def.id, type: "album", album_type: "album",
-        release_date: def.year, total_tracks: def.tracks.length, images: [], artists: [artistObj(def.artist)] };
-}
+var episodes = [
+    { id: "varanda-112", name: "Ep. 112: O som das cidades", durationMs: (48 * 60 + 20) * 1000, releaseDate: "2026-10-02",
+        description: "Como cada cidade soa de manhã, de tarde e de madrugada." }
+];
 
-albumDefs.forEach(function (def) {
-    albums[def.id] = albumObj(def);
-    def.tracks.forEach(function (t, i) {
-        var id = def.id + "-" + i;
-        tracks.push({ id: id, name: t[0], uri: "spotify:track:" + id, type: "track", duration_ms: ms(t[1], t[2]),
-            track_number: i + 1, artists: [artistObj(def.artist)], album: albums[def.id] });
-    });
-});
+var me = { id: "marina.ilha", display_name: "Marina", type: "user", uri: "spotify:user:marina.ilha" };
 
-function trackById(id) {
-    for (var i = 0; i < tracks.length; i++)
-        if (tracks[i].id === id)
-            return tracks[i];
-    return null;
-}
+var users = {
+    "marina.ilha": me,
+    "bia.rocha": { id: "bia.rocha", display_name: "Bia Rocha", type: "user", uri: "spotify:user:bia.rocha" },
+    spotify: { id: "spotify", display_name: "Spotify", type: "user", uri: "spotify:user:spotify" }
+};
 
-function trackByUri(uri) {
-    return trackById(uri.split(":").pop());
-}
-
-function albumTracks(albumId) {
-    return tracks.filter(function (t) { return t.album.id === albumId; });
-}
-
-var me = { id: "island-user", display_name: "Island User", uri: "spotify:user:island-user", type: "user" };
-
-function pick(list, start, count) {
-    var out = [];
-    for (var i = 0; i < count; i++)
-        out.push(list[(start + i * 3) % list.length]);
-    return out;
-}
-
+// own: the account owns it (Spotify lists items only then); total: what
+// Spotify reports when it is larger than the tracks known here.
 var playlists = [
-    { id: "late", name: "Late night drive", owner: me, collaborative: false, tracks: pick(tracks, 4, 14) },
-    { id: "focus", name: "Deep focus", owner: me, collaborative: false, tracks: pick(tracks, 9, 11) },
-    { id: "kitchen", name: "Sunday kitchen", owner: { id: "friend", display_name: "Marta" }, collaborative: true, tracks: pick(tracks, 2, 9) },
-    { id: "weekly", name: "Discover Weekly", owner: { id: "spotify", display_name: "Spotify" }, collaborative: false, tracks: pick(tracks, 1, 30) },
-    { id: "run", name: "Running 170 bpm", owner: me, collaborative: false, tracks: pick(tracks, 6, 18) },
-    { id: "empty", name: "New playlist", owner: me, collaborative: false, tracks: [] }
+    { id: "estrada", name: "Estrada à noite", owner: "marina.ilha", collaborative: false, tracks: [
+        "neon-coast-1", "correnteza-1", "signal-park-1", "neon-coast-4", "quiet-weather-3", "paper-satellites-2",
+        "neon-coast-7", "correnteza-5", "signal-park-3", "neon-coast-6", "paper-satellites-4", "correnteza-7"] },
+    { id: "foco", name: "Foco profundo", owner: "marina.ilha", collaborative: false, tracks: [
+        "quiet-weather-1", "quiet-weather-2", "neon-coast-3", "quiet-weather-5", "paper-satellites-3", "quiet-weather-4"] },
+    { id: "domingo", name: "Cozinha de domingo", owner: "bia.rocha", collaborative: true, tracks: [
+        "girassol-1", "girassol-2", "correnteza-3", "girassol-4", "cerrado-2", "girassol-5"] },
+    { id: "descobertas", name: "Descobertas da semana", owner: "spotify", collaborative: false, total: 30, tracks: [
+        "cerrado-1", "faisca-1", "paper-satellites-1", "girassol-3"] },
+    { id: "corrida", name: "Corrida 170 bpm", owner: "marina.ilha", collaborative: false, tracks: [
+        "signal-park-2", "cerrado-4", "faisca-1", "neon-coast-2", "cerrado-3"] },
+    { id: "nova", name: "Nova playlist", owner: "marina.ilha", collaborative: false, tracks: [] }
 ];
 
-// Whether the user may read the playlist's items (own or collaborative).
-function canReadItems(p) {
-    return p.owner.id === me.id || p.collaborative;
-}
+// Liked songs, newest first (PUT/DELETE /me/library change the live copy in player-state.js).
+var liked = ["correnteza-1", "neon-coast-1", "girassol-2", "quiet-weather-1", "paper-satellites-2", "cerrado-4",
+    "neon-coast-4", "girassol-1", "correnteza-3", "signal-park-4", "quiet-weather-3", "neon-coast-2"];
 
-function playlistObj(p, withItems) {
-    var o = { id: p.id, name: p.name, uri: "spotify:playlist:" + p.id, type: "playlist", collaborative: p.collaborative,
-        description: "", owner: p.owner, images: [], items: { href: "", total: p.tracks.length } };
-    if (withItems && canReadItems(p))
-        o.items.items = p.tracks.map(function (t) { return { added_at: "2026-01-01T00:00:00Z", item: t }; });
-    return o;
-}
+var likedUri = "spotify:user:marina.ilha:collection";
 
-function playlistById(id) {
-    for (var i = 0; i < playlists.length; i++)
-        if (playlists[i].id === id)
-            return playlists[i];
-    return null;
-}
+// Recently played, newest first: [item id, minutes ago or "yesterday", context uri].
+// Today's five, then yesterday at 22:14. The episode carries the show's
+// context so "Jump back in" reaches the show like the mock's (the real
+// endpoint lists tracks only; clients drop the episode row from Recent).
+var recent = [
+    ["correnteza-1", 4, "spotify:album:correnteza"],
+    ["neon-coast-1", 12, "spotify:playlist:estrada"],
+    ["quiet-weather-1", 38, "spotify:album:quiet-weather"],
+    ["girassol-2", 60, likedUri],
+    ["varanda-112", 90, "spotify:show:varanda"],
+    ["paper-satellites-2", 120, "spotify:album:paper-satellites"],
+    ["cerrado-1", "yesterday", "spotify:playlist:descobertas"],
+    ["neon-coast-3", "yesterday", "spotify:playlist:foco"],
+    ["signal-park-1", "yesterday", "spotify:album:signal-park"]
+];
 
-// Liked songs: mutated in place by PUT/DELETE /me/library.
-var liked = pick(tracks, 0, 22).filter(function (t, i, all) { return all.indexOf(t) === i; });
-var recent = pick(tracks, 5, 8);
+var topTracks = ["correnteza-1", "neon-coast-1", "girassol-1", "paper-satellites-1", "cerrado-1"];
+var topArtists = ["mare", "lumen", "vera", "nadia", "pines"];
+
+// Spotify's own "next from" queue for the starting context, and Isla's
+// "Queued by you" list as the mock starts it (the queue area seeds it in mock mode).
+var queueNext = ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"];
+var queuedByYou = ["girassol-2", "paper-satellites-3"];
+
+// supports_volume false: a TV that ignores volume; restricted: listed but not controllable.
+var devices = [
+    { id: "isla", name: "Isla", type: "Computer", volume: 62, supportsVolume: true, restricted: false },
+    { id: "phone", name: "Telefone", type: "Smartphone", volume: 40, supportsVolume: true, restricted: false },
+    { id: "sala", name: "Sala de estar", type: "Speaker", volume: 25, supportsVolume: true, restricted: false },
+    { id: "tv", name: "TV do quarto", type: "TV", volume: 0, supportsVolume: false, restricted: true }
+];
+
+// Where most scenes start: the track, its position and its context.
+var now = { track: "correnteza-1", progressMs: 65900, context: "spotify:album:correnteza", device: "isla" };

@@ -53,13 +53,16 @@ Item {
     }
 
     // Fills the corner between the top edge and the body's left side, cut
-    // by a quarter circle centered on (0, shoulder).
+    // by a quarter circle centered on (0, shoulder). It reaches `overlap`
+    // px under the body, so the body's fractional edge (a width mid-spring)
+    // never leaves an antialiased seam between the two.
     component Shoulder: Shape {
         id: corner
 
         property real size
+        readonly property real overlap: 1
 
-        width: corner.size
+        width: corner.size + overlap
         height: corner.size
         preferredRendererType: Shape.CurveRenderer
 
@@ -70,8 +73,12 @@ Item {
             startY: 0
 
             PathLine {
-                x: corner.size
+                x: corner.size + corner.overlap
                 y: 0
+            }
+            PathLine {
+                x: corner.size + corner.overlap
+                y: corner.size
             }
             PathLine {
                 x: corner.size

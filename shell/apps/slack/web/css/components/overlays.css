@@ -1,0 +1,141 @@
+/* Overlays: Slack's modals, dialogs and popovers (emoji picker, hover card) as one raised Isla surface. */
+
+/* --- Scrim -----------------------------------------------------------------
+ * Modals only: popovers (some lack .c-popover on their overlay, like the
+ * members role list) never dim what they open over. */
+
+html.isla-client .ReactModal__Overlay--after-open:not(.c-popover, :has(> .c-popover__content)),
+html.isla-client .c-sk-overlay {
+  background: var(--isla-scrim) !important;
+}
+
+/* Modals open 72 from the top (the tall channel details 56), so a growing
+ * body never moves the title; confirmations (a go button in the footer)
+ * stay centered. */
+html.isla-client .c-sk-overlay:not(:has(:is([data-qa="dialog_go"], [data-qa="alert_dialog_go"]))) {
+  align-items: flex-start !important;
+  padding-top: 72px !important;
+}
+
+html.isla-client .c-sk-overlay:has(.p-about_modal) {
+  padding-top: 56px !important;
+}
+
+/* --- Modal -----------------------------------------------------------------
+ * One raised surface, radius 22, the pop shadow: Slack's header, body and
+ * footer bands (black or card squares) go transparent, so nothing inside
+ * paints a second surface. Padding 24, the title bar 20 16 6 24 with the
+ * close button in it, the footer 16 20 20 24. */
+
+html.isla-client .c-sk-modal,
+html.isla-client .c-dialog__content,
+html.isla-client .ReactModal__Content--after-open:not(.c-popover__content) {
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-pop) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Slack focuses the modal itself on open: no ring around the whole card. */
+html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-dialog__content):focus-visible {
+  outline: none !important;
+}
+
+html.isla-client :is(.c-sk-modal, .c-dialog__content) :is(
+  .c-sk-modal_header,
+  .c-sk-modal_title_bar,
+  .c-sk-modal_content,
+  .c-sk-modal_content_section,
+  .c-sk-modal_footer,
+  .c-dialog__header,
+  .c-dialog__body,
+  .c-dialog__footer
+) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client :is(.c-sk-modal_title_bar, .c-dialog__header) {
+  min-height: 0 !important;
+  padding: 20px 16px 6px 24px !important;
+}
+
+html.isla-client :is(.c-sk-modal_title_bar__text, .c-dialog__title) :is(h1, h2),
+html.isla-client .c-dialog__title {
+  color: var(--isla-on-surface) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+html.isla-client .c-sk-modal_title_bar__subtitle {
+  color: var(--isla-dim) !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .c-sk-modal_content__inner,
+html.isla-client .c-dialog__body {
+  padding-right: 24px !important;
+  padding-left: 24px !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client :is(.c-sk-modal_footer, .c-dialog__footer) {
+  gap: 8px !important;
+  padding: 16px 20px 20px 24px !important;
+}
+
+html.isla-client :is(.c-sk-modal_footer_actions, .c-dialog__footer_buttons) {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+html.isla-client :is(.c-sk-modal_footer_actions, .c-dialog__footer_buttons) .c-button {
+  margin: 0 !important;
+}
+
+/* The modal's own buttons ring with room to clear their fill. */
+html.isla-client :is(.c-sk-modal, .c-dialog__content) .c-button:focus-visible {
+  outline-offset: 2px !important;
+}
+
+html.isla-client :is(.c-sk-modal__close_button, .c-dialog__close) {
+  top: 18px !important;
+  right: 16px !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client :is(.c-sk-modal__close_button, .c-dialog__close):hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client :is(.c-sk-modal__close_button, .c-dialog__close):active {
+  background: var(--isla-fill-2) !important;
+}
+
+/* Scroll shadows Slack draws at the content's edges. */
+html.isla-client .c-sk-modal_content:is(.c-sk-modal_content--indicateTop, .c-sk-modal_content--indicateBottom) {
+  box-shadow: none !important;
+}
+
+/* --- Popovers --------------------------------------------------------------
+ * The emoji picker and the profile hover card: the modal's material at the
+ * card radius, not the menu's. */
+
+html.isla-client .c-popover__content:has(> [data-qa="emoji-picker"], [data-qa="emoji-picker"]:only-child, .p-member_profile_hover_card) {
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-pop) !important;
+}

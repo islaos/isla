@@ -1,0 +1,141 @@
+/* Buttons: Slack's text and icon buttons as Isla's pills and circles, with every state. */
+
+/*
+ * .c-button: pills with no border. Sizes --small 28 (radius 14),
+ * --medium 34 (17), --large 40 (20). Secondary (Slack's outline and
+ * plain buttons) sits on the ink fill, primary is the accent, danger is
+ * the danger tint that turns solid on hover, ghost is bare dim ink.
+ * Hover lightens, press shrinks to 0.97 (and darkens the solids), the
+ * keyboard ring is 2px of accent 2px out, disabled is 40%.
+ */
+
+html.isla-client .c-button {
+  min-width: 0 !important;
+  border-radius: var(--isla-r-btn) !important;
+  font-weight: 700 !important;
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-button.c-button--small {
+  height: 28px !important;
+  min-width: 0;
+  padding: 0 11px !important;
+  border-radius: var(--isla-r-btn-sm) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .c-button.c-button--medium {
+  height: 34px !important;
+  padding: 0 15px !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .c-button.c-button--large {
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: var(--isla-r-btn-lg) !important;
+  font-size: 14.5px !important;
+}
+
+html.isla-client .c-button:not(.c-button--disabled, :disabled):hover {
+  background-color: var(--isla-fill-2) !important;
+}
+
+html.isla-client .c-button:not(.c-button--disabled, :disabled):active {
+  background-color: var(--isla-fill-2) !important;
+  transform: scale(0.97);
+}
+
+/* Primary: the accent. */
+html.isla-client .c-button.c-button--primary {
+  background-color: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-button.c-button--primary:not(.c-button--disabled, :disabled):hover {
+  background-color: var(--isla-primary) !important;
+  filter: brightness(1.1);
+}
+
+html.isla-client .c-button.c-button--primary:not(.c-button--disabled, :disabled):active {
+  background-color: var(--isla-accent-press) !important;
+  filter: none;
+}
+
+/* Danger: the tint, solid on hover, darker when pressed. */
+html.isla-client .c-button.c-button--danger {
+  background-color: var(--isla-danger-tint) !important;
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-button.c-button--danger:not(.c-button--disabled, :disabled):hover {
+  background-color: var(--isla-danger) !important;
+  color: var(--isla-on-danger) !important;
+}
+
+html.isla-client .c-button.c-button--danger:not(.c-button--disabled, :disabled):active {
+  background-color: var(--isla-danger-press) !important;
+  color: var(--isla-on-danger) !important;
+}
+
+/* Ghost: bare dim ink, the fill on hover. */
+html.isla-client .c-button:is(.c-button--ghost, .c-button--themeGhost) {
+  background-color: transparent !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-button:is(.c-button--ghost, .c-button--themeGhost):not(.c-button--disabled, :disabled):hover {
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-button:is(.c-button--disabled, :disabled, [aria-disabled="true"]) {
+  opacity: 0.4;
+  filter: none;
+  transform: none;
+}
+
+html.isla-client .c-button:is(:focus-visible, .c-button--focus-visible:focus) {
+  outline: 2px solid var(--isla-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* --- Icon buttons ------------------------------------------------------
+ * Round (pills when wider than tall), bare dim ink; the fill on hover,
+ * the stronger fill while pressed or while its menu is open. */
+
+html.isla-client .c-icon_button {
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):hover {
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):is(:active, [aria-expanded="true"], [aria-pressed="true"], [data-isla-open]) {
+  background-color: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-icon_button.c-icon_button--primary {
+  background-color: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-icon_button.c-icon_button--danger {
+  background-color: var(--isla-danger-tint) !important;
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-icon_button:is(:focus-visible, .c-button--focus-visible:focus) {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-icon_button:is(.c-button--disabled, :disabled) {
+  opacity: 0.35;
+}

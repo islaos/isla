@@ -1,0 +1,127 @@
+/* Inset groups: Slack field groups (channel details, settings, profile) as Isla inset cards with items. */
+
+/* --- Group -----------------------------------------------------------------
+ * The variant 2 group (the mock's .k-group): a card radius 16 with a 4px
+ * inset, its items radius 12 (16 minus 4, concentric). On a raised surface
+ * (modals, popovers, the sheet) the group is the darker field material; on
+ * the black page it is the card. No border: the items are split by a 1px
+ * hairline inset 12, hidden around the hovered or pressed item. */
+
+html.isla-client .p-field_group {
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 0 12px !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-field-raised) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--primary .p-field_group {
+  background: var(--isla-card) !important;
+}
+
+html.isla-client .p-field_group > .p-field,
+html.isla-client .p-field_group > * > .p-field {
+  position: relative !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-item) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  transition: background-color var(--isla-t-hover) var(--isla-out-cubic) !important;
+}
+
+/* The hairline between items. */
+html.isla-client .p-field_group .p-field + .p-field::before {
+  content: "";
+  position: absolute;
+  top: -0.5px;
+  right: 12px;
+  left: 12px;
+  height: 1px;
+  background: rgba(var(--isla-on-surface-rgb), 0.07);
+  pointer-events: none;
+  transition: opacity var(--isla-t-hover) var(--isla-out-cubic);
+}
+
+html.isla-client .p-field_group .p-field:is(:hover, :active, :focus-visible)::before,
+html.isla-client .p-field_group .p-field:is(:hover, :active, :focus-visible) + .p-field::before {
+  opacity: 0;
+}
+
+/* States: only the items you can act on (buttons, editable fields). */
+html.isla-client .p-field_group .p-field:is(.p-field--button, .p-field--editable, button):hover {
+  background: rgba(var(--isla-on-surface-rgb), 0.07) !important;
+}
+
+html.isla-client .p-field_group .p-field:is(.p-field--button, .p-field--editable, button):active {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-field_group .p-field[aria-selected="true"] {
+  background: var(--isla-tint) !important;
+}
+
+html.isla-client .p-field_group .p-field:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px var(--isla-primary) !important;
+}
+
+html.isla-client .p-field_group .p-field:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.4 !important;
+}
+
+/* Danger rows: the label and its glyph in danger ink, the sub text dim. */
+html.isla-client .p-field_group .p-field--type_danger,
+html.isla-client .p-field_group .p-field--type_danger :is(.p-field__title, .c-icon, svg) {
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .p-field_group .p-field--type_danger .p-field__text {
+  color: var(--isla-dim) !important;
+}
+
+/* --- Item type -------------------------------------------------------------
+ * Title 14/700, value 13 dim, the edit link 13/700 in link color. */
+
+html.isla-client .p-field_group .p-field__title {
+  margin: 0 0 3px !important;
+  color: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .p-field_group .p-field--button .p-field__title,
+html.isla-client .p-field_group .p-field--button:not(:has(.p-field__title)) {
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-field_group .p-field__text {
+  color: var(--isla-dim) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .p-field_group .p-field__edit_link {
+  top: 12px !important;
+  right: 12px !important;
+  color: var(--isla-link) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* The group's own notice (a banner Slack puts inside some groups). */
+html.isla-client .p-field_group__banner {
+  border: 0 !important;
+  border-radius: var(--isla-r-item) !important;
+  background: var(--isla-tint) !important;
+}

@@ -1,0 +1,43 @@
+/* Focus and scrollbars: one accent ring for keyboard focus, thin ink scrollbars. */
+
+/* Scrollbars: thin ink. */
+html.isla-client .c-scrollbar__bar {
+  background: var(--isla-fill-2) !important;
+  border-radius: 4px !important;
+}
+
+/* --- Focus -----------------------------------------------------------------
+ * One ring for keyboard focus: 2px of the accent, following the control's
+ * own shape (an outline follows the corners). It replaces the browser's
+ * orange ring and the buttons Slack leaves without one; the island's own
+ * controls ring themselves with a box-shadow and turn the outline off. */
+
+html.isla-client :focus-visible {
+  outline: 2px solid var(--isla-primary);
+  outline-offset: 1px;
+}
+
+html.isla-client :is(a, .c-link--button, .c-timestamp):focus-visible {
+  border-radius: 4px;
+}
+
+/* Text fields: the field around them shows focus (the search, filter
+ * and composer pills), not a square ring on the text. */
+html.isla-client :is(input, textarea, [contenteditable="true"], .ql-editor):focus-visible {
+  outline: none;
+}
+
+/* A list item spans the card's width; the ring goes on its rounded row. */
+html.isla-client :is(.c-virtual_list__item, button):focus-visible:has(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+  outline: none;
+}
+
+html.isla-client :is(.c-virtual_list__item, button):focus-visible :is(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
+  outline: 2px solid var(--isla-primary);
+  outline-offset: -2px;
+}
+
+/* Messages are focused whole: the ring sits inside their band. */
+html.isla-client .c-message_list .c-virtual_list__item:focus-visible {
+  outline-offset: -2px;
+}

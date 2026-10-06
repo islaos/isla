@@ -1,0 +1,136 @@
+/* Tabs, filter chips, badges, dots and key caps: Slack's strips and counters as Isla's 30px chips and pills. */
+
+/*
+ * Every tab strip is a row of 30px chips (radius 15): rest dim ink on
+ * nothing, hover the fill, the open tab the stronger fill; no underline
+ * strips anywhere (reset.css takes Slack's off). Filter chips (Unreads,
+ * search, directories) are chips on the fill with a caret, the accent
+ * tint while set or open. Badges are 20px accent pills, 11.5px bold.
+ */
+
+/* --- Tabs ------------------------------------------------------------- */
+
+html.isla-client .c-tabs__tab_menu:not(.c-tabs__tab_menu--vertical) {
+  display: flex !important;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Slack's clearfix pseudo elements would be flex items (a 4px lead). */
+html.isla-client .c-tabs__tab_menu:not(.c-tabs__tab_menu--vertical)::before,
+html.isla-client .c-tabs__tab_menu:not(.c-tabs__tab_menu--vertical)::after {
+  display: none !important;
+}
+
+html.isla-client .c-tabs__tab {
+  height: 30px !important;
+  min-height: 0 !important;
+  padding: 0 12px !important;
+  align-self: center;
+  margin-block: 0 !important;
+  border-radius: var(--isla-r-chip) !important;
+  background-color: transparent !important;
+  color: var(--isla-dim) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+/* Slack spaces its underline tabs with margins; chips sit 4px apart. */
+html.isla-client .c-tabs__tab_menu:not(.c-tabs__tab_menu--vertical) .c-tabs__tab {
+  margin-inline: 0 !important;
+}
+
+html.isla-client .c-tabs__tab:not(.c-tabs__tab--active, [aria-selected="true"], .c-tabs__tab--disabled):hover {
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-tabs__tab:is(.c-tabs__tab--active, [aria-selected="true"], :active),
+html.isla-client [data-qa="tabs_item"][aria-selected="true"] {
+  background-color: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-tabs__tab:is(:focus-visible, .c-button--focus-visible:focus) {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-tabs__tab.c-tabs__tab--disabled {
+  opacity: 0.4;
+}
+
+html.isla-client .c-tabs__tab_count {
+  margin-left: 6px;
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+}
+
+/* --- Filter chips ----------------------------------------------------- */
+
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]) {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 30px !important;
+  padding: 0 10px 0 12px !important;
+  gap: 6px;
+  border-radius: var(--isla-r-chip) !important;
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):hover {
+  background-color: var(--isla-fill-2) !important;
+}
+
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is(.p-refine_button--open, .p-activity_ia4_page__filter_button--selected, .p-refine_button--unsaved),
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):is([aria-expanded="true"], [aria-pressed="true"]) {
+  background-color: var(--isla-tint-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button) :is(.p-refine_button__icon, svg) {
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client :is(.p-refine_button, .p-explorer_controls__button, [data-qa^="search-filters-"][data-qa$="_filter_trigger"]):focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+/* --- Badges, dots, key caps ------------------------------------------- */
+
+html.isla-client .c-mention_badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px !important;
+  border-radius: var(--isla-r-badge) !important;
+  background-color: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.isla-client .p-unread_dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: var(--isla-primary) !important;
+}
+
+html.isla-client :is(.c-tooltip__tip, .c-menu) kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border: 0 !important;
+  border-radius: var(--isla-r-kbd) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font: 400 11px var(--font-family-lato) !important;
+}

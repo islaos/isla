@@ -1,0 +1,146 @@
+/* Select lists: Slack's .c-select_options_list drawn as Isla's MenuPanel, short lists on its 32px row pitch. */
+
+/*
+ * .c-select_options_list is the menu panel: the wrapper is the material,
+ * options are menu rows with Slack's check drawn in the glyph column, and
+ * overlays.js places the list 6px off its trigger. The rows live in a
+ * virtual list that places them from JS at a 28px pitch; a short list
+ * (12 options or fewer, no headers) renders every row, so its rows and
+ * heights are put back on Isla's 32px pitch from their aria-posinset and
+ * aria-setsize. Longer lists keep Slack's pitch.
+ */
+
+html.isla-client .c-select_options_list__wrapper {
+  min-width: var(--isla-menu-width);
+  padding: 6px !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-menu) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-popover__content:has(> * > .c-select_options_list__wrapper) {
+  border-radius: var(--isla-r-menu) !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-select_options_list__virtual_list {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+html.isla-client .c-select_options_list__virtual_list > .ReactVirtualized__Grid__innerScrollContainer {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+html.isla-client .c-select_options_list__option {
+  padding: 0 10px 0 36px !important;
+  border-radius: var(--isla-r-menu-row) !important;
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+html.isla-client .c-select_options_list__option_label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The check of the selected option, centered in the glyph column. */
+html.isla-client .c-select_options_list__selected::before {
+  display: inline-block;
+  width: 20px;
+  margin: 0 8px 0 -28px !important;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+html.isla-client .c-select_options_list__option_shortcut {
+  flex: none;
+  margin-left: auto !important;
+  padding-left: 8px;
+  color: var(--isla-faint-menu) !important;
+  font-size: 11px !important;
+}
+
+html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active, :hover):not(.c-select_options_list__option--disabled) {
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, :hover):not(.c-select_options_list__option--disabled) * {
+  color: inherit !important;
+}
+
+/* Slack keeps --active on the keyboard's row while the pointer is on
+ * another one: under the pointer only the hovered row is lit. */
+html.isla-client .c-select_options_list:hover .c-select_options_list__option--active:not(:hover) {
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-select_options_list__option:not(.c-select_options_list__option--disabled):active {
+  background: var(--isla-accent-press) !important;
+}
+
+html.isla-client .c-select_options_list__option--disabled {
+  opacity: 0.4;
+}
+
+html.isla-client .c-select_options_list__group_header {
+  align-items: flex-end;
+  padding: 0 10px 4px !important;
+  color: var(--isla-faint-menu) !important;
+  font-size: 11px !important;
+}
+
+html.isla-client .c-select_options_list__divider {
+  background: linear-gradient(var(--isla-line-menu), var(--isla-line-menu)) center / calc(100% - 16px) 1px no-repeat !important;
+}
+
+html.isla-client .c-select_options_list__divider > * {
+  visibility: hidden;
+}
+
+/* Short lists on the 32px pitch. */
+html.isla-client .c-select_options_list:has([aria-setsize="1"]) { --isla-rows: 1; }
+html.isla-client .c-select_options_list:has([aria-setsize="2"]) { --isla-rows: 2; }
+html.isla-client .c-select_options_list:has([aria-setsize="3"]) { --isla-rows: 3; }
+html.isla-client .c-select_options_list:has([aria-setsize="4"]) { --isla-rows: 4; }
+html.isla-client .c-select_options_list:has([aria-setsize="5"]) { --isla-rows: 5; }
+html.isla-client .c-select_options_list:has([aria-setsize="6"]) { --isla-rows: 6; }
+html.isla-client .c-select_options_list:has([aria-setsize="7"]) { --isla-rows: 7; }
+html.isla-client .c-select_options_list:has([aria-setsize="8"]) { --isla-rows: 8; }
+html.isla-client .c-select_options_list:has([aria-setsize="9"]) { --isla-rows: 9; }
+html.isla-client .c-select_options_list:has([aria-setsize="10"]) { --isla-rows: 10; }
+html.isla-client .c-select_options_list:has([aria-setsize="11"]) { --isla-rows: 11; }
+html.isla-client .c-select_options_list:has([aria-setsize="12"]) { --isla-rows: 12; }
+html.isla-client .c-select_options_list__option[aria-posinset="1"] { --isla-row: 1; }
+html.isla-client .c-select_options_list__option[aria-posinset="2"] { --isla-row: 2; }
+html.isla-client .c-select_options_list__option[aria-posinset="3"] { --isla-row: 3; }
+html.isla-client .c-select_options_list__option[aria-posinset="4"] { --isla-row: 4; }
+html.isla-client .c-select_options_list__option[aria-posinset="5"] { --isla-row: 5; }
+html.isla-client .c-select_options_list__option[aria-posinset="6"] { --isla-row: 6; }
+html.isla-client .c-select_options_list__option[aria-posinset="7"] { --isla-row: 7; }
+html.isla-client .c-select_options_list__option[aria-posinset="8"] { --isla-row: 8; }
+html.isla-client .c-select_options_list__option[aria-posinset="9"] { --isla-row: 9; }
+html.isla-client .c-select_options_list__option[aria-posinset="10"] { --isla-row: 10; }
+html.isla-client .c-select_options_list__option[aria-posinset="11"] { --isla-row: 11; }
+html.isla-client .c-select_options_list__option[aria-posinset="12"] { --isla-row: 12; }
+
+html.isla-client .c-select_options_list:not(:has(.c-select_options_list__group_header, .c-select_options_list__divider)):has(.c-select_options_list__option:is([aria-setsize="1"], [aria-setsize="2"], [aria-setsize="3"], [aria-setsize="4"], [aria-setsize="5"], [aria-setsize="6"], [aria-setsize="7"], [aria-setsize="8"], [aria-setsize="9"], [aria-setsize="10"], [aria-setsize="11"], [aria-setsize="12"])) .c-select_options_list__virtual_list,
+html.isla-client .c-select_options_list:not(:has(.c-select_options_list__group_header, .c-select_options_list__divider)):has(.c-select_options_list__option:is([aria-setsize="1"], [aria-setsize="2"], [aria-setsize="3"], [aria-setsize="4"], [aria-setsize="5"], [aria-setsize="6"], [aria-setsize="7"], [aria-setsize="8"], [aria-setsize="9"], [aria-setsize="10"], [aria-setsize="11"], [aria-setsize="12"])) .ReactVirtualized__Grid__innerScrollContainer {
+  height: calc(var(--isla-rows) * 32px) !important;
+  max-height: calc(var(--isla-rows) * 32px) !important;
+}
+
+html.isla-client .c-select_options_list:not(:has(.c-select_options_list__group_header, .c-select_options_list__divider)):has(.c-select_options_list__option:is([aria-setsize="1"], [aria-setsize="2"], [aria-setsize="3"], [aria-setsize="4"], [aria-setsize="5"], [aria-setsize="6"], [aria-setsize="7"], [aria-setsize="8"], [aria-setsize="9"], [aria-setsize="10"], [aria-setsize="11"], [aria-setsize="12"])) .c-select_options_list__option {
+  height: 32px !important;
+  top: calc((var(--isla-row) - 1) * 32px) !important;
+}

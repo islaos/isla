@@ -1,0 +1,200 @@
+/* Menus: Slack's popover menus and select lists drawn as Isla's MenuPanel (shell/ui/MenuPanel.qml). */
+
+/*
+ * The panel: 236 wide (wider when a label needs it, never wider than
+ * Slack's 300), radius 14, padding 6, the raised material with a 1px ink
+ * ring and a soft drop. Rows 32 tall, radius 9 (concentric with the 6px
+ * padding), padding 0 10 0 8, a 20px glyph column (Slack's icon or check,
+ * or an empty spacer, so every label starts at x 36), 13px labels, an
+ * 11px faint shortcut or the submenu chevron at the end. The lit row
+ * (pointer and keyboard: Slack moves --highlighted) is the solid accent
+ * with on-accent ink; pressed is the darker accent; the row whose submenu
+ * is open keeps --highlighted, so it stays lit (held). Slack's wide menus
+ * (status, workspace, More, message actions) keep their width.
+ */
+
+/* --- Panel ------------------------------------------------------------ */
+
+html.isla-client .c-popover__content:has(> * > .c-menu:not(.p-emoji_picker, .p-gif_picker)) {
+  border-radius: var(--isla-r-menu) !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-menu:not(.p-emoji_picker, .p-gif_picker) {
+  padding: 6px !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-menu) !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .c-menu:not(.p-emoji_picker, .p-gif_picker, .p-message_actions_menu, .p-ia__main_menu, .p-ia4_home_header_menu__menu, .p-more_menu, .p-peek_card, .c-menu--alternate, .p-team_switcher_menu, .p-r_member_profile__overflow-menu) {
+  width: max-content !important;
+  min-width: var(--isla-menu-width) !important;
+  max-width: min(300px, 100vw) !important;
+}
+
+/* Slack's message actions menu is one of its wide ones (SPEC: 280). */
+html.isla-client .c-menu.p-message_actions_menu {
+  width: 280px !important;
+}
+
+html.isla-client .c-menu .c-menu__items {
+  padding: 0 !important;
+}
+
+/* A submenu sits beside its row with its first row level with it (Slack
+ * places it for its own 12px list padding). */
+html.isla-client .c-submenu__container > .c-menu {
+  margin-top: 6px !important;
+}
+
+html.isla-client :is(.c-popover__content, .c-menu__items_scroller) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--isla-fill-2) transparent;
+}
+
+/* --- Rows ------------------------------------------------------------- */
+
+html.isla-client .c-menu .c-menu_item__li {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button {
+  min-height: 32px !important;
+  height: auto !important;
+  padding: 0 10px 0 8px !important;
+  gap: 8px;
+  align-items: center !important;
+  border-radius: var(--isla-r-menu-row) !important;
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+/* The glyph column: Slack's icon or check, centered in 20px. */
+html.isla-client .c-menu .c-menu_item__button > :is(.c-menu_item__icon, .c-menu_item__checkmark) {
+  display: flex !important;
+  flex: none !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button > :is(.c-menu_item__icon, .c-menu_item__checkmark) svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* A checked row shows the check in the column, in place of its glyph. */
+html.isla-client .c-menu .c-menu_item__button > .c-menu_item__checkmark ~ .c-menu_item__icon {
+  display: none !important;
+}
+
+/* Rows without a glyph keep the column empty, so labels align. */
+html.isla-client .c-menu:not(.p-ia__main_menu, .p-ia4_home_header_menu__menu, .p-more_menu, .p-team_switcher_menu) .c-menu_item__button:not(:has(> .c-menu_item__icon, > .c-menu_item__checkmark))::before {
+  content: "";
+  flex: none;
+  width: 20px;
+}
+
+html.isla-client .c-menu .c-menu_item__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  top: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+html.isla-client .c-menu .c-menu_item__shortcut {
+  flex: none;
+  margin-left: auto !important;
+  padding-left: 8px;
+  color: var(--isla-faint-menu) !important;
+  font-size: 11px !important;
+  line-height: 18px !important;
+}
+
+html.isla-client .c-menu .c-menu_item__submenu-indicator {
+  flex: none;
+  display: flex !important;
+  margin-left: auto !important;
+  color: var(--isla-faint-menu) !important;
+}
+
+/* A row with a description: 46 tall, the second line 11.5px faint. */
+html.isla-client .c-menu .c-menu_item__button:has(.c-menu_item__description) {
+  min-height: 46px !important;
+  padding-block: 6px !important;
+}
+
+html.isla-client .c-menu .c-menu_item__description {
+  margin-top: 1px;
+  color: var(--isla-faint-menu) !important;
+  font-size: 11.5px !important;
+  line-height: 15px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- States ----------------------------------------------------------- */
+
+html.isla-client .c-menu .c-menu_item__button--danger {
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover) {
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:active {
+  background: var(--isla-accent-press) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description) {
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--disabled, [aria-disabled="true"], :disabled) {
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+  opacity: 0.4;
+}
+
+/* --- Separators and headers ----------------------------------------- */
+
+html.isla-client .c-menu .c-menu_separator__li {
+  height: 9px;
+  padding: 4px 8px !important;
+  box-sizing: border-box;
+}
+
+html.isla-client .c-menu .c-menu_separator__separator {
+  height: 1px !important;
+  margin: 0 !important;
+  background: var(--isla-line-menu) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__header {
+  display: flex !important;
+  align-items: flex-end;
+  min-height: 24px;
+  height: auto !important;
+  padding: 0 10px 4px !important;
+  color: var(--isla-faint-menu) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 14px !important;
+}

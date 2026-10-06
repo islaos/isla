@@ -1,0 +1,135 @@
+/*
+ * Isla's design tokens for Slack: palette defaults, derived colors, radii, spacing, shadows, motion.
+ *
+ * The first partial: every other one reads these names, never raw values.
+ * PagePalette.qml pushes the live palette (--isla-<slot> and --isla-<slot>-rgb)
+ * after this stylesheet, so the defaults below are the island's dark palette
+ * until it arrives. Everything else is derived the way the island draws on
+ * black (Theme.qml): ink at an alpha for fills and text levels, the accent
+ * tinted for selection. SPEC.md of the final Slack design lists each token.
+ */
+
+:root {
+  --isla-black: #000000;
+  --isla-primary: #8caaee;
+  --isla-primary-rgb: 140, 170, 238;
+  --isla-on-primary: #ffffff;
+  --isla-on-primary-rgb: 255, 255, 255;
+  --isla-secondary: #2f3951;
+  --isla-secondary-rgb: 47, 57, 81;
+  --isla-surface-container: #121316;
+  --isla-surface-container-rgb: 18, 19, 22;
+  --isla-surface-container-high: #1e1f25;
+  --isla-surface-container-high-rgb: 30, 31, 37;
+  --isla-on-surface: #c6d0f5;
+  --isla-on-surface-rgb: 198, 208, 245;
+  --isla-on-surface-variant: #777d93;
+  --isla-outline: #434753;
+  --isla-danger: #e78284;
+  --isla-danger-rgb: 231, 130, 132;
+}
+
+html {
+  /* Text levels: ink at 90 / 60 / 38%. */
+  --isla-ink-2: rgba(var(--isla-on-surface-rgb), 0.9);
+  --isla-dim: rgba(var(--isla-on-surface-rgb), 0.6);
+  --isla-faint: rgba(var(--isla-on-surface-rgb), 0.38);
+  /* Menu trails, headers and descriptions: MenuPanel's Theme.inkFaint. */
+  --isla-faint-menu: rgba(var(--isla-on-surface-rgb), 0.34);
+  /* Fills on black: rest and hover, then pressed and active. */
+  --isla-fill: rgba(var(--isla-on-surface-rgb), 0.09);
+  --isla-fill-2: rgba(var(--isla-on-surface-rgb), 0.15);
+  --isla-line: rgba(var(--isla-on-surface-rgb), 0.08);
+  /* The accent: tints for selection, the pressed solid, links. */
+  --isla-tint: rgba(var(--isla-primary-rgb), 0.2);
+  --isla-tint-2: rgba(var(--isla-primary-rgb), 0.32);
+  --isla-accent-press: color-mix(in srgb, var(--isla-primary) 82%, #000000);
+  --isla-link: color-mix(in srgb, var(--isla-primary) 55%, var(--isla-on-surface));
+  /* Surfaces: the card (sidebar, sheet, inset groups), its hover, and the
+   * raised material of menus, modals, popovers, toolbars and tooltips
+   * (MenuPanel.qml's color). */
+  --isla-card: var(--isla-surface-container);
+  --isla-card-high: var(--isla-surface-container-high);
+  --isla-raised: color-mix(in srgb, var(--isla-on-surface) 11%, var(--isla-black));
+  /* A field sitting on a raised surface; a field's focus and error hairlines. */
+  --isla-field-raised: rgba(0, 0, 0, 0.4);
+  --isla-field-focus: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65);
+  --isla-field-error: inset 0 0 0 1px rgba(var(--isla-danger-rgb), 0.8);
+  /* Menu separators (MenuPanel: ink 10%), a muted row's ink, the dim scrim. */
+  --isla-line-menu: rgba(var(--isla-on-surface-rgb), 0.1);
+  --isla-ink-muted: rgba(var(--isla-on-surface-rgb), 0.45);
+  --isla-scrim: rgba(0, 0, 0, 0.55);
+  /* Danger: its tint, the ink on it, its pressed solid. */
+  --isla-danger-tint: rgba(var(--isla-danger-rgb), 0.16);
+  --isla-on-danger: #ffffff;
+  --isla-danger-press: color-mix(in srgb, var(--isla-danger) 82%, #000000);
+  --isla-green: #2ec27e;
+  --isla-green-rgb: 46, 194, 126;
+  --isla-green-tint: rgba(var(--isla-green-rgb), 0.16);
+  /* Ink on the solid green (Join, the live huddle). */
+  --isla-on-green: #06120c;
+  --isla-warning: #e5c890;
+  --isla-warning-rgb: 229, 200, 144;
+  --isla-warning-tint: rgba(var(--isla-warning-rgb), 0.16);
+
+  /* Radii. An inset element's radius is its container's minus the inset. */
+  --isla-r-app: 28px;
+  --isla-r-banner: 30px;
+  --isla-r-card: 22px;
+  --isla-r-group: 16px;
+  --isla-r-menu: 14px;
+  --isla-r-menu-row: 9px;
+  --isla-r-row: 12px;
+  --isla-r-item: 12px;
+  --isla-r-side-row: 10px;
+  --isla-r-chip: 15px;
+  --isla-r-btn-sm: 14px;
+  --isla-r-btn: 17px;
+  --isla-r-btn-lg: 20px;
+  --isla-r-tip: 10px;
+  --isla-r-avatar: 10px;
+  --isla-r-field: 18px;
+  --isla-r-check: 6px;
+  --isla-r-kbd: 6px;
+  --isla-r-badge: 10px;
+
+  /* Spacing (page CSS px). */
+  --isla-gap: 8px;
+  --isla-topbar-h: 40px;
+  --isla-rail-width: 56px;
+  --isla-list-width: 280px;
+  --isla-list-width-wide: 330px;
+  --isla-sheet-width: min(400px, 46%);
+  --isla-menu-width: 236px;
+
+  /* Shadows. */
+  --isla-shadow-pop: 0 26px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.06);
+  --isla-shadow-float: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.07);
+  --isla-shadow-sheet: -24px 0 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.05);
+  --isla-shadow-menu: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08), 0 18px 48px rgba(0, 0, 0, 0.55);
+  --isla-shadow-tip: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08), 0 10px 26px rgba(0, 0, 0, 0.5);
+  --isla-focus-ring: 0 0 0 2px var(--isla-primary);
+
+  /* Motion: the curves (Easing.OutCubic, Easing.InQuad, the fold's) and
+   * the durations of ContextMenu, Reveal, the fold, the sheet. */
+  --isla-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --isla-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --isla-in-quad: cubic-bezier(0.11, 0, 0.5, 0);
+  --isla-t-hover: 120ms;
+  --isla-t-toggle: 160ms;
+  --isla-t-menu-in: 120ms;
+  --isla-t-menu-out: 80ms;
+  --isla-t-sheet: 180ms;
+  --isla-t-modal: 220ms;
+  --isla-t-fold: 240ms;
+  --isla-t-toast: 260ms;
+  --isla-t-reveal-in: 300ms;
+  --isla-t-reveal-out: 130ms;
+  --isla-t-pop: 320ms;
+  /* A tooltip waits this long under the pointer before it shows. */
+  --isla-t-tip-delay: 400ms;
+
+  /* Legacy names, kept until every partial reads the ones above. */
+  --isla-radius: var(--isla-r-card);
+  --isla-shadow: var(--isla-shadow-pop);
+}

@@ -148,7 +148,7 @@ Sheet {
                 font.pixelSize: 12
                 color: Theme.ink
                 selectionColor: Theme.accent
-                selectedTextColor: Theme.onAccent
+                selectedTextColor: Theme.inkOnAccent
                 renderType: Text.NativeRendering
             }
         }

@@ -72,7 +72,7 @@ Item {
             Glyph {
                 anchors.centerIn: parent
                 size: 17
-                color: row.modelData.active ? Theme.onAccent : Theme.ink
+                color: row.modelData.active ? Theme.inkOnAccent : Theme.ink
                 text: Icons.forDevice(row.modelData.deviceType || "")
             }
         }

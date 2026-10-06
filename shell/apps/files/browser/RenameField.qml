@@ -52,7 +52,7 @@ Rectangle {
         font.pixelSize: field.fontSize
         color: Theme.ink
         selectionColor: Theme.accent
-        selectedTextColor: Theme.onAccent
+        selectedTextColor: Theme.inkOnAccent
         selectByMouse: true
         renderType: Text.NativeRendering
 

@@ -190,7 +190,7 @@ Item {
                     elide: Text.ElideMiddle
                     font.family: Theme.font
                     font.pixelSize: 14
-                    color: folderDrop.containsDrag ? Theme.onAccent : (row.entry.hidden ? Theme.inkDim : Theme.ink)
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden ? Theme.inkDim : Theme.ink)
                     renderType: Text.NativeRendering
                 }
 
@@ -248,7 +248,7 @@ Item {
                     text: row.entry.dir ? (row.entry.items >= 0 ? row.entry.items + (row.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(row.entry.size)
                     font.family: Theme.font
                     font.pixelSize: 12
-                    color: folderDrop.containsDrag ? Theme.onAccent : Theme.inkDim
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
                     renderType: Text.NativeRendering
                 }
 
@@ -261,7 +261,7 @@ Item {
                     text: Files.formatDate(root.desk.folder.timeOf(row.entry))
                     font.family: Theme.font
                     font.pixelSize: 12
-                    color: folderDrop.containsDrag ? Theme.onAccent : Theme.inkDim
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
                     renderType: Text.NativeRendering
                 }
             }

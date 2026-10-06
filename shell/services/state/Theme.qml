@@ -40,8 +40,10 @@ Singleton {
     // Text on the accent: the palette's own on_primary when it holds 4.5:1
     // on the (possibly lightened) accent, else black or white, whichever
     // contrasts more. They tie at luminance 0.179 and legible() lifts the
-    // accent to 0.18 or more, so in practice the fallback is black.
-    readonly property color onAccent: contrast(colors.on_primary, accent) >= 4.5 ? colors.on_primary : (luminance(accent) > 0.179 ? "#000000" : "#ffffff")
+    // accent to 0.18 or more, so in practice the fallback is black. Not
+    // named onAccent: QML reads a property named "on" plus a capital as a
+    // signal handler, and its binding never applied (it stayed black).
+    readonly property color inkOnAccent: contrast(colors.on_primary, accent) >= 4.5 ? colors.on_primary : (luminance(accent) > 0.179 ? "#000000" : "#ffffff")
     readonly property color danger: legible(colors.error)
     readonly property color dangerTint: Qt.alpha(danger, 0.16)
     // Raised surfaces on the black pill: tooltips, the lyrics follow chip.

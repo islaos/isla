@@ -44,7 +44,7 @@ Item {
         font.pixelSize: 19
         color: Theme.ink
         selectionColor: Theme.accent
-        selectedTextColor: Theme.onAccent
+        selectedTextColor: Theme.inkOnAccent
         renderType: Text.NativeRendering
         onTextEdited: bar.finder.typed()
         Keys.onPressed: event => bar.keyPressed(event)
@@ -104,14 +104,14 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: chip.modelData.glyph
                         size: 14
-                        color: chip.modelData.on ? Theme.onAccent : Theme.ink
+                        color: chip.modelData.on ? Theme.inkOnAccent : Theme.ink
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: chip.modelData.text
                         font.family: Theme.font
                         font.pixelSize: 12
-                        color: chip.modelData.on ? Theme.onAccent : Theme.ink
+                        color: chip.modelData.on ? Theme.inkOnAccent : Theme.ink
                         renderType: Text.NativeRendering
                     }
                 }

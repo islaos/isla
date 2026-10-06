@@ -1,0 +1,44 @@
+// Search: every type in sections (Songs, Artists, Albums, Playlists, Podcasts) or one type's rows.
+.pragma library
+.import "../rows.js" as Rows
+.import "join.js" as Join
+
+const TYPES = ["track", "artist", "album", "playlist", "show"];
+// The "all" sections: [answer key, header, most rows].
+const SECTIONS = [["tracks", "Songs", 4], ["artists", "Artists", 3], ["albums", "Albums", 3], ["playlists", "Playlists", 3], ["shows", "Podcasts", 3]];
+
+// The rows of one answer key, at most `n`; songs play on as a list.
+function rowsOf(key, body, n, me) {
+    const items = Rows.itemsOf(body[key]).filter(x => x.uri).slice(0, n);
+    if (key === "tracks") {
+        const uris = items.map(t => t.uri);
+        return items.map((t, i) => Rows.trackRow(t, Rows.listPlay(uris, i)));
+    }
+    const build = { artists: Rows.artistRow, albums: Rows.albumRow, playlists: p => Rows.playlistRow(p, me), shows: Rows.showRow }[key];
+    return items.map(x => build(x));
+}
+
+function allRows(body, me) {
+    const rows = [];
+    for (const [key, title, n] of SECTIONS) {
+        const list = rowsOf(key, body, n, me);
+        if (list.length > 0)
+            rows.push(Rows.header(title), ...list);
+    }
+    return rows;
+}
+
+// arg { query, type }: type all | track | artist | album | playlist | show.
+// All asks for 5 of each type, one type for 10 (Spotify's most since Feb 2026).
+function loadSearch(env, arg, cb) {
+    const q = arg && arg.query ? String(arg.query).trim() : "";
+    const type = arg && TYPES.indexOf(arg.type) >= 0 ? arg.type : "";
+    if (!q)
+        return cb(Join.page([], ""));
+    const query = { q: q, type: type || TYPES.join(","), limit: type ? 10 : 5 };
+    Join.get(env.api, { path: "/search", query: query }, answer => {
+        if (!answer.ok)
+            return Join.fail(cb, answer.error);
+        cb(Join.page(type ? rowsOf(type + "s", answer.body, 10, env.me) : allRows(answer.body, env.me), ""));
+    });
+}

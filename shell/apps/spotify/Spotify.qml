@@ -200,6 +200,12 @@ Singleton {
         library.loadMore(kind, arg, url, cb);
     }
 
+    // Browse area.
+    // Saves (on) or removes an album, playlist, artist or show; cb(ok).
+    function saveToLibrary(uri, on, cb) {
+        library.saveToLibrary(uri, on, cb);
+    }
+
     // ---- Final design contract functions (stubs until each area lands).
 
     // Player area.

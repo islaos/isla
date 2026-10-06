@@ -74,6 +74,8 @@ Scope {
             const here = list.find(d => d.name === commands.deviceName && !d.is_restricted);
             if (here)
                 cb(here.id);
+            else if (status === 200 && !list.some(d => !d.is_restricted))
+                commands.noDevice();
             else if (status === 200)
                 commands.say("\u201c" + commands.deviceName + "\u201d is offline. Is spotifyd running?", "error", "speakerOff");
             else

@@ -97,17 +97,24 @@ Singleton {
     readonly property int pendingChanges: commands.pendingChanges
     property alias mockAuthReason: auth.authReason
     property alias mockAuthError: auth.authError
-    readonly property bool _greet: auth.justSignedIn && me !== null
 
     // A play found no device online: the view opens the device drawer.
     signal deviceNeeded
 
-    on_GreetChanged: {
-        if (_greet) {
-            auth.justSignedIn = false;
-            say("Signed in as " + me.name, "ok", "check", 2600);
+    // "Signed in as X" once sign-in finishes and the account is known.
+    function greet() {
+        if (!auth.justSignedIn)
+            return;
+        if (me === null) {
+            // The library sees `ready` a moment later; ask again once it does.
+            Qt.callLater(library.fetchMe);
+            return;
         }
+        auth.justSignedIn = false;
+        say("Signed in as " + me.name, "ok", "check", 2600);
     }
+
+    onMeChanged: greet()
 
     function login() {
         auth.login();
@@ -240,6 +247,11 @@ Singleton {
         deviceList.transfer(deviceId);
     }
 
+    // Harness hook: replace Isla's queue with these rows (no undo, no notice).
+    function setMockQueue(rows) {
+        queue.replace(rows);
+    }
+
     // Harness hook: switch the mock account situation (a name, or a JSON
     // patch of store fields, see dev/mock/player-state.js) and refetch the
     // state and the liked flag; `forget` drops what the client knew, as at
@@ -273,6 +285,7 @@ Singleton {
         id: auth
 
         mock: root.mock
+        onJustSignedInChanged: root.greet()
     }
 
     SpotifyApi {

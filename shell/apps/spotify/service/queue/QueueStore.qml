@@ -50,6 +50,11 @@ Scope {
         schedule();
     }
 
+    function replace(list) {
+        _fedDuring = "";
+        commit((list || []).filter(r => r && r.uri).map(entry), false);
+    }
+
     function append(row) {
         if (!ready || !row || !row.uri)
             return;
@@ -104,10 +109,15 @@ Scope {
             skip();
     }
 
-    // Arms the feed for 15 s before the current track ends.
+    // Arms the feed for 15 s before the current track ends. Runs after the
+    // snapshot is applied (a new track arrives before its position).
     function schedule() {
+        Qt.callLater(arm);
+    }
+
+    function arm() {
         feedTimer.stop();
-        if (rows.length === 0 || !playback.track || !playback.isPlaying || _fedDuring === trackUri)
+        if (rows.length === 0 || !playback.track || !playback.isPlaying || _fedDuring === trackUri || playback.progressStamp === 0)
             return;
         const elapsed = playback.progressBase + (Date.now() - playback.progressStamp);
         feedTimer.interval = Math.max(1, playback.track.durationMs - elapsed - 15000);

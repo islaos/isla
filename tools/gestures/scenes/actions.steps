@@ -1,0 +1,86 @@
+# Scenes of the group "Botão direito e edição" (mock src/scenes/actions.js): quick actions, edit mode, settings.
+scene rightclick-home
+move @pill
+wait 600
+click right
+wait 800
+
+scene rightclick-calendar
+glance calendar
+move @pill
+wait 400
+click right
+wait 800
+
+scene rightclick-timer
+glance timer
+move @pill
+wait 400
+click right
+wait 800
+
+scene rightclick-media
+glance media
+move @pill
+wait 400
+click right
+wait 800
+
+# Shift+F10 needs the island's keyboard focus; glanceMenu is the same action on the focused monitor.
+scene rightclick-weather
+glance weather
+move @pill
+wait 400
+ipc isla glanceMenu
+wait 800
+
+scene rightclick-bubble
+ipc isladevbubble detach DP-2 timer
+wait 900
+move @bubble:timer
+wait 300
+click right
+wait 800
+
+scene edit-mode
+move @pill
+wait 300
+press
+wait 600
+release
+wait 700
+
+# Chip centres measured on shots/edit-mode.png: Início 1006, Calendário 1105, Timer 1227,
+# the Clima eye 1482, Pronto 1549 (y 29). The frame is the Timer chip held over Início.
+scene edit-reorder
+ipc isladevinput edit DP-2
+wait 800
+move 1482 28
+click
+wait 600
+draghold 1227 29 1060 29 700
+wait 150
+
+scene edit-done
+ipc isladevinput edit DP-2
+wait 800
+move 1482 28
+click
+wait 500
+drag 1227 29 985 29 900
+wait 500
+move 1549 29
+click
+wait 900
+
+# Início rows: Editar glances, Não perturbe, Fixar a pílula expandida, Notificações, Configurações da ilha.
+scene settings
+ipc isladevstate setPref hover '"expand"'
+ipc isladevstate setPref expandWith '["media","event","weather"]'
+move @pill
+wait 600
+click right
+wait 900
+move @qa:4
+click
+wait 1000

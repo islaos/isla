@@ -1,0 +1,130 @@
+# Scenes of the group "Ao vivo" (mock src/scenes/live.js): calls and huddles, the meeting phases, the recording.
+# isladevcall live() is the mock's liveCall(slack, 312): a huddle 5:12 in. A WhatsApp call is ring + answer.
+scene call-incoming
+ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+wait 1500
+
+scene huddle-incoming
+glance weather
+wait 600
+ipc isladevcall ring slack Bruno "#plataforma"
+wait 1500
+
+scene call-ongoing
+ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+wait 800
+ipc isladevcall answer
+wait 1600
+move @pill
+scroll 1
+wait 500
+scroll 1
+wait 1200
+move 1280 1000
+ipc isladevstate idleNow DP-2
+wait 1200
+
+scene call-mute
+ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+wait 600
+ipc isladevcall answer
+wait 1200
+move @pill
+click right
+wait 900
+move @qa:0
+click
+wait 800
+
+scene call-bubble
+ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+wait 600
+ipc isladevcall answer
+wait 1200
+move @pill
+drag @pill @pill/0,52 520
+wait 1500
+
+scene bubble-open-call
+ipc isladevcall live
+wait 1200
+ipc isladevbubble detach DP-2 call
+wait 900
+move @bubble:call
+wait 400
+click
+wait 900
+
+scene call-open
+ipc isladevcall live
+wait 1200
+move @pill
+click
+wait 900
+
+# The mock's frame is the ended note (2.6 s) on the pill after Sair.
+scene call-end
+ipc isladevcall live
+wait 1200
+move @pill
+click
+wait 900
+ipc isladevcall end
+wait 900
+
+scene meet-t10
+ipc isladevmeet phase arrive
+wait 1200
+
+scene meet-presala
+ipc isladevmeet phase arrive
+wait 900
+ipc isladevmeet phase wait
+wait 1200
+
+scene meet-start
+ipc isladevmeet phase wait
+wait 900
+ipc isladevmeet phase start
+wait 1200
+
+scene meet-late
+ipc isladevmeet phase start
+wait 900
+ipc isladevmeet phase late
+wait 1200
+
+scene meet-incall
+ipc isladevmeet phase wait
+wait 900
+ipc isladevmeet phase call
+wait 1200
+
+scene meet-ended
+ipc isladevmeet phase call
+wait 900
+ipc isladevmeet phase ended
+wait 1000
+
+# A click on the conflict glance opens LiveChoice (the mock clicks its Escolher button).
+scene meet-conflict
+ipc isladevmeet phase conflict
+wait 1600
+move @pill
+click
+wait 900
+
+scene bubble-open-meet
+ipc isladevmeet phase arrive
+wait 900
+ipc isladevbubble detach DP-2 meeting
+wait 900
+ipc isladevmeet phase wait
+wait 1200
+move @bubble:meeting
+wait 400
+click
+wait 900
+
+scene rec
+expect-unsupported no recorder service or dev hook in the contract (SPEC 2.4 recording is not built)

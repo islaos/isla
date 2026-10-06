@@ -67,3 +67,34 @@ Limits:
   while the token is a copy.
 - Apps it opens (`xdg-open`, launcher entries) run in the sandbox, not on
   the real screens.
+
+## Comparing the gestures with their mock
+
+`tools/gestures/` drives the sandbox through the scenes of the gestures mock
+(`isla-mocks/gestures-final`, SPEC section 10) and compares the results.
+Start the sandbox with `ISLA_DEV=1` (the scenes use the dev IPC of
+`shell/dev/`), then:
+
+```bash
+tools/gestures/run-scenes.sh rest open-home ws-flash  # no ids: all 87
+tools/gestures/compare_report.py                      # /tmp/gestures-compare/index.html
+tools/gestures/trace-shell.sh click-open              # per-frame deck trace (isladevtrace)
+tools/gestures/trace-mock.sh open-home                # the same from the mock, agent-browser
+tools/gestures/compare_traces.py click-open           # settle, overshoot, RMS, SVG plot
+```
+
+- Scenes are `tools/gestures/scenes/<group>.steps`, one `scene <id>` block per
+  mock scene in a small step language (`lib/steps.sh` lists it: `ipc`,
+  `glance`, `move @pill`, `drag`, `click`, `wait`, `shot`, `twomon`,
+  `expect-unsupported`, ...). Each scene starts from a reset world
+  (`lib/world.sh`) plus `scenes/base.steps`, the mock's fake data.
+- The sandbox pointer is hidden (`cursor:invisible` in its own compositor) so
+  it never shows in a shot.
+- Manual verdicts go in `tools/gestures/verdicts.tsv`; the report adds
+  automatic hints (the black shapes at the top of both shots, width and
+  height deltas) and links the motion plots under their scene.
+- Motions are `tools/gestures/motions.steps`. `isladevtrace start DP-2 PATH`
+  and `stop` (`shell/dev/TraceDev.qml`) record one `deckState` line per frame,
+  bubbles and ears included (`deck.bubbles.trace()`).
+- A checkout that changes the sandbox runs its own build:
+  `nix build .#isla-sandbox -o /tmp/sb` and `ISLA_SANDBOX_BIN=/tmp/sb/bin/isla-sandbox`.

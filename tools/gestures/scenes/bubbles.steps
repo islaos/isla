@@ -1,0 +1,118 @@
+# Scenes of the group "Bolhas" (mock src/scenes/bubbles.js): pull out, park, open in place, close, merge, limits.
+# Two bubbles like the mock's two(): the first detach parks right (Timer), the second left (Mídia).
+scene bubble-pull
+glance timer
+move @pill
+wait 400
+draghold @pill @pill/0,34 520
+wait 80
+
+scene bubble-detach
+glance timer
+move @pill
+wait 400
+drag @pill @pill/0,48 520
+wait 1200
+
+scene bubble-two
+ipc isladevbubble detach DP-2 timer
+wait 700
+glance media
+move @pill
+wait 400
+drag @pill @pill/0,46 520
+wait 1200
+
+scene bubble-rest
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 700
+move @pill
+wait 900
+move 1280 1000
+ipc isladevstate idleNow DP-2
+wait 1000
+
+scene bubble-open
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:timer
+wait 400
+click
+wait 900
+
+# The mock freezes the morph at 40 %; about 90 ms into the springs here (the shot itself takes a frame or two).
+scene bubble-morph
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:timer
+wait 300
+click
+wait 60
+
+scene bubble-close
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+ipc isladevbubble open DP-2 timer
+wait 900
+key Escape
+wait 1000
+
+scene bubble-open-calendar
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 calendar
+wait 900
+move @bubble:calendar
+wait 400
+click
+wait 900
+
+scene bubble-open-media
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:media
+wait 400
+click
+wait 900
+
+scene bubble-open-lyrics
+ipc isladevbubble detach DP-2 lyrics
+wait 900
+move @bubble:lyrics
+wait 400
+click
+wait 900
+
+# The left bubble dragged right until its gap to the pill is under 3 px (the mock overlaps by 1).
+scene bubble-merge
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:media
+wait 400
+drag @bubble:media @bubble:media/9,0 560
+wait 1100
+
+scene bubble-timer-zero
+ipc isladevtimer start 4 Chá
+ipc isladevbubble detach DP-2 timer
+wait 900
+ipc isladevtimer finish
+wait 1500
+
+scene bubble-limit
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 700
+glance calendar
+move @pill
+wait 400
+drag @pill @pill/0,40 400
+wait 900
+ipc isla glanceDetach
+wait 900
+click right
+wait 900

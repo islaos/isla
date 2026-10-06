@@ -1,0 +1,139 @@
+/* The huddle bar's controls: Slack's footer buttons as round fills, the mic's muted state, leave in red. */
+
+/* Row 3: Slack fits as many buttons as the bar's width allows and folds
+ * the rest into its "more" menu; with leave they make one row. */
+html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-huddle_sidebar_footer_buttons__outer, .p-huddle_sidebar_footer_buttons__inner) {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 34px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__inner {
+  justify-content: space-between !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__controls--canvas_exp {
+  display: flex !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  justify-content: space-between !important;
+  margin: 0 6px 0 0 !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_toggle_button__placeholder_toggle {
+  display: none !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-2) !important;
+  transition: background var(--isla-t-hover) var(--isla-out-cubic), color var(--isla-t-hover), transform var(--isla-t-hover) var(--isla-out-cubic) !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button:hover {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button:active {
+  transform: scale(0.94);
+}
+
+/* Muted: Slack drops --mic-unmuted from its mic button. */
+html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted) {
+  background: var(--isla-danger-tint) !important;
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted):hover {
+  background: rgba(var(--isla-danger-rgb), 0.26) !important;
+  color: var(--isla-danger) !important;
+}
+
+/* The camera on, a screen shared. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons--active {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button--screen-share-active,
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button--screen-share-active:hover {
+  background: var(--isla-green) !important;
+  color: var(--isla-on-green) !important;
+}
+
+/* Leave: Slack's "Leave" text button as a solid red circle with the
+ * hang-up glyph (the label stays for screen readers). */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_toggle_button__toggle_container,
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_toggle_button__tooltip_toggle_container {
+  position: static !important;
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  width: auto !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Scoped past the kit's .c-button.c-button--small and --danger rules. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_button--leave_button {
+  position: relative !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-danger) !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  transition: filter var(--isla-t-hover), transform var(--isla-t-hover) var(--isla-out-cubic) !important;
+}
+
+html.isla-client .p-huddle_toggle_button--leave_button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--isla-on-danger);
+  -webkit-mask: var(--isla-glyph-hangup) center / 19px no-repeat;
+  mask: var(--isla-glyph-hangup) center / 19px no-repeat;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_button--leave_button:hover {
+  background: var(--isla-danger) !important;
+  filter: brightness(1.1);
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_button--leave_button:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.isla-client [data-qa="huddle_sidebar_footer"],
+  html.isla-client .p-huddle_peer_tile__active_speaker {
+    animation: none !important;
+  }
+}

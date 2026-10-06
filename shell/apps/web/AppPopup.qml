@@ -7,11 +7,57 @@ import Quickshell
 // (Hyprland centers it by its title, see modules/hyprland.conf). It stays
 // in the app's profile and keeps its opener, which renders into it. Gone
 // when the page closes it or the user does.
+//
+// It wears the app's look: the app's stylesheet and the island palette
+// (WebApp.styleSource), with <html> marked isla-popup so the app's styles
+// can tell its windows from its page (Slack's huddle window,
+// apps/slack/web/css/calls/window.css). No zoom: CSS px are screen px.
 FloatingWindow {
     id: popup
 
     required property WebApp app
     property alias page: popupView
+
+    readonly property string marker: `(() => {
+    const mark = () => document.documentElement.classList.add("isla-popup");
+    if (document.documentElement)
+        mark();
+    else
+        new MutationObserver((_, observer) => {
+            if (document.documentElement) {
+                observer.disconnect();
+                mark();
+            }
+        }).observe(document, { childList: true });
+})();`
+
+    function source() {
+        return popup.app.stylesheet === "" ? "" : marker + popup.app.styleSource();
+    }
+
+    // The styles from the first frame, and again once the document is
+    // ready in case the page replaced <html>'s children meanwhile.
+    function userScripts() {
+        const scripts = [];
+        if (source() === "")
+            return scripts;
+        for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
+            const script = WebEngine.script();
+            script.name = point === WebEngineScript.DocumentCreation ? "isla-popup-early" : "isla-popup-ready";
+            script.sourceCode = source();
+            script.injectionPoint = point;
+            script.worldId = WebEngineScript.MainWorld;
+            script.runsOnSubFrames = false;
+            scripts.push(script);
+        }
+        return scripts;
+    }
+
+    function restyle() {
+        popupView.userScripts.collection = userScripts();
+        if (source() !== "")
+            popupView.runJavaScript(source());
+    }
 
     title: app.popupTitle
     color: "#000000"
@@ -19,6 +65,22 @@ FloatingWindow {
     onVisibleChanged: {
         if (!visible)
             popup.destroy();
+    }
+
+    Connections {
+        target: popup.app
+
+        function onStylesheetChanged() {
+            popup.restyle();
+        }
+    }
+
+    Connections {
+        target: PagePalette
+
+        function onCssChanged() {
+            popup.restyle();
+        }
     }
 
     WebEngineView {
@@ -39,5 +101,13 @@ FloatingWindow {
         onFullScreenRequested: request => request.accept()
         onJavaScriptConsoleMessage: (level, message, line, source) => {}
         onWindowCloseRequested: popup.visible = false
+        // A page the opener writes into never loads; one with a URL does,
+        // and gets the styles again once it has.
+        onLoadingChanged: request => {
+            if (request.status === WebEngineView.LoadSucceededStatus)
+                popup.restyle();
+        }
+
+        Component.onCompleted: userScripts.collection = popup.userScripts()
     }
 }

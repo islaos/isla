@@ -19,12 +19,13 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
-|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read)|
+|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `core/` (CoreProcess, the stdio helper process)|
 |`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
-|`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
+|`shell/apps/`|one folder per app (`calendar`, `files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
+|`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
 |`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
@@ -38,6 +39,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
+|`docs/calendar.md`|Isla's calendar: its pieces, sign in through GNOME Online Accounts (and what the spike showed), fake data, connecting accounts|
+|`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
@@ -56,12 +59,15 @@ import; anything else needs one.
   `modules.isla.iconStyle` (`tile`, `mono`, `color`). Expects Hyprland and
   Noctalia (`programs.noctalia`) in the same Home Manager config. Takes
   Quickshell, the dictionaries and the sandbox from this flake's packages.
+  For the calendar it brings goa-daemon (its D-Bus service file) and the
+  Online Accounts panel, unless the host already runs GNOME.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
-- `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`,
-  `qtwebengine`, `web-dictionaries`, `isla-sandbox`, `quality`, `site`
-  (the landing page as deployed). `quickshell-webengine`, `qtwebengine`
-  and `web-dictionaries` build on the `nixpkgs-isla` input, Isla's own Qt
-  pin (`docs/qt.md`); the rest on `nixpkgs`, which consumers override.
+- `packages.x86_64-linux`: `isla-files`, `isla-calendar`,
+  `quickshell-webengine`, `qtwebengine`, `web-dictionaries`,
+  `isla-sandbox`, `quality`, `site` (the landing page as deployed).
+  `quickshell-webengine`, `qtwebengine` and `web-dictionaries` build on
+  the `nixpkgs-isla` input, Isla's own Qt pin (`docs/qt.md`); the rest on
+  `nixpkgs`, which consumers override.
 - `apps.x86_64-linux`: `isla-sandbox`, `quality`.
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`

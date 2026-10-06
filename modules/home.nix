@@ -150,6 +150,15 @@ let
   # The core of Isla Files (../shell/apps/files): listing, file operations,
   # thumbnails, search, printing and scanning, spoken to over stdio.
   islaFiles = pkgs.callPackage ../packages/isla-files { };
+  # The calendar helper (../shell/apps/calendar): Google Calendar with the
+  # access tokens of GNOME Online Accounts, spoken to over stdio.
+  islaCalendar = pkgs.callPackage ../packages/isla-calendar { };
+  # The calendar signs in through GNOME Online Accounts (goa-daemon) and
+  # its Online Accounts panel. A GNOME system already has both; elsewhere
+  # (Hyprland) Isla brings them, the panel alone of gnome-control-center
+  # and nothing of evolution-data-server.
+  hasGoa = osConfig != null && (osConfig.services.gnome.gnome-online-accounts.enable or false);
+  hasGnome = osConfig != null && (osConfig.services.desktopManager.gnome.enable or false);
   # Spell checking dictionaries for the web views (Slack, WhatsApp).
   webDictionaries = islaPackages.web-dictionaries;
   # Headless Hyprland harness for testing Isla away from the live session.
@@ -179,7 +188,12 @@ in
       islaOpen
       # The base the Isla icon theme inherits (gtk.iconTheme below).
       pkgs.adwaita-icon-theme
-    ];
+    ]
+    # goa-daemon and its OAuth2 handler, whose desktop entry takes the
+    # Google sign-in's redirect back from the browser.
+    ++ lib.optional (!hasGoa) pkgs.gnome-online-accounts
+    # The Online Accounts panel the calendar's connect card opens.
+    ++ lib.optional (!hasGnome) pkgs.gnome-control-center;
 
     xdg = {
       # The island's Spotify, Slack and WhatsApp for the rest of the desktop:
@@ -275,6 +289,13 @@ in
           custom_picker_binary = ${lib.getExe sharePicker}
         }
       '';
+
+      # goa-daemon is D-Bus activated on the session bus; without GNOME
+      # nothing else installs its service file. The keyring that keeps its
+      # credentials is the host's (services.gnome.gnome-keyring).
+      dataFile."dbus-1/services/org.gnome.OnlineAccounts.service" = lib.mkIf (!hasGoa) {
+        source = "${pkgs.gnome-online-accounts}/share/dbus-1/services/org.gnome.OnlineAccounts.service";
+      };
     };
 
     programs.noctalia.settings = {
@@ -329,16 +350,19 @@ in
     };
     # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
-    # Files starts isla-files. ISLA_CHROME_MAJOR is the installed Chrome's
-    # major version, which the Slack view reports: Slack warns that
-    # QtWebEngine's older Chromium will stop being supported. The web views
-    # spell check with the dictionaries under QTWEBENGINE_DICTIONARIES_PATH.
+    # Files starts isla-files and the calendar isla-calendar (which opens
+    # the Online Accounts panel from the user's profile, on PATH below).
+    # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
+    # Slack view reports: Slack warns that QtWebEngine's older Chromium will
+    # stop being supported. The web views spell check with the dictionaries
+    # under QTWEBENGINE_DICTIONARIES_PATH.
     systemd.user.services.quickshell.Service.Environment = [
       "PATH=${
         lib.makeBinPath [
           pkgs.python3
           pkgs.libnotify
           islaFiles
+          islaCalendar
         ]
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"

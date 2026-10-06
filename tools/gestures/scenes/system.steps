@@ -41,9 +41,10 @@ wait 600
 ipc isla openLauncher
 wait 900
 
+# The mock's end hides the dots (pager.hideDots); here they fade 1.3 s after the settle.
 scene two-monitors
 ipc isla glanceNext
-wait 1600
+wait 2600
 twomon
 
 scene two-monitors-sync
@@ -52,10 +53,11 @@ ipc isla glanceNext
 wait 1500
 hypr focusmonitor DP-4
 ipc isla glanceNext
-wait 1500
+wait 2600
 twomon
 
-# The mock's frame also shows the keyboard focus ring, which only real keyboard focus draws.
+# The mock's frame also shows the keyboard focus ring, which only real keyboard focus draws; the
+# last wait lets the dots of the detach fade, like the mock's end.
 scene keyboard-only
 ipc isla glanceNext
 wait 600
@@ -70,7 +72,7 @@ wait 900
 key Escape
 wait 600
 ipc isla glanceDetach
-wait 1200
+wait 2400
 
 scene reduced-motion
 ipc isladevstate setPref reducedMotion true

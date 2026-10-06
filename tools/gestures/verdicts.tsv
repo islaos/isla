@@ -1,1 +1,6 @@
 # Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status matched, partial, not matched, unsupported).
+keyboard-only	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; pill and timer bubble within 1 px
+screen-reader	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; the calendar row within 1 px (268 vs 269 in two-monitors)
+two-monitors	matched	the mock's 3 px black divider between the two monitors is staging (twomon appends the two crops without one); both islands within 2 px
+two-monitors-sync	matched	the mock's 3 px black divider between the two monitors is staging (twomon appends the two crops without one); both islands within 2 px
+ws-strip	partial	sandbox status data: no tray items (the mock's faint tray glyph, 14 px plus a 7 px gap), ethernet instead of wifi and a muted volume (no PipeWire); the strip shows workspaces 1 to 5 with the lens on 3 like the mock

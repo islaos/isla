@@ -12,10 +12,18 @@ dp2_workspace() {
 quiet() { sbx qs ipc call "$@" >/dev/null 2>&1 || true; }
 
 # Once per run: the pointer never lands in a shot (hidden only in the
-# sandbox's own compositor), DP-2 focused, its workspace remembered.
+# sandbox's own compositor), the mock's desk (data.js: DP-2 holds
+# workspaces 1 to 5, on 2; persistent, so the strip shows all five), DP-2
+# focused, its workspace remembered.
 world_init() {
+  local n
   sbx hyprctl keyword cursor:invisible true >/dev/null
+  for n in 1 2 3 4 5; do sbx hyprctl keyword workspace "$n,monitor:DP-2,persistent:true" >/dev/null; done
   sbx hyprctl dispatch focusmonitor DP-2 >/dev/null
+  if [ "$(dp2_workspace)" != 2 ]; then
+    sbx hyprctl dispatch workspace 2 >/dev/null
+    sleep 1.5
+  fi
   home_ws=$(dp2_workspace)
 }
 

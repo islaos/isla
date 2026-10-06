@@ -15,6 +15,10 @@ Item {
     property real bodyHeight: 32
     property real radius: 16
     property real shoulder: 9
+    // The fillet drawn on each side, at most `shoulder`: a bubble or ear
+    // beside the pill shrinks the one facing it to 4 px so two fillets meet.
+    property real leftShoulder: shoulder
+    property real rightShoulder: shoulder
 
     readonly property real clampedRadius: Math.max(0, Math.min(radius, bodyHeight / 2, bodyWidth / 2))
 
@@ -36,13 +40,13 @@ Item {
     }
 
     Shoulder {
-        x: 0
-        size: shape.shoulder
+        x: shape.shoulder - size
+        size: shape.leftShoulder
     }
 
     Shoulder {
-        x: shape.width
-        size: shape.shoulder
+        x: shape.width - shape.shoulder + size
+        size: shape.rightShoulder
         transform: Scale {
             xScale: -1
         }

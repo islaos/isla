@@ -1,12 +1,18 @@
 // The deck's bubbles: up to two glances detached beside the pill, the card one has open, and the ears.
 import QtQuick
 
-// SPEC 2.3 and 2.5. `list` holds { key, id, side } (right first, then
-// left); a bubbled glance leaves the carousel (`names`). `cardKey` is the
-// bubble grown into its card, "" when none. `ears` holds the arrival cues
-// hanging beside the island while it is busy. Slice D draws them
-// (shell/pill/bubbles) and fills in the motion.
+// SPEC 2.3 and 2.5. `list` holds { key, id, side, from } (right first,
+// then left; `from` "pull" or "edge", where it buds from); a bubbled glance
+// leaves the carousel (`names`). `cardKey` is the bubble grown into its
+// card, "" when none. `ears` holds the arrival cues hanging beside the
+// island while it is busy. BubbleLayer (shell/pill/bubbles) registers as
+// `layer` and draws them; this object only holds the state.
+//
+// The pill's drag down (GlancePager input) writes `pullKey`, `pullDx` and
+// `pullDy` while it pulls and calls pullEnd() on release.
 QtObject {
+    id: state
+
     required property var deck
 
     // The pointer is over a bubble or an ear.
@@ -17,34 +23,185 @@ QtObject {
     property var ears: []
     readonly property var names: list.map(b => b.id)
 
+    // The glance being pulled down out of the pill, and the pull.
+    property string pullKey: ""
+    property real pullDx: 0
+    property real pullDy: 0
+
+    // The drawing (BubbleLayer): rects for rectOf() and trace().
+    property var layer: null
+
+    readonly property int max: 2
+    readonly property int pinAt: 36
+
+    // An ear went back behind the island: it swells 2 to 3 px.
+    signal swallowed
+
+    // A 260 ms crossfade on this monitor only (never mirrored by sync).
+    function jumpHere(key) {
+        if ("localMove" in deck)
+            deck.localMove = true;
+        deck.jumpTo(key, 260);
+    }
+
     function has(key) {
         return list.some(b => b.key === key);
     }
 
-    // Detaches the entry `key` into a bubble; false when refused (not
-    // bubbleable, two bubbles already).
-    function detach(key) {
-        return false;
+    function find(key) {
+        return list.find(b => b.key === key) ?? null;
     }
 
-    // Puts the bubble `key` back in the carousel at its place.
-    function merge(key) {}
+    function labelOf(key) {
+        const b = find(key);
+        return deck.labelOf(b ?? deck.entryAt(deck.indexOf(key)));
+    }
 
-    // Grows the bubble `key` into its card, in place.
-    function openCard(key) {}
+    // Why `key` cannot become a bubble, "" when it can.
+    function reason(key) {
+        const e = deck.entryAt(deck.indexOf(key));
+        const d = deck.defOf(e);
+        if (!e || !d || !d.bubbleable || (e.kind !== "glance" && e.kind !== "live"))
+            return (d ? d.label : key) + " não vira bolha";
+        if (has(key))
+            return "já está numa bolha";
+        if (list.length >= max)
+            return "já tem 2 bolhas, devolva uma antes";
+        return "";
+    }
+
+    function canBubble(key) {
+        return reason(key) === "";
+    }
+
+    // Announces why `key` was refused (the pill's own stretch is the motion).
+    function refuse(key) {
+        deck.say(reason(key));
+    }
+
+    // Detaches the entry `key` into a bubble, budding from the pill's side
+    // edge (`how` "pull": from the pulled bud); false when refused.
+    function detach(key, how) {
+        const why = reason(key);
+        if (why !== "") {
+            deck.say(why);
+            return false;
+        }
+        const e = deck.entryAt(deck.indexOf(key));
+        const side = list.some(b => b.side === "r") ? "l" : "r";
+        const wasCurrent = deck.currentKey === key;
+        deck.menu.hide();
+        list = list.concat([
+            {
+                key: key,
+                id: e.id,
+                kind: e.kind,
+                data: e.data,
+                side: side,
+                from: how === "pull" ? "pull" : "edge"
+            }
+        ]);
+        if (wasCurrent)
+            jumpHere("home");
+        deck.say(deck.labelOf(e) + " virou bolha " + (side === "r" ? "à direita" : "à esquerda"));
+        return true;
+    }
+
+    // The pull was let go: past 36 px it detaches, else the bud retracts.
+    function pullEnd(cancelled) {
+        const key = pullKey;
+        const ok = key !== "" && !cancelled && pullDy >= pinAt && detach(key, "pull");
+        pullKey = "";
+        pullDx = 0;
+        pullDy = 0;
+        return ok;
+    }
+
+    // Puts the bubble `key` back in the carousel at its place; the pager
+    // crossfades to it while the bubble sinks into the pill.
+    function merge(key) {
+        const b = find(key);
+        if (!b)
+            return;
+        if (cardKey === key)
+            cardKey = "";
+        deck.menu.hide();
+        list = list.filter(x => x.key !== key);
+        jumpHere(key);
+        deck.say(deck.labelOf(b) + " voltou para a ilha");
+    }
+
+    // Grows the bubble `key` into its card, in place (never over an open
+    // island view). Opening the other bubble closes the first.
+    function openCard(key) {
+        if (!has(key) || deck.openView !== "" || deck.appOpen || cardKey === key)
+            return;
+        deck.menu.hide();
+        cardKey = key;
+        deck.say(labelOf(key) + ", aberto na bolha");
+    }
 
     function closeCard() {
+        if (cardKey === "")
+            return;
+        const key = cardKey;
         cardKey = "";
+        deck.say(labelOf(key) + ", bolha");
     }
 
-    // An arrival while the island is busy: { key, glyph, icon, title,
-    // ring (a ringing call keeps it), open: function }.
-    function ear(entry) {}
+    // The card does not fit beside the pill: the bubble merges and the
+    // island opens the card instead (SPEC 2.3.1 fallback).
+    function openOnIsland(key) {
+        const b = find(key);
+        if (!b)
+            return;
+        merge(key);
+        const e = deck.entryAt(deck.indexOf(key));
+        if (e)
+            deck.open(e);
+    }
 
-    function dropEar(key) {}
+    // An arrival while the island is busy: { key, glyph, icon, title, ring
+    // (kept until dropEar), open: function }. A known key is updated.
+    function ear(entry) {
+        if (!entry || !entry.key)
+            return;
+        const i = ears.findIndex(x => x.key === entry.key);
+        const next = ears.slice();
+        if (i >= 0)
+            next[i] = entry;
+        else
+            next.push(entry);
+        ears = next;
+    }
+
+    // Sends the ear `key` back behind the island.
+    function dropEar(key) {
+        ears = ears.filter(x => x.key !== key);
+    }
+
+    // The current rect of the bubble `key` in window coordinates
+    // ({ x, y, w, h }), or null.
+    function rectOf(key) {
+        return layer ? layer.rectOf(key) : null;
+    }
 
     // Bubble and ear geometry for frame traces.
     function trace() {
-        return [];
+        return layer ? layer.trace() : [];
+    }
+
+    // A bubbled live activity that ended leaves its bubble.
+    readonly property Connections lives: Connections {
+        target: state.deck
+
+        function onComposedChanged() {
+            const gone = state.list.filter(b => !state.deck.defOf(b) || !state.deck.defOf(b).available);
+            if (gone.length === 0)
+                return;
+            if (gone.some(b => b.key === state.cardKey))
+                state.cardKey = "";
+            state.list = state.list.filter(b => !gone.includes(b));
+        }
     }
 }

@@ -13,4 +13,5 @@ Scope {
     PanelDev {}
     InputDev {}
     LiveDev {}
+    BubbleDev {}
 }

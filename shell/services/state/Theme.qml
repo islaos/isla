@@ -34,7 +34,11 @@ Singleton {
     readonly property color fill: Qt.alpha(ink, 0.09)
     readonly property color fillHover: Qt.alpha(ink, 0.15)
     readonly property color accent: legible(colors.primary)
-    readonly property color onAccent: luminance(accent) > 0.42 ? "#000000" : "#ffffff"
+    // Text on the accent: the palette's own on_primary when it holds 4.5:1
+    // on the (possibly lightened) accent, else black or white, whichever
+    // contrasts more. They tie at luminance 0.179 and legible() lifts the
+    // accent to 0.18 or more, so in practice the fallback is black.
+    readonly property color onAccent: contrast(colors.on_primary, accent) >= 4.5 ? colors.on_primary : (luminance(accent) > 0.179 ? "#000000" : "#ffffff")
     readonly property color danger: legible(colors.error)
 
     readonly property string font: "TeX Gyre Heros"
@@ -46,6 +50,13 @@ Singleton {
     function luminance(c) {
         const lin = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
         return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+    }
+
+    // WCAG contrast ratio between two colors (strings or colors), 1 to 21.
+    function contrast(a, b) {
+        const la = luminance(Qt.color(a));
+        const lb = luminance(Qt.color(b));
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
     }
 
     // Lightens a palette color until it holds at least 4.5:1 against black.

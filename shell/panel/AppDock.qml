@@ -154,11 +154,7 @@ Item {
                         font.pixelSize: 11
                         font.weight: Font.Bold
                         font.features: { "tnum": 1 }
-                        // Theme.onAccent's own rule, evaluated here: read
-                        // from the singleton it comes out black on the
-                        // default blue accent (Qt 6.11), and the badge is
-                        // white on blue.
-                        color: Theme.luminance(Theme.accent) > 0.42 ? "#000000" : "#ffffff"
+                        color: Theme.onAccent
                         renderType: Text.NativeRendering
                     }
                 }

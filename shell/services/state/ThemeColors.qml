@@ -1,18 +1,24 @@
-// The palette file's colors (Noctalia's colors.json) with their defaults, read by Theme.
+// The palette file's colors (Noctalia's colors.json) with Isla's brand roles as defaults, read by Theme.
 
 import Quickshell.Io
 
+// Defaults are the brand's color roles (Laguna on the dark desk), used until
+// the palette file loads or for any role it leaves out.
 JsonAdapter {
     property string mode: "dark"
-    property string primary: "#3584e4"
-    property string on_primary: "#ffffff"
-    property string secondary: "#1b467c"
-    property string tertiary: "#ffffff"
-    property string surface: "#242424"
-    property string surface_container: "#1e1e1e"
-    property string surface_container_high: "#282828"
+    // Laguna, with Abyss as the dark ink that sits on it.
+    property string primary: "#49a2fe"
+    property string on_primary: "#031020"
+    property string secondary: "#92ccff"
+    // Coral, the one warm spark.
+    property string tertiary: "#fb9769"
+    // Desk, Stage and Window.
+    property string surface: "#1e1e1e"
+    property string surface_container: "#242424"
+    property string surface_container_high: "#2c2c2c"
     property string on_surface: "#ffffff"
-    property string on_surface_variant: "#ffffff"
-    property string outline: "#706b7a"
-    property string error: "#c01c28"
+    property string on_surface_variant: "#a8ffffff"
+    property string outline: "#24ffffff"
+    // Signal, for errors.
+    property string error: "#f45058"
 }

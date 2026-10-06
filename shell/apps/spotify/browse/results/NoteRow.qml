@@ -55,8 +55,8 @@ Item {
                 font.family: Theme.font
                 font.pixelSize: 14
                 font.weight: Font.Bold
-                lineHeight: 18
-                lineHeightMode: Text.FixedHeight
+                height: 18
+                verticalAlignment: Text.AlignVCenter
                 color: Theme.ink
                 renderType: Text.NativeRendering
             }

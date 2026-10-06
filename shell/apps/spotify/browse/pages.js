@@ -12,9 +12,12 @@ function rootSpec(section, filter, query, contextUri) {
     return { key: section, kind: section, arg: section === "queue" ? { contextUri: contextUri } : null };
 }
 
-// The spec of a drill-in page; `arg` is a row's `open` or a bare id.
+// The spec of a drill-in page; `arg` is a row's `open` or a bare id (the
+// cover click and the dev harness pass an id); null without an id.
 function drillSpec(kind, arg) {
     const open = typeof arg === "string" ? { id: arg, title: "" } : arg;
+    if (!open || !open.id)
+        return null;
     return { key: kind + ":" + open.id, kind: kind, arg: open, title: open.title || "", kindLabel: LABELS[kind] || "" };
 }
 

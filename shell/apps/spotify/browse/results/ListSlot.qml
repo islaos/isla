@@ -37,8 +37,8 @@ Item {
                 font.family: Theme.font
                 font.pixelSize: 12
                 font.weight: Font.Bold
-                lineHeight: 16
-                lineHeightMode: Text.FixedHeight
+                height: 16
+                verticalAlignment: Text.AlignVCenter
                 color: Theme.inkDim
                 renderType: Text.NativeRendering
             }
@@ -53,8 +53,8 @@ Item {
                 text: slot.modelData.side || ""
                 font.family: Theme.font
                 font.pixelSize: 12
-                lineHeight: 16
-                lineHeightMode: Text.FixedHeight
+                height: 16
+                verticalAlignment: Text.AlignVCenter
                 color: Theme.inkFaint
                 renderType: Text.NativeRendering
             }

@@ -133,13 +133,14 @@ Item {
     // Pushes the page of an album, artist, playlist or show; arg is a
     // row's `open` ({ id, uri, title, image }).
     function openPage(kind, arg) {
-        if (!arg || !arg.id)
+        const spec = Pages.drillSpec(kind, arg);
+        if (!spec)
             return false;
         if (page) {
             page.lastSelected = selected;
             page.scrollY = results.scrollY;
         }
-        pages.open(Pages.drillSpec(kind, arg), false);
+        pages.open(spec, false);
         selected = -1;
         results.scrollTo(0, true);
         results.swap(1);

@@ -34,7 +34,7 @@ Item {
         id: magnify
 
         x: 22
-        width: 19
+        width: 14
         anchors.verticalCenter: parent.verticalCenter
         size: 19
         color: input.activeFocus ? Theme.ink : Theme.inkDim
@@ -48,6 +48,7 @@ Item {
         width: (clear.visible ? clear.x - 12 : field.width - 12) - x
         height: 32
         anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: 1
         verticalAlignment: TextInput.AlignVCenter
         font.family: Theme.font
         font.pixelSize: 17

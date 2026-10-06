@@ -174,7 +174,7 @@ Item {
     Column {
         x: 60
         width: trail.x - x - 12
-        anchors.verticalCenter: parent.verticalCenter
+        y: 7
         spacing: 1
 
         Row {
@@ -207,8 +207,7 @@ Item {
                 text: item.row.title || ""
                 font.family: Theme.font
                 font.pixelSize: 14
-                lineHeight: 18
-                lineHeightMode: Text.FixedHeight
+                height: 18
                 verticalAlignment: Text.AlignVCenter
                 color: item.playing ? Theme.accent : Theme.ink
                 renderType: Text.NativeRendering
@@ -220,8 +219,7 @@ Item {
             text: item.row.subtitle || ""
             font.family: Theme.font
             font.pixelSize: 13
-            lineHeight: 16
-            lineHeightMode: Text.FixedHeight
+            height: 16
             verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
             renderType: Text.NativeRendering

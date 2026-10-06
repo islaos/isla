@@ -72,7 +72,7 @@ Item {
                 }
 
                 Column {
-                    y: 102
+                    y: 104
                     width: parent.width
                     spacing: 2
 
@@ -83,8 +83,8 @@ Item {
                         font.family: Theme.font
                         font.pixelSize: 13
                         font.weight: Font.Bold
-                        lineHeight: 16
-                        lineHeightMode: Text.FixedHeight
+                        height: 16
+                        verticalAlignment: Text.AlignVCenter
                         color: Theme.ink
                         renderType: Text.NativeRendering
                     }
@@ -94,8 +94,8 @@ Item {
                         text: card.modelData.subtitle || ""
                         font.family: Theme.font
                         font.pixelSize: 12
-                        lineHeight: 14
-                        lineHeightMode: Text.FixedHeight
+                        height: 14
+                        verticalAlignment: Text.AlignVCenter
                         color: Theme.inkDim
                         renderType: Text.NativeRendering
                     }

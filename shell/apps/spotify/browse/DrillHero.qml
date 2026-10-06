@@ -73,8 +73,8 @@ Item {
             text: hero.row.kindLabel || ""
             font.family: Theme.font
             font.pixelSize: 12
-            lineHeight: 16
-            lineHeightMode: Text.FixedHeight
+            height: 16
+            verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
             renderType: Text.NativeRendering
         }
@@ -85,8 +85,8 @@ Item {
             font.family: Theme.font
             font.pixelSize: 20
             font.weight: Font.Bold
-            lineHeight: 26
-            lineHeightMode: Text.FixedHeight
+            height: 26
+            verticalAlignment: Text.AlignVCenter
             color: Theme.ink
             renderType: Text.NativeRendering
         }
@@ -97,8 +97,8 @@ Item {
             text: hero.row.facts || ""
             font.family: Theme.font
             font.pixelSize: 13
-            lineHeight: 16
-            lineHeightMode: Text.FixedHeight
+            height: 17
+            verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
             renderType: Text.NativeRendering
         }

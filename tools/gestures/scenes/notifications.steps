@@ -25,7 +25,7 @@ move 1280 1000
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
 wait 1200
 
-# Mid entrance: about 45 % out from behind the edge, the neck still holding.
+# Mid entrance frozen like the mock's K.earPose(enter): 45 % out from behind the edge, the neck still holding.
 scene ear-enter
 glance timer
 move @pill
@@ -33,9 +33,11 @@ click
 wait 900
 move 1280 1000
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
-wait 120
+wait 300
+ipc isladevbubble earPose DP-2 enter
+wait 100
 
-# Mid exit: hold 4 s after the 520 ms entrance, then about 150 ms of the way back.
+# Mid exit frozen like the mock's K.earPose(exit): 35 % of the way back behind the edge.
 scene ear-exit
 glance timer
 move @pill
@@ -43,7 +45,9 @@ click
 wait 900
 move 1280 1000
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
-wait 4650
+wait 300
+ipc isladevbubble earPose DP-2 exit
+wait 100
 
 scene notif-bubbles
 ipc isladevbubble detach DP-2 timer

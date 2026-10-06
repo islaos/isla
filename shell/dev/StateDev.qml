@@ -55,6 +55,8 @@ Scope {
         d.close("dev");
         for (const b of d.bubbles.list.slice())
             d.bubbles.merge(b.key);
+        for (const e of d.bubbles.ears.slice())
+            d.bubbles.dropEar(e.key);
         for (const t of d.temps.list.slice())
             d.temps.dismiss(t.key);
         d.idle.endFlash();

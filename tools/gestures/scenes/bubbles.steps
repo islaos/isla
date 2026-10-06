@@ -42,15 +42,13 @@ wait 400
 click
 wait 900
 
-# The mock freezes the morph at 40 %; about 90 ms into the springs here (the shot itself takes a frame or two).
+# The mock freezes the morph at 40 % (K.morph); the dev hook freezes the same frame.
 scene bubble-morph
 ipc isladevbubble detach DP-2 timer
 ipc isladevbubble detach DP-2 media
 wait 900
-move @bubble:timer
-wait 300
-click
-wait 60
+ipc isladevbubble morph DP-2 timer 40
+wait 100
 
 scene bubble-close
 ipc isladevbubble detach DP-2 timer
@@ -114,5 +112,7 @@ drag @pill @pill/0,40 400
 wait 900
 ipc isla glanceDetach
 wait 900
+move @pill
+wait 200
 click right
 wait 900

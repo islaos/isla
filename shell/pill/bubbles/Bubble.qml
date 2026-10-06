@@ -172,6 +172,7 @@ Item {
     // To its slot: the neck thins and snaps on the way.
     function fly() {
         mode = "fly";
+        hoverStale = true;
         watch.running = true;
     }
 
@@ -283,11 +284,17 @@ Item {
         opened: bubble.cardOn
     }
 
-    readonly property bool hovered: hover.hovered
+    // A bubble that flies away from under a still pointer gets no leave
+    // event (the pointer is outside the input mask): its hover counts
+    // again only once the pointer moves over it.
+    property bool hoverStale: false
+    readonly property bool hovered: hover.hovered && touchable && !hoverStale
+    onHoveredChanged: host.updateHover()
     HoverHandler {
         id: hover
 
-        onHoveredChanged: bubble.host.updateHover()
+        onHoveredChanged: bubble.hoverStale = false
+        onPointChanged: bubble.hoverStale = false
     }
 
     activeFocusOnTab: true

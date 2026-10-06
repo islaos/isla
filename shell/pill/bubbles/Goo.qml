@@ -33,12 +33,12 @@ Item {
     height: 220
     visible: items.length > 0
 
+    // Visible so its Shapes polish (a hidden Shape never builds its
+    // path); kept off screen by the hiding source below.
     Item {
         id: shapes
 
         anchors.fill: parent
-        visible: false
-        layer.enabled: goo.visible
 
         Rectangle {
             x: goo.pill.l
@@ -87,16 +87,26 @@ Item {
         }
     }
 
+    ShaderEffectSource {
+        id: shapesTex
+
+        anchors.fill: parent
+        sourceItem: shapes
+        hideSource: true
+        live: goo.visible
+        visible: false
+    }
+
     // The blur, captured into a texture (hidden from the scene) for the
     // threshold's mask.
     MultiEffect {
         id: blur
 
         anchors.fill: parent
-        source: shapes
+        source: shapesTex
         autoPaddingEnabled: false
         blurEnabled: true
-        blurMax: 16
+        blurMax: 20
         blur: 1
     }
 

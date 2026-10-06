@@ -106,4 +106,31 @@ IpcHandler {
         b.pullDy = dy;
         return "ok";
     }
+
+    function morph(screen: string, key: string, pct: int): string {
+        const d = deckOf(screen);
+        const it = d && d.bubbles.layer ? d.bubbles.layer.bubbles[key] : null;
+        if (!it)
+            return "no bubble";
+        d.bubbles.openCard(key);
+        if (d.bubbles.cardKey !== key)
+            return "refused";
+        // Smoothstep of the way, like the mock's frozen morph.
+        const k = Math.max(0, Math.min(100, pct)) / 100;
+        const e = k * k * (3 - 2 * k);
+        for (const [sp, from] of [[it.bw, it.miniW], [it.bh, 32], [it.br, 16]]) {
+            sp.snap();
+            sp.value = from + (sp.target - from) * e;
+        }
+        return "ok";
+    }
+
+    function earPose(screen: string, pose: string): string {
+        const d = deckOf(screen);
+        const items = d && d.bubbles.layer ? d.bubbles.layer.earItems : [];
+        if (items.length === 0)
+            return "no ear";
+        items[items.length - 1].freeze(pose);
+        return "ok";
+    }
 }

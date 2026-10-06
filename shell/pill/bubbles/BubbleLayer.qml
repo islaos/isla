@@ -135,11 +135,13 @@ Item {
             }
             next[e.key] = it;
         }
-        for (const key in ears)
-            if (next[key] !== ears[key])
-                ears[key].exit();
+        const gone = Object.keys(ears).filter(key => next[key] !== ears[key]).map(key => ears[key]);
         ears = next;
         chain(order);
+        // After the chain: an ear removed at once (clicked, frozen) must
+        // not be chained back in.
+        for (const it of gone)
+            it.exit();
     }
 
     function chain(order) {
@@ -169,6 +171,8 @@ Item {
             open();
     }
 
+    // Also run whenever the item set changes: a destroyed hovered item
+    // never reports leaving.
     function updateHover() {
         deck.bubbles.hovered = bubbleItems.some(b => b.hovered) || earItems.some(e => e.hovered);
     }
@@ -189,6 +193,8 @@ Item {
         return Geometry.trace(bubbleItems, earItems, m ? (m.width / (m.scale || 1) - width) / 2 : 0);
     }
 
+    onBubbleItemsChanged: updateHover()
+    onEarItemsChanged: updateHover()
     onHiddenChanged: {
         if (!hidden)
             restW = Qt.binding(() => shape.bodyWidth);

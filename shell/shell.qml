@@ -30,6 +30,7 @@ import qs.apps.spotify
 import qs.apps.whatsapp
 import qs.pill
 import qs.services.state
+import qs.services.system
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -107,6 +108,16 @@ ShellRoot {
             if (result !== "unsupported")
                 IslaState.openSpotify();
             return result;
+        }
+
+        // Media keys (XF86AudioPlay, Pause, Next, Prev in hyprland.conf):
+        // `action` is playPause, play, pause, next or previous. Spotify
+        // Connect plays them when Spotify is the player or no other app
+        // plays, so they reach Spotify on a phone too; else the MPRIS
+        // player. Prints "spotify", "mpris", "none" (nothing to drive) or
+        // "unsupported".
+        function spotify(action: string): string {
+            return Media.mediaKey(action);
         }
 
         // WhatsApp Web on the focused monitor. Loaded on first open and

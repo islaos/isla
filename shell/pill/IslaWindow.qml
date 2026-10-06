@@ -276,6 +276,18 @@ PanelWindow {
                     shown: parent.shown
                     onClose: IslaState.closeSpotify()
                 }
+
+                // Dev only: the `spotifydev` IPC (apps/spotify/dev/ipc) while the
+                // mock backend is on; nothing loads otherwise.
+                Loader {
+                    Component.onCompleted: {
+                        if (Spotify.mock)
+                            setSource("../apps/spotify/dev/ipc/SpotifyDevHook.qml", {
+                                view: spotifyView,
+                                hostName: win.modelData.name
+                            });
+                    }
+                }
             }
 
             // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard

@@ -1,46 +1,67 @@
-// Now playing card in the hover panel: art, titles, transport and a seekable progress bar.
+// Now playing card in the hover panel: art with the cover's glow, titles and like, transport, a seekable bar and the lyric line.
 import QtQuick
+import Quickshell.Widgets
+import qs.apps.spotify
+import qs.apps.spotify.kit
+import qs.apps.spotify.lyrics
 import qs.services.state
 import qs.services.system
 import qs.ui
 
 // Now playing, inside the expanded island: art, title and artist, the
-// transport, and a progress bar that seeks on click or drag.
+// transport, and a progress bar that seeks on release. When Spotify is the
+// player (Media.fromSpotify) it also shows the like heart, a glow of the
+// cover's color behind the art, and the current lyric line under the bar.
+// Spotify polls while the card is on screen.
 Item {
     id: card
 
     // Set by the parent while it is on screen; position only ticks then.
     property bool live: false
-    readonly property var player: Media.player
-    property real position: 0
+    property real mprisPosition: 0
+    readonly property real position: Media.fromSpotify ? Media.spotifyPosition : mprisPosition
     // While dragging, the bar shows where the release will seek to.
-    readonly property real shownPosition: seek.pressed ? seek.preview : position
+    readonly property real shownPosition: bar.pressed ? bar.preview : position
+    readonly property bool hasLyric: Media.fromSpotify && lyric.available
 
-    implicitHeight: 106
+    implicitHeight: hasLyric ? 136 : 106
 
     function sync() {
-        if (player) {
-            player.positionChanged();
-            position = player.position;
-        } else {
-            position = 0;
+        mprisPosition = Media.mprisPosition();
+    }
+
+    onLiveChanged: sync()
+
+    Connections {
+        target: Media
+
+        function onPlayerChanged() {
+            card.sync();
         }
     }
 
-    onPlayerChanged: sync()
-    onLiveChanged: sync()
+    ActiveHold {
+        when: card.live && Spotify.ready
+    }
 
     Timer {
         interval: 250
         repeat: true
-        running: card.live && Media.playing
+        running: card.live && Media.playing && !Media.fromSpotify
         onTriggered: card.sync()
     }
 
-    Rectangle {
+    ClippingRectangle {
         anchors.fill: parent
         radius: 22
         color: Theme.fill
+
+        CoverGlow {
+            x: -70
+            y: -80
+            tone: Media.coverTone
+            on: Media.fromSpotify && Media.coverTone.hsvValue > 0
+        }
     }
 
     Artwork {
@@ -49,6 +70,7 @@ Item {
         x: 12
         y: 12
         size: 56
+        radius: 12
         source: Media.art
     }
 
@@ -58,15 +80,31 @@ Item {
         width: transport.x - x - 10
         spacing: 2
 
-        Text {
+        Row {
             width: parent.width
-            elide: Text.ElideRight
-            text: Media.title
-            font.family: Theme.font
-            font.pixelSize: 15
-            font.weight: Font.Bold
-            color: Theme.ink
-            renderType: Text.NativeRendering
+            height: 19
+            spacing: 4
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, parent.width - (like.visible ? like.width + parent.spacing : 0))
+                elide: Text.ElideRight
+                text: Media.title
+                font.family: Theme.font
+                font.pixelSize: 15
+                font.weight: Font.Bold
+                color: Theme.ink
+                renderType: Text.NativeRendering
+            }
+
+            LikeHeart {
+                id: like
+
+                // The heart's ink sits low in its em box in the mock.
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: 2
+                visible: Media.canLike
+            }
         }
         Text {
             width: parent.width
@@ -83,7 +121,7 @@ Item {
         id: transport
 
         anchors.right: parent.right
-        anchors.rightMargin: 10
+        anchors.rightMargin: 14
         anchors.verticalCenter: art.verticalCenter
         spacing: 2
 
@@ -91,7 +129,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
             quiet: true
-            opacity: card.player && card.player.canGoPrevious ? 1 : 0.4
+            opacity: Media.canGoPrevious ? 1 : 0.4
             label: "Previous track"
             glyph: Theme.glyph.previous
             onClicked: Media.previous()
@@ -107,36 +145,63 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
             quiet: true
-            opacity: card.player && card.player.canGoNext ? 1 : 0.4
+            opacity: Media.canGoNext ? 1 : 0.4
             label: "Next track"
             glyph: Theme.glyph.next
             onClicked: Media.next()
         }
     }
 
-    Text {
+    TimeLabel {
         id: elapsed
 
-        x: 14
+        x: 12
         anchors.verticalCenter: bar.verticalCenter
-        width: 38
+        anchors.verticalCenterOffset: -1
         text: Media.formatTime(card.shownPosition)
-        font.family: Theme.font
-        font.pixelSize: 11
-        font.features: { "tnum": 1 }
-        color: Theme.inkDim
-        renderType: Text.NativeRendering
     }
 
-    Text {
+    TimeLabel {
         id: total
 
         anchors.right: parent.right
         anchors.rightMargin: 14
         anchors.verticalCenter: bar.verticalCenter
-        width: 38
+        anchors.verticalCenterOffset: -1
         horizontalAlignment: Text.AlignRight
         text: Media.length > 0 ? Media.formatTime(Media.length) : ""
+    }
+
+    MediaSeekBar {
+        id: bar
+
+        x: elapsed.x + elapsed.width + 4
+        width: total.x - x - 4
+        y: art.y + art.height + 8
+        height: 18
+        length: Media.length
+        seekable: Media.canSeek
+        fraction: Media.length > 0 ? Math.max(0, Math.min(1, card.shownPosition / Media.length)) : 0
+        onSeek: seconds => {
+            Media.seekTo(seconds);
+            card.mprisPosition = seconds;
+        }
+    }
+
+    LyricLine {
+        id: lyric
+
+        x: 14
+        y: bar.y + bar.height + 8
+        width: parent.width - 28
+        height: 24
+        visible: card.hasLyric
+        live: card.live && Media.fromSpotify
+        pixelSize: 14
+    }
+
+    component TimeLabel: Text {
+        width: 38
         font.family: Theme.font
         font.pixelSize: 11
         font.features: { "tnum": 1 }
@@ -144,67 +209,44 @@ Item {
         renderType: Text.NativeRendering
     }
 
-    Item {
-        id: bar
+    // The heart after the title: accent when the song is in Liked Songs.
+    component LikeHeart: Item {
+        id: heart
 
-        readonly property real fraction: Media.length > 0 ? Math.max(0, Math.min(1, card.shownPosition / Media.length)) : 0
+        width: 15
+        height: 19
 
-        x: elapsed.x + elapsed.width + 4
-        width: total.x - x - 4
-        y: art.y + art.height + 10
-        height: 18
+        Accessible.role: Accessible.Button
+        Accessible.name: Media.liked ? "Remove from Liked Songs" : "Save to Liked Songs"
 
-        Rectangle {
-            id: track
+        Glyph {
+            anchors.centerIn: parent
+            size: 15
+            text: Media.liked ? Icons.heart : Icons.heartOutline
+            color: Media.liked ? Theme.accent : heartMouse.containsMouse ? Theme.ink : Theme.inkDim
+            scale: heartMouse.pressed ? 0.92 : 1
 
-            anchors.verticalCenter: parent.verticalCenter
-            width: parent.width
-            height: seek.containsMouse || seek.pressed ? 6 : 4
-            radius: height / 2
-            color: Theme.fillHover
-
-            Behavior on height {
-                NumberAnimation {
+            Behavior on color {
+                ColorAnimation {
                     duration: 140
-                    easing.type: Easing.OutCubic
                 }
             }
-
-            Rectangle {
-                width: Math.max(track.height, track.width * bar.fraction)
-                height: parent.height
-                radius: parent.radius
-                color: Theme.ink
+            Behavior on scale {
+                NumberAnimation {
+                    duration: 160
+                    easing.type: Easing.OutBack
+                }
             }
         }
 
         MouseArea {
-            id: seek
-
-            property real preview: 0
+            id: heartMouse
 
             anchors.fill: parent
-            enabled: Media.canSeek
+            anchors.margins: -6
             hoverEnabled: true
-            cursorShape: Media.canSeek ? Qt.PointingHandCursor : Qt.ArrowCursor
-            preventStealing: true
-
-            function at(x) {
-                return Math.max(0, Math.min(1, x / width)) * Media.length;
-            }
-
-            onPressed: event => preview = at(event.x)
-            onPositionChanged: event => {
-                if (pressed)
-                    preview = at(event.x);
-            }
-            onReleased: event => {
-                Media.seekTo(at(event.x));
-                card.position = at(event.x);
-            }
-
-            Accessible.role: Accessible.Slider
-            Accessible.name: "Playback position"
+            cursorShape: Qt.PointingHandCursor
+            onClicked: Media.toggleLike()
         }
     }
 }

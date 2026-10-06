@@ -1,6 +1,7 @@
 // Spotify inside the island: switches between the setup, player and browse presentations.
 import QtQuick
 import qs.apps.spotify.browse
+import qs.apps.spotify.kit
 import qs.apps.spotify.player
 import qs.apps.spotify.setup
 import qs.ui
@@ -218,12 +219,8 @@ Item {
     onModeChanged: if (mode === "browse" && browser.depth === 0) browser.reset("search")
 
     // Polling follows whichever island is showing Spotify.
-    Binding {
-        target: Spotify
-        property: "active"
-        value: true
+    ActiveHold {
         when: view.shown
-        restoreMode: Binding.RestoreValue
     }
 
     Item {

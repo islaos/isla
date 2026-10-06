@@ -1,0 +1,77 @@
+# Driver steps for the "Setup and states" scenes (scenes/setup-states.js); format in
+# now-playing.steps. Auth stages are store fields (auth, authReason, authError).
+
+scene setup-unconfigured
+  set {"auth": "unconfigured"}
+  open
+
+scene setup-copy
+  set {"auth": "unconfigured"}
+  open
+  wait 700
+  # the redirect URI row, clicked, hover pinned
+  move 1280 194
+  click
+
+scene setup-signed-out
+  set {"auth": "signedOut"}
+  open
+  wait 600
+  # the primary button at 0.4, hover pinned
+  move 1144 111
+
+scene setup-authorizing
+  set {"auth": "signedOut"}
+  open
+  wait 700
+  move 1162 111
+  click
+  wait 500
+  park
+
+scene setup-auth-error
+  set {"auth": "authorizing"}
+  open
+  wait 900
+  set {"auth": "signedOut", "authError": "The browser came back with access_denied. Choose Agree on the Spotify page to connect."}
+
+scene setup-done
+  lyricStrip false
+  set {"auth": "authorizing", "stateKnown": false, "track": null, "isPlaying": false}
+  open
+  wait 1300
+  set {"auth": "ready"}
+  wait 700
+  set {"stateKnown": true, "track": "correnteza-1", "isPlaying": true, "progressMs": 65900}
+  notice "Signed in as Marina" ok
+
+scene premium-required
+  set {"premium": false, "active": "phone", "volume": 40}
+  open
+  wait 700
+  # play (strip layout) answers 403 PREMIUM_REQUIRED
+  move 1280 194
+  click
+  wait 500
+  park
+
+scene offline
+  open
+  wait 900
+  set {"online": false}
+
+scene rate-limited
+  open
+  wait 700
+  set {"rateLimited": true, "retryAfter": 30}
+  # next, twice during the backoff
+  move 1338 156
+  click
+  wait 700
+  click
+  park
+
+scene session-expired
+  open
+  wait 1200
+  set {"auth": "signedOut", "authReason": "expired"}

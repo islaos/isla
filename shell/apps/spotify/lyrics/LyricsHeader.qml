@@ -1,0 +1,129 @@
+// The lyrics header: track titles beside the flying cover's spot, the timing offset, the source badge and the way back.
+import QtQuick
+import qs.apps.spotify
+import qs.apps.spotify.kit
+import qs.services.state
+import qs.ui
+
+// 580 x 68. The cover (44 at 20,12) is SpotifyView's flying cover, so its
+// spot stays empty; titles start at x 76. Right to left from x 566: the
+// back button (32), the badge ("Word by word" accent, "Synced", "Not
+// synced"), the offset ("Timing +0.50 s", accent, only when set).
+Item {
+    id: header
+
+    signal back
+
+    implicitWidth: 580
+    implicitHeight: 68
+
+    readonly property string lyricsState: Spotify.lyrics.state
+    readonly property string badgeText: lyricsState === "word" ? "Word by word" : lyricsState === "synced" ? "Synced" : lyricsState === "plain" ? "Not synced" : ""
+
+    Column {
+        x: 76
+        anchors.verticalCenter: parent.verticalCenter
+        width: right.x - 8 - x
+
+        Text {
+            width: parent.width
+            text: Spotify.track ? Spotify.track.title : ""
+            elide: Text.ElideRight
+            font.family: Theme.font
+            font.pixelSize: 15
+            font.weight: Font.Bold
+            lineHeight: 19
+            lineHeightMode: Text.FixedHeight
+            color: Theme.ink
+            renderType: Text.NativeRendering
+        }
+        Text {
+            width: parent.width
+            text: Spotify.track ? Spotify.track.artists : ""
+            elide: Text.ElideRight
+            font.family: Theme.font
+            font.pixelSize: 13
+            lineHeight: 17
+            lineHeightMode: Text.FixedHeight
+            color: Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    Row {
+        id: right
+
+        x: 566 - width
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: opacity > 0.01
+            opacity: Spotify.lyricsOffsetMs !== 0 ? 1 : 0
+            text: "Timing " + (Spotify.lyricsOffsetMs > 0 ? "+" : "") + (Spotify.lyricsOffsetMs / 1000).toFixed(2) + " s"
+            font.family: Theme.font
+            font.pixelSize: 12
+            font.features: {
+                "tnum": 1
+            }
+            color: Theme.accent
+            renderType: Text.NativeRendering
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 200
+                }
+            }
+        }
+
+        Badge {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: header.badgeText !== ""
+            text: header.badgeText
+            accent: header.lyricsState === "word"
+        }
+
+        Item {
+            width: 32
+            height: 32
+            Accessible.role: Accessible.Button
+            Accessible.name: "Back to the player (Esc)"
+
+            Rectangle {
+                anchors.fill: parent
+                radius: 16
+                color: back.pressed ? Theme.fillPress : back.containsMouse ? Theme.fillHover : "transparent"
+                scale: back.pressed ? 0.92 : 1
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: 120
+                    }
+                }
+                Behavior on scale {
+                    NumberAnimation {
+                        duration: 160
+                        easing.type: Easing.OutBack
+                    }
+                }
+            }
+
+            Glyph {
+                anchors.centerIn: parent
+                size: 14
+                text: Icons.lyricsBack
+                color: back.containsMouse ? Theme.ink : Theme.inkDim
+            }
+
+            MouseArea {
+                id: back
+
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: header.back()
+            }
+        }
+    }
+}

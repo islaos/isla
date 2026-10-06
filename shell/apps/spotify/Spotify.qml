@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.apps.spotify.service
+import qs.apps.spotify.service.lyrics
 import qs.apps.spotify.service.queue
 import "service/format.js" as Format
 
@@ -15,7 +16,7 @@ import "service/format.js" as Format
 //   PlayerCommands   commands to a Connect device, transfer, notices
 //   PlayerControls   transport and starting playback from rows and links
 //   SpotifyLibrary   the account, search and library pages as view rows
-// Polling runs only while `active` (a view is shown).
+// Polling runs only while `active` (at least one holder, see hold()).
 Singleton {
     id: root
 
@@ -25,8 +26,24 @@ Singleton {
     property alias mockAuth: auth.mockAuth
     // In mock mode: how long a GET takes, to see loading states.
     property alias mockLatency: api.mockLatency
-    // Set by the view while it is shown; drives polling.
-    property bool active: false
+
+    // ---- Polling holders (island area). Every surface that shows Spotify
+    // data holds polling while on screen (kit/ActiveHold); `active` is true
+    // while at least one holder is in. A count, not Bindings on `active`:
+    // stacked Bindings restore stale values and drop each other.
+    property var _holders: []
+    readonly property bool active: _holders.length > 0
+
+    // `owner`: any object or string; holding twice counts once.
+    function hold(owner) {
+        if (_holders.indexOf(owner) < 0)
+            _holders = _holders.concat([owner]);
+    }
+
+    function release(owner) {
+        if (_holders.indexOf(owner) >= 0)
+            _holders = _holders.filter(o => o !== owner);
+    }
 
     readonly property string configPath: auth.configPath
     readonly property string tokenPath: auth.tokenPath
@@ -71,20 +88,22 @@ Singleton {
     // The cover's dominant color (ColorQuantizer), for the aura; black without a track.
     readonly property color coverTone: "#000000"
 
-    // Lyrics area: { state, lines: [{ t, text, words }], plain, source },
+    // Lyrics area (service/lyrics): { state, lines: [{ t, text, words }], plain, source },
     // state none | loading | word | synced | plain | instrumental | missing | offline.
-    readonly property var lyrics: ({ state: "none", lines: [], plain: "", source: "" })
-    readonly property int lyricsOffsetMs: 0
-    readonly property int currentLine: -1
-    readonly property var currentWords: null
-    readonly property real currentLineProgress: 0
-    readonly property bool lyricStrip: true
+    readonly property var lyrics: lyricsService.lyrics
+    readonly property int lyricsOffsetMs: lyricsService.offsetMs
+    // progressMs + lyricsOffsetMs: the clock lines and words are matched against.
+    readonly property real lyricsPositionMs: lyricsService.positionMs
+    readonly property int currentLine: lyricsService.currentLine
+    readonly property var currentWords: lyricsService.currentWords
+    readonly property real currentLineProgress: lyricsService.currentLineProgress
+    readonly property bool lyricStrip: lyricsService.lyricStrip
 
     // Queue and devices area.
-    readonly property var queuedByYou: queue.rows
-    readonly property bool canUndoQueue: queue.canUndo
-    readonly property var devices: deviceList.devices
-    readonly property string transferringId: deviceList.transferringId
+    readonly property var queuedByYou: queueArea.queue.rows
+    readonly property bool canUndoQueue: queueArea.queue.canUndo
+    readonly property var devices: queueArea.devices.devices
+    readonly property string transferringId: queueArea.devices.transferringId
     readonly property bool online: api.online
     readonly property bool premium: auth.premium
     readonly property bool rateLimited: api.rateLimited
@@ -100,21 +119,6 @@ Singleton {
 
     // A play found no device online: the view opens the device drawer.
     signal deviceNeeded
-
-    // "Signed in as X" once sign-in finishes and the account is known.
-    function greet() {
-        if (!auth.justSignedIn)
-            return;
-        if (me === null) {
-            // The library sees `ready` a moment later; ask again once it does.
-            Qt.callLater(library.fetchMe);
-            return;
-        }
-        auth.justSignedIn = false;
-        say("Signed in as " + me.name, "ok", "check", 2600);
-    }
-
-    onMeChanged: greet()
 
     function login() {
         auth.login();
@@ -150,7 +154,7 @@ Singleton {
     }
 
     function next() {
-        queue.next(() => controls.next());
+        queueArea.queue.next(() => controls.next());
     }
 
     function previous() {
@@ -195,7 +199,7 @@ Singleton {
     }
 
     function addToQueue(row) {
-        queue.append(row);
+        queueArea.queue.append(row);
     }
 
     function activate(row) {
@@ -218,38 +222,46 @@ Singleton {
 
     // Lyrics area.
     function setLyricStrip(on) {
+        lyricsService.setLyricStrip(on);
     }
 
     function retryLyrics() {
+        lyricsService.retry();
     }
 
     function nudgeLyrics(deltaMs) {
+        lyricsService.nudge(deltaMs);
+    }
+
+    // Harness hook (mock mode): LRCLIB answers ok | offline | hang.
+    function setMockLyrics(mode) {
+        lyricsService.setMockMode(mode);
     }
 
     // Queue and devices area.
     function queueMove(index, delta) {
-        return queue.move(index, delta);
+        return queueArea.queue.move(index, delta);
     }
 
     function queueRemove(index) {
-        queue.remove(index);
+        queueArea.queue.remove(index);
     }
 
     function queueUndo() {
-        queue.undo();
+        queueArea.queue.undo();
     }
 
     function refreshDevices() {
-        deviceList.refresh();
+        queueArea.devices.refresh();
     }
 
     function transfer(deviceId) {
-        deviceList.transfer(deviceId);
+        queueArea.devices.transfer(deviceId);
     }
 
     // Harness hook: replace Isla's queue with these rows (no undo, no notice).
     function setMockQueue(rows) {
-        queue.replace(rows);
+        queueArea.queue.replace(rows);
     }
 
     // Harness hook: switch the mock account situation (a name, or a JSON
@@ -285,7 +297,6 @@ Singleton {
         id: auth
 
         mock: root.mock
-        onJustSignedInChanged: root.greet()
     }
 
     SpotifyApi {
@@ -312,23 +323,12 @@ Singleton {
         onDeviceNeeded: root.deviceNeeded()
     }
 
-    QueueStore {
-        id: queue
+    QueueDevices {
+        id: queueArea
 
-        api: api
-        playback: playback
+        auth: auth
+        library: library
         commands: commands
-        mock: root.mock
-        ready: root.ready
-    }
-
-    DeviceList {
-        id: deviceList
-
-        api: api
-        commands: commands
-        playback: playback
-        active: root.active && root.ready
     }
 
     PlayerControls {
@@ -345,5 +345,15 @@ Singleton {
 
         api: api
         ready: root.ready
+    }
+
+    LyricsService {
+        id: lyricsService
+
+        track: root.track
+        progressMs: root.progressMs
+        api: api
+        mock: root.mock
+        active: root.active
     }
 }

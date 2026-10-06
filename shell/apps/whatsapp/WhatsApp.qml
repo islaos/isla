@@ -13,8 +13,9 @@ import qs.services.state
 //
 // The injected style restyles it into the island's black and the script
 // reshapes it (the folding chat list, the Ctrl+K switcher, recent chats in
-// the header, Back and Forward between chats, the shared zoom keys); their
-// partials are under web/, in the order below.
+// the header, Back and Forward between chats, the shared zoom keys, replies
+// from the island's banners); their partials are under web/, in the order
+// below.
 WebApp {
     id: root
 
@@ -28,7 +29,7 @@ WebApp {
     // Whether the chat list is folded lives in IslaState (state.json).
     pageState: `window.__islaFolded = ${IslaState.whatsappFolded};`
     styles: ["css/palette.css", "css/layout.css", "css/header.css", "css/recents.css", "css/switcher.css", "css/login.css"]
-    scripts: ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "/apps/web/js/zoom.js", "js/start.js"]
+    scripts: ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "js/reply.js", "/apps/web/js/zoom.js", "js/start.js"]
     zoom: IslaState.whatsappZoom
     // Calls and voice notes need the microphone and camera.
     permissions: [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite]

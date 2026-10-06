@@ -22,10 +22,10 @@ import Quickshell
 // what makes Slack answer the client's origin rather than "*", which a
 // request with credentials needs. The token never leaves the page.
 //
-// The page contract every web app's reply script keeps (WebApp.reply,
-// PageNotifier): window.__islaReply.target(tag) gives the target as a
-// string, "" for none; send(target, text, id) reports through the console
-// as "isla:reply:<id>:ok" or "isla:reply:<id>:fail".
+// The page contract every web app's reply script keeps (PageNotifier,
+// PageReplies; WhatsApp's is web/js/reply.js): window.__islaReply.target(tag)
+// gives the target as a string, "" for none; send(target, text, id)
+// reports through the console as "isla:reply:<id>:ok" or ":fail".
 Singleton {
     readonly property string capture: `(() => {
     if (window.__islaReply)

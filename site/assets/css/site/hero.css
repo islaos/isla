@@ -22,12 +22,16 @@
   font-size: 14px;
   line-height: 20px;
 }
+/* The horizontal dark lockup, 28 px tall (77 wide, over the 72 px minimum);
+   the bezel's 10 px above and below clear the notch height (6.7 px). */
 .bezel-mark {
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 28px;
-  font-stretch: 88%;
+  display: block;
   text-decoration: none;
+}
+.bezel-mark img {
+  display: block;
+  width: auto;
+  height: 28px;
 }
 .bezel-link {
   color: var(--text-dim);

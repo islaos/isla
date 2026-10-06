@@ -18,6 +18,7 @@ stdenvNoCC.mkDerivation {
     fileset = lib.fileset.unions [
       (site + "/build.sh")
       (site + "/index.html")
+      (site + "/favicon.ico")
       (site + "/assets")
       (site + "/art")
     ];

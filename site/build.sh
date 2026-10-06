@@ -9,7 +9,8 @@
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
 # - index.html, with each area's script tags folded into one tag in place.
-# - the fonts, images and exported artwork the page and its meta tags use.
+# - the fonts with their licenses, images, favicons (also favicon.ico at the
+#   root) and the exported artwork the page and its meta tags use.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -103,8 +104,9 @@ rewrite_html() {
 
 copy_assets() {
   mkdir -p "$out/assets/fonts" "$out/art"
-  cp --no-preserve=mode "$here"/assets/fonts/*.woff2 "$out/assets/fonts/"
-  cp -r --no-preserve=mode "$here/assets/img" "$out/assets/"
+  cp --no-preserve=mode "$here"/assets/fonts/*.woff2 "$here"/assets/fonts/LICENSE-*.txt "$out/assets/fonts/"
+  cp -r --no-preserve=mode "$here/assets/img" "$here/assets/favicon" "$out/assets/"
+  cp --no-preserve=mode "$here/favicon.ico" "$out/"
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
 }
 

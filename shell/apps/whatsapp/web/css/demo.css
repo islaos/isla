@@ -1,0 +1,88 @@
+/* Demo mode: chat names, previews, pictures, messages, media and contact info blurred, the layout and motion kept. */
+
+/* The same look as Slack's: text people wrote and who they are as a soft
+ * blur, pictures as flat discs in the fill, media as a heavy blur clipped
+ * to its box. Everything stays clickable. */
+html.isla-demo {
+  --isla-demo-text: blur(6px);
+  --isla-demo-title: blur(8px);
+  --isla-demo-text-opacity: 0.85;
+  --isla-demo-media: blur(18px) saturate(0.7);
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+}
+
+/* Profile pictures anywhere (the chat list and its Ctrl+K results, the
+ * chat's header, senders in groups, contact info, your own in the side
+ * rail, the recents strip) and stickers. */
+html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="group-chat-profile-picture"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"], #isla-recents, [data-testid="author"]) img,
+html.isla-demo #main [data-testid="sticker-container"] img {
+  content: var(--isla-demo-disc) !important;
+}
+
+/* A picture with a status ring is an SVG <image>: hidden, its SVG a disc. */
+html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg image {
+  opacity: 0;
+}
+
+html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg:has(image) {
+  border-radius: 50%;
+  background: var(--isla-fill-hover);
+}
+
+/* The chat list and the Ctrl+K results: names and last messages; times,
+ * ticks and badges stay. The user's own lists among the filter chips
+ * (label_item_*), and the recents strip's initials too. */
+html.isla-demo #pane-side :is([data-testid="cell-frame-title"], [data-testid="last-msg-status"] > span, [data-testid="last-msg-status"] > div:not([data-testid="chat-msg-symbol"]), .copyable-text),
+html.isla-demo #side [id^="label_item_"],
+html.isla-demo .isla-recent > .isla-initials {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* The chat's header: its name, and who is in it or last seen. The block
+ * holding both (the name clips its overflow, which would cut a blur on it
+ * into a box), with the stronger blur of larger type. */
+html.isla-demo [data-testid="conversation-header"] [data-testid="conversation-info-header"] {
+  filter: var(--isla-demo-title) !important;
+}
+
+/* The pinned message bar under the header. */
+html.isla-demo #main [data-testid="conversation-subheader"] :is(code, .copyable-text, span:not(:has(svg))) {
+  filter: var(--isla-demo-text) !important;
+}
+
+/* Messages: who wrote, what, captions and quoted replies; times and
+ * ticks stay. */
+html.isla-demo #main [data-testid="msg-container"] :is([data-testid="author"], .copyable-text, [data-testid="quoted-message"], [data-testid^="image-caption"], [aria-label="Quoted message"]) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* Pictures, videos, link previews and documents in messages. */
+html.isla-demo #main [data-testid="msg-container"] :is(img, video, canvas, [style*="background-image"]):not(.selectable-text *, [data-testid="author"] *),
+html.isla-demo #main [data-testid="msg-container"] :is([data-testid="image-thumb"], [data-testid="media-url-provider"], [data-testid="link-preview"], [data-testid="document-thumb"]) {
+  filter: var(--isla-demo-media) !important;
+  clip-path: inset(0 round 8px);
+}
+
+/* The composer: drafts stay blurred even while focused, since WhatsApp
+ * focuses it on every chat it opens. Typing still works, and its
+ * placeholder ("Type a message") names no one, so it stays. */
+html.isla-demo #main footer [contenteditable="true"] {
+  filter: var(--isla-demo-text) !important;
+}
+
+/* Contact or group info: names, about, phone, members, media. Section
+ * titles and buttons stay. The name on top is larger: a stronger blur. */
+html.isla-demo [data-testid="drawer-right"] :is(.selectable-text, .copyable-text, [data-testid="cell-frame-title"], [data-testid="cell-frame-secondary"], [title]) {
+  filter: var(--isla-demo-text) !important;
+}
+
+html.isla-demo [data-testid="drawer-right"] :is([data-testid*="subject"], [data-testid*="contact-info"] [data-testid*="title"], [data-testid*="name-input"]) {
+  filter: var(--isla-demo-title) !important;
+}
+
+html.isla-demo [data-testid="drawer-right"] :is(img, video, [style*="background-image"]):not(.selectable-text *) {
+  filter: var(--isla-demo-media) !important;
+  clip-path: inset(0 round 8px);
+}

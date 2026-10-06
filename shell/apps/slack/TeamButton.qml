@@ -1,6 +1,7 @@
 // One workspace on the Slack view's rail: its icon or initials, a ring when open, a mention badge or unread dot.
 import QtQuick
 import Quickshell.Widgets
+import qs.services.demo
 import qs.services.state
 
 Item {
@@ -17,7 +18,7 @@ Item {
 
     height: iconSize + 6
     Accessible.role: Accessible.Button
-    Accessible.name: modelData.name + (modelData.mentions > 0 ? `, ${modelData.mentions} mentions` : modelData.unread ? ", unread" : "")
+    Accessible.name: (Demo.active ? "Workspace" : modelData.name) + (modelData.mentions > 0 ? `, ${modelData.mentions} mentions` : modelData.unread ? ", unread" : "")
 
     // The open workspace: a ring around its icon.
     Rectangle {
@@ -44,7 +45,8 @@ Item {
         Text {
             anchors.centerIn: parent
             visible: picture.status !== Image.Ready
-            text: team.modelData.initials || team.modelData.name.slice(0, 1)
+            // Demo mode: invented initials for the workspace, no picture.
+            text: Demo.active ? Demo.pick(["Ax", "Bo", "Ky", "Lu", "No", "Ve"], team.modelData.id) : team.modelData.initials || team.modelData.name.slice(0, 1)
             font.family: Theme.font
             font.pixelSize: Theme.fs(Math.round(team.iconSize * 0.38))
             font.weight: Font.Bold
@@ -56,7 +58,7 @@ Item {
             id: picture
 
             anchors.fill: parent
-            source: team.modelData.icon
+            source: Demo.active ? "" : team.modelData.icon
             sourceSize.width: team.iconSize * 2
             sourceSize.height: team.iconSize * 2
             fillMode: Image.PreserveAspectCrop

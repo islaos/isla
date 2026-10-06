@@ -43,7 +43,7 @@ WebApp {
     earlyScript: SlackPage.clientMarker + SlackReply.capture
     // In cascade order: tokens, Slack's own look reset, the components, the
     // pages, the client's surfaces, the conversation, calls, then the
-    // island's own parts, focus and motion last.
+    // island's own parts, focus and motion, then Demo mode's blur last.
     styles: [
         // system
         "css/system/tokens.css",
@@ -102,7 +102,13 @@ WebApp {
         "css/client/status-menu.css",
         // last
         "css/system/focus.css",
-        "css/system/motion.css"
+        "css/system/motion.css",
+        // demo mode, after everything so its blur wins (html.isla-demo)
+        "css/demo/base.css",
+        "css/demo/sidebar.css",
+        "css/demo/conversation.css",
+        "css/demo/pages.css",
+        "css/demo/overlays.css"
     ]
     scripts: [
         "js/core.js",

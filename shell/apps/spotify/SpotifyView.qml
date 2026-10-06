@@ -1,226 +1,171 @@
-// Spotify inside the island: switches between the setup, player and browse presentations.
+// Spotify inside the island: the setup, player, browse, lyrics and shortcut presentations, one flying cover, the aura and the key model.
 import QtQuick
 import qs.apps.spotify.browse
+import qs.apps.spotify.devices
 import qs.apps.spotify.kit
+import qs.apps.spotify.lyrics
 import qs.apps.spotify.player
 import qs.apps.spotify.setup
+import qs.apps.spotify.view
 import qs.ui
 
-// Spotify inside the island. Three presentations the pill morphs between:
+// Spotify inside the island. The presentations the pill morphs between:
 //
-//   setup    no client id, signed out, or waiting on the browser
-//   player   now playing with the transport (the resting presentation)
-//   browse   search and library, with the player folded into a capsule
+//   setup    no client id, signed out, or waiting on the browser (460 wide)
+//   player   now playing (580 x 200; 238 with the lyric strip; 212 with
+//            nothing playing; + the device drawer while it is open)
+//   browse   search and library over the mini player (580 x 458)
+//   lyrics   the lyrics over the mini player (580 x 458)
+//   keys     the shortcut sheet (580 x its content)
 //
-// The host sizes this item to preferredWidth x preferredHeight (they change
-// with the presentation, and the island springs to them) and hides it with
-// `shown`. Content is laid out against the preferred size, centered and
-// top-anchored, so it holds still while the pill around it moves.
-//
-// Keys: typing searches; Up/Down/PageUp/PageDown move; Enter plays (Shift or
-// Ctrl+Enter queues); Tab switches lists; Right opens an album, artist or
-// playlist and Left goes back; Space plays/pauses outside the search field;
-// Left/Right (player) or Shift+Left/Right seek 10 s; Ctrl+Left/Right skip;
-// Ctrl+Up/Down volume; Ctrl+S shuffle; Ctrl+R repeat; Ctrl+L like;
-// Ctrl+Space plays/pauses anywhere; Esc steps back, then closes.
+// The host sizes this item to preferredWidth x preferredHeight (the island
+// springs to them) and hides it with `shown`. Content is laid out against
+// the preferred size, centered and top-anchored, so it holds still while
+// the pill moves. One cover flies between the presentations' anchors; the
+// aura glows behind it; Alt held shows key hints. Keys: view/KeyModel.qml.
 Item {
     id: view
 
     property bool shown: false
-    property bool browsing: false
+    // The presentation asked for; setup wins while not signed in.
+    property string presentation: "player"
+    property bool devicesOpen: false
+    property bool showKeys: false
 
-    readonly property string mode: Spotify.authState !== "ready" ? "setup" : browsing ? "browse" : "player"
+    readonly property string mode: Spotify.authState !== "ready" ? "setup" : presentation
     readonly property real preferredWidth: mode === "setup" ? 460 : 580
-    readonly property real preferredHeight: mode === "setup" ? setup.implicitHeight
-        : mode === "browse" ? browser.implicitHeight + 8 + mini.implicitHeight + 10
-        : player.implicitHeight
-    readonly property int outerRadius: mode === "browse" ? 30 : mode === "player" ? 32 : 28
+    readonly property real preferredHeight: {
+        if (mode === "setup")
+            return setup.implicitHeight;
+        if (mode === "keys")
+            return sheet.implicitHeight;
+        if (mode === "player")
+            return player.implicitHeight + (devicesOpen ? drawer.contentHeight : 0);
+        return 458;
+    }
+    readonly property int outerRadius: mode === "player" ? 32 : mode === "setup" ? 28 : 30
     // For the dev harness and tests; hosts don't need it.
     readonly property alias browserView: browser
 
     signal close
 
+    function present(name) {
+        if (name !== "player")
+            devicesOpen = false;
+        presentation = name;
+        if (name === "browse" && browser.depth === 0)
+            browser.reset("home");
+        content.forceActiveFocus();
+    }
+
+    function openDevices(on) {
+        if (on && presentation !== "player")
+            present("player");
+        devicesOpen = on;
+        if (on)
+            Spotify.refreshDevices();
+    }
+
     function openSearch(text) {
-        browsing = true;
-        browser.setSection("search");
+        present("browse");
         browser.focusField(text === undefined ? browser.query : text);
     }
 
     function showSection(name) {
-        browsing = true;
+        present("browse");
         browser.setSection(name);
         content.forceActiveFocus();
     }
 
     function collapse() {
-        browsing = false;
-        content.forceActiveFocus();
-    }
-
-    function stepBack(inField) {
-        if (inField && browser.query !== "") {
-            browser.clearField();
-            return;
-        }
-        if (browser.depth > 1) {
-            browser.back();
-            content.forceActiveFocus();
-            return;
-        }
-        if (browsing) {
-            collapse();
-            return;
-        }
-        view.close();
+        present("player");
     }
 
     function handleKey(event, inField) {
-        if (mode === "setup")
-            return setup.handleKey(event);
-        const shift = (event.modifiers & Qt.ShiftModifier) !== 0;
-        if ((event.modifiers & Qt.ControlModifier) !== 0)
-            return handleCtrlKey(event.key);
-        if (event.key === Qt.Key_Escape) {
-            stepBack(inField);
-            return true;
-        }
-        if (handleNavKey(event.key, shift))
-            return true;
-        return !inField && handlePlainKey(event, shift);
+        return keys.handle(event, inField);
     }
 
-    // Ctrl shortcuts work everywhere, the search field included.
-    function handleCtrlKey(key) {
-        const actions = {
-            [Qt.Key_Right]: () => Spotify.next(),
-            [Qt.Key_Left]: () => Spotify.previous(),
-            [Qt.Key_Up]: () => Spotify.setVolume(Spotify.volume + 5),
-            [Qt.Key_Down]: () => Spotify.setVolume(Spotify.volume - 5),
-            [Qt.Key_S]: () => Spotify.toggleShuffle(),
-            [Qt.Key_R]: () => Spotify.cycleRepeat(),
-            [Qt.Key_L]: () => Spotify.toggleLike(),
-            [Qt.Key_Space]: () => Spotify.togglePlay(),
-            [Qt.Key_F]: () => openSearch(),
-            [Qt.Key_N]: () => moveOrBrowse(1),
-            [Qt.Key_J]: () => moveOrBrowse(1),
-            [Qt.Key_P]: () => moveOrBrowse(-1),
-            [Qt.Key_K]: () => moveOrBrowse(-1)
-        };
-        const action = actions[key];
-        if (action) {
-            action();
-            return true;
+    // The cover opens the album (or the show) from the player, and goes back to the player elsewhere.
+    function coverClicked() {
+        const t = Spotify.track;
+        if (mode !== "player" || !t) {
+            present("player");
+            return;
         }
-        if ((key === Qt.Key_Return || key === Qt.Key_Enter) && browsing) {
-            browser.queueSelected();
-            return true;
-        }
-        return false;
+        const episode = t.kind === "episode";
+        const uri = episode ? t.showUri : t.albumUri;
+        if (uri === "")
+            return;
+        present("browse");
+        browser.openPage(episode ? "show" : "album", {
+            id: uri.split(":").pop(),
+            uri: uri,
+            title: t.album,
+            image: t.image
+        });
     }
 
-    // Keys that move and act, also while the search field has focus.
-    function handleNavKey(key, shift) {
-        if (key === Qt.Key_Tab || key === Qt.Key_Backtab) {
-            switchList(key === Qt.Key_Backtab, shift);
-            return true;
-        }
-        if (key === Qt.Key_Down || key === Qt.Key_Up) {
-            moveOrBrowse(key === Qt.Key_Down ? 1 : -1);
-            return true;
-        }
-        if ((key === Qt.Key_PageDown || key === Qt.Key_PageUp) && browsing) {
-            browser.move(key === Qt.Key_PageDown ? 5 : -5);
-            return true;
-        }
-        if (key === Qt.Key_Return || key === Qt.Key_Enter) {
-            if (!browsing)
-                Spotify.togglePlay();
-            else if (shift)
-                browser.queueSelected();
-            else
-                browser.activate();
-            return true;
-        }
-        return false;
+    function openArtist() {
+        const t = Spotify.track;
+        if (!t || t.artistUri === "")
+            return;
+        present("browse");
+        browser.openPage("artist", {
+            id: t.artistUri.split(":").pop(),
+            uri: t.artistUri,
+            title: t.artistNames && t.artistNames.length > 0 ? t.artistNames[0] : t.artists
+        });
     }
 
-    // Keys the search field would otherwise take: Space, arrows, Backspace, typing.
-    function handlePlainKey(event, shift) {
-        const key = event.key;
-        if (key === Qt.Key_Space) {
-            Spotify.togglePlay();
-            return true;
-        }
-        if (key === Qt.Key_Left || key === Qt.Key_Right) {
-            stepSideways(key === Qt.Key_Right, shift);
-            return true;
-        }
-        if (key === Qt.Key_Backspace) {
-            if (browsing && browser.depth > 1)
-                browser.back();
-            else
-                openSearch();
-            return true;
-        }
-        if (key === Qt.Key_Slash) {
-            openSearch("");
-            return true;
-        }
-        const alt = (event.modifiers & Qt.AltModifier) !== 0;
-        if (event.text !== "" && !alt && event.text.charCodeAt(0) >= 32) {
-            openSearch(event.text);
-            return true;
-        }
-        return false;
-    }
-
-    // Tab opens the library (Backtab: devices), then cycles its lists.
-    function switchList(backtab, shift) {
-        if (!browsing) {
-            browsing = true;
-            browser.setSection(backtab ? "devices" : "playlists");
-        } else {
-            browser.cycleSection(backtab || shift ? -1 : 1);
-        }
-        content.forceActiveFocus();
-    }
-
-    // Left/Right: back and open while browsing, otherwise (or with Shift) seek 10 s.
-    function stepSideways(forward, shift) {
-        if (browsing && !shift) {
-            if (forward)
-                browser.open(browser.selected);
-            else
-                browser.back();
-        } else {
-            Spotify.seekBy(forward ? 10000 : -10000);
-        }
-    }
-
-    function moveOrBrowse(delta) {
-        if (browsing) {
-            browser.move(delta);
-        } else {
-            browsing = true;
-            browser.refreshLive();
-            content.forceActiveFocus();
-        }
+    // The flying cover's rect in the presentation on screen.
+    function coverAnchor() {
+        if (mode === "player")
+            return { x: 20, y: 18, size: 72, r: 14 };
+        if (mode === "lyrics")
+            return { x: 20, y: 12, size: 44, r: 9 };
+        if (mode === "browse")
+            return { x: 18, y: preferredHeight - 62, size: 44, r: 9 };
+        return null;
     }
 
     onShownChanged: {
+        showKeys = false;
         if (shown) {
-            browsing = false;
+            presentation = "player";
+            devicesOpen = false;
             if (browser.depth === 0)
-                browser.reset("search");
+                browser.reset("home");
             content.forceActiveFocus();
         }
     }
-
-    onModeChanged: if (mode === "browse" && browser.depth === 0) browser.reset("search")
 
     // Polling follows whichever island is showing Spotify.
     ActiveHold {
         when: view.shown
+    }
+
+    Connections {
+        target: Spotify
+        ignoreUnknownSignals: true
+
+        // A play found no device online: show where it could go.
+        function onDeviceNeeded() {
+            view.openDevices(true);
+        }
+    }
+
+    KeyModel {
+        id: keys
+
+        view: view
+        browser: browser
+        lyrics: lyricsView
+        drawer: drawer
+        sheet: sheet
+        setup: setup
+        player: player
+        cover: cover
+        home: content
     }
 
     Item {
@@ -232,8 +177,23 @@ Item {
         focus: true
 
         Keys.onPressed: event => {
+            if (event.key === Qt.Key_Alt) {
+                view.showKeys = true;
+                return;
+            }
             if (view.handleKey(event, false))
                 event.accepted = true;
+        }
+        Keys.onReleased: event => {
+            if (event.key === Qt.Key_Alt)
+                view.showKeys = false;
+        }
+        onActiveFocusChanged: if (!activeFocus && !view.shown)
+            view.showKeys = false
+
+        CoverAura {
+            anchors.fill: parent
+            mode: !view.shown ? "off" : view.mode === "player" ? "on" : view.mode === "lyrics" ? "wide" : "off"
         }
 
         SetupCard {
@@ -247,36 +207,77 @@ Item {
         NowPlaying {
             id: player
 
-            width: parent.width
+            width: 580
             shown: view.shown && view.mode === "player"
-            onBrowse: section => view.showSection(section)
+            showKeys: view.showKeys
+            drawerOpen: view.devicesOpen
+            onBrowse: section => section === "search" ? view.openSearch("") : view.showSection(section)
+            onOpenLyrics: view.present("lyrics")
+            onOpenDevices: view.openDevices(!view.devicesOpen)
+            onOpenArtist: view.openArtist()
+        }
+
+        DeviceDrawer {
+            id: drawer
+
+            y: player.implicitHeight
+            width: 580
+            open: view.devicesOpen && view.mode === "player" && view.shown
+            onCloseRequested: view.openDevices(false)
         }
 
         Browser {
             id: browser
 
-            width: parent.width
+            width: 580
+            height: 380
             shown: view.shown && view.mode === "browse"
             keyHandler: view.handleKey
             onPlayed: view.collapse()
         }
 
+        LyricsView {
+            id: lyricsView
+
+            width: 580
+            height: 388
+            shown: view.shown && view.mode === "lyrics"
+            onBack: view.present("player")
+        }
+
+        ShortcutSheet {
+            id: sheet
+
+            width: 580
+            shown: view.shown && view.mode === "keys"
+            onClose: view.present("player")
+        }
+
         Reveal {
-            shown: view.shown && view.mode === "browse"
+            shown: view.shown && (view.mode === "browse" || view.mode === "lyrics")
             delay: 150
             x: 10
-            y: browser.implicitHeight + 8
-            width: parent.width - 20
-            height: mini.implicitHeight
+            y: 388
+            width: 560
+            height: 60
             fromScale: 0.96
             transformOrigin: Item.Bottom
 
             MiniPlayer {
-                id: mini
-
                 anchors.fill: parent
+                lyricsMode: view.mode === "lyrics"
                 onExpand: view.collapse()
+                onToggleLyrics: view.present(view.mode === "lyrics" ? "player" : "lyrics")
             }
+        }
+
+        FlyingCover {
+            id: cover
+
+            anchors.fill: parent
+            // Hidden with the view, so it fades in at its anchor on open.
+            anchor: view.shown ? view.coverAnchor() : null
+            onClicked: view.coverClicked()
         }
     }
 }

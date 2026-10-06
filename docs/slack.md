@@ -60,6 +60,28 @@ The page reports to the shell through console messages starting with
 `Slack.qml`'s `onPageMessage` routes them. Anything else the page logs
 stays out of the shell's log.
 
+### Replies from banners
+
+A Slack banner has Reply: the island answers the message without opening
+Slack. Slack's browser notification carries no conversation, only a tag
+(`tag_<ts>` for a message, `tag_<id>` for a followed thread's reply) and a
+click handler, so `SlackReply.qml`'s `capture` script, run in the page from
+its first frame, wraps `WebSocket` and remembers, for each `message` and
+`desktop_notification` event on Slack's real-time socket, its workspace
+(the socket's `gateway_server`), channel and thread, keyed by the event's
+ts and id. `PageNotifier` asks `window.__islaReply.target(tag)` for each
+notification and passes the answer as the `x-isla-reply` hint.
+
+Sending is `window.__islaReply.send(target, text, id)`: `chat.postMessage`
+on the workspace's API host with the page's own token and cookie (as Slack
+Web posts; `_x_gantry=true` makes Slack answer the page's origin), with
+`thread_ts` for a thread. It reports `isla:reply:<id>:ok` or `:fail`, which
+`PageReplies` (the web app's replier in `NotificationCenter`) hands back to
+the banner. The token never leaves the page.
+
+A notification whose event the script did not see (huddles, reminders,
+Slack's system alerts) has no target, and its banner no Reply.
+
 ### `ISLA_SLACK_DEV`
 
 With `ISLA_SLACK_DEV=1` in the shell's environment, `state.dev` is true in

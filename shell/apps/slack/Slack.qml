@@ -39,7 +39,8 @@ WebApp {
         // mode (web/js/health/, web/js/calls/) are on.
         dev: Quickshell.env("ISLA_SLACK_DEV") === "1"
     })};`
-    earlyScript: SlackPage.clientMarker
+    // The client marker, and the socket watch behind banner replies.
+    earlyScript: SlackPage.clientMarker + SlackReply.capture
     // In cascade order: tokens, Slack's own look reset, the components, the
     // pages, the client's surfaces, the conversation, calls, then the
     // island's own parts, focus and motion last.

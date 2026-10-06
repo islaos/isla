@@ -31,6 +31,10 @@ QtObject {
     readonly property string slack: String.fromCodePoint(0xF04B1)
     readonly property string spotify: String.fromCodePoint(0xF04C7)
 
+    // A banner's reply (notifications/ReplyField).
+    readonly property string reply: String.fromCodePoint(0xF045A)
+    readonly property string send: String.fromCodePoint(0xF048A)
+
     // Menus: the shared ContextMenu's marks and the web apps' page menu.
     readonly property string check: String.fromCodePoint(0xF012C)
     readonly property string chevronRight: String.fromCodePoint(0xF0142)

@@ -17,6 +17,11 @@ import Quickshell.Io
 // asks the page for it, keeps the image under `cacheDir` and passes it as
 // the image-path hint (a file: URL is a picture to the island's server).
 // Pages whose icons are not https URLs banner with the app's icon.
+//
+// What a reply answers: a page with a reply script (window.__islaReply,
+// see SlackReply) names the notification's target from its tag; the
+// target rides along as the x-isla-reply hint, which NotificationCenter
+// hands back to the app's replier with the text.
 Scope {
     id: root
 
@@ -72,15 +77,22 @@ Scope {
         const command = ["notify-send", "--app-name=" + appName, "--hint=string:desktop-entry:isla-" + appId, "--action=default=Open"];
         if (quiet)
             command.push("--hint=boolean:x-isla-quiet:true");
-        const send = picture => sender.createObject(root, {
+        const send = found => {
+            const reply = String(found.reply || "");
+            const icon = String(found.icon || "");
+            sender.createObject(root, {
                 notification: notification,
-                base: command,
-                picture: /^https:\/\//.test(picture) ? picture : ""
+                base: reply === "" ? command : command.concat(["--hint=string:x-isla-reply:" + reply]),
+                picture: /^https:\/\//.test(icon) ? icon : ""
             });
+        };
         if (view === null)
-            send("");
+            send({});
         else
-            view.runJavaScript(`window.__islaNotificationIcon ? window.__islaNotificationIcon(${JSON.stringify(notification.title)}, ${JSON.stringify(notification.message)}) : ""`, result => send(String(result || "")));
+            view.runJavaScript(`({
+                icon: window.__islaNotificationIcon ? window.__islaNotificationIcon(${JSON.stringify(notification.title)}, ${JSON.stringify(notification.message)}) : "",
+                reply: window.__islaReply ? window.__islaReply.target(${JSON.stringify(notification.tag)}) : ""
+            })`, result => send(result || {}));
         notification.show();
     }
 

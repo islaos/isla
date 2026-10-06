@@ -9,6 +9,10 @@ import qs.ui
 // A notification as a Live Activity: the pill swells into a banner with the
 // sender's picture, the summary, two lines of body and its actions, then
 // tucks back in when its time is up. Hovering holds it; a click opens it.
+// One its app can answer (NotificationCenter.replyTarget) has Reply, which
+// turns the actions into a ReplyField: the island takes the keyboard, the
+// banner holds until the reply is sent (then closes), cancelled with Esc,
+// or a click outside.
 Activity {
     id: banner
 
@@ -19,15 +23,29 @@ Activity {
     // content does not blank under the closing pill.
     property var n: null
     readonly property var buttons: NotificationCenter.buttonsFor(n)
+    readonly property bool canReply: NotificationCenter.replyTarget(n) !== ""
+    readonly property bool hasActions: buttons.length > 0 || canReply
+    property bool replying: false
     readonly property int waiting: NotificationCenter.queue.length - 1
     readonly property int pad: 14
 
     name: "notification"
     priority: 90
     wanted: NotificationCenter.current !== null && NotificationCenter.screen === screenName
+    keyboard: replying
     radius: 30
     implicitWidth: 440
-    implicitHeight: pad + Math.max(picture.height, textBlock.implicitHeight) + (buttons.length > 0 ? 10 + 30 : 0) + pad
+    implicitHeight: pad + Math.max(picture.height, textBlock.implicitHeight) + (replying ? 10 + replyField.implicitHeight : hasActions ? 10 + 30 : 0) + pad
+
+    function startReply() {
+        replyField.clear();
+        replying = true;
+        replyField.focusInput();
+    }
+
+    onDismissRequested: replying = false
+    // A banner being answered holds still, the pointer on it or not.
+    onReplyingChanged: if (shown) NotificationCenter.paused = replying || hover.hovered
 
     Connections {
         target: NotificationCenter
@@ -40,6 +58,7 @@ Activity {
             if (banner.n !== null && banner.shown)
                 swap.restart();
             banner.n = next;
+            banner.replying = false;
         }
     }
 
@@ -52,7 +71,7 @@ Activity {
 
         onHoveredChanged: {
             if (banner.shown)
-                NotificationCenter.paused = hovered;
+                NotificationCenter.paused = hovered || banner.replying;
         }
     }
 
@@ -236,65 +255,47 @@ Activity {
             Row {
                 id: actions
 
+                // Every button gets an equal share of the row.
+                readonly property int slots: banner.buttons.length + (banner.canReply ? 1 : 0)
+                readonly property real slotWidth: slots > 0 ? (width - spacing * (slots - 1)) / slots : width
+
                 x: textBlock.x
                 y: Math.max(picture.y + picture.height, textBlock.y + textBlock.implicitHeight) + 10
                 width: textBlock.width
                 spacing: 6
-                visible: banner.buttons.length > 0
+                visible: banner.hasActions && !banner.replying
 
                 Repeater {
                     model: banner.buttons
 
-                    delegate: Rectangle {
-                        id: action
-
+                    delegate: BannerButton {
                         required property var modelData
 
-                        width: (actions.width - actions.spacing * (banner.buttons.length - 1)) / banner.buttons.length
-                        height: 30
-                        radius: 15
-                        color: actionMouse.containsMouse ? Theme.fillHover : Theme.fill
-                        scale: actionMouse.pressed ? 0.96 : 1
-
-                        Behavior on color {
-                            ColorAnimation {
-                                duration: 120
-                            }
-                        }
-                        Behavior on scale {
-                            NumberAnimation {
-                                duration: 140
-                                easing.type: Easing.OutBack
-                            }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            width: parent.width - 16
-                            horizontalAlignment: Text.AlignHCenter
-                            elide: Text.ElideRight
-                            text: action.modelData.text
-                            textFormat: Text.PlainText
-                            font.family: Theme.font
-                            font.pixelSize: 13
-                            font.weight: Font.Bold
-                            color: Theme.ink
-                            renderType: Text.NativeRendering
-                        }
-
-                        MouseArea {
-                            id: actionMouse
-
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: NotificationCenter.invoke(banner.n, action.modelData)
-                        }
-
-                        Accessible.role: Accessible.Button
-                        Accessible.name: action.modelData.text
+                        width: actions.slotWidth
+                        text: modelData.text
+                        onClicked: NotificationCenter.invoke(banner.n, modelData)
                     }
                 }
+
+                BannerButton {
+                    visible: banner.canReply
+                    width: actions.slotWidth
+                    text: "Reply"
+                    glyph: Theme.glyph.reply
+                    onClicked: banner.startReply()
+                }
+            }
+
+            ReplyField {
+                id: replyField
+
+                x: textBlock.x
+                y: actions.y
+                width: textBlock.width
+                visible: banner.replying
+                notification: banner.n
+                onCancelled: banner.replying = false
+                onSent: if (banner.n) NotificationCenter.dismiss(banner.n)
             }
         }
     }

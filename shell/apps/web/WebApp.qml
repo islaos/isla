@@ -20,8 +20,9 @@ import qs.apps.web.notify
 //
 // Around the page: the app's CSS and JS partials (WebSources) are injected
 // into every load with the island palette (PagePalette), page notifications
-// go to the island, file dialogs to the island's pickers (FileRequests),
-// and links off the app leave for the default browser.
+// go to the island and answer replies from it (PageNotifier, PageReplies),
+// file dialogs to the island's pickers (FileRequests), and links off the
+// app leave for the default browser.
 Singleton {
     id: root
 
@@ -358,5 +359,10 @@ Singleton {
         cacheDir: root.cacheDir
         view: root.view
         onActivated: root.openRequested()
+    }
+
+    PageReplies {
+        appId: root.appId
+        view: root.view
     }
 }

@@ -66,7 +66,7 @@ Singleton {
     // The media key behind the last announcement, for its badge: "next",
     // "previous", "play", "pause", or "" when the song changed by itself.
     property string keyBadge: ""
-    // Asks the focused island to announce the song (Osd "track").
+    // Asks the focused island to announce the song (its track peek).
     signal announce
 
     property string _seenUri: ""

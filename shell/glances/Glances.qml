@@ -5,6 +5,9 @@ import QtQuick
 import Quickshell
 import qs.glances.home
 import qs.glances.kit
+import qs.glances.notification
+import qs.glances.peek
+import qs.glances.pending
 
 // One GlanceDef per kind, global; adding a glance is one more line in
 // `defs`. The Deck reads `available`, `liveRank` and the user's order to
@@ -14,7 +17,10 @@ Singleton {
     id: root
 
     readonly property list<QtObject> defs: [
-        HomeGlance {}
+        HomeGlance {},
+        NotificationGlance {},
+        PeekGlance {},
+        PendingGlance {}
     ]
 
     function def(name): GlanceDef {

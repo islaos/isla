@@ -43,11 +43,8 @@ PanelWindow {
 
     readonly property Activity current: body.current as Activity
     readonly property string mode: current ? current.name : "glances"
-    // Open: on screen is a view (the panel, a card) or anything ranked
-    // above it (the launcher, an app view), not a banner.
-    readonly property bool busy: deck.busy || (current !== null && current !== banner && current.priority >= expanded.priority)
-    // An app view or the launcher (anything ranked above the panel that is
-    // not a banner).
+    // An app view or the launcher: anything ranked above the panel that is
+    // not the notification banner.
     readonly property bool appOpen: current !== null && current !== banner && current.priority > expanded.priority
 
     readonly property int compactHeight: 32
@@ -130,9 +127,6 @@ PanelWindow {
     // mode) take the keyboard the same way.
     readonly property bool wantsKeyboard: (current !== null && current.keyboard) || deck.wantsKeyboard
     WlrLayershell.keyboardFocus: wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
-
-    onBusyChanged: NotificationCenter.setBusy(modelData.name, busy)
-    Component.onDestruction: NotificationCenter.setBusy(modelData.name, false)
 
     // A click anywhere outside the island ends the grab, which closes the
     // deck's layer on top, else the keyboard activity; Esc and launching
@@ -230,20 +224,15 @@ PanelWindow {
             clip: true
 
             // The states, by priority: the glance pager 0 (always
-            // wanted), track peek 30, volume OSD 40, the panel and glance
-            // cards 50, notification 90, huddle invite 92, Spotify,
-            // WhatsApp, Slack and Files 95 (never open together), launcher
-            // and screen share picker 100 (the picker closes the
-            // launcher).
+            // wanted), volume OSD 40, the panel and glance cards 50,
+            // notification banner 90, huddle invite 92, Spotify, WhatsApp,
+            // Slack and Files 95 (never open together), launcher and
+            // screen share picker 100 (the picker closes the launcher).
 
             GlancePager {
                 id: pager
 
                 deck: deck
-                screenName: win.modelData.name
-            }
-
-            TrackPeekView {
                 screenName: win.modelData.name
             }
 
@@ -283,6 +272,7 @@ PanelWindow {
             NotificationView {
                 id: banner
 
+                deck: deck
                 screenName: win.modelData.name
             }
 

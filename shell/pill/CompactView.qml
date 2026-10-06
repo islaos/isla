@@ -20,13 +20,16 @@ Activity {
 
     readonly property int pad: 12
     readonly property int middle: 56
-    readonly property int artSize: 20
+    // The album chip: 18 px like the brand's, centred in a 20 px cell.
+    readonly property int artSize: 18
     readonly property int mediaGap: 8
     readonly property bool media: Media.playing
     // Widths the media slots settle at, so the pill springs to its final
-    // size while the slots open.
-    readonly property real artSlot: media ? artSize + mediaGap : 0
-    readonly property real waveSlot: media ? waveWidth + mediaGap + 2 : 0
+    // size while the slots open. With workspaces the chip takes one strip
+    // cell and gap (20 + 1); alone with the clock both slots are 26 (18 +
+    // the 8 px gap), so the clock sits exactly in the middle.
+    readonly property real artSlot: media ? (primary ? 21 : artSize + mediaGap) : 0
+    readonly property real waveSlot: media ? (primary ? waveWidth + mediaGap + 2 : waveWidth + mediaGap) : 0
     readonly property real waveWidth: 18
     // Slack's mentions and direct messages waiting, while its status
     // menu's "Mention count in the pill" is on: a chip beside the clock.
@@ -58,6 +61,7 @@ Activity {
                 height: compact.implicitHeight
 
                 Artwork {
+                    x: compact.primary ? 1 : 0
                     anchors.verticalCenter: parent.verticalCenter
                     size: compact.artSize
                     source: Media.art

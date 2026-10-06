@@ -86,6 +86,7 @@ wait 900
 
 # The left bubble dragged right until its gap to the pill is under 3 px (the mock overlaps by 1).
 scene bubble-merge
+wait 400
 ipc isladevbubble detach DP-2 timer
 ipc isladevbubble detach DP-2 media
 wait 900

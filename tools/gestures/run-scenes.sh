@@ -55,11 +55,19 @@ fi
   echo "run-scenes: set ISLA_SANDBOX (isla-sandbox start prints it)" >&2
   exit 2
 }
-[ ${#ids[@]} -gt 0 ] || mapfile -t ids < <(all_ids)
+some=${#ids[@]}
+[ "$some" -gt 0 ] || mapfile -t ids < <(all_ids)
 
 mkdir -p "$out"
 results="$out/results.tsv"
-: >"$results"
+# A run of some ids keeps the other scenes' lines from earlier runs.
+touch "$results"
+if [ "$some" -gt 0 ]; then
+  awk -F'\t' -v ids=" ${ids[*]} " 'index(ids, " " $1 " ") == 0' "$results" >"$results.keep"
+  mv "$results.keep" "$results"
+else
+  : >"$results"
+fi
 world_init
 known=" $(all_ids | tr '\n' ' ') "
 

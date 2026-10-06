@@ -91,6 +91,8 @@ QtObject {
         const side = list.some(b => b.side === "r") ? "l" : "r";
         const wasCurrent = deck.currentKey === key;
         deck.menu.hide();
+        if (wasCurrent)
+            deck.keepNext = "home";
         list = list.concat([
             {
                 key: key,
@@ -101,8 +103,6 @@ QtObject {
                 from: how === "pull" ? "pull" : "edge"
             }
         ]);
-        if (wasCurrent)
-            jumpHere("home");
         deck.say(deck.labelOf(e) + " virou bolha " + (side === "r" ? "à direita" : "à esquerda"));
         return true;
     }

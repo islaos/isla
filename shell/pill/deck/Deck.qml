@@ -130,8 +130,14 @@ Item {
     }
 
     // Replaces the carousel, keeping the glance on screen where it is.
+    // `keepNext`: the key to stay on through the next rebuild when the one
+    // on screen leaves it (a detached glance hands the pill to Início at
+    // once, as the mock's compose(keep) does).
+    property string keepNext: ""
+
     function apply(list) {
-        const keep = currentKey;
+        const keep = list.some(e => e.key === keepNext) ? keepNext : currentKey;
+        keepNext = "";
         const was = index;
         entries = list;
         let i = list.findIndex(e => e.key === keep);

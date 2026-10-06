@@ -32,7 +32,8 @@ Item {
     }
 
     width: parent ? parent.width : 580
-    height: plain ? (line.text === "" ? 14 : 30) : isBreak ? 30 : Math.max(1, label.lineCount) * 30 + 8
+    // A break keeps the 4 px padding of every line around its 30 px of dots.
+    height: plain ? (line.text === "" ? 14 : 30) : isBreak ? 38 : Math.max(1, label.lineCount) * 30 + 8
 
     Rectangle {
         id: box
@@ -123,6 +124,7 @@ Item {
 
     BreakDots {
         x: 30
+        y: 4
         height: 30
         visible: row.isBreak
         progress: row.current ? row.progress : 0

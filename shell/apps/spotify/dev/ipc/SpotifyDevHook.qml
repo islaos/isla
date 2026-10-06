@@ -196,9 +196,9 @@ Item {
             return JSON.stringify(Control.state(Spotify, Theme));
         }
 
-        // Records the island body (the first clipping ancestor) and the
-        // flying cover every frame for `ms` after the next `present`, `key`
-        // or any call; `traced` returns [t, w, h, coverX, coverY, coverSize].
+        // Records the island body (the first clipping ancestor), the flying
+        // cover and the lyrics scroll every frame for `ms`; `traced` returns
+        // [t, w, h, coverX, coverY, coverSize, lyricsY].
         function trace(ms: int): void {
             tracer.samples = [];
             tracer.until = ms;
@@ -237,8 +237,9 @@ Item {
             while (body && !body.clip)
                 body = body.parent;
             const art = find(hook.view, "flyingCoverArt");
+            const lyr = find(hook.view, "lyricsContent");
             const scale = art && art.transform.length ? art.transform[0].xScale : 1;
-            samples.push([Math.round(t), body ? Math.round(body.width) : 0, body ? Math.round(body.height) : 0, art ? Math.round(art.x) : null, art ? Math.round(art.y) : null, art ? Math.round(72 * scale) : null]);
+            samples.push([Math.round(t), body ? Math.round(body.width) : 0, body ? Math.round(body.height) : 0, art ? Math.round(art.x) : null, art ? Math.round(art.y) : null, art ? Math.round(72 * scale) : null, lyr ? Math.round(lyr.y) : null]);
             if (t >= until)
                 running = false;
         }

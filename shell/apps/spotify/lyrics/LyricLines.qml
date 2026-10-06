@@ -129,6 +129,8 @@ Item {
         Item {
             id: content
 
+            objectName: "lyricsContent"
+
             width: parent.width
             y: -Math.round(scroll.value)
             height: column.y + column.height + 22 + footer.height + 120

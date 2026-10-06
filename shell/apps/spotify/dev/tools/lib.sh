@@ -134,7 +134,8 @@ scene_clock() {
 # The mock backend's clock runs: sets scene $1's position again right before its shot, early by
 # the wait after it plus the shot's own start (about 50 ms), so the shot lands on it.
 pin_clock() {
-  local ms pin=${PIN_MS:-300}
+  # 1200: a re-pinned clock can move the lyrics follow spring (0.5 s response), let it land
+  local ms pin=${PIN_MS:-1200}
   ms=$(scene_clock "$1")
   [[ $ms == off ]] && return
   ms=$((ms - pin - 50))

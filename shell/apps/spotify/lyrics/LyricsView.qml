@@ -21,6 +21,16 @@ Item {
 
     signal back
 
+    // Opening the view: follow again and stand on the current line at once
+    // (no scroll-in from a stale place), once the rows have laid out.
+    onShownChanged: {
+        if (shown)
+            Qt.callLater(() => {
+                lines.setFollow(true);
+                lines.place();
+            });
+    }
+
     // Keys while the lyrics are on screen; true when handled. Alt+[ and
     // Alt+] work in the search field too; the rest only outside it.
     function handleKey(event, inField) {

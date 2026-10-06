@@ -162,11 +162,11 @@ Scope {
     }
 
     // Harness hook: switch the mock account situation. A new situation starts
-    // with the network back, no backoff or request left from the last one,
-    // and Premium until a command answers otherwise.
+    // with the network back, no backoff left from the last one, and Premium
+    // until a command answers otherwise. Queued requests stay: their callers
+    // wait on them, and they answer from the new situation.
     function setMockScenario(name) {
         Mock.setScenario(name);
-        _mockQueue = [];
         backoffTimer.stop();
         backoffUntil = 0;
         _offlineStep = 0;

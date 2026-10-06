@@ -11,7 +11,7 @@
 # The mock (SPOTIFY_MOCK_DIR, default ~/isla-mocks/spotify-final) is served on MOCK_PORT
 # (8491) by compare.sh and frames.sh when nothing answers there, and stopped after.
 # Env: ISLA_SANDBOX (required here), SETTLE_MS (wait before the shot, 1200), PIN_MS (after the
-# position is re-set, 300), CLOSE_MS (after the reset, 450), SPOTIFY_COMPARE_DIR
+# position is re-set, 1200), CLOSE_MS (after the reset, 450), SPOTIFY_COMPARE_DIR
 # (/tmp/spotify-compare), ISLA_SANDBOX_CMD (isla-sandbox).
 # Scenes and their steps: scenes/*.steps (format in scenes/now-playing.steps); deferred scenes
 # are listed and skipped.

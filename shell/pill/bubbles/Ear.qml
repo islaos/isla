@@ -74,7 +74,8 @@ Item {
             t: 0,
             b: 32
         })
-    readonly property bool hovered: hover.hovered
+    readonly property bool hovered: hover.hovered && phase !== "out"
+    onHoveredChanged: host.updateHover()
 
     readonly property real neckWidth: reduced ? 0 : 18 * Geometry.clamp(tether.value, 0, 1)
     readonly property var gooRect: ({
@@ -199,8 +200,6 @@ Item {
 
     HoverHandler {
         id: hover
-
-        onHoveredChanged: ear.host.updateHover()
     }
 
     Accessible.role: Accessible.Button

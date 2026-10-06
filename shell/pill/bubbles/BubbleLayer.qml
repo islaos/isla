@@ -111,7 +111,6 @@ Item {
         bubbles = next;
         if (out.length > 0)
             leaving = leaving.concat(out);
-        updateHover();
     }
 
     function removeBubble(it) {
@@ -119,7 +118,6 @@ Item {
         if (Object.values(bubbles).includes(it))
             return;
         it.destroy();
-        updateHover();
     }
 
     function syncEars() {
@@ -144,7 +142,6 @@ Item {
         // not be chained back in.
         for (const it of gone)
             it.exit();
-        updateHover();
     }
 
     function chain(order) {
@@ -160,7 +157,6 @@ Item {
             deck.bubbles.swallowed();
         chain(earItems.filter(e => e !== it));
         it.destroy();
-        updateHover();
     }
 
     function clickEar(it) {
@@ -175,10 +171,10 @@ Item {
             open();
     }
 
-    // Also run whenever an item sinks, goes back or is destroyed: a
-    // destroyed hovered item never reports leaving.
+    // Also run whenever the item set changes: a destroyed hovered item
+    // never reports leaving.
     function updateHover() {
-        deck.bubbles.hovered = bubbleItems.some(b => b.hovered && !b.sinking) || earItems.some(e => e.hovered && e.phase !== "out");
+        deck.bubbles.hovered = bubbleItems.some(b => b.hovered) || earItems.some(e => e.hovered);
     }
 
     function rectOf(key) {
@@ -197,6 +193,8 @@ Item {
         return Geometry.trace(bubbleItems, earItems, m ? (m.width / (m.scale || 1) - width) / 2 : 0);
     }
 
+    onBubbleItemsChanged: updateHover()
+    onEarItemsChanged: updateHover()
     onHiddenChanged: {
         if (!hidden)
             restW = Qt.binding(() => shape.bodyWidth);

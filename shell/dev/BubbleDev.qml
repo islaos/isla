@@ -115,7 +115,13 @@ IpcHandler {
         d.bubbles.openCard(key);
         if (d.bubbles.cardKey !== key)
             return "refused";
-        it.freezeMorph(Math.max(0, Math.min(100, pct)) / 100);
+        // Smoothstep of the way, like the mock's frozen morph.
+        const k = Math.max(0, Math.min(100, pct)) / 100;
+        const e = k * k * (3 - 2 * k);
+        for (const [sp, from] of [[it.bw, it.miniW], [it.bh, 32], [it.br, 16]]) {
+            sp.snap();
+            sp.value = from + (sp.target - from) * e;
+        }
         return "ok";
     }
 

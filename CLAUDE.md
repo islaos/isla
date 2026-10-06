@@ -37,6 +37,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
+|`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|

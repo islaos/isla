@@ -7,6 +7,7 @@ import Quickshell
 // The island's only door to calendar data. The Calendário glance (row,
 // bubble mini, Agenda card, quick actions) and the meeting live glance
 // (calendar-final SPEC 5.1.1 and 6) read it; nothing here fetches anything.
+// docs/calendar-provider.md is the full contract.
 //
 // A calendar implementation fills it: it sets `backend` to an object with
 // the action functions below (join, snooze, decline, choose, openApp,

@@ -4,11 +4,18 @@ import qs.services.state
 
 // The rest form is the minimal pill, or the expanded composition while
 // Super+I pinned it (IslaState.pinned). The rest target is the first live
-// activity in the carousel, else Início in its rest form.
+// activity in the carousel, else Início in its rest form. Off screen after
+// a far jump, Início goes back to its rest form, so it never comes back
+// showing a stale flash.
 QtObject {
     id: home
 
     required property var deck
+
+    // Início's awake level in its rest form.
+    readonly property real restAwake: IslaState.pinned ? 1 : 0
+    // The crossfade between two upper layers, in place.
+    readonly property int swapMs: Theme.reducedMotion ? 140 : 220
 
     // The island shows its rest target in its rest form.
     readonly property bool atRest: {
@@ -22,7 +29,7 @@ QtObject {
     }
 
     // Wakes Início into its upper layer (growing pair 0.44 / 0.74), or
-    // rests it (shrinking pair 0.38 / 0.86).
+    // rests it (shrinking pair 0.38 / 0.86). Reduced motion snaps it.
     function wake(on) {
         const a = deck.awake;
         a.response = on ? 0.44 : 0.38;
@@ -31,7 +38,8 @@ QtObject {
     }
 
     // Início's form: "rest", "expanded" or "flash". Between two upper
-    // layers it crossfades in place (220 ms) while the width springs.
+    // layers the content crossfades in place (220 ms) while the pill
+    // springs to the new width (a jump to the same glance).
     function set(form) {
         const d = deck;
         if (form === "rest")
@@ -39,6 +47,7 @@ QtObject {
         if (d.upper !== form && d.awake.value > 0.05 && d.currentKey === "home") {
             d.upper = form;
             d.awake.target = 1;
+            d.jump(d.index, swapMs);
             return;
         }
         d.upper = form;
@@ -50,7 +59,8 @@ QtObject {
         return list.find(e => e.kind === "live") ?? list.find(e => e.key === "home") ?? null;
     }
 
-    // Back to the resting pill, crossfading (no slide through glances).
+    // Back to the resting pill, crossfading in place for 300 ms with the
+    // pill on its shrinking pairs (no slide through glances).
     function rest() {
         const d = deck;
         d.menu.hide();
@@ -58,24 +68,28 @@ QtObject {
         if (!t)
             return;
         if (d.currentKey !== t.key) {
-            if (t.key === "home")
+            if (t.key === "home") {
                 d.upper = "expanded";
-            d.awake.target = IslaState.pinned ? 1 : 0;
+                d.awake.target = restAwake;
+            }
+            d.localMove = true;
             d.jumpTo(t.key);
         } else if (t.key === "home") {
             set(IslaState.pinned ? "expanded" : "rest");
         }
     }
 
-    // Super+I on this monitor: pinning from another glance crossfades to
-    // Início first. Every monitor follows the setting (onPinnedChanged).
+    // Super+I (or the menu's Fixar) on this monitor, after the setting
+    // flipped: pinning from another glance crossfades to Início. Every
+    // monitor on Início follows the setting (onPinnedChanged).
     function pinHere() {
         const d = deck;
+        d.say(IslaState.pinned ? "Início expandido fixado" : "Início mínimo");
         if (!IslaState.pinned || d.currentKey === "home")
             return;
         d.upper = "expanded";
         d.awake.target = 1;
-        d.awake.snap();
+        d.localMove = true;
         d.jumpTo("home");
     }
 
@@ -83,8 +97,24 @@ QtObject {
         target: IslaState
 
         function onPinnedChanged() {
-            if (home.deck.currentKey === "home")
+            const d = home.deck;
+            d.idle.endFlash();
+            d.idle.hoverWoke = false;
+            if (d.currentKey === "home")
                 home.set(IslaState.pinned ? "expanded" : "rest");
+        }
+    }
+
+    readonly property Connections jumps: Connections {
+        target: home.deck
+
+        function onJumpingChanged() {
+            const d = home.deck;
+            if (d.jumping || d.currentKey === "home")
+                return;
+            d.upper = "expanded";
+            d.awake.target = home.restAwake;
+            d.awake.snap();
         }
     }
 }

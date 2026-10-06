@@ -1,7 +1,9 @@
 # Scenes of the group "Ao vivo" (mock src/scenes/live.js): calls and huddles, the meeting phases, the recording.
-# isladevcall live() is the mock's liveCall(slack, 312): a huddle 5:12 in. A WhatsApp call is ring + answer.
+# isladevcall live() is the mock's liveCall(slack, 312): a huddle 5:12 in. The mock's WhatsApp call
+# with Ana is ring whatsapp (a direct Slack huddle with Ana: the WhatsApp page reports no calls), then
+# answer (0:00) or live (5:12, the mock's liveCall(whatsapp, 312)).
 scene call-incoming
-ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+ipc isladevcall ring whatsapp Ana ""
 wait 1500
 
 scene huddle-incoming
@@ -11,7 +13,7 @@ ipc isladevcall ring slack Bruno "#plataforma"
 wait 1500
 
 scene call-ongoing
-ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+ipc isladevcall ring whatsapp Ana ""
 wait 800
 ipc isladevcall answer
 wait 1600
@@ -21,13 +23,14 @@ wait 500
 scroll 1
 wait 1200
 move 1280 1000
+wait 400
 ipc isladevstate idleNow DP-2
 wait 1200
 
 scene call-mute
-ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+ipc isladevcall ring whatsapp Ana ""
 wait 600
-ipc isladevcall answer
+ipc isladevcall live
 wait 1200
 move @pill
 click right
@@ -37,9 +40,9 @@ click
 wait 800
 
 scene call-bubble
-ipc isladevcall ring whatsapp Ana "Chamada de voz do WhatsApp"
+ipc isladevcall ring whatsapp Ana ""
 wait 600
-ipc isladevcall answer
+ipc isladevcall live
 wait 1200
 move @pill
 drag @pill @pill/0,52 520

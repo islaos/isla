@@ -1,1 +1,2 @@
 # Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status matched, partial, not matched, unsupported).
+meet-ended	partial	(c) the note matches in height and layout (padding 18, 17 px glyph box, gap 8); Qt draws "Reunião encerrada, 32 min" at 13.5 px 4 px narrower than the browser (body 224 vs 228), while "Chamada encerrada, 5 min" in the same component matches

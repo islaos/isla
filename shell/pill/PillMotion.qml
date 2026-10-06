@@ -1,5 +1,6 @@
 // The island body's width, height and radius springs, and when the glance pager drives them directly.
 import QtQuick
+import qs.services.state
 import qs.ui
 
 // The pill chases the activity on screen with the growing pairs (width
@@ -32,6 +33,21 @@ QtObject {
     onCurrentChanged: {
         growing = current !== null && current !== pager && current.name !== "huddle-ring";
         startMorph();
+    }
+
+    // An ear went back behind the island (gestures SPEC 2.5): a 2 to 3 px
+    // swell from +90 px/s of width velocity. The morph stops the springs
+    // following the pager so the kick plays out.
+    readonly property Connections swallows: Connections {
+        target: motion.deck ? motion.deck.bubbles : null
+
+        function onSwallowed() {
+            if (Theme.reducedMotion)
+                return;
+            motion.startMorph();
+            widthSpring.velocity += 90;
+            widthSpring.driver.running = true;
+        }
     }
 
     readonly property Connections jumps: Connections {

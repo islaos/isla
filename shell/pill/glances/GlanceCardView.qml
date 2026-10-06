@@ -31,10 +31,19 @@ Activity {
     Connections {
         target: view.deck
 
+        // Deck.open sets openEntry before openView: catch either order.
         function onOpenEntryChanged() {
-            if (view.deck.openView === "glance" && view.deck.openEntry)
-                view.entry = view.deck.openEntry;
+            view.take();
         }
+
+        function onOpenViewChanged() {
+            view.take();
+        }
+    }
+
+    function take() {
+        if (deck.openView === "glance" && deck.openEntry)
+            entry = deck.openEntry;
     }
 
     Loader {

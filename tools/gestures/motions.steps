@@ -44,7 +44,7 @@ hyprkw workspace "2,monitor:DP-2,persistent:true"
 hyprkw workspace "4,monitor:DP-2,persistent:true"
 hyprkw workspace "5,monitor:DP-2,persistent:true"
 hyprkw workspace "6,monitor:DP-2,persistent:true"
-wait 600
+wait 2000
 trace
 hypr workspace 4
 wait 2500

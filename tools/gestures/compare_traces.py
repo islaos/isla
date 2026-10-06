@@ -82,8 +82,13 @@ def movements(s):
 
 
 def released(s, start):
-    """The last pressed frame before the pointer lets go, from `start` on, or None."""
-    return next((i - 1 for i in range(max(1, start), len(s)) if s[i - 1][2] and not s[i][2]), None)
+    """The last pressed frame before the pointer lets go, from `start` on; when the pointer was
+    already let go by `start` (the subject only moves after the release), the last pressed frame
+    before it; None without any press."""
+    after = next((i - 1 for i in range(max(1, start), len(s)) if s[i - 1][2] and not s[i][2]), None)
+    if after is not None:
+        return after
+    return next((i for i in range(min(start, len(s) - 1), -1, -1) if s[i][2]), None)
 
 
 def segment(s, n, align, window):

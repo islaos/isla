@@ -11,7 +11,7 @@ slow_linters = ["qmllint", "clippy"]
 
 # Cargo crates for clippy and rustfmt. The flake builds the clippy report
 # offline (scripts/quality/clippy.nix) and passes it in.
-rust_crates = ["packages/isla-files"]
+rust_crates = ["packages/isla-files", "packages/isla-calendar"]
 
 # Quickshell resolves `import qs.<dir>` to the config directory: qmllint gets
 # a copy of shell/ as module `qs`, with a qmldir per directory.

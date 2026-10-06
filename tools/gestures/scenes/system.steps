@@ -1,0 +1,95 @@
+# Scenes of the group "Apps e sistema" (mock src/scenes/system.js): apps, launcher, two monitors, keyboard, reduced motion, screen reader.
+# The dock's WhatsApp button, measured on shots/open-home.png: 1102,215. Keys go through the IPC their binds call.
+scene app-dock
+move @pill
+click
+wait 900
+move 1102 215
+click
+wait 1500
+
+scene app-dock-bubbles
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @pill
+click
+wait 1300
+move 1102 215
+click
+wait 2200
+key Escape
+wait 1800
+ipc isla openWhatsApp
+wait 1500
+
+scene app-key
+ipc isla openSpotify
+wait 1500
+
+scene app-notif-ear
+ipc isla openSlack
+wait 1500
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1200
+
+scene launcher
+ipc isladevbubble detach DP-2 timer
+wait 600
+glance weather
+wait 600
+ipc isla openLauncher
+wait 900
+
+scene two-monitors
+ipc isla glanceNext
+wait 1600
+twomon
+
+scene two-monitors-sync
+ipc isladevstate setPref sync '"sync"'
+ipc isla glanceNext
+wait 1500
+hypr focusmonitor DP-4
+ipc isla glanceNext
+wait 1500
+twomon
+
+# The mock's frame also shows the keyboard focus ring, which only real keyboard focus draws.
+scene keyboard-only
+ipc isla glanceNext
+wait 600
+ipc isla glanceNext
+wait 600
+ipc isla glanceOpen
+wait 1100
+key Escape
+wait 900
+ipc isla glanceMenu
+wait 900
+key Escape
+wait 600
+ipc isla glanceDetach
+wait 1200
+
+scene reduced-motion
+ipc isladevstate setPref reducedMotion true
+move @pill
+wait 300
+scroll 1
+wait 1000
+scroll 1
+wait 1000
+click
+wait 1600
+key Escape
+wait 800
+
+# The announcements ("Calendário, 2 de 5", ...) are in deckState's "said", not in the shot.
+scene screen-reader
+ipc isla glanceNext
+wait 1300
+ipc isla glanceOpen
+wait 1800
+key Escape
+wait 1000

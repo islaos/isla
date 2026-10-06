@@ -8,4 +8,5 @@ Scope {
     DeckDev {}
     StateDev {}
     NotifyDev {}
+    TraceDev {}
 }

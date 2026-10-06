@@ -1,0 +1,5 @@
+# Run before every scene, after the reset: the mock's world (src/content/data.js), so each glance has its data.
+ipc isladevmedia play "Maré Alta" "Os Vagalumes"
+ipc isladevweather fake
+ipc isladevcal fill
+ipc isladevtimer start 252 Chá

@@ -1,0 +1,56 @@
+# Scenes of the group "Repouso e expansão" (mock src/scenes/rest.js): rest, hover, Super+I, idle return, workspace flash.
+scene rest
+wait 300
+
+scene hover-nothing
+move @pill
+wait 900
+
+scene hover-custom
+ipc isladevstate setPref hover '"expand"'
+ipc isladevstate setPref expandWith '["media","event","weather"]'
+move @pill
+wait 900
+
+# Super+I is bound to `isla togglePinned` (modules/hyprland.conf; the sandbox has no binds).
+scene super-i
+ipc isla togglePinned
+wait 900
+
+# The real 8 s timer, not isladevstate idleNow: this scene is the idle return.
+scene idle-collapse
+glance weather
+move @pill
+wait 900
+move 1280 1000
+wait 8000
+wait 900
+
+scene idle-guards
+glance timer
+move @pill
+wait 800
+move 1280 1000
+wait 9000
+
+# The shot lands inside the 1.2 s flash, like the mock's frozen end.
+scene ws-flash
+hypr workspace 3
+wait 500
+
+scene ws-flash-glance
+glance calendar
+wait 700
+hypr workspace 4
+wait 500
+
+scene ws-strip
+ipc isladevstate setPref workspaces true
+wait 600
+hypr workspace 3
+wait 600
+
+scene ws-indicator
+ipc isladevstate setPref workspaces true
+ipc isladevstate setPref wsNumber true
+wait 600

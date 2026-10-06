@@ -1,0 +1,106 @@
+# Named motions for trace-shell.sh and compare_traces.py: "motion NAME SUBJECT MOCK_SCENE MOCK_SEG SHELL_SEG".
+# SUBJECT is the shape compared: pill, bubble:KEY or ear (the newest). MOCK_SCENE is played by
+# trace-mock.sh; *_SEG picks the Nth movement of the subject in each trace (1 = the first one after
+# a still moment). Steps (lib/steps.sh) before "trace" set the scene up untraced, the rest is traced.
+
+motion drag-settle pill drag-settle 1 1
+move @pill
+wait 400
+trace
+drag @pill @pill/-68,0 420
+wait 1500
+
+motion wheel pill wheel 1 1
+move @pill
+wait 400
+trace
+scroll 1
+wait 1200
+
+motion click-open pill open-home 1 1
+move @pill
+wait 400
+trace
+click
+wait 1500
+
+motion idle-collapse pill idle-collapse 1 1
+glance weather
+move @pill
+wait 900
+move 1280 1000
+trace
+wait 9500
+
+motion ws-flash pill ws-flash 1 1
+trace
+hypr workspace 3
+wait 2500
+
+motion bubble-detach pill bubble-detach 1 1
+glance timer
+move @pill
+wait 400
+trace
+drag @pill @pill/0,48 520
+wait 1500
+
+motion bubble-open bubble:timer bubble-open 1 1
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:timer
+wait 400
+trace
+click
+wait 1200
+
+motion bubble-close bubble:timer bubble-close 1 1
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+ipc isladevbubble open DP-2 timer
+wait 900
+trace
+key Escape
+wait 1200
+
+motion bubble-merge pill bubble-merge 1 1
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+move @bubble:media
+wait 400
+trace
+drag @bubble:media @bubble:media/9,0 560
+wait 1500
+
+motion ear-enter ear notif-open-view 1 1
+glance timer
+move @pill
+click
+wait 900
+move 1280 1000
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1500
+
+motion ear-exit ear notif-open-view 2 2
+glance timer
+move @pill
+click
+wait 900
+move 1280 1000
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 6000
+
+motion notif-in pill notif-rest 1 1
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1500
+
+motion notif-out pill notif-rest 2 2
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 7000

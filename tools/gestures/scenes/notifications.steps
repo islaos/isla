@@ -1,0 +1,101 @@
+# Scenes of the group "Notificações e faixa" (mock src/scenes/notifications.js): temporary glances, ears, Pendentes, the track peek.
+# The mock freezes a notification's ring at 60 % (2 s of its 5 s) and the ear held, entering or leaving.
+scene notif-rest
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 2000
+
+scene notif-expanded
+ipc isla togglePinned
+wait 900
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 2000
+
+scene notif-glance
+glance calendar
+wait 600
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 2000
+
+scene notif-open-view
+glance timer
+move @pill
+click
+wait 900
+move 1280 1000
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1200
+
+# Mid entrance: about 45 % out from behind the edge, the neck still holding.
+scene ear-enter
+glance timer
+move @pill
+click
+wait 900
+move 1280 1000
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 120
+
+# Mid exit: hold 4 s after the 520 ms entrance, then about 150 ms of the way back.
+scene ear-exit
+glance timer
+move @pill
+click
+wait 900
+move 1280 1000
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 4650
+
+scene notif-bubbles
+ipc isladevbubble detach DP-2 timer
+ipc isladevbubble detach DP-2 media
+wait 900
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 2000
+
+scene notif-keep
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1300
+move @pill
+drag @pill @pill/110,0 500
+wait 1000
+glance pending
+wait 900
+
+# Frozen mid flick in the mock (lifted and fading): the pointer holds 20 px up.
+scene notif-dismiss
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1400
+move @pill
+draghold @pill @pill/0,-20 150
+wait 30
+
+scene notif-click
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1300
+move @pill
+click
+wait 900
+
+# Ana's 5 s run out off screen (to Pendentes) while the Slack one is on screen.
+scene notif-stack
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1500
+ipc isladevnotif notify slack "#plataforma" "Bruno: build verde no main, staging liberado"
+wait 3700
+
+scene pending
+ipc isladevnotif pendingFill 3
+wait 300
+glance pending
+move @pill
+wait 500
+click
+wait 900
+
+scene track-peek
+ipc isladevnotif peek "Vento Sul" "Os Vagalumes"
+wait 1500
+
+scene track-peek-rest
+ipc isladevnotif peek "Vento Sul" "Os Vagalumes"
+wait 1500

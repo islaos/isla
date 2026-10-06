@@ -1,0 +1,116 @@
+# Scenes of the group "Glances" (mock src/scenes/glances.js): drag, wheel, opening each glance, closing, the timer.
+# A glance is 110 px of drag; dragging left (x decreasing) goes to the next glance.
+scene drag-mid
+move @pill
+wait 400
+draghold @pill @pill/-44,0 500
+wait 80
+
+scene drag-settle
+move @pill
+wait 400
+drag @pill @pill/-68,0 420
+wait 1200
+
+scene wheel
+move @pill
+wait 400
+scroll 1
+wait 550
+scroll 1
+wait 550
+scroll 1
+wait 550
+scroll 1
+wait 900
+
+scene open-home
+move @pill
+wait 400
+click
+wait 900
+
+# The Notifications header's expand button, measured on shots/open-home.png (panel at its SPEC numbers).
+scene panel-notifications
+ipc isladevnotif pendingFill 1
+move @pill
+click
+wait 900
+move 1393 320
+click
+wait 900
+
+scene open-calendar
+glance calendar
+move @pill
+wait 400
+click
+wait 900
+
+scene open-timer
+glance timer
+move @pill
+wait 400
+click
+wait 900
+
+scene open-media
+glance media
+move @pill
+wait 400
+click
+wait 900
+
+scene open-weather
+glance weather
+move @pill
+wait 400
+click
+wait 900
+
+# Esc, a click outside, then a push up of 40 px on the open card: each closes back to Calendário.
+scene close
+glance calendar
+move @pill
+click
+wait 900
+key Escape
+wait 1100
+move @pill
+click
+wait 1100
+move 1660 560
+click
+wait 1100
+move @pill
+click
+wait 1100
+drag @pill @pill/0,-40 400
+wait 900
+
+scene timer-start
+ipc isladevtimer idle
+glance timer
+move @pill
+wait 400
+click right
+wait 700
+move @qa:0
+click
+wait 1500
+
+scene timer-done
+ipc isladevtimer start 4 Chá
+glance timer
+move @pill
+wait 600
+ipc isladevtimer finish
+wait 1200
+
+scene timer-done-away
+ipc isladevtimer start 4 Chá
+glance weather
+move @pill
+wait 600
+ipc isladevtimer finish
+wait 1500

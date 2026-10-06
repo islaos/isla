@@ -191,17 +191,23 @@ QtObject {
         return layer ? layer.trace() : [];
     }
 
-    // A bubbled live activity that ended leaves its bubble.
+    // A bubbled glance whose def became unavailable (a call that ended, a
+    // player that stopped) leaves its bubble. One tick later: `list` feeds
+    // the composition this reacts to, so writing it here would loop.
+    function dropGone() {
+        const gone = list.filter(b => !deck.defOf(b) || !deck.defOf(b).available);
+        if (gone.length === 0)
+            return;
+        if (gone.some(b => b.key === cardKey))
+            cardKey = "";
+        list = list.filter(b => !gone.includes(b));
+    }
+
     readonly property Connections lives: Connections {
         target: state.deck
 
         function onComposedChanged() {
-            const gone = state.list.filter(b => !state.deck.defOf(b) || !state.deck.defOf(b).available);
-            if (gone.length === 0)
-                return;
-            if (gone.some(b => b.key === state.cardKey))
-                state.cardKey = "";
-            state.list = state.list.filter(b => !gone.includes(b));
+            Qt.callLater(state.dropGone);
         }
     }
 }

@@ -1,11 +1,13 @@
 // A web app's page: the WebEngineView its WebApp creates once, wired to it, with the mouse's side buttons.
 import QtQuick
 import QtWebEngine
+import qs.services.state
 
 // The one page of a web app (WebApp.attach creates it), moved between the
 // monitors' frames (WebFrame), which set its zoom. Everything the page asks
 // for goes to its app: permissions, file dialogs, new windows, navigation,
-// the injected script's console messages and the title.
+// the injected script's console messages and the title. The shared zoom
+// keys' messages (/apps/web/js/zoom.js) step the app's saved zoom instead.
 WebEngineView {
     id: page
 
@@ -31,7 +33,13 @@ WebEngineView {
     onDesktopMediaRequested: request => app.chooseDesktopMedia(request)
     // The site's own console chatter stays out of the shell's log; with a
     // handler connected the engine no longer prints it.
-    onJavaScriptConsoleMessage: (level, message, line, source) => app.pageMessage(message)
+    onJavaScriptConsoleMessage: (level, message, line, source) => {
+        const step = /^isla:zoom:(in|out|reset)$/.exec(message);
+        if (step)
+            IslaState.zoomApp(app.appId, step[1]);
+        else
+            app.pageMessage(message);
+    }
     onTitleChanged: app.pageTitle(title)
     // Aborted loads (-3, a newer navigation took over) are not failures.
     onLoadingChanged: request => {

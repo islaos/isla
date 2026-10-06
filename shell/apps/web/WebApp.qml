@@ -49,6 +49,9 @@ Singleton {
     property string popupTitle
     property size popupSize
     property bool popupGuardsLinks: false
+    // Text size on top of the monitor scale (IslaState's saved zoom for
+    // this app); the view grows with it (WebAppView).
+    property real zoom: 1
 
     readonly property string homeHost: WebPage.hostOf(home)
     readonly property string dataDir: (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/isla/" + appId
@@ -72,8 +75,9 @@ Singleton {
     readonly property alias pickRequest: fileRequests.pickRequest
     readonly property alias pickMultiple: fileRequests.pickMultiple
 
-    // The injected script's console messages ("isla:..."), the page title
-    // and each finished load, for the app to read.
+    // The injected script's console messages ("isla:...") but the zoom
+    // keys' (AppWebView handles those), the page title and each finished
+    // load, for the app to read.
     signal pageMessage(string message)
     signal pageTitle(string title)
     signal pageLoaded

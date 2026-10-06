@@ -7,9 +7,11 @@ import Quickshell.Io
 
 // An app's style and behavior as partial files under `dir` (css/*.css and
 // js/*.js, relative to the shell), read in the order listed and joined into
-// the one stylesheet and the one script the page gets. Either stays "" until
-// all of its files are read, so a page never gets half of it. A changed file
-// is read again and applies live (WebApp.restyle, WebApp.rerunBehavior).
+// the one stylesheet and the one script the page gets. A name starting with
+// "/" is relative to the shell instead, for partials the apps share
+// ("/apps/web/js/zoom.js"). Either stays "" until all of its files are
+// read, so a page never gets half of it. A changed file is read again and
+// applies live (WebApp.restyle, WebApp.rerunBehavior).
 //
 // The JS partials are the statements of one function: the script wraps them
 // in an arrow function run at once, so they share its scope (constants and
@@ -46,7 +48,7 @@ Scope {
         FileView {
             required property string modelData
 
-            path: Quickshell.shellPath(root.dir + "/" + modelData)
+            path: Quickshell.shellPath(modelData.startsWith("/") ? modelData.slice(1) : root.dir + "/" + modelData)
             watchChanges: true
             onFileChanged: reload()
         }

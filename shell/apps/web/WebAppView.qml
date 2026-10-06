@@ -6,8 +6,11 @@ import qs.services.state
 
 // A web app inside the island (WhatsAppView, SlackView), opened from IPC.
 // The pill grows to the app's size on a 1440p monitor, scaled with the
-// monitor's logical height but never narrower than `minWidth`, and the page
-// is zoomed by `zoom` (that scale unless the app says otherwise).
+// monitor's logical height but never narrower than `minWidth`. The page
+// zoom is that scale times the app's saved zoom (`app.zoom`, Ctrl+= /
+// Ctrl+- / Ctrl+0 in the view). Zoom only makes things bigger: the view
+// grows with it so the page keeps the same layout width, never a narrower
+// page with scroll bars.
 //
 // The page itself belongs to the app's singleton: showing this activity
 // moves it into this monitor's frame. Esc stays with the page (it closes
@@ -26,9 +29,16 @@ Activity {
     // Keeps the page's square corners inside the rounded bottom corners
     // (an inset of at least radius * (1 - 1/sqrt 2)).
     readonly property int inset: 10
-    property real zoom: factor
     // Room left of the page, for what the app puts there (Slack's rail).
     property int railWidth: 0
+    // The page's layout width in CSS pixels, the same at every zoom.
+    readonly property int pageWidth: baseWidth - 2 * inset
+    readonly property int maxWidth: Math.round(output.width * 0.9)
+    // The window under the view also holds the picker tray; both fit.
+    readonly property int maxHeight: Math.round(output.height * 0.8)
+    // Past the widest view the monitor allows, the zoom stops growing.
+    readonly property real zoom: Math.min(factor * app.zoom, (maxWidth - 2 * inset - railWidth) / pageWidth)
+    readonly property int fitWidth: Math.ceil(pageWidth * zoom) + 2 * inset
     readonly property alias frame: frameItem
 
     priority: 95
@@ -41,8 +51,10 @@ Activity {
     keyboard: true
     radius: 28
     wanted: app.screen === output.name && app.pendingFile === null
-    implicitWidth: Math.round(baseWidth * factor)
-    implicitHeight: Math.round(baseHeight * factor)
+    implicitWidth: fitWidth + railWidth
+    // Taller in step; past the monitor's limit the page scrolls vertically
+    // inside the app, as it always does.
+    implicitHeight: Math.min(maxHeight, Math.round(fitWidth * baseHeight / baseWidth))
     // A click outside the island also cancels the picker.
     onDismissRequested: {
         app.answerPick(null);

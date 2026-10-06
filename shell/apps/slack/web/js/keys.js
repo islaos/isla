@@ -1,5 +1,5 @@
 /*
- * Keys: Ctrl+B folds the sidebar, then workspace switching and zoom.
+ * Keys: Ctrl+B folds the sidebar, then workspace switching (zoom is the shared web/js/zoom.js).
  */
 const plainCtrl = event => event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
 
@@ -34,27 +34,8 @@ const teamKey = event => {
     return false;
 };
 
-// Ctrl+= / Ctrl++ / Ctrl+- / Ctrl+0 zoom the view, like a browser;
-// the shell owns the zoom (it is saved), so it is only told.
-const zoomKey = event => {
-    if (event.ctrlKey && !event.altKey && !event.metaKey) {
-        const step = ["=", "+"].includes(event.key) || event.code === "NumpadAdd" ? "in"
-            : event.key === "-" || event.code === "NumpadSubtract" ? "out"
-            : event.key === "0" || event.code === "Numpad0" ? "reset" : "";
-        if (step) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            console.info(`isla:zoom:${step}`);
-        }
-    }
-};
-
 // The first key family that takes the event ends it.
-const onKeydown = event => {
-    if (foldKey(event) || teamKey(event))
-        return;
-    zoomKey(event);
-};
+const onKeydown = event => foldKey(event) || teamKey(event);
 
 // Capture on window runs before Slack's own handlers (and before the
 // composer takes Ctrl+B as bold).

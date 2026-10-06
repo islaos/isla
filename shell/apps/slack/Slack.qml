@@ -16,11 +16,11 @@ import qs.services.state
 // reshapes it (the folding sidebar card, the Home / DMs / Activity tabs and
 // the workspace switcher on it, recent conversations in the header while
 // folded, the thread as a sheet, the status menu behind the avatar, the
-// mouse's side buttons on Slack's history arrows); their partials are under
-// web/, in the order below. Slack's own windows (huddles) stay in this
-// profile, with the microphone, the camera and screen sharing. Every
-// signed-in workspace lives in the one page, Slack's client keeps them all
-// connected: SlackView draws their rail from `teams`.
+// mouse's side buttons on Slack's history arrows, the shared zoom keys);
+// their partials are under web/, in the order below. Slack's own windows
+// (huddles) stay in this profile, with the microphone, the camera and
+// screen sharing. Every signed-in workspace lives in the one page, Slack's
+// client keeps them all connected: SlackView draws their rail from `teams`.
 WebApp {
     id: root
 
@@ -38,7 +38,8 @@ WebApp {
     })};`
     earlyScript: SlackPage.clientMarker
     styles: ["css/base.css", "css/frame.css", "css/sidebar.css", "css/activity.css", "css/conversation.css", "css/messages.css", "css/thread-sheet.css", "css/menus.css", "css/island.css", "css/motion.css"]
-    scripts: ["js/core.js", "js/teams.js", "js/drawer.js", "js/recents.js", "js/status-menu.js", "js/history.js", "js/sync.js", "js/keys.js", "js/start.js"]
+    scripts: ["js/core.js", "js/teams.js", "js/drawer.js", "js/recents.js", "js/status-menu.js", "js/history.js", "js/sync.js", "js/keys.js", "/apps/web/js/zoom.js", "js/start.js"]
+    zoom: IslaState.slackZoom
     // Huddles need the microphone, the camera and, to share a screen, the
     // desktop (asked after the source is chosen, see chooseDesktopMedia).
     permissions: [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.DesktopVideoCapture, WebEnginePermission.PermissionType.DesktopAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite]
@@ -64,9 +65,8 @@ WebApp {
 
     // The script reports through console messages: "isla:others:N" for the
     // other workspaces' mentions, "isla:teams:<json>" for the workspaces,
-    // "isla:zoom:in|out|reset" for the view, "isla:folded:N" for the
-    // sidebar, "isla:pref:<key>:N" for the island toggles in its status
-    // menu and "isla:quit" from that menu's Quit.
+    // "isla:folded:N" for the sidebar, "isla:pref:<key>:N" for the island
+    // toggles in its status menu and "isla:quit" from that menu's Quit.
     onPageMessage: message => {
         let m = /^isla:others:(\d+)$/.exec(message);
         if (m) {
@@ -76,11 +76,6 @@ WebApp {
         }
         if (message.startsWith("isla:teams:")) {
             teams = SlackPage.parseTeams(message.slice(11)) ?? teams;
-            return;
-        }
-        m = /^isla:zoom:(in|out|reset)$/.exec(message);
-        if (m) {
-            IslaState.zoomSlack(m[1]);
             return;
         }
         m = /^isla:folded:([01])$/.exec(message);

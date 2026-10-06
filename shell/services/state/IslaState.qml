@@ -45,21 +45,25 @@ Singleton {
     readonly property bool slackFolded: saved.slackFolded
     readonly property bool slackPillCount: saved.slackPillCount
     readonly property bool slackChannelBanners: saved.slackChannelBanners
-    // Text size in the Slack view on top of the monitor scale, changed with
-    // Ctrl+= / Ctrl+- / Ctrl+0 there. The view grows with it (SlackView).
+    // Text size in a web app's view (Slack, WhatsApp) on top of the monitor
+    // scale, changed with Ctrl+= / Ctrl+- / Ctrl+0 there. The view grows
+    // with it (WebAppView). Saved as "<appId>Zoom".
     readonly property real slackZoom: saved.slackZoom
+    readonly property real whatsappZoom: saved.whatsappZoom
 
-    function zoomSlack(step) {
+    // `step` is "in", "out" or "reset" (back to the app's default).
+    function zoomApp(appId, step) {
+        const key = appId + "Zoom";
         const steps = [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2];
-        let i = steps.findIndex(s => s >= saved.slackZoom - 0.001);
+        let i = steps.findIndex(s => s >= saved[key] - 0.001);
         if (i < 0)
             i = steps.length - 1;
         if (step === "reset")
-            saved.slackZoom = 1.4;
+            saved[key] = appId === "slack" ? 1.4 : 1;
         else if (step === "in")
-            saved.slackZoom = steps[Math.min(steps.length - 1, i + 1)];
+            saved[key] = steps[Math.min(steps.length - 1, i + 1)];
         else
-            saved.slackZoom = steps[Math.max(0, i - 1)];
+            saved[key] = steps[Math.max(0, i - 1)];
     }
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.

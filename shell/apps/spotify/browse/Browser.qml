@@ -1,15 +1,19 @@
-// Spotify search and library browser, with drill-in pages for albums, artists and playlists.
+pragma ComponentBehavior: Bound
+// Spotify browser: the search field, the tabs or type filters, and one list of pages with drill-ins.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.browse.results
 import qs.ui
 import "selection.js" as Selection
+import "pages.js" as Pages
+import "browse-keys.js" as BrowseKeys
 
-// Search and library. A search field on top, the lists as tabs under it,
-// and one list that can drill into albums, artists and your own playlists
-// (each drill is a page on a stack; Left or Esc pops it). Keys arrive
-// through `keyHandler` (set by SpotifyView) so the field and the list share
-// one keyboard model.
+// 580 x 380: the field (52), the bar (34: tabs Home / Playlists / Liked /
+// Recent / Queue, type filters while a query is typed, or the drill header)
+// and the 564 x 288 list pane at (8, 92). The view puts the mini player
+// under it. Each drill-in is a page on a stack keeping its selection and
+// scroll. Keys arrive through `keyHandler` (the view's model) from the
+// field; `handleKey` takes the browse-only keys first.
 Item {
     id: browser
 
@@ -17,90 +21,73 @@ Item {
     // function(event, inField) -> bool, owned by the view.
     property var keyHandler: null
 
-    readonly property int searchHeight: 52
-    readonly property int tabsHeight: 30
-    readonly property int rowHeight: 46
-    readonly property int visibleRows: 6
+    property string section: "home"
+    property string filter: "all"
+    property int selected: -1
+    property bool byKeyboard: true
+    // Isla's queue index to select once the rows follow a reorder.
+    property int pendingQueued: -1
 
-    readonly property var sections: [
-        { id: "search", label: "Search" },
-        { id: "playlists", label: "Playlists" },
-        { id: "liked", label: "Liked Songs" },
-        { id: "queue", label: "Queue" },
-        { id: "devices", label: "Devices" }
-    ]
-    property string section: "search"
     readonly property var page: pages.page
-    readonly property var rows: pages.rows
+    readonly property var rows: page && page.kind === "queue" ? Pages.queueRows(pages.rows, Spotify.queuedByYou) : pages.rows
     readonly property int depth: pages.depth
     readonly property var selectedRow: selected >= 0 && selected < rows.length ? rows[selected] : null
-    property int selected: -1
     readonly property string query: field.text.trim()
     readonly property bool inField: field.inputFocused
 
     // Emitted after Enter or a click started something.
     signal played
 
-    implicitHeight: searchHeight + tabsHeight + 6 + visibleRows * rowHeight
+    implicitHeight: 380
 
-    function rootSpec(sec) {
-        if (sec === "search")
-            return query === "" ? { key: "recent", kind: "recent" } : { key: "search:" + query, kind: "search", arg: query };
-        return { key: sec, kind: sec };
+    function root() {
+        pages.open(Pages.rootSpec(section, filter, query, Spotify.contextUri), true);
+        selected = -1;
+        results.scrollTo(0, true);
+        results.swap(0);
     }
 
     function reset(sec) {
         section = sec;
-        const p = pages.make(rootSpec(sec));
-        pages.replace(p);
-        selected = -1;
-        pages.load(p, p.kind === "queue" || p.kind === "devices");
-        results.swap(0);
+        if (field.text !== "")
+            field.text = "";
+        root();
     }
 
-    // Queue and devices go stale the moment you leave them; reload on entry.
     function setSection(sec) {
-        if (sec !== section || depth !== 1 || sec === "queue" || sec === "devices")
+        if (sec !== section || depth !== 1 || query !== "" || sec === "queue")
             reset(sec);
     }
 
+    function cycleSection(delta) {
+        reset(Pages.cycle(Pages.TABS, section, delta));
+    }
+
+    function setFilter(id) {
+        filter = id;
+        root();
+    }
+
     function refreshLive() {
-        if (depth === 1 && (section === "queue" || section === "devices"))
+        if (depth === 1 && section === "queue" && query === "")
             pages.load(page, true);
     }
 
-    function cycleSection(delta) {
-        let at = 0;
-        for (let i = 0; i < sections.length; i++)
-            if (sections[i].id === section)
-                at = i;
-        reset(sections[(at + delta + sections.length) % sections.length].id);
-    }
-
-    function selectFirst() {
-        const i = Selection.first(rows);
-        if (i >= 0)
-            select(i);
-        else
-            selected = -1;
-    }
-
-    function select(i) {
+    function select(i, keyboard) {
         selected = i;
-        results.positionAt(i);
-        if (i >= rows.length - 4)
-            pages.loadMore();
+        byKeyboard = keyboard;
+        if (keyboard)
+            results.ensureVisible(i);
     }
 
     function move(delta) {
-        if (rows.length === 0)
-            return;
         const i = Selection.step(rows, selected, delta);
         if (i >= 0)
-            select(i);
+            select(i, true);
     }
 
-    // Enter: play the selected row, or retry a page that failed to load.
+    // Enter: play the row (Isla's queued rows play now and leave the
+    // list), open it when it has nothing to play, or retry a failed page.
     function activate(index) {
         if (page && page.error !== "") {
             pages.load(page, true);
@@ -110,28 +97,51 @@ Item {
         const row = rows[at];
         if (!row)
             return false;
-        if (Spotify.activate(row)) {
-            played();
-            return true;
+        if (row.inQueue !== undefined) {
+            Spotify.play({ uris: [row.uri] });
+            Spotify.queueRemove(row.inQueue);
+        } else if (!Spotify.activate(row)) {
+            return open(at);
         }
-        return open(at);
+        played();
+        return true;
+    }
+
+    // A Home card: open its page, or play it (Liked Songs).
+    function pickCard(card) {
+        if (card.open)
+            openPage(card.open.kind, card.open);
+        else if (Spotify.activate(card))
+            played();
     }
 
     function queueSelected() {
         const row = selectedRow;
-        if (row && row.queueable)
-            Spotify.addToQueue(row);
+        if (!row || !row.queueable)
+            return;
+        if (query !== "")
+            tabs.flashCount();
+        Spotify.addToQueue(row);
+        results.flashRow(selected);
     }
 
     function open(index) {
         const row = rows[index];
-        if (!row || !row.open)
+        return row && row.open ? openPage(row.open.kind, row.open) : false;
+    }
+
+    // Pushes the page of an album, artist, playlist or show; arg is a
+    // row's `open` ({ id, uri, title, image }).
+    function openPage(kind, arg) {
+        if (!arg || !arg.id)
             return false;
-        page.lastSelected = selected;
-        const p = pages.make({ key: row.open.kind + ":" + row.open.id, kind: row.open.kind, arg: row.open }, row.open.title);
-        pages.push(p);
+        if (page) {
+            page.lastSelected = selected;
+            page.scrollY = results.scrollY;
+        }
+        pages.open(Pages.drillSpec(kind, arg), false);
         selected = -1;
-        pages.load(p, false);
+        results.scrollTo(0, true);
         results.swap(1);
         return true;
     }
@@ -141,10 +151,8 @@ Item {
             return false;
         pages.pop();
         results.swap(-1);
-        if (page.lastSelected >= 0)
-            select(page.lastSelected);
-        else
-            selectFirst();
+        results.scrollTo(page.scrollY, true);
+        select(page.lastSelected < rows.length ? page.lastSelected : -1, true);
         return true;
     }
 
@@ -156,46 +164,64 @@ Item {
         field.text = "";
     }
 
-    onQueryChanged: searchDebounce.restart()
+    function moveQueued(delta) {
+        const row = selectedRow;
+        if (!row || row.inQueue === undefined)
+            return false;
+        pendingQueued = Math.max(0, Math.min(Spotify.queuedByYou.length - 1, row.inQueue + delta));
+        if (pendingQueued !== row.inQueue)
+            Spotify.queueMove(row.inQueue, delta);
+        return true;
+    }
+
+    function removeSelected() {
+        results.removeAt(selected);
+    }
+
+    // Browse-only keys (browse-keys.js), ahead of the view's key model.
+    function handleKey(event, inField) {
+        return BrowseKeys.handle(browser, event, inField);
+    }
+
+    onQueryChanged: {
+        if (query === "") {
+            filter = "all";
+            debounce.stop();
+            root();
+        } else {
+            debounce.restart();
+        }
+    }
+    onRowsChanged: {
+        const i = pendingQueued >= 0 ? rows.findIndex(r => r.inQueue === browser.pendingQueued) : -1;
+        pendingQueued = -1;
+        if (i >= 0)
+            select(i, true);
+        else if (selected >= rows.length)
+            selected = -1;
+    }
 
     PageStack {
         id: pages
 
         onLoaded: (p, fromCache, first) => {
-            if (p === browser.page && (fromCache || first || browser.selected >= p.rows.length))
-                browser.selectFirst();
+            if (p === browser.page && first && p.kind === "search")
+                browser.move(1);
         }
     }
 
     Timer {
-        id: searchDebounce
+        id: debounce
 
         interval: 220
-        onTriggered: {
-            if (browser.section === "search" && browser.depth >= 1) {
-                const p = pages.make(browser.rootSpec("search"));
-                pages.replace(p);
-                browser.selected = -1;
-                pages.load(p, false);
-            }
-        }
-    }
-
-    // Keep the queue honest as songs change.
-    Connections {
-        target: Spotify
-
-        function onTrackChanged() {
-            if (browser.shown && browser.page && browser.page.kind === "queue")
-                pages.load(browser.page, true);
-        }
+        onTriggered: browser.root()
     }
 
     Reveal {
         shown: browser.shown
         delay: 40
         width: parent.width
-        height: browser.searchHeight
+        height: 52
         fromScale: 0.97
 
         SearchField {
@@ -203,36 +229,31 @@ Item {
 
             anchors.fill: parent
             keyHandler: browser.keyHandler
-            onEntered: {
-                if (browser.section !== "search")
-                    browser.reset("search");
-            }
+            busy: debounce.running
         }
     }
 
     Reveal {
         shown: browser.shown
         delay: 80
-        y: browser.searchHeight
+        y: 52
         width: parent.width
-        height: browser.tabsHeight
+        height: 34
         fromScale: 0.98
 
         SectionTabs {
-            anchors.fill: parent
-            sections: browser.sections
-            current: browser.section
-            active: browser.depth <= 1
-            queueHint: browser.selectedRow !== null && browser.selectedRow.queueable === true
-            onPicked: id => browser.setSection(id)
-        }
+            id: tabs
 
-        // Inside an album, artist or playlist: where you are, and the way back.
-        DrillHeader {
-            x: 10
-            anchors.verticalCenter: parent.verticalCenter
-            page: browser.page
-            active: browser.depth > 1
+            anchors.fill: parent
+            mode: browser.depth > 1 ? "drill" : browser.query !== "" ? "filters" : "tabs"
+            section: browser.section
+            filter: browser.filter
+            drillTitle: !browser.page ? "" : browser.page.title || (browser.rows.length > 0 && browser.rows[0].kind === "hero" ? browser.rows[0].title : "")
+            drillKind: browser.page ? browser.page.kindLabel : ""
+            queueCount: Spotify.queuedByYou.length
+            queueHint: browser.byKeyboard && browser.selectedRow !== null && browser.selectedRow.queueable === true
+            onSectionPicked: id => browser.setSection(id)
+            onFilterPicked: id => browser.setFilter(id)
             onBackClicked: browser.back()
         }
     }
@@ -241,9 +262,9 @@ Item {
         shown: browser.shown
         delay: 110
         x: 8
-        y: browser.searchHeight + browser.tabsHeight + 6
-        width: parent.width - 16
-        height: browser.visibleRows * browser.rowHeight
+        y: 92
+        width: 564
+        height: 288
         fromScale: 0.98
         transformOrigin: Item.Top
 
@@ -254,15 +275,26 @@ Item {
             height: parent.height
             rows: browser.rows
             selected: browser.selected
-            rowHeight: browser.rowHeight
-            page: browser.page
-            loading: pages.loading
+            byKeyboard: browser.byKeyboard
+            stale: debounce.running && browser.query !== ""
+            loading: pages.loading && browser.rows.length === 0
             error: pages.error
-            revision: pages.revision
-            query: browser.query
-            onHovered: i => browser.selected = i
+            roundSkeleton: browser.page !== null && browser.page.kind === "artist"
+            emptyCopy: Pages.emptyOf(browser.page, browser.query)
+            heroComponent: Component {
+                DrillHero {
+                    row: browser.rows.length > 0 ? browser.rows[0] : ({})
+                    onPlayed: browser.played()
+                }
+            }
+            onHovered: i => browser.select(i, false)
+            onPointerLeft: if (!browser.byKeyboard) browser.selected = -1
             onPicked: i => browser.activate(i)
             onOpened: i => browser.open(i)
+            onCardPicked: card => browser.pickCard(card)
+            onMoveQueued: (from, to) => Spotify.queueMove(from, to - from)
+            onRemoveQueued: i => Spotify.queueRemove(i)
+            onRetry: pages.load(browser.page, true)
             onEndReached: pages.loadMore()
         }
     }

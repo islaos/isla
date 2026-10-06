@@ -74,7 +74,8 @@ Item {
         x: 54
         anchors.verticalCenter: parent.verticalCenter
         width: side.x - x - 12
-        spacing: 1
+        // Qt's line boxes are taller than CSS 18/16: pull the sub up to the mock's 17 px baseline gap.
+        spacing: -3
 
         Text {
             width: parent.width
@@ -83,8 +84,6 @@ Item {
             font.family: Theme.font
             font.pixelSize: 14
             font.weight: row.active ? Font.Bold : Font.Normal
-            lineHeight: 18
-            lineHeightMode: Text.FixedHeight
             color: row.active ? Theme.accent : Theme.ink
             renderType: Text.NativeRendering
         }
@@ -94,8 +93,6 @@ Item {
             text: row.sub
             font.family: Theme.font
             font.pixelSize: 13
-            lineHeight: 16
-            lineHeightMode: Text.FixedHeight
             color: Theme.inkDim
             renderType: Text.NativeRendering
         }

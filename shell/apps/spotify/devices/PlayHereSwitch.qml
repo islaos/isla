@@ -31,6 +31,7 @@ Item {
         x: 10
         anchors.verticalCenter: parent.verticalCenter
         width: track.x - x - 12
+        spacing: -4
 
         Text {
             width: parent.width
@@ -38,8 +39,6 @@ Item {
             text: "Always play on " + Spotify.deviceName
             font.family: Theme.font
             font.pixelSize: 14
-            lineHeight: 18
-            lineHeightMode: Text.FixedHeight
             color: Theme.ink
             renderType: Text.NativeRendering
         }
@@ -49,8 +48,6 @@ Item {
             text: "When you press play with no device active"
             font.family: Theme.font
             font.pixelSize: 13
-            lineHeight: 16
-            lineHeightMode: Text.FixedHeight
             color: Theme.inkDim
             renderType: Text.NativeRendering
         }

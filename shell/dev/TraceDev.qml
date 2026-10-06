@@ -2,12 +2,15 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.island
 
 // `qs ipc call isladevtrace start DP-2 /tmp/trace.jsonl` starts sampling
 // the deck of DP-2 on every frame; `qs ipc call isladevtrace stop` writes
 // the buffered lines to the path (one JSON object per line, the
-// deckState fields plus `ms`, the time since start) and answers the frame
-// count. `state()` answers "idle" or "tracing <screen> <frames>". Used by
+// deckState fields plus `ms`, the time since start, `gesture`, true while
+// a press or drag holds the deck, and `hovered`, the deck's hover that
+// pauses its timers) and answers the frame count.
+// `state()` answers "idle" or "tracing <screen> <frames>". Used by
 // tools/gestures/trace-shell.sh. The state lives outside the handler so
 // only the three functions cross IPC.
 Scope {
@@ -21,12 +24,14 @@ Scope {
     property real startedAt: 0
     property var lines: []
 
-    // One line: the deck state with the elapsed ms in front.
+    // One line: the deck state with the elapsed ms and the pointer flags in front.
     function sample(): void {
         const json = snapshot.deckState(screen);
+        const deck = Decks.deck(screen);
         if (json === "{}" || lines.length >= maxFrames)
             return;
-        lines.push('{"ms":' + (Date.now() - startedAt) + "," + json.slice(1));
+        const flags = ',"gesture":' + !!(deck && deck.gesture) + ',"hovered":' + !!(deck && deck.hovered);
+        lines.push('{"ms":' + (Date.now() - startedAt) + flags + "," + json.slice(1));
     }
 
     IpcHandler {

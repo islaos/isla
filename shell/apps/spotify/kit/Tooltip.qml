@@ -46,7 +46,7 @@ Item {
             anchors.centerIn: parent
             text: tip.text
             font.family: Theme.font
-            font.pixelSize: 11.5
+            font.pixelSize: 12
             font.features: {
                 "tnum": 1
             }

@@ -345,6 +345,16 @@ PanelWindow {
         Keys.onEscapePressed: deck.pressEscape()
     }
 
+    // Screen reader (gestures SPEC 7): a focusable group over the pill
+    // with the deck's polite live region.
+    DeckVoice {
+        deck: deck
+        x: shape.x + shape.shoulder
+        width: shape.bodyWidth
+        height: shape.bodyHeight
+        radius: shape.radius
+    }
+
     Connections {
         target: deck
 

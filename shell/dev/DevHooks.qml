@@ -6,4 +6,5 @@ import Quickshell
 // for the fakes an area's scenes need) and one line below.
 Scope {
     DeckDev {}
+    StateDev {}
 }

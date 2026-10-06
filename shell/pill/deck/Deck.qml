@@ -35,6 +35,9 @@ Item {
     property bool jumping: false
     readonly property int jumpDuration: jumpEnd.interval
     readonly property bool moving: pos.moving || awake.moving || jumping
+    // The next settle is the island's own (an idle return, a workspace
+    // flash, a pin, a synced follow): the other monitors do not mirror it.
+    property bool localMove: false
 
     // The open view: "" (none), "glance" (openEntry's card), "panel",
     // "notifications", "settings" or "notification" (a banner).
@@ -98,6 +101,8 @@ Item {
     signal changed(var entry, var from)
     signal opened(string view)
     signal closed(string view)
+    // Every say(), repeats included (the announcer speaks each one).
+    signal spoke(string text)
 
     function entryAt(i) {
         return i >= 0 && i < entries.length ? entries[i] : null;
@@ -181,15 +186,33 @@ Item {
             jump(i, ms);
     }
 
-    // The position came to rest: a new current glance is announced.
+    // The position came to rest: a new current glance is announced and,
+    // with IslaState.sync "sync", mirrored on the other monitors.
     function settle() {
         const i = clampIndex(Math.round(pos.value));
         if (i === index || i < 0)
             return;
         const from = current;
+        const local = localMove;
+        localMove = false;
         index = i;
         say(labelOf(current) + ", " + (index + 1) + " de " + entries.length);
         changed(current, from);
+        if (!local && IslaState.sync === "sync")
+            for (const other of Decks.all)
+                if (other !== deck)
+                    other.follow(currentKey);
+    }
+
+    // Sync: another monitor settled on `key`. Skipped when the glance is
+    // not in this carousel (bubbled, hidden) or a view, a layer or a
+    // gesture is up here; opening is never synced.
+    function follow(key) {
+        const i = indexOf(key);
+        if (i < 0 || i === index || busy || gesture)
+            return;
+        localMove = true;
+        go(i);
     }
 
     // Click or Enter on the current glance.
@@ -265,6 +288,7 @@ Item {
 
     function say(text) {
         announcement = text;
+        spoke(text);
     }
 
     onComposedChanged: apply(composed)

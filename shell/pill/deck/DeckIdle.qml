@@ -3,11 +3,14 @@ import QtQuick
 import qs.services.state
 
 // SPEC 3.1: the idle timer runs only while every guard holds, restarts
-// from zero when they hold again, and sends the island to its rest target.
-// Hover does nothing unless IslaState.hover is "expand": then 150 ms over
-// Início shows the expanded composition and 400 ms away rests it. A
-// workspace switch flashes the strip and clock for 1.2 s (held while
-// hovered or pressed), unless workspaces are already on screen.
+// from zero when they hold again, and sends the island to its rest target
+// (idleDelay 0: never). Hover does nothing unless IslaState.hover is
+// "expand": then 150 ms over Início (no view, not pinned) shows the
+// expanded composition and 400 ms away rests it. A workspace switch
+// flashes the strip and clock for 1.2 s (held while hovered or pressed),
+// unless a view, a bubble card or a temporary glance is up or workspaces
+// are already on screen; from another glance Início flashes in its place
+// and the glance comes back, crossfading 220 ms each way.
 Item {
     id: idle
 
@@ -26,36 +29,64 @@ Item {
         const def = d.defOf(e);
         return !(def && def.busyGuard);
     }
-    // The form to go back to after a flash, and the glance it came from.
-    property string flashPrev: ""
+    // The glance a flash took the pill from ("" when it flashed on Início).
     property string flashBack: ""
+    readonly property bool flashing: flashTimer.running
+    // Início is expanded because the pointer rests on it.
     property bool hoverWoke: false
 
+    // The rest return, as when the timer fires; false when a guard holds.
+    function fire() {
+        if (!wanted)
+            return false;
+        deck.home.rest();
+        deck.say("Repouso");
+        return true;
+    }
+
+    // Workspaces are on screen in Início's form `form`.
+    function stripShown(form) {
+        if (form === "rest")
+            return IslaState.workspaces && !IslaState.wsNumber;
+        return form === "expanded" && IslaState.expandWith.includes("workspaces");
+    }
+
+    // A workspace switch on this monitor.
     function flash() {
+        const d = deck;
+        show();
+        const ws = d.monitor ? d.monitor.activeWorkspace : null;
+        if (ws)
+            d.say("Workspace " + ws.id);
+    }
+
+    function show() {
         const d = deck;
         if (d.busy || !d.current || d.current.kind === "temp")
             return;
         const home = d.currentKey === "home";
-        const prev = d.awake.target === 1 ? d.upper : "rest";
-        const shown = home && ((prev === "rest" && IslaState.workspaces && !IslaState.wsNumber) || (prev === "expanded" && IslaState.expandWith.includes("workspaces")));
-        if (shown)
+        if (home && stripShown(d.awake.target === 1 ? d.upper : "rest"))
             return;
         if (!home) {
-            if (flashBack === "")
-                flashBack = d.currentKey;
+            flashBack = d.currentKey;
             d.upper = "flash";
             d.awake.target = 1;
-            d.awake.snap();
-            d.jumpTo("home", 220);
+            d.localMove = true;
+            d.jumpTo("home", d.home.swapMs);
         } else {
             d.home.set("flash");
         }
-        if (flashPrev === "")
-            flashPrev = prev;
         flashTimer.interval = 1200;
         flashTimer.restart();
     }
 
+    function endFlash() {
+        flashTimer.stop();
+        flashBack = "";
+    }
+
+    // The flash is over: back to the glance it came from, else Início's
+    // rest form. It waits while the pointer is on the island.
     function restore() {
         const d = deck;
         if (d.hovered || d.gesture) {
@@ -63,19 +94,16 @@ Item {
             flashTimer.restart();
             return;
         }
-        const was = flashPrev;
         const back = flashBack;
-        flashPrev = "";
-        flashBack = "";
-        if (d.busy || d.currentKey !== "home")
+        endFlash();
+        if (d.busy || d.currentKey !== "home" || d.upper !== "flash")
             return;
         if (back !== "" && d.indexOf(back) >= 0) {
-            d.jumpTo(back, 220);
-            d.upper = "expanded";
-            d.awake.target = IslaState.pinned ? 1 : 0;
-            d.awake.snap();
+            d.localMove = true;
+            d.jumpTo(back, d.home.swapMs);
         } else {
-            d.home.set(was === "flash" || was === "" ? "rest" : was);
+            hoverWoke = false;
+            d.home.set(IslaState.pinned ? "expanded" : "rest");
         }
     }
 
@@ -91,16 +119,22 @@ Item {
 
         // Only the pill wakes Início, not a bubble beside it.
         function onPillHoveredChanged() {
-            const d = idle.deck;
             if (IslaState.hover !== "expand")
                 return;
-            if (d.pillHovered) {
+            if (idle.deck.pillHovered) {
                 leave.stop();
                 enter.restart();
             } else {
                 enter.stop();
                 leave.restart();
             }
+        }
+
+        // A view opened from the hover expansion closed with the pointer
+        // away: the expansion rests too.
+        function onClosed() {
+            if (idle.hoverWoke && !idle.deck.pillHovered)
+                leave.restart();
         }
     }
 
@@ -126,12 +160,7 @@ Item {
         id: timer
 
         interval: Math.max(1, IslaState.idleDelay)
-        onTriggered: {
-            if (idle.wanted) {
-                idle.deck.home.rest();
-                idle.deck.say("Repouso");
-            }
-        }
+        onTriggered: idle.fire()
     }
 
     Timer {
@@ -140,10 +169,12 @@ Item {
         interval: 150
         onTriggered: {
             const d = idle.deck;
-            if (d.openView !== "" || d.appOpen || IslaState.pinned || d.currentKey !== "home")
+            if (d.busy || IslaState.pinned || d.currentKey !== "home" || idle.flashBack !== "")
                 return;
+            idle.endFlash();
             idle.hoverWoke = true;
             d.home.set("expanded");
+            d.say("Início expandido");
         }
     }
 
@@ -153,10 +184,11 @@ Item {
         interval: 400
         onTriggered: {
             const d = idle.deck;
-            if (!idle.hoverWoke || IslaState.pinned || d.openView !== "" || d.currentKey !== "home" || d.upper !== "expanded")
+            if (!idle.hoverWoke || IslaState.pinned || d.busy || d.currentKey !== "home")
                 return;
             idle.hoverWoke = false;
-            d.home.set("rest");
+            if (d.upper === "expanded")
+                d.home.set("rest");
         }
     }
 

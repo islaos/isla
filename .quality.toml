@@ -51,6 +51,11 @@ reason = "site assets: one SVG tile per app, copied from the icon theme"
 path = "site/preview"
 reason = "generated screenshots of the landing page, not sources and never deployed"
 
+[[exempt]]
+path = "shell/apps/spotify/dev/mock/covers"
+rules = ["loose-files"]
+reason = "mock assets: one generated PNG per cover and size, rendered by dev/mock/render-covers.js"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

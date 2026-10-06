@@ -18,7 +18,7 @@ Singleton {
     readonly property var palette: ({
             "black": "#000000",
             "primary": hex(Theme.accent),
-            "on-primary": hex(Theme.onAccent),
+            "on-primary": hex(Theme.inkOnAccent),
             "secondary": over(Theme.accent, 0.34),
             "surface-container": over(Theme.ink, 0.09),
             "surface-container-high": over(Theme.ink, 0.15),

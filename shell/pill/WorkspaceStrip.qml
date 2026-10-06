@@ -96,7 +96,7 @@ Item {
                     width: strip.cell
                     height: strip.cell
                     workspace: modelData
-                    color: Theme.onAccent
+                    color: Theme.inkOnAccent
                 }
             }
         }

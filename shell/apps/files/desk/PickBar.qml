@@ -63,7 +63,7 @@ Item {
             font.pixelSize: 13
             color: Theme.ink
             selectionColor: Theme.accent
-            selectedTextColor: Theme.onAccent
+            selectedTextColor: Theme.inkOnAccent
             selectByMouse: true
             renderType: Text.NativeRendering
             onTextChanged: bar.desk.pick.error = ""

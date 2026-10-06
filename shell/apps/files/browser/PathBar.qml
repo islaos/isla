@@ -171,7 +171,7 @@ Item {
                             font.family: Theme.font
                             font.pixelSize: 14
                             font.weight: crumb.last ? Font.Bold : Font.Normal
-                            color: drop.containsDrag ? Theme.onAccent : (crumb.last ? Theme.ink : Theme.inkDim)
+                            color: drop.containsDrag ? Theme.inkOnAccent : (crumb.last ? Theme.ink : Theme.inkDim)
                             renderType: Text.NativeRendering
                         }
 
@@ -250,7 +250,7 @@ Item {
             font.pixelSize: 14
             color: Theme.ink
             selectionColor: Theme.accent
-            selectedTextColor: Theme.onAccent
+            selectedTextColor: Theme.inkOnAccent
             renderType: Text.NativeRendering
 
             onActiveFocusChanged: {

@@ -1,7 +1,8 @@
-/* Base of the page: the font face, design tokens, base elements and buttons. */
+/* Base of the page: the font face, the page palette from the brand tokens, base elements and buttons. */
 /*
- * Colors are Adwaita dark, the palette Isla itself reads: the page is the
- * desktop surface, the pill is true black.
+ * Colors are Isla's brand tokens (site/tokens.css), Mesa mode: the page is
+ * the Desk, stages and windows step up from it, the pill is true black and
+ * Laguna (the island's --accent) marks only what is active, with Abyss text on it.
  * Spacing: 4 8 12 16 24 32 40 48 64 80 96. Type: Tailwind steps.
  */
 
@@ -14,15 +15,13 @@
 }
 
 :root {
-  --page: #1e1e1e;
-  --stage: #242424;
-  --window: #2c2c2c;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #ffffff;
+  --page: var(--desk);
+  --line-strong: var(--role-outline);
+  --text: var(--ink);
+  /* The tokens' --ink-dim and --ink-faint: the island shadows those names with the shell's own. */
   --text-dim: rgba(255, 255, 255, 0.66);
   --text-faint: rgba(255, 255, 255, 0.48);
-  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease: var(--site-ease);
   --wrap: 1200px;
   --gutter: 48px;
   --isla-hero-room: 472px;

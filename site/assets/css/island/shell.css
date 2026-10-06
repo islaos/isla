@@ -17,10 +17,12 @@
   font-display: block;
 }
 
+/* The accent defaults to Laguna with Abyss on it (the brand's primary and
+   on_primary); palette.js replaces both when a theme swatch is picked. */
 :root {
-  --accent: #3584e4;
-  --accent-rgb: 53, 132, 228;
-  --on-accent: #ffffff;
+  --accent: #49a2fe;
+  --accent-rgb: 73, 162, 254;
+  --on-accent: #031020;
   --ink: #ffffff;
   --ink-dim: rgba(255, 255, 255, 0.6);
   --ink-faint: rgba(255, 255, 255, 0.34);

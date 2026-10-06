@@ -54,9 +54,23 @@
     top.show('compact');
     hero.markState('compact');
   };
+  // The resting pill is the minimal one, so switching to an open app's
+  // workspace flashes the workspace pill for 1.2 s, as the shell does.
+  let flash = 0;
+  const flashWorkspace = (ws) => {
+    const view = top.views.workspaces;
+    view.setMusic(top.views.compact.media);
+    top.refit('workspaces');
+    top.show('workspaces');
+    hero.markState('compact');
+    view.strip.setActive(ws);
+    clearTimeout(flash);
+    flash = setTimeout(() => top.current === 'workspaces' && rest(), 1200);
+  };
 
   function defineStates() {
-    top.define('compact', { time: now() });
+    top.define('compact', { minimal: true, time: now() });
+    top.define('workspaces', { view: 'compact', time: now() });
     top.define('nav', {
       view: 'compact',
       time: now(),
@@ -85,8 +99,8 @@
       apps: S.appList(),
       interactive: true,
       onPick: (app) => {
-        rest();
-        if (app.open) top.views.compact.strip.setActive(app.ws);
+        if (app.open) flashWorkspace(app.ws);
+        else rest();
         document.activeElement && document.activeElement.blur();
       },
       onDismiss: rest,

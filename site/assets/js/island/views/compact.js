@@ -7,9 +7,10 @@
 
   // CompactView.qml: workspaces left, status glyphs and a bold clock right,
   // album art and a waveform sliding in while music plays. `minimal` is the
-  // Super+I pill: only the clock, and the media slots around it.
+  // resting pill (Super+I in the shell): only the clock, and the media slots
+  // around it. The art is an 18 px chip either way (artSize 18, radius 4).
   Views.compact = (d) => {
-    const artSlot = h('span', 'i-slot i-slot-art', art(d.track ? d.track.tone : DEFAULT_TRACK.tone, 20, 6));
+    const artSlot = h('span', 'i-slot i-slot-art', art(d.track ? d.track.tone : DEFAULT_TRACK.tone, 18, 4));
     const clock = h('span', 'i-c-clock', d.time || '21:59');
     const waveSlot = h('span', 'i-slot i-slot-wave', waveform());
     let strip = null;

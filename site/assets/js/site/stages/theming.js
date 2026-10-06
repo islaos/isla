@@ -1,4 +1,4 @@
-// The theming stage: GNOME's accent swatches recolor the island and the graph.
+// The theming stage: Isla's Laguna and GNOME's accent swatches recolor the island and the graph.
 (function () {
   'use strict';
 
@@ -10,8 +10,10 @@
   island.show('expanded');
   fit();
   island.settle();
-  // GNOME's accent colors, which Adwaita dark hands to the palette file.
+  // Laguna, Isla's own accent and the page's, first; then GNOME's accent
+  // colors, which Adwaita dark hands to the palette file.
   const ACCENTS = [
+    ['Laguna', '#49a2fe'],
     ['Blue', '#3584e4'],
     ['Teal', '#2190a4'],
     ['Green', '#3a944a'],

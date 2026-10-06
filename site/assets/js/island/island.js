@@ -4,23 +4,27 @@
 
   const { Spring, Ticker, Views, h } = window.Isla;
 
-  // States that tuck back in rather than grow.
-  const RESTING = ['compact', 'nav', 'minimal'];
+  // States that tuck back in rather than grow (`workspaces`: the workspace
+  // pill flashing on a switch while the resting pill is the minimal one).
+  const RESTING = ['compact', 'nav', 'minimal', 'workspaces'];
 
-  // The resting width of a compact view: slot-less width plus both slots
-  // (CompactView.qml artSlot+waveSlot), as the slots open on a transition.
-  function compactBase(view) {
+  // The widths of a compact view without and with its media slots
+  // (CompactView.qml artSlot+waveSlot), measured with the slots snapped
+  // open or shut, as they open on a transition.
+  function compactWidths(view) {
     const el = view.el;
     const row = view.row;
     const had = row.classList.contains('has-media');
     el.classList.add('isla-still-slots');
-    row.classList.remove('has-media');
     el.style.width = 'max-content';
+    row.classList.remove('has-media');
     const base = Math.ceil(el.scrollWidth);
+    row.classList.add('has-media');
+    const media = Math.ceil(el.scrollWidth);
     row.classList.toggle('has-media', had);
     void el.offsetWidth;
     el.classList.remove('isla-still-slots');
-    return base;
+    return { base, media };
   }
 
   class Island {
@@ -71,8 +75,8 @@
     measure(view) {
       const el = view.el;
       if (view.w === 'auto') {
-        if (view.base === undefined) view.base = compactBase(view);
-        view.width = view.base + (view.media ? 56 : 0);
+        if (view.widths === undefined) view.widths = compactWidths(view);
+        view.width = view.media ? view.widths.media : view.widths.base;
         view.height = view.h;
       } else if (view.w === 'fit') {
         el.style.width = 'max-content';
@@ -103,7 +107,7 @@
     // Fonts arriving late change text widths: measure every state again.
     remeasure() {
       for (const view of Object.values(this.views)) {
-        delete view.base;
+        delete view.widths;
         this.measure(view);
       }
       if (this.current) this.target(this.views[this.current]);

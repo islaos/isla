@@ -52,6 +52,14 @@
     width 320ms var(--out-cubic),
     opacity 320ms var(--out-cubic);
 }
+/* The 18 px album chip takes one strip cell (20) plus its 1 px gap, so it
+   sits one strip pitch before workspace 1; the wave keeps the 28 px slot. */
+.has-media .i-slot-art {
+  width: 21px;
+}
+.i-slot-art .i-art {
+  margin-left: 1px;
+}
 .isla-still-slots .i-slot {
   transition: none !important;
 }

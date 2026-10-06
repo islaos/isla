@@ -45,7 +45,7 @@
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#3584e4';
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#49a2fe';
     const pad = { l: 40, r: 16, t: 24, b: 32 };
     const X = (t) => pad.l + (t / 1.2) * (W - pad.l - pad.r);
     const Y = (v) => pad.t + (1 - v / 1.15) * (H - pad.t - pad.b);

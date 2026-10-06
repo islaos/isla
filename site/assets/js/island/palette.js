@@ -54,13 +54,22 @@
     return toHex(rgb);
   }
 
+  // Text on the accent: dark above luminance 0.179, where black and white
+  // tie, as Abyss (the brand's on_primary) when it holds 4.5:1, else black.
+  const ABYSS = '#031020';
+  function onAccent(rgb) {
+    const l = luminance(rgb);
+    if (l <= 0.179) return '#ffffff';
+    return (l + 0.05) / (luminance(hexToRgb(ABYSS)) + 0.05) >= 4.5 ? ABYSS : '#000000';
+  }
+
   function applyPalette(primary, root) {
     const target = root || document.documentElement;
     const accent = legible(primary);
     const [r, g, b] = hexToRgb(accent);
     target.style.setProperty('--accent', accent);
     target.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
-    target.style.setProperty('--on-accent', luminance([r, g, b]) > 0.42 ? '#000000' : '#ffffff');
+    target.style.setProperty('--on-accent', onAccent([r, g, b]));
     return accent;
   }
 

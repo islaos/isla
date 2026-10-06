@@ -1,4 +1,4 @@
-// The music stage: the playing pill, the track peek and the Spotify panel.
+// The music stage: the resting pill playing, the track peek and the Spotify panel.
 (function () {
   'use strict';
 
@@ -6,7 +6,7 @@
   const { $$, now, TRACKS, stageIsland, onceVisible } = window.IslaSite;
   const { island, stage, fit } = stageIsland('isla-music', 580);
   const buttons = $$('[data-music]');
-  island.define('compact', { time: now(), music: false, track: TRACKS.happen });
+  island.define('compact', { minimal: true, time: now(), music: false, track: TRACKS.happen });
   island.define('peek', { track: TRACKS.eventually });
   island.define('spotify', { track: TRACKS.eventually });
   let peekTimer = 0;

@@ -1,9 +1,16 @@
 /* Variants of earlier views: the minimal pill, the keyboard layout OSD and notification pictures. */
-/* CompactView.qml off the primary layout: the clock alone, centered, with
-   the media slots either side (2 * 12 px padding plus 8). */
+/* CompactView.qml off the primary layout, the resting pill: the clock alone,
+   centered (2 * 12 px padding plus 8), with both media slots 26 px wide while
+   music plays: art 18 then 8, the clock, 8 then the wave 18. */
 .i-compact-minimal {
   justify-content: center;
   padding: 0 16px;
+}
+.i-compact-minimal.has-media .i-slot {
+  width: 26px;
+}
+.i-compact-minimal .i-slot-art .i-art {
+  margin-left: 0;
 }
 
 /* ------------------------------------------------------------- layout osd */

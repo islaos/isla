@@ -47,7 +47,7 @@
     node.style.setProperty('--tone', tone || '#3d5a2a');
     node.style.width = node.style.height = size + 'px';
     node.style.borderRadius = radius + 'px';
-    node.style.fontSize = Math.round(size * 0.42) + 'px';
+    node.style.fontSize = Math.round(size * 0.46) + 'px';
     return node;
   }
   function waveform() {

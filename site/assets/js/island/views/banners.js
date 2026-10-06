@@ -5,12 +5,12 @@
   const { Views, h, glyph, rv, art, waveform } = window.Isla;
   const { DEFAULT_TRACK } = window.IslaParts;
 
-  // TrackPeekView.qml: 360 by 56, title, artist and a waveform.
+  // TrackPeekView.qml: 360 by 56, 38 px art at x 10, title, artist and a waveform.
   Views.peek = (d) => {
     const t = d.track || DEFAULT_TRACK;
     const row = rv(
       h('div', 'i-peek', [
-        art(t.tone, 36, 10),
+        art(t.tone, 38, 9),
         h('div', 'i-peek-text', [h('b', null, t.title), h('span', null, t.artist)]),
         waveform(),
       ]),

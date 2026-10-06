@@ -81,6 +81,7 @@ QtObject {
         arriving = e.key;
         list = list.concat([e]);
         const i = deck.indexOf(e.key);
+        local();
         if (Math.abs(i - deck.pos.value) > 1.5)
             deck.jump(i);
         else
@@ -93,6 +94,15 @@ QtObject {
         lift = 0;
         if (has(key))
             leave(key, "dismiss");
+    }
+
+    // Every temp out at once, without motion or Pendentes (dev reset).
+    function clear() {
+        lift = 0;
+        arriving = "";
+        leaving = {};
+        elapsed = {};
+        list = [];
     }
 
     // Paged away or run out off screen: a notification is kept in
@@ -133,10 +143,18 @@ QtObject {
             deck.open(target);
         else
             deck.openScreen(view, target);
-        if (deck.currentKey === key)
+        if (deck.currentKey === key) {
+            local();
             deck.jumpTo(origin, 1);
-        else
+        } else
             drop(key, "open");
+    }
+
+    // Temps are this monitor's own: their moves are never mirrored to the
+    // other islands under sync (Deck.localMove, when the deck has it).
+    function local() {
+        if ("localMove" in deck)
+            deck.localMove = true;
     }
 
     function originOf(key) {
@@ -164,6 +182,7 @@ QtObject {
             return;
         }
         deck.say(how === "dismiss" ? "Dispensada" : "Saiu");
+        local();
         deck.go(deck.indexOf(originOf(key)));
     }
 

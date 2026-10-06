@@ -38,6 +38,8 @@ Item {
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
             visible: mini.live
+            // The mock glyph's 11 px advance at 13 px (Nerd Font's is narrower).
+            width: 11
             size: 13
             color: Calls.muted ? Theme.danger : Theme.ink
             text: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone

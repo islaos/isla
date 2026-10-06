@@ -115,7 +115,10 @@ Singleton {
     onHuddleChanged: {
         if (huddle !== null) {
             const fresh = last === null || noting;
+            // A call within the last one's note: the note timer must not
+            // drop this one's `last` (its own end would show no note).
             noting = false;
+            note.stop();
             last = huddle;
             if (fresh)
                 Qt.callLater(focusCall);

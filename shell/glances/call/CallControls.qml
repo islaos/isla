@@ -89,7 +89,8 @@ Item {
             ended();
     }
 
-    implicitHeight: 52 + 6 + 15
+    // The button, the gap and the caption's 17 px line box (mock 12 px).
+    implicitHeight: 52 + 6 + 17
 
     Repeater {
         model: controls.items

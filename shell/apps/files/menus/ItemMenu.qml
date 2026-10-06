@@ -1,7 +1,7 @@
 // The Desk's right-click menu on selected files: open, Open with, archives, clipboard, shelf, rename, trash.
 import QtQuick
 import qs.apps.files
-import qs.apps.files.sheets
+import qs.ui
 
 QtObject {
     id: root

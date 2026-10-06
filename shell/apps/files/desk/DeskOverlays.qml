@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files.print
 import qs.apps.files.quicklook
 import qs.apps.files.sheets
+import qs.ui
 
 // Fills the Desk, so positions in it are positions in the Desk.
 Item {

@@ -2,9 +2,7 @@ pragma ComponentBehavior: Bound
 
 // One column of a ContextMenu, built from plain item objects.
 import QtQuick
-import qs.apps.files
 import qs.services.state
-import qs.ui
 
 // One column of a ContextMenu. Items are plain objects:
 //   { text, glyph, shortcut, danger, enabled, checked, action, sub }
@@ -116,7 +114,7 @@ Rectangle {
                         x: 8
                         width: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.checked === true ? FileIcons.check : (row.modelData.glyph || "")
+                        text: row.modelData.checked === true ? Theme.glyph.check : (row.modelData.glyph || "")
                         size: 16
                         color: row.inkColor
                     }
@@ -139,7 +137,7 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.rightMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.sub ? FileIcons.chevron : (row.modelData.shortcut || "")
+                        text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
                         font.pixelSize: row.modelData.sub ? 14 : 11
                         color: row.lit ? Theme.onAccent : Theme.inkFaint

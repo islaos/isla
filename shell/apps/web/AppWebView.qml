@@ -31,6 +31,13 @@ WebEngineView {
     onNavigationRequested: request => app.navigate(request)
     onFullScreenRequested: request => request.reject()
     onDesktopMediaRequested: request => app.chooseDesktopMedia(request)
+    // The engine's own menu (Save page, View page source) never shows: the
+    // frame draws the island's (PageMenu). Right clicks the site handles
+    // itself never get here.
+    onContextMenuRequested: request => {
+        request.accepted = true;
+        (parent as WebFrame)?.showMenu(request);
+    }
     // The site's own console chatter stays out of the shell's log; with a
     // handler connected the engine no longer prints it.
     onJavaScriptConsoleMessage: (level, message, line, source) => {

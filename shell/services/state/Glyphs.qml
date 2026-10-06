@@ -31,6 +31,25 @@ QtObject {
     readonly property string slack: String.fromCodePoint(0xF04B1)
     readonly property string spotify: String.fromCodePoint(0xF04C7)
 
+    // Menus: the shared ContextMenu's marks and the web apps' page menu.
+    readonly property string check: String.fromCodePoint(0xF012C)
+    readonly property string chevronRight: String.fromCodePoint(0xF0142)
+    readonly property string back: String.fromCodePoint(0xF004D)
+    readonly property string forward: String.fromCodePoint(0xF0054)
+    readonly property string reload: String.fromCodePoint(0xF0450)
+    readonly property string undo: String.fromCodePoint(0xF054C)
+    readonly property string redo: String.fromCodePoint(0xF044E)
+    readonly property string cut: String.fromCodePoint(0xF0190)
+    readonly property string copy: String.fromCodePoint(0xF018F)
+    readonly property string paste: String.fromCodePoint(0xF0192)
+    readonly property string pastePlain: String.fromCodePoint(0xF0A38)
+    readonly property string selectAll: String.fromCodePoint(0xF0486)
+    readonly property string spelling: String.fromCodePoint(0xF04C6)
+    readonly property string openInNew: String.fromCodePoint(0xF03CC)
+    readonly property string link: String.fromCodePoint(0xF0339)
+    readonly property string image: String.fromCodePoint(0xF02E9)
+    readonly property string download: String.fromCodePoint(0xF01DA)
+
     // Weather, keyed by Open-Meteo's WMO groups in Weather.qml.
     readonly property string sunny: String.fromCodePoint(0xF0599)
     readonly property string night: String.fromCodePoint(0xF0594)

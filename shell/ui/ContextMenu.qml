@@ -1,16 +1,19 @@
-// The Desk's menus (right click, sort, more) drawn inside the pill, with one submenu level.
+// A right-click menu drawn inside the island, with one submenu level: the Desk's menus, the web apps' page menu.
 import QtQuick
 
-// The Desk's menus (right click, sort, more), drawn inside the pill: a
-// native popup would be another surface under the island's focus grab.
-// Fills its host; a press outside the panels closes it. One level of
-// submenu (MenuPanel items with `sub`), opened by hover, Right or Return.
+// A menu drawn inside the pill (the Desk's right click, sort and more, a
+// web app's page menu): a native popup would be another surface under the
+// island's focus grab. Fills its host; a press outside the panels closes
+// it. One level of submenu (MenuPanel items with `sub`), opened by hover,
+// Right or Return.
 Item {
     id: menu
 
     property bool open: false
     property var items: []
     property int subFor: -1
+    // The panels' width: wide enough for the longest label and shortcut.
+    property int panelWidth: 236
 
     signal closed
 
@@ -112,11 +115,20 @@ Item {
     }
 
     anchors.fill: parent
-    visible: open
+    visible: opacity > 0
+    opacity: open ? 1 : 0
     z: 60
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: menu.open ? 120 : 80
+            easing.type: Easing.OutCubic
+        }
+    }
 
     MouseArea {
         anchors.fill: parent
+        enabled: menu.open
         acceptedButtons: Qt.AllButtons
         onPressed: menu.close()
         onWheel: wheel => wheel.accepted = true
@@ -159,6 +171,7 @@ Item {
         MenuPanel {
             id: main
 
+            width: menu.panelWidth
             items: menu.items
             onEntered: i => menu.openSub(i)
             onTriggered: i => menu.trigger(main, i)
@@ -167,6 +180,7 @@ Item {
         MenuPanel {
             id: sub
 
+            width: menu.panelWidth
             visible: menu.subFor >= 0 && items.length > 0
             onTriggered: i => menu.trigger(sub, i)
         }

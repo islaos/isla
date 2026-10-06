@@ -1,8 +1,8 @@
 // The Desk's menus: the item menu (ItemMenu), the folder's right-click menu, Sort, and a pick's filter list.
 import QtQuick
 import qs.apps.files
-import qs.apps.files.sheets
 import qs.services.state
+import qs.ui
 
 QtObject {
     id: root

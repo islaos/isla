@@ -3,12 +3,17 @@
 # sandbox and prog are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
-# Sets start_config, start_logins and start_extra (environment entries).
+# Sets start_config, start_logins, start_spotify and start_extra (environment
+# entries).
 parse_start_args() {
-  start_config="" start_logins=0 start_extra=()
+  start_config="" start_logins=0 start_spotify=0 start_extra=()
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
+    --with-spotify-login)
+      start_spotify=1
+      start_extra+=("ISLA_SPOTIFY_NO_REFRESH=1")
+      ;;
     --devtools)
       [ $# -ge 2 ] || die "--devtools needs a port"
       start_extra+=("QTWEBENGINE_REMOTE_DEBUGGING=127.0.0.1:$2")
@@ -27,7 +32,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--devtools PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--devtools PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }
@@ -91,6 +96,9 @@ cmd_start() {
   copy_look
   if [ "$start_logins" = 1 ]; then
     copy_logins
+  fi
+  if [ "$start_spotify" = 1 ]; then
+    copy_spotify_login
   fi
   write_env >"$sandbox/env"
   start_session_bus

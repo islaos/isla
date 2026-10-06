@@ -30,9 +30,11 @@ $S stop                                # kills all it started, deletes the dir
 ```
 
 Start options: `--with-logins` copies the WhatsApp and Slack web profiles and
-the Spotify token and client id into the sandbox (copies, deleted on stop);
-`--devtools PORT` serves QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V`
-adds environment, and `ISLA_*` variables of the caller pass through.
+the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
+shows its signed-out card; `--with-spotify-login` also copies the Spotify
+token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves
+QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
+`ISLA_*` variables of the caller pass through.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
 
 Limits:
@@ -44,5 +46,10 @@ Limits:
   `run`. Volume and media views show their empty states.
 - A copied WhatsApp session uses the same device identity as the live one.
   Keep its use short, and check that the live view is still signed in after.
+- A copied Spotify token works until its access token expires (at most an
+  hour), then the sandbox signs out. It must never refresh: Spotify rotates
+  the refresh token on use and revokes the old one, which signs the live
+  session out. `ISLA_SPOTIFY_NO_REFRESH=1` stops the refresh; never drop it
+  while the token is a copy.
 - Apps it opens (`xdg-open`, launcher entries) run in the sandbox, not on
   the real screens.

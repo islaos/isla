@@ -131,8 +131,21 @@ Scope {
         }
     }
 
+    // ISLA_SPOTIFY_NO_REFRESH=1 (the sandbox with a copied token) never
+    // refreshes: Spotify rotates the refresh token on use and revokes the old
+    // one, which would sign the copy's source out. Expiry signs out instead.
+    readonly property bool noRefresh: Quickshell.env("ISLA_SPOTIFY_NO_REFRESH") === "1"
+
     // Runs the helper's refresh once for every caller waiting on it.
     function refreshToken(ok, fail) {
+        if (noRefresh) {
+            // Later, like the helper's answer: callers run inside bindings.
+            Qt.callLater(() => {
+                expire("access token expired and ISLA_SPOTIFY_NO_REFRESH=1");
+                fail("Spotify sign-in ended.");
+            });
+            return;
+        }
         _refreshWaiters.push({ ok: ok, fail: fail });
         if (!refreshProc.running) {
             refreshProc.lastError = "";

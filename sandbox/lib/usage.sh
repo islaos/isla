@@ -16,7 +16,11 @@ Commands:
   start CONFIG_DIR [OPTIONS]
                          start a sandbox; prints export lines to eval
       --with-logins      copy the WhatsApp/Slack web profiles and the
-                         Spotify token and client id into the sandbox
+                         Spotify client id (Spotify stays signed out)
+      --with-spotify-login
+                         copy the Spotify token too; the sandbox never
+                         refreshes it (ISLA_SPOTIFY_NO_REFRESH=1), so it
+                         signs out when the access token expires (< 1 h)
       --devtools PORT    QtWebEngine remote debugging on 127.0.0.1:PORT
       --env KEY=VALUE    extra environment for Quickshell (repeatable;
                          ISLA_* variables of the caller pass on their own)

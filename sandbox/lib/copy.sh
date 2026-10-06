@@ -1,5 +1,6 @@
 # isla-sandbox copies from the real XDG dirs: the theme and look the island
-# reads, and with --with-logins the web app profiles and the Spotify token.
+# reads, with --with-logins the web app profiles and the Spotify client id,
+# and with --with-spotify-login the Spotify token.
 # sandbox and prog are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
@@ -28,8 +29,15 @@ copy_look() {
 copy_logins() {
   copy_in "$user_data/isla/whatsapp" "$sandbox/data/isla/whatsapp"
   copy_in "$user_data/isla/slack" "$sandbox/data/isla/slack"
-  copy_in "$user_state/isla/spotify-token.json" "$sandbox/state/isla/spotify-token.json"
   copy_in "$user_config/isla/spotify.json" "$sandbox/config/isla/spotify.json"
   # Chromium's profile locks belong to the live copy.
   find "$sandbox/data/isla" \( -name 'Singleton*' -o -name lockfile \) -delete 2>/dev/null || true
+}
+
+# The Spotify token, which the sandbox must never refresh: Spotify rotates
+# the refresh token on use and revokes the live one. start passes
+# ISLA_SPOTIFY_NO_REFRESH=1, so expiry signs the sandbox out instead.
+copy_spotify_login() {
+  copy_in "$user_state/isla/spotify-token.json" "$sandbox/state/isla/spotify-token.json"
+  copy_in "$user_config/isla/spotify.json" "$sandbox/config/isla/spotify.json"
 }

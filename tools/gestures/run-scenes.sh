@@ -8,9 +8,9 @@
 #   ISLA_SANDBOX_BIN: the isla-sandbox command (default isla-sandbox on PATH; a checkout's build:
 #   nix build .#isla-sandbox -o /tmp/sb, then ISLA_SANDBOX_BIN=/tmp/sb/bin/isla-sandbox).
 # Before each scene the world is reset: buttons and modifiers let go, apps and views closed, the dev
-# fakes cleared, isladevstate reset, DP-2 focused on its first workspace, the pointer parked at
-# 1280,1000, then scenes/base.steps (the mock's data: media, weather, agenda, timer). The pointer is
-# hidden (cursor:invisible in the sandbox compositor) so it never lands in a shot.
+# fakes cleared, isladevstate reset, DP-2 focused on workspace 2 (of 1 to 5, the mock's desk), the
+# pointer parked at 1280,1000, then scenes/base.steps (the mock's data: media, weather, agenda,
+# timer). The pointer is hidden (cursor:invisible in the sandbox compositor) so it never lands in a shot.
 set -uo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)

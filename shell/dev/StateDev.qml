@@ -77,7 +77,12 @@ Scope {
             return "ok";
         }
 
+        // Calm first: leaving a still open edit mode applies it, which would
+        // write a stale glanceOrder/glanceHidden over the defaults. Calm again
+        // after, so Início rests in the default (unpinned) form.
         function reset(): string {
+            for (const d of Decks.all)
+                dev.calm(d);
             for (const key in dev.defaults)
                 IslaState.setIslandPref(key, dev.defaults[key]);
             Pending.clear();

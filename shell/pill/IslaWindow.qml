@@ -4,6 +4,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import qs.apps.calendar
 import qs.apps.files
 import qs.apps.files.picker
 import qs.apps.slack
@@ -222,7 +223,7 @@ PanelWindow {
 
             // On the shape itself, so it stays hovered over every child,
             // buttons included. Hover holds the idle timer (and, with the
-            // hover setting on "expand", wakes Início).
+            // hover setting on "expand", wakes Home).
             HoverHandler {
                 id: shapeHover
 
@@ -239,7 +240,8 @@ PanelWindow {
 
                 // The states, by priority: the glance pager 0 (always
                 // wanted), volume OSD 40, the panel and glance cards 50,
-                // notification banner 90, Spotify, WhatsApp, Slack and Files
+                // notification banner 90, Spotify, WhatsApp, Slack, Files and
+                // Calendar
                 // 95 (never open together), launcher and screen share picker
                 // 100 (the picker closes the launcher).
 
@@ -322,6 +324,12 @@ PanelWindow {
                 FilesView {
                     id: files
 
+                    output: win.modelData
+                }
+
+                // Isla's calendar, opened from IPC (openCalendar, Super+Alt+C)
+                // and the Calendar glance.
+                CalendarView {
                     output: win.modelData
                 }
 

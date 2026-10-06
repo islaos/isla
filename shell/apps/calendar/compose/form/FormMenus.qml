@@ -1,0 +1,111 @@
+pragma ComponentBehavior: Bound
+// The event form's popovers: the mini month, the 15 min time list (lengths for the end), the reminder and the repeat menus.
+import QtQuick
+import qs.apps.calendar.compose.kit
+import "../../core/dates.js" as Dates
+import "../draft.js" as Draft
+import "../glyphs.js" as G
+
+Item {
+    id: menus
+
+    required property var form
+    readonly property var f: form.f
+    property alias datePop: datePop
+    property alias timePop: timePop
+    property alias reminderPop: reminderPop
+    property alias repeatPop: repeatPop
+
+    // 15 min steps: from 06:00 for the start, after the start (with the length) for the end.
+    function timeRows(which) {
+        const rows = [];
+        const from = Draft.minOf(f.start);
+        const first = which === "start" ? 6 * 60 : from + 15;
+        const last = which === "start" ? 23 * 60 + 45 : Math.min(from + 8 * 60, 24 * 60 - 15);
+        const value = Draft.minOf(which === "start" ? f.start : f.end);
+        for (let m = first; m <= last; m += 15) {
+            const hm = Draft.hmOf(m);
+            rows.push({
+                text: Draft.fmt(hm),
+                glyph: G.clock,
+                hint: which === "start" ? "" : Dates.dur(m - from),
+                checked: m === value,
+                action: () => which === "start" ? menus.form.setStart(hm) : menus.form.set("end", hm)
+            });
+        }
+        return rows;
+    }
+    function reminderRows() {
+        return [-1, 5, 10, 30, 60, 1440].map(m => ({
+                    text: Draft.reminderLabel(m),
+                    glyph: m < 0 ? G.bellOff : G.bell,
+                    checked: f.reminder === m,
+                    action: () => menus.form.set("reminder", m)
+                }));
+    }
+    function repeatRows() {
+        const kinds = ["none", "weekdays", "weekly"].concat(f.recurRules.length && Draft.recurKind(f.recurRules) === "custom" ? ["custom"] : []);
+        return kinds.map(k => ({
+                    text: Draft.recurText(Object.assign({}, f, {
+                        recur: k
+                    })) + (k === "weekdays" ? " (Mon to Fri)" : ""),
+                    glyph: G.repeat,
+                    checked: f.recur === k,
+                    action: () => menus.form.set("recur", k)
+                }));
+    }
+
+    PanePopover {
+        id: datePop
+
+        view: menus.form.view
+        name: "date"
+
+        MiniMonth {
+            value: menus.f.day
+            onPicked: day => {
+                menus.form.set("day", Dates.dayStart(day));
+                datePop.close();
+            }
+        }
+    }
+    PanePopover {
+        id: timePop
+
+        view: menus.form.view
+        name: "time"
+        grabsFocus: false
+
+        PickMenu {
+            implicitWidth: 160
+            maxHeight: 232
+            rows: timePop.shown ? menus.timeRows(menus.form.timeFor) : []
+            onDone: {
+                timePop.close();
+                menus.form.forceActiveFocus();
+            }
+        }
+    }
+    PanePopover {
+        id: reminderPop
+
+        view: menus.form.view
+        name: "reminder"
+
+        PickMenu {
+            rows: reminderPop.shown ? menus.reminderRows() : []
+            onDone: reminderPop.close()
+        }
+    }
+    PanePopover {
+        id: repeatPop
+
+        view: menus.form.view
+        name: "repeat"
+
+        PickMenu {
+            rows: repeatPop.shown ? menus.repeatRows() : []
+            onDone: repeatPop.close()
+        }
+    }
+}

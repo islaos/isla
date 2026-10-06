@@ -14,8 +14,9 @@ Item {
     property bool speaking: false
     property real halo: 0
 
-    // The 3 px ring overhangs the 48 px picture's slot.
-    implicitHeight: 48 + 8 + name.implicitHeight
+    // The 3 px ring overhangs the 48 px picture's slot. The name's line box
+    // is fixed at 18 so the grid is the mock's 100 (padding 14 and 12).
+    implicitHeight: 48 + 8 + 18
 
     NumberAnimation on halo {
         running: cell.speaking && cell.visible && !Theme.reducedMotion

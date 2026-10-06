@@ -24,7 +24,8 @@ Item {
         return "começa em " + LiveStyle.clockText(lead) + ", " + going;
     }
 
-    implicitWidth: 10 + tile.width + 12 + lines.implicitWidth + 12 + 4 + faces.width + 12 + 4 + join.width + 8
+    // The pictures' 2 px black rings overhang their slot (mock box-shadow).
+    implicitWidth: 10 + tile.width + 12 + lines.implicitWidth + 12 + 4 + (faces.width - 4) + 12 + 4 + join.width + 8
     implicitHeight: 56
 
     AppTile {
@@ -48,7 +49,7 @@ Item {
     Avatars {
         id: faces
 
-        x: lines.x + lines.implicitWidth + 16
+        x: lines.x + lines.implicitWidth + 16 - 2
         anchors.verticalCenter: parent.verticalCenter
         people: LiveMeeting.going
     }

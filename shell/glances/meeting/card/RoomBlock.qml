@@ -100,10 +100,13 @@ Rectangle {
 
         Text {
             x: 2
+            // The mock's 11.5 px line box (16).
+            height: 16
+            verticalAlignment: Text.AlignVCenter
             visible: block.event !== null && (block.event.account ?? "") !== ""
             text: "Abre no navegador como " + (block.event ? block.event.account : "")
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pointSize: 11.5 * 0.75
             color: Theme.inkFaint
             renderType: Text.NativeRendering
         }

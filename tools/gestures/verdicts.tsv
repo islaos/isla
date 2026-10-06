@@ -2,6 +2,7 @@
 edit-mode	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match
 edit-reorder	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match
 keyboard-only	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; pill and timer bubble within 1 px
+meet-ended	partial	(c) the note matches in height and layout (padding 18, 17 px glyph box, gap 8); Qt draws "Reunião encerrada, 32 min" at 13.5 px 4 px narrower than the browser (body 224 vs 228), while "Chamada encerrada, 5 min" in the same component matches
 pending	matched	same screen, rows and edges (mock island bottom at y 424, shell 424); the mock box reads 428 because its dark backdrop seam under the shadow joins the island; mock app glyph tiles vs Isla app icons
 screen-reader	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; the calendar row within 1 px (268 vs 269 in two-monitors)
 two-monitors	matched	the mock's 3 px black divider between the two monitors is staging (twomon appends the two crops without one); both islands within 2 px

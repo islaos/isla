@@ -4,7 +4,8 @@ import qs.services.state
 import qs.ui
 
 // "Chamada encerrada, 8 min" and "Reunião encerrada, 32 min" (SPEC 5):
-// padding 0 18, gap 8, 13.5 px (13 here: Qt pixel sizes are whole), glyph 17.
+// padding 0 18, gap 8, 13.5 px (in points at 96 dpi: pixelSize takes whole
+// pixels), glyph 17.
 Item {
     id: note
 
@@ -22,8 +23,10 @@ Item {
         anchors.centerIn: parent
         spacing: 8
 
+        // A square em box, as the mock's glyph font: Nerd Font advances vary.
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
+            width: 17
             size: 17
             color: note.tint
             text: note.glyph
@@ -33,7 +36,7 @@ Item {
             textFormat: Text.StyledText
             text: "<b>" + note.title + "</b><font color=\"" + Theme.inkDim + "\">, " + note.minutes + " min</font>"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pointSize: 13.5 * 0.75
             color: Theme.ink
             renderType: Text.NativeRendering
         }

@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.apps.spotify.service
+import qs.apps.spotify.service.lyrics
 import "service/format.js" as Format
 
 // Spotify Web API client for the island, assembled from service/:
@@ -86,14 +87,16 @@ Singleton {
     // The cover's dominant color (ColorQuantizer), for the aura; black without a track.
     readonly property color coverTone: "#000000"
 
-    // Lyrics area: { state, lines: [{ t, text, words }], plain, source },
+    // Lyrics area (service/lyrics): { state, lines: [{ t, text, words }], plain, source },
     // state none | loading | word | synced | plain | instrumental | missing | offline.
-    readonly property var lyrics: ({ state: "none", lines: [], plain: "", source: "" })
-    readonly property int lyricsOffsetMs: 0
-    readonly property int currentLine: -1
-    readonly property var currentWords: null
-    readonly property real currentLineProgress: 0
-    readonly property bool lyricStrip: true
+    readonly property var lyrics: lyricsService.lyrics
+    readonly property int lyricsOffsetMs: lyricsService.offsetMs
+    // progressMs + lyricsOffsetMs: the clock lines and words are matched against.
+    readonly property real lyricsPositionMs: lyricsService.positionMs
+    readonly property int currentLine: lyricsService.currentLine
+    readonly property var currentWords: lyricsService.currentWords
+    readonly property real currentLineProgress: lyricsService.currentLineProgress
+    readonly property bool lyricStrip: lyricsService.lyricStrip
 
     // Queue and devices area.
     readonly property var queuedByYou: []
@@ -208,12 +211,20 @@ Singleton {
 
     // Lyrics area.
     function setLyricStrip(on) {
+        lyricsService.setLyricStrip(on);
     }
 
     function retryLyrics() {
+        lyricsService.retry();
     }
 
     function nudgeLyrics(deltaMs) {
+        lyricsService.nudge(deltaMs);
+    }
+
+    // Harness hook (mock mode): LRCLIB answers ok | offline | hang.
+    function setMockLyrics(mode) {
+        lyricsService.setMockMode(mode);
     }
 
     // Queue and devices area.
@@ -304,5 +315,15 @@ Singleton {
 
         api: api
         ready: root.ready
+    }
+
+    LyricsService {
+        id: lyricsService
+
+        track: root.track
+        progressMs: root.progressMs
+        api: api
+        mock: root.mock
+        active: root.active
     }
 }

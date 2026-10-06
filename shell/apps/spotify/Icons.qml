@@ -59,6 +59,17 @@ Singleton {
     readonly property string podcast: String.fromCodePoint(0xF0994)
 
     // Queue, device and state glyphs (queue and devices area).
+    readonly property string wifiOff: String.fromCodePoint(0xF05AA)
+    readonly property string crown: String.fromCodePoint(0xF01A5)
+    readonly property string speakerOff: String.fromCodePoint(0xF04C4)
+    readonly property string castConnected: String.fromCodePoint(0xF0119)
+    readonly property string television: String.fromCodePoint(0xF0502)
+    readonly property string playlistPlus: String.fromCodePoint(0xF0412)
+    readonly property string playlistRemove: String.fromCodePoint(0xF0413)
+    readonly property string timerSand: String.fromCodePoint(0xF051F)
+    readonly property string lockOutline: String.fromCodePoint(0xF0341)
+    readonly property string check: String.fromCodePoint(0xF012C)
+    readonly property string undo: String.fromCodePoint(0xF054C)
 
     function forDevice(type) {
         return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker;

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import qs.apps.spotify
 import qs.services.state
+import qs.ui
 
 Rectangle {
     id: box
@@ -76,15 +77,59 @@ Rectangle {
                     color: Theme.ink
                     renderType: Text.NativeRendering
                 }
-                Text {
+                Row {
+                    id: copyState
+
+                    readonly property bool copied: box.copied === fact.modelData.value
+
                     anchors.right: parent.right
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
-                    text: box.copied === fact.modelData.value ? "Copied" : "Copy"
-                    font.family: Theme.font
-                    font.pixelSize: 12
-                    color: box.copied === fact.modelData.value ? Theme.accent : Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    spacing: 4
+
+                    onCopiedChanged: if (copied && !Theme.reducedMotion) pop.restart()
+
+                    Glyph {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: copyState.copied
+                        size: 12
+                        color: Theme.accent
+                        text: Icons.check
+                    }
+                    Text {
+                        id: copyLabel
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: copyState.copied ? "Copied" : "Copy"
+                        font.family: Theme.font
+                        font.pixelSize: 12
+                        color: copyState.copied ? Theme.accent : Theme.inkFaint
+                        renderType: Text.NativeRendering
+                        transform: Translate {
+                            id: lift
+                        }
+                    }
+
+                    ParallelAnimation {
+                        id: pop
+
+                        NumberAnimation {
+                            target: copyLabel
+                            property: "opacity"
+                            from: 0
+                            to: 1
+                            duration: 220
+                            easing.type: Easing.OutCubic
+                        }
+                        NumberAnimation {
+                            target: lift
+                            property: "y"
+                            from: 4
+                            to: 0
+                            duration: 220
+                            easing.type: Easing.OutCubic
+                        }
+                    }
                 }
                 MouseArea {
                     id: factMouse

@@ -124,6 +124,7 @@ class AuthTests(unittest.TestCase):
         self.assertEqual(q["code_challenge"], "CHAL")
         self.assertEqual(q["state"], "STATE")
         self.assertIn("user-modify-playback-state", q["scope"].split(" "))
+        self.assertIn("user-top-read", q["scope"].split(" "))
         self.assertNotIn("localhost", url.geturl())
 
     def login(self, callback_query):

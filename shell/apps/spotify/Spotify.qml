@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import qs.apps.spotify.service
 import qs.apps.spotify.service.lyrics
+import qs.apps.spotify.service.queue
 import "service/format.js" as Format
 
 // Spotify Web API client for the island, assembled from service/:
@@ -99,16 +100,25 @@ Singleton {
     readonly property bool lyricStrip: lyricsService.lyricStrip
 
     // Queue and devices area.
-    readonly property var queuedByYou: []
-    readonly property bool canUndoQueue: false
-    readonly property var devices: []
-    readonly property string transferringId: ""
-    readonly property bool online: true
-    readonly property bool premium: true
-    readonly property bool rateLimited: false
-    readonly property string authReason: ""
-    readonly property string noticeKind: notice === "" ? "" : noticeIsError ? "error" : "info"
-    readonly property string noticeGlyph: ""
+    readonly property var queuedByYou: queueArea.queue.rows
+    readonly property bool canUndoQueue: queueArea.queue.canUndo
+    readonly property var devices: queueArea.devices.devices
+    readonly property string transferringId: queueArea.devices.transferringId
+    readonly property bool online: api.online
+    readonly property bool premium: auth.premium
+    readonly property bool rateLimited: api.rateLimited
+    readonly property string authReason: auth.authReason
+    readonly property string noticeKind: notice === "" ? "" : commands.noticeKind
+    readonly property string noticeGlyph: notice === "" ? "" : Icons[commands.noticeGlyph] !== undefined ? Icons[commands.noticeGlyph] : commands.noticeGlyph
+    // Offline: when the next attempt goes out (ms since the epoch).
+    readonly property real retryAt: api.backoffUntil
+    // Commands waiting out a rate limit, sent in order when it ends.
+    readonly property int pendingChanges: commands.pendingChanges
+    property alias mockAuthReason: auth.authReason
+    property alias mockAuthError: auth.authError
+
+    // A play found no device online: the view opens the device drawer.
+    signal deviceNeeded
 
     function login() {
         auth.login();
@@ -130,8 +140,9 @@ Singleton {
         playback.applyState(null);
     }
 
-    function say(text, isError) {
-        commands.say(text, isError);
+    // say(text, isError) or say(text, kind, glyph, ms): see PlayerCommands.say.
+    function say(text, kind, glyph, ms) {
+        commands.say(text, kind, glyph, ms);
     }
 
     function formatTime(ms) {
@@ -143,7 +154,7 @@ Singleton {
     }
 
     function next() {
-        controls.next();
+        queueArea.queue.next(() => controls.next());
     }
 
     function previous() {
@@ -188,7 +199,7 @@ Singleton {
     }
 
     function addToQueue(row) {
-        controls.addToQueue(row);
+        queueArea.queue.append(row);
     }
 
     function activate(row) {
@@ -235,19 +246,23 @@ Singleton {
 
     // Queue and devices area.
     function queueMove(index, delta) {
+        return queueArea.queue.move(index, delta);
     }
 
     function queueRemove(index) {
+        queueArea.queue.remove(index);
     }
 
     function queueUndo() {
+        queueArea.queue.undo();
     }
 
-    function refreshDevices() {
-    }
-
-    function transfer(deviceId) {
-    }
+    // One-call delegates kept on one line: this file is the whole service
+    // contract of every area and stays under the size limit.
+    function refreshDevices() { queueArea.devices.refresh(); }
+    function transfer(deviceId) { queueArea.devices.transfer(deviceId); }
+    // Harness hook: replace Isla's queue with these rows (no undo, no notice).
+    function setMockQueue(rows) { queueArea.queue.replace(rows); }
 
     // Harness hook: switch the mock account situation (a name, or a JSON
     // patch of store fields, see dev/mock/player-state.js) and refetch the
@@ -305,6 +320,15 @@ Singleton {
         api: api
         playback: playback
         deviceName: root.deviceName
+        onDeviceNeeded: root.deviceNeeded()
+    }
+
+    QueueDevices {
+        id: queueArea
+
+        auth: auth
+        library: library
+        commands: commands
     }
 
     PlayerControls {

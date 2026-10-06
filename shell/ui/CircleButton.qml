@@ -49,7 +49,7 @@ Item {
             anchors.centerIn: parent
             size: Math.round(button.diameter * 0.43)
             text: button.glyph
-            color: button.on ? Theme.onAccent : Theme.ink
+            color: button.on ? Theme.inkOnAccent : Theme.ink
         }
     }
 

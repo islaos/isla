@@ -46,7 +46,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: 11
             font.weight: Font.Bold
-            color: Theme.onAccent
+            color: Theme.inkOnAccent
             renderType: Text.NativeRendering
         }
     }

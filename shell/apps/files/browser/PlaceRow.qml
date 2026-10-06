@@ -41,7 +41,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: FileIcons.place(row.place.icon)
             size: 16
-            color: drop.containsDrag && row.takesDrop ? Theme.onAccent : (row.dimmed ? Theme.inkFaint : Theme.ink)
+            color: drop.containsDrag && row.takesDrop ? Theme.inkOnAccent : (row.dimmed ? Theme.inkFaint : Theme.ink)
         }
         Column {
             anchors.left: icon.right
@@ -67,7 +67,7 @@ Item {
                 elide: Text.ElideRight
                 font.family: Theme.font
                 font.pixelSize: 11
-                color: drop.containsDrag && row.takesDrop ? Theme.onAccent : Theme.inkFaint
+                color: drop.containsDrag && row.takesDrop ? Theme.inkOnAccent : Theme.inkFaint
                 renderType: Text.NativeRendering
             }
         }

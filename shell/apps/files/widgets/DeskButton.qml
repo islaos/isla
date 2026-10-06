@@ -55,7 +55,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: button.fontSize
             font.weight: button.primary ? Font.Bold : Font.Medium
-            color: button.primary ? Theme.onAccent : (button.danger ? Theme.danger : Theme.ink)
+            color: button.primary ? Theme.inkOnAccent : (button.danger ? Theme.danger : Theme.ink)
             renderType: Text.NativeRendering
         }
     }

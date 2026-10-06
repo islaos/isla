@@ -44,12 +44,29 @@
 
 /* ------------------------------------------------------------------- hero */
 
+/* Isolated so the contours (z-index -1) sit under the hero and over the page. */
 .hero {
   position: relative;
+  isolation: isolate;
   min-height: max(100svh, 860px);
   display: flex;
   align-items: flex-end;
   padding: var(--isla-hero-room) 0 64px;
+}
+/* Batimetria, drawn by hero/bathymetry.js: Laguna contours around the pill. */
+.hero-bathy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--lagoon);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .hero-sentinel {
   position: absolute;
@@ -73,11 +90,22 @@
   font-weight: 600;
   font-stretch: 84%;
   letter-spacing: -0.025em;
-  background: linear-gradient(90deg, #ffffff, #9b9b9b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
   padding-bottom: 4px;
+}
+/* The typographic pill: the headline's key noun in a black chip hanging
+   from the line like the pill from the screen's edge (brand kit .tpill). */
+.hero .nw {
+  white-space: nowrap;
+}
+.tpill {
+  display: inline-block;
+  padding: 0.02em 0.24em 0.09em;
+  border-radius: 0 0 0.62em 0.62em;
+  background: #000;
+  color: #fff;
+  line-height: 1;
+  vertical-align: 0.04em;
 }
 .lede {
   max-width: 600px;

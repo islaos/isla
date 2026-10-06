@@ -27,18 +27,20 @@
   // that still fits the viewport, so the resting pill stays full size on a
   // phone and only the wide states shrink. As navigation it is life size,
   // unless a phone is narrower than one workspace per section.
-  const heroFit = (width) => {
+  const heroScale = (width) => {
     const w = window.innerWidth;
-    if (tour.mode === 'nav') return Math.min(1, (w - 16) / (width + 18));
     const max = w <= 640 ? 1 : w <= 1080 ? 1.15 : 1.3;
     return Math.min(max, (w - 16) / (width + 18));
   };
+  const heroFit = (width) =>
+    tour.mode === 'nav' ? Math.min(1, (window.innerWidth - 16) / (width + 18)) : heroScale(width);
 
   const top = new Island(topHost, { fit: heroFit });
   // `timer` holds the pending tour step; tour.js owns the rest.
   const tour = { playing: !reduced(), step: 0, token: 0, hovering: false, mode: 'hero', manual: null, timer: 0 };
-  // hero/tour.js adds markState, runStep, setPlaying, stopTour and showManual.
-  const hero = { top, topHost, tour, SECTIONS, goTo };
+  // hero/tour.js adds markState, runStep, setPlaying, stopTour and showManual;
+  // hero/bathymetry.js reads heroScale to draw its contours at the pill's size.
+  const hero = { top, topHost, tour, SECTIONS, goTo, heroScale };
 
   const LAYOUTS = [
     ['US', 'English (US)'],

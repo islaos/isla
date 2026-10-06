@@ -9,4 +9,5 @@ Scope {
     StateDev {}
     NotifyDev {}
     TraceDev {}
+    GlancesDev {}
 }

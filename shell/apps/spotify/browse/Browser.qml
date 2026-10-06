@@ -34,6 +34,10 @@ Item {
     readonly property var selectedRow: selected >= 0 && selected < rows.length ? rows[selected] : null
     readonly property string query: field.text.trim()
     readonly property bool inField: field.inputFocused
+    // For the dev harness: the page cache (cleared between scenes) and the
+    // list (scrollTo pins a scene's scroll).
+    property alias pageCache: pages.cache
+    readonly property alias list: results
 
     // Emitted after Enter or a click started something.
     signal played

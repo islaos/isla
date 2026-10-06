@@ -10,7 +10,7 @@ SANDBOX_CMD=${ISLA_SANDBOX_CMD:-isla-sandbox}
 # The scene tables in manifest order (SPEC.md section 10).
 SCENE_FILES=(now-playing lyrics browse queue-devices setup-states island keyboard components)
 # IPC functions of the `spotifydev` target that a step passes through as is.
-IPC_VERBS=" reset scenario auth latency reduced lyricStrip lyrics open openOn close present browse search page devices select notice next previous playPause "
+IPC_VERBS=" reset poll scenario auth latency reduced lyricStrip lyrics open openOn close present browse search page devices select notice next previous playPause "
 # The mock's static frames stop its clock; the default position when a scene sets none.
 DEFAULT_PROGRESS_MS=65900
 # Where `park` leaves the pointer: on the desktop, away from the island, per monitor.
@@ -82,12 +82,19 @@ run_step() {
     return
   fi
   eval "args=($rest)"
+  # Opens on the scene's monitor by name: after a DP-4 scene, Quickshell's idea of the focused
+  # monitor can lag behind Hyprland's in the sandbox.
+  if [[ $verb == open ]]; then
+    ipc openOn "$SCENE_MONITOR"
+    return
+  fi
   if [[ $IPC_VERBS == *" $verb "* ]]; then
     ipc "$verb" "${args[@]}"
     return
   fi
   case $verb in
   vkey) ipc key "${args[@]}" ;;
+  vscroll) ipc scroll "${args[@]}" ;;
   wait) sleep_ms "${args[0]}" ;;
   move) sbx move "${args[@]}" ;;
   park)
@@ -159,11 +166,13 @@ run_steps() {
   done 3< <(scene_steps "$id")
 }
 
-# A clean start for scene $1: Spotify closed, the mock store reset, the pointer parked.
+# A clean start for scene $1: Spotify closed, the mock store reset, the scene's monitor focused
+# (a DP-4 scene must not leave the next one opening there), the pointer parked.
 start_scene() {
   PRESSED="" HELD=""
   SCENE_MONITOR=${SCENE_MON[$1]}
-  run_step close && run_step reset && run_step park && sleep_ms "${CLOSE_MS:-450}"
+  run_step close && run_step poll false && run_step reset && run_step focus "$SCENE_MONITOR" && run_step park &&
+    sleep_ms "${CLOSE_MS:-450}"
 }
 
 # Lets go of a button or modifiers a scene left down.

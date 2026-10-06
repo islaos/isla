@@ -94,10 +94,10 @@ scene artist
   wait 400
   page artist mare
   wait 1200
-  # the list scrolled by the hero's height
-  move 1280 300
-  scroll 2
-  park
+  # the first row selected from the keyboard, the list scrolled by the hero's height (128)
+  key Down
+  wait 300
+  vscroll 128
 
 scene show
   lyricStrip false
@@ -171,12 +171,16 @@ scene drill-back
   wait 600
   browse home
   search mar
-  wait 400
+  wait 700
   # down to the album "Correnteza" (five rows), open it, come back
   key Down
+  wait 180
   key Down
+  wait 180
   key Down
+  wait 180
   key Down
+  wait 180
   key Down
   wait 300
   key Right

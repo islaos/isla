@@ -199,6 +199,7 @@ Item {
         visible: card.hasLyric
         live: card.live && Media.fromSpotify
         pixelSize: 14
+        bold: true
     }
 
     component TimeLabel: Text {

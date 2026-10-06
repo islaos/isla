@@ -28,6 +28,8 @@ Item {
     property real rollDistance: Math.round(pixelSize * 14 / 15)
     property real clipPadding: 6
     property color color: Theme.ink
+    // 700 on the panel card and glances; 400 in the player's strip.
+    property bool bold: false
     readonly property bool available: Spotify.track !== null && Lyrics.isSynced(Spotify.lyrics)
     readonly property real contentWidth: (front ? a : b).contentWidth
 
@@ -181,6 +183,7 @@ Item {
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: lyricLine.pixelSize
+            font.weight: lyricLine.bold ? Font.Bold : Font.Normal
             color: lyricLine.previewing ? Theme.inkDim : lyricLine.color
             renderType: Text.NativeRendering
         }
@@ -193,7 +196,7 @@ Item {
             endMs: slot.wordMode ? Lyrics.lineEnd(slot.lines, slot.index) : 0
             positionMs: slot.wordMode ? lyricLine.atMs : 0
             pixelSize: lyricLine.pixelSize
-            bold: false
+            bold: lyricLine.bold
             lineHeight: lyricLine.lineHeight
             inkColor: lyricLine.previewing ? Theme.inkDim : lyricLine.color
             restColor: Qt.alpha(Theme.ink, 0.42)

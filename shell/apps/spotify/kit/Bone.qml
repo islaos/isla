@@ -14,8 +14,9 @@ Rectangle {
     opacity: sweeping ? 1 : 0.8
     clip: true
 
-    // A gradient three bones wide (fill, a fillHover band at its middle,
-    // fill) slid from -2w to +w, as the CSS background-position sweep.
+    // A band three bones wide, clear at its ends with a highlight at its
+    // middle that lifts the fill to fillHover (ink 6.6% over ink 9% on
+    // black), slid from -2w to +w as the CSS background-position sweep.
     Rectangle {
         id: band
 
@@ -27,15 +28,15 @@ Rectangle {
 
             GradientStop {
                 position: 0.35
-                color: Theme.fill
+                color: Qt.alpha(Theme.ink, 0)
             }
             GradientStop {
                 position: 0.5
-                color: Theme.fillHover
+                color: Qt.alpha(Theme.ink, 0.066)
             }
             GradientStop {
                 position: 0.65
-                color: Theme.fill
+                color: Qt.alpha(Theme.ink, 0)
             }
         }
 

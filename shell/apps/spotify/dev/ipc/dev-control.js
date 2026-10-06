@@ -107,6 +107,14 @@ function reset(spotify, theme) {
     call(view(), "openDevices", [false]);
     seedQueue(spotify, Mock.state().queue.fromYou);
     call(spotify, "refreshDevices");
+    // Every scene starts from Spotify's answers on an empty Home, not from a
+    // page or a query the last scene left.
+    Object.keys(hosts).forEach(function (name) {
+        var b = hosts[name].view ? hosts[name].view.browserView : null;
+        if (b && b.pageCache !== undefined)
+            b.pageCache = {};
+        call(b, "reset", ["home"]);
+    });
 }
 
 function mockState() {

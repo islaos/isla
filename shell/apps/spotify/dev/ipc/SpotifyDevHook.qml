@@ -19,8 +19,11 @@ import "dev-control.js" as Control
 //   scenario <name>         a named situation from a fresh store; reset: every scene's start
 //   auth <state>            unconfigured | signedOut | authorizing | ready
 //   latency <ms>, reduced <bool>, lyricStrip <bool>, lyrics <ok|offline|hang>
+//   poll <bool>             holds Spotify's polling while Spotify is closed, as a
+//                           playing spotifyd's MPRIS would keep the island fresh
 //   open, openOn <screen>, close, present <player|browse|lyrics|keys>, devices <bool>
-//   browse <section>, search <text>, page <kind> <arg> (show: "podcast"), select <index>
+//   browse <section>, search <text>, page <kind> <arg> (show: "podcast"), select <index>,
+//   scroll <y>              springs the browser list to y
 //   key <name>              a synthetic key to the view: Down, Return, ctrl+y, shift+Tab, alt+Up, "?"
 //   notice <text> <kind>    info | ok | error
 //   next, previous, playPause   the client's transport (the media keys' path)
@@ -70,6 +73,13 @@ Item {
 
         function latency(ms: int): void {
             Spotify.mockLatency = ms;
+        }
+
+        function poll(on: bool): void {
+            if (on)
+                Spotify.hold(hook);
+            else
+                Spotify.release(hook);
         }
 
         function reduced(on: bool): void {
@@ -139,6 +149,11 @@ Item {
             b.move(index - b.selected);
         }
 
+        function scroll(y: int): string {
+            const b = Control.view().browserView;
+            return Control.answer(Control.call(b ? b.list : null, "scrollTo", [y, false]));
+        }
+
         function notice(text: string, kind: string): void {
             Spotify.say(text, kind === "error");
         }
@@ -179,6 +194,53 @@ Item {
 
         function state(): string {
             return JSON.stringify(Control.state(Spotify, Theme));
+        }
+
+        // Records the island body (the first clipping ancestor) and the
+        // flying cover every frame for `ms` after the next `present`, `key`
+        // or any call; `traced` returns [t, w, h, coverX, coverY, coverSize].
+        function trace(ms: int): void {
+            tracer.samples = [];
+            tracer.until = ms;
+            tracer.t = 0;
+            tracer.running = true;
+        }
+
+        function traced(): string {
+            return JSON.stringify(tracer.samples);
+        }
+    }
+
+    FrameAnimation {
+        id: tracer
+
+        property var samples: []
+        property real until: 0
+        property real t: 0
+
+        function find(item, name) {
+            if (!item)
+                return null;
+            if (item.objectName === name)
+                return item;
+            for (let i = 0; i < item.children.length; i++) {
+                const hit = find(item.children[i], name);
+                if (hit)
+                    return hit;
+            }
+            return null;
+        }
+
+        onTriggered: {
+            t += frameTime * 1000;
+            let body = hook.view;
+            while (body && !body.clip)
+                body = body.parent;
+            const art = find(hook.view, "flyingCoverArt");
+            const scale = art && art.transform.length ? art.transform[0].xScale : 1;
+            samples.push([Math.round(t), body ? Math.round(body.width) : 0, body ? Math.round(body.height) : 0, art ? Math.round(art.x) : null, art ? Math.round(art.y) : null, art ? Math.round(72 * scale) : null]);
+            if (t >= until)
+                running = false;
         }
     }
 }

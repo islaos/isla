@@ -30,11 +30,15 @@ function listKey(b, key) {
 
 // `b` is the Browser. Returns true when the key was taken: Alt+Up/Down
 // moves a queued row, Tab cycles filters during a search, then listKey.
+// Inside a drill-in the field still holds the search left behind, so Left
+// steps back from there too instead of moving its cursor.
 function handle(b, event, inField) {
     const key = event.key;
     if (isAlt(event) && (key === Qt.Key_Up || key === Qt.Key_Down))
         return b.moveQueued(key === Qt.Key_Down ? 1 : -1);
     if ((key === Qt.Key_Tab || key === Qt.Key_Backtab) && b.query !== "" && b.depth === 1)
         return cycleFilter(b, event);
-    return !inField && listKey(b, key);
+    if (inField)
+        return key === Qt.Key_Left && b.depth > 1 && b.back();
+    return listKey(b, key);
 }

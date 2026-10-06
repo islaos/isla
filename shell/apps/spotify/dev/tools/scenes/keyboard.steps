@@ -5,7 +5,8 @@ scene shortcuts
   lyricStrip false
   open
   wait 900
-  key question
+  # ? is Shift+slash on the sandbox keymap
+  key shift+slash
 
 scene focus-player
   open

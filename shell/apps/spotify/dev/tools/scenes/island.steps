@@ -7,6 +7,8 @@ scene pill-minimal
   deferred the minimal pill's media slots belong to the gestures model, not in the client yet
 
 scene pill-full
+  # spotifyd's MPRIS keeps the island fresh live; the sandbox has none
+  poll true
   set {"isPlaying": false}
   wait 700
   set {"isPlaying": true}
@@ -36,12 +38,16 @@ scene bubble-lyric
   deferred bubbles beside the pill (gestures model) are not in the client yet
 
 scene track-peek
+  # spotifyd's MPRIS keeps the island fresh live; the sandbox has none
+  poll true
   set {"progressMs": 238000}
   wait 1000
   # the next track starts (what the queue would play), so the pill peeks it
   set {"track": "girassol-2", "progressMs": 0, "queue": {"fromYou": ["paper-satellites-3"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
 
 scene track-peek-remote
+  # spotifyd's MPRIS keeps the island fresh live; the sandbox has none
+  poll true
   set {"progressMs": 238000, "active": "phone", "volume": 40}
   wait 1000
   set {"track": "girassol-2", "progressMs": 0, "queue": {"fromYou": ["paper-satellites-3"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
@@ -54,6 +60,8 @@ scene panel-card
   move 1308 163
 
 scene media-keys
+  # spotifyd's MPRIS keeps the island fresh live; the sandbox has none
+  poll true
   set {"progressMs": 120000}
   wait 800
   # XF86AudioNext, then XF86AudioPlay: Isla's IPC transport (the client's

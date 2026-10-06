@@ -1,7 +1,7 @@
 # Driver steps for the "Now playing" scenes (scenes/now-playing.js in the design mock).
 # Format (read by tools/lib.sh): `scene <id> [monitor]`, then one step per line: `set <json>`
 # (mock store patch), an IPC verb (open, present lyrics, browse home, search text, page kind arg,
-# devices true, lyrics hang, ...), `vkey <name>` (IPC key), `move X Y` (layout coordinates),
+# devices true, lyrics hang, ...), `vkey <name>` (IPC key), `vscroll Y` (list scroll), `move X Y` (layout coordinates),
 # `park`, `click`, `press`, `release`, `scroll DY`, `key COMBO`, `type TEXT`, `hold MODS`,
 # `focus MONITOR`, `wait MS`; or `deferred <reason>`. Every scene starts closed, reset, parked.
 # `clock <ms|off>` is the position re-set right before the shot (the mock backend's clock runs;

@@ -98,6 +98,8 @@ Item {
     Item {
         id: art
 
+        objectName: "flyingCoverArt"
+
         x: sx.value
         y: sy.value
         width: cover.base

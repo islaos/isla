@@ -92,7 +92,7 @@ Activity {
             font.family: Theme.font
             font.pixelSize: Theme.fs(18)
             color: Theme.ink
-            selectionColor: Qt.alpha(Theme.accent, 0.45)
+            selectionColor: Theme.accentTint2
             selectedTextColor: Theme.ink
             cursorDelegate: Rectangle {
                 width: 2
@@ -166,7 +166,8 @@ Activity {
                 width: list.width
                 height: launcher.rowHeight
                 radius: 18
-                color: Qt.alpha(Theme.accent, 0.2)
+                // The selected row: its text moves up one level (LauncherRow).
+                color: Theme.selected
             }
 
             delegate: LauncherRow {

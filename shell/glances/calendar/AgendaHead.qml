@@ -1,4 +1,4 @@
-// The Agenda card's head: the day tile (weekday in the danger red, the day number) beside the date and today's summary.
+// The Agenda card's head: the raised day tile (weekday in danger, the day number) beside the date and today's summary.
 import QtQuick
 import qs.glances.parts
 import qs.services.state
@@ -20,7 +20,7 @@ Item {
         width: 46
         height: 50
         radius: 14
-        color: Theme.fill
+        color: Theme.raised
 
         Column {
             anchors.centerIn: parent

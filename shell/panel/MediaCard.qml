@@ -54,7 +54,7 @@ Item {
     ClippingRectangle {
         anchors.fill: parent
         radius: 22
-        color: Theme.fill
+        color: Theme.raised
 
         CoverGlow {
             x: -70

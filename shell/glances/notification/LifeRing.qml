@@ -24,7 +24,7 @@ Item {
 
         ShapePath {
             fillColor: "transparent"
-            strokeColor: Qt.rgba(1, 1, 1, 0.12)
+            strokeColor: Theme.fillHover
             strokeWidth: ring.stroke
 
             PathAngleArc {

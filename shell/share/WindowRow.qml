@@ -19,7 +19,8 @@ Rectangle {
 
     implicitHeight: 44
     radius: 12
-    color: selected ? Qt.alpha(Theme.accent, 0.2) : hover.hovered ? Theme.fill : "transparent"
+    // Selected: the selected row, its text one level up.
+    color: selected ? Theme.selected : hover.hovered ? Theme.fill : "transparent"
 
     Behavior on color {
         ColorAnimation {
@@ -55,7 +56,7 @@ Rectangle {
         Glyph {
             anchors.centerIn: parent
             size: row.glyph !== "" ? 20 : 15
-            color: Theme.inkDim
+            color: row.selected ? Theme.ink : Theme.inkDim
             text: row.glyph !== "" ? row.glyph : Theme.glyph.monitor
         }
     }
@@ -87,7 +88,7 @@ Rectangle {
             font.family: Theme.font
             // 11.5 px (points at 96 dpi; pixelSize takes whole pixels).
             font.pointSize: Theme.pt(11.5)
-            color: Theme.inkDim
+            color: row.selected ? Theme.ink : Theme.inkDim
             renderType: Theme.textRendering
         }
     }

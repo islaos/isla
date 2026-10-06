@@ -33,8 +33,8 @@ Item {
     implicitWidth: thumb.width
     implicitHeight: thumb.height + 9 + caption.height
 
-    // The ring: 3 px of the island's black, then 2 px of accent when
-    // selected, of fill on hover, else a faint hairline.
+    // The ring: 3 px of the sheet, then 2 px of accent when selected, of
+    // fill on hover, else a hairline.
     Rectangle {
         readonly property int out: tile.selected || tile.hovered ? 5 : 1
 
@@ -45,7 +45,7 @@ Item {
         radius: thumb.radius + out
         color: "transparent"
         border.width: tile.selected || tile.hovered ? 2 : 1
-        border.color: tile.selected ? Theme.accent : tile.hovered ? Theme.fillHover : Qt.alpha(Theme.ink, 0.12)
+        border.color: tile.selected ? Theme.accent : tile.hovered ? Theme.fillHover : Theme.line
     }
 
     ClippingRectangle {
@@ -55,7 +55,8 @@ Item {
         width: Math.round(tile.pixelWidth * tile.factor)
         height: Math.round(tile.pixelHeight * tile.factor)
         radius: 12
-        color: "#15181f"
+        // Until the capture lands: a raised placeholder.
+        color: Theme.raised
 
         ScreencopyView {
             id: copy

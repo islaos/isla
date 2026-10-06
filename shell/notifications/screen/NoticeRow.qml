@@ -4,7 +4,7 @@ import qs.notifications
 import qs.services.state
 import qs.ui
 
-// 52 tall on the fill, radius 18 (gestures mock `.x-pitem`): the picture
+// 52 tall on the raised group, radius 18 (gestures mock `.x-pitem`): the picture
 // 36 at x 8, summary 13 bold and body 12 dim, the app 12 dim over the
 // relative time 11 faint at the right. One its app can answer
 // (NotificationCenter.replyTarget) shows Reply on hover or keyboard
@@ -16,7 +16,7 @@ Item {
     required property var n
     // For the relative time; the screen bumps it every half minute.
     property var now: new Date()
-    // Earlier rows sit a step back.
+    // Earlier rows sit a step back: their summary in dim ink.
     property bool faded: false
     // The screen says which row shows its ReplyField.
     property bool replying: false
@@ -34,7 +34,6 @@ Item {
     signal replyClosed
 
     implicitHeight: 52 + (replying ? field.implicitHeight + 10 : 0)
-    opacity: faded && !lit && !replying ? 0.78 : 1
     activeFocusOnTab: true
 
     Accessible.role: Accessible.Button
@@ -73,7 +72,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 18
-        color: row.lit ? Theme.fillHover : Theme.fill
+        // Lit: one fill step over the raised row.
+        color: row.lit ? Qt.tint(Theme.raised, Theme.fill) : Theme.raised
 
         Behavior on color {
             ColorAnimation {
@@ -113,7 +113,7 @@ Item {
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold
-        color: Theme.ink
+        color: row.faded && !row.lit && !row.replying ? Theme.inkDim : Theme.ink
         renderType: Theme.textRendering
     }
 

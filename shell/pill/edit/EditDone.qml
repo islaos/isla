@@ -13,7 +13,7 @@ Rectangle {
     width: 11 + glyph.implicitWidth + 6 + label.implicitWidth + 14
     height: 36
     radius: 18
-    color: area.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent
+    color: area.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent
 
     Glyph {
         id: glyph

@@ -5,7 +5,7 @@ import qs.ui
 
 // SPEC 2.5, at 100% notification size: icon 18, sender 13 bold elided at
 // 160, 8 apart. A ringing call shows the mock's 20 px green circle with its
-// glyph. Every size is multiplied by k (Theme.notice).
+// glyph (the success fill). Every size is multiplied by k (Theme.notice).
 Row {
     id: row
 
@@ -24,12 +24,12 @@ Row {
             anchors.fill: parent
             visible: row.entry.ring === true
             radius: width / 2
-            color: "#5ccf8f"
+            color: Theme.successFill
 
             Glyph {
                 anchors.centerIn: parent
                 size: Math.round(12 * row.k)
-                color: "#000000"
+                color: Theme.inkOnSuccess
                 text: row.entry.glyph || String.fromCodePoint(0xF03F2)
             }
         }

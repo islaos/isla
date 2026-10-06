@@ -5,7 +5,7 @@ import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
 
-// Mock .x-ps-room: the fill, radius 22, padding 12, gap 10. Up to four
+// Mock .x-ps-room: raised, radius 22, padding 12, gap 10. Up to four
 // 26 px pictures and "4 confirmaram, 1 talvez, 1 recusou" (12.5 dim, the
 // first part bold ink); the code line (12.5, glyph dim, the address in
 // ink, a 28 px copy button that shows a check for 1.5 s); "Abre no
@@ -20,7 +20,7 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 24
     radius: 22
-    color: Theme.fill
+    color: Theme.raised
 
     Column {
         id: column

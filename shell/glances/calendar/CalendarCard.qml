@@ -9,7 +9,7 @@ import qs.services.system
 import "agenda.js" as Agenda
 
 // Mock x_calendar (420 x 441 with its data, r34): head 50, the list on the
-// fill (r22, padding 6), the foot row to the app. Past events of today
+// raised surface (r22, padding 6), the foot row to the app. Past events of today
 // collapse to "1 já passou"; up to 5 events ahead today, 3 tomorrow.
 CardBody {
     id: card
@@ -42,7 +42,7 @@ CardBody {
             width: parent.width
             height: list.implicitHeight + 12
             radius: 22
-            color: Theme.fill
+            color: Theme.raised
 
             Column {
                 id: list

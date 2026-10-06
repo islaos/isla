@@ -164,7 +164,7 @@ Item {
             radius: 20
             blur: 30
             offset.y: 10
-            color: Qt.rgba(0, 0, 0, 0.42)
+            color: Theme.shadow
             opacity: card.opacity
             scale: card.scale
             transformOrigin: Item.Top
@@ -181,10 +181,11 @@ Item {
             transformOrigin: Item.Top
             Keys.onPressed: event => qa.keyPressed(event)
 
+            // Island material: the card is a view on the pill, so the sheet.
             Rectangle {
                 anchors.fill: parent
                 radius: 20
-                color: "#000000"
+                color: Theme.sheet
             }
 
             Column {

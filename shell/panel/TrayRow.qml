@@ -22,7 +22,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Row {

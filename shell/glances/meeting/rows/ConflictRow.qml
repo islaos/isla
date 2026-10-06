@@ -42,7 +42,7 @@ Item {
         width: label.implicitWidth + 28
         height: 32
         radius: 16
-        color: mouse.containsMouse ? Qt.alpha(Theme.ink, 0.22) : Theme.fillHover
+        color: mouse.containsMouse ? Theme.fillPress : Theme.fillHover
 
         Text {
             id: label

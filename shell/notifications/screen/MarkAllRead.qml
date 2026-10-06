@@ -3,7 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 
-// 40 tall, radius 20 on the fill, text 13 at 16, the accent check 17 at 14
+// 40 tall, radius 20 on the raised group, text 13 at 16, the accent check 17 at 14
 // from the right (gestures mock `.x-pclear`). `more` counts Pending the
 // list above does not show. Unavailable (nothing pending) it fades to 45%.
 Rectangle {
@@ -15,7 +15,7 @@ Rectangle {
     signal clicked
 
     radius: 20
-    color: mouse.containsMouse && available ? Theme.fillHover : Theme.fill
+    color: mouse.containsMouse && available ? Qt.tint(Theme.raised, Theme.fill) : Theme.raised
     opacity: available ? 1 : 0.45
     activeFocusOnTab: available
 

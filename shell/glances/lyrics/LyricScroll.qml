@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Five lyric lines around the current one: the current 18 bold in ink, the rest 15 faint (past ones dimmer), sliding as lines change.
+// Five lyric lines around the current one: the current 18 bold in ink, the rest 15 faint, sliding as lines change.
 import QtQuick
 import qs.apps.spotify
 import qs.glances.parts
@@ -57,7 +57,6 @@ Item {
                     bold: now
                     elide: Text.ElideRight
                     color: now ? Theme.ink : Theme.inkFaint
-                    opacity: index < scroll.at ? 0.7 : 1
                     text: modelData.text !== "" ? modelData.text : "\u266a"
 
                     Behavior on color {

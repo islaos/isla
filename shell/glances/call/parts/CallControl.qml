@@ -4,8 +4,8 @@ import qs.services.state
 import qs.ui
 
 // Mock .x-ctrl: 92 wide, gap 6, caption 12 dim; the button on the fill,
-// `tone` "on" (ink face, black glyph), "off" (red tint, red glyph),
-// "danger" (solid red, black glyph) or "accept" (solid green).
+// `tone` "on" (ink face, sheet glyph), "off" (danger tint, danger glyph),
+// "danger" (solid danger) or "accept" (solid success fill).
 Item {
     id: control
 
@@ -35,11 +35,11 @@ Item {
             case "on":
                 return Theme.ink;
             case "off":
-                return Qt.alpha(Theme.danger, 0.2);
+                return Theme.dangerTint;
             case "danger":
-                return lit ? Qt.lighter(Theme.danger, 1.08) : Theme.danger;
+                return lit ? Theme.mix(Theme.danger, Theme.inkOnDanger, 0.12) : Theme.danger;
             case "accept":
-                return lit ? Qt.lighter(LiveStyle.ok, 1.08) : LiveStyle.ok;
+                return lit ? Theme.mix(Theme.successFill, Theme.inkOnSuccess, 0.12) : Theme.successFill;
             }
             return lit ? Theme.fillHover : Theme.fill;
         }
@@ -47,7 +47,19 @@ Item {
         Glyph {
             anchors.centerIn: parent
             size: 21
-            color: control.tone === "off" ? Theme.danger : control.tone === "" ? Theme.ink : "#000000"
+            color: {
+                switch (control.tone) {
+                case "on":
+                    return Theme.sheet;
+                case "off":
+                    return Theme.danger;
+                case "danger":
+                    return Theme.inkOnDanger;
+                case "accept":
+                    return Theme.inkOnSuccess;
+                }
+                return Theme.ink;
+            }
             text: control.glyph
         }
 

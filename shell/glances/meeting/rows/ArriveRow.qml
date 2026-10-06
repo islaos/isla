@@ -43,7 +43,7 @@ Item {
         width: count.implicitWidth + 18
         height: 30
         radius: 15
-        color: Qt.alpha(Theme.accent, 0.16)
+        color: Theme.accentTint
 
         Row {
             id: count

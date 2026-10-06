@@ -25,7 +25,7 @@ Item {
         width: parent.width
         height: bar.lifted ? 6 : 4
         radius: 3
-        color: Theme.fillHover
+        color: Theme.fillPress
 
         Behavior on height {
             NumberAnimation {

@@ -58,7 +58,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 20
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Flickable {
@@ -105,7 +105,7 @@ Item {
                                 x: 12
                                 width: parent.width - 24
                                 height: 1
-                                color: Theme.fill
+                                color: Theme.line
                             }
                         }
                     }

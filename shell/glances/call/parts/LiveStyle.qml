@@ -1,21 +1,17 @@
 pragma Singleton
 
-// What the live glances share: the live green, their glyphs, a seconds clock and the time formats.
+// What the live glances share: their glyphs, a seconds clock and the time formats.
 import QtQuick
 import Quickshell
 import qs.apps.slack
 import qs.services.calendar
 
-// The call and meeting glances (gestures SPEC 2.4, 5) draw in the mock's
-// live green; the island accent stays for countdowns and Entrar. `now`
-// ticks every second while a huddle, an invite or a meeting is up.
+// The call and meeting glances (gestures SPEC 2.4, 5) draw live states in
+// the theme's success colors (Theme.success text, Theme.successFill
+// fills); the island accent stays for countdowns and Entrar. `now` ticks
+// every second while a huddle, an invite or a meeting is up.
 Singleton {
     id: root
-
-    readonly property color ok: "#5ccf8f"
-    readonly property color okHalo: Qt.alpha(ok, 0.18)
-    // Text and glyphs on a solid green or red button.
-    readonly property color onSolid: "#000000"
 
     readonly property string phone: String.fromCodePoint(0xF03F2)
     readonly property string hangup: String.fromCodePoint(0xF03F5)

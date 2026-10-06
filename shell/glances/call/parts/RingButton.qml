@@ -3,16 +3,16 @@ import QtQuick
 import qs.services.state
 import qs.ui
 
-// The ringing answers: a solid circle with one glyph, 10% brighter on
-// hover and scaled down while pressed. `breathing` (Answer) swells it to
-// 1.06 with a halo that grows 8 px and fades, 1.4 s a cycle; still under
-// reduced motion.
+// The ringing answers: a solid circle with one glyph in `ink`, a step
+// toward it on hover and scaled down while pressed. `breathing` (Answer)
+// swells it to 1.06 with a halo that grows 8 px and fades, 1.4 s a cycle;
+// still under reduced motion.
 Item {
     id: button
 
     property real diameter: 40
     property color face
-    property color ink: "#000000"
+    property color ink
     property string glyph
     property real glyphSize: 19
     property string label
@@ -63,7 +63,7 @@ Item {
         width: button.diameter
         height: width
         radius: width / 2
-        color: mouse.containsMouse ? Qt.lighter(button.face, 1.1) : button.face
+        color: mouse.containsMouse ? Theme.mix(button.face, button.ink, 0.12) : button.face
         scale: mouse.pressed ? 0.92 : 1 + 0.06 * button.breath
 
         Behavior on color {

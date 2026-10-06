@@ -5,7 +5,7 @@ import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
 
-// Mock .x-cf-card: the fill, radius 20, padding 14 14 12 18, gap 6; a
+// Mock .x-cf-card: raised, radius 20, padding 14 14 12 18, gap 6; a
 // 4 px bar in the calendar's colour 14 px from the top and bottom; the
 // time 12 dim, the title 15 bold, the meta 12.5 dim after a 14 px glyph,
 // up to three 20 px pictures and "6 convidados" (margin 4 0 6), Ir nesta
@@ -21,7 +21,7 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 26
     radius: 20
-    color: Theme.fill
+    color: Theme.raised
     clip: true
 
     Rectangle {

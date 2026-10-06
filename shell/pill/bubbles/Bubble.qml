@@ -258,7 +258,9 @@ Item {
         bottomRadius: bubble.br.value
         topRadius: Geometry.clamp(bubble.drawY * 1.6, 0, 16)
         shoulders: Geometry.clamp(1 - bubble.drawY / 3, 0, 1)
-        shadow: 0.55 * Geometry.clamp((bubble.bh.value - 32) / 40, 0, 1)
+        // Parked mini to card: the pill's color to the sheet's, the same
+        // ramp as the card's height.
+        open: Geometry.clamp((bubble.bh.value - 32) / 40, 0, 1)
         alert: alarm.on
         pulse: alarm.pulse
 

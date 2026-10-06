@@ -5,10 +5,10 @@ import qs.services.state
 import qs.ui
 
 // Mock .x-ps-head: padding 0 6 0 2, gap 12. The tile 44, radius 14, the
-// glyph 22 in `tone` on `tone` at 22% over black. Title 15.5 bold (16
-// here), line 12.5 dim (13). Count 19 bold accent (danger when `late`),
-// tabular, over its label 11.5 faint (12); `blinking` dims it to 0.45
-// and back every 1.2 s (T0).
+// glyph 22 in `tone` pulled toward ink, on `tone` at 22% over the sheet.
+// Title 15.5 bold (16 here), line 12.5 dim (13). Count 19 bold accent
+// (danger when `late`), tabular, over its label 11.5 faint (12);
+// `blinking` dims it to 0.45 and back every 1.2 s (T0).
 Item {
     id: head
 
@@ -50,12 +50,12 @@ Item {
         width: 44
         height: 44
         radius: 14
-        color: Qt.tint("#000000", Qt.alpha(head.tone, head.tint))
+        color: Theme.mix(Theme.sheet, head.tone, head.tint)
 
         Glyph {
             anchors.centerIn: parent
             size: 22
-            color: head.tone
+            color: Theme.mix(head.tone, Theme.ink, 0.4)
             text: head.glyph
         }
     }

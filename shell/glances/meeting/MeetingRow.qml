@@ -65,7 +65,7 @@ GlanceRow {
         anchors.centerIn: parent
         visible: row.form === this
         glyph: LiveStyle.checkCircle
-        tint: LiveStyle.ok
+        tint: Theme.success
         title: "Reunião encerrada"
         minutes: LiveMeeting.endedMin
     }

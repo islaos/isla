@@ -81,7 +81,7 @@ Item {
         text: row.modelData.detail
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
-        color: Theme.inkDim
+        color: row.current ? Theme.ink : Theme.inkDim
         renderType: Theme.textRendering
     }
 
@@ -105,13 +105,13 @@ Item {
             text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
-            color: Theme.inkDim
+            color: Theme.ink
             renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
             size: 14
-            color: Theme.inkDim
+            color: Theme.ink
             text: Theme.glyph.enter
         }
     }

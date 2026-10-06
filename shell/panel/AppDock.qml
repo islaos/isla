@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The panel's dock: Isla's apps with badges and running marks, plus search, the expanded pill pin, island settings and power.
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 import qs.services.island
@@ -9,7 +10,7 @@ import qs.services.state
 import qs.ui
 
 // The island's own apps (IslaState.apps) as a dock: round, icon-only
-// buttons drawing the Isla theme's white glyphs on an inset pill, a count
+// buttons drawing the Isla theme's white glyphs, tinted ink, on a raised pill, a count
 // badge on any app with something waiting, a dot under one running in the
 // background, and at the other end search, the expanded pill pin
 // (Super+I), the island's settings (a right click: the system's) and
@@ -66,7 +67,7 @@ Item {
 
         anchors.fill: parent
         radius: height / 2
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Row {
@@ -127,6 +128,14 @@ Item {
                         visible: button.glyphSource !== ""
                         source: button.glyphSource
                         asynchronous: true
+                        // The white master in the ink of the theme, its
+                        // layer at the interface size so it stays sharp.
+                        layer.enabled: visible
+                        layer.textureSize: Qt.size(Math.ceil(width * Theme.ui), Math.ceil(height * Theme.ui))
+                        layer.effect: MultiEffect {
+                            colorization: 1
+                            colorizationColor: Theme.ink
+                        }
                     }
                     Glyph {
                         anchors.centerIn: parent
@@ -156,7 +165,7 @@ Item {
                 }
 
                 // Something waiting in the app. The ring, in the dock's own
-                // color, cuts the badge out of the glyph it overlaps.
+                // raised color, cuts the badge out of the glyph it overlaps.
                 Rectangle {
                     readonly property int count: button.modelData.unread
 
@@ -168,7 +177,7 @@ Item {
                     radius: height / 2
                     color: Theme.accent
                     border.width: 2
-                    border.color: Qt.tint(Theme.pill, Theme.fill)
+                    border.color: Theme.raised
 
                     Text {
                         id: badgeText

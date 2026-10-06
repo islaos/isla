@@ -19,7 +19,8 @@ TempRow {
     readonly property int faceSize: Math.round(36 * k)
     readonly property int maxText: Math.round(300 * k)
 
-    // The ring takes the app's colour, as the mock's tiles do.
+    // The ring takes the app's colour, as the mock's tiles do: WhatsApp's
+    // and Slack's brand colors are identity, only the arc uses them.
     function toneFor(desktopEntry) {
         if (/whatsapp/i.test(desktopEntry))
             return "#25d366";

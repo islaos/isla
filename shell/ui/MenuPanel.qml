@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // One column of a ContextMenu, built from plain item objects.
 import QtQuick
+import QtQuick.Effects
 import qs.services.state
 
 // One column of a ContextMenu. Items are plain objects:
@@ -62,9 +63,20 @@ Rectangle {
     width: px(236)
     height: column.implicitHeight + px(12)
     radius: px(14)
-    color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.11))
+    // A menu: the overlay surface, ringed by a hairline and shadowed so it
+    // reads over a same-colored view.
+    color: Theme.overlay
     border.width: 1
-    border.color: Qt.alpha(Theme.ink, 0.08)
+    border.color: Theme.line
+
+    RectangularShadow {
+        anchors.fill: parent
+        z: -1
+        radius: panel.radius
+        blur: 32
+        offset.y: 12
+        color: Theme.shadow
+    }
 
     Column {
         id: column
@@ -82,7 +94,8 @@ Rectangle {
                 required property var modelData
                 required property int index
                 readonly property bool lit: (panel.current === index || panel.held === index) && panel.selectable(index)
-                readonly property color inkColor: lit ? Theme.inkOnAccent : (modelData.danger ? Theme.danger : Theme.ink)
+                readonly property bool off: modelData.enabled === false
+                readonly property color inkColor: lit ? Theme.inkOnAccent : off ? Theme.inkDisabled : (modelData.danger ? Theme.danger : Theme.ink)
 
                 width: column.width
                 height: panel.heightOf(modelData)
@@ -93,7 +106,7 @@ Rectangle {
                     x: panel.px(8)
                     width: parent.width - 2 * x
                     height: 1
-                    color: Qt.alpha(Theme.ink, 0.1)
+                    color: Theme.line
                 }
 
                 Text {
@@ -113,7 +126,6 @@ Rectangle {
                     anchors.fill: parent
                     radius: panel.px(9)
                     color: row.lit ? Theme.accent : "transparent"
-                    opacity: row.modelData.enabled === false ? 0.4 : 1
 
                     Glyph {
                         id: glyph
@@ -147,7 +159,7 @@ Rectangle {
                         text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
                         font.pixelSize: Theme.fs(row.modelData.sub ? panel.px(14) : panel.px(11))
-                        color: row.lit ? Theme.inkOnAccent : Theme.inkFaint
+                        color: row.lit ? Theme.inkOnAccent : row.off ? Theme.inkDisabled : Theme.inkFaint
                         renderType: Theme.textRendering
                     }
                 }

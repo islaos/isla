@@ -32,7 +32,7 @@ Item {
             font.features: {
                 "tnum": 1
             }
-            color: mini.live ? LiveStyle.ok : Theme.ink
+            color: mini.live ? Theme.success : Theme.ink
             renderType: Theme.textRendering
         }
         Glyph {

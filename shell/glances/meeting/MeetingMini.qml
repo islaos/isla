@@ -31,7 +31,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: mini.phase !== "call"
             size: 13
-            color: mini.phase === "ended" ? LiveStyle.ok : Theme.inkDim
+            color: mini.phase === "ended" ? Theme.success : Theme.inkDim
             text: mini.phase === "ended" ? LiveStyle.checkCircle : LiveStyle.video
         }
         Text {
@@ -43,7 +43,7 @@ Item {
             font.features: {
                 "tnum": 1
             }
-            color: mini.phase === "call" ? LiveStyle.ok : mini.phase === "ended" ? Theme.ink : mini.lead < 0 ? Theme.danger : Theme.accent
+            color: mini.phase === "call" ? Theme.success : mini.phase === "ended" ? Theme.ink : mini.lead < 0 ? Theme.danger : Theme.accent
             renderType: Theme.textRendering
         }
     }

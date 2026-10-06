@@ -49,7 +49,7 @@ Item {
         radius: 18
         blur: 16
         offset.y: 6
-        color: Qt.rgba(0, 0, 0, 0.55)
+        color: Theme.shadow
         visible: chip.lifted
         scale: inner.scale
     }
@@ -78,14 +78,13 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 size: 15
                 text: chip.def ? chip.def.glyph : ""
-                opacity: chip.hidden ? 0.38 : 1
+                color: chip.hidden ? Theme.inkDisabled : Theme.ink
             }
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: chip.def ? chip.def.label : chip.name
-                color: Theme.ink
-                opacity: chip.hidden ? 0.38 : 1
+                color: chip.hidden ? Theme.inkDisabled : Theme.ink
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.bold: true

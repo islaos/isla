@@ -2,16 +2,17 @@ pragma ComponentBehavior: Bound
 
 // The pager dots under the pill: one per glance, shown on every move and hidden 1.3 s after the last.
 import QtQuick
+import QtQuick.Effects
 import qs.glances
 import qs.services.state
 import qs.ui
 
-// SPEC 4.1 and 6: a black capsule 5 px under the pill (padding 4 6, gap
+// SPEC 4.1 and 6: a capsule of the resting pill 5 px under it (padding 4 6, gap
 // 4, radius 7), one 5 px dot per entry; the current one is 16 px wide,
 // the width and opacity (0.4 to 1) blend by distance from the position.
 // In 220 ms OutCubic (sliding down 6 px from scale 0.9), out 180 ms
 // InQuad. A def with `attention`, a temporary glance and Pending get
-// the accent, a live activity green. Hidden while a view, an app, the
+// the accent, a live activity the success green. Hidden while a view, an app, the
 // menu or edit mode is up, and during far jumps.
 Item {
     id: dots
@@ -43,7 +44,7 @@ Item {
         const d = Glances.def(entry.id);
         if ((d && d.attention) || entry.kind === "temp" || entry.kind === "pending")
             return Theme.accent;
-        return entry.kind === "live" ? "#5ccf8f" : "#ffffff";
+        return entry.kind === "live" ? Theme.successFill : Theme.ink;
     }
 
     onBlockedChanged: {
@@ -86,7 +87,7 @@ Item {
         width: row.implicitWidth + 12
         height: 13
         radius: 7
-        color: "#000000"
+        color: Theme.rest
         opacity: progress
         scale: Theme.reducedMotion ? 1 : 0.9 + 0.1 * progress
         visible: progress > 0.001
@@ -99,6 +100,17 @@ Item {
                 duration: dots.on ? 220 : 180
                 easing.type: dots.on ? Easing.OutCubic : Easing.InQuad
             }
+        }
+
+        // The resting pill's shadow (Light sets it off a light wallpaper).
+        RectangularShadow {
+            anchors.fill: parent
+            z: -1
+            radius: capsule.radius
+            blur: 12
+            offset.y: 3
+            color: Theme.restShadow
+            visible: Theme.restShadow.a > 0.002
         }
 
         Row {

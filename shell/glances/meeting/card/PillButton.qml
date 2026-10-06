@@ -25,7 +25,7 @@ Rectangle {
     color: {
         const lit = mouse.containsMouse;
         if (look === "accent")
-            return lit ? Qt.lighter(Theme.accent, 1.08) : Theme.accent;
+            return lit ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent;
         if (look === "ghost")
             return lit ? Theme.fill : "transparent";
         return lit ? Theme.fillHover : Theme.fill;

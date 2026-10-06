@@ -39,6 +39,7 @@ Item {
             stroke: 6
             fraction: body.done ? 1 : TimerService.duration > 0 ? TimerService.remaining / TimerService.duration : 0
             color: TimerService.state === "paused" ? Theme.inkFaint : Theme.accent
+            trackColor: Theme.fillPress
         }
         Column {
             anchors.centerIn: parent

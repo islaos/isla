@@ -1,4 +1,4 @@
-// The black body of a bubble or an ear: square top with asymmetric shoulders, bottom radius, shadow and the alert ring.
+// The body of a bubble or an ear in the island's colors: square top with asymmetric shoulders, bottom radius, shadow and the alert ring.
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
@@ -16,8 +16,9 @@ Item {
     property real bottomRadius: 16
     property real topRadius: 0
     property real shoulders: 1
-    // The island's shadow alpha (0.55 at full card height).
-    property real shadow: 0
+    // 0 parked (pill level: the resting pill's color and shadow), 1 open
+    // as a card (a view: the sheet and the open island's shadow).
+    property real open: 0
     // An accent ring and glow: 0 off, else the pulse level 0 to 1.
     property bool alert: false
     property real pulse: 0
@@ -25,15 +26,27 @@ Item {
     default property alias content: inner.data
 
     readonly property real clampedRadius: Math.max(0, Math.min(bottomRadius, height / 2, width / 2))
+    readonly property color bodyColor: open <= 0 ? Theme.rest : open >= 1 ? Theme.sheet : Theme.mix(Theme.rest, Theme.sheet, open)
 
     RectangularShadow {
         anchors.fill: parent
         radius: body.clampedRadius
         blur: 28
         offset.y: 8
-        color: "#000000"
-        opacity: body.shadow
-        visible: body.shadow > 0.002
+        color: Theme.shadow
+        opacity: body.open
+        visible: body.open > 0.002
+    }
+
+    // The resting pill's own shadow (Light sets it off a light wallpaper).
+    RectangularShadow {
+        anchors.fill: parent
+        radius: body.clampedRadius
+        blur: 16
+        offset.y: 4
+        color: Theme.restShadow
+        opacity: 1 - body.open
+        visible: Theme.restShadow.a > 0.002 && body.open < 0.998
     }
 
     // The alert's glow and 1.5 to 2 px ring (SPEC 4.3; static under
@@ -67,7 +80,7 @@ Item {
         id: fill
 
         anchors.fill: parent
-        color: Theme.pill
+        color: body.bodyColor
         antialiasing: true
         topLeftRadius: body.topRadius
         topRightRadius: body.topRadius
@@ -78,12 +91,14 @@ Item {
     Fillet {
         x: -size
         size: body.innerLeft ? 4 : 9
+        tone: body.bodyColor
         opacity: body.shoulders
         visible: opacity > 0.01
     }
     Fillet {
         x: body.width
         size: body.innerLeft ? 9 : 4
+        tone: body.bodyColor
         mirror: true
         opacity: body.shoulders
         visible: opacity > 0.01
@@ -104,6 +119,7 @@ Item {
 
         property real size: 9
         property bool mirror: false
+        property color tone
 
         width: size
         height: size
@@ -114,7 +130,7 @@ Item {
         }
 
         ShapePath {
-            fillColor: Theme.pill
+            fillColor: corner.tone
             strokeWidth: -1
             startX: 0
             startY: 0

@@ -39,7 +39,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Math.min(20, height / 2)
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Text {
@@ -133,6 +133,8 @@ Item {
                 icon: !NotificationCenter.hasPicture(row.n)
                 fallback: Theme.glyph.bell
                 source: NotificationCenter.iconFor(row.n)
+                // One fill step over the raised group.
+                color: icon.bare ? "transparent" : Theme.fillHover
             }
 
             Text {

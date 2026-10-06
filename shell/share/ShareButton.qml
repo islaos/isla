@@ -15,7 +15,7 @@ Rectangle {
     implicitWidth: content.width + 36
     implicitHeight: 34
     radius: 17
-    color: primary ? Theme.accent : hover.hovered ? Theme.fillHover : Theme.fill
+    color: primary ? (hover.hovered ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent) : hover.hovered ? Theme.fillHover : Theme.fill
     opacity: tap.pressed ? 0.85 : 1
 
     Behavior on color {
@@ -23,14 +23,6 @@ Rectangle {
             duration: 120
             easing.type: Easing.OutCubic
         }
-    }
-
-    // Brightens the accent on hover, as the mock's brightness(1.1).
-    Rectangle {
-        anchors.fill: parent
-        radius: parent.radius
-        color: "#ffffff"
-        opacity: button.primary && hover.hovered ? 0.1 : 0
     }
 
     Row {

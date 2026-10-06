@@ -3,8 +3,8 @@ import QtQuick
 import qs.services.state
 
 // `target` carries `tipTitle` and `tipHint`; the tooltip stays inside
-// its parent (the dock) and slides between buttons while shown. Opaque,
-// since it floats over whatever sits above the dock.
+// its parent (the dock) and slides between buttons while shown. The tip
+// chip, inverse in both modes, so it floats clear of the dock.
 Rectangle {
     id: tip
 
@@ -16,7 +16,7 @@ Rectangle {
     width: tipRow.implicitWidth + 20
     height: 26
     radius: height / 2
-    color: Qt.tint(Theme.pill, Theme.fillHover)
+    color: Theme.tip
     opacity: shown ? 1 : 0
     scale: shown ? 1 : 0.94
     transformOrigin: Item.Bottom
@@ -54,7 +54,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
-            color: Theme.ink
+            color: Theme.tipInk
             renderType: Theme.textRendering
         }
         Text {
@@ -63,7 +63,8 @@ Rectangle {
             text: tip.target ? tip.target.tipHint : ""
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
-            color: Theme.inkDim
+            // No dim twin on the tip: its ink a third of the way back.
+            color: Theme.mix(Theme.tipInk, Theme.tip, 0.3)
             renderType: Theme.textRendering
         }
     }

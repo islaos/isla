@@ -8,9 +8,10 @@ import qs.services.island
 import qs.services.state
 import "../parts/format.js" as Fmt
 
-// Mock x_timer (420 x 258 counting, r34): head, tabs (26 px on the fill,
-// r16), then the body of the tab: Timer draws idle, counting or ringing
-// from the service and swaps when its state changes.
+// Mock x_timer (420 x 258 counting, r34): head, tabs (26 px on the raised
+// surface, r16, the chosen one on the accent tint), then the body of the
+// tab: Timer draws idle, counting or ringing from the service and swaps
+// when its state changes.
 CardBody {
     id: card
 
@@ -56,7 +57,7 @@ CardBody {
             width: parent.width
             height: 32
             radius: 16
-            color: Theme.fill
+            color: Theme.raised
 
             Row {
                 x: 3
@@ -76,7 +77,7 @@ CardBody {
                         width: (card.width - 24 - 6 - 4) / 3
                         height: 26
                         radius: 13
-                        color: on ? Theme.fillHover : "transparent"
+                        color: on ? Theme.accentTint2 : "transparent"
 
                         Label {
                             anchors.centerIn: parent

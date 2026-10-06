@@ -95,7 +95,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(13 * field.k)
             color: Theme.ink
-            selectionColor: Qt.alpha(Theme.accent, 0.45)
+            selectionColor: Theme.accentTint2
             selectedTextColor: Theme.ink
             cursorDelegate: Rectangle {
                 width: 2

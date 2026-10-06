@@ -6,8 +6,8 @@ import qs.glances.parts
 import qs.services.island
 import qs.services.state
 
-// Mock .x-alarm: 60 tall rows on the fill, r20; time 24 bold, days 13 dim,
-// a 40 x 24 switch. Without alarms a dim line says so.
+// Mock .x-alarm: 60 tall rows on the raised surface, r20; time 24 bold,
+// days 13 dim, a 40 x 24 switch. Without alarms a dim line says so.
 Item {
     width: parent ? parent.width : 0
     implicitHeight: Math.max(132, list.implicitHeight)
@@ -30,7 +30,7 @@ Item {
                 width: list.width
                 height: 60
                 radius: 20
-                color: Theme.fill
+                color: Theme.raised
 
                 Label {
                     x: 16
@@ -54,7 +54,7 @@ Item {
                     width: 40
                     height: 24
                     radius: 12
-                    color: alarm.modelData.on ? Theme.accent : Theme.fillHover
+                    color: alarm.modelData.on ? Theme.accent : Theme.fillPress
 
                     Accessible.role: Accessible.CheckBox
                     Accessible.name: "Alarm at " + alarm.modelData.time
@@ -66,7 +66,7 @@ Item {
                         width: 18
                         height: 18
                         radius: 9
-                        color: "#ffffff"
+                        color: Theme.knob
 
                         Behavior on x {
                             NumberAnimation {

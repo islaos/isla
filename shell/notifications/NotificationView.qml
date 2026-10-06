@@ -133,6 +133,8 @@ Activity {
                 icon: !NotificationCenter.hasPicture(banner.n)
                 fallback: Theme.glyph.bell
                 source: NotificationCenter.iconFor(banner.n)
+                // A tile raised off the banner's sheet.
+                color: picture.bare ? "transparent" : Theme.raised
             }
 
             AppMark {
@@ -140,6 +142,7 @@ Activity {
                 source: NotificationCenter.markFor(banner.n)
                 x: picture.x + picture.width - width + Math.round(4 * banner.k)
                 y: picture.y + picture.height - height + Math.round(4 * banner.k)
+                color: Theme.sheet
             }
 
             Column {

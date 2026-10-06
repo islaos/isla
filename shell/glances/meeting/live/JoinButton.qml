@@ -21,7 +21,7 @@ Rectangle {
     implicitWidth: line.implicitWidth + 32
     implicitHeight: 40
     radius: height / 2
-    color: mouse.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent
+    color: mouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent
     scale: mouse.pressed ? 0.96 : 1
 
     Accessible.role: Accessible.Button

@@ -37,7 +37,7 @@ Item {
             font.features: {
                 "tnum": 1
             }
-            color: LiveStyle.ok
+            color: Theme.success
             renderType: Theme.textRendering
         }
         Rectangle {

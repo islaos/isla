@@ -40,7 +40,7 @@ Item {
         scale: mouse.pressed ? 0.96 : 1
         color: {
             if (button.accent)
-                return mouse.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent;
+                return mouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent;
             if (button.bare)
                 return mouse.containsMouse ? Theme.fill : "transparent";
             return mouse.containsMouse ? Theme.fillHover : Theme.fill;

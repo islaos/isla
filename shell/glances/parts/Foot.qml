@@ -1,4 +1,4 @@
-// A card's foot row (mock .x-foot): 40 tall, r20 on the fill, a left part and a dim note at the right; clickable when it leads somewhere.
+// A card's foot row (mock .x-foot): 40 tall, r20 on the raised surface, a left part and a dim note at the right; clickable when it leads somewhere.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -20,10 +20,12 @@ Item {
     width: parent ? parent.width : 0
     implicitHeight: 40
 
+    // A link hovers one fill step over the raised group (opaque, so the
+    // group stays one color under it).
     Rectangle {
         anchors.fill: parent
         radius: 20
-        color: foot.link && mouse.containsMouse ? Theme.fillHover : Theme.fill
+        color: foot.link && mouse.containsMouse ? Qt.tint(Theme.raised, Theme.fill) : Theme.raised
     }
 
     Row {

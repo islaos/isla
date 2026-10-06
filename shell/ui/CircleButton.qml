@@ -10,7 +10,7 @@ import qs.services.state
 // lights to ink on hover, fill press when pressed), `faint` (ink faint at
 // rest: something unavailable), `toggled` (accent glyph and a 4 px accent
 // dot, no fill), `lit` (accent glyph only), `solid` (the ink disc with a
-// black glyph: the one play button). `available: false` fades it to 34% and
+// glyph of the sheet: the one play button). `available: false` fades it to 34% and
 // ignores the pointer. With keyboard focus, Enter and Space click it; put a
 // FocusRing inside to show that focus.
 Item {
@@ -68,7 +68,7 @@ Item {
 
     function glyphColor() {
         if (solid)
-            return Theme.pill;
+            return Theme.sheet;
         if (on)
             return Theme.inkOnAccent;
         if (toggled || lit)

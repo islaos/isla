@@ -241,6 +241,7 @@ Item {
         width: layer.width
         pill: layer.pillRect
         pillRadius: layer.shape.clampedRadius
+        tone: layer.shape.bodyColor
         items: layer.bubbleItems.concat(layer.earItems)
     }
 

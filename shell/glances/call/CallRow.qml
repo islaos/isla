@@ -58,14 +58,14 @@ GlanceRow {
             font.features: {
                 "tnum": 1
             }
-            color: LiveStyle.ok
+            color: Theme.success
             renderType: Theme.textRendering
         }
         Waveform {
             anchors.verticalCenter: parent.verticalCenter
             implicitHeight: 12
             playing: Calls.speaking
-            color: LiveStyle.ok
+            color: Theme.success
         }
         MicButton {
             anchors.verticalCenter: parent.verticalCenter

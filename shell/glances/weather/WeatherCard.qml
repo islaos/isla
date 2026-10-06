@@ -8,7 +8,7 @@ import qs.services.system
 import qs.ui
 
 // Mock x_weather (420 x 224, r34): head with "12 min ago" at the right,
-// six hour tiles (r18 on the fill, 6 apart), then the rain foot.
+// six hour tiles (r18 on the raised surface, 6 apart), then the rain foot.
 CardBody {
     id: card
 
@@ -69,7 +69,7 @@ CardBody {
                     width: (strip.width - 5 * 6) / 6
                     height: 90
                     radius: 18
-                    color: Theme.fill
+                    color: Theme.raised
 
                     Column {
                         anchors.horizontalCenter: parent.horizontalCenter

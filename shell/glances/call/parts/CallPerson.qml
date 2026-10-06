@@ -1,12 +1,12 @@
-// One person in the call card's grid: a 48 px picture in a black ring, the green talking halo, the name.
+// One person in the call card's grid: a 48 px picture ringed in its group's color, the green talking halo, the name.
 import QtQuick
 import qs.apps.slack.calls
 import qs.services.state
 
 // Mock .x-call-person: the picture (CallAvatar, initials until it loads)
-// with a 3 px ring in the card's black, gap 8, the first name 12.5 dim,
-// in ink while speaking; a speaker's green halo grows 7 px past the ring
-// and fades, 1.2 s a cycle (still under reduced motion).
+// with a 3 px ring in the people group's raised color, gap 8, the first
+// name 12.5 dim, in ink while speaking; a speaker's success halo grows
+// 7 px past the ring and fades, 1.2 s a cycle (still under reduced motion).
 Item {
     id: cell
 
@@ -35,7 +35,7 @@ Item {
         width: 54
         height: 54
         radius: 27
-        color: Theme.pill
+        color: Theme.raised
 
         Rectangle {
             anchors.centerIn: parent
@@ -45,7 +45,7 @@ Item {
             radius: width / 2
             color: "transparent"
             border.width: 7 * cell.halo
-            border.color: Qt.alpha(LiveStyle.ok, 0.5 * (1 - cell.halo))
+            border.color: Qt.alpha(Theme.successFill, 0.5 * (1 - cell.halo))
         }
 
         CallAvatar {

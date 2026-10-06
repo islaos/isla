@@ -24,7 +24,7 @@ Item {
         return "começa em " + LiveStyle.clockText(lead) + ", " + going;
     }
 
-    // The pictures' 2 px black rings overhang their slot (mock box-shadow).
+    // The pictures' 2 px rings overhang their slot (mock box-shadow).
     implicitWidth: 10 + tile.width + 12 + lines.implicitWidth + 12 + 4 + (faces.width - 4) + 12 + 4 + join.width + 8
     implicitHeight: 56
 
@@ -52,6 +52,7 @@ Item {
         x: lines.x + lines.implicitWidth + 16 - 2
         anchors.verticalCenter: parent.verticalCenter
         people: LiveMeeting.going
+        ring: Theme.rest
     }
 
     JoinButton {

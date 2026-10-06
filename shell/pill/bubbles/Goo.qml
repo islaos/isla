@@ -1,9 +1,10 @@
 pragma ComponentBehavior: Bound
 
-// The goo under the bubbles and ears: the pill, their rects and the hourglass necks blurred and thresholded into one black blob.
+// The goo under the bubbles and ears: the pill, their rects and the hourglass necks blurred and thresholded into one blob of the island's color.
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
+import qs.services.state
 
 // SPEC 4.3: the pill's rect, each bubble's and ear's rect and their necks
 // are drawn into one hidden layer, blurred (about the mock's 4 px
@@ -24,6 +25,9 @@ Item {
             b: 32
         })
     property real pillRadius: 16
+    // The island body's color now (rest, or toward the sheet while open):
+    // the blob is drawn in it. The shapes below are only its mask.
+    property color tone: Theme.rest
     // Bubble and Ear items.
     property var items: []
 
@@ -34,7 +38,8 @@ Item {
     visible: items.length > 0
 
     // Visible so its Shapes polish (a hidden Shape never builds its
-    // path); kept off screen by the hiding source below.
+    // path); kept off screen by the hiding source below. Their black is
+    // only the mask's alpha, never on screen.
     Item {
         id: shapes
 
@@ -123,7 +128,7 @@ Item {
         id: ink
 
         anchors.fill: parent
-        color: "#000000"
+        color: goo.tone
         visible: false
         layer.enabled: goo.visible
     }

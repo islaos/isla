@@ -1,4 +1,4 @@
-// The app on a banner's sender picture: its icon small on the corner, cut out by a ring of the pill's black.
+// The app on a sender picture: its icon small on the corner, cut out by a ring of the surface under it.
 import QtQuick
 import qs.services.state
 
@@ -16,7 +16,9 @@ Rectangle {
     width: Math.round(20 * k)
     height: width
     radius: Math.round(7 * k)
-    color: Theme.pill
+    // The ring's color: the surface the picture sits on (the resting pill
+    // in a glance row; a view sets its own).
+    color: Theme.rest
 
     Image {
         id: mark

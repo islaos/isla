@@ -6,7 +6,7 @@ import qs.services.state
 import qs.services.system
 import qs.ui
 
-// Mock .i-media: 106 tall on the fill, r22, padding 10 14 12 12; the
+// Mock .i-media: 106 tall on the raised surface, r22, padding 10 14 12 12; the
 // progress row is 38 px times either side of a 4 px bar.
 Rectangle {
     id: box
@@ -19,7 +19,7 @@ Rectangle {
     width: parent ? parent.width : 0
     implicitHeight: 106
     radius: 22
-    color: Theme.fill
+    color: Theme.raised
 
     Artwork {
         id: art

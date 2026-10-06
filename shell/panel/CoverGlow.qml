@@ -1,20 +1,23 @@
 // A soft elliptical glow of the cover's color, behind the media card's art.
 import QtQuick
 import QtQuick.Shapes
+import qs.services.state
 
 // A 260 x 220 radial glow, `tone` at the center fading out at the edge, at
-// 35% while `on`. The color eases over 600 ms when the song changes. The
-// card clips it to its rounded shape.
+// 35% while `on` (14% on a light card, where a dark cover's tone would
+// muddy it). The color eases over 600 ms when the song changes. The card
+// clips it to its rounded shape.
 Item {
     id: glow
 
-    property color tone: "#000000"
+    // The cover's own color (identity, never under text it must carry).
+    property color tone: "transparent"
     property bool on: false
     property color shown: tone
 
     width: 260
     height: 220
-    opacity: on ? 0.35 : 0
+    opacity: on ? (Theme.dark ? 0.35 : 0.14) : 0
     visible: opacity > 0.001
 
     Behavior on shown {
@@ -55,7 +58,7 @@ Item {
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.rgba(glow.shown.r, glow.shown.g, glow.shown.b, 0)
+                    color: Qt.alpha(glow.shown, 0)
                 }
             }
 

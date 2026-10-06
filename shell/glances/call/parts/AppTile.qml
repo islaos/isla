@@ -4,8 +4,9 @@ import qs.services.state
 import qs.ui
 
 // The ringing row's 36 px tile and the call card's 40 px badge use the
-// app's icon (`source`); the meeting tiles have none and show `glyph` in
-// `tone` on the tone at 16% over near black, radius 10 (mock .f-pic).
+// app's icon (`source`); the meeting tiles have none and show `glyph`,
+// the tone pulled toward ink, on the tone at 16% over the raised surface,
+// radius 10 (mock .f-pic).
 Item {
     id: tile
 
@@ -23,12 +24,12 @@ Item {
         anchors.fill: parent
         visible: tile.source === ""
         radius: tile.corner
-        color: Qt.tint("#141414", Qt.alpha(tile.tone, 0.16))
+        color: Theme.mix(Theme.raised, tile.tone, 0.16)
 
         Glyph {
             anchors.centerIn: parent
             size: tile.glyphSize
-            color: tile.tone
+            color: Theme.mix(tile.tone, Theme.ink, 0.45)
             text: tile.glyph
         }
     }

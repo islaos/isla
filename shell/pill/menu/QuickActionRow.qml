@@ -23,7 +23,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: row.flashing ? Qt.alpha(Theme.accent, 0.28) : (hover.hovered || row.focused) ? Theme.fillHover : "transparent"
+        // Keyboard focus is the selected row (its text one level up), the
+        // pointer a fill step; a run flashes the accent tint.
+        color: row.flashing ? Theme.accentTint2 : row.focused ? Theme.selected : hover.hovered ? Theme.fillHover : "transparent"
     }
 
     Glyph {
@@ -32,7 +34,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         size: 16
         text: row.action.glyph ?? ""
-        color: row.action.on ? Theme.accent : Theme.inkDim
+        color: row.focused ? Theme.ink : row.action.on ? Theme.accent : Theme.inkDim
     }
 
     Text {
@@ -55,7 +57,7 @@ Item {
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         text: row.action.hint ?? ""
-        color: Theme.inkFaint
+        color: row.focused ? Theme.inkDim : Theme.inkFaint
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {

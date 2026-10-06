@@ -38,7 +38,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: width / 2
-        color: bell.disc && bell.tint ? Qt.alpha(Theme.accent, 0.18) : "transparent"
+        color: bell.disc && bell.tint ? Theme.accentTint : "transparent"
         border.width: bell.disc && bell.tint && bell.ringing && Theme.reducedMotion ? 2 : 0
         border.color: Theme.accent
 

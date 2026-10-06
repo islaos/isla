@@ -14,7 +14,7 @@ import "service/format.js" as Format
 //   PlayerCommands   commands to a Connect device, transfer, notices
 //   PlayerControls   transport and starting playback from rows and links
 //   SpotifyLibrary   the account, search and library pages as view rows
-// Polling runs only while `active` (a view is shown).
+// Polling runs only while `active` (at least one holder, see hold()).
 Singleton {
     id: root
 
@@ -24,8 +24,24 @@ Singleton {
     property alias mockAuth: auth.mockAuth
     // In mock mode: how long a GET takes, to see loading states.
     property alias mockLatency: api.mockLatency
-    // Set by the view while it is shown; drives polling.
-    property bool active: false
+
+    // ---- Polling holders (island area). Every surface that shows Spotify
+    // data holds polling while on screen (kit/ActiveHold); `active` is true
+    // while at least one holder is in. A count, not Bindings on `active`:
+    // stacked Bindings restore stale values and drop each other.
+    property var _holders: []
+    readonly property bool active: _holders.length > 0
+
+    // `owner`: any object or string; holding twice counts once.
+    function hold(owner) {
+        if (_holders.indexOf(owner) < 0)
+            _holders = _holders.concat([owner]);
+    }
+
+    function release(owner) {
+        if (_holders.indexOf(owner) >= 0)
+            _holders = _holders.filter(o => o !== owner);
+    }
 
     readonly property string configPath: auth.configPath
     readonly property string tokenPath: auth.tokenPath

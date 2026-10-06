@@ -53,23 +53,23 @@ Item {
                 elide: Text.ElideRight
                 text: note.title
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 height: 18
                 verticalAlignment: Text.AlignVCenter
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: note.text
                 font.family: Theme.font
-                font.pixelSize: 13
-                lineHeight: 16
+                font.pixelSize: Theme.fs(13)
+                lineHeight: Math.round(16 * Theme.text)
                 lineHeightMode: Text.FixedHeight
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

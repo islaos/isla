@@ -30,23 +30,23 @@ Item {
             text: Spotify.track ? Spotify.track.title : ""
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
-            lineHeight: 19
+            lineHeight: Math.round(19 * Theme.text)
             lineHeightMode: Text.FixedHeight
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             text: Spotify.track ? Spotify.track.artists : ""
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 13
-            lineHeight: 17
+            font.pixelSize: Theme.fs(13)
+            lineHeight: Math.round(17 * Theme.text)
             lineHeightMode: Text.FixedHeight
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -63,12 +63,12 @@ Item {
             opacity: Spotify.lyricsOffsetMs !== 0 ? 1 : 0
             text: "Timing " + (Spotify.lyricsOffsetMs > 0 ? "+" : "") + (Spotify.lyricsOffsetMs / 1000).toFixed(2) + " s"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.accent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
 
             Behavior on opacity {
                 NumberAnimation {

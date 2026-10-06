@@ -4,16 +4,20 @@ import qs.notifications
 import qs.services.state
 import qs.ui
 
-// SPEC 5 Notificação: 56 / 26, padding 0 16 0 10, gap 12; the picture 36
-// (the sender's face with the app's mark, as the banner draws it), the
-// summary 14 bold with the app 11.5 faint beside it, the body 12 dim on one
-// line (at most 300 wide), "agora" 12 faint, then the 18 px ring in the
-// app's tone emptying over the dwell.
+// SPEC 5 Notificação, at 100% notification size (every metric here is
+// multiplied by k, Theme.notice): 56 / 26, padding 0 16 0 10, gap 12; the
+// picture 36 (the sender's face with the app's mark, as the banner draws
+// it), the summary 14 bold with the app 11 faint beside it, the body 12 dim
+// on one line (at most 300 wide), "agora" 12 faint, then the 18 px ring in
+// the app's tone emptying over the dwell.
 TempRow {
     id: row
 
     readonly property var n: entry && entry.data ? entry.data.n : null
     readonly property string app: n ? (n.appName || "") : ""
+    readonly property real k: Theme.notice
+    readonly property int faceSize: Math.round(36 * k)
+    readonly property int maxText: Math.round(300 * k)
 
     // The ring takes the app's colour, as the mock's tiles do.
     function toneFor(desktopEntry) {
@@ -24,56 +28,59 @@ TempRow {
         return Theme.accent;
     }
 
-    implicitWidth: 10 + line.implicitWidth + 16
+    implicitHeight: Math.round(56 * k)
+    radius: Math.round(26 * k)
+    implicitWidth: line.x + line.implicitWidth + Math.round(16 * k)
 
     Row {
         id: line
 
-        x: 10
+        x: Math.round(10 * row.k)
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 12
+        spacing: Math.round(12 * row.k)
 
         Item {
             anchors.verticalCenter: parent.verticalCenter
-            width: 36
-            height: 36
+            width: row.faceSize
+            height: row.faceSize
 
             Artwork {
                 id: picture
 
-                size: 36
+                size: row.faceSize
                 icon: !NotificationCenter.hasPicture(row.n)
                 fallback: Theme.glyph.bell
                 source: NotificationCenter.iconFor(row.n)
             }
 
             AppMark {
+                k: row.k
                 source: NotificationCenter.markFor(row.n)
-                x: picture.width - width + 4
-                y: picture.height - height + 4
+                x: picture.width - width + Math.round(4 * row.k)
+                y: picture.height - height + Math.round(4 * row.k)
                 scale: 0.8
             }
         }
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 1
+            spacing: Math.round(row.k)
 
             Row {
-                spacing: 6
+                spacing: Math.round(6 * row.k)
 
                 Text {
                     id: summary
 
-                    width: Math.min(implicitWidth, 300)
+                    width: Math.min(implicitWidth, row.maxText)
                     elide: Text.ElideRight
                     text: row.n ? (row.n.summary || row.app) : ""
                     textFormat: Text.PlainText
                     font.family: Theme.font
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fs(14 * row.k)
                     font.weight: Font.Bold
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 Text {
@@ -84,39 +91,41 @@ TempRow {
                     text: row.app
                     textFormat: Text.PlainText
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11 * row.k)
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 
             Text {
                 visible: text !== ""
-                width: Math.min(implicitWidth, 300)
+                width: Math.min(implicitWidth, row.maxText)
                 elide: Text.ElideRight
                 maximumLineCount: 1
                 text: row.n ? row.n.body.replace(/\s*\n\s*/g, " ") : ""
                 textFormat: Text.PlainText
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12 * row.k)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            leftPadding: 4
+            leftPadding: Math.round(4 * row.k)
             text: "agora"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12 * row.k)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         LifeRing {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.temps !== null && row.temps.dwellOf(row.entry ?? {}) > 0
+            size: Math.round(18 * row.k)
+            stroke: 2.5 * row.k
             value: row.remaining
             color: row.toneFor(row.n ? row.n.desktopEntry : "")
         }

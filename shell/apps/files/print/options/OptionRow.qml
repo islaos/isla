@@ -17,9 +17,9 @@ Item {
         verticalAlignment: Text.AlignVCenter
         text: option.label
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Item {

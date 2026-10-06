@@ -46,10 +46,10 @@ Item {
             visible: picture.status !== Image.Ready
             text: team.modelData.initials || team.modelData.name.slice(0, 1)
             font.family: Theme.font
-            font.pixelSize: Math.round(team.iconSize * 0.38)
+            font.pixelSize: Theme.fs(Math.round(team.iconSize * 0.38))
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Image {
@@ -98,10 +98,10 @@ Item {
             anchors.centerIn: parent
             text: badge.label
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
             color: "#ffffff"
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

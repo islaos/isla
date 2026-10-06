@@ -24,9 +24,9 @@ Rectangle {
         width: Math.min(implicitWidth, parent.width - 32)
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Behavior on opacity {

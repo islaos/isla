@@ -8,11 +8,16 @@ Rectangle {
 
     property string text
     property string glyph: ""
+    // Size multiplier (Theme.notice on the banner): 30 tall at 1, the
+    // glyph 15 and the label 13 bold, 6 apart, 8 in from each end.
+    property real k: 1
+    readonly property int inset: Math.round(16 * k)
+    readonly property int glyphSize: Math.round(15 * k)
 
     signal clicked
 
-    height: 30
-    radius: 15
+    height: Math.round(30 * k)
+    radius: height / 2
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
     scale: mouse.pressed ? 0.96 : 1
 
@@ -34,28 +39,28 @@ Rectangle {
 
     Row {
         anchors.centerIn: parent
-        width: Math.min(implicitWidth, button.width - 16)
-        spacing: 6
+        width: Math.min(implicitWidth, button.width - button.inset)
+        spacing: Math.round(6 * button.k)
 
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
             visible: button.glyph !== ""
-            size: 15
+            size: button.glyphSize
             text: button.glyph
             color: Theme.ink
         }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, button.width - 16 - (button.glyph !== "" ? 21 : 0))
+            width: Math.min(implicitWidth, button.width - button.inset - (button.glyph !== "" ? button.glyphSize + parent.spacing : 0))
             elide: Text.ElideRight
             text: button.text
             textFormat: Text.PlainText
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13 * button.k)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

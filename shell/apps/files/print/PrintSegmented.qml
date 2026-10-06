@@ -50,10 +50,10 @@ Rectangle {
                     anchors.centerIn: parent
                     text: segment.modelData.label
                     font.family: Theme.font
-                    font.pixelSize: Math.round(control.size * 0.43)
+                    font.pixelSize: Theme.fs(Math.round(control.size * 0.43))
                     font.weight: segment.on ? Font.Bold : Font.Normal
                     color: segment.on ? Theme.ink : Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 MouseArea {

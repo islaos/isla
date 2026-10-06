@@ -93,12 +93,12 @@ Item {
         text: row.line.text
         wrapMode: Text.Wrap
         font.family: Theme.font
-        font.pixelSize: row.plain ? 19 : 22
+        font.pixelSize: Theme.fs(row.plain ? 19 : 22)
         font.weight: row.plain ? Font.Normal : Font.Bold
-        lineHeight: row.plain ? 28 : 30
+        lineHeight: Math.round((row.plain ? 28 : 30) * Theme.text)
         lineHeightMode: Text.FixedHeight
         color: row.plain ? Qt.alpha(Theme.ink, 0.86) : row.current ? Theme.ink : row.hovered ? Theme.inkDim : Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
 
         Behavior on color {
             ColorAnimation {
@@ -139,12 +139,12 @@ Item {
         opacity: row.hovered || row.focused ? 1 : 0
         text: Spotify.formatTime(row.line.t)
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
 
         Behavior on opacity {
             NumberAnimation {

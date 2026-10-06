@@ -119,6 +119,9 @@ Item {
         anchors.fill: parent
         clip: true
         layer.enabled: true
+        // At the screen's pixels: the island scales its views (Theme.ui),
+        // and a layer drawn at its own size would blur the lyrics.
+        layer.textureSize: Qt.size(Math.ceil(width * Theme.ui * Screen.devicePixelRatio), Math.ceil(height * Theme.ui * Screen.devicePixelRatio))
         layer.effect: MultiEffect {
             maskEnabled: true
             maskSource: fade
@@ -178,11 +181,11 @@ Item {
                 text: pane.plain ? "Lyrics from LRCLIB \u00b7 no timing, scroll to read" : "Lyrics from LRCLIB"
                 font.family: Theme.font
                 // 11.5 px: pixelSize is an int, points are not (96 dpi).
-                font.pointSize: 11.5 * 0.75
-                lineHeight: 14
+                font.pointSize: Theme.pt(11.5)
+                lineHeight: Math.round(14 * Theme.text)
                 lineHeightMode: Text.FixedHeight
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

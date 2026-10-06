@@ -31,11 +31,11 @@ Row {
         text: line.markup(line.head)
         color: Theme.inkDim
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     function esc(s) {

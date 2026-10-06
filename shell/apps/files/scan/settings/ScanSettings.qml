@@ -25,10 +25,10 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: "Scan"
             font.family: Theme.font
-            font.pixelSize: 19
+            font.pixelSize: Theme.fs(19)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Row {

@@ -38,22 +38,22 @@ Item {
             text: head.title
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 16
+            font.pixelSize: Theme.fs(16)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             text: head.sub
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.features: {
                 "tnum": 1
             }
             color: head.subColor
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

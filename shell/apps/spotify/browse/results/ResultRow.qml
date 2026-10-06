@@ -135,12 +135,12 @@ Item {
             visible: !item.playing
             text: item.row.num !== undefined ? String(item.row.num) : ""
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Bars {
             anchors.centerIn: parent
@@ -195,10 +195,10 @@ Item {
                     anchors.centerIn: parent
                     text: "E"
                     font.family: Theme.font
-                    font.pixelSize: 10
+                    font.pixelSize: Theme.fs(10)
                     font.weight: Font.Bold
                     color: "#000000"
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
             Text {
@@ -206,11 +206,11 @@ Item {
                 elide: Text.ElideRight
                 text: item.row.title || ""
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 height: 18
                 verticalAlignment: Text.AlignVCenter
                 color: item.playing ? Theme.accent : Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
         Text {
@@ -218,11 +218,11 @@ Item {
             elide: Text.ElideRight
             text: item.row.subtitle || ""
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             height: 16
             verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

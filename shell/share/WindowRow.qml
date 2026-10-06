@@ -34,6 +34,9 @@ Rectangle {
         x: 10
         anchors.verticalCenter: parent.verticalCenter
         implicitSize: 24
+        // Rasterized at the interface size, sharp under the island's scale.
+        backer.sourceSize.width: actualSize * Theme.ui
+        backer.sourceSize.height: actualSize * Theme.ui
         source: row.icon
         visible: row.icon !== ""
         asynchronous: true
@@ -70,10 +73,10 @@ Rectangle {
             elide: Text.ElideRight
             text: row.title
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -83,9 +86,9 @@ Rectangle {
             text: row.detail
             font.family: Theme.font
             // 11.5 px (points at 96 dpi; pixelSize takes whole pixels).
-            font.pointSize: 11.5 * 0.75
+            font.pointSize: Theme.pt(11.5)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

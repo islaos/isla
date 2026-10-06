@@ -82,19 +82,19 @@ Item {
             elide: Text.ElideRight
             text: row.device.name
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: row.active ? Font.Bold : Font.Normal
             color: row.active ? Theme.accent : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             elide: Text.ElideRight
             text: row.sub
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -116,10 +116,10 @@ Item {
             visible: row.active && !row.busy
             text: row.device.supportsVolume ? row.device.volume + "%" : "Fixed volume"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: { "tnum": 1 }
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter

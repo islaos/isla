@@ -38,10 +38,10 @@ Sheet {
         text: sheet.target ? "\u201c" + sheet.target.name + "\u201d already exists" : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
-        font.pixelSize: 16
+        font.pixelSize: Theme.fs(16)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Text {
         width: parent.width
@@ -52,9 +52,9 @@ Sheet {
                 })[sheet.job ? sheet.job.kind : ""] || "copying") + "?" : ""
         wrapMode: Text.Wrap
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Repeater {
@@ -99,18 +99,18 @@ Sheet {
                 Text {
                     text: card.modelData.title
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     width: parent.width
                     text: card.modelData.entry ? (card.modelData.entry.dir ? "Folder" : Files.formatSize(card.modelData.entry.size)) + ", modified " + Files.formatDate(card.modelData.entry.mtime) : ""
                     elide: Text.ElideRight
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }
@@ -147,9 +147,9 @@ Sheet {
             anchors.verticalCenter: parent.verticalCenter
             text: "Do this for every conflict in this job"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         MouseArea {
             anchors.fill: parent

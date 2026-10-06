@@ -35,12 +35,12 @@ Item {
                 elide: Text.ElideRight
                 text: slot.modelData.title || ""
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
                 height: 16
                 verticalAlignment: Text.AlignVCenter
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 id: side
@@ -52,11 +52,11 @@ Item {
                 visible: text !== ""
                 text: slot.modelData.side || ""
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 height: 16
                 verticalAlignment: Text.AlignVCenter
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

@@ -48,9 +48,9 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: chip.text
             font.family: Theme.font
-            font.pixelSize: Math.round(chip.size * 0.45)
+            font.pixelSize: Theme.fs(Math.round(chip.size * 0.45))
             color: chip.on || chip.tinted || chip.outline || chip.hovered ? Theme.ink : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

@@ -34,19 +34,19 @@ Item {
             width: parent.width
             text: "No devices online"
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             wrapMode: Text.WordWrap
             text: "Start spotifyd, or open Spotify on a phone or speaker."
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

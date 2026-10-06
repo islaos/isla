@@ -46,10 +46,10 @@ Rectangle {
             elide: Text.ElideRight
             text: scannerRow.modelData.name
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -57,9 +57,9 @@ Rectangle {
             visible: text !== ""
             text: scannerRow.modelData.model && scannerRow.modelData.model !== scannerRow.modelData.name ? scannerRow.modelData.model : ""
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

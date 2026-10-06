@@ -10,7 +10,9 @@ import qs.services.state
 // zoom is that scale times the app's saved zoom (`app.zoom`, Ctrl+= /
 // Ctrl+- / Ctrl+0 in the view). Zoom only makes things bigger: the view
 // grows with it so the page keeps the same layout width, never a narrower
-// page with scroll bars.
+// page with scroll bars. The page ignores the interface size (Theme.ui,
+// AppWebView undoes it): sizes here are the island's 100% pixels, so the
+// page's share is divided by it and only the chrome around it grows.
 //
 // The page itself belongs to the app's singleton: showing this activity
 // moves it into this monitor's frame. Esc stays with the page (it closes
@@ -26,6 +28,9 @@ Activity {
     property int baseHeight
     property int minWidth
     readonly property real factor: Math.max(minWidth / baseWidth, output.height / 1440)
+    // The monitor in the island's pixels.
+    readonly property real roomWidth: output.width / Theme.ui
+    readonly property real roomHeight: output.height / Theme.ui
     // Keeps the page's square corners inside the rounded bottom corners
     // (an inset of at least radius * (1 - 1/sqrt 2)).
     readonly property int inset: 10
@@ -33,12 +38,12 @@ Activity {
     property int railWidth: 0
     // The page's layout width in CSS pixels, the same at every zoom.
     readonly property int pageWidth: baseWidth - 2 * inset
-    readonly property int maxWidth: Math.round(output.width * 0.9)
+    readonly property int maxWidth: Math.round(roomWidth * 0.9)
     // The window under the view also holds the picker tray; both fit.
-    readonly property int maxHeight: Math.round(output.height * 0.8)
+    readonly property int maxHeight: Math.round(roomHeight * 0.8)
     // Past the widest view the monitor allows, the zoom stops growing.
-    readonly property real zoom: Math.min(factor * app.zoom, (maxWidth - 2 * inset - railWidth) / pageWidth)
-    readonly property int fitWidth: Math.ceil(pageWidth * zoom) + 2 * inset
+    readonly property real zoom: Math.min(factor * app.zoom, (maxWidth - 2 * inset - railWidth) * Theme.ui / pageWidth)
+    readonly property int fitWidth: Math.ceil(pageWidth * zoom / Theme.ui) + 2 * inset
     readonly property alias frame: frameItem
 
     priority: 95

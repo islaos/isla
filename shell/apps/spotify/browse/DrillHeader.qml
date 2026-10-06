@@ -37,17 +37,17 @@ Row {
         width: Math.min(implicitWidth, 360)
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: 14
+        font.pixelSize: Theme.fs(14)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
         text: header.kind
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

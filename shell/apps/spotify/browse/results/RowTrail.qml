@@ -40,13 +40,13 @@ Row {
             visible: !trail.queued
             text: trail.meta
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkFaint
             opacity: trail.showHint ? 0 : 1
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
 
             Behavior on opacity {
                 NumberAnimation {
@@ -84,9 +84,9 @@ Row {
                 anchors.verticalCenter: parent.verticalCenter
                 text: trail.action
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Glyph {
                 anchors.verticalCenter: parent.verticalCenter

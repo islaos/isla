@@ -62,10 +62,10 @@ Rectangle {
                 anchors.centerIn: parent
                 text: chip.place
                 font.family: Theme.font
-                font.pixelSize: 10
+                font.pixelSize: Theme.fs(10)
                 font.weight: Font.Bold
                 color: Theme.inkOnAccent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
         Glyph {
@@ -81,9 +81,9 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: chip.text
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: chip.dim && !chip.on ? Theme.inkDim : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

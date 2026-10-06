@@ -42,19 +42,19 @@ Item {
         Text {
             text: "Print"
             font.family: Theme.font
-            font.pixelSize: 17
+            font.pixelSize: Theme.fs(17)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             elide: Text.ElideMiddle
             text: header.files.length === 1 ? header.files[0].name : header.files.length + " files"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

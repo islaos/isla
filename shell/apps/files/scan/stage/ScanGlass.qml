@@ -48,9 +48,9 @@ Rectangle {
             wrapMode: Text.WordWrap
             text: glassArea.controller.url === "" ? "Pick a scanner" : "Put the page on the glass, then Preview to see it or Scan to keep it"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -73,10 +73,10 @@ Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: glassArea.controller.saving ? "Saving" : (glassArea.controller.previewing ? "Previewing" : "Scanning page " + (glassArea.controller.pages.length + 1))
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }
@@ -97,10 +97,10 @@ Rectangle {
             anchors.centerIn: parent
             text: glassArea.controller.shownPage >= 0 ? "Page " + (glassArea.controller.shownPage + 1) : "Preview"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

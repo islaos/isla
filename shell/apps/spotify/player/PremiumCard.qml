@@ -45,10 +45,10 @@ Rectangle {
             elide: Text.ElideRight
             text: "Playing from Isla needs Spotify Premium"
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -57,9 +57,9 @@ Rectangle {
             elide: Text.ElideRight
             text: "Browsing and lyrics still work."
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

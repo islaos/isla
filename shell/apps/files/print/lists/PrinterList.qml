@@ -37,9 +37,9 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: list.controller.loadingPrinters ? "Looking for printers" : "No printers. Add one in the printer settings."
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

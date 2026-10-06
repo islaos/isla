@@ -44,10 +44,10 @@ Item {
             verticalAlignment: Text.AlignVCenter
             text: mini.track ? mini.track.title : "Nothing playing"
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: mini.track ? Theme.ink : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Row {
             width: parent.width
@@ -67,9 +67,9 @@ Item {
                 elide: Text.ElideRight
                 text: mini.noticing ? Spotify.notice : mini.track ? mini.track.artists : "Type to search"
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: mini.noticing && Spotify.noticeKind === "error" ? Theme.danger : Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

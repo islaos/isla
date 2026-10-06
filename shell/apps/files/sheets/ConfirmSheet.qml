@@ -38,19 +38,19 @@ Sheet {
         text: sheet.title
         wrapMode: Text.Wrap
         font.family: Theme.font
-        font.pixelSize: 16
+        font.pixelSize: Theme.fs(16)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Text {
         width: parent.width
         text: sheet.body
         wrapMode: Text.Wrap
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Item {
         width: parent.width

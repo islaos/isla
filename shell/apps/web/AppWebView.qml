@@ -13,7 +13,13 @@ WebEngineView {
 
     required property WebApp app
 
-    anchors.fill: parent
+    // The island draws its views scaled by the interface size (Theme.ui);
+    // a page under that transform would blur, so it undoes it and fills
+    // its frame in the screen's own pixels. Its zoom stays the app's.
+    width: parent ? parent.width * Theme.ui : 0
+    height: parent ? parent.height * Theme.ui : 0
+    scale: 1 / Theme.ui
+    transformOrigin: Item.TopLeft
     zoomFactor: {
         const frame = parent as WebFrame;
         return frame && frame.webZoom ? frame.webZoom : 1;

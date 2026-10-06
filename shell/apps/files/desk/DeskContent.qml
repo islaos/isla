@@ -80,9 +80,9 @@ Item {
             wrapMode: Text.Wrap
             text: Files.failed ? "Files could not start its helper (isla-files)." : (folder.error !== "" ? folder.error : (folder.isTrash ? "The Trash is empty" : (folder.isRecent ? "Nothing opened recently" : "This folder is empty")))
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

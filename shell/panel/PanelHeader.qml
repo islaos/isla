@@ -23,11 +23,11 @@ Column {
 
             text: Clock.time
             font.family: Theme.font
-            font.pixelSize: 30
+            font.pixelSize: Theme.fs(30)
             font.weight: Font.Bold
             font.letterSpacing: -0.5
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Row {
@@ -49,10 +49,10 @@ Column {
 
                 text: Weather.temperatureLabel
                 font.family: Theme.font
-                font.pixelSize: 17
+                font.pixelSize: Theme.fs(17)
                 font.features: { "tnum": 1 }
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             HoverHandler {
@@ -69,8 +69,8 @@ Column {
             : weatherHover.hovered && Weather.ready ? Weather.condition + (Weather.place ? " in " + Weather.place : "")
             : Clock.date
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

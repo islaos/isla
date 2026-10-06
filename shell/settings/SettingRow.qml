@@ -38,10 +38,10 @@ Item {
             wrapMode: Text.WordWrap
             text: row.title
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -50,12 +50,12 @@ Item {
             visible: text !== ""
             wrapMode: Text.WordWrap
             lineHeightMode: Text.FixedHeight
-            lineHeight: 16
+            lineHeight: Math.round(16 * Theme.text)
             text: row.sub
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Mpris
+import "steps.js" as Steps
 
 // Shell-wide state and actions: where the launcher is open, launching apps,
 // opening Noctalia panels, and the settings that survive restarts. Windows
@@ -44,6 +45,19 @@ Singleton {
     readonly property var glanceOrder: saved.glanceOrder
     readonly property var glanceHidden: saved.glanceHidden
     readonly property bool reducedMotion: saved.reducedMotion
+    // The island's interface size, its text size on top, and the
+    // notifications' (IslaSettings); Theme turns them into its factors.
+    readonly property real uiScale: saved.uiScale
+    readonly property real textScale: saved.textScale
+    readonly property real noticeScale: saved.noticeScale
+    // The interface sizes the settings offer and Super+Alt+= / - step
+    // through.
+    readonly property var uiScales: [0.9, 1, 1.1, 1.25, 1.5]
+
+    // `step` is "in", "out" or "reset" (100%).
+    function stepUiScale(step) {
+        saved.uiScale = Steps.stepped(uiScales, saved.uiScale, step, 1);
+    }
     // WhatsApp's chat list folded away (Ctrl+B in the page).
     readonly property bool whatsappFolded: saved.whatsappFolded
     // Slack's sidebar folded away (Ctrl+B in the page), the mention count
@@ -62,16 +76,7 @@ Singleton {
     // `step` is "in", "out" or "reset" (back to the app's default).
     function zoomApp(appId, step) {
         const key = appId + "Zoom";
-        const steps = [0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2];
-        let i = steps.findIndex(s => s >= saved[key] - 0.001);
-        if (i < 0)
-            i = steps.length - 1;
-        if (step === "reset")
-            saved[key] = appId === "slack" ? 1.4 : 1;
-        else if (step === "in")
-            saved[key] = steps[Math.min(steps.length - 1, i + 1)];
-        else
-            saved[key] = steps[Math.max(0, i - 1)];
+        saved[key] = Steps.stepped([0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2], saved[key], step, appId === "slack" ? 1.4 : 1);
     }
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.

@@ -20,8 +20,8 @@ Item {
         visible: !status.controller.loading && status.controller.entries.length === 0
         text: status.controller.error !== "" ? status.controller.error : (status.controller.filtering && status.controller.raw.length > 0 ? "No " + status.controller.typesLabel.toLowerCase() + " here. F shows every file." : "Nothing here")
         font.family: Theme.font
-        font.pixelSize: Math.round(13 * status.factor)
+        font.pixelSize: Theme.fs(Math.round(13 * status.factor))
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

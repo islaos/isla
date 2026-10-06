@@ -52,13 +52,13 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             text: empty.title
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
-            lineHeight: 20
+            lineHeight: Math.round(20 * Theme.text)
             lineHeightMode: Text.FixedHeight
             color: Theme.ink
             wrapMode: Text.Wrap
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -67,12 +67,12 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             text: empty.text
             font.family: Theme.font
-            font.pixelSize: 13
-            lineHeight: 18
+            font.pixelSize: Theme.fs(13)
+            lineHeight: Math.round(18 * Theme.text)
             lineHeightMode: Text.FixedHeight
             color: Theme.inkDim
             wrapMode: Text.Wrap
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Item {

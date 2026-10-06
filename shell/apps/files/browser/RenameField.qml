@@ -49,12 +49,12 @@ Rectangle {
         horizontalAlignment: field.alignment
         clip: true
         font.family: Theme.font
-        font.pixelSize: field.fontSize
+        font.pixelSize: Theme.fs(field.fontSize)
         color: Theme.ink
         selectionColor: Theme.accent
         selectedTextColor: Theme.inkOnAccent
         selectByMouse: true
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
 
         onActiveFocusChanged: {
             if (!activeFocus)

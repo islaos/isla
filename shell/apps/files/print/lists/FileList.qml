@@ -42,9 +42,9 @@ Column {
                 elide: Text.ElideMiddle
                 text: fileRow.modelData.name
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Text {
@@ -54,9 +54,9 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 text: fileRow.modelData.size > 0 ? Files.formatSize(fileRow.modelData.size) : ""
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

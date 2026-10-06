@@ -11,5 +11,5 @@ Text {
     color: Theme.ink
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter
-    renderType: Text.NativeRendering
+    renderType: Theme.textRendering
 }

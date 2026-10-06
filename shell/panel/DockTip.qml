@@ -52,19 +52,19 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: tip.target ? tip.target.tipTitle : ""
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: text !== ""
             text: tip.target ? tip.target.tipHint : ""
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

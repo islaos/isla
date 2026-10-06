@@ -25,7 +25,7 @@ Item {
     property bool live: false
     property real pixelSize: 13
     property real previewMs: -1
-    property real rollDistance: Math.round(pixelSize * 14 / 15)
+    property real rollDistance: Math.round(pixelSize * Theme.text * 14 / 15)
     property real clipPadding: 6
     property color color: Theme.ink
     // 700 on the panel card and glances; 400 in the player's strip.
@@ -36,7 +36,7 @@ Item {
     readonly property bool previewing: previewMs >= 0
     readonly property real atMs: previewing ? previewMs + Spotify.lyricsOffsetMs : Spotify.lyricsPositionMs
     readonly property int line: !available ? -2 : previewing ? Lyrics.lineAt(Spotify.lyrics.lines, atMs) : Spotify.currentLine
-    readonly property real lineHeight: Math.round(pixelSize * 4 / 3)
+    readonly property real lineHeight: Math.round(pixelSize * Theme.text * 4 / 3)
 
     // a is in front while true.
     property bool front: true
@@ -155,9 +155,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Lyrics start in " + (slot.index === -1 && slot.lines.length > 0 ? Spotify.formatTime(Math.max(0, slot.lines[0].t - lyricLine.atMs)) : "")
                 font.family: Theme.font
-                font.pixelSize: lyricLine.pixelSize
+                font.pixelSize: Theme.fs(lyricLine.pixelSize)
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -182,10 +182,10 @@ Item {
             text: slot.index >= 0 && slot.index < slot.lines.length ? slot.lines[slot.index].text : ""
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: lyricLine.pixelSize
+            font.pixelSize: Theme.fs(lyricLine.pixelSize)
             font.weight: lyricLine.bold ? Font.Bold : Font.Normal
             color: lyricLine.previewing ? Theme.inkDim : lyricLine.color
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         WordLine {

@@ -28,8 +28,10 @@ Activity {
 
     readonly property int baseWidth: 1040
     readonly property int baseHeight: 680
-    // Writable so the dev harness can try other monitor sizes.
-    property real factor: Math.max(0.85, output.height / 1440)
+    // Writable so the dev harness can try other monitor sizes. The island
+    // scales it by the interface size (Theme.ui); it still fits the
+    // monitor then.
+    property real factor: Math.min(Math.max(0.85, output.height / 1440), output.width * 0.9 / Theme.ui / baseWidth, output.height * 0.85 / Theme.ui / baseHeight)
     readonly property int sidebarWidth: Math.round(200 * Math.min(1, factor))
     readonly property int shelfWidth: Math.round(300 * Math.min(1, factor))
 

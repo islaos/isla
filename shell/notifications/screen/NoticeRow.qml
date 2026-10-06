@@ -111,10 +111,10 @@ Item {
         text: row.summary
         textFormat: Text.PlainText
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Text {
@@ -127,9 +127,9 @@ Item {
         text: row.body
         textFormat: Text.PlainText
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     MouseArea {
@@ -168,9 +168,9 @@ Item {
             text: row.app
             textFormat: Text.PlainText
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             id: time
@@ -178,12 +178,12 @@ Item {
             anchors.right: parent.right
             text: row.when()
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

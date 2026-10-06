@@ -48,10 +48,10 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: pill.text
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: pill.filled ? Theme.inkOnAccent : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
@@ -65,9 +65,9 @@ Item {
             visible: !pill.filled && pill.hint !== ""
             text: pill.hint
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

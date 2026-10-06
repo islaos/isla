@@ -74,10 +74,10 @@ Rectangle {
                     anchors.centerIn: parent
                     text: option.modelData[1]
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     font.weight: option.on ? Font.Bold : Font.Normal
                     color: option.on ? Theme.ink : Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 MouseArea {

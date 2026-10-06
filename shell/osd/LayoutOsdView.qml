@@ -42,18 +42,18 @@ Activity {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Osd.layoutCode
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 color: Theme.accent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Osd.layoutName
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

@@ -44,10 +44,10 @@ Rectangle {
             anchors.centerIn: parent
             text: proxy.desk.dnd.paths.length
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
             color: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

@@ -51,9 +51,9 @@ Item {
         anchors.rightMargin: 14
         text: tray.controller.error
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: Theme.danger
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Row {

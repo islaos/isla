@@ -88,9 +88,9 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: column.modelData.text
                         font.family: Theme.font
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.fs(11)
                         color: column.active ? Theme.inkDim : Theme.inkFaint
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                     Glyph {
                         anchors.verticalCenter: parent.verticalCenter
@@ -189,9 +189,9 @@ Item {
                     text: row.entry.name
                     elide: Text.ElideMiddle
                     font.family: Theme.font
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fs(14)
                     color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden ? Theme.inkDim : Theme.ink)
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 // The glyph and the name: a left press beside them goes to
@@ -217,9 +217,9 @@ Item {
                     text: Files.tilde(root.desk.folder.isTrash ? Files.parentOf(row.entry.origin || "") : row.entry.parent)
                     elide: Text.ElideLeft
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 Loader {
@@ -247,9 +247,9 @@ Item {
                     horizontalAlignment: Text.AlignRight
                     text: row.entry.dir ? (row.entry.items >= 0 ? row.entry.items + (row.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(row.entry.size)
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 Text {
@@ -260,9 +260,9 @@ Item {
                     horizontalAlignment: Text.AlignRight
                     text: Files.formatDate(root.desk.folder.timeOf(row.entry))
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 

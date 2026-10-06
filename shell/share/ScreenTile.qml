@@ -106,21 +106,21 @@ Item {
             verticalAlignment: Text.AlignVCenter
             text: tile.modelData.name
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: tile.selected ? Theme.accent : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             anchors.baseline: name.baseline
             text: tile.pixelWidth + " x " + tile.pixelHeight
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

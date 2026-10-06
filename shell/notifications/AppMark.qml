@@ -7,21 +7,26 @@ Rectangle {
 
     // The app's icon URL; nothing shows while it is empty or loading.
     property string source
+    // Size multiplier (Theme.notice on the banner and the glance row): 20
+    // px with a 16 px icon at 1.
+    property real k: 1
+    readonly property int iconSize: Math.round(16 * k)
 
     visible: source !== "" && mark.status === Image.Ready
-    width: 20
-    height: 20
-    radius: 7
+    width: Math.round(20 * k)
+    height: width
+    radius: Math.round(7 * k)
     color: Theme.pill
 
     Image {
         id: mark
 
         anchors.centerIn: parent
-        width: 16
-        height: 16
-        sourceSize.width: 16
-        sourceSize.height: 16
+        width: appMark.iconSize
+        height: appMark.iconSize
+        // At the screen's pixels under the island's scale (Theme.ui).
+        sourceSize.width: Math.ceil(appMark.iconSize * Theme.ui)
+        sourceSize.height: Math.ceil(appMark.iconSize * Theme.ui)
         source: appMark.source
         asynchronous: true
     }

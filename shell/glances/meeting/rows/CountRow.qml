@@ -30,22 +30,22 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: LiveMeeting.event ? LiveMeeting.event.title : ""
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: LiveStyle.clockText(count.remaining)
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1
             }
             color: Theme.accent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

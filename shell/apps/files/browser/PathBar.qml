@@ -169,10 +169,10 @@ Item {
                             anchors.centerIn: parent
                             text: crumb.modelData.name
                             font.family: Theme.font
-                            font.pixelSize: 14
+                            font.pixelSize: Theme.fs(14)
                             font.weight: crumb.last ? Font.Bold : Font.Normal
                             color: drop.containsDrag ? Theme.inkOnAccent : (crumb.last ? Theme.ink : Theme.inkDim)
-                            renderType: Text.NativeRendering
+                            renderType: Theme.textRendering
                         }
 
                         MouseArea {
@@ -247,11 +247,11 @@ Item {
             verticalAlignment: TextInput.AlignVCenter
             clip: true
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             color: Theme.ink
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
 
             onActiveFocusChanged: {
                 if (!activeFocus && bar.editing)

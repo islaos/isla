@@ -33,10 +33,10 @@ Column {
                     anchors.centerIn: parent
                     text: step.index + 1
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     font.weight: Font.Bold
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
             Row {
@@ -48,11 +48,11 @@ Column {
                     textFormat: Text.StyledText
                     text: step.modelData.text
                     font.family: Theme.font
-                    font.pixelSize: 13
-                    lineHeight: 20
+                    font.pixelSize: Theme.fs(13)
+                    lineHeight: Math.round(20 * Theme.text)
                     lineHeightMode: Text.FixedHeight
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Rectangle {
                     visible: step.modelData.code !== ""
@@ -68,9 +68,9 @@ Column {
                         anchors.centerIn: parent
                         text: step.modelData.code
                         font.family: "monospace"
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         color: Theme.ink
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
             }

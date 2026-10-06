@@ -7,8 +7,8 @@ Text {
 
     text: title
     font.family: Theme.font
-    font.pixelSize: 12
+    font.pixelSize: Theme.fs(12)
     font.weight: Font.Bold
     color: Theme.inkFaint
-    renderType: Text.NativeRendering
+    renderType: Theme.textRendering
 }

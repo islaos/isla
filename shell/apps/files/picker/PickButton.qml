@@ -48,10 +48,10 @@ Rectangle {
             visible: button.text !== ""
             text: button.text
             font.family: Theme.font
-            font.pixelSize: Math.round(button.size * 0.41)
+            font.pixelSize: Theme.fs(Math.round(button.size * 0.41))
             font.weight: Font.Bold
             color: button.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

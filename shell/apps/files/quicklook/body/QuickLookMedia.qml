@@ -71,10 +71,10 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: media.entry ? media.entry.name : ""
             font.family: Theme.font
-            font.pixelSize: 16
+            font.pixelSize: Theme.fs(16)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -109,9 +109,9 @@ Item {
         wrapMode: Text.WordWrap
         text: "Can't play this file: " + player.errorString
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Item {
@@ -141,12 +141,12 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: media.clock(player.position)
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -156,9 +156,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: media.clock(player.duration)
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Item {

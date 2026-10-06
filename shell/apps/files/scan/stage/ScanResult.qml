@@ -31,9 +31,9 @@ Row {
         elide: Text.ElideMiddle
         text: result.controller.error !== "" ? result.controller.error : (result.controller.saved.length === 1 ? "Saved " + Files.tilde(result.controller.saved[0]) : "Saved " + result.controller.saved.length + " pages into " + Files.tilde(result.controller.folder))
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: result.controller.error !== "" ? Theme.danger : Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     PickButton {
         id: openButton

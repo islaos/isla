@@ -59,6 +59,34 @@ Singleton {
     readonly property string font: "TeX Gyre Heros"
     readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
 
+    // Sizes (IslaState: uiScale, textScale, noticeScale). `ui` scales the
+    // whole island: IslaWindow draws every view under one transform, so the
+    // views keep their 100% pixels and the pill keeps its shape. `text`
+    // multiplies the type on top of it (fs, pt), `notice` the
+    // notifications' metrics (glance row, banner, ear).
+    readonly property real ui: bounded(IslaState.uiScale, 0.75, 2)
+    readonly property real text: bounded(IslaState.textScale, 0.8, 1.6)
+    readonly property real notice: bounded(IslaState.noticeScale, 1, 1.5)
+    // Native glyphs are rasterized at their unscaled size, so under the
+    // island's transform they would blur; curves stay sharp at any scale
+    // (distance fields fringe in colour on the black pill).
+    readonly property int textRendering: ui === 1 ? Text.NativeRendering : Text.CurveRendering
+
+    // A font's pixel size at the text size (pixelSize takes whole pixels).
+    function fs(px) {
+        return Math.max(1, Math.round(px * text));
+    }
+
+    // A font's point size at the text size, for the half pixel sizes
+    // (points at 96 dpi).
+    function pt(px) {
+        return px * text * 0.75;
+    }
+
+    function bounded(value, low, high) {
+        return Math.max(low, Math.min(high, Number(value) || 1));
+    }
+
     // Material Design glyphs shipped in every Nerd Font.
     readonly property Glyphs glyph: Glyphs {}
 

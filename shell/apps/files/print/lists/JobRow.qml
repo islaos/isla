@@ -51,19 +51,19 @@ Rectangle {
             elide: Text.ElideMiddle
             text: jobRow.modelData.name + (jobRow.modelData.job > 0 ? "  #" + jobRow.modelData.job : "")
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             elide: Text.ElideRight
             text: PrintNames.stateName(jobRow.jobState) + (jobRow.reasons !== "" ? ": " + jobRow.reasons : "")
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: jobRow.failed ? Theme.danger : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

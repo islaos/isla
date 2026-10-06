@@ -62,10 +62,10 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: action.label
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: content.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

@@ -50,10 +50,10 @@ TempRow {
                 text: row.title
                 textFormat: Text.PlainText
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Row {
@@ -65,9 +65,9 @@ TempRow {
                     text: row.artist
                     textFormat: Text.PlainText
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 Text {
@@ -77,9 +77,9 @@ TempRow {
                     // Material Design cast-connected, then the device.
                     text: String.fromCodePoint(0xF0119) + " " + Media.deviceName
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.accent
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }

@@ -72,10 +72,10 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: "Entrar"
             font.family: Theme.font
-            font.pixelSize: join.fontSize
+            font.pixelSize: Theme.fs(join.fontSize)
             font.weight: Font.Bold
             color: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

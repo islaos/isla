@@ -37,10 +37,11 @@ ClippingRectangle {
 
         anchors.fill: parent
         source: tile.source
-        // Icons are drawn at their exact size so the vector stays crisp;
-        // pictures load at twice it and mipmap down.
-        sourceSize.width: tile.icon ? tile.size : Math.ceil(tile.size * 2)
-        sourceSize.height: tile.icon ? tile.size : Math.ceil(tile.size * 2)
+        // Icons are drawn at their exact size on screen (the interface
+        // size included) so the vector stays crisp; pictures load at twice
+        // it and mipmap down.
+        sourceSize.width: tile.icon ? Math.ceil(tile.size * Theme.ui) : Math.ceil(tile.size * 2)
+        sourceSize.height: tile.icon ? Math.ceil(tile.size * Theme.ui) : Math.ceil(tile.size * 2)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         smooth: true

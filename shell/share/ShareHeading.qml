@@ -18,10 +18,10 @@ Reveal {
         verticalAlignment: Text.AlignVCenter
         text: "Share your screen"
         font.family: Theme.font
-        font.pixelSize: 18
+        font.pixelSize: Theme.fs(18)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Text {
         y: 29.1
@@ -31,8 +31,8 @@ Reveal {
         elide: Text.ElideRight
         text: parent.detail
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

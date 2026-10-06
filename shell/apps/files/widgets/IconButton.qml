@@ -62,10 +62,10 @@ Item {
             anchors.centerIn: parent
             text: button.badge > 99 ? "99+" : button.badge
             font.family: Theme.font
-            font.pixelSize: 10
+            font.pixelSize: Theme.fs(10)
             font.weight: Font.Bold
             color: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

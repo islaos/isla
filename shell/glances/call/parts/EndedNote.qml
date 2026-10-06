@@ -36,9 +36,9 @@ Item {
             textFormat: Text.StyledText
             text: "<b>" + note.title + "</b><font color=\"" + Theme.inkDim + "\">, " + note.minutes + " min</font>"
             font.family: Theme.font
-            font.pointSize: 13.5 * 0.75
+            font.pointSize: Theme.pt(13.5)
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

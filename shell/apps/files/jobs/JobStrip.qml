@@ -113,9 +113,9 @@ Column {
                 text: strip.verb(line.job)
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: line.job.state === "failed" ? Theme.danger : Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Rectangle {

@@ -41,7 +41,7 @@ Item {
         color: FileIcons.tint(thumb.entry)
         font.family: Theme.iconFont
         font.pixelSize: Math.round(Math.min(thumb.width, thumb.height) * (thumb.tile ? 0.46 : 0.9))
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Image {
@@ -73,6 +73,9 @@ Item {
 
         anchors.fill: parent
         layer.enabled: true
+        // At the screen's pixels, so the corners stay sharp under the
+        // island's scale (Theme.ui).
+        layer.textureSize: Qt.size(Math.ceil(width * Theme.ui * Screen.devicePixelRatio), Math.ceil(height * Theme.ui * Screen.devicePixelRatio))
         visible: false
 
         Rectangle {

@@ -50,10 +50,10 @@ Item {
             anchors.centerIn: parent
             text: "Escolher"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         MouseArea {

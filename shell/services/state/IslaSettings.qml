@@ -22,6 +22,12 @@ JsonAdapter {
     property var glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"]
     property var glanceHidden: []
     property bool reducedMotion: false
+    // Sizes (Configurações da ilha, Tamanho): the whole island's scale
+    // (Super+Alt+= / - / 0), the text on top of it, and how much larger
+    // notifications open than the rest.
+    property real uiScale: 1
+    property real textScale: 1
+    property real noticeScale: 1.2
     property bool whatsappFolded: false
     property bool whatsappRunning: false
     property bool slackRunning: false

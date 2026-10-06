@@ -101,6 +101,12 @@ ShellRoot {
                 d.home.pinHere();
         }
 
+        // Super+Alt+= / Super+Alt+- / Super+Alt+0: the interface size, a
+        // step up ("in"), down ("out") or back to 100% ("reset"). Persisted.
+        function uiScale(step: string): void {
+            IslaState.stepUiScale(step);
+        }
+
         // The glance carousel of the focused monitor (gestures SPEC 7):
         // Super+Alt+[ and Super+Alt+].
         function glanceNext(): void {

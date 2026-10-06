@@ -122,10 +122,10 @@ Item {
             visible: !picture.loaded
             text: CallStyle.initials(avatar.name, avatar.size)
             font.family: Theme.font
-            font.pixelSize: avatar.size >= 26 ? Math.round(avatar.size * 0.37) : 9
+            font.pixelSize: Theme.fs(avatar.size >= 26 ? Math.round(avatar.size * 0.37) : 9)
             font.weight: Font.Bold
             color: Qt.rgba(1, 1, 1, 0.92)
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Image {

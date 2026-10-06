@@ -64,6 +64,9 @@ Item {
                 IconImage {
                     anchors.centerIn: parent
                     implicitSize: 18
+                    // Rasterized at the interface size, sharp under the island's scale.
+                    backer.sourceSize.width: actualSize * Theme.ui
+                    backer.sourceSize.height: actualSize * Theme.ui
                     source: AppIcons.tray(trayItem.modelData)
                     asynchronous: true
                 }
@@ -99,8 +102,8 @@ Item {
         visible: SystemStatus.trayItems.length === 0
         text: "No tray apps running"
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

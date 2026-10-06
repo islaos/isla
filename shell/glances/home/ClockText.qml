@@ -7,9 +7,9 @@ Text {
     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
     text: Clock.time
     font.family: Theme.font
-    font.pixelSize: 14
+    font.pixelSize: Theme.fs(14)
     font.weight: Font.Bold
     font.features: { "tnum": 1 }
     color: Theme.ink
-    renderType: Text.NativeRendering
+    renderType: Theme.textRendering
 }

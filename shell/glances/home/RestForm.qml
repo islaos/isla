@@ -44,11 +44,11 @@ Item {
                 anchors.centerIn: parent
                 text: form.workspace ? form.workspace.id : ""
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 font.weight: Font.Bold
                 font.features: { "tnum": 1 }
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 

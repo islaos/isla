@@ -51,7 +51,7 @@ Item {
         anchors.verticalCenterOffset: 1
         verticalAlignment: TextInput.AlignVCenter
         font.family: Theme.font
-        font.pixelSize: 17
+        font.pixelSize: Theme.fs(17)
         color: Theme.ink
         selectionColor: Qt.alpha(Theme.accent, 0.45)
         selectedTextColor: Theme.ink
@@ -79,7 +79,7 @@ Item {
             text: "Search songs, artists, albums and podcasts"
             font: input.font
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         MouseArea {

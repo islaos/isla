@@ -28,12 +28,12 @@ Item {
         width: 40
         anchors.verticalCenter: parent.verticalCenter
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }
         color: seek.dragging ? Theme.ink : Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Time {

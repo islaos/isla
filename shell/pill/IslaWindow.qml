@@ -78,15 +78,16 @@ PanelWindow {
     screen: modelData
     anchors.top: true
     // Room for the largest state (Files, WhatsApp or Slack), the shadow
-    // under it and an ear on each side (up to 212 px plus its 8 px gap),
-    // within the monitor.
-    implicitWidth: Math.min(modelData.width, Math.max(760, Math.max(whatsapp.implicitWidth, slack.implicitWidth, files.implicitWidth) + 2 * 224))
+    // under it and an ear on each side (up to 212 px plus its 8 px gap, at
+    // the notifications' size), at the interface size, within the monitor.
+    // The views lay out in 100% pixels inside `stage`.
+    implicitWidth: Math.min(modelData.width, Math.ceil(Theme.ui * Math.max(760, Math.max(whatsapp.implicitWidth, slack.implicitWidth, files.implicitWidth) + 2 * Math.ceil(224 * Theme.notice))))
     // WhatsApp and Slack count their picker tray hanging under them.
-    implicitHeight: Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, slack.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)
+    implicitHeight: Math.min(modelData.height, Math.ceil(Theme.ui * Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, slack.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)))
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
-    exclusiveZone: IslaState.reserve ? compactHeight : 0
+    exclusiveZone: IslaState.reserve ? Math.ceil(compactHeight * Theme.ui) : 0
     // The pill, the picker's neck and body while they are out, and what
     // hangs around the island (bubbles, ears, the menu card).
     mask: Region {
@@ -145,209 +146,221 @@ PanelWindow {
         }
     }
 
-    RectangularShadow {
-        x: shape.x + shape.shoulder
-        width: shape.bodyWidth
-        height: shape.bodyHeight
-        radius: shape.clampedRadius
-        blur: 28
-        offset.y: 8
-        color: "#000000"
-        opacity: 0.55 * Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
-    }
+    // Everything the island draws, at the interface size: laid out in 100%
+    // pixels and scaled as one, so the pill's shape, springs and input
+    // mask (Region maps through it) stay proportional and live.
+    Item {
+        id: stage
 
-    // A meeting's start: the island breathes an accent ring and glow.
-    MeetingBreath {
-        deck: deck
-        shape: shape
-    }
+        width: win.width / Theme.ui
+        height: win.height / Theme.ui
+        scale: Theme.ui
+        transformOrigin: Item.TopLeft
 
-    // The web apps' file picker (WhatsApp's or Slack's): a second body
-    // budding under the pill while the page on screen waits for files
-    // (its pickRequest). Part of this surface, so the focus grab and the
-    // input mask cover it too; drawn before the pill so the neck tucks
-    // under its edge.
-    PickBud {
-        id: pick
-
-        // The web view on screen and its page, or null.
-        readonly property Item host: whatsapp.shown ? whatsapp : slack.shown ? slack : null
-        readonly property var page: host === whatsapp ? WhatsApp : host === slack ? Slack : null
-        // The zoom of the web view on screen, or WhatsApp's while none is.
-        readonly property real hostFactor: host === slack ? slack.factor : whatsapp.factor
-
-        open: page !== null && page.pickRequest !== null
-        x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
-        y: shape.bodyHeight
-        width: (host || whatsapp).implicitWidth
-        trayHeight: Math.round(232 * hostFactor)
-        tray.request: page ? page.pickRequest : null
-        tray.multiple: page ? page.pickMultiple : true
-        tray.factor: hostFactor
-        tray.previewHost: host || whatsapp
-    }
-
-    Connections {
-        target: pick.tray
-
-        function onAnswered(paths) {
-            if (pick.page)
-                pick.page.answerPick(paths);
-        }
-    }
-
-    // Bubbles, ears and the quick actions card, drawn under the pill so
-    // their necks tuck under its edge.
-    IslandAround {
-        id: around
-
-        anchors.fill: parent
-        deck: deck
-        shape: shape
-    }
-
-    IslaShape {
-        id: shape
-
-        x: Math.round((win.width - width) / 2)
-        bodyWidth: motion.width
-        bodyHeight: motion.height
-        radius: motion.radius
-
-        // On the shape itself, so it stays hovered over every child,
-        // buttons included. Hover holds the idle timer (and, with the
-        // hover setting on "expand", wakes Início).
-        HoverHandler {
-            id: shapeHover
-
-            onHoveredChanged: deck.pillHovered = hovered
-        }
-
-        ActivityStage {
-            id: body
-
-            x: shape.shoulder
+        RectangularShadow {
+            x: shape.x + shape.shoulder
             width: shape.bodyWidth
             height: shape.bodyHeight
-            clip: true
+            radius: shape.clampedRadius
+            blur: 28
+            offset.y: 8
+            color: "#000000"
+            opacity: 0.55 * Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
+        }
 
-            // The states, by priority: the glance pager 0 (always
-            // wanted), volume OSD 40, the panel and glance cards 50,
-            // notification banner 90, Spotify, WhatsApp, Slack and Files
-            // 95 (never open together), launcher and screen share picker
-            // 100 (the picker closes the launcher).
+        // A meeting's start: the island breathes an accent ring and glow.
+        MeetingBreath {
+            deck: deck
+            shape: shape
+        }
 
-            GlancePager {
-                id: pager
+        // The web apps' file picker (WhatsApp's or Slack's): a second body
+        // budding under the pill while the page on screen waits for files
+        // (its pickRequest). Part of this surface, so the focus grab and the
+        // input mask cover it too; drawn before the pill so the neck tucks
+        // under its edge.
+        PickBud {
+            id: pick
 
-                deck: deck
-                screenName: win.modelData.name
-            }
+            // The web view on screen and its page, or null.
+            readonly property Item host: whatsapp.shown ? whatsapp : slack.shown ? slack : null
+            readonly property var page: host === whatsapp ? WhatsApp : host === slack ? Slack : null
+            // The zoom of the web view on screen, or WhatsApp's while none is.
+            readonly property real hostFactor: host === slack ? slack.factor : whatsapp.factor
 
-            VolumeOsdView {
-                screenName: win.modelData.name
-            }
+            open: page !== null && page.pickRequest !== null
+            x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
+            y: shape.bodyHeight
+            width: (host || whatsapp).implicitWidth
+            trayHeight: Math.round(232 * hostFactor)
+            tray.request: page ? page.pickRequest : null
+            tray.multiple: page ? page.pickMultiple : true
+            tray.factor: hostFactor
+            tray.previewHost: host || whatsapp
+        }
 
-            LayoutOsdView {
-                screenName: win.modelData.name
-            }
+        Connections {
+            target: pick.tray
 
-            ExpandedView {
-                id: expanded
-
-                screenName: win.modelData.name
-                open: deck.openView === "panel"
-                onCloseRequested: deck.close("outside")
-            }
-
-            GlanceCardView {
-                id: cardView
-
-                deck: deck
-                screenName: win.modelData.name
-            }
-
-            // Edit mode's chips row (48) while the deck edits.
-            GlanceEditor {
-                deck: deck
-            }
-
-            NotificationsView {
-                deck: deck
-                screenName: win.modelData.name
-            }
-
-            SettingsView {
-                deck: deck
-                screenName: win.modelData.name
-            }
-
-            NotificationView {
-                id: banner
-
-                deck: deck
-                screenName: win.modelData.name
-            }
-
-            SpotifyActivity {
-                screenName: win.modelData.name
-            }
-
-            // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
-            // activity like Spotify; the page stays loaded while hidden.
-            WhatsAppView {
-                id: whatsapp
-
-                output: win.modelData
-                picker: pick.tray
-            }
-
-            // Slack's web client, opened from IPC (toggleSlack, Super+A).
-            // Keyboard activity like WhatsApp; the page stays loaded while
-            // hidden.
-            SlackView {
-                id: slack
-
-                output: win.modelData
-                picker: pick.tray
-            }
-
-            // Isla Files, opened from IPC (toggleFiles, Super+E).
-            FilesView {
-                id: files
-
-                output: win.modelData
-            }
-
-            LauncherView {
-                wanted: win.launcherHere
-            }
-
-            // The screen share picker, asked through IPC (pickShare) by
-            // isla-share-picker when an app starts a screen share.
-            SharePickerView {
-                screenName: win.modelData.name
+            function onAnswered(paths) {
+                if (pick.page)
+                    pick.page.answerPick(paths);
             }
         }
-    }
 
-    // Takes Esc while the panel, a glance card or a deck layer (menu,
-    // bubble card, edit) holds the keyboard: the top one closes.
-    Item {
-        id: keys
+        // Bubbles, ears and the quick actions card, drawn under the pill so
+        // their necks tuck under its edge.
+        IslandAround {
+            id: around
 
-        focus: true
-        Keys.onEscapePressed: deck.pressEscape()
-    }
+            anchors.fill: parent
+            deck: deck
+            shape: shape
+        }
 
-    // Screen reader (gestures SPEC 7): a focusable group over the pill
-    // with the deck's polite live region.
-    DeckVoice {
-        deck: deck
-        x: shape.x + shape.shoulder
-        width: shape.bodyWidth
-        height: shape.bodyHeight
-        radius: shape.radius
+        IslaShape {
+            id: shape
+
+            x: Math.round((stage.width - width) / 2)
+            bodyWidth: motion.width
+            bodyHeight: motion.height
+            radius: motion.radius
+
+            // On the shape itself, so it stays hovered over every child,
+            // buttons included. Hover holds the idle timer (and, with the
+            // hover setting on "expand", wakes Início).
+            HoverHandler {
+                id: shapeHover
+
+                onHoveredChanged: deck.pillHovered = hovered
+            }
+
+            ActivityStage {
+                id: body
+
+                x: shape.shoulder
+                width: shape.bodyWidth
+                height: shape.bodyHeight
+                clip: true
+
+                // The states, by priority: the glance pager 0 (always
+                // wanted), volume OSD 40, the panel and glance cards 50,
+                // notification banner 90, Spotify, WhatsApp, Slack and Files
+                // 95 (never open together), launcher and screen share picker
+                // 100 (the picker closes the launcher).
+
+                GlancePager {
+                    id: pager
+
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                VolumeOsdView {
+                    screenName: win.modelData.name
+                }
+
+                LayoutOsdView {
+                    screenName: win.modelData.name
+                }
+
+                ExpandedView {
+                    id: expanded
+
+                    screenName: win.modelData.name
+                    open: deck.openView === "panel"
+                    onCloseRequested: deck.close("outside")
+                }
+
+                GlanceCardView {
+                    id: cardView
+
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                // Edit mode's chips row (48) while the deck edits.
+                GlanceEditor {
+                    deck: deck
+                }
+
+                NotificationsView {
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                SettingsView {
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                NotificationView {
+                    id: banner
+
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                SpotifyActivity {
+                    screenName: win.modelData.name
+                }
+
+                // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
+                // activity like Spotify; the page stays loaded while hidden.
+                WhatsAppView {
+                    id: whatsapp
+
+                    output: win.modelData
+                    picker: pick.tray
+                }
+
+                // Slack's web client, opened from IPC (toggleSlack, Super+A).
+                // Keyboard activity like WhatsApp; the page stays loaded while
+                // hidden.
+                SlackView {
+                    id: slack
+
+                    output: win.modelData
+                    picker: pick.tray
+                }
+
+                // Isla Files, opened from IPC (toggleFiles, Super+E).
+                FilesView {
+                    id: files
+
+                    output: win.modelData
+                }
+
+                LauncherView {
+                    wanted: win.launcherHere
+                }
+
+                // The screen share picker, asked through IPC (pickShare) by
+                // isla-share-picker when an app starts a screen share.
+                SharePickerView {
+                    screenName: win.modelData.name
+                }
+            }
+        }
+
+        // Takes Esc while the panel, a glance card or a deck layer (menu,
+        // bubble card, edit) holds the keyboard: the top one closes.
+        Item {
+            id: keys
+
+            focus: true
+            Keys.onEscapePressed: deck.pressEscape()
+        }
+
+        // Screen reader (gestures SPEC 7): a focusable group over the pill
+        // with the deck's polite live region.
+        DeckVoice {
+            deck: deck
+            x: shape.x + shape.shoulder
+            width: shape.bodyWidth
+            height: shape.bodyHeight
+            radius: shape.radius
+        }
     }
 
     Connections {

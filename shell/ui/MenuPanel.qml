@@ -103,9 +103,9 @@ Rectangle {
                     anchors.bottomMargin: panel.px(4)
                     text: row.modelData.header || ""
                     font.family: Theme.font
-                    font.pixelSize: panel.px(11)
+                    font.pixelSize: Theme.fs(panel.px(11))
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 Rectangle {
@@ -134,9 +134,9 @@ Rectangle {
                         text: row.modelData.text || ""
                         elide: Text.ElideRight
                         font.family: Theme.font
-                        font.pixelSize: panel.px(13)
+                        font.pixelSize: Theme.fs(panel.px(13))
                         color: row.inkColor
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                     Text {
                         id: trailing
@@ -146,9 +146,9 @@ Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
-                        font.pixelSize: row.modelData.sub ? panel.px(14) : panel.px(11)
+                        font.pixelSize: Theme.fs(row.modelData.sub ? panel.px(14) : panel.px(11))
                         color: row.lit ? Theme.inkOnAccent : Theme.inkFaint
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
 

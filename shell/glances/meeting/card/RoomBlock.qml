@@ -46,9 +46,9 @@ Rectangle {
                 textFormat: Text.StyledText
                 text: "<b><font color=\"" + Theme.ink + "\">" + LiveMeeting.going.length + " confirmaram</font></b>, " + LiveMeeting.maybe + " talvez, " + LiveMeeting.declined + " recusou"
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -73,12 +73,12 @@ Rectangle {
                 text: block.link
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.features: {
                     "tnum": 1
                 }
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             PillButton {
                 id: copy
@@ -106,9 +106,9 @@ Rectangle {
             visible: block.event !== null && (block.event.account ?? "") !== ""
             text: "Abre no navegador como " + (block.event ? block.event.account : "")
             font.family: Theme.font
-            font.pointSize: 11.5 * 0.75
+            font.pointSize: Theme.pt(11.5)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

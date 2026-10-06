@@ -54,10 +54,10 @@ Rectangle {
             visible: button.label !== ""
             text: button.label
             font.family: Theme.font
-            font.pixelSize: button.fontSize
+            font.pixelSize: Theme.fs(button.fontSize)
             font.weight: button.look === "ghost" ? Font.Normal : Font.Bold
             color: line.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

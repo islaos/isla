@@ -34,7 +34,12 @@ Scope {
             sync: "monitor",
             glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"],
             glanceHidden: [],
-            reducedMotion: false
+            reducedMotion: false,
+            // The mock's sizes (notifications included, which ship at 1.2),
+            // so scene shots compare with it.
+            uiScale: 1,
+            textScale: 1,
+            noticeScale: 1
         })
 
     // JSON, else (the qs CLI splits arguments at commas) a bare string, or

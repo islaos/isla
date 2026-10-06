@@ -34,9 +34,9 @@ Row {
                     anchors.centerIn: parent
                     text: parent.modelData
                     font.family: Theme.font
-                    font.pixelSize: Math.round(11 * hint.factor)
+                    font.pixelSize: Theme.fs(Math.round(11 * hint.factor))
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }
@@ -46,8 +46,8 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: hint.label
         font.family: Theme.font
-        font.pixelSize: Math.round(12 * hint.factor)
+        font.pixelSize: Theme.fs(Math.round(12 * hint.factor))
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

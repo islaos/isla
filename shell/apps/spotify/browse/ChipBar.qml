@@ -122,9 +122,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: chipItem.modelData.label
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: chipItem.on || mouse.containsMouse ? Theme.ink : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
 
             Behavior on color {
                 ColorAnimation {
@@ -150,13 +150,13 @@ Item {
                 anchors.centerIn: parent
                 text: String(chipItem.count)
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 font.weight: Font.Bold
                 font.features: {
                     "tnum": 1
                 }
                 color: Theme.accent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             NumberAnimation on scale {

@@ -18,9 +18,9 @@ Reveal {
         verticalAlignment: Text.AlignVCenter
         font.family: Theme.font
         // 12.5 px: pixelSize takes whole pixels, points at 96 dpi do not.
-        font.pointSize: 12.5 * 0.75
+        font.pointSize: Theme.pt(12.5)
         font.weight: Font.Bold
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

@@ -45,9 +45,9 @@ Item {
         anchors.bottomMargin: 6
         text: row.modelData.header || ""
         font.family: Theme.font
-        font.pixelSize: 11
+        font.pixelSize: Theme.fs(11)
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Rectangle {
@@ -89,10 +89,10 @@ Item {
                     textFormat: Text.StyledText
                     elide: Text.ElideRight
                     font.family: Theme.font
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fs(14)
                     font.weight: Font.Bold
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     width: parent.width - name.width - 10
@@ -102,9 +102,9 @@ Item {
                     textFormat: Text.StyledText
                     elide: Text.ElideRight
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
             Text {
@@ -113,9 +113,9 @@ Item {
                 text: row.hit ? row.finder.place(row.hit) + ", edited " + Files.formatDate(row.hit.mtime) : ""
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -127,9 +127,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: row.lit ? "Open \u21b5" : (row.hit ? Files.formatDate(row.hit.used || row.hit.mtime) : "")
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         MouseArea {

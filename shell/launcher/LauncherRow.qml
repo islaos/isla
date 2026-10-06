@@ -35,6 +35,9 @@ Item {
         x: 16
         anchors.verticalCenter: parent.verticalCenter
         implicitSize: 28
+        // Rasterized at the interface size, sharp under the island's scale.
+        backer.sourceSize.width: actualSize * Theme.ui
+        backer.sourceSize.height: actualSize * Theme.ui
         visible: source.toString() !== ""
         source: app === null ? Quickshell.iconPath(row.modelData.entry.icon, "application-x-executable") : app.iconSource
         asynchronous: true
@@ -64,10 +67,10 @@ Item {
         elide: Text.ElideRight
         text: row.modelData.name
         font.family: Theme.font
-        font.pixelSize: 15
+        font.pixelSize: Theme.fs(15)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Text {
@@ -77,9 +80,9 @@ Item {
         elide: Text.ElideRight
         text: row.modelData.detail
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Row {
@@ -101,9 +104,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter

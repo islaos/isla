@@ -41,10 +41,10 @@ Rectangle {
             anchors.centerIn: parent
             text: pageTile.index + 1
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

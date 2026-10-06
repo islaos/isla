@@ -121,6 +121,9 @@ Item {
                     IconImage {
                         anchors.centerIn: parent
                         implicitSize: 20
+                        // Rasterized at the interface size, sharp under the island's scale.
+                        backer.sourceSize.width: actualSize * Theme.ui
+                        backer.sourceSize.height: actualSize * Theme.ui
                         visible: button.glyphSource !== ""
                         source: button.glyphSource
                         asynchronous: true
@@ -173,11 +176,11 @@ Item {
                         anchors.centerIn: parent
                         text: parent.count > 99 ? "99+" : String(parent.count)
                         font.family: Theme.font
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.fs(11)
                         font.weight: Font.Bold
                         font.features: { "tnum": 1 }
                         color: Theme.inkOnAccent
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
 

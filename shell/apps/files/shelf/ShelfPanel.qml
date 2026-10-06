@@ -68,10 +68,10 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Shelf"
                 font.family: Theme.font
-                font.pixelSize: 16
+                font.pixelSize: Theme.fs(16)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
         Text {
@@ -79,9 +79,9 @@ Rectangle {
             text: panel.count === 0 ? "Drop files here or press Ctrl+D to collect them from any folder." : panel.count + (panel.count === 1 ? " item" : " items") + " from " + panel.sources + (panel.sources === 1 ? " place" : " places") + ", kept until you clear them"
             wrapMode: Text.Wrap
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -136,18 +136,18 @@ Rectangle {
                     text: row.item.name
                     elide: Text.ElideMiddle
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     width: parent.width
                     text: "from " + row.item.from
                     elide: Text.ElideLeft
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 

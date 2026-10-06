@@ -29,10 +29,10 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             text: card.appName + " didn\u2019t load"
             font.family: Theme.font
-            font.pixelSize: card.px(17)
+            font.pixelSize: Theme.fs(card.px(17))
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -40,9 +40,9 @@ Rectangle {
             wrapMode: Text.WordWrap
             text: "Check the internet connection, then try again."
             font.family: Theme.font
-            font.pixelSize: card.px(13)
+            font.pixelSize: Theme.fs(card.px(13))
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Item {
             width: parent.width
@@ -67,10 +67,10 @@ Rectangle {
                     anchors.centerIn: parent
                     text: "Try again"
                     font.family: Theme.font
-                    font.pixelSize: card.px(14)
+                    font.pixelSize: Theme.fs(card.px(14))
                     font.weight: Font.Bold
                     color: Theme.inkOnAccent
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
 
                 MouseArea {

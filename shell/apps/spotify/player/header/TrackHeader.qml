@@ -33,7 +33,7 @@ Item {
     component Line: Text {
         elide: Text.ElideRight
         font.family: Theme.font
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
         maximumLineCount: 1
     }
 
@@ -46,7 +46,7 @@ Item {
         height: 24
         verticalAlignment: Text.AlignVCenter
         text: header.track ? header.track.title : "Nothing playing"
-        font.pixelSize: 18
+        font.pixelSize: Theme.fs(18)
         font.weight: Font.Bold
         font.letterSpacing: -0.09
         color: header.track ? Theme.ink : Theme.inkDim
@@ -76,7 +76,7 @@ Item {
             height: 18
             verticalAlignment: Text.AlignVCenter
             text: header.track ? header.track.artists : "Spotify has nothing loaded"
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.underline: artistMouse.containsMouse
             color: artistMouse.containsMouse ? Theme.ink : Theme.inkDim
 
@@ -95,7 +95,7 @@ Item {
             height: 18
             verticalAlignment: Text.AlignVCenter
             text: "\u00b7"
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             color: Theme.inkFaint
         }
         Line {
@@ -106,7 +106,7 @@ Item {
             height: 18
             verticalAlignment: Text.AlignVCenter
             text: header.albumText
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             color: Theme.inkFaint
         }
     }

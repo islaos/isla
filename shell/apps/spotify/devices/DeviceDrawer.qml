@@ -90,10 +90,10 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Play on"
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     font.weight: Font.Bold
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     anchors.right: parent.right
@@ -101,9 +101,9 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Spotify Connect"
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.fs(11)
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 

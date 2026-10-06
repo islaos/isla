@@ -65,8 +65,8 @@ Item {
         elide: Text.ElideRight
         text: cell.person ? (cell.person.me ? "Você" : cell.person.name.trim().split(/\s+/)[0]) : ""
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         color: cell.speaking ? Theme.ink : Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

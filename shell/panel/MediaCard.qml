@@ -91,10 +91,10 @@ Item {
                 elide: Text.ElideRight
                 text: Media.title
                 font.family: Theme.font
-                font.pixelSize: 15
+                font.pixelSize: Theme.fs(15)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             LikeHeart {
@@ -111,9 +111,9 @@ Item {
             elide: Text.ElideRight
             text: Media.artist
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -205,10 +205,10 @@ Item {
     component TimeLabel: Text {
         width: 38
         font.family: Theme.font
-        font.pixelSize: 11
+        font.pixelSize: Theme.fs(11)
         font.features: { "tnum": 1 }
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     // The heart after the title: accent when the song is in Liked Songs.

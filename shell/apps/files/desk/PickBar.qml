@@ -31,10 +31,10 @@ Item {
         text: bar.desk.pick.title
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: 14
+        font.pixelSize: Theme.fs(14)
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Rectangle {
@@ -60,12 +60,12 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             clip: true
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             selectByMouse: true
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
             onTextChanged: bar.desk.pick.error = ""
             Keys.onPressed: event => {
                 if (bar.desk.shortcuts.nameKey(event))
@@ -82,9 +82,9 @@ Item {
             visible: bar.desk.pick.error !== ""
             text: bar.desk.pick.error
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.danger
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -125,10 +125,10 @@ Item {
                     text: bar.desk.pick.filterName
                     elide: Text.ElideRight
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     font.weight: Font.Medium
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Glyph {
                     anchors.verticalCenter: parent.verticalCenter

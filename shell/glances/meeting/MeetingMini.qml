@@ -38,13 +38,13 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: mini.phase === "call" ? LiveMeeting.elapsed : mini.phase === "ended" ? LiveMeeting.endedMin + " min" : (mini.lead < 0 ? "+" : "") + LiveStyle.clockText(mini.lead)
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1
             }
             color: mini.phase === "call" ? LiveStyle.ok : mini.phase === "ended" ? Theme.ink : mini.lead < 0 ? Theme.danger : Theme.accent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

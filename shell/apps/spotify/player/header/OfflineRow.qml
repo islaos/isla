@@ -36,9 +36,9 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: "Can\u2019t reach Spotify"
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: Theme.danger
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
     Rectangle {
         anchors.verticalCenter: parent.verticalCenter
@@ -60,11 +60,11 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: row.secondsLeft > 0 ? "Retrying in " + row.secondsLeft + " s" : "Retrying now"
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

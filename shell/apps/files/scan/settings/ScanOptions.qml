@@ -69,11 +69,11 @@ Column {
             onTextEdited: form.controller.name = text
             clip: true
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
             selectionColor: Qt.alpha(Theme.accent, 0.45)
             selectedTextColor: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
             Keys.onEscapePressed: form.nameEscaped()
         }
     }
@@ -97,9 +97,9 @@ Column {
             elide: Text.ElideMiddle
             text: Files.tilde(form.controller.folder)
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

@@ -59,11 +59,11 @@ OptionRow {
                 onAccepted: pagesOption.editingFinished()
                 clip: true
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.ink
                 selectionColor: Qt.alpha(Theme.accent, 0.45)
                 selectedTextColor: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
                 Keys.onEscapePressed: pagesOption.editingFinished()
 
                 Text {
@@ -72,7 +72,7 @@ OptionRow {
                     text: "e.g. 1-3, 5"
                     font: rangeInput.font
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }
@@ -82,9 +82,9 @@ OptionRow {
             visible: !pagesOption.controller.allPages && pagesOption.controller.pages !== "" && !pagesOption.controller.pagesValid
             text: "Use page numbers like 1-3, 5"
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.danger
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

@@ -26,7 +26,7 @@ Flow {
         id: space
 
         font.family: Theme.font
-        font.pixelSize: line.pixelSize
+        font.pixelSize: Theme.fs(line.pixelSize)
         font.weight: line.bold ? Font.Bold : Font.Normal
         text: " "
     }
@@ -53,7 +53,7 @@ Flow {
                 font: space.font
                 color: line.restColor
                 visible: word.fill < 1
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Item {
@@ -67,7 +67,7 @@ Flow {
                     text: word.modelData.text
                     font: space.font
                     color: line.inkColor
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }

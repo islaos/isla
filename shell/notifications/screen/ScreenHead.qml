@@ -48,10 +48,10 @@ Item {
             elide: Text.ElideRight
             text: head.title
             font.family: Theme.font
-            font.pixelSize: 16
+            font.pixelSize: Theme.fs(16)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -59,9 +59,9 @@ Item {
             visible: text !== ""
             text: head.sub
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

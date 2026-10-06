@@ -81,9 +81,9 @@ Item {
                 text: "Search in " + (toolbar.desk.folder.path === Files.home || toolbar.desk.folder.isVirtual ? "Home" : Files.baseName(toolbar.desk.folder.path))
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             MouseArea {
                 id: searchMouse

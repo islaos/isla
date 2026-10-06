@@ -54,10 +54,10 @@ Item {
             anchors.centerIn: parent
             text: cap.modelData.text
             font.family: cap.modelData.glyph ? Theme.iconFont : Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -80,9 +80,9 @@ Item {
             text: shortcutRow.modelData.label
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Qt.alpha(Theme.ink, 0.86)
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Row {
@@ -109,9 +109,9 @@ Item {
                         visible: combo.index > 0
                         text: "/"
                         font.family: Theme.font
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         color: Theme.inkFaint
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
 
                     Row {
@@ -149,10 +149,10 @@ Item {
             verticalAlignment: Text.AlignVCenter
             text: group.modelData.title
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Column {
@@ -189,10 +189,10 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Keyboard shortcuts"
                 font.family: Theme.font
-                font.pixelSize: 18
+                font.pixelSize: Theme.fs(18)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -254,9 +254,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "to close"
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

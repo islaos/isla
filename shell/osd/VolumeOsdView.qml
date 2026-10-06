@@ -76,11 +76,11 @@ Activity {
             horizontalAlignment: Text.AlignRight
             text: SystemStatus.muted ? "Muted" : Math.round(SystemStatus.volume * 100) + "%"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
             font.features: { "tnum": 1 }
             color: SystemStatus.muted ? Theme.inkDim : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

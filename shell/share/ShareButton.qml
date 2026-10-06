@@ -51,10 +51,10 @@ Rectangle {
             text: button.text
             font.family: Theme.font
             // 13.5 px (points at 96 dpi; pixelSize takes whole pixels).
-            font.pointSize: 13.5 * 0.75
+            font.pointSize: Theme.pt(13.5)
             font.weight: Font.Bold
             color: button.primary ? Theme.inkOnAccent : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

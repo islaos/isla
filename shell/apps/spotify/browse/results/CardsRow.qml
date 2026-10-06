@@ -81,23 +81,23 @@ Item {
                         elide: Text.ElideRight
                         text: card.modelData.title || ""
                         font.family: Theme.font
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.fs(13)
                         font.weight: Font.Bold
                         height: 16
                         verticalAlignment: Text.AlignVCenter
                         color: Theme.ink
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                     Text {
                         width: parent.width
                         elide: Text.ElideRight
                         text: card.modelData.subtitle || ""
                         font.family: Theme.font
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         height: 14
                         verticalAlignment: Text.AlignVCenter
                         color: Theme.inkDim
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
 

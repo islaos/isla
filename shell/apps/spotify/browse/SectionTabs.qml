@@ -119,9 +119,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: " to queue"
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -172,9 +172,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Queue"
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.accent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 id: countText
@@ -182,13 +182,13 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: String(bar.queueCount)
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
                 font.features: {
                     "tnum": 1
                 }
                 color: Theme.accent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
 
                 NumberAnimation on scale {
                     id: bump

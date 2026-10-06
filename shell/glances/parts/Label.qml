@@ -9,9 +9,9 @@ Text {
     property bool tnum: false
 
     font.family: Theme.font
-    font.pixelSize: size
+    font.pixelSize: Theme.fs(size)
     font.weight: bold ? Font.Bold : Font.Normal
     font.features: tnum ? { "tnum": 1 } : {}
     color: Theme.ink
-    renderType: Text.NativeRendering
+    renderType: Theme.textRendering
 }

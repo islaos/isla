@@ -44,7 +44,7 @@ Item {
         color: Theme.ink
         font.family: Theme.font
         // The mock's 13.5 px: Qt sets whole pixels, so 14 a hair tighter.
-        font.pixelSize: 14
+        font.pixelSize: Theme.fs(14)
         font.letterSpacing: -0.25
     }
 
@@ -57,7 +57,7 @@ Item {
         text: row.action.hint ?? ""
         color: Theme.inkFaint
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }

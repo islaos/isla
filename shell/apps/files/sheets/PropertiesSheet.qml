@@ -96,18 +96,18 @@ Sheet {
                 maximumLineCount: 2
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 16
+                font.pixelSize: Theme.fs(16)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 text: sheet.info && sheet.info.dir && sheet.info.items >= 0 ? sheet.info.items + (sheet.info.items === 1 ? " item" : " items") : ""
                 visible: text !== ""
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }
@@ -134,9 +134,9 @@ Sheet {
                 text: field.modelData.label
                 horizontalAlignment: Text.AlignRight
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             TextEdit {
                 width: parent.width - 112
@@ -145,11 +145,11 @@ Sheet {
                 selectByMouse: true
                 wrapMode: TextEdit.WrapAnywhere
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.ink
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.inkOnAccent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

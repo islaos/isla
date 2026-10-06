@@ -3,7 +3,8 @@ import QtQuick
 import qs.glances.kit
 import qs.services.state
 
-// 56 tall, radius 26 (SPEC 5). While an up-drag holds it the row follows
+// 56 tall, radius 26 (SPEC 5; the notification row scales both by
+// Theme.notice). While an up-drag holds it the row follows
 // deck.temps.lift and fades (1 + lift / 60); dismissed, it rises 18 px and
 // fades out as the pager springs back to its origin; let go short of the
 // flick, it springs back. Reduced motion fades only.

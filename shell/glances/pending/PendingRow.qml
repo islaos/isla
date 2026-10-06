@@ -43,13 +43,13 @@ GlanceRow {
                 anchors.centerIn: parent
                 text: String(row.count)
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 font.weight: Font.Bold
                 font.features: {
                     "tnum": 1
                 }
                 color: Theme.inkOnAccent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -65,10 +65,10 @@ GlanceRow {
                 x: -3
                 text: row.count === 1 ? "pendente" : "pendentes"
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

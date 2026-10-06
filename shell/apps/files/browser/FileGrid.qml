@@ -113,10 +113,10 @@ Item {
                 maximumLineCount: 2
                 elide: Text.ElideMiddle
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 font.weight: cell.selected ? Font.Medium : Font.Normal
                 color: cell.selected ? Theme.ink : (cell.entry.hidden ? Theme.inkFaint : Theme.inkDim)
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             // The thumbnail and the name: a left press in the gaps around

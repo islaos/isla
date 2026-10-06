@@ -71,19 +71,19 @@ Item {
             text: head.title
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 16
+            font.pixelSize: Theme.fs(16)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             text: head.sub
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -99,21 +99,21 @@ Item {
             text: head.count
             opacity: head.blinking ? head.blink : 1
             font.family: Theme.font
-            font.pixelSize: 19
+            font.pixelSize: Theme.fs(19)
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1
             }
             color: head.late ? Theme.danger : Theme.accent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             anchors.right: parent.right
             text: head.countLabel
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

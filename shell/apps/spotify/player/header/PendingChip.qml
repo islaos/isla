@@ -26,11 +26,11 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         text: parent.count === 1 ? "1 change waiting" : parent.count + " changes waiting"
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.features: {
             "tnum": 1
         }
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

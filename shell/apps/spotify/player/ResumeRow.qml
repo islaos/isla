@@ -32,10 +32,10 @@ Item {
         height: 16
         text: "Pick up where you left off"
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         font.weight: Font.Bold
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Row {
@@ -80,9 +80,9 @@ Item {
                     elide: Text.ElideRight
                     text: card.modelData.title
                     font.family: Theme.font
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.fs(14)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 MouseArea {
                     id: cardMouse
@@ -104,9 +104,9 @@ Item {
         component Hint: Text {
             anchors.verticalCenter: parent.verticalCenter
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Hint {

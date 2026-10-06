@@ -20,8 +20,9 @@ Activity {
     required property string screenName
 
     readonly property real contentHeight: 14 + column.implicitHeight + 12
-    // Room in the island's window, under its shadow.
-    readonly property real room: Window.height > 0 ? Window.height - 48 : 800
+    // Room in the island's window, under its shadow, in the island's
+    // pixels (the window is at the interface size).
+    readonly property real room: Window.height > 0 ? Window.height / Theme.ui - 48 : 800
 
     function set(key, value) {
         IslaState.setIslandPref(key, value);
@@ -104,6 +105,11 @@ Activity {
                         title: "Configurações da ilha"
                         sub: "Valem para todos os monitores"
                     }
+                }
+
+                SizeSection {
+                    shown: view.shown
+                    delay: 80
                 }
 
                 SettingsCard {

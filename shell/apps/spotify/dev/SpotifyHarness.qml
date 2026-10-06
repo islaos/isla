@@ -114,7 +114,7 @@ ShellRoot {
                 anchors.bottomMargin: 10
                 text: (Spotify.mock ? "mock " : "live ") + Spotify.authState + "  " + view.mode + "  " + Math.round(view.preferredWidth) + "x" + Math.round(view.preferredHeight)
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 color: "#9aa0aa"
                 visible: harness.showStatus
             }

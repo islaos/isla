@@ -106,9 +106,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: slot.device === null ? "No device" : slot.remote ? "Playing on " + slot.device.name : slot.device.name
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: slot.inkColor()
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Glyph {
                 anchors.verticalCenter: parent.verticalCenter
@@ -182,9 +182,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: Spotify.notice
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Spotify.noticeKind === "error" ? Theme.danger : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

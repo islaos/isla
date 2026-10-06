@@ -48,10 +48,10 @@ Item {
             anchors.centerIn: parent
             text: tip.text
             font.family: Theme.font
-            font.pixelSize: 10
+            font.pixelSize: Theme.fs(10)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

@@ -41,10 +41,10 @@ Item {
             text: header.controller.current ? header.controller.current.name : ""
             elide: Text.ElideMiddle
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -52,9 +52,9 @@ Item {
             text: header.controller.meta(header.controller.current)
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

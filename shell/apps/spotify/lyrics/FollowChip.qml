@@ -75,9 +75,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: "Back to the current line"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         KeyHint {
             anchors.verticalCenter: parent.verticalCenter

@@ -70,8 +70,8 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         text: control.label
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

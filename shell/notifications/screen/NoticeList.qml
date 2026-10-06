@@ -60,9 +60,9 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 text: list.empty
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

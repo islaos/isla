@@ -72,23 +72,23 @@ Item {
             elide: Text.ElideRight
             text: hero.row.kindLabel || ""
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             height: 16
             verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             elide: Text.ElideRight
             text: hero.row.title || ""
             font.family: Theme.font
-            font.pixelSize: 20
+            font.pixelSize: Theme.fs(20)
             font.weight: Font.Bold
             height: 26
             verticalAlignment: Text.AlignVCenter
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -96,11 +96,11 @@ Item {
             elide: Text.ElideRight
             text: hero.row.facts || ""
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             height: 17
             verticalAlignment: Text.AlignVCenter
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Item {

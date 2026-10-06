@@ -51,10 +51,10 @@ Item {
             : section.items.length > 0 ? "Notifications"
             : "No notifications"
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         font.weight: section.items.length > 0 ? Font.Bold : Font.Normal
         color: section.items.length > 0 ? Theme.inkDim : Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Row {
@@ -145,10 +145,10 @@ Item {
                 text: row.n.summary || row.n.appName
                 textFormat: Text.PlainText
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Text {
@@ -161,9 +161,9 @@ Item {
                 text: row.n.body.replace(/\s+/g, " ")
                 textFormat: Text.PlainText
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Text {
@@ -175,10 +175,10 @@ Item {
                 visible: !rowMouse.containsMouse
                 text: Qt.formatTime(NotificationCenter.arrivedAt(row.n), "HH:mm")
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 font.features: { "tnum": 1 }
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             MouseArea {

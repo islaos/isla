@@ -45,10 +45,10 @@ Rectangle {
             elide: Text.ElideRight
             text: PrintNames.printerName(printerRow.modelData) + (printerRow.modelData.default ? "  (default)" : "")
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
@@ -56,9 +56,9 @@ Rectangle {
             visible: text !== ""
             text: [printerRow.modelData.model, PrintNames.reasonsText(printerRow.modelData.reasons)].filter(t => t).join(", ")
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -79,9 +79,9 @@ Rectangle {
             anchors.centerIn: parent
             text: printerRow.modelData.accepting === false ? "Not accepting jobs" : PrintNames.printerStateName(printerRow.modelData.state)
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: printerRow.modelData.state === "stopped" || printerRow.modelData.accepting === false ? Theme.danger : Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

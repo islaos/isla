@@ -110,25 +110,25 @@ Item {
                         : setup.shownStage === "authorizing" ? "Finish in your browser"
                         : "Connect Spotify"
                     font.family: Theme.font
-                    font.pixelSize: 17
+                    font.pixelSize: Theme.fs(17)
                     font.weight: Font.Bold
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 
             Text {
                 width: parent.width
                 wrapMode: Text.WordWrap
-                lineHeight: 18
+                lineHeight: Math.round(18 * Theme.text)
                 lineHeightMode: Text.FixedHeight
                 text: setup.shownStage === "unconfigured" ? "Isla talks to Spotify through an app of your own. Three steps, once."
                     : setup.shownStage === "authorizing" ? "Approve Isla on the Spotify page that just opened. This card moves on by itself."
                     : "Sign in once in your browser. Isla stays signed in after that."
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             SetupSteps {
@@ -156,19 +156,19 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Waiting for Spotify"
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: "listening on 127.0.0.1:" + Spotify.redirectPort
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     font.features: { "tnum": 1 }
                     color: Theme.inkFaint
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 
@@ -192,13 +192,13 @@ Item {
                     Text {
                         width: line.width - 19
                         wrapMode: Text.WordWrap
-                        lineHeight: 18
+                        lineHeight: Math.round(18 * Theme.text)
                         lineHeightMode: Text.FixedHeight
                         text: line.modelData.text
                         font.family: Theme.font
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.fs(13)
                         color: line.modelData.danger ? Theme.danger : Theme.inkDim
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
             }

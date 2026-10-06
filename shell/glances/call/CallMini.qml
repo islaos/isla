@@ -27,13 +27,13 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: mini.live ? Calls.elapsed : Calls.endedMin + " min"
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1
             }
             color: mini.live ? LiveStyle.ok : Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter

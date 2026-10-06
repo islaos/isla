@@ -27,11 +27,13 @@ Item {
 
     // Opens the menu for `request` (WebEngineView.contextMenuRequested)
     // where the pointer was. The request's position is in the view's
-    // pixels at any zoom; the menu pulls itself inside the page.
+    // pixels at any zoom, mapped into the frame's (the view undoes the
+    // island's scale); the menu pulls itself inside the page.
     function popup(request) {
         const entries = entriesFor(request);
+        const at = view.mapToItem(root, request.position.x, request.position.y);
         if (entries.length > 0)
-            menu.popup(request.position.x, request.position.y, entries);
+            menu.popup(at.x, at.y, entries);
     }
 
     function entriesFor(request) {

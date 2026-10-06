@@ -60,11 +60,11 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: chip.count > 99 ? "99+" : chip.count
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
             font.features: { "tnum": 1 }
             color: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

@@ -41,11 +41,11 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         clip: true
         font.family: Theme.font
-        font.pixelSize: 19
+        font.pixelSize: Theme.fs(19)
         color: Theme.ink
         selectionColor: Theme.accent
         selectedTextColor: Theme.inkOnAccent
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
         onTextEdited: bar.finder.typed()
         Keys.onPressed: event => bar.keyPressed(event)
 
@@ -55,7 +55,7 @@ Item {
             text: "Find files and folders in " + bar.finder.scopeName
             font: field.font
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -110,9 +110,9 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: chip.modelData.text
                         font.family: Theme.font
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         color: chip.modelData.on ? Theme.inkOnAccent : Theme.ink
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
 

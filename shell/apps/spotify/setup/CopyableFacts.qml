@@ -62,9 +62,9 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: fact.modelData.label
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Text {
                     x: 108
@@ -73,9 +73,9 @@ Rectangle {
                     elide: Text.ElideMiddle
                     text: fact.modelData.value
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 Row {
                     id: copyState
@@ -102,9 +102,9 @@ Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         text: copyState.copied ? "Copied" : "Copy"
                         font.family: Theme.font
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.fs(12)
                         color: copyState.copied ? Theme.accent : Theme.inkFaint
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                         transform: Translate {
                             id: lift
                         }

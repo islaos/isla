@@ -67,9 +67,9 @@ Item {
             maximumLineCount: 2
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: Math.round(11.5 * cell.factor)
+            font.pixelSize: Theme.fs(Math.round(11.5 * cell.factor))
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 
@@ -120,10 +120,10 @@ Item {
             visible: cell.order > 0
             text: cell.order
             font.family: Theme.font
-            font.pixelSize: Math.round(12 * cell.factor)
+            font.pixelSize: Theme.fs(Math.round(12 * cell.factor))
             font.weight: Font.Bold
             color: Theme.inkOnAccent
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Behavior on opacity {

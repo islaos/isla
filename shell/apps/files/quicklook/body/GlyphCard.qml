@@ -35,10 +35,10 @@ Item {
             text: glyphCard.file ? glyphCard.file.name : ""
             elide: Text.ElideMiddle
             font.family: Theme.font
-            font.pixelSize: 17
+            font.pixelSize: Theme.fs(17)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -47,9 +47,9 @@ Item {
             text: glyphCard.meta
             wrapMode: Text.WordWrap
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -59,9 +59,9 @@ Item {
             text: glyphCard.note
             wrapMode: Text.WordWrap
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

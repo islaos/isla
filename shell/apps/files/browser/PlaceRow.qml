@@ -55,10 +55,10 @@ Item {
                 text: row.place.name
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: row.current ? Font.Medium : Font.Normal
                 color: icon.color
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 width: parent.width
@@ -66,9 +66,9 @@ Item {
                 text: row.showsSpace ? Files.formatSize(row.place.free) + " free of " + Files.formatSize(row.place.total) : ""
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 color: drop.containsDrag && row.takesDrop ? Theme.inkOnAccent : Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
         Item {
@@ -87,9 +87,9 @@ Item {
                 visible: row.place.kind === "trash" && Files.trashCount > 0
                 text: Files.trashCount
                 font.family: Theme.font
-                font.pixelSize: 11
+                font.pixelSize: Theme.fs(11)
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             IconButton {
                 id: eject

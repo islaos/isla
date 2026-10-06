@@ -26,8 +26,8 @@ ListView {
         visible: list.finder.rows.length === 0
         text: list.finder.pathMode ? "No folder matches this path" : (list.finder.query.trim() === "" ? "Nothing opened recently" : (list.finder.done ? "No files match \u201c" + list.finder.query + "\u201d" : "Searching\u2026"))
         font.family: Theme.font
-        font.pixelSize: 14
+        font.pixelSize: Theme.fs(14)
         color: Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

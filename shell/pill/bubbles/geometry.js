@@ -10,11 +10,11 @@ function lerp(a, b, t) {
 }
 
 // An hourglass from rect A to rect B ({ l, r, t, b }) whose waist is
-// thinner than its ends, `t` px wide at the ends' scale (18 at full
-// tether). Under the goo threshold its ends become concave fillets, and once
-// the waist drops under about 5 px it breaks in the middle. Returns an SVG
-// path, "" when there is no neck. `dx`, `dy` offset every point (the goo
-// layer's origin).
+// thinner than its ends, `t` px wide at the ends' scale (an ear's 18 at
+// full tether and 100% notification size). Under the goo threshold its
+// ends become concave fillets, and once the waist drops under about 5 px
+// it breaks in the middle. Returns an SVG path, "" when there is no neck.
+// `dx`, `dy` offset every point (the goo layer's origin).
 function path(A, B, t, ox, oy) {
     const inset = 8;
     const bcx = (B.l + B.r) / 2, bcy = (B.t + B.b) / 2;
@@ -88,8 +88,8 @@ function trace(bubbles, ears, ox) {
                 x: round1(e.vl + ox),
                 y: 0,
                 w: round1(e.vw),
-                h: round1(32 * e.s.value),
-                r: round1(16 * e.s.value),
+                h: round1(e.bodyHeight * e.s.value),
+                r: round1(e.bodyRadius * e.s.value),
                 o: round1(e.o.value),
                 s: round2(e.s.value),
                 tether: round2(e.tether.value),

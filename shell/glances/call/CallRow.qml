@@ -45,21 +45,21 @@ GlanceRow {
             anchors.verticalCenter: parent.verticalCenter
             text: Calls.title
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: Calls.elapsed
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             font.features: {
                 "tnum": 1
             }
             color: LiveStyle.ok
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Waveform {
             anchors.verticalCenter: parent.verticalCenter

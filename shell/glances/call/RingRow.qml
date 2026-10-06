@@ -36,10 +36,10 @@ GlanceRow {
             text: Calls.caller
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             id: where
@@ -48,9 +48,9 @@ GlanceRow {
             text: Calls.inviteWhere
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

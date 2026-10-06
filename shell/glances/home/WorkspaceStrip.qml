@@ -109,8 +109,8 @@ Item {
         verticalAlignment: Text.AlignVCenter
         text: workspace ? workspace.id : ""
         font.family: Theme.font
-        font.pixelSize: 13
+        font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

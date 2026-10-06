@@ -90,7 +90,7 @@ Activity {
             width: parent.width - x - 22
             anchors.verticalCenter: parent.verticalCenter
             font.family: Theme.font
-            font.pixelSize: 18
+            font.pixelSize: Theme.fs(18)
             color: Theme.ink
             selectionColor: Qt.alpha(Theme.accent, 0.45)
             selectedTextColor: Theme.ink
@@ -125,7 +125,7 @@ Activity {
                 text: "Search apps"
                 font: input.font
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }
@@ -185,9 +185,9 @@ Activity {
             verticalAlignment: Text.AlignVCenter
             text: "No apps match \u201c" + launcher.query + "\u201d"
             font.family: Theme.font
-            font.pixelSize: 14
+            font.pixelSize: Theme.fs(14)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 }

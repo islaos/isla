@@ -9,12 +9,16 @@ import qs.ui
 // spinner while sending, a check once sent, a retry after a failure (the
 // text stays, so Enter tries again). `sent` fires a moment after the check
 // shows, for the host to close; `cancelled` on Esc. The host gives it the
-// keyboard (an Activity with `keyboard`) and calls focusInput().
+// keyboard (an Activity with `keyboard`) and calls focusInput(). At k 1
+// (the banner passes Theme.notice) one line is 36 tall, the text 13 at 14
+// in, the send button 26.
 Item {
     id: field
 
     property var notification: null
     property string placeholder: "Responder"
+    // Size multiplier: the sizes in the comment above are at 1.
+    property real k: 1
     readonly property int maxLines: 4
     // "editing", "sending", "sent" or "failed"; read only.
     property string status: "editing"
@@ -22,7 +26,8 @@ Item {
     // Bumped by clear(), so a reply still in flight reports to no one.
     property int attempt: 0
     readonly property bool ready: input.text.trim() !== "" && status !== "sending" && status !== "sent"
-    readonly property int padY: Math.round((36 - metrics.lineSpacing) / 2)
+    readonly property int lineBox: Math.round(36 * k)
+    readonly property int padY: Math.round((lineBox - metrics.lineSpacing) / 2)
 
     signal sent
     signal cancelled
@@ -62,7 +67,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(18, height / 2)
+        radius: Math.min(Math.round(18 * field.k), height / 2)
         color: input.activeFocus ? Theme.fillHover : Theme.fill
         border.width: field.status === "failed" ? 1 : 0
         border.color: Theme.danger
@@ -71,9 +76,9 @@ Item {
     Flickable {
         id: scroller
 
-        x: 14
+        x: Math.round(14 * field.k)
         y: field.padY
-        width: statusLabel.x - x - 8
+        width: statusLabel.x - x - Math.round(8 * field.k)
         height: field.height - 2 * field.padY
         contentWidth: width
         contentHeight: input.contentHeight
@@ -88,7 +93,7 @@ Item {
             textFormat: TextEdit.PlainText
             readOnly: field.status === "sending" || field.status === "sent"
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13 * field.k)
             color: Theme.ink
             selectionColor: Qt.alpha(Theme.accent, 0.45)
             selectedTextColor: Theme.ink
@@ -128,7 +133,7 @@ Item {
                 text: field.placeholder
                 font: input.font
                 color: Theme.inkFaint
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }
@@ -137,7 +142,7 @@ Item {
         id: statusLabel
 
         anchors.right: sendButton.left
-        anchors.rightMargin: text === "" ? 0 : 8
+        anchors.rightMargin: text === "" ? 0 : Math.round(8 * field.k)
         anchors.verticalCenter: sendButton.verticalCenter
         text: ({
                 sending: "Enviando",
@@ -145,21 +150,21 @@ Item {
                 failed: "Não enviada"
             })[field.status] ?? ""
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12 * field.k)
         font.weight: Font.Bold
         color: field.status === "failed" ? Theme.danger : Theme.inkDim
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     CircleButton {
         id: sendButton
 
         anchors.right: parent.right
-        anchors.rightMargin: 5
+        anchors.rightMargin: Math.round(5 * field.k)
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: Math.round((36 - diameter) / 2)
-        diameter: 26
-        glyphSize: 14
+        anchors.bottomMargin: Math.round((field.lineBox - diameter) / 2)
+        diameter: Math.round(26 * field.k)
+        glyphSize: Math.round(14 * field.k)
         label: field.status === "failed" ? "Tentar de novo" : "Enviar resposta"
         on: field.ready || field.status === "sent"
         available: field.ready || field.status !== "editing"

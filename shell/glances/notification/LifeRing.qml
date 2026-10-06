@@ -10,6 +10,7 @@ Item {
 
     property real value: 1
     property color color: Theme.accent
+    // The notification row multiplies both by Theme.notice.
     property real size: 18
     property real stroke: 2.5
     readonly property real arcRadius: (size - stroke) / 2

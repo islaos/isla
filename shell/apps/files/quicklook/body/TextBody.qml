@@ -49,11 +49,11 @@ Item {
             activeFocusOnPress: false
             persistentSelection: true
             font.family: "JetBrainsMono Nerd Font Propo"
-            font.pixelSize: 13
+            font.pixelSize: Theme.fs(13)
             color: Theme.ink
             selectionColor: Qt.alpha(Theme.accent, 0.45)
             selectedTextColor: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Text {
@@ -65,9 +65,9 @@ Item {
             height: visible ? implicitHeight : 0
             text: "Showing the first " + Files.formatSize(textBody.answer.text.length) + ". Open the file to see the rest."
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
     }
 

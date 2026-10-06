@@ -129,9 +129,9 @@ Rectangle {
                         bottomPadding: 6
                         text: group.modelData.title
                         font.family: Theme.font
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.fs(11)
                         color: Theme.inkFaint
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
 
                     Repeater {
@@ -167,9 +167,9 @@ Rectangle {
             text: Files.formatSize(bar.desk.folder.free) + " free of " + Files.formatSize(bar.desk.folder.total)
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 11
+            font.pixelSize: Theme.fs(11)
             color: Theme.inkFaint
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Rectangle {
             width: parent.width

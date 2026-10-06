@@ -189,9 +189,9 @@ Item {
         width: Math.min(150, implicitWidth)
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: 14
+        font.pixelSize: Theme.fs(14)
         font.weight: bold ? Font.Bold : Font.Normal
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

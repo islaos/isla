@@ -40,10 +40,10 @@ Rectangle {
             maximumLineCount: 2
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             readonly property var current: card.finder.current
@@ -52,9 +52,9 @@ Rectangle {
             text: current ? (current.dir ? "Folder" : current.kind.charAt(0).toUpperCase() + current.kind.slice(1) + ", " + Files.formatSize(current.size)) + ", in " + card.finder.place(current) : ""
             wrapMode: Text.Wrap
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
 
         Item {
@@ -120,9 +120,9 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: action.modelData.text
                     font.family: Theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.fs(13)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
                 KeyHint {
                     anchors.right: parent.right

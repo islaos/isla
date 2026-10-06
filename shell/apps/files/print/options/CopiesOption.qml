@@ -29,10 +29,10 @@ OptionRow {
             horizontalAlignment: Text.AlignHCenter
             text: copiesOption.controller.copies
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         CircleButton {
             anchors.verticalCenter: parent.verticalCenter

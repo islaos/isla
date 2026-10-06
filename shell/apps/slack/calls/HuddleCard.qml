@@ -62,14 +62,14 @@ Rectangle {
         Label {
             width: parent.width
             text: card.h === null ? "" : (card.h.channel.startsWith("#") || card.h.channel === "" ? card.h.channel : "#" + card.h.channel)
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
         }
         Label {
             width: parent.width
             text: (card.team !== "" ? "Huddle in " + card.team + ", " : "Huddle, ") + card.count
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
         }
     }
@@ -91,7 +91,7 @@ Rectangle {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             text: card.h === null ? "" : CallStyle.elapsed(card.h.startedAt)
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             font.features: { "tnum": 1 }
             color: Theme.ink
@@ -129,7 +129,7 @@ Rectangle {
                     width: Math.min(implicitWidth, 60)
                     horizontalAlignment: Text.AlignHCenter
                     text: person.modelData.me ? "You" : CallStyle.firstName(person.modelData.name)
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: person.modelData.speaking ? Theme.ink : Theme.inkDim
                 }
             }
@@ -145,7 +145,7 @@ Rectangle {
             Label {
                 anchors.centerIn: parent
                 text: "+" + (card.people.length - card.shown)
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold
                 color: Theme.inkDim
             }
@@ -196,6 +196,6 @@ Rectangle {
         elide: Text.ElideRight
         textFormat: Text.PlainText
         font.family: Theme.font
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 }

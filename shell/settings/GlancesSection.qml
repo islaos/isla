@@ -46,10 +46,10 @@ Reveal {
             Text {
                 text: "Glances"
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
             Text {
                 width: parent.width
@@ -57,12 +57,12 @@ Reveal {
                 height: lineCount * lineHeight
                 wrapMode: Text.WordWrap
                 lineHeightMode: Text.FixedHeight
-                lineHeight: 16
+                lineHeight: Math.round(16 * Theme.text)
                 text: "Ordem e quais aparecem; segurar a pílula também edita"
                 font.family: Theme.font
-                font.pixelSize: 12
+                font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 
@@ -126,9 +126,9 @@ Reveal {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Editar"
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.ink
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
 

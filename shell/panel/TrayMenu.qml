@@ -181,6 +181,9 @@ Item {
                 visible: menuRow.icon !== ""
                 anchors.verticalCenter: parent.verticalCenter
                 implicitSize: 16
+                // Rasterized at the interface size, sharp under the island's scale.
+                backer.sourceSize.width: actualSize * Theme.ui
+                backer.sourceSize.height: actualSize * Theme.ui
                 source: menuRow.icon
                 asynchronous: true
             }
@@ -191,10 +194,10 @@ Item {
                 text: menuRow.label
                 elide: Text.ElideRight
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.weight: menuRow.bold ? Font.Bold : Font.Normal
                 color: Theme.ink
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
 

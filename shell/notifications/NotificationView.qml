@@ -13,7 +13,9 @@ import qs.ui
 // closes it. One its app can answer (NotificationCenter.replyTarget) has
 // Responder, which turns the actions into a ReplyField (focused at once
 // when opened from the quick actions); the banner closes once the reply
-// is sent.
+// is sent. At 100% notification size it is 440 wide, padding 14, radius
+// 30, the picture 40 and 12 from the text, lines of 17 and a 30 tall
+// action row 10 under them; every metric is multiplied by k (Theme.notice).
 Activity {
     id: banner
 
@@ -28,15 +30,19 @@ Activity {
     readonly property bool canReply: NotificationCenter.replyTarget(n) !== ""
     readonly property bool hasActions: buttons.length > 0 || canReply
     property bool replying: false
-    readonly property int pad: 14
+    readonly property real k: Theme.notice
+    readonly property int pad: Math.round(14 * k)
+    readonly property int gap: Math.round(10 * k)
+    // One text line: the title's box and each body line.
+    readonly property int line: Math.round(17 * Theme.text * k)
 
     name: "notification"
     priority: 90
     wanted: deck.openView === "notification"
     keyboard: true
-    radius: 30
-    implicitWidth: 440
-    implicitHeight: pad + Math.max(picture.height, textBlock.implicitHeight) + (replying ? 10 + replyField.implicitHeight : hasActions ? 10 + 30 : 0) + pad
+    radius: Math.round(30 * k)
+    implicitWidth: Math.round(440 * k)
+    implicitHeight: pad + Math.max(picture.height, textBlock.implicitHeight) + (replying ? gap + replyField.implicitHeight : hasActions ? gap + replyButton.height : 0) + pad
 
     function startReply() {
         replyField.clear();
@@ -123,47 +129,48 @@ Activity {
 
                 x: banner.pad
                 y: banner.pad
-                size: 40
+                size: Math.round(40 * banner.k)
                 icon: !NotificationCenter.hasPicture(banner.n)
                 fallback: Theme.glyph.bell
                 source: NotificationCenter.iconFor(banner.n)
             }
 
             AppMark {
+                k: banner.k
                 source: NotificationCenter.markFor(banner.n)
-                x: picture.x + picture.width - width + 4
-                y: picture.y + picture.height - height + 4
+                x: picture.x + picture.width - width + Math.round(4 * banner.k)
+                y: picture.y + picture.height - height + Math.round(4 * banner.k)
             }
 
             Column {
                 id: textBlock
 
-                x: picture.x + picture.width + 12
+                x: picture.x + picture.width + Math.round(12 * banner.k)
                 y: banner.pad
                 width: banner.width - x - banner.pad
-                spacing: 2
+                spacing: Math.round(2 * banner.k)
 
-                // Lines of 17 px with the glyphs centered in them, as on
-                // the page, whatever the font's own leading: a title and
-                // two lines of body make the banner 81 tall.
+                // Lines of banner.line with the glyphs centered in them, as
+                // on the page, whatever the font's own leading: at 100% a
+                // title and two lines of body make the banner 81 tall.
                 Item {
                     width: parent.width
-                    height: 17
+                    height: banner.line
 
                     Text {
                         id: summary
 
-                        width: parent.width - meta.width - 8
+                        width: parent.width - meta.width - Math.round(8 * banner.k)
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.verticalCenterOffset: -1
                         elide: Text.ElideRight
                         text: banner.n ? (banner.n.summary || banner.n.appName) : ""
                         textFormat: Text.PlainText
                         font.family: Theme.font
-                        font.pixelSize: 14
+                        font.pixelSize: Theme.fs(14 * banner.k)
                         font.weight: Font.Bold
                         color: Theme.ink
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
 
                     Row {
@@ -171,12 +178,12 @@ Activity {
 
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 6
+                        spacing: Math.round(6 * banner.k)
 
                         Item {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: Math.max(now.implicitWidth, 22)
-                            height: 22
+                            width: Math.max(now.implicitWidth, closeButton.width)
+                            height: closeButton.height
 
                             Text {
                                 id: now
@@ -186,14 +193,16 @@ Activity {
                                 visible: !hover.hovered
                                 text: "agora"
                                 font.family: Theme.font
-                                font.pixelSize: 12
+                                font.pixelSize: Theme.fs(12 * banner.k)
                                 color: Theme.inkFaint
-                                renderType: Text.NativeRendering
+                                renderType: Theme.textRendering
                             }
 
                             CircleButton {
+                                id: closeButton
+
                                 anchors.right: parent.right
-                                diameter: 22
+                                diameter: Math.round(22 * banner.k)
                                 quiet: true
                                 visible: hover.hovered
                                 label: "Fechar"
@@ -210,7 +219,7 @@ Activity {
 
                 Item {
                     width: parent.width
-                    height: body.lineCount * 17
+                    height: body.lineCount * banner.line
                     visible: body.text !== ""
 
                     Text {
@@ -224,11 +233,11 @@ Activity {
                         text: banner.n ? banner.n.body : ""
                         textFormat: Text.PlainText
                         font.family: Theme.font
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.fs(13 * banner.k)
                         lineHeightMode: Text.FixedHeight
-                        lineHeight: 17
+                        lineHeight: banner.line
                         color: Theme.inkDim
-                        renderType: Text.NativeRendering
+                        renderType: Theme.textRendering
                     }
                 }
             }
@@ -241,9 +250,9 @@ Activity {
                 readonly property real slotWidth: slots > 0 ? (width - spacing * (slots - 1)) / slots : width
 
                 x: textBlock.x
-                y: Math.max(picture.y + picture.height, textBlock.y + textBlock.implicitHeight) + 10
+                y: Math.max(picture.y + picture.height, textBlock.y + textBlock.implicitHeight) + banner.gap
                 width: textBlock.width
-                spacing: 6
+                spacing: Math.round(6 * banner.k)
                 visible: banner.hasActions && !banner.replying
 
                 Repeater {
@@ -252,6 +261,7 @@ Activity {
                     delegate: BannerButton {
                         required property var modelData
 
+                        k: banner.k
                         width: actions.slotWidth
                         text: modelData.text
                         onClicked: {
@@ -262,6 +272,9 @@ Activity {
                 }
 
                 BannerButton {
+                    id: replyButton
+
+                    k: banner.k
                     visible: banner.canReply
                     width: actions.slotWidth
                     text: "Responder"
@@ -273,6 +286,7 @@ Activity {
             ReplyField {
                 id: replyField
 
+                k: banner.k
                 x: textBlock.x
                 y: actions.y
                 width: textBlock.width

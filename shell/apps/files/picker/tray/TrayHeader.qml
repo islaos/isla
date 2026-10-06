@@ -20,10 +20,10 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         text: "Attach"
         font.family: Theme.font
-        font.pixelSize: Math.round(14.5 * header.factor)
+        font.pixelSize: Theme.fs(Math.round(14.5 * header.factor))
         font.weight: Font.Bold
         color: Theme.ink
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     // Inside a folder entered from a chip: its name, a click goes back.

@@ -24,9 +24,9 @@ Item {
         maximumLineCount: 2
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: 12
+        font.pixelSize: Theme.fs(12)
         color: footer.controller.error !== "" ? Theme.danger : Theme.inkFaint
-        renderType: Text.NativeRendering
+        renderType: Theme.textRendering
     }
 
     Row {

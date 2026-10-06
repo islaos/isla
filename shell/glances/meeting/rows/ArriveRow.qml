@@ -60,13 +60,13 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "em " + LiveStyle.clockText(arrive.remaining)
                 font.family: Theme.font
-                font.pixelSize: 14
+                font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
                 font.features: {
                     "tnum": 1
                 }
                 color: Theme.accent
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
     }

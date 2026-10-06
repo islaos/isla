@@ -87,9 +87,9 @@ Item {
                 color: Theme.ink
                 opacity: chip.hidden ? 0.38 : 1
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 font.bold: true
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
 
             Rectangle {

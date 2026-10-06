@@ -43,22 +43,22 @@ Rectangle {
         Text {
             text: option.event ? LiveStyle.hm(option.event.start) + " a " + LiveStyle.hm(option.event.end) : ""
             font.family: Theme.font
-            font.pixelSize: 12
+            font.pixelSize: Theme.fs(12)
             font.features: {
                 "tnum": 1
             }
             color: Theme.inkDim
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Text {
             width: parent.width
             text: option.event ? option.event.title : ""
             elide: Text.ElideRight
             font.family: Theme.font
-            font.pixelSize: 15
+            font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
             color: Theme.ink
-            renderType: Text.NativeRendering
+            renderType: Theme.textRendering
         }
         Row {
             spacing: 6
@@ -73,9 +73,9 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: option.event ? (option.event.meetUrl || option.event.meetCode ? "Google Meet" : option.event.location ?? "") : ""
                 font.family: Theme.font
-                font.pixelSize: 13
+                font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
-                renderType: Text.NativeRendering
+                renderType: Theme.textRendering
             }
         }
         Item {
@@ -95,9 +95,9 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: option.people.length + (option.people.length === 1 ? " convidado" : " convidados")
                     font.family: Theme.font
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.fs(12)
                     color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    renderType: Theme.textRendering
                 }
             }
         }

@@ -1,109 +1,193 @@
-// Mock Spotify catalog endpoints: search, playlists, albums, artists, library.
+// Mock Spotify catalog endpoints: search, library, playlists, albums, artists, shows and the user's top items.
 .pragma library
 .import "catalog.js" as Catalog
+.import "objects.js" as Objects
 .import "responses.js" as Responses
+.import "player-state.js" as State
+
+// Accent and case insensitive, like Spotify's matching.
+function fold(text) {
+    return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
 
 function matches(text, q) {
-    return text.toLowerCase().indexOf(q) >= 0;
+    return fold(text).indexOf(q) >= 0;
 }
 
-function trackItem(t) {
-    return { added_at: "2026-01-01T00:00:00Z", track: t };
+function allAlbums() {
+    return Catalog.albumDefs.map(Objects.albumSimple);
 }
 
-function playlistItem(t) {
-    return { added_at: "2026-01-01T00:00:00Z", item: t };
-}
-
-function playlistSummary(p) {
-    return Catalog.playlistObj(p, false);
+function allPlaylists() {
+    return Catalog.playlists.map(function (p) { return Objects.playlist(p, false); });
 }
 
 var searchers = {
     track: function (q) {
-        return Catalog.tracks.filter(function (t) {
-            return matches(t.name, q) || matches(t.artists[0].name, q) || matches(t.album.name, q);
+        return Objects.allTracks().filter(function (t) {
+            return matches(t.name + " " + t.artists.map(function (a) { return a.name; }).join(" ") + " " + t.album.name, q);
         });
     },
     artist: function (q) {
-        return Object.keys(Catalog.artists).map(Catalog.artistObj).filter(function (a) { return matches(a.name, q); });
+        return Object.keys(Catalog.artists).map(Objects.artist).filter(function (a) { return matches(a.name, q); });
     },
     album: function (q) {
-        return Catalog.albumDefs.map(function (d) { return Catalog.albums[d.id]; }).filter(function (a) {
-            return matches(a.name, q) || matches(a.artists[0].name, q);
-        });
+        return allAlbums().filter(function (a) { return matches(a.name + " " + a.artists[0].name, q); });
     },
     playlist: function (q) {
-        var found = Catalog.playlists.filter(function (p) { return matches(p.name, q); }).map(playlistSummary);
+        var found = allPlaylists().filter(function (p) { return matches(p.name, q); });
         // The live API sometimes returns null entries here; so does the mock.
-        if (found.length > 0)
+        if (found.length > 1)
             found.splice(1, 0, null);
         return found;
+    },
+    show: function (q) {
+        var s = Objects.showSimple();
+        return matches(s.name + " " + s.publisher, q) ? [s] : [];
     }
 };
 
-// GET /search: one unpaged result list per requested type, at most 10 each.
+// GET /search: one result page per requested type; limit 5 by default, at most 10.
 function search(method, query) {
-    var q = (query.q || "").toLowerCase();
+    var q = fold(query.q);
     var limit = parseInt(query.limit || "5");
-    if (limit > 10)
+    var offset = parseInt(query.offset || "0");
+    if (limit > 10 || limit < 1)
         return Responses.error(400, "Invalid limit");
-    var types = (query.type || "").split(",");
     var res = {};
-    ["track", "artist", "album", "playlist"].forEach(function (type) {
-        if (types.indexOf(type) < 0)
+    String(query.type || "").split(",").forEach(function (type) {
+        if (!searchers[type])
             return;
         var items = searchers[type](q);
-        res[type + "s"] = { href: "", items: items.slice(0, limit), limit: limit, offset: 0, total: items.length, next: null };
+        var href = "https://api.spotify.com/v1/search?query=" + encodeURIComponent(query.q || "") + "&type=" + type;
+        var next = offset + limit < items.length ? href + "&offset=" + (offset + limit) + "&limit=" + limit : null;
+        res[type + "s"] = { href: href, items: items.slice(offset, offset + limit), limit: limit, offset: offset, total: items.length, next: next, previous: null };
     });
     return Responses.ok(res);
 }
 
 function myPlaylists(method, query) {
-    return Responses.page(Catalog.playlists, query, "/me/playlists", playlistSummary);
+    return Responses.badLimit(query, 50) || Responses.page(allPlaylists(), query, "/me/playlists");
 }
 
 function likedTracks(method, query) {
-    return Responses.page(Catalog.liked, query, "/me/tracks", trackItem);
+    return Responses.badLimit(query, 50) || Responses.page(State.store.likedList, query, "/me/tracks", function (id) {
+        return { added_at: "2026-09-20T18:00:00Z", track: Objects.item(id) };
+    });
 }
 
+function isSaved(uri) {
+    var id = Objects.idOf(uri);
+    return id === State.store.track ? State.store.liked : State.store.likedList.indexOf(id) >= 0;
+}
+
+// GET /me/library/contains?uris=: one flag per uri.
 function libraryContains(method, query) {
-    var uris = (query.uris || "").split(",");
-    return Responses.ok(uris.map(function (u) { return Catalog.liked.indexOf(Catalog.trackByUri(u)) >= 0; }));
+    return Responses.ok(String(query.uris || "").split(",").map(isSaved));
 }
 
-// PUT likes the tracks in `query.uris`, DELETE unlikes them.
+// PUT saves the items in `uris`, DELETE removes them.
 function libraryUpdate(method, query) {
-    (query.uris || "").split(",").forEach(function (u) {
-        var t = Catalog.trackByUri(u);
-        var at = Catalog.liked.indexOf(t);
-        if (method === "PUT" && t && at < 0)
-            Catalog.liked.unshift(t);
+    var s = State.store;
+    String(query.uris || "").split(",").forEach(function (uri) {
+        var id = Objects.idOf(uri);
+        var at = s.likedList.indexOf(id);
+        if (id === s.track)
+            s.liked = method === "PUT";
+        if (method === "PUT" && at < 0 && uri.indexOf(":track:") > 0)
+            s.likedList.unshift(id);
         if (method === "DELETE" && at >= 0)
-            Catalog.liked.splice(at, 1);
+            s.likedList.splice(at, 1);
     });
     return Responses.ok(null);
 }
 
+function playlist(method, query, match) {
+    var p = Objects.playlistDef(match[1]);
+    return p ? Responses.ok(Objects.playlist(p, true)) : Responses.error(404, "Resource not found");
+}
+
+// GET /playlists/{id}/items: 403 for playlists the user neither owns nor collaborates on.
 function playlistItems(method, query, match) {
-    var pl = Catalog.playlistById(match[1]);
-    if (!pl)
-        return Responses.error(404, "Not found");
-    if (!Catalog.canReadItems(pl))
+    var p = Objects.playlistDef(match[1]);
+    if (!p)
+        return Responses.error(404, "Resource not found");
+    if (!Objects.readable(p))
         return Responses.error(403, "Forbidden");
-    return Responses.page(pl.tracks, query, match[0], playlistItem);
+    return Responses.badLimit(query, 50) || Responses.page(p.tracks, query, match[0], Objects.playlistItem);
+}
+
+function album(method, query, match) {
+    var a = Objects.album(match[1]);
+    return a ? Responses.ok(a) : Responses.error(404, "Resource not found");
 }
 
 function albumTracks(method, query, match) {
-    var list = Catalog.albumTracks(match[1]).map(function (t) {
-        var copy = JSON.parse(JSON.stringify(t));
-        delete copy.album;
-        return copy;
-    });
-    return Responses.page(list, query, match[0]);
+    var a = Objects.album(match[1]);
+    if (!a)
+        return Responses.error(404, "Resource not found");
+    return Responses.badLimit(query, 50) || Responses.page(a.tracks.items, query, match[0]);
 }
 
-function artistAlbums(method, query, match) {
-    var own = Catalog.albumDefs.filter(function (d) { return d.artist === match[1]; }).map(function (d) { return Catalog.albums[d.id]; });
-    return Responses.page(own, query, match[0]);
+function artist(method, query, match) {
+    return Catalog.artists[match[1]] ? Responses.ok(Objects.artist(match[1])) : Responses.error(404, "Resource not found");
 }
+
+// GET /artists/{id}/albums: include_groups filters, limit at most 10 (the live account rejects 20).
+function artistAlbums(method, query, match) {
+    var bad = Responses.badLimit(query, 10);
+    if (bad)
+        return bad;
+    var groups = String(query.include_groups || "album,single,compilation,appears_on").split(",");
+    var own = Catalog.albumDefs.filter(function (d) { return d.artist === match[1] && groups.indexOf(d.type) >= 0; });
+    return Responses.page(own, Object.assign({ limit: "10" }, query), match[0], function (d) {
+        return Object.assign(Objects.albumSimple(d), { album_group: d.type });
+    });
+}
+
+function show(method, query, match) {
+    if (match[1] !== Catalog.show.id)
+        return Responses.error(404, "Resource not found");
+    var s = Objects.showSimple();
+    var list = Catalog.episodes.map(function (e) { return Objects.episodeOf(e, true); });
+    s.episodes = { href: s.href + "/episodes", items: list, limit: 50, offset: 0, total: list.length, next: null, previous: null };
+    return Responses.ok(s);
+}
+
+function showEpisodes(method, query, match) {
+    if (match[1] !== Catalog.show.id)
+        return Responses.error(404, "Resource not found");
+    return Responses.badLimit(query, 50) || Responses.page(Catalog.episodes, query, match[0], function (e) { return Objects.episodeOf(e, true); });
+}
+
+function topTracks(method, query) {
+    return Responses.badLimit(query, 50) || Responses.page(Catalog.topTracks, query, "/me/top/tracks", Objects.item);
+}
+
+function topArtists(method, query) {
+    return Responses.badLimit(query, 50) || Responses.page(Catalog.topArtists, query, "/me/top/artists", Objects.artist);
+}
+
+function me() {
+    return Responses.ok({ id: Catalog.me.id, display_name: Catalog.me.display_name, type: "user", uri: Catalog.me.uri, images: [] });
+}
+
+// First match wins; handlers get (method, query, match, body).
+var routes = [
+    { pattern: /^\/me$/, handler: me },
+    { pattern: /^\/search$/, handler: search },
+    { pattern: /^\/me\/playlists$/, handler: myPlaylists },
+    { pattern: /^\/me\/tracks$/, handler: likedTracks },
+    { pattern: /^\/me\/library\/contains$/, handler: libraryContains },
+    { pattern: /^\/me\/library$/, handler: libraryUpdate },
+    { pattern: /^\/me\/top\/tracks$/, handler: topTracks },
+    { pattern: /^\/me\/top\/artists$/, handler: topArtists },
+    { pattern: /^\/playlists\/([^/]+)$/, handler: playlist },
+    { pattern: /^\/playlists\/([^/]+)\/items$/, handler: playlistItems },
+    { pattern: /^\/albums\/([^/]+)$/, handler: album },
+    { pattern: /^\/albums\/([^/]+)\/tracks$/, handler: albumTracks },
+    { pattern: /^\/artists\/([^/]+)$/, handler: artist },
+    { pattern: /^\/artists\/([^/]+)\/albums$/, handler: artistAlbums },
+    { pattern: /^\/shows\/([^/]+)$/, handler: show },
+    { pattern: /^\/shows\/([^/]+)\/episodes$/, handler: showEpisodes }
+];

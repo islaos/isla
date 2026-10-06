@@ -1,0 +1,184 @@
+# Driver steps for the "Browse" scenes (scenes/browse.js); format in now-playing.steps.
+# The mock's openBrowse opens the player (lyric strip off) and switches to browse on a section;
+# its ctx.type into the field is `search`, its row chevrons are `page`, its keys are real keys.
+
+scene browse-home
+  lyricStrip false
+  open
+  wait 600
+  browse home
+
+scene search-typing
+  lyricStrip false
+  open
+  wait 700
+  # typing in the player starts a search; the third letter's request never answers (stale)
+  type ca
+  wait 900
+  set {"hold": ["/search"]}
+  type f
+
+scene search-results
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search mar
+  wait 400
+  key Down
+  wait 260
+  key Up
+
+scene search-filter
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search ol
+  wait 400
+  # the Artists filter chip, hover pinned
+  move 1132 69
+  click
+
+scene search-empty
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search zqvx
+
+scene album
+  lyricStrip false
+  open
+  wait 700
+  # the cover opens its album
+  move 1046 54
+  click
+  park
+
+scene playlist
+  lyricStrip false
+  open
+  wait 600
+  browse playlists
+  wait 400
+  page playlist estrada
+
+scene playlist-unreadable
+  lyricStrip false
+  open
+  wait 600
+  browse playlists
+  wait 400
+  page playlist descobertas
+  wait 500
+  # the hero's play button, hover pinned
+  move 1138 187
+
+scene playlist-empty
+  lyricStrip false
+  open
+  wait 600
+  browse playlists
+  wait 400
+  key Up
+  wait 300
+  key Right
+
+scene artist
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search mar
+  wait 400
+  page artist mare
+  wait 1200
+  # the list scrolled by the hero's height
+  move 1280 300
+  scroll 2
+  park
+
+scene show
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search varanda
+  wait 400
+  page show varanda
+  wait 500
+  key Down
+
+scene liked
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  key Tab
+  wait 300
+  key Tab
+
+scene recent
+  lyricStrip false
+  open
+  wait 600
+  browse recent
+
+scene playlists
+  lyricStrip false
+  open
+  wait 600
+  browse playlists
+
+scene list-hover-vs-keyboard
+  lyricStrip false
+  open
+  wait 600
+  browse playlists
+  wait 400
+  key Down
+  wait 260
+  key Down
+  wait 500
+  # the pointer on "Cozinha de domingo", keyboard selection elsewhere
+  move 1235 246
+
+scene list-loading
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  key Tab
+  wait 260
+  # the next list's request never answers (skeleton rows)
+  set {"hold": ["*"]}
+  key Tab
+
+scene list-error
+  lyricStrip false
+  set {"errors": {"/artists": 502}}
+  open
+  wait 600
+  browse home
+  search mar
+  wait 400
+  page artist mare
+
+scene drill-back
+  lyricStrip false
+  open
+  wait 600
+  browse home
+  search mar
+  wait 400
+  # down to the album "Correnteza" (five rows), open it, come back
+  key Down
+  key Down
+  key Down
+  key Down
+  key Down
+  wait 300
+  key Right
+  wait 1000
+  key Left

@@ -23,6 +23,7 @@ import "dev-control.js" as Control
 //   browse <section>, search <text>, page <kind> <arg>, select <index>
 //   key <name>              a synthetic key to the view: Down, Return, ctrl+y, shift+Tab, alt+Up, "?"
 //   notice <text> <kind>    info | ok | error
+//   next, previous, playPause   the client's transport (the media keys' path)
 //   state                   the client's state and the mock store as JSON
 Item {
     id: hook
@@ -138,6 +139,19 @@ Item {
 
         function notice(text: string, kind: string): void {
             Spotify.say(text, kind === "error");
+        }
+
+        // The client's own transport, as media keys drive it.
+        function next(): void {
+            Spotify.next();
+        }
+
+        function previous(): void {
+            Spotify.previous();
+        }
+
+        function playPause(): void {
+            Spotify.togglePlay();
         }
 
         // Feeds the view's key handler a synthetic key, as if typed. Prefix with

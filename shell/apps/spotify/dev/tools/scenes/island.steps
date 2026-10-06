@@ -1,0 +1,86 @@
+# Driver steps for the "Island" scenes (scenes/island.js); format in now-playing.steps.
+# The gestures model (glances, their carousel, quick actions, bubbles, the minimal pill's media
+# slots) is not in the client yet: those scenes are deferred. The sandbox Hyprland has no Isla
+# binds, so Super+S is `open` and media keys are store changes.
+
+scene pill-minimal
+  deferred the minimal pill's media slots belong to the gestures model, not in the client yet
+
+scene pill-full
+  set {"isPlaying": false}
+  wait 700
+  set {"isPlaying": true}
+
+scene glance-media
+  deferred glances and their carousel (gestures model) are not in the client yet
+
+scene glance-switch
+  deferred the glance carousel mid drag (gestures model) is not in the client yet
+
+scene glance-media-tall
+  deferred the tall media glance (gestures model) is not in the client yet
+
+scene glance-lyric
+  deferred the lyric glance in the pill (gestures model) is not in the client yet
+
+scene glance-open
+  deferred it starts from the media glance (gestures model), not in the client yet
+
+scene quick-actions
+  deferred quick actions under the media glance (gestures model) are not in the client yet
+
+scene bubble-media
+  deferred bubbles beside the pill (gestures model) are not in the client yet
+
+scene bubble-lyric
+  deferred bubbles beside the pill (gestures model) are not in the client yet
+
+scene track-peek
+  set {"progressMs": 238000}
+  wait 1000
+  # the next track starts (what the queue would play), so the pill peeks it
+  set {"track": "girassol-2", "progressMs": 0, "queue": {"fromYou": ["paper-satellites-3"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
+
+scene track-peek-remote
+  set {"progressMs": 238000, "active": "phone", "volume": 40}
+  wait 1000
+  set {"track": "girassol-2", "progressMs": 0, "queue": {"fromYou": ["paper-satellites-3"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
+
+scene panel-card
+  set {"progressMs": 47600, "liked": true}
+  # the pill opens the panel; then the media card's bar at 0.6, hover pinned
+  move 1280 16
+  wait 700
+  move 1308 163
+
+scene media-keys
+  set {"progressMs": 120000}
+  wait 800
+  # XF86AudioNext, then XF86AudioPlay: Isla's IPC transport (the client's
+  # skip feeds the head of "Queued by you", girassol-2, as the mock shows)
+  clock 0
+  next
+  wait 1400
+  playPause
+
+scene super-s
+  open
+  wait 1600
+  close
+  wait 1200
+  open
+
+scene two-monitors-dp4 DP-4
+  # Super+S with the focus on DP-4
+  move 3520 700
+  wait 700
+  openOn DP-4
+
+scene two-monitors-dp2
+  deferred DP-2 keeps the media glance (gestures model) while Spotify is on DP-4
+
+scene reduced-motion
+  reduced true
+  set {"progressMs": 45200}
+  wait 700
+  open

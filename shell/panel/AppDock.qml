@@ -154,7 +154,7 @@ Item {
                         font.pixelSize: 11
                         font.weight: Font.Bold
                         font.features: { "tnum": 1 }
-                        color: Theme.onAccent
+                        color: Theme.inkOnAccent
                         renderType: Text.NativeRendering
                     }
                 }

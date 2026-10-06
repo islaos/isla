@@ -213,7 +213,7 @@ Activity {
 
             Glyph {
                 size: 12
-                color: Theme.onAccent
+                color: Theme.inkOnAccent
                 text: Theme.glyph.slack
             }
             Text {
@@ -223,7 +223,7 @@ Activity {
                 font.pixelSize: 12
                 font.weight: Font.Bold
                 font.features: { "tnum": 1 }
-                color: Theme.onAccent
+                color: Theme.inkOnAccent
                 renderType: Text.NativeRendering
             }
         }

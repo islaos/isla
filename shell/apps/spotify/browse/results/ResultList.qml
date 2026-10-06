@@ -1,126 +1,297 @@
 pragma ComponentBehavior: Bound
-// Browser result pane: the row list with its springing highlight, plus loading and empty states.
+
+// Browser result pane: typed rows with one springing highlight, springing scroll, edge fades and its states.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import "../selection.js" as Selection
 
-// Shows one page: its rows, skeleton rows while it loads, or what went
-// wrong. `swap` slides the pane in from the side a page came from.
+// One list of typed rows (headers 32, heroes 128, card rows 150, notes 84,
+// items 48). One highlight springs between rows (0.3/0.82): accent tint
+// when the keyboard moved it, a neutral fill under the pointer. The content
+// scrolls on a spring (0.36/0.9) and fades over 18 px at a cut edge. While
+// loading it shows skeleton rows, on failure the error state, and with no
+// rows `emptyCopy` ({ glyph: an Icons name, title, text }), under the hero when the page
+// is only its hero. Isla's queued rows drag to reorder and collapse when
+// removed; the list reports both and the browser commits them.
 Item {
     id: pane
 
     property var rows: []
     property int selected: -1
-    property int rowHeight: 46
-    // The page on show and its state, for the loading and empty states.
-    property var page: null
+    property bool byKeyboard: true
     property bool loading: false
     property string error: ""
-    property int revision: 0
-    property string query: ""
+    property var emptyCopy: null
+    property bool roundSkeleton: false
+    // Draws the page's hero row (the browser supplies a DrillHero).
+    property Component heroComponent: null
+    property bool stale: false
+    // Page swap progress and the stale dim (see swap()).
+    property real fade: 1
+    property real dim: stale ? 0.55 : 1
 
+    readonly property var tops: Selection.topsOf(rows)
+    readonly property real total: tops[tops.length - 1]
+    readonly property real scrollY: scroll.value
     readonly property string playingUri: Spotify.track ? Spotify.track.uri : ""
+    readonly property var queuedUris: (Spotify.queuedByYou || []).map(r => r.uri)
+    readonly property var queuedIndexes: rows.map((r, i) => r.inQueue !== undefined ? i : -1).filter(i => i >= 0)
+    readonly property bool heroOnly: rows.length > 0 && rows.every(r => r.kind === "hero")
+
+    property int dragIndex: -1
+    property real dragDy: 0
+    property int removing: -1
 
     signal hovered(int index)
+    signal pointerLeft
     signal picked(int index)
     signal opened(int index)
+    signal cardPicked(var card)
+    signal moveQueued(int from, int to)
+    signal removeQueued(int queueIndex)
+    signal retry
     signal endReached
 
-    // Scrolls row `i` into view, with the header right above it if any.
-    function positionAt(i) {
-        list.positionViewAtIndex(i, ListView.Contain);
-        // Headers sit above their first row; keep them in view at the top.
-        if (i > 0 && rows[i - 1].kind === "header")
-            list.positionViewAtIndex(i - 1, ListView.Contain);
-    }
-
+    // A page swap slides the pane in from the side it came from (22 px,
+    // 260 ms); results of an older query dim to 0.55 until the new ones land.
     function swap(direction) {
         swapAnim.stop();
         slide.from = direction * 22;
         swapAnim.start();
     }
 
-    clip: true
+    function scrollTo(v, snap) {
+        scroll.target = Math.max(0, Math.min(v, total - height));
+        if (snap)
+            scroll.snap();
+        if (scroll.target > total - height - 4 * 48)
+            endReached();
+    }
 
-    SequentialAnimation {
+    function ensureVisible(i) {
+        if (i >= 0 && i < rows.length)
+            scrollTo(Selection.scrollFor(rows, tops, i, scroll.target, height));
+    }
+
+    function flashRow(i) {
+        const slot = repeater.itemAt(i) as ListSlot;
+        if (slot && slot.itemRow)
+            slot.itemRow.flash();
+    }
+
+    // Collapses Isla's queued row at list index i, then reports it.
+    function removeAt(i) {
+        if (i < 0 || rows[i].inQueue === undefined || removing >= 0)
+            return;
+        removing = i;
+        removeCommit.restart();
+    }
+
+    function isPlaying(row) {
+        return row.uri !== undefined && row.uri !== "" && playingUri !== "" && (row.uri === playingUri || row.uri === Spotify.contextUri);
+    }
+
+    // The slot offset of row i while the queued row at dragIndex is dragged
+    // (the others make room) or while a row above it collapses.
+    function shiftOf(i) {
+        if (removing >= 0)
+            return i > removing ? -48 : 0;
+        if (dragIndex < 0 || rows[i].inQueue === undefined)
+            return 0;
+        const from = queuedIndexes.indexOf(dragIndex);
+        const at = queuedIndexes.indexOf(i);
+        const slot = Math.max(0, Math.min(queuedIndexes.length - 1, Math.round(from + dragDy / 48)));
+        const order = queuedIndexes.map((_, j) => j).filter(j => j !== from);
+        order.splice(slot, 0, from);
+        return (order.indexOf(at) - at) * 48;
+    }
+
+    function drop() {
+        const from = queuedIndexes.indexOf(dragIndex);
+        const slot = Math.max(0, Math.min(queuedIndexes.length - 1, Math.round(from + dragDy / 48)));
+        dragIndex = -1;
+        dragDy = 0;
+        if (slot !== from)
+            moveQueued(from, slot);
+    }
+
+    clip: true
+    opacity: fade * dim
+
+    Behavior on dim {
+        NumberAnimation {
+            duration: 160
+        }
+    }
+
+    onRowsChanged: {
+        removing = -1;
+        dragIndex = -1;
+        scrollTo(Math.min(scroll.target, total - height), true);
+    }
+    onSelectedChanged: {
+        if (selected < 0)
+            return;
+        highlight.target = tops[selected];
+        if (highlightShade.opacity < 0.05)
+            highlight.snap();
+    }
+
+    Timer {
+        id: removeCommit
+
+        interval: 200
+        onTriggered: {
+            if (pane.removing >= 0)
+                pane.removeQueued(pane.rows[pane.removing].inQueue);
+        }
+    }
+
+    ParallelAnimation {
         id: swapAnim
 
-        ParallelAnimation {
-            NumberAnimation {
-                id: slide
+        NumberAnimation {
+            id: slide
 
-                target: pane
-                property: "x"
-                to: 0
-                duration: 260
-                easing.type: Easing.OutCubic
-            }
-            NumberAnimation {
-                target: pane
-                property: "opacity"
-                from: 0
-                to: 1
-                duration: 200
-                easing.type: Easing.OutCubic
-            }
+            target: pane
+            property: "x"
+            to: 0
+            duration: 260
+            easing.type: Easing.OutCubic
+        }
+        NumberAnimation {
+            target: pane
+            property: "fade"
+            from: 0
+            to: 1
+            duration: 260
+            easing.type: Easing.OutCubic
         }
     }
 
     Spring {
-        id: highlightY
+        id: scroll
 
-        target: list.currentItem ? list.currentItem.y : 0
+        response: 0.36
+        dampingFraction: 0.9
+        epsilon: 0.2
+    }
+    Spring {
+        id: highlight
+
         response: 0.3
         dampingFraction: 0.82
+        epsilon: 0.1
     }
 
-    ListView {
-        id: list
+    WheelHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: event => {
+            if (pane.total <= pane.height)
+                return;
+            const d = event.pixelDelta.y !== 0 ? -event.pixelDelta.y * 2 : -event.angleDelta.y / 120 * 96;
+            pane.scrollTo(scroll.target + d);
+        }
+    }
 
-        anchors.fill: parent
-        model: pane.rows
-        currentIndex: pane.selected
-        highlightFollowsCurrentItem: false
-        boundsBehavior: Flickable.StopAtBounds
-        clip: true
-        visible: pane.rows.length > 0
-        onAtYEndChanged: if (atYEnd) pane.endReached()
+    HoverHandler {
+        onHoveredChanged: if (!hovered) pane.pointerLeft()
+    }
+
+    Item {
+        id: content
+
+        width: pane.width
+        height: pane.total
+        y: -scroll.value
+        visible: !pane.loading && pane.error === ""
 
         Rectangle {
-            y: highlightY.value
-            z: -1
-            width: list.width
-            height: pane.rowHeight
-            radius: 16
-            color: Qt.alpha(Theme.accent, 0.2)
-            visible: pane.selected >= 0
+            id: highlightShade
+
+            y: highlight.value
+            width: parent.width
+            height: pane.selected >= 0 && pane.selected < pane.rows.length ? Selection.heightOf(pane.rows[pane.selected]) : 48
+            radius: 12
+            color: pane.byKeyboard ? Theme.accentTint : Theme.fill
+            opacity: pane.selected >= 0 && pane.dragIndex < 0 ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 140
+                    easing.type: Easing.OutCubic
+                }
+            }
+            Behavior on color {
+                ColorAnimation {
+                    duration: 140
+                }
+            }
         }
 
-        delegate: ResultRow {
-            width: list.width
-            current: index === pane.selected
-            playing: modelData.uri !== undefined && modelData.uri !== "" && (modelData.uri === pane.playingUri || modelData.uri === Spotify.contextUri)
-            onHovered: i => pane.hovered(i)
-            onPicked: i => pane.picked(i)
-            onOpened: i => pane.opened(i)
+        Repeater {
+            id: repeater
+
+            model: pane.rows
+
+            delegate: ListSlot {
+                list: pane
+            }
+        }
+    }
+
+    // Cut edges fade into the island's black over 18 px.
+    Rectangle {
+        width: parent.width
+        height: 18
+        visible: content.visible && scroll.value > 1
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Theme.pill
+            }
+            GradientStop {
+                position: 1
+                color: Qt.alpha(Theme.pill, 0)
+            }
+        }
+    }
+    Rectangle {
+        y: parent.height - height
+        width: parent.width
+        height: 18
+        visible: content.visible && pane.total - scroll.value > pane.height + 1
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Qt.alpha(Theme.pill, 0)
+            }
+            GradientStop {
+                position: 1
+                color: Theme.pill
+            }
         }
     }
 
     SkeletonRows {
         width: parent.width
-        rowHeight: pane.rowHeight
-        visible: pane.loading && pane.rows.length === 0
+        visible: pane.loading
+        round: pane.roundSkeleton
     }
 
     EmptyState {
-        x: 14
-        y: 10
-        width: parent.width - 28
-        visible: pane.page !== null && !pane.loading && (pane.error !== "" || pane.rows.length === 0)
-        page: pane.page
-        error: pane.error
-        revision: pane.revision
-        query: pane.query
+        y: pane.heroOnly ? 128 : 0
+        width: parent.width
+        height: parent.height - y
+        visible: !pane.loading && (pane.error !== "" || (pane.emptyCopy !== null && (pane.rows.length === 0 || pane.heroOnly)))
+        tone: pane.error !== "" ? "danger" : ""
+        glyph: pane.error !== "" ? Icons.alert : pane.emptyCopy ? Icons[pane.emptyCopy.glyph] : Icons.info
+        title: pane.error !== "" ? "Couldn\u2019t load this list" : pane.emptyCopy ? pane.emptyCopy.title : ""
+        text: pane.error !== "" ? pane.error : pane.emptyCopy ? pane.emptyCopy.text : ""
+        actionText: pane.error !== "" ? "Try again" : ""
+        onAction: pane.retry()
     }
 }

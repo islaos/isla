@@ -36,7 +36,7 @@ Item {
             anchors.centerIn: parent
             text: button.glyph
             size: Math.round(button.diameter * 0.52)
-            color: button.dropHot ? Theme.onAccent : Theme.ink
+            color: button.dropHot ? Theme.inkOnAccent : Theme.ink
         }
 
         Behavior on scale {
@@ -64,7 +64,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: 10
             font.weight: Font.Bold
-            color: Theme.onAccent
+            color: Theme.inkOnAccent
             renderType: Text.NativeRendering
         }
     }

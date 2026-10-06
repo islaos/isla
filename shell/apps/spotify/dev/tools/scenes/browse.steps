@@ -106,7 +106,7 @@ scene show
   browse home
   search varanda
   wait 400
-  page show varanda
+  page podcast varanda
   wait 500
   key Down
 

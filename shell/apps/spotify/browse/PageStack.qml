@@ -1,10 +1,11 @@
-// Browser page stack: pages as plain objects, a one-minute cache, and loading through Spotify.
+// Browser page stack: pages as plain objects with their selection and scroll, a one-minute cache, loading through Spotify.
 import QtQuick
 import qs.apps.spotify
 
 // The browser's pages, root first. Pages are plain JS objects mutated in
 // place; bumping `revision` re-runs the bindings that read them (the page
-// object itself never changes).
+// object itself never changes). A page keeps the row it had selected and
+// its scroll offset, so going back lands where you left.
 QtObject {
     id: pages
 
@@ -19,7 +20,7 @@ QtObject {
     }
     readonly property bool loading: {
         revision;
-        return page !== null && page.loading;
+        return page !== null && page.loading && page.rows.length === 0;
     }
     readonly property string error: {
         revision;
@@ -27,52 +28,74 @@ QtObject {
     }
     readonly property int depth: stack.length
 
+    readonly property var cacheable: ["home", "playlists", "liked", "playlist", "album", "artist", "show", "search"]
+
     // A page got its rows, from the cache or from Spotify, while still on
     // the stack. `first` says it had none before.
     signal loaded(var p, bool fromCache, bool first)
 
-    function make(spec, title) {
-        return { key: spec.key, kind: spec.kind, arg: spec.arg, title: title || "", rows: [], next: "", loading: true, error: "", loadingMore: false, lastSelected: -1 };
+    // spec: { key, kind, arg, title, kindLabel }.
+    function make(spec) {
+        return {
+            key: spec.key,
+            kind: spec.kind,
+            arg: spec.arg,
+            title: spec.title || "",
+            kindLabel: spec.kindLabel || "",
+            rows: [],
+            next: "",
+            empty: false,
+            loading: true,
+            error: "",
+            loadingMore: false,
+            lastSelected: -1,
+            scrollY: 0
+        };
     }
 
     function touch() {
         revision++;
     }
 
-    function replace(p) {
-        stack = [p];
-    }
-
-    function push(p) {
-        stack = stack.concat([p]);
+    // Makes the page for `spec`, as the new root or on top, and loads it
+    // (the queue and recent plays always fresh).
+    function open(spec, asRoot) {
+        const p = make(spec);
+        stack = asRoot ? [p] : stack.concat([p]);
+        load(p, p.kind === "queue" || p.kind === "recent");
+        return p;
     }
 
     function pop() {
         stack = stack.slice(0, -1);
     }
 
+    function take(p, res) {
+        p.rows = res.rows || [];
+        p.next = res.next || "";
+        p.empty = res.empty === true;
+        p.error = res.error || "";
+        p.loading = false;
+    }
+
     function load(p, force) {
-        const cacheable = ["playlists", "liked", "playlist", "album", "artist", "search"].indexOf(p.kind) >= 0;
         const hit = cache[p.key];
         const first = p.rows.length === 0;
-        if (!force && cacheable && hit && Date.now() - hit.at < 60000) {
-            p.rows = hit.rows;
-            p.next = hit.next;
-            p.loading = false;
+        if (!force && cacheable.indexOf(p.kind) >= 0 && hit && Date.now() - hit.at < 60000) {
+            take(p, hit.res);
             touch();
             loaded(p, true, first);
             return;
         }
+        if (p.error !== "")
+            p.rows = [];
         p.loading = true;
         p.error = "";
         touch();
         Spotify.load(p.kind, p.arg, res => {
-            p.rows = res.rows;
-            p.next = res.next;
-            p.error = res.error;
-            p.loading = false;
-            if (!res.error && cacheable)
-                pages.cache[p.key] = { rows: res.rows, next: res.next, at: Date.now() };
+            pages.take(p, res);
+            if (!p.error && pages.cacheable.indexOf(p.kind) >= 0)
+                pages.cache[p.key] = { res: res, at: Date.now() };
             if (pages.stack.indexOf(p) < 0)
                 return;
             pages.touch();

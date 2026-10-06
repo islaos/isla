@@ -75,7 +75,7 @@ Rectangle {
                 required property var modelData
                 required property int index
                 readonly property bool lit: (panel.current === index || panel.held === index) && panel.selectable(index)
-                readonly property color inkColor: lit ? Theme.onAccent : (modelData.danger ? Theme.danger : Theme.ink)
+                readonly property color inkColor: lit ? Theme.inkOnAccent : (modelData.danger ? Theme.danger : Theme.ink)
 
                 width: column.width
                 height: panel.heightOf(modelData)
@@ -140,7 +140,7 @@ Rectangle {
                         text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
                         font.pixelSize: row.modelData.sub ? 14 : 11
-                        color: row.lit ? Theme.onAccent : Theme.inkFaint
+                        color: row.lit ? Theme.inkOnAccent : Theme.inkFaint
                         renderType: Text.NativeRendering
                     }
                 }

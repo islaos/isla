@@ -1,16 +1,23 @@
 pragma ComponentBehavior: Bound
-// Browser search field: glyph, text input and placeholder; keys go to the view's handler.
+// Browser search field: glyph, input, placeholder, clear button with an Esc cap, and the debounce bar.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.browse.results
+import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
+// 52 tall: magnify 19 at x 22, the input (400 17/22) after a 12 px gap, and
+// while there is text the clear button and an Esc cap at the right. `busy`
+// runs a 2 px accent sweep along the bottom (the debounce before asking
+// Spotify). Keys go to the view's handler first.
 Item {
     id: field
 
     // function(event, inField) -> bool, owned by the view.
     property var keyHandler: null
     property alias text: input.text
+    property bool busy: false
     readonly property bool inputFocused: input.activeFocus
 
     // The field just took keyboard focus.
@@ -24,7 +31,10 @@ Item {
     }
 
     Glyph {
+        id: magnify
+
         x: 22
+        width: 14
         anchors.verticalCenter: parent.verticalCenter
         size: 19
         color: input.activeFocus ? Theme.ink : Theme.inkDim
@@ -34,9 +44,12 @@ Item {
     TextInput {
         id: input
 
-        x: 52
-        width: parent.width - x - 22
+        x: magnify.x + magnify.width + 12
+        width: (clear.visible ? clear.x - 12 : field.width - 12) - x
+        height: 32
         anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: 1
+        verticalAlignment: TextInput.AlignVCenter
         font.family: Theme.font
         font.pixelSize: 17
         color: Theme.ink
@@ -63,7 +76,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Search songs, artists, albums and playlists"
+            text: "Search songs, artists, albums and podcasts"
             font: input.font
             color: Theme.inkFaint
             renderType: Text.NativeRendering
@@ -74,6 +87,74 @@ Item {
             cursorShape: Qt.IBeamCursor
             visible: !input.activeFocus
             onClicked: field.focusField()
+        }
+    }
+
+    IconButton {
+        id: clear
+
+        x: esc.x - 12 - width
+        anchors.verticalCenter: parent.verticalCenter
+        visible: input.text !== ""
+        glyph: Icons.clearField
+        label: "Clear the search"
+        onClicked: field.focusField("")
+    }
+
+    KeyHint {
+        id: esc
+
+        x: field.width - 12 - width
+        anchors.verticalCenter: parent.verticalCenter
+        visible: input.text !== ""
+        keys: ["Esc"]
+    }
+
+    // The debounce sweep: a 30% accent band crossing in 900 ms.
+    Item {
+        id: sweep
+
+        x: 22
+        y: parent.height - 2
+        width: parent.width - 44
+        height: 2
+        clip: true
+        opacity: field.busy ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 160
+            }
+        }
+
+        Rectangle {
+            width: parent.width * 0.3
+            height: 2
+            radius: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+
+                GradientStop {
+                    position: 0
+                    color: Qt.alpha(Theme.accent, 0)
+                }
+                GradientStop {
+                    position: 0.5
+                    color: Theme.accent
+                }
+                GradientStop {
+                    position: 1
+                    color: Qt.alpha(Theme.accent, 0)
+                }
+            }
+
+            XAnimator on x {
+                from: -0.3 * sweep.width
+                to: sweep.width
+                duration: 900
+                loops: Animation.Infinite
+                running: field.busy && !Theme.reducedMotion
+            }
         }
     }
 }

@@ -1,33 +1,19 @@
 pragma ComponentBehavior: Bound
-// Loading placeholder: quiet pulsing rows in the shape of the real ones.
-import QtQuick
-import qs.services.state
 
+// Loading placeholder: six row-shaped skeletons (art, title and subtitle bars, meta) with a sweeping highlight.
+import QtQuick
+import qs.apps.spotify.kit
+
+// Shaped like real rows: art 40 at x 8 (round on artist pages), a 10 px
+// title bar and an 8 px subtitle bar of varying widths at x 60, a 30 x 8
+// meta bar at the right. Every bar is a kit Bone, so the sweep runs on all.
 Column {
     id: skeleton
 
-    property int rowHeight: 46
-
-    opacity: 0.6
-
-    SequentialAnimation on opacity {
-        running: skeleton.visible
-        loops: Animation.Infinite
-
-        NumberAnimation {
-            to: 1
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            to: 0.5
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
-    }
+    property bool round: false
 
     Repeater {
-        model: 5
+        model: 6
 
         delegate: Item {
             id: bone
@@ -35,31 +21,32 @@ Column {
             required property int index
 
             width: skeleton.width
-            height: skeleton.rowHeight
+            height: 48
 
-            Rectangle {
+            Bone {
                 x: 8
+                y: 4
+                width: 40
+                height: 40
+                radius: skeleton.round ? 20 : 8
+            }
+            Bone {
+                x: 60
+                y: 11.5
+                width: 120 + (bone.index * 47) % 140
+                height: 10
+            }
+            Bone {
+                x: 60
+                y: 28.5
+                width: 70 + (bone.index * 31) % 80
+                height: 8
+            }
+            Bone {
+                x: parent.width - width - 10
                 anchors.verticalCenter: parent.verticalCenter
-                width: 34
-                height: 34
-                radius: 7
-                color: Theme.fill
-            }
-            Rectangle {
-                x: 54
-                y: 13
-                width: 120 + (bone.index * 47) % 110
-                height: 9
-                radius: 4.5
-                color: Theme.fill
-            }
-            Rectangle {
-                x: 54
-                y: 27
-                width: 70 + (bone.index * 31) % 60
-                height: 7
-                radius: 3.5
-                color: Theme.fill
+                width: 30
+                height: 8
             }
         }
     }

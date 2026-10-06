@@ -6,6 +6,11 @@
 # Written for a Hyprland session with Noctalia (programs.noctalia): Isla
 # replaces Noctalia's bar, its notification daemon and most of its OSDs,
 # and takes its palette from a Noctalia template.
+#
+# flake.nix applies `self` (lib.modules.importApply): Quickshell, the web
+# views' dictionaries and the sandbox come from the flake's own packages,
+# built on Isla's pinned Qt (nixpkgs-isla), never on the consumer's nixpkgs.
+{ self }:
 {
   config,
   lib,
@@ -16,6 +21,7 @@
 }:
 let
   cfg = config.modules.isla;
+  islaPackages = self.packages.${pkgs.stdenv.hostPlatform.system};
 
   # Hosts whose display driver is NVIDIA's.
   nvidia = osConfig != null && lib.elem "nvidia" (osConfig.services.xserver.videoDrivers or [ ]);
@@ -62,7 +68,8 @@ let
     '';
   };
 
-  quickshellWebEngine = pkgs.callPackage ../packages/quickshell-webengine { };
+  # Quickshell with QtWebEngine, the island's runtime.
+  quickshellWebEngine = islaPackages.quickshell-webengine;
 
   # Links for the apps the island replaces (Spotify, Slack, WhatsApp).
   # Their isla-* desktop entries run `isla-open <app> [link]`: a scheme link
@@ -144,9 +151,9 @@ let
   # thumbnails, search, printing and scanning, spoken to over stdio.
   islaFiles = pkgs.callPackage ../packages/isla-files { };
   # Spell checking dictionaries for the web views (Slack, WhatsApp).
-  webDictionaries = pkgs.callPackage ../packages/web-dictionaries { };
+  webDictionaries = islaPackages.web-dictionaries;
   # Headless Hyprland harness for testing Isla away from the live session.
-  islaSandbox = pkgs.callPackage ../sandbox { };
+  islaSandbox = islaPackages.isla-sandbox;
 in
 {
   options.modules.isla = {

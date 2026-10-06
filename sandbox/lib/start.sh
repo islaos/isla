@@ -88,8 +88,13 @@ cmd_start() {
   local qs card
   parse_start_args "$@"
   refuse_real_input
-  qs=$(service_quickshell)
+  # ISLA_SANDBOX_QUICKSHELL tries another build, e.g. this checkout's
+  # `nix build .#quickshell-webengine` result/bin/quickshell.
+  qs=${ISLA_SANDBOX_QUICKSHELL:-$(service_quickshell)}
   [ -n "$qs" ] || qs=$(command -v quickshell) || die "quickshell not found"
+  [ -x "$qs" ] || die "$qs is not executable"
+  # A store path, which stop and restart match running processes against.
+  qs=$(realpath "$qs")
   card=$(pick_drm_card)
   make_sandbox_dir "$qs"
   # The look always; logins only when asked.

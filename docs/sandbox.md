@@ -37,6 +37,20 @@ QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
 `ISLA_*` variables of the caller pass through.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
 
+`ISLA_SANDBOX_QUICKSHELL=/abs/path/bin/quickshell` starts another Quickshell
+than the service's, e.g. this checkout's `nix build .#quickshell-webengine`
+when a change touches the Qt stack (`docs/qt.md`).
+
+The monitors run at 60 Hz. To test frame pacing at the desk's rates, set
+them on the sandbox's compositor (never the user's) and restart Quickshell
+so the web views pick them up:
+
+```bash
+$S hyprctl keyword monitor DP-2,2560x1440@155,0x0,1
+$S hyprctl keyword monitor DP-4,1920x1080@240,2560x0,1
+$S restart
+```
+
 Limits:
 
 - It needs a DRM card with no monitor connected (here the Intel iGPU) for

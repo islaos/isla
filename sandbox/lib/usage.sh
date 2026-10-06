@@ -50,6 +50,7 @@ Commands:
 
 The sandbox is picked with -s DIR or \$ISLA_SANDBOX (set by the export
 lines). ISLA_SANDBOX_DRM_DEVICE forces the DRM card the compositor renders
-with (default: a card with no connected monitor).
+with (default: a card with no connected monitor). ISLA_SANDBOX_QUICKSHELL
+starts another quickshell binary than the service's (an absolute path).
 EOF
 }

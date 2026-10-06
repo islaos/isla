@@ -4,7 +4,6 @@
 # from PATH, the session's own. Usage: `isla-sandbox help`.
 {
   stdenv,
-  callPackage,
   runCommand,
   runtimeShell,
   shellcheck,
@@ -26,6 +25,10 @@
   procps,
   systemd,
   util-linux,
+  # The checkout's spell checking dictionaries (flake.nix passes the ones
+  # converted by Isla's own QtWebEngine), which the sandbox's web views use
+  # whatever the live service has (lib/start.sh, write_env).
+  web-dictionaries,
 }:
 let
   # The virtual pointer and keyboard that keep the seat's capabilities.
@@ -73,10 +76,6 @@ let
     chmod -R u+w "$share"
     shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh
   '';
-
-  # The checkout's spell checking dictionaries, which the sandbox's web
-  # views use whatever the live service has (lib/start.sh, write_env).
-  dictionaries = callPackage ../packages/web-dictionaries { };
 in
 writeShellApplication {
   name = "isla-sandbox";
@@ -95,7 +94,7 @@ writeShellApplication {
     util-linux
   ];
   text = ''
-    export ISLA_SANDBOX_DICTIONARIES=${dictionaries}/share/qtwebengine_dictionaries
+    export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries
     exec ${runtimeShell} ${scripts}/share/isla-sandbox/isla-sandbox.sh "$@"
   '';
 }

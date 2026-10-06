@@ -23,6 +23,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
+|`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
@@ -32,6 +33,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
 |`docs/sandbox.md`|how to test|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
+|`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|
@@ -46,11 +48,14 @@ import; anything else needs one.
 
 - `homeManagerModules.default`: option `modules.isla.enable` (default off) and
   `modules.isla.iconStyle` (`tile`, `mono`, `color`). Expects Hyprland and
-  Noctalia (`programs.noctalia`) in the same Home Manager config.
+  Noctalia (`programs.noctalia`) in the same Home Manager config. Takes
+  Quickshell, the dictionaries and the sandbox from this flake's packages.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
 - `packages.x86_64-linux`: `isla-files`, `quickshell-webengine`,
-  `web-dictionaries`, `isla-sandbox`, `quality`, `site` (the landing page
-  as deployed).
+  `qtwebengine`, `web-dictionaries`, `isla-sandbox`, `quality`, `site`
+  (the landing page as deployed). `quickshell-webengine`, `qtwebengine`
+  and `web-dictionaries` build on the `nixpkgs-isla` input, Isla's own Qt
+  pin (`docs/qt.md`); the rest on `nixpkgs`, which consumers override.
 - `apps.x86_64-linux`: `isla-sandbox`, `quality`.
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`
@@ -67,6 +72,11 @@ nix run .#isla-sandbox -- start ./shell
 nix flake check --no-build
 nice -n 19 nix build --max-jobs 2 --cores 4 .#isla-files .#isla-sandbox
 ```
+
+`isla-sandbox` and `quickshell-webengine` need the patched QtWebEngine,
+which comes from Isla's binary cache (`docs/qt.md`). If `nix build
+--dry-run` lists `qtwebengine-*.drv` as to be built, the cache is missing
+or the pin moved: that is a Chromium build, never start it by accident.
 
 To try uncommitted changes in the real session, the user runs
 `switch --isla-local` in host-config, which builds against this checkout.

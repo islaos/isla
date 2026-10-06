@@ -1,0 +1,24 @@
+Pace a web view's frames with its screen's refresh rate.
+
+Viz drives BeginFrames from the display's vsync interval, which Qt's
+offscreen compositor never reports, so every view ran at the 60 Hz
+default whatever the monitor. Hand Chromium the QScreen's refresh rate
+whenever the view's screen information is refreshed (visual properties
+changes, a move to another screen included). Against QtWebEngine 6.11.2.
+
+--- a/src/core/render_widget_host_view_qt.cpp
++++ b/src/core/render_widget_host_view_qt.cpp
+@@ -964,6 +964,13 @@
+     // This screen information is stored on a per-view basis
+     auto &screen = newScreenInfos.mutable_current();
+     screen.device_scale_factor = window->devicePixelRatio();
++
++    // Viz paces BeginFrames with the display's vsync interval, which Qt's
++    // output devices never report: every view stayed at the 60 Hz default
++    // whatever the screen's refresh rate.
++    if (const QScreen *qScreen = window->screen(); qScreen && qScreen->refreshRate() > 0)
++        m_uiCompositor->SetDisplayVSyncParameters(base::TimeTicks(),
++                                                  base::Hertz(qScreen->refreshRate()));
+     if (screen_infos_ == newScreenInfos)
+         return false;
+ 

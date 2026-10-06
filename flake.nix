@@ -4,6 +4,11 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Isla's own Qt stack (qtbase, the patched qtwebengine, qtmultimedia,
+    # quickshell), pinned apart from the consumer's nixpkgs so the hours
+    # long QtWebEngine rebuild only happens when this pin moves. Bump it on
+    # purpose, then rebuild and refill the binary cache (docs/qt.md).
+    nixpkgs-isla.url = "github:nixos/nixpkgs/c59305bab2065cfecc4944690d9eedbb56f3a9fa";
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,25 +19,49 @@
     {
       self,
       nixpkgs,
+      nixpkgs-isla,
       git-hooks,
     }:
     let
       inherit (nixpkgs) lib;
       systems = [ "x86_64-linux" ];
       forAllSystems = f: lib.genAttrs systems (system: f system nixpkgs.legacyPackages.${system});
+
+      # nixpkgs-isla with Isla's Qt scope, and Quickshell built against it.
+      islaQt =
+        system:
+        let
+          pkgs = nixpkgs-isla.legacyPackages.${system};
+          qt6 = pkgs.callPackage ./packages/qtwebengine-vsync { };
+        in
+        {
+          inherit pkgs qt6;
+          quickshell = pkgs.quickshell.override { inherit qt6; };
+        };
     in
     {
       # `modules.isla.enable` turns everything on; see modules/home.nix.
-      homeManagerModules.default = ./modules/home.nix;
+      homeManagerModules.default = lib.modules.importApply ./modules/home.nix { inherit self; };
       # `modules.isla.enable` again, on the system: the Chrome link policy.
       nixosModules.default = ./modules/nixos.nix;
 
       packages = forAllSystems (
-        system: pkgs: {
+        system: pkgs:
+        let
+          isla = islaQt system;
+        in
+        {
           isla-files = pkgs.callPackage ./packages/isla-files { };
-          quickshell-webengine = pkgs.callPackage ./packages/quickshell-webengine { };
-          web-dictionaries = pkgs.callPackage ./packages/web-dictionaries { };
-          isla-sandbox = pkgs.callPackage ./sandbox { };
+          # The web views' Qt (packages/qtwebengine-vsync): the patched
+          # QtWebEngine, the Quickshell that loads it and the dictionaries
+          # it converts. All three come from nixpkgs-isla, never from the
+          # consumer's nixpkgs.
+          qtwebengine = isla.qt6.qtwebengine;
+          quickshell-webengine = isla.pkgs.callPackage ./packages/quickshell-webengine {
+            inherit (isla) qt6 quickshell;
+          };
+          web-dictionaries = isla.pkgs.callPackage ./packages/web-dictionaries { inherit (isla) qt6; };
+          isla-sandbox = pkgs.callPackage ./sandbox { inherit (self.packages.${system}) web-dictionaries; };
           # The landing page as deployed, see site/README.md.
           site = pkgs.callPackage ./packages/isla-site { };
 

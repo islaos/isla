@@ -42,6 +42,14 @@ Singleton {
     // Lyrics glyphs (lyrics area).
 
     // Browse glyphs (browse area).
+    readonly property string clearField: String.fromCodePoint(0xF0159)
+    readonly property string close: String.fromCodePoint(0xF0156)
+    readonly property string noResults: String.fromCodePoint(0xF0980)
+    readonly property string lock: String.fromCodePoint(0xF0341)
+    readonly property string history: String.fromCodePoint(0xF02DA)
+    readonly property string dragHandle: String.fromCodePoint(0xF01DD)
+    readonly property string queued: String.fromCodePoint(0xF05C7)
+    readonly property string podcast: String.fromCodePoint(0xF0994)
 
     // Queue, device and state glyphs (queue and devices area).
 

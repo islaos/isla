@@ -3,7 +3,8 @@ import QtQuick
 import qs.services.state
 
 // Gestures mock `.f-set-row`: at least 48 tall, padding 4 6 4 10, the
-// title 13 bold, the line under it 12 dim, the control 12 from the text.
+// title 13 bold, the line under it 12 dim in 16 px lines (the mock's 11.5
+// at line height 1.4), the control 12 from the text.
 // `stacked` puts the control under the text at full width (mock
 // `.f-set-col`, bottom padding 8); `indent` is a sub-option (22 in);
 // `off` fades the row to 45% (its control should be unavailable too).
@@ -44,8 +45,12 @@ Item {
         }
         Text {
             width: parent.width
+            // Qt gives the last line its natural height; every line is 16.
+            height: lineCount * lineHeight
             visible: text !== ""
             wrapMode: Text.WordWrap
+            lineHeightMode: Text.FixedHeight
+            lineHeight: 16
             text: row.sub
             font.family: Theme.font
             font.pixelSize: 12

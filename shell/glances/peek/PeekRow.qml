@@ -84,10 +84,19 @@ TempRow {
             }
         }
 
-        Waveform {
+        // Mock .f-peek .i-wave: 2 px more before the wave.
+        Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.fake || Media.keyBadge === ""
-            playing: (row.fake !== null || Media.playing) && row.visible
+            implicitWidth: wave.implicitWidth + 2
+            implicitHeight: wave.implicitHeight
+
+            Waveform {
+                id: wave
+
+                x: 2
+                playing: (row.fake !== null || Media.playing) && row.visible
+            }
         }
 
         KeyBadge {

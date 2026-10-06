@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.apps.spotify.service
+import qs.apps.spotify.service.queue
 import "service/format.js" as Format
 
 // Spotify Web API client for the island, assembled from service/:
@@ -80,16 +81,33 @@ Singleton {
     readonly property bool lyricStrip: true
 
     // Queue and devices area.
-    readonly property var queuedByYou: []
-    readonly property bool canUndoQueue: false
-    readonly property var devices: []
-    readonly property string transferringId: ""
-    readonly property bool online: true
-    readonly property bool premium: true
-    readonly property bool rateLimited: false
-    readonly property string authReason: ""
-    readonly property string noticeKind: notice === "" ? "" : noticeIsError ? "error" : "info"
-    readonly property string noticeGlyph: ""
+    readonly property var queuedByYou: queue.rows
+    readonly property bool canUndoQueue: queue.canUndo
+    readonly property var devices: deviceList.devices
+    readonly property string transferringId: deviceList.transferringId
+    readonly property bool online: api.online
+    readonly property bool premium: auth.premium
+    readonly property bool rateLimited: api.rateLimited
+    readonly property string authReason: auth.authReason
+    readonly property string noticeKind: notice === "" ? "" : commands.noticeKind
+    readonly property string noticeGlyph: notice === "" ? "" : Icons[commands.noticeGlyph] !== undefined ? Icons[commands.noticeGlyph] : commands.noticeGlyph
+    // Offline: when the next attempt goes out (ms since the epoch).
+    readonly property real retryAt: api.backoffUntil
+    // Commands waiting out a rate limit, sent in order when it ends.
+    readonly property int pendingChanges: commands.pendingChanges
+    property alias mockAuthReason: auth.authReason
+    property alias mockAuthError: auth.authError
+    readonly property bool _greet: auth.justSignedIn && me !== null
+
+    // A play found no device online: the view opens the device drawer.
+    signal deviceNeeded
+
+    on_GreetChanged: {
+        if (_greet) {
+            auth.justSignedIn = false;
+            say("Signed in as " + me.name, "ok", "check", 2600);
+        }
+    }
 
     function login() {
         auth.login();
@@ -111,8 +129,9 @@ Singleton {
         playback.applyState(null);
     }
 
-    function say(text, isError) {
-        commands.say(text, isError);
+    // say(text, isError) or say(text, kind, glyph, ms): see PlayerCommands.say.
+    function say(text, kind, glyph, ms) {
+        commands.say(text, kind, glyph, ms);
     }
 
     function formatTime(ms) {
@@ -124,7 +143,7 @@ Singleton {
     }
 
     function next() {
-        controls.next();
+        queue.next(() => controls.next());
     }
 
     function previous() {
@@ -169,7 +188,7 @@ Singleton {
     }
 
     function addToQueue(row) {
-        controls.addToQueue(row);
+        queue.append(row);
     }
 
     function activate(row) {
@@ -202,18 +221,23 @@ Singleton {
 
     // Queue and devices area.
     function queueMove(index, delta) {
+        return queue.move(index, delta);
     }
 
     function queueRemove(index) {
+        queue.remove(index);
     }
 
     function queueUndo() {
+        queue.undo();
     }
 
     function refreshDevices() {
+        deviceList.refresh();
     }
 
     function transfer(deviceId) {
+        deviceList.transfer(deviceId);
     }
 
     // Harness hook: switch the mock account situation and refetch.
@@ -264,6 +288,26 @@ Singleton {
         api: api
         playback: playback
         deviceName: root.deviceName
+        onDeviceNeeded: root.deviceNeeded()
+    }
+
+    QueueStore {
+        id: queue
+
+        api: api
+        playback: playback
+        commands: commands
+        mock: root.mock
+        ready: root.ready
+    }
+
+    DeviceList {
+        id: deviceList
+
+        api: api
+        commands: commands
+        playback: playback
+        active: root.active && root.ready
     }
 
     PlayerControls {

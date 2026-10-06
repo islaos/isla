@@ -45,6 +45,11 @@ Singleton {
     readonly property var glanceOrder: saved.glanceOrder
     readonly property var glanceHidden: saved.glanceHidden
     readonly property bool reducedMotion: saved.reducedMotion
+    // Appearance: "auto", "light" or "dark", and the theme of each mode
+    // (Theme resolves them; set through setIslandPref).
+    readonly property string appearance: saved.appearance
+    readonly property string lightTheme: saved.lightTheme
+    readonly property string darkTheme: saved.darkTheme
     // The island's interface size, its text size on top, and the
     // notifications' (IslaSettings); Theme turns them into its factors.
     readonly property real uiScale: saved.uiScale

@@ -1,4 +1,4 @@
-// The palette file's colors (Noctalia's colors.json) with Isla's brand roles as defaults, read by Theme.
+// The palette file's colors (Noctalia's colors.json) with Isla's brand roles as defaults, read by ThemeRegistry.
 
 import Quickshell.Io
 
@@ -17,8 +17,10 @@ JsonAdapter {
     property string surface_container: "#242424"
     property string surface_container_high: "#2c2c2c"
     property string on_surface: "#ffffff"
-    property string on_surface_variant: "#a8ffffff"
-    property string outline: "#24ffffff"
+    // White at 66% and 14% over the surface, opaque: the themes read
+    // these as CSS colors, where 8 hex digits mean #rrggbbaa.
+    property string on_surface_variant: "#b3b3b3"
+    property string outline: "#3c3c3c"
     // Signal, for errors.
     property string error: "#f45058"
 }

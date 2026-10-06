@@ -1,59 +1,133 @@
 pragma Singleton
 
-// Palette, fonts, sizes and glyphs shared by every island view.
+// The active theme's color tokens (crossfaded on a switch), fonts, sizes and glyphs shared by every island view.
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
+import "../theme/color.js" as Color
+import qs.services.theme
 
-// Palette, type and glyphs shared by every island view.
-//
-// The pill is always black, like Apple's island, so it reads as part of the
-// bezel. The palette file only feeds what sits on top of it: text and the
-// accent. Text on black must stay light in both modes, so in light mode the
-// palette's light `surface` plays the ink role instead of `on_surface`.
+// The theme decides every color: the island's body at rest (`rest`) and
+// open (`sheet`), the surface ladder above it, the text levels, the accent
+// and the status colors. ThemeRegistry resolves the active theme (built-in
+// or a user file, docs/themes.md) to tokens; here they become properties
+// that crossfade over 360 ms when the theme or the mode changes. Views
+// read only these, never literal colors.
 Singleton {
     id: root
 
-    readonly property string colorsPath: {
-        const explicit = Quickshell.env("ISLA_COLORS");
-        if (explicit)
-            return explicit;
-        const config = Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config");
-        return config + "/isla/colors.json";
+    // Automatic follows colors.json's mode (Noctalia's Super+Shift+T), or
+    // the desktop's color-scheme without that file; Light and Dark force it.
+    readonly property bool dark: {
+        if (IslaState.appearance === "light")
+            return false;
+        if (IslaState.appearance === "dark")
+            return true;
+        return ThemeRegistry.paletteLoaded ? ThemeRegistry.palette.mode !== "light" : SystemScheme.dark;
+    }
+    // The active theme: {id, name, variant, tokens}, tokens as Qt color
+    // strings (the crossfade's target; PagePalette reads them as is).
+    readonly property var active: ThemeRegistry.resolve(dark ? IslaState.darkTheme : IslaState.lightTheme, dark ? "dark" : "light")
+    readonly property var tokens: active.tokens
+
+    // The island's body: at rest, and while a view is open on it.
+    readonly property color rest: lerp("rest")
+    readonly property color sheet: lerp("sheet")
+    // Surfaces above the sheet: cards, sidebars and inset groups; a card
+    // on a card; menus, popovers and modals; a row under the pointer; the
+    // selected row (text on it moves up one level); fields.
+    readonly property color raised: lerp("raised")
+    readonly property color raisedHigh: lerp("raisedHigh")
+    readonly property color overlay: lerp("overlay")
+    readonly property color hover: lerp("hover")
+    readonly property color selected: lerp("selected")
+    readonly property color input: lerp("input")
+    // Text: primary, secondary, tertiary, disabled. All but disabled hold
+    // WCAG AA on every surface above.
+    readonly property color ink: lerp("ink")
+    readonly property color inkDim: lerp("inkDim")
+    readonly property color inkFaint: lerp("inkFaint")
+    readonly property color inkDisabled: lerp("inkDisabled")
+    // Hairlines between areas; 1 px boundaries of fields and controls
+    // (3:1); translucent ink fills for buttons and wells, at rest, hovered
+    // and pressed, over any surface.
+    readonly property color line: lerp("line")
+    readonly property color border: lerp("border")
+    readonly property color fill: lerp("fill")
+    readonly property color fillHover: lerp("fillHover")
+    readonly property color fillPress: lerp("fillPress")
+    // The accent, legible as text on every surface and a fill under
+    // inkOnAccent; its tints for keyboard selection, remote devices,
+    // badges. Not named onAccent: QML reads "on" plus a capital as a
+    // signal handler.
+    readonly property color accent: lerp("accent")
+    readonly property color inkOnAccent: lerp("inkOnAccent")
+    readonly property color accentTint: lerp("accentTint")
+    readonly property color accentTint2: lerp("accentTint2")
+    readonly property color danger: lerp("danger")
+    readonly property color dangerTint: lerp("dangerTint")
+    readonly property color inkOnDanger: lerp("inkOnDanger")
+    readonly property color success: lerp("success")
+    readonly property color successFill: lerp("successFill")
+    readonly property color inkOnSuccess: lerp("inkOnSuccess")
+    readonly property color successTint: lerp("successTint")
+    readonly property color warning: lerp("warning")
+    readonly property color warningTint: lerp("warningTint")
+    // Tooltips and key hints, inverse in both modes.
+    readonly property color tip: lerp("tip")
+    readonly property color tipInk: lerp("tipInk")
+    // Behind modal sheets; the island's shadow while open; at rest.
+    readonly property color scrim: lerp("scrim")
+    readonly property color shadow: lerp("shadow")
+    readonly property color restShadow: lerp("restShadow")
+    // A switch's knob; WhatsApp's outgoing bubble (opaque).
+    readonly property color knob: lerp("knob")
+    readonly property color bubbleOut: lerp("bubbleOut")
+
+    // The crossfade: `from` is what was on screen when the tokens changed,
+    // `progress` runs 0 to 1, every token mixes between the two.
+    property var from: tokens
+    property real progress: 1
+
+    function lerp(name) {
+        const b = Qt.color(tokens[name]);
+        if (progress >= 1)
+            return b;
+        const a = Qt.color(from[name]);
+        const t = progress;
+        return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t);
     }
 
-    readonly property ThemeColors colors: ThemeColors {}
+    // The colors on screen now, mid-fade included, as the next fade's start.
+    function snapshot() {
+        const out = {};
+        for (const name of Object.keys(tokens))
+            out[name] = root[name].toString();
+        return out;
+    }
 
-    readonly property color pill: "#000000"
-    readonly property bool dark: colors.mode !== "light"
-    readonly property color ink: dark ? colors.on_surface : colors.surface
-    readonly property color inkDim: Qt.alpha(ink, 0.6)
-    readonly property color inkFaint: Qt.alpha(ink, 0.34)
-    // Neutral fills drawn on the black pill (buttons, inset containers).
-    readonly property color fill: Qt.alpha(ink, 0.09)
-    readonly property color fillHover: Qt.alpha(ink, 0.15)
-    readonly property color fillPress: Qt.alpha(ink, 0.2)
-    readonly property color accent: legible(colors.primary)
-    // Keyboard selection, a remote device, badges.
-    readonly property color accentTint: Qt.alpha(accent, 0.18)
-    // Text on the accent: the palette's own on_primary when it holds 4.5:1
-    // on the (possibly lightened) accent, else black or white, whichever
-    // contrasts more. They tie at luminance 0.179 and legible() lifts the
-    // accent to 0.18 or more, so in practice the fallback is black. Not
-    // named onAccent: QML reads a property named "on" plus a capital as a
-    // signal handler, and its binding never applied (it stayed black).
-    readonly property color inkOnAccent: contrast(colors.on_primary, accent) >= 4.5 ? colors.on_primary : (luminance(accent) > 0.179 ? "#000000" : "#ffffff")
-    readonly property color danger: legible(colors.error)
-    readonly property color dangerTint: Qt.alpha(danger, 0.16)
-    // Raised surfaces on the black pill: tooltips, the lyrics follow chip.
-    readonly property color tip: "#1d1f26"
-    readonly property color raised: "#0e0f12"
+    property var shown: tokens
+    onTokensChanged: {
+        from = progress >= 1 ? shown : snapshot();
+        shown = tokens;
+        fade.restart();
+    }
+
+    NumberAnimation {
+        id: fade
+
+        target: root
+        property: "progress"
+        from: 0
+        to: 1
+        duration: root.reducedMotion ? 140 : 360
+        easing.type: Easing.OutCubic
+    }
 
     // Reduced motion: springs snap, Reveal becomes a short crossfade, lyric
     // lines swap without rolling, equalizers freeze, skeletons stop
-    // sweeping. ISLA_REDUCED_MOTION=1 or the island setting turns it on;
-    // tools may flip it.
+    // sweeping, a theme switch fades in 140 ms. ISLA_REDUCED_MOTION=1 or
+    // the island setting turns it on; tools may flip it.
     property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1" || IslaState.reducedMotion
 
     readonly property string font: "TeX Gyre Heros"
@@ -87,34 +161,26 @@ Singleton {
         return Math.max(low, Math.min(high, Number(value) || 1));
     }
 
+    // `a` moved toward `b` by `t` (0 to 1), opaque: hovers and pressed
+    // states of solid fills ("a step toward the ink on it").
+    function mix(a, b, t) {
+        return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1);
+    }
+
+    // An identity hue (a file kind, a calendar) as a glyph or mark color
+    // on this theme: moved toward the ink, hue kept, until it holds `ratio`
+    // on every surface it may sit on. A dark theme mostly keeps it as is.
+    function legibleTint(hue, ratio) {
+        const c = Qt.color(hue);
+        const grounds = [sheet, raised, overlay, hover, selected];
+        for (let t = 0; t < 1; t += 0.05) {
+            const m = Color.mix(c, ink, t);
+            if (Color.worst(m, grounds) >= ratio)
+                return Qt.rgba(m.r, m.g, m.b, 1);
+        }
+        return ink;
+    }
+
     // Material Design glyphs shipped in every Nerd Font.
     readonly property Glyphs glyph: Glyphs {}
-
-    function luminance(c) {
-        const lin = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
-    }
-
-    // WCAG contrast ratio between two colors (strings or colors), 1 to 21.
-    function contrast(a, b) {
-        const la = luminance(Qt.color(a));
-        const lb = luminance(Qt.color(b));
-        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-    }
-
-    // Lightens a palette color until it holds at least 4.5:1 against black.
-    function legible(value) {
-        let c = Qt.color(value);
-        for (let i = 0; i < 12 && luminance(c) < 0.18; i++)
-            c = Qt.hsla(c.hslHue, c.hslSaturation, Math.min(1, c.hslLightness + 0.06), 1);
-        return c;
-    }
-
-    FileView {
-        path: root.colorsPath
-        watchChanges: true
-        onFileChanged: reload()
-
-        adapter: root.colors
-    }
 }

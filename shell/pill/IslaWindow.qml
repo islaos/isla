@@ -157,15 +157,8 @@ PanelWindow {
         scale: Theme.ui
         transformOrigin: Item.TopLeft
 
-        RectangularShadow {
-            x: shape.x + shape.shoulder
-            width: shape.bodyWidth
-            height: shape.bodyHeight
-            radius: shape.clampedRadius
-            blur: 28
-            offset.y: 8
-            color: "#000000"
-            opacity: 0.55 * Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
+        IslandShadow {
+            shape: shape
         }
 
         // A meeting's start: the island breathes an accent ring and glow.
@@ -225,6 +218,7 @@ PanelWindow {
             bodyWidth: motion.width
             bodyHeight: motion.height
             radius: motion.radius
+            openness: Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
 
             // On the shape itself, so it stays hovered over every child,
             // buttons included. Hover holds the idle timer (and, with the

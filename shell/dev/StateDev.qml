@@ -42,6 +42,10 @@ Scope {
             noticeScale: 1
         })
 
+    // Settings setPref also takes but reset leaves alone, so a scene run
+    // keeps the theme it was started in.
+    readonly property var kept: ["appearance", "lightTheme", "darkTheme"]
+
     // JSON, else (the qs CLI splits arguments at commas) a bare string, or
     // for list keys space separated names.
     function parse(key, text) {
@@ -78,7 +82,7 @@ Scope {
         target: "isladevstate"
 
         function setPref(key: string, json: string): string {
-            if (!(key in dev.defaults))
+            if (!(key in dev.defaults) && dev.kept.indexOf(key) < 0)
                 return "unknown key " + key;
             IslaState.setIslandPref(key, dev.parse(key, json));
             return "ok";

@@ -1,0 +1,11 @@
+{
+  "name": "Dusk",
+  "variant": "dark",
+  "extends": "dark",
+  "tokens": {
+    "sheet": "#0b0d14",
+    "ink": "#f5f3ef",
+    "accent": "#f0a35e",
+    "danger": "#ec8a8c"
+  }
+}

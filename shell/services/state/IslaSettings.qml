@@ -22,6 +22,12 @@ JsonAdapter {
     property var glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"]
     property var glanceHidden: []
     property bool reducedMotion: false
+    // Appearance (Island settings): "auto" follows the system's light or
+    // dark mode, "light" and "dark" force one; the theme used in each mode
+    // (a built-in id or "file:<name>", ThemeRegistry).
+    property string appearance: "auto"
+    property string lightTheme: "light"
+    property string darkTheme: "dark"
     // Sizes (Configurações da ilha, Tamanho): the whole island's scale
     // (Super+Alt+= / - / 0), the text on top of it, and how much larger
     // notifications open than the rest.

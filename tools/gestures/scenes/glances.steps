@@ -4,7 +4,8 @@ scene drag-mid
 move @pill
 wait 400
 draghold @pill @pill/-44,0 500
-wait 80
+# Held still so the window springs reach the pager's 40% shape (the mock's frame is static).
+wait 450
 
 scene drag-settle
 move @pill
@@ -12,9 +13,12 @@ wait 400
 drag @pill @pill/-68,0 420
 wait 1200
 
+# The shell's default order has Letra between Mídia and Clima: one more notch lands on Clima.
 scene wheel
 move @pill
 wait 400
+scroll 1
+wait 550
 scroll 1
 wait 550
 scroll 1

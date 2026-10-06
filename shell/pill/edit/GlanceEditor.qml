@@ -117,7 +117,8 @@ Activity {
                     hidden: editor.edit.hidden.includes(modelData)
                     focusRing: editor.keyboardFocus && editor.focusName === modelData
                     jiggling: editor.shown
-                    anchors.verticalCenter: parent.verticalCenter
+                    // Not anchored to the parent: a chip losing it on a rebuild warned.
+                    y: (chips.height - height) / 2
                     x: lifted ? baseX : editor.slotX(slot)
                     onImplicitWidthChanged: editor.setWidth(modelData, implicitWidth)
                     Component.onCompleted: editor.setWidth(modelData, implicitWidth)

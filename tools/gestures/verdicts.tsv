@@ -1,4 +1,6 @@
 # Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status matched, partial, not matched, unsupported).
+edit-mode	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match
+edit-reorder	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match
 keyboard-only	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; pill and timer bubble within 1 px
 pending	matched	same screen, rows and edges (mock island bottom at y 424, shell 424); the mock box reads 428 because its dark backdrop seam under the shadow joins the island; mock app glyph tiles vs Isla app icons
 screen-reader	partial	the mock draws the island's keyboard focus ring (2 px accent, 2 px out), which the shell draws only while the island holds real keyboard focus; Hyprland binds never focus the layer, so no ring here; the calendar row within 1 px (268 vs 269 in two-monitors)

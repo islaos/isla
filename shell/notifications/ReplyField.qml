@@ -14,7 +14,7 @@ Item {
     id: field
 
     property var notification: null
-    property string placeholder: "Reply"
+    property string placeholder: "Responder"
     readonly property int maxLines: 4
     // "editing", "sending", "sent" or "failed"; read only.
     property string status: "editing"
@@ -139,11 +139,10 @@ Item {
         anchors.right: sendButton.left
         anchors.rightMargin: text === "" ? 0 : 8
         anchors.verticalCenter: sendButton.verticalCenter
-        width: text === "" ? 0 : implicitWidth
         text: ({
-                sending: "Sending",
-                sent: "Sent",
-                failed: "Not sent"
+                sending: "Enviando",
+                sent: "Enviada",
+                failed: "Não enviada"
             })[field.status] ?? ""
         font.family: Theme.font
         font.pixelSize: 12
@@ -161,7 +160,7 @@ Item {
         anchors.bottomMargin: Math.round((36 - diameter) / 2)
         diameter: 26
         glyphSize: 14
-        label: field.status === "failed" ? "Retry reply" : "Send reply"
+        label: field.status === "failed" ? "Tentar de novo" : "Enviar resposta"
         on: field.ready || field.status === "sent"
         available: field.ready || field.status !== "editing"
         glyph: ({

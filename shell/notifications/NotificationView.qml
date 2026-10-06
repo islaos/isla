@@ -11,8 +11,9 @@ import qs.ui
 // pill grows into a banner with the sender's picture, the summary, two
 // lines of body and its actions, until Esc, a click outside or an action
 // closes it. One its app can answer (NotificationCenter.replyTarget) has
-// Reply, which turns the actions into a ReplyField (focused at once when
-// opened from Responder); the banner closes once the reply is sent.
+// Responder, which turns the actions into a ReplyField (focused at once
+// when opened from the quick actions); the banner closes once the reply
+// is sent.
 Activity {
     id: banner
 
@@ -183,7 +184,7 @@ Activity {
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !hover.hovered
-                                text: "now"
+                                text: "agora"
                                 font.family: Theme.font
                                 font.pixelSize: 12
                                 color: Theme.inkFaint
@@ -195,7 +196,7 @@ Activity {
                                 diameter: 22
                                 quiet: true
                                 visible: hover.hovered
-                                label: "Close banner"
+                                label: "Fechar"
                                 glyph: Theme.glyph.close
                                 onClicked: {
                                     if (banner.n)
@@ -263,7 +264,7 @@ Activity {
                 BannerButton {
                     visible: banner.canReply
                     width: actions.slotWidth
-                    text: "Reply"
+                    text: "Responder"
                     glyph: Theme.glyph.reply
                     onClicked: banner.startReply()
                 }

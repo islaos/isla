@@ -19,7 +19,7 @@ Rectangle {
         anchors.centerIn: parent
         text: badge.text
         font.family: Theme.font
-        font.pixelSize: 11.5
+        font.pixelSize: 12
         color: badge.accent ? Theme.accent : Theme.inkDim
         renderType: Text.NativeRendering
     }

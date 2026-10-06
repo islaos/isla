@@ -40,7 +40,7 @@ Row {
                 anchors.centerIn: parent
                 text: parent.modelData
                 font.family: Theme.font
-                font.pixelSize: hint.small ? 10 : 10.5
+                font.pixelSize: hint.small ? 10 : 11
                 font.weight: Font.Bold
                 color: Theme.inkDim
                 renderType: Text.NativeRendering

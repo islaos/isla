@@ -222,10 +222,18 @@ Singleton {
     function transfer(deviceId) {
     }
 
-    // Harness hook: switch the mock account situation and refetch.
-    function setMockScenario(name) {
+    // Harness hook: switch the mock account situation (a name, or a JSON
+    // patch of store fields, see dev/mock/player-state.js) and refetch the
+    // state and the liked flag; `forget` drops what the client knew, as at
+    // startup (the connecting state).
+    function setMockScenario(name, forget) {
         api.setMockScenario(name);
+        if (forget) {
+            playback.track = null;
+            playback.stateKnown = false;
+        }
         playback.fetchState();
+        playback.checkLiked();
     }
 
     onReadyChanged: {

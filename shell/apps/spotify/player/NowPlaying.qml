@@ -11,6 +11,9 @@ import qs.ui
 // when it has a line to show; the position row at (20, 104 + strip) and the
 // transport 552 x 52 at (14, 130 + strip). Height 200, 238 with the strip,
 // 212 with nothing playing (the ResumeRow replaces position and transport).
+// A Free account shows the PremiumCard in the strip and position row's
+// place (238) with the transport and volume at 35%; offline dims the
+// position and transport to 40% (the header shows why, the strip lives on).
 Item {
     id: card
 
@@ -20,8 +23,13 @@ Item {
 
     readonly property bool connecting: !Spotify.stateKnown
     readonly property bool idle: Spotify.track === null && Spotify.stateKnown
-    readonly property bool hasStrip: !idle && !connecting && strip.available
-    readonly property int stripShift: hasStrip ? 38 : 0
+    // Offline keeps the last known state dimmed; a Free account can't play here.
+    readonly property bool offline: !Spotify.online && !connecting
+    readonly property bool premiumBlocked: !Spotify.premium && !idle && !connecting
+    readonly property bool live: !connecting && !offline
+    readonly property real restingOpacity: live ? 1 : 0.4
+    readonly property bool hasStrip: !idle && !connecting && !premiumBlocked && strip.available
+    readonly property int stripShift: hasStrip || premiumBlocked ? 38 : 0
     readonly property alias header: header
     readonly property alias strip: strip
     readonly property alias position: position
@@ -98,16 +106,31 @@ Item {
         }
     }
 
+    // Free account: the card takes the strip and position row's place (height stays 238).
+    Reveal {
+        shown: card.shown && card.premiumBlocked
+        delay: 90
+        fromScale: 0.98
+        x: 20
+        y: 102
+        width: 540
+        height: 58
+
+        PremiumCard {
+            anchors.fill: parent
+        }
+    }
+
     Shifted {
-        shown: card.shown && !card.idle
+        shown: card.shown && !card.idle && !card.premiumBlocked
         delay: 110
         fromScale: 0.98
         x: 20
         y: 104 + card.stripShift
         width: 540
         height: 20
-        opacity: progress * (card.connecting ? 0.4 : 1)
-        enabled: shown && !card.connecting
+        opacity: progress * card.restingOpacity
+        enabled: shown && card.live
 
         PositionRow {
             id: position
@@ -126,8 +149,8 @@ Item {
         y: 130 + card.stripShift
         width: 552
         height: 52
-        opacity: progress * (card.connecting ? 0.4 : 1)
-        enabled: shown && !card.connecting
+        opacity: progress * card.restingOpacity
+        enabled: shown && card.live
 
         PlayerShortcuts {
             id: shortcuts
@@ -143,6 +166,15 @@ Item {
 
             anchors.centerIn: parent
             showKeys: card.showKeys
+            opacity: card.premiumBlocked ? 0.35 : 1
+            enabled: !card.premiumBlocked
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 200
+                    easing.type: Easing.OutCubic
+                }
+            }
         }
 
         VolumeControl {
@@ -152,6 +184,8 @@ Item {
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
             showKeys: card.showKeys
+            opacity: card.premiumBlocked ? 0.35 : 1
+            enabled: !card.premiumBlocked
         }
     }
 

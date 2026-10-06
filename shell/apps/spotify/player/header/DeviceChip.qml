@@ -16,10 +16,12 @@ Item {
 
     property bool open: false
     property bool showKeys: false
+    // Keeps the chip over a notice another part already shows.
+    property bool quietNotice: false
     readonly property var device: Spotify.device
     readonly property bool here: device !== null && Spotify.deviceIsHere
     readonly property bool remote: device !== null && !Spotify.deviceIsHere
-    readonly property bool noticing: Spotify.notice !== ""
+    readonly property bool noticing: Spotify.notice !== "" && !quietNotice
     readonly property alias chip: chip
 
     signal clicked
@@ -172,7 +174,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             size: 13
             visible: text !== ""
-            color: Spotify.noticeKind === "error" ? Theme.danger : Spotify.noticeKind === "ok" ? Theme.accent : Theme.inkDim
+            // Rate limited: the info glyph (the hourglass) in accent.
+            color: Spotify.noticeKind === "error" ? Theme.danger : Spotify.noticeKind === "ok" || Spotify.rateLimited ? Theme.accent : Theme.inkDim
             text: Spotify.noticeGlyph !== "" ? Spotify.noticeGlyph : Spotify.noticeKind === "error" ? Icons.alert : ""
         }
         Text {

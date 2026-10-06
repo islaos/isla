@@ -1,0 +1,96 @@
+/* Brand kit for the artwork: fonts, tokens as custom properties, the wordmark, the lockup and the typographic pill.
+   Ported from the identity package's kit/brand.css; the fonts are the
+   page's own copies in assets/fonts/. */
+
+@font-face {
+  font-family: 'Isla Heros';
+  src: url('../../../assets/fonts/heros-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Isla Heros';
+  src: url('../../../assets/fonts/heros-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Isla Instrument';
+  src: url('../../../assets/fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Isla Glyphs';
+  src: url('../../../assets/fonts/isla-glyphs.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  /* Lagoon: OKLCH hue 252, lightness 0.97 to 0.17. 500 is the brand blue. */
+  --lagoon-500: #49a2fe;
+  --lagoon-950: #031020;
+  --lagoon: var(--lagoon-500);
+  --abyss: var(--lagoon-950);
+  --pill: #000;
+  --coral: #fb9769;
+  --desk: #1e1e1e;
+  --ink: #fff;
+  --ink-dim: rgba(255, 255, 255, 0.66);
+  --ink-faint: rgba(255, 255, 255, 0.48);
+  --fill: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.09);
+  /* Theme roles: the brand fixes primary to Lagoon and on_primary to Abyss. */
+  --acc: var(--lagoon);
+  --on-acc: var(--abyss);
+  --heros: 'Isla Heros', 'TeX Gyre Heros', 'Helvetica Neue', Arial, sans-serif;
+  --inst: 'Isla Instrument', 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --glyphs: 'Isla Glyphs';
+}
+
+/* Wordmark: Heros Bold, tracking -0.02em, optical kerning per pair. */
+.wm {
+  display: inline-block;
+  font: 700 1em/1 var(--heros);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-kerning: none;
+}
+.wm .k-s {
+  margin-left: 0.01em;
+}
+.wm .k-l {
+  margin-left: -0.018em;
+}
+.wm .k-a {
+  margin-left: -0.03em;
+}
+
+/* Lockup: mark height --m; the wordmark cap height follows it. */
+.lockup-h {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--m) * 0.24);
+}
+.lockup-h > svg {
+  display: block;
+  flex: none;
+}
+.lockup-h .wm {
+  font-size: calc(var(--m) * 1.06);
+  margin-top: calc(var(--m) * 0.02);
+}
+
+/* Typographic pill: a word set inside a hanging-shape chip, inline in a
+   headline. Black body, ink text, bottom radius = half its height. */
+.tpill {
+  display: inline-block;
+  padding: 0.02em 0.24em 0.09em;
+  margin: 0;
+  border-radius: 0 0 0.62em 0.62em;
+  background: #000;
+  color: #fff;
+  line-height: 1;
+  vertical-align: 0.04em;
+}

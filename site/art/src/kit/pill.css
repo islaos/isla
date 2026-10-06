@@ -1,0 +1,177 @@
+/* Brand kit for the artwork: the pill shape, album art, wave, and the resting, peek and notification views.
+   1x shell units, from the identity package's kit/brand.css. Artwork is
+   always a still frame: the wave holds one pose instead of moving. */
+
+.pl {
+  position: relative;
+  font-family: var(--heros);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+.pl-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: visible;
+}
+.pl-shape path {
+  fill: #000;
+}
+.pl-body {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+}
+.ig {
+  font-family: var(--glyphs);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-block;
+}
+/* Album art stand-in. Size, radius and glyph size are set inline by
+   cover() in views.js with Artwork.qml's rules. */
+.cov {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: color-mix(in srgb, var(--tone) 72%, #000);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--glyphs);
+  line-height: 1;
+}
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.wave i {
+  width: 3px;
+  height: 14px;
+  border-radius: 1.5px;
+  background: var(--acc);
+}
+.wave i:nth-child(1) {
+  transform: scaleY(0.55);
+}
+.wave i:nth-child(3) {
+  transform: scaleY(0.35);
+}
+.wave i:nth-child(4) {
+  transform: scaleY(0.75);
+}
+.clock {
+  font: 700 14px/1 var(--heros);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The resting pill: the clock centred with 16 px each side; while music
+   plays, the 18 px art chip leads and the 18 px wave trails, each 8 px from
+   the clock, so the clock stays on the pill's centre line. */
+.vr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.vr > * {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.vr-w .wave {
+  width: 18px;
+}
+
+/* peek, TrackPeekView.qml: art 38 at x 10, text 12 after it, wave 18 from
+   the right. Wrappers are flex boxes so the art centres on the 56 px axis. */
+.vp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px 0 10px;
+}
+.vp > :not(.vp-t) {
+  display: flex;
+  align-items: center;
+}
+.vp-t {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.vp-t b {
+  font-size: 14px;
+}
+.vp-t span {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* notification */
+.vn {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+}
+.vn img {
+  display: block;
+  border-radius: 10px;
+}
+.vn-main {
+  flex: 1;
+  min-width: 0;
+}
+.vn-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+}
+.vn-h b {
+  font-size: 14px;
+  margin-right: auto;
+}
+.vn-badge {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--coral) 22%, #000);
+  color: var(--coral);
+  font: 700 11px/1 var(--heros);
+}
+.vn-time {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.vn p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-dim);
+}
+.vn-act {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.vn-act span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--fill);
+  font: 700 12px/1 var(--heros);
+}
+.vn-act span:first-child {
+  background: var(--acc);
+  color: var(--on-acc);
+}

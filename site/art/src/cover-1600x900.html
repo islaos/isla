@@ -2,82 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Isla cover, 1600 by 900</title>
-    <link rel="stylesheet" href="../../assets/css/island.css" />
+    <title>Isla, portfolio cover 1600x900</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="kit/tokens.css" />
+    <link rel="stylesheet" href="kit/pill.css" />
+    <link rel="stylesheet" href="kit/views.css" />
     <link rel="stylesheet" href="art.css" />
     <style>
-      body {
-        width: 1600px;
-        height: 900px;
-      }
-      .w1 { left: 96px; top: 300px; width: 520px; height: 520px; }
-      .w2 { left: 1000px; top: 400px; width: 504px; height: 420px; }
-      .w3 { left: 660px; top: 600px; width: 300px; height: 220px; }
-      .shade {
+      /* Campo: Spotify open in the island. Everything that matters stays in
+         the central 800 px column, since portfolio grids crop the sides. */
+      .cover .copy {
         position: absolute;
-        inset: 0;
-        background: rgba(30, 30, 30, 0.72);
+        left: 400px;
+        width: 800px;
+        bottom: 56px;
+        text-align: center;
       }
-      .copy {
-        position: absolute;
-        left: 96px;
-        bottom: 80px;
-        right: 96px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
+      .cover .wm-big {
+        font-size: 150px;
+        line-height: 0.74;
       }
-      .display {
-        font-size: 160px;
+      .cover .sub {
+        margin-top: 34px;
+        font-size: 58px;
       }
-      .side {
-        max-width: 440px;
-        text-align: right;
-      }
-      .side .quiet {
-        font-size: 30px;
-        line-height: 36px;
-        font-weight: 500;
-        color: #fff;
-        text-wrap: balance;
-      }
-      .side .faint {
-        margin-top: 16px;
-        font-size: 20px;
-        line-height: 28px;
+      .cover .line {
+        margin-top: 18px;
+        font-size: 34px;
+        line-height: 1.2;
       }
     </style>
   </head>
   <body>
-    <span class="win w1"></span><span class="win w2"></span><span class="win w3"></span>
-    <span class="shade"></span>
-    <div class="hang" data-isla="launcher" data-query="s" data-scale="1.45"></div>
-    <div class="copy">
-      <h1 class="display">Isla</h1>
-      <div class="side">
-        <p class="quiet">A Dynamic Island for my Linux desktop.</p>
-        <p class="faint">Hyprland, Quickshell and NixOS</p>
+    <main class="art campo cover" style="--w: 1600px; --h: 900px">
+      <svg class="bathy" aria-hidden="true"></svg>
+      <div class="hang" data-pill="app" data-k="1.15"></div>
+      <div class="copy">
+        <div class="wm-big" data-wm></div>
+        <p class="sub disp">Desktop shell for Hyprland</p>
+        <p class="line body dim">One black pill at the top of every screen.</p>
       </div>
-    </div>
-    <script src="../../assets/js/island/glyphs.js"></script>
-    <script src="../../assets/js/island/motion.js"></script>
-    <script src="../../assets/js/island/palette.js"></script>
-    <script src="../../assets/js/island/dom.js"></script>
-    <script src="../../assets/js/island/views/workspace-strip.js"></script>
-    <script src="../../assets/js/island/views/media.js"></script>
-    <script src="../../assets/js/island/views/compact.js"></script>
-    <script src="../../assets/js/island/views/tray-menu.js"></script>
-    <script src="../../assets/js/island/views/expanded.js"></script>
-    <script src="../../assets/js/island/views/osd.js"></script>
-    <script src="../../assets/js/island/views/banners.js"></script>
-    <script src="../../assets/js/island/views/launcher.js"></script>
-    <script src="../../assets/js/island/views/spotify.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-row.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-list.js"></script>
-    <script src="../../assets/js/island/whatsapp/conversation.js"></script>
-    <script src="../../assets/js/island/whatsapp/switcher.js"></script>
-    <script src="../../assets/js/island/whatsapp/view.js"></script>
-    <script src="../../assets/js/island/island.js"></script>
+    </main>
+    <script src="kit/geometry.js"></script>
+    <script src="kit/marks.js"></script>
+    <script src="kit/views.js"></script>
+    <script src="kit/hydrate.js"></script>
     <script src="art.js"></script>
+    <script>
+      Isla.hydrate();
+      Art.ready(() =>
+        Art.contours(document.querySelector('.bathy'), {
+          state: 'app',
+          k: 1.15,
+          count: 12,
+          gap: 10,
+          growth: 1.3,
+          until: Art.top('.copy') - 24,
+          color: Isla.L[600],
+          opacity: 0.72,
+          width: 1.75,
+        }),
+      );
+    </script>
   </body>
 </html>

@@ -2,57 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Isla Open Graph image, 1200 by 630</title>
-    <link rel="stylesheet" href="../../assets/css/island.css" />
+    <title>Isla, Open Graph 1200x630</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="kit/tokens.css" />
+    <link rel="stylesheet" href="kit/pill.css" />
+    <link rel="stylesheet" href="kit/views.css" />
     <link rel="stylesheet" href="art.css" />
     <style>
-      body {
-        width: 1200px;
-        height: 630px;
-      }
-      .copy {
+      /* Campo: the field is the tile, the resting pill with music is the
+         notch; tight contours fan out from it and stop above the name. */
+      .og .wm-big {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 104px;
-        text-align: center;
+        left: 70px;
+        bottom: 132px;
+        font-size: 236px;
+        line-height: 0.74;
       }
-      .display {
-        display: inline-block;
-        font-size: 160px;
+      .og .tag {
+        position: absolute;
+        left: 76px;
+        bottom: 62px;
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: -0.005em;
       }
-      .quiet {
-        margin-top: 24px;
-        font-size: 30px;
-        line-height: 36px;
+      .og .url {
+        position: absolute;
+        right: 72px;
+        bottom: 64px;
+        font-size: 24px;
+        line-height: 1;
       }
     </style>
   </head>
   <body>
-    <div class="hang" data-isla="music" data-scale="2.6"></div>
-    <div class="copy">
-      <h1 class="display">Isla</h1>
-      <p class="quiet">A Dynamic Island for Hyprland on NixOS</p>
-    </div>
-    <script src="../../assets/js/island/glyphs.js"></script>
-    <script src="../../assets/js/island/motion.js"></script>
-    <script src="../../assets/js/island/palette.js"></script>
-    <script src="../../assets/js/island/dom.js"></script>
-    <script src="../../assets/js/island/views/workspace-strip.js"></script>
-    <script src="../../assets/js/island/views/media.js"></script>
-    <script src="../../assets/js/island/views/compact.js"></script>
-    <script src="../../assets/js/island/views/tray-menu.js"></script>
-    <script src="../../assets/js/island/views/expanded.js"></script>
-    <script src="../../assets/js/island/views/osd.js"></script>
-    <script src="../../assets/js/island/views/banners.js"></script>
-    <script src="../../assets/js/island/views/launcher.js"></script>
-    <script src="../../assets/js/island/views/spotify.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-row.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-list.js"></script>
-    <script src="../../assets/js/island/whatsapp/conversation.js"></script>
-    <script src="../../assets/js/island/whatsapp/switcher.js"></script>
-    <script src="../../assets/js/island/whatsapp/view.js"></script>
-    <script src="../../assets/js/island/island.js"></script>
+    <main class="art campo og" style="--w: 1200px; --h: 630px">
+      <svg class="bathy" aria-hidden="true"></svg>
+      <div class="hang" data-pill="music" data-k="2"></div>
+      <div class="wm-big" data-wm></div>
+      <p class="tag body dim">A Dynamic Island for Hyprland on NixOS</p>
+      <p class="url body faint">isla.aly.engineer</p>
+    </main>
+    <script src="kit/geometry.js"></script>
+    <script src="kit/marks.js"></script>
+    <script src="kit/views.js"></script>
+    <script src="kit/hydrate.js"></script>
     <script src="art.js"></script>
+    <script>
+      Isla.hydrate();
+      Art.ready(() =>
+        Art.contours(document.querySelector('.bathy'), {
+          state: 'music',
+          k: 2,
+          count: 14,
+          gap: 13,
+          growth: 1.3,
+          until: Art.top('.wm-big') - 16,
+          color: Isla.L[600],
+          opacity: 0.75,
+          width: 1.75,
+        }),
+      );
+    </script>
   </body>
 </html>

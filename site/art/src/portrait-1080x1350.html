@@ -2,72 +2,110 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Isla portrait, 1080 by 1350</title>
-    <link rel="stylesheet" href="../../assets/css/island.css" />
+    <title>Isla, portrait 1080x1350</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="kit/tokens.css" />
+    <link rel="stylesheet" href="kit/pill.css" />
+    <link rel="stylesheet" href="kit/views.css" />
     <link rel="stylesheet" href="art.css" />
     <style>
-      body {
-        width: 1080px;
-        height: 1350px;
-      }
-      .w1 { left: 64px; top: 440px; width: 560px; height: 400px; }
-      .w2 { left: 656px; top: 380px; width: 360px; height: 460px; }
-      .shade {
+      /* Mesa: one pill, every state. Each rung is a screen's top edge with
+         the island hanging from it, the first one is the artboard's edge. */
+      .portrait .rung {
         position: absolute;
-        inset: 0;
-        background: rgba(30, 30, 30, 0.7);
+        left: 0;
+        right: 0;
+        height: 1px;
       }
-      .copy {
+      .portrait .rung + .rung {
+        background: var(--line);
+      }
+      .portrait .rung .hang {
+        top: 0;
+      }
+      .portrait .rung .n,
+      .portrait .rung .sz {
         position: absolute;
-        left: 72px;
-        right: 72px;
-        bottom: 80px;
+        top: 22px;
+        font-size: 16px;
       }
-      .display {
-        font-size: 96px;
+      .portrait .rung .n {
+        left: 64px;
+        color: var(--ink-dim);
       }
-      .quiet {
-        margin-top: 32px;
-        max-width: 760px;
-        font-size: 30px;
-        line-height: 36px;
-        text-wrap: balance;
+      .portrait .rung .n b {
+        margin-right: 10px;
+        color: var(--ink-faint);
       }
-      .faint {
-        margin-top: 32px;
-        font-size: 20px;
-        line-height: 28px;
+      .portrait .rung .sz {
+        right: 64px;
+        color: var(--ink-faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .portrait h1 {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 176px;
+        font-size: 92px;
+      }
+      .portrait .foot {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .portrait .url {
+        font-size: 24px;
+        line-height: 1;
       }
     </style>
   </head>
   <body>
-    <span class="win w1"></span><span class="win w2"></span>
-    <span class="shade"></span>
-    <div class="hang" data-isla="expanded" data-scale="2.08"></div>
-    <div class="copy">
-      <h1 class="display">A Dynamic Island<br />for my Linux desktop.</h1>
-      <p class="quiet">Isla springs open into a launcher, notifications, Spotify, WhatsApp and Isla Files, then tucks back in.</p>
-      <p class="faint">A desktop shell for Hyprland on NixOS. isla.aly.engineer</p>
-    </div>
-    <script src="../../assets/js/island/glyphs.js"></script>
-    <script src="../../assets/js/island/motion.js"></script>
-    <script src="../../assets/js/island/palette.js"></script>
-    <script src="../../assets/js/island/dom.js"></script>
-    <script src="../../assets/js/island/views/workspace-strip.js"></script>
-    <script src="../../assets/js/island/views/media.js"></script>
-    <script src="../../assets/js/island/views/compact.js"></script>
-    <script src="../../assets/js/island/views/tray-menu.js"></script>
-    <script src="../../assets/js/island/views/expanded.js"></script>
-    <script src="../../assets/js/island/views/osd.js"></script>
-    <script src="../../assets/js/island/views/banners.js"></script>
-    <script src="../../assets/js/island/views/launcher.js"></script>
-    <script src="../../assets/js/island/views/spotify.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-row.js"></script>
-    <script src="../../assets/js/island/whatsapp/chat-list.js"></script>
-    <script src="../../assets/js/island/whatsapp/conversation.js"></script>
-    <script src="../../assets/js/island/whatsapp/switcher.js"></script>
-    <script src="../../assets/js/island/whatsapp/view.js"></script>
-    <script src="../../assets/js/island/island.js"></script>
+    <main class="art mesa portrait" style="--w: 1080px; --h: 1350px">
+      <div class="rung">
+        <div class="hang" data-pill="music" data-k="1.4"></div>
+        <span class="n label"><b>01</b>Rest</span><span class="sz label"></span>
+      </div>
+      <div class="rung">
+        <div class="hang" data-pill="peek" data-k="1.4"></div>
+        <span class="n label"><b>02</b>Peek</span><span class="sz label"></span>
+      </div>
+      <div class="rung">
+        <div class="hang" data-pill="notification" data-k="1.4"></div>
+        <span class="n label"><b>03</b>Notification</span><span class="sz label"></span>
+      </div>
+      <div class="rung">
+        <div class="hang" data-pill="launcher" data-k="1.4"></div>
+        <span class="n label"><b>04</b>Launcher</span><span class="sz label"></span>
+      </div>
+      <h1 class="disp">It springs open,<br />then tucks back in.</h1>
+      <div class="foot">
+        <span data-lockup="h" data-m="52"></span>
+        <span class="url body faint">isla.aly.engineer</span>
+      </div>
+    </main>
+    <script src="kit/geometry.js"></script>
+    <script src="kit/marks.js"></script>
+    <script src="kit/views.js"></script>
+    <script src="kit/hydrate.js"></script>
     <script src="art.js"></script>
+    <script>
+      Isla.hydrate();
+      // Each rung sits a fixed gap below the previous pill; sizes are the
+      // shell's own state sizes.
+      let y = 0;
+      document.querySelectorAll('.rung').forEach((rung) => {
+        const pill = rung.querySelector('[data-pill]');
+        const st = Isla.S.states[pill.dataset.pill];
+        rung.style.top = y + 'px';
+        rung.querySelector('.sz').textContent = `${st.w} x ${st.h}`;
+        y += Math.round(st.h * pill.dataset.k) + 72;
+      });
+      Art.ready();
+    </script>
   </body>
 </html>

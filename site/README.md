@@ -18,8 +18,22 @@ All paths below are relative to `site/`.
   `assets/css/site.css` and its partials in `assets/css/site/`.
 - `assets/img/icons/`: tiles from the Isla icon theme, used by the app
   buttons and the icon row.
-- `art/`: exported artwork (the OG image is `art/og-1200x630.png`).
-  `art/render.sh` re-renders it from `art/src/` with headless Chrome.
+- `assets/img/logo/`: the mark (master and the 16, 32 and 48 px
+  drawings, one-color black and white), the white wordmark and the dark
+  horizontal lockup the page header uses.
+- `assets/favicon/`: favicons, touch and manifest icons and
+  `site.webmanifest`, linked from the `<head>`; `favicon.ico` is also at
+  the site root for clients that ask for `/favicon.ico`.
+- `assets/fonts/`: Heros, Instrument Sans and the Isla glyphs, each with
+  its `LICENSE-*.txt`.
+- `art/`: exported artwork: the OG image `art/og-1200x630.png`, the
+  square `social-1080x1080`, `portrait-1080x1350`, the portfolio
+  `cover-1600x900`, and the logo mark and wordmark as SVG and PNG.
+  `art/render.sh` re-renders every PNG from its source in `art/src/` with
+  headless Chrome. The artwork pages draw with the brand kit in
+  `art/src/kit/` (tokens, mark, wordmark and pill views, ported from the
+  identity package) and `art.js`/`art.css`; they load only relative
+  files, so they work over `file://`.
 - `assets/fonts/subset.sh`: rebuilds `isla-glyphs.woff2` from the glyphs
   listed in `island/glyphs.js`, after adding one there.
 - `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
@@ -53,7 +67,8 @@ sources, one request per partial and script.
   already; the build fails on one that is not).
 - `index.html`, with each area's run of script tags replaced in place by
   one tag for its bundle.
-- the fonts, `assets/img/` and the exported artwork in `art/`.
+- the fonts with their licenses, `assets/img/`, `assets/favicon/`,
+  `favicon.ico` and the exported artwork in `art/`.
 
 It takes esbuild from `PATH`, or else from the flake's pinned nixpkgs
 through `nix shell`. `nix build .#site` (from the repo root) runs the same

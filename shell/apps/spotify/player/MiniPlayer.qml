@@ -1,20 +1,28 @@
-// The player folded into a capsule at the foot of the browser.
+// The player folded into a 60 px capsule at the foot of the browse and lyrics presentations.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.view.hints
 import qs.services.state
 import qs.ui
 
-// The player folded into an inset capsule at the foot of the browser, so
-// what is playing stays in view while picking what plays next. Clicking
-// the art or titles unfolds the full player again.
+// 560 x 60, radius 20 (30 - 10), on the fill. The flying cover lands at its
+// left (x 8) while browsing; in lyrics the cover sits in the header, so the
+// titles start at 18. Titles, the notice in the sub line, and the position
+// hairline unfold the player; the buttons are lyrics, previous, the solid
+// play disc and next.
 Item {
     id: mini
 
+    property bool lyricsMode: false
     readonly property var track: Spotify.track
+    readonly property int textX: lyricsMode ? 18 : 64
+    readonly property bool noticing: Spotify.notice !== ""
 
     signal expand
+    signal toggleLyrics
 
-    implicitHeight: 56
+    implicitWidth: 560
+    implicitHeight: 60
 
     Rectangle {
         anchors.fill: parent
@@ -22,30 +30,18 @@ Item {
         color: Theme.fill
     }
 
-    CoverArt {
-        id: art
-
-        x: 8
-        anchors.verticalCenter: parent.verticalCenter
-        width: 40
-        height: 40
-        source: mini.track ? mini.track.image : ""
-        seed: mini.track ? mini.track.album : ""
-        glyph: mini.track ? Icons.note : Icons.spotify
-    }
-
     Column {
         id: titles
 
-        x: art.x + art.width + 12
-        width: buttons.x - x - 14
+        x: mini.textX
+        width: buttons.x - x - 10
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: -2
-        spacing: 1
 
         Text {
             width: parent.width
+            height: 18
             elide: Text.ElideRight
+            verticalAlignment: Text.AlignVCenter
             text: mini.track ? mini.track.title : "Nothing playing"
             font.family: Theme.font
             font.pixelSize: 14
@@ -53,37 +49,50 @@ Item {
             color: mini.track ? Theme.ink : Theme.inkDim
             renderType: Text.NativeRendering
         }
-        Text {
+        Row {
             width: parent.width
-            elide: Text.ElideRight
-            text: Spotify.notice !== "" ? Spotify.notice : (mini.track ? mini.track.artists : (Spotify.device ? Spotify.device.name : "No active device"))
-            font.family: Theme.font
-            font.pixelSize: 12
-            color: Spotify.notice !== "" && Spotify.noticeIsError ? Theme.danger : Theme.inkDim
-            renderType: Text.NativeRendering
+            height: 16
+            spacing: 5
+
+            Glyph {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: mini.noticing && text !== ""
+                size: 12
+                color: Spotify.noticeKind === "error" ? Theme.danger : Spotify.noticeKind === "ok" ? Theme.accent : Theme.inkDim
+                text: Spotify.noticeGlyph !== "" ? Spotify.noticeGlyph : Spotify.noticeKind === "error" ? Icons.alert : ""
+            }
+            Text {
+                width: parent.width - x
+                anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
+                text: mini.noticing ? Spotify.notice : mini.track ? mini.track.artists : "Type to search"
+                font.family: Theme.font
+                font.pixelSize: 13
+                color: mini.noticing && Spotify.noticeKind === "error" ? Theme.danger : Theme.inkDim
+                renderType: Text.NativeRendering
+            }
         }
     }
 
     // Position as a hairline under the titles.
     Rectangle {
-        x: titles.x
-        y: parent.height - 9
-        width: titles.width
+        x: mini.textX
+        y: parent.height - 11
+        width: buttons.x - x - 10
         height: 2
         radius: 1
         color: Qt.alpha(Theme.ink, 0.14)
         visible: mini.track !== null
+        clip: true
 
         Rectangle {
             width: mini.track && mini.track.durationMs > 0 ? parent.width * Spotify.progressMs / mini.track.durationMs : 0
             height: parent.height
-            radius: 1
             color: Theme.inkDim
         }
     }
 
     MouseArea {
-        x: 0
         width: buttons.x
         height: parent.height
         cursorShape: Qt.PointingHandCursor
@@ -96,30 +105,44 @@ Item {
         id: buttons
 
         anchors.right: parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: 11
         anchors.verticalCenter: parent.verticalCenter
         spacing: 2
 
-        CircleButton {
+        KeyButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !Spotify.isEpisode
+            diameter: 32
+            dim: true
+            toggled: mini.lyricsMode
+            label: "Lyrics"
+            glyph: Icons.microphone
+            onClicked: mini.toggleLyrics()
+        }
+        KeyButton {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
-            quiet: true
+            glyphSize: 17
+            dim: true
             label: "Previous"
             glyph: Icons.previous
             onClicked: Spotify.previous()
         }
-        CircleButton {
+        KeyButton {
             anchors.verticalCenter: parent.verticalCenter
-            diameter: 40
-            quiet: true
+            diameter: 38
+            glyphSize: 18
+            solid: true
+            glyphOffset: Spotify.isPlaying ? 0 : 2
             label: Spotify.isPlaying ? "Pause" : "Play"
             glyph: Spotify.isPlaying ? Icons.pause : Icons.play
             onClicked: Spotify.togglePlay()
         }
-        CircleButton {
+        KeyButton {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 34
-            quiet: true
+            glyphSize: 17
+            dim: true
             label: "Next"
             glyph: Icons.next
             onClicked: Spotify.next()

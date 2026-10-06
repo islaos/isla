@@ -1,50 +1,69 @@
-// Player position row: elapsed time, the seek scrubber, and the time left.
+pragma ComponentBehavior: Bound
+
+// Player position row: elapsed time, the seek scrubber with its drag preview, and the time left.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.kit
+import qs.apps.spotify.view.hints
 import qs.services.state
-import qs.ui
 
-Reveal {
+// 540 x 20: elapsed (40), the scrubber (452), the time left (40), 4 apart.
+// While dragging, the labels show the release point in ink and
+// `previewMs` carries it (the lyric strip shows that moment's line);
+// nothing is sent until release.
+Item {
     id: position
 
     property var track: null
-    property real duration: 0
+    property bool showKeys: false
+    readonly property real duration: track ? track.durationMs : 0
+    readonly property real previewMs: seek.dragging ? seek.dragValue * duration : -1
+    readonly property real atMs: previewMs >= 0 ? previewMs : Spotify.progressMs
+    readonly property alias scrubber: seek
 
-    Text {
-        id: elapsed
+    implicitWidth: 540
+    implicitHeight: 20
 
+    component Time: Text {
         width: 40
         anchors.verticalCenter: parent.verticalCenter
-        text: Spotify.formatTime(seek.dragging ? seek.dragValue * position.duration : Spotify.progressMs)
         font.family: Theme.font
         font.pixelSize: 12
-        font.features: { "tnum": 1 }
-        color: Theme.inkDim
+        font.features: {
+            "tnum": 1
+        }
+        color: seek.dragging ? Theme.ink : Theme.inkDim
         renderType: Text.NativeRendering
+    }
+
+    Time {
+        text: position.track ? Spotify.formatTime(position.atMs) : "0:00"
     }
 
     Scrubber {
         id: seek
 
-        x: elapsed.width + 4
-        width: parent.width - 2 * x
+        x: 44
+        width: 452
         anchors.verticalCenter: parent.verticalCenter
         label: "Playback position"
         enabledInput: position.track !== null
         value: position.duration > 0 ? Spotify.progressMs / position.duration : 0
+        keyStep: position.duration > 0 ? 5000 / position.duration : 0.05
+        tipText: f => Spotify.formatTime(f * position.duration)
+        spokenValue: Spotify.formatTime(Spotify.progressMs) + " of " + Spotify.formatTime(position.duration)
         onMoved: v => Spotify.seek(v * position.duration)
+
+        KeyTip {
+            side: "above"
+            text: "\u2190 \u2192"
+            shown: position.showKeys
+        }
     }
 
-    Text {
-        width: 40
+    Time {
         anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
         horizontalAlignment: Text.AlignRight
-        text: position.track ? "-" + Spotify.formatTime(position.duration - (seek.dragging ? seek.dragValue * position.duration : Spotify.progressMs)) : "0:00"
-        font.family: Theme.font
-        font.pixelSize: 12
-        font.features: { "tnum": 1 }
-        color: Theme.inkDim
-        renderType: Text.NativeRendering
+        text: position.track ? "-" + Spotify.formatTime(position.duration - position.atMs) : "0:00"
     }
 }

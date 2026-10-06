@@ -1,21 +1,33 @@
-// Cover art clipped to a rounded square or circle, with a tinted tile until it loads.
+pragma ComponentBehavior: Bound
+
+// Cover art clipped to a rounded square or circle: image, 2x2 mosaic, a tinted tile until it loads, or a skeleton.
 import QtQuick
 import Quickshell.Widgets
 import qs.apps.spotify
+import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
 // Cover art clipped to a rounded square (or a circle for artists). Until
 // the image arrives, or when there is none, a quiet tile tinted from the
-// item's name stands in, so lists never show holes.
+// item's name (or from `tone` when set) stands in, so lists never show
+// holes. `mosaic` (four urls) draws a 2x2 grid for playlists without art;
+// `skeleton` is the connecting state (a sweeping bone with the glyph).
 ClippingRectangle {
     id: art
 
     property string source: ""
+    property var mosaic: []
     // Name the fallback tint is derived from.
     property string seed: ""
+    // Overrides the seed's tint (the empty player tile).
+    property color tone: "transparent"
     property string glyph: Icons.note
+    property real glyphSize: Math.round(width * 0.42)
     property bool round: false
+    property bool skeleton: false
+    readonly property bool hasMosaic: mosaic && mosaic.length >= 4 && source === ""
+    readonly property bool loaded: hasMosaic || image.status === Image.Ready
 
     readonly property real hue: {
         let h = 0;
@@ -27,33 +39,47 @@ ClippingRectangle {
     radius: round ? width / 2 : Math.max(4, width * 0.2)
     color: "transparent"
 
+    function mix(c, amount) {
+        return Qt.rgba(c.r * amount, c.g * amount, c.b * amount, 1);
+    }
+
     Rectangle {
         anchors.fill: parent
-        visible: image.status !== Image.Ready
+        visible: !art.loaded && !art.skeleton
         gradient: Gradient {
+            orientation: Gradient.Vertical
+
             GradientStop {
                 position: 0
-                color: Qt.hsla(art.hue, 0.32, 0.26, 1)
+                color: art.tone.a > 0 ? art.mix(art.tone, 0.6) : Qt.hsla(art.hue, 0.32, 0.26, 1)
             }
             GradientStop {
                 position: 1
-                color: Qt.hsla((art.hue + 0.08) % 1, 0.38, 0.13, 1)
+                color: art.tone.a > 0 ? art.mix(art.tone, 0.3) : Qt.hsla((art.hue + 0.08) % 1, 0.38, 0.13, 1)
             }
         }
+    }
 
-        Glyph {
-            anchors.centerIn: parent
-            size: Math.round(art.width * 0.42)
-            color: Qt.alpha(Theme.ink, 0.5)
-            text: art.glyph
-        }
+    Bone {
+        anchors.fill: parent
+        radius: 0
+        visible: art.skeleton
+    }
+
+    Glyph {
+        anchors.centerIn: parent
+        visible: !art.loaded || art.skeleton
+        size: art.glyphSize
+        color: Qt.rgba(1, 1, 1, 0.5)
+        text: art.glyph
     }
 
     Image {
         id: image
 
         anchors.fill: parent
-        source: art.source
+        visible: !art.skeleton && !art.hasMosaic
+        source: art.skeleton ? "" : art.source
         sourceSize.width: art.width * 2
         sourceSize.height: art.height * 2
         fillMode: Image.PreserveAspectCrop
@@ -65,6 +91,28 @@ ClippingRectangle {
             NumberAnimation {
                 duration: 200
                 easing.type: Easing.OutCubic
+            }
+        }
+    }
+
+    Grid {
+        anchors.fill: parent
+        visible: art.hasMosaic && !art.skeleton
+        columns: 2
+
+        Repeater {
+            model: art.hasMosaic ? art.mosaic.slice(0, 4) : []
+
+            delegate: Image {
+                required property string modelData
+
+                width: art.width / 2
+                height: art.height / 2
+                source: modelData
+                sourceSize.width: art.width
+                sourceSize.height: art.height
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
             }
         }
     }

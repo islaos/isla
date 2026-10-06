@@ -38,6 +38,16 @@ Singleton {
     readonly property string info: String.fromCodePoint(0xF02FD)
 
     // Player glyphs (player area).
+    readonly property string television: String.fromCodePoint(0xF0502)
+    readonly property string castConnected: String.fromCodePoint(0xF0119)
+    readonly property string speakerOff: String.fromCodePoint(0xF04C4)
+    readonly property string chevronDown: String.fromCodePoint(0xF0140)
+    readonly property string bookmark: String.fromCodePoint(0xF00C0)
+    readonly property string bookmarkOutline: String.fromCodePoint(0xF00C3)
+    readonly property string rewind15: String.fromCodePoint(0xF1946)
+    readonly property string forward30: String.fromCodePoint(0xF0D06)
+    readonly property string microphone: String.fromCodePoint(0xF036E)
+    readonly property string expand: String.fromCodePoint(0xF0616)
 
     // Lyrics glyphs (lyrics area).
 

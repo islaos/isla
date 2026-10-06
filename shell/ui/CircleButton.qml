@@ -70,7 +70,7 @@ Item {
         if (solid)
             return Theme.pill;
         if (on)
-            return Theme.onAccent;
+            return Theme.inkOnAccent;
         if (toggled || lit)
             return Theme.accent;
         if (faint && !hovered)

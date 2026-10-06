@@ -16,7 +16,7 @@ Rectangle {
     // The pill's height; text and glyph follow it.
     property real size: 34
     readonly property bool hovered: mouse.containsMouse
-    readonly property color ink: accent ? Theme.onAccent : Theme.ink
+    readonly property color ink: accent ? Theme.inkOnAccent : Theme.ink
 
     signal clicked
 

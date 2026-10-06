@@ -50,14 +50,14 @@ Item {
             font.family: Theme.font
             font.pixelSize: 14
             font.weight: Font.Bold
-            color: pill.filled ? Theme.onAccent : Theme.ink
+            color: pill.filled ? Theme.inkOnAccent : Theme.ink
             renderType: Text.NativeRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
             visible: pill.filled
             size: 13
-            color: Qt.alpha(Theme.onAccent, 0.7)
+            color: Qt.alpha(Theme.inkOnAccent, 0.7)
             text: Icons.enter
         }
         Text {

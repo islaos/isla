@@ -122,7 +122,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Math.round(12 * cell.factor)
             font.weight: Font.Bold
-            color: Theme.onAccent
+            color: Theme.inkOnAccent
             renderType: Text.NativeRendering
         }
 

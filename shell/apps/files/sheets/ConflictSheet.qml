@@ -138,7 +138,7 @@ Sheet {
                 visible: sheet.all
                 text: FileIcons.check
                 size: 13
-                color: Theme.onAccent
+                color: Theme.inkOnAccent
             }
         }
         Text {

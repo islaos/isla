@@ -3,8 +3,10 @@
 #
 # Usage: tools/gestures/trace-mock.sh SCENE [OUT]
 #   OUT defaults to /tmp/gestures-compare/traces/mock-SCENE.jsonl. One line per frame, the fields of
-#   trace-shell.sh's lines: ms (since the scene started), key, openView, w, h, r (the island's springs)
-#   and bubbles ([{ kind bubble|ear, key, side, x, y, w, h, r, ... }] in DP-2 monitor px).
+#   trace-shell.sh's lines: ms (since the scene started), gesture (the scene's pointer is pressed),
+#   key, openView, w, h, r (the island's springs) and bubbles ([{ kind bubble|ear, key, side, x, y, w,
+#   h, r, ... }] in DP-2 monitor px; a bubble's r is its bottom radius times its drawn scale, as the
+#   shell's trace() gives it).
 # Serves ~/isla-mocks read-only with the mock's tools/serve.py on MOCK_PORT (default 8823)
 # and drives it only with the agent-browser CLI in its own session (AGENT_BROWSER_SESSION, default
 # gestures-verify-trace; a fresh browser, never a personal profile). It opens index.html#rest, installs
@@ -30,7 +32,9 @@ for _ in $(seq 50); do
 done
 
 # Samples DP-2's island (springs) and its bubbles and ears (rects of their
-# bodies, in monitor px) on every frame from the next hash change on.
+# bodies, in monitor px) on every frame from the next hash change on. A
+# bubble or ear the engine has not painted yet (no transform) is left out:
+# its body still sits at the stage's corner.
 read -r -d '' sampler <<'JS' || true
 (() => {
   const F = window.Final;
@@ -47,12 +51,17 @@ read -r -d '' sampler <<'JS' || true
   const tick = () => {
     const s = F.shells && F.shells[0];
     if (window.__t0 !== null && s) {
-      const bubbles = s.bubbles.list.map((b) =>
-        Object.assign({ kind: 'bubble', key: b.id, side: b.side, r: b.br.value, s: b.s.value, vis: b.vis.value, tether: b.tether.value }, rect(b.body)));
-      for (const e of s.bubbles.ears)
+      const painted = (x) => x.el.style.transform !== '';
+      const bubbles = s.bubbles.list.filter(painted).map((b) => {
+        const box = rect(b.body);
+        const r = b.br.value * (b.w ? box.w / b.w : 1);
+        return Object.assign({ kind: 'bubble', key: b.id, side: b.side, r, s: b.s.value, vis: b.vis.value, tether: b.tether.value }, box);
+      });
+      for (const e of s.bubbles.ears.filter(painted))
         bubbles.push(Object.assign({ kind: 'ear', key: e.ev.n ? e.ev.n.id : e.ev.kind, side: e.side, o: e.o.value, ink: e.ink.value, tether: e.tether.value }, rect(e.body)));
       window.__tr.push({
-        ms: Math.round(performance.now() - window.__t0), key: s.current ? s.current.id : '', openView: s.openView || '',
+        ms: Math.round(performance.now() - window.__t0), gesture: !!document.querySelector('.f-cursor.is-down'),
+        key: s.current ? s.current.id : '', openView: s.openView || '',
         w: s.island.w.value, h: s.island.h.value, r: s.island.r.value, bubbles,
       });
     }
@@ -63,7 +72,12 @@ read -r -d '' sampler <<'JS' || true
 })()
 JS
 
-ab set viewport 2400 1000 >/dev/null
+# A previous run's close may still be shutting its daemon down: retry the first command.
+for try in $(seq 20); do
+  ab set viewport 2400 1000 >/dev/null 2>&1 && break
+  [ "$try" = 20 ] && ab set viewport 2400 1000
+  sleep 0.5
+done
 ab open "http://127.0.0.1:$port/gestures-final/index.html#rest" >/dev/null
 ab wait '[data-ready]' >/dev/null
 ab eval "$sampler" >/dev/null

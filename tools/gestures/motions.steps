@@ -1,16 +1,20 @@
-# Named motions for trace-shell.sh and compare_traces.py: "motion NAME SUBJECT MOCK_SCENE MOCK_SEG SHELL_SEG".
+# Named motions for trace-shell.sh and compare_traces.py:
+# "motion NAME SUBJECT MOCK_SCENE MOCK_SEG SHELL_SEG [ALIGN [WINDOW_MS]]".
 # SUBJECT is the shape compared: pill, bubble:KEY or ear (the newest). MOCK_SCENE is played by
 # trace-mock.sh; *_SEG picks the Nth movement of the subject in each trace (1 = the first one after
-# a still moment). Steps (lib/steps.sh) before "trace" set the scene up untraced, the rest is traced.
+# a still moment). ALIGN "onset" (default) starts the comparison at that movement, "release" at the
+# first frame after the pointer lets go (drags: the input's own timing is left out). WINDOW_MS cuts
+# both movements that long after their start (the mock's next step comes before the spring rests).
+# Steps (lib/steps.sh) before "trace" set the scene up untraced, the rest is traced.
 
-motion drag-settle pill drag-settle 1 1
+motion drag-settle pill drag-settle 1 1 release
 move @pill
 wait 400
 trace
 drag @pill @pill/-68,0 420
 wait 1500
 
-motion wheel pill wheel 1 1
+motion wheel pill wheel 1 1 onset 550
 move @pill
 wait 400
 trace
@@ -32,12 +36,33 @@ move 1280 1000
 trace
 wait 9500
 
+# The mock's strip shows workspaces 1 to 5 with the lens on the third; the
+# sandbox has only the active one, so DP-2 gets five (1 2 4 5 6, ws 3 lives
+# on DP-4) and the switch goes to the third of them.
 motion ws-flash pill ws-flash 1 1
+hyprkw workspace "2,monitor:DP-2,persistent:true"
+hyprkw workspace "4,monitor:DP-2,persistent:true"
+hyprkw workspace "5,monitor:DP-2,persistent:true"
+hyprkw workspace "6,monitor:DP-2,persistent:true"
+wait 600
 trace
-hypr workspace 3
+hypr workspace 4
 wait 2500
 
-motion bubble-detach pill bubble-detach 1 1
+motion notif-in pill notif-rest 1 1
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 1500
+
+motion notif-out pill notif-rest 2 2
+trace
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 7000
+
+# The motions that need the deck's timers (dwell, idle) come before the
+# bubble ones: a bubble removed while hovered can leave the deck hovered,
+# with its timers paused, for the rest of the sandbox's life.
+motion bubble-detach bubble:timer bubble-detach 1 1 release
 glance timer
 move @pill
 wait 400
@@ -65,7 +90,7 @@ trace
 key Escape
 wait 1200
 
-motion bubble-merge pill bubble-merge 1 1
+motion bubble-merge pill bubble-merge 1 1 release
 ipc isladevbubble detach DP-2 timer
 ipc isladevbubble detach DP-2 media
 wait 900
@@ -94,13 +119,3 @@ move 1280 1000
 trace
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
 wait 6000
-
-motion notif-in pill notif-rest 1 1
-trace
-ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
-wait 1500
-
-motion notif-out pill notif-rest 2 2
-trace
-ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
-wait 7000

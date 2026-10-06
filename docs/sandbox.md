@@ -95,6 +95,12 @@ tools/gestures/compare_traces.py click-open           # settle, overshoot, RMS, 
   height deltas) and links the motion plots under their scene.
 - Motions are `tools/gestures/motions.steps`. `isladevtrace start DP-2 PATH`
   and `stop` (`shell/dev/TraceDev.qml`) record one `deckState` line per frame,
-  bubbles and ears included (`deck.bubbles.trace()`).
+  bubbles and ears included (`deck.bubbles.trace()`), plus the `gesture` and
+  `hovered` flags. A motion may align on the pointer's `release` (drags) and
+  cut at a window (`wheel`); `compare_traces.py --dir DIR --out DIR` also
+  prints each curve's RMS as a fraction of its travel (a different spring
+  versus a different end size) and, for a later movement, its start after the
+  first one (hold and dwell times). Run the bubble motions last: a bubble
+  removed while hovered can leave the deck hovered, its timers paused.
 - A checkout that changes the sandbox runs its own build:
   `nix build .#isla-sandbox -o /tmp/sb` and `ISLA_SANDBOX_BIN=/tmp/sb/bin/isla-sandbox`.

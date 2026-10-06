@@ -7,6 +7,7 @@
 #   glance KEY               jump DP-2's pager to carousel KEY (isla glanceJump N)
 #   notify ARGS              notify-send ARGS on the sandbox bus
 #   hypr DISPATCH [ARGS]     hyprctl dispatch (e.g. hypr workspace 3)
+#   hyprkw KEYWORD VALUE     hyprctl keyword (e.g. hyprkw workspace "4,monitor:DP-2,persistent:true")
 #   move P                   pointer to point P; click [BTN], press [BTN], release [BTN]
 #   drag P0 P1 MS            press at P0, glide to P1 over MS (eased, ~60 moves/s), release
 #   draghold P0 P1 MS        the same without the release (frames in the middle of a gesture)
@@ -161,6 +162,7 @@ step_run() {
   glance) step_glance "${w[1]}" ;;
   notify) sbx notify "${w[@]:1}" || step_fail "notify" ;;
   hypr) sbx hyprctl dispatch "${w[@]:1}" >/dev/null || step_fail "hypr ${w[*]:1}" ;;
+  hyprkw) sbx hyprctl keyword "${w[@]:1}" >/dev/null || step_fail "hyprkw ${w[*]:1}" ;;
   move) step_move "${w[@]:1}" ;;
   click | scroll | key | type | hold) sbx "${w[@]}" || step_fail "${w[*]}" ;;
   press)

@@ -30,6 +30,8 @@ Item {
     property real held: 0
     // Dropped by a click: removed at once, no swell.
     property bool now: false
+    // Posed by a dev frame (freeze): removed at once when dropped.
+    property bool frozen: false
     readonly property bool reduced: Theme.reducedMotion
     property real fade: reduced ? 0 : 1
 
@@ -100,18 +102,34 @@ Item {
 
     // Back behind the edge (its time ran out, or dropEar).
     function exit() {
-        if (phase === "out")
-            return;
-        if (now) {
+        if (now || frozen) {
             host.removeEar(ear, false);
             return;
         }
+        if (phase === "out")
+            return;
         phase = "out";
         ink.target = 0;
         tether.target = 1;
         if (reduced)
             fade = 0;
         clock.running = true;
+    }
+
+    // Dev frames (isladevbubble earPose), the mock's frozen ear: "enter"
+    // (offset 0.45 of the way behind the edge, scale 0.9, ink 0.3, tether
+    // 0.75) or "exit" (0.35, 0.9, 0.3, 0.8).
+    function freeze(pose) {
+        frozen = true;
+        clock.running = false;
+        if (pose === "exit")
+            phase = "out";
+        const at = pose === "exit" ? [0.35, 0.9, 0.3, 0.8] : [0.45, 0.9, 0.3, 0.75];
+        const springs = [o, s, ink, tether];
+        for (let i = 0; i < springs.length; i++) {
+            springs[i].snap();
+            springs[i].value = i === 0 ? hiddenAt * at[0] : at[i];
+        }
     }
 
     Component.onCompleted: {

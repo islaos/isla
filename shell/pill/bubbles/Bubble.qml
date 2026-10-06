@@ -181,6 +181,16 @@ Item {
         watch.running = true;
     }
 
+    // Dev frames (isladevbubble morph): the open card's growth frozen at
+    // `k` of the way (smoothstep, like the mock's frozen morph).
+    function freezeMorph(k) {
+        const e = k * k * (3 - 2 * k);
+        for (const [sp, from] of [[bw, miniW], [bh, 32], [br, 16]]) {
+            sp.snap();
+            sp.value = from + (sp.target - from) * e;
+        }
+    }
+
     // A flight, a close or a sink ended this frame; true when nothing is
     // left to watch.
     function landed() {

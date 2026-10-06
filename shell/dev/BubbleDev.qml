@@ -106,4 +106,25 @@ IpcHandler {
         b.pullDy = dy;
         return "ok";
     }
+
+    function morph(screen: string, key: string, pct: int): string {
+        const d = deckOf(screen);
+        const it = d && d.bubbles.layer ? d.bubbles.layer.bubbles[key] : null;
+        if (!it)
+            return "no bubble";
+        d.bubbles.openCard(key);
+        if (d.bubbles.cardKey !== key)
+            return "refused";
+        it.freezeMorph(Math.max(0, Math.min(100, pct)) / 100);
+        return "ok";
+    }
+
+    function earPose(screen: string, pose: string): string {
+        const d = deckOf(screen);
+        const items = d && d.bubbles.layer ? d.bubbles.layer.earItems : [];
+        if (items.length === 0)
+            return "no ear";
+        items[items.length - 1].freeze(pose);
+        return "ok";
+    }
 }

@@ -1,0 +1,111 @@
+# Driver steps for the "Lyrics" scenes (scenes/lyrics.js); format in now-playing.steps.
+# Every scene opens the player and morphs to the lyrics with Ctrl+Y, as the mock's openLyrics.
+
+scene lyrics-synced
+  set {"track": "neon-coast-1", "progressMs": 75500}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-word
+  set {"progressMs": 59200}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-break
+  set {"progressMs": 36600}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-seek
+  clock off
+  set {"progressMs": 45200}
+  open
+  wait 700
+  key ctrl+y
+  wait 400
+  # line 9, clicked, then hovered where it scrolled to (the current line slot)
+  move 1172 356
+  wait 500
+  click
+  wait 600
+  move 1172 180
+
+scene lyrics-free-scroll
+  set {"progressMs": 45200}
+  open
+  wait 700
+  key ctrl+y
+  wait 400
+  # four wheel steps down over the lyrics (the mock scrolls 4 x 90 px)
+  move 1280 229
+  scroll 1
+  wait 140
+  scroll 1
+  wait 140
+  scroll 1
+  wait 140
+  scroll 1
+  park
+
+scene lyrics-plain
+  set {"track": "quiet-weather-1", "progressMs": 52000}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-instrumental
+  set {"track": "neon-coast-3", "progressMs": 82000}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-not-found
+  set {"track": "correnteza-3", "progressMs": 52000}
+  open
+  wait 700
+  key ctrl+y
+  wait 400
+  # the empty state's button, hover pinned
+  move 1280 274
+
+scene lyrics-loading
+  lyrics hang
+  set {"progressMs": 52000}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-offline
+  lyrics offline
+  set {"progressMs": 52000}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-episode
+  set {"track": "varanda-112", "progressMs": 1234000, "context": "spotify:show:varanda"}
+  open
+  wait 700
+  key ctrl+y
+
+scene lyrics-offset
+  set {"progressMs": 47000}
+  open
+  wait 700
+  key ctrl+y
+  wait 400
+  key alt+bracketright
+  wait 300
+  key alt+bracketright
+
+scene lyrics-morph
+  set {"progressMs": 43500}
+  open
+  wait 900
+  # the lyric strip
+  move 1280 120
+  click
+  park

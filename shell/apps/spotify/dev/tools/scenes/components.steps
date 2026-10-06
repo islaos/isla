@@ -1,0 +1,27 @@
+# Driver steps for the "Components" scenes (scenes/components.js); format in now-playing.steps.
+# Each is the player (lyric strip off) with a spec board on the desktop under it; the boards are
+# the mock's own artboards, so only the island is driven and compared.
+
+scene tokens
+  lyricStrip false
+  open
+
+scene buttons
+  lyricStrip false
+  open
+
+scene scrubber-states
+  lyricStrip false
+  open
+
+scene rows
+  lyricStrip false
+  open
+
+scene covers
+  lyricStrip false
+  open
+
+scene motion
+  lyricStrip false
+  open

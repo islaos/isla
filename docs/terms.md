@@ -48,6 +48,7 @@ not "Pin Expanded Pill"), except the product names.
 |Pin expanded pill|Super+I, Home's quick action|
 |Pop out as bubble / Return to island|bubble quick actions|
 |Do not disturb|the switch; "Turn on Do not disturb" as a button|
+|Demo mode, Hide music too|Super+Alt+P and Island settings; its OSD says "Demo mode On" or "Off"; a hidden real notification reads "{app}", "New message"|
 |Notifications|the notifications screen and the notification size|
 |Reply, Send reply, Sending, Sent, Not sent, Try again|reply field|
 |Mark as read, Mark all as read|notifications and Pending|

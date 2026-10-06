@@ -167,7 +167,7 @@ Activity {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.verticalCenterOffset: -1
                         elide: Text.ElideRight
-                        text: banner.n ? (banner.n.summary || banner.n.appName) : ""
+                        text: NotificationCenter.summaryOf(banner.n)
                         textFormat: Text.PlainText
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(14 * banner.k)
@@ -233,7 +233,7 @@ Activity {
                         wrapMode: Text.Wrap
                         maximumLineCount: 2
                         elide: Text.ElideRight
-                        text: banner.n ? banner.n.body : ""
+                        text: NotificationCenter.bodyOf(banner.n)
                         textFormat: Text.PlainText
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(13 * banner.k)

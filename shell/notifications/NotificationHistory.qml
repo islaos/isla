@@ -144,7 +144,7 @@ Item {
                 y: 9
                 width: when.x - x - 8
                 elide: Text.ElideRight
-                text: row.n.summary || row.n.appName
+                text: NotificationCenter.summaryOf(row.n)
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
@@ -160,7 +160,7 @@ Item {
                 width: parent.width - x - 12
                 elide: Text.ElideRight
                 maximumLineCount: 1
-                text: row.n.body.replace(/\s+/g, " ")
+                text: NotificationCenter.bodyOf(row.n).replace(/\s+/g, " ")
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)

@@ -58,6 +58,23 @@ Singleton {
 })();`;
     }
 
+    // JS that sets or clears class `name` on <html>, the switch for
+    // styles that only apply in a mode (`html.isla-demo`, Demo).
+    function classScript(name, on) {
+        return `(() => {
+    const put = () => document.documentElement.classList.toggle(${JSON.stringify(name)}, ${on ? "true" : "false"});
+    if (document.documentElement)
+        put();
+    else
+        new MutationObserver((_, observer) => {
+            if (document.documentElement) {
+                observer.disconnect();
+                put();
+            }
+        }).observe(document, { childList: true });
+})();`;
+    }
+
     // A desktop Chrome user agent for the engine's own Chromium: WhatsApp
     // turns away anything that names QtWebEngine. The major version comes
     // from the engine, so it never claims a Chrome it is not.

@@ -19,7 +19,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
-|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `core/` (CoreProcess, the stdio helper process)|
+|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `core/` (CoreProcess, the stdio helper process), `demo/` (demo mode and its fake notifications)|
 |`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
 |`shell/apps/`|one folder per app (`calendar`, `files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
@@ -43,6 +43,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
+|`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|

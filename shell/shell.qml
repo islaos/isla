@@ -49,6 +49,7 @@ import qs.apps.spotify
 import qs.apps.whatsapp
 import qs.dev
 import qs.pill
+import qs.services.demo
 import qs.services.island
 import qs.services.state
 import qs.services.system
@@ -346,6 +347,26 @@ ShellRoot {
         // `fifo` (the script gave up waiting).
         function cancelShare(fifo: string): void {
             SharePicker.drop(fifo);
+        }
+
+        // Demo mode (Super+Alt+P, services/demo/Demo.qml): `action` is on,
+        // off, toggle or status. Never saved: every start is off. Prints
+        // "on" or "off" after the change.
+        function demo(action: string): string {
+            if (action === "toggle")
+                Demo.toggle();
+            else if (action === "on" || action === "off")
+                Demo.set(action === "on");
+            else if (action !== "status")
+                return "demo is on, off, toggle or status";
+            return Demo.active ? "on" : "off";
+        }
+
+        // A fake notification for a demo recording: `kind` is slack,
+        // whatsapp, calendar or generic. It shows even in Do Not Disturb
+        // and demo mode; its Reply never sends anything.
+        function demoNotify(kind: string): string {
+            return DemoNotices.send(kind) ? "sent" : "kind is slack, whatsapp, calendar or generic";
         }
     }
 }

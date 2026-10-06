@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.notifications.screen
 import qs.pill
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -239,9 +240,36 @@ Activity {
                     }
                 }
 
+                SettingsCard {
+                    shown: view.shown
+                    delay: 260
+
+                    SettingRow {
+                        title: "Demo mode"
+                        sub: "Hides messages, names, events and file names for screen recordings. Super+Alt+P"
+
+                        Toggle {
+                            label: "Demo mode"
+                            checked: Demo.active
+                            onToggled: value => Demo.set(value)
+                        }
+                    }
+                    SettingRow {
+                        indent: true
+                        title: "Hide music too"
+                        sub: "The song, its cover and lyrics, in demo mode"
+
+                        Toggle {
+                            label: "Hide music too"
+                            checked: IslaState.demoHidesMusic
+                            onToggled: value => view.set("demoHidesMusic", value)
+                        }
+                    }
+                }
+
                 GlancesSection {
                     shown: view.shown
-                    delay: 280
+                    delay: 300
                     onEditRequested: view.deck.edit.enter()
                 }
             }

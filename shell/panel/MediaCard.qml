@@ -22,7 +22,7 @@ Item {
     readonly property real position: Media.fromSpotify ? Media.spotifyPosition : mprisPosition
     // While dragging, the bar shows where the release will seek to.
     readonly property real shownPosition: bar.pressed ? bar.preview : position
-    readonly property bool hasLyric: Media.fromSpotify && lyric.available
+    readonly property bool hasLyric: Media.lyricsAvailable && lyric.available
 
     implicitHeight: hasLyric ? 136 : 106
 

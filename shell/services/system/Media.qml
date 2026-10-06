@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
 import qs.apps.spotify
+import qs.services.demo
 
 // The one source of "what plays" for the pill, the track peek and the panel
 // card. The MPRIS player is the playing one, else the last one that was,
@@ -16,7 +17,8 @@ import qs.apps.spotify
 // which MPRIS here never sees; the mock backend in the sandbox). Spotify
 // polls only while held, so a surface that shows this data holds it while on
 // screen (`ActiveHold { when: shown }` from qs.apps.spotify.kit); otherwise
-// everything reads MPRIS, as before.
+// everything reads MPRIS, as before. Demo mode with "Hide music too"
+// (Demo.hidesMusic) names no song, artist, cover, lyrics or device.
 Singleton {
     id: root
 
@@ -39,9 +41,9 @@ Singleton {
     readonly property bool active: player !== null || fromSpotify
     readonly property bool playing: fromSpotify ? Spotify.isPlaying : active && player.isPlaying
 
-    readonly property string title: fromSpotify ? Spotify.track.title : active ? (player.trackTitle || player.identity) : ""
-    readonly property string artist: fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || player.identity) : ""
-    readonly property string art: fromSpotify ? Spotify.track.image : active ? (player.trackArtUrl || "") : ""
+    readonly property string title: Demo.hidesMusic && active ? "Now playing" : fromSpotify ? Spotify.track.title : active ? (player.trackTitle || player.identity) : ""
+    readonly property string artist: Demo.hidesMusic && active ? "Music" : fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || player.identity) : ""
+    readonly property string art: Demo.hidesMusic ? "" : fromSpotify ? Spotify.track.image : active ? (player.trackArtUrl || "") : ""
     // Seconds.
     readonly property real length: fromSpotify ? Spotify.track.durationMs / 1000 : active && player.lengthSupported ? player.length : 0
     // Spotify's interpolated position, in seconds; MPRIS positions are read
@@ -57,10 +59,10 @@ Singleton {
     // Spotify only (false or empty for MPRIS).
     readonly property bool liked: fromSpotify && Spotify.liked
     readonly property bool canLike: fromSpotify && Spotify.track.uri.indexOf("spotify:track:") === 0
-    readonly property string deviceName: fromSpotify && Spotify.device !== null ? Spotify.device.name : ""
+    readonly property string deviceName: fromSpotify && Spotify.device !== null && !Demo.hidesMusic ? Spotify.device.name : ""
     // Playing on another Connect device (a phone, a speaker), not this one.
     readonly property bool remote: deviceName !== "" && !Spotify.deviceIsHere
-    readonly property bool lyricsAvailable: fromSpotify && (Spotify.lyrics.state === "word" || Spotify.lyrics.state === "synced")
+    readonly property bool lyricsAvailable: fromSpotify && !Demo.hidesMusic && (Spotify.lyrics.state === "word" || Spotify.lyrics.state === "synced")
     readonly property color coverTone: fromSpotify ? Spotify.coverTone : "#000000"
 
     // The media key behind the last announcement, for its badge: "next",

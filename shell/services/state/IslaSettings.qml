@@ -22,6 +22,8 @@ JsonAdapter {
     property var glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"]
     property var glanceHidden: []
     property bool reducedMotion: false
+    // Demo mode (Demo, never saved itself) hides the playing song too.
+    property bool demoHidesMusic: false
     // Appearance (Island settings): "auto" follows the system's light or
     // dark mode, "light" and "dark" force one; the theme used in each mode
     // (a built-in id or "file:<name>", ThemeRegistry).

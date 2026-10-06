@@ -49,6 +49,7 @@ Singleton {
     readonly property var glanceOrder: saved.glanceOrder
     readonly property var glanceHidden: saved.glanceHidden
     readonly property bool reducedMotion: saved.reducedMotion
+    readonly property bool demoHidesMusic: saved.demoHidesMusic
     // Appearance: "auto", "light" or "dark", and the theme of each mode
     // (Theme resolves them; set through setIslandPref).
     readonly property string appearance: saved.appearance

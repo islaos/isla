@@ -15,6 +15,7 @@ TempRow {
 
     readonly property var n: entry && entry.data ? entry.data.n : null
     readonly property string app: n ? (n.appName || "") : ""
+    readonly property string who: NotificationCenter.summaryOf(n)
     readonly property real k: Theme.notice
     readonly property int faceSize: Math.round(36 * k)
     readonly property int maxText: Math.round(300 * k)
@@ -75,7 +76,7 @@ TempRow {
 
                     width: Math.min(implicitWidth, row.maxText)
                     elide: Text.ElideRight
-                    text: row.n ? (row.n.summary || row.app) : ""
+                    text: row.who
                     textFormat: Text.PlainText
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(14 * row.k)
@@ -88,7 +89,7 @@ TempRow {
                     id: appName
 
                     anchors.verticalCenter: summary.verticalCenter
-                    visible: row.n !== null && row.n.summary !== "" && row.app !== ""
+                    visible: row.who !== row.app && row.app !== ""
                     text: row.app
                     textFormat: Text.PlainText
                     font.family: Theme.font
@@ -103,7 +104,7 @@ TempRow {
                 width: Math.min(implicitWidth, row.maxText)
                 elide: Text.ElideRight
                 maximumLineCount: 1
-                text: row.n ? row.n.body.replace(/\s*\n\s*/g, " ") : ""
+                text: NotificationCenter.bodyOf(row.n).replace(/\s*\n\s*/g, " ")
                 textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12 * row.k)

@@ -127,6 +127,25 @@ let
     '';
   };
 
+  # Demo mode from a terminal, for screen recordings (docs/demo.md):
+  # `isla-demo on|off|toggle|status`, and `isla-demo notify KIND` for a
+  # fake notification (slack, whatsapp, calendar or generic). ISLA_QS
+  # points it at another Quickshell, e.g. isla-sandbox's.
+  islaDemo = pkgs.writeShellApplication {
+    name = "isla-demo";
+    text = ''
+      read -ra qs <<<"''${ISLA_QS:-${quickshellWebEngine}/bin/qs -c isla}"
+      case "''${1:-}" in
+        on | off | toggle | status) exec "''${qs[@]}" ipc call isla demo "$1" ;;
+        notify) exec "''${qs[@]}" ipc call isla demoNotify "''${2:-generic}" ;;
+        *)
+          echo "usage: isla-demo on|off|toggle|status | isla-demo notify slack|whatsapp|calendar|generic" >&2
+          exit 2
+          ;;
+      esac
+    '';
+  };
+
   # The screen share picker xdg-desktop-portal-hyprland runs for each
   # ScreenCast session (./share-picker.sh): the island's own picker over
   # IPC, hyprland-share-picker when the island is not running, and slurp
@@ -186,6 +205,7 @@ in
       screenshot
       islaSandbox
       islaOpen
+      islaDemo
       # The base the Isla icon theme inherits (gtk.iconTheme below).
       pkgs.adwaita-icon-theme
     ]

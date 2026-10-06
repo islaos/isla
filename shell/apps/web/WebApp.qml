@@ -6,6 +6,7 @@ import QtWebEngine
 import Quickshell
 import qs.apps.files
 import qs.apps.web.notify
+import qs.services.demo
 
 // One web app in the island (WhatsApp.qml, Slack.qml are singletons built
 // on this): the page, shared by every monitor, and the profile under it.
@@ -161,8 +162,10 @@ Singleton {
         return behavior === "" ? "" : `${pageState}\n${behavior}`;
     }
 
+    // The styles, the palette and Demo mode's class on <html>, which turns
+    // the app's web/css/demo partials on.
     function styleSource() {
-        return WebPage.styleScript("isla-css", stylesheet) + WebPage.styleScript("isla-colors", PagePalette.css);
+        return WebPage.styleScript("isla-css", stylesheet) + WebPage.styleScript("isla-colors", PagePalette.css) + WebPage.classScript("isla-demo", Demo.active);
     }
 
     // Injected into every load: the styles once as the document is created,
@@ -306,6 +309,14 @@ Singleton {
         target: PagePalette
 
         function onCssChanged() {
+            root.restyle();
+        }
+    }
+
+    Connections {
+        target: Demo
+
+        function onActiveChanged() {
             root.restyle();
         }
     }

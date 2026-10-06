@@ -28,11 +28,12 @@ GlanceDef {
                 glyph: glyph,
                 text: label
             };
+        const who = NotificationCenter.summaryOf(n);
         return {
             glyph: glyph,
             text: "",
-            bold: n.summary || n.appName,
-            tail: n.summary && n.appName ? ", " + n.appName : ""
+            bold: who,
+            tail: who !== n.appName && n.appName ? ", " + n.appName : ""
         };
     }
 

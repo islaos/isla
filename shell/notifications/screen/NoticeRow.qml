@@ -25,8 +25,8 @@ Item {
     readonly property bool lit: mouse.containsMouse || replyButton.containsMouse || activeFocus
     readonly property int textX: 8 + 36 + 12
     // The sender may close it while the list still holds the row.
-    readonly property string summary: n ? n.summary || n.appName : ""
-    readonly property string body: n ? n.body.replace(/\s+/g, " ") : ""
+    readonly property string summary: NotificationCenter.summaryOf(n)
+    readonly property string body: NotificationCenter.bodyOf(n).replace(/\s+/g, " ")
     readonly property string app: n ? n.appName : ""
 
     signal openRequested

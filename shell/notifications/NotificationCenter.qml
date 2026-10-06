@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
+import qs.services.demo
 import qs.services.desktop
 import qs.services.island
 import qs.services.state
@@ -21,7 +22,8 @@ import qs.services.system
 // acted on); a busy one (a view, an app, the launcher, a bubble card, edit,
 // the menu) shows an ear beside it and keeps it in Pending at once.
 // Transient notifications, which ask not to be kept, are expired instead
-// of kept.
+// of kept. Demo mode (Demo) holds every real one back, critical ones too,
+// and lets only its fakes through (DemoNotices).
 Singleton {
     id: root
 
@@ -47,7 +49,7 @@ Singleton {
     // Its temporary glance entry; `reply` opens its banner with the reply
     // field focused.
     function glanceEntry(n, reply) {
-        const who = n.summary || n.appName;
+        const who = summaryOf(n);
         return {
             key: keyOf(n),
             id: "notification",
@@ -57,15 +59,26 @@ Singleton {
                 reply: reply === true
             },
             dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
-            spoken: "Notification, " + who + (n.body ? ": " + n.body : "")
+            spoken: "Notification, " + who + (bodyOf(n) ? ": " + bodyOf(n) : "")
         };
+    }
+
+    // What the views print: the real words, or in demo mode the app's name
+    // and "New message" for a real notification.
+    function summaryOf(n) {
+        return n ? DemoNotices.summary(n) : "";
+    }
+
+    function bodyOf(n) {
+        return n ? DemoNotices.body(n) : "";
     }
 
     // A picture sent with it (an avatar, a cover), else Isla's own icon for
     // the app, else its icon (a theme name, a path or a URL), else the
     // desktop entry's icon. Empty when nothing resolves, so the view can
     // draw its own fallback instead of the icon provider's missing-icon
-    // checkerboard.
+    // checkerboard. In demo mode a real one gets no file or URL icon (a
+    // screenshot sends itself as its icon).
     function iconFor(n) {
         if (!n)
             return "";
@@ -76,6 +89,8 @@ Singleton {
             return own;
         for (const icon of [themedName(n.image), n.appIcon]) {
             if (!icon)
+                continue;
+            if (icon.includes("/") && DemoNotices.masks(n))
                 continue;
             if (icon.startsWith("/"))
                 return "file://" + icon;
@@ -101,8 +116,9 @@ Singleton {
         return image && image.startsWith("image://icon/") ? image.substring(13).split("?")[0] : "";
     }
 
+    // A real notification's picture (a face) stays hidden in demo mode.
     function hasPicture(n) {
-        return n !== null && n.image !== "" && themedName(n.image) === "";
+        return n !== null && n.image !== "" && themedName(n.image) === "" && !DemoNotices.masks(n);
     }
 
     function entryFor(n) {
@@ -118,9 +134,11 @@ Singleton {
         return arrived[n.id] ?? new Date();
     }
 
-    // Actions other than the default one, which a click on the body runs.
+    // Actions other than the default one, which a click on the body runs;
+    // none for a real notification in demo mode (their labels may name
+    // someone).
     function buttonsFor(n) {
-        return n ? n.actions.filter(a => a.identifier !== "default") : [];
+        return n && !DemoNotices.masks(n) ? n.actions.filter(a => a.identifier !== "default") : [];
     }
 
     // A click on a notification: its default action when it has one, then
@@ -163,9 +181,9 @@ Singleton {
     }
 
     // What a reply to it answers (a conversation, a thread), "" when it
-    // cannot be answered from the island.
+    // cannot be answered from the island. Demo mode's fakes can.
     function replyTarget(n) {
-        if (!n || !repliers[n.desktopEntry])
+        if (!n || !(repliers[n.desktopEntry] || DemoNotices.isFake(n)))
             return "";
         const target = n.hints["x-isla-reply"];
         return typeof target === "string" ? target : "";
@@ -173,11 +191,13 @@ Singleton {
 
     // Sends `text` as a reply; done(ok) reports the outcome. What a sent
     // reply does to the notification is the caller's (the banner dismisses
-    // it, see ReplyField).
+    // it, see ReplyField). In demo mode nothing is sent: a fake "Sent".
     function reply(n, text, done) {
         const target = replyTarget(n);
         if (target === "" || text.trim() === "")
             done(false);
+        else if (Demo.active || DemoNotices.isFake(n))
+            DemoNotices.fakeReply(done);
         else
             repliers[n.desktopEntry](target, text, done);
     }
@@ -262,7 +282,7 @@ Singleton {
             key: e.key,
             glyph: Theme.glyph.bell,
             icon: iconFor(n),
-            title: n.summary || n.appName,
+            title: summaryOf(n),
             open: () => root.show(deck, n, false)
         });
         if (took)
@@ -299,9 +319,10 @@ Singleton {
 
             // The hint x-isla-quiet (Isla's Slack for channel messages)
             // asks for the history only, like Do Not Disturb and a muted
-            // app.
-            const quiet = IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n);
-            if (!quiet || n.urgency === NotificationUrgency.Critical)
+            // app. Demo mode holds real ones back and shows its fakes.
+            const fake = DemoNotices.isFake(n);
+            const quiet = !fake && (IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n));
+            if (!(Demo.active && !fake) && (!quiet || n.urgency === NotificationUrgency.Critical))
                 root.present(n);
             else if (n.transient)
                 n.expire();

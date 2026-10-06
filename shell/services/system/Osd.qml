@@ -5,18 +5,19 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import qs.services.demo
 import qs.services.state
 
 // The island is the session's only on-screen display. It reacts to state,
 // not to keys: whatever moved the default sink (media keys through
-// Noctalia, a scroll on the island, pavucontrol) or the keyboard layout,
-// the focused monitor's island briefly shows it, and every new change
-// restarts the clock. Track changes are the deck's track peek
+// Noctalia, a scroll on the island, pavucontrol), the keyboard layout or
+// demo mode, the focused monitor's island briefly shows it, and every new
+// change restarts the clock. Track changes are the deck's track peek
 // (pill/deck/TempState), which waits for `armed` too.
 Singleton {
     id: root
 
-    // "volume", "layout", or "" when nothing is on display.
+    // "volume", "layout", "demo", or "" when nothing is on display.
     property string kind: ""
     // Output the display is on.
     property string screen: ""
@@ -43,7 +44,7 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         screen = focused ? focused.name : IslaState.primaryScreen;
         kind = what;
-        hide.interval = what === "volume" ? 1500 : 1100;
+        hide.interval = what === "volume" ? 1500 : what === "demo" ? 1600 : 1100;
         hide.restart();
     }
 
@@ -71,6 +72,14 @@ Singleton {
                 return;
             root.layoutName = name;
             root.show("layout");
+        }
+    }
+
+    Connections {
+        target: Demo
+
+        function onActiveChanged() {
+            root.show("demo");
         }
     }
 

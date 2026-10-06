@@ -265,6 +265,10 @@ PanelWindow {
                     screenName: win.modelData.name
                 }
 
+                DemoOsdView {
+                    screenName: win.modelData.name
+                }
+
                 ExpandedView {
                     id: expanded
 

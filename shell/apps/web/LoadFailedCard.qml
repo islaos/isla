@@ -17,7 +17,7 @@ Rectangle {
         return Math.round(size * zoom);
     }
 
-    color: Theme.pill
+    color: Theme.sheet
 
     Column {
         anchors.centerIn: parent

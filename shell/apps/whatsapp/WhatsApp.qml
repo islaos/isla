@@ -11,7 +11,7 @@ import qs.services.state
 // WhatsApp Web for the island: one page shared by every monitor (see
 // WebApp for the page, its profile and what surrounds it).
 //
-// The injected style restyles it into the island's black and the script
+// The injected style restyles it into the island's theme and the script
 // reshapes it (the folding chat list, the Ctrl+K switcher, recent chats in
 // the header, Back and Forward between chats, the shared zoom keys, replies
 // from the island's banners); their partials are under web/, in the order

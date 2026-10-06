@@ -105,4 +105,45 @@ Activity {
         width: parent.width - 2 * view.inset - view.railWidth
         height: parent.height - y - view.inset
     }
+
+    // A theme switch restyles the page at once (WebApp.restyle) while the
+    // island's colors crossfade: a snapshot of the page as it was covers it
+    // and fades out over the same time, so the page crossfades too.
+    Connections {
+        target: PagePalette
+
+        function onCssChanged() {
+            if (view.shown && view.app.view !== null)
+                view.app.view.grabToImage(result => {
+                    snapshot.source = result.url;
+                    snapshotFade.restart();
+                });
+        }
+    }
+
+    Image {
+        id: snapshot
+
+        x: frameItem.x
+        y: frameItem.y
+        width: frameItem.width
+        height: frameItem.height
+        z: 1
+        opacity: 0
+        visible: opacity > 0
+        cache: false
+        smooth: true
+    }
+
+    NumberAnimation {
+        id: snapshotFade
+
+        target: snapshot
+        property: "opacity"
+        from: 1
+        to: 0
+        duration: Theme.reducedMotion ? 140 : 360
+        easing.type: Easing.OutCubic
+        onFinished: snapshot.source = ""
+    }
 }

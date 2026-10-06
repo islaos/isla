@@ -11,7 +11,7 @@ html.isla-folded #isla-recents:not(:empty) {
   gap: 6px;
   padding: 4px 6px;
   border-radius: 22px;
-  background: var(--isla-surface-container);
+  background: var(--isla-raised);
 }
 
 .isla-recent {
@@ -22,8 +22,8 @@ html.isla-folded #isla-recents:not(:empty) {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--isla-surface-container-high);
-  color: var(--isla-on-surface);
+  background: var(--isla-raised-high);
+  color: var(--isla-ink);
   cursor: pointer;
 }
 

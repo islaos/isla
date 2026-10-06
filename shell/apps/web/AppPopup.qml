@@ -2,6 +2,7 @@
 import QtQuick
 import QtWebEngine
 import Quickshell
+import qs.services.state
 
 // A window the page opened with window.open, as a normal floating window
 // (Hyprland centers it by its title, see modules/hyprland.conf). It stays
@@ -60,7 +61,7 @@ FloatingWindow {
     }
 
     title: app.popupTitle
-    color: "#000000"
+    color: Theme.sheet
     visible: true
     onVisibleChanged: {
         if (!visible)
@@ -87,7 +88,7 @@ FloatingWindow {
         id: popupView
 
         anchors.fill: parent
-        backgroundColor: "#000000"
+        backgroundColor: Theme.sheet
         profile: popup.app.profile
         settings.screenCaptureEnabled: popup.app.capturesScreen
 

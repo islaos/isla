@@ -7,7 +7,7 @@
   min-height: 0 !important;
   padding: 0 6px !important;
   gap: 6px;
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
   border: 0 !important;
 }
 
@@ -26,18 +26,18 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--isla-on-surface);
+  color: var(--isla-ink);
   cursor: pointer;
 }
 
 #isla-drawer-toggle:hover,
 #isla-drawer-toggle:focus-visible {
-  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  background: var(--isla-fill-hover);
   outline: none;
 }
 
 html.isla-folded #isla-drawer-toggle {
-  background: rgba(var(--isla-on-surface-rgb), 0.09);
+  background: var(--isla-fill);
 }
 
 .isla-badge {
@@ -48,10 +48,10 @@ html.isla-folded #isla-drawer-toggle {
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  border: 2px solid var(--isla-black);
+  border: 2px solid var(--isla-sheet);
   border-radius: 10px;
-  background: var(--isla-primary);
-  color: var(--isla-on-primary);
+  background: var(--isla-accent);
+  color: var(--isla-ink-on-accent);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
@@ -63,6 +63,11 @@ html.isla-folded #isla-drawer-toggle {
 }
 
 .isla-badge.isla-muted {
-  background: var(--isla-surface-container-high);
-  color: var(--isla-on-surface);
+  background: var(--isla-raised-high);
+  color: var(--isla-ink-dim);
+}
+
+/* Inside the recent chats strip the ring cuts into the strip's surface. */
+#isla-recents .isla-badge {
+  border-color: var(--isla-raised);
 }

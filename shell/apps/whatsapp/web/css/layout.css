@@ -26,10 +26,10 @@ html#whatsapp-web body :not(code, pre, code *, pre *) {
   display: none !important;
 }
 
-/* The app row is painted as a raised surface; it shows in the gap beside
- * the list card. */
+/* The app row is painted as the island's sheet; it shows in the gap
+ * beside the list card. */
 [data-testid="wa-web-main-screen"] > div {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 /* Layers that made room for the rail. */
@@ -47,10 +47,10 @@ html#whatsapp-web body :not(code, pre, code *, pre *) {
   border: 0 !important;
   border-radius: var(--isla-card-radius);
   overflow: hidden;
-  --WDS-surface-default: var(--isla-surface-container);
-  --WDS-surface-default-RGB: var(--isla-surface-container-rgb);
-  --WDS-background-wash-plain: var(--isla-surface-container);
-  --WDS-background-wash-plain-RGB: var(--isla-surface-container-rgb);
+  --WDS-surface-default: var(--isla-raised);
+  --WDS-surface-default-RGB: var(--isla-raised-rgb);
+  --WDS-background-wash-plain: var(--isla-raised);
+  --WDS-background-wash-plain-RGB: var(--isla-raised-rgb);
 }
 
 /* Panels over the conversation (contact info, media) follow the gap. */
@@ -67,20 +67,20 @@ html#whatsapp-web body :not(code, pre, code *, pre *) {
   border: 0 !important;
   border-radius: var(--isla-card-radius);
   overflow: hidden;
-  background: var(--isla-surface-container);
-  --WDS-surface-default: var(--isla-surface-container);
-  --WDS-surface-default-RGB: var(--isla-surface-container-rgb);
-  --WDS-background-wash-plain: var(--isla-surface-container);
-  --WDS-background-wash-plain-RGB: var(--isla-surface-container-rgb);
-  --WDS-surface-emphasized: var(--isla-surface-container-high);
-  --WDS-surface-emphasized-RGB: var(--isla-surface-container-high-rgb);
-  --WDS-surface-highlight: rgba(var(--isla-on-surface-rgb), 0.06);
-  --WDS-components-active-list-row: rgba(var(--isla-primary-rgb), 0.24);
+  background: var(--isla-raised);
+  --WDS-surface-default: var(--isla-raised);
+  --WDS-surface-default-RGB: var(--isla-raised-rgb);
+  --WDS-background-wash-plain: var(--isla-raised);
+  --WDS-background-wash-plain-RGB: var(--isla-raised-rgb);
+  --WDS-surface-emphasized: var(--isla-overlay);
+  --WDS-surface-emphasized-RGB: var(--isla-overlay-rgb);
+  --WDS-surface-highlight: var(--isla-fill);
+  --WDS-components-active-list-row: var(--isla-selected);
 }
 
-/* The open chat's row, in the accent. */
+/* The open chat's row: opaque, its text one level up. */
 #pane-side [aria-selected="true"] > div {
-  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+  background: var(--isla-selected) !important;
 }
 
 /* Folded: the card slides out to the left, the chat reflows wide. */
@@ -132,20 +132,22 @@ html.isla-sliding:not(.isla-folded) [data-testid="wa-web-main-screen"] > div > d
   width: 34px !important;
   height: 34px !important;
   margin: 0 -2px;
-  background: rgba(var(--isla-on-surface-rgb), 0.09) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
 }
 
 [data-testid="wa-web-main-screen"] > div > div:has(> #side) > header button * {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 [data-testid="wa-web-main-screen"] > div > div:has(> #side) > header button:hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.15) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
+/* The search box: a field on the overlay surface (it reads the highlight). */
 [data-testid="chat-list-search-container"] {
   padding: 6px 82px 0 8px !important;
+  --WDS-surface-highlight: var(--isla-overlay);
 }
 
 [data-testid="chat-list-search-container"] > div {
@@ -174,11 +176,11 @@ section[data-testid="intro-panel"] {
   display: flex !important;
   align-items: center;
   justify-content: center;
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 section[data-testid="intro-panel"]::after {
   content: "Ctrl K  find a chat";
   font-size: 13px;
-  color: var(--isla-on-surface-variant);
+  color: var(--isla-ink-dim);
 }

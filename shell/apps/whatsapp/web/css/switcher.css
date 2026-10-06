@@ -18,7 +18,7 @@ html.isla-palette [data-testid="wa-web-main-screen"] > div > div:has(> #side) {
   margin: 0 !important;
   padding-top: 26px;
   border-radius: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--isla-scrim);
   visibility: visible;
   transition: none;
 }
@@ -37,15 +37,21 @@ html.isla-palette #side {
   height: min(470px, calc(100% - 60px)) !important;
   border-radius: var(--isla-card-radius);
   overflow: hidden;
-  background: var(--isla-surface-container);
+  background: var(--isla-overlay);
   box-shadow:
-    0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.6);
+    0 0 0 1px var(--isla-line),
+    0 24px 60px var(--isla-shadow);
+  /* The results draw on the sheet's surface, not the list card's. */
+  --WDS-surface-default: var(--isla-overlay);
+  --WDS-surface-default-RGB: var(--isla-overlay-rgb);
+  --WDS-background-wash-plain: var(--isla-overlay);
+  --WDS-background-wash-plain-RGB: var(--isla-overlay-rgb);
 }
 
 html.isla-palette [data-testid="chat-list-search-container"] {
   padding: 8px 8px 6px !important;
-  border-bottom: 1px solid rgba(var(--isla-on-surface-rgb), 0.08);
+  border-bottom: 1px solid var(--isla-line);
+  --WDS-surface-highlight: var(--isla-raised);
 }
 
 html.isla-palette #pane-side {
@@ -59,17 +65,17 @@ html.isla-palette #pane-side [aria-selected="true"] > div {
 }
 
 html.isla-palette #pane-side [role="row"][data-isla-active] > [role="gridcell"] > [tabindex] > div {
-  background: rgba(var(--isla-primary-rgb), 0.24) !important;
+  background: var(--isla-selected) !important;
 }
 
 html.isla-palette #side::after {
   content: "\2191  \2193   move        Enter   open        Esc   close";
   flex: none;
   padding: 10px 18px 12px;
-  border-top: 1px solid rgba(var(--isla-on-surface-rgb), 0.08);
+  border-top: 1px solid var(--isla-line);
   font-size: 12px;
   white-space: pre;
-  color: var(--isla-on-surface-variant);
+  color: var(--isla-ink-dim);
 }
 
 /* With the list unfolded, a card keeps its place behind the sheet so the
@@ -79,5 +85,5 @@ html.isla-palette:is(:not(.isla-folded), :not(.isla-has-chat)) [data-testid="wa-
   flex: 0 0 var(--isla-list-width);
   margin-right: var(--isla-gap);
   border-radius: var(--isla-card-radius);
-  background: var(--isla-surface-container);
+  background: var(--isla-raised);
 }

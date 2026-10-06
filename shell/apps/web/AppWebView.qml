@@ -25,7 +25,7 @@ WebEngineView {
         return frame && frame.webZoom ? frame.webZoom : 1;
     }
     // No white flash before the injected styles land.
-    backgroundColor: "#000000"
+    backgroundColor: Theme.sheet
     profile: app.profile
     settings.screenCaptureEnabled: app.capturesScreen
 

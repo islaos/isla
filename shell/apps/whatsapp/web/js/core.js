@@ -8,7 +8,8 @@
  * joins them, in the order it lists, inside one (() => { ... })() wrapper,
  * injects the result into every load of the page, and runs it again when
  * they change (the previous run is disposed first). It only adds
- * classes to <html>, a few small elements of its own (prefixed isla-) and
+ * classes to <html> (and WhatsApp's own `dark` to <body>, see Scheme), a
+ * few small elements of its own (prefixed isla-) and
  * key handling; everything it reads is found by id, data-testid, role or
  * aria-* attributes, never by WhatsApp's hashed class names. Whatever it
  * cannot find it leaves alone, so WhatsApp stays usable as it ships.
@@ -29,6 +30,8 @@
  *   Menu     The nav rail is hidden; the chat list menu gains a Settings
  *            entry that presses the rail's profile button, and Quit
  *            WhatsApp ("isla:quit"), which stops the background page.
+ *   Scheme   WhatsApp's legacy `dark` class on <body> follows the
+ *            island's mode (--isla-scheme), live on a restyle.
  */
 if (window.__isla)
     window.__isla.dispose();

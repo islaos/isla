@@ -4,7 +4,7 @@
 /* The page root is the element whose header holds the wordmark. The card
  * is taller than the pill, so the whole screen is scaled down to fit. */
 #app div:has(> div > div > div > span[data-testid="wa-wordmark"]) {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
   zoom: 0.8;
   height: 125% !important; /* 1 / zoom: fill the pill again */
   padding-top: 24px !important;
@@ -25,7 +25,7 @@
 }
 
 /* Text under the card ("Don't have a WhatsApp account?", the end-to-end
- * note, Terms) is dark on the old cream: lift it onto black. */
+ * note, Terms) is dark on the old cream: recolor it for the sheet. */
 #app div:has(> div > div > div > span[data-testid="wa-wordmark"]) > div > div:not(:first-child) :is(div, span) {
-  color: var(--isla-on-surface-variant) !important;
+  color: var(--isla-ink-dim) !important;
 }

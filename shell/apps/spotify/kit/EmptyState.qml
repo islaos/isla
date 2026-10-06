@@ -15,6 +15,8 @@ Item {
     property string text
     property string actionText
     property string tone: ""
+    // A quiet action (fill, faint Enter hint) when false.
+    property bool actionPrimary: true
 
     signal action
 
@@ -83,7 +85,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: empty.actionText !== ""
             text: empty.actionText
-            filled: true
+            filled: empty.actionPrimary
+            hint: "\u23ce"
             onClicked: empty.action()
         }
     }

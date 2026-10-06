@@ -42,7 +42,7 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         screen = focused ? focused.name : IslaState.primaryScreen;
         kind = what;
-        hide.interval = what === "volume" ? 1500 : what === "layout" ? 1100 : 2600;
+        hide.interval = what === "volume" ? 1500 : what === "layout" ? 1100 : 3000;
         hide.restart();
     }
 
@@ -57,14 +57,14 @@ Singleton {
         }
     }
 
-    // Track changes are announced for music players only: a browser tab
-    // starting a video is not news.
+    // Track changes are announced by Media (music players and Spotify,
+    // including a Spotify Connect change on another device, and media keys):
+    // a browser tab starting a video is not news.
     Connections {
         target: Media
 
-        function onTitleChanged() {
-            if (Media.playing && Media.title !== "" && Media.isMusic)
-                root.show("track");
+        function onAnnounce() {
+            root.show("track");
         }
     }
 

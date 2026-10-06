@@ -40,6 +40,13 @@ Singleton {
     // Player glyphs (player area).
 
     // Lyrics glyphs (lyrics area).
+    readonly property string lyricsMicrophone: String.fromCodePoint(0xF036E)
+    readonly property string lyricsBack: String.fromCodePoint(0xF0140)
+    readonly property string lyricsFollow: String.fromCodePoint(0xF0045)
+    readonly property string lyricsExpand: String.fromCodePoint(0xF0616)
+    readonly property string lyricsOffline: String.fromCodePoint(0xF05AA)
+    readonly property string lyricsMissing: String.fromCodePoint(0xF0EAD)
+    readonly property string lyricsEpisode: String.fromCodePoint(0xF0994)
 
     // Browse glyphs (browse area).
     readonly property string clearField: String.fromCodePoint(0xF0159)

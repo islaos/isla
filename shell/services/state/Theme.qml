@@ -33,13 +33,25 @@ Singleton {
     // Neutral fills drawn on the black pill (buttons, inset containers).
     readonly property color fill: Qt.alpha(ink, 0.09)
     readonly property color fillHover: Qt.alpha(ink, 0.15)
+    readonly property color fillPress: Qt.alpha(ink, 0.2)
     readonly property color accent: legible(colors.primary)
+    // Keyboard selection, a remote device, badges.
+    readonly property color accentTint: Qt.alpha(accent, 0.18)
     // Text on the accent: the palette's own on_primary when it holds 4.5:1
     // on the (possibly lightened) accent, else black or white, whichever
     // contrasts more. They tie at luminance 0.179 and legible() lifts the
     // accent to 0.18 or more, so in practice the fallback is black.
     readonly property color onAccent: contrast(colors.on_primary, accent) >= 4.5 ? colors.on_primary : (luminance(accent) > 0.179 ? "#000000" : "#ffffff")
     readonly property color danger: legible(colors.error)
+    readonly property color dangerTint: Qt.alpha(danger, 0.16)
+    // Raised surfaces on the black pill: tooltips, the lyrics follow chip.
+    readonly property color tip: "#1d1f26"
+    readonly property color raised: "#0e0f12"
+
+    // Reduced motion: springs snap, Reveal becomes a short crossfade, lyric
+    // lines swap without rolling, equalizers freeze, skeletons stop
+    // sweeping. ISLA_REDUCED_MOTION=1 turns it on; tools may flip it.
+    property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1"
 
     readonly property string font: "TeX Gyre Heros"
     readonly property string iconFont: "JetBrainsMono Nerd Font Propo"

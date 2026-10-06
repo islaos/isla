@@ -35,6 +35,15 @@ Singleton {
     readonly property string volumeMedium: String.fromCodePoint(0xF0580)
     readonly property string volumeLow: String.fromCodePoint(0xF057F)
     readonly property string volumeOff: String.fromCodePoint(0xF0581)
+    readonly property string info: String.fromCodePoint(0xF02FD)
+
+    // Player glyphs (player area).
+
+    // Lyrics glyphs (lyrics area).
+
+    // Browse glyphs (browse area).
+
+    // Queue, device and state glyphs (queue and devices area).
 
     function forDevice(type) {
         return type === "Smartphone" || type === "Tablet" ? phone : type === "Computer" ? computer : speaker;

@@ -3,12 +3,14 @@ pragma ComponentBehavior: Bound
 // Wrapper that blurs and fades content in and out as the island swaps presentations.
 import QtQuick
 import QtQuick.Effects
+import qs.services.state
 
 // Wraps a piece of island content so it dissolves in and out the way the
 // Dynamic Island swaps presentations: outgoing content blurs and fades fast,
 // incoming content waits for the shape to start growing, then sharpens and
 // settles from a slight shrink. Siblings pass growing `delay` values to
-// stagger.
+// stagger. Under reduced motion it is a 120 ms crossfade, without delay,
+// blur or scale.
 Item {
     id: reveal
 
@@ -21,17 +23,18 @@ Item {
     property real progress: 0
 
     opacity: progress
-    scale: fromScale + (1 - fromScale) * progress
+    scale: Theme.reducedMotion ? 1 : fromScale + (1 - fromScale) * progress
     visible: progress > 0.001
     enabled: shown
 
     function play() {
         anim.stop();
-        pause.duration = shown ? delay : 0;
+        const reduced = Theme.reducedMotion;
+        pause.duration = shown && !reduced ? delay : 0;
         tween.from = progress;
         tween.to = shown ? 1 : 0;
-        tween.duration = (shown ? inDuration : outDuration) * Math.abs(tween.to - progress);
-        tween.easing.type = shown ? Easing.OutCubic : Easing.InQuad;
+        tween.duration = (reduced ? 120 : shown ? inDuration : outDuration) * Math.abs(tween.to - progress);
+        tween.easing.type = reduced ? Easing.Linear : shown ? Easing.OutCubic : Easing.InQuad;
         anim.start();
     }
 
@@ -53,7 +56,7 @@ Item {
     }
 
     // Blur only while in motion; at rest the content renders directly.
-    layer.enabled: progress > 0.001 && progress < 0.999
+    layer.enabled: !Theme.reducedMotion && progress > 0.001 && progress < 0.999
     layer.effect: MultiEffect {
         blurEnabled: true
         blurMax: 20

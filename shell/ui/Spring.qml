@@ -1,5 +1,6 @@
 // Frame-rate independent damped spring that chases `target`.
 import QtQuick
+import qs.services.state
 
 // A damped spring that chases `target`, solved in closed form every frame.
 //
@@ -10,7 +11,8 @@ import QtQuick
 //
 // `response` and `dampingFraction` follow SwiftUI's spring(response:
 // dampingFraction:): response is the undamped period in seconds, and a
-// damping fraction below 1 overshoots before settling.
+// damping fraction below 1 overshoots before settling. Under reduced motion
+// (Theme.reducedMotion) it snaps to every new target.
 QtObject {
     id: spring
 
@@ -61,10 +63,10 @@ QtObject {
     }
 
     onTargetChanged: {
-        if (_ready)
+        if (_ready && !Theme.reducedMotion)
             driver.running = true;
         else
-            value = target;
+            snap();
     }
 
     Component.onCompleted: {

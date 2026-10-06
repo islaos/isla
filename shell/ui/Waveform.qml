@@ -5,7 +5,8 @@ import QtQuick
 import qs.services.state
 
 // The now-playing equalizer: a few rounded bars that bob out of phase while
-// `playing`, and sink to a flat row of dots when paused.
+// `playing`, and sink to a flat row of dots when paused. Under reduced
+// motion they hold still at uneven heights while playing.
 Item {
     id: wave
 
@@ -22,7 +23,7 @@ Item {
     property real t: 0
 
     FrameAnimation {
-        running: wave.playing && wave.visible
+        running: wave.playing && wave.visible && !Theme.reducedMotion
         onTriggered: wave.t += frameTime
     }
 

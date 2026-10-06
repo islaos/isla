@@ -61,6 +61,36 @@ Singleton {
     readonly property string notice: commands.notice
     readonly property bool noticeIsError: commands.noticeIsError
 
+    // ---- Final design additions. Each block belongs to one area; stubs
+    // below are replaced by that area's service.
+
+    // Player area.
+    readonly property bool muted: false
+    readonly property bool isEpisode: track !== null && track.uri.indexOf("spotify:episode:") === 0
+    // The cover's dominant color (ColorQuantizer), for the aura; black without a track.
+    readonly property color coverTone: "#000000"
+
+    // Lyrics area: { state, lines: [{ t, text, words }], plain, source },
+    // state none | loading | word | synced | plain | instrumental | missing | offline.
+    readonly property var lyrics: ({ state: "none", lines: [], plain: "", source: "" })
+    readonly property int lyricsOffsetMs: 0
+    readonly property int currentLine: -1
+    readonly property var currentWords: null
+    readonly property real currentLineProgress: 0
+    readonly property bool lyricStrip: true
+
+    // Queue and devices area.
+    readonly property var queuedByYou: []
+    readonly property bool canUndoQueue: false
+    readonly property var devices: []
+    readonly property string transferringId: ""
+    readonly property bool online: true
+    readonly property bool premium: true
+    readonly property bool rateLimited: false
+    readonly property string authReason: ""
+    readonly property string noticeKind: notice === "" ? "" : noticeIsError ? "error" : "info"
+    readonly property string noticeGlyph: ""
+
     function login() {
         auth.login();
     }
@@ -152,6 +182,38 @@ Singleton {
 
     function loadMore(kind, arg, url, cb) {
         library.loadMore(kind, arg, url, cb);
+    }
+
+    // ---- Final design contract functions (stubs until each area lands).
+
+    // Player area.
+    function toggleMute() {
+    }
+
+    // Lyrics area.
+    function setLyricStrip(on) {
+    }
+
+    function retryLyrics() {
+    }
+
+    function nudgeLyrics(deltaMs) {
+    }
+
+    // Queue and devices area.
+    function queueMove(index, delta) {
+    }
+
+    function queueRemove(index) {
+    }
+
+    function queueUndo() {
+    }
+
+    function refreshDevices() {
+    }
+
+    function transfer(deviceId) {
     }
 
     // Harness hook: switch the mock account situation and refetch.

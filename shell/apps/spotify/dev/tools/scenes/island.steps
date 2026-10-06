@@ -66,7 +66,8 @@ scene media-keys
   wait 800
   # XF86AudioNext, then XF86AudioPlay: Isla's IPC transport (the client's
   # skip feeds the head of "Queued by you", girassol-2, as the mock shows)
-  clock 0
+  # no clock pin: the peek lasts 3 s from Next, and the pin would wait past it
+  clock off
   next
   wait 1400
   playPause

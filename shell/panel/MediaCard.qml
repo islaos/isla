@@ -192,9 +192,10 @@ Item {
         id: lyric
 
         x: 14
-        y: bar.y + bar.height + 8
+        // Centered in the 24 px row under the bar.
+        y: bar.y + bar.height + 8 + Math.round((24 - implicitHeight) / 2)
         width: parent.width - 28
-        height: 24
+        height: implicitHeight
         visible: card.hasLyric
         live: card.live && Media.fromSpotify
         pixelSize: 14

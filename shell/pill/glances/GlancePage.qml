@@ -68,7 +68,9 @@ Item {
     layer.enabled: blurPx > 0.05 && visible
     layer.effect: MultiEffect {
         blurEnabled: true
-        blurMax: 6
+        // CSS blur(px) is a gaussian deviation; MultiEffect's blurMax is a
+        // kernel radius, about three deviations for the same look.
+        blurMax: 18
         blur: page.blurPx / 6
     }
 }

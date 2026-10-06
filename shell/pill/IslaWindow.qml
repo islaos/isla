@@ -16,6 +16,7 @@ import qs.notifications.screen
 import qs.osd
 import qs.panel
 import qs.pill.deck
+import qs.pill.edit
 import qs.pill.glances
 import qs.services.state
 import qs.settings
@@ -268,6 +269,11 @@ PanelWindow {
 
                 deck: deck
                 screenName: win.modelData.name
+            }
+
+            // Edit mode's chips row (48) while the deck edits.
+            GlanceEditor {
+                deck: deck
             }
 
             NotificationsView {

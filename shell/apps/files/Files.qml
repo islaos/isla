@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import qs.services.state
 import qs.apps.files.core
+import qs.services.core
 import "core/format.js" as Format
 
 // The island's side of isla-files (packages/isla-files, PROTOCOL.md): one

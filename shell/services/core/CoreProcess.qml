@@ -1,20 +1,24 @@
-// The isla-files core process: stdio JSON requests, replies to callbacks, events out, restarts.
+// A helper process over stdio JSON lines (isla-files, isla-calendar): requests, replies to callbacks, events out, restarts.
 
 import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// One isla-files process (packages/isla-files, PROTOCOL.md). `request`
-// sends a command and routes its reply to the callback; requests made
-// before the core is ready wait in a queue that `markReady` flushes, in
-// order. Every event line comes out as `event(message)`. When the process
-// exits, callbacks in flight get (false, "isla-files stopped"), `stopped`
-// fires and the process restarts, up to five times in a row, after which
-// (or if it never gets ready within 3 s) `failed` is set.
+// One helper process (packages/isla-files or packages/isla-calendar,
+// their PROTOCOL.md). `request` sends a command and routes its reply to
+// the callback, callback(ok, result or error code, message); requests
+// made before the helper is ready wait in a queue that `markReady`
+// flushes, in order. Every event line comes out as `event(message)`.
+// When the process exits, callbacks in flight get (false, "<name>
+// stopped"), `stopped` fires and the process restarts, up to five times
+// in a row, after which (or if it never gets ready within 3 s) `failed`
+// is set.
 Scope {
     id: core
 
     required property string binary
+    // The helper's name in log lines.
+    property string name: "isla-files"
 
     // Starts the process while true (and not failed).
     property bool wanted: false
@@ -24,6 +28,9 @@ Scope {
     property int nextId: 1
     property var pending: ({})
     property var queue: []
+    // Set by restartNow until the next process starts: lines still coming
+    // from the old one are dropped.
+    property bool stale: false
 
     signal event(var message)
     signal stopped
@@ -56,11 +63,16 @@ Scope {
     }
 
     function handleLine(line) {
+        // After restartNow only the new process' start line gets through
+        // (a helper says `ready` once, when it starts).
+        if (stale && !line.includes("\"ready\""))
+            return;
+        stale = false;
         let message;
         try {
             message = JSON.parse(line);
         } catch (e) {
-            console.warn("isla-files: bad line", line);
+            console.warn(core.name + ": bad line", line);
             return;
         }
         if (message.event !== undefined) {
@@ -70,9 +82,9 @@ Scope {
         const callback = pending[message.id];
         if (callback) {
             delete pending[message.id];
-            callback(message.ok, message.ok ? message.result : message.error);
+            callback(message.ok, message.ok ? message.result : message.error, message.message ?? "");
         } else if (!message.ok) {
-            console.warn("isla-files:", message.error);
+            console.warn(core.name + ":", message.error, message.message ?? "");
         }
     }
 
@@ -82,7 +94,7 @@ Scope {
         const lost = pending;
         pending = {};
         for (const id in lost)
-            lost[id](false, "isla-files stopped");
+            lost[id](false, core.name + " stopped", "");
         stopped();
         if (wanted && !failed) {
             restarts++;
@@ -90,6 +102,23 @@ Scope {
                 failed = true;
             else
                 restart.start();
+        }
+    }
+
+    // Kills the process and starts a fresh one (a fresh helper state),
+    // even after `failed`. Requests from now on wait for the new one's
+    // `ready`.
+    function restartNow() {
+        restarts = 0;
+        failed = false;
+        available = false;
+        stale = true;
+        startTimeout.stop();
+        if (proc.running) {
+            proc.signal(9);
+            proc.running = false;
+        } else {
+            restart.restart();
         }
     }
 
@@ -122,7 +151,7 @@ Scope {
         interval: 3000
         onTriggered: {
             if (!core.available) {
-                console.warn("isla-files did not start; pickers use the desktop dialog");
+                console.warn(core.name + " did not start");
                 core.failed = true;
             }
         }

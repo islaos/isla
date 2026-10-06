@@ -7,7 +7,7 @@ JsonAdapter {
     property bool dnd: false
     // The island (gestures SPEC section 8): ms without a touch before the
     // rest return (0 never), what hovering does ("none" or "expand"), the
-    // expanded Início's modules in order, whether Super+I pinned it, the
+    // expanded Home's modules in order, whether Super+I pinned it, the
     // workspaces on the resting pill (and only their number), the 3 s
     // track peek, glances per monitor or synced, the carousel's order and
     // hidden glances, and reduced motion.
@@ -28,7 +28,7 @@ JsonAdapter {
     property string appearance: "auto"
     property string lightTheme: "light"
     property string darkTheme: "dark"
-    // Sizes (Configurações da ilha, Tamanho): the whole island's scale
+    // Sizes (Island settings, Size): the whole island's scale
     // (Super+Alt+= / - / 0), the text on top of it, and how much larger
     // notifications open than the rest.
     property real uiScale: 1
@@ -46,4 +46,16 @@ JsonAdapter {
     property string filesSort: "name"
     property bool filesSortDesc: false
     property bool filesHidden: false
+    // The calendar (calendar-final SPEC 7): GOA account ids on in Isla,
+    // whether that choice was ever made, the default account, accounts
+    // hidden by their eye toggle, calendars shown or hidden over Google's
+    // own checkbox ({id: bool}), colour overrides ({id: "#rrggbb"}) and
+    // account marks ({id: {label, glyph}}).
+    property var calendarAccounts: []
+    property bool calendarSetUp: false
+    property string calendarDefault: ""
+    property var calendarHidden: []
+    property var calendarShown: ({})
+    property var calendarColors: ({})
+    property var calendarLabels: ({})
 }

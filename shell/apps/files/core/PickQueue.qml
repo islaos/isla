@@ -2,6 +2,7 @@
 
 import QtQuick
 import Quickshell
+import qs.services.core
 import qs.services.state
 
 // File picks (PROTOCOL.md `pick`, or pickLocal): the one on screen or

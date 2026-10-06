@@ -2,6 +2,7 @@
 
 import QtQuick
 import Quickshell
+import qs.services.core
 
 // Thumbnails by path and mtime. `thumbFor` answers from the cache or queues
 // the path; queued paths go to the core as one `thumbs` request per size

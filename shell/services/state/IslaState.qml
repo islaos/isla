@@ -26,6 +26,10 @@ Singleton {
     property string filesScreen: ""
     // Output the Slack view is open on; empty when closed.
     property string slackScreen: ""
+    // Output the calendar app is open on; empty when closed. The request
+    // it consumes on open (openCalendar), or null.
+    property string calendarScreen: ""
+    property var calendarRequest: null
 
     // Persisted in $XDG_STATE_HOME/isla/state.json.
     // Off: the island floats over windows like Apple's. On: Hyprland keeps
@@ -89,6 +93,9 @@ Singleton {
     readonly property string filesSort: saved.filesSort
     readonly property bool filesSortDesc: saved.filesSortDesc
     readonly property bool filesHidden: saved.filesHidden
+    // The calendar's choices (IslaSettings' calendar keys, without the
+    // prefix), for CalendarStore; changed through setIslandPref.
+    readonly property var calendarPrefs: ({ accounts: saved.calendarAccounts, setUp: saved.calendarSetUp, defaultId: saved.calendarDefault, hidden: saved.calendarHidden, shown: saved.calendarShown, colors: saved.calendarColors, labels: saved.calendarLabels })
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 
@@ -109,11 +116,17 @@ Singleton {
     // panel does, else on the focused monitor.
     function openLauncher(screen) {
         launcherScreen = targetScreen(screen);
-        spotifyScreen = "";
-        whatsappScreen = "";
-        filesScreen = "";
-        slackScreen = "";
+        closeApps("");
         launcherOpen = true;
+    }
+
+    // Closes the launcher and every app view but `keep` ("spotify",
+    // "whatsapp", "files", "slack", "calendar"): one view at a time.
+    function closeApps(keep) {
+        launcherOpen = false;
+        for (const app of ["spotify", "whatsapp", "files", "slack", "calendar"])
+            if (app !== keep)
+                root[app + "Screen"] = "";
     }
 
     function closeLauncher() {
@@ -142,10 +155,7 @@ Singleton {
     readonly property bool spotifyRunning: Mpris.players.values.some(p => /spotif/i.test([p.identity, p.desktopEntry, p.dbusName].join(" ")))
 
     function openSpotify(screen) {
-        launcherOpen = false;
-        whatsappScreen = "";
-        filesScreen = "";
-        slackScreen = "";
+        closeApps("spotify");
         spotifyScreen = targetScreen(screen);
     }
 
@@ -169,10 +179,7 @@ Singleton {
     property int whatsappUnread: 0
 
     function openWhatsApp(screen) {
-        launcherOpen = false;
-        spotifyScreen = "";
-        filesScreen = "";
-        slackScreen = "";
+        closeApps("whatsapp");
         saved.whatsappRunning = true;
         whatsappScreen = targetScreen(screen);
     }
@@ -195,10 +202,7 @@ Singleton {
 
     // Files on `screen` (an output name), or on the focused monitor.
     function openFiles(screen) {
-        launcherOpen = false;
-        spotifyScreen = "";
-        whatsappScreen = "";
-        slackScreen = "";
+        closeApps("files");
         filesScreen = targetScreen(screen);
     }
 
@@ -218,6 +222,27 @@ Singleton {
             saved[key] = value;
     }
 
+    // The calendar app on `screen` (or the focused monitor). `request`
+    // (null for none) is what the view shows on open, consumed by it:
+    // { day: Date|null, mode: ""|"agenda"|"week"|"month", eventId,
+    // compose: ""|"quick"|"form", search }; missing fields are filled.
+    function openCalendar(screen, request) {
+        closeApps("calendar");
+        calendarRequest = request ? Object.assign({ day: null, mode: "", eventId: "", compose: "", search: "" }, request) : null;
+        calendarScreen = targetScreen(screen);
+    }
+
+    function closeCalendar() {
+        calendarScreen = "";
+    }
+
+    function toggleCalendar(screen) {
+        if (calendarScreen !== "")
+            closeCalendar();
+        else
+            openCalendar(screen, null);
+    }
+
     // Slack runs in the background like WhatsApp: from its first open on,
     // until quitSlack (its status menu's Quit item).
     readonly property bool slackRunning: saved.slackRunning
@@ -226,10 +251,7 @@ Singleton {
     property int slackUnread: 0
 
     function openSlack(screen) {
-        launcherOpen = false;
-        spotifyScreen = "";
-        whatsappScreen = "";
-        filesScreen = "";
+        closeApps("slack");
         saved.slackRunning = true;
         slackScreen = targetScreen(screen);
     }
@@ -257,51 +279,11 @@ Singleton {
     }
 
     // The island's own apps (IslaApp): buttons in the hover panel and
-    // launcher results. Adding one is adding an entry here. Typed QtObject
-    // because the linter loses `list<IslaApp>` when it also lints IslaApp.qml.
-    readonly property list<QtObject> apps: [
-        IslaApp {
-            name: "WhatsApp"
-            glyph: Theme.glyph.whatsapp
-            icon: "whatsapp"
-            shortcut: "Super+W"
-            description: "Chats in the island"
-            keywords: ["chat", "messages"]
-            unread: root.whatsappUnread
-            running: root.whatsappRunning
-            onOpenRequested: screen => root.openWhatsApp(screen)
-        },
-        IslaApp {
-            name: "Slack"
-            glyph: Theme.glyph.slack
-            icon: "slack"
-            shortcut: "Super+A"
-            description: "Workspaces in the island"
-            keywords: ["chat", "messages", "work"]
-            unread: root.slackUnread
-            running: root.slackRunning
-            onOpenRequested: screen => root.openSlack(screen)
-        },
-        IslaApp {
-            name: "Spotify"
-            glyph: Theme.glyph.spotify
-            icon: "spotify"
-            shortcut: "Super+S"
-            description: "Music in the island"
-            keywords: ["music", "player"]
-            running: root.spotifyRunning
-            onOpenRequested: screen => root.openSpotify(screen)
-        },
-        IslaApp {
-            name: "Files"
-            glyph: String.fromCodePoint(0xF024B)
-            icon: "org.gnome.Nautilus"
-            shortcut: "Super+E"
-            description: "Browse, search and print files"
-            keywords: ["files", "folders", "documents"]
-            onOpenRequested: screen => root.openFiles(screen)
-        }
-    ]
+    // launcher results, listed in IslaAppList.
+    readonly property list<QtObject> apps: appList.apps
+    readonly property IslaAppList appList: IslaAppList {
+        state: root
+    }
 
     function toggleReserve() {
         saved.reserve = !saved.reserve;
@@ -311,7 +293,7 @@ Singleton {
         saved.dnd = !saved.dnd;
     }
 
-    // Super+I: the expanded Início is the rest form, or the minimal pill.
+    // Super+I: the expanded Home is the rest form, or the minimal pill.
     function togglePinned() {
         saved.pinned = !saved.pinned;
     }

@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands, the Files core start and the `isla` IPC handler.
+// Isla's entrypoint: the per-monitor islands, the Files and calendar starts and the `isla` IPC handler.
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -33,6 +33,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.apps.calendar
+import qs.apps.calendar.live
+import qs.apps.calendar.notify
 import qs.apps.files
 import qs.apps.slack
 import qs.apps.spotify
@@ -48,8 +51,14 @@ import qs.share
 // is both the status bar and the app launcher.
 ShellRoot {
     // The Files core runs all session: it answers the file manager and
-    // file chooser D-Bus names even while no Files view is open.
-    Component.onCompleted: Files.start()
+    // file chooser D-Bus names even while no Files view is open. So does
+    // the calendar: its helper, the live meeting and its banners.
+    Component.onCompleted: {
+        Files.start();
+        CalendarStore.start();
+        LiveCalendar.start();
+        CalendarNotices.start();
+    }
 
     // Dev only: test hooks for the sandbox (shell/dev).
     LazyLoader {
@@ -92,7 +101,7 @@ ShellRoot {
             IslaState.toggleDnd();
         }
 
-        // Super+I: pins the expanded Início as the rest form on every
+        // Super+I: pins the expanded Home as the rest form on every
         // monitor, or the minimal pill again. Persisted.
         function togglePinned(): void {
             IslaState.togglePinned();
@@ -126,7 +135,7 @@ ShellRoot {
             Decks.focused()?.step(-1);
         }
 
-        // Super+Alt+Down: opens the glance on screen (Início: the panel),
+        // Super+Alt+Down: opens the glance on screen (Home: the panel),
         // or the focused bubble's card.
         function glanceOpen(): void {
             Decks.focused()?.activate("key");
@@ -152,7 +161,7 @@ ShellRoot {
                 glanceClose();
         }
 
-        // Super+Alt+Home: Início, crossfading.
+        // Super+Alt+Home: Home, crossfading.
         function glanceHome(): void {
             Decks.focused()?.jumpTo("home");
         }
@@ -287,6 +296,33 @@ ShellRoot {
 
         function closeFiles(): void {
             IslaState.closeFiles();
+        }
+
+        // The calendar app on `screen` ("" = the focused monitor) with an
+        // optional request, JSON {"day": "2026-10-06", "mode": "week",
+        // "eventId", "compose": "quick"|"form", "search"} or "".
+        function openCalendar(screen: string, request: string): void {
+            const r = request ? JSON.parse(request) : null;
+            if (r && typeof r.day === "string") {
+                const [y, m, d] = r.day.split("T")[0].split("-").map(Number);
+                r.day = r.day ? new Date(y, m - 1, d) : null;
+            }
+            IslaState.openCalendar(screen, r);
+        }
+
+        function closeCalendar(): void {
+            IslaState.closeCalendar();
+        }
+
+        // Super+Alt+C.
+        function toggleCalendar(): void {
+            IslaState.toggleCalendar("");
+        }
+
+        // Super+Alt+J: joins the live meeting (or the switch target in a
+        // call, or the next meeting within 10 min) in the browser.
+        function joinMeeting(): void {
+            LiveCalendar.joinNow();
         }
 
         // The screen share picker on the focused monitor, for

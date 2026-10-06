@@ -87,7 +87,7 @@ Item {
                 width: parent.width - 12
                 height: width * 0.78
                 radius: 14
-                color: folderDrop.containsDrag ? Theme.accent : (mouse.containsMouse && !cell.selected ? Qt.alpha(Theme.ink, 0.05) : "transparent")
+                color: folderDrop.containsDrag ? Theme.accent : (mouse.containsMouse && !cell.selected ? Theme.hover : "transparent")
                 border.width: cell.selected ? 3 : (cell.current && root.desk.contentFocused ? 1 : 0)
                 border.color: cell.selected ? Theme.accent : Qt.alpha(Theme.accent, 0.7)
 

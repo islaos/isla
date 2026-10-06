@@ -23,7 +23,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + Math.round(size * (text === "" ? 0.5 : 0.9))
     implicitHeight: size
     radius: height / 2
-    color: accent ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : (hovered ? Theme.fillHover : (quiet ? "transparent" : Theme.fill))
+    color: accent ? (hovered ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent) : (hovered ? Theme.fillHover : (quiet ? "transparent" : Theme.fill))
     opacity: enabled ? 1 : 0.4
     scale: mouse.pressed ? 0.96 : 1
     Accessible.role: Accessible.Button

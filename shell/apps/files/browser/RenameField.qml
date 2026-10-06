@@ -16,7 +16,7 @@ Rectangle {
     signal cancel
 
     radius: 7
-    color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.12))
+    color: Theme.input
     border.width: 1
     border.color: Theme.accent
 

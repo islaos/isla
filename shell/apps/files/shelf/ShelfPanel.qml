@@ -31,10 +31,10 @@ Rectangle {
         return Files.shelf.map(item => item.path);
     }
 
-    color: drop.containsDrag ? Qt.tint(Theme.pill, Qt.alpha(Theme.accent, 0.18)) : Qt.alpha(Theme.ink, 0.05)
+    color: drop.containsDrag ? Qt.tint(Theme.raised, Theme.accentTint) : Theme.raised
     radius: 20
     border.width: 1
-    border.color: drop.containsDrag ? Theme.accent : Qt.alpha(Theme.ink, 0.06)
+    border.color: drop.containsDrag ? Theme.accent : Theme.line
 
     DropArea {
         id: drop

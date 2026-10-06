@@ -37,8 +37,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#000000"
-        opacity: 0.55 * sheet.progress
+        color: Theme.scrim
+        opacity: sheet.progress
 
         MouseArea {
             anchors.fill: parent
@@ -55,7 +55,7 @@ Item {
         width: Math.min(sheet.cardWidth, sheet.width - 40)
         height: Math.min(column.implicitHeight + 40, sheet.height - 40)
         radius: 22
-        color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.08))
+        color: Theme.overlay
         opacity: sheet.progress
         scale: 0.96 + 0.04 * sheet.progress
         clip: true

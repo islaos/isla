@@ -4,7 +4,8 @@ import qs.services.state
 import qs.ui
 
 // A rounded text button for sheets and panels: `primary` fills it with the
-// accent, `danger` tints the label, `quiet` drops the fill until hovered.
+// accent (with `danger`, the danger color), `danger` alone tints the label,
+// `quiet` drops the fill until hovered.
 Rectangle {
     id: button
 
@@ -15,6 +16,8 @@ Rectangle {
     property bool quiet: false
     property int fontSize: 13
     readonly property bool hovered: mouse.containsMouse
+    readonly property color solid: danger ? Theme.danger : Theme.accent
+    readonly property color inkOnSolid: danger ? Theme.inkOnDanger : Theme.inkOnAccent
 
     signal clicked
 
@@ -22,7 +25,7 @@ Rectangle {
     implicitHeight: 34
     radius: height / 2
     opacity: enabled ? 1 : 0.4
-    color: primary ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : (hovered ? Theme.fillHover : (quiet ? "transparent" : Theme.fill))
+    color: primary ? (hovered ? Theme.mix(solid, inkOnSolid, 0.12) : solid) : (hovered ? Theme.fillHover : (quiet ? "transparent" : Theme.fill))
     scale: mouse.pressed ? 0.97 : 1
     activeFocusOnTab: true
     border.width: activeFocus ? 2 : 0
@@ -55,7 +58,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: Theme.fs(button.fontSize)
             font.weight: button.primary ? Font.Bold : Font.Medium
-            color: button.primary ? Theme.inkOnAccent : (button.danger ? Theme.danger : Theme.ink)
+            color: button.primary ? button.inkOnSolid : (button.danger ? Theme.danger : Theme.ink)
             renderType: Theme.textRendering
         }
     }

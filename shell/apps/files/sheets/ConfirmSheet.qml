@@ -69,7 +69,6 @@ Sheet {
                 text: sheet.label
                 primary: true
                 danger: true
-                color: hovered ? Qt.lighter(Theme.danger, 1.08) : Theme.danger
                 onClicked: sheet.confirm()
             }
         }

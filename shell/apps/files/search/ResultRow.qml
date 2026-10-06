@@ -56,7 +56,7 @@ Item {
         anchors.topMargin: 1
         anchors.bottomMargin: 1
         radius: 14
-        color: row.lit ? Qt.alpha(Theme.accent, 0.2) : (hitMouse.containsMouse ? Qt.alpha(Theme.ink, 0.05) : "transparent")
+        color: row.lit ? Theme.selected : (hitMouse.containsMouse ? Theme.hover : "transparent")
 
         FileThumb {
             id: thumb
@@ -103,7 +103,7 @@ Item {
                     elide: Text.ElideRight
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
-                    color: Theme.inkDim
+                    color: row.lit ? Theme.ink : Theme.inkDim
                     renderType: Theme.textRendering
                 }
             }
@@ -114,7 +114,7 @@ Item {
                 elide: Text.ElideRight
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
-                color: Theme.inkDim
+                color: row.lit ? Theme.ink : Theme.inkDim
                 renderType: Theme.textRendering
             }
         }
@@ -128,7 +128,7 @@ Item {
             text: row.lit ? "Open \u21b5" : (row.hit ? Files.formatDate(row.hit.used || row.hit.mtime) : "")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
-            color: Theme.inkFaint
+            color: row.lit ? Theme.inkDim : Theme.inkFaint
             renderType: Theme.textRendering
         }
 

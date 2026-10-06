@@ -28,6 +28,7 @@ Rectangle {
         asynchronous: true
     }
 
+    // Over the page's image: a black chip with white text in both modes.
     Rectangle {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -43,7 +44,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
-            color: Theme.ink
+            color: "#ffffff"
             renderType: Theme.textRendering
         }
     }

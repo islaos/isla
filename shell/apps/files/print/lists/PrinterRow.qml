@@ -71,7 +71,7 @@ Rectangle {
         width: stateLabel.implicitWidth + 18
         height: 22
         radius: 11
-        color: printerRow.modelData.state === "stopped" || !printerRow.modelData.accepting ? Qt.alpha(Theme.danger, 0.2) : Theme.fill
+        color: printerRow.modelData.state === "stopped" || !printerRow.modelData.accepting ? Theme.dangerTint : Theme.fill
 
         Text {
             id: stateLabel

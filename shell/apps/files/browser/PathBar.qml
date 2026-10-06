@@ -202,7 +202,7 @@ Item {
         }
 
         // Long paths keep their tail in view; the cut head fades into the
-        // pill instead of ending mid-letter.
+        // sheet instead of ending mid-letter.
         Rectangle {
             width: 28
             height: parent.height
@@ -212,11 +212,11 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: Theme.pill
+                    color: Theme.sheet
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Theme.pill, 0)
+                    color: Qt.alpha(Theme.sheet, 0)
                 }
             }
         }

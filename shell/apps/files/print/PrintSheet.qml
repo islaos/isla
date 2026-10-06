@@ -69,8 +69,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#000000"
-        opacity: 0.6 * sheet.progress
+        color: Theme.scrim
+        opacity: sheet.progress
 
         MouseArea {
             anchors.fill: parent
@@ -87,7 +87,7 @@ Item {
         width: Math.min(sheet.width - 32, 600)
         height: Math.min(sheet.height - 32, header.height + body.contentHeight + footer.height + 12)
         radius: 22
-        color: Qt.rgba(Theme.ink.r * 0.11, Theme.ink.g * 0.11, Theme.ink.b * 0.11, 1)
+        color: Theme.overlay
         opacity: sheet.progress
         scale: 0.96 + 0.04 * sheet.progress
         clip: true

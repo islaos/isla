@@ -12,7 +12,7 @@ Rectangle {
     required property SearchModel finder
 
     radius: 20
-    color: Qt.alpha(Theme.ink, 0.06)
+    color: Theme.raised
 
     FileThumb {
         id: big

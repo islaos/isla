@@ -22,7 +22,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + Math.round(size * 0.86)
     implicitHeight: size
     radius: height / 2
-    color: tinted ? Qt.alpha(Theme.accent, hovered ? 0.3 : 0.22) : (on ? Theme.fillHover : (hovered ? Theme.fill : "transparent"))
+    color: tinted ? (hovered ? Theme.accentTint2 : Theme.accentTint) : (on ? Theme.fillHover : (hovered ? Theme.fill : "transparent"))
     border.width: outline ? 1 : 0
     border.color: Theme.fillHover
     Accessible.role: Accessible.Button

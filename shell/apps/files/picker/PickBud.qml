@@ -1,16 +1,16 @@
-// The picker's second body: a black panel budding under the pill, joined to it by a curved neck.
+// The picker's second body: a panel of the island's open body budding under the pill, joined to it by a curved neck.
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import qs.services.state
 import qs.ui
 
-// The picker's second body: a black panel hanging under the pill, joined
-// to it by a neck whose sides are concave fillets, so the island reads as
-// one shape budding a drop rather than two windows. Place it with its top
-// on the pill's bottom edge, as wide as the pill. `open` springs it in:
-// the neck opens and the panel drops out of the pill, the spring's
-// overshoot stretching the neck a little.
+// The picker's second body: a panel of the island's open body (the sheet)
+// hanging under the pill, joined to it by a neck whose sides are concave
+// fillets, so the island reads as one shape budding a drop rather than two
+// windows. Place it with its top on the pill's bottom edge, as wide as the
+// pill. `open` springs it in: the neck opens and the panel drops out of
+// the pill, the spring's overshoot stretching the neck a little.
 Item {
     id: bud
 
@@ -49,8 +49,8 @@ Item {
         radius: bud.radius
         blur: 28
         offset.y: 8
-        color: "#000000"
-        opacity: 0.55 * body.opacity
+        color: Theme.shadow
+        opacity: body.opacity
         scale: body.scale
         transformOrigin: Item.Top
     }
@@ -74,7 +74,7 @@ Item {
         preferredRendererType: Shape.CurveRenderer
 
         ShapePath {
-            fillColor: Theme.pill
+            fillColor: Theme.sheet
             strokeWidth: -1
             startX: 0
             startY: 0
@@ -133,7 +133,7 @@ Item {
         width: bud.width
         height: bud.trayHeight
         radius: bud.radius
-        color: Theme.pill
+        color: Theme.sheet
         opacity: Math.min(1, bud.progress * 1.6)
         scale: 0.94 + 0.06 * Math.min(1, bud.progress)
         transformOrigin: Item.Top

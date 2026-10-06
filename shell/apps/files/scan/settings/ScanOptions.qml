@@ -71,7 +71,7 @@ Column {
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.ink
-            selectionColor: Qt.alpha(Theme.accent, 0.45)
+            selectionColor: Theme.accentTint2
             selectedTextColor: Theme.ink
             renderType: Theme.textRendering
             Keys.onEscapePressed: form.nameEscaped()

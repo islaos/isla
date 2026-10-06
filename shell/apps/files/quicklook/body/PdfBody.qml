@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Pdf
 import qs.apps.files
+import qs.services.state
 
 Item {
     id: pdfBody
@@ -53,11 +54,15 @@ Item {
             width: pages.cellWidth
             height: pages.cellHeight
 
+            // The paper stays white in both modes (the page's own color),
+            // set off the body by a hairline ring just outside it.
             Rectangle {
                 anchors.centerIn: page
-                width: page.paintedWidth
-                height: page.paintedHeight
+                width: page.paintedWidth + 2
+                height: page.paintedHeight + 2
                 color: "#ffffff"
+                border.width: 1
+                border.color: Theme.line
             }
 
             PdfPageImage {

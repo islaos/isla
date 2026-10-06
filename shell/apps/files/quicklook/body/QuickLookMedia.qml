@@ -84,7 +84,8 @@ Item {
         onClicked: media.toggle()
     }
 
-    // Paused: a play mark over the frame.
+    // Paused: a play mark over the frame (on the video image, so a black
+    // disc and a white glyph in both modes).
     Rectangle {
         anchors.centerIn: video
         width: 64
@@ -98,6 +99,7 @@ Item {
             anchors.centerIn: parent
             text: FileIcons.play
             size: 30
+            color: "#ffffff"
         }
     }
 

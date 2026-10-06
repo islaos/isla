@@ -164,8 +164,8 @@ Item {
     // The host dims under the card; a click on it closes.
     Rectangle {
         anchors.fill: parent
-        color: "#000000"
-        opacity: 0.6 * look.progress
+        color: Theme.scrim
+        opacity: look.progress
 
         MouseArea {
             anchors.fill: parent
@@ -184,7 +184,7 @@ Item {
         width: Math.min(look.width - 2 * margin, Math.max(520, look.width * 0.64))
         height: look.height - 2 * margin
         radius: 22
-        color: Qt.rgba(Theme.ink.r * 0.11, Theme.ink.g * 0.11, Theme.ink.b * 0.11, 1)
+        color: Theme.overlay
         opacity: look.progress
         scale: 0.96 + 0.04 * look.progress
         clip: true
@@ -210,7 +210,7 @@ Item {
             y: header.height
             width: parent.width
             height: parent.height - header.height - footer.height
-            color: Qt.rgba(Theme.ink.r * 0.07, Theme.ink.g * 0.07, Theme.ink.b * 0.07, 1)
+            color: Theme.raised
             clip: true
 
             Loader {

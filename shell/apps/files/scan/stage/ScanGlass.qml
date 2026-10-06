@@ -54,11 +54,16 @@ Rectangle {
         }
     }
 
-    // Busy: dims the glass with what is happening.
+    // Busy: dims the glass with what is happening (over a scanned image, a
+    // black dim and white text in both modes).
     Rectangle {
+        id: busyDim
+
+        readonly property bool overImage: glassArea.controller.glass !== ""
+
         anchors.fill: parent
         visible: glassArea.controller.busy
-        color: Qt.alpha("#000000", glassArea.controller.glass !== "" ? 0.55 : 0)
+        color: Qt.alpha("#000000", overImage ? 0.55 : 0)
 
         Column {
             anchors.centerIn: parent
@@ -67,7 +72,7 @@ Rectangle {
             PickSpinner {
                 anchors.horizontalCenter: parent.horizontalCenter
                 size: 30
-                color: Theme.ink
+                color: busyDim.overImage ? "#ffffff" : Theme.ink
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -75,12 +80,13 @@ Rectangle {
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold
-                color: Theme.ink
+                color: busyDim.overImage ? "#ffffff" : Theme.ink
                 renderType: Theme.textRendering
             }
         }
     }
 
+    // Over the scanned image: a black chip with white text in both modes.
     Rectangle {
         anchors.left: parent.left
         anchors.top: parent.top
@@ -99,7 +105,7 @@ Rectangle {
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.weight: Font.Bold
-            color: Theme.ink
+            color: "#ffffff"
             renderType: Theme.textRendering
         }
     }

@@ -161,7 +161,7 @@ Item {
                 anchors.topMargin: 1
                 anchors.bottomMargin: 1
                 radius: 10
-                color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Qt.alpha(Theme.accent, 0.2) : (mouse.containsMouse ? Qt.alpha(Theme.ink, 0.05) : "transparent"))
+                color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Theme.selected : (mouse.containsMouse ? Theme.hover : "transparent"))
                 border.width: row.current && root.desk.contentFocused ? 1 : 0
                 border.color: Qt.alpha(Theme.accent, 0.7)
                 opacity: root.desk.ops.isCut(row.entry.path) ? 0.5 : 1
@@ -190,7 +190,7 @@ Item {
                     elide: Text.ElideMiddle
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(14)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden ? Theme.inkDim : Theme.ink)
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden && !row.selected ? Theme.inkDim : Theme.ink)
                     renderType: Theme.textRendering
                 }
 
@@ -218,7 +218,7 @@ Item {
                     elide: Text.ElideLeft
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
-                    color: Theme.inkFaint
+                    color: row.selected ? Theme.inkDim : Theme.inkFaint
                     renderType: Theme.textRendering
                 }
 
@@ -248,7 +248,7 @@ Item {
                     text: row.entry.dir ? (row.entry.items >= 0 ? row.entry.items + (row.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(row.entry.size)
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
                     renderType: Theme.textRendering
                 }
 
@@ -261,7 +261,7 @@ Item {
                     text: Files.formatDate(root.desk.folder.timeOf(row.entry))
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : Theme.inkDim
+                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
                     renderType: Theme.textRendering
                 }
             }

@@ -73,7 +73,8 @@ Item {
         }
     }
 
-    // Videos say so in a corner.
+    // Videos say so in a corner (over the picture: a black chip, white
+    // glyph, in both modes).
     Rectangle {
         visible: cell.modelData.kind === "video" && thumb.hasImage
         anchors.right: parent.right
@@ -88,6 +89,7 @@ Item {
             anchors.centerIn: parent
             text: FileIcons.play
             size: Math.round(13 * cell.factor)
+            color: "#ffffff"
         }
     }
 
@@ -101,7 +103,8 @@ Item {
         visible: cell.order > 0 || (cell.isCursor && cell.trayFocused)
     }
 
-    // The pick number, or an empty ring to click.
+    // The pick number, or an empty ring to click (over a picture: a dark
+    // disc with a white ring in both modes).
     Rectangle {
         visible: !cell.modelData.dir
         anchors.right: parent.right
@@ -110,9 +113,9 @@ Item {
         width: Math.round(22 * cell.factor)
         height: width
         radius: width / 2
-        color: cell.order > 0 ? Theme.accent : Qt.alpha("#000000", 0.3)
+        color: cell.order > 0 ? Theme.accent : (thumb.hasImage ? Qt.alpha("#000000", 0.3) : Theme.fill)
         border.width: cell.order > 0 ? Math.max(1, Math.round(2 * cell.factor)) : Math.max(1, Math.round(1.5 * cell.factor))
-        border.color: cell.order > 0 ? "#000000" : Qt.alpha(Theme.ink, 0.85)
+        border.color: cell.order > 0 ? Theme.sheet : (thumb.hasImage ? Qt.alpha("#ffffff", 0.85) : Theme.inkDim)
         opacity: cell.order > 0 || mouse.containsMouse || cell.isCursor || cell.media ? 1 : 0
 
         Text {

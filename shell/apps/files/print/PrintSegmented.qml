@@ -39,7 +39,7 @@ Rectangle {
                 width: label.implicitWidth + Math.round(control.size * 0.8)
                 height: control.size - 6
                 radius: height / 2
-                color: on ? Theme.fillHover : (mouse.containsMouse ? Qt.alpha(Theme.ink, 0.05) : "transparent")
+                color: on ? Theme.accentTint2 : (mouse.containsMouse ? Theme.fill : "transparent")
                 Accessible.role: Accessible.RadioButton
                 Accessible.name: modelData.label
                 Accessible.checked: on

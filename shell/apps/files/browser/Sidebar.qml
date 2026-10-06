@@ -93,7 +93,7 @@ Rectangle {
         return !desk.scanning && !desk.searching && pathOf(place) === desk.folder.path;
     }
 
-    color: Qt.alpha(Theme.ink, 0.045)
+    color: Theme.raised
     radius: 20
 
     Flickable {

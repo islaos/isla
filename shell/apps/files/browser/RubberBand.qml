@@ -156,7 +156,7 @@ MouseArea {
         parent: band.view.contentItem
         z: 100
         radius: Math.min(6, width / 2, height / 2)
-        color: Qt.alpha(Theme.accent, 0.14)
+        color: Theme.accentTint
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.75)
         opacity: band.dragging ? 1 : 0

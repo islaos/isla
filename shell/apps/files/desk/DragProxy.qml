@@ -15,9 +15,9 @@ Rectangle {
     width: 34
     height: 34
     radius: 10
-    color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.16))
+    color: Theme.overlay
     border.width: 1
-    border.color: Qt.alpha(Theme.ink, 0.2)
+    border.color: Theme.border
     Drag.active: desk.dnd.active
     Drag.keys: ["isla-files"]
     Drag.hotSpot.x: 14

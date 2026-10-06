@@ -4,9 +4,10 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import qs.services.state
 
 // Material Design glyphs (Nerd Font, Theme.iconFont) for file kinds, places
-// and actions, and the tint each file kind gets on black.
+// and actions, and the tint each file kind's glyph gets on the theme.
 Singleton {
     function g(code) {
         return String.fromCodePoint(code);
@@ -29,7 +30,8 @@ Singleton {
             "other": g(0xF0214)
         })
 
-    readonly property var tints: ({
+    // Each kind's hue, as drawn on black.
+    readonly property var hues: ({
             "folder": "#9db8e0",
             "image": "#e8a26b",
             "video": "#c99cf0",
@@ -45,6 +47,16 @@ Singleton {
             "executable": "#a0d070",
             "other": "#bdbdbd"
         })
+
+    // The hues as glyph colors on the active theme: each moved toward the
+    // ink, keeping its hue, until it holds 3:1 on every surface a file
+    // sits on (a light sheet darkens them, a dark one keeps them as is).
+    readonly property var tints: {
+        const out = {};
+        for (const name of Object.keys(hues))
+            out[name] = Theme.legibleTint(hues[name], 3);
+        return out;
+    }
 
     readonly property var places: ({
             "home": g(0xF02DC),

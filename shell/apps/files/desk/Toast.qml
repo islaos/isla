@@ -13,7 +13,9 @@ Rectangle {
     width: Math.min(label.implicitWidth + 32, parent.width - 80)
     height: 36
     radius: 18
-    color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.16))
+    color: Theme.overlay
+    border.width: 1
+    border.color: Theme.line
     opacity: timer.running ? 1 : 0
     visible: opacity > 0.01
 

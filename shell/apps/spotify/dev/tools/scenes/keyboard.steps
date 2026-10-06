@@ -1,0 +1,49 @@
+# Driver steps for the "Keyboard and accessibility" scenes (scenes/keyboard.js); format in
+# now-playing.steps. Focus order in the player: cover, like, device chip, strip, scrubber, ...
+
+scene shortcuts
+  lyricStrip false
+  open
+  wait 900
+  key question
+
+scene focus-player
+  open
+  wait 800
+  # Ctrl+Tab twice: the cover, then the like button
+  key ctrl+Tab
+  wait 700
+  key ctrl+Tab
+
+scene focus-scrubber
+  clock 92000
+  lyricStrip false
+  set {"progressMs": 62000}
+  open
+  wait 800
+  # cover, like, device chip, scrubber (no strip), then three 10 s seeks
+  key ctrl+Tab
+  wait 250
+  key ctrl+Tab
+  wait 250
+  key ctrl+Tab
+  wait 250
+  key ctrl+Tab
+  wait 250
+  key Right
+  wait 200
+  key Right
+  wait 200
+  key Right
+
+scene key-hints
+  lyricStrip false
+  open
+  wait 800
+  # Alt held down (released after the shot)
+  hold alt
+
+# The mock's callouts around the island (accessible names) are an annotation; the island is driven.
+scene screen-reader
+  set {"progressMs": 72000}
+  open

@@ -1,0 +1,128 @@
+# Driver steps for the "Queue and devices" scenes (scenes/queue-devices.js); format in
+# now-playing.steps. The mock's openQueue clicks the player's queue button (x 1060, y 156).
+
+scene queue
+  lyricStrip false
+  open
+  wait 600
+  move 1060 156
+  click
+  wait 300
+  # a Spotify row first, then the first "Queued by you" row, hover pinned
+  move 1280 356
+  wait 900
+  move 1280 228
+
+scene queue-add
+  lyricStrip false
+  open
+  wait 600
+  search neon
+  wait 300
+  key Down
+  wait 400
+  key shift+Return
+
+scene queue-reorder
+  lyricStrip false
+  set {"queue": {"fromYou": ["girassol-2", "paper-satellites-3", "neon-coast-2"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
+  open
+  wait 600
+  move 1060 156
+  click
+  # the third queued row, then its grip dragged up two rows less 14 px (324 to 242), held down
+  move 1280 324
+  wait 500
+  move 1026 324
+  wait 200
+  press
+  move 1026 304
+  move 1026 284
+  move 1026 264
+  move 1026 250
+  move 1026 242
+
+scene queue-remove
+  lyricStrip false
+  set {"queue": {"fromYou": ["girassol-2", "paper-satellites-3", "neon-coast-2"], "next": ["correnteza-2", "correnteza-3", "correnteza-4", "correnteza-5", "correnteza-6", "correnteza-7"]}}
+  open
+  wait 600
+  move 1060 156
+  click
+  wait 300
+  # the second queued row, then its remove button
+  move 1280 276
+  wait 400
+  move 1538 276
+  click
+  wait 400
+  park
+
+scene queue-empty
+  lyricStrip false
+  set {"track": null, "isPlaying": false, "progressMs": 0, "queue": {"fromYou": [], "next": []}}
+  open
+  wait 600
+  browse queue
+
+scene devices-open
+  lyricStrip false
+  open
+  wait 600
+  # the device chip
+  move 1133 80
+  click
+  wait 500
+  park
+
+scene devices-transfer
+  lyricStrip false
+  open
+  wait 600
+  move 1133 80
+  click
+  wait 500
+  # "Telefone" in the drawer
+  move 1227 310
+  wait 300
+  click
+  wait 1000
+  park
+
+scene devices-remote
+  lyricStrip false
+  set {"active": "phone", "volume": 40}
+  open
+  wait 600
+  move 1133 80
+  wait 400
+  # the volume bar at 0.4, hover pinned
+  move 1497 156
+
+scene devices-none
+  lyricStrip false
+  set {"devices": [], "active": "", "track": null, "isPlaying": false, "progressMs": 0}
+  open
+  wait 600
+  # the first resume button; with no device it opens the drawer
+  move 1097 152
+  click
+  devices true
+  wait 500
+  park
+
+scene devices-keyboard
+  lyricStrip false
+  open
+  wait 600
+  key ctrl+d
+  wait 600
+  key Down
+  wait 200
+  key Down
+  wait 200
+  key Down
+  wait 200
+  key Down
+  wait 200
+  key Up

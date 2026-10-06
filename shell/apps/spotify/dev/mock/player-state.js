@@ -1,194 +1,186 @@
-// Mock Spotify playback: scenario, devices, the play cursor and its commands.
+// Mock Spotify account and playback store: the design mock's store.js fields, scenarios and the play clock.
 .pragma library
 .import "catalog.js" as Catalog
-.import "responses.js" as Responses
+.import "objects.js" as Objects
 
-var scenario = "playing";
+// One store, like the design mock's Store: account and network flags, the
+// playback cursor and the device list. Routes read it; set() and
+// setScenario() (dev IPC `spotifydev set|scenario`) change it.
+//
+//   auth           unconfigured | signedOut | authorizing | ready (the IPC mirrors it to Spotify.mockAuth)
+//   authReason     "" | "expired": every request answers 401 invalid_grant
+//   premium        false: player commands answer 403 PREMIUM_REQUIRED
+//   online         false: every request fails with status 0
+//   stateKnown     false: GET /me/player never answers
+//   rateLimited    true: every request answers 429 with Retry-After `retryAfter`
+//   errors         { "<path prefix>": status }: matching GETs answer that status
+//   hold           ["<path prefix>" | "*"]: matching GETs never answer
+//   latency        ms a GET takes (the IPC mirrors it to Spotify.mockLatency)
+//   track, isPlaying, progressMs, shuffle, repeat, liked, context
+//   devices, active (device id or ""), volume
+//   queue          { next: [ids] Spotify's next items, sent: [ids] POSTed by Isla, fromYou: [ids] Isla's list }
 
-var devices = [
-    { id: "dev-island", name: "Isla", type: "Computer", is_active: true, is_restricted: false, supports_volume: true, volume_percent: 62 },
-    { id: "dev-phone", name: "Pixel 8", type: "Smartphone", is_active: false, is_restricted: false, supports_volume: true, volume_percent: 40 },
-    { id: "dev-speaker", name: "Living room", type: "Speaker", is_active: false, is_restricted: false, supports_volume: true, volume_percent: 25 }
-];
+var store = defaults();
 
-// Playback: a list of track ids and a cursor, like a context being played.
-var player = {
-    list: Catalog.albumTracks("currents").map(function (t) { return t.id; }),
-    index: 0,
-    context: { type: "album", uri: "spotify:album:currents" },
-    queued: [],
-    playing: true,
-    positionMs: 74000,
-    since: Date.now(),
-    shuffle: false,
-    repeat: "off"
-};
-
-function setScenario(name) {
-    scenario = name;
-    var activeDevice = name === "playing" || name === "paused" || name === "premium";
-    devices.forEach(function (d) { d.is_active = activeDevice && d.id === "dev-island"; });
-    player.playing = name === "playing";
-    player.positionMs = 74000;
-    player.since = Date.now();
+function copyDevices() {
+    return Catalog.devices.map(function (d) { return Object.assign({}, d); });
 }
 
-function scenarioIs(name) {
-    return scenario === name;
+function defaults() {
+    return {
+        auth: "ready", authReason: "", premium: true, online: true, stateKnown: true,
+        rateLimited: false, retryAfter: 30, errors: {}, hold: [], latency: 160,
+        track: Catalog.now.track, isPlaying: true, positionMs: Catalog.now.progressMs, since: Date.now(),
+        shuffle: false, repeat: "off", liked: false, context: Catalog.now.context,
+        devices: copyDevices(), active: Catalog.now.device, volume: 62,
+        queue: { next: Catalog.queueNext.slice(), sent: [], fromYou: Catalog.queuedByYou.slice() },
+        history: [], likedList: Catalog.liked.slice()
+    };
+}
+
+function reset() {
+    store = defaults();
+}
+
+function durationOf(id) {
+    var it = id ? Objects.item(id) : null;
+    return it ? it.duration_ms : 0;
 }
 
 function position() {
-    var p = player.positionMs + (player.playing ? Date.now() - player.since : 0);
-    var t = currentTrack();
-    if (t && p >= t.duration_ms) {
-        advance(1);
+    var p = store.positionMs + (store.isPlaying && store.track ? Date.now() - store.since : 0);
+    var d = durationOf(store.track);
+    if (store.track && p >= d) {
+        advance();
         return position();
     }
     return p;
 }
 
 function freeze() {
-    player.positionMs = position();
-    player.since = Date.now();
+    store.positionMs = position();
+    store.since = Date.now();
 }
 
-function currentTrack() {
-    return Catalog.trackById(player.list[player.index]);
+function seekTo(ms) {
+    store.positionMs = Math.max(0, ms);
+    store.since = Date.now();
 }
 
-function advance(dir) {
-    if (dir > 0 && player.queued.length > 0)
-        player.list.splice(player.index + 1, 0, player.queued.shift());
-    player.index = player.index + dir;
-    if (player.index >= player.list.length)
-        player.index = player.repeat === "off" ? player.list.length - 1 : 0;
-    if (player.index < 0)
-        player.index = 0;
-    player.positionMs = 0;
-    player.since = Date.now();
+// Moves to `id` (or nothing), remembering the current one for previous.
+function load(id) {
+    if (store.track)
+        store.history.push(store.track);
+    store.track = id || null;
+    store.liked = !!id && store.likedList.indexOf(id) >= 0;
+    seekTo(0);
+}
+
+// Next: what Isla sent with POST /me/player/queue first, then Spotify's
+// next items; the end of the queue stops playback at 0.
+function advance() {
+    var id = store.queue.sent.shift() || store.queue.next.shift();
+    if (!id) {
+        store.isPlaying = false;
+        seekTo(0);
+        return;
+    }
+    load(id);
 }
 
 function activeDevice() {
-    for (var i = 0; i < devices.length; i++)
-        if (devices[i].is_active)
-            return devices[i];
+    for (var i = 0; i < store.devices.length; i++)
+        if (store.devices[i].id === store.active)
+            return store.devices[i];
     return null;
 }
 
 function deviceById(id) {
-    return devices.filter(function (d) { return d.id === id; })[0];
+    return store.devices.filter(function (d) { return d.id === id; })[0] || null;
 }
 
 function activate(device) {
-    devices.forEach(function (d) { d.is_active = d === device; });
+    store.active = device ? device.id : "";
+    if (device && device.supportsVolume !== false)
+        store.volume = device.volume;
 }
 
-// The device a command targets: `deviceId` (made active) or the active one.
-function commandDevice(deviceId) {
-    if (!deviceId)
-        return activeDevice();
-    var device = deviceById(deviceId) || null;
-    if (device)
-        activate(device);
-    return device;
-}
-
-// GET /me/player: 204 while no device is active.
-function snapshot() {
-    var d = activeDevice();
-    if (!d)
-        return Responses.noContent();
-    var t = currentTrack();
-    return Responses.ok({
-        device: d, shuffle_state: player.shuffle, repeat_state: player.repeat, timestamp: Date.now(),
-        context: player.context, progress_ms: position(), is_playing: player.playing,
-        item: t, currently_playing_type: "track" });
-}
-
-function queueView() {
-    var cur = activeDevice() ? currentTrack() : null;
-    var upcoming = player.queued.map(Catalog.trackById).concat(player.list.slice(player.index + 1).map(Catalog.trackById));
-    return Responses.ok({ currently_playing: cur, queue: activeDevice() ? upcoming.slice(0, 20) : [] });
-}
-
-// PUT /me/player: moves playback to `body.device_ids[0]`.
-function transfer(body) {
-    var target = deviceById(body.device_ids[0]);
-    if (!target)
-        return Responses.error(404, "Device not found");
-    activate(target);
-    if (body.play)
-        player.playing = true;
-    player.since = Date.now();
-    return Responses.noContent();
-}
-
-function contextTracks(kind, id) {
-    switch (kind) {
-    case "album":
-        return Catalog.albumTracks(id);
-    case "playlist":
-        return (Catalog.playlistById(id) || { tracks: [] }).tracks;
-    case "artist":
-        return Catalog.tracks.filter(function (t) { return t.artists[0].id === id; });
-    case "collection":
-        return Catalog.liked;
-    default:
-        return [];
+var setters = {
+    // Like the design mock's Store.reset: the liked flag only changes when given.
+    track: function (v) { store.track = v || null; seekTo(0); },
+    progressMs: function (v) { seekTo(v); },
+    context: function (v) { store.context = v && typeof v === "object" ? v.uri : v || null; },
+    isPlaying: function (v) { freeze(); store.isPlaying = !!v; },
+    // The design mock's device shape works too: `active: true` marks the active one.
+    devices: function (v) {
+        store.devices = v.map(function (d) { return Object.assign({ volume: 50, supportsVolume: true, restricted: false }, d); });
+        var on = store.devices.filter(function (d) { return d.active === true; })[0];
+        activate(on || deviceById(store.active));
+    },
+    active: function (v) { activate(deviceById(v)); },
+    volume: function (v) { store.volume = v; var d = activeDevice(); if (d) d.volume = v; },
+    queue: function (v) {
+        if (v.next)
+            store.queue.next = v.next.slice();
+        if (v.fromYou)
+            store.queue.fromYou = v.fromYou.slice();
+        if (v.sent)
+            store.queue.sent = v.sent.slice();
     }
-}
-
-// Loads a context uri into the cursor; an error reply if it has no tracks.
-function loadContext(uri) {
-    var parts = uri.split(":");
-    var kind = parts[1] === "user" ? "collection" : parts[1];
-    var list = contextTracks(kind, parts[parts.length - 1]);
-    if (list.length === 0)
-        return Responses.error(404, "Context not found");
-    player.list = list.map(function (t) { return t.id; });
-    player.context = { type: kind, uri: uri };
-    return null;
-}
-
-// Puts the cursor where the play request's `offset` and `position_ms` say.
-function seekStart(body) {
-    player.index = 0;
-    if (body.offset && body.offset.position !== undefined)
-        player.index = body.offset.position;
-    if (body.offset && body.offset.uri) {
-        var at = player.list.indexOf(body.offset.uri.split(":").pop());
-        player.index = Math.max(0, at);
-    }
-    player.positionMs = body.position_ms || 0;
-}
-
-// Starts playback the way PUT /me/player/play does: a context with an
-// optional offset, or a list of uris.
-function play(body) {
-    body = body || {};
-    if (body.context_uri) {
-        var failed = loadContext(body.context_uri);
-        if (failed)
-            return failed;
-    } else if (body.uris) {
-        player.list = body.uris.map(function (u) { return u.split(":").pop(); });
-        player.context = null;
-    }
-    if (body.context_uri || body.uris)
-        seekStart(body);
-    player.playing = true;
-    player.since = Date.now();
-    return Responses.noContent();
-}
-
-// The other /me/player/<name> commands, run on a frozen position.
-var commands = {
-    pause: function () { player.playing = false; },
-    next: function () { advance(1); },
-    previous: function () { advance(position() > 3000 ? 0 : -1); },
-    seek: function (query) { player.positionMs = parseInt(query.position_ms); },
-    volume: function (query, device) { device.volume_percent = parseInt(query.volume_percent); },
-    shuffle: function (query) { player.shuffle = query.state === "true"; },
-    repeat: function (query) { player.repeat = query.state; },
-    queue: function (query) { player.queued.push(query.uri.split(":").pop()); }
 };
+
+// Fields applied first, in this order: devices before the active one, the
+// track before its position, the active device before an explicit volume.
+var first = ["devices", "track", "active", "volume"];
+
+function rank(key) {
+    var i = first.indexOf(key);
+    return i < 0 ? first.length : i;
+}
+
+// Merges `patch` into the store; track, position and devices keep the clock and the device list consistent.
+function set(patch) {
+    freeze();
+    Object.keys(patch).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (k) {
+        if (setters[k])
+            setters[k](patch[k]);
+        else
+            store[k] = patch[k];
+    });
+}
+
+// Named situations, each from a fresh store (the old names keep working).
+var scenarios = {
+    playing: {},
+    paused: { isPlaying: false },
+    idle: { active: "" },
+    noDevice: { devices: [], active: "" },
+    premium: { premium: false },
+    nothing: { track: null, isPlaying: false, progressMs: 0 },
+    episode: { track: "varanda-112", progressMs: 1234000, context: "spotify:show:varanda" },
+    connecting: { stateKnown: false },
+    offline: { online: false },
+    rateLimited: { rateLimited: true },
+    expired: { authReason: "expired", auth: "signedOut" },
+    remote: { active: "phone" }
+};
+
+// A scenario name, or a JSON object of store fields merged into the current store.
+function setScenario(name) {
+    var text = String(name || "").trim();
+    if (text.charAt(0) === "{") {
+        set(JSON.parse(text));
+        return;
+    }
+    reset();
+    if (scenarios[text])
+        set(scenarios[text]);
+}
+
+// The store as JSON for the dev IPC (position resolved now).
+function dump() {
+    var s = Object.assign({}, store, { progressMs: Math.round(position()) });
+    delete s.positionMs;
+    delete s.since;
+    return s;
+}

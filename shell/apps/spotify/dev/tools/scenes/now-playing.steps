@@ -1,0 +1,126 @@
+# Driver steps for the "Now playing" scenes (scenes/now-playing.js in the design mock).
+# Format (read by tools/lib.sh): `scene <id> [monitor]`, then one step per line: `set <json>`
+# (mock store patch), an IPC verb (open, present lyrics, browse home, search text, page kind arg,
+# devices true, lyrics hang, ...), `vkey <name>` (IPC key), `move X Y` (layout coordinates),
+# `park`, `click`, `press`, `release`, `scroll DY`, `key COMBO`, `type TEXT`, `hold MODS`,
+# `focus MONITOR`, `wait MS`; or `deferred <reason>`. Every scene starts closed, reset, parked.
+# `clock <ms|off>` is the position re-set right before the shot (the mock backend's clock runs;
+# default: the last progressMs the steps set, else 65900); off when the steps seek themselves.
+# The trigger (frames.sh) is the last step that is not park or wait. Coordinates are the mock's
+# element centers in static mode (the island spans x 990..1570 on DP-2).
+
+scene now-playing
+  lyricStrip false
+  open
+
+scene now-playing-strip
+  set {"progressMs": 43500}
+  open
+
+scene now-playing-paused
+  lyricStrip false
+  set {"isPlaying": false}
+  open
+  wait 600
+  # the play disc, hover pinned
+  move 1280 156
+
+scene now-playing-episode
+  lyricStrip false
+  set {"track": "varanda-112", "progressMs": 1234000, "context": "spotify:show:varanda"}
+  open
+
+scene now-playing-nothing
+  set {"track": null, "isPlaying": false, "progressMs": 0}
+  open
+
+scene now-playing-connecting
+  set {"stateKnown": false, "track": null, "isPlaying": false, "progressMs": 0, "hold": ["/me/player"]}
+  open
+
+scene scrub-hover
+  lyricStrip false
+  open
+  wait 600
+  # the scrubber at 0.62
+  move 1334 114
+
+scene scrub-drag
+  set {"progressMs": 30000}
+  open
+  wait 600
+  # the scrubber (strip layout) from 0.12 to 0.26, held down
+  move 1108 152
+  press
+  move 1124 152
+  move 1140 152
+  move 1156 152
+  move 1172 152
+
+scene volume
+  lyricStrip false
+  set {"volume": 62}
+  open
+  wait 600
+  # the volume bar at 0.62, then three wheel steps up (62 to 77)
+  move 1517 156
+  scroll -1
+  wait 160
+  scroll -1
+  wait 160
+  scroll -1
+
+scene volume-muted
+  lyricStrip false
+  set {"volume": 62}
+  open
+  wait 500
+  # the mute button, hover pinned
+  move 1442 156
+  click
+
+scene shuffle-repeat
+  lyricStrip false
+  open
+  wait 600
+  # shuffle on, repeat twice (off, context, track), hover left on repeat
+  move 1172 156
+  click
+  move 1388 156
+  click
+  wait 300
+  click
+
+scene like-toggle
+  lyricStrip false
+  set {"liked": false}
+  open
+  wait 600
+  # the heart after the title
+  move 1212 28
+  click
+  park
+
+scene notice-error
+  lyricStrip false
+  open
+  wait 600
+  notice "O Spotify não respondeu. Tente de novo." error
+
+scene mini-player
+  open
+  wait 700
+  key Tab
+  wait 500
+  # over the mini player's titles
+  move 1162 412
+
+scene track-change
+  clock 0
+  set {"progressMs": 248000}
+  open
+  wait 800
+  # next (strip layout)
+  move 1338 194
+  click
+  park

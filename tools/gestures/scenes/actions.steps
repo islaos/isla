@@ -76,7 +76,7 @@ wait 900
 # Início rows: Editar glances, Não perturbe, Fixar a pílula expandida, Notificações, Configurações da ilha.
 scene settings
 ipc isladevstate setPref hover '"expand"'
-ipc isladevstate setPref expandWith '["media","event","weather"]'
+ipc isladevstate setPref expandWith 'media event weather'
 move @pill
 wait 600
 click right

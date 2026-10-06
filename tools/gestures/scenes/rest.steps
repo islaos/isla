@@ -8,7 +8,7 @@ wait 900
 
 scene hover-custom
 ipc isladevstate setPref hover '"expand"'
-ipc isladevstate setPref expandWith '["media","event","weather"]'
+ipc isladevstate setPref expandWith 'media event weather'
 move @pill
 wait 900
 

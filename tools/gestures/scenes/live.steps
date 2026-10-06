@@ -79,11 +79,11 @@ wait 1200
 scene meet-presala
 ipc isladevmeet phase arrive
 wait 900
-ipc isladevmeet phase wait
+ipc isladevmeet phase -- wait
 wait 1200
 
 scene meet-start
-ipc isladevmeet phase wait
+ipc isladevmeet phase -- wait
 wait 900
 ipc isladevmeet phase start
 wait 1200
@@ -95,7 +95,7 @@ ipc isladevmeet phase late
 wait 1200
 
 scene meet-incall
-ipc isladevmeet phase wait
+ipc isladevmeet phase -- wait
 wait 900
 ipc isladevmeet phase call
 wait 1200
@@ -119,7 +119,7 @@ ipc isladevmeet phase arrive
 wait 900
 ipc isladevbubble detach DP-2 meeting
 wait 900
-ipc isladevmeet phase wait
+ipc isladevmeet phase -- wait
 wait 1200
 move @bubble:meeting
 wait 400

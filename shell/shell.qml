@@ -93,7 +93,7 @@ ShellRoot {
         }
 
         // The glance carousel of the focused monitor (gestures SPEC 7):
-        // Super+Alt+Left/Right.
+        // Super+Alt+[ and Super+Alt+].
         function glanceNext(): void {
             Decks.focused()?.step(1);
         }

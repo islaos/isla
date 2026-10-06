@@ -176,16 +176,6 @@ Scope {
         return "playing";
     }
 
-    function addToQueue(row) {
-        if (!ready || !row || !row.uri)
-            return;
-        commands.command("POST", "/me/player/queue", { uri: row.uri }, null, ok => {
-            if (ok)
-                controls.commands.say("Added \u201c" + row.title + "\u201d to the queue");
-            return false;
-        });
-    }
-
     // No API jumps into the queue, so skip forward one track at a time.
     function skipTo(count) {
         if (count <= 0)

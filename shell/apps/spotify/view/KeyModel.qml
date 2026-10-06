@@ -46,8 +46,6 @@ QtObject {
             stepBack(inField);
             return true;
         }
-        if (focusedKey(event))
-            return true;
         if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
             if (mode === "browse")
                 browser.cycleSection(event.key === Qt.Key_Backtab || (event.modifiers & Qt.ShiftModifier) ? -1 : 1);
@@ -204,15 +202,6 @@ QtObject {
         if (focused)
             home.forceActiveFocus();
         return focused;
-    }
-
-    // Enter or Space on a focused control that does not take them itself.
-    function focusedKey(event) {
-        const press = event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space;
-        if (!press || !player.strip.activeFocus)
-            return false;
-        view.present("lyrics");
-        return true;
     }
 
     function stepBack(inField) {

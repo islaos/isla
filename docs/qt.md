@@ -77,6 +77,32 @@ of them is under 90% of the monitor's rate: the basic loop logs
 Quickshell with `QSG_INFO=1` (`threaded render loop` or
 `basic render loop`).
 
+## Drags over the web views
+
+QtWebEngine answers a drag move over a web view only once the page's
+renderer has: `QQuickWebEngineView::dragMoveEvent` calls
+`WebContentsAdapter::updateDragPosition`, which sends `DragTargetDragOver`
+and then spins Chromium's tasks on the GUI thread until the renderer's
+`UpdateDragOperation` comes back, for at most 3 s
+(`waitForUpdateDragActionCalled` in `src/core/web_contents_adapter.cpp`,
+which logs `updateDragAction was not called within 3000 ms`). On Wayland
+every pointer motion of a drag reaches the app as its own synchronous
+move (`QWaylandDataDevice::data_device_motion`), so a page whose renderer
+is busy or hung during a drag (a link, an image, text or a file dragged
+over WhatsApp or Slack) stalled the whole shell 3 s per motion, with no
+other event handled in between. The render loop plays no part: the
+sandbox reproduces it on Mesa with a page that blocks in `dragover`.
+
+Quickshell's patch (`packages/quickshell-webengine`) adds an application
+event filter, the drag guard: it times each move a web view handles, and
+a view that took 250 ms or more gets no more moves (nothing over it
+accepts the drag) until the drag leaves it, enters it again or drops on
+it, where the drop becomes a leave. A hung page now costs one stall of at
+most 3 s per entry, logged as `quickshell.webdrag: A web page took ... ms
+to answer a drag`; a healthy page answers in a few milliseconds and drags
+in, out of and within it work as before. Taking the 3 s out entirely needs
+a QtWebEngine patch, which means a Chromium build.
+
 ## The pin
 
 Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the

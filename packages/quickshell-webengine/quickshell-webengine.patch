@@ -1,14 +1,17 @@
 diff --git a/src/launch/CMakeLists.txt b/src/launch/CMakeLists.txt
-index 4db11bf..d0baab7 100644
+index 4db11bf..aee10ff 100644
 --- a/src/launch/CMakeLists.txt
 +++ b/src/launch/CMakeLists.txt
-@@ -1,4 +1,5 @@
+@@ -1,14 +1,16 @@
  find_package(CLI11 CONFIG REQUIRED)
 +find_package(Qt6 REQUIRED COMPONENTS WebEngineQuick)
  
  qt_add_library(quickshell-launch STATIC
  	parsecommand.cpp
-@@ -8,7 +9,7 @@ qt_add_library(quickshell-launch STATIC
+ 	command.cpp
+ 	launch.cpp
+ 	main.cpp
++	webdragguard.cpp
  )
  
  target_link_libraries(quickshell-launch PRIVATE
@@ -18,7 +21,7 @@ index 4db11bf..d0baab7 100644
  
  qs_add_pchset(launch
 diff --git a/src/launch/launch.cpp b/src/launch/launch.cpp
-index 71d9983..610139d 100644
+index 71d9983..26c13e6 100644
 --- a/src/launch/launch.cpp
 +++ b/src/launch/launch.cpp
 @@ -15,6 +15,7 @@
@@ -29,7 +32,15 @@ index 71d9983..610139d 100644
  #include <unistd.h>
  
  #include "../core/common.hpp"
-@@ -82,6 +83,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+@@ -26,6 +27,7 @@
+ #include "../ipc/ipc.hpp"
+ #include "build.hpp"
+ #include "launch_p.hpp"
++#include "webdragguard.hpp"
+ 
+ #if CRASH_HANDLER
+ #include "../crash/handler.hpp"
+@@ -82,6 +84,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
  		QString dataDir;
  		QString stateDir;
  		QString cacheDir;
@@ -37,7 +48,7 @@ index 71d9983..610139d 100644
  	} pragmas;
  
  	auto stream = QTextStream(&file);
-@@ -108,6 +110,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+@@ -108,6 +111,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
  				if (isDefaultEnv) pragmas.defaultEnv.insert(var, val);
  				else pragmas.envOverrides.insert(var, val);
  			} else if (pragma == "UseQApplication") pragmas.useQApplication = true;
@@ -45,7 +56,7 @@ index 71d9983..610139d 100644
  			else if (pragma == "NativeTextRendering") pragmas.nativeTextRendering = true;
  			else if (pragma == "IgnoreSystemSettings") pragmas.desktopSettingsAware = false;
  			else if (pragma == "RespectSystemStyle") pragmas.useSystemStyle = true;
-@@ -282,7 +285,10 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+@@ -282,7 +286,10 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
  	delete coreApplication;
  
  	QGuiApplication* app = nullptr;
@@ -57,3 +68,134 @@ index 71d9983..610139d 100644
  
  	if (pragmas.useQApplication) {
  		app = new QApplication(qArgC, argv);
+@@ -291,6 +298,7 @@ int launch(const LaunchArgs& args, char** argv, QCoreApplication* coreApplicatio
+ 	}
+ 
+ 	QGuiApplication::setDesktopFileName(appId);
++	if (pragmas.useWebEngine) installWebDragGuard(app);
+ 
+ 	if (args.debugPort != -1) {
+ 		QQmlDebuggingEnabler::enableDebugging(true);
+diff --git a/src/launch/webdragguard.cpp b/src/launch/webdragguard.cpp
+new file mode 100644
+index 0000000..9c9859f
+--- /dev/null
++++ b/src/launch/webdragguard.cpp
+@@ -0,0 +1,100 @@
++#include "webdragguard.hpp"
++
++#include <qcoreapplication.h>
++#include <qelapsedtimer.h>
++#include <qevent.h>
++#include <qlogging.h>
++#include <qloggingcategory.h>
++#include <qnamespace.h>
++#include <qobject.h>
++#include <qpointer.h>
++#include <qtypes.h>
++
++namespace qs::launch {
++
++namespace {
++
++Q_STATIC_LOGGING_CATEGORY(logWebDrag, "quickshell.webdrag", QtWarningMsg);
++
++// QtWebEngine answers a drag move over a web view only once the page's
++// renderer has (WebContentsAdapter::updateDragPosition, which spins
++// Chromium's tasks on the GUI thread for up to 3 s waiting for it). Wayland
++// hands every pointer motion of a drag to the app as its own move, at
++// once, so a busy or hung renderer stalls the whole shell 3 s per motion,
++// with no end in sight while the pointer keeps moving.
++//
++// A move that takes longer than this marks the view stalled: until the drag
++// leaves the view, enters it again or drops on it, its moves are refused
++// without reaching it, so nothing over the page accepts the drag, and a drop
++// becomes a leave. One stall per entry is the most a page can cost; a
++// healthy renderer answers in a few milliseconds.
++constexpr qint64 STALL_MS = 250;
++
++class WebDragGuard: public QObject {
++public:
++	explicit WebDragGuard(QObject* parent): QObject(parent) {}
++
++	bool eventFilter(QObject* watched, QEvent* event) override {
++		switch (event->type()) {
++		case QEvent::DragEnter:
++		case QEvent::DragMove:
++		case QEvent::DragLeave:
++		case QEvent::Drop: break;
++		default: return false;
++		}
++		if (!watched->inherits("QQuickWebEngineView")) return false;
++
++		switch (event->type()) {
++		case QEvent::DragMove: return this->move(watched, static_cast<QDragMoveEvent*>(event));
++		case QEvent::Drop: return this->drop(watched, static_cast<QDropEvent*>(event));
++		default:
++			// A new entry or a leave: the next move asks the page again.
++			if (this->stalled == watched) this->stalled = nullptr;
++			return false;
++		}
++	}
++
++private:
++	bool move(QObject* view, QDragMoveEvent* event) {
++		if (this->stalled == view) {
++			refuse(event);
++			return true;
++		}
++
++		QElapsedTimer timer;
++		timer.start();
++		view->event(event);
++		const auto elapsed = timer.elapsed();
++
++		if (elapsed >= STALL_MS) {
++			qCWarning(logWebDrag) << "A web page took" << elapsed
++			                      << "ms to answer a drag; refusing the drag over it until it leaves.";
++			this->stalled = view;
++			refuse(event);
++		}
++		return true;
++	}
++
++	bool drop(QObject* view, QDropEvent* event) {
++		if (this->stalled != view) return false;
++		this->stalled = nullptr;
++		// Ends the page's drag state without waiting on it.
++		QDragLeaveEvent leave;
++		view->event(&leave);
++		refuse(event);
++		return true;
++	}
++
++	static void refuse(QDropEvent* event) {
++		event->setDropAction(Qt::IgnoreAction);
++		event->ignore();
++	}
++
++	QPointer<QObject> stalled;
++};
++
++} // namespace
++
++void installWebDragGuard(QCoreApplication* app) { app->installEventFilter(new WebDragGuard(app)); }
++
++} // namespace qs::launch
+diff --git a/src/launch/webdragguard.hpp b/src/launch/webdragguard.hpp
+new file mode 100644
+index 0000000..8e946b7
+--- /dev/null
++++ b/src/launch/webdragguard.hpp
+@@ -0,0 +1,11 @@
++#pragma once
++
++class QCoreApplication;
++
++namespace qs::launch {
++
++// Keeps a slow or hung web page from freezing the GUI thread during a drag:
++// see webdragguard.cpp.
++void installWebDragGuard(QCoreApplication* app);
++
++} // namespace qs::launch

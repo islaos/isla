@@ -31,9 +31,13 @@ Activity {
     Connections {
         target: view.deck
 
+        // Deck.open() sets openEntry before openView: catch both.
         function onOpenEntryChanged() {
             if (view.deck.openView === "glance" && view.deck.openEntry)
                 view.entry = view.deck.openEntry;
+        }
+        function onOpenViewChanged() {
+            onOpenEntryChanged();
         }
     }
 

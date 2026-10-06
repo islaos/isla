@@ -26,7 +26,7 @@ Item {
     property real ringWidth: 2
     property bool breathing: true
     property bool muted: false
-    property color cutout: Theme.pill
+    property color cutout: Theme.sheet
     // 0..1 while the ring breathes.
     property real spread: 0
     property int halos: 0
@@ -59,7 +59,7 @@ Item {
             radius: width / 2
             color: "transparent"
             border.width: 2
-            border.color: CallStyle.green
+            border.color: Theme.successFill
             scale: 1 + 0.45 * eased
             opacity: 0.75 * (1 - eased)
         }
@@ -75,7 +75,7 @@ Item {
         radius: width / 2
         color: "transparent"
         border.width: avatar.ringWidth + avatar.spread
-        border.color: Qt.alpha(CallStyle.green, 1 - 0.4 * avatar.spread)
+        border.color: Qt.alpha(Theme.successFill, 1 - 0.4 * avatar.spread)
     }
 
     SequentialAnimation on spread {
@@ -124,6 +124,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(avatar.size >= 26 ? Math.round(avatar.size * 0.37) : 9)
             font.weight: Font.Bold
+            // On the name's identity gradient (the same in every theme), not on a surface.
             color: Qt.rgba(1, 1, 1, 0.92)
             renderType: Theme.textRendering
         }
@@ -171,7 +172,7 @@ Item {
             Glyph {
                 anchors.centerIn: parent
                 size: 10
-                color: "#ffffff"
+                color: Theme.inkOnDanger
                 text: CallStyle.microphoneOff
             }
         }

@@ -3,10 +3,10 @@
 /* --- Rows ------------------------------------------------------------------
  * Slack's 48px full-width bands (card fill and a hard-coded rule under
  * each) become 40px pill rows in the 8px gutter (lists.css draws the
- * states). The sticky wrapper keeps black so messages scroll under it. */
+ * states). The sticky wrapper keeps the sheet so messages scroll under it. */
 
 html.isla-client .p-unreads_view .c-virtual_list__item--sticky {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 html.isla-client .p-unreads_view [data-qa="unreads_view_header"] {
@@ -36,7 +36,7 @@ html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_to
   height: 20px !important;
   margin: 0 !important;
   background: transparent !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   transition: transform 220ms var(--isla-out-cubic) !important;
 }
 
@@ -59,7 +59,7 @@ html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--co
 html.isla-client [data-qa="all_unreads_header_channel_name"],
 html.isla-client [data-qa="all_unreads_header_channel_name"] .c-channel_entity__name {
   min-width: 0 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   text-decoration: none !important;
 }
@@ -73,7 +73,7 @@ html.isla-client [data-qa="all_unreads_header_channel_name"] .c-base_inline_enti
   height: 20px !important;
   margin: 0 10px 0 0 !important;
   vertical-align: middle !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 html.isla-client [data-qa="all_unreads_header_channel_name"] .c-inline_channel_icon svg {
@@ -90,13 +90,13 @@ html.isla-client [data-qa="all_unreads_header_channel_name"] .c-base_inline_enti
 /* The count at the right: 12px faint, the new messages dot in the accent. */
 html.isla-client [data-qa="all_unreads_header_new_msgs"] {
   margin-left: auto !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
   text-decoration: none !important;
 }
 
 html.isla-client [data-qa="all_unreads_header_new_msgs"] .c-icon {
-  color: var(--isla-primary) !important;
+  color: var(--isla-accent) !important;
 }
 
 /* Expanded: the group's buttons (mark read, more) stay shown. */
@@ -170,7 +170,7 @@ html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view_
   padding: 0 10px 0 12px !important;
   border-radius: var(--isla-r-chip) !important;
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
   transition: background var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
@@ -183,13 +183,13 @@ html.isla-client [data-qa="sorting-menu"] .p-unreads_view__list_control_button {
 }
 
 html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button:is(:hover, [aria-expanded="true"]) {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button svg {
   width: 16px !important;
   height: 16px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button::before {
@@ -197,7 +197,7 @@ html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view_
   flex: none;
   width: 15px;
   height: 15px;
-  background: var(--isla-dim);
+  background: var(--isla-ink-dim);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M4.5 8h7M7 12h2' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
@@ -233,7 +233,7 @@ html.isla-client :is([data-qa="unreads_view_footer"] .c-button, [data-qa="all_un
 }
 
 html.isla-client [data-qa="unreads_view_footer"] .c-button:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client [data-qa="unreads_view_footer"] .c-button[disabled] {
@@ -265,7 +265,7 @@ html.isla-client .p-unreads_view__empty__message {
   gap: 1px !important;
   max-width: 360px !important;
   margin: 0 0 20px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 14px !important;
   font-weight: 400 !important;
   line-height: 1.45 !important;
@@ -292,12 +292,12 @@ html.isla-client .p-unreads_view__empty__message::after {
   left: calc(50% - 21px);
   width: 42px;
   height: 42px;
-  background: var(--isla-dim);
+  background: var(--isla-ink-dim);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8.5 4 11.5 10 4.5M7.5 11 8 11.5 15 4.5' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 html.isla-client .p-unreads_view__empty__message [aria-hidden="true"]::first-line {
-  color: var(--isla-on-surface);
+  color: var(--isla-ink);
   font-size: 18px;
   font-weight: 700;
   line-height: 43px;
@@ -305,8 +305,8 @@ html.isla-client .p-unreads_view__empty__message [aria-hidden="true"]::first-lin
 
 html.isla-client .p-unreads_view__empty .c-button {
   border: 0 !important;
-  background: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 /* With nothing left, the filter and sort controls become 30px round ghost

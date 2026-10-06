@@ -50,7 +50,7 @@ html.isla-client .p-r_member_profile_section_header {
 html.isla-client .p-r_member_profile_section:has(.p-r_member_profile_section_header) > .p-r_member_profile_section_content {
   padding: 4px !important;
   border-radius: var(--isla-r-group) !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
 }
 
 /* Identity: name 22/700, title and pronunciation 14 dim, status 14,
@@ -67,14 +67,14 @@ html.isla-client .p-r_member_profile__name__text {
 
 html.isla-client .p-r_member_profile__name ~ :is(.p-r_member_profile__subtitle, .break_word) {
   margin-top: 2px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 14px !important;
   line-height: 1.35 !important;
 }
 
 html.isla-client .p-r_member_profile__name ~ .margin_top_75 {
   margin-top: 10px !important;
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
 }
 
@@ -103,7 +103,7 @@ html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50:
 html.isla-client .p-flexpane [data-qa="member_profile_field__local_time"] {
   align-items: center !important;
   gap: 6px !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 13px !important;
 }
 
@@ -143,7 +143,7 @@ html.isla-client .p-r_member_profile__buttons .c-button {
 }
 
 html.isla-client .p-r_member_profile__buttons .c-button:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .p-r_member_profile__buttons .c-button:not([data-qa="member_profile_message_btn"], [data-qa="member_profile_huddle_btn"]) {
@@ -175,7 +175,7 @@ html.isla-client .p-rimeto_member_profile_field__contact_info + .p-rimeto_member
   right: 12px;
   left: 12px;
   height: 1px;
-  background: rgba(var(--isla-on-surface-rgb), 0.07);
+  background: var(--isla-line);
 }
 
 html.isla-client .p-rimeto_member_profile_field__contact_icon {
@@ -187,7 +187,7 @@ html.isla-client .p-rimeto_member_profile_field__contact_icon {
   margin: 0 !important;
   border-radius: 50% !important;
   background: var(--isla-fill) !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-rimeto_member_profile_field__contact_icon svg {
@@ -196,7 +196,7 @@ html.isla-client .p-rimeto_member_profile_field__contact_icon svg {
 }
 
 html.isla-client .p-rimeto_member_profile_field__label {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   line-height: 1.4 !important;
@@ -229,7 +229,7 @@ html.isla-client [data-qa="emoji-picker"] :is(
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__heading {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -238,7 +238,7 @@ html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container button
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container button:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs button {
@@ -246,5 +246,5 @@ html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs button {
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs button:is(:hover, [aria-selected="true"]) {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }

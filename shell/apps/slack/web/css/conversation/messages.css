@@ -30,35 +30,35 @@ html.isla-client .c-message_kit__sender,
 html.isla-client .c-message__sender_button {
   font-size: 15px !important;
   font-weight: 700 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-message_kit__gutter .c-timestamp,
 html.isla-client .c-message_kit__gutter .c-timestamp__label {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11.5px !important;
 }
 
 html.isla-client .c-message_kit__blocks,
 html.isla-client .c-message__message_blocks {
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   font-size: 15px !important;
   line-height: 1.45 !important;
 }
 
 html.isla-client .c-message__edited_label {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
 html.isla-client .p-view_contents:not(.p-view_contents--sidebar) :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
-  background: rgba(var(--isla-on-surface-rgb), 0.045) !important;
+  background: rgba(var(--isla-ink-rgb), 0.045) !important;
 }
 
 /* A message that names you: a tint and the accent bar on its left edge. */
 html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) {
-  background: rgba(var(--isla-primary-rgb), 0.1) !important;
-  box-shadow: inset 3px 0 0 var(--isla-primary) !important;
+  background: rgba(var(--isla-accent-rgb), 0.1) !important;
+  box-shadow: inset 3px 0 0 var(--isla-accent) !important;
 }
 
 /* The message a link or Activity jumped to: the accent tint, never
@@ -66,35 +66,48 @@ html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit_
 html.isla-client .c-message_kit__background--highlighted,
 html.isla-client .c-message_kit__background--highlight,
 html.isla-client .c-message_kit__background[class*="--highlighted"] {
-  background: var(--isla-tint) !important;
+  background: var(--isla-accent-tint) !important;
+}
+
+/* On a tinted message, faint keeps AA no more: it reads dim. */
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention),
+html.isla-client .c-message_kit__background:is(.c-message_kit__background--highlighted, .c-message_kit__background--highlight, [class*="--highlighted"], .c-message_kit__background--labels) {
+  --isla-ink-faint: var(--isla-ink-dim);
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+}
+
+/* Links there: the accent toward ink, so it holds AA on its own tint. */
+html.isla-client .p-view_contents:not(.p-view_contents--sidebar) .c-message_kit__background:has(.c-member_slug--mention, .c-mrkdwn__broadcast--mention, .c-mrkdwn__user_group--mention) :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link),
+html.isla-client .c-message_kit__background:is(.c-message_kit__background--highlighted, .c-message_kit__background--highlight, [class*="--highlighted"], .c-message_kit__background--labels) :is(.c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp), .c-mrkdwn__draggable-link) {
+  color: color-mix(in srgb, var(--isla-accent) 60%, var(--isla-ink)) !important;
 }
 
 html.isla-client .c-message_kit__background--labels {
-  background: rgba(var(--isla-primary-rgb), 0.08) !important;
+  background: rgba(var(--isla-accent-rgb), 0.08) !important;
 }
 
 html.isla-client .c-message_kit__labels {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
 }
 
 html.isla-client .c-message_kit__labels svg {
-  color: var(--isla-primary) !important;
+  color: var(--isla-accent) !important;
 }
 
 html.isla-client .c-message_kit__background--app_badge,
 html.isla-client .c-app_badge {
   border-radius: 4px !important;
   background: var(--isla-fill) !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* Mentions inside text: someone in the accent; you, filled. */
 html.isla-client .c-member_slug--link,
 html.isla-client .c-mrkdwn__user_group--link {
   border-radius: 5px !important;
-  background: rgba(var(--isla-primary-rgb), 0.18) !important;
-  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface)) !important;
+  background: rgba(var(--isla-accent-rgb), 0.18) !important;
+  color: color-mix(in srgb, var(--isla-accent) 35%, var(--isla-ink)) !important;
 }
 
 html.isla-client .c-member_slug--mention,
@@ -102,14 +115,14 @@ html.isla-client .c-mrkdwn__broadcast--mention,
 html.isla-client .c-mrkdwn__user_group--mention,
 html.isla-client .c-member_slug--mention:hover {
   border-radius: 5px !important;
-  background: rgba(var(--isla-primary-rgb), 0.5) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-accent-tint-2) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-message_kit__blocks a.c-link:not(.c-member_slug, .c-timestamp),
 html.isla-client .c-mrkdwn__draggable-link,
 html.isla-client .c-channel_entity__name {
-  color: var(--isla-link) !important;
+  color: var(--isla-accent) !important;
 }
 
 /* Thread line under a message: hover fills it and swaps the last reply's
@@ -141,23 +154,23 @@ html.isla-client .c-message__reply_bar:hover {
 
 html.isla-client .c-message__reply_bar[data-isla-open-thread],
 html.isla-client .c-message__reply_bar[data-isla-open-thread]:hover {
-  background: var(--isla-tint) !important;
+  background: var(--isla-accent-tint) !important;
 }
 
 html.isla-client .c-message__reply_count {
-  color: color-mix(in srgb, var(--isla-primary) 55%, var(--isla-on-surface)) !important;
+  color: var(--isla-accent) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_count {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-message__reply_bar_last_reply,
 html.isla-client .c-message__reply_bar_description,
 html.isla-client .c-message__reply_bar_view_thread {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -170,17 +183,17 @@ html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_
   display: inline !important;
   overflow: visible !important;
   opacity: 1 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* The repliers: a stack of 22px avatars, radius 6, 6px over each other,
- * ringed in the page black. */
+ * ringed in the page sheet. */
 html.isla-client .c-message__reply_bar_avatar {
   width: 22px !important;
   height: 22px !important;
   margin: 0 !important;
   border-radius: 6px !important;
-  box-shadow: 0 0 0 2px var(--isla-black) !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet) !important;
 }
 
 html.isla-client .c-message__reply_bar_avatar + .c-message__reply_bar_avatar {
@@ -205,21 +218,21 @@ html.isla-client .c-message_list__day_divider__label__pill {
   padding: 0 14px !important;
   border: 0 !important;
   border-radius: 13px !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: none !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12px !important;
   font-weight: 400 !important;
 }
 
 html.isla-client .c-message_list__unread_divider__separator {
-  border-color: var(--isla-primary) !important;
-  background: var(--isla-primary) !important;
+  border-color: var(--isla-accent) !important;
+  background: var(--isla-accent) !important;
 }
 
 html.isla-client .c-message_list__unread_divider__label {
-  background: var(--isla-black) !important;
-  color: var(--isla-primary) !important;
+  background: var(--isla-sheet) !important;
+  color: var(--isla-accent) !important;
   font-size: 11.5px !important;
   font-weight: 700 !important;
 }

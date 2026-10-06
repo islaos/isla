@@ -4,7 +4,7 @@
  * Slack mounts the results in the sidebar's slot (280 wide, names wrapping
  * letter by letter) and unmounts the channel list and the primary view.
  * So the workspace becomes one column for the search view (the contract's
- * fallback), on black like the primary view, folded or not. */
+ * fallback), on the sheet like the primary view, folded or not. */
 
 html.isla-client.isla-has-sidebar .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__tabpanel,
 html.isla-client.isla-has-sidebar .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace:has([data-qa="search_view"]) .p-client_workspace__layout {
@@ -19,10 +19,10 @@ html.isla-client .p-ia4_client .p-client_workspace__tabpanel .p-view_contents--s
   transform: none !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  background: var(--isla-black) !important;
-  --dt_color-base-pry: var(--isla-black) !important;
-  --dt_color-base-sec: var(--isla-black) !important;
-  --sk_primary_background: 0, 0, 0 !important;
+  background: var(--isla-sheet) !important;
+  --dt_color-base-pry: var(--isla-sheet) !important;
+  --dt_color-base-sec: var(--isla-sheet) !important;
+  --sk_primary_background: var(--isla-sheet-rgb) !important;
 }
 
 /* --- Header and filters ----------------------------------------------------
@@ -38,7 +38,7 @@ html.isla-client [data-qa="search_view"] [class*="headerContainer__"] {
 }
 
 html.isla-client [data-qa="search_view"] [class*="titleContent__"] {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
 }
@@ -81,12 +81,12 @@ html.isla-client [data-qa="search_view"] [data-qa="message_sender_name"] {
 
 html.isla-client [data-qa="search_view"] [data-qa="search_result_channel_name"],
 html.isla-client [data-qa="search_view"] [data-qa="timestamp_label"] {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
 html.isla-client [data-qa="search_view"] [data-qa="message-text"] {
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   font-size: 13.5px !important;
 }
 
@@ -103,6 +103,6 @@ html.isla-client .c-mrkdwn__highlight {
   margin: 0 -1px !important;
   padding: 0 2px !important;
   border-radius: 5px !important;
-  background: rgba(var(--isla-primary-rgb), 0.28) !important;
-  color: var(--isla-on-surface) !important;
+  background: rgba(var(--isla-accent-rgb), 0.28) !important;
+  color: var(--isla-ink) !important;
 }

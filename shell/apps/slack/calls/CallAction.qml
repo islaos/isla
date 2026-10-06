@@ -6,7 +6,7 @@ import qs.ui
 // A 34 tall pill button: glyph 15 and a 13 bold label (12.5 in the mock; Qt pixel sizes are whole) on the fill,
 // lighter on hover, pressed to 0.96. `tone` "off" is the red tint with red
 // ink (muted, sharing); "danger" starts tinted and turns solid red with
-// white ink on hover (Leave).
+// inkOnDanger on hover (Leave).
 Rectangle {
     id: action
 
@@ -21,7 +21,7 @@ Rectangle {
     radius: 17
     color: {
         if (tone === "danger")
-            return lit ? Theme.danger : Qt.alpha(Theme.danger, 0.16);
+            return lit ? Theme.danger : Theme.dangerTint;
         if (tone === "off")
             return Qt.alpha(Theme.danger, lit ? 0.3 : 0.22);
         return lit ? Theme.fillHover : Theme.fill;
@@ -47,7 +47,8 @@ Rectangle {
     Row {
         id: content
 
-        readonly property color ink: action.tone === "danger" && action.lit ? "#ffffff" : action.tone !== "" ? Theme.danger : Theme.ink
+        // Danger text on its tint moves toward ink to keep AA (light danger on the tint is 3.3:1).
+        readonly property color ink: action.tone === "danger" && action.lit ? Theme.inkOnDanger : action.tone !== "" ? Theme.mix(Theme.danger, Theme.ink, 0.35) : Theme.ink
 
         anchors.centerIn: parent
         spacing: 5

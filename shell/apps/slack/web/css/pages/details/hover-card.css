@@ -10,7 +10,7 @@ html.isla-client .c-popover__content:has(.p-member_profile_hover_card__popover) 
   overflow: hidden !important;
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-pop) !important;
 }
 
@@ -23,7 +23,7 @@ html.isla-client .p-member_profile_hover_card__container {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-member_profile_hover_card__container .p-member_profile_base_entity {
@@ -57,7 +57,7 @@ html.isla-client .p-member_profile_hover_card__container [data-qa="member_name"]
 }
 
 html.isla-client .p-member_profile_hover_card__container [data-qa="member_title"] {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
   line-height: 1.35 !important;
 }
@@ -81,7 +81,7 @@ html.isla-client .p-member_profile_hover_card__secondary [data-qa="member_profil
   align-items: center !important;
   gap: 6px !important;
   margin: 0 !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -118,7 +118,7 @@ html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_butto
 }
 
 html.isla-client .p-member_profile_hover_card__secondary .p-member_profile_buttons .c-button:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 /* Past the first two, buttons (VIP, More) are 30 round: their glyph only. */

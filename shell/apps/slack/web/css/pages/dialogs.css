@@ -2,7 +2,7 @@
 
 /* --- Preferences -----------------------------------------------------------
  * 800 wide, the viewport's height minus 112; a 220px nav column of pill
- * rows (40 tall, radius 12, glyph column dim, active tint-2) beside the
+ * rows (40 tall, radius 12, glyph column dim, active the selected step) beside the
  * pane, where each fieldset is an inset group with its legend as the
  * 13/700 title above it. Slack's rules between sections go. */
 
@@ -58,7 +58,7 @@ html.isla-client .p-prefs_dialog__menu .c-tabs__tab {
   border-radius: var(--isla-r-row) !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 400 !important;
 }
@@ -68,7 +68,7 @@ html.isla-client .p-prefs_dialog__menu .c-tabs__tab .c-tabs__tab_icon--left {
   place-items: center !important;
   width: 20px !important;
   margin: 0 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-prefs_dialog__menu .c-tabs__tab:hover {
@@ -76,17 +76,17 @@ html.isla-client .p-prefs_dialog__menu .c-tabs__tab:hover {
 }
 
 html.isla-client .p-prefs_dialog__menu .c-tabs__tab:active {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-press) !important;
 }
 
 html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active,
 html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active:hover {
-  background: var(--isla-tint-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active .c-tabs__tab_icon--left {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-prefs_dialog__panel {
@@ -114,7 +114,7 @@ html.isla-client .p-prefs_dialog__panel .c-fieldset {
   padding: 8px 12px !important;
   border: 0 !important;
   border-radius: var(--isla-r-group) !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
 }
 
 html.isla-client .p-prefs_dialog__panel .c-fieldset .c-fieldset {
@@ -129,7 +129,7 @@ html.isla-client .p-prefs_dialog__panel .c-fieldset > .c-legend {
   left: 4px !important;
   margin: 0 !important;
   padding: 0 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
@@ -146,12 +146,12 @@ html.isla-client .p-prefs_dialog__panel .c-label--inline {
 }
 
 html.isla-client .p-prefs_dialog__panel :is([class*="text__"], .c-label__text, p) {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
 html.isla-client .p-prefs_dialog__panel .c-label--inline .c-label__text {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 400 !important;
 }
@@ -191,19 +191,19 @@ html.isla-client .c-sk-modal .c-input_character_count__characters-remaining {
   height: 36px !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
 html.isla-client .c-sk-modal :is(.c-label__text, .c-input_label) {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .c-sk-modal :is(.c-label__hint, .c-input_hint, .c-input_text__hint) {
   margin-top: 6px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
 }
 
@@ -214,7 +214,7 @@ html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) {
   padding: 4px !important;
   border: 0 !important;
   border-radius: var(--isla-r-group) !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
 }
 
 html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) .c-label {
@@ -225,7 +225,7 @@ html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) .c-labe
 }
 
 html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) .c-label:hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.07) !important;
+  background: rgba(var(--isla-ink-rgb), 0.07) !important;
 }
 
 /* The invite's To field: a wrapping box of tokens on the field color
@@ -235,12 +235,12 @@ html.isla-client .c-sk-modal :is(.c-multi_select_input, [data-qa="multi_select_i
   padding: 4px 32px 4px 12px !important;
   border: 0 !important;
   border-radius: 18px !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
 }
 
 html.isla-client .c-sk-modal :is(.c-multi_select_input, [data-qa="multi_select_input"]):focus-within {
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
 }
 
 html.isla-client .c-sk-modal :is(.c-token, [data-qa="multi_select_input"] [data-qa^="token"]) {
@@ -248,8 +248,8 @@ html.isla-client .c-sk-modal :is(.c-token, [data-qa="multi_select_input"] [data-
   min-height: 26px !important;
   border: 0 !important;
   border-radius: 13px !important;
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
 }
 
@@ -259,10 +259,10 @@ html.isla-client .c-sk-modal .c-basic_container:has(.c-texty_input_unstyled) {
   min-height: 36px !important;
   border: 0 !important;
   border-radius: 18px !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
 }
 
 html.isla-client .c-sk-modal .c-basic_container:has(.c-texty_input_unstyled):focus-within {
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
 }

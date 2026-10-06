@@ -38,7 +38,7 @@ html.isla-client .p-ia__main_menu__user__details {
 
 html.isla-client .p-ia__main_menu__user__name_container,
 html.isla-client .p-ia__main_menu__user__name {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   line-height: 18px !important;
@@ -50,7 +50,7 @@ html.isla-client .p-ia__main_menu__user__presence {
   gap: 5px !important;
   height: 16px !important;
   margin: 0 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12px !important;
 }
 
@@ -61,7 +61,7 @@ html.isla-client .p-ia__main_menu__user__presence .c-presence {
   height: 8px !important;
   margin: 0 !important;
   border-radius: 50% !important;
-  background: var(--isla-faint) !important;
+  background: var(--isla-ink-faint) !important;
 }
 
 html.isla-client .p-ia__main_menu__user__presence .c-presence svg {
@@ -69,26 +69,26 @@ html.isla-client .p-ia__main_menu__user__presence .c-presence svg {
 }
 
 html.isla-client .p-ia__main_menu__user__presence .c-presence[class*="c-presence--active"] {
-  background: var(--isla-green) !important;
+  background: var(--isla-success-fill) !important;
 }
 
-/* The status field: a 34px field sunk into the panel. */
+/* The status field: a 34px field on the menu's overlay, a raised step. */
 html.isla-client .p-ia__main_menu__custom_status_item {
   height: 34px !important;
   margin: 0 8px 6px !important;
   border: 0 !important;
   border-radius: var(--isla-r-menu-row) !important;
-  background: var(--isla-field-raised) !important;
-  color: var(--isla-faint) !important;
+  background: var(--isla-raised) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
 html.isla-client .p-ia__main_menu__custom_status_item:hover {
-  background: rgba(0, 0, 0, 0.6) !important;
+  background: linear-gradient(var(--isla-fill), var(--isla-fill)) var(--isla-raised) !important;
 }
 
 /* The field's button fills it: Slack gives it a square border and a
- * black fill of its own. */
+ * fill of its own. */
 html.isla-client .p-ia__main_menu__custom_status_button {
   height: 34px !important;
   padding: 0 14px 0 12px !important;
@@ -97,17 +97,18 @@ html.isla-client .p-ia__main_menu__custom_status_button {
   border-radius: var(--isla-r-menu-row) !important;
   background: transparent !important;
   box-shadow: none !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
 html.isla-client .p-ia__main_menu__custom_status_icon {
   width: 20px !important;
   margin: 0 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-ia__main_menu__custom_status_button:focus-visible {
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
   outline: none !important;
 }
 
@@ -118,7 +119,7 @@ html.isla-client .isla-menu-icon {
   place-items: center !important;
   flex: none !important;
   width: 20px !important;
-  color: var(--isla-dim);
+  color: var(--isla-ink-dim);
 }
 
 html.isla-client .c-menu_item__button:is(:hover, .c-menu_item__button--highlighted) .isla-menu-icon {
@@ -134,7 +135,7 @@ html.isla-client .c-menu_item__button:is(:hover, .c-menu_item__button--highlight
   height: 22px;
   margin-left: auto;
   border-radius: 11px;
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-hover);
   transition: background var(--isla-t-toggle) ease;
 }
 
@@ -146,24 +147,24 @@ html.isla-client .c-menu_item__button:is(:hover, .c-menu_item__button--highlight
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: rgba(var(--isla-on-surface-rgb), 0.75);
+  background: rgba(var(--isla-ink-rgb), 0.75);
   transition:
     transform var(--isla-t-toggle) ease,
     background var(--isla-t-toggle) ease;
 }
 
 .c-menu_item__button[aria-checked="true"] .isla-switch {
-  background: var(--isla-primary);
+  background: var(--isla-accent);
 }
 
 .c-menu_item__button[aria-checked="true"] .isla-switch::after {
   transform: translateX(14px);
-  background: #ffffff;
+  background: var(--isla-ink-on-accent);
 }
 
-/* On the lit row (solid accent) the on track darkens to stay visible. */
+/* On the lit row (solid accent) the on track takes ink to stay visible. */
 .c-menu_item__button[aria-checked="true"]:is(:hover, .c-menu_item__button--highlighted) .isla-switch {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(var(--isla-ink-rgb), 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

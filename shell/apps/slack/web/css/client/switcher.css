@@ -1,8 +1,8 @@
-/* The jump-to switcher (Ctrl+K) and search: a raised sheet over the search pill, tint-2 list rows. */
+/* The jump-to switcher (Ctrl+K) and search: an overlay sheet over the search pill, selected list rows. */
 
 /* The page dims under it like under a modal. */
 html.isla-client .c-search_modal.ReactModal__Overlay {
-  background: rgba(0, 0, 0, 0.55) !important;
+  background: var(--isla-scrim) !important;
 }
 
 /* A 640 wide sheet, radius 22, over the pill it came from. */
@@ -10,7 +10,7 @@ html.isla-client .c-search_modal .c-popover__content {
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
   overflow: hidden !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-pop) !important;
 }
 
@@ -39,17 +39,17 @@ html.isla-client .c-search_modal .c-popover__content :is(.c-search__input_box, .
 }
 
 html.isla-client .c-search_modal .c-search__input_box__icon {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-search_modal .c-search__input_box .ql-editor {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 17px !important;
 }
 
 html.isla-client .c-search_modal .c-search__input_box .ql-placeholder,
 html.isla-client .c-search_modal .c-search__input_box .c-texty_input__placeholder {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 17px !important;
 }
 
@@ -58,7 +58,7 @@ html.isla-client .c-search_autocomplete_section_header {
   height: auto !important;
   padding: 10px 20px 4px !important;
   border: 0 !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -78,13 +78,13 @@ html.isla-client .c-search_autocomplete__section_divider {
 }
 
 /* Rows: list rows, not menu rows, so the selection is the open row's
- * tint-2 (the keyboard moves the same selection). */
+ * selected step (the keyboard moves the same selection). */
 html.isla-client .c-search_autocomplete__suggestion_item {
   min-height: 40px !important;
   margin: 0 8px !important;
   padding: 0 10px 0 8px !important;
   border-radius: var(--isla-r-row) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
 }
 
@@ -98,7 +98,11 @@ html.isla-client .c-search_autocomplete__suggestion_item:has(> .isla-switcher-ma
 }
 
 html.isla-client .c-search_autocomplete__suggestion_item:is([aria-selected="true"], .c-search_autocomplete__suggestion_item--pseudo-selected, :hover) {
-  background: var(--isla-tint-2) !important;
+  background: var(--isla-selected) !important;
+  /* Text on the selected row moves up one level. */
+  --dt_color-content-sec: var(--isla-ink) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --isla-ink-faint: var(--isla-ink-dim);
 }
 
 /* The row is the highlight: Slack also fills the entity inside it (a
@@ -145,20 +149,20 @@ html.isla-client .c-search_autocomplete__quick_message_item--card .c-search_auto
 
 html.isla-client .c-search_autocomplete__quick_message_display_name-card,
 html.isla-client .c-search_autocomplete__quick_message_display_name-card *:not(.c-app_badge) {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .c-search_autocomplete__quick_message_item--card :is(.c-search_autocomplete__quick_message_thread_container, .c-search_autocomplete__quick_message_timestamp) * {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;
 }
 
 html.isla-client .c-search_autocomplete__suggestion_item_message_container,
 html.isla-client .c-search_autocomplete__suggestion_item_message_container *:not(.c-mrkdwn__highlight) {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
   line-height: 1.4 !important;
 }
@@ -189,7 +193,7 @@ html.isla-client .c-search_autocomplete__suggestion_item > .isla-dot {
   height: 8px;
   margin-right: 5px;
   border-radius: 50%;
-  background: var(--isla-primary);
+  background: var(--isla-accent);
 }
 
 /* The match inside a suggestion: an accent highlight; Slack's highlight
@@ -198,8 +202,8 @@ html.isla-client .c-search_modal :is(.c-search_autocomplete__suggestion_item b, 
   margin: 0 -1px !important;
   padding: 0 1px !important;
   border-radius: 4px !important;
-  background: rgba(var(--isla-primary-rgb), 0.4) !important;
-  color: var(--isla-on-surface) !important;
+  background: rgba(var(--isla-accent-rgb), 0.4) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-search_modal .c-mrkdwn__highlight {
@@ -211,7 +215,7 @@ html.isla-client .c-search_modal .c-mrkdwn__highlight {
 html.isla-client .c-search_autocomplete__footer {
   border-color: transparent !important;
   background: transparent !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -223,7 +227,7 @@ html.isla-client .c-search_autocomplete__footer [class*="keyboardKeys__"] > * {
   border-radius: 6px !important;
   background: var(--isla-fill) !important;
   box-shadow: none !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 11px !important;
 }
 
@@ -231,10 +235,10 @@ html.isla-client .c-search_modal .c-search_close__container button {
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-search_modal .c-search_close__container button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }

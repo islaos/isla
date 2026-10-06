@@ -22,14 +22,14 @@ Rectangle {
     readonly property var huddle: SlackCalls.huddle
     readonly property var people: h === null ? [] : h.people.filter(p => p.me).concat(h.people.filter(p => !p.me))
     readonly property int shown: people.length > 6 ? 5 : people.length
-    // The card's fill as an opaque color, to cut the badges out of.
-    readonly property color surface: Qt.tint(Theme.pill, Theme.fill)
+    // The card's fill, opaque, to cut the badges out of.
+    readonly property color surface: Theme.raised
     readonly property string team: h === null ? "" : CallStyle.teamName(h.team)
     readonly property string count: people.length === 1 ? "1 person" : people.length + " people"
 
     implicitHeight: 182
     radius: 22
-    color: Theme.fill
+    color: card.surface
 
     onHuddleChanged: if (huddle !== null) h = huddle
     Component.onCompleted: h = huddle
@@ -43,12 +43,12 @@ Rectangle {
         width: 40
         height: 40
         radius: 20
-        color: Qt.alpha(CallStyle.green, 0.18)
+        color: Theme.successTint
 
         Glyph {
             anchors.centerIn: parent
             size: 19
-            color: CallStyle.green
+            color: Theme.success
             text: CallStyle.headphones
         }
     }
@@ -86,7 +86,7 @@ Rectangle {
             width: 7
             height: 7
             radius: 3.5
-            color: CallStyle.green
+            color: Theme.successFill
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter

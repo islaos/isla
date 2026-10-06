@@ -67,7 +67,7 @@ html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__title,
   display: block !important;
   overflow: hidden !important;
   min-width: 0 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13.5px !important;
   font-weight: 700 !important;
   text-overflow: ellipsis !important;
@@ -75,18 +75,18 @@ html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__title,
 }
 
 html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__description, .c-pillow_file__meta, .c-file_entity-user-timestamp) {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;
 }
 
 /* Slack's spinner turns to the accent. */
 html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_container .c-infinite_spinner__path {
-  stroke: var(--isla-primary) !important;
+  stroke: var(--isla-accent) !important;
 }
 
 html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_container .c-infinite_spinner__bg {
-  stroke: var(--isla-fill-2) !important;
+  stroke: var(--isla-fill-hover) !important;
 }
 
 /* Remove (and the upload state): 20 round on card-high, ringed in the
@@ -97,9 +97,9 @@ html.isla-client .c-wysiwyg_container :is(.p-multi_file_upload__file_status_btn,
   width: 20px !important;
   height: 20px !important;
   border-radius: 50% !important;
-  background: var(--isla-card-high) !important;
-  box-shadow: 0 0 0 2px var(--isla-card) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-raised-high) !important;
+  box-shadow: 0 0 0 2px var(--isla-raised) !important;
+  color: var(--isla-ink) !important;
   opacity: 1 !important;
 }
 

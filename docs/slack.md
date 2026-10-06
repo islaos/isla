@@ -24,7 +24,7 @@ list order is the cascade:
 
 |Folder|What|
 |---|---|
-|`system/tokens.css`|the token contract: palette defaults, derived colors, radii, spacing, shadows, motion curves and times (`--isla-*`)|
+|`system/tokens.css`|the token contract: the Dark theme's color tokens as defaults, then radii, spacing, shadows and rings built from the tokens, motion curves and times (`--isla-*`)|
 |`system/base.css`|sign-in pages, type, and Slack's own design tokens mapped to Isla's|
 |`components/`|Slack's shared widgets as Isla's: buttons, fields, tabs, menus, overlays, lists|
 |`pages/`|whole Slack pages and dialogs (preferences, directories, search...)|
@@ -33,14 +33,51 @@ list order is the cascade:
 |`calls/`|huddles inside the page|
 |`system/focus.css`, `system/motion.css`|last: one focus ring and thin scrollbars, then every transition and the overlay enter and exit motion|
 
-Rules use only the custom properties of `system/tokens.css` (`--isla-card`,
-`--isla-raised`, `--isla-fill`, `--isla-r-*`, `--isla-shadow-*`,
-`--isla-t-*`, `--isla-ease`...), never raw colors; `PagePalette.qml` pushes
-the live palette after the stylesheet (`<style id="isla-css">` then
-`<style id="isla-colors">`). Hooks are Slack's BEM-like structural classes
-(`.p-*` for parts of pages, `.c-*` for components), `data-qa` attributes and
-roles. Hashed class names (`foo__AbC12`) are a last resort, and then only as
+Rules use only the custom properties of `system/tokens.css`, never raw
+colors: the theme's tokens (`--isla-sheet`, `--isla-raised`,
+`--isla-overlay`, `--isla-selected`, `--isla-ink-dim`, `--isla-fill`,
+`--isla-accent`, `--isla-ink-on-accent`, `--isla-success-fill`...,
+`docs/themes.md` lists them all) and the derived `--isla-r-*`,
+`--isla-shadow-*`, `--isla-t-*`, `--isla-ease`. `PagePalette.qml` pushes the
+active theme's tokens after the stylesheet (`<style id="isla-css">` then
+`<style id="isla-colors">`), so the defaults in `tokens.css` only show
+until it arrives. Hooks are Slack's BEM-like structural classes (`.p-*` for
+parts of pages, `.c-*` for components), `data-qa` attributes and roles.
+Hashed class names (`foo__AbC12`) are a last resort, and then only as
 `[class*="foo__"]`. Isla's own elements and classes start with `isla-`.
+
+The roles, as the island uses them: the page and the open conversation
+on `--isla-sheet`; the sidebar card, the thread sheet, the composer and
+inset groups on `--isla-raised`; menus, modals, popovers, toasts and the
+message toolbar on `--isla-overlay` with a shadow (`--isla-shadow-*`, the
+theme's `--isla-shadow` color and an `--isla-line` ring); fields and groups
+inside an overlay on `--isla-raised`; tooltips inverse on `--isla-tip`. A
+selected row is `--isla-selected` with its text one level up (Slack's
+`--dt_color-content-sec` and `-ter` set to ink and dim on it); sidebar rows
+read `--isla-ink-dim`, unread ones ink. Faint text is AA on bare surfaces
+only, so placeholders on fills and text on accent tints read dim, and
+danger text on its own tint mixes toward ink. Solid fills hover and press
+by mixing toward the ink on them (`color-mix(in srgb, var(--isla-accent)
+88%, var(--isla-ink-on-accent))`, 82% pressed), never with `filter`.
+
+### Light and dark
+
+Isla's palette drives Slack in both modes, live: `base.css` maps Slack's
+design tokens on `<html>` and on Slack's theme root whichever theme class it
+carries (`.sk-client-theme--dark` or `--light`), and a theme switch only
+swaps `<style id="isla-colors">`, without a reload. Slack's own preference is
+never touched (it stays dark). What Slack styles by its own per-theme rules
+outside its tokens (the workflow composer's border, a few icons) follows
+its theme class, so `syncScheme` in `js/sync.js` swaps that class on `<body>` to match
+`--isla-scheme` on every sync: a restyle in place, no reload and no flash,
+and Slack never stores it.
+
+Not restyled, they show Slack's own look: cross-origin iframes (app and
+OAuth modals, embedded previews), canvases, code block syntax colors, the
+PDF and image viewers, and huddle camera tiles (dark in every theme, their
+name chips black with white ink). The sign-in, workspace picker and
+redirect pages (`html:not(.isla-client)`) stay white in both modes: right in
+Light, a white flash before the client in Dark.
 
 ### JS (`web/js/`)
 
@@ -104,7 +141,9 @@ dev only) catches that early.
   injected `<style id="isla-css">` text: each `.p-*` and `.c-*` class,
   `[data-qa...]` value and `[class*="..."]` prefix in a selector, as a
   selector of its own. `isla-*` classes, pseudo-classes and at-rules are
-  left out. An edited partial is picked up on the next check.
+  left out. An edited partial is picked up on the next check. Custom
+  properties (`--isla-*`, Slack's `--dt_color-*`) and Slack's theme classes
+  are not hooks: the theme tokens' names do not enter the check.
 
 Once the client shows, the check waits 10 s for its first render to settle,
 checks the boot hooks, and again 5 s later; a hook missing both times is

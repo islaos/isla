@@ -14,7 +14,7 @@ html.isla-client .c-button {
   border-radius: var(--isla-r-btn) !important;
   font-weight: 700 !important;
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-button.c-button--small {
@@ -39,55 +39,55 @@ html.isla-client .c-button.c-button--large {
 }
 
 html.isla-client .c-button:not(.c-button--disabled, :disabled):hover {
-  background-color: var(--isla-fill-2) !important;
+  background-color: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .c-button:not(.c-button--disabled, :disabled):active {
-  background-color: var(--isla-fill-2) !important;
+  background-color: var(--isla-fill-press) !important;
   transform: scale(0.97);
 }
 
 /* Primary: the accent. */
 html.isla-client .c-button.c-button--primary {
-  background-color: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background-color: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-button.c-button--primary:not(.c-button--disabled, :disabled):hover {
-  background-color: var(--isla-primary) !important;
-  filter: brightness(1.1);
+  background-color: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
 }
 
 html.isla-client .c-button.c-button--primary:not(.c-button--disabled, :disabled):active {
-  background-color: var(--isla-accent-press) !important;
+  background-color: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
   filter: none;
 }
 
 /* Danger: the tint, solid on hover, darker when pressed. */
 html.isla-client .c-button.c-button--danger {
   background-color: var(--isla-danger-tint) !important;
-  color: var(--isla-danger) !important;
+  /* Danger as text on its tint moves toward ink to keep AA. */
+  color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
 }
 
 html.isla-client .c-button.c-button--danger:not(.c-button--disabled, :disabled):hover {
   background-color: var(--isla-danger) !important;
-  color: var(--isla-on-danger) !important;
+  color: var(--isla-ink-on-danger) !important;
 }
 
 html.isla-client .c-button.c-button--danger:not(.c-button--disabled, :disabled):active {
-  background-color: var(--isla-danger-press) !important;
-  color: var(--isla-on-danger) !important;
+  background-color: color-mix(in srgb, var(--isla-danger) 82%, var(--isla-ink-on-danger)) !important;
+  color: var(--isla-ink-on-danger) !important;
 }
 
 /* Ghost: bare dim ink, the fill on hover. */
 html.isla-client .c-button:is(.c-button--ghost, .c-button--themeGhost) {
   background-color: transparent !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-button:is(.c-button--ghost, .c-button--themeGhost):not(.c-button--disabled, :disabled):hover {
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-button:is(.c-button--disabled, :disabled, [aria-disabled="true"]) {
@@ -97,7 +97,7 @@ html.isla-client .c-button:is(.c-button--disabled, :disabled, [aria-disabled="tr
 }
 
 html.isla-client .c-button:is(:focus-visible, .c-button--focus-visible:focus) {
-  outline: 2px solid var(--isla-primary) !important;
+  outline: 2px solid var(--isla-accent) !important;
   outline-offset: 2px !important;
 }
 
@@ -108,27 +108,28 @@ html.isla-client .c-button:is(:focus-visible, .c-button--focus-visible:focus) {
 html.isla-client .c-icon_button {
   border-radius: 999px !important;
   background-color: transparent !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):hover {
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-icon_button:not(.c-button--disabled, :disabled):is(:active, [aria-expanded="true"], [aria-pressed="true"], [data-isla-open]) {
-  background-color: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background-color: var(--isla-fill-press) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-icon_button.c-icon_button--primary {
-  background-color: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background-color: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-icon_button.c-icon_button--danger {
   background-color: var(--isla-danger-tint) !important;
-  color: var(--isla-danger) !important;
+  /* Danger as text on its tint moves toward ink to keep AA. */
+  color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
 }
 
 html.isla-client .c-icon_button:is(:focus-visible, .c-button--focus-visible:focus) {

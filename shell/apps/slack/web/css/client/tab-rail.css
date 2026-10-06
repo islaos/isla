@@ -25,7 +25,7 @@ html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"] {
   border-radius: 50% !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* Slack fills the icon itself on hover and for the open tab, a rounded
@@ -38,14 +38,14 @@ html.isla-client .p-tab_rail__button .p-tab_rail__button__icon {
 html.isla-client .p-tab_rail__button:hover,
 html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"]:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-tab_rail__button:active,
 html.isla-client .p-tab_rail__button--active,
 html.isla-client .p-tab_rail__button--active:hover {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-tab_rail__button:focus-visible {
@@ -55,7 +55,7 @@ html.isla-client .p-tab_rail__button:focus-visible {
 
 /* The workspace switcher: the team icon as a soft square, without the
  * hairline Slack rings it with; hover lifts it and rings it outside a
- * black gap, focus does the same in the accent. */
+ * sheet gap, focus does the same in the accent. */
 html.isla-client .p-account_switcher,
 html.isla-client .p-account_switcher .c-team_icon {
   width: 32px !important;
@@ -68,12 +68,12 @@ html.isla-client .p-account_switcher .c-team_icon {
 }
 
 html.isla-client .p-account_switcher:hover {
-  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-fill-2) !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-fill-hover) !important;
   filter: brightness(1.12);
 }
 
 html.isla-client .p-account_switcher:focus-visible {
-  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary) !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-accent) !important;
   outline: none !important;
 }
 
@@ -84,9 +84,9 @@ html.isla-client .p-tab_rail .c-mention_badge {
   padding: 0 4px !important;
   border: 0 !important;
   border-radius: 9px !important;
-  background: var(--isla-primary) !important;
-  box-shadow: 0 0 0 2px var(--isla-black) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet) !important;
+  color: var(--isla-ink-on-accent) !important;
   font-size: 10.5px !important;
   font-weight: 700 !important;
   line-height: 17px !important;
@@ -95,8 +95,8 @@ html.isla-client .p-tab_rail .c-mention_badge {
 html.isla-client .p-tab_rail .p-unread_dot {
   width: 8px !important;
   height: 8px !important;
-  background: var(--isla-primary) !important;
-  box-shadow: 0 0 0 2px var(--isla-black) !important;
+  background: var(--isla-accent) !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet) !important;
 }
 
 /* The strip under the rail (new, focus mode, the user). */
@@ -113,12 +113,12 @@ html.isla-client .p-control_strip__circle_button {
   height: 32px !important;
   border: 0 !important;
   background: var(--isla-fill) !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-control_strip__circle_button:hover {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* With the status button in the top bar, the rail's avatar only anchors

@@ -1,11 +1,11 @@
-/* Slack's huddle window (its own popup, AppPopup.qml, zoom 1): black, a title bar, the people as tiles, round controls. */
+/* Slack's huddle window (its own popup, AppPopup.qml, zoom 1): the sheet, a title bar, the people as tiles, round controls. */
 
 html.isla-popup,
 html.isla-popup body {
   margin: 0 !important;
   overflow: hidden !important;
-  background: var(--isla-black) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-sheet) !important;
+  color: var(--isla-ink) !important;
   font-family: var(--isla-font, sans-serif) !important;
 }
 
@@ -22,7 +22,7 @@ html.isla-popup .p-huddle_window {
   display: flex !important;
   flex-direction: column !important;
   height: 100vh !important;
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 /* Title bar, 56: a green tile, the channel and its count, the clock, the
@@ -54,8 +54,8 @@ html.isla-popup .p-huddle_window_titlebar_title_icon {
   width: 36px !important;
   height: 36px !important;
   border-radius: 50% !important;
-  background: rgba(var(--isla-green-rgb), 0.18) !important;
-  color: var(--isla-green) !important;
+  background: rgba(var(--isla-success-fill-rgb), 0.18) !important;
+  color: var(--isla-success) !important;
 }
 
 html.isla-popup .p-huddle_window_titlebar__title {
@@ -67,7 +67,7 @@ html.isla-popup .p-huddle_window_titlebar__title {
 
 html.isla-popup .p-huddle_window_titlebar__subtitle {
   grid-area: subtitle;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
 }
 
@@ -92,12 +92,12 @@ html.isla-popup .p-huddle_window_titlebar__control_container button {
   border: 0 !important;
   border-radius: 50% !important;
   background: transparent !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-popup .p-huddle_window_titlebar__control_container button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* The people: two columns of tiles, radius 18, 10 apart inside 12. */
@@ -128,7 +128,7 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile {
   flex: 1 !important;
   place-items: center !important;
   border-radius: 18px !important;
-  background: var(--isla-card-high) !important;
+  background: var(--isla-raised-high) !important;
   overflow: hidden !important;
 }
 
@@ -142,11 +142,11 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile__avatar {
 
 /* Speaking: the tile's inset green ring and the avatar's. */
 html.isla-popup .p-huddle_window .p-huddle_peer_tile:has(.p-huddle_peer_tile__active_speaker) {
-  box-shadow: inset 0 0 0 3px var(--isla-green) !important;
+  box-shadow: inset 0 0 0 3px var(--isla-success-fill) !important;
 }
 
 html.isla-popup .p-huddle_window .p-huddle_peer_tile__active_speaker {
-  box-shadow: 0 0 0 4px var(--isla-card-high), 0 0 0 7px var(--isla-green) !important;
+  box-shadow: 0 0 0 4px var(--isla-raised-high), 0 0 0 7px var(--isla-success-fill) !important;
 }
 
 /* The name chip at the bottom left (radius 10, 12.5 bold); muted, it leads
@@ -162,14 +162,17 @@ html.isla-popup .p-huddle_window .p-huddle_peer_tile__mic_overlay:not(.p-huddle_
   margin: 0 !important;
   padding: 0 9px !important;
   border-radius: 10px !important;
-  background: rgba(0, 0, 0, 0.45) !important;
-  color: var(--isla-on-surface) !important;
+  /* Over the tile's picture or camera: a black chip with white ink in
+   * every theme (dark enough on a light tile too). */
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
 }
 
 html.isla-popup .p-huddle_window .p-huddle_peer_tile__mic_overlay:not(.p-huddle_peer_tile__overlay--active_speaker) {
-  color: var(--isla-danger) !important;
+  /* The red mic on the black chip: danger lifted toward white, 3:1 in both modes. */
+  color: color-mix(in srgb, var(--isla-danger) 35%, rgb(255, 255, 255)) !important;
 }
 
 html.isla-popup .p-huddle_window .p-huddle_peer_tile__name_overlay:not(.p-huddle_peer_tile__name_overlay--unmuted)::before {
@@ -210,13 +213,13 @@ html.isla-popup [data-qa="huddle_toolbar_buttons_center"] button {
   border-radius: 50% !important;
   background: var(--isla-fill) !important;
   box-shadow: none !important;
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   transition: background var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
 html.isla-popup [data-qa="huddle_toolbar_buttons_center"] button:hover {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-popup [data-qa="huddle_toolbar_buttons_center"] [data-qa="huddle_toolbar__leave_button"] {
@@ -227,7 +230,7 @@ html.isla-popup [data-qa="huddle_toolbar_buttons_center"] [data-qa="huddle_toolb
   padding: 0 20px 0 16px !important;
   border-radius: 24px !important;
   background: var(--isla-danger) !important;
-  color: var(--isla-on-danger) !important;
+  color: var(--isla-ink-on-danger) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }

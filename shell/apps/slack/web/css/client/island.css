@@ -11,7 +11,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--isla-on-surface);
+  color: var(--isla-ink);
   cursor: pointer;
 }
 
@@ -20,7 +20,7 @@
 }
 
 .isla-button:active {
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-press);
 }
 
 html .isla-button:focus-visible {
@@ -34,7 +34,7 @@ html .isla-button:focus-visible {
 }
 
 html.isla-folded #isla-drawer-toggle {
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-hover);
 }
 
 html:not(.isla-has-sidebar) #isla-drawer-toggle {
@@ -54,13 +54,13 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
   height: 28px;
   border-radius: 9px;
   object-fit: cover;
-  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary);
+  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-accent);
 }
 
 #isla-avatar > .isla-initials {
   display: grid;
   place-items: center;
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-hover);
   font-size: 11px;
   font-weight: 700;
 }
@@ -83,7 +83,7 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
 
 /* Focused, and while its menu is open (status-menu.js sets aria-expanded). */
 #isla-avatar:is(:focus-visible, [aria-expanded="true"]) > :is(img, .isla-initials) {
-  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary), 0 0 0 6px rgba(var(--isla-primary-rgb), 0.4);
+  box-shadow: 0 0 0 2px var(--isla-sheet), 0 0 0 4px var(--isla-accent), 0 0 0 6px rgba(var(--isla-accent-rgb), 0.4);
 }
 
 #isla-avatar::after {
@@ -94,13 +94,13 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--isla-black);
-  box-shadow: 0 0 0 2px var(--isla-black), inset 0 0 0 2px rgba(var(--isla-on-surface-rgb), 0.55);
+  background: var(--isla-sheet);
+  box-shadow: 0 0 0 2px var(--isla-sheet), inset 0 0 0 2px rgba(var(--isla-ink-rgb), 0.55);
 }
 
 #isla-avatar[data-presence="active"]::after {
-  background: var(--isla-green);
-  box-shadow: 0 0 0 2px var(--isla-black);
+  background: var(--isla-success-fill);
+  box-shadow: 0 0 0 2px var(--isla-sheet);
 }
 
 #isla-avatar[data-presence=""]::after {
@@ -117,9 +117,9 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--isla-primary);
-  box-shadow: 0 0 0 2px var(--isla-black);
-  color: var(--isla-on-primary);
+  background: var(--isla-accent);
+  box-shadow: 0 0 0 2px var(--isla-sheet);
+  color: var(--isla-ink-on-accent);
   font-size: 11px;
   font-weight: 700;
   line-height: 18px;
@@ -140,6 +140,6 @@ html:not(.isla-has-sidebar) #isla-drawer-toggle {
 }
 
 .isla-badge.isla-muted {
-  background: var(--isla-fill-2);
-  color: var(--isla-on-surface);
+  background: var(--isla-fill-hover);
+  color: var(--isla-ink);
 }

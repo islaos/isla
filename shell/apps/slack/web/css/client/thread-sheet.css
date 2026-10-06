@@ -17,11 +17,11 @@ html.isla-client .p-ia4_client .p-view_contents--secondary {
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
   overflow: hidden !important;
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
   box-shadow: var(--isla-shadow-sheet) !important;
-  --sk_primary_background: var(--isla-surface-container-rgb) !important;
-  --dt_color-base-pry: var(--isla-card) !important;
-  --dt_color-base-sec: var(--isla-card) !important;
+  --sk_primary_background: var(--isla-raised-rgb) !important;
+  --dt_color-base-pry: var(--isla-raised) !important;
+  --dt_color-base-sec: var(--isla-raised) !important;
 }
 
 html.isla-client.isla-folded .p-ia4_client.p-ia4_client--with-secondary-view-showing .p-view_contents--primary {
@@ -46,13 +46,13 @@ html.isla-client .p-view_contents--secondary .p-flexpane__title_container {
   display: flex !important;
   align-items: baseline !important;
   gap: 8px !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 16px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .p-view_contents--secondary .p-flexpane__subtitle {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 13px !important;
   font-weight: 400 !important;
 }
@@ -61,12 +61,12 @@ html.isla-client .p-view_contents--secondary .p-flexpane_header button {
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-view_contents--secondary .p-flexpane_header button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* Messages: a tighter gutter, a fainter hover on the card. */
@@ -75,7 +75,7 @@ html.isla-client .p-view_contents--secondary .c-message_kit__gutter {
 }
 
 html.isla-client .p-view_contents--secondary :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
-  background: rgba(var(--isla-on-surface-rgb), 0.04) !important;
+  background: rgba(var(--isla-ink-rgb), 0.04) !important;
 }
 
 /* The replies divider: "N replies" faint, a hairline after it. */
@@ -87,7 +87,7 @@ html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator {
 }
 
 html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator_count {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -99,7 +99,7 @@ html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator hr {
   background: var(--isla-line) !important;
 }
 
-/* The reply composer: sunk into the card, with the focus hairline. */
+/* The reply composer: the sheet sunk into the card, with the focus hairline. */
 html.isla-client .p-view_contents--secondary .p-threads_footer__input_container,
 html.isla-client .p-view_contents--secondary .p-threads_flexpane__footer {
   padding: 0 12px 12px !important;
@@ -107,11 +107,11 @@ html.isla-client .p-view_contents--secondary .p-threads_flexpane__footer {
 }
 
 html.isla-client .p-view_contents--secondary .c-wysiwyg_container {
-  background: rgba(0, 0, 0, 0.45) !important;
+  background: var(--isla-sheet) !important;
 }
 
 html.isla-client .p-view_contents--secondary .p-threads_footer__input_container__broadcast_controls {
   padding: 8px 4px 0 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
 }

@@ -15,8 +15,8 @@ html.isla-client .c-message_actions__group {
   padding: 4px !important;
   border: 0 !important;
   border-radius: var(--isla-r-menu) !important;
-  background: var(--isla-raised) !important;
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08), 0 8px 22px rgba(0, 0, 0, 0.55) !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: var(--isla-shadow-float) !important;
 }
 
 html.isla-client .c-message_actions__group .c-message_actions__overflow_item {
@@ -34,18 +34,18 @@ html.isla-client .c-message_actions__group button {
   border-radius: 10px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-message_actions__group button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-message_actions__group button:active,
 html.isla-client .c-message_actions__group button:is([aria-expanded="true"], [data-isla-open]) {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* In keyboard mode Slack marks every bar button .c-button--focus-visible;
@@ -63,7 +63,7 @@ html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:l
   width: 1px;
   height: 18px;
   margin: 0 3px;
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-hover);
 }
 
 /* The file and image action bars inside a message wear the same

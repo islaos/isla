@@ -1,12 +1,12 @@
-/* Boot screen: Slack's loading placeholders on black with Isla skeleton blocks. */
+/* Boot screen: Slack's loading placeholders on the sheet with Isla skeleton blocks. */
 
 /* Slack's own loading parts (the sidebar's spacer rows, a channel's
- * loading state, the boot failure page) on black, never depending on the
+ * loading state, the boot failure page) on the sheet, never depending on the
  * dark theme class, which may not exist yet at boot. Their blocks are the
  * skeletons of feedback.css. */
 
 html.isla-client :is(.p-client_container, .p-ia4_client_container, .c-channel_loading_state, .p-channel_sidebar__loading_spacer) {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 html.isla-client .p-channel_sidebar__loading_spacer_section {
@@ -14,12 +14,12 @@ html.isla-client .p-channel_sidebar__loading_spacer_section {
 }
 
 html.isla-client :is(.p-ia4_workspace_boot_failure, .p-workspace__boot_failure) {
-  background: var(--isla-black) !important;
-  color: var(--isla-dim) !important;
+  background: var(--isla-sheet) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-workspace__boot_failure_title {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
 }

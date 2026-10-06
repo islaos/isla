@@ -41,7 +41,7 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_butt
   border-radius: 50% !important;
   background: var(--isla-fill) !important;
   box-shadow: none !important;
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   transition: background var(--isla-t-hover) var(--isla-out-cubic), color var(--isla-t-hover), transform var(--isla-t-hover) var(--isla-out-cubic) !important;
 }
 
@@ -51,8 +51,8 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_butt
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button:hover {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button:active {
@@ -62,24 +62,26 @@ html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_butt
 /* Muted: Slack drops --mic-unmuted from its mic button. */
 html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted) {
   background: var(--isla-danger-tint) !important;
-  color: var(--isla-danger) !important;
+  /* Danger as text on its tint moves toward ink to keep AA. */
+  color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer_mute_button"]:not(.p-huddle_sidebar_footer_buttons__button--mic-unmuted):hover {
   background: rgba(var(--isla-danger-rgb), 0.26) !important;
-  color: var(--isla-danger) !important;
+  /* Danger as text on its tint moves toward ink to keep AA. */
+  color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
 }
 
 /* The camera on, a screen shared. */
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons--active {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button--screen-share-active,
 html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_sidebar_footer_buttons__button--screen-share-active:hover {
-  background: var(--isla-green) !important;
-  color: var(--isla-on-green) !important;
+  background: var(--isla-success-fill) !important;
+  color: var(--isla-ink-on-success) !important;
 }
 
 /* Leave: Slack's "Leave" text button as a solid red circle with the
@@ -117,14 +119,13 @@ html.isla-client .p-huddle_toggle_button--leave_button::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--isla-on-danger);
+  background: var(--isla-ink-on-danger);
   -webkit-mask: var(--isla-glyph-hangup) center / 19px no-repeat;
   mask: var(--isla-glyph-hangup) center / 19px no-repeat;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_button--leave_button:hover {
-  background: var(--isla-danger) !important;
-  filter: brightness(1.1);
+  background: color-mix(in srgb, var(--isla-danger) 88%, var(--isla-ink-on-danger)) !important;
 }
 
 html.isla-client [data-qa="huddle_sidebar_footer"] .c-button.p-huddle_toggle_button--leave_button:active {

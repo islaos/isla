@@ -6,11 +6,11 @@ html.isla-client .p-ia4_client .p-view_contents--sidebar {
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
   overflow: hidden !important;
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
-  --dt_color-base-pry: var(--isla-card) !important;
-  --dt_color-base-sec: var(--isla-card) !important;
-  --sk_primary_background: var(--isla-surface-container-rgb) !important;
+  --dt_color-base-pry: var(--isla-raised) !important;
+  --dt_color-base-sec: var(--isla-raised) !important;
+  --sk_primary_background: var(--isla-raised-rgb) !important;
 }
 
 /* Folded: the card slides out to the left and stays rendered (hidden), so
@@ -51,7 +51,7 @@ html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title,
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
   font-size: 16px !important;
   font-weight: 700 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button,
@@ -59,20 +59,20 @@ html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:hover,
 html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:hover,
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:active,
 html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:active,
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:active {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-press) !important;
 }
 
 /* The workspace name opens its menu: a rounded row like the list's, its
@@ -94,15 +94,15 @@ html.isla-client .p-view_contents--sidebar .c-filter_input {
   border-radius: 16px !important;
   background: var(--isla-fill) !important;
   box-shadow: none !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .c-filter_input:focus-within {
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .c-filter_input__input::placeholder {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-sidebar_text_filter_input_header {
@@ -125,7 +125,7 @@ html.isla-client .p-channel_sidebar__link {
   padding-left: 10px !important;
   padding-right: 8px !important;
   border-radius: var(--isla-r-side-row) !important;
-  color: rgba(var(--isla-on-surface-rgb), 0.68) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 14px !important;
   gap: 9px !important;
 }
@@ -142,35 +142,40 @@ html.isla-client .p-channel_sidebar__link .p-channel_sidebar__name {
 
 html.isla-client .p-channel_sidebar__channel_icon_prefix,
 html.isla-client .p-channel_sidebar__link__icon {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
+}
+
+/* Faint keeps AA on the bare card only: on a hovered row it reads dim. */
+html.isla-client :is(.p-channel_sidebar__channel, .p-channel_sidebar__link):hover :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon) {
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-channel_sidebar__channel--unread,
 html.isla-client .p-channel_sidebar__link--unread {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .p-channel_sidebar__channel--unread .p-channel_sidebar__channel_icon_prefix,
 html.isla-client .p-channel_sidebar__link--unread .p-channel_sidebar__link__icon {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-channel_sidebar__channel--muted {
-  color: rgba(var(--isla-on-surface-rgb), 0.3) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 html.isla-client .p-channel_sidebar__channel--selected,
 html.isla-client .p-channel_sidebar__link--selected,
 html.isla-client .p-channel_sidebar__channel--selected:hover,
 html.isla-client .p-channel_sidebar__link--selected:hover {
-  background: var(--isla-tint-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
   font-weight: 700 !important;
 }
 
 html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label) {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-channel_sidebar__user_avatar .c-avatar,
@@ -184,7 +189,7 @@ html.isla-client .p-channel_sidebar__section_heading {
   margin: 0 6px !important;
   padding: 0 10px !important;
   border-radius: 10px !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -212,15 +217,16 @@ html.isla-client .p-view_contents--sidebar .p-channel_sidebar__badge {
   height: 20px !important;
   padding: 0 6px !important;
   border-radius: 10px !important;
-  background: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
   font-size: 11.5px !important;
   font-weight: 700 !important;
   line-height: 20px !important;
 }
 
 html.isla-client .p-channel_sidebar__channel--muted .c-mention_badge {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* "More unreads" floating over the list. */
@@ -228,13 +234,13 @@ html.isla-client .p-channel_sidebar__banner {
   height: 30px !important;
   border: 0 !important;
   border-radius: 15px !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-float) !important;
   outline: 0 !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 12.5px !important;
 }
 
 html.isla-client .p-channel_sidebar__list__bottom_banner_fade {
-  background: linear-gradient(transparent, var(--isla-card)) !important;
+  background: linear-gradient(transparent, var(--isla-raised)) !important;
 }

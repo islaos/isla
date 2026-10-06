@@ -4,7 +4,7 @@
  * The variant 2 group (the mock's .k-group): a card radius 16 with a 4px
  * inset, its items radius 12 (16 minus 4, concentric). On a raised surface
  * (modals, popovers, the sheet) the group is the darker field material; on
- * the black page it is the card. No border: the items are split by a 1px
+ * the sheet it is the card. No border: the items are split by a 1px
  * hairline inset 12, hidden around the hovered or pressed item. */
 
 html.isla-client .p-field_group {
@@ -14,12 +14,12 @@ html.isla-client .p-field_group {
   padding: 4px !important;
   border: 0 !important;
   border-radius: var(--isla-r-group) !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
 }
 
 html.isla-client .p-view_contents--primary .p-field_group {
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
 }
 
 html.isla-client .p-field_group > .p-field,
@@ -32,7 +32,7 @@ html.isla-client .p-field_group > * > .p-field {
   border-radius: var(--isla-r-item) !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   line-height: 1.4 !important;
   text-align: left !important;
@@ -47,7 +47,7 @@ html.isla-client .p-field_group .p-field + .p-field::before {
   right: 12px;
   left: 12px;
   height: 1px;
-  background: rgba(var(--isla-on-surface-rgb), 0.07);
+  background: var(--isla-line);
   pointer-events: none;
   transition: opacity var(--isla-t-hover) var(--isla-out-cubic);
 }
@@ -59,7 +59,7 @@ html.isla-client .p-field_group .p-field:is(:hover, :active, :focus-visible) + .
 
 /* States: only the items you can act on (buttons, editable fields). */
 html.isla-client .p-field_group .p-field:is(.p-field--button, .p-field--editable, button):hover {
-  background: rgba(var(--isla-on-surface-rgb), 0.07) !important;
+  background: rgba(var(--isla-ink-rgb), 0.07) !important;
 }
 
 html.isla-client .p-field_group .p-field:is(.p-field--button, .p-field--editable, button):active {
@@ -67,12 +67,12 @@ html.isla-client .p-field_group .p-field:is(.p-field--button, .p-field--editable
 }
 
 html.isla-client .p-field_group .p-field[aria-selected="true"] {
-  background: var(--isla-tint) !important;
+  background: var(--isla-selected) !important;
 }
 
 html.isla-client .p-field_group .p-field:focus-visible {
   outline: none !important;
-  box-shadow: inset 0 0 0 2px var(--isla-primary) !important;
+  box-shadow: inset 0 0 0 2px var(--isla-accent) !important;
 }
 
 html.isla-client .p-field_group .p-field:is(:disabled, [aria-disabled="true"]) {
@@ -86,7 +86,7 @@ html.isla-client .p-field_group .p-field--type_danger :is(.p-field__title, .c-ic
 }
 
 html.isla-client .p-field_group .p-field--type_danger .p-field__text {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* --- Item type -------------------------------------------------------------
@@ -106,7 +106,7 @@ html.isla-client .p-field_group .p-field--button:not(:has(.p-field__title)) {
 }
 
 html.isla-client .p-field_group .p-field__text {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
   line-height: 1.4 !important;
 }
@@ -114,7 +114,7 @@ html.isla-client .p-field_group .p-field__text {
 html.isla-client .p-field_group .p-field__edit_link {
   top: 12px !important;
   right: 12px !important;
-  color: var(--isla-link) !important;
+  color: var(--isla-accent) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
@@ -123,5 +123,5 @@ html.isla-client .p-field_group .p-field__edit_link {
 html.isla-client .p-field_group__banner {
   border: 0 !important;
   border-radius: var(--isla-r-item) !important;
-  background: var(--isla-tint) !important;
+  background: var(--isla-accent-tint) !important;
 }

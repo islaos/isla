@@ -1,4 +1,4 @@
-/* Explorer pages: Directories, Files, Huddles, Drafts and Highlights as pill rows on black. */
+/* Explorer pages: Directories, Files, Huddles, Drafts and Highlights as pill rows on the sheet. */
 
 /* --- Search and controls ---------------------------------------------------
  * The explorer's search band loses its square fill; the field and chips are
@@ -56,7 +56,7 @@ html.isla-client .p-explorer_results .c-pillow_file [data-qa="file-entity-metada
 }
 
 html.isla-client .p-explorer_results .c-pillow_file [data-qa="file-entity-metadata-description"] {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
@@ -77,14 +77,14 @@ html.isla-client .p-explorer_results .c-pillow_file .c-file__actions button {
 
 html.isla-client .p-explorer_results .c-pillow_file .c-file__actions button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* The onboarding card Slack paints navy. */
 html.isla-client [data-qa="custom_file_sections_nux"] {
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
 }
 
 /* --- Directories -----------------------------------------------------------
@@ -148,13 +148,13 @@ html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__info {
 }
 
 html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__primary {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__secondary {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
@@ -164,7 +164,7 @@ html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__secondary {
 
 html.isla-client .p-huddles_page,
 html.isla-client .p-huddles-page-content-hhv {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 html.isla-client .p-huddles_page_history_hhv {
@@ -190,10 +190,10 @@ html.isla-client .p-huddles_history_list_item_v2__icon_column > * {
 }
 
 /* --- Drafts ----------------------------------------------------------------
- * The page on black; rows 56 tall (lists.css draws the pill). */
+ * The page on the sheet; rows 56 tall (lists.css draws the pill). */
 
 html.isla-client :is(.p-drafts_page, .p-outbox_page__container) {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 html.isla-client .p-drafts_page .c-virtual_list__item > [role="listitem"] {
@@ -203,14 +203,14 @@ html.isla-client .p-drafts_page .c-virtual_list__item > [role="listitem"] {
 }
 
 /* --- Highlights ------------------------------------------------------------
- * The daily digest on black: Slack's raw page color and the light rules
+ * The daily digest on the sheet: Slack's raw page color and the light rules
  * under the recap headers go. */
 
 html.isla-client .p-daily_digest,
 html.isla-client .p-daily_digest__list,
 html.isla-client .p-daily_digest .p-channel_recap {
   border: 0 !important;
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
   box-shadow: none !important;
 }
 
@@ -225,7 +225,7 @@ html.isla-client .p-daily_digest .p-channel_recap__header:hover {
 html.isla-client .p-daily_digest .p-recap_header_row {
   padding: 14px 20px 4px !important;
   border: 0 !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 

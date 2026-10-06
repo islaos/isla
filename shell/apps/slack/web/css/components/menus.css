@@ -23,9 +23,9 @@ html.isla-client .c-popover__content:has(> * > .c-menu:not(.p-emoji_picker, .p-g
 html.isla-client .c-menu:not(.p-emoji_picker, .p-gif_picker) {
   padding: 6px !important;
   border-radius: var(--isla-r-menu) !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-menu) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
 }
 
@@ -52,7 +52,7 @@ html.isla-client .c-submenu__container > .c-menu {
 
 html.isla-client :is(.c-popover__content, .c-menu__items_scroller) {
   scrollbar-width: thin;
-  scrollbar-color: var(--isla-fill-2) transparent;
+  scrollbar-color: var(--isla-fill-hover) transparent;
 }
 
 /* --- Rows ------------------------------------------------------------- */
@@ -70,7 +70,7 @@ html.isla-client .c-menu .c-menu_item__button {
   align-items: center !important;
   border-radius: var(--isla-r-menu-row) !important;
   background: transparent !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
   line-height: 18px !important;
 }
@@ -120,7 +120,7 @@ html.isla-client .c-menu .c-menu_item__shortcut {
   flex: none;
   margin-left: auto !important;
   padding-left: 8px;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
   line-height: 18px !important;
 }
@@ -129,7 +129,7 @@ html.isla-client .c-menu .c-menu_item__submenu-indicator {
   flex: none;
   display: flex !important;
   margin-left: auto !important;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 /* A row with a description: 46 tall, the second line 11.5px faint. */
@@ -140,7 +140,7 @@ html.isla-client .c-menu .c-menu_item__button:has(.c-menu_item__description) {
 
 html.isla-client .c-menu .c-menu_item__description {
   margin-top: 1px;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11.5px !important;
   line-height: 15px !important;
   overflow: hidden;
@@ -154,22 +154,22 @@ html.isla-client .c-menu .c-menu_item__button--danger {
 }
 
 html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover) {
-  background: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-menu .c-menu_item__button:active {
-  background: var(--isla-accent-press) !important;
-  color: var(--isla-on-primary) !important;
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description) {
-  color: var(--isla-on-primary) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--disabled, [aria-disabled="true"], :disabled) {
   background: transparent !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   opacity: 0.4;
 }
 
@@ -184,7 +184,7 @@ html.isla-client .c-menu .c-menu_separator__li {
 html.isla-client .c-menu .c-menu_separator__separator {
   height: 1px !important;
   margin: 0 !important;
-  background: var(--isla-line-menu) !important;
+  background: var(--isla-line) !important;
 }
 
 html.isla-client .c-menu .c-menu_item__header {
@@ -193,7 +193,7 @@ html.isla-client .c-menu .c-menu_item__header {
   min-height: 24px;
   height: auto !important;
   padding: 0 10px 4px !important;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
   font-weight: 400 !important;
   line-height: 14px !important;

@@ -10,7 +10,7 @@ html.isla-client .p-ia4_client .p-client_workspace_wrapper,
 html.isla-client .p-ia4_client .p-client_workspace,
 html.isla-client .p-ia4_client .p-client_workspace__layout,
 html.isla-client .p-ia4_client .p-ia4_top_nav {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
   box-shadow: none !important;
 }
 
@@ -88,17 +88,17 @@ html.isla-client .p-ia4_history_menu_button__button {
   margin: 0 !important;
   border-radius: 50% !important;
   background: transparent !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button):not([aria-disabled="true"]):active {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-press) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-ia4_history_buttons__button[aria-disabled="true"] {
@@ -125,28 +125,29 @@ html.isla-client .p-top_nav__search {
   border-radius: 16px !important;
   background: var(--isla-fill) !important;
   box-shadow: none !important;
-  color: var(--isla-faint) !important;
+  /* A placeholder on a fill: dim, faint would drop under AA. */
+  color: var(--isla-ink-dim) !important;
   padding: 0 14px !important;
   font-size: 13.5px !important;
 }
 
 html.isla-client .p-top_nav__search:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .p-top_nav__search svg {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* The clear button inside the field, once a search is set. */
 html.isla-client .p-top_nav__search__container > button:not(.p-top_nav__search) {
   border-radius: 50% !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-top_nav__search__container > button:not(.p-top_nav__search):hover {
-  background: var(--isla-fill-2) !important;
-  color: var(--isla-on-surface) !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* Slack's assistant buttons stay, in ink until hovered. Their wrappers
@@ -159,20 +160,20 @@ html.isla-client .p-ia4_top_nav__right_container div {
 
 html.isla-client .p-ia4_top_nav__right_container button {
   border-radius: 50% !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   filter: grayscale(1);
   opacity: 0.7;
 }
 
 html.isla-client .p-ia4_top_nav__right_container button:hover {
   background: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   filter: none;
   opacity: 1;
 }
 
 html.isla-client .p-ia4_top_nav__right_container button:active {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-press) !important;
 }
 
 /* The apps button and its menu caret: one 30px pill split in two. */

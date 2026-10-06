@@ -90,7 +90,7 @@ Item {
         radius: height / 2
         color: label !== "" ? Theme.danger : Theme.ink
         border.width: 2
-        border.color: Theme.pill
+        border.color: Theme.sheet
 
         Text {
             id: badgeText
@@ -100,7 +100,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold
-            color: "#ffffff"
+            color: Theme.inkOnDanger
             renderType: Theme.textRendering
         }
     }

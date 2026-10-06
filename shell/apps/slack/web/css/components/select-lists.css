@@ -14,9 +14,9 @@ html.isla-client .c-select_options_list__wrapper {
   min-width: var(--isla-menu-width);
   padding: 6px !important;
   border-radius: var(--isla-r-menu) !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-menu) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-popover__content:has(> * > .c-select_options_list__wrapper) {
@@ -38,7 +38,7 @@ html.isla-client .c-select_options_list__option {
   padding: 0 10px 0 36px !important;
   border-radius: var(--isla-r-menu-row) !important;
   background: transparent !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
   line-height: 18px !important;
 }
@@ -65,16 +65,16 @@ html.isla-client .c-select_options_list__option_shortcut {
   flex: none;
   margin-left: auto !important;
   padding-left: 8px;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
 }
 
 html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active, :hover):not(.c-select_options_list__option--disabled) {
-  background: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, :hover):not(.c-select_options_list__option--disabled) * {
+html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active, :hover):not(.c-select_options_list__option--disabled) * {
   color: inherit !important;
 }
 
@@ -82,11 +82,11 @@ html.isla-client .c-select_options_list__option:is(.c-select_options_list__optio
  * another one: under the pointer only the hovered row is lit. */
 html.isla-client .c-select_options_list:hover .c-select_options_list__option--active:not(:hover) {
   background: transparent !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-select_options_list__option:not(.c-select_options_list__option--disabled):active {
-  background: var(--isla-accent-press) !important;
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
 }
 
 html.isla-client .c-select_options_list__option--disabled {
@@ -96,12 +96,12 @@ html.isla-client .c-select_options_list__option--disabled {
 html.isla-client .c-select_options_list__group_header {
   align-items: flex-end;
   padding: 0 10px 4px !important;
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
 }
 
 html.isla-client .c-select_options_list__divider {
-  background: linear-gradient(var(--isla-line-menu), var(--isla-line-menu)) center / calc(100% - 16px) 1px no-repeat !important;
+  background: linear-gradient(var(--isla-line), var(--isla-line)) center / calc(100% - 16px) 1px no-repeat !important;
 }
 
 html.isla-client .c-select_options_list__divider > * {

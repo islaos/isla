@@ -33,7 +33,7 @@ html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
   border: 0;
   border-radius: 14px;
   background: transparent;
-  color: var(--isla-on-surface);
+  color: var(--isla-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -46,12 +46,12 @@ html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
 }
 
 .isla-recent:active {
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-press);
 }
 
 html .isla-recent:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--isla-primary);
+  box-shadow: inset 0 0 0 2px var(--isla-accent);
 }
 
 .isla-recent > img,
@@ -66,8 +66,8 @@ html .isla-recent:focus-visible {
 .isla-recent > .isla-glyph {
   display: grid;
   place-items: center;
-  background: rgba(var(--isla-on-surface-rgb), 0.12);
-  color: var(--isla-ink-2);
+  background: rgba(var(--isla-ink-rgb), 0.12);
+  color: var(--isla-ink);
   font-size: 12px;
 }
 
@@ -109,9 +109,9 @@ html .isla-recent:focus-visible {
   height: 28px;
   padding: 0 10px;
   border-radius: var(--isla-r-tip);
-  background: var(--isla-raised);
+  background: var(--isla-overlay);
   box-shadow: var(--isla-shadow-menu);
-  color: var(--isla-on-surface);
+  color: var(--isla-ink);
   font-size: 12.5px;
   white-space: nowrap;
   pointer-events: none;

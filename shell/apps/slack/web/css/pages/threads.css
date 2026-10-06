@@ -1,7 +1,7 @@
-/* Threads page: each thread on black without Slack's ruled boxes, the reply rail and the reply pill. */
+/* Threads page: each thread on the sheet without Slack's ruled boxes, the reply rail and the reply pill. */
 
 /* --- Page ------------------------------------------------------------------
- * The page on black, not the card. Slack draws each thread as a box split
+ * The page on the sheet, not the card. Slack draws each thread as a box split
  * over several list items (header, root, replies, footer) with 1px rules
  * and a light theme border on the footer: they all go, the thread reads
  * as one block with a 36px header line. */
@@ -10,7 +10,7 @@ html.isla-client .p-threads_view,
 html.isla-client .p-threads_view .c-virtual_list,
 html.isla-client .p-threads_view__top_banners,
 html.isla-client .p-threads_view__bottom_banners {
-  background: var(--isla-black) !important;
+  background: var(--isla-sheet) !important;
 }
 
 /* The tabs sit at the right of the title, in the 56px header row (Slack
@@ -55,7 +55,7 @@ html.isla-client [data-qa="threads_view_header"] {
   margin: 8px 12px 0 !important;
   padding: 4px 10px 0 18px !important;
   border-radius: var(--isla-r-card) var(--isla-r-card) 0 0 !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
 }
 
@@ -66,7 +66,7 @@ html.isla-client .p-threads_view .c-virtual_list__item[style*="top: 0px"] > [dat
 
 html.isla-client [data-qa="threads_view_header"] .p-threads_view_header__permalink {
   flex: none !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
@@ -75,7 +75,7 @@ html.isla-client [data-qa="threads_view_header"] .p-threads_view_header__partici
   min-width: 0 !important;
   margin: 0 !important;
   overflow: hidden !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
@@ -88,11 +88,11 @@ html.isla-client .p-threads_view .p-multi_thread_background--first .c-message_ki
 
 /* The thread in focus is one card radius 22 over its list items: the item
  * holding focus, the items before it back to its head and the ones after
- * it up to the next head. The others stay on black. */
+ * it up to the next head. The others stay on the sheet. */
 html.isla-client .p-threads_view .c-virtual_list__item:focus-within > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
 html.isla-client .p-threads_view .c-virtual_list__item:has(~ .c-virtual_list__item:focus-within):not(:has(~ [data-item-key^="heading-"] ~ .c-virtual_list__item:focus-within)) > :is([data-qa="threads_view_header"], [data-qa="multi_thread_background"]),
 html.isla-client .p-threads_view .c-virtual_list__item:focus-within ~ .c-virtual_list__item:not([data-item-key^="heading-"], .c-virtual_list__item:focus-within ~ [data-item-key^="heading-"] ~ .c-virtual_list__item) > [data-qa="multi_thread_background"] {
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
 }
 
 html.isla-client [data-qa="multi_thread_background"] {
@@ -129,7 +129,7 @@ html.isla-client [data-qa="multi_thread_background"] .p-threads_view_reply::befo
   left: -11px;
   width: 3px;
   border-radius: 2px;
-  background: var(--isla-fill-2);
+  background: var(--isla-fill-hover);
 }
 
 html.isla-client [data-qa="multi_thread_background"] .p-threads_view_reply .c-avatar {
@@ -164,7 +164,7 @@ html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container {
 }
 
 html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container:focus-within {
-  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
 }
 
 html.isla-client [data-qa="threads_footer"] .c-wysiwyg_container .c-basic_container__body {
@@ -224,21 +224,21 @@ html.isla-client [data-qa="threads_footer"] .p-context_bar_v2 {
   border: 0 !important;
   border-radius: var(--isla-r-row) !important;
   background: transparent !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 /* A forwarded or quoted message in a thread: a card radius 14. */
 html.isla-client .p-threads_view [data-qa="forwarded_message_card"] {
   border: 0 !important;
   border-radius: 14px !important;
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
 }
 
 /* "More replies": a link in link color, 13/700. */
 html.isla-client .p-threads_view .p-threads_view__show_more,
 html.isla-client .p-threads_view [data-qa="threads_view_show_more"] {
-  color: var(--isla-link) !important;
+  color: var(--isla-accent) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
 }
@@ -246,5 +246,5 @@ html.isla-client .p-threads_view [data-qa="threads_view_show_more"] {
 /* The page's error and its retry (a failed load). */
 html.isla-client .p-message_container_error {
   background: transparent !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }

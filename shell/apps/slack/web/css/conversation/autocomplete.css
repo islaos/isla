@@ -18,9 +18,9 @@ html.isla-client .c-texty_autocomplete {
   padding: 6px !important;
   border: 0 !important;
   border-radius: var(--isla-r-menu) !important;
-  background: var(--isla-raised) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-menu) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
 }
 
@@ -30,7 +30,7 @@ html.isla-client .c-texty_autocomplete__body {
   border: 0 !important;
   background: transparent !important;
   scrollbar-width: thin;
-  scrollbar-color: var(--isla-fill-2) transparent;
+  scrollbar-color: var(--isla-fill-hover) transparent;
 }
 
 html.isla-client .c-texty_autocomplete__results {
@@ -42,7 +42,7 @@ html.isla-client .c-texty_autocomplete__header,
 html.isla-client .c-texty_autocomplete__footer {
   border: 0 !important;
   background: transparent !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
 }
 
@@ -59,7 +59,7 @@ html.isla-client .c-texty_autocomplete__result {
   border-radius: var(--isla-r-menu-row) !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13px !important;
 }
 
@@ -108,7 +108,7 @@ html.isla-client .c-texty_autocomplete__result strong[data-qa="member_name"] {
 }
 
 html.isla-client .c-texty_autocomplete__result :is(.c-member__secondary-name, .c-member__display-name, .c-member__title, .c-texty_autocomplete__result_context, .c-base_list_entity__secondary_content) {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -122,7 +122,7 @@ html.isla-client .c-texty_autocomplete__result .c-small_user_group__name {
 }
 
 html.isla-client .c-texty_autocomplete__result .c-small_user_group__count {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -131,16 +131,16 @@ html.isla-client .c-small_user_group_list_entity .c-base_entity > .margin_right_
   justify-content: center !important;
   width: 20px !important;
   margin-right: 8px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* The presence dot rings itself in the panel color. */
 html.isla-client .c-texty_autocomplete__result .c-presence {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
 }
 
 html.isla-client .c-texty_autocomplete__result .c-presence--active {
-  color: var(--isla-green) !important;
+  color: var(--isla-success) !important;
 }
 
 /* Slack's "Enter" key cap on the row: the island's key cap. */
@@ -150,16 +150,16 @@ html.isla-client .c-texty_autocomplete__result .c-search_autocomplete__shortcut_
 
 /* Lit (pointer and keyboard): solid accent, every text in on-accent ink. */
 html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) {
-  background: var(--isla-primary) !important;
-  color: var(--isla-on-primary) !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) * {
-  color: var(--isla-on-primary) !important;
+  color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-texty_autocomplete__result:active {
-  background: var(--isla-accent-press) !important;
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
 }
 
 /* Broadcasts (@channel, @here) after a 9px separator. */
@@ -175,7 +175,7 @@ html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--
   left: 8px;
   right: 8px;
   height: 1px;
-  background: rgba(var(--isla-on-surface-rgb), 0.1);
+  background: var(--isla-line);
 }
 
 /* The query being typed in the editor: an accent tint. Slack leaves it
@@ -183,11 +183,11 @@ html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--
  * (a highlight takes no radius). */
 html.isla-client .c-wysiwyg_container .ql-editor :is(.ql-mention-composer, .c-texty_input__pending_mention, [class*="pending_mention"]) {
   border-radius: 5px !important;
-  background: rgba(var(--isla-primary-rgb), 0.18) !important;
-  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface)) !important;
+  background: rgba(var(--isla-accent-rgb), 0.18) !important;
+  color: color-mix(in srgb, var(--isla-accent) 35%, var(--isla-ink)) !important;
 }
 
 html.isla-client .c-wysiwyg_container .ql-editor *::highlight(isla-query) {
-  background-color: rgba(var(--isla-primary-rgb), 0.18);
-  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface));
+  background-color: rgba(var(--isla-accent-rgb), 0.18);
+  color: color-mix(in srgb, var(--isla-accent) 35%, var(--isla-ink));
 }

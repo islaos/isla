@@ -15,12 +15,12 @@ html.isla-client .p-about_modal .c-sk-modal_header {
 
 /* The channel glyph before the title dim, as in the header. */
 html.isla-client .p-about_modal h1 .c-inline_channel_icon {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* The managers field's note is a value: 13 dim. */
 html.isla-client [data-qa="about__channel_manager_field__no_cms_no_permissions"] {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
 }
 
@@ -42,12 +42,12 @@ html.isla-client .p-about_modal__title_controls > .c-button {
   padding: 0 15px !important;
   border: 0 !important;
   border-radius: var(--isla-r-btn) !important;
-  background: var(--isla-field-raised) !important;
+  background: var(--isla-raised) !important;
   font-size: 13.5px !important;
 }
 
 html.isla-client .p-about_modal__title_controls > .c-button:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .p-about_modal__title_controls > [data-qa="control_button"] {
@@ -57,7 +57,7 @@ html.isla-client .p-about_modal__title_controls > [data-qa="control_button"] {
 }
 
 html.isla-client .p-about_modal__title_controls > .c-button .c-icon--chevron-medium-down {
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* flex none: a long tab panel would shrink the row and clip its chips. */
@@ -119,7 +119,7 @@ html.isla-client [data-qa="about__leave_channel_btn"] > .full_width::before {
 /* The channel id line under the groups: 12px faint. */
 html.isla-client .p-about_modal__debug_data_text {
   margin: 4px 0 16px 4px !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -165,7 +165,7 @@ html.isla-client .p-about_modal .p-field--button > .p-field__title_icon {
   margin: 0 12px 0 0 !important;
   border-radius: 50% !important;
   background: var(--isla-fill) !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 17px !important;
 }
 
@@ -176,10 +176,10 @@ html.isla-client .p-about_modal .p-field--type_danger > .p-field__title_icon {
 
 html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger,
 html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger .p-field__title {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger > .p-field__title_icon {
   background: var(--isla-fill) !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }

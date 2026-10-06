@@ -38,7 +38,7 @@ html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label,
 html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label .c-truncate {
   font-size: 12.5px !important;
   font-weight: 400 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] > [class*="icon__"] {
@@ -69,7 +69,7 @@ html.isla-client .p-view_contents--sidebar .p-home_header .c-icon_button {
 
 /* --- Rows ------------------------------------------------------------------
  * Activity and Later items: pills radius 12 inset 6, hover fill, the open
- * one the accent tint. Slack marks it only with a hashed "--selected"
+ * one the selected step. Slack marks it only with a hashed "--selected"
  * modifier, matched by that suffix; its accent bar on the left edge goes. */
 
 html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] {
@@ -91,7 +91,11 @@ html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:h
 
 html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div[class*="--selected"],
 html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div[class*="--selected"] {
-  background: var(--isla-tint-2) !important;
+  background: var(--isla-selected) !important;
+  /* Text on the selected row moves up one level. */
+  --dt_color-content-sec: var(--isla-ink) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --isla-ink-faint: var(--isla-ink-dim);
   box-shadow: none !important;
 }
 
@@ -136,7 +140,11 @@ html.isla-client .p-view_contents--sidebar .p-dms_channel:hover .p-activity_ia4_
 }
 
 html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item[class*="--selected"] {
-  background: var(--isla-tint-2) !important;
+  background: var(--isla-selected) !important;
+  /* Text on the selected row moves up one level. */
+  --dt_color-content-sec: var(--isla-ink) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --isla-ink-faint: var(--isla-ink-dim);
 }
 
 /* Hover actions (they replace the time): a small pill of round 28px
@@ -149,7 +157,7 @@ html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions {
   gap: 0 !important;
   border: 0 !important;
   border-radius: var(--isla-r-chip) !important;
-  background: var(--isla-card-high) !important;
+  background: var(--isla-raised-high) !important;
   box-shadow: none !important;
 }
 
@@ -163,32 +171,32 @@ html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions .
 html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item) .c-truncate {
   -webkit-line-clamp: 1 !important;
   --lines: 1 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   line-height: 1.4 !important;
 }
 
 html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"]) :is(.c-timestamp, .p-dms_channel__timestamp, [class*="row_content__timestamp__"]) {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
 /* Names: 14 bold in ink; a DM already read is regular and softer, its
  * preview too stays dim while an unread one rises to ink-2. */
 html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item--read--dm .p-dms_channel__name {
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
   font-weight: 400 !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item:not(.p-activity_ia4_page__item--read--dm) .c-truncate {
-  color: var(--isla-ink-2) !important;
+  color: var(--isla-ink) !important;
 }
 
 /* An activity row reads context (what and where, 12.5 dim) over the
@@ -229,7 +237,7 @@ html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
   display: flex !important;
   min-width: 0 !important;
   margin: 0 !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   line-height: 17.5px !important;
   white-space: nowrap !important;
@@ -311,7 +319,7 @@ html.isla-client .p-view_contents--sidebar :is(.p-refine_button, .p-activity_ia4
 
 html.isla-client .p-view_contents--sidebar .p-refine_button:hover,
 html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container:hover {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container {

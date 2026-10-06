@@ -71,7 +71,7 @@ html.isla-client .p-ia_details_popover__members_list_item_secondary_content {
 
 /* The role list's counts: an 11px faint trail (ink on the lit row). */
 html.isla-client .p-ia_details_popover__filter_item_member_count {
-  color: var(--isla-faint-menu) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 11px !important;
 }
 
@@ -103,7 +103,7 @@ html.isla-client .p-ia_details_popover__members_list_item_member .c-member_name 
 }
 
 html.isla-client .p-ia_details_popover__members_list_item_member .c-member__secondary-name {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 13px !important;
 }
 
@@ -112,7 +112,7 @@ html.isla-client .p-ia_details_popover__members_list_item_member .c-member__titl
   min-width: 0 !important;
   margin: 0 0 0 auto !important;
   overflow: hidden !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
@@ -132,7 +132,7 @@ html.isla-client .p-ia_details_popover__members_list_item_member .c-member {
 
 html.isla-client .p-ia_details_popover__members_list_item_add {
   gap: 10px !important;
-  color: var(--isla-primary) !important;
+  color: var(--isla-accent) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
@@ -142,8 +142,8 @@ html.isla-client .p-ia_details_popover__add_member_icon {
   height: 32px !important;
   margin: 0 !important;
   border-radius: 9px !important;
-  background: var(--isla-tint) !important;
-  color: var(--isla-primary) !important;
+  background: var(--isla-accent-tint) !important;
+  color: var(--isla-accent) !important;
 }
 
 html.isla-client .p-ia_details_popover__members_list_item_member .c-avatar {

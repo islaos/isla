@@ -2,7 +2,7 @@
 
 /* Scrollbars: thin ink. */
 html.isla-client .c-scrollbar__bar {
-  background: var(--isla-fill-2) !important;
+  background: var(--isla-fill-hover) !important;
   border-radius: 4px !important;
 }
 
@@ -13,7 +13,7 @@ html.isla-client .c-scrollbar__bar {
  * controls ring themselves with a box-shadow and turn the outline off. */
 
 html.isla-client :focus-visible {
-  outline: 2px solid var(--isla-primary);
+  outline: 2px solid var(--isla-accent);
   outline-offset: 1px;
 }
 
@@ -33,7 +33,7 @@ html.isla-client :is(.c-virtual_list__item, button):focus-visible:has(.p-channel
 }
 
 html.isla-client :is(.c-virtual_list__item, button):focus-visible :is(.p-channel_sidebar__channel, .p-channel_sidebar__link, .p-channel_sidebar__section_heading) {
-  outline: 2px solid var(--isla-primary);
+  outline: 2px solid var(--isla-accent);
   outline-offset: -2px;
 }
 

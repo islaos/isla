@@ -30,7 +30,7 @@ html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia
   left: 50px !important;
   right: 10px !important;
   margin: 0 !important;
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
   line-height: 16.8px !important;
 }

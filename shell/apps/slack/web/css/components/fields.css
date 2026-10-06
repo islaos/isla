@@ -4,7 +4,7 @@
  * Text fields are 36px pills on the ink fill (search boxes and text
  * areas take the group radius 16), lighter on hover, an accent hairline
  * on focus, a danger hairline with an error; on a raised surface (a
- * modal, a popover) they sit on --isla-field-raised. Select buttons are
+ * modal, a popover) they sit on --isla-raised. Select buttons are
  * 34px pills whose caret turns while the list is open. Checks and radios
  * are drawn: an 18px box radius 6 or a ring, filled with the accent.
  */
@@ -16,7 +16,7 @@ html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input) {
   padding-right: 14px !important;
   border-radius: var(--isla-r-field) !important;
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 14px !important;
 }
 
@@ -40,7 +40,7 @@ html.isla-client :is(.c-input_text--large, .c-filter_input--large, .c-select_inp
 html.isla-client :is(.c-search__input_box, .c-input_textarea) {
   border-radius: var(--isla-r-group) !important;
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-input_textarea {
@@ -52,23 +52,24 @@ html.isla-client .c-filter_input__input[type="text"][placeholder] {
   background-color: transparent !important;
 }
 
+/* Placeholders read dim: they sit on fills, where faint would drop under AA. */
 html.isla-client :is(.c-input_text, .c-input_textarea, .c-filter_input__input)::placeholder {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
-/* On a raised surface the field is a darker well. */
+/* On an overlay (a modal, a popover) the field is the raised well. */
 html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
-  background-color: var(--isla-field-raised) !important;
+  background-color: var(--isla-raised) !important;
 }
 
-/* Inside an inset group on a raised surface (already the darker well), the
+/* Inside an inset group on an overlay (already the raised well), the
  * field is the ink fill again, as the mock's .on-raised .k-group fields. */
 html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) .p-field_group :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
   background-color: var(--isla-fill) !important;
 }
 
 html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):not(:focus, :focus-within, .c-filter_input--active, :disabled):hover {
-  background-color: var(--isla-fill-2) !important;
+  background-color: var(--isla-fill-hover) !important;
 }
 
 html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):is(:focus, :focus-within),
@@ -100,7 +101,7 @@ html.isla-client .c-select_button:not(.c-select_button--text-select) {
   padding: 0 10px 0 14px !important;
   border-radius: var(--isla-r-btn) !important;
   background-color: var(--isla-fill) !important;
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 13.5px !important;
 }
 
@@ -117,12 +118,12 @@ html.isla-client .c-select_button.c-select_button--large {
 }
 
 html.isla-client .c-select_button:not(.c-select_button--text-select, .c-select_button--disabled):is(:hover, [aria-expanded="true"]) {
-  background-color: var(--isla-fill-2) !important;
+  background-color: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .c-select_button .c-select_button__icon {
   margin-left: 8px !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-select_button[aria-expanded="true"] .c-select_button__icon {
@@ -152,7 +153,7 @@ html.isla-client :is(.c-input_checkbox, .c-input_radio) {
   border: 0 !important;
   border-radius: var(--isla-r-check) !important;
   background: transparent !important;
-  box-shadow: inset 0 0 0 2px var(--isla-fill-2) !important;
+  box-shadow: inset 0 0 0 2px var(--isla-fill-hover) !important;
   cursor: pointer;
 }
 
@@ -161,7 +162,7 @@ html.isla-client .c-input_radio {
 }
 
 html.isla-client .c-input_checkbox:is(:checked, :indeterminate) {
-  background: var(--isla-primary) !important;
+  background: var(--isla-accent) !important;
   box-shadow: none !important;
 }
 
@@ -170,7 +171,7 @@ html.isla-client .c-input_checkbox:is(:checked, :indeterminate)::before {
   content: "";
   width: 12px;
   height: 12px;
-  background: var(--isla-on-primary);
+  background: var(--isla-ink-on-accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
@@ -181,13 +182,13 @@ html.isla-client .c-input_checkbox:indeterminate::before {
 }
 
 html.isla-client .c-input_radio:checked {
-  box-shadow: inset 0 0 0 5px var(--isla-primary) !important;
+  box-shadow: inset 0 0 0 5px var(--isla-accent) !important;
 }
 
 html.isla-client .c-input_checkbox:focus-visible,
 html.isla-client .c-input_checkbox.c-input_checkbox--focus-visible:focus {
   outline: none !important;
-  box-shadow: inset 0 0 0 2px var(--isla-fill-2), var(--isla-focus-ring) !important;
+  box-shadow: inset 0 0 0 2px var(--isla-fill-hover), var(--isla-focus-ring) !important;
 }
 
 html.isla-client .c-input_checkbox:is(:checked, :indeterminate):focus-visible {
@@ -196,11 +197,11 @@ html.isla-client .c-input_checkbox:is(:checked, :indeterminate):focus-visible {
 
 html.isla-client .c-input_radio:focus-visible {
   outline: none !important;
-  box-shadow: inset 0 0 0 2px var(--isla-fill-2), var(--isla-focus-ring) !important;
+  box-shadow: inset 0 0 0 2px var(--isla-fill-hover), var(--isla-focus-ring) !important;
 }
 
 html.isla-client .c-input_radio:checked:focus-visible {
-  box-shadow: inset 0 0 0 5px var(--isla-primary), var(--isla-focus-ring) !important;
+  box-shadow: inset 0 0 0 5px var(--isla-accent), var(--isla-focus-ring) !important;
 }
 
 html.isla-client :is(.c-input_checkbox, .c-input_radio):is(:disabled, .c-input_checkbox--disabled) {
@@ -215,11 +216,11 @@ html.isla-client .c-switch__input {
   width: 36px !important;
   height: 22px !important;
   border: 0 !important;
-  background-color: var(--isla-fill-2) !important;
+  background-color: var(--isla-fill-hover) !important;
 }
 
 html.isla-client .c-switch__input:checked {
-  background-color: var(--isla-primary) !important;
+  background-color: var(--isla-accent) !important;
 }
 
 html.isla-client .c-switch__visual::before {
@@ -231,7 +232,7 @@ html.isla-client .c-switch__visual::after {
   left: 3px !important;
   width: 16px !important;
   height: 16px !important;
-  background-color: rgba(var(--isla-on-surface-rgb), 0.75) !important;
+  background-color: rgba(var(--isla-ink-rgb), 0.75) !important;
 }
 
 html.isla-client .c-switch__input:checked + .c-switch__visual::after {
@@ -243,7 +244,7 @@ html.isla-client .c-switch__input:focus:not(:focus-visible) {
 }
 
 html.isla-client .c-switch__input:checked + .c-switch__visual::after {
-  background-color: var(--isla-on-primary) !important;
+  background-color: var(--isla-ink-on-accent) !important;
 }
 
 html.isla-client .c-switch__input:focus-visible {

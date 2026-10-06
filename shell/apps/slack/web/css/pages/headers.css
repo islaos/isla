@@ -3,7 +3,7 @@
 /* --- Page titles -----------------------------------------------------------
  * The pages in the primary view (Unreads, Threads, Huddles, Drafts, the
  * explorers, Highlights): an 18/700 title in a 56px header, 20px in, on
- * black. A page's title is not a button: no hover fill. */
+ * the sheet. A page's title is not a button: no hover fill. */
 
 html.isla-client .p-view_contents .p-view_header:has(.p-view_header__big_button--page) {
   min-height: 56px !important;
@@ -21,7 +21,7 @@ html.isla-client .p-view_contents .p-view_header__big_button--page.p-view_header
 
 html.isla-client .p-view_contents .p-view_header__big_button--page :is(.p-view_header__title, .p-ia__view_header__title),
 html.isla-client .p-view_contents--primary :is(.p-explorer_header__title, .p-recap_page_header__title, [class*="unifiedDirectoryViewHeaderTitle__"]) {
-  color: var(--isla-on-surface) !important;
+  color: var(--isla-ink) !important;
   font-size: 18px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
@@ -86,7 +86,7 @@ html.isla-client .p-view_contents--primary .p-activity_ia4_page__tab_menu--prima
 }
 
 html.isla-client .p-view_contents--primary .c-tabs__tab_count {
-  color: var(--isla-faint) !important;
+  color: var(--isla-ink-faint) !important;
   font-size: 12px !important;
 }
 
@@ -109,8 +109,8 @@ html.isla-client .p-message_pane_input__disabled {
   padding: 14px 20px !important;
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;
-  background: var(--isla-card) !important;
+  background: var(--isla-raised) !important;
   box-shadow: none !important;
-  color: var(--isla-dim) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 13.5px !important;
 }

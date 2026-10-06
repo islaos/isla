@@ -1,21 +1,17 @@
 pragma Singleton
 
-// Huddle colors, glyphs, the seconds clock and the text helpers the island's call views share.
+// Huddle glyphs, the seconds clock and the text helpers the island's call views share.
 
 import QtQuick
 import Quickshell
 import qs.apps.slack
 
-// What every call view on the island shares: Slack's huddle green (the
-// island accent stays for focus and selection), the Material glyphs the
-// calls need, a seconds clock that only ticks while a huddle is live, and
-// the small text helpers (timer, first names, initials).
+// What every call view on the island shares (the huddle green is the
+// theme's success, Theme.successFill): the Material glyphs the calls need,
+// a seconds clock that only ticks while a huddle is live, and the small
+// text helpers (timer, first names, initials).
 Singleton {
     id: root
-
-    // Slack's presence and huddle green, and the dark ink on it (SPEC).
-    readonly property color green: "#2ec27e"
-    readonly property color joinInk: "#06120c"
 
     readonly property string headphones: String.fromCodePoint(0xF02CB)
     readonly property string headphonesOff: String.fromCodePoint(0xF07CE)

@@ -1,5 +1,5 @@
 /*
- * Keeping up with Slack's renders: the sync pass, its schedule and the observer.
+ * Keeping up with Slack's renders: the sync pass, its schedule, the observer, and Slack's theme class following the island's mode.
  */
 let scheduled = 0;
 let recentsTimer = 0;
@@ -16,6 +16,20 @@ function syncRoot() {
     const tabName = tab ? tab[1] : "";
     if ((root.dataset.islaTab || "") !== tabName)
         root.dataset.islaTab = tabName;
+}
+
+// Slack keeps its own preference (dark) and marks its theme root (<body>)
+// with sk-client-theme--dark or --light. The css/ partials map Slack's
+// tokens under either, so the class only matters to what Slack styles by
+// its own hashed rules per theme (workflow composers, code highlighting):
+// those follow --isla-scheme, which PagePalette.qml pushes with the
+// palette. Swapping the class is a restyle in place: no reload, no flash,
+// and Slack's saved preference is untouched.
+function syncScheme() {
+    const want = getComputedStyle(root).getPropertyValue("--isla-scheme").trim() === "light" ? "light" : "dark";
+    const other = want === "light" ? "dark" : "light";
+    for (const el of document.querySelectorAll(`.sk-client-theme--${other}`))
+        el.classList.replace(`sk-client-theme--${other}`, `sk-client-theme--${want}`);
 }
 
 // The other workspaces' mentions and the workspace list, when they change.
@@ -96,6 +110,7 @@ function placeEmptyAction() {
 
 function sync() {
     syncRoot();
+    syncScheme();
     reportCounts();
 
     const nav = topNav();

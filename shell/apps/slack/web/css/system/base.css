@@ -9,8 +9,8 @@
  * <html>, together with the island palette (--isla-* properties, the same
  * ones the WhatsApp view gets).
  *
- * The look: the pill's black, the sidebar and the thread as rounded cards
- * of raised ink, white type in the island font, the island accent where
+ * The look: the island's sheet, the sidebar and the thread as rounded
+ * raised cards, ink type in the island font, the island accent where
  * Slack uses its blue or the workspace theme. Slack's tab rail stays (Home,
  * DMs, Activity and the workspace switcher are one click away) as a column
  * of round icons.
@@ -19,8 +19,9 @@
  * .p-view_contents--sidebar, .c-message_kit__*, .c-reaction), data-qa
  * attributes and roles; hashed class names (foo__AbC12) are never used.
  * Colors go through Slack's design tokens (--dt_color-*, --sk_*), redefined
- * for the dark theme only, so a light theme picked in Slack keeps its own
- * colors. A selector that stops matching leaves Slack's own look there.
+ * on Slack's theme root whichever of its themes is on (dark or light), so
+ * the island's theme drives Slack in both modes. A selector that stops
+ * matching leaves Slack's own look there.
  *
  * Classes the js/ partials and Slack.qml set on <html>:
  *   isla-client       the web client itself (app.slack.com/client), not a
@@ -34,7 +35,9 @@
 
 /* --- Sign-in pages ---------------------------------------------------------
  * Slack's sign-in, workspace picker and redirect pages are drawn dark on a
- * transparent page; the view behind them is black. */
+ * transparent page, so they keep a white page of their own in both modes
+ * (Slack's light look; in Dark it flashes white between the sheet and the
+ * client). */
 
 html:not(.isla-client),
 html:not(.isla-client) body {
@@ -57,77 +60,81 @@ html.isla-client body {
 }
 
 /* --- Palette ---------------------------------------------------------------
- * Slack's neutral tokens become the island's black and ink fills; its blue
+ * Slack's neutral tokens become the island's sheet and ink fills; its blue
  * and the workspace theme (the sidebar, the rail, selection) become the
- * island accent or plain ink. */
+ * island accent or plain ink. On <html> too, for what renders outside
+ * Slack's theme root. */
 
-html.isla-client .sk-client-theme--dark,
-html.isla-client .sk-client-theme--dark :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
-  --dt_color-base-pry: var(--isla-black) !important;
-  --dt_color-base-sec: var(--isla-black) !important;
-  --dt_color-base-ter: var(--isla-card) !important;
-  --dt_color-base-inv-pry: var(--isla-raised) !important;
-  --dt_color-base-hgl-1: var(--isla-tint) !important;
-  --dt_color-base-inv-hgl-1: var(--isla-primary) !important;
-  --dt_color-surf-pry: rgba(var(--isla-on-surface-rgb), 0.06) !important;
-  --dt_color-surf-sec: var(--isla-fill-2) !important;
-  --dt_color-surf-hgl-1: var(--isla-tint) !important;
-  --dt_color-content-pry: var(--isla-on-surface) !important;
-  --dt_color-content-sec: var(--isla-dim) !important;
-  --dt_color-content-ter: var(--isla-faint) !important;
-  --dt_color-content-inv-pry: var(--isla-on-surface) !important;
-  --dt_color-content-inv-sec: var(--isla-dim) !important;
-  --dt_color-content-hgl-1: var(--isla-link) !important;
-  --dt_color-content-inv-hgl-1: var(--isla-link) !important;
-  --dt_color-otl-pry: var(--isla-fill-2) !important;
+html.isla-client,
+html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light),
+html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light) :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
+  --dt_color-base-pry: var(--isla-sheet) !important;
+  --dt_color-base-sec: var(--isla-sheet) !important;
+  --dt_color-base-ter: var(--isla-raised) !important;
+  --dt_color-base-inv-pry: var(--isla-overlay) !important;
+  --dt_color-base-hgl-1: var(--isla-accent-tint) !important;
+  --dt_color-base-inv-hgl-1: var(--isla-accent) !important;
+  --dt_color-surf-pry: rgba(var(--isla-ink-rgb), 0.06) !important;
+  --dt_color-surf-sec: var(--isla-fill-hover) !important;
+  --dt_color-surf-hgl-1: var(--isla-accent-tint) !important;
+  --dt_color-content-pry: var(--isla-ink) !important;
+  --dt_color-content-sec: var(--isla-ink-dim) !important;
+  --dt_color-content-ter: var(--isla-ink-faint) !important;
+  --dt_color-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-content-inv-sec: var(--isla-ink-dim) !important;
+  --dt_color-content-hgl-1: var(--isla-accent) !important;
+  --dt_color-content-inv-hgl-1: var(--isla-accent) !important;
+  --dt_color-otl-pry: var(--isla-fill-hover) !important;
   --dt_color-otl-sec: var(--isla-line) !important;
   --dt_color-otl-ter: var(--isla-line) !important;
-  --dt_color-otl-hgl-1: var(--isla-primary) !important;
+  --dt_color-otl-hgl-1: var(--isla-accent) !important;
 
-  --dt_color-theme-base-pry: var(--isla-tint-2) !important;
-  --dt_color-theme-base-sec: var(--isla-fill-2) !important;
-  --dt_color-theme-base-inv-pry: var(--isla-card) !important;
-  --dt_color-theme-base-inv-sec: var(--isla-fill-2) !important;
-  --dt_color-theme-base-hgl-1: var(--isla-primary) !important;
-  --dt_color-theme-base-hgl-2: var(--isla-primary) !important;
-  --dt_color-theme-base-imp: var(--isla-primary) !important;
-  --dt_color-theme-base-inv-imp: var(--isla-primary) !important;
-  --dt_color-theme-base-inv-hgl-1: var(--isla-tint-2) !important;
-  --dt_color-theme-content-pry: var(--isla-on-surface) !important;
-  --dt_color-theme-content-sec: rgba(var(--isla-on-surface-rgb), 0.68) !important;
-  --dt_color-theme-content-ter: var(--isla-on-surface) !important;
-  --dt_color-theme-content-hgl-1: var(--isla-on-surface) !important;
-  --dt_color-theme-content-imp: var(--isla-on-primary) !important;
-  --dt_color-theme-content-inv-imp: var(--isla-on-primary) !important;
-  --dt_color-theme-content-inv-imp-sec: var(--isla-on-primary) !important;
-  --dt_color-theme-content-inv-pry: var(--isla-on-surface) !important;
-  --dt_color-theme-content-inv-sec: var(--isla-dim) !important;
-  --dt_color-theme-content-inv-ter: var(--isla-faint) !important;
-  --dt_color-theme-surf-pry: var(--isla-fill-2) !important;
+  --dt_color-theme-base-pry: var(--isla-accent-tint-2) !important;
+  --dt_color-theme-base-sec: var(--isla-fill-hover) !important;
+  --dt_color-theme-base-inv-pry: var(--isla-raised) !important;
+  --dt_color-theme-base-inv-sec: var(--isla-fill-hover) !important;
+  --dt_color-theme-base-hgl-1: var(--isla-accent) !important;
+  --dt_color-theme-base-hgl-2: var(--isla-accent) !important;
+  --dt_color-theme-base-imp: var(--isla-accent) !important;
+  --dt_color-theme-base-inv-imp: var(--isla-accent) !important;
+  --dt_color-theme-base-inv-hgl-1: var(--isla-accent-tint-2) !important;
+  --dt_color-theme-content-pry: var(--isla-ink) !important;
+  --dt_color-theme-content-sec: var(--isla-ink-dim) !important;
+  --dt_color-theme-content-ter: var(--isla-ink) !important;
+  --dt_color-theme-content-hgl-1: var(--isla-ink) !important;
+  --dt_color-theme-content-imp: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-imp: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-imp-sec: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-theme-content-inv-sec: var(--isla-ink-dim) !important;
+  --dt_color-theme-content-inv-ter: var(--isla-ink-faint) !important;
+  --dt_color-theme-surf-pry: var(--isla-fill-hover) !important;
   --dt_color-theme-surf-sec: var(--isla-fill) !important;
-  --dt_color-theme-surf-ter: rgba(0, 0, 0, 0.6) !important;
-  --dt_color-theme-surf-inv-pry: var(--isla-fill-2) !important;
-  --dt_color-theme-surf-inv-sec: rgba(0, 0, 0, 0.6) !important;
+  --dt_color-theme-surf-ter: var(--isla-raised) !important;
+  --dt_color-theme-surf-inv-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-surf-inv-sec: var(--isla-raised) !important;
   --dt_color-theme-surf-inv-ter: var(--isla-fill) !important;
-  --dt_color-theme-otl-pry: var(--isla-fill-2) !important;
-  --dt_color-theme-otl-inv-pry: var(--isla-fill-2) !important;
-  --dt_color-theme-otl-hgl-1: var(--isla-primary) !important;
+  --dt_color-theme-otl-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-otl-inv-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-otl-hgl-1: var(--isla-accent) !important;
 
-  --sk_primary_background: 0, 0, 0 !important;
-  --sk_inverted_foreground: 0, 0, 0 !important;
-  --sk_foreground_min_solid: var(--isla-surface-container-rgb) !important;
-  --sk_foreground_soft_solid: var(--isla-surface-container-rgb) !important;
-  --sk_highlight: var(--isla-primary-rgb) !important;
-  --sk_highlight_accent: var(--isla-primary-rgb) !important;
+  --sk_primary_background: var(--isla-sheet-rgb) !important;
+  --sk_inverted_foreground: var(--isla-sheet-rgb) !important;
+  --sk_foreground_min_solid: var(--isla-raised-rgb) !important;
+  --sk_foreground_soft_solid: var(--isla-raised-rgb) !important;
+  --sk_highlight: var(--isla-accent-rgb) !important;
+  --sk_highlight_accent: var(--isla-accent-rgb) !important;
 }
 
 /* Slack's status colors (danger, success, warning, education), its
  * containers, the modal scrim and the hover and pressed overlays, so
  * Slack's own surfaces draw in the island's palette: danger is the
- * island's, success and huddles keep Slack's green (SPEC), the navy
+ * island's, success text and huddles the island's success and its green
+ * fill, the navy
  * "education" cards become the accent tint, the light rules Slack mixes
  * from --sk_foreground_* become ink. */
-html.isla-client .sk-client-theme--dark {
+html.isla-client,
+html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light) {
   --dt_color-base-imp: var(--isla-danger-tint) !important;
   --dt_color-base-inv-imp: var(--isla-danger) !important;
   --dt_color-content-imp: var(--isla-danger) !important;
@@ -136,13 +143,13 @@ html.isla-client .sk-client-theme--dark {
   --dt_color-otl-imp: var(--isla-danger) !important;
   --dt_color-otl-imp-sec: var(--isla-danger-tint) !important;
 
-  --dt_color-base-hgl-2: var(--isla-green-tint) !important;
-  --dt_color-base-inv-hgl-2: var(--isla-green) !important;
-  --dt_color-content-hgl-2: var(--isla-green) !important;
-  --dt_color-content-inv-hgl-2: var(--isla-green) !important;
-  --dt_color-surf-hgl-2: var(--isla-green-tint) !important;
-  --dt_color-otl-hgl-2: var(--isla-green) !important;
-  --dt_color-otl-hgl-2-sec: var(--isla-green-tint) !important;
+  --dt_color-base-hgl-2: var(--isla-success-tint) !important;
+  --dt_color-base-inv-hgl-2: var(--isla-success-fill) !important;
+  --dt_color-content-hgl-2: var(--isla-success) !important;
+  --dt_color-content-inv-hgl-2: var(--isla-success) !important;
+  --dt_color-surf-hgl-2: var(--isla-success-tint) !important;
+  --dt_color-otl-hgl-2: var(--isla-success-fill) !important;
+  --dt_color-otl-hgl-2-sec: var(--isla-success-tint) !important;
 
   --dt_color-base-hgl-3: var(--isla-warning-tint) !important;
   --dt_color-base-inv-hgl-3: var(--isla-warning) !important;
@@ -153,50 +160,50 @@ html.isla-client .sk-client-theme--dark {
   --dt_color-otl-hgl-3: var(--isla-warning) !important;
   --dt_color-otl-hgl-3-sec: var(--isla-warning-tint) !important;
 
-  --dt_color-base-education: var(--isla-tint) !important;
-  --dt_color-base-inv-education: var(--isla-primary) !important;
-  --dt_color-content-education: var(--isla-on-surface) !important;
-  --dt_color-surf-education: var(--isla-tint) !important;
-  --dt_color-otl-education: var(--isla-primary) !important;
-  --dt_color-otl-hgl-1-sec: var(--isla-tint) !important;
+  --dt_color-base-education: var(--isla-accent-tint) !important;
+  --dt_color-base-inv-education: var(--isla-accent) !important;
+  --dt_color-content-education: var(--isla-ink) !important;
+  --dt_color-surf-education: var(--isla-accent-tint) !important;
+  --dt_color-otl-education: var(--isla-accent) !important;
+  --dt_color-otl-hgl-1-sec: var(--isla-accent-tint) !important;
 
-  --dt_color-ctr-pry: var(--isla-raised) !important;
-  --dt_color-ctr-sec: var(--isla-card) !important;
+  --dt_color-ctr-pry: var(--isla-overlay) !important;
+  --dt_color-ctr-sec: var(--isla-raised) !important;
   --dt_color-base-modal: var(--isla-scrim) !important;
-  --dt_color-surf-inv: var(--isla-fill-2) !important;
-  --dt_color-otl-inv-pry: var(--isla-fill-2) !important;
+  --dt_color-surf-inv: var(--isla-fill-hover) !important;
+  --dt_color-otl-inv-pry: var(--isla-fill-hover) !important;
   --dt_color-otl-inv-sec: var(--isla-line) !important;
   --dt_color-otl-inv-ter: var(--isla-line) !important;
 
   --dt_color-base-pry-hover: var(--isla-fill) !important;
-  --dt_color-base-pry-pressed: var(--isla-fill-2) !important;
+  --dt_color-base-pry-pressed: var(--isla-fill-press) !important;
   --dt_color-base-sec-hover: var(--isla-fill) !important;
-  --dt_color-base-sec-pressed: var(--isla-fill-2) !important;
+  --dt_color-base-sec-pressed: var(--isla-fill-press) !important;
   --dt_color-base-ter-hover: var(--isla-fill) !important;
-  --dt_color-base-ter-pressed: var(--isla-fill-2) !important;
+  --dt_color-base-ter-pressed: var(--isla-fill-press) !important;
   --dt_color-base-inv-pry-hover: var(--isla-fill) !important;
-  --dt_color-base-inv-pry-pressed: var(--isla-fill-2) !important;
+  --dt_color-base-inv-pry-pressed: var(--isla-fill-press) !important;
   --dt_color-surf-pry-hover: var(--isla-fill) !important;
-  --dt_color-surf-pry-pressed: var(--isla-fill-2) !important;
+  --dt_color-surf-pry-pressed: var(--isla-fill-press) !important;
   --dt_color-surf-sec-hover: var(--isla-fill) !important;
-  --dt_color-surf-sec-pressed: var(--isla-fill-2) !important;
+  --dt_color-surf-sec-pressed: var(--isla-fill-press) !important;
   --dt_color-ctr-pry-hover: var(--isla-fill) !important;
-  --dt_color-ctr-pry-pressed: var(--isla-fill-2) !important;
+  --dt_color-ctr-pry-pressed: var(--isla-fill-press) !important;
   --dt_color-ctr-sec-hover: var(--isla-fill) !important;
-  --dt_color-ctr-sec-pressed: var(--isla-fill-2) !important;
+  --dt_color-ctr-sec-pressed: var(--isla-fill-press) !important;
 
-  --sk_foreground_min: var(--isla-on-surface-rgb) !important;
-  --sk_foreground_low: var(--isla-on-surface-rgb) !important;
-  --sk_foreground_mid: var(--isla-on-surface-rgb) !important;
-  --sk_foreground_high: var(--isla-on-surface-rgb) !important;
-  --sk_foreground_max: var(--isla-on-surface-rgb) !important;
-  --sk_foreground_low_solid: var(--isla-surface-container-rgb) !important;
-  --sk_foreground_mid_solid: var(--isla-surface-container-high-rgb) !important;
-  --sk_primary_foreground: var(--isla-on-surface-rgb) !important;
-  --sk_inverted_background: var(--isla-on-surface-rgb) !important;
-  --sk_highlight_hover: var(--isla-primary-rgb) !important;
+  --sk_foreground_min: var(--isla-ink-rgb) !important;
+  --sk_foreground_low: var(--isla-ink-rgb) !important;
+  --sk_foreground_mid: var(--isla-ink-rgb) !important;
+  --sk_foreground_high: var(--isla-ink-rgb) !important;
+  --sk_foreground_max: var(--isla-ink-rgb) !important;
+  --sk_foreground_low_solid: var(--isla-raised-rgb) !important;
+  --sk_foreground_mid_solid: var(--isla-raised-high-rgb) !important;
+  --sk_primary_foreground: var(--isla-ink-rgb) !important;
+  --sk_inverted_background: var(--isla-ink-rgb) !important;
+  --sk_highlight_hover: var(--isla-accent-rgb) !important;
   --sk_raspberry_red: var(--isla-danger-rgb) !important;
-  --sk_focused-shadow-color: var(--isla-primary) !important;
+  --sk_focused-shadow-color: var(--isla-accent) !important;
 }
 
 /* The workspace theme's backdrop (a gradient behind the rail). */

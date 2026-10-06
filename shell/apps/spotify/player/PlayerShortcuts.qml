@@ -1,35 +1,59 @@
-// Player shortcut buttons: search, queue, and the always-play-here toggle.
+// Player shortcut buttons at the left of the transport: search, queue and lyrics.
 import QtQuick
 import qs.apps.spotify
-import qs.ui
+import qs.apps.spotify.kit
+import qs.apps.spotify.view.hints
 
+// Three quiet 36 px buttons, 2 apart. Lyrics hides for episodes and goes
+// faint when the song has none.
 Row {
     id: shortcuts
 
+    property bool showKeys: false
+    readonly property alias search: searchButton
+    readonly property alias queue: queueButton
+    readonly property alias lyrics: lyricsButton
+    readonly property string lyricsState: Spotify.lyrics ? Spotify.lyrics.state : "none"
+    readonly property bool lyricsMissing: Spotify.track === null || lyricsState === "missing" || lyricsState === "instrumental"
+
     signal browse(string section)
+    signal openLyrics
 
-    spacing: 4
+    spacing: 2
 
-    CircleButton {
-        diameter: 34
-        quiet: true
-        label: "Search Spotify"
+    KeyButton {
+        id: searchButton
+
+        diameter: 36
+        dim: true
+        label: "Search"
         glyph: Icons.search
+        keyHint: "/"
+        showKeys: shortcuts.showKeys
         onClicked: shortcuts.browse("search")
     }
-    CircleButton {
-        diameter: 34
-        quiet: true
+    KeyButton {
+        id: queueButton
+
+        diameter: 36
+        dim: true
         label: "Queue"
         glyph: Icons.queue
+        keyHint: "Tab"
+        showKeys: shortcuts.showKeys
         onClicked: shortcuts.browse("queue")
     }
-    CircleButton {
-        diameter: 34
-        quiet: !Spotify.playHere
-        on: Spotify.playHere
-        label: Spotify.playHere ? "Always play on " + Spotify.deviceName + " (on)" : "Always play on " + Spotify.deviceName + " (off)"
-        glyph: Icons.computer
-        onClicked: Spotify.setPlayHere(!Spotify.playHere)
+    KeyButton {
+        id: lyricsButton
+
+        visible: !Spotify.isEpisode
+        diameter: 36
+        dim: true
+        faint: shortcuts.lyricsMissing
+        label: "Lyrics"
+        glyph: Icons.microphone
+        keyHint: "Ctrl Y"
+        showKeys: shortcuts.showKeys
+        onClicked: shortcuts.openLyrics()
     }
 }

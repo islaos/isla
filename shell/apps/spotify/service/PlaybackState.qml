@@ -12,8 +12,8 @@ Scope {
     property bool active: false
     property bool ready: false
 
-    // `track` is { uri, id, title, artists, album, albumUri, artistUri,
-    // image, durationMs } or null when nothing is loaded.
+    // `track` is format.js normalizeItem() (track or episode fields) or
+    // null when nothing is loaded.
     property var track: null
     property bool isPlaying: false
     property bool shuffle: false
@@ -28,6 +28,12 @@ Scope {
     readonly property bool hasTrack: track !== null
     // A volume set from Isla that is not sent yet; -1 when none.
     property int pendingVolume: -1
+    // Spotify has no mute: Isla sets the volume to 0 and keeps the level
+    // to restore in `muteLevel`.
+    property bool muted: false
+    property int muteLevel: 0
+    // The cover's dominant color, black without a track.
+    readonly property color coverTone: tone.color
 
     property real progressBase: 0
     property real progressStamp: 0
@@ -66,8 +72,12 @@ Scope {
         shuffle = s.shuffle_state === true;
         repeat = s.repeat_state || "off";
         pinPosition(s.progress_ms || 0);
-        if (device && pendingVolume < 0)
+        if (device && pendingVolume < 0) {
             volume = device.volume;
+            // Raised elsewhere (the phone, the speaker): no longer muted.
+            if (volume > 0)
+                muted = false;
+        }
     }
 
     function fetchState() {
@@ -84,7 +94,7 @@ Scope {
     }
 
     function checkLiked() {
-        if (!track || track.uri.indexOf("spotify:track:") !== 0) {
+        if (!track || track.uri.indexOf("spotify:local:") === 0) {
             liked = false;
             return;
         }
@@ -111,6 +121,12 @@ Scope {
 
     function refetchSoon() {
         refetch.restart();
+    }
+
+    CoverTone {
+        id: tone
+
+        image: playback.track ? playback.track.thumb : ""
     }
 
     Timer {

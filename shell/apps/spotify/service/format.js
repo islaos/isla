@@ -28,23 +28,49 @@ function artistsOf(item) {
     return "";
 }
 
-// The player's `track`: { uri, id, title, artists, album, albumUri,
-// albumId, artistUri, image, durationMs }, or null for no item.
+// The player's `track`: { uri, id, kind, title, artists, album, albumUri,
+// albumId, artistUri, show, publisher, showUri, image, thumb, durationMs },
+// or null for no item. kind is "track" or "episode"; an episode's `artists`
+// and `album` are its show, `publisher` who publishes the show.
 function normalizeItem(item) {
     if (!item)
         return null;
     const album = item.album || null;
-    return {
+    const images = imagesOf(item);
+    return Object.assign({
         uri: item.uri,
         id: item.id,
         title: item.name,
         artists: artistsOf(item),
-        album: album ? album.name : (item.show ? item.show.name : ""),
+        artistNames: (item.artists || []).map(a => a.name),
         albumUri: album ? album.uri : "",
         albumId: album ? album.id : "",
         artistUri: item.artists && item.artists.length > 0 ? item.artists[0].uri : "",
-        image: imageOf(album ? album.images : item.images, 300),
+        image: imageOf(images, 300),
+        thumb: imageOf(images, 64),
         durationMs: item.duration_ms || 0
+    }, showFields(item));
+}
+
+// The art of a track (its album) or an episode (its own, else its show's).
+function imagesOf(item) {
+    if (item.album)
+        return item.album.images;
+    if (item.images && item.images.length > 0)
+        return item.images;
+    return item.show ? item.show.images : [];
+}
+
+// kind, album and the show fields, which only episodes fill.
+function showFields(item) {
+    const show = item.show || null;
+    const episode = item.type === "episode" || String(item.uri).indexOf("spotify:episode:") === 0;
+    return {
+        kind: episode ? "episode" : "track",
+        album: item.album ? item.album.name : (show ? show.name : ""),
+        show: show ? show.name : "",
+        publisher: show && show.publisher ? show.publisher : "",
+        showUri: show ? show.uri : ""
     };
 }
 

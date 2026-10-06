@@ -2,8 +2,10 @@
  * Slack's signed-in workspaces: read off its workspace rail and switched.
  */
 // Slack's rail item: the icon (an image, or initials), the mentions
-// badge or the unread dot, and a warning when signed out.
-const teams = () => teamItems().map(item => {
+// badge or the unread dot, and a warning when signed out. Null off the
+// client (a workspace's sign-in page has no rail): the shell keeps the
+// workspaces it last knew instead of an empty list.
+const teams = () => !client() ? null : teamItems().map(item => {
     const icon = item.querySelector(".c-team_icon");
     const image = /url\(["']?(https:[^"')]+)/.exec(icon?.style.backgroundImage || "");
     return {
@@ -18,8 +20,15 @@ const teams = () => teamItems().map(item => {
     };
 }).filter(team => team.id !== "");
 
-// A click on Slack's own item, which switches as Slack does.
+// A click on Slack's own item, which switches as Slack does; off the
+// client (a sign-in page) there is no rail, so the workspace's client
+// URL is loaded instead.
 const switchTeam = id => {
+    if (!client()) {
+        if (/^[TE][A-Z0-9]+$/.test(id))
+            location.assign(`https://app.slack.com/client/${id}`);
+        return;
+    }
     teamItems().find(item => item.getAttribute("data-team") === id)?.click();
 };
 

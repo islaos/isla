@@ -86,6 +86,12 @@ Singleton {
         return entry ? Quickshell.iconPath(entry.icon, true) : "";
     }
 
+    // Isla's own icon for the app behind a picture (a Slack sender's
+    // face): a small mark on the picture's corner. Empty without either.
+    function markFor(n) {
+        return hasPicture(n) ? AppIcons.lookup([n.desktopEntry, n.appName]) || "" : "";
+    }
+
     // Senders that pass an icon name as the image get a theme icon URL
     // back; that is an icon, not a picture.
     function themedName(image) {

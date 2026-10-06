@@ -18,6 +18,9 @@ QtObject {
     property var keywords: []
     // Count badge on the dock button when above 0.
     property int unread: 0
+    // Running in the background (a web app's page, a music player): a dot
+    // under the dock button.
+    property bool running: false
 
     // Emitted to open the app's view on `screen` (an output name).
     signal openRequested(string screen)

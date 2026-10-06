@@ -4,8 +4,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtWebEngine
 import Quickshell
-import Quickshell.Io
 import qs.apps.files
+import qs.apps.web.notify
 
 // One web app in the island (WhatsApp.qml, Slack.qml are singletons built
 // on this): the page, shared by every monitor, and the profile under it.
@@ -169,7 +169,7 @@ Singleton {
     // ready in case the page replaced <html>'s children meanwhile; the
     // behavior once it is ready (it waits for the app itself).
     function userScripts() {
-        const styles = earlyScript + styleSource();
+        const styles = notifier.recorder + earlyScript + styleSource();
         const scripts = [];
         for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
             const script = WebEngine.script();
@@ -238,21 +238,11 @@ Singleton {
         }
     }
 
-    // The page's notifications become the island's: a banner and a history
-    // entry through org.freedesktop.Notifications, whose click opens the app
-    // on the focused monitor and what the notification came from. The
-    // desktop-entry hint names Isla's own app, so a click opens it rather
-    // than raising a desktop client's window.
+    // The page's notifications become the island's (PageNotifier): a
+    // banner with the sender's picture and a history entry, whose click
+    // opens the app on the focused monitor and what it came from.
     function present(notification) {
-        const command = ["notify-send", "--app-name=" + appName, "--hint=string:desktop-entry:isla-" + appId, "--action=default=Open"];
-        if (isQuiet(notification))
-            command.push("--hint=boolean:x-isla-quiet:true");
-        const sender = notifier.createObject(root, {
-            notification: notification,
-            command: command.concat(["--", notification.title, notification.message])
-        });
-        sender.running = true;
-        notification.show();
+        notifier.present(notification, isQuiet(notification));
     }
 
     // Granted to the app's own hosts only; the profile remembers the answer.
@@ -360,25 +350,13 @@ Singleton {
         AppPopup {}
     }
 
-    // notify-send prints the action's name when it is invoked and exits
-    // once the notification is closed either way.
-    Component {
+    PageNotifier {
         id: notifier
 
-        Process {
-            id: sender
-
-            property WebEngineNotification notification
-
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    if (text.trim() === "default" && sender.notification) {
-                        root.openRequested();
-                        sender.notification.click();
-                    }
-                    sender.destroy();
-                }
-            }
-        }
+        appId: root.appId
+        appName: root.appName
+        cacheDir: root.cacheDir
+        view: root.view
+        onActivated: root.openRequested()
     }
 }

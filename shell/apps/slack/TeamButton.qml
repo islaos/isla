@@ -9,6 +9,9 @@ Item {
     // One of Slack.teams.
     required property var modelData
     property int iconSize: 34
+    // Ringed as the open workspace: Slack's own flag, unless the rail
+    // says a switch is pending (TeamRail.pendingTeam).
+    property bool active: modelData.active
 
     signal activated
 
@@ -24,7 +27,7 @@ Item {
         radius: width / 2
         color: "transparent"
         border.width: 2
-        border.color: team.modelData.active ? Theme.ink : teamMouse.containsMouse ? Theme.inkFaint : "transparent"
+        border.color: team.active ? Theme.ink : teamMouse.containsMouse ? Theme.inkFaint : "transparent"
     }
 
     ClippingRectangle {
@@ -35,7 +38,7 @@ Item {
         height: width
         radius: width / 2
         color: Theme.fillHover
-        opacity: team.modelData.active || teamMouse.containsMouse ? 1 : 0.82
+        opacity: team.active || teamMouse.containsMouse ? 1 : 0.82
         scale: teamMouse.pressed ? 0.94 : 1
 
         Text {
@@ -77,7 +80,7 @@ Item {
 
         readonly property string label: team.modelData.signedOut ? "!" : team.modelData.mentions > 99 ? "99+" : team.modelData.mentions > 0 ? String(team.modelData.mentions) : ""
 
-        visible: label !== "" || (team.modelData.unread && !team.modelData.active)
+        visible: label !== "" || (team.modelData.unread && !team.active)
         anchors.right: icon.right
         anchors.top: icon.top
         anchors.rightMargin: label !== "" ? -5 : -1

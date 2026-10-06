@@ -14,17 +14,24 @@ Item {
     property int subFor: -1
     // The panels' width: wide enough for the longest label and shortcut.
     property int panelWidth: 236
+    // The panels' scale (MenuPanel.zoom): a web app's page zoom.
+    property real zoom: 1
 
     signal closed
 
-    // Shows `list` with its top-left corner at (px, py) in the host,
-    // pulled back inside the host when it would overflow.
+    // Shows `list` with its top-left corner at (px, py) in the host. One
+    // that would overflow the bottom opens upward from the pointer instead
+    // (a right click in a composer near the page's foot), and either way
+    // it is pulled back inside the host.
     function popup(px, py, list) {
         items = list;
         closeSub();
         main.current = -1;
-        main.x = Math.max(8, Math.min(px, width - main.width - 8));
-        main.y = Math.max(8, Math.min(py, height - main.rowY(list.length) - 14));
+        const edge = main.px(8);
+        const tall = main.rowY(list.length) + main.px(6);
+        const bottom = height - main.px(14);
+        main.x = Math.max(edge, Math.min(px, width - main.width - edge));
+        main.y = py + tall <= bottom ? py : py - tall >= edge ? py - tall : Math.max(edge, bottom - tall);
         open = true;
         scope.forceActiveFocus();
     }
@@ -47,9 +54,9 @@ Item {
         main.held = i;
         sub.items = item.sub();
         sub.current = -1;
-        const right = main.x + main.width - 4;
-        sub.x = right + sub.width <= width - 8 ? right : main.x - sub.width + 4;
-        sub.y = Math.max(8, Math.min(main.y + main.rowY(i) - 6, height - sub.height - 8));
+        const right = main.x + main.width - main.px(4);
+        sub.x = right + sub.width <= width - main.px(8) ? right : main.x - sub.width + main.px(4);
+        sub.y = Math.max(main.px(8), Math.min(main.y + main.rowY(i) - main.px(6), height - sub.height - main.px(8)));
     }
 
     // Lets the owner refill an open submenu when its items arrive late
@@ -171,7 +178,8 @@ Item {
         MenuPanel {
             id: main
 
-            width: menu.panelWidth
+            zoom: menu.zoom
+            width: main.px(menu.panelWidth)
             items: menu.items
             onEntered: i => menu.openSub(i)
             onTriggered: i => menu.trigger(main, i)
@@ -180,7 +188,8 @@ Item {
         MenuPanel {
             id: sub
 
-            width: menu.panelWidth
+            zoom: menu.zoom
+            width: sub.px(menu.panelWidth)
             visible: menu.subFor >= 0 && items.length > 0
             onTriggered: i => menu.trigger(sub, i)
         }

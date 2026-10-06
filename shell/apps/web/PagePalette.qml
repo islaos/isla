@@ -24,7 +24,8 @@ Singleton {
             "surface-container-high": over(Theme.ink, 0.15),
             "on-surface": hex(Theme.ink),
             "on-surface-variant": over(Theme.ink, 0.6),
-            "outline": over(Theme.ink, 0.34)
+            "outline": over(Theme.ink, 0.34),
+            "danger": hex(Theme.danger)
         })
     readonly property string css: {
         const decls = [];

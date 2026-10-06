@@ -16,6 +16,9 @@ Item {
     id: root
 
     required property WebEngineView view
+    // The page's zoom (WebFrame.webZoom): the menu is drawn at it, the
+    // size of the page's own menus.
+    property real zoom: 1
 
     readonly property int maxSuggestions: 5
 
@@ -157,6 +160,7 @@ Item {
         id: menu
 
         panelWidth: 264
+        zoom: root.zoom
         // The page takes the keyboard back once the menu is gone.
         onClosed: root.view.forceActiveFocus()
     }

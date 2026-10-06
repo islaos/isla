@@ -79,15 +79,15 @@ Singleton {
                 }));
     }
 
-    // Slack titles a channel message "New message in #channel" ("New
-    // thread message in", "[team] in #channel" with several workspaces)
-    // and a direct one "New message from Name"; its tag carries no
-    // conversation id. A message that names someone (@) still banners:
-    // a mention is why channel messages usually notify at all. English
-    // titles only; other languages always banner.
+    // Slack titles a channel message with the channel last, in any
+    // language ("New message in #channel", "Nova mensagem em #canal",
+    // "[team] in #channel" with several workspaces) and a direct one with
+    // the sender ("New message from Name"); its tag carries no conversation
+    // id. So the shape decides, not the words: a title ending in a
+    // `#channel`. A message that names someone (@) still banners: a
+    // mention is why channel messages usually notify at all.
     function isChannelMessage(notification) {
-        const title = notification.title;
-        const inChannel = /^New (thread )?message in /.test(title) || /^\[[^\]]+\] in /.test(title);
+        const inChannel = /(^|\s)#[^\s#]+$/.test(notification.title.trim());
         return inChannel && !notification.message.includes("@");
     }
 }

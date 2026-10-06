@@ -18,7 +18,7 @@ Item {
     property real gap: 32
     property real neckWidth: 200
     property real fillet: 16
-    property real trayHeight: 230
+    property real trayHeight: 232
     property real radius: 28
     property alias tray: tray
     readonly property real progress: spring.value

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The hover panel's dock: Isla's apps with badges, plus search, minimal pill, settings and power.
+// The hover panel's dock: Isla's apps with badges and running marks, plus search, minimal pill, settings and power.
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -9,7 +9,8 @@ import qs.ui
 
 // The island's own apps (IslaState.apps) as a dock: round, icon-only
 // buttons drawing the Isla theme's white glyphs on an inset pill, a count
-// badge on any app with something waiting, and at the other end search,
+// badge on any app with something waiting, a dot under one running in the
+// background, and at the other end search,
 // the minimal pill toggle, settings and power. A tooltip names the hovered
 // button and its keybind, so the shortcut is learned on the way.
 Item {
@@ -127,6 +128,25 @@ Item {
                         visible: button.glyphSource === ""
                         size: 18
                         text: button.modelData.glyph
+                    }
+                }
+
+                // Running in the background: a small dot at the foot.
+                Rectangle {
+                    x: Math.round((button.width - width) / 2)
+                    y: button.height - 5
+                    width: 4
+                    height: 4
+                    radius: 2
+                    color: Theme.inkDim
+                    opacity: button.modelData.running ? 1 : 0
+                    visible: opacity > 0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: 160
+                            easing.type: Easing.OutCubic
+                        }
                     }
                 }
 

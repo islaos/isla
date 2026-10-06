@@ -15,11 +15,18 @@ Rectangle {
     property int current: -1
     // The row whose submenu is open stays lit while the pointer is in it.
     property int held: -1
+    // Drawn larger by this factor: a web app's page menu at the page zoom,
+    // so it matches the page's own menus. Sizes stay whole pixels.
+    property real zoom: 1
 
     signal triggered(int index)
     signal entered(int index)
 
-    readonly property real rowHeight: 32
+    readonly property real rowHeight: px(32)
+
+    function px(size) {
+        return Math.round(size * zoom);
+    }
 
     function selectable(i) {
         const item = items[i];
@@ -27,11 +34,11 @@ Rectangle {
     }
 
     function heightOf(item) {
-        return item.separator ? 9 : (item.header ? 24 : rowHeight);
+        return item.separator ? px(9) : (item.header ? px(24) : rowHeight);
     }
 
     function rowY(i) {
-        let y = 6;
+        let y = px(6);
         for (let k = 0; k < i && k < items.length; k++)
             y += heightOf(items[k]);
         return y;
@@ -52,9 +59,9 @@ Rectangle {
         }
     }
 
-    width: 236
-    height: column.implicitHeight + 12
-    radius: 14
+    width: px(236)
+    height: column.implicitHeight + px(12)
+    radius: px(14)
     color: Qt.tint(Theme.pill, Qt.alpha(Theme.ink, 0.11))
     border.width: 1
     border.color: Qt.alpha(Theme.ink, 0.08)
@@ -62,9 +69,9 @@ Rectangle {
     Column {
         id: column
 
-        x: 6
-        y: 6
-        width: panel.width - 12
+        x: panel.px(6)
+        y: panel.px(6)
+        width: panel.width - 2 * x
 
         Repeater {
             model: panel.items
@@ -83,20 +90,20 @@ Rectangle {
                 Rectangle {
                     visible: row.modelData.separator === true
                     anchors.verticalCenter: parent.verticalCenter
-                    x: 8
-                    width: parent.width - 16
+                    x: panel.px(8)
+                    width: parent.width - 2 * x
                     height: 1
                     color: Qt.alpha(Theme.ink, 0.1)
                 }
 
                 Text {
                     visible: row.modelData.header !== undefined
-                    x: 10
+                    x: panel.px(10)
                     anchors.bottom: parent.bottom
-                    anchors.bottomMargin: 4
+                    anchors.bottomMargin: panel.px(4)
                     text: row.modelData.header || ""
                     font.family: Theme.font
-                    font.pixelSize: 11
+                    font.pixelSize: panel.px(11)
                     color: Theme.inkFaint
                     renderType: Text.NativeRendering
                 }
@@ -104,30 +111,30 @@ Rectangle {
                 Rectangle {
                     visible: !row.modelData.separator && row.modelData.header === undefined
                     anchors.fill: parent
-                    radius: 9
+                    radius: panel.px(9)
                     color: row.lit ? Theme.accent : "transparent"
                     opacity: row.modelData.enabled === false ? 0.4 : 1
 
                     Glyph {
                         id: glyph
 
-                        x: 8
-                        width: 20
+                        x: panel.px(8)
+                        width: panel.px(20)
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.checked === true ? Theme.glyph.check : (row.modelData.glyph || "")
-                        size: 16
+                        size: panel.px(16)
                         color: row.inkColor
                     }
                     Text {
                         anchors.left: glyph.right
-                        anchors.leftMargin: 8
+                        anchors.leftMargin: panel.px(8)
                         anchors.right: trailing.left
-                        anchors.rightMargin: 8
+                        anchors.rightMargin: panel.px(8)
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.text || ""
                         elide: Text.ElideRight
                         font.family: Theme.font
-                        font.pixelSize: 13
+                        font.pixelSize: panel.px(13)
                         color: row.inkColor
                         renderType: Text.NativeRendering
                     }
@@ -135,11 +142,11 @@ Rectangle {
                         id: trailing
 
                         anchors.right: parent.right
-                        anchors.rightMargin: 10
+                        anchors.rightMargin: panel.px(10)
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
-                        font.pixelSize: row.modelData.sub ? 14 : 11
+                        font.pixelSize: row.modelData.sub ? panel.px(14) : panel.px(11)
                         color: row.lit ? Theme.inkOnAccent : Theme.inkFaint
                         renderType: Text.NativeRendering
                     }

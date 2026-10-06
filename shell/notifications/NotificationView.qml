@@ -46,6 +46,10 @@ Activity {
     HoverHandler {
         id: hover
 
+        // Hidden, the banner still sits over the resting pill: it must
+        // not take the pointer from what is drawn there.
+        enabled: banner.shown
+
         onHoveredChanged: {
             if (banner.shown)
                 NotificationCenter.paused = hovered;
@@ -106,6 +110,12 @@ Activity {
                 source: NotificationCenter.iconFor(banner.n)
             }
 
+            AppMark {
+                source: NotificationCenter.markFor(banner.n)
+                x: picture.x + picture.width - width + 4
+                y: picture.y + picture.height - height + 4
+            }
+
             Column {
                 id: textBlock
 
@@ -114,14 +124,19 @@ Activity {
                 width: banner.width - x - banner.pad
                 spacing: 2
 
+                // Lines of 17 px with the glyphs centered in them, as on
+                // the page, whatever the font's own leading: a title and
+                // two lines of body make the banner 81 tall.
                 Item {
                     width: parent.width
-                    height: summary.implicitHeight
+                    height: 17
 
                     Text {
                         id: summary
 
                         width: parent.width - meta.width - 8
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.verticalCenterOffset: -1
                         elide: Text.ElideRight
                         text: banner.n ? (banner.n.summary || banner.n.appName) : ""
                         textFormat: Text.PlainText
@@ -136,7 +151,7 @@ Activity {
                         id: meta
 
                         anchors.right: parent.right
-                        anchors.verticalCenter: summary.verticalCenter
+                        anchors.verticalCenter: parent.verticalCenter
                         spacing: 6
 
                         // More banners wait behind this one.
@@ -193,19 +208,28 @@ Activity {
                     }
                 }
 
-                Text {
+                Item {
                     width: parent.width
-                    visible: text !== ""
-                    wrapMode: Text.Wrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                    text: banner.n ? banner.n.body : ""
-                    textFormat: Text.PlainText
-                    font.family: Theme.font
-                    font.pixelSize: 13
-                    lineHeight: 1.08
-                    color: Theme.inkDim
-                    renderType: Text.NativeRendering
+                    height: body.lineCount * 17
+                    visible: body.text !== ""
+
+                    Text {
+                        id: body
+
+                        y: -1
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        maximumLineCount: 2
+                        elide: Text.ElideRight
+                        text: banner.n ? banner.n.body : ""
+                        textFormat: Text.PlainText
+                        font.family: Theme.font
+                        font.pixelSize: 13
+                        lineHeightMode: Text.FixedHeight
+                        lineHeight: 17
+                        color: Theme.inkDim
+                        renderType: Text.NativeRendering
+                    }
                 }
             }
 

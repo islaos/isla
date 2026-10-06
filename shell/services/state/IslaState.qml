@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import Quickshell.Services.Mpris
 
 // Shell-wide state and actions: where the launcher is open, launching apps,
 // opening Noctalia panels, and the settings that survive restarts. Windows
@@ -124,6 +125,10 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         return focused ? focused.name : primaryScreen;
     }
+
+    // A Spotify player is up (spotifyd, the desktop client): the island's
+    // Spotify plays through it.
+    readonly property bool spotifyRunning: Mpris.players.values.some(p => /spotif/i.test([p.identity, p.desktopEntry, p.dbusName].join(" ")))
 
     function openSpotify(screen) {
         launcherOpen = false;
@@ -252,6 +257,7 @@ Singleton {
             description: "Chats in the island"
             keywords: ["chat", "messages"]
             unread: root.whatsappUnread
+            running: root.whatsappRunning
             onOpenRequested: screen => root.openWhatsApp(screen)
         },
         IslaApp {
@@ -262,6 +268,7 @@ Singleton {
             description: "Workspaces in the island"
             keywords: ["chat", "messages", "work"]
             unread: root.slackUnread
+            running: root.slackRunning
             onOpenRequested: screen => root.openSlack(screen)
         },
         IslaApp {
@@ -271,6 +278,7 @@ Singleton {
             shortcut: "Super+S"
             description: "Music in the island"
             keywords: ["music", "player"]
+            running: root.spotifyRunning
             onOpenRequested: screen => root.openSpotify(screen)
         },
         IslaApp {

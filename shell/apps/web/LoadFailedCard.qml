@@ -7,21 +7,29 @@ Rectangle {
 
     // The app's name, as the title says it.
     property string appName
+    // The page's zoom (WebFrame.webZoom): the card reads at the size of
+    // the page it stands in for. Sizes stay whole pixels.
+    property real zoom: 1
+
     signal retry
+
+    function px(size) {
+        return Math.round(size * zoom);
+    }
 
     color: Theme.pill
 
     Column {
         anchors.centerIn: parent
-        width: Math.min(parent.width - 64, 360)
-        spacing: 10
+        width: Math.min(parent.width - card.px(64), card.px(360))
+        spacing: card.px(10)
 
         Text {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             text: card.appName + " didn\u2019t load"
             font.family: Theme.font
-            font.pixelSize: 17
+            font.pixelSize: card.px(17)
             font.weight: Font.Bold
             color: Theme.ink
             renderType: Text.NativeRendering
@@ -32,19 +40,19 @@ Rectangle {
             wrapMode: Text.WordWrap
             text: "Check the internet connection, then try again."
             font.family: Theme.font
-            font.pixelSize: 13
+            font.pixelSize: card.px(13)
             color: Theme.inkDim
             renderType: Text.NativeRendering
         }
         Item {
             width: parent.width
-            height: 34 + 8
+            height: card.px(34 + 8)
 
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                width: retryLabel.implicitWidth + 32
-                height: 34
+                width: retryLabel.implicitWidth + card.px(32)
+                height: card.px(34)
                 radius: height / 2
                 color: Theme.accent
                 scale: retryMouse.pressed ? 0.96 : 1
@@ -59,7 +67,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: "Try again"
                     font.family: Theme.font
-                    font.pixelSize: 14
+                    font.pixelSize: card.px(14)
                     font.weight: Font.Bold
                     color: Theme.inkOnAccent
                     renderType: Text.NativeRendering

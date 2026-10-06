@@ -31,6 +31,7 @@ Reveal {
         visible: frame.app.failed
         z: 1
         appName: frame.app.appName
+        zoom: frame.webZoom
         onRetry: frame.app.reload()
     }
 
@@ -40,6 +41,7 @@ Reveal {
         anchors.fill: parent
         z: 2
         view: frame.app.view
+        zoom: frame.webZoom
         onOpenExternally: url => frame.app.openExternally(url)
     }
 }

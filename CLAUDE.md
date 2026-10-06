@@ -12,12 +12,15 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |Path|What|
 |---|---|
 |`shell/`|the Quickshell config; `shell.qml` is the entrypoint|
-|`shell/pill/`|the island window, its resting states and the Activity priority machinery|
-|`shell/panel/`|the hover panel (ExpandedView) and its dock, media card and tray menu|
+|`shell/pill/`|the island window and the Activity priority machinery; `deck/` is each monitor's state machine (carousel, open view, idle return, bubbles, temporary glances, menu, edit), `glances/` the pager with its input and dots, `bubbles/`, `menu/` and `edit/` what hangs around the pill|
+|`shell/glances/`|the carousel's glances, one folder per kind (`home`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
+|`shell/panel/`|the panel a click on Início opens (ExpandedView) and its dock, media card and tray menu|
+|`shell/settings/`|the island settings card (Configurações da ilha)|
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
-|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index)|
+|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read)|
+|`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
 |`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
@@ -31,7 +34,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
 |`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
-|`docs/sandbox.md`|how to test|
+|`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
+|`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|

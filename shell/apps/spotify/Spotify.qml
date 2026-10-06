@@ -257,18 +257,12 @@ Singleton {
         queueArea.queue.undo();
     }
 
-    function refreshDevices() {
-        queueArea.devices.refresh();
-    }
-
-    function transfer(deviceId) {
-        queueArea.devices.transfer(deviceId);
-    }
-
+    // One-call delegates kept on one line: this file is the whole service
+    // contract of every area and stays under the size limit.
+    function refreshDevices() { queueArea.devices.refresh(); }
+    function transfer(deviceId) { queueArea.devices.transfer(deviceId); }
     // Harness hook: replace Isla's queue with these rows (no undo, no notice).
-    function setMockQueue(rows) {
-        queueArea.queue.replace(rows);
-    }
+    function setMockQueue(rows) { queueArea.queue.replace(rows); }
 
     // Harness hook: switch the mock account situation (a name, or a JSON
     // patch of store fields, see dev/mock/player-state.js) and refetch the

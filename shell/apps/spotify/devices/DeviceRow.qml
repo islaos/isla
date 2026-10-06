@@ -65,7 +65,7 @@ Item {
         Glyph {
             anchors.centerIn: parent
             size: 17
-            color: row.active ? Theme.onAccent : Theme.ink
+            color: row.active ? Theme.inkOnAccent : Theme.ink
             text: row.device.type === "TV" ? Icons.television : Icons.forDevice(row.device.type)
         }
     }

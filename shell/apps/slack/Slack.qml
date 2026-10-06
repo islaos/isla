@@ -34,11 +34,99 @@ WebApp {
     pageState: `window.__islaState = ${JSON.stringify({
         folded: IslaState.slackFolded,
         pillCount: IslaState.slackPillCount,
-        channelBanners: IslaState.slackChannelBanners
+        channelBanners: IslaState.slackChannelBanners,
+        // ISLA_SLACK_DEV=1: the selector health check and the huddle test
+        // mode (web/js/health/, web/js/calls/) are on.
+        dev: Quickshell.env("ISLA_SLACK_DEV") === "1"
     })};`
     earlyScript: SlackPage.clientMarker
-    styles: ["css/base.css", "css/frame.css", "css/sidebar.css", "css/activity.css", "css/conversation.css", "css/messages.css", "css/thread-sheet.css", "css/menus.css", "css/island.css", "css/motion.css"]
-    scripts: ["js/core.js", "js/teams.js", "js/drawer.js", "js/recents.js", "js/status-menu.js", "js/history.js", "js/sync.js", "js/keys.js", "/apps/web/js/zoom.js", "js/start.js"]
+    // In cascade order: tokens, Slack's own look reset, the components, the
+    // pages, the client's surfaces, the conversation, calls, then the
+    // island's own parts, focus and motion last.
+    styles: [
+        // system
+        "css/system/tokens.css",
+        "css/system/base.css",
+        "css/system/reset.css",
+        // components
+        "css/components/buttons.css",
+        "css/components/fields.css",
+        "css/components/tabs.css",
+        "css/components/menus.css",
+        "css/components/select-lists.css",
+        "css/components/overlays.css",
+        "css/components/groups.css",
+        "css/components/lists.css",
+        "css/components/feedback.css",
+        // pages
+        "css/pages/headers.css",
+        "css/pages/unreads.css",
+        "css/pages/threads.css",
+        "css/pages/explorer.css",
+        "css/pages/search.css",
+        "css/pages/details/channel-details.css",
+        "css/pages/details/channel-members.css",
+        "css/pages/dialogs.css",
+        "css/pages/confirm.css",
+        "css/pages/details/profile.css",
+        "css/pages/details/hover-card.css",
+        "css/pages/boot.css",
+        // client
+        "css/client/frame.css",
+        "css/client/tab-rail.css",
+        "css/client/sidebar.css",
+        "css/client/activity.css",
+        "css/client/later.css",
+        // conversation
+        "css/conversation/conversation.css",
+        "css/conversation/messages.css",
+        "css/conversation/reactions.css",
+        "css/conversation/attachments.css",
+        "css/conversation/message-actions.css",
+        "css/conversation/composer.css",
+        "css/conversation/uploads.css",
+        "css/conversation/autocomplete.css",
+        "css/conversation/emoji-picker.css",
+        // sheets
+        "css/client/thread-sheet.css",
+        "css/client/switcher.css",
+        // calls
+        "css/calls/huddle.css",
+        "css/calls/huddle-controls.css",
+        "css/calls/invite.css",
+        "css/calls/window.css",
+        // island
+        "css/client/island.css",
+        "css/client/recents.css",
+        "css/client/status-menu.css",
+        // last
+        "css/system/focus.css",
+        "css/system/motion.css"
+    ]
+    scripts: [
+        "js/core.js",
+        "js/teams.js",
+        "js/drawer.js",
+        "js/recents.js",
+        "js/status-menu.js",
+        "js/avatar.js",
+        "js/conversation.js",
+        // motion
+        "js/motion/anchor.js",
+        "js/motion/overlays.js",
+        // calls
+        "js/calls/huddle-read.js",
+        "js/calls/huddle.js",
+        "js/calls/fake-dom.js",
+        "js/calls/fake.js",
+        // health
+        "js/health/hooks.js",
+        "js/health/check.js",
+        "js/sync.js",
+        "js/keys.js",
+        "/apps/web/js/zoom.js",
+        "js/start.js"
+    ]
     zoom: IslaState.slackZoom
     // Huddles need the microphone, the camera and, to share a screen, the
     // desktop (asked after the source is chosen, see chooseDesktopMedia).
@@ -66,8 +154,19 @@ WebApp {
     // The script reports through console messages: "isla:others:N" for the
     // other workspaces' mentions, "isla:teams:<json>" for the workspaces,
     // "isla:folded:N" for the sidebar, "isla:pref:<key>:N" for the island
-    // toggles in its status menu and "isla:quit" from that menu's Quit.
+    // toggles in its status menu, "isla:quit" from that menu's Quit and
+    // "isla:huddle:..." for huddles (SlackCalls). With ISLA_SLACK_DEV=1,
+    // "isla:health:{"missing":[...]}" names Slack hooks the client lost
+    // (web/js/health/), logged for quickshell.log.
     onPageMessage: message => {
+        if (message.startsWith("isla:huddle:")) {
+            SlackCalls.report(message);
+            return;
+        }
+        if (message.startsWith("isla:health:")) {
+            console.warn(`Slack health: hooks missing ${message.slice(12)}`);
+            return;
+        }
         let m = /^isla:others:(\d+)$/.exec(message);
         if (m) {
             othersCount = Number(m[1]);
@@ -100,6 +199,7 @@ WebApp {
         titleCount = 0;
         othersCount = 0;
         teams = [];
+        SlackCalls.reset();
         IslaState.slackUnread = 0;
     }
     onOpenRequested: IslaState.openSlack()

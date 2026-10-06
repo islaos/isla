@@ -1,0 +1,117 @@
+/* Files waiting in the composer: cards above the text with a round remove button on the corner. */
+
+/* The files sit above the text, under the formatting row. */
+html.isla-client .c-wysiwyg_container .c-basic_container__body:has(> .c-wysiwyg_container__attachments) {
+  grid-template-areas:
+    "context context context"
+    "formatting formatting formatting"
+    "message_suggestions message_suggestions message_suggestions"
+    "attachments attachments attachments"
+    "input input input"
+    "draft draft draft"
+    "broadcast_controls broadcast_controls broadcast_controls"
+    "prefix toolbar_buttons suffix"
+    ". . ." !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_gallery {
+  gap: 8px !important;
+  padding: 10px 12px 0 !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_container {
+  margin: 0 !important;
+  line-height: normal !important;
+}
+
+/* A card 56 tall on fill 9%, radius 14: a 36 tile radius 9, then the
+ * name 13.5 bold. Images keep their name in a hidden span: it shows. */
+html.isla-client .c-wysiwyg_container :is(.p-pending_image_file__btn, .p-pending_file) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  width: 210px !important;
+  min-width: 0 !important;
+  height: 56px !important;
+  padding: 0 12px 0 10px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-pending_file .c-pillow_file {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-pending_image_file__btn .p-pending_image_file__thumbnail_container,
+html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__icon, .p-file_thumbnail__container) {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--isla-r-menu-row) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-pending_image_file__btn :is(.p-pending_image_file__thumbnail, .p-pending_image_file__thumbnail::after) {
+  border-radius: var(--isla-r-menu-row) !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-pending_image_file__btn > span[hidden],
+html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__title, .c-file_entity__text--first-line) {
+  display: block !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-pending_file :is(.c-pillow_file__description, .c-pillow_file__meta, .c-file_entity-user-timestamp) {
+  color: var(--isla-dim) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+
+/* Slack's spinner turns to the accent. */
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_container .c-infinite_spinner__path {
+  stroke: var(--isla-primary) !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_container .c-infinite_spinner__bg {
+  stroke: var(--isla-fill-2) !important;
+}
+
+/* Remove (and the upload state): 20 round on card-high, ringed in the
+ * composer's color, on the card's top right corner. */
+html.isla-client .c-wysiwyg_container :is(.p-multi_file_upload__file_status_btn, .p-multi_file_upload__remove_btn) {
+  top: -6px !important;
+  right: -5px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: var(--isla-card-high) !important;
+  box-shadow: 0 0 0 2px var(--isla-card) !important;
+  color: var(--isla-on-surface) !important;
+  opacity: 1 !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_status_btn :is(svg, .c-infinite_spinner) {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_status_icon--remove {
+  color: inherit !important;
+}
+
+html.isla-client .c-wysiwyg_container .p-multi_file_upload__file_status_icon--error {
+  color: var(--isla-danger) !important;
+}

@@ -1,0 +1,193 @@
+/* The composer's autocompletes (mentions, emoji, channels): the menu material with the solid lit row. */
+
+/* The popover is only a host: the list itself is the panel, placed as
+ * wide as the composer and 8px above it (conversation.js). */
+html.isla-client .c-popover__content:has(> * > .c-texty_autocomplete) {
+  border: 0 !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html.isla-client .c-texty_autocomplete {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: var(--isla-shadow-menu) !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .c-texty_autocomplete__body {
+  width: 100% !important;
+  max-height: 232px !important;
+  border: 0 !important;
+  background: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--isla-fill-2) transparent;
+}
+
+html.isla-client .c-texty_autocomplete__results {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+html.isla-client .c-texty_autocomplete__header,
+html.isla-client .c-texty_autocomplete__footer {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--isla-faint) !important;
+  font-size: 11px !important;
+}
+
+/* Rows: 32 tall, radius 9, a 20px lead (avatar radius 6 or emoji), the
+ * name 13px with the match bold, the rest inline at 12px faint. */
+html.isla-client .c-texty_autocomplete__result {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 10px 0 8px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-menu-row) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .c-texty_autocomplete__result .c-base_list_entity {
+  height: 32px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-texty_autocomplete__result :is(.c-base_entity__avatar, .c-base_entity__avatar img, .c-base_icon) {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+}
+
+/* The emoji: the mock's 15px glyph draws about 18px wide, so the image
+ * takes 18, centered in the 20px lead column. */
+html.isla-client .c-texty_autocomplete__result .c-texty_autocomplete__result_emoji {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 1px !important;
+}
+
+html.isla-client .c-texty_autocomplete__result :is(.c-member_name, .c-member__member-name, .c-texty_autocomplete__result_name, .c-base_entity__text) {
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+/* The match: bold only, without Slack's yellow wash. */
+html.isla-client .c-texty_autocomplete__result .c-texty_autocomplete__result_highlight {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+/* Emoji names read whole, as the mock draws them. */
+html.isla-client .c-texty_autocomplete--emoji .c-texty_autocomplete__result_highlight {
+  font-weight: 400 !important;
+}
+
+/* Slack bolds a member's whole name (it marks no match there): regular,
+ * like every other row. */
+html.isla-client .c-texty_autocomplete__result strong[data-qa="member_name"] {
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-texty_autocomplete__result :is(.c-member__secondary-name, .c-member__display-name, .c-member__title, .c-texty_autocomplete__result_context, .c-base_list_entity__secondary_content) {
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+}
+
+/* User groups: Slack sets the name 15 bold; a row like any other, the
+ * glyph centered in the 20px lead and the member count faint. */
+html.isla-client .c-texty_autocomplete__result .c-small_user_group__name {
+  margin-right: 6px !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-texty_autocomplete__result .c-small_user_group__count {
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client .c-small_user_group_list_entity .c-base_entity > .margin_right_50 {
+  display: inline-flex !important;
+  justify-content: center !important;
+  width: 20px !important;
+  margin-right: 8px !important;
+  color: var(--isla-dim) !important;
+}
+
+/* The presence dot rings itself in the panel color. */
+html.isla-client .c-texty_autocomplete__result .c-presence {
+  color: var(--isla-faint) !important;
+}
+
+html.isla-client .c-texty_autocomplete__result .c-presence--active {
+  color: var(--isla-green) !important;
+}
+
+/* Slack's "Enter" key cap on the row: the island's key cap. */
+html.isla-client .c-texty_autocomplete__result .c-search_autocomplete__shortcut_hint {
+  display: none !important;
+}
+
+/* Lit (pointer and keyboard): solid accent, every text in on-accent ink. */
+html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) {
+  background: var(--isla-primary) !important;
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) * {
+  color: var(--isla-on-primary) !important;
+}
+
+html.isla-client .c-texty_autocomplete__result:active {
+  background: var(--isla-accent-press) !important;
+}
+
+/* Broadcasts (@channel, @here) after a 9px separator. */
+html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast) + .c-texty_autocomplete__item--broadcast {
+  margin-top: 9px !important;
+  position: relative !important;
+}
+
+html.isla-client .c-texty_autocomplete__result:not(.c-texty_autocomplete__item--broadcast) + .c-texty_autocomplete__item--broadcast::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: rgba(var(--isla-on-surface-rgb), 0.1);
+}
+
+/* The query being typed in the editor: an accent tint. Slack leaves it
+ * unwrapped, so conversation.js marks it as the isla-query highlight
+ * (a highlight takes no radius). */
+html.isla-client .c-wysiwyg_container .ql-editor :is(.ql-mention-composer, .c-texty_input__pending_mention, [class*="pending_mention"]) {
+  border-radius: 5px !important;
+  background: rgba(var(--isla-primary-rgb), 0.18) !important;
+  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-wysiwyg_container .ql-editor *::highlight(isla-query) {
+  background-color: rgba(var(--isla-primary-rgb), 0.18);
+  color: color-mix(in srgb, var(--isla-primary) 35%, var(--isla-on-surface));
+}

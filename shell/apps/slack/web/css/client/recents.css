@@ -1,0 +1,132 @@
+/* Recents in the top bar while folded, and the island's tooltip on them. */
+
+/* Conversations with something new, only while folded, as one segmented
+ * pill right before the status button (order 98, the avatar 99). */
+#isla-recents {
+  display: none;
+  order: 98;
+}
+
+html.isla-folded.isla-has-sidebar #isla-recents:not(:empty) {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  margin-left: 8px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--isla-fill);
+  overflow: hidden;
+}
+
+.isla-recent {
+  position: relative;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 160px;
+  height: 28px;
+  padding: 0 10px 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--isla-on-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.isla-recent:hover {
+  background: var(--isla-fill);
+}
+
+.isla-recent:active {
+  background: var(--isla-fill-2);
+}
+
+html .isla-recent:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--isla-primary);
+}
+
+.isla-recent > img,
+.isla-recent > .isla-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.isla-recent > .isla-glyph {
+  display: grid;
+  place-items: center;
+  background: rgba(var(--isla-on-surface-rgb), 0.12);
+  color: var(--isla-ink-2);
+  font-size: 12px;
+}
+
+.isla-recent > .isla-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.isla-recent > .isla-badge {
+  position: static;
+  flex: none;
+  min-width: 18px;
+  box-shadow: none;
+}
+
+/* Each one fades in as the bar appears, one after the other (the delay
+ * is set per button by recents.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-folded .isla-recent {
+    animation: isla-recent-in 220ms var(--isla-out-cubic) both;
+    animation-delay: var(--isla-stagger, 0ms);
+  }
+}
+
+@keyframes isla-recent-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The island's tooltip (recents.js), drawn like Slack's restyled one:
+ * 6px under its button, centered on it. */
+#isla-tip {
+  position: fixed;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--isla-r-tip);
+  background: var(--isla-raised);
+  box-shadow: var(--isla-shadow-menu);
+  color: var(--isla-on-surface);
+  font-size: 12.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity var(--isla-t-menu-out) var(--isla-in-quad);
+}
+
+#isla-tip.isla-shown {
+  opacity: 1;
+  transition: opacity var(--isla-t-menu-in) var(--isla-out-cubic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #isla-tip {
+    transition: none;
+  }
+}

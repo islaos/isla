@@ -1,0 +1,156 @@
+/* The conversation pane: its header, members, huddle button, kebab and channel tabs. */
+
+/* --- Conversation ---------------------------------------------------------- */
+
+html.isla-client .p-ia4_client .p-view_contents--primary {
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  overflow: hidden !important;
+  background: var(--isla-black) !important;
+  box-shadow: none !important;
+}
+
+/* The header: 52 tall, title on black, no rule under it. */
+html.isla-client .p-view_contents .p-view_header {
+  min-height: 52px !important;
+  padding: 0 10px 0 12px !important;
+  gap: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__title,
+html.isla-client .p-view_contents .p-view_header__member_name {
+  color: var(--isla-on-surface) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+/* The title opens the details: a 34px row radius 10 that fills on hover. */
+html.isla-client .p-view_contents .p-view_header__big_button {
+  height: 34px !important;
+  padding: 0 8px !important;
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__big_button:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__topic,
+html.isla-client .p-view_contents .p-view_header__channel_topic {
+  color: var(--isla-faint) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__avatar .c-avatar,
+html.isla-client .p-view_contents .p-view_header__avatar img {
+  border-radius: 7px !important;
+}
+
+/* The star before the title: dim until hovered. */
+html.isla-client [data-qa="entity-header-star-button"] {
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client [data-qa="entity-header-star-button"]:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions {
+  gap: 4px !important;
+  background: transparent !important;
+}
+
+/* Every action a 30/32px round or pill ghost button. */
+html.isla-client .p-view_contents .p-view_header__actions :is(button, .p-huddle_channel_header_button__container) {
+  min-width: 30px !important;
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions button:is(:active, [aria-expanded="true"], [data-isla-open]) {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* The members stack: a filled 32px pill, 15% on hover. */
+html.isla-client .p-view_contents .p-view_header__actions .p-avatar_stack--details {
+  padding: 0 10px 0 6px !important;
+  gap: 6px !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink-2) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions .p-avatar_stack--details:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .p-view_contents .p-avatar_stack--details :is(.c-avatar, img) {
+  border-radius: 7px !important;
+}
+
+/* The huddle button and its caret: one pill split by a 16px hairline
+ * (the first half 16 0 0 16, the caret 26 wide). Slack draws the
+ * button's fill as an SVG rounded square behind both. */
+html.isla-client .p-huddle_channel_header_button__container > svg {
+  display: none !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_header_button__container {
+  align-items: center !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_header_button__start_button {
+  padding: 0 10px 0 12px !important;
+  border-radius: 16px 0 0 16px !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_header_button__options_button {
+  position: relative !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  border-radius: 0 16px 16px 0 !important;
+}
+
+html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_header_button__options_button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 1px;
+  height: 16px;
+  background: var(--isla-line);
+}
+
+/* The channel's tabs (Messages, files, canvases) are the shared chips
+ * (components/tabs.css); here only their row: under the header, 4px
+ * apart, the header's left inset. */
+html.isla-client .p-view_header--with-channel-tabs + * {
+  padding: 0 10px 6px 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_header--with-channel-tabs + * .c-tabs__tab_menu {
+  gap: 4px !important;
+}
+
+html.isla-client .p-view_header--with-channel-tabs + * .c-tabs__tab {
+  margin: 0 !important;
+}

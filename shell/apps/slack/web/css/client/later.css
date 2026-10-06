@@ -1,0 +1,77 @@
+/* Later in the sidebar card: its status chips, header controls and saved-item rows. */
+
+/* Later's three chips fit the 280 card on one line, 8 above the list. */
+html.isla-client .p-view_contents--sidebar .p-saved_for_later_page__tabs .c-tabs__tab_menu {
+  gap: 1px !important;
+  padding: 0 8px 8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-saved_for_later_page__tabs .c-tabs__tab {
+  padding: 0 7px !important;
+  font-size: 12px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-saved_for_later_page__header_controls {
+  gap: 2px !important;
+}
+
+/* --- Rows ------------------------------------------------------------------
+ * A saved item reads author (14/700) over where (12 faint) over a two-line
+ * preview (13 dim), beside a 32px avatar. Slack puts the channel line above
+ * the avatar; it moves under the name, into a gap the name line leaves. */
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item {
+  position: relative !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item__header {
+  position: absolute !important;
+  top: 29.6px !important;
+  left: 50px !important;
+  right: 10px !important;
+  margin: 0 !important;
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+  line-height: 16.8px !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item__header :is(.c-truncate, .c-message_kit__inline_channel_context, span) {
+  color: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item .c-message_kit__gutter {
+  align-items: flex-start !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item .c-message_kit__gutter__left {
+  margin: 2px 10px 0 0 !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item :is(.c-avatar, .c-base_icon, .c-base_icon__width_only_container) {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--isla-r-menu-row) !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item .c-message_kit__gutter__right {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item__senders {
+  margin-bottom: 20px !important;
+  line-height: 19.6px !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item [data-qa="activity-item-message"] {
+  display: block !important;
+  line-height: 18.2px !important;
+}
+
+html.isla-client[data-isla-tab="later"] .p-view_contents--sidebar .p-activity_ia4_page__item [data-qa="activity-item-message"] .c-truncate {
+  -webkit-line-clamp: 2 !important;
+  --lines: 2 !important;
+}

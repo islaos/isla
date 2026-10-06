@@ -1,0 +1,187 @@
+/* The reaction emoji picker: search with the skin tone on top, round category chips, the preview footer. */
+
+/* One raised surface 352 wide (overlays.css draws it); the search row
+ * comes first, then the categories, as in Isla's pickers. */
+html.isla-client [data-qa="emoji-picker"] {
+  width: 352px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__content {
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__input_container {
+  order: -1 !important;
+  height: auto !important;
+  padding: 12px 56px 8px 12px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] [data-qa="emoji_picker_input"] {
+  width: 100% !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] [data-qa="emoji_picker_input"]:focus {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.65) !important;
+}
+
+/* Categories: 30px round chips spread across the row, the current one
+ * filled; no underline. */
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs {
+  height: auto !important;
+  padding: 0 12px 4px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs-menu {
+  justify-content: space-between !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tab {
+  flex: none !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tab .c-tabs__tab_content {
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tab::after {
+  display: none !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tab:is(:hover, .p-emoji_picker__group_tab--active, [aria-selected="true"]) {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* The list: 196 tall, headings 12px faint at regular weight (Slack's
+ * virtual list keeps its 33px rows). */
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container,
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_scroller {
+  flex: none !important;
+  height: 196px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__heading {
+  font-weight: 400 !important;
+}
+
+/* Footer: the emoji under the pointer in a 40px tile with its bold
+ * :name:, "add emoji" a ghost button at the right; the skin tone
+ * toggle moves up beside the search as a 36px round fill. */
+html.isla-client [data-qa="emoji-picker"] [data-qa="emoji_picker__footer"] {
+  position: static !important;
+  height: 60px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 60px !important;
+  padding: 0 10px 0 12px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_img {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_img img {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_text {
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_text > :is([data-qa="emoji_preview_name"], br) {
+  display: none !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_aliases {
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__add_custom_emoji {
+  position: absolute !important;
+  top: auto !important;
+  right: 10px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+  font-size: 12.5px !important;
+  opacity: 1 !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__add_custom_emoji:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn {
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn_label {
+  display: none !important;
+}

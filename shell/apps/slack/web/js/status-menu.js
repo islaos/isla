@@ -1,55 +1,8 @@
 /*
- * The status menu: the top bar avatar and Slack's user menu placed under it.
+ * The status menu: Slack's user menu with the island's presets, toggles, Quit and row glyphs.
  */
 // The menu opened from the island's avatar, until it closes.
 let menuFromAvatar = false;
-
-const initials = name => {
-    const words = name.replace(/[^\p{L}\p{N}\s]/gu, "").trim().split(/\s+/).filter(Boolean);
-    return ((words[0]?.[0] || "") + (words[1]?.[0] || "")).toUpperCase() || "?";
-};
-
-const presenceOf = el => {
-    const dot = el?.querySelector(".c-presence");
-    if (!dot)
-        return "";
-    if (dot.matches("[class*='c-presence--active']"))
-        return "active";
-    return "away";
-};
-
-const syncAvatar = avatar => {
-    const user = userButton();
-    const img = user?.querySelector("img");
-    const src = img && img.complete && img.naturalWidth > 0 ? (img.currentSrc || img.src) : "";
-    const label = user?.getAttribute("aria-label") || "";
-    const current = avatar.firstElementChild;
-    if (src) {
-        if (current?.tagName !== "IMG" || current.src !== src) {
-            const picture = document.createElement("img");
-            picture.src = src;
-            picture.alt = "";
-            picture.draggable = false;
-            avatar.replaceChildren(picture);
-        }
-    } else {
-        const letters = initials(label.replace(/^[^:]*:\s*/, ""));
-        if (current?.className !== "isla-initials" || current.textContent !== letters) {
-            const span = document.createElement("span");
-            span.className = "isla-initials";
-            span.textContent = letters;
-            avatar.replaceChildren(span);
-        }
-    }
-    const presence = presenceOf(user);
-    if (avatar.dataset.presence !== presence)
-        avatar.dataset.presence = presence;
-    const title = label ? `${label} (status and notifications)` : "Status and notifications";
-    if (avatar.title !== title) {
-        avatar.title = title;
-        avatar.setAttribute("aria-label", title);
-    }
-};
 
 const openStatusMenu = () => {
     const user = userButton();
@@ -84,6 +37,16 @@ const closeMenu = () => {
     }));
 };
 
+// A glyph in a row's icon column, unless it has one.
+const prependGlyph = (buttonEl, icon) => {
+    if (!buttonEl || buttonEl.querySelector(":scope > .c-menu_item__icon"))
+        return;
+    const glyph = document.createElement("span");
+    glyph.className = "c-menu_item__icon isla-menu-icon";
+    glyph.innerHTML = icon;
+    buttonEl.prepend(glyph);
+};
+
 // A copy of one of Slack's plain rows, relabelled. Copies carry none of
 // React's handlers: only the listener added here runs.
 const menuRow = (template, id, label, icon, onClick, checked) => {
@@ -106,12 +69,8 @@ const menuRow = (template, id, label, icon, onClick, checked) => {
         labelEl.textContent = label;
     else
         buttonEl.textContent = label;
-    if (icon) {
-        const glyph = document.createElement("span");
-        glyph.className = "c-menu_item__icon isla-menu-icon";
-        glyph.innerHTML = icon;
-        buttonEl.prepend(glyph);
-    }
+    if (icon)
+        prependGlyph(buttonEl, icon);
     if (checked !== undefined) {
         buttonEl.setAttribute("role", "menuitemcheckbox");
         const knob = document.createElement("span");
@@ -227,50 +186,32 @@ const enhanceUserMenu = () => {
     });
     const tail = separatorLike(list);
     list.append(...(tail ? [tail] : []), quit);
+    glyphSlackRows(list, dndRow);
 };
 
-// Slack anchors its user menu to the tab rail's avatar; opened from the
-// island's avatar it moves under that one. Slack rewrites the popover's
-// inline position when it re-measures, so the popover is watched while
-// it is open and put back each time.
-let placed = null;
-const placeObserver = new MutationObserver(() => placeUserMenu());
-cleanups.push(() => placeObserver.disconnect());
-
-const placeUserMenu = () => {
-    const item = statusItem();
-    const avatar = document.getElementById("isla-avatar");
-    const content = item?.closest(".c-popover__content, .ReactModal__Content") ?? null;
-    if (!item)
-        menuFromAvatar = false;
-    if (!menuFromAvatar || !avatar || !content) {
-        if (placed) {
-            placeObserver.disconnect();
-            placed = null;
-        }
-        return;
+// Slack's own rows have an empty icon column; the island fills the ones
+// it can tell apart: away (its label carries markup), the notifications
+// submenu, then by shape the account group after the island's toggles
+// (profile, preferences, the account page with its link icon) and the
+// one-row sign-out group after it. Any other shape is left without.
+const glyphSlackRows = (list, dndRow) => {
+    const buttonOf = li => li?.querySelector(".c-menu_item__button") ?? null;
+    prependGlyph(buttonOf(Array.from(list.children).find(li => li.querySelector(".c-menu_item__label strong"))), ICON_MOON);
+    prependGlyph(buttonOf(dndRow), ICON_SNOOZE);
+    const groups = [[]];
+    for (const child of list.children) {
+        if (child.matches(".c-menu_separator__li"))
+            groups.push([]);
+        else
+            groups[groups.length - 1].push(child);
     }
-    if (placed !== content) {
-        placeObserver.disconnect();
-        placeObserver.observe(content, {
-            attributes: true,
-            attributeFilter: ["style"]
-        });
-        placed = content;
+    const at = groups.findIndex(group => group.some(li => li.querySelector("[data-qa='isla-pref-pill']")));
+    const account = groups[at + 1] || [];
+    if (account.length === 3 && account[2].querySelector(".c-menu_item__link_icon")) {
+        prependGlyph(buttonOf(account[0]), ICON_PERSON);
+        prependGlyph(buttonOf(account[1]), ICON_GEAR);
     }
-    const anchor = avatar.getBoundingClientRect();
-    const width = content.getBoundingClientRect().width;
-    const left = `${Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, anchor.right - width)))}px`;
-    const top = Math.round(anchor.bottom + 6);
-    const wanted = {
-        left,
-        top: `${top}px`,
-        bottom: "auto",
-        "max-height": `${Math.round(window.innerHeight - top - 8)}px`,
-        "overflow-y": "auto"
-    };
-    // Only what differs is written, so the observer settles.
-    for (const [name, value] of Object.entries(wanted))
-        if (content.style.getPropertyValue(name) !== value || content.style.getPropertyPriority(name) !== "important")
-            content.style.setProperty(name, value, "important");
+    const signOut = groups[at + 2] || [];
+    if (signOut.length === 1 && !signOut[0].classList.contains("isla-menu-row"))
+        prependGlyph(buttonOf(signOut[0]), ICON_LOGOUT);
 };

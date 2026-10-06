@@ -1,0 +1,74 @@
+/* The hover toolbar over a message: the menu's material, 30px buttons concentric with it. */
+
+/* Final material = the menu panel: raised, radius 14, padding 4, the
+ * menu's ring under the floating shadow; it sits 18px from the row's
+ * right edge, 16px above its top. */
+html.isla-client .c-message__actions {
+  top: -16px !important;
+  right: 18px !important;
+}
+
+html.isla-client .c-message_actions__group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-menu) !important;
+  background: var(--isla-raised) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-on-surface-rgb), 0.08), 0 8px 22px rgba(0, 0, 0, 0.55) !important;
+}
+
+html.isla-client .c-message_actions__group .c-message_actions__overflow_item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+
+/* Buttons: 30px, radius 10 (the bar's 14 less its 4px padding). */
+html.isla-client .c-message_actions__group button {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-2) !important;
+}
+
+html.isla-client .c-message_actions__group button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .c-message_actions__group button:active,
+html.isla-client .c-message_actions__group button:is([aria-expanded="true"], [data-isla-open]) {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* In keyboard mode Slack marks every bar button .c-button--focus-visible;
+ * the one whose menu is open keeps the ring while focus is in the menu. */
+html.isla-client .c-message_actions__group button:focus-visible,
+html.isla-client .c-message_actions__group button.c-button--focus-visible:is(.active, [data-isla-open]) {
+  box-shadow: var(--isla-focus-ring) !important;
+  outline: none !important;
+}
+
+/* A hairline before the kebab, splitting the quick actions from "more". */
+html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:last-child:has([data-qa="more_message_actions"])::before {
+  content: "";
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--isla-fill-2);
+}
+
+/* The file and image action bars inside a message wear the same
+ * material, without the split. */
+html.isla-client .c-message_kit__file .c-message_actions__group,
+html.isla-client .c-file__actions {
+  border-radius: var(--isla-r-menu) !important;
+}

@@ -1,0 +1,134 @@
+/* Slack's tab rail: the workspace icon, the round tab buttons, their counts and the strip under them. */
+
+/* Slack's own: the workspace switcher on top, Home, DMs, Activity and the
+ * rest as 36px round icons, the counts as accent badges. */
+html.isla-client .p-tab_rail {
+  width: var(--isla-rail-width) !important;
+  padding-top: 8px !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-tab_rail__button__label,
+html.isla-client .p-tab_rail__shortcut_hint {
+  display: none !important;
+}
+
+/* The tabs 12 apart, as the rail's own gap sets the workspace icon. */
+html.isla-client .p-tab_rail .p-tab_rail__tab_menu {
+  gap: 12px !important;
+}
+
+html.isla-client .p-tab_rail__button,
+html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"] {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-dim) !important;
+}
+
+/* Slack fills the icon itself on hover and for the open tab, a rounded
+ * square inside the round button. */
+html.isla-client .p-tab_rail__button .p-tab_rail__button__icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-tab_rail__button:hover,
+html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"]:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-tab_rail__button:active,
+html.isla-client .p-tab_rail__button--active,
+html.isla-client .p-tab_rail__button--active:hover {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+html.isla-client .p-tab_rail__button:focus-visible {
+  box-shadow: var(--isla-focus-ring) !important;
+  outline: none !important;
+}
+
+/* The workspace switcher: the team icon as a soft square, without the
+ * hairline Slack rings it with; hover lifts it and rings it outside a
+ * black gap, focus does the same in the accent. */
+html.isla-client .p-account_switcher,
+html.isla-client .p-account_switcher .c-team_icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+html.isla-client .p-account_switcher .c-team_icon {
+  box-shadow: none !important;
+}
+
+html.isla-client .p-account_switcher:hover {
+  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-fill-2) !important;
+  filter: brightness(1.12);
+}
+
+html.isla-client .p-account_switcher:focus-visible {
+  box-shadow: 0 0 0 2px var(--isla-black), 0 0 0 4px var(--isla-primary) !important;
+  outline: none !important;
+}
+
+html.isla-client .p-tab_rail .c-badge,
+html.isla-client .p-tab_rail .c-mention_badge {
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--isla-primary) !important;
+  box-shadow: 0 0 0 2px var(--isla-black) !important;
+  color: var(--isla-on-primary) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 17px !important;
+}
+
+html.isla-client .p-tab_rail .p-unread_dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--isla-primary) !important;
+  box-shadow: 0 0 0 2px var(--isla-black) !important;
+}
+
+/* The strip under the rail (new, focus mode, the user). */
+html.isla-client .p-control_strip {
+  width: var(--isla-rail-width) !important;
+  height: auto !important;
+  gap: 8px !important;
+  padding-bottom: 14px !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-control_strip__circle_button {
+  width: 32px !important;
+  height: 32px !important;
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-control_strip__circle_button:hover {
+  background: var(--isla-fill-2) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* With the status button in the top bar, the rail's avatar only anchors
+ * Slack's menu (the js/ partials move the menu under the top bar's
+ * button), so it takes no room: zoomed in, the rail needs it. */
+html.isla-client.isla-has-avatar .p-control_strip [data-qa="user-button"] {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0;
+  pointer-events: none;
+}

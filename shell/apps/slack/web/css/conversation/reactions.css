@@ -1,0 +1,97 @@
+/* Reactions under a message: pills, yours tinted and ringed in the accent, new ones popping in. */
+
+html.isla-client .c-reaction_bar {
+  gap: 4px !important;
+  margin-top: 6px !important;
+}
+
+html.isla-client .c-reaction,
+html.isla-client .c-reaction_add {
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 9px 0 7px !important;
+  gap: 5px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: rgba(var(--isla-on-surface-rgb), 0.85) !important;
+}
+
+html.isla-client .c-reaction .c-emoji {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html.isla-client .c-reaction__count {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+
+html.isla-client .c-reaction:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+/* Yours: the accent tint with a 1px ring, kept on hover. */
+html.isla-client :is(.c-reaction--reacted, .c-reaction[aria-pressed="true"]),
+html.isla-client :is(.c-reaction--reacted, .c-reaction[aria-pressed="true"]):hover {
+  background: var(--isla-tint) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-primary-rgb), 0.75) !important;
+  color: color-mix(in srgb, var(--isla-primary) 20%, var(--isla-on-surface)) !important;
+}
+
+html.isla-client .c-reaction_add {
+  padding: 0 8px !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--isla-fill-2) !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .c-reaction_add:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Who reacted: Slack's tooltip becomes a 220 wide card, radius 14, the
+ * emoji 28px on top and the names centered under it. Slack places this
+ * popover by the tip's own height (its margin ignored), so the card sits
+ * on the chip: a translate lifts it the 8px the other tooltips keep. */
+html.isla-client .c-tooltip__tip:has(> .c-reaction__tip) {
+  display: block !important;
+  width: 220px !important;
+  max-width: 220px !important;
+  padding: 10px 12px 11px !important;
+  translate: 0 -8px !important;
+  border-radius: var(--isla-r-menu) !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .c-reaction__tip--emoji {
+  margin: 0 0 6px !important;
+}
+
+html.isla-client .c-reaction__tip--emoji img {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .c-reaction__tip_group,
+html.isla-client .c-reaction__tip .c-tooltip__subtitle {
+  color: var(--isla-on-surface) !important;
+  font-size: 12.5px !important;
+}
+
+/* A chip that just arrived (conversation.js): the shared pop (system/
+ * motion.css), from 0.6 through 1.12 to rest. */
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-client .c-reaction.isla-pop {
+    animation: isla-pop var(--isla-t-pop) var(--isla-out-cubic) both;
+  }
+}

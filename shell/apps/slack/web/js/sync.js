@@ -9,8 +9,8 @@ let lastTeams = "";
 // The client, sidebar and open tab classes on <html>.
 function syncRoot() {
     if (client())
-        root.classList.add("isla-client");
-    root.classList.toggle("isla-has-sidebar", !!sidebar());
+        setRootClass("isla-client", true);
+    setRootClass("isla-has-sidebar", !!sidebar());
     // The open tab (home, dms, activity, ...), for the css/ partials.
     const tab = /^tab_rail_(\w+?)_button$/.exec(document.querySelector(".p-tab_rail .p-tab_rail__button--active")?.getAttribute("data-qa") || "");
     const tabName = tab ? tab[1] : "";
@@ -78,7 +78,20 @@ function syncNavEnd(nav) {
         avatar?.remove();
         avatar = null;
     }
-    root.classList.toggle("isla-has-avatar", !!avatar);
+    setRootClass("isla-has-avatar", !!avatar);
+}
+
+// Slack's caught-up Unreads has no way on: the mock's action, a primary
+// pill that clicks Slack's own Threads link, labeled with that link's text.
+function placeEmptyAction() {
+    const empty = document.querySelector('[data-qa="unreads_view_empty_state"]');
+    const link = document.querySelector('[data-qa="channel_sidebar_vall_threads"]');
+    if (!empty || !link || empty.querySelector("#isla-empty-action"))
+        return;
+    const action = button("isla-empty-action", "", () => link.click());
+    action.className = "c-button c-button--primary c-button--medium";
+    action.textContent = link.textContent.trim();
+    empty.append(action);
 }
 
 function sync() {
@@ -94,6 +107,10 @@ function sync() {
     if (statusItem())
         enhanceUserMenu();
     placeUserMenu();
+    markOpenThread();
+    placeAutocomplete();
+    markSwitcher();
+    placeEmptyAction();
 }
 
 // Timers rather than animation frames: the page keeps running hidden

@@ -1,0 +1,117 @@
+/* The thread sheet: secondary views as a card over the conversation, and what is inside it. */
+
+/* --- Thread sheet ----------------------------------------------------------
+ * The thread (and profiles, channel details, canvases): a card over the
+ * right edge of the conversation. With the sidebar folded the messages
+ * make room for it; with the sidebar open it covers their end. It enters
+ * with isla-sheet-in (system/motion.css), 180ms from 24px to the right. */
+
+html.isla-client .p-ia4_client .p-view_contents--secondary {
+  position: absolute !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300 !important;
+  width: var(--isla-sheet-width) !important;
+  max-height: none !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  overflow: hidden !important;
+  background: var(--isla-card) !important;
+  box-shadow: var(--isla-shadow-sheet) !important;
+  --sk_primary_background: var(--isla-surface-container-rgb) !important;
+  --dt_color-base-pry: var(--isla-card) !important;
+  --dt_color-base-sec: var(--isla-card) !important;
+}
+
+html.isla-client.isla-folded .p-ia4_client.p-ia4_client--with-secondary-view-showing .p-view_contents--primary {
+  margin-right: calc(var(--isla-sheet-width) + var(--isla-gap)) !important;
+}
+
+html.isla-client .p-view_contents--secondary :is(.p-flexpane, .p-flexpane__body) {
+  background: transparent !important;
+}
+
+/* Its header: 52 tall, "Thread" 16/700 and the channel faint beside it. */
+html.isla-client .p-view_contents--secondary .p-flexpane_header {
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 0 10px 0 16px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-flexpane__title_container {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  color: var(--isla-on-surface) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-flexpane__subtitle {
+  color: var(--isla-faint) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-flexpane_header button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-flexpane_header button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-on-surface) !important;
+}
+
+/* Messages: a tighter gutter, a fainter hover on the card. */
+html.isla-client .p-view_contents--secondary .c-message_kit__gutter {
+  padding: 6px 16px 6px 14px !important;
+}
+
+html.isla-client .p-view_contents--secondary :is(.c-message_kit__background--hovered, .c-message_kit__background:hover) {
+  background: rgba(var(--isla-on-surface-rgb), 0.04) !important;
+}
+
+/* The replies divider: "N replies" faint, a hairline after it. */
+html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 4px 16px !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator_count {
+  color: var(--isla-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator_line,
+html.isla-client .p-view_contents--secondary .p-threads_flexpane__separator hr {
+  flex: 1 !important;
+  height: 1px !important;
+  border: 0 !important;
+  background: var(--isla-line) !important;
+}
+
+/* The reply composer: sunk into the card, with the focus hairline. */
+html.isla-client .p-view_contents--secondary .p-threads_footer__input_container,
+html.isla-client .p-view_contents--secondary .p-threads_flexpane__footer {
+  padding: 0 12px 12px !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--secondary .c-wysiwyg_container {
+  background: rgba(0, 0, 0, 0.45) !important;
+}
+
+html.isla-client .p-view_contents--secondary .p-threads_footer__input_container__broadcast_controls {
+  padding: 8px 4px 0 !important;
+  color: var(--isla-dim) !important;
+  font-size: 12.5px !important;
+}

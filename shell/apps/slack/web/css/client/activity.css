@@ -1,0 +1,331 @@
+/*
+ * Activity, DMs and Later in the sidebar card: their rows, filter chips and controls.
+ *
+ * The rest of the sidebar card section that sidebar.css starts.
+ */
+
+/* Their lists live in the same card; items are rows on the card, not
+ * boxed cards of their own. Activity and DMs carry a timestamp and a
+ * preview beside the avatar, so the card is wider there (sync.js names
+ * the open tab in data-isla-tab). */
+html.isla-client:is([data-isla-tab="activity"], [data-isla-tab="dms"]) {
+  --isla-list-width: var(--isla-list-width-wide);
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
+  height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar {
+  margin: 0 2px 3px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] [class*="placeholder__"] {
+  top: 6px !important;
+}
+
+/* The "unread only" toggle's label: small, regular, dim, beside the switch. */
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label,
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label .c-truncate {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: var(--isla-dim) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] > [class*="icon__"] {
+  left: 12px !important;
+  height: 100% !important;
+}
+
+/* Activity's and Later's headers: the card head (52 tall, title 16/700
+ * at 14 from the edge, 30px round buttons), no rule under it. */
+html.isla-client .p-view_contents--sidebar .p-home_header {
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 4px 8px 0 14px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-home_header .p-ia__view_header__title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 23px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-home_header .c-icon_button {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* --- Rows ------------------------------------------------------------------
+ * Activity and Later items: pills radius 12 inset 6, hover fill, the open
+ * one the accent tint. Slack marks it only with a hashed "--selected"
+ * modifier, matched by that suffix; its accent bar on the left edge goes. */
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] {
+  margin-left: 6px !important;
+  margin-right: 6px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div {
+  margin-bottom: 2px !important;
+  padding: 8px 10px 8px 8px !important;
+  border-color: transparent !important;
+  border-radius: var(--isla-r-row) !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div[class*="--selected"],
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div[class*="--selected"] {
+  background: var(--isla-tint-2) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div::before {
+  display: none !important;
+}
+
+/* A DM row is the full-width list item around an inset message row;
+ * only the inset one fills, or two bands stack on hover. */
+html.isla-client .p-view_contents--sidebar .p-dms_channel {
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel:hover {
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item {
+  min-height: 56px !important;
+  padding: 8px 10px 8px 8px !important;
+  border-radius: var(--isla-r-row) !important;
+}
+
+/* Avatar centered on the two lines; text 10 past it, no bleed margins. */
+html.isla-client .p-view_contents--sidebar .p-dms_channel .c-message_kit__gutter {
+  align-items: center !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .c-message_kit__gutter__right {
+  margin: 0 0 0 2px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel [data-qa="activity-item-message"] {
+  display: block !important;
+  margin-top: 2px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel:hover .p-activity_ia4_page__item {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item[class*="--selected"] {
+  background: var(--isla-tint-2) !important;
+}
+
+/* Hover actions (they replace the time): a small pill of round 28px
+ * buttons 5 inside the row's top right corner (their box is the outer
+ * item, 6 wider than the inset row), no ring or shadow. */
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions {
+  top: 5px !important;
+  right: 11px !important;
+  padding: 2px !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-chip) !important;
+  background: var(--isla-card-high) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions .c-icon_button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+}
+
+/* Previews: one line, ellipsized (Slack clamps to two), small and dim. */
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item) .c-truncate {
+  -webkit-line-clamp: 1 !important;
+  --lines: 1 !important;
+  color: var(--isla-dim) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"]) :is(.c-timestamp, .p-dms_channel__timestamp, [class*="row_content__timestamp__"]) {
+  color: var(--isla-faint) !important;
+  font-size: 12px !important;
+}
+
+/* Names: 14 bold in ink; a DM already read is regular and softer, its
+ * preview too stays dim while an unread one rises to ink-2. */
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
+  color: var(--isla-on-surface) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item--read--dm .p-dms_channel__name {
+  color: var(--isla-ink-2) !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item:not(.p-activity_ia4_page__item--read--dm) .c-truncate {
+  color: var(--isla-ink-2) !important;
+}
+
+/* An activity row reads context (what and where, 12.5 dim) over the
+ * author (14/700) over the preview (13 dim), so the context line moves up;
+ * nothing in it may refuse to shrink, or the time spills off the row. */
+html.isla-client .p-view_contents--sidebar :is([class*="sender_and_destination__"], [class*="sender__name_and_destination_"]) {
+  min-width: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender_and_destination__"] {
+  align-items: flex-start !important;
+  column-gap: 10px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender_and_destination__"] > div:first-child {
+  margin-top: 1px !important;
+}
+
+/* The time sits at the row's right edge, its hidden actions behind it,
+ * 8 clear of the context line. */
+html.isla-client .p-view_contents--sidebar [class*="sender_and_timestamp__"] {
+  column-gap: 8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="activity_detailed_row_content__actions__"] {
+  justify-items: end !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender__name_and_destination_"] {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  height: auto !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
+  order: -1 !important;
+  display: flex !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--isla-dim) !important;
+  font-size: 12.5px !important;
+  line-height: 17.5px !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] > span {
+  flex: none !important;
+  margin-right: 4px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender_name__"] {
+  margin-top: 2px !important;
+  line-height: 19.6px !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is([class*="sender_name__"], [class*="sender__destination__"]) .c-truncate,
+html.isla-client .p-view_contents--sidebar [class*="sender_name__"] .c-truncate * {
+  color: inherit !important;
+  font: inherit !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_row_content__destination_tag {
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  overflow: hidden !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_row_content__destination_tag .c-truncate {
+  text-overflow: ellipsis !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="activity_detailed_row_content__details__"] {
+  margin-top: 1px !important;
+  padding-left: 46px !important;
+}
+
+/* The channel in an item's context line is plain text, not a chip. */
+html.isla-client .p-view_contents--sidebar .c-inline_channel_entity,
+html.isla-client .p-view_contents--sidebar .c-inline_channel_entity .c-channel_entity__name {
+  max-width: none !important;
+  padding: 0 !important;
+  background: none !important;
+  font: inherit !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-avatar,
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-base_icon {
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+/* --- Filters ---------------------------------------------------------------
+ * The tabs are the shared chips (components/tabs.css); in the card they
+ * pack tighter so Activity's five and Later's three fit one line. */
+
+html.isla-client .p-view_contents--sidebar .c-tabs__tab {
+  padding: 0 9px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-tabs__tab_menu {
+  gap: 2px !important;
+  overflow-x: hidden !important;
+}
+
+/* The filter bar under them: every control a pill on the same fill.
+ * The select-all checkbox and its caret share one pill. */
+html.isla-client .p-view_contents--sidebar :is(.p-refine_button, .p-activity_ia4_page__bulk_select_container) {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-refine_button:hover,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container:hover {
+  background: var(--isla-fill-2) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container {
+  overflow: hidden !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 0 15px 15px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container::before {
+  background: var(--isla-line) !important;
+}

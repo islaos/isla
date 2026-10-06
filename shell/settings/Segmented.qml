@@ -1,11 +1,12 @@
 pragma ComponentBehavior: Bound
 
-// A settings segmented control: a few labelled values on a dark track, the chosen one lit and bold.
+// A settings segmented control: a few labelled values on a fill track, the chosen one on the accent tint and bold.
 import QtQuick
 import qs.services.state
 
 // Gestures mock `.f-seg`: padding 3, segments 24 tall, 2 apart, radius 12,
-// 12 px ink dim; the current one on the hover fill, ink, bold. `options`
+// 12 px ink dim on the fill; the current one on accent tint 2, ink, bold
+// (light-final mock). `options`
 // is [[value, label], ...]; `picked(value)` asks the owner to store it.
 // With keyboard focus Left and Right move the choice.
 Rectangle {
@@ -28,7 +29,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 6
     implicitHeight: 30
     radius: 15
-    color: Qt.rgba(0, 0, 0, 0.35)
+    color: Theme.fill
     activeFocusOnTab: true
 
     Accessible.role: Accessible.PageTabList
@@ -66,7 +67,7 @@ Rectangle {
                 width: text.implicitWidth + 18
                 height: 24
                 radius: 12
-                color: on ? Theme.fillHover : mouse.containsMouse ? Theme.fill : "transparent"
+                color: on ? Theme.accentTint2 : mouse.containsMouse ? Theme.fill : "transparent"
 
                 Text {
                     id: text

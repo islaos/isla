@@ -1,9 +1,10 @@
-// A settings switch: 36 x 22, the white knob slides right on the accent when on.
+// A settings switch: 36 x 22, the knob slides right on the accent when on.
 import QtQuick
 import qs.services.state
 
-// Gestures mock `.f-toggle`. Space or Enter flips it with keyboard focus;
-// `available: false` ignores input (its row fades it).
+// Gestures mock `.f-toggle`: off, a fill track with a border; on, the
+// accent with the knob in its ink. Space or Enter flips it with keyboard
+// focus; `available: false` ignores input (its row fades it).
 Rectangle {
     id: toggle
 
@@ -21,7 +22,9 @@ Rectangle {
     implicitWidth: 36
     implicitHeight: 22
     radius: 11
-    color: checked ? Theme.accent : Qt.alpha(Theme.ink, 0.2)
+    color: checked ? Theme.accent : Theme.fill
+    border.width: 1
+    border.color: checked ? Theme.accent : Theme.border
     activeFocusOnTab: available
 
     Accessible.role: Accessible.CheckBox
@@ -47,7 +50,15 @@ Rectangle {
         width: 16
         height: 16
         radius: 8
-        color: "#ffffff"
+        color: toggle.checked ? Theme.inkOnAccent : Theme.knob
+
+        Behavior on color {
+            enabled: !Theme.reducedMotion
+
+            ColorAnimation {
+                duration: 200
+            }
+        }
 
         Behavior on x {
             enabled: !Theme.reducedMotion

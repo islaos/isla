@@ -1,4 +1,4 @@
-// A settings chip: glyph (or its place number) and a name on a 28 px dark pill, lit with the accent tint when on.
+// A settings chip: glyph (or its place number) and a name on a 28 px fill pill, lit with the accent tint when on.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -22,7 +22,7 @@ Rectangle {
     implicitWidth: content.implicitWidth + 20
     implicitHeight: 28
     radius: 14
-    color: on ? Qt.alpha(Theme.accent, 0.2) : mouse.containsMouse ? Theme.fill : Qt.rgba(0, 0, 0, 0.35)
+    color: on ? Theme.accentTint : mouse.containsMouse ? Theme.fillHover : Theme.fill
     activeFocusOnTab: interactive
 
     Accessible.role: interactive ? Accessible.CheckBox : Accessible.StaticText

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The "Island settings" activity: the island's settings (gestures SPEC 8) as one card.
 import QtQuick
+import QtQuick.Effects
 import qs.notifications.screen
 import qs.pill
 import qs.services.state
@@ -9,10 +10,11 @@ import qs.ui
 
 // 420 wide, radius 34, padding 14 12 12, groups 8 apart (gestures mock
 // `x_settings`). Every control writes through IslaState.setIslandPref, so
-// state.json and every island follow at once. Taller than the window
-// allows, it scrolls. Keyboard: Tab walks the controls (the focused one
-// scrolls into view), arrows pick in a segmented control, Space flips a
-// switch or chip, Esc closes.
+// state.json and every island follow at once. At most 760 tall (the
+// light-final mock) and never taller than the window allows, it scrolls,
+// its last lines fading into the sheet while more is below. Keyboard: Tab
+// walks the controls (the focused one scrolls into view), arrows pick in a
+// segmented control, Space flips a switch or chip, Esc closes.
 Activity {
     id: view
 
@@ -49,7 +51,7 @@ Activity {
     keyboard: true
     radius: 34
     implicitWidth: 420
-    implicitHeight: Math.min(contentHeight, room)
+    implicitHeight: Math.min(contentHeight, room, 760)
     onDismissRequested: deck.close("outside")
     onShownChanged: {
         if (!shown)
@@ -83,6 +85,18 @@ Activity {
             boundsBehavior: Flickable.StopAtBounds
             interactive: contentHeight > height
             clip: true
+            // Scrolling, the content is masked to the island's rounded
+            // shape, its last 56 px fading out while more is below
+            // (light-final mock `.lt-capped`). At the screen's pixels: a
+            // layer at its own size would blur the text under Theme.ui.
+            layer.enabled: interactive
+            layer.textureSize: Qt.size(Math.ceil(width * Theme.ui * Screen.devicePixelRatio), Math.ceil(height * Theme.ui * Screen.devicePixelRatio))
+            layer.effect: MultiEffect {
+                maskEnabled: true
+                maskSource: mask
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1
+            }
 
             Column {
                 id: column
@@ -107,14 +121,19 @@ Activity {
                     }
                 }
 
-                SizeSection {
+                AppearanceSection {
                     shown: view.shown
                     delay: 80
                 }
 
-                SettingsCard {
+                SizeSection {
                     shown: view.shown
                     delay: 100
+                }
+
+                SettingsCard {
+                    shown: view.shown
+                    delay: 120
 
                     SettingRow {
                         title: "On hover"
@@ -140,7 +159,7 @@ Activity {
 
                 SettingsCard {
                     shown: view.shown
-                    delay: 140
+                    delay: 160
 
                     SettingRow {
                         title: "Show workspaces on the island"
@@ -169,7 +188,7 @@ Activity {
 
                 SettingsCard {
                     shown: view.shown
-                    delay: 180
+                    delay: 200
 
                     SettingRow {
                         title: "Return to rest after"
@@ -196,7 +215,7 @@ Activity {
 
                 SettingsCard {
                     shown: view.shown
-                    delay: 220
+                    delay: 240
 
                     SettingRow {
                         title: "Peek at the track on song change"
@@ -222,8 +241,35 @@ Activity {
 
                 GlancesSection {
                     shown: view.shown
-                    delay: 260
+                    delay: 280
                     onEditRequested: view.deck.edit.enter()
+                }
+            }
+        }
+
+        // The mask above: an alpha mask (only its alpha counts), so
+        // "white" here is no drawn color.
+        Rectangle {
+            id: mask
+
+            readonly property bool more: flick.contentY + flick.height < flick.contentHeight - 1
+
+            anchors.fill: parent
+            radius: view.radius
+            layer.enabled: true
+            visible: false
+            gradient: Gradient {
+                GradientStop {
+                    position: 0
+                    color: "white"
+                }
+                GradientStop {
+                    position: 1 - 56 / Math.max(mask.height, 57)
+                    color: "white"
+                }
+                GradientStop {
+                    position: 1 - 6 / Math.max(mask.height, 57)
+                    color: mask.more ? "transparent" : "white"
                 }
             }
         }

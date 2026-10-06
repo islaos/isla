@@ -47,7 +47,8 @@ Item {
             width: parent.width
             // Qt gives the last line its natural height; every line is 16.
             height: lineCount * lineHeight
-            visible: text !== ""
+            // `row.sub`: a bare `text` here is the Column's id, never "".
+            visible: row.sub !== ""
             wrapMode: Text.WordWrap
             lineHeightMode: Text.FixedHeight
             lineHeight: Math.round(16 * Theme.text)

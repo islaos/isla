@@ -28,7 +28,7 @@ Reveal {
     Rectangle {
         anchors.fill: parent
         radius: 22
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Column {

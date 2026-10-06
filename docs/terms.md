@@ -66,6 +66,9 @@ not "Pin Expanded Pill"), except the product names.
 |Title|Subtitle or options|
 |---|---|
 |Island settings|Applies to every monitor|
+|Appearance|Automatic, Light, Dark; "Automatic follows the system (Super+Shift+T)"|
+|Light theme, Dark theme|one choice per theme of that variant, by its name (Light, Dark, Noctalia, a theme file's `name`)|
+|Open themes folder|Your own themes: JSON files, see docs/themes.md; its button is "Open"|
 |On hover|Nothing, Expand|
 |Expanded pill shows|Clock, Media, Next event, Weather, Workspaces, Network and sound|
 |Show workspaces on the island|Off: they only show for 1.2 s when switching|

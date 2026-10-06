@@ -44,6 +44,8 @@ MouseArea {
 
     readonly property real threshold: 8
     readonly property real edge: 36
+    // How far into (or past) the top or bottom edge zone the pointer is.
+    readonly property real scrollDepth: pointerY < edge ? edge - pointerY : pointerY - (view.height - edge)
 
     // ItemViews keep their declared children; this one scrolls with the
     // rows, under them.
@@ -168,23 +170,20 @@ MouseArea {
         }
     }
 
-    // Autoscroll: the step grows with how far into (or past) the edge
-    // zone the pointer is, and the band follows the content.
-    Timer {
-        interval: 16
-        repeat: true
-        running: band.dragging
+    // Autoscroll: the speed grows with how far into (or past) the edge
+    // zone the pointer is, and the band follows the content. It steps on
+    // every frame (60 px per 16 ms at most), only while the pointer is in
+    // the zone, so it moves at the monitor's refresh rate and idles at rest.
+    FrameAnimation {
+        running: band.dragging && band.scrollDepth > 0
         onTriggered: {
             const view = band.view;
-            const y = band.pointerY;
-            const depth = y < band.edge ? band.edge - y : y - (view.height - band.edge);
-            if (depth <= 0)
-                return;
             const top = view.originY;
             const bottom = top + view.contentHeight - view.height;
             if (bottom <= top)
                 return;
-            const step = Math.min(60, 1 + depth * 0.3) * (y < band.edge ? -1 : 1);
+            const ticks = Math.min(frameTime, 1 / 30) / 0.016;
+            const step = Math.min(60, 1 + band.scrollDepth * 0.3) * ticks * (band.pointerY < band.edge ? -1 : 1);
             const next = Math.max(top, Math.min(bottom, view.contentY + step));
             if (next === view.contentY)
                 return;

@@ -5,10 +5,11 @@ import QtQuick
 import Quickshell
 import qs.apps.slack
 import qs.services.calendar
+import qs.services.system
 
 // The call and meeting glances (gestures SPEC 2.4, 5) draw live states in
 // the theme's success colors (Theme.success text, Theme.successFill
-// fills); the island accent stays for countdowns and Entrar. `now` ticks
+// fills); the island accent stays for countdowns and Join. `now` ticks
 // every second while a huddle, an invite or a meeting is up.
 Singleton {
     id: root
@@ -36,7 +37,7 @@ Singleton {
     readonly property string mapMarker: String.fromCodePoint(0xF07D9)
 
     readonly property bool ticking: SlackCalls.huddle !== null || SlackCalls.invite !== null || Calendar.meeting !== null
-    readonly property real now: clock.date.getTime()
+    readonly property real now: clock.date.getTime() + Clock.offset
 
     SystemClock {
         id: clock

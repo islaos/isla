@@ -6,11 +6,16 @@ import QtQuick.Effects
 import qs.glances
 import qs.glances.kit
 import qs.services.state
+import qs.ui
 
 // At signed distance d from the position (SPEC 4.1): slides d * travel
 // (0.6 pill widths), shrinks to 0.9, blurs up to 6 px and fades 1 - |d|.
 // Reduced motion fades in place, gone by the halfway point. During a far
-// jump the outgoing page fades out and the incoming one in, in place.
+// jump the outgoing page fades out and the incoming one in, in place. A row
+// that changes size in place and asks for it (springSize: a live meeting's
+// arrive row folding into its count) springs there with the island's
+// growing pairs (calendar-final SPEC 3), so the pill follows it instead of
+// jumping.
 Item {
     id: page
 
@@ -25,9 +30,38 @@ Item {
     readonly property real ad: Math.abs(d)
     readonly property bool isCurrent: pageIndex === deck.index
     readonly property GlanceRow row: loader.item as GlanceRow
-    readonly property real rowWidth: row ? row.implicitWidth : 120
-    readonly property real rowHeight: row ? row.implicitHeight : 32
-    readonly property real rowRadius: row ? row.radius : 16
+    readonly property real rowWidth: wSpring.value
+    readonly property real rowHeight: hSpring.value
+    readonly property real rowRadius: rSpring.value
+    // The first size of a freshly loaded row is taken as is; after it, a
+    // row that asks (GlanceRow.springSize) springs to each new size.
+    property bool sized: false
+    readonly property bool springs: sized && row !== null && row.springSize
+
+    property Spring wSpring: Spring {
+        target: page.row ? page.row.implicitWidth : 120
+        response: 0.44
+        dampingFraction: 0.74
+        follow: !page.springs
+    }
+    property Spring hSpring: Spring {
+        target: page.row ? page.row.implicitHeight : 32
+        response: 0.5
+        dampingFraction: 0.72
+        follow: !page.springs
+    }
+    property Spring rSpring: Spring {
+        target: page.row ? page.row.radius : 16
+        response: 0.42
+        dampingFraction: 0.9
+        follow: !page.springs
+    }
+
+    onRowChanged: {
+        sized = false;
+        if (row)
+            Qt.callLater(() => page.sized = page.row !== null);
+    }
     readonly property real slideOpacity: Theme.reducedMotion ? Math.max(0, Math.min(1, 1 - 2 * ad)) : Math.max(0, Math.min(1, 1 - ad))
     readonly property real blurPx: Theme.reducedMotion || deck.jumping ? 0 : Math.max(0, Math.min(6, (ad - 0.2) * 7))
     property real fadeOpacity: isCurrent ? 1 : 0

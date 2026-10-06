@@ -1,33 +1,48 @@
-pragma ComponentBehavior: Bound
-
-// The calendar's choice between two meetings at once (LiveChoice, 420 x about 339): two option cards and the foot.
+// The choice between two overlapping meetings (mock cl-choice, 420 x about 339): head, timeline, the two options, the footer.
 import QtQuick
-import qs.glances.call.parts
+import qs.glances.calendar.widgets
 import qs.glances.meeting.live
+import qs.glances.parts
 import qs.services.calendar
 import qs.services.state
-import qs.ui
+import "../../calendar/widgets/fmt.js" as Fmt
+import "../live/markup.js" as Markup
 
-// The mock's x_meet_conflict: the head (danger calendar tile, "2 reuniões
-// às 14:00", "Escolha uma e a outra recebe o Não vou", the countdown),
-// the two options side by side (gap 8; Ir nesta keeps that one), then
-// "Os dois: trocar às <end of the first>" and "Decidir depois" (ghost).
-// Every choice goes through Calendar.choose and closes the card.
+// calendar-final SPEC 6.1 overlap: padding 14, gap 12; the danger tile,
+// "Two events at <later start>" over "<a> starts in 9:55 · <b> at
+// 2:30 PM"; the timeline (margin 0 8); the options side by side (gap
+// 8, equal heights). Picking one drops the other with an optional note;
+// every final choice goes through Calendar.choose and closes the card.
+// Reveal stagger 60, 100, 140, 180.
 Item {
     id: choice
 
     property bool shown: false
+    property bool inBubble: false
+    property string kept: ""
+    property string note: ""
 
     signal closeRequested
 
-    readonly property var options: LiveMeeting.options
+    readonly property var a: LiveMeeting.options.length > 1 && LiveMeeting.options[0] && LiveMeeting.options[1] ? LiveMeeting.options[0] : null
+    readonly property var b: a ? LiveMeeting.options[1] : null
+    readonly property var dropped: kept === "" || !a ? null : (kept === a.id ? b : a)
+    readonly property string later: a ? Fmt.hm(new Date(Math.max(a.start, b.start))) : ""
 
     implicitHeight: column.implicitHeight + 28
 
-    function pick(id) {
+    function finish(id, note) {
         closeRequested();
-        Calendar.choose(id);
+        Calendar.choose(id, note);
     }
+
+    function pick(id) {
+        kept = id;
+        note = "";
+    }
+
+    onShownChanged: pick("")
+    onAChanged: pick("")
 
     Column {
         id: column
@@ -37,79 +52,80 @@ Item {
         width: parent.width - 28
         spacing: 12
 
-        Reveal {
-            width: parent.width
-            height: 44
+        Section {
             shown: choice.shown
             delay: 60
 
             RoomHead {
                 width: parent.width
-                glyph: LiveStyle.calendarAlert
+                glyph: CalGlyph.calAlert
                 tone: Theme.danger
-                tint: 0.16
-                title: "2 reuniões às " + LiveMeeting.start
-                sub: "Escolha uma e a outra recebe o Não vou"
-                count: LiveStyle.clockText(Math.max(0, LiveMeeting.lead))
-                countLabel: "para começar"
+                title: "Two events at " + choice.later
+                sub: choice.a ? Markup.esc(Fmt.nick(choice.a.title) + " starts in " + Fmt.clock(choice.a.start - LiveMeeting.now) + " · " + Fmt.nick(choice.b.title) + " at " + Fmt.hm(choice.b.start)) : ""
+                chevron: choice.inBubble
                 onFold: choice.closeRequested()
             }
         }
 
-        Row {
-            width: parent.width
-            spacing: 8
+        Section {
+            shown: choice.shown
+            delay: 100
 
-            Repeater {
-                model: choice.options.slice(0, 2)
+            ChoiceTimeline {
+                x: 8
+                width: parent.width - 16
+                a: choice.a
+                b: choice.b
+                now: LiveMeeting.now
+            }
+        }
 
-                delegate: Reveal {
-                    id: slot
+        Section {
+            shown: choice.shown
+            delay: 140
 
-                    required property var modelData
-                    required property int index
+            Row {
+                width: parent.width
+                spacing: 8
 
-                    width: (column.width - 8) / 2
-                    height: card.implicitHeight
-                    shown: choice.shown
-                    delay: 110 + 30 * index
-                    fromScale: 0.97
+                OptionCard {
+                    id: optA
 
-                    OptionCard {
-                        id: card
+                    width: (parent.width - 8) / 2
+                    height: Math.max(optA.implicitHeight, optB.implicitHeight)
+                    event: choice.a
+                    mode: choice.kept === "" ? "" : choice.a && choice.kept === choice.a.id ? "kept" : "drop"
+                    note: choice.note
+                    onPicked: choice.pick(choice.a.id)
+                    onNotePicked: text => choice.note = text
+                }
+                OptionCard {
+                    id: optB
 
-                        width: parent.width
-                        event: slot.modelData
-                        onPicked: choice.pick(slot.modelData.id)
-                    }
+                    width: (parent.width - 8) / 2
+                    height: Math.max(optA.implicitHeight, optB.implicitHeight)
+                    event: choice.b
+                    mode: choice.kept === "" ? "" : choice.b && choice.kept === choice.b.id ? "kept" : "drop"
+                    note: choice.note
+                    onPicked: choice.pick(choice.b.id)
+                    onNotePicked: text => choice.note = text
                 }
             }
         }
 
-        Reveal {
-            width: parent.width
-            height: 34
+        Section {
             shown: choice.shown
             delay: 180
-            fromScale: 0.97
 
-            Row {
+            ChoiceFoot {
                 width: parent.width
-                spacing: 6
-
-                PillButton {
-                    width: (parent.width - 6) / 2
-                    glyph: LiveStyle.swap
-                    label: "Os dois: trocar às " + (choice.options.length > 0 ? LiveStyle.hm(choice.options[0].end) : "")
-                    onClicked: choice.pick("both")
-                }
-                PillButton {
-                    width: (parent.width - 6) / 2
-                    look: "ghost"
-                    glyph: LiveStyle.clockOutline
-                    label: "Decidir depois"
-                    onClicked: choice.pick("later")
-                }
+                kept: choice.kept !== ""
+                dropInvite: choice.dropped !== null && choice.dropped.invite === true
+                later: choice.later
+                onBoth: choice.finish("both")
+                onDecideLater: choice.finish("later")
+                onConfirm: choice.finish(choice.kept, choice.note)
+                onBack: choice.pick("")
             }
         }
     }

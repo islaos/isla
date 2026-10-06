@@ -5,11 +5,13 @@ import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
 
-// calendar-final SPEC 6.1, start (0 to T+3): while the island shows the
-// meeting (its glance or its waiting room) the body gets a 1.5 to 2 px
-// accent ring and a 10 to 26 px accent glow, 2.4 s ease-in-out; a steady
-// 2 px ring under reduced motion. IslaWindow draws it under the pill and
-// hands it the deck and the IslaShape.
+// calendar-final SPEC 6.1 and live.css cl-breathe, start (0 to T+3) while
+// the waiting room is open on the island (Esc folding it, Join or T+3
+// stop it): a 1.5 px ring at 0.55 and a 10 px glow (spread 1) at 0.18
+// swell to a 2 px solid ring and a 26 px glow (spread 6) at 0.38, 2.4 s
+// ease-in-out; a steady 2 px ring without glow under reduced motion.
+// IslaWindow draws it under the pill and hands it the deck and the
+// IslaShape.
 Item {
     id: breath
 
@@ -17,7 +19,7 @@ Item {
     required property IslaShape shape
     property real phase: 0
 
-    readonly property bool on: LiveMeeting.phase === "start" && deck !== null && (deck.currentKey === "meeting" || deck.openKey === "meeting")
+    readonly property bool on: LiveMeeting.phase === "start" && deck !== null && deck.openKey === "meeting"
     readonly property real k: Theme.reducedMotion ? 1 : phase
 
     visible: on
@@ -44,11 +46,11 @@ Item {
 
     RectangularShadow {
         anchors.fill: parent
+        visible: !Theme.reducedMotion
         radius: breath.shape.clampedRadius
-        blur: Theme.reducedMotion ? 0 : 10 + 16 * breath.k
-        spread: 1 + breath.k
-        offset.y: 2 + breath.k
-        color: Qt.alpha(Theme.accent, 0.35 + 0.25 * breath.k)
+        blur: 10 + 16 * breath.k
+        spread: 1 + 5 * breath.k
+        color: Qt.alpha(Theme.accent, 0.18 + 0.2 * breath.k)
     }
 
     // The ring, its square top hidden above the screen edge.
@@ -63,6 +65,6 @@ Item {
         radius: breath.shape.clampedRadius + w
         color: "transparent"
         border.width: w
-        border.color: Theme.accent
+        border.color: Qt.alpha(Theme.accent, 0.55 + 0.45 * breath.k)
     }
 }

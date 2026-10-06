@@ -1,16 +1,21 @@
-// The Calendário glance: the next event in the pill, its time in a bubble, the Agenda card, join and snooze actions.
+// The Calendar glance: its row, bubble mini, agenda card and quick actions, shown whenever the calendar provider runs.
 import QtQuick
+import qs.glances.calendar.widgets
 import qs.glances.kit
 import qs.services.calendar
-import "agenda.js" as Agenda
+import "actions.js" as Actions
+import "glance.js" as Glance
 
-// Hidden until a calendar implementation fills the Calendar provider and
-// something is ahead (gestures SPEC 2.2, 4.4).
+// calendar-final SPEC 5.1: available whenever Calendar.ready (the empty and
+// signed-out glances show too). `alert` pulses its bubble from T-2 to T+3
+// of a meeting with a link (BubbleAlarm reads it).
 GlanceDef {
+    readonly property bool alert: Calendar.ready && Glance.mini(Calendar, AgendaClock.now).alert === true
+
     name: "calendar"
-    label: "Calendário"
-    glyph: String.fromCodePoint(0xF00F6)
-    available: Calendar.ready && Calendar.next !== null
+    label: "Calendar"
+    glyph: CalGlyph.calToday
+    available: Calendar.ready
     row: Component {
         CalendarRow {}
     }
@@ -22,18 +27,10 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        const e = Calendar.next;
-        return e ? { glyph: glyph, text: "Próximo: ", bold: Agenda.hm(e.start), tail: " " + e.title } : { glyph: glyph, text: label };
+        return Actions.head(Calendar, CalGlyph, AgendaClock.now);
     }
 
     function actions(entry) {
-        const e = Calendar.next;
-        const rows = [];
-        if (e && Agenda.isMeet(e))
-            rows.push({ label: Agenda.joinLabel(e), glyph: String.fromCodePoint(0xF0BDC), hint: "Meet", run: () => Calendar.join(e.id) });
-        if (e)
-            rows.push({ label: "Adiar lembrete", glyph: String.fromCodePoint(0xF068E), hint: "5 min", run: () => Calendar.snooze(e.id, 5) });
-        rows.push({ label: "Abrir a agenda", glyph: String.fromCodePoint(0xF0E18), run: () => Calendar.openApp() });
-        return rows;
+        return Actions.rows(Calendar, CalGlyph, AgendaClock.now);
     }
 }

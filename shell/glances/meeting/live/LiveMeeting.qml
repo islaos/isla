@@ -1,59 +1,69 @@
 pragma Singleton
 
-// The meeting live activity's island mechanics: Calendar.meeting read for the views, and the waiting room that opens by itself.
+// The meeting live activity's island mechanics: Calendar.meeting read for the views, the room that opens by itself, the pill-local modes.
 import QtQuick
 import Quickshell
 import qs.glances.call.parts
 import qs.services.calendar
 import qs.services.island
-import qs.services.state
+import "../../calendar/widgets/fmt.js" as Fmt
 
 // The calendar owns the phases (Calendar.meeting.phase, calendar-final
 // SPEC 6.1); this reads them for the rows and cards and runs the island
-// side (gestures SPEC 2.4): every escalating step pages the focused
-// island back to the meeting when it is passive; `wait` and `start` open
-// the waiting room by themselves there, only from a passive pill. Over an
-// open view `attention` lights the meeting's pager dot and the room
-// opens when that view closes. Esc folds the room until the next phase.
-// With the meeting in a bubble nothing opens: the bubble pulses (`alert`).
+// side (SPEC 6.2): every escalating step pages the focused island back to
+// the meeting when it is passive; `wait`, `start` and the overlap choice
+// (`conflict`) open the card by themselves there, only from a passive
+// pill. Over an open view `attention` lights the meeting's pager dot and
+// the card opens when that view closes. Esc folds it until the next
+// phase. With the meeting or the calendar in a bubble nothing opens: the
+// escalation lives in the bubble (its pulse, `alert`).
 Singleton {
     id: root
 
     readonly property var meeting: Calendar.meeting
     readonly property string phase: meeting ? meeting.phase : ""
-    readonly property var event: meeting ? (phase === "conflict" && meeting.options && meeting.options.length > 0 ? meeting.options[0] : meeting.event) : null
-    readonly property var options: meeting && meeting.options ? meeting.options : []
-    // Seconds to the start (negative once it began).
-    readonly property real lead: event ? (event.start.getTime() - LiveStyle.now) / 1000 : 0
-    readonly property string elapsed: meeting && meeting.joinedAt ? LiveStyle.clockText((LiveStyle.now - meeting.joinedAt) / 1000) : "0:00"
-    readonly property int endedMin: meeting && meeting.endedAt && meeting.joinedAt ? Math.max(1, Math.round((meeting.endedAt - meeting.joinedAt) / 60000)) : 0
-    readonly property var attendees: event && event.attendees ? event.attendees : []
-    readonly property var going: attendees.filter(a => a.response === "accepted")
-    readonly property int maybe: attendees.filter(a => a.response === "tentative").length
-    readonly property int declined: attendees.filter(a => a.response === "declined").length
-    readonly property string app: event && (event.meetUrl || event.meetCode) ? "Google Meet" : (event ? event.location || "" : "")
-    readonly property string start: event ? LiveStyle.hm(event.start) : ""
-    readonly property string end: event ? LiveStyle.hm(event.end) : ""
-    // The Meet address without the scheme ("meet.google.com/xkp-qwrt-tyu"), and the link.
-    readonly property string link: event ? (event.meetUrl ? event.meetUrl.replace(/^https?:\/\//, "") : event.meetCode ? "meet.google.com/" + event.meetCode : "") : ""
-    readonly property string url: link !== "" ? "https://" + link : ""
-    // The calendar's colour, for the dot and the tile.
-    readonly property color tone: event && event.color ? event.color : Theme.accent
+    readonly property var options: meeting && meeting.options ? meeting.options.slice().sort((a, b) => a.start - b.start) : []
+    // The meeting the views show: the earlier option while choosing.
+    readonly property var event: meeting ? (phase === "conflict" && options.length > 0 ? options[0] : meeting.event) : null
+    readonly property string eventId: event ? event.id : ""
+    // The other meeting of an overlap (after "Decide later" too).
+    readonly property var clash: options.length > 1 ? (options.find(o => o.id !== eventId) ?? null) : null
+    readonly property real now: LiveStyle.now
+    // Milliseconds to the start (negative once it began).
+    readonly property real lead: event ? event.start.getTime() - now : 0
+    // The call counts from max(joinedAt, start).
+    readonly property real from: event ? Math.max(meeting.joinedAt || 0, event.start.getTime()) : 0
+    readonly property real elapsedMs: Math.max(0, now - from)
+    // The call row's and the mini's elapsed time ("in room" before the start).
+    readonly property string elapsed: event && now < event.start.getTime() ? "in room" : Fmt.clock(elapsedMs)
+    readonly property int endedMin: {
+        if (!event)
+            return 0;
+        if (!meeting.endedAt)
+            return Math.max(1, Math.round((event.end - event.start) / 60000));
+        return Math.max(1, Math.round((meeting.endedAt - from) / 60000));
+    }
     // The ended note leaves after 4 s.
     property bool expired: false
     readonly property bool shown: meeting !== null && !expired
+    // The Calendar glance is a bubble on some monitor: the meeting lives in
+    // that bubble (its mini, pulse and waiting room), not in the carousel.
+    readonly property bool calendarBubbled: Decks.all.some(d => d.bubbles && d.bubbles.names.includes("calendar"))
+    // The bubble pulse (T-2 to T+3).
     readonly property bool alert: phase === "wait" || phase === "start"
+    // Phases whose card opens by itself.
+    readonly property bool opens: alert || phase === "conflict"
     property bool attention: false
-    // Esc folded the room until the next phase.
+    // Esc folded the card until the next phase.
     property bool folded: false
-    // The deck the room waits on while `attention` holds.
+    // The late row's x (or Esc): the compact lateMin row until the next phase.
+    property bool lateFolded: false
+    // The waiting room's decline mode for that event id, and its note.
+    property string declineId: ""
+    property string note: ""
+    // The deck the card waits on while `attention` holds.
     property var waiting: null
     property bool roomOpen: false
-
-    function copyLink() {
-        if (url !== "")
-            Quickshell.clipboardText = url;
-    }
 
     function passive(deck): bool {
         return deck !== null && !deck.busy && !deck.gesture;
@@ -66,6 +76,17 @@ Singleton {
             kind: "live",
             data: null
         };
+    }
+
+    // The waiting room in its decline mode (the quick action "Decline…").
+    function startDecline(id) {
+        declineId = id;
+        note = "";
+    }
+
+    function clearDecline() {
+        declineId = "";
+        note = "";
     }
 
     // A jump of this island alone, never mirrored under the sync setting.
@@ -83,14 +104,24 @@ Singleton {
         d.open(entry());
     }
 
-    // A new phase on the focused island.
+    // A new phase: the focused island escalates (opens the card by itself
+    // from a passive pill); every other output pages to the live item, so
+    // it shows the compact count (SPEC 6.1, "Other outputs").
     function escalate() {
-        const d = Decks.focused();
-        if (!d || !shown || d.bubbles.names.includes("meeting"))
+        if (!shown || calendarBubbled)
             return;
-        if (!alert && d.openKey === "meeting" && phase !== "conflict")
+        const focused = Decks.focused();
+        for (const d of Decks.all)
+            if (d !== focused && passive(d) && d.currentKey !== "meeting")
+                jumpHere(d);
+        if (focused)
+            escalateOn(focused);
+    }
+
+    function escalateOn(d) {
+        if (!opens && d.openKey === "meeting")
             d.close("meeting");
-        if (alert && !folded) {
+        if (opens && !folded) {
             if (d.openKey === "meeting")
                 return;
             if (passive(d))
@@ -103,18 +134,42 @@ Singleton {
             jumpHere(d);
     }
 
+    // The calendar popped out as a bubble takes the escalation: the
+    // meeting's card leaves the pills (the bubble opens into the room).
+    onCalendarBubbledChanged: {
+        if (!calendarBubbled)
+            return Qt.callLater(escalate);
+        attention = false;
+        waiting = null;
+        for (const d of Decks.all)
+            if (d.openKey === "meeting")
+                d.close("meeting");
+    }
+
     onPhaseChanged: {
         folded = false;
+        lateFolded = false;
         attention = false;
         waiting = null;
         expired = false;
+        clearDecline();
         if (phase === "ended")
             ending.restart();
         else
             ending.stop();
         if (phase !== "")
             Qt.callLater(escalate);
+        else
+            Qt.callLater(closeGone);
     }
+
+    // The meeting left (ended, declined, data reset): its open card goes too.
+    function closeGone() {
+        for (const d of Decks.all)
+            if (!shown && d.openKey === "meeting")
+                d.close("meeting");
+    }
+    onEventIdChanged: clearDecline()
 
     Timer {
         id: ending
@@ -128,21 +183,24 @@ Singleton {
 
         function onClosed(view) {
             const d = root.waiting;
-            if (root.attention && root.alert && root.passive(d))
+            if (root.attention && root.opens && root.passive(d))
                 root.openRoom(d);
         }
     }
 
-    // Esc, a click outside or an answer closing the room folds it until
-    // the next phase.
+    // Esc, a click outside or an answer closing the card folds it until
+    // the next phase, and leaves the decline mode.
     Connections {
         target: Decks.focused()
         ignoreUnknownSignals: true
 
         function onOpenKeyChanged() {
             const open = Decks.focused().openKey === "meeting";
-            if (root.roomOpen && !open && root.alert)
-                root.folded = true;
+            if (root.roomOpen && !open) {
+                if (root.opens)
+                    root.folded = true;
+                root.clearDecline();
+            }
             root.roomOpen = open;
         }
     }

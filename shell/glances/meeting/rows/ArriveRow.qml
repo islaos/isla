@@ -1,95 +1,92 @@
-// The meeting at T-10 (calendar LiveArrive): tile, title and "14:00, Google Meet, 6 pessoas", the countdown chip and the fuse.
+// The meeting at T-10 (mock cl-arrive, 420 x 56): ring 38 with the minutes inside, the title and its line, a small Join.
 import QtQuick
-import qs.glances.call.parts
+import QtQuick.Layouts
+import qs.glances.calendar.widgets
 import qs.glances.meeting.live
+import qs.glances.parts
+import qs.services.calendar
 import qs.services.state
+import qs.ui
+import "../../calendar/widgets/fmt.js" as Fmt
 
-// Mock .f-meet-t10 (56 tall, radius 26): padding 0 16 0 10, gap 12; the
-// video tile 36 in the calendar colour, the two lines, and 8 px further a
-// 30 px accent chip (radius 15, padding 0 12 0 6, gap 7) with an 18 px
-// ring that empties as the start nears and "em 9:12" bold. A 2 px fuse
-// fills along the bottom, 26 px in from each end.
-Item {
+// .cl-arr: padding 0 12 0 10, gap 12. The ring (stroke 3, the calendar
+// colour, fraction lead / 10 min) holds ceil(lead / 1 min) in 13.5 bold
+// over "min" 9 faint; title 14.5 bold and the account mark (gap 7) over
+// "starts in 9:59 · Google Meet · 7 people" 12 dim (gap 3).
+Reveal {
     id: arrive
 
-    readonly property real remaining: Math.max(0, LiveMeeting.lead)
+    readonly property var event: LiveMeeting.event
+    readonly property real lead: LiveMeeting.lead
 
-    implicitWidth: 10 + tile.width + 12 + lines.implicitWidth + 12 + 8 + chip.width + 16
+    delay: 80
+    fromScale: 0.94
+    implicitWidth: 420
     implicitHeight: 56
 
-    AppTile {
-        id: tile
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 10
+        anchors.rightMargin: 12
+        spacing: 12
 
-        x: 10
-        anchors.verticalCenter: parent.verticalCenter
-        glyph: LiveStyle.video
-        tone: LiveMeeting.tone
-    }
+        Item {
+            implicitWidth: 38
+            implicitHeight: 38
 
-    MeetLines {
-        id: lines
-
-        x: tile.x + tile.width + 12
-        anchors.verticalCenter: parent.verticalCenter
-        title: LiveMeeting.event ? LiveMeeting.event.title : ""
-        sub: LiveMeeting.start + ", " + LiveMeeting.app + ", " + LiveMeeting.attendees.length + " pessoas"
-    }
-
-    Rectangle {
-        id: chip
-
-        x: parent.width - 16 - width
-        anchors.verticalCenter: parent.verticalCenter
-        width: count.implicitWidth + 18
-        height: 30
-        radius: 15
-        color: Theme.accentTint
-
-        Row {
-            id: count
-
-            x: 6
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 7
-
-            CountRing {
-                anchors.verticalCenter: parent.verticalCenter
-                progress: arrive.remaining / 600
+            Ring {
+                size: 38
+                stroke: 3
+                color: arrive.event ? arrive.event.color : Theme.accent
+                fraction: arrive.lead / 600000
             }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: "em " + LiveStyle.clockText(arrive.remaining)
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(14)
-                font.weight: Font.Bold
-                font.features: {
-                    "tnum": 1
+            Column {
+                anchors.centerIn: parent
+                // Larger text must stay inside the ring's 32 px hole.
+                scale: Math.min(1, 31 / Math.max(implicitWidth, implicitHeight))
+
+                CalText {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    size: 13.5
+                    bold: true
+                    tnum: true
+                    text: String(Math.max(0, Math.ceil(arrive.lead / 60000)))
                 }
-                color: Theme.accent
-                renderType: Theme.textRendering
+                CalText {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    size: 9
+                    color: Theme.inkFaint
+                    text: "min"
+                }
             }
         }
-    }
 
-    Rectangle {
-        x: 26
-        y: parent.height - height
-        width: parent.width - 52
-        height: 2
-        radius: 1
-        color: Theme.fill
+        Column {
+            id: lines
 
-        Rectangle {
-            width: parent.width * Math.max(0, Math.min(1, (600 - arrive.remaining) / 600))
-            height: 2
-            radius: 1
-            color: Theme.accent
+            Layout.fillWidth: true
+            Layout.preferredWidth: 0
+            spacing: 3
 
-            Behavior on width {
-                NumberAnimation {
-                    duration: 900
-                }
+            TitleLine {
+                width: lines.width
+                event: arrive.event
             }
+            CalText {
+                width: lines.width
+                size: 12
+                tnum: true
+                color: Theme.inkDim
+                elide: Text.ElideRight
+                text: "starts in " + Fmt.clock(arrive.lead) + " · Google Meet · " + (arrive.event && arrive.event.attendees ? arrive.event.attendees.length : 0) + " people"
+            }
+        }
+
+        CalButton {
+            size: "sm"
+            look: "accent"
+            text: "Join"
+            onClicked: Calendar.join(arrive.event.id)
         }
     }
 }

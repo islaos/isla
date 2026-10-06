@@ -1,28 +1,68 @@
-// The calendar's waiting room (LiveWaiting, 420 x about 251): head with the countdown, the room block, Entrar, Adiar 1 min, Não vou.
+// The calendar's waiting room (mock cl-wait, 420 x about 251): head with the countdown, the RSVP or decline block, the actions.
 import QtQuick
-import qs.glances.call.parts
+import Quickshell
+import qs.glances.calendar.widgets
 import qs.glances.meeting.live
-import qs.services.calendar
+import qs.glances.parts
 import qs.services.state
-import qs.ui
+import "../../calendar/widgets/fmt.js" as Fmt
+import "../live/markup.js" as Markup
 
-// calendar-final SPEC 6.1 and the mock's x_meet: padding 14, gap 12.
-// The count reads "1:48 para começar", "0:42 começou há" (danger past
-// T+3, blinking at T0) or "12:04 na chamada". Actions 44 tall, gap 6:
-// Entrar (accent, flex 1, pulsing from T0 to T+3), Adiar 1 min, Não vou
-// (ghost). Each answer closes the card (back to the pill or the bubble).
+// calendar-final SPEC 6.1 and live.css: padding 14, gap 12; the head
+// "Google Meet · <organizer> organizes · <account label>" (plus " ·
+// overlaps <nick>" in danger while another meeting overlaps), the count
+// "1:48" over "to start", from T0 "started" above "0:42". The block turns
+// into the note chips in the decline mode (LiveMeeting.declineId).
+// Reveal stagger: head 60, block 110, actions 160.
 Item {
     id: room
 
     property bool shown: false
+    property bool inBubble: false
 
     signal closeRequested
 
     readonly property var event: LiveMeeting.event
-    readonly property string phase: LiveMeeting.phase
     readonly property real lead: LiveMeeting.lead
+    readonly property bool declining: event !== null && LiveMeeting.declineId === event.id
+    readonly property string organizer: {
+        const o = event ? event.organizer : null;
+        if (!o || !(o.name || o.email || o.self))
+            return "no organizer";
+        return o.self ? "you organize" : Fmt.first(o.name || o.email) + " organizes";
+    }
+    readonly property string sub: {
+        const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : ""));
+        const clash = LiveMeeting.clash;
+        return clash ? base + Markup.tint(" · overlaps " + Fmt.nick(clash.title), Theme.danger, false) : base;
+    }
 
     implicitHeight: column.implicitHeight + 28
+
+    function answer(run) {
+        closeRequested();
+        run();
+    }
+
+    // Scene hooks (isladevcalendar call room <fn>): Decline, as its button,
+    // and a note chip by its text ("" clears it), as a click on it.
+    function decline() {
+        if (event)
+            LiveMeeting.startDecline(event.id);
+    }
+    function pickNote(text) {
+        LiveMeeting.note = LiveMeeting.note === text ? "" : text;
+    }
+
+    // Lets the scene driver reach this room (ISLA_DEV=1 only).
+    Loader {
+        active: Quickshell.env("ISLA_DEV") === "1"
+        source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
+        onLoaded: {
+            item.name = "room";
+            item.view = room;
+        }
+    }
 
     Column {
         id: column
@@ -32,9 +72,7 @@ Item {
         width: parent.width - 28
         spacing: 12
 
-        Reveal {
-            width: parent.width
-            height: head.implicitHeight
+        Section {
             shown: room.shown
             delay: 60
 
@@ -42,75 +80,54 @@ Item {
                 id: head
 
                 width: parent.width
-                glyph: LiveStyle.video
-                tone: LiveMeeting.tone
+                glyph: CalGlyph.video
+                tone: room.event ? room.event.color : Theme.accent
                 title: room.event ? room.event.title : ""
-                sub: [LiveMeeting.app, room.event && room.event.organizer ? room.event.organizer.name + " organiza" : "", room.event ? room.event.calendar ?? "" : ""].filter(s => s !== "").join(", ")
-                count: room.phase === "call" ? LiveMeeting.elapsed : LiveStyle.clockText(room.lead)
-                countLabel: room.phase === "call" ? "na chamada" : room.lead > 0 ? "para começar" : "começou há"
-                late: room.phase !== "call" && room.lead < -179
-                blinking: room.phase === "start"
+                sub: room.sub
+                count: Fmt.clock(Math.abs(room.lead))
+                countLabel: room.lead > 0 ? "to start" : "started"
+                labelAbove: room.lead <= 0
+                chevron: room.inBubble
                 onFold: room.closeRequested()
             }
         }
 
-        Reveal {
-            width: parent.width
-            height: block.implicitHeight
+        Section {
             shown: room.shown
             delay: 110
-            fromScale: 0.97
 
-            RoomBlock {
-                id: block
-
+            Item {
                 width: parent.width
+                height: room.declining ? decline.implicitHeight : rsvp.implicitHeight
+
+                RoomBlock {
+                    id: rsvp
+
+                    width: parent.width
+                    visible: !room.declining
+                    event: room.event
+                }
+                DeclineBlock {
+                    id: decline
+
+                    width: parent.width
+                    visible: room.declining
+                    event: room.event
+                }
             }
         }
 
-        Reveal {
-            width: parent.width
-            height: 44
+        Section {
             shown: room.shown
             delay: 160
-            fromScale: 0.97
 
-            Row {
+            RoomActions {
                 width: parent.width
-                spacing: 6
-
-                JoinButton {
-                    width: parent.width - snooze.width - skip.width - 12
-                    height: 44
-                    fontSize: 15
-                    glyphSize: 19
-                    pulsing: room.phase !== "call" && room.lead <= 0 && room.lead > -180
-                    onClicked: room.answer(() => Calendar.join(room.event.id))
-                }
-                PillButton {
-                    id: snooze
-
-                    height: 44
-                    pad: 16
-                    label: "Adiar 1 min"
-                    onClicked: room.answer(() => Calendar.snooze(room.event.id, 1))
-                }
-                PillButton {
-                    id: skip
-
-                    height: 44
-                    pad: 16
-                    look: "ghost"
-                    label: "Não vou"
-                    onClicked: room.answer(() => Calendar.decline(room.event.id))
-                }
+                event: room.event
+                declining: room.declining
+                pulse: room.lead <= 0
+                onAnswer: run => room.answer(run)
             }
         }
-    }
-
-    function answer(run) {
-        closeRequested();
-        if (event)
-            run();
     }
 }

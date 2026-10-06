@@ -14,6 +14,11 @@ Item {
     property real radius: implicitHeight / 2
     // On screen and still: the current glance while the pager rests.
     property bool settled: false
+    // Its size changes in place (one layout to another): the pager springs
+    // the pill to the new size instead of taking it at once. Rows that
+    // already move their own size (Home, through the deck's awake) leave
+    // it off.
+    property bool springSize: false
 
     implicitHeight: 32
 }

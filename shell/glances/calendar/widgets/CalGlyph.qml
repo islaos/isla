@@ -1,0 +1,47 @@
+pragma Singleton
+
+// The Material Design (nf-md) glyphs the calendar's pill surfaces draw, named as in the calendar-final mock.
+import QtQuick
+import Quickshell
+
+Singleton {
+    readonly property string calToday: String.fromCodePoint(0xF00F6)
+    readonly property string calAccount: String.fromCodePoint(0xF0ED7)
+    readonly property string calSync: String.fromCodePoint(0xF0E8E)
+    readonly property string calCheck: String.fromCodePoint(0xF00EF)
+    readonly property string calAlert: String.fromCodePoint(0xF0A31)
+    readonly property string calPlus: String.fromCodePoint(0xF00F3)
+    readonly property string calMonth: String.fromCodePoint(0xF0E18)
+    readonly property string plus: String.fromCodePoint(0xF0415)
+    readonly property string video: String.fromCodePoint(0xF0567)
+    readonly property string videoOutline: String.fromCodePoint(0xF0BDC)
+    readonly property string mapMarker: String.fromCodePoint(0xF07D9)
+    readonly property string door: String.fromCodePoint(0xF081A)
+    readonly property string target: String.fromCodePoint(0xF04FE)
+    readonly property string clockOutline: String.fromCodePoint(0xF0150)
+    readonly property string clockAlert: String.fromCodePoint(0xF0955)
+    readonly property string alarmSnooze: String.fromCodePoint(0xF068E)
+    readonly property string openInNew: String.fromCodePoint(0xF03CC)
+    readonly property string copy: String.fromCodePoint(0xF018F)
+    readonly property string cloudOff: String.fromCodePoint(0xF0164)
+    readonly property string accountAlert: String.fromCodePoint(0xF0005)
+    readonly property string accountPlus: String.fromCodePoint(0xF0014)
+    readonly property string shieldAlert: String.fromCodePoint(0xF0ECC)
+    readonly property string lockOutline: String.fromCodePoint(0xF0341)
+    readonly property string refresh: String.fromCodePoint(0xF0450)
+    readonly property string chevronUp: String.fromCodePoint(0xF0143)
+    readonly property string chevronRight: String.fromCodePoint(0xF0142)
+    readonly property string check: String.fromCodePoint(0xF012C)
+    readonly property string close: String.fromCodePoint(0xF0156)
+    readonly property string helpCircle: String.fromCodePoint(0xF0625)
+    readonly property string reply: String.fromCodePoint(0xF045A)
+    readonly property string send: String.fromCodePoint(0xF048A)
+    readonly property string swap: String.fromCodePoint(0xF04E1)
+    readonly property string arrowRight: String.fromCodePoint(0xF0054)
+    readonly property string checkCircle: String.fromCodePoint(0xF05E0)
+    readonly property string closeCircle: String.fromCodePoint(0xF015A)
+    readonly property string phoneHangup: String.fromCodePoint(0xF03F5)
+    readonly property string calBlank: String.fromCodePoint(0xF00EE)
+    readonly property string briefcase: String.fromCodePoint(0xF0814)
+    readonly property string account: String.fromCodePoint(0xF0013)
+}

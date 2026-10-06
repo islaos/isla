@@ -1,79 +1,76 @@
-// The meeting live glance's row: one layout per calendar phase, crossfading when the phase changes.
+// The meeting live glance's row: one layout per calendar phase, crossfading (Reveal) when the phase changes.
 import QtQuick
-import qs.glances.call.parts
 import qs.glances.kit
 import qs.glances.meeting.live
 import qs.glances.meeting.rows
-import qs.services.state
 
-// gestures SPEC 2.4 and 5: arrive 56 (LiveArrive), count 32 (LiveCount),
-// wait and start 56 (the folded waiting room; Entrar pulses at T0), late
-// 56, call 32 (LiveCall), ended 40 (the note), conflict 56 (Escolher
-// opens LiveChoice). The pill springs to each size.
+// calendar-final SPEC 6.1: arrive 420 x 56, count 32 (also the folded
+// waiting room at wait and start, and the folded choice), late 420 x 56
+// (its x gives lateMin), lateMin, call and ended 32 with fit widths. The
+// pill springs to the current row's implicit size.
 GlanceRow {
     id: row
 
-    readonly property string phase: LiveMeeting.phase
-    readonly property Item form: {
-        switch (phase) {
+    readonly property string form: {
+        switch (LiveMeeting.phase) {
         case "arrive":
-            return arrive;
-        case "wait":
-        case "start":
+            return "arrive";
         case "late":
-            return wait;
+            return LiveMeeting.lateFolded ? "lateMin" : "late";
+        case "lateMin":
         case "call":
-            return call;
         case "ended":
-            return ended;
-        case "conflict":
-            return conflict;
+            return LiveMeeting.phase;
         }
-        return count;
+        return "count";
     }
+    readonly property Item current: ({
+            arrive: arrive,
+            count: count,
+            late: late,
+            lateMin: lateMin,
+            call: call,
+            ended: ended
+        })[form]
 
-    implicitWidth: form.implicitWidth
-    implicitHeight: form.implicitHeight
+    springSize: true
+    implicitWidth: current.implicitWidth
+    implicitHeight: current.implicitHeight
 
     ArriveRow {
         id: arrive
 
         anchors.centerIn: parent
-        visible: row.form === this
+        shown: row.form === "arrive"
     }
     CountRow {
         id: count
 
         anchors.centerIn: parent
-        visible: row.form === this
+        shown: row.form === "count"
     }
-    WaitRow {
-        id: wait
+    LateRow {
+        id: late
 
         anchors.centerIn: parent
-        visible: row.form === this
+        shown: row.form === "late"
     }
-    InCallRow {
+    LateMinRow {
+        id: lateMin
+
+        anchors.centerIn: parent
+        shown: row.form === "lateMin"
+    }
+    CallRow {
         id: call
 
         anchors.centerIn: parent
-        visible: row.form === this
+        shown: row.form === "call"
     }
-    EndedNote {
+    EndedRow {
         id: ended
 
         anchors.centerIn: parent
-        visible: row.form === this
-        glyph: LiveStyle.checkCircle
-        tint: Theme.success
-        title: "Reunião encerrada"
-        minutes: LiveMeeting.endedMin
-    }
-    ConflictRow {
-        id: conflict
-
-        anchors.centerIn: parent
-        visible: row.form === this
-        onChoose: row.deck.open(row.entry)
+        shown: row.form === "ended"
     }
 }

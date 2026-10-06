@@ -1,51 +1,56 @@
-// The meeting counting down (calendar LiveCount, 32): ring 18 in the calendar's colour, the title, mm:ss in accent.
+// The meeting counting down (mock cl-count, 32): ring 18 in the calendar colour, the nick, m:ss in accent, the clash glyph, the account mark.
 import QtQuick
-import qs.glances.call.parts
+import QtQuick.Layouts
+import qs.glances.calendar.widgets
 import qs.glances.meeting.live
+import qs.glances.parts
 import qs.services.state
+import qs.ui
+import "../../calendar/widgets/fmt.js" as Fmt
 
-// calendar-final SPEC 6.1: 32 tall, width = content (min 120), padding
-// 0 14, gap 8; the ring empties as the start nears; the title bold.
-Item {
+// Also the folded waiting room (wait, start) and the folded choice. The
+// ring empties over the last 10 min (stroke 2.5, 1 px further from the
+// nick); "started 0:42 ago" once started; the danger calendar alert while
+// another meeting overlaps (after "Decide later").
+CompactRow {
     id: count
 
-    readonly property real remaining: Math.max(0, LiveMeeting.lead)
+    readonly property var event: LiveMeeting.event
+    readonly property real lead: LiveMeeting.lead
 
-    implicitWidth: Math.max(120, line.implicitWidth + 28)
-    implicitHeight: 32
+    Item {
+        implicitWidth: 19
+        implicitHeight: 18
 
-    Row {
-        id: line
-
-        x: 14
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 8
-
-        CountRing {
-            anchors.verticalCenter: parent.verticalCenter
-            color: LiveMeeting.tone
-            progress: count.remaining / 600
+        Ring {
+            size: 18
+            stroke: 2.5
+            color: count.event ? count.event.color : Theme.accent
+            fraction: Math.max(0, count.lead) / 600000
         }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: LiveMeeting.event ? LiveMeeting.event.title : ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            font.weight: Font.Bold
-            color: Theme.ink
-            renderType: Theme.textRendering
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: LiveStyle.clockText(count.remaining)
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            font.weight: Font.Bold
-            font.features: {
-                "tnum": 1
-            }
-            color: Theme.accent
-            renderType: Theme.textRendering
-        }
+    }
+    CalText {
+        Layout.maximumWidth: 200
+        size: 13.5
+        bold: true
+        elide: Text.ElideRight
+        text: count.event ? Fmt.nick(count.event.title) : ""
+    }
+    CalText {
+        size: 13.5
+        bold: true
+        tnum: true
+        color: Theme.accent
+        text: count.lead > 0 ? Fmt.clock(count.lead) : "started " + Fmt.clock(-count.lead) + " ago"
+    }
+    Glyph {
+        visible: LiveMeeting.clash !== null
+        size: 14
+        color: Theme.danger
+        text: CalGlyph.calAlert
+        Accessible.name: LiveMeeting.clash ? "Overlaps " + Fmt.nick(LiveMeeting.clash.title) : ""
+    }
+    AccountMark {
+        event: count.event
     }
 }

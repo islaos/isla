@@ -51,6 +51,13 @@ $S hyprctl keyword monitor DP-4,1920x1080@240,2560x0,1
 $S restart
 ```
 
+A few seconds after the restart each island logs its rates in
+`$DIR/quickshell.log` (`isla: DP-2 155 Hz, animations ... fps, frames
+156 fps`; see `docs/qt.md`, the startup check). The sandbox renders on
+Mesa, where Qt already picks the threaded render loop; the desk's NVIDIA
+driver did not, so a probe on the live session (a separate tiny
+Quickshell, never the service) is the only test of that path.
+
 Limits:
 
 - It needs a DRM card with no monitor connected (here the Intel iGPU) for

@@ -8,12 +8,74 @@ screen's refresh rate, so every view ran at 60 fps on any monitor.
 returns the Qt 6 scope with that QtWebEngine; Quickshell, the dictionary
 converter and everything else that loads QtWebEngine build against it.
 
-The island itself (plain Qt Quick) had the same symptom for another
-reason: with one window per monitor, Qt's threaded render loop drives
-animations from a single timer at the primary screen's refresh rate, read
-once at startup. `shell.qml` sets `QSG_USE_SIMPLE_ANIMATION_DRIVER=1`, so
-each window advances animations on wall time in its own frame and every
-monitor animates at its own rate (`docs/sandbox.md` has the rate lines).
+The island itself (plain Qt Quick) had the same symptom for two other
+reasons, both fixed by `Env` pragmas in `shell.qml`.
+
+## The render loop
+
+Qt Quick advances animations per frame only on its threaded render loop.
+The basic loop (`QSGGuiThreadRenderLoop`) installs no animation driver,
+so animations tick on `QUnifiedTimer`'s 16 ms timer: 62 fps on any
+monitor. A web view on screen still presents at the monitor's rate
+(Chromium drives those frames), which makes the island's own motion look
+worse next to it.
+
+Qt picks the basic loop on the NVIDIA proprietary driver under a desktop
+session: `qsgrenderloop.cpp` takes threaded on OpenGL only when the
+platform reports `ThreadedOpenGL`, and qtwayland's
+`QWaylandEglClientBufferIntegration` turns that off when `EGL_VENDOR` is
+`NVIDIA` and `XDG_CURRENT_DESKTOP` is set (QTBUG-95817, resize freezes in
+old drivers). The sandbox renders on Mesa, so it never showed this.
+`shell.qml` sets `QSG_RENDER_LOOP=threaded`, which overrides that choice
+for Qt Quick only (`QT_OPENGL_NO_SANITY_CHECK` would also work but drops
+qtwayland's whole vendor list). Quickshell starts child processes with the
+environment from before the pragmas, so apps launched from the island do
+not inherit it.
+
+Measured on the desk (Qt 6.11.2, NVIDIA 615.71.09, DP-4 at 240 Hz), with a
+probe counting animation ticks and swapped frames per second:
+
+|Variant|Loop|Animations|Frames|
+|---|---|---|---|
+|default, or only `QSG_USE_SIMPLE_ANIMATION_DRIVER`|basic|62|62|
+|default with a web view on screen|basic|63|240|
+|`QSG_RENDER_LOOP=threaded` (with the simple driver, 1 to 3 windows)|threaded|240|240|
+|the same with a live WebEngineView (shared GL context, 2 windows)|threaded|340 to 380|240|
+|the same, window resized about 110 times a second|threaded|215|190 to 230, no freeze|
+|`QSG_RHI_BACKEND=vulkan`|threaded|60|60|
+
+Idle CPU stays at zero on the threaded loop: it draws only while
+something animates. Interactive resizes of an xdg toplevel (the web apps'
+call windows, `AppPopup`) were not measured on NVIDIA; the layer surface
+resize above is the closest test.
+
+## The animation driver
+
+With one window per monitor, Qt's threaded loop drives animations from a
+single timer at the primary screen's refresh rate, read once at startup.
+`shell.qml` sets `QSG_USE_SIMPLE_ANIMATION_DRIVER=1`, so each window
+advances animations on wall time in its own frame and every monitor
+animates at its own rate (`docs/sandbox.md` has the rate lines). The
+driver only exists on the threaded loop; on the basic one the variable
+does nothing.
+
+## The startup check
+
+Every island logs its rates once, a few seconds after it appears (at
+start and when a monitor is turned on), from `pill/FrameRateCheck.qml`:
+
+```
+$ journalctl --user -u quickshell | grep 'isla: DP'
+isla: DP-4 240 Hz, animations 240 fps, frames 240 fps
+```
+
+Animations count ticks of Qt's animation clock, which all islands share
+(with two monitors it reads about the sum of both rates); frames count
+that island's own swaps. A warning (`slower than the monitor`) means one
+of them is under 90% of the monitor's rate: the basic loop logs
+`animations 62 fps, frames 0 fps`. To see the loop Qt chose, run
+Quickshell with `QSG_INFO=1` (`threaded render loop` or
+`basic render loop`).
 
 ## The pin
 

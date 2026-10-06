@@ -71,6 +71,11 @@ PanelWindow {
         restHeight: win.compactHeight
     }
 
+    // A log line on whether this island animates at its monitor's rate.
+    FrameRateCheck {
+        screenName: win.modelData.name
+    }
+
     onCurrentChanged: {
         if (current === expanded || current === cardView)
             keys.forceActiveFocus();

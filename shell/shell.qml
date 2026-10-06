@@ -17,14 +17,21 @@
 // xdg-desktop-portal) instead of Qt's light widget dialog. Nothing else in
 // the island draws platform widgets.
 //@ pragma Env QT_QPA_PLATFORMTHEME = xdgdesktopportal
-// Animations follow each monitor's frames. With more than one window
-// exposed (an island per monitor), Qt's default animation driver stops
-// ticking on vsync and falls back to one timer at the primary screen's
-// refresh rate, read once at startup: 60 fps for good if the shell starts
-// before the monitors reach their mode, judder on every other monitor.
-// The simple driver advances on wall time in each window's own frame.
-// Its cost: while anything animates, an island that drew a frame in the
-// meantime keeps drawing at its rate until the animation ends.
+// Animations follow each monitor's frames, which takes Qt Quick's threaded
+// render loop: the basic one advances animations on a 16 ms timer, 60 fps
+// on any monitor. Qt picks basic on NVIDIA under a desktop session
+// (qtwayland blacklists threaded GL there for QTBUG-95817, a resize
+// freeze), so the loop is forced; docs/qt.md has the measurements, and each
+// island logs its rate at start (pill/FrameRateCheck).
+//@ pragma Env QSG_RENDER_LOOP = threaded
+// With more than one window exposed (an island per monitor), the threaded
+// loop's default animation driver stops ticking on vsync and falls back to
+// one timer at the primary screen's refresh rate, read once at startup: 60
+// fps for good if the shell starts before the monitors reach their mode,
+// judder on every other monitor. The simple driver advances on wall time
+// in each window's own frame. Its cost: while anything animates, an island
+// that drew a frame in the meantime keeps drawing at its rate until the
+// animation ends.
 //@ pragma Env QSG_USE_SIMPLE_ANIMATION_DRIVER = 1
 // App icons come from the Isla icon theme (../isla-icons, installed by Home
 // Manager), whatever theme the platform plugin would report.

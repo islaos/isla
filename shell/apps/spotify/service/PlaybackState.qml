@@ -145,8 +145,9 @@ Scope {
 
     // Moves the interpolated position, and asks for the next track's state
     // as soon as the current one should have ended.
+    // Offline the clock stops at the last known position; the next answer pins it again.
     FrameAnimation {
-        running: playback.active && playback.isPlaying && playback.track !== null
+        running: playback.active && playback.isPlaying && playback.track !== null && playback.api.online
         onTriggered: {
             playback.now = Date.now();
             if (!playback._endFetched && playback.track && playback.progressMs >= playback.track.durationMs) {

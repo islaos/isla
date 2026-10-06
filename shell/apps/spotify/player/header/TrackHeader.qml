@@ -19,6 +19,9 @@ Item {
     readonly property bool idle: track === null && Spotify.stateKnown
     readonly property alias like: likeButton
     readonly property alias chip: deviceChip
+    // Offline keeps the last known state, dimmed.
+    readonly property bool offline: !Spotify.online && !connecting
+    readonly property real dimmed: offline ? 0.5 : 1
     readonly property string albumText: track ? (track.kind === "episode" ? track.publisher : track.album) : ""
 
     signal openDevices
@@ -38,6 +41,7 @@ Item {
         id: title
 
         visible: !header.connecting
+        opacity: header.dimmed
         width: Math.min(implicitWidth, header.width - 34)
         height: 24
         verticalAlignment: Text.AlignVCenter
@@ -54,6 +58,7 @@ Item {
         x: title.width + 6
         y: -2
         visible: header.track !== null
+        opacity: header.dimmed
     }
 
     Row {
@@ -62,6 +67,7 @@ Item {
         height: 18
         spacing: 6
         visible: !header.connecting
+        opacity: header.dimmed
 
         Line {
             id: artist
@@ -109,10 +115,25 @@ Item {
         id: deviceChip
 
         y: 52
-        visible: !header.connecting && (!header.idle || Spotify.notice !== "")
+        visible: !header.connecting && !header.offline && (!header.idle || Spotify.notice !== "")
+        // Free account: the premium card already says what the 403 notice would.
+        quietNotice: !Spotify.premium && Spotify.noticeGlyph === Icons.crown
         open: header.drawerOpen
         showKeys: header.showKeys
         onClicked: header.openDevices()
+    }
+
+    // Offline: why and when, in the chip's place.
+    OfflineRow {
+        y: 52
+        visible: header.offline
+    }
+
+    // Rate limited: the commands waiting out the backoff, at the row's right end.
+    PendingChip {
+        x: header.width - width
+        y: 52
+        visible: Spotify.pendingChanges > 0 && !header.offline
     }
 
     // Connecting: the shapes of the two lines while the first state is on its way.

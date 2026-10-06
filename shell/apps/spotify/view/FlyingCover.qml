@@ -15,11 +15,21 @@ import qs.ui
 // island, so it lands just after it). The art is drawn at 72 and scaled, so
 // a flight never re-lays out or reloads the image. A new track fades in
 // over the old one from scale 1.08 (360 ms OutCubic); reduced motion keeps
-// a plain 120 ms fade.
+// a plain 120 ms fade. Offline (`faded`) the art loses its color and
+// drops to 70% over 400 ms; the effect layer exists only while it shows.
 Item {
     id: cover
 
     property var anchor: null
+    property bool faded: false
+    property real grey: faded ? 1 : 0
+
+    Behavior on grey {
+        NumberAnimation {
+            duration: 400
+            easing.type: Easing.OutCubic
+        }
+    }
 
     readonly property real base: 72
     readonly property bool hidden: anchor === null
@@ -110,6 +120,11 @@ Item {
             anchors.fill: parent
             key: cover.artKey
             radius: sr.value * cover.base / Math.max(1, ss.value)
+            opacity: 1 - 0.3 * cover.grey
+            layer.enabled: cover.grey > 0.001
+            layer.effect: MultiEffect {
+                saturation: -cover.grey
+            }
         }
     }
 

@@ -193,7 +193,8 @@ Item {
 
         CoverAura {
             anchors.fill: parent
-            mode: !view.shown ? "off" : view.mode === "player" ? "on" : view.mode === "lyrics" ? "wide" : "off"
+            // Offline the cover loses its color, and so does the glow.
+            mode: !view.shown || !Spotify.online ? "off" : view.mode === "player" ? "on" : view.mode === "lyrics" ? "wide" : "off"
         }
 
         SetupCard {
@@ -277,6 +278,7 @@ Item {
             anchors.fill: parent
             // Hidden with the view, so it fades in at its anchor on open.
             anchor: view.shown ? view.coverAnchor() : null
+            faded: !Spotify.online && Spotify.stateKnown
             onClicked: view.coverClicked()
         }
     }

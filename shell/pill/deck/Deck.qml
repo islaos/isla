@@ -307,14 +307,7 @@ Item {
     }
     function start() {
         started = true;
-        const home = indexOf("home");
-        if (home >= 0) {
-            index = home;
-            pos.target = home;
-            pos.snap();
-        }
-        awake.target = IslaState.pinned ? 1 : 0;
-        awake.snap();
+        home.place();
     }
 
     Component.onCompleted: {

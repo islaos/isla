@@ -54,6 +54,19 @@ QtObject {
         wake(true);
     }
 
+    // The island starts on Início in its rest form, without motion.
+    function place() {
+        const d = deck;
+        const i = d.indexOf("home");
+        if (i >= 0) {
+            d.index = i;
+            d.pos.target = i;
+            d.pos.snap();
+        }
+        d.awake.target = IslaState.pinned ? 1 : 0;
+        d.awake.snap();
+    }
+
     function restTarget() {
         const list = deck.entries;
         return list.find(e => e.kind === "live") ?? list.find(e => e.key === "home") ?? null;

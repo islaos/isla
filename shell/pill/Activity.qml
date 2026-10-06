@@ -23,6 +23,10 @@ Item {
     // Fills the moving body instead of sitting centered at its implicit
     // size, so content can hug the pill's ends while it morphs.
     property bool fill: false
+    // Drives the pill's size itself, frame by frame (the glance pager):
+    // once the morph into it has settled, the window's springs follow its
+    // implicit size directly instead of chasing it.
+    property bool direct: false
     // Takes the keyboard while shown: the window asks for focus on demand
     // and holds it with a focus grab, like the launcher.
     property bool keyboard: false

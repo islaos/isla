@@ -5,7 +5,23 @@ import Quickshell.Io
 JsonAdapter {
     property bool reserve: false
     property bool dnd: false
-    property bool minimal: false
+    // The island (gestures SPEC section 8): ms without a touch before the
+    // rest return (0 never), what hovering does ("none" or "expand"), the
+    // expanded Início's modules in order, whether Super+I pinned it, the
+    // workspaces on the resting pill (and only their number), the 3 s
+    // track peek, glances per monitor or synced, the carousel's order and
+    // hidden glances, and reduced motion.
+    property int idleDelay: 8000
+    property string hover: "none"
+    property var expandWith: ["clock", "event", "weather"]
+    property bool pinned: false
+    property bool workspaces: false
+    property bool wsNumber: false
+    property bool trackPeek: true
+    property string sync: "monitor"
+    property var glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"]
+    property var glanceHidden: []
+    property bool reducedMotion: false
     property bool whatsappFolded: false
     property bool whatsappRunning: false
     property bool slackRunning: false

@@ -1,0 +1,86 @@
+// The island body's width, height and radius springs, and when the glance pager drives them directly.
+import QtQuick
+import qs.ui
+
+// The pill chases the activity on screen with the growing pairs (width
+// 0.44 / 0.74, height 0.5 / 0.72) or the shrinking ones (0.38 / 0.86,
+// 0.4 / 0.88); the radius always 0.42 / 0.9. The pair is chosen when the
+// activity changes or the pager jumps, never mid-flight. Once the morph
+// into a `direct` activity (the pager) settles, the springs follow its
+// size frame by frame, so the pill and its content never drift.
+QtObject {
+    id: motion
+
+    // The Activity on screen, the pager and its deck.
+    property Activity current: null
+    property Activity pager: null
+    property var deck: null
+    property real restHeight: 32
+
+    property bool growing: false
+    property bool morphing: false
+    readonly property bool direct: current !== null && current.direct === true && !morphing
+    readonly property real width: widthSpring.value
+    readonly property real height: heightSpring.value
+    readonly property real radius: radiusSpring.value
+
+    function startMorph() {
+        morphing = true;
+        settleCheck.restart();
+    }
+
+    onCurrentChanged: {
+        growing = current !== null && current !== pager && current.name !== "huddle-ring";
+        startMorph();
+    }
+
+    readonly property Connections jumps: Connections {
+        target: motion.deck
+
+        function onJumpingChanged() {
+            if (!motion.deck.jumping)
+                return;
+            motion.growing = motion.pager.implicitWidth > widthSpring.value || motion.pager.implicitHeight > heightSpring.value;
+            motion.startMorph();
+        }
+    }
+
+    readonly property Spring widthSpring: Spring {
+        id: widthSpring
+
+        target: motion.current ? motion.current.implicitWidth : 200
+        follow: motion.direct
+        response: motion.growing ? 0.44 : 0.38
+        dampingFraction: motion.growing ? 0.74 : 0.86
+    }
+    readonly property Spring heightSpring: Spring {
+        id: heightSpring
+
+        target: motion.current ? motion.current.implicitHeight : motion.restHeight
+        follow: motion.direct
+        response: motion.growing ? 0.5 : 0.4
+        dampingFraction: motion.growing ? 0.72 : 0.88
+    }
+    readonly property Spring radiusSpring: Spring {
+        id: radiusSpring
+
+        target: motion.current ? motion.current.radius : motion.restHeight / 2
+        follow: motion.direct
+        response: 0.42
+        dampingFraction: 0.9
+    }
+
+    // The morph is over once the three springs rest and no jump fades.
+    readonly property Timer settleCheck: Timer {
+        id: settleCheck
+
+        interval: 16
+        repeat: true
+        onTriggered: {
+            if (widthSpring.moving || heightSpring.moving || radiusSpring.moving || motion.deck.jumping)
+                return;
+            stop();
+            motion.morphing = false;
+        }
+    }
+}

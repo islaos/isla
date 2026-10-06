@@ -52,8 +52,9 @@ Singleton {
 
     // Reduced motion: springs snap, Reveal becomes a short crossfade, lyric
     // lines swap without rolling, equalizers freeze, skeletons stop
-    // sweeping. ISLA_REDUCED_MOTION=1 turns it on; tools may flip it.
-    property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1"
+    // sweeping. ISLA_REDUCED_MOTION=1 or the island setting turns it on;
+    // tools may flip it.
+    property bool reducedMotion: Quickshell.env("ISLA_REDUCED_MOTION") === "1" || IslaState.reducedMotion
 
     readonly property string font: "TeX Gyre Heros"
     readonly property string iconFont: "JetBrainsMono Nerd Font Propo"

@@ -12,7 +12,7 @@ import qs.services.state
 // `response` and `dampingFraction` follow SwiftUI's spring(response:
 // dampingFraction:): response is the undamped period in seconds, and a
 // damping fraction below 1 overshoots before settling. Under reduced motion
-// (Theme.reducedMotion) it snaps to every new target.
+// (Theme.reducedMotion) or while `follow` is on it snaps to every new target.
 QtObject {
     id: spring
 
@@ -23,6 +23,9 @@ QtObject {
     property real dampingFraction: 0.8
     // Settled once within this distance of the target, in output units.
     property real epsilon: 0.04
+    // Follows the target directly, without motion: the value is the
+    // target on every change (a dragged pager drives the pill this way).
+    property bool follow: false
     readonly property bool moving: driver.running
 
     property bool _ready: false
@@ -63,9 +66,13 @@ QtObject {
     }
 
     onTargetChanged: {
-        if (_ready && !Theme.reducedMotion)
+        if (_ready && !follow && !Theme.reducedMotion)
             driver.running = true;
         else
+            snap();
+    }
+    onFollowChanged: {
+        if (follow)
             snap();
     }
 

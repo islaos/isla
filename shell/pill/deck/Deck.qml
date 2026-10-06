@@ -1,0 +1,279 @@
+pragma ComponentBehavior: Bound
+
+// One island's state machine: the glance carousel, its position springs, the open view and the rest return.
+import QtQuick
+import qs.glances
+import qs.glances.kit
+import qs.services.island
+import qs.services.state
+import qs.ui
+import "compose.js" as Compose
+
+// Per monitor (gestures SPEC 2): the carousel `entries` ({ key, id, kind,
+// data }), the pager position `pos` (a fractional index), Início's
+// `awake` and `upper` layer, and the open view. Sub-objects own the rest:
+// `home` (Início's forms, rest, pin), `idle` (rest return, hover
+// expansion, workspace flash), `bubbles`, `temps` (temporary glances),
+// `menu` (quick actions) and `edit`.
+Item {
+    id: deck
+
+    required property string screenName
+    property var monitor: null
+    // The window's IslaShape, for traces.
+    property Item shape: null
+
+    property var entries: []
+    property int index: 0
+    readonly property var current: entries.length > 0 ? entries[Math.min(index, entries.length - 1)] : null
+    readonly property string currentKey: current ? current.key : ""
+    readonly property int count: entries.length
+
+    // "expanded" or "flash": which upper layer Início wakes into.
+    property string upper: "expanded"
+    // A far jump's crossfade is running (idle return, Super+Alt+N).
+    property bool jumping: false
+    readonly property int jumpDuration: jumpEnd.interval
+    readonly property bool moving: pos.moving || awake.moving || jumping
+
+    // The open view: "" (none), "glance" (openEntry's card), "panel",
+    // "notifications", "settings" or "notification" (a banner).
+    property string openView: ""
+    property var openEntry: null
+    readonly property string openKey: openEntry ? openEntry.key : ""
+    // An app view, the launcher or the share picker is up (the window).
+    property bool appOpen: false
+    // SPEC 2.5: a view, an app, a bubble card, edit mode or the menu.
+    readonly property bool busy: openView !== "" || appOpen || bubbles.cardKey !== "" || edit.on || menu.open
+
+    // The pointer is over the island or a bubble; a press or drag is on.
+    property bool hovered: false
+    property bool gesture: false
+
+    readonly property Spring pos: Spring {
+        response: 0.36
+        dampingFraction: 0.8
+        epsilon: 0.0005
+    }
+    // 0 Início at rest, 1 its upper layer.
+    readonly property Spring awake: Spring {
+        response: 0.44
+        dampingFraction: 0.74
+        epsilon: 0.002
+    }
+
+    readonly property DeckHome home: DeckHome {
+        deck: deck
+    }
+    readonly property DeckIdle idle: DeckIdle {
+        deck: deck
+    }
+    readonly property BubbleState bubbles: BubbleState {
+        deck: deck
+    }
+    readonly property TempState temps: TempState {
+        deck: deck
+    }
+    readonly property MenuState menu: MenuState {
+        deck: deck
+    }
+    readonly property EditState edit: EditState {
+        deck: deck
+    }
+
+    // The carousel, rebuilt whenever a dependency changes.
+    readonly property var composed: Compose.compose(Glances.defs.map(d => ({
+                name: d.name,
+                available: d.available,
+                liveRank: d.liveRank
+            })), IslaState.glanceOrder, IslaState.glanceHidden, bubbles.names, temps.list)
+
+    // The text the screen reader announces (a polite live region).
+    property string announcement: ""
+
+    signal changed(var entry, var from)
+    signal opened(string view)
+    signal closed(string view)
+
+    function entryAt(i) {
+        return i >= 0 && i < entries.length ? entries[i] : null;
+    }
+
+    function indexOf(key) {
+        return entries.findIndex(e => e.key === key);
+    }
+
+    function defOf(entry) {
+        return entry ? Glances.def(entry.id) : null;
+    }
+
+    function labelOf(entry) {
+        const d = defOf(entry);
+        return d ? d.label : "";
+    }
+
+    // Replaces the carousel, keeping the glance on screen where it is.
+    function apply(list) {
+        const keep = currentKey;
+        const was = index;
+        entries = list;
+        let i = list.findIndex(e => e.key === keep);
+        if (i < 0)
+            i = Math.min(was, list.length - 1);
+        i = Math.max(0, i);
+        const shift = i - was;
+        index = i;
+        if (shift !== 0) {
+            pos.value += shift;
+            pos.target += shift;
+        }
+    }
+
+    function clampIndex(i) {
+        return Math.max(0, Math.min(entries.length - 1, i));
+    }
+
+    // Pages to `i` with the pager spring (0.36 / 0.8), optionally flung
+    // with `velocity` (glances per second). Reduced motion crossfades.
+    function go(i, velocity) {
+        i = clampIndex(i);
+        if (Theme.reducedMotion && !gesture && Math.round(pos.value) !== i)
+            return jump(i, 140);
+        if (velocity !== undefined)
+            pos.velocity = velocity;
+        pos.target = i;
+        if (!pos.moving)
+            settle();
+        menu.hide();
+    }
+
+    function step(dir) {
+        go(Math.round(pos.target) + dir);
+    }
+
+    // Drag: the position follows the finger, no spring.
+    function scrub(p) {
+        pos.target = p;
+        pos.snap();
+    }
+
+    // A far jump (idle return, middle click, Super+Alt+N): no slide
+    // through the glances between; the content crossfades in `ms` (300,
+    // 140 reduced) while the pill springs to the new size.
+    function jump(i, ms) {
+        i = clampIndex(i);
+        awake.snap();
+        pos.target = i;
+        pos.snap();
+        jumping = true;
+        jumpEnd.interval = ms || (Theme.reducedMotion ? 140 : 300);
+        jumpEnd.restart();
+        settle();
+    }
+
+    function jumpTo(key, ms) {
+        const i = indexOf(key);
+        if (i >= 0)
+            jump(i, ms);
+    }
+
+    // The position came to rest: a new current glance is announced.
+    function settle() {
+        const i = clampIndex(Math.round(pos.value));
+        if (i === index || i < 0)
+            return;
+        const from = current;
+        index = i;
+        say(labelOf(current) + ", " + (index + 1) + " de " + entries.length);
+        changed(current, from);
+    }
+
+    // Click or Enter on the current glance.
+    function activate(how) {
+        const e = current;
+        if (!e || openView !== "")
+            return;
+        menu.hide();
+        const d = defOf(e);
+        if (d && d.activate(deck, e))
+            return;
+        if (d && d.card)
+            open(e);
+    }
+
+    // Opens `entry`'s card on the island.
+    function open(entry) {
+        prepareOpen();
+        openEntry = entry;
+        openView = "glance";
+        say(labelOf(entry) + ", aberto");
+        opened("glance");
+    }
+
+    // Opens a view that is not a glance card: "panel", "notifications",
+    // "settings" or "notification".
+    function openScreen(view, entry) {
+        prepareOpen();
+        openEntry = entry ?? current;
+        openView = view;
+        say((view === "panel" ? "Painel" : labelOf(openEntry)) + ", aberto");
+        opened(view);
+    }
+
+    function prepareOpen() {
+        menu.hide();
+        if (edit.on)
+            edit.exit(true);
+        if (bubbles.cardKey !== "")
+            bubbles.closeCard();
+    }
+
+    // Back to the same glance with the shrinking pairs.
+    function close(how) {
+        if (openView === "")
+            return;
+        const was = openView;
+        openView = "";
+        openEntry = null;
+        say("Fechado, " + labelOf(current));
+        closed(was);
+    }
+
+    function say(text) {
+        announcement = text;
+    }
+
+    onComposedChanged: apply(composed)
+    onAppOpenChanged: {
+        if (appOpen)
+            close("app");
+    }
+    Component.onCompleted: {
+        apply(composed);
+        const home = indexOf("home");
+        if (home >= 0) {
+            index = home;
+            pos.target = home;
+            pos.snap();
+        }
+        awake.target = IslaState.pinned ? 1 : 0;
+        awake.snap();
+        Decks.register(screenName, deck);
+    }
+    Component.onDestruction: Decks.unregister(screenName, deck)
+
+    Connections {
+        target: deck.pos
+
+        function onMovingChanged() {
+            if (!deck.pos.moving && !deck.gesture)
+                deck.settle();
+        }
+    }
+
+    Timer {
+        id: jumpEnd
+
+        onTriggered: deck.jumping = false
+    }
+}

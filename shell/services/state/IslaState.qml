@@ -17,9 +17,6 @@ Singleton {
     property bool launcherOpen: false
     // Output name (e.g. "DP-2") the launcher is shown on.
     property string launcherScreen: ""
-    // Output whose island was opened from the keyboard (togglePeek), as if
-    // hovered; empty when none.
-    property string peekScreen: ""
     // Output the Spotify app view is open on; empty when closed.
     property string spotifyScreen: ""
     // Output the WhatsApp view is open on; empty when closed.
@@ -34,9 +31,19 @@ Singleton {
     // a strip the height of the resting pill free of windows.
     readonly property bool reserve: saved.reserve
     readonly property bool dnd: saved.dnd
-    // Minimal pill on every monitor: the clock (and media while playing)
-    // only, without the workspace strip and status glyphs.
-    readonly property bool minimal: saved.minimal
+    // The island's settings (gestures SPEC section 8, IslaSettings);
+    // change them through setIslandPref and togglePinned.
+    readonly property int idleDelay: saved.idleDelay
+    readonly property string hover: saved.hover
+    readonly property var expandWith: saved.expandWith
+    readonly property bool pinned: saved.pinned
+    readonly property bool workspaces: saved.workspaces
+    readonly property bool wsNumber: saved.wsNumber
+    readonly property bool trackPeek: saved.trackPeek
+    readonly property string sync: saved.sync
+    readonly property var glanceOrder: saved.glanceOrder
+    readonly property var glanceHidden: saved.glanceHidden
+    readonly property bool reducedMotion: saved.reducedMotion
     // WhatsApp's chat list folded away (Ctrl+B in the page).
     readonly property bool whatsappFolded: saved.whatsappFolded
     // Slack's sidebar folded away (Ctrl+B in the page), the mention count
@@ -108,12 +115,6 @@ Singleton {
             closeLauncher();
         else
             openLauncher();
-    }
-
-    function togglePeek() {
-        const focused = Hyprland.focusedMonitor;
-        const name = focused ? focused.name : primaryScreen;
-        peekScreen = peekScreen === name ? "" : name;
     }
 
     // The output an app view opens on: `screen` (an output name) when the
@@ -300,8 +301,17 @@ Singleton {
         saved.dnd = !saved.dnd;
     }
 
-    function toggleMinimal() {
-        saved.minimal = !saved.minimal;
+    // Super+I: the expanded Início is the rest form, or the minimal pill.
+    function togglePinned() {
+        saved.pinned = !saved.pinned;
+    }
+
+    // One of the island's settings (the keys above); arrays are copied so
+    // the adapter sees a new value.
+    function setIslandPref(key, value) {
+        const next = Array.isArray(value) ? value.slice() : value;
+        if (JSON.stringify(saved[key]) !== JSON.stringify(next))
+            saved[key] = next;
     }
 
     function setWhatsappFolded(folded) {

@@ -1,0 +1,48 @@
+// What one glance is: its name, row, bubble mini, card, quick actions and carousel flags.
+import QtQuick
+
+// One kind of glance, defined once for every monitor; each island's Deck
+// keeps its own entries and position. A glance directory under
+// shell/glances/ declares one of these (e.g. TimerGlance.qml) and lists it
+// in Glances.defs.
+//
+// The pill shows `row` (a GlanceRow), a bubble shows `mini` (an Item 32 px
+// tall with an implicit width), and a click opens `card` (a GlanceCard),
+// on the island or grown in place from the bubble.
+QtObject {
+    // Stable id (QML reserves `id`, hence `name`): the carousel order and
+    // hidden list name it; temporary glances use their kind
+    // ("notification", "peek", "ring", "timerdone"), and Pendentes is
+    // "pending".
+    property string name
+    // pt-BR UI name: the quick actions head, edit chips, the screen reader.
+    property string label
+    property string glyph
+    property bool bubbleable: true
+    // Edit mode's eye; Início cannot be hidden.
+    property bool hideable: true
+    // False: the carousel skips it (no provider, nothing to show).
+    property bool available: true
+    // Above 0: a live activity at the front of the carousel, ordered by
+    // rank (call 30, meeting 20, recording 10), and the rest target.
+    property int liveRank: 0
+    // The idle return never fires while it is on screen (a running or
+    // ringing timer).
+    property bool busyGuard: false
+    property Component row: null
+    property Component mini: null
+    property Component card: null
+
+    // Quick action rows for `entry` (the carousel entry, or a bubble's):
+    // [{ label, glyph, keep, run }]. `keep` rows (toggles, steppers) keep
+    // the card open and flash; the others close it.
+    function actions(entry) {
+        return [];
+    }
+
+    // A custom click (or Enter) on the glance; true when handled, else
+    // the deck opens `card`.
+    function activate(deck, entry) {
+        return false;
+    }
+}

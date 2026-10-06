@@ -28,7 +28,9 @@ import qs.apps.files
 import qs.apps.slack
 import qs.apps.spotify
 import qs.apps.whatsapp
+import qs.dev
 import qs.pill
+import qs.services.island
 import qs.services.state
 import qs.services.system
 import qs.share
@@ -39,6 +41,13 @@ ShellRoot {
     // The Files core runs all session: it answers the file manager and
     // file chooser D-Bus names even while no Files view is open.
     Component.onCompleted: Files.start()
+
+    // Dev only: test hooks for the sandbox (shell/dev).
+    LazyLoader {
+        active: Quickshell.env("ISLA_DEV") === "1"
+
+        DevHooks {}
+    }
 
     Variants {
         model: Quickshell.screens
@@ -74,16 +83,73 @@ ShellRoot {
             IslaState.toggleDnd();
         }
 
-        // Minimal pill (clock and media only) on every monitor, or the full
-        // compact layout. Persisted. Bound to Super+I.
-        function toggleMinimal(): void {
-            IslaState.toggleMinimal();
+        // Super+I: pins the expanded Início as the rest form on every
+        // monitor, or the minimal pill again. Persisted.
+        function togglePinned(): void {
+            IslaState.togglePinned();
+            const d = Decks.focused();
+            if (d)
+                d.home.pinHere();
         }
 
-        // Opens the expanded island on the focused monitor, as a hover
-        // would; closes on the next call or when the pointer moves away.
-        function togglePeek(): void {
-            IslaState.togglePeek();
+        // The glance carousel of the focused monitor (gestures SPEC 7):
+        // Super+Alt+Left/Right.
+        function glanceNext(): void {
+            Decks.focused()?.step(1);
+        }
+
+        function glancePrev(): void {
+            Decks.focused()?.step(-1);
+        }
+
+        // Super+Alt+Down: opens the glance on screen (Início: the panel),
+        // or the focused bubble's card.
+        function glanceOpen(): void {
+            Decks.focused()?.activate("key");
+        }
+
+        // Closes the open view or bubble card: back to the same glance.
+        function glanceClose(): void {
+            const d = Decks.focused();
+            if (!d)
+                return;
+            if (d.bubbles.cardKey !== "")
+                d.bubbles.closeCard();
+            else
+                d.close("key");
+        }
+
+        // Super+Alt+Up: dismisses a temporary glance, else closes.
+        function glanceDismiss(): void {
+            const d = Decks.focused();
+            if (d && d.current && d.current.kind === "temp")
+                d.temps.dismiss(d.currentKey);
+            else
+                glanceClose();
+        }
+
+        // Super+Alt+Home: Início, crossfading.
+        function glanceHome(): void {
+            Decks.focused()?.jumpTo("home");
+        }
+
+        // Super+Alt+1..9: glance `n` (1 based), crossfading.
+        function glanceJump(n: int): void {
+            Decks.focused()?.jump(n - 1);
+        }
+
+        // Super+Alt+B: the glance on screen into a bubble.
+        function glanceDetach(): void {
+            const d = Decks.focused();
+            if (d)
+                d.bubbles.detach(d.currentKey);
+        }
+
+        // Shift+F10 / Menu: the quick actions of the glance on screen.
+        function glanceMenu(): void {
+            const d = Decks.focused();
+            if (d)
+                d.menu.show(d.currentKey, "pill");
         }
 
         // The Spotify app view on the focused monitor.

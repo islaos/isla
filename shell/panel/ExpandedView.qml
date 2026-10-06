@@ -1,4 +1,4 @@
-// The hover panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
+// The Início panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
 import QtQuick
 import qs.apps.slack
 import qs.apps.slack.calls
@@ -7,16 +7,19 @@ import qs.pill
 import qs.services.system
 import qs.ui
 
-// Hover presentation. The time grows where the compact clock sat in
-// spirit, with the weather beside it; the status trio becomes buttons into
-// Noctalia's control center. Below, inset sections concentric with the pill
-// stack up: the Slack huddle you are in, what is playing, the island's own
-// apps, the tray apps, and recent notifications.
+// The panel a click on Início opens. The time grows where the compact
+// clock sat in spirit, with the weather beside it; the status trio becomes
+// buttons into Noctalia's control center. Below, inset sections concentric
+// with the pill stack up: the Slack huddle you are in, what is playing,
+// the island's own apps, the tray apps, and recent notifications.
 Activity {
     id: expanded
 
-    // Hover asks for the panel; the window owns that state.
-    property bool hoverOpen: false
+    // The deck opened the panel; the window owns that state.
+    property bool open: false
+
+    // Esc or a click outside the island: back to Início.
+    signal closeRequested
     // Output this island is on: the app buttons open their view here.
     property string screenName
 
@@ -50,11 +53,14 @@ Activity {
 
     name: "expanded"
     priority: 50
-    // An open tray menu keeps the panel up, and like the launcher holds the
-    // keyboard (Esc) and closes on a click outside the island.
-    wanted: hoverOpen || menuItem !== null
-    keyboard: menuItem !== null
-    onDismissRequested: menuItem = null
+    // A keyboard activity like the launcher: Esc and a click outside the
+    // island close it (an open tray menu first).
+    wanted: open
+    keyboard: open
+    onDismissRequested: {
+        menuItem = null;
+        closeRequested();
+    }
     radius: 34
     implicitWidth: 420
     implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap

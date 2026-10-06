@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The hover panel's dock: Isla's apps with badges and running marks, plus search, minimal pill, settings and power.
+// The panel's dock: Isla's apps with badges and running marks, plus search, the expanded pill pin, settings and power.
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -11,7 +11,7 @@ import qs.ui
 // buttons drawing the Isla theme's white glyphs on an inset pill, a count
 // badge on any app with something waiting, a dot under one running in the
 // background, and at the other end search,
-// the minimal pill toggle, settings and power. A tooltip names the hovered
+// the expanded pill pin (Super+I), settings and power. A tooltip names the hovered
 // button and its keybind, so the shortcut is learned on the way.
 Item {
     id: dock
@@ -213,19 +213,19 @@ Item {
             onClicked: IslaState.openLauncher(dock.screenName)
         }
         CircleButton {
-            id: minimal
+            id: pin
 
-            readonly property string tipTitle: IslaState.minimal ? "Show full pill" : "Minimal pill"
+            readonly property string tipTitle: "Expanded pill"
             readonly property string tipHint: "Super+I"
 
             diameter: dock.diameter
-            quiet: !IslaState.minimal
-            on: IslaState.minimal
+            quiet: !IslaState.pinned
+            on: IslaState.pinned
             label: tipTitle + " (Super+I)"
-            // nf-md-arrow_collapse_horizontal / arrow_expand_horizontal
-            glyph: IslaState.minimal ? String.fromCodePoint(0xF084E) : String.fromCodePoint(0xF084C)
-            onHoveredChanged: dock.track(minimal, hovered)
-            onClicked: IslaState.toggleMinimal()
+            // nf-md-arrow_expand_horizontal / arrow_collapse_horizontal
+            glyph: IslaState.pinned ? String.fromCodePoint(0xF084C) : String.fromCodePoint(0xF084E)
+            onHoveredChanged: dock.track(pin, hovered)
+            onClicked: IslaState.togglePinned()
         }
         CircleButton {
             id: settings

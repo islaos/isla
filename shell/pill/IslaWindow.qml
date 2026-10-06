@@ -14,6 +14,8 @@ import qs.launcher
 import qs.notifications
 import qs.osd
 import qs.panel
+import qs.pill.deck
+import qs.pill.glances
 import qs.services.state
 import qs.share
 import qs.ui
@@ -25,46 +27,52 @@ import qs.ui
 //
 // What the pill shows is decided by its activities (components/Activity):
 // every Activity child of `body` is a state, and the wanted one with the
-// highest priority is on screen. The pill springs to that activity's size
-// and radius while the outgoing content dissolves and the incoming one
-// settles. Adding a state is adding one Activity below.
+// highest priority is on screen. At rest that is the glance pager, driven
+// by this monitor's Deck (pill/deck: the carousel, the open view, the rest
+// return); the pill springs to any other activity's size and radius while
+// the outgoing content dissolves and the incoming one settles.
 PanelWindow {
     id: win
 
     required property ShellScreen modelData
 
     readonly property var monitor: Hyprland.monitorFor(modelData)
-    // Full compact layout (workspaces, status, clock) on every monitor;
-    // the minimal one (clock and media only) while IslaState.minimal is on.
-    readonly property bool primary: !IslaState.minimal
     readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === modelData.name
-    property bool hoverOpen: false
-    // Opened from the keyboard: stays until toggled again, the pointer
-    // leaves it, or a few seconds pass without the pointer coming.
-    readonly property bool peeking: IslaState.peekScreen === modelData.name
 
     readonly property Activity current: body.current as Activity
-    readonly property string mode: current ? current.name : "compact"
-    // Open: on screen is the hover panel or anything ranked above it (the
-    // launcher, an app view, any view added later), not a banner. Then a
-    // notification goes to the history only, so the island never changes
-    // under the user (NotificationCenter.setBusy).
-    readonly property bool busy: current !== null && current !== banner && current.priority >= expanded.priority
-    // An app view or the launcher (anything ranked above the hover panel
-    // that is not a banner). The pointer sits over it while it is open, so
-    // hover must not arm the panel underneath: closing it goes back to the
-    // resting pill, and the panel opens again only on a fresh hover.
+    readonly property string mode: current ? current.name : "glances"
+    // Open: on screen is a view (the panel, a card) or anything ranked
+    // above it (the launcher, an app view), not a banner.
+    readonly property bool busy: deck.busy || (current !== null && current !== banner && current.priority >= expanded.priority)
+    // An app view or the launcher (anything ranked above the panel that is
+    // not a banner).
     readonly property bool appOpen: current !== null && current !== banner && current.priority > expanded.priority
 
     readonly property int compactHeight: 32
 
-    readonly property real targetWidth: current ? current.implicitWidth : 200
-    readonly property real targetHeight: current ? current.implicitHeight : compactHeight
-    readonly property real targetRadius: current ? current.radius : compactHeight / 2
-    // Growing overshoots a little, like the island swelling open; tucking
-    // back in is firmer so the resting pill never wobbles. The huddle
-    // invite tucking into its ringing pill is a tuck too.
-    readonly property bool growing: mode !== "compact" && mode !== "huddle-ring"
+    // This monitor's state machine (gestures SPEC 2).
+    Deck {
+        id: deck
+
+        screenName: win.modelData.name
+        monitor: win.monitor
+        shape: shape
+        appOpen: win.appOpen
+    }
+
+    PillMotion {
+        id: motion
+
+        current: win.current
+        pager: pager
+        deck: deck
+        restHeight: win.compactHeight
+    }
+
+    onCurrentChanged: {
+        if (current === expanded || current === cardView)
+            keys.forceActiveFocus();
+    }
 
     screen: modelData
     anchors.top: true
@@ -99,11 +107,6 @@ PanelWindow {
     // it.
     WlrLayershell.keyboardFocus: current && current.keyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    onLauncherHereChanged: hoverOpen = false
-    onAppOpenChanged: {
-        expand.stop();
-        hoverOpen = false;
-    }
     onBusyChanged: NotificationCenter.setBusy(modelData.name, busy)
     Component.onDestruction: NotificationCenter.setBusy(modelData.name, false)
 
@@ -118,28 +121,6 @@ PanelWindow {
         }
     }
 
-    Spring {
-        id: widthSpring
-
-        target: win.targetWidth
-        response: win.growing ? 0.44 : 0.38
-        dampingFraction: win.growing ? 0.74 : 0.86
-    }
-    Spring {
-        id: heightSpring
-
-        target: win.targetHeight
-        response: win.growing ? 0.5 : 0.4
-        dampingFraction: win.growing ? 0.72 : 0.88
-    }
-    Spring {
-        id: radiusSpring
-
-        target: win.targetRadius
-        response: 0.42
-        dampingFraction: 0.9
-    }
-
     RectangularShadow {
         x: shape.x + shape.shoulder
         width: shape.bodyWidth
@@ -148,7 +129,7 @@ PanelWindow {
         blur: 28
         offset.y: 8
         color: "#000000"
-        opacity: 0.55 * Math.max(0, Math.min(1, (heightSpring.value - win.compactHeight) / 40))
+        opacity: 0.55 * Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
     }
 
     // The web apps' file picker (WhatsApp's or Slack's): a second body
@@ -190,30 +171,17 @@ PanelWindow {
 
         // Centered, plus the huddle invite's arrival wobble.
         x: Math.round((win.width - width) / 2) + (huddleInvite.shown ? huddleInvite.wobble : 0)
-        bodyWidth: widthSpring.value
-        bodyHeight: heightSpring.value
-        radius: radiusSpring.value
+        bodyWidth: motion.width
+        bodyHeight: motion.height
+        radius: motion.radius
 
         // On the shape itself, so it stays hovered over every child,
-        // buttons included.
+        // buttons included. Hover holds the idle timer (and, with the
+        // hover setting on "expand", wakes Início).
         HoverHandler {
             id: shapeHover
 
-            onHoveredChanged: {
-                if (hovered) {
-                    collapse.stop();
-                    expand.start();
-                } else {
-                    expand.stop();
-                    collapse.start();
-                }
-            }
-        }
-
-        // Background click: expands the resting island at once.
-        MouseArea {
-            anchors.fill: parent
-            onClicked: if (win.mode === "compact") win.hoverOpen = true
+            onHoveredChanged: deck.hovered = hovered
         }
 
         ActivityStage {
@@ -224,18 +192,18 @@ PanelWindow {
             height: shape.bodyHeight
             clip: true
 
-            // The states, by priority: compact 0 (always wanted), track
-            // peek 30, volume OSD 40, expanded 50, notification 90, huddle
-            // invite 92, Spotify, WhatsApp, Slack and Files 95 (never open
-            // together), launcher and screen share picker 100 (the picker
-            // closes the launcher). A transient display ranks under the
-            // hover panel so it never yanks the panel away from the pointer.
+            // The states, by priority: the glance pager 0 (always
+            // wanted), track peek 30, volume OSD 40, the panel and glance
+            // cards 50, notification 90, huddle invite 92, Spotify,
+            // WhatsApp, Slack and Files 95 (never open together), launcher
+            // and screen share picker 100 (the picker closes the
+            // launcher).
 
-            CompactView {
-                id: compactView
+            GlancePager {
+                id: pager
 
-                monitor: win.monitor
-                primary: win.primary
+                deck: deck
+                screenName: win.modelData.name
             }
 
             TrackPeekView {
@@ -254,7 +222,15 @@ PanelWindow {
                 id: expanded
 
                 screenName: win.modelData.name
-                hoverOpen: win.hoverOpen || win.peeking
+                open: deck.openView === "panel"
+                onCloseRequested: deck.close("outside")
+            }
+
+            GlanceCardView {
+                id: cardView
+
+                deck: deck
+                screenName: win.modelData.name
             }
 
             NotificationView {
@@ -343,35 +319,12 @@ PanelWindow {
         }
     }
 
-    // Off the huddle's segment or controls onto the rest of the pill: the
-    // hover panel arms as on a fresh hover.
-    Connections {
-        target: compactView
+    // Takes Esc while the panel or a glance card holds the keyboard: back
+    // to the same glance.
+    Item {
+        id: keys
 
-        function onHoldsHoverChanged() {
-            if (!compactView.holdsHover && shapeHover.hovered)
-                expand.restart();
-        }
-    }
-    Timer {
-        id: expand
-
-        interval: 110
-        onTriggered: if (!win.appOpen && !compactView.holdsHover) win.hoverOpen = true
-    }
-    Timer {
-        id: collapse
-
-        interval: 320
-        onTriggered: {
-            win.hoverOpen = false;
-            if (win.peeking)
-                IslaState.peekScreen = "";
-        }
-    }
-    Timer {
-        interval: 4000
-        running: win.peeking && !shapeHover.hovered
-        onTriggered: IslaState.peekScreen = ""
+        focus: true
+        Keys.onEscapePressed: deck.close("esc")
     }
 }

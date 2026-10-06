@@ -3,6 +3,8 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.picker
 import qs.apps.files.scan
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -34,6 +36,9 @@ Row {
         font.pixelSize: Theme.fs(13)
         color: result.controller.error !== "" ? Theme.danger : Theme.ink
         renderType: Theme.textRendering
+        // Demo mode: where the scan went, outside ~/Demo.
+        layer.enabled: !Demo.reveals(result.controller.folder)
+        layer.effect: DemoBlur {}
     }
     PickButton {
         id: openButton

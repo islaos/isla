@@ -1,12 +1,13 @@
 // A file's picture: the core's thumbnail when there is one, else its kind glyph on a tile.
 import QtQuick
-import QtQuick.Effects
 import qs.apps.files
+import qs.services.demo
 import qs.services.state
 
 // A file's picture: its thumbnail (rounded, cropped to fill) when the core
 // has one, else the kind's glyph on a faint tile. `size` asks the core for
-// `large` (256 px) or `x-large` (512 px) thumbnails.
+// `large` (256 px) or `x-large` (512 px) thumbnails. In demo mode a
+// thumbnail outside ~/Demo is blurred; the kind glyph tells nothing.
 Item {
     id: thumb
 
@@ -26,6 +27,7 @@ Item {
         return Files.thumbFor(entry, size);
     }
     readonly property bool hasImage: image.status === Image.Ready
+    readonly property bool veiled: !Demo.reveals(entry ? entry.origin || entry.path : "")
 
     Rectangle {
         anchors.fill: parent
@@ -58,10 +60,14 @@ Item {
         sourceSize.width: thumb.size === "x-large" ? 512 : 256
     }
 
-    MultiEffect {
+    // The rounded thumbnail; DemoBlur blurs it only while veiled, inside
+    // the mask so the corners stay.
+    DemoBlur {
         anchors.fill: parent
         source: image
         visible: thumb.hasImage
+        blurEnabled: thumb.veiled
+        autoPaddingEnabled: false
         maskEnabled: true
         maskSource: mask
         maskThresholdMin: 0.5

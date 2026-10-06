@@ -45,6 +45,8 @@ Item {
             font.weight: Font.Bold
             color: Theme.ink
             renderType: Theme.textRendering
+            layer.enabled: header.controller.veiled
+            layer.effect: DemoBlur {}
         }
 
         Text {

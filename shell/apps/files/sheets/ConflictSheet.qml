@@ -2,13 +2,15 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
 // A copy, move, extract or compress found a file with the same name at the
 // destination: shows both (size, date) and answers the job with `resolve`:
 // Replace, Skip or Keep both (the core names the copy "name (2).ext"), once
-// or for every conflict left in the job.
+// or for every conflict left in the job. In demo mode the name and folder
+// blur outside ~/Demo (the thumbnails blur on their own).
 Sheet {
     id: sheet
 
@@ -17,6 +19,7 @@ Sheet {
     property bool all: false
     readonly property var source: job ? job.source : null
     readonly property var target: job ? job.target : null
+    readonly property bool veiled: !!target && !Demo.reveals(target.path)
 
     function answer(action) {
         if (!job)
@@ -42,6 +45,8 @@ Sheet {
         font.weight: Font.Bold
         color: Theme.ink
         renderType: Theme.textRendering
+        layer.enabled: sheet.veiled
+        layer.effect: DemoBlur {}
     }
     Text {
         width: parent.width
@@ -55,6 +60,8 @@ Sheet {
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
         renderType: Theme.textRendering
+        layer.enabled: sheet.veiled
+        layer.effect: DemoBlur {}
     }
 
     Repeater {

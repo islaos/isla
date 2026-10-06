@@ -229,7 +229,7 @@ QtObject {
                 root.history.navigate(target);
                 root.setName(asked.name, true);
             } else {
-                root.confirm.ask("Replace \u201c" + name + "\u201d?", "A file with this name already exists in \u201c" + Files.baseName(dir) + "\u201d. Replacing it overwrites what it holds.", "Replace", () => root.finish([target]));
+                root.confirm.ask("Replace \u201c" + name + "\u201d?", "A file with this name already exists in \u201c" + Files.baseName(dir) + "\u201d. Replacing it overwrites what it holds.", "Replace", () => root.finish([target]), target);
             }
         });
     }

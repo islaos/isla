@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -66,6 +67,9 @@ Item {
             selectedTextColor: Theme.inkOnAccent
             selectByMouse: true
             renderType: Theme.textRendering
+            // Demo mode: the app's proposed name, saved into this folder.
+            layer.enabled: bar.desk.pick.save && !Demo.reveals(bar.desk.folder.path)
+            layer.effect: DemoBlur {}
             onTextChanged: bar.desk.pick.error = ""
             Keys.onPressed: event => {
                 if (bar.desk.shortcuts.nameKey(event))

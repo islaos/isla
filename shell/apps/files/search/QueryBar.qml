@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 // Find's query row: the search field, then the scope and "Inside files" chips.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -11,6 +13,8 @@ Item {
     required property SearchModel finder
     property alias text: field.text
     property alias cursorPosition: field.cursorPosition
+    // Demo mode: the scope folder's name, outside Home and ~/Demo.
+    readonly property bool scopeVeiled: finder.root !== Files.home && !Demo.reveals(finder.root)
 
     // Every key pressed in the field; set event.accepted to consume it.
     signal keyPressed(KeyEvent event)
@@ -56,6 +60,8 @@ Item {
             font: field.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
+            layer.enabled: bar.scopeVeiled
+            layer.effect: DemoBlur {}
         }
     }
 
@@ -113,6 +119,8 @@ Item {
                         font.pixelSize: Theme.fs(12)
                         color: chip.modelData.on ? Theme.inkOnAccent : Theme.ink
                         renderType: Theme.textRendering
+                        layer.enabled: chip.modelData.id === "scope" && bar.scopeVeiled
+                        layer.effect: DemoBlur {}
                     }
                 }
 

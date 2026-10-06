@@ -19,7 +19,7 @@ Item {
     readonly property alias dragProxy: proxy
 
     function toast(text) {
-        toastBox.show(text);
+        toastBox.show(text, overlays.desk.folder.path);
     }
 
     // An overlay that has the keyboard is up.

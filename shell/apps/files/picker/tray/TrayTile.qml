@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -70,6 +71,9 @@ Item {
             font.pixelSize: Theme.fs(Math.round(11.5 * cell.factor))
             color: Theme.inkDim
             renderType: Theme.textRendering
+            // Demo mode: names outside ~/Demo (FileThumb blurs pictures).
+            layer.enabled: !Demo.reveals(cell.modelData.path)
+            layer.effect: DemoBlur {}
         }
     }
 

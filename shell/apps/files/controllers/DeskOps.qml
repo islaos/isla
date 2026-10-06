@@ -117,7 +117,7 @@ QtObject {
         const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : paths.length + " items";
         confirm.ask("Delete " + what + " forever?", "This cannot be undone.", "Delete", () => root.follow("delete", {
                 "paths": paths
-            }));
+            }), paths.length === 1 ? paths[0] : "");
     }
 
     function emptyTrash() {

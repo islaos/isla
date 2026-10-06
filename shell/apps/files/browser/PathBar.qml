@@ -1,6 +1,8 @@
 // The Desk's breadcrumb path bar, which turns into a completing path field on Ctrl+L.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -8,6 +10,8 @@ import qs.ui
 // current folder, the last one lit. A click navigates, a drop on a crumb
 // moves the dragged files there. Double-click or Ctrl+L turns it into a
 // path field: Tab completes through the core, Enter goes, Esc gives up.
+// In demo mode the crumbs past Home (or /) and the typed path blur outside
+// ~/Demo.
 Item {
     id: bar
 
@@ -173,6 +177,8 @@ Item {
                             font.weight: crumb.last ? Font.Bold : Font.Normal
                             color: drop.containsDrag ? Theme.inkOnAccent : (crumb.last ? Theme.ink : Theme.inkDim)
                             renderType: Theme.textRendering
+                            layer.enabled: crumb.index > 0 && !Demo.reveals(crumb.modelData.path)
+                            layer.effect: DemoBlur {}
                         }
 
                         MouseArea {
@@ -252,6 +258,8 @@ Item {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
+            layer.enabled: bar.editing && !Demo.reveals(bar.expand(text))
+            layer.effect: DemoBlur {}
 
             onActiveFocusChanged: {
                 if (!activeFocus && bar.editing)

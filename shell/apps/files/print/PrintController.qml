@@ -29,7 +29,7 @@ QtObject {
     property string media: ""
     property var quality: null
 
-    // Started jobs: {"key", "job", "name", "state", "reasons", "error"}.
+    // Started jobs: {"key", "job", "name", "path", "state", "reasons", "error"}.
     property var jobs: []
 
     readonly property bool pagesValid: allPages || PrintNames.validRanges(pages)
@@ -150,6 +150,7 @@ QtObject {
                 "key": key,
                 "job": 0,
                 "name": file.name,
+                "path": file.path,
                 "state": "sending",
                 "reasons": [],
                 "error": ""

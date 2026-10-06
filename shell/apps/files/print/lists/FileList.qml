@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 
 Column {
@@ -45,6 +46,8 @@ Column {
                 font.pixelSize: Theme.fs(14)
                 color: Theme.ink
                 renderType: Theme.textRendering
+                layer.enabled: !Demo.reveals(fileRow.modelData.path)
+                layer.effect: DemoBlur {}
             }
 
             Text {

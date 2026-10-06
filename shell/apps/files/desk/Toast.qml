@@ -1,12 +1,19 @@
 // A short message over the Desk's foot that fades out after a few seconds.
 import QtQuick
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 
 Rectangle {
     id: toast
 
-    function show(text) {
+    // The folder the message is about. Demo mode blurs the message outside
+    // ~/Demo: it may name a file there.
+    property string about: ""
+
+    function show(text, folder) {
         label.text = text;
+        about = folder || "";
         timer.restart();
     }
 
@@ -29,6 +36,8 @@ Rectangle {
         font.pixelSize: Theme.fs(13)
         color: Theme.ink
         renderType: Theme.textRendering
+        layer.enabled: !Demo.reveals(toast.about)
+        layer.effect: DemoBlur {}
     }
 
     Behavior on opacity {

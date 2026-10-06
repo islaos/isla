@@ -1,5 +1,6 @@
 // Small rounded toggle label for picker places, filters and print options.
 import QtQuick
+import qs.apps.files.widgets
 import qs.services.state
 import qs.ui
 
@@ -15,6 +16,8 @@ Rectangle {
     property bool tinted: false
     property bool outline: false
     property real size: 28
+    // Demo mode: blurs the label (a folder's name outside ~/Demo).
+    property bool veiled: false
     readonly property bool hovered: mouse.containsMouse
 
     signal clicked
@@ -51,6 +54,8 @@ Rectangle {
             font.pixelSize: Theme.fs(Math.round(chip.size * 0.45))
             color: chip.on || chip.tinted || chip.outline || chip.hovered ? Theme.ink : Theme.inkDim
             renderType: Theme.textRendering
+            layer.enabled: chip.veiled
+            layer.effect: DemoBlur {}
         }
     }
 

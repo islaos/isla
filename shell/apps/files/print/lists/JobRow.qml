@@ -2,6 +2,8 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.picker
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 import "../print-names.js" as PrintNames
@@ -55,6 +57,8 @@ Rectangle {
             font.weight: Font.Bold
             color: Theme.ink
             renderType: Theme.textRendering
+            layer.enabled: !Demo.reveals(jobRow.modelData.path)
+            layer.effect: DemoBlur {}
         }
         Text {
             width: parent.width

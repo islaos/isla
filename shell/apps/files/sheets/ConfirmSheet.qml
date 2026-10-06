@@ -1,10 +1,13 @@
 // Sheet that asks before an action that cannot be undone, then runs it on confirm.
 import QtQuick
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 
 // Asks before something that cannot be undone (delete forever, empty the
-// trash): ask(title, body, label, action) runs `action` on confirm.
+// trash): ask(title, body, label, action, about) runs `action` on confirm.
+// `about` is the path the texts name, if any: demo mode blurs them when it
+// is outside ~/Demo.
 Sheet {
     id: sheet
 
@@ -12,12 +15,15 @@ Sheet {
     property string body
     property string label: "Delete"
     property var action: null
+    property string about: ""
+    readonly property bool veiled: about !== "" && !Demo.reveals(about)
 
-    function ask(newTitle, newBody, newLabel, newAction) {
+    function ask(newTitle, newBody, newLabel, newAction, newAbout) {
         title = newTitle;
         body = newBody;
         label = newLabel;
         action = newAction;
+        about = newAbout || "";
         open = true;
     }
 
@@ -42,6 +48,8 @@ Sheet {
         font.weight: Font.Bold
         color: Theme.ink
         renderType: Theme.textRendering
+        layer.enabled: sheet.veiled
+        layer.effect: DemoBlur {}
     }
     Text {
         width: parent.width
@@ -51,6 +59,8 @@ Sheet {
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
         renderType: Theme.textRendering
+        layer.enabled: sheet.veiled
+        layer.effect: DemoBlur {}
     }
     Item {
         width: parent.width

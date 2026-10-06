@@ -1,6 +1,7 @@
 // Quick Look's state for the shown entry: its default app, its text and its meta line.
 import QtQuick
 import qs.apps.files
+import qs.services.demo
 import "preview-labels.js" as Labels
 
 QtObject {
@@ -15,6 +16,8 @@ QtObject {
     property string appName: ""
     // readText's answer for `current`.
     property var text: Labels.textAnswer("", "")
+    // Demo mode: `current` lives outside ~/Demo, so its name and preview blur.
+    readonly property bool veiled: current !== null && !Demo.reveals(current.origin || current.path)
 
     // Starts over for `entry`: fresh meta, its default app and, for text,
     // its contents.

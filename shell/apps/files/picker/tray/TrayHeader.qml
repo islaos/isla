@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.picker
+import qs.services.demo
 import qs.services.state
 
 Item {
@@ -38,6 +39,7 @@ Item {
         on: true
         glyph: FileIcons.back
         text: Files.baseName(header.controller.folder)
+        veiled: !Demo.reveals(header.controller.folder)
         onClicked: header.controller.back()
     }
 

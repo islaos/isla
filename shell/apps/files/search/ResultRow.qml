@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import "search-text.js" as SearchText
 
@@ -76,6 +77,9 @@ Item {
             anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2
+            // Demo mode: the name, the place and a content hit's line.
+            layer.enabled: row.hit !== null && !Demo.reveals(row.hit.path)
+            layer.effect: DemoBlur {}
 
             Row {
                 width: parent.width

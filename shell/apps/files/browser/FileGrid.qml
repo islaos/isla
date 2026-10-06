@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Desk's grid view: thumbnail tiles with names, stretched to fill each row, folders taking drops.
 import QtQuick
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 
 // The Desk's grid: thumbnail tiles (FileThumb asks the core for thumbnails
@@ -74,6 +75,8 @@ Item {
             readonly property bool selected: root.desk.selection.paths[entry.path] === true
             readonly property bool current: root.desk.selection.current === index
             readonly property bool renaming: root.desk.rename.path === entry.path
+            // Demo mode: a trashed item counts where it came from.
+            readonly property bool veiled: !Demo.reveals(entry.origin || entry.path)
 
             width: grid.cellWidth
             height: grid.cellHeight
@@ -117,6 +120,8 @@ Item {
                 font.weight: cell.selected ? Font.Medium : Font.Normal
                 color: cell.selected ? Theme.ink : (cell.entry.hidden ? Theme.inkFaint : Theme.inkDim)
                 renderType: Theme.textRendering
+                layer.enabled: cell.veiled
+                layer.effect: DemoBlur {}
             }
 
             // The thumbnail and the name: a left press in the gaps around

@@ -1,6 +1,8 @@
 // Print sheet header: the printer badge, the title, what is being printed and a close button.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -55,6 +57,8 @@ Item {
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
             renderType: Theme.textRendering
+            layer.enabled: header.files.length === 1 && !Demo.reveals(header.files[0].path)
+            layer.effect: DemoBlur {}
         }
     }
 

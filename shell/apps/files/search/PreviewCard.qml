@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -10,6 +11,8 @@ Rectangle {
     id: card
 
     required property SearchModel finder
+    // Demo mode: the selected hit lives outside ~/Demo.
+    readonly property bool veiled: !!finder.current && !Demo.reveals(finder.current.path)
 
     radius: 20
     color: Theme.raised
@@ -44,6 +47,8 @@ Rectangle {
             font.weight: Font.Bold
             color: Theme.ink
             renderType: Theme.textRendering
+            layer.enabled: card.veiled
+            layer.effect: DemoBlur {}
         }
         Text {
             readonly property var current: card.finder.current
@@ -55,6 +60,8 @@ Rectangle {
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
             renderType: Theme.textRendering
+            layer.enabled: card.veiled
+            layer.effect: DemoBlur {}
         }
 
         Item {

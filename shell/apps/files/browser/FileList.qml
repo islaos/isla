@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -192,6 +193,9 @@ Item {
                     font.pixelSize: Theme.fs(14)
                     color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden && !row.selected ? Theme.inkDim : Theme.ink)
                     renderType: Theme.textRendering
+                    // Demo mode: a trashed item counts where it came from.
+                    layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
+                    layer.effect: DemoBlur {}
                 }
 
                 // The glyph and the name: a left press beside them goes to
@@ -220,6 +224,8 @@ Item {
                     font.pixelSize: Theme.fs(12)
                     color: row.selected ? Theme.inkDim : Theme.inkFaint
                     renderType: Theme.textRendering
+                    layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
+                    layer.effect: DemoBlur {}
                 }
 
                 Loader {

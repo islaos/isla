@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.quicklook.body
+import qs.apps.files.widgets
 import qs.services.state
 
 // Quick Look (Space): the file large over its host without leaving it. One
@@ -219,6 +220,11 @@ Item {
                 // The loaded body, untyped: its members (scroll, toggle,
                 // selectedText) depend on the kind.
                 readonly property var shown: item
+
+                // Demo mode: the whole preview (picture, text, pages, the
+                // name on a glyph card) outside ~/Demo.
+                layer.enabled: lookController.veiled
+                layer.effect: DemoBlur {}
 
                 anchors.fill: parent
             }

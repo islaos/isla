@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -9,7 +10,8 @@ import qs.ui
 // offer eject; Trash shows its count. A click asks the sidebar to open the
 // place (`activated`); files dropped on it move there (Shift copies), onto
 // Trash they are trashed. Recent, the scanner and unmounted drives take no
-// drops.
+// drops. In demo mode a drive's or mount's name (a label, a host) blurs;
+// the standard places keep theirs.
 Item {
     id: row
 
@@ -21,6 +23,7 @@ Item {
     readonly property bool takesDrop: place.kind !== "recent" && place.kind !== "scanner" && !dimmed
     // Drives say how full they are under the name.
     readonly property bool showsSpace: (place.kind === "drive" || place.kind === "mount") && place.mounted === true && place.total > 0
+    readonly property bool veiled: (place.kind === "drive" || place.kind === "mount") && !Demo.reveals(place.path)
 
     signal activated
 
@@ -59,6 +62,8 @@ Item {
                 font.weight: row.current ? Font.Medium : Font.Normal
                 color: icon.color
                 renderType: Theme.textRendering
+                layer.enabled: row.veiled
+                layer.effect: DemoBlur {}
             }
             Text {
                 width: parent.width

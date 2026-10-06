@@ -2,17 +2,20 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 
 // Properties of one file or folder from the core's `stat`: kind and MIME
 // type, size (a folder's total comes from `du`, which can take a while and
 // fills in when done), location, dates, permissions, owner, link target.
+// In demo mode the name, the places and the owner blur outside ~/Demo.
 Sheet {
     id: sheet
 
     property var info: null
     property var usage: null
     property string path: ""
+    readonly property bool veiled: !!info && !Demo.reveals(info.origin || info.path)
 
     function show(entry) {
         path = entry.path;
@@ -45,11 +48,13 @@ Sheet {
         if (!i)
             return [];
         const list = [];
+        // In demo mode the places and the owner blur outside ~/Demo.
         const add = (label, value) => {
             if (value !== undefined && value !== null && value !== "")
                 list.push({
                     "label": label,
-                    "value": String(value)
+                    "value": String(value),
+                    "veiled": veiled && ["Location", "Deleted from", "Link to", "Owner"].includes(label)
                 });
         };
         add("Kind", i.dir ? "Folder" : (i.kind.charAt(0).toUpperCase() + i.kind.slice(1)) + (i.mime ? ", " + i.mime : ""));
@@ -100,6 +105,8 @@ Sheet {
                 font.weight: Font.Bold
                 color: Theme.ink
                 renderType: Theme.textRendering
+                layer.enabled: sheet.veiled
+                layer.effect: DemoBlur {}
             }
             Text {
                 text: sheet.info && sheet.info.dir && sheet.info.items >= 0 ? sheet.info.items + (sheet.info.items === 1 ? " item" : " items") : ""
@@ -150,6 +157,8 @@ Sheet {
                 selectionColor: Theme.accent
                 selectedTextColor: Theme.inkOnAccent
                 renderType: Theme.textRendering
+                layer.enabled: field.modelData.veiled
+                layer.effect: DemoBlur {}
             }
         }
     }

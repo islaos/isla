@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -84,6 +85,9 @@ Item {
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkFaint
                 renderType: Theme.textRendering
+                // Demo mode: the folder's name.
+                layer.enabled: toolbar.desk.folder.path !== Files.home && !toolbar.desk.folder.isVirtual && !Demo.reveals(toolbar.desk.folder.path)
+                layer.effect: DemoBlur {}
             }
             MouseArea {
                 id: searchMouse

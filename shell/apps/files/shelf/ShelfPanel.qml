@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -11,7 +12,8 @@ import qs.ui
 // anywhere, kept by the core until cleared. Move or copy them all into the
 // folder on screen, put them on the clipboard for another app (Send),
 // print them. Files dropped on the panel join it; a row dragged onto a
-// folder moves that one file there.
+// folder moves that one file there. In demo mode the names and places of
+// items outside ~/Demo blur, and Move leaves out the folder's name.
 Rectangle {
     id: panel
 
@@ -26,6 +28,7 @@ Rectangle {
     }
     readonly property bool canDrop: !desk.folder.isVirtual && desk.folder.path !== "" && desk.folder.writable
     readonly property string folderName: desk.folder.path === Files.home ? "Home" : Files.baseName(desk.folder.path)
+    readonly property bool folderVeiled: desk.folder.path !== Files.home && !Demo.reveals(desk.folder.path)
 
     function paths() {
         return Files.shelf.map(item => item.path);
@@ -130,6 +133,8 @@ Rectangle {
                 anchors.rightMargin: 4
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 2
+                layer.enabled: !Demo.reveals(row.item.path)
+                layer.effect: DemoBlur {}
 
                 Text {
                     width: parent.width
@@ -210,7 +215,7 @@ Rectangle {
             height: 40
             primary: true
             glyph: FileIcons.move
-            text: "Move " + panel.count + " to " + panel.folderName
+            text: "Move " + panel.count + (panel.folderVeiled ? " here" : " to " + panel.folderName)
             enabled: panel.canDrop
             onClicked: panel.desk.ops.dropShelf(false)
         }

@@ -20,7 +20,7 @@ import "dev-control.js" as Control
 //   auth <state>            unconfigured | signedOut | authorizing | ready
 //   latency <ms>, reduced <bool>, lyricStrip <bool>, lyrics <ok|offline|hang>
 //   open, openOn <screen>, close, present <player|browse|lyrics|keys>, devices <bool>
-//   browse <section>, search <text>, page <kind> <arg>, select <index>
+//   browse <section>, search <text>, page <kind> <arg> (show: "podcast"), select <index>
 //   key <name>              a synthetic key to the view: Down, Return, ctrl+y, shift+Tab, alt+Up, "?"
 //   notice <text> <kind>    info | ok | error
 //   next, previous, playPause   the client's transport (the media keys' path)
@@ -128,8 +128,10 @@ Item {
             Control.view().openSearch(text);
         }
 
+        // `qs ipc` takes "show" as its own subcommand: spell the show page "podcast".
         function page(kind: string, arg: string): string {
-            return Control.answer(Control.call(Control.view().browserView, "openPage", [kind, arg]));
+            const name = kind === "podcast" ? "show" : kind;
+            return Control.answer(Control.call(Control.view().browserView, "openPage", [name, arg]));
         }
 
         function select(index: int): void {

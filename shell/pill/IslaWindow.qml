@@ -7,9 +7,9 @@ import Quickshell.Wayland
 import qs.apps.files
 import qs.apps.files.picker
 import qs.apps.slack
-import qs.apps.slack.calls.invite
 import qs.apps.spotify
 import qs.apps.whatsapp
+import qs.glances.meeting
 import qs.launcher
 import qs.notifications
 import qs.notifications.screen
@@ -154,6 +154,12 @@ PanelWindow {
         opacity: 0.55 * Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
     }
 
+    // A meeting's start: the island breathes an accent ring and glow.
+    MeetingBreath {
+        deck: deck
+        shape: shape
+    }
+
     // The web apps' file picker (WhatsApp's or Slack's): a second body
     // budding under the pill while the page on screen waits for files
     // (its pickRequest). Part of this surface, so the focus grab and the
@@ -201,8 +207,7 @@ PanelWindow {
     IslaShape {
         id: shape
 
-        // Centered, plus the huddle invite's arrival wobble.
-        x: Math.round((win.width - width) / 2) + (huddleInvite.shown ? huddleInvite.wobble : 0)
+        x: Math.round((win.width - width) / 2)
         bodyWidth: motion.width
         bodyHeight: motion.height
         radius: motion.radius
@@ -226,9 +231,9 @@ PanelWindow {
 
             // The states, by priority: the glance pager 0 (always
             // wanted), volume OSD 40, the panel and glance cards 50,
-            // notification banner 90, huddle invite 92, Spotify, WhatsApp,
-            // Slack and Files 95 (never open together), launcher and
-            // screen share picker 100 (the picker closes the launcher).
+            // notification banner 90, Spotify, WhatsApp, Slack and Files
+            // 95 (never open together), launcher and screen share picker
+            // 100 (the picker closes the launcher).
 
             GlancePager {
                 id: pager
@@ -279,14 +284,6 @@ PanelWindow {
                 id: banner
 
                 deck: deck
-                screenName: win.modelData.name
-            }
-
-            // A Slack huddle invite while the Slack view is not on this
-            // monitor (92: over banners, under the app views).
-            HuddleInviteView {
-                id: huddleInvite
-
                 screenName: win.modelData.name
             }
 

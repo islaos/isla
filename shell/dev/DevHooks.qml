@@ -12,4 +12,5 @@ Scope {
     GlancesDev {}
     PanelDev {}
     InputDev {}
+    LiveDev {}
 }

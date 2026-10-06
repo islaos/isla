@@ -3,6 +3,7 @@ pragma Singleton
 // The registry of every glance kind (GlanceDef), by name; each island's Deck composes its carousel from it.
 import QtQuick
 import Quickshell
+import qs.glances.call
 import qs.glances.home
 import qs.glances.kit
 import qs.glances.notification
@@ -13,6 +14,7 @@ import qs.glances.timer
 import qs.glances.media
 import qs.glances.lyrics
 import qs.glances.weather
+import qs.glances.meeting
 
 // One GlanceDef per kind, global; adding a glance is one more line in
 // `defs`. The Deck reads `available`, `liveRank` and the user's order to
@@ -31,7 +33,10 @@ Singleton {
         TimerDoneGlance {},
         MediaGlance {},
         LyricsGlance {},
-        WeatherGlance {}
+        WeatherGlance {},
+        CallGlance {},
+        RingGlance {},
+        MeetingGlance {}
     ]
 
     function def(name): GlanceDef {

@@ -19,8 +19,8 @@ import qs.services.state
 //                                         channel, team}
 //   "isla:huddle:invite-gone:<why>"       the invite left Slack's page: answered,
 //                                         declined or missed
-// The island's views (the pill's huddle slot, the panel's huddle card, the
-// invite activity) read `huddle`, `invite` and `endedAt`, and press Slack's
+// The island's views (the call live glance and its ring in glances/call,
+// the panel's huddle card) read `huddle`, `invite` and `endedAt`, and press Slack's
 // own controls through `action`. A missed invite becomes a notification
 // of its own ("Missed huddle", Open shows Slack; nothing calls back).
 Singleton {

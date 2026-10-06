@@ -1,1 +1,3 @@
 # Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status matched, partial, not matched, unsupported).
+edit-mode	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match
+edit-reorder	partial	extra Letra chip: the user's glance list includes Letra; chips otherwise match

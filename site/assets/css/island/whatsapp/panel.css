@@ -1,14 +1,14 @@
 /* The WhatsApp panel: palette, shared buttons, avatars, badges and the chat list. */
-/* WhatsApp Web inside the pill, as whatsapp/isla.css repaints it: true
-   black shell, the list as a raised card (radius 22, 6 px gap), the accent
-   for unread counts and the open row, the palette's secondary (a deep
-   accent) for outgoing bubbles. Sizes are WhatsApp's own. */
+/* WhatsApp Web inside the pill, as whatsapp/isla.css repaints it from the
+   theme's tokens: the sheet as the shell, the list as a raised card (radius
+   22, 6 px gap), the accent for unread counts and the open row, the accent
+   mixed into the sheet for outgoing bubbles. Sizes are WhatsApp's own. */
 .i-wa {
-  --wa-raised: #1e1e1e;
-  --wa-high: #282828;
-  --wa-out: color-mix(in srgb, var(--accent) 50%, #000);
-  --wa-dim: rgba(255, 255, 255, 0.6);
-  --wa-line: rgba(255, 255, 255, 0.08);
+  --wa-raised: var(--raised);
+  --wa-high: var(--overlay);
+  --wa-out: color-mix(in srgb, var(--accent) 30%, var(--pill));
+  --wa-dim: var(--ink-dim);
+  --wa-line: var(--line);
   font-size: 14px;
 }
 .wa-page {
@@ -19,7 +19,7 @@
   bottom: 10px;
   display: flex;
   overflow: hidden;
-  background: #000;
+  background: var(--pill);
   transform-origin: 50% 0;
 }
 .i-wa button {
@@ -162,10 +162,10 @@
   text-align: left;
 }
 .wa-row-btn:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: var(--fill) !important;
 }
 .wa-row-btn.is-current {
-  background: rgba(var(--accent-rgb), 0.24) !important;
+  background: color-mix(in srgb, var(--accent) 24%, transparent) !important;
 }
 .wa-row {
   display: flex;

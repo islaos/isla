@@ -1,0 +1,185 @@
+/* Lyrics: the rolling line, the Lyrics glance row, its bubble and card; the Lyrics view is in lyrics-view.css. */
+@import url("lyrics-view.css");
+
+/* LyricLine.qml: one line, clipped `--ly-clip` above and below, the in-flow
+   slot sizing it; the next line rolls in `--ly-roll` from below. */
+.i-ly-line {
+  --ly-clip: 4px;
+  position: relative;
+  display: inline-flex;
+  min-width: 40px;
+  max-width: var(--ly-max, 360px);
+  margin: calc(-1 * var(--ly-clip)) 0;
+  padding: var(--ly-clip) 0;
+  overflow: hidden;
+}
+.i-ly-slot {
+  display: block;
+  max-width: var(--ly-max, 360px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    transform 300ms var(--out-cubic),
+    opacity 260ms var(--out-cubic);
+}
+.i-ly-slot.is-out {
+  position: absolute;
+  left: 0;
+  top: var(--ly-clip);
+  opacity: 0;
+}
+.i-ly-slot.is-above {
+  transform: translateY(calc(-1 * var(--ly-roll, 14px)));
+}
+.i-ly-slot.is-below {
+  opacity: 0;
+  transform: translateY(var(--ly-roll, 14px));
+  transition: none;
+}
+.i-ly-slot.is-wait {
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+.i-ly-slot.is-wait .ig {
+  margin-right: 6px;
+  font-size: 0.87em;
+}
+.i-ly-pill {
+  --ly-max: 360px;
+  --ly-roll: 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 18px;
+}
+.i-ly-bubble {
+  --ly-max: 380px;
+  --ly-roll: 15px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.i-ly-strip {
+  --ly-max: 486px;
+  --ly-roll: 14px;
+  flex: 1;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* LyricsRow.qml: 32 tall, padding 0 14, the accent microphone then the line. */
+.i-ly-row,
+.i-ly-mini {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 32px;
+  white-space: nowrap;
+}
+.i-ly-row {
+  gap: 8px;
+  padding: 0 14px;
+}
+.i-ly-mini {
+  display: inline-flex;
+  gap: 7px;
+}
+.i-ly-mic {
+  color: var(--accent);
+  font-size: 15px;
+}
+.i-ly-mini .i-ly-mic {
+  font-size: 13px;
+}
+
+/* LyricsCard.qml: 420 wide, the head, five lines, the source. */
+.i-lyc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 6px;
+}
+.i-lyc-titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.i-lyc-titles b {
+  font-size: 15px;
+  line-height: 19px;
+}
+.i-lyc-titles span {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--ink-dim);
+}
+.i-lyc-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-dim);
+  font-size: 16px;
+  cursor: pointer;
+}
+.i-lyc-close:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+.i-lyc-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.i-lyc-pane {
+  height: 132px;
+  margin: 6px 14px 10px;
+  overflow: hidden;
+}
+.i-lyc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 300ms var(--out-cubic);
+}
+.i-lyc-line {
+  height: 21px;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 300ms var(--out-cubic);
+}
+.i-lyc-line.is-now {
+  height: 24px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+/* LyricLines.qml footer: the source, 11.5 px faint. */
+.i-ly-source {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 14px;
+  color: var(--ink-faint);
+}
+.i-lyc > .i-ly-source {
+  padding: 0 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .i-ly-slot,
+  .i-lyc-list,
+  .i-lyc-line,
+  .i-lyv-line {
+    transition: none;
+  }
+}

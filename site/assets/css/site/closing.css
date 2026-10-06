@@ -4,7 +4,7 @@
 
 .built {
   padding: 96px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--page-line);
 }
 .built h2 {
   font-size: 36px;
@@ -26,61 +26,12 @@
   margin-top: 8px;
   color: var(--text-dim);
 }
-.fact-spring {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 16px 64px;
-  align-items: start;
-  margin-top: 32px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
-}
-.fact-spring h3,
-.fact-spring p {
-  grid-column: 1;
-}
-.fact-spring p {
-  max-width: 480px;
-  margin-top: 0;
-}
-.graph {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #000;
-}
-.graph canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 640 / 300;
-}
-.graph-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-}
-.graph-bar .hz {
-  background: #141414;
-}
-.graph-readout {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-}
 
 /* ------------------------------------------------------------------ outro */
 
 .outro {
   padding: 96px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--page-line);
   text-align: center;
 }
 .outro h2 {
@@ -96,7 +47,7 @@
 }
 .foot {
   padding: 32px 0 48px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--page-line);
   font-size: 14px;
   line-height: 20px;
   color: var(--text-faint);

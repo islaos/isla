@@ -1,0 +1,113 @@
+/* Glance rows, Home's expanded and flash forms, bubble minis and the ring; the cards come from cards.css. */
+@import url("cards.css");
+@import url("cards-live.css");
+
+.g-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.g-row .ig {
+  font-size: 15px;
+}
+.g-row b {
+  font-weight: 700;
+}
+.g-tnum {
+  font-variant-numeric: tabular-nums;
+}
+.g-clip {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g-row-timer {
+  padding: 0 14px 0 10px;
+}
+.g-row-timer .ig:last-child {
+  font-size: 13px;
+}
+.g-row-media {
+  padding: 0 12px 0 8px;
+}
+.g-row-media .g-clip.i-dim {
+  max-width: 110px;
+}
+.g-paused i {
+  animation-play-state: paused;
+}
+
+/* Home: the expanded pill (modules 10 px apart, 3 px dots between) and
+   the workspace flash (the strip and the clock). */
+.g-home-exp {
+  gap: 10px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.g-mod {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.g-mod-status {
+  gap: 8px;
+  color: var(--ink-dim);
+}
+.g-sep {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.g-home-flash {
+  gap: 14px;
+  padding: 0 16px 0 8px;
+  font-size: 14px;
+}
+
+/* A bubble's parked content: 32 tall, anchored at the edge facing the pill. */
+.g-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.g-mini .ig {
+  font-size: 14px;
+}
+
+/* Ring.qml: a faint track and an accent arc emptying clockwise. */
+.g-ring {
+  flex: none;
+  transform: rotate(-90deg);
+}
+.g-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+.g-ring-lg circle {
+  stroke-width: 2.6;
+}
+.g-ring-track {
+  stroke: var(--fill-hover);
+}
+.g-ring-arc {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray 400ms var(--out-cubic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-ring-arc {
+    transition: none;
+  }
+}

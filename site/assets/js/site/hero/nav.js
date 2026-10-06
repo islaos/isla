@@ -12,13 +12,15 @@
     if (mode === 'nav') {
       tour.token++;
       clearTimeout(tour.timer);
-      tour.hovering = false;
       if (document.activeElement === hero.launcher.input) hero.launcher.input.blur();
       top.show('nav');
       topHost.setAttribute('aria-label', 'Isla, page sections');
     } else {
       topHost.setAttribute('aria-label', 'Isla, live recreation');
-      top.show(tour.manual && !tour.playing ? (tour.manual === 'music' ? 'compact' : tour.manual) : 'compact');
+      // Back in the hero: the glance or state picked by hand, else the clock.
+      const manual = tour.manual && !tour.playing ? tour.manual : 'compact';
+      if (manual === 'glances') hero.glanceTo(tour.glance);
+      else top.show(manual === 'music' ? 'compact' : manual);
       if (tour.playing) {
         tour.step = 0;
         runStep();

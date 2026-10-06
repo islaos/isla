@@ -10,12 +10,24 @@ All paths below are relative to `site/`.
 
 - `index.html`, `assets/`: the page. `assets/js/island/` (with
   `assets/css/island.css` and its partials in `assets/css/island/`) recreates the
-  pill and its states; `assets/js/files/` (with `assets/css/files.css` and
+  pill and its states: the shared views in `views/`, and one folder per
+  part of the shell (`glances/` the glance rows and cards, `deck/` the
+  carousel with its bubbles, quick actions and edit mode, `notify/`,
+  `calendar/`, `music/`, `slack/`, `whatsapp/`), each glance registered in
+  `Isla.Glances`; `themes/` (css only) holds the scoped Light, Noctalia
+  and custom themes. `assets/js/files/` (with `assets/css/files.css` and
   its partials in `assets/css/files/`) recreates Isla Files and the
   WhatsApp picker on sample files;
   `assets/js/site/` wires the page (helpers and sample data, the hero
-  island, one script per feature stage, the spring graph), styled by
-  `assets/css/site.css` and its partials in `assets/css/site/`.
+  island, one script per feature stage in `stages/` and `demos/`, the
+  spring graph), styled by `assets/css/site.css` and its partials in
+  `assets/css/site/`. All people, events, songs and lyrics in the sample
+  data are invented.
+- The film slot (`#film`): the poster is `art/cover-1600x900.png`. To show
+  a screen recording of the real shell, put the video under `assets/` and
+  set its path in the figure's `data-video` (and `data-video-type` if it
+  is not mp4); `demos/film.js` loads it lazily as a muted loop, never
+  autoplays it under reduced motion, and pauses it off screen.
 - `assets/img/icons/`: tiles from the Isla icon theme, used by the app
   buttons and the icon row.
 - `assets/img/logo/`: the mark (master and the 16, 32 and 48 px

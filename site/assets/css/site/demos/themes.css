@@ -1,0 +1,178 @@
+/* The themes demo's page styles: a screen whose wallpaper follows the mode, then the controls and the theme file under it. */
+.stage-themes {
+  --screen: 560px;
+  --m: 1;
+  min-height: 0;
+  padding-top: calc(var(--screen) * var(--m));
+}
+/* The screen the island hangs in: a dark wallpaper, or a light one when
+   the island is light (a light theme on a light desktop). */
+.stage-themes .desk {
+  bottom: auto;
+  height: calc(var(--screen) * var(--m));
+  background-color: #23262d;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.16));
+  transition: background-color 360ms var(--ease);
+}
+.stage-themes[data-mode='light'] .desk {
+  background-color: #dde1e8;
+}
+.stage-themes .win {
+  transition:
+    background-color 360ms var(--ease),
+    border-color 360ms var(--ease);
+}
+.stage-themes[data-mode='light'] .win {
+  border-color: rgba(16, 24, 40, 0.08);
+  background: #f6f7f9;
+}
+.stage-themes[data-mode='light'] .win::before {
+  background: rgba(16, 24, 40, 0.08);
+}
+
+/* The controls cover the screen's bottom edge, so a large island runs
+   under them as it would off the bottom of a small monitor. */
+.stage-themes figcaption {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px 24px;
+  padding: 20px;
+  border-top: 1px solid var(--page-line);
+  background: var(--stage);
+}
+.th-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.th-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.th-label {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.th-hint,
+.th-readout,
+.th-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-faint);
+}
+.th-status.is-bad {
+  color: var(--signal);
+}
+
+/* Segments and chips: radio groups after the settings card's controls. */
+.th-seg,
+.th-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.th-seg {
+  align-self: flex-start;
+  padding: 3px;
+  border-radius: 9999px;
+  background: #181818;
+}
+.th-seg button,
+.th-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 9999px;
+  font: 500 14px/20px 'Instrument Sans', sans-serif;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease),
+    box-shadow 300ms var(--ease);
+}
+.th-seg button {
+  padding: 4px 12px;
+  background: none;
+}
+.th-chips button {
+  padding: 5px 12px 5px 6px;
+  background: #2e2e2e;
+}
+.th-seg button:hover,
+.th-chips button:hover {
+  color: var(--text);
+  background: #383838;
+}
+.th-seg button[aria-checked='true'] {
+  background: #000;
+  color: var(--text);
+}
+.th-chips button[aria-checked='true'] {
+  background: rgba(var(--accent-rgb), 0.18);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--text);
+}
+.th-seg button:focus-visible,
+.th-chips button:focus-visible,
+.th-code:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The theme file. */
+.th-file {
+  gap: 8px;
+}
+.th-file .link-btn {
+  align-self: flex-start;
+}
+.th-code {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 236px;
+  padding: 12px 14px;
+  border: 1px solid var(--page-line);
+  border-radius: 12px;
+  background: #121212;
+  color: var(--text);
+  font: 13px/18px ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  tab-size: 2;
+  resize: vertical;
+}
+.th-code[aria-invalid='true'] {
+  border-color: var(--signal);
+}
+
+.th-sizes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--page-line);
+}
+
+@media (max-width: 760px) {
+  .stage-themes figcaption {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-themes .desk,
+  .stage-themes .win,
+  .th-seg button,
+  .th-chips button {
+    transition-duration: 140ms;
+  }
+}

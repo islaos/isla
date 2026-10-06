@@ -150,41 +150,101 @@
   background: var(--ink);
 }
 
-.i-tray,
+.i-tray {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 20px;
+  background: var(--raised);
+  box-sizing: border-box;
+}
+.i-tray-apps {
+  display: flex;
+  gap: 2px;
+  font-size: 18px;
+}
+.i-tray-apps > .ig,
+.i-tray-app {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+/* Brand colors, pulled toward the ink so they read on a light sheet too. */
+.i-tray-slack {
+  color: color-mix(in srgb, #36c5f0 55%, var(--ink));
+}
+.i-tray-spotify {
+  color: color-mix(in srgb, #1ed760 55%, var(--ink));
+}
+
+/* NotificationHistory.qml: a 40 px header, then rows of 52 px. */
 .i-history {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px 6px;
+  border-radius: 20px;
+  background: var(--raised);
+}
+.i-h-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 40px;
-  border-radius: 20px;
-  background: var(--fill);
-  box-sizing: border-box;
-}
-.i-tray {
-  padding: 0 12px 0 14px;
-}
-.i-tray-apps,
-.i-tray-sys {
-  display: flex;
-  gap: 14px;
-  font-size: 16px;
-}
-.i-tray-sys {
-  font-size: 14px;
-  gap: 18px;
-}
-.i-tray-slack {
-  color: #36c5f0;
-}
-.i-tray-spotify {
-  color: #1ed760;
-}
-.i-history {
-  padding: 0 14px 0 16px;
+  padding-left: 10px;
   font-size: 13px;
+  color: var(--ink-dim);
+}
+.i-h-buttons {
+  display: flex;
+  gap: 4px;
+}
+.i-h-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+.i-h-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 10px 0 4px;
+}
+.i-h-pic {
+  width: 32px;
+  height: 32px;
+}
+.i-h-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.i-h-text b {
+  font-size: 13px;
+}
+.i-h-text span,
+.i-h-empty {
+  font-size: 12px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.i-h-empty {
+  padding: 0 0 8px 10px;
   color: var(--ink-faint);
 }
-.i-history .ig {
-  color: var(--ink);
-  font-size: 14px;
+.i-h-time {
+  align-self: start;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-faint);
 }

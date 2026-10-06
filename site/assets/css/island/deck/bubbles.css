@@ -1,0 +1,151 @@
+/* Bubbles beside the pill, their goo neck, and the card a bubble grows into in place. */
+.dk-goo-layer,
+.dk-blayer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.dk-goo {
+  position: absolute;
+  left: -1000px;
+  top: -100px;
+  width: 2000px;
+  height: 800px;
+  overflow: visible;
+  pointer-events: none;
+}
+.dk-goo rect,
+.dk-goo path {
+  fill: var(--pill);
+}
+
+.dk-bub {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 32px;
+  font-family: 'Isla Heros', 'TeX Gyre Heros', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.dk-bub:focus {
+  outline: none;
+}
+.dk-bub:focus-visible .dk-bub-body {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dk-bub.is-grabbing,
+.dk-bub.is-grabbing * {
+  cursor: grabbing;
+}
+.dk-bub.is-card {
+  cursor: default;
+}
+.dk-bub .isla-shoulder {
+  position: absolute;
+  top: 0;
+}
+.dk-bub .isla-shoulder-l {
+  left: -9px;
+}
+.dk-bub .isla-shoulder-r {
+  right: -9px;
+}
+
+/* Shoulders facing the pill shrink to 4 px so the two fillets meet. */
+.dk-bub .dk-small.isla-shoulder {
+  width: 4px;
+  height: 4px;
+}
+.dk-bub .isla-shoulder-l.dk-small {
+  left: -4px;
+  background: radial-gradient(circle at 0 100%, transparent 3.6px, var(--pill) 4.2px);
+}
+.dk-bub .isla-shoulder-r.dk-small {
+  right: -4px;
+  background: radial-gradient(circle at 100% 100%, transparent 3.6px, var(--pill) 4.2px);
+}
+.dk-has-r .dk-isla > .isla-shoulder-r {
+  width: 4px;
+  height: 4px;
+  margin-right: 5px;
+  background: radial-gradient(circle at 100% 100%, transparent 3.6px, var(--pill) 4.2px);
+}
+.dk-has-l .dk-isla > .isla-shoulder-l {
+  width: 4px;
+  height: 4px;
+  margin-left: 5px;
+  background: radial-gradient(circle at 0 100%, transparent 3.6px, var(--pill) 4.2px);
+}
+
+.dk-bub-body {
+  --shadow: 0;
+  position: relative;
+  height: 32px;
+  min-width: 32px;
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+  background: var(--pill);
+  box-shadow: 0 8px 28px rgba(var(--shadow-rgb), var(--shadow));
+  white-space: nowrap;
+}
+
+/* The parked content, anchored at the edge facing the pill. */
+.dk-bub-mini {
+  position: absolute;
+  top: 0;
+  height: 32px;
+  transition:
+    opacity 300ms var(--out-cubic) 120ms,
+    filter 300ms var(--out-cubic) 120ms,
+    transform 300ms var(--out-cubic) 120ms;
+}
+.dk-bub-mini > * {
+  opacity: var(--bub-ink, 1);
+}
+.dk-bub-body.is-r .dk-bub-mini,
+.dk-bub-body.is-r .dk-bcard {
+  left: 0;
+  transform-origin: 0 0;
+}
+.dk-bub-body.is-l .dk-bub-mini,
+.dk-bub-body.is-l .dk-bcard {
+  right: 0;
+  transform-origin: 100% 0;
+}
+.dk-bub.is-card .dk-bub-mini {
+  opacity: 0;
+  filter: blur(7px);
+  transform: scale(0.94);
+  pointer-events: none;
+  transition:
+    opacity 130ms var(--in-quad),
+    filter 130ms var(--in-quad),
+    transform 130ms var(--in-quad);
+}
+.dk-bcard {
+  position: absolute;
+  top: 0;
+  white-space: normal;
+}
+.dk-bcard-view {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-bub-mini,
+  .dk-bub.is-card .dk-bub-mini {
+    filter: none;
+    transform: none;
+    transition: opacity 140ms linear;
+  }
+}

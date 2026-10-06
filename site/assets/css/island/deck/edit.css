@@ -1,0 +1,122 @@
+/* Edit mode: a 56 px row of jiggling chips, each with an eye to hide its glance, and Done. */
+.dk-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  height: 56px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.dk-chips {
+  display: flex;
+  gap: 6px;
+}
+.dk-chip {
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 220ms var(--out-cubic);
+}
+.dk-chip[data-kind='home'] {
+  cursor: default;
+}
+.dk-chip:focus {
+  outline: none;
+}
+.dk-chip:focus-visible .dk-chip-in {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.dk-chip.is-lifted {
+  z-index: 2;
+  cursor: grabbing;
+  transition: none;
+}
+.dk-chip-in {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 5px 0 11px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 13px;
+  animation: dk-jiggle 250ms ease-in-out infinite alternate;
+}
+.dk-chip:nth-child(2n) .dk-chip-in {
+  animation-delay: -125ms;
+}
+.dk-chip[data-kind='home'] .dk-chip-in {
+  padding-right: 12px;
+}
+.dk-chip-ico {
+  font-size: 15px;
+}
+.dk-chip.is-hidden .dk-chip-in {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--fill-hover);
+}
+.dk-chip.is-hidden .dk-chip-ico,
+.dk-chip.is-hidden b {
+  opacity: 0.38;
+}
+.dk-chip.is-lifted .dk-chip-in {
+  animation: none;
+  transform: scale(1.08) translateY(1px);
+  background: var(--fill-hover);
+  box-shadow: 0 6px 16px rgba(var(--shadow-rgb), 0.55);
+}
+.dk-eye {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 15px;
+  cursor: pointer;
+}
+.dk-eye:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+.dk-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 11px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dk-done:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@keyframes dk-jiggle {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-chip {
+    transition: none;
+  }
+  .dk-chip-in {
+    animation: none;
+  }
+}

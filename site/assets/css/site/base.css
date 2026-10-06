@@ -17,6 +17,8 @@
 :root {
   --page: var(--desk);
   --line-strong: var(--role-outline);
+  /* The page's hairline: the island's own --line (the shell's token) is stronger. */
+  --page-line: rgba(255, 255, 255, 0.09);
   --text: var(--ink);
   /* The tokens' --ink-dim and --ink-faint: the island shadows those names with the shell's own. */
   --text-dim: rgba(255, 255, 255, 0.66);

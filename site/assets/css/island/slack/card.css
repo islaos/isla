@@ -1,0 +1,182 @@
+/* The call card: the head with the Slack tile, the people on a raised group and the round controls. */
+.i-call-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 420px;
+  padding: 14px 12px 12px;
+  white-space: nowrap;
+}
+.i-call :is(button):focus-visible,
+.i-call-card button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* LiveHead.qml: 48 tall, padding 0 4, gap 12; title 16 bold, state 13. */
+.i-ch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 4px;
+}
+.i-ch .i-appicon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.i-ch-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.i-ch-text b {
+  font-size: 16px;
+}
+.i-ch-sub {
+  font-size: 13px;
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+.i-ch-sub.is-dim {
+  color: var(--ink-dim);
+}
+.i-ch-fold {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-dim);
+  font-size: 16px;
+  cursor: pointer;
+}
+.i-ch-fold:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+
+/* The people: raised, radius 22, padding 14 6 12, four columns. */
+.i-cpeople {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 14px 6px 12px;
+  border-radius: 22px;
+  background: var(--raised);
+}
+.i-cp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.i-cp-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--raised);
+}
+.is-speaking .i-cp-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: i-speak 1.2s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+}
+@keyframes i-speak {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--success) 50%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--success) 0%, transparent);
+  }
+}
+.i-cp-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-dim);
+}
+.is-speaking .i-cp-name {
+  color: var(--ink);
+}
+
+/* CallControls.qml: spaced around; CallControl.qml: a 52 px face, gap 6, 12 px caption. */
+.i-ccontrols {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding-top: 4px;
+}
+.i-cc {
+  --face: var(--fill);
+  --face-hover: var(--fill-hover);
+  --glyph: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.i-cc.is-on {
+  --face: var(--ink);
+  --face-hover: color-mix(in srgb, var(--ink) 88%, var(--pill));
+  --glyph: var(--pill);
+}
+.i-cc.is-off {
+  --face: color-mix(in srgb, var(--danger) 18%, transparent);
+  --face-hover: color-mix(in srgb, var(--danger) 28%, transparent);
+  --glyph: var(--danger);
+}
+.i-cc.is-danger {
+  --face: var(--danger);
+  --face-hover: color-mix(in srgb, var(--danger) 88%, var(--pill));
+  --glyph: var(--pill);
+}
+.i-cc-face {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--face);
+  color: var(--glyph);
+  font-size: 21px;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    transform 120ms var(--out-cubic);
+}
+.i-cc-face:hover {
+  background: var(--face-hover);
+}
+.i-cc-face:active {
+  transform: scale(0.96);
+}
+.i-cc-label {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-speaking .i-cp-ring::before {
+    animation: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 45%, transparent);
+  }
+}

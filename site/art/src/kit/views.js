@@ -57,7 +57,7 @@
       (playing ? `<span class="vr-w">${wave()}</span>` : '') +
       '</div>',
     peek: () =>
-      `<div class="vp"><span>${cover(38)}</span><span class="vp-t"><b>Let It Happen</b><span>Tame Impala</span></span><span>${wave()}</span></div>`,
+      `<div class="vp"><span>${cover(38)}</span><span class="vp-t"><b>Slow Current</b><span>Marrow Bay</span></span><span>${wave()}</span></div>`,
     notification: () =>
       `<div class="vn"><span>${icon('slack', 40)}</span><div class="vn-main">` +
       '<div class="vn-h"><b>Release channel</b><span class="vn-badge">+2</span><span class="vn-time">now</span></div>' +
@@ -67,12 +67,12 @@
       `<div class="vl"><div class="vl-s">${g('magnify')}<span>s</span><i class="caret"></i></div>${ROWS.map(row).join('')}</div>`,
     app: () =>
       `<div class="va"><div class="va-top">${cover(112)}<div class="va-meta">` +
-      `<span class="va-src">${g('spotify', 'c-spotify')} Spotify</span><b>Let It Happen</b><span>Tame Impala</span><em>Currents</em></div>` +
+      `<span class="va-src">${g('spotify', 'c-spotify')} Spotify</span><b>Slow Current</b><span>Marrow Bay</span><em>Low Tide</em></div>` +
       `${g('heart', 'va-heart')}</div>` +
-      '<div class="va-prog"><span>1:15</span><i class="bar"><i style="width:16%"></i></i><span>-6:32</span></div>' +
+      '<div class="va-prog"><span>1:15</span><i class="bar"><i style="width:26%"></i></i><span>-3:32</span></div>' +
       `<div class="va-ctl">${g('shuffle')}${g('prev')}<b class="va-play">${G.pause}</b>${g('next')}${g('repeat')}</div>` +
-      '<div class="va-q"><em>Up next</em><span><b>Nangs</b>Tame Impala<i>1:47</i></span>' +
-      "<span><b>The Moment</b>Tame Impala<i>4:15</i></span><span><b>Yes I'm Changing</b>Tame Impala<i>4:30</i></span></div></div>",
+      '<div class="va-q"><em>Up next</em><span><b>Paper Lanterns</b>Marrow Bay<i>3:38</i></span>' +
+      '<span><b>Harbour Lights</b>Tidewater<i>4:01</i></span><span><b>North Wall</b>Marrow Bay<i>4:30</i></span></div></div>',
   };
   const VIEW_OF = { rest: () => V.rest(false), music: () => V.rest(true) };
   const view = (name) => (VIEW_OF[name] || V[name])();

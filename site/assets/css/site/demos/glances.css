@@ -1,0 +1,54 @@
+/* The glances demo's stage: room for an open card and bubbles, and the hint chips that double as buttons. */
+.stage-glances {
+  min-height: calc(520px * var(--s) + 140px);
+}
+.glance-caption {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.glance-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #181818;
+}
+.glance-hints button {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: var(--text);
+  font: 500 14px/20px 'Instrument Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease);
+}
+.glance-hints small {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.glance-hints button:hover {
+  background: #262626;
+}
+.glance-hints button:focus-visible {
+  outline: 2px solid var(--lagoon);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px) {
+  .stage-glances {
+    min-height: calc(520px * var(--s) + 230px);
+  }
+  .glance-hints small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glance-hints button {
+    transition: none;
+  }
+}

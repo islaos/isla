@@ -1,0 +1,120 @@
+/* The Slack view's frame: the inset page, avatars, the top bar and Slack's tab rail. */
+.sk-app {
+  box-sizing: border-box;
+  padding: 4px 10px 10px;
+}
+.sk-page {
+  position: relative;
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sk-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 0.28);
+  background: color-mix(in srgb, var(--tone) 72%, var(--pill));
+  color: var(--ink);
+  font-size: calc(var(--size) * 0.38);
+  font-weight: 700;
+}
+
+/* The top bar (40): history, the search pill, your avatar. */
+.sk-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 4px 0 14px;
+}
+.sk-top-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--ink-dim);
+}
+.sk-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 470px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.sk-top-end {
+  margin-left: auto;
+}
+.sk-av.is-me {
+  box-shadow: 0 0 0 2px var(--pill), 0 0 0 3.5px var(--accent);
+}
+
+/* Slack's tab rail (56), the sidebar card (280) and the channel. */
+.sk-body {
+  display: grid;
+  grid-template-columns: 56px 280px minmax(0, 1fr);
+  gap: 0 8px;
+  min-height: 0;
+}
+.sk-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+.sk-ws {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+.sk-rail-tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 18px;
+  color: var(--ink-dim);
+}
+.sk-rail-tab.is-on {
+  background: var(--fill-hover);
+  color: var(--ink);
+}
+.sk-rail-tab.has-dot::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--pill);
+}
+.sk-rail-gap {
+  flex: 1;
+}
+.sk-rail-plus {
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--fill);
+}

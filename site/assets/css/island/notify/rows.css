@@ -1,0 +1,110 @@
+/* The temporary Notification row with its life ring, and the Pending row (gestures SPEC 5). */
+
+.i-ng,
+.i-pg {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+}
+
+/* NotificationRow.qml: 56 / 26, padding 0 16 0 10, gap 12. */
+.i-ng {
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px 0 10px;
+}
+.i-ng .i-appicon,
+.i-ng-chip {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.i-ng-chip {
+  display: grid;
+  place-items: center;
+  width: var(--size, 36px);
+  height: var(--size, 36px);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--accent);
+  font-size: 18px;
+}
+.i-ng-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.i-ng-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.i-ng-head b {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.i-ng-app {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.i-ng-body {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.i-ng-now {
+  padding-left: 4px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* LifeRing.qml: 18 px, stroke 2.5, emptying clockwise from the top. */
+.i-life {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke-width: 2.5;
+}
+.i-life-track {
+  stroke: var(--fill-hover);
+}
+.i-life-arc {
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+}
+
+/* PendingRow.qml: 32 / 16, padding 0 14, gap 8, the word 3 px closer. */
+.i-pg {
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+}
+.i-pg-bell {
+  font-size: 15px;
+  color: var(--accent);
+}
+.i-pg-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.i-pg-word {
+  margin-left: -3px;
+  font-size: 14px;
+}

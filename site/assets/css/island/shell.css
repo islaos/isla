@@ -18,17 +18,27 @@
 }
 
 /* The accent defaults to Laguna with Abyss on it (the brand's primary and
-   on_primary); palette.js replaces both when a theme swatch is picked. */
+   on_primary). The rest is the shell's Dark theme as derive.js computes it
+   (docs/themes.md): every island view reads these tokens, never literal
+   colors, so a scoped theme (the themes demo) recolors all of it. */
 :root {
   --accent: #49a2fe;
   --accent-rgb: 73, 162, 254;
   --on-accent: #031020;
   --ink: #ffffff;
-  --ink-dim: rgba(255, 255, 255, 0.6);
-  --ink-faint: rgba(255, 255, 255, 0.34);
-  --fill: rgba(255, 255, 255, 0.09);
-  --fill-hover: rgba(255, 255, 255, 0.15);
+  --ink-dim: #bfbfbf;
+  --ink-faint: #9b9b9b;
+  --fill: rgba(255, 255, 255, 0.12);
+  --fill-hover: rgba(255, 255, 255, 0.17);
   --pill: #000000;
+  --raised: #1f1f1f;
+  --overlay: #323232;
+  --line: rgba(255, 255, 255, 0.14);
+  --success: #5ccf8f;
+  --danger: #f66d74;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-strength: 1;
+  --rest-shadow: 0 0 0 transparent;
   --out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
   --in-quad: cubic-bezier(0.11, 0, 0.5, 0);
 }
@@ -53,7 +63,9 @@
   position: relative;
   overflow: hidden;
   background: var(--pill);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, var(--shadow));
+  box-shadow:
+    0 8px 28px rgba(var(--shadow-rgb), calc(var(--shadow) * var(--shadow-strength))),
+    var(--rest-shadow);
   cursor: default;
 }
 

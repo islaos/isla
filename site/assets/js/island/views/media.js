@@ -4,7 +4,7 @@
 
   const { h, glyph, rv, art } = window.Isla;
 
-  const DEFAULT_TRACK = { title: 'Let It Happen', artist: 'Tame Impala', tone: '#4a5a2c', pos: 75, len: 467 };
+  const DEFAULT_TRACK = { title: 'Slow Current', artist: 'Marrow Bay', tone: '#4a5a2c', pos: 75, len: 287 };
   const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
   function mediaCard(track, delay) {

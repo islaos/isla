@@ -1,0 +1,28 @@
+/* Scoped island themes (Light, the Noctalia palettes, the crossfade) and the Island settings card the themes demo shows. */
+@import url("crossfade.css");
+@import url("noctalia.css");
+@import url("settings.css");
+
+/* Light (builtins.js): everything light, the resting pill included, set off
+   the wallpaper by a soft shadow; ink #474962 darkened to 9:1 and Laguna to
+   4.5:1 on every light surface. Dark is the island's own :root. Theme files
+   (Dusk) are derived live by the themes demo as inline properties. */
+.isla-theme-light {
+  --pill: #eff1f5;
+  --raised: #e5e7ed;
+  --overlay: #f9fafc;
+  --ink: #333547;
+  --ink-dim: #4b4d5d;
+  --ink-faint: #5f606f;
+  --fill: rgba(51, 53, 71, 0.07);
+  --fill-hover: rgba(51, 53, 71, 0.11);
+  --line: rgba(51, 53, 71, 0.13);
+  --accent: #0160c2;
+  --accent-rgb: 1, 96, 194;
+  --on-accent: #ffffff;
+  --success: #1a7048;
+  --danger: #c40e35;
+  --shadow-rgb: 16, 24, 40;
+  --shadow-strength: 0.33;
+  --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
+}

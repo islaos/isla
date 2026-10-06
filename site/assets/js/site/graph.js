@@ -7,7 +7,7 @@
   const { $, $$ } = S;
   const canvas = $('#spring-graph');
   const readout = $('#graph-readout');
-  let hz = 155;
+  let hz = 240;
 
   function simulate(response, damping, rate) {
     // Height spring, 32 px (compact) to 342 px (launcher), sampled per frame.

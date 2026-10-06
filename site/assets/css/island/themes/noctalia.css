@@ -1,0 +1,115 @@
+/* The Noctalia theme on three invented desktop palettes, dark and light: the palette's own roles, text corrected to AA (shell derive.js). */
+.isla-theme-noctalia[data-palette='heather'][data-mode='dark'] {
+  --pill: #2a2433;
+  --raised: #332c3d;
+  --overlay: #3d3548;
+  --ink: #f5f1f9;
+  --ink-dim: #c9bfd6;
+  --ink-faint: #a7a0b1;
+  --fill: rgba(245, 241, 249, 0.12);
+  --fill-hover: rgba(245, 241, 249, 0.17);
+  --line: rgba(245, 241, 249, 0.14);
+  --accent: #c8a6ff;
+  --accent-rgb: 200, 166, 255;
+  --on-accent: #2e1a4d;
+  --success: #5ccf8f;
+  --danger: #ffb4ab;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-strength: 1;
+  --rest-shadow: 0 0 0 transparent;
+}
+.isla-theme-noctalia[data-palette='heather'][data-mode='light'] {
+  --pill: #f8f2fb;
+  --raised: #efe8f3;
+  --overlay: #e8e0ed;
+  --ink: #1f1a24;
+  --ink-dim: #4b4453;
+  --ink-faint: #67606e;
+  --fill: rgba(31, 26, 36, 0.07);
+  --fill-hover: rgba(31, 26, 36, 0.11);
+  --line: rgba(31, 26, 36, 0.13);
+  --accent: #754fb7;
+  --accent-rgb: 117, 79, 183;
+  --on-accent: #ffffff;
+  --success: #1a7048;
+  --danger: #ba1a1a;
+  --shadow-rgb: 16, 24, 40;
+  --shadow-strength: 0.33;
+  --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
+}
+.isla-theme-noctalia[data-palette='fjord'][data-mode='dark'] {
+  --pill: #1d2528;
+  --raised: #252f33;
+  --overlay: #2e393e;
+  --ink: #eff4f5;
+  --ink-dim: #bfc8cb;
+  --ink-faint: #96a4a7;
+  --fill: rgba(239, 244, 245, 0.12);
+  --fill-hover: rgba(239, 244, 245, 0.17);
+  --line: rgba(239, 244, 245, 0.14);
+  --accent: #7fd0dc;
+  --accent-rgb: 127, 208, 220;
+  --on-accent: #00363d;
+  --success: #5ccf8f;
+  --danger: #ffb4ab;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-strength: 1;
+  --rest-shadow: 0 0 0 transparent;
+}
+.isla-theme-noctalia[data-palette='fjord'][data-mode='light'] {
+  --pill: #f4fafb;
+  --raised: #e9f1f2;
+  --overlay: #e1eaec;
+  --ink: #161d1f;
+  --ink-dim: #3f484a;
+  --ink-faint: #5f6869;
+  --fill: rgba(22, 29, 31, 0.07);
+  --fill-hover: rgba(22, 29, 31, 0.11);
+  --line: rgba(22, 29, 31, 0.13);
+  --accent: #00687a;
+  --accent-rgb: 0, 104, 122;
+  --on-accent: #ffffff;
+  --success: #1a7048;
+  --danger: #ba1a1a;
+  --shadow-rgb: 16, 24, 40;
+  --shadow-strength: 0.33;
+  --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
+}
+.isla-theme-noctalia[data-palette='ember'][data-mode='dark'] {
+  --pill: #2b221d;
+  --raised: #352a24;
+  --overlay: #40332c;
+  --ink: #f9f2ed;
+  --ink-dim: #d7c2b8;
+  --ink-faint: #ad9c93;
+  --fill: rgba(249, 242, 237, 0.12);
+  --fill-hover: rgba(249, 242, 237, 0.17);
+  --line: rgba(249, 242, 237, 0.14);
+  --accent: #ffb68d;
+  --accent-rgb: 255, 182, 141;
+  --on-accent: #522300;
+  --success: #5ccf8f;
+  --danger: #ffb4ab;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-strength: 1;
+  --rest-shadow: 0 0 0 transparent;
+}
+.isla-theme-noctalia[data-palette='ember'][data-mode='light'] {
+  --pill: #fff8f5;
+  --raised: #f8ebe4;
+  --overlay: #f2e3dc;
+  --ink: #221a15;
+  --ink-dim: #52443c;
+  --ink-faint: #71625a;
+  --fill: rgba(34, 26, 21, 0.07);
+  --fill-hover: rgba(34, 26, 21, 0.11);
+  --line: rgba(34, 26, 21, 0.13);
+  --accent: #8f4c25;
+  --accent-rgb: 143, 76, 37;
+  --on-accent: #ffffff;
+  --success: #1a7048;
+  --danger: #ba1a1a;
+  --shadow-rgb: 16, 24, 40;
+  --shadow-strength: 0.33;
+  --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
+}

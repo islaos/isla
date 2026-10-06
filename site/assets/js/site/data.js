@@ -4,9 +4,10 @@
 'use strict';
 
 Object.assign(window.IslaSite, {
+  // Invented songs and bands, like everything in the samples.
   TRACKS: {
-    happen: { title: 'Let It Happen', artist: 'Tame Impala', tone: '#4a5a2c', pos: 75, len: 467 },
-    eventually: { title: 'Eventually', artist: 'Tame Impala', tone: '#6a2f4f', pos: 12, len: 318 },
+    happen: { title: 'Slow Current', artist: 'Marrow Bay', tone: '#4a5a2c', pos: 75, len: 287 },
+    eventually: { title: 'Paper Lanterns', artist: 'Marrow Bay', tone: '#6a2f4f', pos: 12, len: 218 },
   },
 
   // Placeholder apps. `ws` is the workspace an open app lives on.

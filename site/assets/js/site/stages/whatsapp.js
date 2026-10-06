@@ -12,7 +12,7 @@
   const switchBtn = $('#wa-switch');
   const status = $('#wa-status');
   let script = 0;
-  island.define('compact', { time: now() });
+  island.define('compact', { minimal: true, time: now() });
   const wa = island.define('whatsapp', {
     chats: waChats(),
     current: 1,

@@ -1,0 +1,196 @@
+/* Glance cards (420 wide, radius 34): heads, inset boxes, the Calendar, Timer, Media and Weather cards. */
+.g-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  white-space: normal;
+}
+:where(.g-card) button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:where(.g-card) button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 2px 4px 0;
+}
+.g-head-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--accent);
+  font-size: 18px;
+}
+.g-head-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.g-head-text b {
+  font-size: 16px;
+}
+.g-head-text span,
+.g-head-tail {
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+.g-head-tail {
+  color: var(--ink-faint);
+}
+.g-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 15px;
+}
+.g-close:hover {
+  background: var(--fill-hover);
+}
+.g-box {
+  border-radius: 22px;
+  background: var(--fill);
+}
+.g-hint {
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+/* ---------------------------------------------------------------- calendar */
+
+.g-cal-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--fill);
+  line-height: 1;
+}
+.g-cal-tile small {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+.g-cal-tile b {
+  font-size: 20px;
+}
+.g-cal {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 6px 14px;
+  font-size: 13.5px;
+}
+.g-cal-sec {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 2px 4px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.g-cal-now {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 4px 50px;
+  font-size: 11.5px;
+}
+.g-cal-now i {
+  position: relative;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--danger);
+}
+.g-cal-now i::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.g-cal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+}
+.g-cal-row > .g-tnum {
+  width: 40px;
+}
+.g-cal-row .g-clip {
+  flex: 1;
+  max-width: none;
+  white-space: nowrap;
+}
+.g-cal-bar {
+  flex: none;
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--tone);
+}
+.g-cal-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.g-cal-lead {
+  font-weight: 700;
+}
+.g-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.g-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fill);
+  font-size: 13px;
+  text-align: left;
+}
+.g-foot-label {
+  flex: 1;
+}
+.g-foot:hover {
+  background: var(--fill-hover);
+}

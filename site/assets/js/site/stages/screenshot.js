@@ -11,7 +11,7 @@
   const take = $('#shot-take');
   const status = $('#shot-status');
   const desk = $('.desk', stage);
-  island.define('compact', { time: now() });
+  island.define('compact', { minimal: true, time: now() });
   island.show('compact');
   fit();
   let armed = false;

@@ -7,21 +7,36 @@
   const status = $('#launcher-status');
   const reopen = $('#launcher-reopen');
   const apps = appList();
-  const compact = island.define('compact', { time: now() });
+  // The pill rests as the clock; a switch flashes the workspace strip for 1.2 s.
+  let workspace = 0;
+  let back = 0;
+  island.define('compact', { minimal: true, time: now() });
+  const flash = island.define('flash', {
+    view: 'glance_home_flash',
+    time: now(),
+    workspaces: [1, 2, 3, 4].map((n) => ({ label: n })),
+    active: 0,
+  });
+  const flashTo = (ws) => {
+    workspace = ws;
+    flash.strip.setActive(ws);
+    island.show('flash');
+    clearTimeout(back);
+    back = setTimeout(() => island.current === 'flash' && island.show('compact'), 1200);
+  };
   const launcher = island.define('launcher', {
     apps,
     interactive: true,
     label: 'Search apps in the demo launcher',
     onPick: (app) => {
-      island.show('compact');
       if (app.open) {
-        compact.strip.setActive(app.ws);
+        flashTo(app.ws);
         status.textContent = `Switched to ${app.name} on workspace ${app.ws + 1}. No second window.`;
       } else {
-        const ws = Number($('.i-ws-cell.is-active', compact.el).textContent) - 1;
+        island.show('compact');
         app.open = true;
-        app.ws = ws;
-        status.textContent = `Opened ${app.name} on workspace ${ws + 1}. Search it again and Enter switches to it.`;
+        app.ws = workspace;
+        status.textContent = `Opened ${app.name} on workspace ${workspace + 1}. Search it again and Enter switches to it.`;
       }
       reopen.hidden = false;
       reopen.focus({ preventScroll: true });

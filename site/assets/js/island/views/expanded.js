@@ -1,16 +1,9 @@
-// The hover panel: clock and quick buttons, media, the island's apps, tray and history.
+// The panel a click on Home opens: clock and status buttons, media, the dock, tray and notifications.
 (function () {
   'use strict';
 
-  const { Views, h, glyph, rv, appIcon } = window.Isla;
-  const { TRAY, trayMenu, mediaCard } = window.IslaParts;
-
-  // IslaState.apps: the island's own apps, buttons in the hover panel.
-  const ISLA_APPS = [
-    { id: 'whatsapp', name: 'WhatsApp', shortcut: 'Super+W' },
-    { id: 'spotify', name: 'Spotify', shortcut: 'Super+S' },
-    { id: 'files', name: 'Files', shortcut: 'Super+E' },
-  ];
+  const { Views, h, glyph, rv } = window.Isla;
+  const { TRAY, trayMenu, mediaCard, dock, history } = window.IslaParts;
 
   function circleButton(icon, opts) {
     const b = h('span', 'i-circle' + (opts && opts.accent ? ' is-accent' : ''), glyph(icon));
@@ -31,7 +24,7 @@
         h('div', 'i-x-time', [
           h('div', 'i-x-clockrow', [
             h('b', 'i-x-clock', d.time || '22:45'),
-            h('span', 'i-x-weather', [glyph('cloudy'), '20°']),
+            h('span', 'i-x-weather', [glyph(d.weatherIcon || 'partly_cloudy'), d.temp || '21°']),
           ]),
           h('span', 'i-x-date', d.date || 'Sunday, October 4'),
         ]),
@@ -65,39 +58,15 @@
         return b;
       })
     );
-    return rv(
-      h('div', 'i-tray', [apps, h('span', 'i-tray-sys', [glyph('collapse'), glyph('cog'), glyph('power')])]),
-      140,
-      '0.97'
-    );
-  }
-
-  // One pill per island app sharing the row; hovering one lifts its name
-  // to show the keybind under it. With `onApp` they are buttons.
-  function islaApps(d) {
-    const pill = (app) => {
-      const mark = h('span', 'i-app-mark', appIcon(app.id, 22));
-      if (app.id === 'whatsapp' && d.unread !== false) mark.append(h('span', 'i-app-dot'));
-      const children = [mark, h('span', 'i-app-label', [h('b', null, app.name), h('small', null, app.shortcut)])];
-      if (!d.onApp) return h('span', 'i-app', children);
-      const b = h('button', 'i-app', children);
-      b.type = 'button';
-      b.setAttribute('aria-label', `Open ${app.name} (${app.shortcut})`);
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        d.onApp(app.id);
-      });
-      return b;
-    };
-    return rv(h('div', 'i-apps', ISLA_APPS.map(pill)), 155, '0.97');
+    return rv(h('div', 'i-tray', apps), 140, '0.97');
   }
 
   // ExpandedView.qml: 420 wide, radius 34, inset sections concentric with
-  // the pill: header, media, the island's own apps, tray, notification
-  // history. With `menus`, the tray apps are buttons and their menus
-  // (TrayMenu.qml) take the history's place: rows of 34 px in an inset
-  // card, hairline separators, a trailing check for toggles, submenus as a
-  // drill-in with a back row.
+  // the pill: header, media, the dock, tray, notification history. With
+  // `menus`, the tray apps are buttons and their menus (TrayMenu.qml) take
+  // the history's place: rows of 34 px in an inset card, hairline
+  // separators, a trailing check for toggles, submenus as a drill-in with a
+  // back row.
   Views.expanded = (d) => {
     const menus = d.menus || {};
     const trayButtons = {};
@@ -107,15 +76,10 @@
       if (api.menuApp === id) api.closeMenu();
       else api.openMenu(id, e.detail === 0);
     });
-    const history = rv(
-      h('div', 'i-history', [h('span', null, d.history || 'No notifications'), glyph('bell')]),
-      180,
-      '0.97'
-    );
     const menuHost = h('div', 'i-menu-host');
     const children = [header(d)];
     if (d.music !== false) children.push(mediaCard(d.track, 100));
-    children.push(islaApps(d), tray, history, menuHost);
+    children.push(dock(d), tray, history(d), menuHost);
     const el = h('div', 'i-view-inner i-expanded', children);
     const api = { el, w: 420, radius: 34, onResize: null, menuApp: null, stack: [] };
     return trayMenu(api, { d, menus, trayButtons, menuHost, el });

@@ -1,0 +1,107 @@
+/* The calendar's pill buttons (CalButton.qml): sm 28, md 34, lg 44, the round 24 and bare 28 icons, and the Join pulse. */
+.i-mbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--out-cubic),
+    color 160ms var(--out-cubic);
+}
+.i-mbtn:hover {
+  background: var(--fill-hover);
+}
+.i-mbtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.i-mbtn .ig {
+  font-size: 16px;
+}
+.i-mbtn.is-sm {
+  height: 28px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.i-mbtn.is-lg {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+.i-mbtn.is-lg .ig {
+  font-size: 19px;
+}
+.i-mbtn.is-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.i-mbtn.is-accent:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+.i-mbtn.is-ghost {
+  background: none;
+  color: var(--ink-dim);
+  font-weight: 400;
+}
+.i-mbtn.is-ghost:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.i-mbtn.is-grow {
+  flex: 1;
+  padding: 0 22px;
+  font-size: 15px;
+}
+.i-mbtn.is-x,
+.i-mbtn.is-round {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.i-mbtn.is-round {
+  width: 24px;
+  height: 24px;
+}
+.i-mbtn.is-round .ig {
+  font-size: 14px;
+}
+.i-mbtn.is-done {
+  color: var(--success);
+}
+
+/* The Join pulse: a 6 px accent halo fading out, 1.6 s. */
+.i-mbtn.is-pulse {
+  animation: i-mpulse 1.6s ease-in-out infinite;
+}
+@keyframes i-mpulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .i-mbtn {
+    transition: none;
+  }
+  .i-mbtn.is-pulse {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}

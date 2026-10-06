@@ -1,0 +1,125 @@
+/* The notification card's app tile and its reply field (ReplyField.qml at k 1). */
+
+.i-n-pic.is-app {
+  background: none;
+}
+.i-n-pic.is-app .i-appicon {
+  width: 48px;
+  height: 48px;
+}
+.i-n-foot {
+  margin-top: 8px;
+}
+.i-n-foot .i-n-actions {
+  margin-top: 0;
+}
+.i-n-action .ig {
+  margin-right: 6px;
+  font-size: 14px;
+  vertical-align: -2px;
+}
+
+.i-reply {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 5px 0 14px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: var(--fill);
+  transition: background-color 120ms var(--out-cubic);
+}
+.i-reply:focus-within {
+  background: var(--fill-hover);
+}
+.i-reply[data-status='failed'] {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+.i-reply-input {
+  flex: 1;
+  min-width: 0;
+  height: 17px;
+  margin: 9px 0 10px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: none;
+  color: var(--ink);
+  caret-color: var(--accent);
+  font: 400 13px/17px 'Isla Heros', 'TeX Gyre Heros', sans-serif;
+}
+/* The field's own fill is the focus cue, as in the shell. */
+.i-reply-input:focus-visible {
+  outline: none;
+}
+.i-reply-input::placeholder {
+  color: var(--ink-faint);
+}
+.i-reply-input::selection {
+  background: rgba(var(--accent-rgb), 0.35);
+}
+.i-reply-status {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--ink-dim);
+}
+.i-reply-status:empty {
+  display: none;
+}
+.i-reply[data-status='failed'] .i-reply-status {
+  color: var(--danger);
+}
+.i-reply-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: var(--fill);
+  color: var(--ink-faint);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--out-cubic),
+    color 120ms var(--out-cubic);
+}
+.i-reply-send.is-on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.i-reply-send:disabled {
+  cursor: default;
+}
+.i-reply-send:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The spinner while sending: a 0.3 arc turning in 900 ms. */
+.i-reply-spin {
+  width: 12px;
+  height: 12px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  animation: i-reply-turn 900ms linear infinite;
+}
+@keyframes i-reply-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .i-reply-spin {
+    animation: none;
+  }
+}

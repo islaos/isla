@@ -1,4 +1,4 @@
-/* The tagline, the feature sections and the stage with its screenshots. */
+/* The tagline, the feature sections and the stages their islands hang in. */
 
 /* ---------------------------------------------------------------- tagline */
 
@@ -26,7 +26,7 @@
 
 .feature {
   padding: 96px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--page-line);
 }
 .feature-grid {
   display: grid;
@@ -55,7 +55,7 @@
 }
 .aside {
   padding: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--page-line);
   border-radius: 16px;
   background: #181818;
   font-size: 14px;
@@ -68,7 +68,7 @@
   position: relative;
   margin: 0;
   min-height: 440px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--page-line);
   border-radius: 16px;
   background: var(--stage);
   overflow: hidden;
@@ -154,7 +154,7 @@
   min-height: calc(150px * var(--s) + 180px);
 }
 .stage-music {
-  min-height: calc(190px * var(--s) + 200px);
+  min-height: calc(458px * var(--s) + 120px);
 }
 .stage-whatsapp {
   min-height: calc(620px * var(--s) + 84px);
@@ -168,9 +168,6 @@
 .stage-screens {
   min-height: 400px;
 }
-.stage-theming {
-  min-height: calc(352px * var(--s) + 96px);
-}
 .stage-files {
   min-height: calc(680px * var(--s) + 84px);
 }
@@ -179,24 +176,4 @@
 }
 .music-steps {
   justify-content: flex-start;
-}
-
-.shot-row {
-  margin-top: 48px;
-  display: flex;
-  justify-content: flex-end;
-}
-.shot {
-  margin: 0;
-  width: min(100%, 580px);
-}
-.shot img {
-  border-radius: 30px;
-  background: #000;
-}
-.shot figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-faint);
 }

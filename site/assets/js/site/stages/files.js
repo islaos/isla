@@ -10,7 +10,7 @@
   const status = $('#files-status');
   const chapters = $$('[data-chapter]');
   let script = 0;
-  island.define('compact', { time: now() });
+  island.define('compact', { minimal: true, time: now() });
   const files = island.define('files', {
     onStatus: (text) => (status.textContent = text),
     onDismiss: () => set(false, true),

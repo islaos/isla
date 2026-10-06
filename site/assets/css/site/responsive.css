@@ -34,13 +34,6 @@
   .feature-copy {
     max-width: 640px;
   }
-  .fact-spring {
-    grid-template-columns: 1fr;
-  }
-  .graph {
-    grid-column: 1;
-    grid-row: auto;
-  }
   .built-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -176,7 +169,6 @@
     animation: none;
   }
   .btn,
-  .swatch,
   .tagline-text .w,
   .tour-states button,
   .music-steps button,

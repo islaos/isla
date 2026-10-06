@@ -1,0 +1,87 @@
+/* The ear: a small drop that hangs beside a busy island, behind its edge, joined by a goo neck (gestures SPEC 2.5). */
+
+.i-ear-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.i-ear-layer:not(.is-active) {
+  display: none;
+}
+.i-ear-goo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+.i-ear-goo path,
+.i-ear-goo rect {
+  fill: var(--pill);
+}
+.i-ear {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 32px;
+  width: max-content;
+  transform-origin: 0 0;
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+}
+.i-ear .isla-shoulder-r {
+  position: absolute;
+  top: 0;
+  right: -9px;
+}
+/* The shoulder facing the island is the small 4 px one. */
+.i-ear-nub {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle at 0 100%, transparent 3.6px, var(--pill) 4.2px);
+}
+.i-ear-body {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border-radius: 0 0 16px 16px;
+  background: var(--pill);
+  white-space: nowrap;
+  font-size: 13px;
+}
+.i-ear:focus-visible .i-ear-body {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.i-ear-ink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: var(--ear-ink, 1);
+}
+.i-ear-body .i-appicon {
+  width: 18px;
+  height: 18px;
+}
+.i-ear-who {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Reduced motion: a 140 ms fade in place, no neck. */
+.i-ear.is-still {
+  opacity: 0;
+  transition: opacity 140ms linear;
+}
+.i-ear.is-still.is-in {
+  opacity: 1;
+}

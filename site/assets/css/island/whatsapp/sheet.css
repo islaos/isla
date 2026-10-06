@@ -8,7 +8,7 @@
   justify-content: center;
   align-items: flex-start;
   padding-top: 26px;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(var(--shadow-rgb), calc(0.6 * var(--shadow-strength, 1)));
   visibility: hidden;
   opacity: 0;
   transition:
@@ -29,8 +29,8 @@
   overflow: hidden;
   background: var(--wa-raised);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.6);
+    0 0 0 1px var(--line),
+    0 24px 60px rgba(var(--shadow-rgb), calc(0.6 * var(--shadow-strength, 1)));
   transform: translateY(-6px) scale(0.98);
   transition: transform 220ms var(--out-cubic);
 }
@@ -79,7 +79,7 @@
   cursor: pointer;
 }
 .wa-sheet-rows .wa-row.is-active {
-  background: rgba(var(--accent-rgb), 0.24);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 .wa-sheet-empty {
   margin: 24px 0 0;

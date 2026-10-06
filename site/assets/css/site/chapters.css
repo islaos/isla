@@ -108,7 +108,7 @@
   padding: 0 6px;
 }
 
-/* The icon theme, under the theming stage. */
+/* The icon theme, under the themes stage. */
 .icon-row {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

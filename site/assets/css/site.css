@@ -7,4 +7,11 @@
 @import url("site/screens.css");
 @import url("site/lighter.css");
 @import url("site/closing.css");
+@import url("site/demos/film.css");
+@import url("site/demos/smooth.css");
+@import url("site/demos/glances.css");
+@import url("site/demos/notify.css");
+@import url("site/demos/calendar.css");
+@import url("site/demos/slack.css");
+@import url("site/demos/themes.css");
 @import url("site/responsive.css");

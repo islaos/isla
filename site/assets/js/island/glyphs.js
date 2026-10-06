@@ -1,4 +1,4 @@
-// Opens the island's namespaces and view registry, and holds the glyph table its icons come from.
+// Opens the island's namespaces, its view and glance registries, and holds the glyph table its icons come from.
 /*
  * Isla, recreated for the web. The shape and its states follow Isla's QML
  * views: the same damped spring solved in closed form against the real
@@ -7,16 +7,17 @@
  * content waits, then sharpens from a slight shrink). Classic scripts on
  * purpose so the page opens from file://.
  *
- * `window.Isla` is the public API the page, Isla Files and the artwork use;
- * `window.IslaParts` carries the helpers the island's own scripts share.
+ * `window.Isla` is the public API the page and Isla Files use;
+ * `window.IslaParts` carries the helpers the island's own scripts share,
+ * and `Isla.Glances` the glance kinds (row, card, bubble, quick actions).
  * assets/fonts/subset.sh reads the glyph codes from this file.
- * index.html and art/src/*.html load these scripts in dependency order:
- * this file first, island.js last.
+ * index.html loads these scripts in dependency order: this file first,
+ * the views and glances, then island.js and what needs the Island class.
  */
 (function () {
   'use strict';
 
-  window.Isla = { Views: {} };
+  window.Isla = { Views: {}, Glances: {} };
   window.IslaParts = {};
 
   window.Isla.G = {
@@ -46,5 +47,26 @@
     copy: '\u{F018F}', rename: '\u{F03EB}', open: '\u{F03CC}', link: '\u{F0339}', eject: '\u{F01EA}',
     printer: '\u{F042A}', filter: '\u{F0236}', folder_open: '\u{F0770}', minus: '\u{F0374}', move: '\u{F0252}',
     eye: '\u{F0208}',
+    // Glances, notifications, calendar, calls and themes (the shell's glyphs
+    // for the same things, nf-md code points).
+    timer: '\u{F13AB}', timer_outline: '\u{F051B}', timer_sand: '\u{F051F}', alarm: '\u{F0020}',
+    clock_outline: '\u{F0150}', bell_ring: '\u{F009E}', bell_off: '\u{F009B}', sunny: '\u{F0599}',
+    rainy: '\u{F0597}', night: '\u{F0594}', umbrella: '\u{F054A}', water_percent: '\u{F058E}',
+    calendar_today: '\u{F00F6}', calendar_clock: '\u{F00F0}', calendar_month: '\u{F0E18}',
+    map_marker: '\u{F034E}', video_outline: '\u{F0BDC}', microphone_off: '\u{F036D}', phone: '\u{F03F2}',
+    phone_hangup: '\u{F03F5}', headphones: '\u{F02CB}', headset: '\u{F02CE}', monitor_share: '\u{F1483}',
+    stop: '\u{F04DB}', restart: '\u{F0709}', refresh: '\u{F0450}', pin: '\u{F0403}', pencil: '\u{F03EB}',
+    eye_off: '\u{F0209}', reply: '\u{F045A}', check_circle: '\u{F05E0}', account_multiple: '\u{F000E}',
+    chevron_up: '\u{F0143}', sleep: '\u{F04B2}', swap: '\u{F04E1}', arrow_expand: '\u{F0616}',
+    clear_all: '\u{F039F}', arrow_collapse_h: '\u{F084C}', arrow_expand_h: '\u{F084E}',
+    theme_light_dark: '\u{F050E}', format_size: '\u{F027F}', spellcheck: '\u{F04C6}', google: '\u{F02AD}',
+    gesture_swipe: '\u{F0ABF}', gesture_tap_hold: '\u{F0D77}', gesture_swipe_down: '\u{F073D}',
+    cursor_click: '\u{F0CFD}', speedometer: '\u{F04C5}', format_quote: '\u{F0757}', code_json: '\u{F0626}',
+    play_circle: '\u{F040C}', lightning: '\u{F140B}', mic: '\u{F0370}',
+    clock_alert: '\u{F0955}', briefcase: '\u{F0814}', account: '\u{F0013}',
+    undo: '\u{F054C}', redo: '\u{F044E}', cut: '\u{F0190}', paste: '\u{F0192}', paste_plain: '\u{F0A38}',
+    select_all: '\u{F0486}', selection_drag: '\u{F0A6D}', pound: '\u{F0423}', at: '\u{F0065}', lock: '\u{F033E}',
+    video_off: '\u{F0568}', check_bold: '\u{F0E1E}', format_text: '\u{F0284}', forum: '\u{F028C}',
+    bookmark_outline: '\u{F00C3}', square_edit: '\u{F090C}',
   };
 })();

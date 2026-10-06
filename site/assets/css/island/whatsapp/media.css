@@ -59,7 +59,7 @@
 .wa-media-more {
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: color-mix(in srgb, var(--pill) 62%, transparent);
   font-size: 22px;
   font-weight: 700;
 }

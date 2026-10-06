@@ -8,40 +8,42 @@
   const tourButtons = $$('.tour-states button');
   const tourToggle = $('#tour-toggle');
 
+  // Shows glance `i` of the carousel on the pill (0: Home, the clock).
+  hero.glanceTo = (i) => {
+    tour.glance = Math.max(0, Math.min(hero.GLANCES.length - 1, i));
+    top.show(hero.rowOf(tour.glance));
+  };
+
   function launcherStep(token) {
     const launcher = hero.launcher;
     launcher.setQuery('');
     top.show('launcher');
     (async () => {
       await wait(1200);
-      for (const ch of 's') {
-        if (token !== tour.token) return;
-        launcher.setQuery(launcher.input.value + ch);
-        await wait(260);
-      }
-      await wait(500);
+      if (token !== tour.token) return;
+      launcher.setQuery('s');
+      await wait(760);
       if (token === tour.token) launcher.move(1);
     })();
     return 4400;
   }
 
+  // Pages Calendar, Timer and Weather, as a scroll on the pill would.
+  function glancesStep(token) {
+    const pages = [1, 2, 5];
+    pages.forEach((i, n) => setTimeout(() => token === tour.token && hero.glanceTo(i), n * 1400));
+    return pages.length * 1400 + 200;
+  }
+
   // The tour, one state after another. Each step returns how long it holds.
   const STEPS = [
-    { name: 'compact', run: () => (top.music(false), top.show('compact'), 1600) },
+    { name: 'compact', run: () => (top.music(false), hero.glanceTo(0), 1600) },
     { name: 'music', run: () => (top.show('compact'), top.music(true), 2400) },
     { name: 'music', run: () => (top.show('peek'), 2400) },
-    { name: 'expanded', run: () => (top.show('expanded'), 3400) },
-    {
-      name: 'volume',
-      run: () => {
-        top.views.volume.setLevel(0.42);
-        top.show('volume');
-        setTimeout(() => tour.mode === 'hero' && top.views.volume.setLevel(0.7), 700);
-        return 2400;
-      },
-    },
-    { name: 'layout', run: () => (hero.nextLayout(), top.show('layout'), 2000) },
+    { name: 'glances', run: glancesStep },
+    { name: 'expanded', run: () => (hero.glanceTo(0), top.show('expanded'), 3400) },
     { name: 'notification', run: () => (top.show('notification'), 3800) },
+    { name: 'meeting', run: () => (top.show('meeting'), 3000) },
     { name: 'launcher', run: launcherStep },
     { name: 'spotify', run: () => (top.show('spotify'), 3600) },
   ];
@@ -51,7 +53,7 @@
   }
   function runStep() {
     clearTimeout(tour.timer);
-    if (!tour.playing || tour.hovering || tour.mode !== 'hero') return;
+    if (!tour.playing || tour.mode !== 'hero') return;
     const step = STEPS[tour.step % STEPS.length];
     const token = ++tour.token;
     markState(step.name);
@@ -80,16 +82,17 @@
     tour.manual = name;
     markState(name);
     if (name === 'music') {
-      top.show('compact');
+      hero.glanceTo(0);
       top.music(true);
       return;
     }
-    if (name === 'compact') top.music(false);
-    if (name === 'layout') hero.nextLayout();
-    if (name === 'volume') {
-      top.views.volume.setLevel(0.42);
-      top.show('volume');
-      setTimeout(() => top.views.volume.setLevel(0.7), reduced() ? 0 : 500);
+    if (name === 'compact') {
+      top.music(false);
+      hero.glanceTo(0);
+      return;
+    }
+    if (name === 'glances') {
+      hero.glanceTo(tour.glance || 1);
       return;
     }
     if (name === 'launcher') {

@@ -1,23 +1,27 @@
-// The hero island: its states, its fit, and the sections it navigates to.
+// The hero island: its states, its glances, its fit, and the sections it navigates to.
 (function () {
   'use strict';
 
-  const { Island, reduced } = window.Isla;
+  const { Island, Glances, reduced } = window.Isla;
   const S = window.IslaSite;
-  const { $, now, today, TRACKS, NOTES } = S;
+  const { $, now, today, TRACKS, NOTES, SAMPLE } = S;
 
   const topHost = $('#topisla');
   const SECTIONS = [
-    { id: 'launcher', label: 'Launcher' },
+    { id: 'glances', label: 'Glances' },
     { id: 'notifications', label: 'Notifications' },
-    { id: 'screenshots', label: 'Screenshots' },
-    { id: 'music', label: 'Music' },
+    { id: 'music', label: 'Spotify' },
+    { id: 'slack', label: 'Slack' },
     { id: 'whatsapp', label: 'WhatsApp' },
-    { id: 'files', label: 'Isla Files' },
     { id: 'attach', label: 'Attach in WhatsApp' },
-    { id: 'tray', label: 'Tray menus' },
+    { id: 'files', label: 'Isla Files' },
+    { id: 'calendar', label: 'Calendar' },
+    { id: 'panel', label: 'The panel' },
+    { id: 'launcher', label: 'Launcher' },
+    { id: 'screenshots', label: 'Screenshots' },
     { id: 'screens', label: 'Every screen' },
-    { id: 'theming', label: 'Theming' },
+    { id: 'themes', label: 'Themes and sizes' },
+    { id: 'smooth', label: 'Smoothness' },
     { id: 'lighter', label: 'Lighter' },
     { id: 'built', label: 'How it is built' },
   ];
@@ -36,79 +40,83 @@
     tour.mode === 'nav' ? Math.min(1, (window.innerWidth - 16) / (width + 18)) : heroScale(width);
 
   const top = new Island(topHost, { fit: heroFit });
-  // `timer` holds the pending tour step; tour.js owns the rest.
-  const tour = { playing: !reduced(), step: 0, token: 0, hovering: false, mode: 'hero', manual: null, timer: 0 };
+  // `timer` holds the pending tour step; tour.js owns the rest. `glance` is
+  // the index in GLANCES of the glance on the pill (0: Home at rest).
+  const tour = { playing: !reduced(), step: 0, token: 0, mode: 'hero', manual: null, timer: 0, glance: 0 };
+  // The carousel the hero pages through with the wheel, in the shell's default order.
+  const GLANCES = ['home', 'calendar', 'timer', 'media', 'lyrics', 'weather'];
   // hero/tour.js adds markState, runStep, setPlaying, stopTour and showManual;
-  // hero/bathymetry.js reads heroScale to draw its contours at the pill's size.
-  const hero = { top, topHost, tour, SECTIONS, goTo, heroScale };
+  // hero/pointer.js pages and opens; hero/bathymetry.js reads heroScale.
+  const hero = { top, topHost, tour, SECTIONS, GLANCES, goTo, heroScale };
 
-  const LAYOUTS = [
-    ['US', 'English (US)'],
-    ['BR', 'Portuguese (Brazil)'],
-  ];
-  let heroLayout = 0;
-  hero.nextLayout = () => {
-    heroLayout = (heroLayout + 1) % LAYOUTS.length;
-    top.views.layout.setLayout(...LAYOUTS[heroLayout]);
-  };
+  // Everything a glance reads, as the stages pass it (samples.js).
+  hero.sample = () => Object.assign({}, SAMPLE, { time: now(), track: TRACKS.happen, at: SAMPLE.song.track.pos });
+  // The state names of a glance's row and card on this island.
+  hero.rowOf = (i) => (i === 0 ? 'compact' : 'g-' + GLANCES[i]);
+  hero.cardOf = (i) => (i === 0 ? 'expanded' : 'c-' + GLANCES[i]);
 
-  const rest = () => {
-    top.show('compact');
-    hero.markState('compact');
-  };
-  // The resting pill is the minimal one, so switching to an open app's
-  // workspace flashes the workspace pill for 1.2 s, as the shell does.
-  let flash = 0;
-  const flashWorkspace = (ws) => {
-    const view = top.views.workspaces;
-    view.setMusic(top.views.compact.media);
-    top.refit('workspaces');
-    top.show('workspaces');
-    hero.markState('compact');
-    view.strip.setActive(ws);
-    clearTimeout(flash);
-    flash = setTimeout(() => top.current === 'workspaces' && rest(), 1200);
-  };
+  function defineGlances() {
+    const d = hero.sample();
+    GLANCES.forEach((kind, i) => {
+      if (i === 0) return;
+      const g = Glances[kind];
+      top.define(hero.rowOf(i), Object.assign({ view: g.row }, d));
+      if (g.card) top.define(hero.cardOf(i), Object.assign({ view: g.card }, d));
+    });
+    // The meeting ten minutes out, as the pill shows it from T-10.
+    top.define('meeting', Object.assign({ view: Glances.meeting.row, phase: 'arrive', lead: 582000 }, d));
+  }
+
+  const history = SAMPLE.messages.slice(0, 2).map((m, i) => ({
+    app: m.app,
+    summary: m.from + (m.app === 'slack' ? ' in ' + m.where : ''),
+    body: m.text,
+    time: i ? '12 min ago' : '2 min ago',
+  }));
 
   function defineStates() {
     top.define('compact', { minimal: true, time: now() });
-    top.define('workspaces', { view: 'compact', time: now() });
     top.define('nav', {
       view: 'compact',
       time: now(),
       workspaces: SECTIONS.map((s, i) => ({ label: i + 1, title: s.label })),
       onPick: (i) => goTo(SECTIONS[i].id),
     });
-    // The app pills open their own section here, as they open the app there.
+    // The dock's apps open their own section here, as they open the app there.
     top.define('expanded', {
       time: now(),
       date: today(),
       track: TRACKS.happen,
-      onApp: (id) => goTo({ whatsapp: 'whatsapp', spotify: 'music', files: 'files' }[id]),
+      history,
+      onApp: (id) => goTo({ whatsapp: 'whatsapp', slack: 'slack', spotify: 'music', files: 'files' }[id]),
     });
-    top.define('volume', { level: 0.42 });
-    top.define('layout', { code: LAYOUTS[0][0], name: LAYOUTS[0][1] });
     top.define('peek', { track: TRACKS.eventually });
     top.define('notification', {
       notification: Object.assign({ waiting: 2, when: 'now' }, NOTES[0]),
       interactive: true,
       onAction: () => {
         hero.stopTour();
-        rest();
+        hero.rest();
       },
     });
     hero.launcher = top.define('launcher', {
       apps: S.appList(),
       interactive: true,
-      onPick: (app) => {
-        if (app.open) flashWorkspace(app.ws);
-        else rest();
+      onPick: () => {
+        hero.rest();
         document.activeElement && document.activeElement.blur();
       },
-      onDismiss: rest,
+      onDismiss: () => hero.rest(),
     });
     top.define('spotify', { track: TRACKS.happen });
+    defineGlances();
   }
+
+  hero.rest = () => {
+    tour.glance = 0;
+    top.show('compact');
+    hero.markState('compact');
+  };
 
   defineStates();
   top.show('compact');

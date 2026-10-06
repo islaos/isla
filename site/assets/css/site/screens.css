@@ -1,4 +1,4 @@
-/* Screenshot freezes, the two-monitor stage and the accent swatches. */
+/* Screenshot freezes and the two-monitor stage. */
 
 /* Screenshots: the frozen screen, dimmed except for the picked region. */
 .freeze {
@@ -97,41 +97,4 @@
   left: 8px;
   top: 8px;
   height: 5px;
-}
-
-/* Accent swatches. */
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-.swatch {
-  position: relative;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 50%;
-  background: var(--c);
-  background-clip: padding-box;
-  cursor: pointer;
-  transition: transform 300ms var(--ease);
-}
-.swatch:hover {
-  transform: scale(1.08);
-}
-.swatch:active {
-  transform: scale(0.98);
-}
-.swatch[aria-checked='true'] {
-  box-shadow:
-    0 0 0 2px var(--page),
-    0 0 0 4px var(--text);
-}
-.swatch-readout {
-  min-height: 40px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-faint);
 }

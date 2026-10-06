@@ -1,0 +1,21 @@
+/* The notifications stage: room for the Pending card above its controls. */
+.stage-notification {
+  min-height: calc(480px * var(--s) + 130px);
+}
+.notify-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notify-controls .btn-quiet {
+  padding: 4px 12px;
+}
+.stage-notification .note {
+  flex: 1 1 100%;
+}
+/* Two rows of controls and a longer status under the card. */
+@media (max-width: 640px) {
+  .stage-notification {
+    min-height: calc(480px * var(--s) + 180px);
+  }
+}

@@ -32,6 +32,13 @@ Item {
         linger.restart();
     }
 
+    // A position change, read once the call that made it is done: Deck.jump
+    // snaps the position before it raises `jumping`, and a far jump hides them.
+    function moved() {
+        if (!deck.jumping)
+            show();
+    }
+
     function toneOf(entry) {
         const d = Glances.def(entry.id);
         if ((d && d.attention) || entry.kind === "temp" || entry.kind === "pending")
@@ -48,8 +55,7 @@ Item {
         target: dots.deck.pos
 
         function onValueChanged() {
-            if (!dots.deck.jumping)
-                dots.show();
+            Qt.callLater(dots.moved);
         }
     }
 

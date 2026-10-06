@@ -1,0 +1,65 @@
+// One settings line: a bold title and a dim explanation, with its control at the right or below.
+import QtQuick
+import qs.services.state
+
+// Gestures mock `.f-set-row`: at least 48 tall, padding 4 6 4 10, the
+// title 13 bold, the line under it 12 dim, the control 12 from the text.
+// `stacked` puts the control under the text at full width (mock
+// `.f-set-col`, bottom padding 8); `indent` is a sub-option (22 in);
+// `off` fades the row to 45% (its control should be unavailable too).
+Item {
+    id: row
+
+    property string title
+    property string sub
+    property bool stacked: false
+    property bool indent: false
+    property bool off: false
+    default property alias control: slot.data
+
+    readonly property int padLeft: indent ? 22 : 10
+    readonly property real textHeight: text.implicitHeight
+
+    width: parent ? parent.width : 0
+    implicitHeight: stacked ? 4 + textHeight + 8 + slot.height + 8 : Math.max(48, 8 + textHeight, 8 + slot.height)
+    opacity: off ? 0.45 : 1
+
+    Column {
+        id: text
+
+        x: row.padLeft
+        y: row.stacked ? 4 : Math.round((row.height - implicitHeight) / 2)
+        width: (row.stacked ? row.width - 6 : slot.x - 12) - x
+        spacing: 2
+
+        Text {
+            width: parent.width
+            wrapMode: Text.WordWrap
+            text: row.title
+            font.family: Theme.font
+            font.pixelSize: 13
+            font.weight: Font.Bold
+            color: Theme.ink
+            renderType: Text.NativeRendering
+        }
+        Text {
+            width: parent.width
+            visible: text !== ""
+            wrapMode: Text.WordWrap
+            text: row.sub
+            font.family: Theme.font
+            font.pixelSize: 12
+            color: Theme.inkDim
+            renderType: Text.NativeRendering
+        }
+    }
+
+    Item {
+        id: slot
+
+        x: row.stacked ? row.padLeft : row.width - 6 - width
+        y: row.stacked ? text.y + row.textHeight + 8 : Math.round((row.height - height) / 2)
+        width: row.stacked ? row.width - 6 - row.padLeft : childrenRect.width
+        height: childrenRect.height
+    }
+}

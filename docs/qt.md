@@ -8,6 +8,13 @@ screen's refresh rate, so every view ran at 60 fps on any monitor.
 returns the Qt 6 scope with that QtWebEngine; Quickshell, the dictionary
 converter and everything else that loads QtWebEngine build against it.
 
+The island itself (plain Qt Quick) had the same symptom for another
+reason: with one window per monitor, Qt's threaded render loop drives
+animations from a single timer at the primary screen's refresh rate, read
+once at startup. `shell.qml` sets `QSG_USE_SIMPLE_ANIMATION_DRIVER=1`, so
+each window advances animations on wall time in its own frame and every
+monitor animates at its own rate (`docs/sandbox.md` has the rate lines).
+
 ## The pin
 
 Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the

@@ -1,0 +1,87 @@
+# Calendar mock group Glance (parts/glance/scenes.js): the glance's modes, the pager, quick actions and the bubble.
+# Each scene starts at its `at` (run-scenes.sh); the mock's static end state is what is shot.
+
+scene glance-next
+glance calendar
+wait 700
+
+scene glance-empty
+glance calendar
+wait 700
+
+scene glance-allday
+glance calendar
+wait 700
+
+scene glance-meeting
+glance calendar
+wait 700
+
+# Home, then one notch right twice and back: the calendar glance with the dots.
+scene glance-pager
+wait 800
+ipc isla glanceNext
+wait 1600
+ipc isla glanceNext
+wait 1400
+ipc isla glancePrev
+wait 700
+
+scene glance-actions
+glance calendar
+wait 700
+move @pill
+click right
+wait 900
+
+scene glance-bubble
+glance calendar
+wait 900
+bubble
+wait 1200
+
+# Open, close, open again: the card grown in place from the bubble.
+scene glance-bubble-open
+glance calendar
+bubble
+wait 900
+move @bubble:calendar
+click
+wait 2600
+key Escape
+wait 1400
+move @bubble:calendar
+click
+wait 1200
+
+scene glance-bubble-actions
+bubble
+wait 900
+move @bubble:calendar
+click right
+wait 900
+
+scene glance-bubble-alert
+bubble
+wait 1500
+
+# T-2 reached at 09:58:12, then a click grows the bubble into the waiting room.
+scene glance-bubble-wait
+bubble
+wait 1200
+at 0 9 58 12
+wait 300
+move @bubble:calendar
+click
+wait 1200
+
+# Joined the Daily at 10:00:30 from the bubble's menu path (Super+Alt+J), then 10:06:10.
+scene glance-bubble-call
+bubble
+at 0 10 0 30
+until meeting start 4000
+ipc isla joinMeeting
+closewindows
+wait 600
+at 0 10 6 10
+wait 900

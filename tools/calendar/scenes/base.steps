@@ -1,0 +1,4 @@
+# Run before every scene, after the reset: the mock's other glances (stage.js: timer "Chá" 4:12, media, weather), so the carousel has its five dots.
+ipc isladevmedia play "Let It Happen" "Tame Impala"
+ipc isladevweather fake
+ipc isladevtimer start 252 Chá

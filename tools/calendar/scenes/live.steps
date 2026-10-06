@@ -1,0 +1,99 @@
+# Calendar mock group Ao vivo (parts/live/scenes.js): the Daily's phases (start 10:00, Meet), choices, call, switch and quick actions.
+# The island's time starts at the scene's `at`; the live machine reaches the phase on its own, then
+# the clock jumps to the moment the mock's static end state freezes (its clock.set in STATIC).
+
+scene live-t10
+until meeting arrive 6000
+wait 900
+
+scene live-count
+until meeting count 9000
+at 0 9 53 20
+wait 700
+
+scene live-wait
+until meeting wait 6000
+at 0 9 58 12
+wait 900
+
+scene live-start
+until meeting start 8000
+at 0 10 0 42
+wait 900
+
+# Decline with a note chip ("Will watch the recording"), the waiting card's decline as Calendar.decline.
+scene live-decline
+until meeting wait 4000
+wait 1400
+call room decline '[]'
+wait 600
+call room pickNote '"I\u0027ll watch the recording"'
+wait 1200
+
+scene live-late
+until meeting late 6000
+at 0 10 3 30
+wait 900
+
+scene live-late-long
+until meeting lateMin 6000
+at 0 10 11 0
+wait 900
+
+# Entrar at 10:00:30 (Super+Alt+J), then 10:06:10 in the call.
+scene live-call
+at 0 10 0 30
+until meeting start 3000
+ipc isla joinMeeting
+closewindows
+wait 500
+at 0 10 6 10
+wait 900
+
+# Joined at 10:00:30; the call ends at 10:15, the ended note shows 2 s later.
+scene live-ended
+at 0 10 0 30
+until meeting start 3000
+ipc isla joinMeeting
+closewindows
+wait 500
+at 0 10 14 58
+until meeting ended 6000
+wait 1500
+
+scene live-overlap
+wait 700
+until meeting conflict 6000
+wait 900
+
+# Both kept (Os dois: trocar às 14:30), in Refinamento since 14:00:40, at 14:28:10 the switch pill.
+scene live-switch
+at 0 13 50 5
+until meeting conflict 6000
+act choose '"both"'
+wait 500
+at 0 14 0 40
+until meeting start 4000
+ipc isla joinMeeting
+closewindows
+wait 500
+at 0 14 28 10
+wait 1200
+
+scene live-actions
+until meeting count 6000
+wait 4000
+move @pill
+click right
+wait 900
+
+# 60x from 09:49:50 to the start, Entrar at 10:00:20, then the static 10:16:00.
+scene live-timeline
+speed 60
+until meeting start 20000
+speed 1
+ipc isla joinMeeting
+closewindows
+wait 500
+at 0 10 16 0
+wait 1500

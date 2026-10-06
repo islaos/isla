@@ -1,5 +1,6 @@
 // Dev only (ISLA_DEV=1): the island's test hooks, one IpcHandler per area, for the sandbox and its scene scripts.
 import Quickshell
+import qs.dev.calendar
 
 // shell.qml loads this only with ISLA_DEV=1. Each area adds its own
 // IpcHandler file here (target "isladev" for the deck, "isladev<Area>"
@@ -14,4 +15,5 @@ Scope {
     InputDev {}
     LiveDev {}
     BubbleDev {}
+    CalendarDevHooks {}
 }

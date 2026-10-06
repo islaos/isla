@@ -24,9 +24,9 @@ def grey(path, width=1600, rows=ROWS):
     return raw, len(raw) // width
 
 
-def components(path, width=1600):
-    """Bounding boxes {x, y, w, h, area} of the dark shapes touching the top, left to right."""
-    raw, rows = grey(path, width)
+def components(path, width=1600, rows=ROWS):
+    """Bounding boxes {x, y, w, h, area} of the dark shapes touching the top (in the first `rows` rows), left to right."""
+    raw, rows = grey(path, width, rows)
     dark = bytearray(raw.translate(bytes(1 if v <= DARK else 0 for v in range(256))))
     boxes = []
     for seed in range(min(3, rows) * width):

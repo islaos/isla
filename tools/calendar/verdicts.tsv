@@ -1,0 +1,67 @@
+# Manual verdicts for compare_report.py: id<TAB>status<TAB>reason (status ok, differs, unsupported, no-shot); written after looking at both crops (run of 2026-10-06, English UI vs the pt-BR mock).
+glance-next	ok	same 32 px glance (dot, title, accent "in 18 min", "+N today", account mark); 7 px narrower from the English copy
+glance-empty	ok	hollow dot, "Nothing today" and tomorrow's first event; within 2 px
+glance-allday	ok	calendar glyph, first all-day event, "all day", "+1 · no times"; 51 px narrower from the shorter English copy
+glance-meeting	ok	"now" and the 2 px progress fuse at the bottom; 54 px narrower from the English copy
+glance-pager	ok	calendar glance with the dots under the pill after the two notches and back; 7 px text width
+glance-actions	ok	right click bud with the calendar quick actions in the same order; 11 px narrower pill from the copy
+glance-bubble	ok	calendar bubble parked right of the clock pill, 8 px gap; the dark-shape finder joins pill and bubble (dw +54)
+glance-bubble-open	ok	the bubble grown in place into the Agenda card (420 wide, radius 34), pill parked on the clock
+glance-bubble-actions	ok	quick actions bud under the bubble, same rows
+glance-bubble-alert	ok	the pill stays on the clock; the calendar bubble shows the 1:49 countdown with its accent ring (the escalation lives in the bubble, SPEC 6.2)
+glance-bubble-wait	ok	the bubble grows in place into the waiting room (420 wide, chevron to close) while the pill keeps the clock
+glance-bubble-call	ok	bubble with the green dot and elapsed time while the pill stays on the clock
+card-today	ok	card 420 wide, header, now line, rows, Join pill and footer within 2 px
+card-peek	ok	Refinement row peeked: time, room, overlap line, avatars, Join and Copy link
+card-overlap	ok	tomorrow unfolded and scrolled to the 17:30 and 18:00 pair with the overlap bracket
+card-invite	ok	the vendor call's peek with "Respond as" and Yes selected
+card-empty	ok	"Free day" card with tomorrow's events
+card-busy	ok	busy day: folded past rows, five upcoming and "+N later"
+app-agenda	ok	1040x680 app, toolbar, agenda list and the Daily detail pane within 2 px
+app-week	ok	week grid with the Refinement block selected and its detail
+app-month	ok	month grid with event chips; same tiers and toolbar
+app-jump	ok	"Go to" popover under the date chip with "friday" parsed
+app-search	ok	search field with "retro" and grouped results (fixed by AppFrame after the first run)
+app-detail	ok	Refinement detail: Meet block, room, guests with answers, description
+app-detail-place	ok	Dentist detail with the address and the Maps action
+acc-merged	ok	week of both accounts with the vet appointment selected and account marks
+create-quick	ok	quick add with the parsed preview (Friday 9:30, 30 min, Personal)
+create-form	ok	full form: title, time, Meet on, two guests, description, account chip
+create-saved	ok	toast "Saved to Work" and the new event's detail (AppDetail now selects it after save)
+edit-event	ok	recurring scope sheet with "This and following" picked over the form
+delete-event	ok	delete with Undo toast; Focus block removed from the list
+rsvp-app	ok	RSVP bar with the note and Maybe selected
+acc-target	ok	account and calendar picker open from the form, Work default checked
+acc-signed-out	ok	connect card (tile, title, body, Open Online Accounts, Already connected); 3 px taller from the wrap of the English body
+acc-connect-goa	differs	the waiting card matches; the GNOME Online Accounts window the mock draws is not in the sandbox (gnome-control-center is not run in fake mode)
+acc-connect-found	ok	two accounts with switches and Done; GOA order (Work first) and English copy give 9 px more height
+acc-connect-cal-off	ok	Work row with "Calendar is off in Online Accounts" and Turn on; Personal switched on; the mock's GOA window is staging
+acc-connect-none	ok	"No Google account in Online Accounts" with the two actions
+acc-connect-second	unsupported	the mock opens the accounts panel in the island (cal-accounts); the shell has it only in the app (shot: app popover with both accounts and the merged note)
+acc-manage	ok	app Calendars and accounts popover: Birthdays hidden, Family colour picker open on red
+acc-disconnect	unsupported	the mock confirms in the island's accounts panel; the shell's panel lives in the app, where the same "Disconnect Work from Isla?" sheet shows
+acc-reauth	ok	card with the "Work needs to sign in again" strip and Sign in
+acc-blocked	ok	BlockedCard: three options and the admin_policy_enforced footnote; 11 px taller from the wrap of the English copy
+acc-ics	ok	IcsSetup with the pasted address validated and "Use this address"
+acc-ics-status	ok	IcsSetup status view (read only, Refresh now, Change address)
+acc-ics-readonly	ok	app detail with the Read only (ICS) chip and no RSVP or edit
+state-loading	ok	the glance stays during the first sync and the card shows its skeleton rows ("Syncing…", loading) like the mock
+state-offline	ok	card with the Offline strip and Try again, data from the 09:40 sync
+live-t10	ok	arrive row 420x56: ring, title, starts in, Join
+live-count	ok	compact count 32 px with ring and mm:ss
+live-wait	ok	waiting room 420 wide: header, count, RSVP block, Meet code, Join / Snooze 1 min / Decline; 4 px taller
+live-start	ok	waiting room "started 0:43 ago" with the accent ring; 10 px wider from the English labels
+live-decline	ok	the waiting room in its decline view with "I'll watch the recording" picked and "Decline and send"; English chips wrap one line taller
+live-late	ok	late row 420x56 with the danger tile, "started 4 min ago", Join and close
+live-late-long	ok	compact late pill, 11 px narrower from the copy
+live-call	ok	call pill: green dot, title, elapsed, "until 10:15 AM" (25 px wider in English)
+live-ended	ok	"Daily ended, 14 min" note
+live-overlap	ok	choice card with the timeline, two option cards and "Both: switch at 2:30 PM"
+live-switch	ok	call pill with the switch reminder and the Switch pill
+live-actions	differs	same quick actions plus a "Pop out as bubble" row the mock's live menu lacks (34 px taller)
+live-timeline	ok	after the 60x timeline and Join, the clock pill at 10:16 like the mock
+reminder-notification	ok	the island posts it through NotificationCenter, which on main lands as the notification glance (icon, title, "in 30 min · 412 Acacia St, suite 3", life ring) and opens the banner with Open in Maps / Snooze 10 min on click; the mock predates that model and draws the banner open
+rsvp-notification	ok	the invite lands as the notification glance ("Invite: Team onboarding lunch", Thu Oct 8 12:00 PM to 1:30 PM, Renata Ayres); click opens the banner with Yes / Maybe / No; the mock draws the banner open (pre gestures model)
+sys-monitors	ok	DP-2 shows the waiting room, DP-4 the compact count mirror
+sys-keyboard	ok	keyboard only: the calendar card open, the focus ring on the 1:1 row and its peek open, like the mock
+sys-reduced-motion	ok	waiting room at the start with the steady ring (no breathing)

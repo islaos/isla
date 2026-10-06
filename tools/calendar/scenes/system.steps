@@ -1,0 +1,29 @@
+# Calendar mock group Sistema (parts/system/scenes.js): two monitors, keyboard only, reduced motion.
+
+# T-2 on both outputs: DP-2 (focused) the waiting room, DP-4 the count mirror.
+scene sys-monitors
+until meeting wait 4000
+wait 900
+twomon
+
+# Alt+Right to the calendar glance, Enter opens the card, Down Down to the Daily, Enter opens its row.
+scene sys-keyboard
+wait 600
+# Super+Alt+Right pages to the calendar glance; at 09:52 the live meeting
+# item (rank 20) sits first, so jump to the calendar key.
+glance calendar
+wait 900
+ipc isla glanceOpen
+wait 900
+key Down
+key Down
+wait 700
+key Return
+wait 900
+
+# Reduced motion on, then the start at 10:00:20 (a steady ring instead of the breathing).
+scene sys-reduced-motion
+ipc isladevstate setPref reducedMotion true
+until meeting start 15000
+at 0 10 0 20
+wait 900

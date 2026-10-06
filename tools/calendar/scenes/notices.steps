@@ -1,0 +1,11 @@
+# Calendar mock group Avisos (parts/live/scenes.js): the reminder banner at 17:00 and the new invite banner.
+
+# The 17:00 reminder (an event with an address, no Meet) fires 2 s after the scene's 16:59:58.
+scene reminder-notification
+wait 3000
+
+# A new invite arrives (the helper's fakeInvite: the fixture's "Almoço de integração").
+scene rsvp-notification
+wait 1200
+helper fakeInvite
+wait 1800

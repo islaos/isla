@@ -1,0 +1,55 @@
+# Calendar mock group Cartão (parts/card/scenes.js): the Agenda card opened from the glance, its peek, overlaps, invite answer, empty and busy days.
+# The card opens with a click on the pill while the calendar glance shows; rows act through the card's dev functions (ViewHook "card").
+
+scene card-today
+glance calendar
+wait 500
+move @pill
+click
+wait 1200
+
+scene card-peek
+glance calendar
+wait 500
+move @pill
+click
+wait 700
+call card toggle '"ev101"'
+wait 1000
+
+# Tomorrow unfolded, then the list scrolled to the 17:30 and 18:00 pair.
+scene card-overlap
+glance calendar
+wait 500
+move @pill
+click
+wait 1100
+call card unfold '"tomorrow"'
+wait 400
+call card scrollToEnd
+wait 1000
+
+scene card-invite
+glance calendar
+wait 500
+move @pill
+click
+wait 700
+call card toggle '"ev102"'
+wait 1500
+call card rsvp '["ev102", "accepted"]'
+wait 1000
+
+scene card-empty
+glance calendar
+wait 500
+move @pill
+click
+wait 1200
+
+scene card-busy
+glance calendar
+wait 500
+move @pill
+click
+wait 1200

@@ -1,0 +1,59 @@
+# Calendar mock group App (parts/app/scenes.js): agenda, week, month, jump, search and event details.
+# The app opens over IPC (isla openCalendar, as Super+Alt+C would); the mock's app.select/setMode/... are the ViewState's (view steps).
+
+scene app-agenda
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 1300
+view select '"oneone_20261006"'
+wait 1100
+view select '"daily_20261006"'
+wait 1000
+
+scene app-week
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"week"}'
+wait 1200
+view select '"ev101"'
+wait 1000
+
+scene app-month
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 1200
+view setMode '"week"'
+wait 1100
+view setMode '"month"'
+wait 1000
+
+scene app-jump
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 900
+view openJump
+wait 500
+view jumpQuery '"friday"'
+wait 800
+
+scene app-search
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 900
+view openSearch '""'
+wait 500
+view setSearch '"retro"'
+wait 900
+
+scene app-detail
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"ev101"'
+wait 1200
+
+scene app-detail-place
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"ev104"'
+wait 1200

@@ -1,0 +1,171 @@
+# Calendar mock group Contas (parts/accounts/scenes.js, plus acc-merged and acc-target from the app's): GOA connect, the accounts panel, re-auth, admin block and ICS.
+# Accounts: Trabalho account_1780000000_1 (default), Pessoal account_1780000000_0. The fake helper's
+# fakeGoa/fakeState stand in for GNOME Online Accounts; the panel and cards act through their dev
+# functions (ViewHook "accounts", "connect", "blocked", "ics").
+
+scene acc-merged
+wait 400
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 1300
+view select '"ev105"'
+wait 1200
+view setMode '"week"'
+wait 900
+view select '"ev107"'
+wait 1100
+view select '"ev108"'
+wait 1000
+
+scene acc-target
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view compose '["form", {"title": "Contract review", "start": "date:2026-10-07T16:00", "end": "date:2026-10-07T16:30", "meet": true}]'
+wait 900
+call form openPicker
+wait 900
+
+# Signed out: no account on in Isla, GOA has Pessoal; the calendar glance's card is the connect card.
+scene acc-signed-out
+helper fakeGoa '{"accounts": ["account_1780000000_0"]}'
+store setConnected '["account_1780000000_1", false]'
+store setConnected '["account_1780000000_0", false]'
+glance calendar
+wait 1200
+move @pill
+click
+wait 1200
+
+scene acc-connect-goa
+helper fakeGoa '{"accounts": ["account_1780000000_0"]}'
+store setConnected '["account_1780000000_1", false]'
+store setConnected '["account_1780000000_0", false]'
+glance calendar
+move @pill
+click
+wait 1200
+call connect openGoa
+wait 1500
+
+scene acc-connect-found
+store setConnected '["account_1780000000_1", false]'
+store setConnected '["account_1780000000_0", false]'
+glance calendar
+move @pill
+click
+wait 1300
+call connect scan
+wait 1200
+
+scene acc-connect-cal-off
+store setConnected '["account_1780000000_1", false]'
+store setConnected '["account_1780000000_0", false]'
+helper fakeState '{"account": "account_1780000000_1", "state": "calendarOff"}'
+glance calendar
+move @pill
+click
+wait 1200
+call connect scan
+wait 1200
+
+scene acc-connect-none
+helper fakeGoa '{"accounts": []}'
+store setConnected '["account_1780000000_1", false]'
+store setConnected '["account_1780000000_0", false]'
+glance calendar
+move @pill
+click
+wait 1200
+call connect scan
+wait 1200
+
+# Only Personal (now the default) is on and GOA lacks Work: "Connect another account", then GOA
+# gets Work and it is switched on (the mock's static end: both accounts, the "merged" note).
+# The mock hosts the panel in the island (cal-accounts); the shell has it in the app only.
+scene acc-connect-second
+store setConnected '["account_1780000000_1", false]'
+store setDefault '"account_1780000000_0"'
+helper fakeGoa '{"accounts": ["account_1780000000_0"]}'
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 400
+view openCalendars
+wait 1300
+call accounts addAnother
+wait 800
+helper fakeGoa '{"accounts": ["account_1780000000_0", "account_1780000000_1"]}'
+wait 500
+store setConnected '["account_1780000000_1", true]'
+wait 1500
+
+scene acc-manage
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 400
+view openCalendars
+wait 1100
+call accounts toggleCal '"bday.personal@group.calendar.google.com"'
+wait 1000
+call accounts openPicker '"family.personal@group.calendar.google.com"'
+wait 900
+call accounts pick '["family.personal@group.calendar.google.com", "#ef7d7d"]'
+wait 900
+
+# The mock hosts the panel in the island (cal-accounts); the shell has it in the app only.
+scene acc-disconnect
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 400
+view openCalendars
+wait 1000
+call accounts menu '"account_1780000000_1"'
+wait 1100
+call accounts confirmDisconnect '"account_1780000000_1"'
+wait 1000
+
+# Trabalho needs a new sign in: the card's status strip (the mock's static end state stops there).
+scene acc-reauth
+helper fakeState '{"account": "account_1780000000_1", "state": "reauth"}'
+glance calendar
+wait 1200
+move @pill
+click
+wait 1200
+
+# Blocked by the admin: the card, then its strip's "See options" (card showAccount) grows into BlockedCard.
+scene acc-blocked
+helper fakeState '{"account": "account_1780000000_1", "state": "blocked"}'
+glance calendar
+wait 1000
+move @pill
+click
+wait 1600
+call card showAccount '["blocked", "account_1780000000_1"]'
+wait 1200
+
+scene acc-ics
+helper fakeState '{"account": "account_1780000000_1", "state": "blocked"}'
+glance calendar
+move @pill
+click
+wait 600
+call card showAccount '["blocked", "account_1780000000_1"]'
+wait 1300
+call blocked ics
+wait 900
+call ics paste '"https://calendar.google.com/calendar/ical/voce%40trabalho.example/private-5f2a9c0e7b1d4c3a8e6f/basic.ics"'
+wait 1500
+
+scene acc-ics-status
+helper fakeState '{"account": "account_1780000000_1", "state": "ics"}'
+glance calendar
+wait 900
+move @pill
+click
+wait 600
+call card showAccount '["ics", "account_1780000000_1"]'
+wait 1200
+
+scene acc-ics-readonly
+helper fakeState '{"account": "account_1780000000_1", "state": "ics"}'
+wait 900
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"ev101"'
+wait 1200

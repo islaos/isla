@@ -1,0 +1,87 @@
+# Named motions for trace-shell.sh and compare_traces.py (format of tools/gestures/motions.steps):
+# "motion NAME SUBJECT MOCK_SCENE MOCK_SEG SHELL_SEG [ALIGN [WINDOW_MS]]", then its steps (lib/cal-steps.sh);
+# the steps before "trace" set it up untraced. SUBJECT pill or bubble:calendar; *_SEG the Nth movement
+# of the subject after a still moment (150 ms) in each trace.
+# "alias NAME SOURCE SUBJECT MOCK_SCENE MOCK_SEG SHELL_SEG [ALIGN [WINDOW_MS]]" compares another
+# movement of motion SOURCE's shell trace (no steps of its own).
+# "mock SCENE MS": how long trace-mock.sh records that mock scene (its run plus the springs' tail).
+
+mock card-today 3000
+mock glance-bubble-open 7000
+mock glance-bubble-wait 4000
+mock live-timeline 16000
+
+# The glance, then a click on the pill: the Agenda card grows out of it (mock: 500 ms in).
+motion card-open pill card-today 1 1
+at 0 9 52
+glance calendar
+move @pill
+wait 700
+trace
+click
+wait 1800
+
+# The calendar bubble grows in place into its card (mock: movement 1 is the bubble settling beside
+# the shrinking pill, 2 the open at 900 ms).
+motion bubble-open bubble:calendar glance-bubble-open 2 1
+at 0 9 40
+glance calendar
+bubble
+wait 900
+move @bubble:calendar
+wait 400
+trace
+click
+wait 1800
+
+# And shrinks back into itself (mock: movement 3, b.close() 2.6 s after the open).
+motion bubble-close bubble:calendar glance-bubble-open 3 1
+at 0 9 40
+glance calendar
+bubble
+wait 900
+move @bubble:calendar
+click
+wait 1500
+move 1280 1000
+wait 400
+trace
+ipc isladevbubble close DP-2
+wait 1800
+
+# At T-2 the alerting bubble grows into the waiting room (mock: the click at 09:58:12).
+motion bubble-wait bubble:calendar glance-bubble-wait 1 1
+at 0 9 58 4
+bubble
+wait 1200
+at 0 9 58 12
+move @bubble:calendar
+wait 400
+trace
+click
+wait 1800
+
+# The Daily's live phases at 1x (the shell's arrive lasts 5 s of island time, so the mock's 60x
+# timeline is compared movement by movement; springs run in real time in both): arrive at
+# 09:50:00 (mock movement 1), its fold into the count 5 s later (2).
+motion live-arrive pill live-timeline 1 1
+at 0 9 49 57
+trace
+wait 9000
+
+alias live-count live-arrive pill live-timeline 2 2
+
+# T-2: the count grows into the waiting room (mock movement 3).
+motion live-wait pill live-timeline 3 1
+at 0 9 57 57
+trace
+wait 4000
+
+# Join at the start: the waiting room folds into the call (mock movement 4).
+motion live-join pill live-timeline 4 1
+at 0 10 0 10
+until meeting start 4000
+wait 1200
+trace
+ipc isla joinMeeting
+wait 2500

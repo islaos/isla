@@ -1,0 +1,19 @@
+# Calendar mock group Estados (parts/accounts/scenes.js): the first sync's skeleton and the offline card.
+
+# The first sync held back (devReset with a fakeDelay), then the card opened on the skeleton.
+scene state-loading
+store devReset '[60000]'
+glance calendar
+wait 1000
+move @pill
+click
+wait 1200
+
+# Offline since the 09:40 sync: the card's status strip.
+scene state-offline
+helper fakeOffline '{"on": true, "since": "ms:2026-10-06T09:40"}'
+glance calendar
+wait 1500
+move @pill
+click
+wait 1200

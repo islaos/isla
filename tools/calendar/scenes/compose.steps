@@ -1,0 +1,69 @@
+# Calendar mock groups Criar e editar and Convites (parts/app/compose/scenes.js): quick add, the form, saving, editing a series, deleting, answering with a note.
+# The form is filled through its dev functions (ViewHook "form", as typing would); sheets and the RSVP bar likewise.
+
+scene create-quick
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda","compose":"quick"}'
+wait 800
+call quick setText '"Coffee with Joana friday 9:30 for 30 min #personal"'
+wait 1000
+
+# The "Contract review" form: tomorrow 16:00 to 16:30, Meet, two guests, a description.
+scene create-form
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view compose '["form", {"start": "date:2026-10-07T16:00", "end": "date:2026-10-07T16:30"}]'
+wait 700
+call form set '["title", "Contract review"]'
+call form set '["meet", true]'
+call form set '["guests", ["camila@trabalho.example", "thiago@trabalho.example"]]'
+call form set '["description", "Go over the penalty clauses and the renewal term before signing. Draft in the team drive."]'
+wait 1000
+
+scene create-saved
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view compose '["form", {"start": "date:2026-10-07T16:00", "end": "date:2026-10-07T16:30"}]'
+wait 700
+call form set '["title", "Contract review"]'
+call form set '["meet", true]'
+call form set '["guests", ["camila@trabalho.example", "thiago@trabalho.example"]]'
+call form set '["description", "Go over the penalty clauses and the renewal term before signing. Draft in the team drive."]'
+wait 900
+call form save
+wait 1500
+
+# The Daily moved to 10:05, saved: the series scope sheet with "Este e os seguintes" picked.
+scene edit-event
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"daily_20261006"'
+view edit
+wait 800
+call form set '["start", "10:05"]'
+wait 700
+call form save
+wait 500
+call scope choose '"following"'
+wait 900
+
+scene delete-event
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"ev103"'
+wait 1000
+view remove
+wait 1800
+call delete confirm
+wait 1200
+
+scene rsvp-app
+ipc isla openCalendar DP-2 '{"day":"2026-10-06","mode":"agenda"}'
+wait 300
+view select '"ev102"'
+wait 1100
+call rsvp openNote
+wait 300
+call rsvp setNote '"Joining only if the refinement ends in time"'
+wait 950
+call rsvp answer '"tentative"'
+wait 1200

@@ -31,6 +31,7 @@ import qs.apps.whatsapp
 import qs.pill
 import qs.services.state
 import qs.services.system
+import qs.share
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -196,6 +197,22 @@ ShellRoot {
 
         function closeFiles(): void {
             IslaState.closeFiles();
+        }
+
+        // The screen share picker on the focused monitor, for
+        // isla-share-picker (modules/share-picker.sh): `fifo` gets one line
+        // back, "screen:<output>", "window:<handle>", "region" or ""
+        // (cancel); `windows` is the portal's XDPH_WINDOW_SHARING_LIST.
+        // Prints "shown".
+        function pickShare(fifo: string, windows: string): string {
+            SharePicker.open(fifo, windows);
+            return "shown";
+        }
+
+        // Closes the picker if it still shows the request answering to
+        // `fifo` (the script gave up waiting).
+        function cancelShare(fifo: string): void {
+            SharePicker.drop(fifo);
         }
     }
 }

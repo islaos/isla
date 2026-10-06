@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import qs.apps.files
 import qs.apps.files.picker
 import qs.apps.slack
+import qs.apps.slack.calls.invite
 import qs.apps.spotify
 import qs.apps.whatsapp
 import qs.launcher
@@ -14,6 +15,7 @@ import qs.notifications
 import qs.osd
 import qs.panel
 import qs.services.state
+import qs.share
 import qs.ui
 
 // One island per monitor. The layer surface is a fixed transparent canvas
@@ -60,8 +62,9 @@ PanelWindow {
     readonly property real targetHeight: current ? current.implicitHeight : compactHeight
     readonly property real targetRadius: current ? current.radius : compactHeight / 2
     // Growing overshoots a little, like the island swelling open; tucking
-    // back in is firmer so the resting pill never wobbles.
-    readonly property bool growing: mode !== "compact"
+    // back in is firmer so the resting pill never wobbles. The huddle
+    // invite tucking into its ringing pill is a tuck too.
+    readonly property bool growing: mode !== "compact" && mode !== "huddle-ring"
 
     screen: modelData
     anchors.top: true
@@ -166,7 +169,7 @@ PanelWindow {
         x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
         y: shape.bodyHeight
         width: (host || whatsapp).implicitWidth
-        trayHeight: Math.round(230 * hostFactor)
+        trayHeight: Math.round(232 * hostFactor)
         tray.request: page ? page.pickRequest : null
         tray.multiple: page ? page.pickMultiple : true
         tray.factor: hostFactor
@@ -185,7 +188,8 @@ PanelWindow {
     IslaShape {
         id: shape
 
-        x: Math.round((win.width - width) / 2)
+        // Centered, plus the huddle invite's arrival wobble.
+        x: Math.round((win.width - width) / 2) + (huddleInvite.shown ? huddleInvite.wobble : 0)
         bodyWidth: widthSpring.value
         bodyHeight: heightSpring.value
         radius: radiusSpring.value
@@ -221,12 +225,15 @@ PanelWindow {
             clip: true
 
             // The states, by priority: compact 0 (always wanted), track
-            // peek 30, volume OSD 40, expanded 50, notification 90, Spotify,
-            // WhatsApp, Slack and Files 95 (never open together), launcher
-            // 100. A transient display ranks under the hover panel so it
-            // never yanks the panel away from the pointer.
+            // peek 30, volume OSD 40, expanded 50, notification 90, huddle
+            // invite 92, Spotify, WhatsApp, Slack and Files 95 (never open
+            // together), launcher and screen share picker 100 (the picker
+            // closes the launcher). A transient display ranks under the
+            // hover panel so it never yanks the panel away from the pointer.
 
             CompactView {
+                id: compactView
+
                 monitor: win.monitor
                 primary: win.primary
             }
@@ -252,6 +259,14 @@ PanelWindow {
 
             NotificationView {
                 id: banner
+
+                screenName: win.modelData.name
+            }
+
+            // A Slack huddle invite while the Slack view is not on this
+            // monitor (92: over banners, under the app views).
+            HuddleInviteView {
+                id: huddleInvite
 
                 screenName: win.modelData.name
             }
@@ -319,14 +334,30 @@ PanelWindow {
             LauncherView {
                 wanted: win.launcherHere
             }
+
+            // The screen share picker, asked through IPC (pickShare) by
+            // isla-share-picker when an app starts a screen share.
+            SharePickerView {
+                screenName: win.modelData.name
+            }
         }
     }
 
+    // Off the huddle's segment or controls onto the rest of the pill: the
+    // hover panel arms as on a fresh hover.
+    Connections {
+        target: compactView
+
+        function onHoldsHoverChanged() {
+            if (!compactView.holdsHover && shapeHover.hovered)
+                expand.restart();
+        }
+    }
     Timer {
         id: expand
 
         interval: 110
-        onTriggered: if (!win.appOpen) win.hoverOpen = true
+        onTriggered: if (!win.appOpen && !compactView.holdsHover) win.hoverOpen = true
     }
     Timer {
         id: collapse

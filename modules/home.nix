@@ -121,30 +121,20 @@ let
   };
 
   # The screen share picker xdg-desktop-portal-hyprland runs for each
-  # ScreenCast session: hyprland-share-picker, asked once per share.
-  # QtWebEngine (the island's Slack) opens three sessions for one
-  # getDisplayMedia, two for the source lists it builds and one for the
-  # capture, so the picker would come up three times; the first answer,
-  # cancel included, is given again to whatever asks in the next seconds.
-  # Any other app's share starts with a fresh picker.
+  # ScreenCast session (./share-picker.sh): the island's own picker over
+  # IPC, hyprland-share-picker when the island is not running, and slurp
+  # for a region. One answer serves the next 8 seconds of sessions, as
+  # QtWebEngine opens three per share.
   sharePicker = pkgs.writeShellApplication {
     name = "isla-share-picker";
     runtimeInputs = [
       pkgs.xdg-desktop-portal-hyprland
+      pkgs.slurp
       pkgs.coreutils
       pkgs.gnugrep
     ];
-    text = ''
-      last="''${XDG_RUNTIME_DIR:-/tmp}/isla-share-picker"
-      if [ -f "$last" ] && [ $(($(date +%s) - $(stat -c %Y "$last"))) -lt 8 ]; then
-        cat "$last"
-        exit 0
-      fi
-      out=$(hyprland-share-picker "$@") || true
-      # xdph reads the selection up to the newline.
-      grep -o '\[SELECTION\].*' <<<"$out" | tail -n 1 >"$last" || true
-      cat "$last"
-    '';
+    runtimeEnv.ISLA_QS_DEFAULT = "${quickshellWebEngine}/bin/qs -c isla";
+    text = builtins.readFile ./share-picker.sh;
   };
 
   # Isla's app icons, the GTK icon theme under Hyprland, so the island, the

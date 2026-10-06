@@ -15,6 +15,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/pill/`|the island window, its resting states and the Activity priority machinery|
 |`shell/panel/`|the hover panel (ExpandedView) and its dock, media card and tray menu|
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
+|`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
 |`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index)|
 |`shell/apps/`|one folder per app (`files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
@@ -26,9 +27,11 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
+|`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy|
 |`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
 |`docs/sandbox.md`|how to test|
+|`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|

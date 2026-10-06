@@ -6,9 +6,11 @@ import qs.apps.spotify
 import qs.services.state
 
 // 22/30 bold in a 12 px rounded box (20 px side margin, 4/64/4/10 padding)
-// for timed lines: the current one ink, others ink 34%; hover shows a fill
-// and the line's time at the right, a focus ring marks the keyboard line, a
-// click seeks. Plain lines are 19/28 regular ink 86%, blank ones 14 px.
+// for timed lines: the current one ink, others ink faint (light: ink 62%,
+// 3:1, AA for this large bold text; faint would sit too close to ink to
+// tell the current line apart); hover shows the hover surface, ink dim and
+// the line's time at the right, a focus ring marks the keyboard line, a
+// click seeks. Plain lines are 19/28 regular ink, blank ones 14 px.
 Item {
     id: row
 
@@ -43,7 +45,7 @@ Item {
         height: row.height
         radius: 12
         visible: !row.plain
-        color: row.hovered ? Theme.fill : "transparent"
+        color: row.hovered ? Theme.hover : "transparent"
         border.width: row.focused ? 2 : 0
         border.color: Theme.accent
 
@@ -97,7 +99,7 @@ Item {
         font.weight: row.plain ? Font.Normal : Font.Bold
         lineHeight: Math.round((row.plain ? 28 : 30) * Theme.text)
         lineHeightMode: Text.FixedHeight
-        color: row.plain ? Qt.alpha(Theme.ink, 0.86) : row.current ? Theme.ink : row.hovered ? Theme.inkDim : Theme.inkFaint
+        color: row.plain || row.current ? Theme.ink : row.hovered ? Theme.inkDim : Theme.dark ? Theme.inkFaint : Qt.alpha(Theme.ink, 0.62)
         renderType: Theme.textRendering
 
         Behavior on color {
@@ -129,6 +131,8 @@ Item {
         visible: row.isBreak
         progress: row.current ? row.progress : 0
         breathing: row.current
+        // Unlit dots match the other lines (light: ink 62%).
+        restAlpha: Theme.dark ? 0.34 : 0.62
     }
 
     Text {

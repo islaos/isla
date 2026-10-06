@@ -76,7 +76,7 @@ Item {
         width: pillW.value
         height: 28
         radius: 14
-        color: Theme.fill
+        color: Theme.fillHover
     }
 
     Row {

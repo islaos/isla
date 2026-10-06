@@ -55,7 +55,7 @@ Item {
         radius: layers.radius
         source: shownTrack ? shownTrack.image : ""
         seed: shownTrack ? shownTrack.album : ""
-        tone: shownTrack ? "transparent" : "#262a36"
+        tone: shownTrack ? "transparent" : Theme.raisedHigh
         glyph: shownTrack || connecting ? Icons.note : Icons.spotify
         glyphSize: 30
         skeleton: connecting

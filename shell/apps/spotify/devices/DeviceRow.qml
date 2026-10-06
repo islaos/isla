@@ -13,13 +13,15 @@ Item {
     // This machine's Connect device (spotifyd).
     property bool here: false
     property bool selected: false
-    // Selected with the keyboard: accent tint instead of the hover fill.
+    // Selected with the keyboard: the selected surface (text one level up)
+    // instead of the hover fill.
     property bool byKeyboard: false
     // A transfer is in flight to this row; `anyBusy` to any row.
     property bool busy: false
     property bool anyBusy: false
 
     readonly property bool active: device.isActive
+    readonly property bool lit: selected && byKeyboard
     readonly property string sub: device.isRestricted ? "Can\u2019t be controlled"
         : active ? (here ? "Playing here" : "Playing now")
         : busy ? "Connecting\u2026"
@@ -37,7 +39,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: !row.selected ? "transparent" : row.byKeyboard ? Theme.accentTint : Theme.fill
+        color: !row.selected ? "transparent" : row.byKeyboard ? Theme.selected : Theme.fillHover
 
         Behavior on color {
             ColorAnimation {
@@ -93,7 +95,7 @@ Item {
             text: row.sub
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
-            color: Theme.inkDim
+            color: row.lit ? Theme.ink : Theme.inkDim
             renderType: Theme.textRendering
         }
     }
@@ -118,7 +120,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: { "tnum": 1 }
-            color: Theme.inkFaint
+            color: row.lit ? Theme.inkDim : Theme.inkFaint
             renderType: Theme.textRendering
         }
         Glyph {

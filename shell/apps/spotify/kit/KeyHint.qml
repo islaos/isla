@@ -23,7 +23,7 @@ Row {
             width: Math.max(height, label.implicitWidth + 10)
             height: hint.small ? 16 : 18
             radius: 5
-            color: Theme.fill
+            color: Theme.fillHover
 
             // The cap's lower lip.
             Rectangle {
@@ -31,7 +31,7 @@ Row {
                 width: parent.width - 2 * parent.radius
                 y: parent.height - 1
                 height: 1
-                color: Qt.alpha(Theme.ink, 0.12)
+                color: Theme.line
             }
 
             Text {

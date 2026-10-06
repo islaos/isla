@@ -216,7 +216,7 @@ Item {
             width: parent.width
             height: pane.selected >= 0 && pane.selected < pane.rows.length ? Selection.heightOf(pane.rows[pane.selected]) : 48
             radius: 12
-            color: pane.byKeyboard ? Theme.accentTint : Theme.fill
+            color: pane.byKeyboard ? Theme.selected : Theme.hover
             opacity: pane.selected >= 0 && pane.dragIndex < 0 ? 1 : 0
 
             Behavior on opacity {
@@ -243,7 +243,7 @@ Item {
         }
     }
 
-    // Cut edges fade into the island's black over 18 px.
+    // Cut edges fade into the sheet over 18 px.
     Rectangle {
         width: parent.width
         height: 18
@@ -251,11 +251,11 @@ Item {
         gradient: Gradient {
             GradientStop {
                 position: 0
-                color: Theme.pill
+                color: Theme.sheet
             }
             GradientStop {
                 position: 1
-                color: Qt.alpha(Theme.pill, 0)
+                color: Qt.alpha(Theme.sheet, 0)
             }
         }
     }
@@ -267,11 +267,11 @@ Item {
         gradient: Gradient {
             GradientStop {
                 position: 0
-                color: Qt.alpha(Theme.pill, 0)
+                color: Qt.alpha(Theme.sheet, 0)
             }
             GradientStop {
                 position: 1
-                color: Theme.pill
+                color: Theme.sheet
             }
         }
     }

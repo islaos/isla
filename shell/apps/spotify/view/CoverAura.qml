@@ -9,14 +9,17 @@ import qs.services.state
 // `mode`: "off" (browse, setup, keys), "on" (player: an ellipse with radii
 // 320 x 220 around the cover at 56, 54; tone 30% at the center, 10% at 45%,
 // clear at 75%) or "wide" (lyrics: radii 460 x 300 at the top center, 22%
-// to clear at 70%). Two static gradient shapes, scaled to ellipses once;
-// only their opacity and the tone (600 ms) animate.
+// to clear at 70%). Light themes soften it, a tint on a light sheet reads
+// as dirt: the player 14% to 5% in a 240 x 170 ellipse, the lyrics 12% in
+// 460 x 220. Two static gradient shapes, scaled to ellipses once; only
+// their opacity and the tone (600 ms) animate.
 Item {
     id: aura
 
     property string mode: "off"
     property color tone: Spotify.coverTone
-    readonly property bool lit: Spotify.track !== null
+    // Black is CoverTone's "no tone" (no cover image): nothing to glow.
+    readonly property bool lit: Spotify.track !== null && Spotify.coverTone.hsvValue > 0
 
     Behavior on tone {
         ColorAnimation {
@@ -91,19 +94,21 @@ Item {
     Glow {
         cx: 56
         cy: 54
-        rx: 320
-        ry: 220
+        rx: Theme.dark ? 320 : 240
+        ry: Theme.dark ? 220 : 170
         on: aura.mode === "on"
+        inner: Theme.dark ? 0.3 : 0.14
+        mid: Theme.dark ? 0.1 : 0.05
     }
 
     Glow {
         cx: aura.width / 2
         cy: 0
         rx: 460
-        ry: 300
+        ry: Theme.dark ? 300 : 220
         on: aura.mode === "wide"
-        inner: 0.22
-        mid: 0.11
+        inner: Theme.dark ? 0.22 : 0.12
+        mid: Theme.dark ? 0.11 : 0.06
         midAt: 0.35
         clearAt: 0.7
     }

@@ -4,7 +4,7 @@ import qs.services.state
 import qs.ui
 
 // Quiet: no fill at rest and a dim glyph; the pointer brings a fill and ink.
-// Solid: an ink disc with a black glyph (one per surface: the play action).
+// Solid: an ink disc with a sheet glyph (one per surface: the play action).
 // `active` lights the glyph in the accent (a saved heart); `emphasized`
 // draws the glyph in ink at rest (the selected row's chevron).
 Item {
@@ -52,7 +52,7 @@ Item {
             anchors.centerIn: parent
             size: button.glyphSize
             text: button.glyph
-            color: button.solid ? "#000000" : button.active ? Theme.accent : button.hovered || button.emphasized ? Theme.ink : button.restColor
+            color: button.solid ? Theme.sheet : button.active ? Theme.accent : button.hovered || button.emphasized ? Theme.ink : button.restColor
 
             Behavior on color {
                 ColorAnimation {

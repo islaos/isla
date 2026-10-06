@@ -7,10 +7,11 @@ import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
-// 52 tall: magnify 19 at x 22, the input (400 17/22) after a 12 px gap, and
-// while there is text the clear button and an Esc cap at the right. `busy`
-// runs a 2 px accent sweep along the bottom (the debounce before asking
-// Spotify). Keys go to the view's handler first.
+// 52 tall: a raised 40 px capsule 10 px in from the sides, magnify 19 at
+// x 22, the input (400 17/22) after a 12 px gap, and while there is text
+// the clear button and an Esc cap at the right. `busy` runs a 2 px accent
+// sweep along the bottom (the debounce before asking Spotify). Keys go to
+// the view's handler first.
 Item {
     id: field
 
@@ -28,6 +29,16 @@ Item {
             input.text = text;
         input.forceActiveFocus();
         input.cursorPosition = input.text.length;
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        anchors.leftMargin: 10
+        anchors.rightMargin: 10
+        anchors.topMargin: 6
+        anchors.bottomMargin: 6
+        radius: 20
+        color: Theme.raised
     }
 
     Glyph {
@@ -53,7 +64,7 @@ Item {
         font.family: Theme.font
         font.pixelSize: Theme.fs(17)
         color: Theme.ink
-        selectionColor: Qt.alpha(Theme.accent, 0.45)
+        selectionColor: Theme.accentTint2
         selectedTextColor: Theme.ink
         cursorDelegate: Rectangle {
             width: 2

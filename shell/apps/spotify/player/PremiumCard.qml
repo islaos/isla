@@ -4,13 +4,13 @@ import qs.apps.spotify
 import qs.services.state
 import qs.ui
 
-// 540 x 58, radius 16, on the fill: a crown in a 34 px accent tint disc,
+// 540 x 58, radius 16, raised: a crown in a 34 px accent tint disc,
 // then two lines (700 13.5/18 ink, 400 12.5/16 ink dim).
 Rectangle {
     implicitWidth: 540
     implicitHeight: 58
     radius: 16
-    color: Theme.fill
+    color: Theme.raised
     Accessible.role: Accessible.StaticText
     Accessible.name: "Playing from Isla needs Spotify Premium. Browsing and lyrics still work."
 

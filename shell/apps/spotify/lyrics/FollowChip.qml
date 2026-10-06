@@ -6,7 +6,7 @@ import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
-// 32 tall, tip fill, an accent arrow, the label and an F key cap. Slides
+// 32 tall, an overlay chip, an accent arrow, the label and an F key cap. Slides
 // up 10 px and fades in with `shown` (260 ms OutCubic); its bottom sits at
 // `bottomY`.
 Item {
@@ -43,13 +43,14 @@ Item {
         radius: 16
         blur: 24
         offset.y: 8
-        color: Qt.rgba(0, 0, 0, 0.6)
+        color: Theme.shadow
     }
 
     Rectangle {
         anchors.fill: parent
         radius: 16
-        color: mouse.containsMouse ? "#262935" : Theme.tip
+        // Hovered: the fill laid over the overlay, kept opaque.
+        color: mouse.containsMouse ? Theme.mix(Theme.overlay, Theme.fill, Theme.fill.a) : Theme.overlay
 
         Behavior on color {
             ColorAnimation {

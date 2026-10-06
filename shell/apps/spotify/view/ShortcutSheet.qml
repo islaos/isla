@@ -37,7 +37,7 @@ Item {
         width: Math.max(height, capLabel.implicitWidth + 10)
         height: 18
         radius: 5
-        color: Theme.fill
+        color: Theme.fillHover
 
         // The cap's lower lip.
         Rectangle {
@@ -45,7 +45,7 @@ Item {
             width: cap.width - 2 * cap.radius
             y: cap.height - 1
             height: 1
-            color: Qt.alpha(Theme.ink, 0.12)
+            color: Theme.line
         }
 
         Text {
@@ -81,7 +81,7 @@ Item {
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
-            color: Qt.alpha(Theme.ink, 0.86)
+            color: Theme.inkDim
             renderType: Theme.textRendering
         }
 

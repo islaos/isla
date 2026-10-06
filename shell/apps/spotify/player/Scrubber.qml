@@ -1,6 +1,5 @@
 // Capsule slider for the playback position and the volume: hover knob, time or percent tooltip, drag preview, keys.
 import QtQuick
-import QtQuick.Effects
 import qs.apps.spotify.kit
 import qs.services.state
 
@@ -25,6 +24,8 @@ Item {
     property string spokenValue: Math.round(value * 100) + "%"
     // Scenes pin the hover look at a fraction (-1: off).
     property real pinHover: -1
+    // The surface under the slider: a 2 px ring of it parts the knob from the track.
+    property color halo: Theme.sheet
     property real dragValue: 0
     readonly property bool dragging: mouse.pressed
     readonly property bool hovered: mouse.containsMouse || pinHover >= 0
@@ -100,12 +101,11 @@ Item {
             }
         }
 
-        RectangularShadow {
+        Rectangle {
             anchors.fill: parent
-            radius: 6
-            blur: 4
-            offset.y: 1
-            color: Qt.rgba(0, 0, 0, 0.6)
+            anchors.margins: -2
+            radius: 8
+            color: scrubber.halo
         }
 
         Rectangle {

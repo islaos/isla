@@ -1,4 +1,4 @@
-// Keyboard focus ring for Spotify's controls: a 2 px black gap, then a 2 px accent ring.
+// Keyboard focus ring for Spotify's controls: a 2 px sheet gap, then a 2 px accent ring.
 import QtQuick
 import qs.services.state
 
@@ -39,7 +39,7 @@ Item {
         radius: ring.radius + 2
         color: "transparent"
         border.width: 2
-        border.color: Theme.pill
+        border.color: Theme.sheet
         antialiasing: true
     }
 }

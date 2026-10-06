@@ -115,7 +115,7 @@ Item {
             radius: sr.value * cover.base / Math.max(1, ss.value)
             blur: 18
             offset.y: 6
-            color: Qt.rgba(0, 0, 0, 0.45)
+            color: Theme.shadow
         }
 
         CoverLayers {
@@ -147,7 +147,7 @@ Item {
             radius: sr.value
             color: "transparent"
             border.width: 1
-            border.color: Qt.alpha(Theme.ink, 0.18)
+            border.color: Theme.line
             visible: mouse.containsMouse
         }
 

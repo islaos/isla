@@ -199,7 +199,7 @@ Item {
             bold: lyricLine.bold
             lineHeight: lyricLine.lineHeight
             inkColor: lyricLine.previewing ? Theme.inkDim : lyricLine.color
-            restColor: Qt.alpha(Theme.ink, 0.42)
+            restColor: Theme.inkFaint
         }
     }
 }

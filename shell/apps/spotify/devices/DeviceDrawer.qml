@@ -8,7 +8,7 @@ import qs.ui
 // Contract: SpotifyView places it under the player at full width (580) and
 // grows the island by `contentHeight` while `open`; keys go through
 // handleKey() first while open; closeRequested() asks to fold it. The card
-// is 560 wide at x 10, radius 20: head 32, rows 52 (or the empty note 76),
+// is 560 wide at x 10, radius 20, raised: head 32, rows 52 (or the empty note 76),
 // separator 9, the switch 52, then 12 to the island's edge.
 Item {
     id: drawer
@@ -74,7 +74,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 20
-            color: Theme.fill
+            color: Theme.raised
         }
 
         Column {
@@ -143,7 +143,7 @@ Item {
                     y: 4
                     width: parent.width
                     height: 1
-                    color: Qt.alpha(Theme.ink, 0.08)
+                    color: Theme.line
                 }
             }
 

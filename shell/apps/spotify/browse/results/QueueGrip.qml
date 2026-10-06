@@ -1,6 +1,7 @@
-// The drag grip over the art of a song Isla queued: darkens the art on hover and drags the row to reorder.
+// The drag grip over the art of a song Isla queued: veils the art in the sheet's color on hover and drags the row to reorder.
 import QtQuick
 import qs.apps.spotify
+import qs.services.state
 import qs.ui
 
 // Sits over the 40 px art. Vertical drags report their offset; the list
@@ -17,7 +18,9 @@ Rectangle {
     width: 40
     height: 40
     radius: 8
-    color: Qt.rgba(0, 0, 0, 0.55)
+    // The sheet veils the art so the ink glyph reads on any cover; denser
+    // in light, where the art under it is darker than the veil.
+    color: Qt.alpha(Theme.sheet, Theme.dark ? 0.55 : 0.72)
     opacity: revealed || dragging ? 1 : 0
     Accessible.role: Accessible.Button
     Accessible.name: "Drag to reorder"
@@ -32,6 +35,7 @@ Rectangle {
     Glyph {
         anchors.centerIn: parent
         size: 18
+        color: Theme.ink
         text: Icons.dragHandle
     }
 

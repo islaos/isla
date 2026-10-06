@@ -19,6 +19,8 @@ Row {
     property bool openable: false
     property bool selected: false
     property bool revealed: false
+    // On the keyboard's selected row: text one level up.
+    property bool lit: false
     property string title
 
     signal opened
@@ -44,7 +46,7 @@ Row {
             font.features: {
                 "tnum": 1
             }
-            color: Theme.inkFaint
+            color: trail.lit ? Theme.inkDim : Theme.inkFaint
             opacity: trail.showHint ? 0 : 1
             renderType: Theme.textRendering
 
@@ -85,13 +87,13 @@ Row {
                 text: trail.action
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
-                color: Theme.inkDim
+                color: trail.lit ? Theme.ink : Theme.inkDim
                 renderType: Theme.textRendering
             }
             Glyph {
                 anchors.verticalCenter: parent.verticalCenter
                 size: 13
-                color: Theme.inkDim
+                color: trail.lit ? Theme.ink : Theme.inkDim
                 text: Icons.enter
             }
         }
@@ -119,7 +121,7 @@ Row {
         visible: trail.openable
         glyph: Icons.open
         label: "Open " + trail.title
-        restColor: Theme.inkFaint
+        restColor: trail.lit ? Theme.inkDim : Theme.inkFaint
         emphasized: trail.selected
         onClicked: trail.opened()
     }

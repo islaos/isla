@@ -17,7 +17,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: mouse.containsMouse ? Theme.fill : "transparent"
+        color: mouse.containsMouse ? Theme.fillHover : "transparent"
 
         Behavior on color {
             ColorAnimation {
@@ -76,7 +76,7 @@ Item {
             width: 16
             height: 16
             radius: 8
-            color: row.on ? "#ffffff" : Theme.inkDim
+            color: row.on ? Theme.inkOnAccent : Theme.inkDim
 
             Behavior on x {
                 enabled: !Theme.reducedMotion

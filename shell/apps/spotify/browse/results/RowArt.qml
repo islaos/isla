@@ -7,9 +7,10 @@ import Quickshell.Widgets
 import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.apps.spotify.player
+import qs.services.state
 
 // Rows pass the row's image, mosaic, round and glyph fields. While the row
-// plays, a black veil with the equalizer covers the art (frozen when paused).
+// plays, a dark veil with the equalizer covers the art (frozen when paused).
 Item {
     id: art
 
@@ -54,7 +55,7 @@ Item {
         anchors.fill: parent
         visible: art.isMosaic
         radius: art.radius
-        color: "#111111"
+        color: Theme.raised
 
         Grid {
             columns: 2
@@ -80,6 +81,7 @@ Item {
 
     // The Liked Songs tile: the white heart on Spotify's violet gradient,
     // drawn on a 300 unit box like the mock's cover and scaled to size.
+    // Brand art: its colors stay in every theme.
     Shape {
         width: 300
         height: 300
@@ -124,6 +126,7 @@ Item {
         }
     }
 
+    // A scrim on cover art: stays dark in every theme.
     Rectangle {
         anchors.fill: parent
         visible: art.playing

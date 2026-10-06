@@ -41,7 +41,7 @@ Item {
                     radius: cover.radius
                     blur: 18
                     offset.y: 8
-                    color: Qt.rgba(0, 0, 0, 0.5)
+                    color: Theme.shadow
                     opacity: card.hovered ? 1 : 0
 
                     Behavior on opacity {

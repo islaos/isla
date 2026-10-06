@@ -32,7 +32,7 @@ Item {
         radius: 8
         blur: 16
         offset.y: 6
-        color: Qt.rgba(0, 0, 0, 0.5)
+        color: Theme.shadow
     }
 
     Rectangle {
@@ -50,7 +50,7 @@ Item {
             font.features: {
                 "tnum": 1
             }
-            color: Theme.ink
+            color: Theme.tipInk
             renderType: Theme.textRendering
         }
     }

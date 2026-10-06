@@ -27,6 +27,8 @@ Item {
     property bool collapsing: false
 
     readonly property bool inQueue: row.inQueue !== undefined
+    // On the keyboard's selected row (Theme.selected) text moves up a level.
+    readonly property bool lit: selected && byKeyboard
     readonly property bool hoverHint: row.play !== null && row.play !== undefined && row.play.skip !== undefined
     readonly property string action: row.action || (row.play ? "Play" : "Open")
 
@@ -77,7 +79,7 @@ Item {
         radius: 12
         blur: 24
         offset.y: 10
-        color: Qt.rgba(0, 0, 0, 0.55)
+        color: Theme.shadow
     }
     Rectangle {
         id: liftedCard
@@ -87,9 +89,9 @@ Item {
         height: parent.height
         visible: item.lifted
         radius: 12
-        color: Theme.tip
+        color: Theme.overlay
         border.width: 1
-        border.color: Qt.alpha(Theme.ink, 0.06)
+        border.color: Theme.line
     }
 
     // Shift Enter flash: an accent veil fading out.
@@ -98,7 +100,7 @@ Item {
 
         anchors.fill: parent
         radius: 12
-        color: Qt.alpha(Theme.accent, 0.3)
+        color: Theme.accentTint2
         opacity: 0
 
         NumberAnimation {
@@ -139,7 +141,7 @@ Item {
             font.features: {
                 "tnum": 1
             }
-            color: Theme.inkFaint
+            color: item.lit ? Theme.inkDim : Theme.inkFaint
             renderType: Theme.textRendering
         }
         Bars {
@@ -189,7 +191,7 @@ Item {
                 width: 15
                 height: 15
                 radius: 3
-                color: Qt.alpha(Theme.ink, 0.5)
+                color: Theme.inkDim
 
                 Text {
                     anchors.centerIn: parent
@@ -197,7 +199,7 @@ Item {
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(10)
                     font.weight: Font.Bold
-                    color: "#000000"
+                    color: Theme.sheet
                     renderType: Theme.textRendering
                 }
             }
@@ -221,7 +223,7 @@ Item {
             font.pixelSize: Theme.fs(13)
             height: 16
             verticalAlignment: Text.AlignVCenter
-            color: Theme.inkDim
+            color: item.lit ? Theme.ink : Theme.inkDim
             renderType: Theme.textRendering
         }
     }
@@ -239,6 +241,7 @@ Item {
         removable: item.inQueue
         openable: item.row.open !== null && item.row.open !== undefined
         selected: item.selected
+        lit: item.lit
         revealed: item.selected && !item.lifted
         title: item.row.title || ""
         onOpened: item.opened(item.index)

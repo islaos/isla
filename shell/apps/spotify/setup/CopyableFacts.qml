@@ -19,7 +19,7 @@ Rectangle {
 
     height: facts.implicitHeight + 8
     radius: 14
-    color: Theme.fill
+    color: Theme.raised
 
     Timer {
         id: copiedTimer

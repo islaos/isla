@@ -10,9 +10,10 @@ import qs.ui
 
 // Cover art clipped to a rounded square (or a circle for artists). Until
 // the image arrives, or when there is none, a quiet tile tinted from the
-// item's name (or from `tone` when set) stands in, so lists never show
-// holes. `mosaic` (four urls) draws a 2x2 grid for playlists without art;
-// `skeleton` is the connecting state (a sweeping bone with the glyph).
+// item's name stands in, so lists never show holes; with `tone` set (the
+// empty player tile) it is that surface fading into the sheet. `mosaic`
+// (four urls) draws a 2x2 grid for playlists without art; `skeleton` is
+// the connecting state (a sweeping bone with the glyph).
 ClippingRectangle {
     id: art
 
@@ -20,7 +21,7 @@ ClippingRectangle {
     property var mosaic: []
     // Name the fallback tint is derived from.
     property string seed: ""
-    // Overrides the seed's tint (the empty player tile).
+    // A theme surface that replaces the seed's tint (the empty player tile).
     property color tone: "transparent"
     property string glyph: Icons.note
     property real glyphSize: Math.round(width * 0.42)
@@ -28,6 +29,7 @@ ClippingRectangle {
     property bool skeleton: false
     readonly property bool hasMosaic: mosaic && mosaic.length >= 4 && source === ""
     readonly property bool loaded: hasMosaic || image.status === Image.Ready
+    readonly property bool toned: tone.a > 0
 
     readonly property real hue: {
         let h = 0;
@@ -39,10 +41,8 @@ ClippingRectangle {
     radius: round ? width / 2 : Math.max(4, width * 0.2)
     color: "transparent"
 
-    function mix(c, amount) {
-        return Qt.rgba(c.r * amount, c.g * amount, c.b * amount, 1);
-    }
-
+    // The seed's tile is a dark identity color standing in for art, the
+    // same in every theme (its glyph is a white veil, below).
     Rectangle {
         anchors.fill: parent
         visible: !art.loaded && !art.skeleton
@@ -51,11 +51,11 @@ ClippingRectangle {
 
             GradientStop {
                 position: 0
-                color: art.tone.a > 0 ? art.mix(art.tone, 0.6) : Qt.hsla(art.hue, 0.32, 0.26, 1)
+                color: art.toned ? art.tone : Qt.hsla(art.hue, 0.32, 0.26, 1)
             }
             GradientStop {
                 position: 1
-                color: art.tone.a > 0 ? art.mix(art.tone, 0.3) : Qt.hsla((art.hue + 0.08) % 1, 0.38, 0.13, 1)
+                color: art.toned ? Theme.mix(art.tone, Theme.sheet, 0.5) : Qt.hsla((art.hue + 0.08) % 1, 0.38, 0.13, 1)
             }
         }
     }
@@ -70,7 +70,7 @@ ClippingRectangle {
         anchors.centerIn: parent
         visible: !art.loaded || art.skeleton
         size: art.glyphSize
-        color: Qt.rgba(1, 1, 1, 0.5)
+        color: art.toned || art.skeleton ? Theme.inkFaint : Qt.rgba(1, 1, 1, 0.5)
         text: art.glyph
     }
 

@@ -190,7 +190,8 @@ Item {
         }
     }
 
-    // The fades: transparent at both edges, opaque 48 px in.
+    // The fades: transparent at both edges, opaque 48 px in. An alpha mask
+    // (only its alpha counts), so "white" here is no drawn color.
     Item {
         id: fade
 

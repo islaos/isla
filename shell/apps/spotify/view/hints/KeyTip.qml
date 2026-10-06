@@ -1,4 +1,4 @@
-// A key hint bubble hung on a control while Alt is held: small, dark, bold, under, beside or over it.
+// A key hint bubble hung on a control while Alt is held: small, inverse (tip), bold, under, beside or over it.
 import QtQuick
 import QtQuick.Effects
 import qs.services.state
@@ -34,7 +34,7 @@ Item {
         radius: 5
         blur: 6
         offset.y: 2
-        color: Qt.rgba(0, 0, 0, 0.5)
+        color: Theme.shadow
     }
 
     Rectangle {
@@ -50,7 +50,7 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(10)
             font.weight: Font.Bold
-            color: Theme.ink
+            color: Theme.tipInk
             renderType: Theme.textRendering
         }
     }

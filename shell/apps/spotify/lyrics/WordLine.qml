@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// A word-synced lyric line: each word wipes from dim to ink, left to right, as it is sung.
+// A word-synced lyric line: each word wipes from faint to ink, left to right, as it is sung.
 import QtQuick
 import qs.services.state
 import "../service/lyrics/lyrics.js" as Lyrics
@@ -20,7 +20,7 @@ Flow {
     property bool bold: true
     property real lineHeight: 30
     property color inkColor: Theme.ink
-    property color restColor: Qt.alpha(Theme.ink, 0.42)
+    property color restColor: Theme.inkFaint
 
     TextMetrics {
         id: space

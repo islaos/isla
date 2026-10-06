@@ -6,7 +6,8 @@ import Quickshell.Io
 // ColorQuantizer only reads local files, so a remote cover (https) is
 // fetched once into ~/.cache/isla/spotify/covers first; mock covers are
 // file:// already. The tone is the most colorful of four median-cut
-// buckets, black without an image.
+// buckets, black without an image: a "no tone" sentinel the aura and the
+// panel's media card test (hsvValue 0), never drawn as a color.
 Scope {
     id: tone
 

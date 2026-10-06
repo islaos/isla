@@ -5,7 +5,7 @@ import qs.apps.spotify.view.hints
 import qs.services.state
 import qs.ui
 
-// 560 x 60, radius 20 (30 - 10), on the fill. The flying cover lands at its
+// 560 x 60, radius 20 (30 - 10), raised. The flying cover lands at its
 // left (x 8) while browsing; in lyrics the cover sits in the header, so the
 // titles start at 18. Titles, the notice in the sub line, and the position
 // hairline unfold the player; the buttons are lyrics, previous, the solid
@@ -27,7 +27,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 20
-        color: Theme.fill
+        color: Theme.raised
     }
 
     Column {
@@ -81,7 +81,7 @@ Item {
         width: buttons.x - x - 10
         height: 2
         radius: 1
-        color: Qt.alpha(Theme.ink, 0.14)
+        color: Theme.line
         visible: mini.track !== null
         clip: true
 

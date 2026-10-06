@@ -45,7 +45,7 @@ Item {
         radius: cover.radius
         blur: 26
         offset.y: 10
-        color: Qt.rgba(0, 0, 0, 0.55)
+        color: Theme.shadow
     }
 
     RowArt {

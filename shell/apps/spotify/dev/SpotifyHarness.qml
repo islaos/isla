@@ -8,9 +8,11 @@ import qs.apps.spotify
 import qs.services.state
 import qs.ui
 
-// Dev harness: SpotifyView in a plain floating window, hung from a black
-// island shape that springs to the view's preferred size like the real
-// island does. The symlinks next to this file make `qs.*` resolve from here.
+// Dev harness: SpotifyView in a plain floating window, hung from an island
+// shape (rest color folded, sheet open) that springs to the view's preferred
+// size like the real island does. The window's grey gradient and the status
+// line stand in for a wallpaper, so they keep fixed colors in every theme.
+// The symlinks next to this file make `qs.*` resolve from here.
 //
 //   ISLA_SPOTIFY_MOCK=1 qs -p apps/spotify/dev/SpotifyHarness.qml   mocked data
 //   qs -p apps/spotify/dev/SpotifyHarness.qml                         live (real config and token)
@@ -83,6 +85,7 @@ ShellRoot {
                 bodyWidth: widthSpring.value
                 bodyHeight: heightSpring.value
                 radius: radiusSpring.value
+                openness: harness.open ? 1 : 0
 
                 MouseArea {
                     anchors.fill: parent

@@ -20,7 +20,7 @@ Item {
         width: parent.width - 16
         height: content.implicitHeight + 24
         radius: 16
-        color: Theme.fill
+        color: Theme.raised
 
         Rectangle {
             id: disc
@@ -30,7 +30,7 @@ Item {
             width: 32
             height: 32
             radius: 16
-            color: Theme.fill
+            color: Theme.fillHover
 
             Glyph {
                 anchors.centerIn: parent

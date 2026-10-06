@@ -1,5 +1,7 @@
-// The hover panel activity: clock, weather, status buttons, media, app dock, tray and notifications.
+// The hover panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
 import QtQuick
+import qs.apps.slack
+import qs.apps.slack.calls
 import qs.notifications
 import qs.pill
 import qs.services.system
@@ -8,8 +10,8 @@ import qs.ui
 // Hover presentation. The time grows where the compact clock sat in
 // spirit, with the weather beside it; the status trio becomes buttons into
 // Noctalia's control center. Below, inset sections concentric with the pill
-// stack up: what is playing, the island's own apps, the tray apps, and
-// recent notifications.
+// stack up: the Slack huddle you are in, what is playing, the island's own
+// apps, the tray apps, and recent notifications.
 Activity {
     id: expanded
 
@@ -21,8 +23,11 @@ Activity {
     readonly property int pad: 16
     readonly property int gap: 12
     readonly property bool hasMedia: Media.active
+    readonly property bool hasHuddle: SlackCalls.huddle !== null
 
-    readonly property real mediaY: pad + 50 + gap
+    // A live huddle takes the media card's slot; media moves under it.
+    readonly property real huddleY: pad + 50 + gap
+    readonly property real mediaY: huddleY + (hasHuddle ? huddle.implicitHeight + gap : 0)
     readonly property real appsY: mediaY + (hasMedia ? media.implicitHeight + gap : 0)
     readonly property real trayY: appsY + 40 + gap
     readonly property real historyY: trayY + 40 + gap
@@ -84,6 +89,23 @@ Activity {
 
         StatusButtons {
             id: buttons
+        }
+    }
+
+    Reveal {
+        shown: expanded.shown && expanded.hasHuddle
+        delay: 130
+        x: 12
+        y: expanded.huddleY
+        width: expanded.width - 24
+        height: huddle.implicitHeight
+        fromScale: 0.97
+
+        HuddleCard {
+            id: huddle
+
+            anchors.fill: parent
+            screenName: expanded.screenName
         }
     }
 

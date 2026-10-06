@@ -1,7 +1,8 @@
 pragma ComponentBehavior: Bound
 
-// The resting pill activity: workspaces, status and time, widening for now playing.
+// The resting pill activity: workspaces, status and time, widening for now playing and a live huddle.
 import QtQuick
+import qs.apps.slack.calls
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -11,7 +12,9 @@ import qs.ui
 // the pill with an empty middle. Elsewhere it is the minimal one: the time.
 //
 // While something plays, the pill widens to carry it the way Apple's does:
-// the album art leads and a small equalizer trails.
+// the album art leads and a small equalizer trails. A Slack huddle you are
+// in opens a slot after the workspaces (timer) and one before the status
+// (speaker, mic), so the pill keeps its strip and its hover panel.
 Activity {
     id: compact
 
@@ -34,8 +37,13 @@ Activity {
     // Slack's mentions and direct messages waiting, while its status
     // menu's "Mention count in the pill" is on: a chip beside the clock.
     readonly property bool slack: IslaState.slackPillCount && IslaState.slackUnread > 0
+    // The huddle slots, on the full layout only.
+    readonly property real huddleSlots: primary ? huddleSlot.extent + huddleTail.extent : 0
+    // The pointer is on the huddle's segment or controls: the hover panel
+    // waits, so they stay under the pointer to be clicked.
+    readonly property bool holdsHover: primary && (huddleSlot.hovered || huddleTail.hovered)
     readonly property real contentWidth: primary
-        ? strip.implicitWidth + trailing.implicitWidth + middle + 2 * pad + artSlot + waveSlot
+        ? strip.implicitWidth + trailing.implicitWidth + middle + 2 * pad + artSlot + waveSlot + huddleSlots
         : clockText.implicitWidth + 2 * pad + 8 + artSlot + waveSlot + (slack ? minimalChip.width + 8 : 0)
 
     name: "compact"
@@ -81,6 +89,15 @@ Activity {
                 }
             }
 
+            HuddleSlot {
+                id: huddleSlot
+
+                anchors.verticalCenter: parent.verticalCenter
+                height: compact.implicitHeight
+                visible: compact.primary
+                screenName: compact.monitor ? compact.monitor.name : ""
+            }
+
             SlackChip {
                 id: minimalChip
 
@@ -124,6 +141,13 @@ Activity {
             x: parent.width - width - compact.pad - 2
             anchors.verticalCenter: parent.verticalCenter
             visible: compact.primary
+
+            HuddleTail {
+                id: huddleTail
+
+                anchors.verticalCenter: parent.verticalCenter
+                height: compact.implicitHeight
+            }
 
             Row {
                 id: trailing
@@ -194,37 +218,6 @@ Activity {
                     anchors.verticalCenter: parent.verticalCenter
                     playing: compact.media
                 }
-            }
-        }
-    }
-
-    component SlackChip: Rectangle {
-        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-        width: chipRow.implicitWidth + 12
-        height: 20
-        radius: height / 2
-        color: Theme.accent
-
-        Row {
-            id: chipRow
-
-            anchors.centerIn: parent
-            spacing: 4
-
-            Glyph {
-                size: 12
-                color: Theme.inkOnAccent
-                text: Theme.glyph.slack
-            }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: IslaState.slackUnread > 99 ? "99+" : IslaState.slackUnread
-                font.family: Theme.font
-                font.pixelSize: 12
-                font.weight: Font.Bold
-                font.features: { "tnum": 1 }
-                color: Theme.inkOnAccent
-                renderType: Text.NativeRendering
             }
         }
     }

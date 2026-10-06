@@ -50,6 +50,12 @@ QtObject {
     readonly property string image: String.fromCodePoint(0xF02E9)
     readonly property string download: String.fromCodePoint(0xF01DA)
 
+    // The screen share picker (share/SharePickerView).
+    readonly property string checkBold: String.fromCodePoint(0xF0E1E)
+    readonly property string monitor: String.fromCodePoint(0xF0379)
+    readonly property string monitorShare: String.fromCodePoint(0xF1483)
+    readonly property string selectionDrag: String.fromCodePoint(0xF0A6D)
+
     // Weather, keyed by Open-Meteo's WMO groups in Weather.qml.
     readonly property string sunny: String.fromCodePoint(0xF0599)
     readonly property string night: String.fromCodePoint(0xF0594)

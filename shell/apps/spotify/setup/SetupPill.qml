@@ -21,11 +21,17 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: pill.filled ? Theme.accent : (pillMouse.containsMouse ? Theme.fillHover : Theme.fill)
+        color: pill.filled ? (pillMouse.containsMouse ? Qt.tint(Theme.accent, Qt.rgba(1, 1, 1, 0.12)) : Theme.accent) : (pillMouse.containsMouse ? Theme.fillHover : Theme.fill)
         scale: pillMouse.pressed ? 0.96 : 1
 
         Behavior on scale {
             NumberAnimation {
+                duration: 140
+                easing.type: Easing.OutCubic
+            }
+        }
+        Behavior on color {
+            ColorAnimation {
                 duration: 140
                 easing.type: Easing.OutCubic
             }

@@ -1,4 +1,4 @@
-// Spotify Web API transport: authorized XMLHttpRequest calls with token refresh, rate-limit backoff and the mock backend.
+// Spotify Web API transport: authorized XMLHttpRequest calls with token refresh, network and rate-limit state, and the mock backend.
 import QtQuick
 import Quickshell
 import "../dev/mock-backend.js" as Mock
@@ -13,8 +13,16 @@ Scope {
     required property bool mock
     // In mock mode: how long a GET takes, to see loading states.
     property int mockLatency: 160
-    // No polling before this time (ms): Spotify asked to back off (429).
+    // No polling before this time (ms): Spotify asked to back off (429), or
+    // the network is down and the next attempt waits (2, 4, 8, ... 30 s).
     property real backoffUntil: 0
+    // False once a request fails without an answer (status 0), true again on any answer.
+    property bool online: true
+    // True while a 429 backoff runs; backoffEnded() fires when it is over.
+    property bool rateLimited: false
+    property int _offlineStep: 0
+
+    signal backoffEnded
 
     property var _mockQueue: []
 
@@ -39,16 +47,41 @@ Scope {
     function errorText(status, body) {
         const e = body && body.error;
         if (status === 0)
-            return "Spotify is unreachable. Check the connection.";
+            return "Can\u2019t reach Spotify";
         if (e && e.reason === "PREMIUM_REQUIRED")
-            return "Playback control needs Spotify Premium.";
+            return "Playing from Isla needs Spotify Premium";
         if (e && e.reason === "NO_ACTIVE_DEVICE")
-            return "No Spotify device is playing.";
+            return "No device online to play on";
         if (status === 429)
-            return "Spotify is rate limiting Isla. Try again in a moment.";
+            return "Spotify asked to slow down. Back in " + Math.max(1, Math.ceil((backoffUntil - Date.now()) / 1000)) + " s.";
         if (e && e.message)
             return "Spotify: " + e.message;
         return "Spotify answered " + status + ".";
+    }
+
+    // The Icons name that goes with errorText() in a notice.
+    function errorGlyph(status, body) {
+        const reason = body && body.error ? body.error.reason : "";
+        return status === 0 ? "wifiOff" : reason === "PREMIUM_REQUIRED" ? "crown" : reason === "NO_ACTIVE_DEVICE" ? "speakerOff" : status === 429 ? "timerSand" : "alert";
+    }
+
+    // Network and rate-limit state from every answer. `retryAfter` is the
+    // Retry-After header (seconds) of a 429.
+    function note(status, retryAfter) {
+        if (status === 0) {
+            online = false;
+            _offlineStep = Math.min(30, _offlineStep === 0 ? 2 : _offlineStep * 2);
+            backoffUntil = Date.now() + _offlineStep * 1000;
+            return;
+        }
+        online = true;
+        _offlineStep = 0;
+        if (status !== 429)
+            return;
+        backoffUntil = Date.now() + Math.max(1, parseInt(retryAfter || "5") || 5) * 1000;
+        rateLimited = true;
+        backoffTimer.interval = Math.max(1, backoffUntil - Date.now());
+        backoffTimer.restart();
     }
 
     // cb(status, body, errorMessage). `path` may be a full API URL (paging).
@@ -59,13 +92,7 @@ Scope {
         const query = Object.assign({}, split.query, opts.query || {});
 
         if (mock) {
-            _mockQueue.push({
-                due: Date.now() + (method === "GET" ? mockLatency : 60),
-                run: () => {
-                    const r = Mock.handle(method, split.path, query, opts.body || null);
-                    cb(r.status, r.body, r.status >= 400 ? errorText(r.status, r.body) : "");
-                }
-            });
+            _mockQueue.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });
             mockTimer.start();
             return;
         }
@@ -79,6 +106,27 @@ Scope {
             return;
         }
         send(method, split.path, query, opts, cb, retry);
+    }
+
+    // Answers a queued mock request; false keeps it queued: `hang` means
+    // "not yet" (asked again every tick), `delayMs` holds the reply that
+    // long. A 401 is a refused refresh.
+    function runMock(job) {
+        const r = job.reply || Mock.handle(job.method, job.path, job.query, job.body);
+        if (r.hang) {
+            job.due = Date.now() + 20;
+            return false;
+        }
+        if (!job.reply && r.delayMs > 0) {
+            job.reply = r;
+            job.due = Date.now() + r.delayMs;
+            return false;
+        }
+        note(r.status, r.headers ? r.headers["Retry-After"] : "");
+        if (r.status === 401)
+            auth.expire("mock: " + JSON.stringify(r.body));
+        job.cb(r.status, r.body, r.status >= 400 || r.status === 0 ? errorText(r.status, r.body) : "");
+        return true;
     }
 
     function send(method, path, query, opts, cb, retry) {
@@ -100,10 +148,7 @@ Scope {
                 auth.refreshToken(retry, err => cb(401, body, err));
                 return;
             }
-            if (status === 429) {
-                const after = parseInt(xhr.getResponseHeader("Retry-After") || "5");
-                api.backoffUntil = Date.now() + Math.max(1, after) * 1000;
-            }
+            note(status, status === 429 ? xhr.getResponseHeader("Retry-After") : "");
             cb(status, body, status >= 200 && status < 300 ? "" : errorText(status, body));
         };
         xhr.open(method, base + path + (params ? "?" + params : ""));
@@ -122,6 +167,15 @@ Scope {
     }
 
     Timer {
+        id: backoffTimer
+
+        onTriggered: {
+            api.rateLimited = false;
+            api.backoffEnded();
+        }
+    }
+
+    Timer {
         id: mockTimer
 
         interval: 20
@@ -132,9 +186,10 @@ Scope {
             for (const job of api._mockQueue)
                 (job.due <= Date.now() ? due : later).push(job);
             api._mockQueue = later;
-            if (later.length === 0)
+            const held = due.filter(job => !api.runMock(job));
+            api._mockQueue = api._mockQueue.concat(held);
+            if (api._mockQueue.length === 0)
                 stop();
-            due.forEach(job => job.run());
         }
     }
 }

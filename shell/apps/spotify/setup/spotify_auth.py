@@ -44,6 +44,7 @@ SCOPES = [
     "playlist-read-collaborative",
     "user-library-read",
     "user-library-modify",
+    "user-top-read",
 ]
 
 LOGIN_TIMEOUT = 300

@@ -27,11 +27,20 @@ Scope {
     // (spotifyd) even if another device (TV, phone, the official app) was
     // active. Pausing, skipping and seeking never move playback.
     readonly property bool playHere: settings.play_here
+    // False once a player command answered 403 PREMIUM_REQUIRED (/me has no
+    // `product` since February 2026); remembered until a command succeeds.
+    readonly property bool premium: !settings.premium_required
 
     property var token: null
     property bool authorizing: false
     property string authError: ""
     property string authUrl: ""
+    // "expired" when Spotify refused the refresh token (the session ended).
+    property string authReason: ""
+    // Set when sign-in finishes (authorizing to ready); the greeting clears it.
+    property bool justSignedIn: false
+    property string _lastState: ""
+    property var _refreshWaiters: []
 
     readonly property string authState: mock ? mockAuth
         : clientId === "" ? "unconfigured"
@@ -39,9 +48,14 @@ Scope {
         : token && token.refresh_token ? "ready" : "signedOut"
     readonly property bool ready: authState === "ready"
 
-    property var _refreshWaiters: []
+    onAuthStateChanged: {
+        if (authState === "ready" && _lastState === "authorizing")
+            justSignedIn = true;
+        _lastState = authState;
+    }
 
     function login() {
+        authReason = "";
         if (mock) {
             mockAuth = "authorizing";
             return;
@@ -88,6 +102,26 @@ Scope {
         settingsFile.writeAdapter();
     }
 
+    function setPremium(on) {
+        if (settings.premium_required === !on)
+            return;
+        settings.premium_required = !on;
+        if (!mock)
+            settingsFile.writeAdapter();
+    }
+
+    // Spotify refused the refresh token: drop it and ask to sign in again,
+    // calmly (the technical message goes to the log).
+    function expire(message) {
+        console.warn("Spotify sign-in ended:", message);
+        authReason = "expired";
+        token = null;
+        if (mock)
+            mockAuth = "signedOut";
+        else
+            logoutProc.running = true;
+    }
+
     function readToken() {
         try {
             const parsed = JSON.parse(tokenFile.text());
@@ -123,11 +157,8 @@ Scope {
         }
         const message = refreshProc.lastMessage || "Couldn't refresh the Spotify sign-in.";
         // A revoked or unknown grant can't recover: sign out cleanly.
-        if (code === 2) {
-            authError = "Spotify signed Isla out: " + message;
-            token = null;
-            logoutProc.running = true;
-        }
+        if (code === 2)
+            expire(message);
         waiters.forEach(w => w.fail(message));
     }
 
@@ -143,6 +174,7 @@ Scope {
         id: settings
 
         property bool play_here: true
+        property bool premium_required: false
     }
 
     FileView {

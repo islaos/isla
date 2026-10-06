@@ -45,6 +45,8 @@ Item {
     property bool appOpen: false
     // SPEC 2.5: a view, an app, a bubble card, edit mode or the menu.
     readonly property bool busy: openView !== "" || appOpen || bubbles.cardKey !== "" || edit.on || menu.open
+    // The menu card, an open bubble card or edit mode holds the keyboard.
+    readonly property bool wantsKeyboard: menu.open || bubbles.cardKey !== "" || edit.on
 
     // The pointer is over the pill, a bubble or ear, or the menu card; a
     // press or drag is on.
@@ -239,6 +241,26 @@ Item {
         openEntry = null;
         say("Fechado, " + labelOf(current));
         closed(was);
+    }
+
+    // A click outside the island closes the deck's layer on top (the menu
+    // card, a bubble card, edit mode, applying it); false when none is up.
+    function dismissLayer() {
+        if (menu.open)
+            menu.hide();
+        else if (bubbles.cardKey !== "")
+            bubbles.closeCard();
+        else if (edit.on)
+            edit.exit(true);
+        else
+            return false;
+        return true;
+    }
+
+    // Esc: the deck's top layer, else the open view.
+    function pressEscape() {
+        if (!dismissLayer())
+            close("esc");
     }
 
     function say(text) {

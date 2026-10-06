@@ -126,17 +126,23 @@ PanelWindow {
     // routes every click on the monitor to the exclusive layer, so a click
     // outside could never be told apart and the launcher could not close on
     // it.
-    WlrLayershell.keyboardFocus: current && current.keyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // The deck's own layers (the menu card, an open bubble card, edit
+    // mode) take the keyboard the same way.
+    readonly property bool wantsKeyboard: (current !== null && current.keyboard) || deck.wantsKeyboard
+    WlrLayershell.keyboardFocus: wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     onBusyChanged: NotificationCenter.setBusy(modelData.name, busy)
     Component.onDestruction: NotificationCenter.setBusy(modelData.name, false)
 
     // A click anywhere outside the island ends the grab, which closes the
-    // keyboard activity; Esc and launching close it from the inside.
+    // deck's layer on top, else the keyboard activity; Esc and launching
+    // close it from the inside.
     HyprlandFocusGrab {
         windows: [win]
-        active: win.current !== null && win.current.keyboard
+        active: win.wantsKeyboard
         onCleared: {
+            if (deck.dismissLayer())
+                return;
             if (win.current)
                 win.current.dismissRequested();
         }
@@ -330,12 +336,21 @@ PanelWindow {
         }
     }
 
-    // Takes Esc while the panel or a glance card holds the keyboard: back
-    // to the same glance.
+    // Takes Esc while the panel, a glance card or a deck layer (menu,
+    // bubble card, edit) holds the keyboard: the top one closes.
     Item {
         id: keys
 
         focus: true
-        Keys.onEscapePressed: deck.close("esc")
+        Keys.onEscapePressed: deck.pressEscape()
+    }
+
+    Connections {
+        target: deck
+
+        function onWantsKeyboardChanged() {
+            if (deck.wantsKeyboard)
+                keys.forceActiveFocus();
+        }
     }
 }

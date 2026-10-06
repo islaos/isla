@@ -29,6 +29,9 @@ QtObject {
     // The idle return never fires while it is on screen (a running or
     // ringing timer).
     property bool busyGuard: false
+    // Something waits on it (a meeting room that would open by itself
+    // over an open view): its pager dot shows the accent.
+    property bool attention: false
     property Component row: null
     property Component mini: null
     property Component card: null

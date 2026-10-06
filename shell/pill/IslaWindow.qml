@@ -76,9 +76,10 @@ PanelWindow {
 
     screen: modelData
     anchors.top: true
-    // Room for the largest state (Files, WhatsApp or Slack) and the shadow
-    // under it.
-    implicitWidth: Math.max(760, whatsapp.implicitWidth + 80, slack.implicitWidth + 80, files.implicitWidth + 80)
+    // Room for the largest state (Files, WhatsApp or Slack), the shadow
+    // under it and an ear on each side (up to 212 px plus its 8 px gap),
+    // within the monitor.
+    implicitWidth: Math.min(modelData.width, Math.max(760, Math.max(whatsapp.implicitWidth, slack.implicitWidth, files.implicitWidth) + 2 * 224))
     // WhatsApp and Slack count their picker tray hanging under them.
     implicitHeight: Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, slack.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)
     color: "transparent"

@@ -81,10 +81,10 @@ Singleton {
     // below are replaced by that area's service.
 
     // Player area.
-    readonly property bool muted: false
-    readonly property bool isEpisode: track !== null && track.uri.indexOf("spotify:episode:") === 0
+    readonly property bool muted: playback.muted
+    readonly property bool isEpisode: track !== null && track.kind === "episode"
     // The cover's dominant color (ColorQuantizer), for the aura; black without a track.
-    readonly property color coverTone: "#000000"
+    readonly property color coverTone: tone.color
 
     // Lyrics area: { state, lines: [{ t, text, words }], plain, source },
     // state none | loading | word | synced | plain | instrumental | missing | offline.
@@ -204,6 +204,7 @@ Singleton {
 
     // Player area.
     function toggleMute() {
+        controls.toggleMute();
     }
 
     // Lyrics area.
@@ -280,6 +281,12 @@ Singleton {
         api: api
         active: root.active
         ready: root.ready
+    }
+
+    CoverTone {
+        id: tone
+
+        image: root.track ? root.track.thumb : ""
     }
 
     PlayerCommands {

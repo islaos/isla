@@ -74,9 +74,29 @@ Scope {
     function setVolume(percent) {
         if (!playback.device || !playback.device.supportsVolume)
             return;
+        playback.muted = false;
+        sendVolume(percent);
+    }
+
+    function sendVolume(percent) {
         playback.volume = Math.round(Math.max(0, Math.min(100, percent)));
         playback.pendingVolume = playback.volume;
         volumeDebounce.restart();
+    }
+
+    // Spotify has no mute: remember the level, send 0, and send the level
+    // back on unmute.
+    function toggleMute() {
+        if (!playback.device || !playback.device.supportsVolume)
+            return;
+        if (playback.muted) {
+            playback.muted = false;
+            sendVolume(playback.muteLevel > 0 ? playback.muteLevel : 50);
+            return;
+        }
+        playback.muteLevel = playback.volume;
+        playback.muted = true;
+        sendVolume(0);
     }
 
     function toggleShuffle() {
@@ -96,17 +116,23 @@ Scope {
         commands.command("PUT", "/me/player/repeat", { state: playback.repeat }, null);
     }
 
+    // Saves or removes the track (Liked Songs) or the episode (Your Episodes).
     function toggleLike() {
         const track = playback.track;
-        if (!track || track.uri.indexOf("spotify:track:") !== 0)
+        if (!track || track.uri.indexOf("spotify:local:") === 0)
             return;
         const want = !playback.liked;
+        const episode = track.kind === "episode";
         playback.liked = want;
         api.request(want ? "PUT" : "DELETE", "/me/library", { query: { uris: track.uri } }, (status, body, err) => {
             if (status >= 300) {
                 controls.playback.liked = !want;
                 controls.commands.say(err, true);
+                return;
             }
+            const place = episode ? "Your Episodes" : "Liked Songs";
+            const glyph = episode ? (want ? "bookmark" : "bookmarkOutline") : (want ? "heart" : "heartOutline");
+            controls.commands.say((want ? "Saved to " : "Removed from ") + place, want ? "ok" : "info", glyph, 2400);
         });
     }
 

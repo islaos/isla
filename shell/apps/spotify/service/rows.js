@@ -1,75 +1,78 @@
-// Turns Spotify API pages into the flat rows the browser draws, with what Enter plays for each.
+// Row builders: Spotify API objects as the rows the browser draws, with what Enter plays and opens.
 .pragma library
 .import "format.js" as Format
 
-// Every list in the view is an array of rows:
-// { kind: track|album|artist|playlist|device|header, key, title,
-//   subtitle, image, meta, uri, play, open, queueable, current }
-function trackRow(t, play, fallbackImage) {
-    return {
-        kind: "track",
-        key: t.uri,
-        uri: t.uri,
-        title: t.name,
-        subtitle: Format.artistsOf(t),
-        image: t.album ? Format.imageOf(t.album.images, 64) : (fallbackImage || ""),
-        meta: Format.formatTime(t.duration_ms || 0),
-        play: play,
-        open: null,
-        queueable: true
-    };
-}
+// Art sizes: list rows, and cards and heroes.
+const ROW_ART = 64;
+const BIG_ART = 300;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function albumRow(a) {
-    const year = a.release_date ? a.release_date.substring(0, 4) : "";
-    return {
-        kind: "album",
-        key: a.uri,
-        uri: a.uri,
-        title: a.name,
-        subtitle: (a.album_type === "single" ? "Single by " : "Album by ") + (a.artists || []).map(x => x.name).join(", "),
-        image: Format.imageOf(a.images, 64),
-        meta: year,
-        play: { context_uri: a.uri },
-        open: { kind: "album", id: a.id, title: a.name, image: Format.imageOf(a.images, 64), uri: a.uri }
-    };
-}
-
-function artistRow(a) {
-    return {
-        kind: "artist",
-        key: a.uri,
-        uri: a.uri,
-        title: a.name,
-        subtitle: "Artist",
-        image: Format.imageOf(a.images, 64),
+// Every row: { kind, key, title, subtitle, meta, image, mosaic, round, glyph,
+// uri, play, open, queueable }, plus optional num, explicit, action, context,
+// side. `glyph` draws when there is no art.
+function row(kind, glyph, fields) {
+    return Object.assign({
+        kind: kind,
+        key: fields.uri,
+        title: "",
+        subtitle: "",
         meta: "",
-        play: { context_uri: a.uri },
-        open: { kind: "artist", id: a.id, title: a.name, uri: a.uri }
-    };
+        image: "",
+        mosaic: [],
+        round: false,
+        glyph: glyph,
+        uri: "",
+        play: null,
+        open: null,
+        queueable: false
+    }, fields);
 }
 
-// `me` is { id, name } of the signed-in account, or null.
-function playlistRow(p, me) {
-    const total = p.items ? p.items.total : (p.tracks ? p.tracks.total : 0);
-    const owner = p.owner ? (p.owner.display_name || p.owner.id) : "";
-    // Spotify only lists the songs of playlists you own or collaborate on.
-    const readable = p.collaborative || (me !== null && p.owner && p.owner.id === me.id);
-    return {
-        kind: "playlist",
-        key: p.uri,
-        uri: p.uri,
-        title: p.name,
-        subtitle: "Playlist by " + owner,
-        image: Format.imageOf(p.images, 64),
-        meta: total === 1 ? "1 song" : total + " songs",
-        play: total > 0 || !readable ? { context_uri: p.uri } : null,
-        open: readable ? { kind: "playlist", id: p.id, title: p.name, uri: p.uri, image: Format.imageOf(p.images, 64) } : null
-    };
+// "1 song", "12 songs".
+function count(n, word) {
+    return n === 1 ? "1 " + word : n + " " + word + "s";
 }
 
-function header(title) {
-    return { kind: "header", key: "h:" + title, title: title };
+// A duration in whole minutes: "42 min", "1 h 5 min".
+function mins(ms) {
+    const m = Math.round(ms / 60000);
+    return m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
+}
+
+// A release date as "Oct 2" (day precision), "Oct 2026" (month) or "2026".
+function shortDate(date) {
+    const parts = (date || "").split("-");
+    if (parts.length === 3)
+        return MONTHS[Number(parts[1]) - 1] + " " + Number(parts[2]);
+    if (parts.length === 2)
+        return MONTHS[Number(parts[1]) - 1] + " " + parts[0];
+    return parts[0];
+}
+
+function yearOf(date) {
+    return date ? date.substring(0, 4) : "";
+}
+
+function names(list) {
+    return (list || []).map(x => x.name).join(", ");
+}
+
+function sumMs(list) {
+    return (list || []).reduce((sum, t) => sum + ((t && t.duration_ms) || 0), 0);
+}
+
+// The art url for cards and heroes.
+function bigImage(list) {
+    return Format.imageOf(list, BIG_ART);
+}
+
+function itemsOf(page) {
+    return ((page && page.items) || []).filter(x => x);
+}
+
+// Drill-in target of a row or card: { kind, id, uri, title, image }.
+function openOf(kind, obj, image) {
+    return { kind: kind, id: obj.id, uri: obj.uri, title: obj.name, image: image };
 }
 
 // Plays a run of tracks as a list: Enter on row i starts there and the
@@ -78,97 +81,177 @@ function listPlay(uris, index) {
     return { uris: uris.slice(index, index + 100), offset: { position: 0 } };
 }
 
-function itemsOf(page) {
-    return ((page && page.items) || []).filter(x => x);
+function collectionUri(me) {
+    return "spotify:user:" + (me ? me.id : "") + ":collection";
 }
 
-function searchRows(body, me) {
-    const rows = [];
-    const songs = itemsOf(body.tracks);
-    const uris = songs.map(t => t.uri);
-    if (songs.length > 0)
-        rows.push(header("Songs"), ...songs.map((t, i) => trackRow(t, listPlay(uris, i))));
-    const artists = itemsOf(body.artists).slice(0, 3);
-    if (artists.length > 0)
-        rows.push(header("Artists"), ...artists.map(artistRow));
-    const albums = itemsOf(body.albums).slice(0, 4);
-    if (albums.length > 0)
-        rows.push(header("Albums"), ...albums.map(albumRow));
-    const lists = itemsOf(body.playlists).slice(0, 4);
-    if (lists.length > 0)
-        rows.push(header("Playlists"), ...lists.map(p => playlistRow(p, me)));
-    return rows;
+// Liked songs play in the account's collection context; older accounts
+// reject it, and the loaded songs then play as a plain list.
+function likedPlay(uri, uris, me) {
+    return { context_uri: collectionUri(me), offset: { uri: uri }, fallback: listPlay(uris, uris.indexOf(uri)) };
 }
 
-function recentRows(body) {
-    const seen = {};
-    const list = (body.items || []).map(i => i.track).filter(t => t && !seen[t.uri] && (seen[t.uri] = true));
-    const uris = list.map(t => t.uri);
-    const playable = list.filter(t => t.uri);
-    return list.length > 0 ? [header("Recently played"), ...playable.map((t, i) => trackRow(t, listPlay(uris, i)))] : [];
+function trackRow(t, play, fallbackImage) {
+    return row("track", "note", {
+        uri: t.uri,
+        title: t.name,
+        subtitle: Format.artistsOf(t),
+        image: t.album ? Format.imageOf(t.album.images, ROW_ART) : (fallbackImage || ""),
+        meta: Format.formatTime(t.duration_ms || 0),
+        play: play,
+        queueable: true,
+        explicit: !!t.explicit
+    });
 }
 
-function queueRows(body) {
-    const rows = [];
-    if (body.currently_playing) {
-        const cur = trackRow(body.currently_playing, null);
-        cur.queueable = false;
-        rows.push(header("Now playing"), cur);
-    }
-    const upcoming = (body.queue || []).filter(t => t);
-    if (upcoming.length > 0) {
-        rows.push(header("Next up"));
-        upcoming.forEach((t, i) => {
-            const row = trackRow(t, { skip: i + 1 });
-            row.key = t.uri + "#" + i;
-            rows.push(row);
-        });
-    }
-    return rows;
+// `play` undefined plays the episode alone; null leaves Enter unbound.
+function episodeRow(e, play, fallbackImage) {
+    const art = e.images && e.images.length > 0 ? e.images : (e.show ? e.show.images : null);
+    return row("episode", "show", {
+        uri: e.uri,
+        title: e.name,
+        subtitle: [shortDate(e.release_date), mins(e.duration_ms || 0)].filter(x => x).join(" \u00b7 "),
+        image: Format.imageOf(art, ROW_ART) || fallbackImage || "",
+        play: play === undefined ? { uris: [e.uri] } : play,
+        queueable: true,
+        explicit: !!e.explicit
+    });
 }
 
-function deviceRow(d) {
+// A playable item (track or episode) as its row.
+function itemRow(t, play, fallbackImage) {
+    return t.type === "episode" ? episodeRow(t, play, fallbackImage) : trackRow(t, play, fallbackImage);
+}
+
+function albumLabel(a) {
+    return String(a.album_type || "").toLowerCase() === "single" ? "Single" : "Album";
+}
+
+function albumRow(a) {
+    const image = Format.imageOf(a.images, ROW_ART);
+    return row("album", "album", {
+        uri: a.uri,
+        title: a.name,
+        subtitle: albumLabel(a) + " \u00b7 " + names(a.artists),
+        image: image,
+        meta: yearOf(a.release_date),
+        play: { context_uri: a.uri },
+        open: openOf("album", a, image)
+    });
+}
+
+function artistRow(a) {
+    const image = Format.imageOf(a.images, ROW_ART);
+    return row("artist", "artist", {
+        uri: a.uri,
+        title: a.name,
+        subtitle: "Artist",
+        image: image,
+        round: true,
+        play: { context_uri: a.uri },
+        open: openOf("artist", a, image)
+    });
+}
+
+// The song count of a playlist, or null when Spotify leaves it out.
+function playlistTotal(p) {
+    const page = p.items || p.tracks;
+    return page && typeof page.total === "number" ? page.total : null;
+}
+
+function ownerName(p) {
+    return p.owner ? (p.owner.display_name || p.owner.id) : "";
+}
+
+// Spotify only lists the songs of playlists you own or collaborate on.
+// `me` is { id, name } of the signed-in account; null answers unknown.
+function playlistReadable(p, me) {
+    if (p.collaborative)
+        return true;
+    return me ? !!(p.owner && p.owner.id === me.id) : null;
+}
+
+function playlistRow(p, me) {
+    const total = playlistTotal(p);
+    const image = Format.imageOf(p.images, ROW_ART);
+    const open = openOf("playlist", p, image);
+    const readable = playlistReadable(p, me);
+    if (readable !== null)
+        open.readable = readable;
+    return row("playlist", "playlist", {
+        uri: p.uri,
+        title: p.name,
+        subtitle: "Playlist \u00b7 " + ownerName(p),
+        image: image,
+        meta: total === null ? "" : count(total, "song"),
+        play: total === 0 ? null : { context_uri: p.uri },
+        open: open
+    });
+}
+
+// Podcasts open on Enter; their episodes play.
+function showRow(s) {
+    const image = Format.imageOf(s.images, ROW_ART);
+    return row("show", "show", {
+        uri: s.uri,
+        title: s.name,
+        subtitle: "Podcast \u00b7 " + (s.publisher || ""),
+        image: image,
+        open: openOf("show", s, image)
+    });
+}
+
+function header(title, side, key) {
+    return { kind: "header", key: key || "h:" + title, title: title, side: side || "" };
+}
+
+// A row of cards: items { key, title, subtitle, image, mosaic, round, glyph, uri, play, open }.
+function cards(key, items) {
+    return { kind: "cards", key: key, items: items };
+}
+
+function artistCard(a) {
+    const image = Format.imageOf(a.images, BIG_ART);
     return {
-        kind: "device",
-        key: "d:" + d.id,
-        deviceId: d.id,
-        title: d.name,
-        subtitle: d.is_active ? "Playing here" : (d.is_restricted ? "Can't be controlled" : d.type),
-        meta: d.supports_volume && d.volume_percent !== null ? d.volume_percent + "%" : "",
-        image: "",
-        deviceType: d.type,
-        active: d.is_active,
-        play: d.is_restricted || d.is_active ? null : { device: d.id }
+        key: a.uri,
+        title: a.name,
+        subtitle: "Artist",
+        image: image,
+        mosaic: [],
+        round: true,
+        glyph: "artist",
+        uri: a.uri,
+        play: { context_uri: a.uri },
+        open: openOf("artist", a, image)
     };
 }
 
-function deviceRows(body) {
-    return (body.devices || []).map(deviceRow);
+// A drill page's head: play (spec or null), shuffle (bool), save (null or { uri, saved }).
+function hero(fields) {
+    return Object.assign({
+        kind: "hero",
+        key: "hero",
+        kindLabel: "",
+        title: "",
+        facts: "",
+        image: "",
+        mosaic: [],
+        round: false,
+        glyph: "",
+        uri: "",
+        play: null,
+        shuffle: false,
+        save: null,
+        open: null
+    }, fields);
 }
 
-// Liked songs play in the account's collection context.
-function likedRows(body, me) {
-    const owner = me ? me.id : "";
-    const list = (body.items || []).map(i => i.track).filter(t => t);
-    return list.map(t => trackRow(t, {
-        context_uri: "spotify:user:" + owner + ":collection",
-        offset: { uri: t.uri },
-        // Older accounts reject the collection context; the
-        // loaded songs as a plain list still play.
-        fallback: listPlay(list.map(x => x.uri), list.indexOf(t))
-    }));
-}
-
-// The page mapper for each paged kind, as load() and loadMore() share it.
-// `meNow()` is the signed-in account now: playlists read it per page, liked
-// songs keep the one known when the load started.
-function pageMapper(kind, arg, meNow) {
-    const meThen = meNow();
+function lockedNote() {
     return {
-        playlists: body => itemsOf(body).map(p => playlistRow(p, meNow())),
-        liked: body => likedRows(body, meThen),
-        playlist: body => (body.items || []).map(i => i.item || i.track).filter(t => t && t.uri).map(t => trackRow(t, { context_uri: "spotify:playlist:" + arg.id, offset: { uri: t.uri } })),
-        album: body => (body.items || []).filter(t => t && t.uri).map(t => trackRow(t, { context_uri: arg.uri, offset: { uri: t.uri } }, arg.image)),
-        artist: body => itemsOf(body).map(albumRow)
-    }[kind];
+        kind: "note",
+        key: "note",
+        glyph: "lock",
+        title: "Spotify doesn\u2019t list this playlist\u2019s songs",
+        text: "It only lists songs of playlists you own. Playing it works as usual."
+    };
 }

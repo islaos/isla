@@ -88,8 +88,12 @@ Item {
         deck: deck
     }
 
-    // The carousel, rebuilt whenever a dependency changes.
-    readonly property var composed: Compose.compose(Glances.defs.map(d => ({
+    // The carousel, rebuilt whenever a dependency changes. The first build
+    // waits one tick (`started`): reading every def's `available` creates
+    // the singletons behind them, which settle their own state while the
+    // binding runs and would make it loop.
+    property bool started: false
+    readonly property var composed: !started ? [] : Compose.compose(Glances.defs.map(d => ({
                 name: d.name,
                 available: d.available,
                 liveRank: d.liveRank
@@ -99,6 +103,10 @@ Item {
     property string announcement: ""
 
     signal changed(var entry, var from)
+    // A far jump to index `target` is about to snap the position: the
+    // window starts the pill's morph first, so it springs instead of
+    // following the snap (PillMotion.prepareJump).
+    signal jumpStarting(int target)
     signal opened(string view)
     signal closed(string view)
     // Every say(), repeats included (the announcer speaks each one).
@@ -171,6 +179,7 @@ Item {
     // 140 reduced) while the pill springs to the new size.
     function jump(i, ms) {
         i = clampIndex(i);
+        jumpStarting(i);
         awake.snap();
         pos.target = i;
         pos.snap();
@@ -296,8 +305,8 @@ Item {
         if (appOpen)
             close("app");
     }
-    Component.onCompleted: {
-        apply(composed);
+    function start() {
+        started = true;
         const home = indexOf("home");
         if (home >= 0) {
             index = home;
@@ -306,7 +315,11 @@ Item {
         }
         awake.target = IslaState.pinned ? 1 : 0;
         awake.snap();
+    }
+
+    Component.onCompleted: {
         Decks.register(screenName, deck);
+        Qt.callLater(start);
     }
     Component.onDestruction: Decks.unregister(screenName, deck)
 

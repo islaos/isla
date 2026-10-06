@@ -50,15 +50,12 @@ QtObject {
         }
     }
 
-    readonly property Connections jumps: Connections {
-        target: motion.deck
-
-        function onJumpingChanged() {
-            if (!motion.deck.jumping)
-                return;
-            motion.growing = motion.pager.implicitWidth > widthSpring.value || motion.pager.implicitHeight > heightSpring.value;
-            motion.startMorph();
-        }
+    // A far jump (Deck.jumpStarting): picks the pair from the destination
+    // size `to` ({ w, h }) and stops following the pager before the
+    // position snaps, so the pill springs to the new glance.
+    function prepareJump(to) {
+        growing = to.w > widthSpring.value || to.h > heightSpring.value;
+        startMorph();
     }
 
     readonly property Spring widthSpring: Spring {

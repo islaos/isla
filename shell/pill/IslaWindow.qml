@@ -58,6 +58,7 @@ PanelWindow {
         monitor: win.monitor
         shape: shape
         appOpen: win.appOpen
+        onJumpStarting: target => motion.prepareJump(pager.shapeAt(target))
     }
 
     PillMotion {

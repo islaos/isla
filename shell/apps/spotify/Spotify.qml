@@ -86,7 +86,7 @@ Singleton {
     readonly property bool muted: playback.muted
     readonly property bool isEpisode: track !== null && track.kind === "episode"
     // The cover's dominant color (ColorQuantizer), for the aura; black without a track.
-    readonly property color coverTone: tone.color
+    readonly property color coverTone: playback.coverTone
 
     // Lyrics area (service/lyrics): { state, lines: [{ t, text, words }], plain, source },
     // state none | loading | word | synced | plain | instrumental | missing | offline.
@@ -337,11 +337,6 @@ Singleton {
         ready: root.ready
     }
 
-    CoverTone {
-        id: tone
-
-        image: root.track ? root.track.thumb : ""
-    }
 
     PlayerCommands {
         id: commands

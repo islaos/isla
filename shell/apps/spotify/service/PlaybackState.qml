@@ -32,6 +32,8 @@ Scope {
     // to restore in `muteLevel`.
     property bool muted: false
     property int muteLevel: 0
+    // The cover's dominant color, black without a track.
+    readonly property color coverTone: tone.color
 
     property real progressBase: 0
     property real progressStamp: 0
@@ -119,6 +121,12 @@ Scope {
 
     function refetchSoon() {
         refetch.restart();
+    }
+
+    CoverTone {
+        id: tone
+
+        image: playback.track ? playback.track.thumb : ""
     }
 
     Timer {

@@ -1,0 +1,77 @@
+// Início at rest with workspaces on: today's compact pill, the workspace strip leading, status glyphs and the clock trailing, media slots at both ends.
+import QtQuick
+import qs.services.state
+import qs.services.system
+import qs.ui
+
+// The mock's `.i-compact` (gestures SPEC 2.1, "rest, workspaces on"):
+// padding 0 10; the art slot and WorkspaceStrip on the left, a 56 px
+// middle, then Slack's chip, the status glyphs (9 px before the clock),
+// the clock and the wave slot. The wheel over the volume glyph steps the
+// volume. A live huddle is a glance of its own now, not slots here.
+Item {
+    id: form
+
+    property var monitor: null
+    property bool media: false
+
+    readonly property bool slack: IslaState.slackPillCount && IslaState.slackUnread > 0
+
+    implicitWidth: content.implicitWidth
+    implicitHeight: 32
+    width: implicitWidth
+    height: implicitHeight
+
+    Row {
+        id: content
+
+        anchors.verticalCenter: parent.verticalCenter
+        leftPadding: 10
+        rightPadding: 10
+
+        MediaSlot {
+            open: form.media
+
+            Artwork {
+                anchors.verticalCenter: parent.verticalCenter
+                size: 20
+                source: Media.art
+            }
+        }
+
+        WorkspaceStrip {
+            anchors.verticalCenter: parent.verticalCenter
+            monitor: form.monitor
+        }
+
+        Item {
+            width: 56
+            height: 1
+        }
+
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 9
+
+            SlackChip {
+                visible: form.slack
+            }
+
+            StatusGlyphs {
+                full: true
+            }
+
+            ClockText {}
+        }
+
+        MediaSlot {
+            open: form.media
+
+            Waveform {
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                playing: form.media
+            }
+        }
+    }
+}

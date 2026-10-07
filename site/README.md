@@ -50,6 +50,7 @@ All paths below are relative to `site/`.
   listed in `island/glyphs.js`, after adding one there.
 - `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
 - `build.sh`: bundles the page into `dist/` (see below).
+- `worker/waitlist.js`: the site's only server code (see Waitlist).
 
 Each area (`island`, `files`, `site`) has one stylesheet entry,
 `assets/css/<area>.css`, made of `@import`s of its partials in cascade
@@ -91,10 +92,51 @@ the deployed page:
 ./build.sh && python3 -m http.server 8765 -d dist
 ```
 
+## Waitlist
+
+The email form sits in the hero, under the lede; the header and outro
+buttons scroll to it and focus it (`assets/js/site/waitlist.js`). Each
+submission runs a Cloudflare Turnstile challenge (managed mode: it shows a
+checkbox under the form only when Cloudflare wants a click) and posts
+`{ email, website, token }` to `/api/waitlist`. `worker/waitlist.js`
+answers that path (the assets config runs it first only for `/api/*`), in
+this order:
+
+- `WAITLIST_LIMIT`: at most 5 attempts a minute per IPv4 address or IPv6
+  /64, else 429. Cloudflare counts it per location, and some networks
+  reach a different location on each request, so it slows a flood without
+  stopping it; Turnstile is the check that holds.
+- the honeypot: a hidden `website` field; a request that fills it gets a
+  success and is not stored.
+- the email: valid and at most 254 characters, else 400.
+- the token (`worker/guard.js`): checked with Turnstile's siteverify
+  against the `TURNSTILE_SECRET` Worker secret, else 403. Tokens count
+  once, so the form resets the widget after every submission.
+
+A passing address is stored, trimmed and lowercased, in the `WAITLIST` KV
+namespace as `email:<address>` with its `joinedAt` date; joining twice
+keeps the first. The Turnstile widget ("isla waitlist", site key in the
+form's `data-sitekey`) accepts only `isla.aly.engineer`. The form needs the
+Worker, so the static servers above show its error. To try it locally,
+with a local KV and Cloudflare's test keys (on localhost the page uses the
+always-passing test site key; the `2x...AA` secret makes every check fail):
+
+```sh
+wrangler dev --local --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA
+# add --compatibility-date with an older date if workerd says it is too new
+```
+
+To read the list (drop `--remote` for the local one):
+
+```sh
+wrangler kv key list --binding WAITLIST --remote
+wrangler kv key get --binding WAITLIST --remote 'email:someone@example.com'
+```
+
 ## Deploy
 
-Cloudflare Workers static assets, configured in `wrangler.jsonc`: the
-`isla-site` Worker serves `dist/` on the custom domain
+Cloudflare Workers static assets plus the waitlist Worker, configured in
+`wrangler.jsonc`: the `isla-site` Worker serves `dist/` on the custom domain
 `isla.aly.engineer`, which Cloudflare manages the DNS record and
 certificate for. Its `build.command` runs `./build.sh`, so every wrangler
 command that uploads builds `dist/` first from the working tree.
@@ -106,6 +148,9 @@ wrangler login     # once, if `wrangler whoami` says you are logged out
 wrangler deploy --dry-run    # optional: build and check what would be uploaded
 wrangler deploy
 ```
+
+The `WAITLIST` binding has no `id`: the first `wrangler deploy` creates the
+namespace and binds it.
 
 Wrangler writes its cache to `site/.wrangler/`, ignored by the repo's
 `.gitignore`; it is outside `dist/`, so it is never uploaded.

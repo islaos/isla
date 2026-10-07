@@ -142,7 +142,10 @@
     <script src="assets/js/site/demos/themes/text-size.js" defer></script>
     <script src="assets/js/site/demos/themes/file-editor.js" defer></script>
     <script src="assets/js/site/demos/themes.js" defer></script>
+    <script src="assets/js/site/waitlist.js" defer></script>
     <script src="assets/js/site/page.js" defer></script>
+    <!-- Cloudflare Turnstile: waitlist.js renders its challenge on each waitlist submission. -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -156,7 +159,10 @@
       <a class="bezel-mark" href="#top" aria-label="Isla, back to top"
         ><img src="assets/img/logo/lockup-horizontal-dark.svg" width="77" height="28" alt=""
       /></a>
-      <a class="bezel-link" href="#glances">New: glances and calendar</a>
+      <div class="bezel-end">
+        <a class="bezel-link" href="#glances">New: glances and calendar</a>
+        <a class="btn btn-primary bezel-cta" href="#waitlist">Join the waitlist</a>
+      </div>
     </header>
 
     <main id="main">
@@ -172,8 +178,27 @@
               is a clock. Swipe it for glances, click it for a calendar, notifications you can answer, Spotify with
               synced lyrics, Slack, WhatsApp and a file manager, and it tucks back in.
             </p>
+            <form class="waitlist" id="waitlist" data-sitekey="0x4AAAAAAFQkM-j5twyo_aLZ">
+              <label class="offscreen" for="waitlist-email">Email</label>
+              <input
+                type="email"
+                id="waitlist-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+              <div class="offscreen" aria-hidden="true">
+                <label for="waitlist-website">Website</label>
+                <input type="text" id="waitlist-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn btn-primary">Join the waitlist</button>
+            </form>
+            <div class="waitlist-check" id="waitlist-check"></div>
+            <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#glances">See the glances</a>
+              <a class="btn btn-outline" href="#glances">See the glances</a>
               <p class="proof">
                 Written in QML on Quickshell, with Rust helpers for files and the calendar. Drawn at the screen's
                 refresh rate, up to 240 fps.
@@ -963,9 +988,12 @@
           <p>
             Glances, notifications you can answer, a calendar, Spotify with lyrics, Slack, WhatsApp and Files, each a
             shape the pill springs into and back out of. Isla is the shell I built for my own desk, and I use it every
-            day.
+            day. Leave your email and I'll write when you can try it.
           </p>
-          <button type="button" class="btn btn-primary" id="outro-tour">Watch the tour again</button>
+          <div class="outro-actions">
+            <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+            <button type="button" class="link-btn" id="outro-tour">Watch the tour again</button>
+          </div>
         </div>
       </section>
     </main>

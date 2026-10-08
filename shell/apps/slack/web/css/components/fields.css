@@ -141,6 +141,9 @@ html.isla-client .c-select_button:is(.c-select_button--disabled, :disabled) {
 
 /* --- Checks and radios ------------------------------------------------ */
 
+/* Unchecked: a 1.5px ring in the theme's control border (fill-2 read as
+ * nothing on the sheet), which hover lights to ink over a soft fill. The
+ * hover rule repeats the pseudo-classes so it wins over reset.css. */
 html.isla-client :is(.c-input_checkbox, .c-input_radio) {
   appearance: none !important;
   display: inline-grid;
@@ -153,8 +156,13 @@ html.isla-client :is(.c-input_checkbox, .c-input_radio) {
   border: 0 !important;
   border-radius: var(--isla-r-check) !important;
   background: transparent !important;
-  box-shadow: inset 0 0 0 2px var(--isla-fill-hover) !important;
+  box-shadow: inset 0 0 0 1.5px var(--isla-border) !important;
   cursor: pointer;
+}
+
+html.isla-client :is(.c-input_checkbox, .c-input_radio):hover:not(:checked, :indeterminate, :disabled) {
+  background: var(--isla-fill) !important;
+  box-shadow: inset 0 0 0 1.5px var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-input_radio {

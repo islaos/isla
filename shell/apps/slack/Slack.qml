@@ -71,6 +71,7 @@ WebApp {
         "css/pages/dialogs.css",
         "css/pages/confirm.css",
         "css/pages/details/profile.css",
+        "css/pages/details/profile-edit.css",
         "css/pages/details/hover-card.css",
         "css/pages/boot.css",
         // client

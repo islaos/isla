@@ -1,0 +1,64 @@
+/* The profile's edit modals (Edit About me, Edit contact info): the form pane's insets and the date field. */
+
+/* Slack's form pane runs edge to edge between two hairlines with its own
+ * scrollbar arrows; here it takes the modal's 24px sides, 20 above and 4
+ * under (the footer brings its own 16), no hairlines, a thin scrollbar. */
+html.isla-client .p-edit_profile_section_form_pane__modal-content {
+  padding: 20px 24px 4px !important;
+  border: 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--isla-fill-hover) transparent;
+}
+
+html.isla-client .p-edit_profile_section_form_pane__modal-content::-webkit-scrollbar-button {
+  display: none;
+}
+
+html.isla-client .p-edit_profile_section_form_pane__modal-content .c-sk-modal_content_section {
+  width: auto !important;
+}
+
+html.isla-client .p-edit_profile_section_form_pane__modal-content .c-sk-modal_content_section > :last-child {
+  margin-bottom: 16px !important;
+}
+
+/* The date field: Slack sizes its box 44 tall around a 36px pill, so the
+ * calendar glyph and the caret sat 4px under the text. All three share the
+ * pill's 36 now: the glyph 14 in, the text 10 after it, the caret in a 32
+ * round target 2 from the right edge. */
+html.isla-client .c-date_picker__select_container :is(.c-date_picker_input, .c-input_text_icon) {
+  height: 36px !important;
+}
+
+html.isla-client .c-date_picker__select_container .c-input_text {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 40px 0 42px !important;
+}
+
+html.isla-client .c-date_picker__select_container .c-input_text_icon__icon {
+  top: 0 !important;
+  left: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 18px !important;
+  height: 36px !important;
+  margin: 0 0 0 14px !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-date_picker__select_container [data-qa="date_picker_dropdown_trigger"] {
+  top: 2px !important;
+  right: 2px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-date_picker__select_container [data-qa="date_picker_dropdown_trigger"]:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}

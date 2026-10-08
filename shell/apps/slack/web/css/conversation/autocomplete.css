@@ -1,4 +1,4 @@
-/* The composer's autocompletes (mentions, emoji, channels): the menu material with the solid lit row. */
+/* The composer's autocompletes (mentions, emoji, channels): the menu material with the selected-tint lit row. */
 
 /* The popover is only a host: the list itself is the panel, placed as
  * wide as the composer and 8px above it (conversation.js). */
@@ -148,23 +148,25 @@ html.isla-client .c-texty_autocomplete__result .c-search_autocomplete__shortcut_
   display: none !important;
 }
 
-/* Lit (pointer and keyboard): solid accent, every text in on-accent ink.
- * The row flags itself (inherited) and its descendants read the flag
- * from their parent, with no :hover selector over every descendant. */
+/* Lit (pointer and keyboard): the selected tint (the sidebar's open row)
+ * with the name in ink and the faint parts (display name, title, count)
+ * one level up, in dim. The row flags itself (inherited) and its
+ * descendants read the flag from their parent, with no :hover selector
+ * over every descendant. */
 html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) {
   --isla-result-lit: 1;
-  background: var(--isla-accent) !important;
-  color: var(--isla-ink-on-accent) !important;
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
 }
 
 @container style(--isla-result-lit: 1) {
-  html.isla-client .c-texty_autocomplete__results .c-texty_autocomplete__result * {
-    color: var(--isla-ink-on-accent) !important;
+  html.isla-client .c-texty_autocomplete__result :is(.c-member__secondary-name, .c-member__display-name, .c-member__title, .c-texty_autocomplete__result_context, .c-base_list_entity__secondary_content, .c-small_user_group__count) {
+    color: var(--isla-ink-dim) !important;
   }
 }
 
 html.isla-client .c-texty_autocomplete__result:active {
-  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
+  background: color-mix(in srgb, var(--isla-selected) 88%, var(--isla-ink)) !important;
 }
 
 /* Broadcasts (@channel, @here) after a 9px separator. */

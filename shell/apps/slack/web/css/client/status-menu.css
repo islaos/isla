@@ -162,11 +162,6 @@ html.isla-client .c-menu_item__button:is(:hover, .c-menu_item__button--highlight
   background: var(--isla-ink-on-accent);
 }
 
-/* On the lit row (solid accent) the on track takes ink to stay visible. */
-.c-menu_item__button[aria-checked="true"]:is(:hover, .c-menu_item__button--highlighted) .isla-switch {
-  background: rgba(var(--isla-ink-rgb), 0.3);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .c-menu_item__button .isla-switch,
   .c-menu_item__button .isla-switch::after {

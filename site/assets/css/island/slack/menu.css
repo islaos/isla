@@ -1,4 +1,4 @@
-/* Isla's page menu (MenuPanel.qml): 264 wide, radius 14, padding 6, rows 32 radius 9, a solid accent lit row. */
+/* Isla's page menu (MenuPanel.qml): 264 wide, radius 14, padding 6, rows 32 radius 9, a selected-tint lit row. */
 .sk-menu {
   position: absolute;
   z-index: 5;
@@ -54,17 +54,18 @@
   font-size: 11px;
   color: var(--ink-faint);
 }
+/* Lit: the selected tint (the accent tinted into the sheet), text in ink. */
 .sk-mi:focus,
 .sk-mi:focus-visible {
   outline: none;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: color-mix(in srgb, var(--accent) 26%, var(--pill));
+  color: var(--ink);
 }
 .sk-mi:focus .sk-mi-key {
-  color: var(--on-accent);
+  color: var(--ink-dim);
 }
 .sk-mi:active {
-  background: color-mix(in srgb, var(--accent) 82%, var(--pill));
+  background: color-mix(in srgb, var(--accent) 20%, var(--pill));
 }
 .sk-mi[aria-disabled] {
   opacity: 0.4;

@@ -7,8 +7,9 @@
  * padding), padding 0 10 0 8, a 20px glyph column (Slack's icon or check,
  * or an empty spacer, so every label starts at x 36), 13px labels, an
  * 11px faint shortcut or the submenu chevron at the end. The lit row
- * (pointer and keyboard: Slack moves --highlighted) is the solid accent
- * with on-accent ink; pressed is the darker accent; the row whose submenu
+ * (pointer and keyboard: Slack moves --highlighted) is the selected tint
+ * (the sidebar's open row) with its text in ink and the faint parts one
+ * level up; pressed mixes the tint toward ink; the row whose submenu
  * is open keeps --highlighted, so it stays lit (held). Slack's wide menus
  * (status, workspace, More, message actions) keep their width.
  */
@@ -154,25 +155,33 @@ html.isla-client .c-menu .c-menu_item__button--danger {
 }
 
 html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover) {
-  background: var(--isla-accent) !important;
-  color: var(--isla-ink-on-accent) !important;
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .c-menu .c-menu_item__button:active {
-  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
-  color: var(--isla-ink-on-accent) !important;
+  background: color-mix(in srgb, var(--isla-selected) 88%, var(--isla-ink)) !important;
+  color: var(--isla-ink) !important;
 }
 
-html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description, .p-ia4_create_menu__item__label__title, .p-ia4_create_menu__item__label__subtitle) {
-  color: var(--isla-ink-on-accent) !important;
+html.isla-client .c-menu .c-menu_item__button--danger:is(.c-menu_item__button--highlighted, :hover, :active) {
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description, .p-ia4_create_menu__item__label__subtitle) {
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) .p-ia4_create_menu__item__label__title {
+  color: var(--isla-ink) !important;
 }
 
 /* Icon tiles (the switcher's Add a workspace, the More menu's rows) melt
- * into the lit row: no fill of their own, the glyph in on-accent ink, and
- * no ring Slack draws around the lit row's tile. */
+ * into the lit row: no fill of their own, the glyph in ink, and no ring
+ * Slack draws around the lit row's tile. */
 html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.p-add_team_label__icon, .p-more_menu_icon) {
   background: transparent !important;
-  color: var(--isla-ink-on-accent) !important;
+  color: var(--isla-ink) !important;
 }
 
 html.isla-client .p-team_switcher_menu .c-menu_item__li--highlighted :is(.p-add_team_label, .p-account_switcher__row_tile_and_unreads)::before {

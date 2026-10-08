@@ -95,7 +95,9 @@ Rectangle {
                 required property int index
                 readonly property bool lit: (panel.current === index || panel.held === index) && panel.selectable(index)
                 readonly property bool off: modelData.enabled === false
-                readonly property color inkColor: lit ? Theme.inkOnAccent : off ? Theme.inkDisabled : (modelData.danger ? Theme.danger : Theme.ink)
+                // Lit is the selected tint (the launcher's and the lists'
+                // selected row) in ink; a danger row keeps its color.
+                readonly property color inkColor: off ? Theme.inkDisabled : (modelData.danger ? Theme.danger : Theme.ink)
 
                 width: column.width
                 height: panel.heightOf(modelData)
@@ -125,7 +127,7 @@ Rectangle {
                     visible: !row.modelData.separator && row.modelData.header === undefined
                     anchors.fill: parent
                     radius: panel.px(9)
-                    color: row.lit ? Theme.accent : "transparent"
+                    color: row.lit ? Theme.selected : "transparent"
 
                     Glyph {
                         id: glyph
@@ -159,7 +161,7 @@ Rectangle {
                         text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
                         font.family: row.modelData.sub ? Theme.iconFont : Theme.font
                         font.pixelSize: Theme.fs(row.modelData.sub ? panel.px(14) : panel.px(11))
-                        color: row.lit ? Theme.inkOnAccent : row.off ? Theme.inkDisabled : Theme.inkFaint
+                        color: row.off ? Theme.inkDisabled : row.lit ? Theme.inkDim : Theme.inkFaint
                         renderType: Theme.textRendering
                     }
                 }

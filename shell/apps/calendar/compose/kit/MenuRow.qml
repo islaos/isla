@@ -12,7 +12,8 @@ Item {
     readonly property bool separator: row.separator === true
     readonly property bool foot: row.foot !== undefined
     readonly property bool off: row.enabled === false
-    readonly property color ink: lit ? Theme.inkOnAccent : row.danger ? Theme.danger : Theme.ink
+    // Lit is the selected tint in ink, as the island's other menus.
+    readonly property color ink: row.danger ? Theme.danger : Theme.ink
 
     signal hover
     signal pick
@@ -82,7 +83,7 @@ Item {
         visible: !item.header && !item.separator && !item.foot
         anchors.fill: parent
         radius: 10
-        color: item.lit ? Theme.accent : "transparent"
+        color: item.lit ? Theme.selected : "transparent"
         opacity: item.off ? 0.4 : 1
 
         Rectangle {
@@ -128,7 +129,7 @@ Item {
                 width: tagText.implicitWidth + 10
                 height: 16
                 radius: 6
-                color: item.lit ? Qt.alpha(Theme.inkOnAccent, 0.18) : Theme.accentTint
+                color: Theme.accentTint
 
                 Text {
                     id: tagText
@@ -138,7 +139,7 @@ Item {
                     font.family: Theme.font
                     font.pointSize: Theme.pt(10.5)
                     font.weight: Font.Bold
-                    color: item.lit ? Theme.inkOnAccent : Theme.accent
+                    color: Theme.accent
                     renderType: Theme.textRendering
                 }
             }

@@ -117,7 +117,9 @@ html.isla-client .p-flexpane [data-qa="member_profile_field__local_time"] svg {
   height: 15px !important;
 }
 
-/* Buttons: 34px fill pills 8 apart; past Message and Huddle, glyph only. */
+/* Buttons: 34px fill pills 8 apart, each with its label (Message, Huddle,
+ * Set your status, View as...); only More, which has no label, is a
+ * round glyph. */
 html.isla-client .p-r_member_profile__name ~ .margin_top_75:has(> .p-member_profile_buttons) {
   margin: 14px 0 2px !important;
 }
@@ -146,13 +148,56 @@ html.isla-client .p-r_member_profile__buttons .c-button:hover {
   background: var(--isla-fill-hover) !important;
 }
 
-html.isla-client .p-r_member_profile__buttons .c-button:not([data-qa="member_profile_message_btn"], [data-qa="member_profile_huddle_btn"]) {
+html.isla-client .p-r_member_profile__buttons .c-button,
+html.isla-client .p-r_member_profile__buttons .p-member_profile_buttons__button_body_label,
+html.isla-client .p-r_member_profile__buttons .p-member_profile_buttons__button_body_chevron_icon {
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-r_member_profile__buttons .p-member_profile_buttons__button_body_chevron_icon {
+  margin-left: 4px !important;
+}
+
+html.isla-client .p-r_member_profile__buttons [data-qa="member_profile_more_btn"] {
   width: 34px !important;
   padding: 0 !important;
 }
 
-html.isla-client .p-r_member_profile__buttons .c-button:not([data-qa="member_profile_message_btn"], [data-qa="member_profile_huddle_btn"]) .p-member_profile_buttons__button_body_label {
-  display: none !important;
+/* Upload photo, over the photo of your own profile: a small overlay chip
+ * in ink, centred at the foot of the photo, readable on any photo. */
+html.isla-client .p-r_member_profile__avatar__img_container {
+  position: relative !important;
+}
+
+html.isla-client .p-r_member_profile__avatar__upload_photo_cta {
+  top: auto !important;
+  right: auto !important;
+  bottom: 8px !important;
+  left: 50% !important;
+  width: auto !important;
+  max-width: calc(100% - 16px) !important;
+  height: 26px !important;
+  padding: 0 10px !important;
+  transform: translateX(-50%) !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-btn) !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: var(--isla-shadow-tip) !important;
+  color: var(--isla-ink) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+/* A titled section's Edit link sits on its title's line (Slack sets the
+ * row's two halves apart by their own paddings). */
+html.isla-client .p-r_member_profile_section_header + div:has(> .c-link--button) {
+  align-self: flex-end !important;
+  padding-bottom: 7px !important;
+}
+
+html.isla-client .p-r_member_profile__avatar__upload_photo_cta:hover {
+  background: color-mix(in srgb, var(--isla-overlay) 88%, var(--isla-ink)) !important;
 }
 
 /* Contact rows: 48 tall, radius 12, the glyph in a 32 round fill tile,

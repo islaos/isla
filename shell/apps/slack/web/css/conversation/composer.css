@@ -124,6 +124,24 @@ html.isla-client .c-wysiwyg_container__button:is([aria-pressed="true"], .c-wysiw
   color: var(--isla-ink) !important;
 }
 
+/* The formatting toggle (Aa): Slack marks it on with a 1.5px bar under the
+ * glyph, which inside the round fill reads as a stray underline. On is
+ * the accent tint with the glyph in accent, as the island's toggles; no
+ * bar. Pressed is in the selector to win over the icon buttons' pressed
+ * fill (buttons.css). */
+html.isla-client .c-wysiwyg_container__button--composer::after {
+  display: none !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"] {
+  background: var(--isla-accent-tint) !important;
+  color: var(--isla-accent) !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--composer.c-wysiwyg_container__button--composer_active[aria-pressed="true"]:hover {
+  background: var(--isla-accent-tint-2) !important;
+}
+
 html.isla-client .c-wysiwyg_container :is(.p-composer__separator, .c-wysiwyg_container__footer_divider) {
   width: 1px !important;
   height: 18px !important;

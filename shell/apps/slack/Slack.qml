@@ -79,6 +79,8 @@ WebApp {
         "css/client/sidebar.css",
         "css/client/activity.css",
         "css/client/later.css",
+        "css/client/card/files.css",
+        "css/client/card/filters.css",
         // conversation
         "css/conversation/conversation.css",
         "css/conversation/messages.css",

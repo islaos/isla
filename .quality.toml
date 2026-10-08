@@ -56,6 +56,11 @@ path = "shell/apps/spotify/dev/mock/covers"
 rules = ["loose-files"]
 reason = "mock assets: one generated PNG per cover and size, rendered by dev/mock/render-covers.js"
 
+[[exempt]]
+path = "screenshots"
+rules = ["loose-files"]
+reason = "reference screenshots of the island: image assets, not sources"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

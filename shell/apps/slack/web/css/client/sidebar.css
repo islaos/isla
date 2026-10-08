@@ -11,6 +11,42 @@ html.isla-client .p-ia4_client .p-view_contents--sidebar {
   --dt_color-base-pry: var(--isla-raised) !important;
   --dt_color-base-sec: var(--isla-raised) !important;
   --sk_primary_background: var(--isla-raised-rgb) !important;
+  timeline-scope: --isla-card;
+}
+
+/* The bottom edge fades into the card while its list has more below,
+ * on every tab: Home's own cue (Slack's fade under "More unreads"), made
+ * the card's. Each tab's list has one scroller; its scroll timeline fades
+ * the edge out over the last 24px, and with nothing to scroll the timeline
+ * is inactive and the edge stays hidden. */
+html.isla-client .p-view_contents--sidebar .c-scrollbar__hider {
+  scroll-timeline: --isla-card block;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 24px;
+  background: linear-gradient(transparent, var(--isla-raised));
+  opacity: 0;
+  pointer-events: none;
+  animation: isla-card-edge linear both;
+  animation-timeline: --isla-card;
+  animation-range: calc(100% - 24px) 100%;
+}
+
+@keyframes isla-card-edge {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 /* Folded: the card slides out to the left and stays rendered (hidden), so
@@ -76,9 +112,18 @@ html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:a
 }
 
 /* The workspace name opens its menu: a rounded row like the list's, its
- * text still on the header's edge. */
+ * text still on the header's edge. It takes whatever the buttons leave
+ * (Slack caps it 80 short of the head, which cut DMs' title). */
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title {
+  min-width: 0 !important;
+  max-width: none !important;
   margin-left: -8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__controls {
+  flex: none !important;
+  margin-left: auto !important;
+  padding-left: 8px !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
@@ -112,13 +157,18 @@ html.isla-client .p-view_contents--sidebar .p-sidebar_text_filter_input_header {
 
 /* Rows: 30px pills, rounded, quiet until something is new. Slack's virtual
  * list sets a 28px pitch inline, so each pill is centered on its slot and
- * overlaps its neighbors by a pixel (only ever seen under two fills). */
-html.isla-client .p-channel_sidebar__static_list__item__row_container {
+ * overlaps its neighbors by a pixel (only ever seen under two fills).
+ * Files' list (its views, its collections and their files) takes the same
+ * rows. */
+html.isla-client .p-channel_sidebar__static_list__item__row_container,
+html.isla-client .p-browse_sidebar__item_container {
   padding: 0 6px !important;
 }
 
 html.isla-client .p-channel_sidebar__channel,
-html.isla-client .p-channel_sidebar__link {
+html.isla-client .p-channel_sidebar__link,
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item,
+html.isla-client .p-view_contents--sidebar .c-button-unstyled[class*="fileCollectionRow__"] {
   height: 30px !important;
   min-height: 30px !important;
   margin-top: -1px !important;
@@ -131,22 +181,27 @@ html.isla-client .p-channel_sidebar__link {
 }
 
 html.isla-client .p-channel_sidebar__channel:hover,
-html.isla-client .p-channel_sidebar__link:hover {
+html.isla-client .p-channel_sidebar__link:hover,
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item:hover,
+html.isla-client .p-view_contents--sidebar .c-button-unstyled[class*="fileCollectionRow__"]:hover {
   background: var(--isla-fill) !important;
 }
 
 html.isla-client .p-channel_sidebar__channel .p-channel_sidebar__name,
-html.isla-client .p-channel_sidebar__link .p-channel_sidebar__name {
+html.isla-client .p-channel_sidebar__link .p-channel_sidebar__name,
+html.isla-client .p-view_contents--sidebar .p-browse_all_sidebar__label {
   font-size: 14px !important;
 }
 
 html.isla-client .p-channel_sidebar__channel_icon_prefix,
-html.isla-client .p-channel_sidebar__link__icon {
+html.isla-client .p-channel_sidebar__link__icon,
+html.isla-client .p-view_contents--sidebar .p-browse_all_sidebar__icon {
   color: var(--isla-ink-faint) !important;
 }
 
 /* Faint keeps AA on the bare card only: on a hovered row it reads dim. */
-html.isla-client :is(.p-channel_sidebar__channel, .p-channel_sidebar__link):hover :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon) {
+html.isla-client :is(.p-channel_sidebar__channel, .p-channel_sidebar__link):hover :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon),
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item:hover .p-browse_all_sidebar__icon {
   color: var(--isla-ink-dim) !important;
 }
 
@@ -168,13 +223,16 @@ html.isla-client .p-channel_sidebar__channel--muted {
 html.isla-client .p-channel_sidebar__channel--selected,
 html.isla-client .p-channel_sidebar__link--selected,
 html.isla-client .p-channel_sidebar__channel--selected:hover,
-html.isla-client .p-channel_sidebar__link--selected:hover {
+html.isla-client .p-channel_sidebar__link--selected:hover,
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--selected,
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--selected:hover {
   background: var(--isla-selected) !important;
   color: var(--isla-ink) !important;
   font-weight: 700 !important;
 }
 
-html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label) {
+html.isla-client :is(.p-channel_sidebar__channel--selected, .p-channel_sidebar__link--selected) :is(.p-channel_sidebar__channel_icon_prefix, .p-channel_sidebar__link__icon, .p-channel_sidebar__member_label),
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--selected .p-browse_all_sidebar__icon {
   color: var(--isla-ink) !important;
 }
 
@@ -241,6 +299,7 @@ html.isla-client .p-channel_sidebar__banner {
   font-size: 12.5px !important;
 }
 
+/* The card draws the fade itself (above), on every tab. */
 html.isla-client .p-channel_sidebar__list__bottom_banner_fade {
-  background: linear-gradient(transparent, var(--isla-raised)) !important;
+  display: none !important;
 }

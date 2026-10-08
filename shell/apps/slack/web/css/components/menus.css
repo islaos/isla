@@ -185,6 +185,12 @@ html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--disabled,
   opacity: 0.4;
 }
 
+/* The workspace menu's "Open the Slack app" logo sits on a white disc:
+ * the menu's fill instead, so it is no white spot in Dark. */
+html.isla-client .p-ia__main_menu__open_native_app_icon {
+  background: var(--isla-fill-hover) !important;
+}
+
 /* --- Separators and headers ----------------------------------------- */
 
 html.isla-client .c-menu .c-menu_separator__li {

@@ -15,12 +15,17 @@ import qs.ui
 // background, and at the other end search, the expanded pill pin
 // (Super+I), the island's settings (a right click: the system's) and
 // power. A tooltip names the hovered button and its keybind, so the
-// shortcut is learned on the way.
+// shortcut is learned on the way. A right click on a web app running in
+// the background asks the panel for its menu (Reload, Quit).
 Item {
     id: dock
 
     // Output the buttons open their view on.
     property string screenName
+
+    // A right click on an app's button: `app` (IslaApp) and the button,
+    // for the panel's menu to open under.
+    signal menuRequested(QtObject app, Item button)
 
     // The button under the pointer, and the one the tooltip names. The
     // latter outlives the hover so the tooltip fades out with its text.
@@ -199,7 +204,17 @@ Item {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: button.modelData.openRequested(dock.screenName)
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    onClicked: mouse => {
+                        if (mouse.button !== Qt.RightButton) {
+                            button.modelData.openRequested(dock.screenName);
+                            return;
+                        }
+                        // The menu takes the tooltip's place.
+                        tipDelay.stop();
+                        dock.tipShown = false;
+                        dock.menuRequested(button.modelData, button);
+                    }
                 }
             }
         }

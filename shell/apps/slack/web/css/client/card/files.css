@@ -1,0 +1,29 @@
+/* Files in the sidebar card: its views, collections and their files laid out as Home's rows. */
+
+/* sidebar.css gives Files' rows Home's metrics, fills and selected
+ * step; Slack lays them out as padded inline buttons, so they become the
+ * same flex row, icon 9 before the text. */
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item,
+html.isla-client .p-view_contents--sidebar .c-button-unstyled[class*="fileCollectionRow__"] {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-browse_all_sidebar__icon {
+  margin: 0 !important;
+}
+
+/* A collection's icon keeps Slack's 8 margin: 1 more is Home's 9. */
+html.isla-client .p-view_contents--sidebar .c-button-unstyled[class*="fileCollectionRow__"] {
+  gap: 1px !important;
+}
+
+/* A collection's files sit one icon in. */
+html.isla-client .p-view_contents--sidebar .p-browse_sidebar__item--collection_indent {
+  padding-left: 26px !important;
+}

@@ -21,7 +21,9 @@ QtObject {
             keywords: ["chat", "messages"]
             unread: list.state.whatsappUnread
             running: list.state.whatsappRunning
+            webApp: "whatsapp"
             onOpenRequested: screen => list.state.openWhatsApp(screen)
+            onQuitRequested: list.state.quitWhatsApp()
         },
         IslaApp {
             name: "Slack"
@@ -32,7 +34,9 @@ QtObject {
             keywords: ["chat", "messages", "work"]
             unread: list.state.slackUnread
             running: list.state.slackRunning
+            webApp: "slack"
             onOpenRequested: screen => list.state.openSlack(screen)
+            onQuitRequested: list.state.quitSlack()
         },
         IslaApp {
             name: "Spotify"

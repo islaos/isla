@@ -109,9 +109,9 @@ html .isla-recent:focus-visible {
   height: 28px;
   padding: 0 10px;
   border-radius: var(--isla-r-tip);
-  background: var(--isla-tip);
+  background: var(--isla-overlay);
   box-shadow: var(--isla-shadow-tip);
-  color: var(--isla-tip-ink);
+  color: var(--isla-ink);
   font-size: 12.5px;
   white-space: nowrap;
   pointer-events: none;

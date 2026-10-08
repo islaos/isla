@@ -4,13 +4,8 @@
  * The rest of the sidebar card section that sidebar.css starts.
  */
 
-/* Their lists live in the same card; items are rows on the card, not
- * boxed cards of their own. Activity and DMs carry a timestamp and a
- * preview beside the avatar, so the card is wider there (sync.js names
- * the open tab in data-isla-tab). */
-html.isla-client:is([data-isla-tab="activity"], [data-isla-tab="dms"]) {
-  --isla-list-width: var(--isla-list-width-wide);
-}
+/* Their lists live in the same card, at Home's width on every tab; items
+ * are rows on the card, not boxed cards of their own. */
 
 html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
   height: 32px !important;
@@ -33,12 +28,20 @@ html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-q
   top: 6px !important;
 }
 
-/* The "unread only" toggle's label: small, regular, dim, beside the switch. */
-html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label,
-html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label .c-truncate {
-  font-size: 12.5px !important;
-  font-weight: 400 !important;
-  color: var(--isla-ink-dim) !important;
+/* DMs' head at Home's width: the "unread only" switch stands alone (the
+ * button keeps its aria-label), so the title and the round compose button
+ * keep their room. */
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label {
+  display: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle {
+  flex: none !important;
+  padding: 0 4px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
+  flex: none !important;
 }
 
 html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] > [class*="icon__"] {
@@ -56,7 +59,9 @@ html.isla-client .p-view_contents--sidebar .p-home_header {
   box-shadow: none !important;
 }
 
-html.isla-client .p-view_contents--sidebar .p-home_header .p-ia__view_header__title {
+html.isla-client .p-view_contents--sidebar .p-home_header .p-ia__view_header__title,
+html.isla-client .p-view_contents--sidebar .activity_layout_header__contents .p-dms_page_header__title {
+  margin: 0 !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   line-height: 23px !important;
@@ -65,6 +70,20 @@ html.isla-client .p-view_contents--sidebar .p-home_header .p-ia__view_header__ti
 html.isla-client .p-view_contents--sidebar .p-home_header .c-icon_button {
   width: 30px !important;
   height: 30px !important;
+  border-radius: 50% !important;
+}
+
+/* Activity's head holds its title and buttons in an inset box of its
+ * own: the box takes the head's whole height and no inset, so the title
+ * and the buttons land where Home's do. */
+html.isla-client .p-view_contents--sidebar .activity_layout_header__contents {
+  flex: none !important;
+  height: 48px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .activity_layout_header__buttons_container {
+  margin: 0 0 0 auto !important;
 }
 
 /* --- Rows ------------------------------------------------------------------
@@ -298,48 +317,4 @@ html.isla-client .p-view_contents--sidebar .c-inline_channel_entity .c-channel_e
 
 html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) :is(.c-avatar, .c-base_icon) {
   border-radius: var(--isla-r-avatar) !important;
-}
-
-/* --- Filters ---------------------------------------------------------------
- * The tabs are the shared chips (components/tabs.css); in the card they
- * pack tighter so Activity's five and Later's three fit one line. */
-
-html.isla-client .p-view_contents--sidebar .c-tabs__tab {
-  padding: 0 9px !important;
-}
-
-html.isla-client .p-view_contents--sidebar .c-tabs__tab_menu {
-  gap: 2px !important;
-  overflow-x: hidden !important;
-}
-
-/* The filter bar under them: every control a pill on the same fill.
- * The select-all checkbox and its caret share one pill. */
-html.isla-client .p-view_contents--sidebar :is(.p-refine_button, .p-activity_ia4_page__bulk_select_container) {
-  height: 30px !important;
-  border: 0 !important;
-  border-radius: 15px !important;
-  background: var(--isla-fill) !important;
-  box-shadow: none !important;
-}
-
-html.isla-client .p-view_contents--sidebar .p-refine_button:hover,
-html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container:hover {
-  background: var(--isla-fill-hover) !important;
-}
-
-html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container {
-  overflow: hidden !important;
-}
-
-html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container {
-  height: 30px !important;
-  border: 0 !important;
-  border-radius: 0 15px 15px 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container::before {
-  background: var(--isla-line) !important;
 }

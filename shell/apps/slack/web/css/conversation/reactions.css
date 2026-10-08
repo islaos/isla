@@ -82,16 +82,16 @@ html.isla-client .c-reaction__tip--emoji img {
   background: transparent !important;
 }
 
-/* The tip is inverse (light in Dark): the names in its ink, what they
- * reacted with a step softer. */
+/* The tip is on the overlay like the others: the names in its ink, what
+ * they reacted with in the dim step. */
 html.isla-client .c-reaction__tip_group {
-  color: var(--isla-tip-ink) !important;
+  color: var(--isla-ink) !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
 }
 
 html.isla-client .c-reaction__tip .c-tooltip__subtitle {
-  color: color-mix(in srgb, var(--isla-tip-ink) 72%, var(--isla-tip)) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;
 }

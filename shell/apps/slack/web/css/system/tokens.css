@@ -53,9 +53,7 @@
   --isla-success-tint: rgba(92, 207, 143, 0.16);
   --isla-warning: #e5c890;
   --isla-warning-tint: rgba(229, 200, 144, 0.16);
-  /* Tooltips (inverse), the modal scrim, shadows, a switch's knob. */
-  --isla-tip: #f6f8fd;
-  --isla-tip-ink: #000000;
+  /* The modal scrim, shadows, a switch's knob. */
   --isla-scrim: rgba(0, 0, 0, 0.55);
   --isla-shadow: rgba(0, 0, 0, 0.55);
   --isla-knob: #f0f3fc;
@@ -93,7 +91,6 @@ html {
   --isla-topbar-h: 40px;
   --isla-rail-width: 56px;
   --isla-list-width: 280px;
-  --isla-list-width-wide: 330px;
   --isla-sheet-width: min(400px, 46%);
   --isla-menu-width: 236px;
 
@@ -103,7 +100,7 @@ html {
   --isla-shadow-float: 0 8px 22px var(--isla-shadow), inset 0 0 0 1px var(--isla-line);
   --isla-shadow-sheet: -24px 0 60px var(--isla-shadow), 0 0 0 1px var(--isla-line);
   --isla-shadow-menu: inset 0 0 0 1px var(--isla-line), 0 18px 48px var(--isla-shadow);
-  --isla-shadow-tip: 0 10px 26px var(--isla-shadow);
+  --isla-shadow-tip: inset 0 0 0 1px var(--isla-line), 0 10px 26px var(--isla-shadow);
   --isla-focus-ring: 0 0 0 2px var(--isla-accent);
 
   /* Motion: the curves (Easing.OutCubic, Easing.InQuad, the fold's) and

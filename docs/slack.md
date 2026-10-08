@@ -48,10 +48,12 @@ Hashed class names (`foo__AbC12`) are a last resort, and then only as
 
 The roles, as the island uses them: the page and the open conversation
 on `--isla-sheet`; the sidebar card, the thread sheet, the composer and
-inset groups on `--isla-raised`; menus, modals, popovers, toasts and the
-message toolbar on `--isla-overlay` with a shadow (`--isla-shadow-*`, the
+inset groups on `--isla-raised`; menus, modals, popovers, toasts, tooltips
+and the message toolbar on `--isla-overlay` with a shadow (`--isla-shadow-*`, the
 theme's `--isla-shadow` color and an `--isla-line` ring); fields and groups
-inside an overlay on `--isla-raised`; tooltips inverse on `--isla-tip`. A
+inside an overlay on `--isla-raised`. Tooltips follow the theme like the
+menus (dark in Dark, light in Light), in `--isla-ink` and `--isla-ink-dim`;
+Slack's inverse text tokens inside them map to that ink too. A
 selected row is `--isla-selected` with its text one level up (Slack's
 `--dt_color-content-sec` and `-ter` set to ink and dim on it); sidebar rows
 read `--isla-ink-dim`, unread ones ink. Faint text is AA on bare surfaces

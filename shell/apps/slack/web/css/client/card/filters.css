@@ -1,0 +1,156 @@
+/* The sidebar card's filters: the tab chips, Activity's filter bar and its filter field as Home's. */
+
+/* The tabs are the shared chips (components/tabs.css); in the card they
+ * pack tighter so Activity's five and Later's three fit one line. */
+html.isla-client .p-view_contents--sidebar .c-tabs__tab {
+  padding: 0 9px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .c-tabs__tab_menu {
+  gap: 2px !important;
+  overflow-x: hidden !important;
+}
+
+/* --- Activity's filter bar ---------------------------------------------
+ * Where Home has its filter field (12 under the head, 10 from the edges),
+ * one line of 30px pills 4 apart that fits the card: the select-all
+ * checkbox and its caret, "Unread" (it gives way first, its label
+ * ellipsized), then the filter, search and sort menus as round icon
+ * buttons. The open search field takes a line of its own. */
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar {
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  grid-template-areas: "filters search right" !important;
+  align-items: center !important;
+  gap: 8px 4px !important;
+  margin: 12px 0 8px !important;
+  padding: 0 10px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar_filters {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar_filters .c-coachmark-anchor,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar--quick_filter {
+  min-width: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar--quick_filter .margin_left_25 {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .margin_right_50,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .margin_right_25 {
+  margin-right: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar_right {
+  padding: 0 !important;
+}
+
+/* Every control a pill on the same fill. */
+html.isla-client .p-view_contents--sidebar :is(.p-refine_button, .p-activity_ia4_page__bulk_select_container) {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-refine_button:hover,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container:hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+/* The menus are icon buttons; their carets go (Home's head buttons have
+ * none either). */
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .p-refine_button:not(.p-activity_ia4_page__filter_bar--quick_filter, .p-search_button--as-input) {
+  justify-content: center !important;
+  min-width: 30px !important;
+  padding: 0 7px !important;
+  gap: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter-menu__caret,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .p-refine_button svg[data-qa="caret-down"] {
+  display: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .p-refine_button__content,
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__filter_bar .p-refine_button svg[data-qa="search"] {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* The select-all checkbox and its caret share one pill. */
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_container {
+  overflow: hidden !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container {
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 30px !important;
+  padding: 0 4px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 15px 15px 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__bulk_select_menu_container::before {
+  background: var(--isla-line) !important;
+}
+
+/* --- Activity's filter field -------------------------------------------
+ * Search opens a field on the bar's next line: Slack draws the button as
+ * the field and lays the real one over it in a popover. Both are Home's
+ * field: 32 tall, round, the glyph 14 in, the text 4 past it, the clear
+ * button on the right. */
+html.isla-client .p-view_contents--sidebar .p-search_button--expanded {
+  grid-row: 2 !important;
+  grid-column: 1 / -1 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-refine_button.p-search_button--as-input {
+  justify-content: flex-start !important;
+  width: 100% !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 16px !important;
+}
+
+html.isla-client .c-input_text.p-search_button__input {
+  height: 32px !important;
+  padding: 0 34px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(var(--isla-fill), var(--isla-fill)), var(--isla-raised) !important;
+  font-size: 13px !important;
+  line-height: 32px !important;
+}
+
+html.isla-client .p-activity_ia4_page__filter_search_icon {
+  left: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 16px !important;
+  height: 32px !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .p-activity_ia4_page__filter_search_icon svg[data-qa="search"] {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html.isla-client .p-search_button__input_clear {
+  top: 6px !important;
+  right: 8px !important;
+  color: var(--isla-ink-dim) !important;
+}

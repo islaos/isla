@@ -1,10 +1,12 @@
 // The Home panel activity: clock, weather, status buttons, huddle, media, app dock, tray and notifications.
 import QtQuick
 import qs.apps.slack
+import qs.apps.whatsapp
 import qs.apps.slack.calls
 import qs.notifications
 import qs.pill
 import qs.services.system
+import qs.services.state
 import qs.ui
 
 // The panel a click on Home opens. The time grows where the compact
@@ -51,6 +53,31 @@ Activity {
             showMenu(item);
     }
 
+    // A dock app's right-click menu: a web app running in the background
+    // reloads its page or quits (its page is dropped until the next open).
+    function showAppMenu(app, button) {
+        const page = app.webApp === "slack" ? Slack : app.webApp === "whatsapp" ? WhatsApp : null;
+        if (page === null || !app.running)
+            return;
+        const at = button.mapToItem(expanded, 0, button.height + 6);
+        appMenu.popup(at.x, at.y, [
+            {
+                text: "Reload",
+                glyph: Theme.glyph.reload,
+                action: () => page.reload()
+            },
+            {
+                separator: true
+            },
+            {
+                text: "Quit " + app.name,
+                glyph: Theme.glyph.power,
+                danger: true,
+                action: () => app.quitRequested()
+            }
+        ]);
+    }
+
     name: "expanded"
     priority: 50
     // A keyboard activity like the launcher: Esc and a click outside the
@@ -61,6 +88,8 @@ Activity {
         menuItem = null;
         closeRequested();
     }
+    onOpenChanged: if (!open)
+        appMenu.close()
     radius: 34
     implicitWidth: 420
     implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap
@@ -145,6 +174,7 @@ Activity {
         AppDock {
             anchors.fill: parent
             screenName: expanded.screenName
+            onMenuRequested: (app, button) => expanded.showAppMenu(app, button)
         }
     }
 
@@ -202,5 +232,10 @@ Activity {
             onClosed: expanded.menuItem = null
             Keys.onEscapePressed: back()
         }
+    }
+
+    // The dock apps' right-click menu, over the whole panel.
+    ContextMenu {
+        id: appMenu
     }
 }

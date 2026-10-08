@@ -129,10 +129,10 @@ html.isla-client .c-sk-modal_content:is(.c-sk-modal_content--indicateTop, .c-sk-
 }
 
 /* --- Popovers --------------------------------------------------------------
- * The emoji picker and the profile hover card: the modal's material at the
- * card radius, not the menu's. */
+ * The emoji picker: the modal's material at the card radius, not the
+ * menu's (the member hover card has its own, pages/details/hover-card.css). */
 
-html.isla-client .c-popover__content:has(> [data-qa="emoji-picker"], [data-qa="emoji-picker"]:only-child, .p-member_profile_hover_card) {
+html.isla-client .c-popover__content:has(> [data-qa="emoji-picker"], [data-qa="emoji-picker"]:only-child) {
   overflow: hidden !important;
   border: 0 !important;
   border-radius: var(--isla-r-card) !important;

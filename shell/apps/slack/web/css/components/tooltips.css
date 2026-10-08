@@ -1,10 +1,10 @@
-/* Tooltips: Slack's tips as inverse pills on the tip material, their key caps, titles and help lines. */
+/* Tooltips: Slack's tips as small cards on the overlay material, their key caps, titles and help lines. */
 
 /* Slack's popover wrapper goes bare (no radius or shadow of its own, it was
  * a 22 radius box around an 8 radius tip); the tip is a 28px pill radius 10
- * in the inverse tip material (the island's tooltips: light in Dark, dark
- * in Light), 12.5px, no arrow (reset.css). Key caps 18 tall radius 6 on a
- * well of the tip's ink, 11px. */
+ * on the overlay material like the island's menus (dark in Dark, light in
+ * Light, an --isla-line ring), 12.5px, no arrow (reset.css). Key caps 18
+ * tall radius 6 on a well of the ink, 11px. */
 
 html.isla-client [data-qa="tooltip-popover"].c-popover__content,
 html.isla-client .c-popover__content:has(> div > [data-qa="tooltip-tip"]) {
@@ -23,19 +23,18 @@ html.isla-client .c-tooltip__tip {
   padding: 4px 10px !important;
   border: 0 !important;
   border-radius: var(--isla-r-tip) !important;
-  background: var(--isla-tip) !important;
+  background: var(--isla-overlay) !important;
   box-shadow: var(--isla-shadow-tip) !important;
-  color: var(--isla-tip-ink) !important;
-  /* Slack's text roles inside the tip follow its ink: names and titles
-   * are its plain content, a button's label its inverse content (the
-   * page's ink, so white on this light tip in Dark). */
-  --dt_color-content-pry: var(--isla-tip-ink) !important;
-  --dt_color-content-sec: var(--isla-tip-ink) !important;
-  --dt_color-content-ter: var(--isla-tip-ink) !important;
-  --dt_color-content-inv-pry: var(--isla-tip-ink) !important;
-  --dt_color-content-inv-sec: var(--isla-tip-ink) !important;
-  --dt_color-theme-content-inv-pry: var(--isla-tip-ink) !important;
-  --dt_color-theme-content-inv-sec: var(--isla-tip-ink) !important;
+  color: var(--isla-ink) !important;
+  /* Slack's text roles inside the tip, its inverse ones included (Slack's
+   * tip is inverse), read in the overlay's ink and its dim step. */
+  --dt_color-content-pry: var(--isla-ink) !important;
+  --dt_color-content-sec: var(--isla-ink-dim) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --dt_color-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-content-inv-sec: var(--isla-ink-dim) !important;
+  --dt_color-theme-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-theme-content-inv-sec: var(--isla-ink-dim) !important;
   font-size: 12.5px !important;
   font-weight: 400 !important;
   line-height: 1.35 !important;
@@ -58,7 +57,7 @@ html.isla-client .c-tooltip__tip--large {
 }
 
 /* A title with a line of help under it (focus mode, the members): a
- * column at most 280 wide, the help wrapping in the tip's softer ink. */
+ * column at most 280 wide, the help wrapping in the dim ink. */
 html.isla-client .c-tooltip__tip:has(> .c-tooltip__subtitle) {
   flex-direction: column !important;
   align-items: flex-start !important;
@@ -72,7 +71,7 @@ html.isla-client .c-tooltip__tip:has(> .c-tooltip__subtitle) {
 
 html.isla-client .c-tooltip__tip > .c-tooltip__subtitle {
   margin: 0 !important;
-  color: color-mix(in srgb, var(--isla-tip-ink) 72%, var(--isla-tip)) !important;
+  color: var(--isla-ink-dim) !important;
 }
 
 /* Channels and people named in a tip read in its ink, not the accent
@@ -91,15 +90,15 @@ html.isla-client .c-tooltip__tip div[role="img"][aria-label] {
   padding: 0 5px !important;
   border: 0 !important;
   border-radius: 6px !important;
-  background: color-mix(in srgb, var(--isla-tip-ink) 16%, transparent) !important;
+  background: var(--isla-fill-hover) !important;
   box-shadow: none !important;
-  color: var(--isla-tip-ink) !important;
+  color: var(--isla-ink) !important;
   font-size: 11px !important;
   font-weight: 400 !important;
 }
 
 html.isla-client .c-tooltip__tip [data-qa="keyboard-keys-tip-key-delimiter"] {
   margin: 0 2px !important;
-  color: var(--isla-tip-ink) !important;
+  color: var(--isla-ink-dim) !important;
   font-size: 11px !important;
 }

@@ -52,6 +52,11 @@ const motionEnter = overlay => {
     // Menus, and the reaction picker its toolbar button opened.
     if (kind === "menu" || kind === "pop" && overlay.querySelector('[data-qa="emoji-picker"]'))
         motionTriggers.set(overlay, [anchorPlace(overlay), anchorSubmenus(overlay)]);
+    // The user menu opened from the top bar's avatar goes under it now,
+    // in this microtask, before its first frame: left to the next sync it
+    // painted a frame or two at Slack's spot by the rail (avatar.js).
+    if (kind === "menu" && menuFromAvatar)
+        placeUserMenu();
 };
 
 const motionGhost = overlay => {

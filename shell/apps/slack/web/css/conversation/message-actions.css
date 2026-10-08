@@ -25,16 +25,29 @@ html.isla-client .c-message_actions__group .c-message_actions__overflow_item {
   gap: 2px !important;
 }
 
-/* Buttons: 30px, radius 10 (the bar's 14 less its 4px padding). */
+/* Buttons: 30px, radius 10 (the bar's 14 less its 4px padding), their
+ * glyph or emoji centered (Slack's quick reactions are block buttons that
+ * left their 16px emoji at the cell's left edge). */
 html.isla-client .c-message_actions__group button {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: none !important;
   width: 30px !important;
   min-width: 30px !important;
   height: 30px !important;
+  margin: 0 !important;
   padding: 0 !important;
   border-radius: 10px !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--isla-ink) !important;
+}
+
+/* Quick reactions at 20px, the size of the icons beside them. */
+html.isla-client .c-message_actions__emoji_button .c-emoji {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
 }
 
 html.isla-client .c-message_actions__group button:hover {
@@ -56,7 +69,9 @@ html.isla-client .c-message_actions__group button.c-button--focus-visible:is(.ac
   outline: none !important;
 }
 
-/* A hairline before the kebab, splitting the quick actions from "more". */
+/* Hairlines after the quick reactions and before the kebab, splitting the
+ * bar into reactions, actions and "more"; the same 1x18 with 3px aside. */
+html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:has(> .c-message_actions__emoji_button)::after,
 html.isla-client .c-message_actions__group > .c-message_actions__overflow_item:last-child:has([data-qa="more_message_actions"])::before {
   content: "";
   flex: none;

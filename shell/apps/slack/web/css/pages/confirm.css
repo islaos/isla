@@ -73,6 +73,14 @@ html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity)
   color: var(--isla-ink-on-accent) !important;
 }
 
+html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger:hover {
+  background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
+}
+
+html.isla-client .c-sk-modal:has(.c-sk-modal_title_bar .c-inline_channel_entity) .c-sk-modal_footer [data-qa="alert_dialog_go"].c-button--danger:active {
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
+}
+
 /* Slack's other confirmation shell (delete message): .c-dialog__content
  * with its own header, body and quoted message. */
 html.isla-client .c-dialog__content:has([data-qa="dialog_go"]) {

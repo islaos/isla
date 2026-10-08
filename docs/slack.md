@@ -26,7 +26,7 @@ list order is the cascade:
 |---|---|
 |`system/tokens.css`|the token contract: the Dark theme's color tokens as defaults, then radii, spacing, shadows and rings built from the tokens, motion curves and times (`--isla-*`)|
 |`system/base.css`|sign-in pages, type, and Slack's own design tokens mapped to Isla's|
-|`components/`|Slack's shared widgets as Isla's: buttons, fields, tabs, menus, overlays, lists|
+|`components/`|Slack's shared widgets as Isla's: buttons, fields, tabs, menus, overlays, lists, feedback, tooltips|
 |`pages/`|whole Slack pages and dialogs (preferences, directories, search...)|
 |`client/`|the client's frame: top bar, tab rail, sidebar card, Activity, the switcher, the thread sheet, the island's own parts, the status menu|
 |`conversation/`|the conversation pane: header, messages, composer|
@@ -90,12 +90,60 @@ for Slack's parts (`client()`, `sidebar()`, `topNav()`...). `start.js`
 comes last: the first sync and `window.__isla`, the page API the shell calls
 through `runJavaScript`. Partials in between own one feature each (drawer,
 recents, status menu, history, teams, sync, keys); features with several
-files get a folder (`motion/`, `calls/`, `health/`).
+files get a folder (`motion/`, `calls/`, `health/`, `perf/`, `layout/`).
 
 The page reports to the shell through console messages starting with
 `isla:` (`isla:teams:<json>`, `isla:folded:N`, `isla:huddle:<json>`...);
 `Slack.qml`'s `onPageMessage` routes them. Anything else the page logs
 stays out of the shell's log.
+
+### Keeping restyles cheap
+
+Every hover in the message list restyles part of the page (Slack swaps
+`--hovered` classes and mounts the message toolbar, measuring it at
+once), so the cost of a restyle is the smoothness of every hover, menu
+and tooltip. Measured in the sandbox with DevTools' tracing
+(`UpdateLayoutTree` events), a hover over a message cost about 17 ms
+as Slack ships; `js/perf/` brings it to about 6:
+
+- `perf/sheets.js` disables Slack's second link to the same stylesheet
+  (it links its 42k rule client sheet twice) and deletes Slack's `:has()`
+  rules whose argument reads the class attribute by substring
+  (`:has([class*="focusedOption"])`): any class change anywhere may flip
+  those, so the engine restyled whole subtrees on every hover.
+- `perf/sheets.js` also drops, from Slack's sheets, the selectors whose
+  subject (last compound) is a common tag or nothing at all behind a
+  structural pseudo (`> :nth-child(3)`), a sibling combinator
+  (`.x > * + *`, `div + div`) or a `:hover`/`[class*=]` ancestor
+  (`.x:hover > *`), about 80 of them, all styling canvases, lists,
+  huddles and onboarding. The engine invalidates by what changed, from
+  the subjects of the rules that change could affect; with those, every
+  tooltip, menu or toast Slack mounts restyled about 1800 elements
+  (25 to 35 ms). It rewrites the composer's
+  `[class*="ql-border-"]` (next to `+`, so any class change walked
+  siblings) to `.ql-border-1`, the only one Slack writes. Sweeping the
+  pointer along the message toolbar went from about 1750 ms of style
+  recalc to about 1000 (part of the rest is island rules, below).
+- `perf/selectors.js` splits, in the page's CSSOM, each island rule that
+  ends in an `:is()` list of single classes into one selector per class.
+  The engine tries a rule only on elements carrying its last compound's
+  class, id or tag; a rule ending in `:is(...)` is tried on every element.
+
+For the `css/` partials this means:
+
+- never a `:has()` whose argument uses `[class*=...]`, never a `:has()`
+  on a wide ancestor (the client, the workspace, a view) that something
+  under it changes on hover (tag the state from `sync()` as a class or
+  `data-isla-*` instead);
+- a last compound with a class or exact `data-qa`, not only an attribute
+  substring, a tag or pseudo-classes;
+- no featureless or tag subject behind a `:hover`, `:focus` or
+  `[class*=]` ancestor (`.row:hover *`, `[class*="name__"] > span`):
+  set the color as custom properties on the row instead, or reach a
+  class;
+- no sibling combinator onto a featureless or tag compound
+  (`.header + *`), and no structural pseudo on a bare tag
+  (`> div:first-child`): name the sibling's class.
 
 ### Replies from banners
 

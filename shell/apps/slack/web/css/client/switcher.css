@@ -219,8 +219,7 @@ html.isla-client .c-search_autocomplete__footer {
   font-size: 12px !important;
 }
 
-html.isla-client .c-search_autocomplete__footer kbd,
-html.isla-client .c-search_autocomplete__footer [class*="keyboardKeys__"] > * {
+html.isla-client .c-search_autocomplete__footer kbd {
   height: 20px !important;
   padding: 0 6px !important;
   border: 0 !important;
@@ -229,6 +228,26 @@ html.isla-client .c-search_autocomplete__footer [class*="keyboardKeys__"] > * {
   box-shadow: none !important;
   color: var(--isla-ink-dim) !important;
   font-size: 11px !important;
+}
+
+/* Slack's own key caps in a keys group (not its lone "Enter"): the group
+ * flags itself and its caps read the flag from their parent, with no
+ * selector keyed on the class attribute above them. */
+html.isla-client .c-search_autocomplete__footer [class*="keyboardKeys__"] {
+  --isla-key-caps: 1;
+}
+
+@container style(--isla-key-caps: 1) {
+  html.isla-client .c-search_autocomplete__footer [role="img"] {
+    height: 20px !important;
+    padding: 0 6px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: var(--isla-fill) !important;
+    box-shadow: none !important;
+    color: var(--isla-ink-dim) !important;
+    font-size: 11px !important;
+  }
 }
 
 html.isla-client .c-search_modal .c-search_close__container button {

@@ -184,7 +184,7 @@ html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activit
 
 /* Names: 14 bold in ink; a DM already read is regular and softer, its
  * preview too stays dim while an unread one rises to ink-2. */
-html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], [class*="participant_count__"], [class*="participant_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
   color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -202,16 +202,13 @@ html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__
 /* An activity row reads context (what and where, 12.5 dim) over the
  * author (14/700) over the preview (13 dim), so the context line moves up;
  * nothing in it may refuse to shrink, or the time spills off the row. */
-html.isla-client .p-view_contents--sidebar :is([class*="sender_and_destination__"], [class*="sender__name_and_destination_"]) {
-  min-width: 0 !important;
-}
-
 html.isla-client .p-view_contents--sidebar [class*="sender_and_destination__"] {
+  min-width: 0 !important;
   align-items: flex-start !important;
   column-gap: 10px !important;
 }
 
-html.isla-client .p-view_contents--sidebar [class*="sender_and_destination__"] > div:first-child {
+html.isla-client .p-view_contents--sidebar [class*="row_content__avatar_and_icon__"] {
   margin-top: 1px !important;
 }
 
@@ -226,13 +223,21 @@ html.isla-client .p-view_contents--sidebar [class*="activity_detailed_row_conten
 }
 
 html.isla-client .p-view_contents--sidebar [class*="sender__name_and_destination_"] {
+  min-width: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
   height: auto !important;
 }
 
+/* The context line marks itself with a flag its children read and its
+ * grandchildren do not (registered as not inherited): its own spans (the
+ * label, Slack's wide and narrow variants) keep their width, 4 apart,
+ * with no selector keyed on the class attribute above them. */
+@property --isla-row-part { syntax: "*"; inherits: false; }
+
 html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
+  --isla-row-part: destination;
   order: -1 !important;
   display: flex !important;
   min-width: 0 !important;
@@ -243,9 +248,11 @@ html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
   white-space: nowrap !important;
 }
 
-html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] > span {
-  flex: none !important;
-  margin-right: 4px !important;
+@container style(--isla-row-part: destination) {
+  html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] span {
+    flex: none !important;
+    margin-right: 4px !important;
+  }
 }
 
 html.isla-client .p-view_contents--sidebar [class*="sender_name__"] {
@@ -254,7 +261,7 @@ html.isla-client .p-view_contents--sidebar [class*="sender_name__"] {
 }
 
 html.isla-client .p-view_contents--sidebar :is([class*="sender_name__"], [class*="sender__destination__"]) .c-truncate,
-html.isla-client .p-view_contents--sidebar [class*="sender_name__"] .c-truncate * {
+html.isla-client .p-view_contents--sidebar [class*="sender_name__"] .c-message_kit__sender {
   color: inherit !important;
   font: inherit !important;
 }
@@ -289,8 +296,7 @@ html.isla-client .p-view_contents--sidebar .c-inline_channel_entity .c-channel_e
   white-space: nowrap !important;
 }
 
-html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-avatar,
-html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) .c-base_icon {
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) :is(.c-avatar, .c-base_icon) {
   border-radius: var(--isla-r-avatar) !important;
 }
 

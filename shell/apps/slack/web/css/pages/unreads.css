@@ -328,7 +328,7 @@ html.isla-client .p-view_contents--primary:has([data-qa="unreads_view_empty_stat
   margin: 0 !important;
 }
 
-html.isla-client .p-view_contents--primary:has([data-qa="unreads_view_empty_state"]) .p-unreads_view__list_control_button > * {
+html.isla-client .p-view_contents--primary:has([data-qa="unreads_view_empty_state"]) .p-unreads_view__list_control_button > :is(.c-truncate, svg) {
   display: none !important;
 }
 

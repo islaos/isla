@@ -140,17 +140,18 @@ html.isla-client .p-view_contents .p-view_header__actions .p-huddle_channel_head
 
 /* The channel's tabs (Messages, files, canvases) are the shared chips
  * (components/tabs.css); here only their row: under the header, 4px
- * apart, the header's left inset. */
-html.isla-client .p-view_header--with-channel-tabs + * {
+ * apart, the header's left inset. Slack names the row only with a
+ * hashed class, matched by its prefix. */
+html.isla-client .p-view_header--with-channel-tabs + [class*="channel_tab_bar__"] {
   padding: 0 10px 6px 12px !important;
   background: transparent !important;
   box-shadow: none !important;
 }
 
-html.isla-client .p-view_header--with-channel-tabs + * .c-tabs__tab_menu {
+html.isla-client .p-view_header--with-channel-tabs + [class*="channel_tab_bar__"] .c-tabs__tab_menu {
   gap: 4px !important;
 }
 
-html.isla-client .p-view_header--with-channel-tabs + * .c-tabs__tab {
+html.isla-client .p-view_header--with-channel-tabs + [class*="channel_tab_bar__"] .c-tabs__tab {
   margin: 0 !important;
 }

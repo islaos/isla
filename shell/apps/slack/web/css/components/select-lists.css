@@ -69,13 +69,19 @@ html.isla-client .c-select_options_list__option_shortcut {
   font-size: 11px !important;
 }
 
+/* The lit row flags itself (inherited) and its descendants read the flag
+ * from their parent: their text takes the row's on-accent ink with no
+ * :hover selector over every descendant. */
 html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active, :hover):not(.c-select_options_list__option--disabled) {
+  --isla-option-lit: 1;
   background: var(--isla-accent) !important;
   color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client .c-select_options_list__option:is(.c-select_options_list__option--active, .c-select_options_list__option--pseudo-active, :hover):not(.c-select_options_list__option--disabled) * {
-  color: inherit !important;
+@container style(--isla-option-lit: 1) {
+  html.isla-client .c-select_options_list .c-select_options_list__option:not(.c-select_options_list__option--disabled) * {
+    color: inherit !important;
+  }
 }
 
 /* Slack keeps --active on the keyboard's row while the pointer is on

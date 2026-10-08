@@ -28,6 +28,22 @@ html.isla-client .p-tab_rail [data-qa="tab_rail_slackbot_button"] {
   color: var(--isla-ink-dim) !important;
 }
 
+/* The 36 circle is concentric with the 28 icon: the rail buttons are
+ * .c-tabs__tab too, so components/tabs.css's 0 12 padding (and Slack's
+ * narrow 8px column around the icon, its gap to the hidden label) would
+ * push the icon right and down. */
+html.isla-client .p-tab_rail__button {
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-tab_rail__button .c-tabs__tab_content {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
 /* Slack fills the icon itself on hover and for the open tab, a rounded
  * square inside the round button. */
 html.isla-client .p-tab_rail__button .p-tab_rail__button__icon {
@@ -97,6 +113,18 @@ html.isla-client .p-tab_rail .p-unread_dot {
   height: 8px !important;
   background: var(--isla-accent) !important;
   box-shadow: 0 0 0 2px var(--isla-sheet) !important;
+}
+
+/* On the 28 icon box: the dot notches the glyph's top right corner, a
+ * count hangs on the circle's top right edge (Slackbot keeps its own). */
+html.isla-client .p-tab_rail__button .p-unread_dot {
+  top: 2px !important;
+  right: 2px !important;
+}
+
+html.isla-client .p-tab_rail__button:not(.p-tab_rail__button--slackbot) .c-badge {
+  top: -6px !important;
+  right: -8px !important;
 }
 
 /* The strip under the rail (new, focus mode, the user). */

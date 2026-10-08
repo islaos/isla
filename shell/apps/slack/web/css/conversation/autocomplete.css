@@ -148,14 +148,19 @@ html.isla-client .c-texty_autocomplete__result .c-search_autocomplete__shortcut_
   display: none !important;
 }
 
-/* Lit (pointer and keyboard): solid accent, every text in on-accent ink. */
+/* Lit (pointer and keyboard): solid accent, every text in on-accent ink.
+ * The row flags itself (inherited) and its descendants read the flag
+ * from their parent, with no :hover selector over every descendant. */
 html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) {
+  --isla-result-lit: 1;
   background: var(--isla-accent) !important;
   color: var(--isla-ink-on-accent) !important;
 }
 
-html.isla-client .c-texty_autocomplete__result:is(:hover, [aria-selected="true"], .c-texty_autocomplete__result--pseudo-selected, .c-texty_autocomplete__item--selected) * {
-  color: var(--isla-ink-on-accent) !important;
+@container style(--isla-result-lit: 1) {
+  html.isla-client .c-texty_autocomplete__results .c-texty_autocomplete__result * {
+    color: var(--isla-ink-on-accent) !important;
+  }
 }
 
 html.isla-client .c-texty_autocomplete__result:active {

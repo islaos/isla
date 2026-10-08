@@ -84,18 +84,9 @@ html.isla-client .c-virtual_list__item:focus-visible:has(> :is([data-qa="unreads
   outline: none !important;
 }
 
-/* Unread rows carry the title in 700, read ones in 400; muted ones fade. */
+/* Unread rows carry the title in 700. */
 html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_channel_name"] {
   font-weight: 700 !important;
-}
-
-html.isla-client [data-qa="unreads_view_header"][class*="--muted"],
-html.isla-client [data-qa="unreads_view_header"][class*="--muted"] :is([data-qa="all_unreads_header_channel_name"], .c-channel_entity__name) {
-  color: var(--isla-ink-faint) !important;
-}
-
-html.isla-client [data-qa="unreads_view_header"][class*="--muted"] [data-qa="all_unreads_header_channel_name"] {
-  font-weight: 400 !important;
 }
 
 /* Actions on hover: Slack's row buttons are the round icon buttons and

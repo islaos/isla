@@ -125,9 +125,10 @@ html.isla-client .c-channel_entity__name {
   color: var(--isla-accent) !important;
 }
 
-/* Thread line under a message: hover fills it and swaps the last reply's
- * time for "view thread"; the thread open in the sheet keeps the accent
- * tint (conversation.js tags it). */
+/* Thread line under a message: one hover target, radius side-row, filled
+ * on hover, the last reply's time giving way to a dim "view thread"; the
+ * thread open in the sheet keeps the accent tint and shows "view thread"
+ * (conversation.js tags it). */
 html.isla-client .c-message__reply_bar {
   gap: 8px !important;
   width: fit-content !important;
@@ -140,15 +141,12 @@ html.isla-client .c-message__reply_bar {
   background: transparent !important;
 }
 
-html.isla-client .c-message__reply_bar_description {
-  flex: none !important;
-}
-
 html.isla-client .c-message__reply_bar_arrow {
   display: none !important;
 }
 
-html.isla-client .c-message__reply_bar:hover {
+html.isla-client .c-message__reply_bar:hover,
+html.isla-client .c-message__reply_bar--focus-within {
   background: var(--isla-fill) !important;
 }
 
@@ -157,21 +155,55 @@ html.isla-client .c-message__reply_bar[data-isla-open-thread]:hover {
   background: var(--isla-accent-tint) !important;
 }
 
+/* The count never shrinks; the bar rings for it on keyboard focus. */
 html.isla-client .c-message__reply_count {
+  flex: none !important;
+  margin: 0 !important;
   color: var(--isla-accent) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html.isla-client .c-message__reply_count:focus-visible {
+  outline: none !important;
+}
+
+html.isla-client .c-message__reply_bar:has(> .c-message__reply_count:focus-visible) {
+  outline: 2px solid var(--isla-accent) !important;
+  outline-offset: 1px !important;
 }
 
 html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_count {
   color: var(--isla-ink) !important;
 }
 
-html.isla-client .c-message__reply_bar_last_reply,
-html.isla-client .c-message__reply_bar_description,
-html.isla-client .c-message__reply_bar_view_thread {
+/* The time and "view thread" share one grid cell, so the cell is as wide
+ * as the longer of them: Slack overlays "view thread" absolutely on the
+ * time's box, which clips it when the time is shorter, and paints it on
+ * its own white (black in Dark) box. */
+html.isla-client .c-message__reply_bar_description {
+  display: grid !important;
+  flex: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
   color: var(--isla-ink-faint) !important;
   font-size: 12.5px !important;
+}
+
+html.isla-client .c-message__reply_bar_last_reply,
+html.isla-client .c-message__reply_bar_view_thread {
+  grid-area: 1 / 1 !important;
+  position: static !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12.5px !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .c-message__reply_bar_view_thread {
+  color: var(--isla-ink-dim) !important;
 }
 
 html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_bar_last_reply {
@@ -179,11 +211,8 @@ html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_
 }
 
 html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_bar_view_thread {
-  position: static !important;
-  display: inline !important;
-  overflow: visible !important;
+  display: block !important;
   opacity: 1 !important;
-  color: var(--isla-ink-dim) !important;
 }
 
 /* The repliers: a stack of 22px avatars, radius 6, 6px over each other,

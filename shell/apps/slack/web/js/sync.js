@@ -24,9 +24,19 @@ function syncRoot() {
 // its own hashed rules per theme (workflow composers, code highlighting):
 // those follow --isla-scheme, which PagePalette.qml pushes with the
 // palette. Swapping the class is a restyle in place: no reload, no flash,
-// and Slack's saved preference is untouched.
+// and Slack's saved preference is untouched. The scheme is read off the
+// computed style (a forced restyle) only when the palette's
+// <style id="isla-colors"> changed since the last sync.
+let schemeColors = null;
+let scheme = "dark";
+
 function syncScheme() {
-    const want = getComputedStyle(root).getPropertyValue("--isla-scheme").trim() === "light" ? "light" : "dark";
+    const colors = document.getElementById("isla-colors")?.textContent ?? "";
+    if (colors !== schemeColors) {
+        schemeColors = colors;
+        scheme = getComputedStyle(root).getPropertyValue("--isla-scheme").trim() === "light" ? "light" : "dark";
+    }
+    const want = scheme;
     const other = want === "light" ? "dark" : "light";
     for (const el of document.querySelectorAll(`.sk-client-theme--${other}`))
         el.classList.replace(`sk-client-theme--${other}`, `sk-client-theme--${want}`);

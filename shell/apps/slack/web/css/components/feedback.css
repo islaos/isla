@@ -1,81 +1,4 @@
-/* Feedback: tooltips, toasts, banners, spinners, skeletons and empty states in Isla materials. */
-
-/* --- Tooltip ---------------------------------------------------------------
- * Slack's popover wrapper goes bare (no radius or shadow of its own, it was
- * a 22 radius box around an 8 radius tip); the tip is a 28px pill radius 10
- * in the inverse tip material (the island's tooltips: light in Dark, dark
- * in Light), 12.5px, no arrow. Key caps 18 tall radius 6 on a well of the
- * tip's ink, 11px. */
-
-html.isla-client [data-qa="tooltip-popover"].c-popover__content,
-html.isla-client .c-popover__content:has(> div > [data-qa="tooltip-tip"]) {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-}
-
-html.isla-client .c-tooltip__tip {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  min-height: 28px !important;
-  padding: 0 10px !important;
-  border: 0 !important;
-  border-radius: var(--isla-r-tip) !important;
-  background: var(--isla-tip) !important;
-  box-shadow: var(--isla-shadow-tip) !important;
-  color: var(--isla-tip-ink) !important;
-  /* Slack's text roles inside the tip (names, titles) follow its ink. */
-  --dt_color-content-pry: var(--isla-tip-ink) !important;
-  --dt_color-content-sec: var(--isla-tip-ink) !important;
-  --dt_color-content-ter: var(--isla-tip-ink) !important;
-  font-size: 12.5px !important;
-  font-weight: 400 !important;
-  line-height: 1.35 !important;
-}
-
-html.isla-client .c-tooltip__tip:not(.c-tooltip__tip--large) {
-  max-width: none !important;
-  white-space: nowrap !important;
-}
-
-html.isla-client .c-tooltip__tip > span {
-  margin: 0 !important;
-}
-
-/* Two-line tips (who reacted, a member's name and title) keep a column. */
-html.isla-client .c-tooltip__tip--large {
-  display: block !important;
-  padding: 8px 10px !important;
-  border-radius: var(--isla-r-menu) !important;
-}
-
-html.isla-client .c-tooltip__tip__arrow {
-  display: none !important;
-}
-
-html.isla-client .c-tooltip__tip div[role="img"][aria-label] {
-  display: inline-flex !important;
-  align-items: center !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  padding: 0 5px !important;
-  border: 0 !important;
-  border-radius: 6px !important;
-  background: color-mix(in srgb, var(--isla-tip-ink) 16%, transparent) !important;
-  box-shadow: none !important;
-  color: var(--isla-tip-ink) !important;
-  font-size: 11px !important;
-  font-weight: 400 !important;
-}
-
-html.isla-client .c-tooltip__tip [data-qa="keyboard-keys-tip-key-delimiter"] {
-  margin: 0 2px !important;
-  color: var(--isla-tip-ink) !important;
-  font-size: 11px !important;
-}
+/* Feedback: toasts, banners, spinners, skeletons and empty states in Isla materials. */
 
 /* --- Toast -----------------------------------------------------------------
  * A 44px raised pill radius 22 with the pop shadow, padding 0 6 0 14, gap
@@ -305,4 +228,15 @@ html.isla-client .c-empty_state__action .c-button {
   border: 0 !important;
   background: var(--isla-accent) !important;
   color: var(--isla-ink-on-accent) !important;
+}
+
+/* Solid on hover too, here and in Unreads' caught-up state: Slack's
+ * outline hover would drop the fill behind the ink on accent. */
+html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):hover {
+  background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
+  color: var(--isla-ink-on-accent) !important;
+}
+
+html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):active {
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
 }

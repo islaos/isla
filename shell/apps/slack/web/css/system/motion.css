@@ -2,8 +2,11 @@
 
 /*
  * Short and only in answer to something you did (SPEC motion): fills ease
- * in 120 ms on hover and press, toggles take 160 ms, the thread sheet
- * slides in from its edge, a new tab's content fades in. Overlays carry
+ * in 120 ms on hover and press (never a filter: fills mix colors),
+ * toggles take 160 ms, the thread sheet slides in from its edge, a new
+ * tab's content fades in.
+ * Menu and select rows light at once, as ContextMenu.qml's do.
+ * Overlays carry
  * data-isla-motion="<kind>" (js/motion/overlays.js): entering they have
  * .isla-enter, leaving they are a ghost clone with .isla-exit that is
  * removed when its animation ends.
@@ -43,10 +46,7 @@
     .c-reaction,
     .c-reaction_add,
     .c-message__reply_bar,
-    .c-menu_item__button,
-    .c-select_options_list__option,
     .c-search_autocomplete__suggestion_item,
-    .p-ia__main_menu__custom_status_item,
     .p-refine_button,
     .p-explorer_controls__button,
     .c-input_text,
@@ -63,7 +63,6 @@
       background-color var(--isla-t-hover) var(--isla-out-cubic),
       color var(--isla-t-hover) var(--isla-out-cubic),
       box-shadow var(--isla-t-hover) var(--isla-out-cubic),
-      filter var(--isla-t-hover) var(--isla-out-cubic),
       opacity var(--isla-t-hover) var(--isla-out-cubic) !important;
   }
 
@@ -72,7 +71,6 @@
     transition:
       background-color var(--isla-t-hover) var(--isla-out-cubic),
       color var(--isla-t-hover) var(--isla-out-cubic),
-      filter var(--isla-t-hover) var(--isla-out-cubic),
       transform var(--isla-t-hover) var(--isla-out-cubic) !important;
   }
 

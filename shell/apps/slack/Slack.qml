@@ -59,6 +59,7 @@ WebApp {
         "css/components/groups.css",
         "css/components/lists.css",
         "css/components/feedback.css",
+        "css/components/tooltips.css",
         // pages
         "css/pages/headers.css",
         "css/pages/unreads.css",
@@ -118,6 +119,11 @@ WebApp {
         "js/status-menu.js",
         "js/avatar.js",
         "js/conversation.js",
+        // layout
+        "js/layout/columns.js",
+        // perf
+        "js/perf/sheets.js",
+        "js/perf/selectors.js",
         // motion
         "js/motion/anchor.js",
         "js/motion/overlays.js",

@@ -142,6 +142,23 @@ html.isla-client .c-wysiwyg_container__button--composer.c-wysiwyg_container__but
   background: var(--isla-accent-tint-2) !important;
 }
 
+/* The emoji button: on hover Slack lays a yellow disc (::after) under a
+ * filled face turned 15 degrees, which in the island's ink reads as a
+ * blot. It keeps the outline face and lights like the other footer
+ * buttons. */
+html.isla-client .c-wysiwyg_container__button--emoji::after {
+  display: none !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--emoji .is-first {
+  display: block !important;
+  transform: none !important;
+}
+
+html.isla-client .c-wysiwyg_container__button--emoji .is-second {
+  display: none !important;
+}
+
 html.isla-client .c-wysiwyg_container :is(.p-composer__separator, .c-wysiwyg_container__footer_divider) {
   width: 1px !important;
   height: 18px !important;

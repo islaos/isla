@@ -1,0 +1,68 @@
+/* The composer picker's Emoji / GIFs tabs: a segmented control whose pill slides to the open tab. */
+
+/* Slack draws two flush full-width tabs on the picker's top edge, the open
+ * one filled. Here they sit 8px inside the card, 32 tall and round, on one
+ * pill (the list's ::before) that slides under the open tab, 220ms in the
+ * island's ease; the tabs themselves never fill. */
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) {
+  position: relative !important;
+  gap: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 8px 2px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* display wins over tabs.css, which hides every tab menu's ::before. */
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: calc(50% - 8px);
+  height: 32px;
+  border-radius: 16px;
+  background: var(--isla-fill-hover);
+  pointer-events: none;
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="gifs_tab"][aria-selected="true"])::before {
+  transform: translateX(100%);
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 1 1 0 !important;
+  height: 32px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab:is(:hover, [aria-selected="true"]) {
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab::after {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"])::before {
+    transition: transform 220ms var(--isla-ease);
+  }
+
+  html.isla-client .p-emoji_and_gif_pickers_container [data-qa="tabs_full_width_class"]:has(> [data-qa="emojis_tab"]) > .c-tabs__tab {
+    transition: color var(--isla-t-hover) var(--isla-out-cubic) !important;
+  }
+}

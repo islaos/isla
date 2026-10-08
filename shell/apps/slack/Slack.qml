@@ -91,6 +91,7 @@ WebApp {
         "css/conversation/uploads.css",
         "css/conversation/autocomplete.css",
         "css/conversation/emoji-picker.css",
+        "css/conversation/emoji-tabs.css",
         // sheets
         "css/client/thread-sheet.css",
         "css/client/switcher.css",

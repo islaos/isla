@@ -1,9 +1,25 @@
 /* The reaction emoji picker: search with the skin tone on top, round category chips, the preview footer. */
 
 /* One raised surface 352 wide (overlays.css draws it); the search row
- * comes first, then the categories, as in Isla's pickers. */
+ * comes first, then the categories, as in Isla's pickers. The composer's
+ * picker sits in Slack's Emoji / GIFs container, which Slack fills with
+ * the sheet: the container is the card itself (overlays.css only frames
+ * the popover while the emoji tab is mounted), so the GIFs tab keeps it. */
 html.isla-client [data-qa="emoji-picker"] {
+  --isla-picker-bg: var(--isla-overlay);
+
   width: 352px !important;
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container {
+  overflow: hidden !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: var(--isla-shadow-pop) !important;
+}
+
+html.isla-client .p-emoji_and_gif_pickers_container [data-qa="gif-picker-host"] {
+  background: transparent !important;
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__content {
@@ -75,12 +91,12 @@ html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tab:is(:hover, 
   color: var(--isla-ink) !important;
 }
 
-/* The list: 196 tall, headings 12px faint at regular weight (Slack's
+/* The list: 264 tall, headings 12px faint at regular weight (Slack's
  * virtual list keeps its 33px rows). */
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container,
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_scroller {
   flex: none !important;
-  height: 196px !important;
+  height: 264px !important;
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container {
@@ -89,6 +105,24 @@ html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container {
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__heading {
   font-weight: 400 !important;
+}
+
+/* The current category's heading stays on top while its emoji scroll
+ * under it: on the picker's own surface, fading into the list below, so
+ * no emoji shows through its text. */
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__sticky_header > .p-emoji_picker__heading {
+  background: var(--isla-picker-bg) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__sticky_header > .p-emoji_picker__heading::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 10px;
+  background: linear-gradient(var(--isla-picker-bg), transparent);
+  pointer-events: none;
 }
 
 /* Footer: the emoji under the pointer in a 40px tile with its bold
@@ -137,6 +171,58 @@ html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_aliases {
   color: var(--isla-ink) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
+}
+
+/* "Where work happens" emoji (a check, 1 to 3, a megaphone) preview a
+ * title and a line of help ("Option 1", "Vote for option 1"): the same
+ * tile and text as the other emoji; Slack's grey box behind the text goes. */
+html.isla-client [data-qa="productivity_emoji_footer"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 60px !important;
+  padding: 0 136px 0 12px !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="emoji_preview_img"] {
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="emoji_preview_img"] img {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] .p-emoji_picker__productivity_emoji_text {
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] :is([data-qa="productivity_emoji_title"], [data-qa="productivity_emoji_description"]) {
+  display: block !important;
+  overflow: hidden !important;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="productivity_emoji_title"] {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="productivity_emoji_description"] {
+  color: var(--isla-ink-dim) !important;
+  font-size: 12px !important;
 }
 
 html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__add_custom_emoji {

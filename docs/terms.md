@@ -38,6 +38,7 @@ not "Pin Expanded Pill"), except the product names.
 |Pending|Pendentes|
 |Call|Chamada|
 |Meeting|Reunião|
+|VPN|VPN|
 
 ## Actions and states
 
@@ -61,6 +62,9 @@ not "Pin Expanded Pill"), except the product names.
 |Stopwatch, Alarm, Weekdays|timer card tabs and alarm days|
 |Answer, Decline, Message, Leave, Leave call|calls|
 |Mute microphone, Unmute microphone, Camera, Share screen, Sharing|calls|
+|Turn on, Turn off, Cancel, Connecting, Turning off|VPN power, its card and quick actions|
+|Fastest server, Search countries, Choose a country, No country matches|VPN country picker|
+|Log in, Connected for 12 min, Turn on connects to {country}|VPN card|
 
 ## Settings rows
 

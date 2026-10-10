@@ -15,11 +15,14 @@ import qs.glances.media
 import qs.glances.lyrics
 import qs.glances.weather
 import qs.glances.meeting
+import qs.glances.vpn
 
 // One GlanceDef per kind, global; adding a glance is one more line in
-// `defs`. The Deck reads `available`, `liveRank` and the user's order to
-// build each monitor's carousel. Typed QtObject because the linter loses
-// `list<GlanceDef>` when it also lints GlanceDef.qml (as IslaState.apps).
+// `defs`, and a carousel glance's name in IslaState.glanceNames too (its
+// place for new and existing users). The Deck reads `available`,
+// `liveRank` and the user's order to build each monitor's carousel. Typed
+// QtObject because the linter loses `list<GlanceDef>` when it also lints
+// GlanceDef.qml (as IslaState.apps).
 Singleton {
     id: root
 
@@ -34,6 +37,7 @@ Singleton {
         MediaGlance {},
         LyricsGlance {},
         WeatherGlance {},
+        VpnGlance {},
         CallGlance {},
         RingGlance {},
         MeetingGlance {}

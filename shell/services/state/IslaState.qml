@@ -46,7 +46,10 @@ Singleton {
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
     readonly property string sync: saved.sync
-    readonly property var glanceOrder: saved.glanceOrder
+    // Every carousel glance in its first-run order; a saved order lacks
+    // the ones added since it was saved, which join at its end.
+    readonly property var glanceNames: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn"]
+    readonly property var glanceOrder: saved.glanceOrder.concat(glanceNames.filter(n => !saved.glanceOrder.includes(n)))
     readonly property var glanceHidden: saved.glanceHidden
     readonly property bool reducedMotion: saved.reducedMotion
     readonly property bool demoHidesMusic: saved.demoHidesMusic
@@ -97,6 +100,10 @@ Singleton {
     // The calendar's choices (IslaSettings' calendar keys, without the
     // prefix), for CalendarStore; changed through setIslandPref.
     readonly property var calendarPrefs: ({ accounts: saved.calendarAccounts, setUp: saved.calendarSetUp, defaultId: saved.calendarDefault, hidden: saved.calendarHidden, shown: saved.calendarShown, colors: saved.calendarColors, labels: saved.calendarLabels })
+    // The VPN's country for "Turn on" and the recent ones (Vpn); changed
+    // through setIslandPref.
+    readonly property string vpnCountry: saved.vpnCountry
+    readonly property var vpnRecent: saved.vpnRecent
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 

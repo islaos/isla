@@ -32,8 +32,10 @@ Scope {
             wsNumber: false,
             trackPeek: true,
             sync: "monitor",
-            glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather"],
-            glanceHidden: [],
+            // The mock has no VPN glance: hidden, so the scenes' carousel
+            // matches it wherever NordVPN is installed.
+            glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn"],
+            glanceHidden: ["vpn"],
             reducedMotion: false,
             // The mock's sizes (notifications included, which ship at 1.2),
             // so scene shots compare with it.

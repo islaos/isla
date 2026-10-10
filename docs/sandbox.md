@@ -74,6 +74,12 @@ Limits:
   while the token is a copy.
 - Apps it opens (`xdg-open`, launcher entries) run in the sandbox, not on
   the real screens.
+- The VPN glance drives the real `nordvpn` CLI, so a connect from the
+  sandbox would move the desk's own traffic. Start it with
+  `ISLA_NORDVPN=$PWD/tools/vpn/fake-nordvpn.sh` (an `ISLA_*` variable,
+  passed through): the fake keeps its state under
+  `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`), connects
+  in 2 s, and starts logged out with `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`.
 
 ## Comparing the gestures with their mock
 

@@ -8,8 +8,9 @@ import Quickshell
 // Isla's own app icons (the "Isla" icon theme, ../isla-icons) for apps that
 // do not name one. Desktop entries already do, so the launcher needs nothing
 // here; tray items mostly send a pixmap or a status icon instead (Electron
-// apps, Spotify's indicator, Solaar's battery), and notification senders
-// often pass a raster copy of their icon as a file.
+// apps, Spotify's indicator, Solaar's battery, Sunshine), and notification
+// senders often pass a raster copy of their icon as a file. NordVPN names
+// its state icons, which the theme draws itself, so it has no label here.
 Singleton {
     id: root
 
@@ -27,6 +28,7 @@ Singleton {
             "spotify": "spotify",
             "spotify-client": "spotify",
             "steam": "steam",
+            "sunshine": "sunshine",
             "thunderbird": "thunderbird",
             "whatsapp": "whatsapp",
             "zed": "zed"

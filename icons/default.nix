@@ -50,6 +50,15 @@ let
     soundcloud = [ "webapp-soundcloud" ];
     keychron = [ "webapp-keychron" ];
     zed = [ "dev.zed.Zed" ];
+    sunshine = [ "dev.lizardbyte.app.Sunshine" ];
+    # norduserd names its tray icon by state: blue connected, and black,
+    # gray or white (by desktop) disconnected.
+    nordvpn = [ "nordvpn-tray-blue" ];
+    "nordvpn-disconnected" = [
+      "nordvpn-tray-black"
+      "nordvpn-tray-gray"
+      "nordvpn-tray-white"
+    ];
   };
 
   links = lib.concatStrings (

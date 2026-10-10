@@ -3,18 +3,21 @@
 """Generates Isla's app icons in three styles from one glyph registry.
 
 Glyphs are drawn on a 24-unit box: Simple Icons' CC0 brand paths in
-glyphs/, a potrace trace of Paseo's mark, and a few drawn here. Each style
-composes them into a 48-unit master (24 px and up) and an 18-unit small
-master with a larger glyph (tray, menus: 8-23 px), with every coordinate
-baked so the SVGs carry no transforms.
+glyphs/, a potrace trace of Paseo's mark, Sunshine's logo fitted to the
+box from its app icon, and a few drawn here. Each style composes them
+into a 48-unit master (24 px and up) and an 18-unit small master with a
+larger glyph (tray, menus: 8-23 px), with every coordinate baked so the
+SVGs carry no transforms.
 
     python3 generate.py            # rewrites ./{tile,mono,color}
     python3 generate.py <out-dir>  # writes <out-dir>/<style>/{scalable,small}
 
 An app is one APPS entry; give it aliases in default.nix if it goes by
-other icon names. Isla's own icon is generated too, not hand-drawn: its
-entry has `draw` (shapes.isla_mark, the notch laid on the canvas instead of
-a 24-unit glyph) and `tile`, a fill for the dark tile in place of black.
+other icon names. A tray app that names its icon per state (NordVPN) gets
+one entry per state, its tray's names as their aliases. Isla's own icon
+is generated too, not hand-drawn: its entry has `draw` (shapes.isla_mark,
+the notch laid on the canvas instead of a 24-unit glyph) and `tile`, a
+fill for the dark tile in place of black.
 """
 import math
 import os
@@ -157,6 +160,13 @@ APPS = [
          dark=[("lin", 0, 0, 0, 1, [(0, "#ff9a1f"), (1, "#ff4a00")])], scale=1.0),
     dict(id="keychron", name="Keychron", glyph=g_keychron, dark=[W, W], scale=0.94),
     dict(id="zed", name="Zed", glyph=lambda: g_si("zedindustries"), dark=["#6aa5ff"], light=["#084ccf"], scale=0.88),
+    dict(id="sunshine", name="Sunshine", glyph=lambda: g_si("sunshine", [[0], [1], [2], [3]]),
+         dark=["#fdd107", "#f89a1c", "#ef3e23", "#f26222"], scale=0.94),
+    # NordVPN's tray icon is its state: the brand blue on, dimmed off. A
+    # dome shorter than wide, so scaled past the round marks.
+    dict(id="nordvpn", name="NordVPN", glyph=lambda: g_si("nordvpn"), dark=["#4687ff"], scale=0.98),
+    dict(id="nordvpn-disconnected", name="NordVPN, disconnected", glyph=lambda: g_si("nordvpn"),
+         dark=["#8e8e93"], mono=[0.45], scale=0.98),
 ]
 
 

@@ -115,8 +115,9 @@ Singleton {
         }
     }
 
+    // A subagent's turn ending is its orchestrator's business: no peek.
     function note(agent, kind, extra) {
-        if (!agent || Paseo.focused)
+        if (!agent || agent.parentId || Paseo.focused)
             return;
         queue = queue.filter(n => n.agentId !== agent.id).concat([Object.assign({
                 agentId: agent.id,

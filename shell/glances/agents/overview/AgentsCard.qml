@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The agents overview: every agent that runs, waits or finished unseen, in Waiting, Running and Done, with Open Paseo.
+// The agents overview: every agent that runs, waits or finished unseen (a subagent only while it waits), in Waiting, Running and Done, with Open Paseo.
 import QtQuick
 import qs.glances.agents.live
 import qs.glances.kit
@@ -101,7 +101,6 @@ GlanceCard {
                                 required property var modelData
 
                                 agent: modelData.agent
-                                depth: modelData.depth
                                 parentTitle: modelData.parent
                                 onReview: p => Agents.openPrompt(card.deck, p)
                                 onOpened: agentId => {

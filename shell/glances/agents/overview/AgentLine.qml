@@ -8,17 +8,16 @@ import qs.services.state
 import qs.ui
 import "../live/agents.js" as A
 
-// At least 54 tall, radius 16, the raised fill (higher on hover), 20 in
-// per `depth` (an orchestrator's own agents). The 32 px tile, the title
-// (14 bold) with the workspace (12 faint) at the right, and a second
-// line: the star, the verb and the turn's clock while it runs; what it
-// asks while it waits (with Review in Coral); "Finished, ready to
-// review" with a check when done; the error when it failed.
+// At least 54 tall, radius 16, the raised fill (higher on hover). The
+// 32 px tile, the title (14 bold) with the workspace (12 faint) at the
+// right, or "Started by" its orchestrator for a waiting subagent, and a
+// second line: the star, the verb and the turn's clock while it runs;
+// what it asks while it waits (with Review in Coral); "Finished, ready
+// to review" with a check when done; the error when it failed.
 Rectangle {
     id: line
 
     required property var agent
-    property int depth: 0
     property string parentTitle: ""
     readonly property string phase: agent.state
     readonly property var prompt: agent.prompts.length > 0 ? agent.prompts[0] : null
@@ -44,7 +43,7 @@ Rectangle {
     AgentTile {
         id: tile
 
-        x: 11 + line.depth * 20
+        x: 11
         anchors.verticalCenter: parent.verticalCenter
         size: 32
         project: line.agent.project || line.agent.workspace
@@ -79,7 +78,7 @@ Rectangle {
                 elide: Text.ElideRight
                 size: 12
                 color: Theme.inkFaint
-                text: line.depth === 0 && line.parentTitle !== "" ? "Started by " + line.parentTitle : line.agent.workspace
+                text: line.parentTitle !== "" ? "Started by " + line.parentTitle : line.agent.workspace
             }
         }
 

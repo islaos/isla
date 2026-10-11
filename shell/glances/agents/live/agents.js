@@ -1,9 +1,11 @@
-// Pure helpers of the agents glance: counts, the overview's sections with orchestrators over their agents, and its copy.
+// Pure helpers of the agents glance: counts, the overview's sections, and its copy.
 .pragma library
 
-// Agents the island shows: anything but idle (seen, finished) ones.
+// Agents the island shows: anything but idle (seen, finished) ones, and
+// no subagent (one an orchestrator started, label paseo.parent-agent-id)
+// unless it waits for an answer.
 function shown(agents) {
-    return agents.filter(a => a.state !== "idle");
+    return agents.filter(a => a.state !== "idle" && (!a.parentId || a.state === "waiting"));
 }
 
 function counts(agents) {
@@ -31,43 +33,20 @@ function section(state) {
     return state === "waiting" ? "Waiting" : state === "running" ? "Running" : "Done";
 }
 
-// The overview: Waiting (every waiting agent, flat), Running and Done
-// (top-level agents, each orchestrator followed by its own agents one
-// level in, whatever their state). An agent whose orchestrator is not
-// shown stands on its own. Rows: { agent, depth, parent (title) }.
+// The overview: Waiting, Running and Done, of the agents `shown`. A
+// waiting subagent names its orchestrator. Rows: { agent, parent (title) }.
 function sections(agents) {
+    const titleOf = id => {
+        const p = agents.find(a => a.id === id);
+        return p ? p.title : "";
+    };
     const list = shown(agents);
-    const byId = {};
-    for (const a of list)
-        byId[a.id] = a;
-    const childrenOf = id => list.filter(a => a.parentId === id);
-    const top = a => !a.parentId || !byId[a.parentId];
     const out = [];
-    const waiting = list.filter(a => a.state === "waiting").map(a => ({
-                agent: a,
-                depth: 0,
-                parent: byId[a.parentId] ? byId[a.parentId].title : ""
-            }));
-    if (waiting.length > 0)
-        out.push({
-            name: "Waiting",
-            rows: waiting
-        });
-    for (const name of ["Running", "Done"]) {
-        const rows = [];
-        for (const a of list.filter(x => top(x) && x.state !== "waiting" && section(x.state) === name)) {
-            rows.push({
-                agent: a,
-                depth: 0,
-                parent: ""
-            });
-            for (const c of childrenOf(a.id))
-                rows.push({
-                    agent: c,
-                    depth: 1,
-                    parent: a.title
-                });
-        }
+    for (const name of ["Waiting", "Running", "Done"]) {
+        const rows = list.filter(a => section(a.state) === name).map(a => ({
+                    agent: a,
+                    parent: a.parentId ? titleOf(a.parentId) : ""
+                }));
         if (rows.length > 0)
             out.push({
                 name: name,

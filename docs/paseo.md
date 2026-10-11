@@ -23,7 +23,13 @@ client of the Paseo daemon's WebSocket.
 |a click on it|the prompt card: who asks what, the command in mono (or the file, the plan), the reason and the provider's actions; a question shows its options and the reply field|
 |answered|the card shrinks to its receipt ("Allowed", "Denied", "Answered"; "... in Paseo" when the answer came from Paseo's window) for 900 ms and closes; the prompt leaves every island|
 |a turn ends|a peek `agentnote`: "Done in 2m 14s" with the workspace (3 s), or the error (5 s). It waits while the island is busy or shows a prompt; several waiting become "N agents finished", which opens the overview. None while Paseo's window has the keyboard|
-|a click on the `agents` glance|the overview: Waiting (Review opens the prompt), Running (verb and the turn's clock), Done (finished, not yet seen in Paseo); an orchestrator's agents one level in under it; Open Paseo|
+|a click on the `agents` glance|the overview: Waiting (Review opens the prompt), Running (verb and the turn's clock), Done (finished, not yet seen in Paseo); Open Paseo|
+
+Subagents (the agents an orchestrator starts, label
+`paseo.parent-agent-id`) stay out of the overview, the counts and the
+peeks: their orchestrator stands for them. One that waits for an answer
+still shows, in Waiting with "Started by" its orchestrator, and its
+prompt arrives like any other, so it never stalls unseen.
 
 Keys in a prompt card: 1 to 9 pick the matching action or option (their
 hints are on screen); Enter sends only from the reply field, so no key

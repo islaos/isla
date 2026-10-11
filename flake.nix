@@ -54,6 +54,8 @@
           isla-files = pkgs.callPackage ./packages/isla-files { };
           # Google Calendar through GNOME Online Accounts, for shell/apps/calendar.
           isla-calendar = pkgs.callPackage ./packages/isla-calendar { };
+          # The Paseo daemon's agents and prompts, for shell/services/paseo.
+          isla-paseo = pkgs.callPackage ./packages/isla-paseo { };
           # The web views' Qt (packages/qtwebengine-vsync): the patched
           # QtWebEngine, the Quickshell that loads it and the dictionaries
           # it converts. All three come from nixpkgs-isla, never from the
@@ -80,20 +82,25 @@
               pkgs.qt6.qtwebengine
               pkgs.qt6.qtmultimedia
             ];
-            clippyReports."packages/isla-files" = pkgs.callPackage ./scripts/quality/clippy.nix {
-              package = self.packages.${system}.isla-files;
-              confDir = lib.fileset.toSource {
-                root = ./packages/isla-files;
-                fileset = ./packages/isla-files/clippy.toml;
-              };
-            };
-            clippyReports."packages/isla-calendar" = pkgs.callPackage ./scripts/quality/clippy.nix {
-              package = self.packages.${system}.isla-calendar;
-              confDir = lib.fileset.toSource {
-                root = ./packages/isla-calendar;
-                fileset = ./packages/isla-calendar/clippy.toml;
-              };
-            };
+            # One clippy report per crate in .quality.toml's rust_crates.
+            clippyReports = lib.listToAttrs (
+              map
+                (crate: {
+                  name = "packages/${crate}";
+                  value = pkgs.callPackage ./scripts/quality/clippy.nix {
+                    package = self.packages.${system}.${crate};
+                    confDir = lib.fileset.toSource {
+                      root = ./packages + "/${crate}";
+                      fileset = ./packages + "/${crate}/clippy.toml";
+                    };
+                  };
+                })
+                [
+                  "isla-files"
+                  "isla-calendar"
+                  "isla-paseo"
+                ]
+            );
           };
         }
       );

@@ -172,6 +172,9 @@ let
   # The calendar helper (../shell/apps/calendar): Google Calendar with the
   # access tokens of GNOME Online Accounts, spoken to over stdio.
   islaCalendar = pkgs.callPackage ../packages/isla-calendar { };
+  # The Paseo helper (../shell/services/paseo): the Paseo daemon's agents
+  # and prompts over its WebSocket, spoken to over stdio.
+  islaPaseo = pkgs.callPackage ../packages/isla-paseo { };
   # The calendar signs in through GNOME Online Accounts (goa-daemon) and
   # its Online Accounts panel. A GNOME system already has both; elsewhere
   # (Hyprland) Isla brings them, the panel alone of gnome-control-center
@@ -370,8 +373,9 @@ in
     };
     # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
-    # Files starts isla-files and the calendar isla-calendar (which opens
-    # the Online Accounts panel from the user's profile, on PATH below).
+    # Files starts isla-files, the calendar isla-calendar (which opens
+    # the Online Accounts panel from the user's profile, on PATH below)
+    # and the agents isla-paseo (which reaches paseo-desktop, there too).
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -383,6 +387,7 @@ in
           pkgs.libnotify
           islaFiles
           islaCalendar
+          islaPaseo
         ]
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"

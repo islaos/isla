@@ -9,18 +9,21 @@ import qs.services.demo
 import qs.services.desktop
 import qs.services.island
 import qs.services.state
+import qs.services.paseo
 import qs.services.system
 
 // The session's notification daemon (org.freedesktop.Notifications).
 //
 // Every notification lands in the history, newest first (critical ones
 // pinned above the rest until dismissed), capped at `historyLimit` (older
-// ones are dismissed). Unless Do Not Disturb, the x-isla-quiet hint or a
-// muted app holds it back (critical ones always pass), it is presented on
-// the island of the focused monitor (gestures SPEC 2.4, 2.5): a passive
-// island takes it as a temporary glance (5 s; a critical one stays until
-// acted on); a busy one (a view, an app, the launcher, a bubble card, edit,
-// the menu) shows an ear beside it and keeps it in Pending at once.
+// ones are dismissed). Unless Do Not Disturb, the x-isla-quiet hint, a
+// muted app or Paseo's own (the agents glance shows those while its
+// bridge is connected) holds it back (critical ones always pass), it is
+// presented on the island of the focused monitor (gestures SPEC 2.4, 2.5):
+// a passive island takes it as a temporary glance (5 s; a critical one
+// stays until acted on); a busy one (a view, an app, the launcher, a
+// bubble card, edit, the menu) shows an ear beside it and keeps it in
+// Pending at once.
 // Transient notifications, which ask not to be kept, are expired instead
 // of kept. Demo mode (Demo) holds every real one back, critical ones too,
 // and lets only its fakes through (DemoNotices).
@@ -260,6 +263,13 @@ Singleton {
         return (muted[appKey(n)] ?? 0) > Date.now();
     }
 
+    // Paseo's desktop app notifies of the same prompts and finished turns
+    // the island shows through isla-paseo: while that is connected they
+    // go to the history only.
+    function fromPaseo(n) {
+        return Paseo.online && (n.desktopEntry === "paseo-desktop" || n.appName === "Paseo");
+    }
+
     // Mute {app} for `ms`: its notifications go to the history only;
     // again lifts it.
     function mute(n, ms) {
@@ -321,7 +331,7 @@ Singleton {
             // asks for the history only, like Do Not Disturb and a muted
             // app. Demo mode holds real ones back and shows its fakes.
             const fake = DemoNotices.isFake(n);
-            const quiet = !fake && (IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n));
+            const quiet = !fake && (IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n) || root.fromPaseo(n));
             if (!(Demo.active && !fake) && (!quiet || n.urgency === NotificationUrgency.Critical))
                 root.present(n);
             else if (n.transient)

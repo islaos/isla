@@ -1,5 +1,7 @@
-// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them.
+// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, and the agents chip.
 import QtQuick
+import qs.glances.agents.live
+import qs.glances.agents.parts
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -9,7 +11,8 @@ import qs.ui
 // bubble). With `workspaces` and `wsNumber` on, a 16 px number of the
 // monitor's workspace leads, 8 px before the art, and the left padding
 // drops to 10. Slack's count chip sits before the clock while its "Mention
-// count in the pill" is on.
+// count in the pill" is on, and the agents chip (the star and counts)
+// after the clock while Paseo agents run or wait.
 Item {
     id: form
 
@@ -81,6 +84,18 @@ Item {
         }
 
         ClockText {}
+
+        Item {
+            width: 10
+            height: 1
+            visible: agents.visible
+        }
+
+        AgentsChip {
+            id: agents
+
+            visible: Agents.chip
+        }
 
         MediaSlot {
             open: form.media

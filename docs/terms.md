@@ -39,6 +39,8 @@ not "Pin Expanded Pill"), except the product names.
 |Call|Chamada|
 |Meeting|Reunião|
 |VPN|VPN|
+|Agents|new: Paseo's agents (the glance, its overview card, the chip at rest)|
+|Agent|new: an agent's prompt and its finished or failed peek|
 
 ## Actions and states
 
@@ -65,6 +67,11 @@ not "Pin Expanded Pill"), except the product names.
 |Turn on, Turn off, Cancel, Connecting, Turning off|VPN power, its card and quick actions|
 |Fastest server, Search countries, Choose a country, No country matches|VPN country picker|
 |Log in, Connected for 12 min, Turn on connects to {country}|VPN card|
+|Agents, Waiting, Running, Done, Review, Open Paseo, Open in Paseo|the agents overview and quick actions; "3 running, 1 waiting", "Nothing running"|
+|{provider} wants to run a command, {provider} asks, {provider} has a plan|a prompt's title (also "wants to edit a file", "to read a file", "to open a page", "to search", "to change mode", "to use {tool}")|
+|Reply to {provider}, Question 1 of 3, Already answered|a prompt card; the actions are the provider's own labels (Deny, Always allow, Allow once; Deny, Allow by default; Implement for a plan)|
+|Allowed, Always allowed, Denied, Answered, Done; the same with "in Paseo"|a prompt's receipt, "in Paseo" when answered in Paseo's window|
+|Done in 2m 14s, Finished, ready to review, Failed, N agents finished, Open the overview|finished and failed agents|
 
 ## Settings rows
 

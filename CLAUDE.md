@@ -13,19 +13,20 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |---|---|
 |`shell/`|the Quickshell config; `shell.qml` is the entrypoint|
 |`shell/pill/`|the island window and the Activity priority machinery; `deck/` is each monitor's state machine (carousel, open view, idle return, bubbles, temporary glances, menu, edit), `glances/` the pager with its input and dots, `bubbles/`, `menu/` and `edit/` what hangs around the pill|
-|`shell/glances/`|the carousel's glances, one folder per kind (`home`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `vpn`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
+|`shell/glances/`|the carousel's glances, one folder per kind (`home`, `agents`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `vpn`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
 |`shell/panel/`|the panel a click on Home opens (ExpandedView) and its dock, media card and tray menu|
 |`shell/settings/`|the island settings card (Island settings)|
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
-|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `vpn/` (NordVPN through its CLI), `core/` (CoreProcess, the stdio helper process), `demo/` (demo mode and its fake notifications)|
+|`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `vpn/` (NordVPN through its CLI), `paseo/` (Paseo's agents through isla-paseo), `core/` (CoreProcess, the stdio helper process), `demo/` (demo mode and its fake notifications)|
 |`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
 |`shell/apps/`|one folder per app (`calendar`, `files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
+|`packages/isla-paseo/`|Rust helper of the agents glance: the Paseo daemon's WebSocket (agents, prompts, answers), fake mode (see `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
 |`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
@@ -40,6 +41,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
 |`docs/calendar.md`|Isla's calendar: its pieces, sign in through GNOME Online Accounts (and what the spike showed), fake data, connecting accounts|
+|`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/vpn/`|`fake-nordvpn.sh`, a stand-in for the `nordvpn` CLI so sandbox tests never touch the real VPN (`docs/sandbox.md`)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
@@ -64,7 +66,7 @@ import; anything else needs one.
   For the calendar it brings goa-daemon (its D-Bus service file) and the
   Online Accounts panel, unless the host already runs GNOME.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
-- `packages.x86_64-linux`: `isla-files`, `isla-calendar`,
+- `packages.x86_64-linux`: `isla-files`, `isla-calendar`, `isla-paseo`,
   `quickshell-webengine`, `qtwebengine`, `web-dictionaries`,
   `isla-sandbox`, `quality`, `site` (the landing page as deployed).
   `quickshell-webengine`, `qtwebengine` and `web-dictionaries` build on

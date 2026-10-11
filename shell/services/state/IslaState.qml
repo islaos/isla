@@ -47,9 +47,17 @@ Singleton {
     readonly property bool trackPeek: saved.trackPeek
     readonly property string sync: saved.sync
     // Every carousel glance in its first-run order; a saved order lacks
-    // the ones added since it was saved, which join at its end.
-    readonly property var glanceNames: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn"]
-    readonly property var glanceOrder: saved.glanceOrder.concat(glanceNames.filter(n => !saved.glanceOrder.includes(n)))
+    // the ones added since it was saved, which join right after the
+    // glance before them here (Agents after Home).
+    readonly property var glanceNames: ["home", "agents", "calendar", "timer", "media", "lyrics", "weather", "vpn"]
+    readonly property var glanceOrder: {
+        const order = saved.glanceOrder.slice();
+        glanceNames.forEach((name, i) => {
+            if (!order.includes(name))
+                order.splice(i > 0 ? order.indexOf(glanceNames[i - 1]) + 1 : 0, 0, name);
+        });
+        return order;
+    }
     readonly property var glanceHidden: saved.glanceHidden
     readonly property bool reducedMotion: saved.reducedMotion
     readonly property bool demoHidesMusic: saved.demoHidesMusic

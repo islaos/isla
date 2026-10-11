@@ -73,6 +73,9 @@ Singleton {
     readonly property color successTint: lerp("successTint")
     readonly property color warning: lerp("warning")
     readonly property color warningTint: lerp("warningTint")
+    // Something waits on the user (an agent asking): Coral.
+    readonly property color attention: lerp("attention")
+    readonly property color attentionTint: lerp("attentionTint")
     // Tooltips and key hints, inverse in both modes.
     readonly property color tip: lerp("tip")
     readonly property color tipInk: lerp("tipInk")
@@ -132,6 +135,8 @@ Singleton {
 
     readonly property string font: "TeX Gyre Heros"
     readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
+    // Commands and paths (an agent's prompt).
+    readonly property string mono: "JetBrainsMono Nerd Font Mono"
 
     // Sizes (IslaState: uiScale, textScale, noticeScale). `ui` scales the
     // whole island: IslaWindow draws every view under one transform, so the

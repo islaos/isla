@@ -5,7 +5,7 @@
 // Every token a theme has, in the order docs/themes.md lists them. A theme
 // gives `sheet` and `ink` at least; every other token is derived here from
 // the ones it gives, so overriding `sheet` alone moves the whole ladder.
-var names = ["rest", "sheet", "raised", "raisedHigh", "overlay", "hover", "selected", "input", "ink", "inkDim", "inkFaint", "inkDisabled", "line", "border", "fill", "fillHover", "fillPress", "accent", "inkOnAccent", "accentTint", "accentTint2", "danger", "dangerTint", "inkOnDanger", "success", "successFill", "inkOnSuccess", "successTint", "warning", "warningTint", "tip", "tipInk", "scrim", "shadow", "restShadow", "knob", "bubbleOut"];
+var names = ["rest", "sheet", "raised", "raisedHigh", "overlay", "hover", "selected", "input", "ink", "inkDim", "inkFaint", "inkDisabled", "line", "border", "fill", "fillHover", "fillPress", "accent", "inkOnAccent", "accentTint", "accentTint2", "danger", "dangerTint", "inkOnDanger", "success", "successFill", "inkOnSuccess", "successTint", "warning", "warningTint", "attention", "attentionTint", "tip", "tipInk", "scrim", "shadow", "restShadow", "knob", "bubbleOut"];
 
 // Contrast targets per text role (WCAG ratios over every surface text
 // sits on): AA is 4.5 for body text, 3 for UI boundaries. Disabled text is
@@ -102,6 +102,8 @@ function status(t, bgs, dark, fix) {
     o.successTint = t.successTint || C.alpha(o.success, dark ? 0.16 : 0.14);
     o.warning = legible(seed("warning", "#e5c890", "#8a5a00"));
     o.warningTint = t.warningTint || C.alpha(o.warning, dark ? 0.16 : 0.14);
+    o.attention = legible(seed("attention", "#fb9769", "#b8541f"));
+    o.attentionTint = t.attentionTint || C.alpha(o.attention, dark ? 0.18 : 0.2);
     return o;
 }
 

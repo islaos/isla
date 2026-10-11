@@ -59,6 +59,7 @@ fn an_allowed_prompt_runs_then_finishes_and_a_denied_one_stops() {
     run(&mut script, &mut tracker, 16.0);
     let args = json!({ "agentId": "a2", "requestId": "perm-a2", "actionId": "once" });
     let message = tracker.respond(args.as_object().unwrap()).unwrap();
+    tracker.sent(&message);
     let mut out = Vec::new();
     for (at, m) in script.answer("perm-a2", &message["response"], NOW) {
         out.extend(tracker.handle(&m, at));

@@ -8,11 +8,11 @@ import qs.services.state
 
 // Questions go one at a time ("Question 1 of 3" over the text when
 // there are several). A single-choice option answers it at once (click
-// or its key); a multiple-choice one toggles, and the reply field's send
-// takes the picks. The field shows when the question takes a typed
+// or its key); a multiple-choice one toggles, and the reply pill's send
+// takes the picks. Typing is open only where the question takes a typed
 // answer; text there replaces a single choice and joins multiple ones,
-// the way Paseo's app answers. The last answer sends every answer,
-// keyed by each question's header.
+// and an optional comment may go empty, the way Paseo's app answers.
+// The last answer sends every answer, keyed by each question's header.
 Column {
     id: body
 
@@ -23,6 +23,8 @@ Column {
     property var picked: []
     property var answers: ({})
     readonly property var question: prompt.questions.length > index ? prompt.questions[index] : null
+    // An optional comment: no options, and an empty answer is fine.
+    readonly property bool optional: question !== null && question.empty && question.options.length === 0
 
     signal answer(var args)
 
@@ -52,12 +54,17 @@ Column {
         picked = picked.includes(i) ? picked.filter(x => x !== i) : picked.concat([i]).sort();
     }
 
+    // From the reply pill: typed text (only where the question takes it),
+    // the picks, or "" for an optional comment left empty, as Paseo's
+    // app sends it.
     function submit(text) {
         const labels = picked.map(i => question.options[i].label);
-        if (text !== "")
+        if (text !== "" && question.other)
             settle(question.multi ? labels.concat([text]).join(", ") : text);
         else if (labels.length > 0)
             settle(labels.join(", "));
+        else if (optional)
+            settle("");
     }
 
     spacing: 8
@@ -146,8 +153,9 @@ Column {
 
         width: body.width
         visible: body.question !== null && (body.question.other || body.question.multi)
-        placeholder: body.question && body.question.other ? "Reply to " + body.provider : "Send"
-        canSend: body.picked.length > 0
+        typing: body.question !== null && body.question.other
+        placeholder: typing ? "Reply to " + body.provider : "Send"
+        canSend: body.picked.length > 0 || body.optional
         busy: body.busy
         onSubmitted: text => body.submit(text)
     }

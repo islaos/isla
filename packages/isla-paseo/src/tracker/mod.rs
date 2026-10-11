@@ -151,6 +151,8 @@ impl Tracker {
         for gone in before.iter().flatten().filter(|r| !after.contains(r)) {
             self.vanished.insert(gone.clone(), (id.clone(), now));
         }
+        // Back in a later snapshot: still pending, not gone.
+        self.vanished.retain(|request, _| !after.contains(request));
         out.extend(self.agent_out(&id));
         for new in after.iter().filter(|r| !before.iter().flatten().any(|b| b == *r)) {
             out.extend(self.prompt_out(&id, new));

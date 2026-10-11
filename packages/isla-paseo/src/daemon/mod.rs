@@ -43,8 +43,11 @@ fn serve(session: &mut Session, req: Req) {
         }
         "respond" if read_only() => req.fail("readOnly", "ISLA_PASEO_READONLY is set"),
         "respond" => match session.tracker().respond(&req.args) {
-            Ok(message) => match session.deliver(message) {
-                Ok(()) => req.ok(json!({})),
+            Ok(message) => match session.deliver(message.clone()) {
+                Ok(()) => {
+                    session.tracker().sent(&message);
+                    req.ok(json!({}))
+                }
                 Err(error) => req.fail("offline", format!("{error:#}")),
             },
             Err(error) => req.finish(Err(error)),

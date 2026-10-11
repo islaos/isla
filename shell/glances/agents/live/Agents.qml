@@ -155,6 +155,25 @@ Singleton {
         });
     }
 
+    // Prompts gone with no resolution (their agent removed, the daemon
+    // lost, the helper restarted): their temps and ears leave every
+    // island. Runs 2 s after the agents change, past the helper's own
+    // wait for a late resolution, so a receipt always gets its turn.
+    function prune() {
+        const pending = new Set(Paseo.prompts.map(p => p.id));
+        const stale = id => !pending.has(id) && !receipts[id];
+        for (const d of Decks.all) {
+            for (const t of d.temps.list)
+                if (t.id === "agentask" && stale(t.data.requestId))
+                    d.temps.gone(t.key);
+            for (const e of d.bubbles.ears)
+                if (e.key.startsWith("ask:") && stale(e.key.slice(4)))
+                    d.bubbles.dropEar(e.key);
+            if (d.openKey.startsWith("ask:") && stale(d.openKey.slice(4)))
+                d.close("gone");
+        }
+    }
+
     Connections {
         target: Paseo
 
@@ -175,6 +194,16 @@ Singleton {
                 error: error
             });
         }
+        function onAgentsChanged() {
+            pruner.restart();
+        }
+    }
+
+    Timer {
+        id: pruner
+
+        interval: 2000
+        onTriggered: root.prune()
     }
 
     Timer {

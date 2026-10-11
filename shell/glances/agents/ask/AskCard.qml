@@ -32,12 +32,29 @@ GlanceCard {
             prompt = p;
     }
 
+    // Another request in the same card (an ear clicked while it was
+    // open): nothing of the last one carries over, the body included.
+    // One that is no longer pending (a stale ear) closes the card.
+    function reset() {
+        prompt = Paseo.prompt(requestId);
+        busy = false;
+        failure = "";
+        done.stop();
+        body.active = false;
+        body.active = Qt.binding(() => card.prompt !== null);
+        if (!prompt && !receipt && requestId !== "")
+            Qt.callLater(card.closeRequested);
+    }
+
     function send(args) {
         if (busy || !prompt)
             return;
+        const id = requestId;
         busy = true;
         failure = "";
         Paseo.respond(prompt, args, (ok, error) => {
+            if (card.requestId !== id)
+                return;
             card.busy = false;
             if (!ok)
                 card.failure = error === "notFound" ? "Already answered" : "Not sent, try again";
@@ -48,8 +65,8 @@ GlanceCard {
     implicitHeight: receipt ? 40 : content.implicitHeight + 28
     radius: receipt ? 20 : 28
 
-    onRequestIdChanged: take()
-    Component.onCompleted: take()
+    onRequestIdChanged: reset()
+    Component.onCompleted: reset()
     onShownChanged: if (shown)
         forceActiveFocus()
     onReceiptChanged: if (receipt)

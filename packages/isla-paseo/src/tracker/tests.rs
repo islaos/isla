@@ -101,7 +101,10 @@ fn actions_map_to_allow_or_deny() {
 fn resolutions_say_who_answered_and_how() {
     let mut t = Tracker::default();
     t.handle(&snapshot(vec![agent("a", "running", vec![shell()]), agent("b", "idle", vec![question()])]), 0);
-    t.respond(&args(json!({ "agentId": "a", "requestId": "p1", "actionId": "always" }))).unwrap();
+    // An answer built but never sent leaves the resolution to Paseo.
+    t.respond(&args(json!({ "agentId": "b", "requestId": "q1", "dismiss": true }))).unwrap();
+    let msg = t.respond(&args(json!({ "agentId": "a", "requestId": "p1", "actionId": "always" }))).unwrap();
+    t.sent(&msg);
     let resolution = json!({ "behavior": "allow", "selectedActionId": "always" });
     let out = t.handle(
         &message(
@@ -166,4 +169,17 @@ fn finished_reports_the_turn_duration() {
         t.handle(&message("agent_update", json!({ "kind": "remove", "agentId": "a" })), 0)[0].0,
         "removed"
     );
+}
+
+#[test]
+fn a_prompt_back_in_a_later_snapshot_is_not_gone() {
+    let mut t = Tracker::default();
+    t.handle(&snapshot(vec![agent("a", "running", vec![shell()])]), 0);
+    let without =
+        message("agent_update", json!({ "kind": "upsert", "agent": agent("a", "running", vec![]) }));
+    let with =
+        message("agent_update", json!({ "kind": "upsert", "agent": agent("a", "running", vec![shell()]) }));
+    t.handle(&without, 1000);
+    t.handle(&with, 1200);
+    assert!(t.tick(5000).is_empty(), "still pending, so never reported gone");
 }

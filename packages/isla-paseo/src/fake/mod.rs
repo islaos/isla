@@ -84,6 +84,7 @@ impl Fake {
             "respond" if self.offline => req.fail("offline", "fake daemon offline"),
             "respond" => match self.tracker.respond(&req.args) {
                 Ok(message) => {
+                    self.tracker.sent(&message);
                     let id = message["requestId"].as_str().unwrap_or("").to_owned();
                     let out = self.script.answer(&id, &message["response"], now);
                     req.ok(json!({}));

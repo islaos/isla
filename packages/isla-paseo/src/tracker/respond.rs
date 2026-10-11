@@ -78,8 +78,9 @@ impl Tracker {
     }
 
     /// `respond` (PROTOCOL.md): the daemon message answering one request
-    /// with `actionId`, `answers` or `dismiss`.
-    pub fn respond(&mut self, args: &Map<String, Value>) -> Result<Value> {
+    /// with `actionId`, `answers` or `dismiss`. Nothing is recorded until
+    /// the caller sent it (`sent`).
+    pub fn respond(&self, args: &Map<String, Value>) -> Result<Value> {
         let field = |key: &str| args.get(key).and_then(Value::as_str).unwrap_or("");
         let (agent_id, request_id) = (field("agentId"), field("requestId"));
         let request = self
@@ -94,13 +95,22 @@ impl Tracker {
         } else {
             return Err(Failure::new("invalid", "needs actionId, answers or dismiss").into());
         };
-        self.mine.insert(request_id.to_owned(), outcome(&request, &response));
         Ok(json!({
             "type": "agent_permission_response",
             "agentId": agent_id,
             "requestId": request_id,
             "response": response,
         }))
+    }
+
+    /// The message went out: its request's resolution is the island's.
+    pub fn sent(&mut self, message: &Value) {
+        let field = |key: &str| message.get(key).and_then(Value::as_str).unwrap_or("");
+        let (agent_id, request_id) = (field("agentId"), field("requestId"));
+        if let Some(request) = self.request(agent_id, request_id) {
+            let response = message.get("response").cloned().unwrap_or(Value::Null);
+            self.mine.insert(request_id.to_owned(), outcome(&request, &response));
+        }
     }
 
     /// The daemon resolved a request (an answer from the island, the

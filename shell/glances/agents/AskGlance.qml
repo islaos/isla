@@ -9,8 +9,8 @@ import qs.services.paseo
 // { key: "ask:<request id>", id: "agentask", kind: "temp", data:
 // { requestId } } (or an ear) for a fresh prompt, and takes it away once
 // the prompt resolves. It never leaves by time, never bubbles and keeps
-// the island from resting. A click opens the card. Quick actions: the
-// prompt's own actions (a permission), then Open in Paseo.
+// the island from resting. A click opens the card. Quick actions: Open
+// in Paseo, then the prompt's own actions (a permission).
 GlanceDef {
     name: "agentask"
     label: "Agent"
@@ -41,23 +41,25 @@ GlanceDef {
         };
     }
 
+    // Open in Paseo comes first: the menu opened from the keyboard
+    // focuses its first row, and Enter there must never allow.
     function actions(entry) {
         const p = promptOf(entry);
         if (!p)
             return [];
-        const rows = p.actions.map(action => ({
+        return [
+            {
+                label: "Open in Paseo",
+                glyph: String.fromCodePoint(0xF03CC),
+                run: (deck, e) => Paseo.open(p.agentId)
+            }
+        ].concat(p.actions.map(action => ({
                     label: action.label,
                     glyph: action.behavior === "allow" ? String.fromCodePoint(0xF012C) : String.fromCodePoint(0xF0156),
                     run: (deck, e) => Paseo.respond(p, {
                             actionId: action.id
                         })
-                }));
-        rows.push({
-            label: "Open in Paseo",
-            glyph: String.fromCodePoint(0xF03CC),
-            run: (deck, e) => Paseo.open(p.agentId)
-        });
-        return rows;
+                })));
     }
 
     // Opens the prompt's card over the origin it arrived on.

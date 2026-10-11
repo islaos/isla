@@ -12,10 +12,13 @@ Rectangle {
     id: box
 
     property string placeholder
+    // False: no typing (the question takes no typed answer); the pill only
+    // shows the placeholder and sends the picks.
+    property bool typing: true
     property bool canSend: false
     property bool busy: false
     readonly property string text: input.text
-    readonly property bool ready: !busy && (input.text.trim() !== "" || canSend)
+    readonly property bool ready: !busy && ((typing && input.text.trim() !== "") || canSend)
 
     signal submitted(string text)
 
@@ -41,7 +44,8 @@ Rectangle {
         width: send.x - x - 8
         anchors.verticalCenter: parent.verticalCenter
         clip: true
-        enabled: !box.busy
+        enabled: !box.busy && box.typing
+        readOnly: !box.typing
         font.family: Theme.font
         font.pixelSize: Theme.fs(14)
         color: Theme.ink

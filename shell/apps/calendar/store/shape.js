@@ -11,6 +11,10 @@ const GLYPHS = {
     "cal_blank": 0xF00EE
 };
 
+// A timed event this long is a block of the day or the week (a reminder
+// left on the calendar, a whole-day block), not something to attend.
+const LONG_MS = 8 * 3600000;
+
 function glyph(name) {
     return String.fromCodePoint(GLYPHS[name] || GLYPHS.cal_blank);
 }
@@ -122,7 +126,8 @@ function meetFields(meet) {
     };
 }
 
-// One event in the provider's shape (overlaps filled by `merge`).
+// One event in the provider's shape (overlaps filled by `merge`). `long`:
+// timed and 8 h or more, shown with the all-day events.
 function event(e, cal, account) {
     const me = (e.attendees || []).find(a => a.self);
     const organizer = person(e.organizer || {});
@@ -132,6 +137,7 @@ function event(e, cal, account) {
         start: new Date(e.start),
         end: new Date(e.end),
         allDay: !!e.allDay,
+        long: !e.allDay && e.end - e.start >= LONG_MS,
         calendar: cal.name,
         calendarId: cal.id,
         calendarGlyph: cal.glyph,
@@ -161,9 +167,9 @@ function event(e, cal, account) {
     }, meetFields(e.meet));
 }
 
-// Takes part in overlaps (SPEC 7): timed, not declined, not focus time.
+// Takes part in overlaps (SPEC 7): timed, not long, not declined, not focus time.
 function blocks(e) {
-    return !e.allDay && !e.focus && e.response !== "declined";
+    return !e.allDay && !e.long && !e.focus && e.response !== "declined";
 }
 
 function dayKey(d) {

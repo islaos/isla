@@ -73,6 +73,9 @@ Scope {
         function decline(id) {
             console.info("isladevcal: decline " + id);
         }
+        function dismiss(id) {
+            console.info("isladevcal: dismiss " + id);
+        }
         function choose(id) {
             console.info("isladevcal: choose " + id);
         }

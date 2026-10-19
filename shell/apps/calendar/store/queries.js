@@ -19,28 +19,28 @@ function on(events, date) {
     return sortDay(between(events, from, Dates.addDays(from, 1)));
 }
 
-// The next timed, not declined event not ended at `now`.
+// The next timed, not long, not declined event not ended at `now`.
 function next(events, now) {
     const t = +now;
     let best = null;
     for (const e of events)
-        if (!e.allDay && e.response !== "declined" && e.end > t && (!best || e.start < best.start))
+        if (!e.allDay && !e.long && e.response !== "declined" && e.end > t && (!best || e.start < best.start))
             best = e;
     return best;
 }
 
-// Other visible timed events overlapping `event` (not declined, not focus).
+// Other visible timed events overlapping `event` (not long, not declined, not focus).
 function conflicts(events, event) {
-    if (!event || event.allDay)
+    if (!event || event.allDay || event.long)
         return [];
-    return events.filter(e => e.id !== event.id && !e.allDay && !e.focus && e.response !== "declined" && e.start < event.end && e.end > event.start);
+    return events.filter(e => e.id !== event.id && !e.allDay && !e.long && !e.focus && e.response !== "declined" && e.start < event.end && e.end > event.start);
 }
 
-// The end of the day's last timed event, or null.
+// The end of the day's last timed (not long) event, or null.
 function freeAfter(events, date) {
     let last = null;
     for (const e of on(events, date))
-        if (!e.allDay && e.response !== "declined" && (!last || e.end > last))
+        if (!e.allDay && !e.long && e.response !== "declined" && (!last || e.end > last))
             last = e.end;
     return last ? new Date(last) : null;
 }

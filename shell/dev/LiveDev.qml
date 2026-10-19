@@ -130,6 +130,9 @@ Scope {
         function decline(id) {
             dev.meet("gone");
         }
+        function dismiss(id) {
+            dev.meet("gone");
+        }
         function choose(id) {
             dev.meet(id === "later" ? "count" : "wait");
         }

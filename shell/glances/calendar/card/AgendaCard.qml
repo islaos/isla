@@ -26,7 +26,8 @@ FocusScope {
 
     readonly property int maxHeight: 700
     readonly property bool loading: Calendar.status === "loading"
-    readonly property var allDay: loading ? [] : Calendar.today.filter(e => e.allDay)
+    // All day and long (8 h or more) events: the chips under the header.
+    readonly property var allDay: loading ? [] : Calendar.today.filter(e => e.allDay || e.long)
     readonly property bool empty: !loading && Calendar.today.length === 0
     readonly property var strips: {
         const n = Calendar.notice;

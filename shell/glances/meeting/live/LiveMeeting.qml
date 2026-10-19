@@ -56,8 +56,6 @@ Singleton {
     property bool attention: false
     // Esc folded the card until the next phase.
     property bool folded: false
-    // The late row's x (or Esc): the compact lateMin row until the next phase.
-    property bool lateFolded: false
     // The waiting room's decline mode for that event id, and its note.
     property string declineId: ""
     property string note: ""
@@ -148,7 +146,6 @@ Singleton {
 
     onPhaseChanged: {
         folded = false;
-        lateFolded = false;
         attention = false;
         waiting = null;
         expired = false;

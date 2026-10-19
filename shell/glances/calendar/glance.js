@@ -8,8 +8,13 @@ function live(e) {
     return e.response !== "declined";
 }
 
+// Long events (8 h or more) go with the all-day ones, never "now" or next.
+function untimed(e) {
+    return e.allDay || !!e.long;
+}
+
 function timed(list) {
-    return list.filter(e => !e.allDay && live(e));
+    return list.filter(e => !untimed(e) && live(e));
 }
 
 // The joined call, or null.
@@ -43,13 +48,13 @@ function nextModel(nx, today, now) {
 }
 
 function restModel(cal, now) {
-    const ad = cal.today.filter(e => e.allDay && live(e));
+    const ad = cal.today.filter(e => untimed(e) && live(e));
     if (ad.length)
         return {
             mode: "allday", glyph: ad[0].calendarGlyph || "", glyphColor: ad[0].color, title: ad[0].title, when: "all day",
             rest: ad.length > 1 ? "+" + (ad.length - 1) + " · no times" : "no times today", event: ad[0]
         };
-    const had = cal.today.some(e => !e.allDay);
+    const had = cal.today.some(e => !untimed(e));
     return { mode: "empty", hollow: true, title: had ? "Free the rest of the day" : "Nothing today", rest: tomorrowLine(cal) };
 }
 

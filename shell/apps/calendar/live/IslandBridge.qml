@@ -72,6 +72,9 @@ Scope {
         function decline(id, note) {
             bridge.live.decline(id, note);
         }
+        function dismiss(id) {
+            bridge.live.dismiss(id);
+        }
         function choose(id, note) {
             bridge.live.choose(id, note);
         }

@@ -6,8 +6,8 @@ import qs.glances.meeting.rows
 
 // calendar-final SPEC 6.1: arrive 420 x 56, count 32 (also the folded
 // waiting room at wait and start, and the folded choice), late 420 x 56
-// (its x gives lateMin), lateMin, call and ended 32 with fit widths. The
-// pill springs to the current row's implicit size.
+// (its x dismisses the meeting), lateMin, call and ended 32 with fit
+// widths. The pill springs to the current row's implicit size.
 GlanceRow {
     id: row
 
@@ -16,7 +16,6 @@ GlanceRow {
         case "arrive":
             return "arrive";
         case "late":
-            return LiveMeeting.lateFolded ? "lateMin" : "late";
         case "lateMin":
         case "call":
         case "ended":

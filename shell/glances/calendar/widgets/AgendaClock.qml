@@ -18,7 +18,7 @@ Singleton {
             return true;
         const soon = now + 3600000;
         for (const e of Calendar.today)
-            if (!e.allDay && e.start.getTime() < soon && e.end.getTime() > now)
+            if (!e.allDay && !e.long && e.start.getTime() < soon && e.end.getTime() > now)
                 return true;
         return false;
     }

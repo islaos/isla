@@ -72,6 +72,7 @@ not "Pin Expanded Pill"), except the product names.
 |Reply to {provider}, Question 1 of 3, Already answered|a prompt card; the actions are the provider's own labels (Deny, Always allow, Allow once; Deny, Allow by default; Implement for a plan)|
 |Allowed, Always allowed, Denied, Answered, Done; the same with "in Paseo"|a prompt's receipt, "in Paseo" when answered in Paseo's window|
 |Done in 2m 14s, Finished, ready to review, Failed, N agents finished, Open the overview|finished and failed agents|
+|Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 
 ## Settings rows
 

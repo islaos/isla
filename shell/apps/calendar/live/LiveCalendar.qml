@@ -11,10 +11,11 @@ import "machine.js" as Machine
 import "../core/dates.js" as Dates
 
 // Phases come from machine.js; this keeps the activity's state (`act`:
-// joined, folded, declined, resolved choices, the "both" plan) and re-runs
-// the machine when the data, the clock offset (the dev clock) or Do Not
-// Disturb change, at the next computed boundary (one Timer), and every
-// second while a meeting is live. Time is Clock.ms() only.
+// joined, left or dismissed, folded, declined, resolved choices, the
+// "both" plan) and re-runs the machine when the data, the clock offset
+// (the dev clock) or Do Not Disturb change, at the next computed boundary
+// (one Timer), and every second while a meeting is live. Time is
+// Clock.ms() only.
 Singleton {
     id: root
 
@@ -82,6 +83,14 @@ Singleton {
         const e = event(id);
         act.declined[id] = true;
         CalendarStore.rsvp(id, "declined", note || "", "", null, e ? "Reply sent: No (" + e.accountLabel + ")" + (note ? " · \"" + note + "\"" : "") : "");
+        evaluate();
+    }
+
+    // Dismiss: the island stops showing this meeting; no reply is sent.
+    function dismiss(id) {
+        act.done[id] = true;
+        if (act.collapsed && act.collapsed.id === id)
+            act.collapsed = null;
         evaluate();
     }
 

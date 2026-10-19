@@ -47,10 +47,11 @@ function phaseOf(e, now) {
     return lead > -10 * MIN ? "late" : "lateLong";
 }
 
-// Timed events with a conference link, not declined (events are the
-// visible ones already), and not a call already left.
+// Timed, not long (a reminder kept on the calendar for the day or the
+// week), with a conference link, not declined (events are the visible
+// ones already), and not a call already left or a meeting dismissed.
 function eligible(e, act) {
-    return !e.allDay && e.meetUrl !== "" && e.response !== "declined" && !act.declined[e.id] && !act.done[e.id];
+    return !e.allDay && !e.long && e.meetUrl !== "" && e.response !== "declined" && !act.declined[e.id] && !act.done[e.id];
 }
 
 function candidates(events, act, now) {

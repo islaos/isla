@@ -4,9 +4,9 @@
 
 const MIN = 60000;
 
-// The first timed, not declined event of today then tomorrow not ended at `now`.
+// The first timed (not long), not declined event of today then tomorrow not ended at `now`.
 function next(cal, now) {
-    return cal.today.concat(cal.tomorrow).find(e => !e.allDay && e.response !== "declined" && e.end.getTime() > now) || null;
+    return cal.today.concat(cal.tomorrow).find(e => !e.allDay && !e.long && e.response !== "declined" && e.end.getTime() > now) || null;
 }
 
 // `g` holds the glyph strings (CalGlyph), `cal` the Calendar provider.

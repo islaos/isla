@@ -1,4 +1,4 @@
-// The meeting started without me (mock cl-late, 420 x 56): the danger clock tile, "started 3 min ago", a pulsing Join and the x.
+// The meeting started without me (mock cl-late, 420 x 56): the danger clock tile, "started 3 min ago", a pulsing Join and the x that dismisses it.
 import QtQuick
 import QtQuick.Layouts
 import qs.glances.calendar.widgets
@@ -11,8 +11,9 @@ import "../live/markup.js" as Markup
 
 // .cl-late: padding 0 8, gap 12; the tile 40 radius 13 (clock_alert 20);
 // the line's lateness in danger bold (Fmt.rel); Join 34 pulsing; the x
-// (28, bare, dim) folds it into the lateMin row. A click on the row opens
-// the waiting room (the deck's default).
+// (28, bare, dim) dismisses the meeting (Calendar.dismiss, no reply
+// sent), so the island goes back to rest. A click on the row opens the
+// waiting room (the deck's default).
 Reveal {
     id: late
 
@@ -72,7 +73,7 @@ Reveal {
             dim: true
             glyph: CalGlyph.close
             label: "Dismiss"
-            onClicked: LiveMeeting.lateFolded = true
+            onClicked: Calendar.dismiss(late.event.id)
         }
     }
 }

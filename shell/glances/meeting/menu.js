@@ -38,7 +38,8 @@ function callRows(m, cal, g, e) {
 }
 
 // Before the call: Join, the link, Snooze 5 min, Decline… (the waiting
-// room in its decline mode), the browser.
+// room in its decline mode), Dismiss (the island lets it go, no reply),
+// the browser.
 function waitRows(m, cal, g, e) {
     return [
         { label: "Join", glyph: g.video, hint: "Super+Alt+J", on: true, run: () => cal.join(e.id) },
@@ -50,6 +51,7 @@ function waitRows(m, cal, g, e) {
                 deck.open(entry);
             }
         },
+        { label: "Dismiss", glyph: g.close, hint: "no reply sent", run: () => cal.dismiss(e.id) },
         browser(cal, g, e)
     ];
 }

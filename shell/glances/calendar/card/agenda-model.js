@@ -13,8 +13,9 @@ function ms(d) {
     return d.getTime();
 }
 
+// The rows' events: long ones (8 h or more) are chips with the all-day ones.
 function timed(list) {
-    return (list || []).filter(e => !e.allDay);
+    return (list || []).filter(e => !e.allDay && !e.long);
 }
 
 // My RSVP as the card shows it: an answer given in this card wins.

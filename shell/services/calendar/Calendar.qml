@@ -37,11 +37,11 @@ Singleton {
     property QtObject backend: null
 
     // The first event of today, then tomorrow, that has not ended, is
-    // not all day and is not declined, or null. Re-read each minute.
+    // not all day or long and is not declined, or null. Re-read each minute.
     readonly property var next: {
         const now = Clock.now.getTime() > 0 ? Clock.ms() : 0;
         for (const e of today.concat(tomorrow))
-            if (!e.allDay && e.end.getTime() > now && e.response !== "declined")
+            if (!e.allDay && !e.long && e.end.getTime() > now && e.response !== "declined")
                 return e;
         return null;
     }
@@ -59,6 +59,11 @@ Singleton {
     // Declines the event (Decline), with an optional note.
     function decline(id, note) {
         call("decline", id, note);
+    }
+
+    // Dismiss: the island stops showing the meeting; no reply is sent.
+    function dismiss(id) {
+        call("dismiss", id);
     }
 
     // Conflict: keep `id` (or "both", or "later" to decide later); `note`

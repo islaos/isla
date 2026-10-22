@@ -1,0 +1,25 @@
+Do not observe the viewport by default in QQuickText.
+
+QQuickTextPrivate::init() set ItemObservesViewport "until size is known",
+and only a layout or setText() cleared it. An empty Text that was never
+laid out (anything in a hidden view) kept it forever, so every ancestor
+kept walking its subtree on each transformChanged, and the Text dirtied
+its own paint node on every move or resize above it. setText() already
+sets the flag for text over largeTextSizeThreshold, the only case that
+culls lines by viewport. Against qtdeclarative 6.11.2.
+
+--- a/src/quick/items/qquicktext.cpp
++++ b/src/quick/items/qquicktext.cpp
+@@ -95,7 +95,11 @@
+     Q_Q(QQuickText);
+     q->setAcceptedMouseButtons(Qt::LeftButton);
+     q->setFlag(QQuickItem::ItemHasContents);
+-    q->setFlag(QQuickItem::ItemObservesViewport); // default until size is known
++    // Not ItemObservesViewport by default: setText() sets it for a text
++    // over largeTextSizeThreshold, the only case that culls by viewport. An
++    // empty Text never laid out (a hidden view's) kept it, and with it every
++    // ancestor's transformChanged walk and a paint node update of its own
++    // on every move or resize above it.
+ }
+ 
+ QQuickTextPrivate::~QQuickTextPrivate()

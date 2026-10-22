@@ -6,9 +6,10 @@ screen's refresh rate, so every view ran at 60 fps on any monitor.
 `packages/qtwebengine-vsync` patches it (one call in
 `RenderWidgetHostViewQt::updateScreenInfo`, see the patch's header), and
 a second patch keeps a view alive across windows on the threaded render
-loop (below). It returns the Qt 6 scope with that QtWebEngine; Quickshell,
-the dictionary converter and everything else that loads QtWebEngine build
-against it.
+loop (below). It also patches Qt Quick (qtdeclarative) so an empty `Text`
+stops costing every move of the island (below). It returns the Qt 6 scope
+with those; Quickshell, the dictionary converter and everything else that
+loads QtWebEngine build against it.
 
 The island itself (plain Qt Quick) had the same symptom for two other
 reasons, both fixed by `Env` pragmas in `shell.qml`.
@@ -120,6 +121,24 @@ while its item is visible (a page off the pager, a hidden bubble or row
 stops it); like before, it starts over from its first frame when it
 shows again, which is how it looks whenever its state begins.
 
+## Empty texts and the viewport
+
+Whenever an item moves or resizes, Qt Quick tells its subtree
+(`QQuickItemPrivate::transformChanged`) as long as some descendant has
+the `ItemObservesViewport` flag, and every flagged `Text` also rebuilds
+its paint node. Only a `Text` over 10000 characters needs the flag (it
+culls lines outside the viewport), and `QQuickText::setText` sets it for
+those. But `QQuickTextPrivate::init` also set it on every new `Text`
+"until size is known", and only a layout cleared it: an empty `Text` in a
+hidden view, never laid out, kept it for good. The island had 85 of them,
+so every frame of a morph walked all ~3600 items of each island.
+`qtdeclarative-text-viewport.patch` drops that default. Nothing visible
+changes; in the sandbox, with only `libQt6Quick` swapped
+(`LD_LIBRARY_PATH`), the GUI thread's instructions over an app's open and
+close fell from 1385M and 1633M to 720M and 524M (two runs each,
+`tools/perf/open-budget.sh`). Patching qtdeclarative rebuilds everything
+that depends on it in the scope, QtWebEngine included.
+
 ## The startup check
 
 Every island logs its rates once, a few seconds after it appears (at
@@ -205,7 +224,9 @@ private: release downloads of a private repo answer 404 to any token.
 2. Check the patches still apply: `nix build .#qtwebengine.src`, unpack
    `src/core/render_widget_host_view_qt.cpp` and
    `src/core/compositor/native_skia_output_device_opengl.cpp`,
-   `patch -p1 --dry-run` each. Adapt a hunk if its file moved.
+   `patch -p1 --dry-run` each; the same for `src/quick/items/qquicktext.cpp`
+   from `nixpkgs-isla`'s `qt6.qtdeclarative.src`. Adapt a hunk if its file
+   moved.
 3. Build detached, on at most the cores the host can spare:
 
    ```bash

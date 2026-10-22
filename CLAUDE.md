@@ -28,7 +28,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
 |`packages/isla-paseo/`|Rust helper of the agents glance: the Paseo daemon's WebSocket (agents, prompts, answers), fake mode (see `PROTOCOL.md`)|
 |`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
-|`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate and to free a moved view's texture on its own render thread (see `docs/qt.md`)|
+|`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate and to free a moved view's texture on its own render thread, and Qt Quick patched so empty texts stop costing every island move (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|

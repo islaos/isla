@@ -44,6 +44,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/vpn/`|`fake-nordvpn.sh`, a stand-in for the `nordvpn` CLI so sandbox tests never touch the real VPN (`docs/sandbox.md`)|
+|`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, in the sandbox (`docs/sandbox.md`)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|

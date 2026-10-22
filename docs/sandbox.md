@@ -81,6 +81,26 @@ Limits:
   `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`), connects
   in 2 s, and starts logged out with `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`.
 
+## Measuring the GUI thread's load
+
+Everything an island computes for a frame (animations, springs, bindings,
+layout) runs on Quickshell's GUI thread, on the CPU; the GPU only draws.
+When that work outgrows a frame (4.2 ms at 240 Hz) the island stutters,
+and slower CPU clocks (a power-saver profile) make it worse.
+`tools/perf/open-budget.sh` measures it: with perf on the GUI thread it
+opens and closes each app on DP-2 and reports the share of the time the
+thread was busy, per app, their mean, and with nothing happening.
+
+```bash
+PERF=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#perf)/bin/perf
+ISLA_SANDBOX=$DIR PERF=$PERF tools/perf/open-budget.sh 3
+# Slack 20%  WhatsApp 16%  Spotify 15%  Files 18%  Launcher 13%  mean 16%  idle 10%
+```
+
+Set the desk's refresh rates first (above). Compare two versions in the
+same sandbox, one after the other: the numbers move with the host's load
+and its CPU power profile.
+
 ## Comparing the gestures with their mock
 
 `tools/gestures/` drives the sandbox through the scenes of the gestures mock

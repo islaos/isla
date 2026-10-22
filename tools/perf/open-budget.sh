@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# Measures how busy a sandbox island's GUI thread is while apps open and close, and while it idles.
+# Measures how much work a sandbox island's GUI thread does while apps open and close, and while it idles.
 #
 # Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/open-budget.sh [ROUNDS] [APP...]
 #   APP is a pair of `isla` IPC calls, open:close (default: Slack, WhatsApp,
 #   Spotify, Files, the launcher). Each round opens every app on DP-2 and
-#   closes it, while perf samples the GUI thread at 999 Hz for 2.5 s; the
-#   share of that window it was on a CPU is its load. Then 5 s with nothing
-#   happening give the idle load. Prints one line per app (mean over the
-#   rounds), the mean of all, and the idle load:
-#     slack 19%  ...  mean 18.7%  idle 0%
-# Compare two builds in the same sandbox, one right after the other: the
-# numbers move with the host's load and CPU power profile. Needs perf:
+#   closes it while `perf stat` watches the GUI thread for 2.5 s; then 5 s
+#   with nothing happening give the idle cost. Prints, per app (mean over
+#   the rounds), the share of the window the thread was on a CPU and the
+#   user-space instructions it retired, then their means and the idle pair:
+#     Slack 19% 520M  ...  mean 18% 480M  idle 0% 3M
+# The instruction count is the steadier number: it barely moves with the
+# host's load, turbo or power profile, while the share does. Compare two
+# versions in the same sandbox, one right after the other, at the desk's
+# refresh rates. Needs perf:
 #   PERF=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#perf)/bin/perf
 set -uo pipefail
 
@@ -40,37 +42,50 @@ done
   exit 2
 }
 
-# Share of `secs` the GUI thread spent on a CPU while `cmd` ran.
-busy() {
-  local secs=$1 data
+# CPU time of the GUI thread in clock ticks, user and system, from /proc.
+ticks() {
+  awk '{ sub(/.*\) /, ""); print $12 + $13 }' "/proc/$pid/task/$pid/stat"
+}
+
+# "<busy %> <millions of instructions>" of the GUI thread over `secs` while
+# `cmd` runs. Hybrid CPUs report instructions once per core type: summed.
+# The busy share comes from /proc: perf's task-clock counts only user time
+# under the default perf_event_paranoid.
+work() {
+  local secs=$1 out t0 t1
   shift
-  data=$(mktemp)
-  "$perf" record -q -F 999 -t "$pid" -o "$data" -- sleep "$secs" >/dev/null 2>&1 &
-  local rec=$!
+  out=$(mktemp)
+  t0=$(ticks)
+  "$perf" stat -x, -e instructions:u -t "$pid" -o "$out" -- sleep "$secs" &
+  local stat=$!
   sleep 0.3
-  "$@"
-  wait "$rec"
-  echo $(($("$perf" script -i "$data" -F time 2>/dev/null | wc -l) * 100 / (999 * ${secs%.*})))
-  rm -f "$data"
+  "$@" >/dev/null
+  wait "$stat"
+  t1=$(ticks)
+  awk -F, -v secs="$secs" -v ticks=$((t1 - t0)) -v hz="$(getconf CLK_TCK)" '
+    $3 ~ /instructions/ { ins += $1 }
+    END { printf "%d %d\n", ticks * 100 / (hz * secs), ins / 1e6 }' "$out"
+  rm -f "$out"
 }
 
 sb hyprctl dispatch focusmonitor DP-2 >/dev/null
-declare -A sum=()
+declare -A busy=() ins=()
 for _ in $(seq "$rounds"); do
   for app in "${apps[@]}"; do
     open=${app%%:*} close=${app##*:}
-    load=$(busy 2.5 sb qs ipc call isla "$open")
+    read -r b i < <(work 2.5 sb qs ipc call isla "$open")
     sb qs ipc call isla "$close" >/dev/null
     sleep 1.5
-    sum[$open]=$((${sum[$open]:-0} + load))
+    busy[$open]=$((${busy[$open]:-0} + b))
+    ins[$open]=$((${ins[$open]:-0} + i))
   done
 done
-total=0
+tb=0 ti=0
 for app in "${apps[@]}"; do
   open=${app%%:*}
-  mean=$((sum[$open] / rounds))
-  total=$((total + mean))
-  printf '%s %d%%  ' "${open#open}" "$mean"
+  b=$((busy[$open] / rounds)) i=$((ins[$open] / rounds))
+  tb=$((tb + b)) ti=$((ti + i))
+  printf '%s %d%% %dM  ' "${open#open}" "$b" "$i"
 done
-idle=$(busy 5 true)
-printf 'mean %d%%  idle %d%%\n' $((total / ${#apps[@]})) "$idle"
+read -r ib ii < <(work 5 true)
+printf 'mean %d%% %dM  idle %d%% %dM\n' $((tb / ${#apps[@]})) $((ti / ${#apps[@]})) "$ib" "$ii"

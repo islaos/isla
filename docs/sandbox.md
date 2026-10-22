@@ -87,19 +87,22 @@ Everything an island computes for a frame (animations, springs, bindings,
 layout) runs on Quickshell's GUI thread, on the CPU; the GPU only draws.
 When that work outgrows a frame (4.2 ms at 240 Hz) the island stutters,
 and slower CPU clocks (a power-saver profile) make it worse.
-`tools/perf/open-budget.sh` measures it: with perf on the GUI thread it
-opens and closes each app on DP-2 and reports the share of the time the
-thread was busy, per app, their mean, and with nothing happening.
+`tools/perf/open-budget.sh` measures it: it opens and closes each app on
+DP-2 and reports, per app, their mean, and with nothing happening, the
+share of the time the GUI thread was busy and the instructions it retired.
 
 ```bash
 PERF=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#perf)/bin/perf
 ISLA_SANDBOX=$DIR PERF=$PERF tools/perf/open-budget.sh 3
-# Slack 20%  WhatsApp 16%  Spotify 15%  Files 18%  Launcher 13%  mean 16%  idle 10%
+# Slack 21% 1601M  ...  mean 18% 1385M  idle 0% 1M
 ```
 
-Set the desk's refresh rates first (above). Compare two versions in the
-same sandbox, one after the other: the numbers move with the host's load
-and its CPU power profile.
+Set the desk's refresh rates first (above), and start the sandbox with
+`--env ISLA_PASEO_BIN=false` unless the agents matter: its `isla-paseo`
+otherwise reaches the real Paseo daemon, and any running agent keeps the
+agents glance animating. Judge by the instructions: the busy share moves
+with the host's load and CPU power profile, the instruction count barely.
+Compare two versions in the same sandbox, one right after the other.
 
 ## Comparing the gestures with their mock
 

@@ -121,6 +121,16 @@ while its item is visible (a page off the pager, a hidden bubble or row
 stops it); like before, it starts over from its first frame when it
 shows again, which is how it looks whenever its state begins.
 
+The springs themselves run in C++: `shell/ui/Spring.qml` is a thin
+`NativeSpring` (`packages/isla-motion`, QML module `Isla.Motion`) that
+only binds Theme.reducedMotion, so no JavaScript runs per tick or per
+frame. It keeps the QML spring's math and timing exactly: the same closed
+form, settle test and 1/30 s cap, and the same clock as FrameAnimation's
+(a `QAbstractAnimation` that never ends, ticked by `QUnifiedTimer` like
+every QML animation, timed by the wall clock between ticks). It uses
+public Qt API only. The wrapper (`quickshell-webengine`) finds the module
+through its QML import path; qmllint reads a build on the consumer's Qt.
+
 ## Empty texts and the viewport
 
 Whenever an item moves or resizes, Qt Quick tells its subtree
@@ -190,9 +200,10 @@ desktop (6.11.2), longer on a busier host. So the whole Qt stack comes
 from its own input, `nixpkgs-isla`, pinned to a fixed nixpkgs revision in
 `flake.nix` and not following the consumer's `nixpkgs`. A
 `nix flake update` in host-config never moves it.
-`packages.quickshell-webengine`, `packages.qtwebengine` and
-`packages.web-dictionaries` use it, and the Home Manager module takes them
-from this flake (`lib.modules.importApply`), never from the consumer's pkgs.
+`packages.quickshell-webengine`, `packages.qtwebengine`,
+`packages.isla-motion` and `packages.web-dictionaries` use it, and the
+Home Manager module takes them from this flake
+(`lib.modules.importApply`), never from the consumer's pkgs.
 
 Pinned now: `c59305bab2065cfecc4944690d9eedbb56f3a9fa` (QtWebEngine 6.11.2).
 

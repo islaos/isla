@@ -37,6 +37,7 @@
         {
           inherit pkgs qt6;
           quickshell = pkgs.quickshell.override { inherit qt6; };
+          isla-motion = pkgs.callPackage ./packages/isla-motion { inherit qt6; };
         };
     in
     {
@@ -57,12 +58,14 @@
           # The Paseo daemon's agents and prompts, for shell/services/paseo.
           isla-paseo = pkgs.callPackage ./packages/isla-paseo { };
           # The web views' Qt (packages/qtwebengine-vsync): the patched
-          # QtWebEngine, the Quickshell that loads it and the dictionaries
-          # it converts. All three come from nixpkgs-isla, never from the
-          # consumer's nixpkgs.
+          # QtWebEngine, the Quickshell that loads it with Isla's native QML
+          # types (packages/isla-motion) and the dictionaries it converts.
+          # All of them come from nixpkgs-isla, never from the consumer's
+          # nixpkgs.
           qtwebengine = isla.qt6.qtwebengine;
+          inherit (isla) isla-motion;
           quickshell-webengine = isla.pkgs.callPackage ./packages/quickshell-webengine {
-            inherit (isla) qt6 quickshell;
+            inherit (isla) qt6 quickshell isla-motion;
           };
           web-dictionaries = isla.pkgs.callPackage ./packages/web-dictionaries { inherit (isla) qt6; };
           isla-sandbox = pkgs.callPackage ./sandbox { inherit (self.packages.${system}) web-dictionaries; };
@@ -76,9 +79,11 @@
             # What qmllint resolves imports against. Plain quickshell: the
             # webengine patch only touches startup, not the QML types, and
             # the plain build comes from the binary cache instead of CI.
+            # Isla.Motion is built on the same Qt: qmllint reads its qmltypes.
             qmlImportPaths = map (pkg: "${pkg}/${pkgs.qt6.qtbase.qtQmlPrefix}") [
               pkgs.qt6.qtdeclarative
               pkgs.quickshell
+              (pkgs.callPackage ./packages/isla-motion { })
               pkgs.qt6.qtwebengine
               pkgs.qt6.qtmultimedia
             ];

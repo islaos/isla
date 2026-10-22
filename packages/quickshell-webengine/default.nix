@@ -10,10 +10,13 @@
 # flake.nix passes Isla's Qt scope (packages/qtwebengine-vsync) and the
 # quickshell built on it, so the wrapper also gains the patched WebEngine's
 # QML modules (QtQuick.Pdf among them, for Quick Look) and QtMultimedia's,
-# which plays video and audio in Isla Files' Quick Look.
+# which plays video and audio in Isla Files' Quick Look. Isla.Motion
+# (packages/isla-motion, the springs' engine) joins the same way: a build
+# input's QML directory lands on the wrapper's import path.
 {
   quickshell,
   qt6,
+  isla-motion,
 }:
 
 quickshell.overrideAttrs (old: {
@@ -21,5 +24,6 @@ quickshell.overrideAttrs (old: {
   buildInputs = old.buildInputs ++ [
     qt6.qtwebengine
     qt6.qtmultimedia
+    isla-motion
   ];
 })

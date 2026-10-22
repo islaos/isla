@@ -49,7 +49,7 @@ QtObject {
                 return;
             motion.startMorph();
             widthSpring.velocity += 90;
-            widthSpring.driver.running = true;
+            widthSpring.kick();
         }
     }
 

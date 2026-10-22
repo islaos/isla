@@ -27,7 +27,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
 |`packages/isla-paseo/`|Rust helper of the agents glance: the Paseo daemon's WebSocket (agents, prompts, answers), fake mode (see `PROTOCOL.md`)|
-|`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine|
+|`packages/quickshell-webengine/`|Quickshell patched for QtWebEngine, with `isla-motion` on its QML import path|
+|`packages/isla-motion/`|`Isla.Motion`, Isla's C++ QML module: `NativeSpring`, the engine of `shell/ui/Spring.qml` (see `docs/qt.md`, "The animation driver")|
 |`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate and to free a moved view's texture on its own render thread, and Qt Quick patched so empty texts stop costing every island move (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
@@ -68,11 +69,11 @@ import; anything else needs one.
   Online Accounts panel, unless the host already runs GNOME.
 - `nixosModules.default`: option `modules.isla.enable` (default off).
 - `packages.x86_64-linux`: `isla-files`, `isla-calendar`, `isla-paseo`,
-  `quickshell-webengine`, `qtwebengine`, `web-dictionaries`,
+  `quickshell-webengine`, `qtwebengine`, `isla-motion`, `web-dictionaries`,
   `isla-sandbox`, `quality`, `site` (the landing page as deployed).
-  `quickshell-webengine`, `qtwebengine` and `web-dictionaries` build on
-  the `nixpkgs-isla` input, Isla's own Qt pin (`docs/qt.md`); the rest on
-  `nixpkgs`, which consumers override.
+  `quickshell-webengine`, `qtwebengine`, `isla-motion` and
+  `web-dictionaries` build on the `nixpkgs-isla` input, Isla's own Qt pin
+  (`docs/qt.md`); the rest on `nixpkgs`, which consumers override.
 - `apps.x86_64-linux`: `isla-sandbox`, `quality`.
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`

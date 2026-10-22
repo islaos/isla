@@ -1,6 +1,7 @@
-# Clippy over a buildRustPackage crate, offline on its vendored Cargo.lock
-# deps: the output is cargo's JSON messages, which the checker ratchets.
-# `confDir` holds the crate's clippy.toml (too-many-lines-threshold).
+# Clippy over a buildRustPackage crate, offline on its vendored deps, emitting cargo's JSON messages.
+#
+# The checker ratchets those messages. `confDir` holds the crate's clippy.toml
+# (too-many-lines-threshold).
 {
   clippy,
   package,
@@ -18,7 +19,7 @@ package.overrideAttrs (old: {
   '';
   doCheck = false;
   installPhase = ''
-    cp clippy.json $out
+    cp clippy.json "$out"
   '';
   postInstall = "";
   dontFixup = true;

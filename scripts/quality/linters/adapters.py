@@ -7,9 +7,8 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-import qml_imports
-
-from repo import Repo
+from core.repo import Repo
+from linters import qml_imports
 
 
 class LinterError(Exception):

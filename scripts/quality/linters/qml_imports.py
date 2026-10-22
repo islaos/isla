@@ -4,7 +4,7 @@ import re
 import shutil
 from pathlib import Path
 
-from repo import Repo
+from core.repo import Repo
 
 SINGLETON = re.compile(r"^\s*pragma\s+Singleton\b", re.M)
 

@@ -5,7 +5,7 @@ import subprocess
 
 import lizard
 
-from repo import Repo
+from core.repo import Repo
 
 LIZARD_LANGUAGES = {"python", "lua", "js", "ts", "go", "rust"}
 

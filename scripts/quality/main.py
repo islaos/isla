@@ -3,21 +3,31 @@
 import argparse
 import sys
 
-import linters
-import metrics
-import ratchet
-import repo as repo_model
-import structure
+from core import ratchet
+from core import repo as repo_model
+from linters import adapters as linters
+from rules import index, layout, metrics, naming, patterns
 
-STRUCTURE_RULES = ["file-size", "function-size", "complexity", "loose-files", "naming", "header"]
+STRUCTURE_RULES = [
+    "file-size",
+    "function-size",
+    "complexity",
+    "loose-files",
+    "subdirs",
+    "naming",
+    "header",
+    "folder-readme",
+]
 
 RULE_HELP = {
     "file-size": "code lines per source file, limit `code_lines`",
     "function-size": "code lines per function, limit `function_lines`",
     "complexity": "cyclomatic complexity per function, limit `complexity`",
     "loose-files": "non-hidden files directly in one directory, limit `loose_files`",
+    "subdirs": "visible subdirectories directly in one directory, limit `subdirs`",
     "naming": "kebab-case (QML PascalCase; Rust, Go, Python snake_case)",
     "header": "source file must open with a one-line comment saying what it does",
+    "folder-readme": "directory must hold a README.md: a `# Title`, then a purpose line",
 }
 
 
@@ -36,24 +46,28 @@ def linter_names(repo: repo_model.Repo, fast: bool) -> list[str]:
     return [n for n in repo.config.get("linters", []) if not (fast and n in slow)]
 
 
-def collect(repo: repo_model.Repo, fast: bool) -> tuple[ratchet.Violations, dict]:
-    found = structure.headers(repo)
+def collect(repo: repo_model.Repo, fast: bool) -> tuple[ratchet.Violations, dict, dict]:
+    found = naming.headers(repo)
+    purposes = layout.readmes(repo)
     size, ccn = metrics.functions(repo)
     current = {
         "file-size": metrics.oversized_files(repo),
         "function-size": size,
         "complexity": ccn,
-        "loose-files": structure.loose_files(repo),
-        "naming": structure.naming(repo),
-        "header": structure.missing_headers(found),
+        "loose-files": layout.loose_files(repo),
+        "subdirs": layout.subdirs(repo),
+        "naming": naming.naming(repo),
+        "header": naming.missing_headers(found),
+        "folder-readme": layout.missing_readmes(purposes),
     }
+    current |= patterns.run(repo, set(STRUCTURE_RULES) | set(repo.config.get("linters", [])))
     current |= linters.run(repo, linter_names(repo, fast))
-    return current, found
+    return current, found, purposes
 
 
-def check_index(repo: repo_model.Repo, found: dict, write: bool) -> list[str]:
+def check_index(repo: repo_model.Repo, found: dict, purposes: dict, write: bool) -> list[str]:
     path = repo.path_of("index")
-    wanted = structure.render_index(found)
+    wanted = index.render(found, purposes, files=bool(repo.config.get("index_files", True)))
     if write:
         path.write_text(wanted, encoding="utf-8")
         print(f"wrote {path.relative_to(repo.root)}")
@@ -75,11 +89,17 @@ def init_baseline(repo: repo_model.Repo, current: ratchet.Violations) -> int:
 
 
 def update_baseline(repo: repo_model.Repo, current: ratchet.Violations, baseline) -> int:
-    worse = ratchet.regressions(current, baseline)
+    """Shrink the rules the baseline knows; seed the ones it has never seen, so adding a
+    rule to the config baselines its existing debt once instead of failing forever."""
+    known = {rule: entries for rule, entries in current.items() if rule in baseline}
+    seeded = {rule: entries for rule, entries in current.items() if rule not in baseline}
+    worse = ratchet.regressions(known, baseline)
     if worse:
         report(["--update-baseline never adds or raises entries; fix these first:", *worse])
         return 1
-    ratchet.save(repo.path_of("baseline"), ratchet.shrink(current, baseline))
+    ratchet.save(repo.path_of("baseline"), ratchet.shrink(known, baseline) | seeded)
+    for rule, entries in sorted(seeded.items()):
+        print(f"seeded new rule `{rule}` with {len(entries)} entries")
     print("baseline updated")
     return 0
 
@@ -89,9 +109,9 @@ def report(failures: list[str]) -> None:
         print(line, file=sys.stderr)
 
 
-def summary(current: ratchet.Violations) -> None:
+def summary(current: ratchet.Violations, help_for: dict[str, str]) -> None:
     for rule, entries in sorted(current.items()):
-        hint = RULE_HELP.get(rule, "linter findings per file")
+        hint = help_for.get(rule, "linter findings per file")
         print(f"  {rule}: {len(entries)} baselined ({hint})")
 
 
@@ -99,18 +119,18 @@ def main(argv: list[str]) -> int:
     opts = parse_args(argv)
     try:
         repo = repo_model.load()
-        current, found = collect(repo, opts.fast)
+        current, found, purposes = collect(repo, opts.fast)
     except (repo_model.ConfigError, linters.LinterError) as err:
         print(f"quality: {err}", file=sys.stderr)
         return 2
-    failures = check_index(repo, found, opts.write_index)
+    failures = check_index(repo, found, purposes, opts.write_index)
     if opts.init_baseline or opts.update_baseline:
         report(failures)
         baseline = ratchet.load(repo.path_of("baseline"))
         if opts.init_baseline:
             return init_baseline(repo, current) or int(bool(failures))
         return update_baseline(repo, current, baseline) or int(bool(failures))
-    known = set(STRUCTURE_RULES) | set(repo.config.get("linters", []))
+    known = set(STRUCTURE_RULES) | set(repo.config.get("linters", [])) | set(patterns.help_lines(repo))
     baseline = ratchet.load(repo.path_of("baseline"))
     failures += ratchet.regressions(current, baseline)
     failures += ratchet.improvements(current, baseline)
@@ -119,7 +139,7 @@ def main(argv: list[str]) -> int:
         report(["quality: FAILED", *failures])
         return 1
     print("quality: ok")
-    summary(current)
+    summary(current, RULE_HELP | patterns.help_lines(repo))
     return 0
 
 

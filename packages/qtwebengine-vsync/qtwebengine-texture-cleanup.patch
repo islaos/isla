@@ -1,0 +1,68 @@
+Delete a web view's texture on the thread of the context that made it.
+
+With Qt Quick's threaded render loop every window renders on its own
+thread with its own OpenGL context. A WebEngineView reparented into
+another window frees the texture it made in the old window from the new
+window's render thread (swapFrame during sync), and the clean-up making
+the old context current there aborts the process: "Cannot make
+QOpenGLContext current in a different thread". Wrap each texture's
+clean-up so that, called off its context's thread, it runs as a render
+job of the window that made it. Against QtWebEngine 6.11.2.
+
+--- a/src/core/compositor/native_skia_output_device_opengl.cpp
++++ b/src/core/compositor/native_skia_output_device_opengl.cpp
+@@ -4,6 +4,9 @@
+ 
+ #include "native_skia_output_device_opengl.h"
+ 
++#include <QtCore/qpointer.h>
++#include <QtCore/qrunnable.h>
++#include <QtCore/qthread.h>
+ #include <QtGui/qopenglcontext.h>
+ #include <QtGui/qopenglfunctions.h>
+ #include <QtQuick/qquickwindow.h>
+@@ -103,6 +106,34 @@
+     bool skipCleanup = false;
+ };
+ 
++#if BUILDFLAG(IS_OZONE)
++// A texture can only be deleted on the thread of the context it was made
++// in. With the threaded render loop every window renders on its own thread,
++// and a view moved to another window frees its last texture from the new
++// window's render thread (swapFrame during sync): making the old context
++// current there is fatal. Hand such a clean-up to the render thread of the
++// window that made the texture; the GUI thread is blocked in sync, so
++// scheduling from here is safe. A window gone or unexposed meanwhile keeps
++// the texture: a leak, as upstream's own releaseResources() takes then.
++static std::function<void()> cleanupOnContextThread(std::function<void()> cleanup,
++                                                    QOpenGLContext *createContext,
++                                                    QQuickWindow *createWindow)
++{
++    return [cleanup = std::move(cleanup), createContext,
++            window = QPointer<QQuickWindow>(createWindow)]() {
++        if (!window) {
++            qWarning("NativeSkiaOutputDevice: window gone, texture not deleted.");
++            return;
++        }
++        if (createContext->thread() == QThread::currentThread()) {
++            cleanup();
++            return;
++        }
++        window->scheduleRenderJob(QRunnable::create(cleanup), QQuickWindow::NoStage);
++    };
++}
++#endif // BUILDFLAG(IS_OZONE)
++
+ NativeSkiaOutputDeviceOpenGL::NativeSkiaOutputDeviceOpenGL(
+         scoped_refptr<gpu::SharedContextState> contextState, bool requiresAlpha,
+         gpu::MemoryTracker *memoryTracker, viz::SkiaOutputSurfaceDependency *dependency,
+@@ -412,6 +443,9 @@
+ #endif // BUILDFLAG(ENABLE_VULKAN)
+     }
+ 
++    if (m_frontBuffer->textureCleanupCallback)
++        m_frontBuffer->textureCleanupCallback = cleanupOnContextThread(
++                std::move(m_frontBuffer->textureCleanupCallback), glContext, win);
+     texture = QNativeInterface::QSGOpenGLTexture::fromNative(glTexture, win, size(), texOpts);
+     Q_ASSERT(glFun->glGetError() == GL_NO_ERROR);
+ #elif defined(Q_OS_WIN)

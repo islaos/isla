@@ -4,9 +4,11 @@ The island's web views (WhatsApp, Slack) run on QtWebEngine inside
 Quickshell. Upstream QtWebEngine never tells Chromium's compositor the
 screen's refresh rate, so every view ran at 60 fps on any monitor.
 `packages/qtwebengine-vsync` patches it (one call in
-`RenderWidgetHostViewQt::updateScreenInfo`, see the patch's header) and
-returns the Qt 6 scope with that QtWebEngine; Quickshell, the dictionary
-converter and everything else that loads QtWebEngine build against it.
+`RenderWidgetHostViewQt::updateScreenInfo`, see the patch's header), and
+a second patch keeps a view alive across windows on the threaded render
+loop (below). It returns the Qt 6 scope with that QtWebEngine; Quickshell,
+the dictionary converter and everything else that loads QtWebEngine build
+against it.
 
 The island itself (plain Qt Quick) had the same symptom for two other
 reasons, both fixed by `Env` pragmas in `shell.qml`.
@@ -48,6 +50,43 @@ Idle CPU stays at zero on the threaded loop: it draws only while
 something animates. Interactive resizes of an xdg toplevel (the web apps'
 call windows, `AppPopup`) were not measured on NVIDIA; the layer surface
 resize above is the closest test.
+
+## Web views across windows
+
+The threaded loop gives every window its own render thread and OpenGL
+context. Each web app has one view, which `WebApp.attach` reparents into
+the island of whichever monitor opens it. The view's texture keeps the
+context it was made in for its clean-up, and after a move the new
+window's render thread freed it (`NativeSkiaOutputDevice::swapFrame`,
+called from `updatePaintNode` during sync) by making the old window's
+context current: Qt aborts with `Cannot make QOpenGLContext current in a
+different thread`. Upstream only hands that clean-up to the old window
+from `releaseResources()`, a render job that races the new window's
+first sync, so the crash was intermittent: ten in eleven days on the
+desk, each freezing the island for up to a minute while the core was
+dumped. `Compositor returned null texture` in the log marks those moves.
+
+`qtwebengine-texture-cleanup.patch` wraps each texture's clean-up in
+`native_skia_output_device_opengl.cpp`: called on its context's thread it
+runs as before, called off it it is scheduled as a render job of the
+window that made the texture, whose render thread owns that context.
+The basic loop runs everything on the GUI thread and never takes the
+new path.
+
+The sandbox reproduces it on Mesa: open Slack, then move it between the
+islands as fast as IPC allows, focusing each monitor and opening it there
+every 20 ms. The unpatched stack aborted in all four runs, three of them
+within ten rounds; with the patch, 1200 rounds passed with the view still drawing
+and no growth in Quickshell's memory (`ISLA_SANDBOX_QUICKSHELL` set to
+this checkout's `quickshell-webengine`):
+
+```bash
+for i in $(seq 300); do for m in DP-2 DP-4; do
+  $S hyprctl dispatch focusmonitor $m >/dev/null
+  $S qs ipc call isla openSlack; sleep 0.02
+done; done
+grep -c 'Cannot make QOpenGLContext current' $DIR/quickshell.log
+```
 
 ## The animation driver
 
@@ -135,9 +174,10 @@ no Isla code.
 
 1. Set the new revision in `flake.nix` (`nixpkgs-isla.url`), usually the
    one host-config locks for `nixpkgs`, and `nix flake lock`.
-2. Check the patch still applies: `nix build .#qtwebengine.src`, unpack
-   `src/core/render_widget_host_view_qt.cpp`, `patch -p1 --dry-run`.
-   Adapt the hunk if the file moved.
+2. Check the patches still apply: `nix build .#qtwebengine.src`, unpack
+   `src/core/render_widget_host_view_qt.cpp` and
+   `src/core/compositor/native_skia_output_device_opengl.cpp`,
+   `patch -p1 --dry-run` each. Adapt a hunk if its file moved.
 3. Build detached, on at most the cores the host can spare:
 
    ```bash

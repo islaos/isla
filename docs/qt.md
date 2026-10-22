@@ -158,17 +158,23 @@ Pinned now: `c59305bab2065cfecc4944690d9eedbb56f3a9fa` (QtWebEngine 6.11.2).
 ## The binary cache
 
 The built closure (patched QtWebEngine, Quickshell, the dictionaries)
-lives in a file binary cache served from the assets of the `isla-cache`
-release of the public host-config repo; host-config lists it as a substituter.
+lives in `isla-cache`, a private Cloudflare R2 bucket on the personal
+account. The personal layer of host-config (`nixos/isla-cache.nix` in
+host-config) lists it as a substituter and hands the nix-daemon a
+read-only token through sops.
 
 ```
-substituter  https://github.com/alysnnix/host-config/releases/download/isla-cache
+substituter  s3://isla-cache?endpoint=c4c6b9a48d0af8cbf5b00546b388b78c.r2.cloudflarestorage.com&region=auto&profile=isla-cache
 public key   isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=
 ```
 
-The signing key is `~/.config/nix/isla-cache.key` on the build host
-(never committed). The release holds only Qt and Quickshell binaries,
-no Isla code.
+On the build host, never committed: the signing key
+`~/.config/nix/isla-cache.key`, and the write token as an AWS credentials
+file with an `isla-cache` profile, `~/.config/nix/isla-cache-r2-write`.
+Both tokens are bucket-scoped R2 tokens; the read one cannot write. The
+bucket holds only Qt and Quickshell binaries, no Isla code. It used to be
+a release of the host-config repo, which stopped serving when that repo went
+private: release downloads of a private repo answer 404 to any token.
 
 ## Bumping
 
@@ -190,30 +196,30 @@ no Isla code.
    garbage collection.
 4. Test frame pacing in the sandbox (`docs/sandbox.md`, the refresh rate
    lines and `ISLA_SANDBOX_QUICKSHELL`).
-5. Refill the cache with the paths cache.nixos.org does not have. A file
-   cache only accepts a path whose references it holds, so copy the whole
-   closure and keep just those paths, flattened (release assets have no
-   directories, so `URL: nar/x` becomes `URL: x`):
+5. Refill the cache with the paths cache.nixos.org does not have. A
+   binary cache only accepts a path whose references it holds, so copy
+   the whole closure to a local file cache and upload just those paths:
 
    ```bash
    key=~/.config/nix/isla-cache.key
+   export AWS_SHARED_CREDENTIALS_FILE=~/.config/nix/isla-cache-r2-write AWS_PROFILE=isla-cache
+   endpoint=https://c4c6b9a48d0af8cbf5b00546b388b78c.r2.cloudflarestorage.com
    new=$(nix path-info -r ~/.cache/isla-build/qtwebengine-vsync* | sort -u |
      while read -r p; do
        nix path-info --store https://cache.nixos.org "$p" >/dev/null 2>&1 || echo "$p"
      done)
-   rm -rf /tmp/isla-cache-full /tmp/isla-cache && mkdir /tmp/isla-cache
+   rm -rf /tmp/isla-cache-full /tmp/isla-cache && mkdir -p /tmp/isla-cache/nar
    nix copy --to "file:///tmp/isla-cache-full?compression=zstd&secret-key=$key" $new
    cd /tmp/isla-cache-full
    printf 'StoreDir: /nix/store\nPriority: 60\n' >/tmp/isla-cache/nix-cache-info
    for p in $new; do
      h=$(basename "$p" | cut -d- -f1)
-     cp "$(sed -n 's/^URL: //p' "$h.narinfo")" /tmp/isla-cache/
-     sed 's|^URL: nar/|URL: |' "$h.narinfo" >"/tmp/isla-cache/$h.narinfo"
+     cp "$(sed -n 's/^URL: //p' "$h.narinfo")" /tmp/isla-cache/nar/
+     cp "$h.narinfo" /tmp/isla-cache/
    done
-   gh release upload isla-cache --repo alysnnix/host-config --clobber /tmp/isla-cache/*
-   nix path-info --store https://github.com/alysnnix/host-config/releases/download/isla-cache $new
+   aws s3 cp --recursive --endpoint-url "$endpoint" --region auto /tmp/isla-cache s3://isla-cache/
+   nix path-info --store "s3://isla-cache?endpoint=${endpoint#https://}&region=auto&profile=isla-cache" $new
    ```
 
-   Old assets can stay; they cost nothing but space. Do not open
-   `/tmp/isla-cache` as a store (`--store file://...`) before uploading:
-   that creates `nar/`, `log/` and `realisations/` directories in it.
+   Old objects can stay: R2 is free up to 10 GB, and one Qt closure is
+   about 180 MB.

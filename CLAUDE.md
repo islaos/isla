@@ -95,7 +95,8 @@ which comes from Isla's binary cache (`docs/qt.md`). If `nix build
 or the pin moved: that is a Chromium build, never start it by accident.
 
 To try uncommitted changes in the real session, the user runs
-`switch --isla-local` in host-config, which builds against this checkout.
+`switch --isla-local` in host-config, which builds against the
+`~/Projects/setup/isla/core` checkout.
 
 ## Landing page
 

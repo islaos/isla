@@ -20,16 +20,53 @@ ListView {
     // The sticky header: the day at the top and how far the next header pushes it up.
     property var stickyDay: null
     property real stickyPush: 0
+    // The minute the rows and headers show (Clock.now), and the one `items` was built at.
+    property date now: Clock.now
+    property date builtAt: new Date(0)
+    // On screen (shown and in a window) the rows follow `now` as the
+    // minute turns. Closed, they keep their minute and `catchUp` brings
+    // them to the new one a few per frame, so the turn costs no frame.
+    readonly property bool seen: visible && Window.window !== null
+
+    onNowChanged: {
+        if (seen) {
+            minuteTick();
+            return;
+        }
+        catchUp.next = -1;
+        catchUp.restart();
+    }
+    // Opened before a catch-up ended: the rows take `now` through their
+    // binding; the items are rebuilt only if the minute moved them.
+    onSeenChanged: {
+        if (seen && builtAt.getTime() !== now.getTime())
+            minuteTick();
+    }
 
     // Rebuilds the rows; `keep` holds the scroll (a sync or the minute tick), else it starts fresh.
     function rebuild(keep) {
         const y = contentY;
-        items = Items.build(view.day, Clock.now, d => CalendarStore.eventsOn(d));
+        builtAt = now;
+        items = Items.build(view.day, now, d => CalendarStore.eventsOn(d));
         if (keep)
             contentY = Math.min(y, Math.max(originY, contentHeight - height));
         else
             Qt.callLater(revealFresh);
         Qt.callLater(sticky);
+    }
+
+    // A new minute moves the list only on a new day or when one of today's
+    // events starts (the now line passes it, agenda-items.js); otherwise the
+    // build would give the same items and recreate every row for nothing.
+    function minuteTick() {
+        const last = builtAt;
+        if (last.getTime() === 0)
+            return;
+        const moved = !Days.sameDay(last, now) || items.some(x => x.kind === "row" && !x.event.allDay && x.event.start > last && x.event.start <= now);
+        if (moved)
+            rebuild(true);
+        else
+            builtAt = now;
     }
 
     // Up and Down walk the rows; the pane follows.
@@ -95,6 +132,12 @@ ListView {
 
         required property var modelData
         readonly property string kind: modelData.kind
+        // The minute this slot shows: the list's on screen, else the one
+        // catchUp last gave it (taken once on creation, not bound).
+        property var lagNow: null
+        readonly property date rowNow: list.seen || !lagNow ? list.now : lagNow
+
+        Component.onCompleted: lagNow = list.now
 
         width: list.width
         height: (item as Item)?.height ?? 8
@@ -105,6 +148,7 @@ ListView {
 
             DayHeader {
                 day: slot.modelData.day
+                now: slot.rowNow
             }
         }
         Component {
@@ -112,7 +156,7 @@ ListView {
 
             EventRow {
                 event: slot.modelData.event
-                now: Clock.now
+                now: slot.rowNow
                 selected: list.view.selectedId === slot.modelData.event.id
                 onClicked: list.view.select(slot.modelData.event.id)
             }
@@ -131,7 +175,7 @@ ListView {
                 leftPadding: 30 + clock.column
                 topPadding: 6
                 bottomPadding: 10
-                text: Days.sameDay(slot.modelData.day, Clock.now) ? "Nothing scheduled today" : "Nothing scheduled"
+                text: Days.sameDay(slot.modelData.day, slot.rowNow) ? "Nothing scheduled today" : "Nothing scheduled"
                 font.family: Theme.font
                 font.pointSize: Theme.pt(12.5)
                 color: Theme.inkFaint
@@ -154,6 +198,7 @@ ListView {
         width: list.width
         visible: list.stickyDay !== null
         day: list.stickyDay || new Date(0)
+        now: list.now
     }
 
     Connections {
@@ -173,11 +218,31 @@ ListView {
             list.rebuild(true);
         }
     }
-    Connections {
-        target: Clock
 
-        function onNowChanged() {
-            list.rebuild(true);
+    // Closed: the minute's work spread over frames, the items first (only
+    // rebuilt when the minute moves them), then `chunk` slots per step.
+    Timer {
+        id: catchUp
+
+        readonly property int chunk: 16
+        property int next: -1
+
+        interval: 16
+        repeat: true
+        onTriggered: {
+            if (next < 0) {
+                list.minuteTick();
+                next = 0;
+                return;
+            }
+            const end = Math.min(next + chunk, list.count);
+            for (; next < end; next++) {
+                const slot = list.itemAtIndex(next);
+                if (slot)
+                    slot.lagNow = list.now;
+            }
+            if (next >= list.count)
+                stop();
         }
     }
 

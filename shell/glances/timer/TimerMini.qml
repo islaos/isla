@@ -39,7 +39,7 @@ Item {
             transformOrigin: Item.Top
 
             SequentialAnimation on rotation {
-                running: mini.done && !Theme.reducedMotion
+                running: mini.done && bell.visible && !Theme.reducedMotion
                 loops: Animation.Infinite
                 NumberAnimation { to: 14; duration: 165 }
                 NumberAnimation { to: -12; duration: 165 }

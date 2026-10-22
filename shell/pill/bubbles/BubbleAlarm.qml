@@ -12,6 +12,8 @@ QtObject {
     property var def: null
     property bool calming: false
     property bool opened: false
+    // The bubble is on screen: the pulse only beats while it is seen.
+    property bool seen: true
 
     readonly property bool asked: def !== null && def.alert === true
     property bool calm: false
@@ -34,7 +36,7 @@ QtObject {
     }
 
     readonly property SequentialAnimation beat: SequentialAnimation {
-        running: alarm.on && !Theme.reducedMotion
+        running: alarm.on && alarm.seen && !Theme.reducedMotion
         loops: Animation.Infinite
         onStopped: alarm.pulse = Theme.reducedMotion ? 1 : 0
 

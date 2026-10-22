@@ -28,7 +28,7 @@ Item {
     height: shape.bodyHeight
 
     SequentialAnimation on phase {
-        running: breath.on && !Theme.reducedMotion
+        running: breath.on && breath.visible && !Theme.reducedMotion
         loops: Animation.Infinite
 
         NumberAnimation {

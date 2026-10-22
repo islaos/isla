@@ -103,7 +103,7 @@ Item {
             rotation: 0
 
             RotationAnimation on rotation {
-                running: button.spin && !Theme.reducedMotion
+                running: button.spin && lead.visible && !Theme.reducedMotion
                 loops: Animation.Infinite
                 from: 0
                 to: 360

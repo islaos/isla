@@ -14,7 +14,7 @@ Glyph {
 
     // Back to full once the state settles (the loop may stop mid fade).
     SequentialAnimation on opacity {
-        running: Vpn.busy && !Theme.reducedMotion
+        running: Vpn.busy && shield.visible && !Theme.reducedMotion
         loops: Animation.Infinite
         onRunningChanged: if (!running)
             shield.opacity = 1

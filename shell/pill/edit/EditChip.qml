@@ -129,7 +129,7 @@ Item {
     }
 
     SequentialAnimation {
-        running: chip.jiggling && !chip.lifted && !Theme.reducedMotion
+        running: chip.jiggling && !chip.lifted && chip.visible && !Theme.reducedMotion
         loops: Animation.Infinite
         onRunningChanged: {
             if (!running)

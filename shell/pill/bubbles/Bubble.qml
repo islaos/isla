@@ -284,6 +284,7 @@ Item {
         def: bubble.def
         calming: bubble.entryId === "timer"
         opened: bubble.cardOn
+        seen: bubble.visible
     }
 
     // A bubble that flies away from under a still pointer gets no leave

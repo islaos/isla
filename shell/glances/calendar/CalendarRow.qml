@@ -40,6 +40,8 @@ GlanceRow {
             height: 16
 
             Glyph {
+                id: lead
+
                 anchors.centerIn: parent
                 visible: row.glyphLead
                 size: 15
@@ -47,7 +49,7 @@ GlanceRow {
                 text: row.m.mode === "signedOut" ? CalGlyph.calAccount : row.m.mode === "loading" ? CalGlyph.calSync : (row.m.glyph || CalGlyph.calBlank)
 
                 RotationAnimation on rotation {
-                    running: row.m.mode === "loading" && !Theme.reducedMotion
+                    running: row.m.mode === "loading" && lead.visible && !Theme.reducedMotion
                     loops: Animation.Infinite
                     from: 0
                     to: 360

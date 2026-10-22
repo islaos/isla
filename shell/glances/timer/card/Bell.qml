@@ -18,7 +18,7 @@ Item {
     property real glyphSize: 19
     // 0..1 along the pulse.
     property real pulse: 0
-    readonly property bool moving: ringing && !Theme.reducedMotion
+    readonly property bool moving: ringing && visible && !Theme.reducedMotion
 
     implicitWidth: size
     implicitHeight: size

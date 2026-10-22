@@ -110,6 +110,16 @@ same curve, at the rate the monitor draws. In the sandbox at the desk's
 rates this took the GUI thread from 24.5% to 19% busy over an app's
 open and close.
 
+The agents' star (`glances/agents/parts/Spark.qml`) can turn for hours
+while agents work, on every monitor at once, so it reads its wave and
+turn from a `FrameAnimation`'s clock on its own window's
+`afterAnimating` instead of animating them: the same values at the same
+moments, computed once per frame of the window that draws it, and not at
+all while that window draws nothing. Every looping animation runs only
+while its item is visible (a page off the pager, a hidden bubble or row
+stops it); like before, it starts over from its first frame when it
+shows again, which is how it looks whenever its state begins.
+
 ## The startup check
 
 Every island logs its rates once, a few seconds after it appears (at

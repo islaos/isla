@@ -10,6 +10,15 @@ import qs.services.state
 // (or reduced motion) holds the rays at 0.75 and the turn. Laguna
 // (accent) by default; callers pass Coral (Theme.attention) when an
 // agent waits.
+//
+// Qt's animation clock ticks for every monitor's frames together (about
+// 395 times a second with the desk's 155 and 240 Hz, docs/qt.md "The
+// animation driver"), so an animation on `phase` would recompute the
+// rays on every monitor's frames. The wave and the turn are read from
+// the clock once per frame of the star's own window instead, just before
+// it is drawn: the same values at the same moments, and nothing while
+// that window draws nothing (its monitor off). Like the animations it
+// replaces, both start over from 0 whenever the star starts moving.
 Item {
     id: spark
 
@@ -22,20 +31,22 @@ Item {
     implicitWidth: size
     implicitHeight: size
 
-    NumberAnimation on phase {
-        from: 0
-        to: 1
-        duration: 1200
-        loops: Animation.Infinite
+    // Only keeps the clock and the window's frames going; read on each frame.
+    FrameAnimation {
+        id: clock
+
         running: spark.moving
     }
 
-    RotationAnimation on rotation {
-        from: 0
-        to: 360
-        duration: 8000
-        loops: Animation.Infinite
-        running: spark.moving
+    Connections {
+        target: spark.Window.window
+        enabled: spark.moving
+
+        function onAfterAnimating() {
+            const t = clock.elapsedTime;
+            spark.phase = t / 1.2 % 1;
+            spark.rotation = t / 8 % 1 * 360;
+        }
     }
 
     Repeater {

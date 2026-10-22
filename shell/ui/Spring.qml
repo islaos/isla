@@ -26,12 +26,23 @@ QtObject {
     // Follows the target directly, without motion: the value is the
     // target on every change (a dragged pager drives the pill this way).
     property bool follow: false
+    // The window whose frames step the spring. Qt's animation clock ticks
+    // for every monitor's frames together (about 395 times a second with
+    // the desk's 155 and 240 Hz), so without one a spring that resizes the
+    // island steps, and relayouts it, more often than its window draws.
+    // With one, the clock's time adds up and the spring steps once per
+    // frame of that window, just before it is drawn.
+    // A QtObject: the island's is Quickshell's ProxiedWindow, which the
+    // QML Window type does not accept.
+    property QtObject window: null
     readonly property bool moving: driver.running
 
     property bool _ready: false
+    property real _elapsed: 0
 
     function snap() {
         driver.running = false;
+        _elapsed = 0;
         velocity = 0;
         value = target;
     }
@@ -84,6 +95,24 @@ QtObject {
     property FrameAnimation driver: FrameAnimation {
         running: false
         // A stalled frame (compositor hiccup) must not fling the spring.
-        onTriggered: spring.step(Math.min(frameTime, 1 / 30))
+        onTriggered: {
+            if (spring.window)
+                spring._elapsed += frameTime;
+            else
+                spring.step(Math.min(frameTime, 1 / 30));
+        }
+    }
+
+    // Emitted by the window once the clock has advanced for its frame.
+    property Connections frames: Connections {
+        target: spring.window
+        enabled: spring.driver.running
+
+        function onAfterAnimating() {
+            if (spring._elapsed <= 0)
+                return;
+            spring.step(Math.min(spring._elapsed, 1 / 30));
+            spring._elapsed = 0;
+        }
     }
 }

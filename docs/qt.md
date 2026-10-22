@@ -98,6 +98,18 @@ animates at its own rate (`docs/sandbox.md` has the rate lines). The
 driver only exists on the threaded loop; on the basic one the variable
 does nothing.
 
+Every window still advances the same clock, so every running animation
+ticks on every monitor's frames: with the desk's 155 and 240 Hz, about
+395 times a second. For most animations that only costs a little extra
+math, but the springs that size the island (`PillMotion`, the deck's
+`pos` and `awake`, each glance page) relayout it on every step, and each
+relayout walks the item tree (about 3600 items per island). They take
+their window (`Spring.window`) and step once per frame of it, on its
+`afterAnimating`, with the clock time summed since its last frame: the
+same curve, at the rate the monitor draws. In the sandbox at the desk's
+rates this took the GUI thread from 24.5% to 19% busy over an app's
+open and close.
+
 ## The startup check
 
 Every island logs its rates once, a few seconds after it appears (at

@@ -17,6 +17,9 @@ QtObject {
     property Activity pager: null
     property var deck: null
     property real restHeight: 32
+    // The island's window, whose frames step the springs (Spring.window),
+    // as the deck's own springs have it.
+    readonly property QtObject window: deck ? deck.pos.window : null
 
     property bool growing: false
     property bool morphing: false
@@ -63,6 +66,7 @@ QtObject {
 
         target: motion.current ? motion.current.implicitWidth : 200
         follow: motion.direct
+        window: motion.window
         response: motion.growing ? 0.44 : 0.38
         dampingFraction: motion.growing ? 0.74 : 0.86
     }
@@ -71,6 +75,7 @@ QtObject {
 
         target: motion.current ? motion.current.implicitHeight : motion.restHeight
         follow: motion.direct
+        window: motion.window
         response: motion.growing ? 0.5 : 0.4
         dampingFraction: motion.growing ? 0.72 : 0.88
     }
@@ -79,6 +84,7 @@ QtObject {
 
         target: motion.current ? motion.current.radius : motion.restHeight / 2
         follow: motion.direct
+        window: motion.window
         response: 0.42
         dampingFraction: 0.9
     }

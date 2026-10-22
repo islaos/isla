@@ -43,18 +43,21 @@ Item {
         response: 0.44
         dampingFraction: 0.74
         follow: !page.springs
+        window: page.Window.window
     }
     property Spring hSpring: Spring {
         target: page.row ? page.row.implicitHeight : 32
         response: 0.5
         dampingFraction: 0.72
         follow: !page.springs
+        window: page.Window.window
     }
     property Spring rSpring: Spring {
         target: page.row ? page.row.radius : 16
         response: 0.42
         dampingFraction: 0.9
         follow: !page.springs
+        window: page.Window.window
     }
 
     onRowChanged: {

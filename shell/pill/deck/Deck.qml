@@ -61,12 +61,14 @@ Item {
         response: 0.36
         dampingFraction: 0.8
         epsilon: 0.0005
+        window: deck.Window.window
     }
     // 0 Home at rest, 1 its upper layer.
     readonly property Spring awake: Spring {
         response: 0.44
         dampingFraction: 0.74
         epsilon: 0.002
+        window: deck.Window.window
     }
 
     readonly property DeckHome home: DeckHome {

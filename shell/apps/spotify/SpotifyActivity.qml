@@ -15,6 +15,7 @@ Activity {
     priority: 95
     wanted: IslaState.spotifyScreen === screenName
     keyboard: true
+    canKeepOpen: true
     implicitWidth: spotifyView.preferredWidth
     implicitHeight: spotifyView.preferredHeight
     radius: spotifyView.outerRadius
@@ -25,6 +26,7 @@ Activity {
 
         anchors.fill: parent
         shown: activity.shown
+        resumed: activity.shownBefore
         onClose: IslaState.closeSpotify()
     }
 

@@ -50,6 +50,7 @@ not "Pin Expanded Pill"), except the product names.
 |Edit glances|enter edit mode; "Done" leaves it|
 |Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
 |Pin expanded pill|Home's quick action (no keybind)|
+|Keep open / Stop keeping open|the button beside an open app: kept open, a click outside leaves the app on screen|
 |Pop out as bubble / Return to island|bubble quick actions|
 |Do not disturb|the switch; "Turn on Do not disturb" as a button|
 |Demo mode, Hide music too|Super+Alt+P and Island settings; its OSD says "Demo mode On" or "Off"; a hidden real notification reads "{app}", "New message"|

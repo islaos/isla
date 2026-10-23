@@ -76,6 +76,8 @@ ShellRoot {
     }
 
     Variants {
+        id: islands
+
         model: Quickshell.screens
 
         delegate: IslaWindow {}
@@ -347,6 +349,17 @@ ShellRoot {
         // call, or the next meeting within 10 min) in the browser.
         function joinMeeting(): void {
             LiveCalendar.joinNow();
+        }
+
+        // Keep open (pill/KeepOpen) for the app on the focused monitor's
+        // island: kept open, a click outside no longer closes it. Prints
+        // "on", "off" or "no app" (nothing there can be kept open).
+        function toggleKeepOpen(): string {
+            const d = Decks.focused();
+            const w = d ? islands.instances.find(i => i.modelData.name === d.screenName) : null;
+            if (!w || !w.toggleKeepOpen())
+                return "no app";
+            return w.keptOpen ? "on" : "off";
         }
 
         // The screen share picker on the focused monitor, for

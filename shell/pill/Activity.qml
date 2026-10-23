@@ -30,6 +30,26 @@ Item {
     // Takes the keyboard while shown: the window asks for focus on demand
     // and holds it with a focus grab, like the launcher.
     property bool keyboard: false
+    // The app is open on this island: `wanted`, unless the view tucks away
+    // while still open (WebAppView behind the desktop's file dialog). Only
+    // the activity's real closing turns it false.
+    property bool opened: wanted
+    // An app view the user may keep on screen while working in the windows
+    // behind it (KeepOpen): kept open, a click outside no longer closes it.
+    // Kept until the activity really closes (`opened` false).
+    property bool canKeepOpen: false
+    property bool keptOpen: false
+    // Shown before since it opened: true when it comes back from under the
+    // share picker or a desktop dialog, so a view skips its fresh-open reset.
+    property bool shownBefore: false
+    onOpenedChanged: {
+        if (opened)
+            return;
+        keptOpen = false;
+        shownBefore = false;
+    }
+    onShownChanged: if (!shown && opened)
+        shownBefore = true
     // True on the one activity the island is showing.
     readonly property bool shown: (parent as ActivityStage)?.current === activity
 

@@ -126,6 +126,7 @@ Activity {
     name: "files"
     priority: 95
     keyboard: true
+    canKeepOpen: true
     radius: 28
     wanted: IslaState.filesScreen === output.name
     implicitWidth: Math.round(baseWidth * factor)

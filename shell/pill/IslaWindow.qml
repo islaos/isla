@@ -95,35 +95,11 @@ PanelWindow {
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
     exclusiveZone: IslaState.reserve ? Math.ceil(compactHeight * Theme.ui) : 0
-    // The pill, the picker's neck and body while they are out, and what
-    // hangs around the island (bubbles, ears, the menu card).
-    mask: Region {
-        item: shape
-
-        Region {
-            item: pick.visible ? pick.neckItem : null
-        }
-        Region {
-            item: pick.visible ? pick.bodyItem : null
-        }
-        Region {
-            item: around.maskItems[0] ?? null
-        }
-        Region {
-            item: around.maskItems[1] ?? null
-        }
-        Region {
-            item: around.maskItems[2] ?? null
-        }
-        Region {
-            item: around.maskItems[3] ?? null
-        }
-        Region {
-            item: around.maskItems[4] ?? null
-        }
-        Region {
-            item: around.maskItems[5] ?? null
-        }
+    mask: IslandMask {
+        pill: shape
+        pick: pick
+        around: around
+        keep: keepOpen
     }
 
     WlrLayershell.namespace: "isla"
@@ -137,14 +113,27 @@ PanelWindow {
     // The deck's own layers (the menu card, an open bubble card, edit
     // mode) take the keyboard the same way.
     readonly property bool wantsKeyboard: (current !== null && current.keyboard) || deck.wantsKeyboard
-    WlrLayershell.keyboardFocus: wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // At rest for a whole turn (not the launcher replacing a kept app): the
+    // next open is a normal one, with no reopen step.
+    onWantsKeyboardChanged: if (!wantsKeyboard)
+        Qt.callLater(() => {
+            if (!win.wantsKeyboard)
+                keepOpen.rested = false;
+        })
+    WlrLayershell.keyboardFocus: keepOpen.reopening ? WlrKeyboardFocus.None : wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     // A click anywhere outside the island ends the grab, which closes the
     // deck's layer on top, else the keyboard activity; Esc and launching
-    // close it from the inside.
+    // close it from the inside. An app kept open (KeepOpen) drops the grab:
+    // a click outside reaches the window behind and leaves the app up, and
+    // a click back on the island (focus on demand) gives it the keys again.
+    // A deck layer over a kept app still takes the grab, so an outside click
+    // closes that layer and the app stays.
+    readonly property bool keptOpen: current !== null && current.keptOpen
+    readonly property bool grabWanted: wantsKeyboard && (!keptOpen || deck.wantsKeyboard)
     HyprlandFocusGrab {
         windows: [win]
-        active: win.wantsKeyboard
+        active: win.grabWanted && !keepOpen.reopening
         onCleared: {
             if (deck.dismissLayer())
                 return;
@@ -216,6 +205,15 @@ PanelWindow {
             anchors.fill: parent
             deck: deck
             shape: shape
+        }
+
+        // Keep open, hung left of an open app.
+        KeepOpen {
+            id: keepOpen
+
+            activity: win.current
+            shape: shape
+            grabWanted: win.grabWanted
         }
 
         IslaShape {
@@ -374,12 +372,14 @@ PanelWindow {
         }
     }
 
-    Connections {
-        target: deck
+    DeckFocus {
+        deck: deck
+        keys: keys
+        current: win.current
+    }
 
-        function onWantsKeyboardChanged() {
-            if (deck.wantsKeyboard)
-                keys.forceActiveFocus();
-        }
+    // The IPC's toggleKeepOpen: false when nothing on screen can be kept open.
+    function toggleKeepOpen(): bool {
+        return keepOpen.toggle();
     }
 }

@@ -25,6 +25,8 @@ QtObject {
     readonly property string music: String.fromCodePoint(0xF0387)
     readonly property string bell: String.fromCodePoint(0xF009A)
     readonly property string bellOff: String.fromCodePoint(0xF009B)
+    readonly property string keepOpen: String.fromCodePoint(0xF0931)
+    readonly property string keptOpen: String.fromCodePoint(0xF0403)
     readonly property string close: String.fromCodePoint(0xF0156)
     readonly property string clearAll: String.fromCodePoint(0xF039F)
     readonly property string whatsapp: String.fromCodePoint(0xF05A3)

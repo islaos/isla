@@ -27,6 +27,9 @@ Item {
     id: view
 
     property bool shown: false
+    // Shown again without closing (back from under the share picker): it
+    // stays where it was instead of opening on the player.
+    property bool resumed: false
     // The presentation asked for; setup wins while not signed in.
     property string presentation: "player"
     property bool devicesOpen: false
@@ -130,13 +133,15 @@ Item {
 
     onShownChanged: {
         showKeys = false;
-        if (shown) {
+        if (!shown)
+            return;
+        if (!resumed) {
             presentation = "player";
             devicesOpen = false;
             if (browser.depth === 0)
                 browser.reset("home");
-            content.forceActiveFocus();
         }
+        content.forceActiveFocus();
     }
 
     // Polling follows whichever island is showing Spotify.

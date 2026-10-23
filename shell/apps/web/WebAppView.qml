@@ -54,8 +54,11 @@ Activity {
     // brings the same page back. The island's own picker hangs under the
     // panel instead, so the panel stays.
     keyboard: true
+    canKeepOpen: true
     radius: 28
     wanted: app.screen === output.name && app.pendingFile === null
+    // Still open behind the desktop's file dialog: stays kept open.
+    opened: app.screen === output.name
     implicitWidth: fitWidth + railWidth
     // Taller in step; past the monitor's limit the page scrolls vertically
     // inside the app, as it always does.
@@ -80,11 +83,12 @@ Activity {
     onShownChanged: {
         if (shown)
             app.attach(frameItem).forceActiveFocus();
-        else
-            // Hidden (the app's key, another view) with the picker up: the
-            // page gets its cancel instead of waiting unseen.
-            app.answerPick(null);
     }
+    // Closed (the app's key, another view) with the picker up: the page
+    // gets its cancel instead of waiting unseen. Hidden behind the share
+    // picker while still open, the picker waits for the view to come back.
+    onOpenedChanged: if (!opened)
+        app.answerPick(null)
 
     // Running in the background (opened before, not quit): the primary
     // monitor's hidden frame loads the page at startup, so notifications

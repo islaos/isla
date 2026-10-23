@@ -43,17 +43,21 @@ Activity {
     name: "calendar"
     priority: 95
     keyboard: true
+    canKeepOpen: true
     radius: 28
     wanted: IslaState.calendarScreen === output.name
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: IslaState.closeCalendar()
 
+    // Back from under the share picker it stays as it was: only a fresh
+    // open resets.
     onShownChanged: {
         if (!shown)
             return;
         CalendarStore.start();
-        reset();
+        if (!shownBefore)
+            reset();
         takeRequest();
         refocus();
     }

@@ -2,6 +2,7 @@
 import Quickshell
 import qs.dev.calendar
 import qs.dev.paseo
+import qs.dev.perf
 
 // shell.qml loads this only with ISLA_DEV=1. Each area adds its own
 // IpcHandler file here (target "isladev" for the deck, "isladev<Area>"
@@ -18,4 +19,5 @@ Scope {
     BubbleDev {}
     CalendarDevHooks {}
     PaseoDev {}
+    FramesDev {}
 }

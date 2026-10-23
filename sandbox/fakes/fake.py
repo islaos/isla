@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# Drives the sandbox's fake system services (Wi-Fi, Bluetooth, power profiles, logind, polkit) on its private system bus: `isla-sandbox fake AREA ...`.
+#
+# Usage (isla-sandbox runs it with the sandbox's environment):
+#   fake wifi [list] | add SSID [--strength N] [--psk PSK] [--known] | remove SSID
+#   fake bt [list] | add NAME [--kind K] [--paired] [--connected] [--battery N] [--code N]
+#           | remove NAME | agents
+#   fake power [get] | set PROFILE | hold PROFILE APP_ID [REASON] | release COOKIE
+#   fake session [get] | lock | unlock | idle on|off | active on|off | locked-hint on|off
+#           | sleep on|off
+#   fake polkit allow ACTION... | allow-all on|off
+#   fake wait    (start uses it: waits until every fake owns its bus name)
+# Refuses to run unless DBUS_SYSTEM_BUS_ADDRESS is a sandbox's own bus.
+import argparse
+import json
+import os
+import sys
+import time
+
+import dbus
+
+MOCK = "org.freedesktop.DBus.Mock"
+PROPS = "org.freedesktop.DBus.Properties"
+NM = ("org.freedesktop.NetworkManager", "/org/freedesktop")
+BLUEZ = ("org.bluez", "/")
+PPD = ("org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles")
+LOGIND = ("org.freedesktop.login1", "/org/freedesktop/login1")
+POLKIT = ("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
+NAMES = [NM[0], BLUEZ[0], PPD[0], LOGIND[0], POLKIT[0], "org.freedesktop.UPower"]
+
+
+def mock(bus, where):
+    return dbus.Interface(bus.get_object(*where), MOCK)
+
+
+def on_off(value):
+    if value not in ("on", "off"):
+        sys.exit("fake: expected on or off")
+    return value == "on"
+
+
+def print_json(text):
+    data = json.loads(text)
+    for item in data if isinstance(data, list) else [data]:
+        print(json.dumps(item, ensure_ascii=False))
+
+
+def wifi(bus, args):
+    nm = mock(bus, NM)
+    if args.action == "add":
+        nm.IslaAddNetwork(args.name, dbus.Byte(args.strength), args.psk, args.known)
+    elif args.action == "remove":
+        nm.IslaRemoveNetwork(args.name)
+    print_json(nm.IslaState())
+
+
+def bt(bus, args):
+    bluez = mock(bus, BLUEZ)
+    if args.action == "add":
+        bluez.IslaAddDevice(args.name, args.kind, args.paired, args.connected, args.battery, args.code)
+    elif args.action == "remove":
+        bluez.IslaRemoveDevice(args.name)
+    elif args.action == "agents":
+        print_json(bluez.IslaAgents())
+        return
+    print_json(bluez.IslaState())
+
+
+def power(bus, args):
+    obj = bus.get_object(*PPD)
+    iface = PPD[0]
+    if args.action == "set":
+        obj.Set(iface, "ActiveProfile", dbus.String(args.name), dbus_interface=PROPS)
+    elif args.action == "hold":
+        reason = " ".join(args.rest) or "Held from the sandbox"
+        print(int(obj.HoldProfile(args.name, reason, args.rest_app, dbus_interface=iface)))
+        return
+    elif args.action == "release":
+        obj.ReleaseProfile(dbus.UInt32(int(args.name)), dbus_interface=iface)
+    holds = obj.Get(iface, "ActiveProfileHolds", dbus_interface=PROPS)
+    print(json.dumps({"profile": str(obj.Get(iface, "ActiveProfile", dbus_interface=PROPS)), "holds": [{str(k): str(v) for k, v in h.items()} for h in holds]}))
+
+
+SESSION_FLAGS = {"idle": "IdleHint", "active": "Active", "locked-hint": "LockedHint"}
+
+
+def session(bus, args):
+    login = mock(bus, LOGIND)
+    if args.action in ("lock", "unlock"):
+        login.IslaLock(args.action == "lock")
+    elif args.action in SESSION_FLAGS:
+        login.IslaSetSession(SESSION_FLAGS[args.action], on_off(args.name))
+    elif args.action == "sleep":
+        login.IslaPrepareForSleep(on_off(args.name))
+    print_json(login.IslaState())
+
+
+def polkit(bus, args):
+    authority = mock(bus, POLKIT)
+    if args.action == "allow":
+        authority.SetAllowed(dbus.Array([args.name, *args.rest], signature="s"))
+    elif args.action == "allow-all":
+        authority.AllowUnknown(on_off(args.name))
+    else:
+        sys.exit("fake: polkit allow ACTION... | allow-all on|off")
+
+
+def wait(bus, _args):
+    deadline = time.monotonic() + 15
+    missing = NAMES
+    while time.monotonic() < deadline:
+        missing = [n for n in NAMES if not bus.name_has_owner(n)]
+        if not missing:
+            return
+        time.sleep(0.1)
+    sys.exit("fake: no owner yet for " + ", ".join(missing))
+
+
+def parser():
+    p = argparse.ArgumentParser(prog="isla-sandbox fake")
+    p.add_argument("area", choices=["wifi", "bt", "power", "session", "polkit", "wait"])
+    p.add_argument("action", nargs="?", default="list")
+    p.add_argument("name", nargs="?", default="")
+    p.add_argument("rest", nargs="*")
+    p.add_argument("--strength", type=int, default=70)
+    p.add_argument("--psk", default="")
+    p.add_argument("--known", action="store_true")
+    p.add_argument("--kind", default="headphones")
+    p.add_argument("--paired", action="store_true")
+    p.add_argument("--connected", action="store_true")
+    p.add_argument("--battery", type=int, default=-1)
+    p.add_argument("--code", type=int, default=-1)
+    return p
+
+
+def main():
+    address = os.environ.get("DBUS_SYSTEM_BUS_ADDRESS", "")
+    if "/tmp/isla-" not in address:
+        sys.exit("fake: no sandbox system bus (start the sandbox with --with-system-fakes)")
+    args = parser().parse_args()
+    if args.area == "power" and args.action == "hold":
+        if not args.rest:
+            sys.exit("fake: power hold PROFILE APP_ID [REASON]")
+        args.rest_app, args.rest = args.rest[0], args.rest[1:]
+    bus = dbus.SystemBus()
+    try:
+        {"wifi": wifi, "bt": bt, "power": power, "session": session, "polkit": polkit, "wait": wait}[args.area](bus, args)
+    except dbus.exceptions.DBusException as e:
+        sys.exit(f"fake: {e.get_dbus_message()}")
+
+
+if __name__ == "__main__":
+    main()

@@ -44,6 +44,8 @@ print_env() {
     XDG_CONFIG_HOME XDG_STATE_HOME XDG_CACHE_HOME XDG_DATA_HOME; do
     printf 'export %s=%q\n' "$k" "$(sandbox_var "$k")"
   done
+  k=$(sandbox_var DBUS_SYSTEM_BUS_ADDRESS)
+  [ -z "$k" ] || printf 'export DBUS_SYSTEM_BUS_ADDRESS=%q\n' "$k"
   printf 'export ISLA_QS=%q\n' "$(cat "$sandbox/quickshell") -p $(cat "$sandbox/configdir")"
   echo "unset DISPLAY"
 }

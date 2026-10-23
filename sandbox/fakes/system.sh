@@ -1,0 +1,71 @@
+# isla-sandbox system fakes: a private system bus with python-dbusmock
+# services on it, so system settings tested in the sandbox never reach the
+# real machine, and the `fake` command that drives them.
+# sandbox, prog and lib_dir are globals of isla-sandbox.sh and common.sh.
+# shellcheck shell=bash disable=SC2154
+
+fakes_dir=$(dirname "$lib_dir")/fakes
+
+# NetworkManager, BlueZ, power profiles and logind are Isla's own templates
+# (fakes/templates); UPower and polkit are dbusmock's stock ones.
+system_fakes() {
+  printf '%s\n' "$fakes_dir"/templates/isla_*.py upower polkitd
+}
+
+# No <servicedir>, so nothing is ever activated on it; anyone may own any
+# name and call anything, as on a test bus.
+write_system_bus_conf() {
+  cat >"$1" <<EOF
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>system</type>
+  <listen>unix:path=$sandbox/r/system_bus_socket</listen>
+  <auth>EXTERNAL</auth>
+  <policy context="default">
+    <allow user="*"/>
+    <allow own="*"/>
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+  </policy>
+</busconfig>
+EOF
+}
+
+# The bus, then one dbusmock process per service, each logging its calls
+# to $sandbox/fakes/<name>.log. write_env pointed DBUS_SYSTEM_BUS_ADDRESS
+# at this bus for everything the sandbox runs.
+start_system_fakes() {
+  local t name
+  mkdir -p "$sandbox/fakes"
+  write_system_bus_conf "$sandbox/system-bus.conf"
+  in_sandbox setsid "$(resolve dbus-daemon)" --config-file="$sandbox/system-bus.conf" --nofork --nopidfile \
+    >"$sandbox/fakes/bus.log" 2>&1 </dev/null &
+  for _ in $(seq 50); do
+    [ -S "$sandbox/r/system_bus_socket" ] && break
+    sleep 0.1
+  done
+  while IFS= read -r t; do
+    name=$(basename "$t" .py)
+    in_sandbox setsid "$(resolve python3)" -m dbusmock --system -t "$t" -l "$sandbox/fakes/$name.log" \
+      >>"$sandbox/fakes/$name.out" 2>&1 </dev/null &
+  done < <(system_fakes)
+  if ! in_sandbox python3 "$fakes_dir/fake.py" wait; then
+    tail -n 5 "$sandbox"/fakes/*.out >&2 || true
+    die "the system fakes did not come up, output above"
+  fi
+}
+
+cmd_fake() {
+  need_sandbox
+  case ${1:-} in
+  stream)
+    shift
+    cmd_stream "$@"
+    ;;
+  *)
+    [ -S "$sandbox/r/system_bus_socket" ] || die "no system fakes: start the sandbox with --with-system-fakes"
+    in_sandbox python3 "$fakes_dir/fake.py" "$@"
+    ;;
+  esac
+}

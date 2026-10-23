@@ -32,23 +32,34 @@ kill_owned() {
   [ -z "$pids" ] || kill -9 $pids 2>/dev/null || true
 }
 
+# This sandbox's Quickshell processes: owned ones running its binary,
+# wrapped or not (another sandbox of the same checkout has the same
+# command line, so the command line cannot tell them apart).
+owned_quickshell() {
+  local pid exe qs
+  qs=$(cat "$sandbox/quickshell")
+  for pid in $(owned_pids "$sandbox"); do
+    exe=$(readlink "/proc/$pid/exe" 2>/dev/null) || continue
+    if [ "$exe" = "$(dirname "$qs")/.quickshell-wrapped" ] || [ "$exe" = "$qs" ]; then
+      echo "$pid"
+    fi
+  done
+}
+
 cmd_stop() {
   need_sandbox
   [[ $sandbox == /tmp/isla-* && -O $sandbox ]] || die "refusing to stop $sandbox"
   # Quickshell first, so it exits with its compositor still up.
-  pkill -TERM -f "^$(cat "$sandbox/quickshell") -p $(cat "$sandbox/configdir")\$" 2>/dev/null || true
+  # shellcheck disable=SC2046
+  kill $(owned_quickshell) 2>/dev/null || true
   kill_owned "$sandbox"
   rm -rf "$sandbox"
 }
 
 cmd_restart() {
   need_sandbox
-  local pid
-  for pid in $(owned_pids "$sandbox"); do
-    if [ "$(readlink "/proc/$pid/exe" 2>/dev/null)" = "$(dirname "$(cat "$sandbox/quickshell")")/.quickshell-wrapped" ]; then
-      kill "$pid" 2>/dev/null || true
-    fi
-  done
+  # shellcheck disable=SC2046
+  kill $(owned_quickshell) 2>/dev/null || true
   sleep 0.5
   start_quickshell
 }

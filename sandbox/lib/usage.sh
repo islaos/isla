@@ -22,6 +22,17 @@ Commands:
                          copy the Spotify token too; the sandbox never
                          refreshes it (ISLA_SPOTIFY_NO_REFRESH=1), so it
                          signs out when the access token expires (< 1 h)
+      --with-system-fakes
+                         a private system bus with fake NetworkManager,
+                         BlueZ, UPower, power profiles, logind and polkit;
+                         DBUS_SYSTEM_BUS_ADDRESS points there, but the real
+                         bus stays reachable by path and to setuid programs
+                         such as pkexec (docs/sandbox.md)
+      --with-audio       a private PipeWire with two null sinks (Studio
+                         speakers, Headset) and a null source (Desk
+                         microphone); implies --with-system-fakes
+      --slow-cpu         Quickshell capped to about 1 GHz on two CPUs
+                         (ISLA_SANDBOX_SLOW_MHZ, ISLA_SANDBOX_SLOW_CPUS)
       --devtools PORT    QtWebEngine remote debugging on 127.0.0.1:PORT
       --env KEY=VALUE    extra environment for Quickshell (repeatable;
                          ISLA_* variables of the caller pass on their own)
@@ -48,6 +59,12 @@ Commands:
   key COMBO              tap a key: Return, Escape, ctrl+a, super
   type TEXT              type ASCII TEXT on the virtual keyboard
   log                    print the Quickshell log path
+  fake AREA ...          drive the fakes: wifi, bt, power, session, polkit
+                         (--with-system-fakes), stream (--with-audio); e.g.
+                         fake wifi add Office --psk hunter22, fake bt add
+                         Keyboard --kind keyboard --code 123456, fake power
+                         hold performance com.example.Game, fake session
+                         lock, fake stream add Music; docs/sandbox.md
 
 The sandbox is picked with -s DIR or \$ISLA_SANDBOX (set by the export
 lines). ISLA_SANDBOX_DRM_DEVICE forces the DRM card the compositor renders

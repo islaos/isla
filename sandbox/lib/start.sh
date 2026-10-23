@@ -3,13 +3,18 @@
 # sandbox and prog are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
-# Sets start_config, start_logins, start_spotify and start_extra (environment
+# Sets start_config, the start_with_* switches and start_extra (environment
 # entries).
 parse_start_args() {
   start_config="" start_logins=0 start_spotify=0 start_extra=()
+  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
+    --with-system-fakes) start_with_fakes=1 ;;
+    # Its RTKit requests must reach a fake bus, never the host's RTKit.
+    --with-audio) start_with_audio=1 start_with_fakes=1 ;;
+    --slow-cpu) start_with_slow_cpu=1 ;;
     --with-spotify-login)
       start_spotify=1
       start_extra+=("ISLA_SPOTIFY_NO_REFRESH=1")
@@ -32,7 +37,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--devtools PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--devtools PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }
@@ -53,7 +58,9 @@ write_env() {
   # The service's GPU pins (NVIDIA's EGL vendor and Vulkan ICD) would
   # leave the sandbox, which renders on another card, with no driver. Its
   # spell checking dictionaries give way to the checkout's (default.nix).
-  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH)='
+  # The bus and audio addresses and config dirs are the sandbox's own or
+  # the defaults (which resolve inside the sandbox's XDG dirs).
+  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR)='
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   while IFS= read -r -d '' k; do
@@ -62,6 +69,13 @@ write_env() {
     fi
   done < <(env -0)
   [ ${#start_extra[@]} -eq 0 ] || printf '%s\0' "${start_extra[@]}"
+  # libdbus, sd-bus, GDBus, Qt D-Bus and zbus take the system bus from
+  # this variable. It only redirects: the real bus's socket stays reachable
+  # by path, and setuid programs (pkexec) drop the variable (docs/sandbox.md).
+  [ "$start_with_fakes" = 0 ] ||
+    printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/system_bus_socket"
+  [ "$start_with_audio" = 0 ] ||
+    printf '%s\0' "PIPEWIRE_CONFIG_DIR=$dir/audio/pipewire" "WIREPLUMBER_CONFIG_DIR=$dir/audio/wireplumber"
   printf '%s\0' \
     "XDG_RUNTIME_DIR=$dir/r" \
     "DBUS_SESSION_BUS_ADDRESS=unix:path=$dir/r/bus" \
@@ -74,8 +88,11 @@ write_env() {
     "ISLA_SANDBOX_OWNED=$dir"
 }
 
+# Under the CPU cap when the sandbox was started with --slow-cpu (cpu.sh).
 start_quickshell() {
-  in_sandbox setsid "$(cat "$sandbox/quickshell")" -p "$(cat "$sandbox/configdir")" \
+  local run=in_sandbox
+  [ ! -f "$sandbox/slow-cpu" ] || run=slow_cpu_run
+  "$run" setsid "$(cat "$sandbox/quickshell")" -p "$(cat "$sandbox/configdir")" \
     >>"$sandbox/quickshell.log" 2>&1 </dev/null &
   for _ in $(seq 150); do
     sb_quickshell ipc show >/dev/null 2>&1 && return 0
@@ -85,9 +102,13 @@ start_quickshell() {
 }
 
 cmd_start() {
-  local qs card
+  local qs card slow=""
   parse_start_args "$@"
   refuse_real_input
+  if [ "$start_with_slow_cpu" = 1 ]; then
+    slow=$(slow_cpu_plan) || exit 1
+    echo "$prog: slow CPU: Quickshell on CPUs ${slow% *}, quota ${slow#* }% of one CPU" >&2
+  fi
   # ISLA_SANDBOX_QUICKSHELL tries another build, e.g. this checkout's
   # `nix build .#quickshell-webengine` result/bin/quickshell.
   qs=${ISLA_SANDBOX_QUICKSHELL:-$(service_quickshell)}
@@ -97,6 +118,9 @@ cmd_start() {
   qs=$(realpath "$qs")
   card=$(pick_drm_card)
   make_sandbox_dir "$qs"
+  # A start that fails or is interrupted from here on stops what it began.
+  trap start_failed EXIT
+  trap 'exit 130' INT TERM
   # The look always; logins only when asked.
   copy_look
   if [ "$start_logins" = 1 ]; then
@@ -106,12 +130,29 @@ cmd_start() {
     copy_spotify_login
   fi
   write_env >"$sandbox/env"
+  [ -z "$slow" ] || echo "$slow" >"$sandbox/slow-cpu"
   start_session_bus
+  if [ "$start_with_fakes" = 1 ]; then
+    start_system_fakes
+  fi
+  if [ "$start_with_audio" = 1 ]; then
+    start_audio
+  fi
   start_hyprland "$card"
   add_monitors
   start_input_helper
   start_quickshell
   # Hyprland's own banners (no start-hyprland, .conf format) cover DP-2.
   in_sandbox hyprctl dismissnotify -1 >/dev/null
+  trap - EXIT INT TERM
   print_env
+}
+
+start_failed() {
+  echo "$prog: start failed, stopping $sandbox" >&2
+  if [ -f "$sandbox/env" ]; then
+    cmd_stop
+  else
+    rm -rf "$sandbox"
+  fi
 }

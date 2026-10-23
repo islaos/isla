@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Measures the frame rate a sandbox island actually achieves, and its GUI thread's busy share, while its motions play (the hub opening, a glance paging).
+#
+# Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/frame-rate.sh [ROUNDS] [ACTION...]
+#   ACTION is a pair of `isla` IPC calls, there:back (default
+#   toggleHome:toggleHome, the hub opening and closing, and
+#   glanceNext:glancePrev, a page to the next glance and back; a running
+#   timer gives the carousel that second glance). Each call is measured on
+#   its own: the island of MONITOR (default DP-2, focused first) records
+#   its frames for 1.5 s from the call. Needs a sandbox started with
+#   ISLA_DEV=1 (isladevframes, isladevtimer). Prints per call, over the
+#   rounds:
+#     toggleHome 236 fps, worst 9 ms, late 1.0, busy 31%  ...
+#   fps is frames per second over the motion (the gaps over 50 ms before
+#   its first frame and after its last are rest, not motion; the first one
+#   is mostly the IPC call's own latency, so a stall right at the start
+#   hides there), worst the longest gap between two frames inside it,
+#   stalls included, late the frames per run that came over 1.5 frame times
+#   after the one before, and busy the share of the wall time between the
+#   call and the end of recording that the GUI thread spent on a CPU.
+#   Compare two versions in the same mode and at the same refresh rate, one
+#   right after the other (docs/sandbox.md, "Slow CPU mode").
+set -uo pipefail
+
+sandbox=${ISLA_SANDBOX:?set ISLA_SANDBOX (isla-sandbox start prints it)}
+rounds=${1:-3}
+shift || true
+actions=("$@")
+[ ${#actions[@]} -gt 0 ] || actions=(toggleHome:toggleHome glanceNext:glancePrev)
+monitor=${MONITOR:-DP-2}
+sb() { ${ISLA_SANDBOX_BIN:-isla-sandbox} -s "$sandbox" "$@"; }
+
+# The sandbox's Quickshell: the process whose environment names the sandbox.
+pid=
+for p in $(pgrep -f '/bin/\.?quickshell(-wrapped)? '); do
+  if tr '\0' '\n' <"/proc/$p/environ" 2>/dev/null | grep -qx "ISLA_SANDBOX_OWNED=$sandbox"; then
+    pid=$p
+    break
+  fi
+done
+[ -n "$pid" ] || {
+  echo "frame-rate: no Quickshell in $sandbox" >&2
+  exit 2
+}
+if ! sb qs ipc show 2>/dev/null | grep -q isladevframes; then
+  echo "frame-rate: no isladevframes target; start the sandbox with ISLA_DEV=1" >&2
+  exit 2
+fi
+hz=$(sb hyprctl -j monitors | jq -r --arg m "$monitor" '.[] | select(.name == $m) | .refreshRate')
+[ -n "$hz" ] || {
+  echo "frame-rate: no monitor $monitor" >&2
+  exit 2
+}
+
+# CPU time of the GUI thread in clock ticks, user and system, from /proc.
+ticks() {
+  awk '{ sub(/.*\) /, ""); print $12 + $13 }' "/proc/$pid/task/$pid/stat"
+}
+
+# "<frames> <ms of motion> <worst gap ms> <late frames> <busy %>" for one call.
+measure() {
+  local t0 t1 w0 w1 gaps
+  sb qs ipc call isladevframes start "$monitor" >/dev/null
+  w0=$(date +%s%N) t0=$(ticks)
+  sb qs ipc call isla "$1" >/dev/null
+  sleep 1.5
+  t1=$(ticks) w1=$(date +%s%N)
+  gaps=$(sb qs ipc call isladevframes stop)
+  awk -v hz="$hz" -v ticks=$((t1 - t0)) -v clk="$(getconf CLK_TCK)" -v wall_ms=$(((w1 - w0) / 1000000)) '
+    { a = 1; b = NF
+      while (a <= b && $a > 50) a++
+      while (b >= a && $b > 50) b--
+      for (i = a; i <= b; i++) { g = $i; n++; span += g
+        if (g > worst) worst = g; if (g > 1500 / hz) late++ } }
+    END { printf "%d %d %d %d %d\n", n, span, worst, late, ticks * 100000 / (clk * wall_ms) }' <<<"$gaps"
+}
+
+sb hyprctl dispatch focusmonitor "$monitor" >/dev/null
+if [[ " ${actions[*]} " == *glance* ]]; then
+  sb qs ipc call isladevtimer start 3600 Perf >/dev/null
+  sleep 1
+fi
+# Keys "CALL" and "CALL (back)", in the order they run.
+declare -A frames=() span=() worst=() late=() busy=()
+calls=()
+for app in "${actions[@]}"; do
+  calls+=("${app%%:*}" "${app##*:} (back)")
+done
+for _ in $(seq "$rounds"); do
+  for key in "${calls[@]}"; do
+    read -r f s w l b < <(measure "${key% (back)}")
+    frames[$key]=$((${frames[$key]:-0} + f)) span[$key]=$((${span[$key]:-0} + s))
+    late[$key]=$((${late[$key]:-0} + l)) busy[$key]=$((${busy[$key]:-0} + b))
+    [ "$w" -le "${worst[$key]:-0}" ] || worst[$key]=$w
+    sleep 0.5
+  done
+done
+for key in "${calls[@]}"; do
+  awk -v k="$key" -v f="${frames[$key]}" -v s="${span[$key]}" -v w="${worst[$key]:-0}" \
+    -v l="${late[$key]}" -v b="${busy[$key]}" -v r="$rounds" \
+    'BEGIN { printf "%s %d fps, worst %d ms, late %.1f, busy %d%%  ", k, s ? f * 1000 / s : 0, w, l / r, b / r }'
+done
+echo
+if [[ " ${actions[*]} " == *glance* ]]; then
+  sb qs ipc call isladevtimer idle >/dev/null
+fi

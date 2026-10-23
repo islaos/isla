@@ -23,7 +23,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
 |`shell/apps/`|one folder per app (`calendar`, `discord`, `files`, `spotify`, `slack`, `telegram`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
-|`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
+|`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, slow CPU, ...), `fakes/` the private system bus with its python-dbusmock services (`templates/`), the private PipeWire, and `fake.py`, the driver of `isla-sandbox fake`|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
 |`packages/isla-paseo/`|Rust helper of the agents glance: the Paseo daemon's WebSocket (agents, prompts, answers), fake mode (see `PROTOCOL.md`)|
@@ -46,7 +46,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/vpn/`|`fake-nordvpn.sh`, a stand-in for the `nordvpn` CLI so sandbox tests never touch the real VPN (`docs/sandbox.md`)|
 |`tools/tray/`|`fake_tray.py`, fake tray apps on the sandbox's bus, to fill the panel's tray row (`docs/sandbox.md`)|
-|`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, in the sandbox (`docs/sandbox.md`)|
+|`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, and `frame-rate.sh`, the frame rate an island achieves while the hub opens and a glance pages, in the sandbox, normal or `--slow-cpu` (`docs/sandbox.md`)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|

@@ -25,6 +25,12 @@ source "$lib_dir/start.sh"
 source "$lib_dir/stop.sh"
 # shellcheck source=lib/shot.sh
 source "$lib_dir/shot.sh"
+# shellcheck source=lib/cpu.sh
+source "$lib_dir/cpu.sh"
+# shellcheck source=fakes/system.sh
+source "$lib_dir/../fakes/system.sh"
+# shellcheck source=fakes/audio.sh
+source "$lib_dir/../fakes/audio.sh"
 
 sandbox=${ISLA_SANDBOX:-}
 if [ "${1:-}" = -s ]; then
@@ -55,6 +61,7 @@ key) need_sandbox && input_cmd key "${1:?usage: $prog key COMBO}" ;;
 type) need_sandbox && input_cmd type "${1:?usage: $prog type TEXT}" ;;
 hold) need_sandbox && input_cmd hold "${1:-none}" ;;
 log) need_sandbox && echo "$sandbox/quickshell.log" ;;
+fake) cmd_fake "$@" ;;
 help | -h | --help) usage ;;
 *)
   usage >&2

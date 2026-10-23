@@ -1,7 +1,8 @@
 # isla-sandbox: runs an Isla config in a headless Hyprland of its own (own
 # D-Bus session, own XDG dirs, virtual monitors and input), so agents test
 # the island without touching the live session. Hyprland and hyprctl come
-# from PATH, the session's own. Usage: `isla-sandbox help`.
+# from PATH, the session's own; the system fakes, PipeWire and the slow CPU
+# scope are the package's. Usage: `isla-sandbox help`.
 {
   stdenv,
   runCommand,
@@ -25,12 +26,23 @@
   procps,
   systemd,
   util-linux,
+  python3,
+  pipewire,
+  wireplumber,
   # The checkout's spell checking dictionaries (flake.nix passes the ones
   # converted by Isla's own QtWebEngine), which the sandbox's web views use
   # whatever the live service has (lib/start.sh, write_env).
   web-dictionaries,
 }:
 let
+  # dbusmock and what its templates (fakes/templates) and the fake driver
+  # (fakes/fake.py) import, for --with-system-fakes.
+  python = python3.withPackages (ps: [
+    ps.python-dbusmock
+    ps.dbus-python
+    ps.pygobject3
+  ]);
+
   # The virtual pointer and keyboard that keep the seat's capabilities.
   input = stdenv.mkDerivation {
     pname = "isla-sandbox-input";
@@ -73,8 +85,9 @@ let
     mkdir -p "$share"
     cp ${./isla-sandbox.sh} "$share/isla-sandbox.sh"
     cp -r ${./lib} "$share/lib"
+    cp -r ${./fakes} "$share/fakes"
     chmod -R u+w "$share"
-    shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh
+    shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/fakes/*.sh
   '';
 in
 writeShellApplication {
@@ -92,6 +105,9 @@ writeShellApplication {
     procps
     systemd
     util-linux
+    python
+    pipewire
+    wireplumber
   ];
   text = ''
     export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries

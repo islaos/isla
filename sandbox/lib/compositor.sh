@@ -79,7 +79,6 @@ start_hyprland() {
   done
   if [ -z "$sig" ] || [ -z "$display" ]; then
     tail -n 20 "$dir/hyprland.log" >&2 || true
-    cmd_stop
     die "Hyprland did not come up, log above"
   fi
   printf '%s\0' "WAYLAND_DISPLAY=$display" "HYPRLAND_INSTANCE_SIGNATURE=${sig##*/}" >>"$dir/env"

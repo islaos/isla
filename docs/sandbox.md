@@ -39,7 +39,8 @@ the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
 shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves
 QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
-`ISLA_*` variables of the caller pass through.
+`ISLA_*` variables of the caller pass through. `--with-system-fakes`,
+`--with-audio` and `--slow-cpu` have their own sections below.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
 
 `ISLA_SANDBOX_QUICKSHELL=/abs/path/bin/quickshell` starts another Quickshell
@@ -68,8 +69,12 @@ Limits:
 - It needs a DRM card with no monitor connected (here the Intel iGPU) for
   buffers, and it refuses to start if the user can read a keyboard or mouse
   device. Override the card with `ISLA_SANDBOX_DRM_DEVICE`.
-- No audio (no PipeWire), no tray apps, no MPRIS players unless started with
-  `run`. Volume and media views show their empty states.
+- No audio unless started `--with-audio`, no tray apps, no MPRIS players
+  unless started with `run`. Volume and media views show their empty states.
+- Without `--with-system-fakes` it shares the real system bus: a Wi-Fi,
+  Bluetooth, power profile or session action there changes the real
+  machine, and a polkit agent there registers for the real session. Test
+  anything that talks to the system bus only with the fakes.
 - A copied WhatsApp session uses the same device identity as the live one.
   Keep its use short, and check that the live view is still signed in after.
 - A copied Spotify token works until its access token expires (at most an
@@ -85,6 +90,147 @@ Limits:
   passed through): the fake keeps its state under
   `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`), connects
   in 2 s, and starts logged out with `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`.
+
+## System fakes
+
+`isla-sandbox start <checkout>/shell --with-system-fakes` gives the sandbox
+a system bus of its own (`$DIR/r/system_bus_socket`, a `dbus-daemon` with
+no service activation) and puts `DBUS_SYSTEM_BUS_ADDRESS` on it for
+Quickshell, the compositor and everything `$S run` starts. libdbus, sd-bus,
+GDBus, Qt D-Bus and zbus all take the bus from that variable, so `nmcli`,
+`busctl --system`, `systemctl suspend` and Quickshell's own services reach
+the fakes. The real system bus is only unadvertised, not hidden: its socket
+(`/run/dbus/system_bus_socket`) is still there for any process that opens it
+by path, and setuid or setcap programs such as `pkexec` drop the variable
+and reach the real polkitd, which prompts in the live session. Never run
+them in the sandbox. Hiding the real bus (a user and mount namespace that
+binds the private socket over the real path) comes before the polkit slice.
+
+On it, python-dbusmock serves (`sandbox/fakes/`, one process each, call
+logs in `$DIR/fakes/<name>.log`):
+
+|Service|Template|At start|
+|---|---|---|
+|NetworkManager|`isla_network`|`wlan0` with Isla Home (WPA2, saved, connects), Cafe Aurora (open), Neighbor 5G (WPA2)|
+|BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (asks to confirm 482915)|
+|power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles`)|`isla_power`|balanced, no holds|
+|logind|`isla_logind`|session `isla` of the user on seat0, active|
+|UPower, polkit|stock `upower`, `polkitd`|no devices; polkit refuses every action|
+
+Isla's templates add what the stock ones lack: an access point accepts
+only its PSK, and an activation takes 0.8 s, then fails as NetworkManager
+does (the device FAILED with reason NO_SECRETS, which Quickshell turns into
+`connectionFailed(NoSecrets)`); a device added with `--code` pairs only
+after the agent registered through `RegisterAgent` answers
+`RequestConfirmation` for that code; a power profile hold switches the
+profile; Suspend, PowerOff and Reboot only log the call. As in the real
+daemons, a failed connect keeps its profile (the network becomes known, and
+a retry with another PSK goes through `Update` and `ActivateConnection`,
+unless it was added with `persist=volatile`); setting `WirelessEnabled`
+false makes `wlan0` UNAVAILABLE, drops its connection and empties the scan,
+and true brings the networks back and reconnects; `Connectivity` follows
+the connection (FULL or NONE); setting `ActiveProfile` by hand releases
+every hold (`ProfileReleased`) and refuses unknown names.
+
+```bash
+$S run busctl --system tree org.bluez                 # the fake adapter and devices
+$S run nmcli device wifi list                         # the fake access points
+$S fake wifi                                          # one JSON line per network
+$S fake wifi add "Office" --psk hunter22 --strength 90
+$S fake wifi add "Lobby"                              # open
+$S fake wifi remove "Office"                          # out of range; a saved connection stays
+$S fake bt add "K380" --kind keyboard --code 123456   # pairing asks the agent to confirm 123456
+$S fake bt add "Buds" --kind headphones --paired --connected --battery 40
+$S fake bt remove "K380"; $S fake bt agents
+$S fake power set power-saver
+$S fake power hold performance com.valvesoftware.Steam "Playing a game"   # prints the cookie
+$S fake power release 1
+$S fake session lock                                  # the Lock signal, as loginctl lock-session
+$S fake session idle on; $S fake session active off; $S fake session sleep on
+$S fake session                                       # the flags and the power calls made
+$S fake polkit allow org.freedesktop.NetworkManager.network-control
+```
+
+Kinds for `fake bt add`: headset, headphones, speaker, mouse, keyboard,
+gamepad, phone, computer. Anything else on the bus works too, through
+dbusmock's `org.freedesktop.DBus.Mock` interface on each object (`busctl
+--system call ... org.freedesktop.DBus.Mock ...`).
+
+polkit: the stock template answers `CheckAuthorization` from `fake polkit
+allow` and accepts `RegisterAuthenticationAgent` without doing anything,
+so a polkit agent started in the sandbox registers with the fake and never
+for the real session. It never starts an authentication (that would run
+the real `polkit-agent-helper-1` against PAM), so the polkit dialog is
+tested from a dev fake flow of its own.
+
+To check that a run left the machine alone, note the host's state before
+and after, read only, outside the sandbox's variables (a shell that sourced
+the export lines has `DBUS_SYSTEM_BUS_ADDRESS` on the fakes):
+`env -u DBUS_SYSTEM_BUS_ADDRESS nmcli radio`,
+`env -u DBUS_SYSTEM_BUS_ADDRESS bluetoothctl show | grep Powered`,
+`env -u DBUS_SYSTEM_BUS_ADDRESS powerprofilesctl get`.
+
+## Audio
+
+`--with-audio` starts a PipeWire, WirePlumber and pipewire-pulse of the
+sandbox's own, on sockets in `$DIR/r`, with two null sinks, "Studio
+speakers" (the default) and "Headset", and a null source, "Desk
+microphone". Their configs are complete copies under `$DIR/audio`
+(`PIPEWIRE_CONFIG_DIR`, `WIREPLUMBER_CONFIG_DIR`), so no drop-in of the
+host's `/etc` or `~/.config` loads. WirePlumber runs without its ALSA,
+Bluetooth and camera monitors, so the sandbox never opens a real sound
+card, and nothing it plays reaches the host's PipeWire or speakers. It
+implies `--with-system-fakes`: PipeWire's clients ask RTKit for realtime
+on the system bus, which must be the fakes' (nothing answers there), never
+the host's RTKit. Stream names are matched exactly.
+
+```bash
+$S run wpctl status                     # the null devices and the streams
+$S fake stream add Music                # endless silence from an app named Music
+$S fake stream; $S fake stream remove Music
+$S run pw-play sound.wav                # any client works, through $S run
+```
+
+## Slow CPU mode
+
+Isla must stay fluid with the CPU in power-saver at about 1 GHz.
+`--slow-cpu` runs the sandbox's Quickshell (and its web views) in a
+transient user scope (`systemd-run --user --scope`, no root) pinned to two
+CPUs (`taskset`) with a CPU quota that gives each about 1 GHz of its top
+clock: on this machine CPUs 2 and 4, P-cores at 5.1 GHz, so 39% of one
+CPU (systemd stretches the 1 ms period it asks for to about 2.6 ms, still under a 240 Hz frame). `ISLA_SANDBOX_SLOW_CPUS` (a comma separated
+list) and `ISLA_SANDBOX_SLOW_MHZ` change it; `$S restart` keeps the cap.
+The compositor is not capped. It is an approximation: the quota slows the
+work, not memory, and a single busy thread may use both CPUs' share (up to
+about 2 GHz) while the other one idles.
+
+`tools/perf/frame-rate.sh` measures the frame rate an island actually
+achieves while a motion plays, and its GUI thread's busy share, through the
+dev hook `isladevframes` (start the sandbox with `ISLA_DEV=1`). By default
+it times the hub opening and closing and a glance page there and back:
+
+```bash
+ISLA_DEV=1 isla-sandbox start <checkout>/shell --slow-cpu --env ISLA_PASEO_BIN=false
+$S hyprctl keyword monitor DP-2,2560x1440@240,0x0,1; $S restart
+ISLA_SANDBOX=$DIR tools/perf/frame-rate.sh 3
+# toggleHome 238 fps, worst 6 ms, late 0.3, busy 31%  toggleHome (back) ...  glanceNext ...
+```
+
+To compare a branch with main, export main's shell (no worktree needed)
+and run both in the same mode, one right after the other:
+
+```bash
+main=$(mktemp -d); git archive origin/main shell | tar -x -C "$main"
+for tree in "$main/shell" "$PWD/shell"; do
+  eval "$(ISLA_DEV=1 isla-sandbox start "$tree" --slow-cpu --env ISLA_PASEO_BIN=false)"
+  isla-sandbox hyprctl keyword monitor DP-2,2560x1440@240,0x0,1; isla-sandbox restart
+  tools/perf/frame-rate.sh 3; isla-sandbox stop
+done
+```
+
+Drop `--slow-cpu` for the normal mode. `tools/perf/open-budget.sh` (next
+section) counts instructions, which barely move with the CPU's clock, so it
+needs no slow mode.
 
 ## Measuring the GUI thread's load
 

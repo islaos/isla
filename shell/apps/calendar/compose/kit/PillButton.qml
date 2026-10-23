@@ -24,7 +24,7 @@ Rectangle {
     implicitHeight: small ? 28 : 34
     radius: height / 2
     opacity: enabled ? 1 : 0.45
-    color: accent ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : danger ? (hovered ? Qt.lighter(Theme.danger, 1.08) : Theme.danger) : ghost ? (hovered ? Theme.fill : "transparent") : hovered ? Theme.fillHover : Theme.fill
+    color: accent ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : danger ? (hovered ? Qt.lighter(Theme.danger, 1.08) : Theme.danger) : ghost ? (hovered ? Theme.fill : Qt.alpha(Theme.fill, 0)) : hovered ? Theme.fillHover : Theme.fill
     scale: mouse.pressed ? 0.96 : 1
     activeFocusOnTab: true
     border.width: activeFocus ? 2 : 0

@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.spotify
 import qs.services.state
+import qs.ui.motion
 
 // 22/30 bold in a 12 px rounded box (20 px side margin, 4/64/4/10 padding)
 // for timed lines: the current one ink, others ink faint (light: ink 62%,
@@ -37,6 +38,15 @@ Item {
     // A break keeps the 4 px padding of every line around its 30 px of dots.
     height: plain ? (line.text === "" ? 14 : 30) : isBreak ? 38 : Math.max(1, label.lineCount) * 30 + 8
 
+    // Under the box, so the focus ring stays on top of it.
+    HoverFill {
+        anchors.fill: box
+        radius: box.radius
+        color: Theme.hover
+        on: row.hovered
+        duration: 120
+    }
+
     Rectangle {
         id: box
 
@@ -45,16 +55,9 @@ Item {
         height: row.height
         radius: 12
         visible: !row.plain
-        color: row.hovered ? Theme.hover : "transparent"
+        color: "transparent"
         border.width: row.focused ? 2 : 0
         border.color: Theme.accent
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 120
-                easing.type: Easing.OutCubic
-            }
-        }
 
         Rectangle {
             id: flashFill

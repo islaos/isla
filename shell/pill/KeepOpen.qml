@@ -3,6 +3,7 @@ import QtQuick
 import qs.pill.bubbles
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // Shown while the activity on screen can be kept open (canKeepOpen: the app
 // views). It hangs left of the pill like an ear: outside the app, so it
@@ -126,12 +127,20 @@ Item {
             width: keep.size - 2 * inset
             height: width
             radius: width / 2
-            color: keep.on ? Theme.accent : hover.hovered ? Theme.fillHover : "transparent"
+            color: hover.hovered ? Theme.fillHover : Qt.alpha(Theme.fillHover, 0)
 
             Behavior on color {
                 ColorAnimation {
                     duration: 140
                 }
+            }
+
+            // Kept open: the accent disc fades in by opacity over the fill.
+            HoverFill {
+                anchors.fill: parent
+                radius: parent.radius
+                color: Theme.accent
+                on: keep.on
             }
 
             Glyph {

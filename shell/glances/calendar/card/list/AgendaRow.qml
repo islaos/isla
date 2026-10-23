@@ -47,7 +47,9 @@ Item {
         radius: 14
         bottomLeftRadius: row.item.open ? 0 : 14
         bottomRightRadius: row.item.open ? 0 : 14
-        color: row.item.open || mouse.containsMouse ? Theme.fill : "transparent"
+        // Rest: the fill at alpha 0, not "transparent" (black), so the fade
+        // keeps the fill's colour.
+        color: row.item.open || mouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
         Behavior on color {
             ColorAnimation {

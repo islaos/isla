@@ -50,7 +50,7 @@ Item {
         anchors.fill: parent
         radius: 16
         // Hovered: the fill laid over the overlay, kept opaque.
-        color: mouse.containsMouse ? Theme.mix(Theme.overlay, Theme.fill, Theme.fill.a) : Theme.overlay
+        color: mouse.containsMouse ? Theme.over(Theme.fill, Theme.overlay) : Theme.overlay
 
         Behavior on color {
             ColorAnimation {

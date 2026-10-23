@@ -144,6 +144,14 @@ Review guideline (not lintable, checked by a reviewer before merge):
 - Views depend on services (`shell/services`, the app singletons), never on
   other concrete views' internals.
 - Split a growing file by responsibility, not by line count.
+- An animated colour (`Behavior on color`, `ColorAnimation`) never fades
+  between ends that differ in both alpha and RGB: Qt fades a colour's
+  channels apart, so an opaque surface to a fill token, or anything to
+  `"transparent"` (black), flashes darker or lighter than both ends.
+  Same-RGB ends (a fill token and `Qt.alpha(token, 0)`) and two opaque
+  ends (`Theme.over(fill, ground)`) may keep a colour animation; a fill
+  whose RGB differs from the surface under it is a `HoverFill`
+  (`shell/ui/motion/`, an opacity fade).
 
 ## Rules
 

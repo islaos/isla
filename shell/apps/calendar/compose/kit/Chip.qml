@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // The mock's c-chip. `on` fills it with the accent (an answer, a choice),
 // `tint` with the accent at 16% (Google Meet on), `outline` draws a 1 px
@@ -39,7 +40,9 @@ Rectangle {
     implicitWidth: row.implicitWidth + 2 * pad
     implicitHeight: size
     radius: height / 2
-    color: on ? (danger ? Theme.danger : Theme.accent) : tint ? Theme.accentTint : dashed || outline ? (hovered && clickable ? Theme.fill : "transparent") : hovered && clickable ? Theme.fillHover : face
+    // The rest face; `on` and `tint` fade in over it by opacity (below), so
+    // no colour animates between the accent and a translucent fill.
+    color: tint ? Qt.alpha(Theme.fill, 0) : dashed || outline ? (hovered && clickable ? Theme.fill : Qt.alpha(Theme.fill, 0)) : hovered && clickable ? Theme.fillHover : face
     border.width: outline ? 1 : 0
     border.color: Theme.fillHover
     scale: mouse.pressed ? 0.96 : 1
@@ -59,6 +62,21 @@ Rectangle {
             duration: 140
             easing.type: Easing.OutCubic
         }
+    }
+
+    HoverFill {
+        anchors.fill: parent
+        anchors.margins: chip.border.width
+        radius: chip.radius - chip.border.width
+        color: Theme.accentTint
+        on: chip.tint && !chip.on
+    }
+    HoverFill {
+        anchors.fill: parent
+        anchors.margins: chip.border.width
+        radius: chip.radius - chip.border.width
+        color: chip.danger ? Theme.danger : Theme.accent
+        on: chip.on
     }
 
     Shape {

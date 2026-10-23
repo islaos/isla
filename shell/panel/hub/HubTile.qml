@@ -25,10 +25,12 @@ Item {
     Accessible.name: def.label + ", open"
     Accessible.onPressAction: tile.activated()
 
+    // The hover and press fills laid on the panel's sheet as opaque colours,
+    // so the fade from the raised tile never passes through a darker grey.
     Rectangle {
         anchors.fill: parent
         radius: 16
-        color: mouse.pressed ? Theme.fillPress : mouse.containsMouse ? Theme.fillHover : Theme.raised
+        color: mouse.pressed ? Theme.over(Theme.fillPress, Theme.sheet) : mouse.containsMouse ? Theme.over(Theme.fillHover, Theme.sheet) : Theme.raised
 
         Behavior on color {
             ColorAnimation {

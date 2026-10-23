@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files.widgets
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // A small rounded label that picks something: a place, a filter, a paper
 // size. `on` raises it onto a fill, `tinted` washes it with the accent (an
@@ -25,11 +26,26 @@ Rectangle {
     implicitWidth: row.implicitWidth + Math.round(size * 0.86)
     implicitHeight: size
     radius: height / 2
-    color: tinted ? (hovered ? Theme.accentTint2 : Theme.accentTint) : (on ? Theme.fillHover : (hovered ? Theme.fill : "transparent"))
+    color: tinted ? Qt.alpha(Theme.fill, 0) : (on ? Theme.fillHover : (hovered ? Theme.fill : Qt.alpha(Theme.fill, 0)))
     border.width: outline ? 1 : 0
     border.color: Theme.fillHover
     Accessible.role: Accessible.Button
     Accessible.name: text
+
+    // The accent wash fades in by opacity over the ink fills.
+    HoverFill {
+        anchors.fill: parent
+        radius: chip.radius
+        color: chip.hovered ? Theme.accentTint2 : Theme.accentTint
+        on: chip.tinted
+        duration: 120
+
+        Behavior on color {
+            ColorAnimation {
+                duration: 120
+            }
+        }
+    }
 
     Row {
         id: row

@@ -5,6 +5,7 @@ import qs.apps.spotify.kit
 import qs.apps.spotify.view.hints
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // 24 tall. Here: fill, the device's glyph and name. Elsewhere: accent tint,
 // cast glyph, "Playing on X" (the one state to notice). None: faint, "No
@@ -37,9 +38,10 @@ Item {
         return type === "TV" ? Icons.television : Icons.speaker;
     }
 
+    // Remote: the ink fill clears and the accent tint fades in over it.
     function chipColor() {
         if (remote)
-            return Theme.accentTint;
+            return Qt.alpha(Theme.fill, 0);
         return mouse.containsMouse || open ? Theme.fillHover : Theme.fill;
     }
 
@@ -87,6 +89,13 @@ Item {
             NumberAnimation {
                 duration: 200
             }
+        }
+
+        HoverFill {
+            anchors.fill: parent
+            radius: chip.radius
+            color: Theme.accentTint
+            on: slot.remote
         }
 
         Row {

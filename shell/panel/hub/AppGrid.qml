@@ -80,7 +80,9 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: width / 2
-                    color: button.hovered ? Theme.fillHover : "transparent"
+                    // Rest: the hover fill at alpha 0, so its fade keeps the
+                    // colour (ui/motion/HoverFill).
+                    color: button.hovered ? Theme.fillHover : Qt.alpha(Theme.fillHover, 0)
                     scale: mouse.pressed ? 0.92 : 1
 
                     Behavior on color {

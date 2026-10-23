@@ -93,7 +93,9 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: 16
-                color: back.pressed ? Theme.fillPress : back.containsMouse ? Theme.fillHover : "transparent"
+                // Rest: the hover fill at alpha 0, so its fade keeps the
+                // colour (ui/motion/HoverFill).
+                color: back.pressed ? Theme.fillPress : back.containsMouse ? Theme.fillHover : Qt.alpha(Theme.fillHover, 0)
                 scale: back.pressed ? 0.92 : 1
 
                 Behavior on color {

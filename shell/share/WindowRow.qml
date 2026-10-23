@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell.Widgets
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 Rectangle {
     id: row
@@ -19,14 +20,23 @@ Rectangle {
 
     implicitHeight: 44
     radius: 12
-    // Selected: the selected row, its text one level up.
-    color: selected ? Theme.selected : hover.hovered ? Theme.fill : "transparent"
+    // Hovered: the fill. Selected: the selected row over it, its text one
+    // level up.
+    color: hover.hovered ? Theme.fill : Qt.alpha(Theme.fill, 0)
 
     Behavior on color {
         ColorAnimation {
             duration: 120
             easing.type: Easing.OutCubic
         }
+    }
+
+    HoverFill {
+        anchors.fill: parent
+        radius: row.radius
+        color: Theme.selected
+        on: row.selected
+        duration: 120
     }
 
     IconImage {

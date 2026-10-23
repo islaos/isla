@@ -6,6 +6,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // 556 x 32 at (12, 104) in the player. `available`: synced lyrics and the
 // lyricStrip setting on (the player makes room only then). `previewMs`
@@ -34,17 +35,12 @@ Item {
         }
     }
 
-    Rectangle {
+    HoverFill {
         anchors.fill: parent
         radius: 10
-        color: mouse.containsMouse ? Theme.fill : "transparent"
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 120
-                easing.type: Easing.OutCubic
-            }
-        }
+        color: Theme.fill
+        on: mouse.containsMouse
+        duration: 120
     }
 
     FocusRing {

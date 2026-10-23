@@ -37,17 +37,19 @@ Item {
     Accessible.role: Accessible.Button
     Accessible.name: device.name + ", " + sub
 
-    Rectangle {
+    // The hover fill and the keyboard's selected surface as two layers, so
+    // neither fade passes through a darker colour than its ends.
+    HoverFill {
         anchors.fill: parent
         radius: 14
-        color: !row.selected ? "transparent" : row.byKeyboard ? Theme.selected : Theme.fillHover
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 140
-                easing.type: Easing.OutCubic
-            }
-        }
+        color: Theme.fillHover
+        on: row.selected && !row.byKeyboard
+    }
+    HoverFill {
+        anchors.fill: parent
+        radius: 14
+        color: Theme.selected
+        on: row.lit
     }
 
     Rectangle {
@@ -56,13 +58,15 @@ Item {
         width: 36
         height: 36
         radius: 18
-        color: row.active ? Theme.accent : Theme.fill
+        color: Theme.fill
 
-        Behavior on color {
-            ColorAnimation {
-                duration: 160
-                easing.type: Easing.OutCubic
-            }
+        // Active: the accent laid over the disc.
+        HoverFill {
+            anchors.fill: parent
+            radius: parent.radius
+            color: Theme.accent
+            on: row.active
+            duration: 160
         }
 
         Glyph {

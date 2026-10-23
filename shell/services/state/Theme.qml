@@ -172,6 +172,14 @@ Singleton {
         return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1);
     }
 
+    // A translucent `c` (a fill token) laid over the opaque `ground`, as one
+    // opaque colour: for a surface colour that animates, since Qt fades a
+    // colour's channels apart and an end of another alpha and RGB passes
+    // through a darker or lighter colour than both (ui/motion/HoverFill).
+    function over(c, ground) {
+        return mix(ground, c, c.a);
+    }
+
     // An identity hue (a file kind, a calendar) as a glyph or mark color
     // on this theme: moved toward the ink, hue kept, until it holds `ratio`
     // on every surface it may sit on. A dark theme mostly keeps it as is.

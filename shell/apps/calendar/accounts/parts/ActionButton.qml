@@ -36,7 +36,7 @@ Rectangle {
         if (danger)
             return hovered ? Theme.mix(Theme.danger, Theme.ink, 0.08) : Theme.danger;
         if (ghost)
-            return hovered ? Theme.fill : "transparent";
+            return hovered ? Theme.fill : Qt.alpha(Theme.fill, 0);
         return hovered ? Theme.fillHover : Theme.fill;
     }
     border.width: activeFocus ? 2 : 0

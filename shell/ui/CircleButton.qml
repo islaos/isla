@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.services.state
+import qs.ui.motion
 
 // Circular toggle-style button. `on` fills it with the accent; `level`
 // (0..1, or -1 for none) draws a progress ring around the edge.
@@ -57,13 +58,15 @@ Item {
     function faceColor() {
         if (solid)
             return Theme.ink;
-        if (on)
-            return Theme.accent;
+        // `on` is the accent laid over this face (HoverFill, below), so the
+        // face never fades between the opaque accent and a fill.
         if (dim && mouse.pressed)
             return Theme.fillPress;
         if (hovered)
             return Theme.fillHover;
-        return quiet || dim || toggled || lit ? "transparent" : Theme.fill;
+        // The hover fill at alpha 0, not "transparent" (black): the fade
+        // to the hover fill then keeps its colour (ui/motion/HoverFill).
+        return quiet || dim || toggled || lit ? Qt.alpha(Theme.fillHover, 0) : Theme.fill;
     }
 
     function glyphColor() {
@@ -96,6 +99,12 @@ Item {
                 duration: 160
                 easing.type: Easing.OutBack
             }
+        }
+
+        HoverFill {
+            radius: parent.radius
+            color: Theme.accent
+            on: button.on
         }
 
         Glyph {

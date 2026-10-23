@@ -1,6 +1,7 @@
 // A settings switch: 36 x 22, the knob slides right on the accent when on.
 import QtQuick
 import qs.services.state
+import qs.ui.motion
 
 // Gestures mock `.f-toggle`: off, a fill track with a border; on, the
 // accent with the knob in its ink. Space or Enter flips it with keyboard
@@ -22,7 +23,7 @@ Rectangle {
     implicitWidth: 36
     implicitHeight: 22
     radius: 11
-    color: checked ? Theme.accent : Theme.fill
+    color: Theme.fill
     border.width: 1
     border.color: checked ? Theme.accent : Theme.border
     activeFocusOnTab: available
@@ -36,12 +37,13 @@ Rectangle {
     Keys.onReturnPressed: flip()
     Keys.onEnterPressed: flip()
 
-    Behavior on color {
-        enabled: !Theme.reducedMotion
-
-        ColorAnimation {
-            duration: 200
-        }
+    // The accent track fades in by opacity over the fill track.
+    HoverFill {
+        anchors.fill: parent
+        radius: toggle.radius
+        color: Theme.accent
+        on: toggle.checked
+        duration: Theme.reducedMotion ? 0 : 200
     }
 
     Rectangle {

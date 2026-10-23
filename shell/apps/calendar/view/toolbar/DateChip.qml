@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 import "../calendar-days.js" as Days
 import "../kit/glyphs.js" as G
 
@@ -14,12 +15,13 @@ Rectangle {
     implicitWidth: row.implicitWidth + 26
     implicitHeight: 34
     radius: 17
-    color: open || mouse.containsMouse ? Theme.fill : "transparent"
+    color: "transparent"
 
-    Behavior on color {
-        ColorAnimation {
-            duration: 140
-        }
+    HoverFill {
+        anchors.fill: parent
+        radius: chip.radius
+        color: Theme.fill
+        on: chip.open || mouse.containsMouse
     }
 
     Row {

@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.spotify
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 Item {
     id: pill
@@ -21,7 +22,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: pill.filled ? (pillMouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent) : (pillMouse.containsMouse ? Theme.fillHover : Theme.fill)
+        color: pillMouse.containsMouse ? Theme.fillHover : Theme.fill
         scale: pillMouse.pressed ? 0.96 : 1
 
         Behavior on scale {
@@ -34,6 +35,21 @@ Item {
             ColorAnimation {
                 duration: 140
                 easing.type: Easing.OutCubic
+            }
+        }
+
+        // The accent face fades in by opacity over the fill.
+        HoverFill {
+            anchors.fill: parent
+            radius: parent.radius
+            color: pillMouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent
+            on: pill.filled
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 140
+                    easing.type: Easing.OutCubic
+                }
             }
         }
     }

@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.spotify
 import qs.services.state
+import qs.ui.motion
 
 Item {
     id: row
@@ -14,17 +15,11 @@ Item {
     Accessible.checkable: true
     Accessible.checked: on
 
-    Rectangle {
+    HoverFill {
         anchors.fill: parent
         radius: 14
-        color: mouse.containsMouse ? Theme.fillHover : "transparent"
-
-        Behavior on color {
-            ColorAnimation {
-                duration: 140
-                easing.type: Easing.OutCubic
-            }
-        }
+        color: Theme.fillHover
+        on: mouse.containsMouse
     }
 
     Column {
@@ -62,12 +57,16 @@ Item {
         width: 36
         height: 20
         radius: 10
-        color: row.on ? Theme.accent : Theme.fillHover
+        color: Theme.fillHover
 
-        Behavior on color {
-            ColorAnimation {
-                duration: 160
-            }
+        // The accent laid over the track, so the switch never fades
+        // through a darker colour than both ends.
+        HoverFill {
+            anchors.fill: parent
+            radius: parent.radius
+            color: Theme.accent
+            on: row.on
+            duration: 160
         }
 
         Rectangle {

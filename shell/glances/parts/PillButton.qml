@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // size: "sm" 28 (pad 12), "md" 34 (pad 15), "pill" 40 (pad 16), "lg" 44
 // (pad 20). `round` makes it a circle of the height (40, or 44 with lg);
@@ -39,10 +40,8 @@ Item {
         radius: height / 2
         scale: mouse.pressed ? 0.96 : 1
         color: {
-            if (button.accent)
-                return mouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent;
             if (button.bare)
-                return mouse.containsMouse ? Theme.fill : "transparent";
+                return mouse.containsMouse ? Theme.fill : Qt.alpha(Theme.fill, 0);
             return mouse.containsMouse ? Theme.fillHover : Theme.fill;
         }
 
@@ -55,6 +54,21 @@ Item {
             NumberAnimation {
                 duration: 140
                 easing.type: Easing.OutCubic
+            }
+        }
+
+        // The accent face fades in by opacity over the fill.
+        HoverFill {
+            anchors.fill: parent
+            radius: parent.radius
+            color: mouse.containsMouse ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent
+            on: button.accent
+            duration: 120
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 120
+                }
             }
         }
 

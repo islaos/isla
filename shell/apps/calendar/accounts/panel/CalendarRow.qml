@@ -3,6 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 import qs.apps.calendar.accounts.parts
+import qs.ui.motion
 
 Rectangle {
     id: row
@@ -31,7 +32,7 @@ Rectangle {
         width: 18
         height: 18
         radius: 5
-        color: row.on ? row.calendar.color : "transparent"
+        color: "transparent"
         border.width: row.on ? 0 : 2
         border.color: row.calendar.color
 
@@ -41,9 +42,18 @@ Rectangle {
         Accessible.checked: row.on
         Accessible.onPressAction: row.toggle()
 
-        Behavior on color {
-            ColorAnimation {
-                duration: 120
+        // The checked fill fades in by opacity, over the empty box.
+        HoverFill {
+            anchors.fill: parent
+            radius: parent.radius
+            color: row.calendar.color
+            on: row.on
+            duration: 120
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: 120
+                }
             }
         }
 

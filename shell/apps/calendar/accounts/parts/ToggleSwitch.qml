@@ -1,6 +1,7 @@
 // The 40x24 on/off switch (mock .c-switch): accent track and a sliding knob.
 import QtQuick
 import qs.services.state
+import qs.ui.motion
 
 Rectangle {
     id: toggle
@@ -13,7 +14,7 @@ Rectangle {
     implicitWidth: 40
     implicitHeight: 24
     radius: 12
-    color: checked ? Theme.accent : Theme.fillHover
+    color: Theme.fillHover
     activeFocusOnTab: true
     border.width: activeFocus ? 2 : 0
     border.color: Theme.ink
@@ -25,10 +26,14 @@ Rectangle {
     Accessible.onPressAction: toggle.toggled(!toggle.checked)
     Keys.onSpacePressed: toggle.toggled(!toggle.checked)
 
-    Behavior on color {
-        ColorAnimation {
-            duration: Theme.reducedMotion ? 0 : 200
-        }
+    // The accent track fades in by opacity over the rest track, inside the focus ring.
+    HoverFill {
+        anchors.fill: parent
+        anchors.margins: toggle.border.width
+        radius: toggle.radius - toggle.border.width
+        color: Theme.accent
+        on: toggle.checked
+        duration: Theme.reducedMotion ? 0 : 200
     }
 
     Rectangle {

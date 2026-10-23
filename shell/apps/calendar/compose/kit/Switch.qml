@@ -1,6 +1,7 @@
 // The 40x24 calendar switch: accent track and an on-accent knob when on.
 import QtQuick
 import qs.services.state
+import qs.ui.motion
 
 Rectangle {
     id: sw
@@ -13,7 +14,7 @@ Rectangle {
     implicitWidth: 40
     implicitHeight: 24
     radius: 12
-    color: checked ? Theme.accent : Theme.fillHover
+    color: Theme.fillHover
     activeFocusOnTab: true
 
     Accessible.role: Accessible.CheckBox
@@ -22,10 +23,13 @@ Rectangle {
     Accessible.checked: checked
     Keys.onSpacePressed: sw.toggled(!sw.checked)
 
-    Behavior on color {
-        ColorAnimation {
-            duration: 200
-        }
+    // The accent track fades in by opacity over the rest track.
+    HoverFill {
+        anchors.fill: parent
+        radius: sw.radius
+        color: Theme.accent
+        on: sw.checked
+        duration: 200
     }
 
     Rectangle {

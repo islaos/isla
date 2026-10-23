@@ -46,6 +46,15 @@ Item {
     ListView {
         id: chipRow
 
+        // The chip of the place shown, kept in view (bookmarks can make
+        // the row longer than the header).
+        readonly property int selected: header.controller.chips.findIndex(c => c.key === header.controller.place)
+
+        function reveal() {
+            if (selected >= 0)
+                chipRow.positionViewAtIndex(selected, ListView.Contain);
+        }
+
         anchors.left: crumb.visible ? crumb.right : title.right
         anchors.leftMargin: Math.round((crumb.visible ? 6 : 10) * header.factor)
         anchors.right: filter.left
@@ -57,12 +66,16 @@ Item {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         model: header.controller.chips
+        onSelectedChanged: reveal()
+        // A new chips array (every places change) resets the scroll.
+        onModelChanged: Qt.callLater(reveal)
 
         delegate: PickChip {
             required property var modelData
 
             size: Math.round(28 * header.factor)
             text: modelData.label
+            veiled: modelData.bookmark === true && !Demo.reveals(modelData.key)
             on: header.controller.place === modelData.key && header.controller.stack.length === 0
             outline: header.controller.place === modelData.key && header.controller.stack.length > 0
             onClicked: header.controller.go(modelData.key)

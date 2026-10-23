@@ -43,6 +43,8 @@ QtObject {
                 return;
             }
             root.history.reloadSelecting([result.path], false);
+            // A renamed bookmark leaves the sidebar.
+            Files.refreshPlaces();
         });
     }
 

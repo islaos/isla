@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::json;
 
-use super::{Pending, TRASH, WATCHER, Watcher, inotify, refresh_trash};
+use super::{Pending, TRASH, WATCHER, Watcher, inotify, refresh_bookmarks, refresh_trash};
 use crate::fs::sys::lock;
 
 /// Quiet time before a burst of changes is reported.
@@ -117,6 +117,7 @@ fn report_places(watcher: &Watcher, now: Instant) {
     };
     if due {
         refresh_trash();
+        refresh_bookmarks();
         crate::proto::event("placesChanged", json!({}));
     }
 }

@@ -70,6 +70,7 @@ Singleton {
             "videos": g(0xF0FCE),
             "public": g(0xF0870),
             "templates": g(0xF0214),
+            "folder": g(0xF024B),
             "trash": g(0xF0A7A),
             "usb": g(0xF129E),
             "drive": g(0xF02CA),
@@ -120,6 +121,8 @@ Singleton {
     readonly property string plus: g(0xF0415)
     readonly property string minus: g(0xF0374)
     readonly property string folderOpen: g(0xF0770)
+    readonly property string bookmarkAdd: g(0xF00C5)
+    readonly property string bookmarkRemove: g(0xF00C6)
 
     function kind(entry) {
         return kinds[entry && entry.kind] || kinds.other;

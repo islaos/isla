@@ -8,10 +8,11 @@ import qs.ui
 
 // A place in the sidebar. Drives say how full they are under the name and
 // offer eject; Trash shows its count. A click asks the sidebar to open the
-// place (`activated`); files dropped on it move there (Shift copies), onto
-// Trash they are trashed. Recent, the scanner and unmounted drives take no
-// drops. In demo mode a drive's or mount's name (a label, a host) blurs;
-// the standard places keep theirs.
+// place (`activated`), a right click on a bookmark asks for its menu
+// (`menuRequested`, at a point in the Desk); files dropped on it move there
+// (Shift copies), onto Trash they are trashed. Recent, the scanner and
+// unmounted drives take no drops. In demo mode a drive's, mount's or
+// bookmark's name (a label, a host) blurs; the standard places keep theirs.
 Item {
     id: row
 
@@ -23,9 +24,10 @@ Item {
     readonly property bool takesDrop: place.kind !== "recent" && place.kind !== "scanner" && !dimmed
     // Drives say how full they are under the name.
     readonly property bool showsSpace: (place.kind === "drive" || place.kind === "mount") && place.mounted === true && place.total > 0
-    readonly property bool veiled: (place.kind === "drive" || place.kind === "mount") && !Demo.reveals(place.path)
+    readonly property bool veiled: (place.kind === "drive" || place.kind === "mount" || place.kind === "bookmark") && !Demo.reveals(place.path)
 
     signal activated
+    signal menuRequested(real x, real y)
 
     height: showsSpace ? 44 : 34
 
@@ -119,7 +121,15 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: row.activated()
+        acceptedButtons: row.place.kind === "bookmark" ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton) {
+                const pos = rowMouse.mapToItem(row.desk, mouse.x, mouse.y);
+                row.menuRequested(pos.x, pos.y);
+            } else {
+                row.activated();
+            }
+        }
     }
 
     DropArea {

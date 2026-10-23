@@ -1,4 +1,4 @@
-// The Desk's menus: the item menu (ItemMenu), the folder's right-click menu, Sort, and a pick's filter list.
+// The Desk's menus: the item menu (ItemMenu), the folder's right-click menu, a bookmark's, Sort, and a pick's filter list.
 import QtQuick
 import qs.apps.files
 import qs.services.state
@@ -52,6 +52,29 @@ QtObject {
     // The menu on empty space, at (x, y) in the Desk.
     function openFolderMenu(x, y) {
         menu.popup(x, y, desk.pick.picking ? pickFolderItems() : folderItems());
+    }
+
+    // A bookmark's menu in the sidebar, at (x, y) in the Desk.
+    function openBookmarkMenu(x, y, place) {
+        menu.popup(x, y, [
+            {
+                "text": "Remove from sidebar",
+                "glyph": FileIcons.bookmarkRemove,
+                "action": () => root.desk.ops.setBookmark(place.path, false)
+            }
+        ]);
+    }
+
+    // The item menu's "Add to sidebar" for the folder at `path`, or null
+    // when the sidebar already shows it.
+    function addToSidebarItem(path) {
+        if (Files.places.some(p => p.path === path))
+            return null;
+        return {
+            "text": "Add to sidebar",
+            "glyph": FileIcons.bookmarkAdd,
+            "action": () => root.desk.ops.setBookmark(path, true)
+        };
     }
 
     function pickFolderItems() {

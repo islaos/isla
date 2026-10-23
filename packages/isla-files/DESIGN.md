@@ -119,6 +119,11 @@ intent back.
 - **Drives**: udisks2 over D-Bus (zbus) for removable block devices (mount,
   unmount, eject) plus `/proc/self/mountinfo` for other user mounts; a
   change of either emits `placesChanged`.
+- **Bookmarks**: the sidebar's extra folders are the GTK ones
+  (`gtk-3.0/bookmarks`), so Nautilus, GTK file dialogs and Isla share
+  them. The core edits the file the way GLib saves it and watches its
+  directory (and a symlinked file's target's), so a change from any app
+  emits `placesChanged` too.
 - **Open with**: desktop entries from `XDG_DATA_DIRS`/`XDG_DATA_HOME`,
   `mimeapps.list` defaults and associations, `mimeinfo.cache`.
 

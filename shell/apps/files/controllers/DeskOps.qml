@@ -40,8 +40,9 @@ QtObject {
     function jobEnded(job) {
         if (job.state !== "done" && job.state !== "failed" && job.state !== "cancelled")
             return;
-        // Trash counts live with the places.
-        if (job.kind === "trash" || job.kind === "delete" || job.kind === "restore" || job.kind === "emptyTrash")
+        // Trash counts live with the places, and a moved, trashed or
+        // deleted bookmark leaves them.
+        if (job.kind === "trash" || job.kind === "delete" || job.kind === "restore" || job.kind === "emptyTrash" || job.kind === "move")
             Files.refreshPlaces();
         const then = followups[job.job];
         if (then) {
@@ -227,6 +228,17 @@ QtObject {
             return;
         Files.shelfAdd(paths);
         toast("Added " + paths.length + (paths.length === 1 ? " item" : " items") + " to the shelf");
+    }
+
+    // Adds the folder at `path` to the sidebar (the GTK bookmarks), or
+    // takes it off; the sidebar follows through `placesChanged`.
+    function setBookmark(path, add) {
+        Files.request(add ? "addBookmark" : "removeBookmark", {
+            "path": path
+        }, (ok, result) => {
+            if (!ok)
+                root.toast((add ? "Could not add to the sidebar: " : "Could not remove from the sidebar: ") + result);
+        });
     }
 
     // Moves (or copies) everything on the shelf here; moved files leave

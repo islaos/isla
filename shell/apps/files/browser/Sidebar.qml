@@ -1,13 +1,14 @@
 pragma ComponentBehavior: Bound
 
-// The Desk's places column: home, recent, user folders, drives, trash and scanner, as drop targets.
+// The Desk's places column: home, recent, user folders and bookmarks, drives, trash and scanner, as drop targets.
 import QtQuick
 import qs.apps.files
 import qs.services.state
 
-// The Desk's places column: Home and Recent, the user folders, drives and
-// mounts (free space, eject; unmounted drives mount on click), Trash with
-// its count, and the scanner. Every place with a path takes drops: files
+// The Desk's places column: Home and Recent, the user folders and the
+// bookmarks (GTK's; right click one to remove it), drives and mounts
+// (free space, eject; unmounted drives mount on click), Trash with its
+// count, and the scanner. Every place with a path takes drops: files
 // dragged onto it move there (Shift copies), onto Trash they are trashed.
 // The current folder's file system usage sits at the bottom. Each place
 // is a PlaceRow.
@@ -22,7 +23,7 @@ Rectangle {
         for (const place of Files.places) {
             if (place.kind === "home" || place.kind === "recent")
                 top.push(place);
-            else if (place.kind === "user")
+            else if (place.kind === "user" || place.kind === "bookmark")
                 folders.push(place);
             else if (place.kind === "trash")
                 trash = place;
@@ -143,6 +144,7 @@ Rectangle {
                             width: group.width
                             desk: bar.desk
                             place: modelData
+                            onMenuRequested: (x, y) => bar.desk.menus.openBookmarkMenu(x, y, modelData)
                             current: bar.isCurrent(modelData)
                             onActivated: bar.activate(modelData)
                         }

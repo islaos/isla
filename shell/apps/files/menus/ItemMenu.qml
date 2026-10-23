@@ -238,6 +238,9 @@ QtObject {
             "shortcut": "Ctrl D",
             "action": () => root.desk.ops.addToShelf(paths)
         });
+        const sidebar = one && one.dir ? desk.menus.addToSidebarItem(one.path) : null;
+        if (sidebar)
+            list.push(sidebar);
         if (files.length)
             list.push({
                 "text": "Print",

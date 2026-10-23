@@ -1,20 +1,22 @@
-//! The sidebar: home, recent, XDG user directories, removable drives
-//! (udisks2 over D-Bus), other user mounts (mountinfo) and the trash.
-//! Also mount, unmount and eject.
+//! The sidebar: home, recent, XDG user directories, GTK bookmarks,
+//! removable drives (udisks2 over D-Bus), other user mounts (mountinfo)
+//! and the trash. Also mount, unmount and eject.
 
+mod bookmarks;
 mod drives;
 mod mount;
 mod mounts;
 mod udisks;
 mod user_dirs;
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 
 use super::sys;
 use crate::entry::home;
 
+pub use bookmarks::{add as add_bookmark, file as bookmarks_file, remove as remove_bookmark};
 pub use mount::{mount, unmount};
 pub use udisks::watch_udisks;
 
@@ -30,23 +32,30 @@ fn display_name(path: &Path) -> String {
     path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| path.display().to_string())
 }
 
+/// The local paths of `places`.
+fn paths(places: &[Value]) -> impl Iterator<Item = PathBuf> + '_ {
+    places.iter().filter_map(|p| p["path"].as_str().filter(|p| p.starts_with('/')).map(PathBuf::from))
+}
+
 /// The `places` reply.
 pub fn places() -> Value {
     let home = home();
     let home_str = home.to_string_lossy().into_owned();
     let mut list =
         vec![place("Home", &home_str, "home", "home"), place("Recent", "recent:", "recent", "recent")];
-    list.extend(user_dirs::user_places(&home));
+    let users = user_dirs::user_places(&home);
     let drives = drives::drives().unwrap_or_else(|e| {
         eprintln!("isla-files: udisks2: {e:#}");
         Vec::new()
     });
-    let mounted: Vec<String> = drives
-        .iter()
-        .filter_map(|d| d["path"].as_str().filter(|p| !p.is_empty()).map(str::to_owned))
-        .collect();
+    let mounted: Vec<String> = paths(&drives).map(|p| p.to_string_lossy().into_owned()).collect();
+    let mounts = mounts::other_mounts(&mounted);
+    let seen =
+        std::iter::once(home).chain(paths(&users)).chain(paths(&drives)).chain(paths(&mounts)).collect();
+    list.extend(users);
+    list.extend(bookmarks::places(seen));
     list.extend(drives);
-    list.extend(mounts::other_mounts(&mounted));
+    list.extend(mounts);
     let count = super::trash::count();
     let mut trash = place("Trash", "trash:", "trash", "trash");
     let (free, total) = sys::space(&super::trash::home_trash());

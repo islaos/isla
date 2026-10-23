@@ -75,8 +75,8 @@ fn adds_new_bookmark() {
 fn atomic_write() {
     let dir = tempfile::tempdir().unwrap();
     let file = dir.path().join("sub/x.json");
-    write_atomic(&file, b"one").unwrap();
-    write_atomic(&file, b"two").unwrap();
+    write_atomic(&file, b"one", 0o600).unwrap();
+    write_atomic(&file, b"two", 0o600).unwrap();
     assert_eq!(std::fs::read_to_string(&file).unwrap(), "two");
     assert_eq!(std::fs::read_dir(dir.path().join("sub")).unwrap().count(), 1);
 }

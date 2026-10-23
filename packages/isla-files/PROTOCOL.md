@@ -53,13 +53,23 @@ first, adds `used`), or `trash:` (adds `origin`, the original path, and
 `deleted`; `path` is the item inside the trash `files/` directory).
 
 Place: `{"name", "path", "icon", "kind", "device", "removable", "mounted",
-"canEject", "free", "total"}`; `kind` is `home recent user trash drive
-mount`; `icon` is one of `home recent desktop documents downloads music
-pictures screenshots videos public templates trash usb drive network`.
-Unmounted drives have `path` "" and `mounted` false.
+"canEject", "free", "total"}`; `kind` is `home recent user bookmark trash
+drive mount`; `icon` is one of `home recent desktop documents downloads
+music pictures screenshots videos public templates folder trash usb drive
+network`. Unmounted drives have `path` "" and `mounted` false.
+
+Bookmarks are the GTK ones, `$XDG_CONFIG_HOME/gtk-3.0/bookmarks` (shared
+with Nautilus and GTK file dialogs), one `file://URI [label]` per line.
+They follow the user directories, in the file's order, as kind `bookmark`
+with icon `folder`, named by their label or else the folder's name, with
+the path normalised (no trailing slash). Other schemes, malformed lines,
+missing folders and paths already shown (home, a user directory, a drive
+or a mount) are left out.
 
 Events: `dirChanged {path}` (debounced 150 ms, for watched paths, also
-`trash:` when the trash changes), `placesChanged {}`.
+`trash:` when the trash changes), `placesChanged {}` (also when the
+bookmarks file changes, its `gtk-3.0` directory is created, moved or
+swapped, or, for a symlinked file, its target changes).
 
 ## Operations
 
@@ -162,6 +172,14 @@ whole list. The walk stops at `limit` in walk order. The final event has
 | `copyText` | `text` | `{}` |
 | `mount` | `device` | `{"path"}` |
 | `unmount` | `device`, `eject` (bool) | `{}` |
+| `addBookmark` | `path` | `{}`; appends `file://URI` to the bookmarks, unless already there |
+| `removeBookmark` | `path` | `{}`; drops its lines, keeping every other line as it was |
+
+Bookmark edits work like GLib's saves: the file is replaced atomically
+and keeps its permissions; a symlinked file is written through; a file
+this user may not write fails with an error rather than being replaced;
+a new file gets `0666` less the umask in a `0700` `gtk-3.0`. They emit
+`placesChanged`.
 
 ## Desktop integration
 

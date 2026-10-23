@@ -32,7 +32,7 @@ pub fn load(file: &Path) -> Vec<Item> {
 
 pub fn save(file: &Path, items: &[Item]) -> Result<()> {
     let bytes = serde_json::to_vec_pretty(items)?;
-    super::recents::write_atomic(file, &bytes)
+    super::recents::write_atomic(file, &bytes, 0o600)
 }
 
 /// Applies `change` to the shelf in `file` and stores the result.

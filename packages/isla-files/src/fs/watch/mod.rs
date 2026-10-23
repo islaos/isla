@@ -1,12 +1,14 @@
 //! Change events: `dirChanged` for the watched directories and the trash
 //! (inotify, straight through libc so no `notify` backend feature is
-//! needed), `placesChanged` when mounts or udisks2 drives change.
+//! needed), `placesChanged` when mounts, udisks2 drives or the GTK
+//! bookmarks change.
 
 mod event_loop;
 mod inotify;
 
 use std::collections::HashMap;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
@@ -18,6 +20,9 @@ use super::sys::lock;
 use super::trash;
 
 const TRASH: &str = "trash:";
+/// The label of the directories the GTK bookmarks file lives in, which
+/// report through the places rather than `dirChanged`.
+const BOOKMARKS: &str = "bookmarks:";
 
 /// Labels with changes not reported yet: when the first and the last came.
 type Pending = HashMap<String, (Instant, Instant)>;
@@ -37,6 +42,11 @@ struct State {
     user: HashMap<String, i32>,
     /// Trash `files/` directories, with their descriptors.
     trash: HashMap<PathBuf, i32>,
+    /// Descriptors of the bookmarks file's directory (or the config
+    /// directory until that exists) and of a symlinked file's target's.
+    bookmarks: Vec<i32>,
+    /// The names in those directories that concern the bookmarks.
+    bookmark_names: Vec<Vec<u8>>,
     places_dirty: Option<Instant>,
 }
 
@@ -134,6 +144,43 @@ pub fn trash_job_done() {
     }
 }
 
+/// The directories to watch for the GTK bookmarks, and the names in them
+/// that concern it: the file's directory, or the config directory until
+/// that exists, plus the target's directory when the file is a symlink
+/// (a dotfiles manager's).
+fn bookmark_watch() -> (Vec<PathBuf>, Vec<Vec<u8>>) {
+    let file = super::places::bookmarks_file();
+    let dir = file.parent().map(Path::to_path_buf).unwrap_or_default();
+    let mut dirs = vec![if dir.is_dir() { dir.clone() } else { super::sys::config_home() }];
+    let mut names = vec![b"bookmarks".to_vec(), b"gtk-3.0".to_vec()];
+    if let Ok(real) = std::fs::canonicalize(&file)
+        && let (Some(parent), Some(name)) = (real.parent(), real.file_name())
+        && std::fs::canonicalize(&dir).ok().as_deref() != Some(parent)
+    {
+        dirs.push(parent.to_path_buf());
+        names.push(name.as_bytes().to_vec());
+    }
+    (dirs, names)
+}
+
+/// Watches the directories of the GTK bookmarks (`bookmark_watch`), so
+/// edits from other apps update the places. Adds the watches again each
+/// time: a directory swapped for another gets a new descriptor, and the
+/// old one goes.
+fn refresh_bookmarks() {
+    let Some(watcher) = WATCHER.get() else { return };
+    let (dirs, names) = bookmark_watch();
+    let mut state = lock(&watcher.state);
+    let fresh: Vec<i32> = dirs.iter().filter_map(|dir| watcher.attach(&mut state, dir, BOOKMARKS)).collect();
+    for wd in std::mem::take(&mut state.bookmarks) {
+        if !fresh.contains(&wd) {
+            watcher.detach(&mut state, wd, BOOKMARKS);
+        }
+    }
+    state.bookmarks = fresh;
+    state.bookmark_names = names;
+}
+
 /// Marks the places as changed; the loop reports it once things settle.
 pub fn places_changed() {
     let Some(watcher) = WATCHER.get() else { return };
@@ -160,6 +207,7 @@ pub fn start() {
     // The home trash always exists for us to watch, as GLib does.
     let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(trash::home_trash().join("files"));
     refresh_trash();
+    refresh_bookmarks();
     std::thread::spawn(event_loop::run);
     std::thread::spawn(super::places::watch_udisks);
 }

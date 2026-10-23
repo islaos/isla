@@ -93,7 +93,7 @@ fn job_control(req: Req) -> Handled {
     Ok(())
 }
 
-/// Opening: apps, the clipboard, and mounting drives.
+/// Opening: apps, the clipboard, mounting drives and bookmarking folders.
 fn open(req: Req) -> Handled {
     match req.cmd.as_str() {
         "apps" => req.spawn(|r| Ok(openwith::apps_for(&path_arg(r, "path")?))),
@@ -115,6 +115,14 @@ fn open(req: Req) -> Handled {
         "mount" => req.spawn(|r| Ok(json!({ "path": places::mount(&r.str("device")?)? }))),
         "unmount" => req.spawn(|r| {
             places::unmount(&r.str("device")?, r.bool("eject", false))?;
+            Ok(json!({}))
+        }),
+        "addBookmark" => req.spawn(|r| {
+            places::add_bookmark(&path_arg(r, "path")?)?;
+            Ok(json!({}))
+        }),
+        "removeBookmark" => req.spawn(|r| {
+            places::remove_bookmark(&path_arg(r, "path")?)?;
             Ok(json!({}))
         }),
         _ => return Err(req),

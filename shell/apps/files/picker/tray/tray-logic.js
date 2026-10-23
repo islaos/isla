@@ -46,7 +46,8 @@ function typesLabel(types) {
 }
 
 // The place chips: the shelf when it holds something the page takes,
-// recent files, then the usual folders found among `places`.
+// recent files, the usual folders found among `places`, the bookmarks,
+// then Home.
 function chips(shelfMatches, places) {
     const list = [];
     if (shelfMatches)
@@ -58,12 +59,14 @@ function chips(shelfMatches, places) {
         "key": "recent:",
         "label": "Recent"
     });
-    for (const icon of ["pictures", "screenshots", "videos", "downloads", "documents", "home"]) {
-        const found = places.find(p => p.icon === icon && p.path !== "");
+    const usual = ["pictures", "screenshots", "videos", "downloads", "documents"].map(icon => places.find(p => p.icon === icon && p.path !== ""));
+    const home = places.find(p => p.kind === "home" && p.path !== "");
+    for (const found of usual.concat(places.filter(p => p.kind === "bookmark"), [home])) {
         if (found)
             list.push({
                 "key": found.path,
-                "label": icon === "home" ? "Home" : found.name
+                "label": found.kind === "home" ? "Home" : found.name,
+                "bookmark": found.kind === "bookmark"
             });
     }
     return list;

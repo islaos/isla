@@ -56,18 +56,19 @@ pub fn record(path: &Path, app: &str, exec: &str) -> Result<()> {
     let mime = crate::entry::mime_of(name, false);
     let href = crate::thumbs::uri_for(path);
     let updated = add_bookmark(&text, &href, &mime, app, exec, &now_stamp())?;
-    write_atomic(&file, updated.as_bytes())
+    write_atomic(&file, updated.as_bytes(), 0o600)
 }
 
-/// Writes `bytes` to a temporary file next to `file` and renames it over.
-pub fn write_atomic(file: &Path, bytes: &[u8]) -> Result<()> {
+/// Writes `bytes` to a temporary file next to `file`, with permissions
+/// `mode` (less the umask), and renames it over.
+pub fn write_atomic(file: &Path, bytes: &[u8], mode: u32) -> Result<()> {
     let dir = file.parent().ok_or_else(|| anyhow!("no parent for {}", file.display()))?;
     std::fs::create_dir_all(dir)?;
     let name = file.file_name().and_then(|n| n.to_str()).unwrap_or("file");
     let temp = dir.join(format!(".{name}.{}.tmp", std::process::id()));
     let result = (|| -> std::io::Result<()> {
         let mut out =
-            std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&temp)?;
+            std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(mode).open(&temp)?;
         out.write_all(bytes)?;
         out.sync_all()?;
         std::fs::rename(&temp, file)

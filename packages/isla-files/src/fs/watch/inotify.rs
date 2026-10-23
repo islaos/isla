@@ -7,7 +7,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::time::Instant;
 
-use super::{Pending, Watcher};
+use super::{BOOKMARKS, Pending, State, Watcher};
 use crate::fs::sys::lock;
 
 const MASK: u32 = libc::IN_CREATE
@@ -33,6 +33,52 @@ fn touch(pending: &mut Pending, label: &str, now: Instant) {
     pending.entry(label.to_owned()).or_insert((now, now)).1 = now;
 }
 
+/// Notes a change of `label`; true for the bookmarks', which the places
+/// report instead.
+fn note(pending: &mut Pending, label: &str, now: Instant) -> bool {
+    if label == BOOKMARKS {
+        return true;
+    }
+    touch(pending, label, now);
+    false
+}
+
+/// Applies one event about `name` (empty for the directory itself).
+fn apply(state: &mut State, pending: &mut Pending, event: &libc::inotify_event, name: &[u8], now: Instant) {
+    let mut places = false;
+    if event.mask & libc::IN_Q_OVERFLOW != 0 {
+        // Events were lost: everything may have changed.
+        for label in state.labels.values().flatten() {
+            places |= note(pending, label, now);
+        }
+    } else if event.mask & libc::IN_IGNORED != 0 {
+        // The directory is gone; its watch went with it.
+        if let Some(labels) = state.labels.remove(&event.wd) {
+            for label in labels {
+                places |= note(pending, &label, now);
+            }
+            state.user.retain(|_, wd| *wd != event.wd);
+            state.trash.retain(|_, wd| *wd != event.wd);
+            state.bookmarks.retain(|wd| *wd != event.wd);
+        }
+    } else {
+        // For the bookmarks: their file or directory, or a watched
+        // directory moved or deleted (gtk-3.0 swapped for another).
+        let moved = event.mask & (libc::IN_MOVE_SELF | libc::IN_DELETE_SELF) != 0;
+        let ours = moved || state.bookmark_names.iter().any(|n| n == name);
+        for label in state.labels.get(&event.wd).into_iter().flatten() {
+            if label != BOOKMARKS {
+                touch(pending, label, now);
+            } else if ours {
+                places = true;
+            }
+        }
+    }
+    if places {
+        state.places_dirty.get_or_insert(now);
+    }
+}
+
 /// Reads every queued event, marking the labels they concern as pending.
 pub(super) fn read_events(watcher: &Watcher, buf: &mut [u8], pending: &mut Pending) {
     let header = std::mem::size_of::<libc::inotify_event>();
@@ -50,28 +96,11 @@ pub(super) fn read_events(watcher: &Watcher, buf: &mut [u8], pending: &mut Pendi
             // SAFETY: the kernel wrote a whole event header here; read it
             // unaligned since the buffer is plain bytes.
             let event: libc::inotify_event = unsafe { std::ptr::read_unaligned(buf.as_ptr().add(at).cast()) };
-            at += header + event.len as usize;
-            if event.mask & libc::IN_Q_OVERFLOW != 0 {
-                // Events were lost: everything may have changed.
-                for label in state.labels.values().flatten() {
-                    touch(pending, label, now);
-                }
-                continue;
-            }
-            if event.mask & libc::IN_IGNORED != 0 {
-                // The directory is gone; its watch went with it.
-                if let Some(labels) = state.labels.remove(&event.wd) {
-                    for label in labels {
-                        touch(pending, &label, now);
-                        state.user.retain(|_, wd| *wd != event.wd);
-                        state.trash.retain(|_, wd| *wd != event.wd);
-                    }
-                }
-                continue;
-            }
-            for label in state.labels.get(&event.wd).into_iter().flatten() {
-                touch(pending, label, now);
-            }
+            let end = (at + header + event.len as usize).min(n);
+            // The name is NUL padded.
+            let name = buf[at + header..end].split(|&b| b == 0).next().unwrap_or_default();
+            apply(&mut state, pending, &event, name, now);
+            at = end;
         }
     }
 }

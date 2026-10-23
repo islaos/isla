@@ -2,13 +2,15 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import "../kit/back-label.js" as BackLabel
 
 // 48 tall, padding 0 4, 12 between parts (mock .x-head). The badge is a
 // 40 px accent tinted disc with `glyph`, or `art` (40, r10) when set. The
 // trail is the fold chevron (28 px disc, emits fold()) unless `note` is
-// set; with `back` (the card came from the panel) it points left, reads
-// "Back to panel" and shows after a note too, and the deck takes the fold
-// back there.
+// set; with `back` (the card came from the panel or the Control center)
+// it points left, reads where it goes back to (BackLabel, from
+// DeckPanel.backLabel) and shows after a note too, and the deck takes the
+// fold back there.
 Item {
     id: head
 
@@ -106,7 +108,7 @@ Item {
             diameter: 28
             glyphSize: 16
             dim: true
-            label: head.back ? "Back to panel" : "Close"
+            label: head.back ? BackLabel.of(head) : "Close"
             // nf-md-chevron_left / chevron_up
             glyph: String.fromCodePoint(head.back ? 0xF0141 : 0xF0143)
             onClicked: head.fold()

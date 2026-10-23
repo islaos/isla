@@ -12,6 +12,7 @@ import qs.apps.spotify
 import qs.apps.telegram
 import qs.apps.web.pick
 import qs.apps.whatsapp
+import qs.control
 import qs.glances.meeting
 import qs.launcher
 import qs.notifications
@@ -218,10 +219,11 @@ PanelWindow {
                 clip: true
 
                 // The states, by priority: the glance pager 0 (always
-                // wanted), volume OSD 40, the panel and glance cards 50,
-                // notification banner 90, Spotify, the web apps, Files and
-                // Calendar 95 (never open together), launcher and screen
-                // share picker 100 (the picker closes the launcher).
+                // wanted), volume and microphone OSDs 40, the panel, glance
+                // cards and the screens (notifications, settings, Control
+                // center) 50, notification banner 90, Spotify, the web apps,
+                // Files and Calendar 95 (never open together), launcher and
+                // screen share picker 100 (the picker closes the launcher).
 
                 GlancePager {
                     id: pager
@@ -231,6 +233,10 @@ PanelWindow {
                 }
 
                 VolumeOsdView {
+                    screenName: win.modelData.name
+                }
+
+                MicOsdView {
                     screenName: win.modelData.name
                 }
 
@@ -267,6 +273,11 @@ PanelWindow {
                 }
 
                 SettingsView {
+                    deck: deck
+                    screenName: win.modelData.name
+                }
+
+                ControlView {
                     deck: deck
                     screenName: win.modelData.name
                 }

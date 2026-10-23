@@ -404,7 +404,8 @@ in
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
     # Files starts isla-files, the calendar isla-calendar (which opens
     # the Online Accounts panel from the user's profile, on PATH below)
-    # and the agents isla-paseo (which reaches paseo-desktop, there too).
+    # and the agents isla-paseo (which reaches paseo-desktop, there too);
+    # the Sound page moves an app to another output with pw-metadata.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -414,6 +415,7 @@ in
         lib.makeBinPath [
           pkgs.python3
           pkgs.libnotify
+          pkgs.pipewire
           islaFiles
           islaCalendar
           islaPaseo

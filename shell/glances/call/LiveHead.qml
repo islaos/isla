@@ -12,7 +12,8 @@ Item {
     property string title
     property string sub
     property color subColor: Theme.inkDim
-    // The card came from the panel: the chevron reads "Back to panel".
+    // The card came from the panel or the Control center: the chevron
+    // reads where it goes back to.
     property bool back: false
 
     signal fold

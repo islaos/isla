@@ -12,9 +12,11 @@ Item {
     property string screenName
     property bool shown: false
     property bool inBubble: false
-    // Opened from the panel: closing goes back to it, and a head's
-    // chevron reads "Back to panel".
+    // Opened from the panel or the Control center: closing goes back
+    // there, and a head's back chevron reads `backLabel` (DeckPanel's:
+    // "Back to panel", "Back to Control center"; BackLabel.of finds it).
     property bool fromPanel: false
+    property string backLabel: "Back to panel"
     property real radius: 34
 
     // The card's own close (its chevron, an action that ends it).

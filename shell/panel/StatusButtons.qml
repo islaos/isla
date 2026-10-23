@@ -1,26 +1,27 @@
-// The panel's network, volume and Bluetooth buttons into Noctalia's control center.
+// The panel's network, volume and Bluetooth buttons into the Control center, each at its page.
 import QtQuick
 import qs.panel.hub
-import qs.services.state
 import qs.services.system
 import qs.ui
 
 // The compact pill's status trio, grown into buttons. `hovered` and
-// `caption` name the button under the pointer for the header's caption;
-// `focusIndex` is the one the hub's keyboard focus is on (-1 none) and
-// activate(i) presses button `i`.
+// `caption` name the button under the pointer, else the one with the
+// hub's keyboard focus, for the header's caption; `focusIndex` is that
+// focus (-1 none) and activate(i) presses button `i`, asking for its
+// Control center page (`pageRequested`: "network", "sound",
+// "bluetooth"); the panel opens it.
 Row {
     id: trio
 
     property int focusIndex: -1
-    readonly property bool hovered: network.hovered || volume.hovered || bluetooth.hovered
-    readonly property string caption: network.hovered ? SystemStatus.networkLabel
-        : volume.hovered ? "Volume " + SystemStatus.volumeLabel
-        : bluetooth.hovered ? SystemStatus.bluetoothLabel
-        : ""
+    readonly property int shownIndex: network.hovered ? 0 : volume.hovered ? 1 : bluetooth.hovered ? 2 : focusIndex
+    readonly property bool hovered: shownIndex >= 0
+    readonly property string caption: ["Network: " + SystemStatus.networkCaption, "Volume " + SystemStatus.volumeLabel, SystemStatus.bluetoothLabel][shownIndex] ?? ""
+
+    signal pageRequested(string page)
 
     function activate(i) {
-        IslaState.noctalia(["panel-toggle", "control-center", ["network", "audio", "bluetooth"][i]]);
+        pageRequested(["network", "sound", "bluetooth"][i]);
     }
 
     spacing: 8
@@ -57,7 +58,7 @@ Row {
 
         label: SystemStatus.bluetoothLabel
         glyph: SystemStatus.bluetoothGlyph
-        on: SystemStatus.bluetoothDevice !== null
+        on: SystemStatus.bluetoothOn
         onClicked: trio.activate(2)
 
         HubRing {

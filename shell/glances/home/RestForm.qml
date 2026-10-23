@@ -1,4 +1,4 @@
-// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, and the agents chip.
+// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, the muted microphone mark and the agents chip.
 import QtQuick
 import qs.glances.agents.live
 import qs.glances.agents.parts
@@ -12,7 +12,8 @@ import qs.ui
 // monitor's workspace leads, 8 px before the art, and the left padding
 // drops to 10. Slack's count chip sits before the clock while its "Mention
 // count in the pill" is on, and the agents chip (the star and counts)
-// after the clock while Paseo agents run or wait.
+// after the clock while Paseo agents run or wait. While the microphone is
+// muted a 13 px mark in danger follows the clock (HANDOFF "OSDs").
 Item {
     id: form
 
@@ -84,6 +85,22 @@ Item {
         }
 
         ClockText {}
+
+        Item {
+            width: 8
+            height: 1
+            visible: micMark.visible
+        }
+
+        Glyph {
+            id: micMark
+
+            anchors.verticalCenter: parent.verticalCenter
+            visible: SystemStatus.micMuted
+            size: 13
+            color: Theme.danger
+            text: Theme.glyph.microphoneOff
+        }
 
         Item {
             width: 10

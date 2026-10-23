@@ -1,0 +1,174 @@
+pragma ComponentBehavior: Bound
+
+// The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
+import QtQuick
+import qs.control.parts
+import qs.panel.hub
+import qs.pill
+import qs.services.island
+import qs.services.state
+
+// HANDOFF "Control center screen". `pages` maps a page name to its
+// component; ControlCenter.open(deck, page) brings the screen up at one
+// (one it does not have opens the front). The pages walked form `stack`:
+// back and Esc pop it, and past its first page close the screen (to the
+// panel when the panel opened it). Opened outside the panel at a page,
+// the front sits under it. Only the page on screen exists (the one
+// leaving lingers for its reveal out), so a hidden screen costs nothing.
+// Keys: HubKeys over the page's sections, Tab between them, the arrows
+// inside, Left and Right moving a focused slider.
+Activity {
+    id: view
+
+    required property var deck
+    required property string screenName
+
+    readonly property var pages: ({
+            front: frontPage,
+            sound: soundPage
+        })
+    property var stack: ["front"]
+    readonly property string page: stack[stack.length - 1]
+    readonly property bool canGoBack: stack.length > 1 || deck.fromPanel
+    readonly property string backLabel: stack.length > 1 ? deck.hub.labelFor("control") : deck.hub.backLabel
+    readonly property alias keys: keys
+    // Room for a page's groups under the head: at most 900, and what the
+    // island's window leaves (in the island's pixels, under its shadow).
+    readonly property real maxBody: Math.min(900, (Window.height > 0 ? Window.height / Theme.ui - 48 : 800) - 16 - 40 - 12 - 12)
+    property real pageHeight: 120
+    property var pageItem: null
+
+    // A new page starts with the keys at its top, still lit if they were.
+    function show(next) {
+        stack = next;
+        keys.sectionName = "";
+        keys.index = 0;
+    }
+
+    function go(name) {
+        if (pages[name] && name !== page)
+            show(stack.concat([name]));
+    }
+
+    function back() {
+        if (stack.length > 1)
+            show(stack.slice(0, -1));
+        else
+            deck.close("esc");
+    }
+
+    // The front, as the Sound page's `tune` button goes.
+    function front() {
+        show(["front"]);
+    }
+
+    function toast(text) {
+        toastItem.show(text);
+    }
+
+    // ControlCenter's request for this island.
+    function request(name) {
+        const p = pages[name] ? name : "front";
+        show(p === "front" || deck.fromPanel ? [p] : ["front", p]);
+        keys.reset();
+    }
+
+    name: "control"
+    priority: 50
+    wanted: deck.openView === "control"
+    keyboard: true
+    radius: 34
+    implicitWidth: 420
+    implicitHeight: pageHeight
+    onDismissRequested: deck.close("outside")
+    onShownChanged: {
+        toastItem.hide();
+        if (shown)
+            keys.forceActiveFocus();
+    }
+
+    Connections {
+        target: ControlCenter
+
+        function onRequested(screenName, page) {
+            if (screenName === view.screenName)
+                view.request(page);
+        }
+    }
+
+    HubKeys {
+        id: keys
+
+        // A page's sections read its groups, which may not exist yet
+        // while it loads: none until they all do.
+        sections: (view.pageItem?.allSections ?? []).filter(s => s !== undefined)
+        onEscapePressed: view.back()
+    }
+
+    Component {
+        id: frontPage
+
+        FrontPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: soundPage
+
+        SoundPage {
+            view: view
+        }
+    }
+
+    Repeater {
+        model: Object.keys(view.pages)
+
+        delegate: Loader {
+            id: slot
+
+            required property string modelData
+            readonly property bool live: view.shown && view.page === modelData
+            property bool lingering: false
+
+            width: view.width
+            height: view.height
+            active: live || lingering
+            sourceComponent: view.pages[modelData]
+            onLiveChanged: {
+                lingering = !live;
+                if (!live)
+                    linger.restart();
+            }
+            onLoaded: item.shown = Qt.binding(() => slot.live)
+
+            Binding {
+                when: slot.live && slot.item !== null
+                target: view
+                property: "pageItem"
+                value: slot.item
+            }
+            Binding {
+                when: slot.live && slot.item !== null
+                target: view
+                property: "pageHeight"
+                value: (slot.item as Item)?.implicitHeight ?? 120
+            }
+
+            Timer {
+                id: linger
+
+                interval: 160
+                onTriggered: slot.lingering = false
+            }
+        }
+    }
+
+    CardToast {
+        id: toastItem
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 20
+    }
+}

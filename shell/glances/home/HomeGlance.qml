@@ -38,7 +38,7 @@ GlanceDef {
             },
             {
                 label: "Do not disturb",
-                glyph: IslaState.dnd ? Theme.glyph.bellOff : String.fromCodePoint(0xF009C),
+                glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bellOutline,
                 on: IslaState.dnd,
                 keep: true,
                 run: deck => IslaState.toggleDnd()

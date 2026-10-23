@@ -9,7 +9,8 @@ import QtQuick
 // emptying above it does not move it; an emptied one hands it to the
 // next one down. Up and Down step a row inside a grid and cross into the
 // section above or below at the end of it; Left and Right stop at a
-// section's ends.
+// section's ends. A section may take Left and Right itself (`adjust`: a
+// slider steps, a tile moves between its two areas).
 Item {
     id: keys
 
@@ -32,14 +33,16 @@ Item {
         return next >= 0 ? next : live.length - 1;
     }
 
-    // One section: its name, items, items per row, and what Enter on item
-    // `i` does.
-    function group(name, count, cols, run) {
+    // One section: its name, items, items per row, what Enter on item `i`
+    // does, and optionally adjust(i, dir), true when item `i` took a Left
+    // (-1) or Right (1) itself.
+    function group(name, count, cols, run, adjust) {
         return {
             name: name,
             count: count,
             cols: cols,
-            run: run
+            run: run,
+            adjust: adjust ?? null
         };
     }
 
@@ -84,11 +87,12 @@ Item {
         const at = Math.min(index, live[section].count - 1);
         if (key === Qt.Key_Tab || key === Qt.Key_Backtab)
             enterSection(section + (key === Qt.Key_Backtab || shift ? -1 : 1), 0);
-        else if (key === Qt.Key_Left)
-            index = Math.max(0, at - 1);
-        else if (key === Qt.Key_Right)
-            index = Math.min(live[section].count - 1, at + 1);
-        else if (key === Qt.Key_Up || key === Qt.Key_Down)
+        else if (key === Qt.Key_Left || key === Qt.Key_Right) {
+            const dir = key === Qt.Key_Right ? 1 : -1;
+            const s = live[section];
+            if (!s.adjust || !s.adjust(at, dir))
+                index = Math.max(0, Math.min(s.count - 1, at + dir));
+        } else if (key === Qt.Key_Up || key === Qt.Key_Down)
             vertical(key === Qt.Key_Down ? 1 : -1);
     }
 

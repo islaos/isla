@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Live network, volume and Bluetooth status, reduced to glyphs, states and short text, plus volume steps.
+// Live network, volume, microphone and Bluetooth status, reduced to glyphs, states and short text, plus volume and mic steps.
 
 import QtQuick
 import Quickshell
@@ -8,6 +8,7 @@ import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
+import qs.services.audio
 import qs.services.state
 
 // Live status for the island's indicators, reduced to what the views draw:
@@ -22,6 +23,13 @@ Singleton {
     readonly property bool online: wired !== null || wifiNetwork !== null
     readonly property string networkGlyph: wired ? Theme.glyph.ethernet : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
     readonly property string networkLabel: wired ? "Wired" : (wifiNetwork ? wifiNetwork.name : "Offline")
+    // "Wired, 1 Gb/s": NetworkManager's link speed (Mb/s) when it knows it.
+    readonly property string networkCaption: {
+        const mbps = wired ? (wired.linkSpeed ?? 0) : 0;
+        if (mbps <= 0)
+            return networkLabel;
+        return networkLabel + ", " + (mbps >= 1000 ? mbps / 1000 + " Gb/s" : mbps + " Mb/s");
+    }
 
     // Audio: the default sink, tracked so its volume stays live.
     readonly property var sink: Pipewire.defaultAudioSink
@@ -34,15 +42,84 @@ Singleton {
         : Theme.glyph.volumeHigh
     readonly property string volumeLabel: !audioReady ? "No output" : muted ? "Muted" : Math.round(volume * 100) + "%"
 
-    // Moves the default sink by `steps` 5% notches, snapped to the grid
-    // and kept within 0..100%. Turning it up also unmutes.
+    // `level` moved by `steps` 5% notches, snapped to the grid. Down from
+    // over 100% (another app's boost) it steps from where it is; up it
+    // never passes 100%, or the level it already had above it.
+    function stepped(level, steps) {
+        const next = Math.round((level + 0.05 * steps) * 20) / 20;
+        return Math.max(0, Math.min(Math.max(1, level), next));
+    }
+
+    // Moves the default sink by `steps` notches. Turning it up unmutes.
     function stepVolume(steps) {
         if (!audioReady || steps === 0)
             return;
-        const next = Math.round((Math.min(1, volume) + 0.05 * steps) * 20) / 20;
-        sink.audio.volume = Math.max(0, Math.min(1, next));
+        sink.audio.volume = stepped(volume, steps);
         if (steps > 0 && muted)
             sink.audio.muted = false;
+    }
+
+    function toggleMute() {
+        if (audioReady)
+            sink.audio.muted = !muted;
+    }
+
+    // A slider's level for the default sink; moving it unmutes.
+    function setVolume(level) {
+        if (!audioReady)
+            return;
+        sink.audio.volume = Math.max(0, Math.min(1, level));
+        if (muted && level > 0)
+            sink.audio.muted = false;
+    }
+
+    // Audio in: the default source, tracked like the sink, for the mic
+    // keys, its OSD and the muted mark on the resting pill.
+    readonly property var source: Pipewire.defaultAudioSource
+    readonly property bool micReady: source !== null && source.audio !== null
+    readonly property real micVolume: micReady ? source.audio.volume : 0
+    readonly property bool micMuted: micReady && source.audio.muted
+    readonly property string micName: micReady ? (source.description || source.nickname || source.name) : "No microphone"
+    // Apps recording a microphone now. Read from startup, which keeps
+    // Captures counting from when each capture began.
+    readonly property int capturing: Captures.streams.length
+
+    // The same notches for the default source.
+    function stepMic(steps) {
+        if (!micReady || steps === 0)
+            return;
+        source.audio.volume = stepped(micVolume, steps);
+        if (steps > 0 && micMuted)
+            source.audio.muted = false;
+    }
+
+    function toggleMic() {
+        if (micReady)
+            source.audio.muted = !micMuted;
+    }
+
+    // The IPC's volume and mic keys: `action` is up, down or mute; the OSD
+    // shows even when nothing changed (already at 100%). Prints the level.
+    function volumeKey(action) {
+        if (action === "up" || action === "down")
+            stepVolume(action === "up" ? 1 : -1);
+        else if (action === "mute")
+            toggleMute();
+        else
+            return "volume is up, down or mute";
+        Osd.show("volume");
+        return volumeLabel;
+    }
+
+    function micKey(action) {
+        if (action === "up" || action === "down")
+            stepMic(action === "up" ? 1 : -1);
+        else if (action === "mute")
+            toggleMic();
+        else
+            return "mic is mute, up or down";
+        Osd.show("mic");
+        return !micReady ? "No microphone" : micMuted ? "Muted" : Math.round(micVolume * 100) + "%";
     }
 
     // Bluetooth: on/off, plus the first connected device.
@@ -56,6 +133,6 @@ Singleton {
     readonly property bool trayNeedsAttention: trayItems.some(i => i.status === Status.NeedsAttention)
 
     PwObjectTracker {
-        objects: root.sink ? [root.sink] : []
+        objects: [root.sink, root.source].filter(n => n !== null)
     }
 }

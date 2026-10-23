@@ -14,10 +14,11 @@ Activity {
     required property var deck
     required property string screenName
 
-    // The entry on screen, kept while the card fades out, and whether the
-    // panel opened it (its head then reads "Back to panel").
+    // The entry on screen, kept while the card fades out, whether the
+    // panel or the Control center opened it, and its head's back label.
     property var entry: null
     property bool fromPanel: false
+    property string backLabel: "Back to panel"
     readonly property var def: entry ? Glances.def(entry.id) : null
     readonly property GlanceCard card: loader.item as GlanceCard
 
@@ -42,6 +43,7 @@ Activity {
         if (deck.openView === "glance" && deck.openEntry) {
             entry = deck.openEntry;
             fromPanel = deck.fromPanel;
+            backLabel = deck.hub.backLabel;
         }
     }
 
@@ -79,6 +81,7 @@ Activity {
             item.screenName = view.screenName;
             item.shown = Qt.binding(() => view.shown);
             item.fromPanel = Qt.binding(() => view.fromPanel);
+            item.backLabel = Qt.binding(() => view.backLabel);
             view.card.closeRequested.connect(() => view.deck.close("card"));
         }
     }

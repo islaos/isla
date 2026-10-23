@@ -22,6 +22,11 @@ Activity {
     required property var deck
     required property string screenName
 
+    // Opened from the panel or the Control center: the head's chevron goes
+    // back there, in DeckPanel's words; opened from the pill, "" and no
+    // chevron.
+    property string backLabel: ""
+
     readonly property real contentHeight: 14 + column.implicitHeight + 12
     // Room in the island's window, under its shadow, in the island's
     // pixels (the window is at the interface size).
@@ -57,6 +62,7 @@ Activity {
     onShownChanged: {
         if (!shown)
             return;
+        backLabel = deck.fromPanel ? deck.hub.backLabel : "";
         flick.contentY = 0;
         keys.forceActiveFocus();
     }
@@ -119,6 +125,9 @@ Activity {
                         glyph: Theme.glyph.settings
                         title: "Island settings"
                         sub: "Applies to every monitor"
+                        back: view.backLabel !== ""
+                        backLabel: view.backLabel
+                        onBackRequested: view.deck.close("card")
                     }
                 }
 

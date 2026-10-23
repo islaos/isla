@@ -1,23 +1,24 @@
 pragma Singleton
 
-// Decides when the OSDs show: volume and layout changes, on the focused monitor.
+// Decides when the OSDs show: volume, microphone and layout changes, on the focused monitor.
 
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 import qs.services.demo
 import qs.services.state
 
 // The island is the session's only on-screen display. It reacts to state,
-// not to keys: whatever moved the default sink (media keys through
-// Noctalia, a scroll on the island, pavucontrol), the keyboard layout or
-// demo mode, the focused monitor's island briefly shows it, and every new
-// change restarts the clock. Track changes are the deck's track peek
-// (pill/deck/TempState), which waits for `armed` too.
+// not to keys: whatever moved the default sink or source (the volume and
+// mic keys through Isla's IPC, a scroll on the island, pavucontrol), the
+// keyboard layout or demo mode, the focused monitor's island briefly shows
+// it, and every new change restarts the clock. Track changes are the
+// deck's track peek (pill/deck/TempState), which waits for `armed` too.
 Singleton {
     id: root
 
-    // "volume", "layout", "demo", or "" when nothing is on display.
+    // "volume", "mic", "layout", "demo", or "" when nothing is on display.
     property string kind: ""
     // Output the display is on.
     property string screen: ""
@@ -44,7 +45,6 @@ Singleton {
         const focused = Hyprland.focusedMonitor;
         screen = focused ? focused.name : IslaState.primaryScreen;
         kind = what;
-        hide.interval = what === "volume" ? 1500 : what === "demo" ? 1600 : 1100;
         hide.restart();
     }
 
@@ -56,6 +56,31 @@ Singleton {
         }
         function onMutedChanged() {
             root.show("volume");
+        }
+        // Not the source's volume: WebRTC auto gain (Meet, Slack, Chrome)
+        // rewrites it all through a call. The mic keys show it themselves.
+        function onMicMutedChanged() {
+            root.show("mic");
+        }
+    }
+
+    // The layout at startup, before any switch reports one: the main
+    // keyboard's keymap (the Control center's layout chip shows its code).
+    Process {
+        running: true
+        command: ["hyprctl", "-j", "devices"]
+
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const keyboards = JSON.parse(text).keyboards ?? [];
+                    const main = keyboards.find(k => k.main) ?? keyboards[0];
+                    if (main && root.layoutName === "")
+                        root.layoutName = main.active_keymap;
+                } catch (e) {
+                    console.warn("isla: no keyboard layout from hyprctl", e);
+                }
+            }
         }
     }
 
@@ -83,9 +108,11 @@ Singleton {
         }
     }
 
+    // Every OSD holds 1.8 s from its last change (HANDOFF "OSDs").
     Timer {
         id: hide
 
+        interval: 1800
         onTriggered: root.kind = ""
     }
 

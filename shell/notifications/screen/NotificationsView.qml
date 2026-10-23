@@ -10,7 +10,8 @@ import qs.ui
 
 // Gestures SPEC 2.2 (mock `x_pending`): 420 wide, radius 34, padding 14
 // 12 12, sections 10 apart. Opened from the panel's Notifications header
-// the head has a chevron back to the panel; from the Pending glance or
+// or the Control center's Do not disturb chevron, the head has a chevron
+// back there (DeckPanel's backLabel); from the Pending glance or
 // the quick actions it has none. Up to four Pending (the rest counted
 // on the foot), then up to three of today's others, then Mark all as
 // read. A click on a row opens it and closes the island; Reply answers
@@ -21,9 +22,11 @@ Activity {
     required property var deck
     required property string screenName
 
-    // The view the deck showed before this one opened.
+    // The view the deck showed before this one opened, whether the head
+    // goes back to the panel or the Control center, and its words.
     property string lastView: ""
     property bool fromPanel: false
+    property string backLabel: "Back to panel"
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
@@ -51,6 +54,15 @@ Activity {
         keys.forceActiveFocus();
     }
 
+    // The head's chevron: back where it came from (the deck's own back
+    // when it opened from a view, else the panel it sat over).
+    function goBack() {
+        if (deck.fromPanel)
+            deck.close("card");
+        else
+            deck.openScreen("panel");
+    }
+
     name: "notifications"
     priority: 50
     wanted: deck.openView === "notifications"
@@ -71,8 +83,10 @@ Activity {
         target: view.deck
 
         function onOpenViewChanged() {
-            if (view.deck.openView === "notifications")
-                view.fromPanel = view.lastView === "panel";
+            if (view.deck.openView === "notifications") {
+                view.fromPanel = view.deck.fromPanel || view.lastView === "panel";
+                view.backLabel = view.deck.fromPanel ? view.deck.hub.backLabel : "Back to panel";
+            }
             view.lastView = view.deck.openView;
         }
     }
@@ -115,8 +129,8 @@ Activity {
                     title: "Notifications"
                     sub: view.subLine()
                     back: view.fromPanel
-                    backLabel: "Back to panel"
-                    onBackRequested: view.deck.openScreen("panel")
+                    backLabel: view.backLabel
+                    onBackRequested: view.goBack()
                 }
             }
 

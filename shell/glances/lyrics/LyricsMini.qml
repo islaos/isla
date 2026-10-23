@@ -1,4 +1,4 @@
-// The Lyrics bubble: the microphone and the current line, up to 420 wide.
+// The Lyrics bubble: the quote mark and the current line, up to 420 wide.
 import QtQuick
 import qs.apps.spotify.lyrics
 import qs.services.state
@@ -17,7 +17,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         size: 13
         color: Theme.accent
-        text: String.fromCodePoint(0xF036C)
+        text: Theme.glyph.formatQuoteOpen
     }
 
     LyricLine {

@@ -1,6 +1,7 @@
 // The Lyrics glance: the current synced lyric line in the pill and in a bubble, five lines in its card.
 import QtQuick
 import qs.glances.kit
+import qs.services.state
 import qs.services.system
 
 // Shown while the song playing has synced lyrics (Spotify only: Media
@@ -9,7 +10,7 @@ import qs.services.system
 GlanceDef {
     name: "lyrics"
     label: "Lyrics"
-    glyph: String.fromCodePoint(0xF036C)
+    glyph: Theme.glyph.formatQuoteOpen
     available: Media.lyricsAvailable
     row: Component {
         LyricsRow {}

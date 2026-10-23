@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import qs.services.state
 
 // IslaWindow registers its Deck on creation. Typed var: the Deck lives in
 // qs.pill.deck, which imports this module.
@@ -37,5 +38,61 @@ Singleton {
         const m = Hyprland.focusedMonitor;
         const d = m ? deck(m.name) : null;
         return d ?? (all.length > 0 ? all[0] : null);
+    }
+
+    // The IPC's actions on the focused island (IslaIpc).
+
+    // Super+I: the panel, as a click on Home opens it (an app view or the
+    // launcher there closes first), or closed when it is open there.
+    function toggleHome() {
+        const d = focused();
+        if (!d)
+            return;
+        if (d.openView === "panel") {
+            d.close("key");
+            return;
+        }
+        if (d.appOpen)
+            IslaState.closeApps("");
+        d.openScreen("panel");
+    }
+
+    // Closes the open view or bubble card: back to the same glance.
+    function closeOpen() {
+        const d = focused();
+        if (!d)
+            return;
+        if (d.bubbles.cardKey !== "")
+            d.bubbles.closeCard();
+        else
+            d.close("key");
+    }
+
+    // Dismisses a temporary glance on screen, else closes.
+    function dismiss() {
+        const d = focused();
+        d?.resolve();
+        if (d && d.current && d.current.kind === "temp")
+            d.temps.dismiss(d.currentKey);
+        else
+            closeOpen();
+    }
+
+    // The glance on screen into a bubble.
+    function detach() {
+        const d = focused();
+        if (d) {
+            d.resolve();
+            d.bubbles.detach(d.currentKey);
+        }
+    }
+
+    // The quick actions of the glance on screen.
+    function menu() {
+        const d = focused();
+        if (d) {
+            d.resolve();
+            d.menu.show(d.currentKey, "pill");
+        }
     }
 }

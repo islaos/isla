@@ -3,6 +3,7 @@ import QtQuick
 import qs.glances.calendar.widgets
 import qs.glances.meeting.live
 import qs.services.state
+import "../../kit/back-label.js" as BackLabel
 
 // Padding 0 6 0 2, gap 12. Title 15.5 bold, the line 12 dim tabular
 // (styled: the overlap in danger). The count column (gap 1, right
@@ -105,7 +106,7 @@ Item {
         dim: true
         // nf-md-chevron_left, or chevron_up
         glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
-        label: head.back ? "Back to panel" : "Collapse into bubble"
+        label: head.back ? BackLabel.of(head) : "Collapse into bubble"
         onClicked: head.fold()
     }
 }

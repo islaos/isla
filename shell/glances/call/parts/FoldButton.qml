@@ -1,7 +1,8 @@
-// A card's fold chevron: a 28 px round button on the fill with chevron_up in ink dim, closing the card; chevron_left, "Back to panel", with `back`.
+// A card's fold chevron: a 28 px round button on the fill with chevron_up in ink dim, closing the card; chevron_left, read as where it goes back to, with `back`.
 import QtQuick
 import qs.services.state
 import qs.ui
+import "../../kit/back-label.js" as BackLabel
 
 Rectangle {
     id: fold
@@ -17,7 +18,7 @@ Rectangle {
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
 
     Accessible.role: Accessible.Button
-    Accessible.name: fold.back ? "Back to panel" : "Close"
+    Accessible.name: fold.back ? BackLabel.of(fold) : "Close"
 
     Glyph {
         anchors.centerIn: parent

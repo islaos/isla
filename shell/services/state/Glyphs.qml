@@ -78,4 +78,22 @@ QtObject {
     readonly property string snowyRainy: String.fromCodePoint(0xF067F)
     readonly property string lightning: String.fromCodePoint(0xF0593)
     readonly property string lightningRainy: String.fromCodePoint(0xF067E)
+
+    // The Control center (control/) and the Sound page.
+    readonly property string tune: String.fromCodePoint(0xF062E)
+    readonly property string translate: String.fromCodePoint(0xF05CA)
+    readonly property string chevronLeft: String.fromCodePoint(0xF0141)
+    readonly property string chevronDown: String.fromCodePoint(0xF0140)
+    readonly property string bellOutline: String.fromCodePoint(0xF009C)
+    readonly property string themeLightDark: String.fromCodePoint(0xF050E)
+    readonly property string vpnOn: String.fromCodePoint(0xF0565)
+    readonly property string vpnOff: String.fromCodePoint(0xF099C)
+    readonly property string speaker: String.fromCodePoint(0xF04C3)
+    readonly property string speakerWireless: String.fromCodePoint(0xF071F)
+    readonly property string earbuds: String.fromCodePoint(0xF184F)
+    readonly property string microphone: String.fromCodePoint(0xF036C)
+    readonly property string microphoneOff: String.fromCodePoint(0xF036D)
+    readonly property string swapHorizontal: String.fromCodePoint(0xF04E1)
+    // Lyrics (glances/lyrics): the microphone means the microphone.
+    readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
 }

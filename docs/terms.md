@@ -58,7 +58,7 @@ not "Pin Expanded Pill"), except the product names.
 |Reply, Send reply, Sending, Sent, Not sent, Try again|reply field|
 |Mark as read, Mark all as read|notifications and Pending|
 |Mute {app} for 1 h|notification quick action|
-|Close, Back, Back to panel|card and screen heads|
+|Close, Back, Back to panel, Back to Control center|card and screen heads; a view opened from the panel or the Control center goes back there, every head reading the same words (DeckPanel's backLabel)|
 |Pending, Earlier, All read|notifications screen sections|
 |Play, Pause, Previous, Next, Like, Liked, Repeat, Shuffle|media|
 |Now playing, Up next|media card|
@@ -76,6 +76,21 @@ not "Pin Expanded Pill"), except the product names.
 |Done in 2m 14s, Finished, ready to review, Failed, N agents finished, Open the overview|finished and failed agents|
 |Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 |Add to sidebar / Remove from sidebar|Isla Files: a folder's menu adds it to the sidebar's Folders (the GTK bookmarks, shared with other file managers); a bookmark's right-click menu removes it|
+
+## Control center
+
+|Term|Use|
+|---|---|
+|Control center|the screen with the quick toggles and the system pages (Super+C); its head says "Super+C"|
+|Wi-Fi, Bluetooth, Do not disturb, VPN, Dark mode|the tiles; their state lines are "On", "Off", the network's name, "2 connected", the VPN's country, "Connecting", "Turning off"|
+|Sound, Output, Input, App volumes|the Sound page and its groups|
+|Mute, Unmute, Muted|a volume row's button and value|
+|Sound plays on {device}|the toast after choosing an output|
+|Apps that play sound show here.|App volumes with no app playing|
+|Plays on {device}, move to the next output|an app's routing chip, for screen readers|
+|Microphone muted|the microphone OSD while muted, with the device's name|
+|No output, No input, No microphone, Virtual device|missing devices, and a null device's line|
+|In use, {app} is using the microphone, Since {time}, Mute, Unmute, Microphone muted for every app|the Control center's "In use" group: an app recording a microphone; Mute mutes the microphone for every app, its toast says so|
 
 ## Settings rows
 

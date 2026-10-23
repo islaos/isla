@@ -1,0 +1,110 @@
+pragma ComponentBehavior: Bound
+
+// The Control center's Sound page: the output and input with their pick lists, volumes and the input level, then each app's volume and output.
+import QtQuick
+import Quickshell.Services.Pipewire
+import qs.control.parts
+import qs.control.sound
+import qs.services.audio
+import qs.services.state
+
+// HANDOFF "Sound page". Head: back (to the front, or to the panel when it
+// opened here), "Sound", the output's name, and a `tune` round button to
+// the front. Every node it shows is tracked while it is on screen (their
+// volumes read 0 otherwise); none once it is gone. "More settings" joins
+// with the Settings app (slice 15).
+ControlPage {
+    id: page
+
+    title: "Sound"
+    sub: Audio.output ? Audio.name(Audio.output) : "No output"
+    trailing: Component {
+        RoundButton {
+            label: "Control center"
+            glyph: Theme.glyph.tune
+            onClicked: page.view.front()
+        }
+    }
+    sections: [
+        view.keys.group("output", outGroup.stops, 1, i => outGroup.activate(i), (i, dir) => outGroup.adjust(i, dir)),
+        view.keys.group("input", inGroup.stops, 1, i => inGroup.activate(i), (i, dir) => inGroup.adjust(i, dir)),
+        view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir))
+    ]
+
+    function pressApp(i) {
+        const a = apps.itemAt(Math.floor(i / 2)) as AppStream;
+        if (a && i % 2 === 1)
+            a.cycle();
+    }
+
+    function adjustApp(i, dir) {
+        const a = apps.itemAt(Math.floor(i / 2)) as AppStream;
+        if (!a || i % 2 === 1)
+            return false;
+        a.step(dir);
+        return true;
+    }
+
+    PwObjectTracker {
+        objects: Audio.outputs.concat(Audio.inputs, Audio.streams)
+    }
+
+    DeviceGroup {
+        id: outGroup
+
+        view: page.view
+        shown: page.shown
+        delay: 80
+        focusIndex: page.view.keys.indexIn("output")
+    }
+
+    DeviceGroup {
+        id: inGroup
+
+        view: page.view
+        input: true
+        shown: page.shown
+        delay: 120
+        focusIndex: page.view.keys.indexIn("input")
+    }
+
+    Group {
+        shown: page.shown
+        delay: 160
+
+        Caption {
+            text: "App volumes"
+        }
+
+        Repeater {
+            id: apps
+
+            model: Audio.streams
+
+            delegate: AppStream {
+                required property var modelData
+                required property int index
+
+                readonly property int stop: page.view.keys.indexIn("apps") - index * 2
+
+                stream: modelData
+                focusIndex: stop === 0 || stop === 1 ? stop : -1
+            }
+        }
+
+        Text {
+            x: 12
+            width: parent.width - 24
+            visible: Audio.streams.length === 0
+            topPadding: 8
+            bottomPadding: 12
+            wrapMode: Text.WordWrap
+            lineHeight: 1.5
+            text: "Apps that play sound show here."
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(13)
+            color: Theme.inkDim
+            renderType: Theme.textRendering
+        }
+    }
+}

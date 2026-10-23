@@ -11,7 +11,8 @@ import qs.ui.motion
 // lights to ink on hover, fill press when pressed), `faint` (ink faint at
 // rest: something unavailable), `toggled` (accent glyph and a 4 px accent
 // dot, no fill), `lit` (accent glyph only), `solid` (the ink disc with a
-// glyph of the sheet: the one play button). `available: false` fades it to 34% and
+// glyph of the sheet: the one play button; hovered, a 2 px fill hover ring
+// shows around it, never a size change). `available: false` fades it to 34% and
 // ignores the pointer. With keyboard focus, Enter and Space click it; put a
 // FocusRing inside to show that focus.
 Item {
@@ -87,7 +88,7 @@ Item {
         anchors.fill: parent
         radius: width / 2
         color: button.faceColor()
-        scale: mouse.pressed ? 0.92 : (button.solid && button.hovered ? 1.04 : 1)
+        scale: mouse.pressed ? 0.92 : 1
 
         Behavior on color {
             ColorAnimation {
@@ -131,6 +132,25 @@ Item {
             radius: 2
             color: Theme.accent
             visible: button.toggled
+        }
+    }
+
+    // The solid disc's hover: colour only, just outside the face.
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -2
+        radius: width / 2
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.fillHover
+        visible: button.solid
+        opacity: button.hovered ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.reducedMotion ? 0 : 120
+                easing.type: Easing.OutCubic
+            }
         }
     }
 

@@ -5,6 +5,7 @@ import qs.glances.calendar.widgets
 import qs.services.calendar
 import qs.services.state
 import "../widgets/fmt.js" as Fmt
+import "../../kit/back-label.js" as BackLabel
 
 // 50 tall, padding 0 4, gap 12: tile 46 x 50 radius 14 (weekday 10.5 bold
 // danger caps, day 22 bold on a 24 px line), date 17 bold, line 13 ink dim,
@@ -100,7 +101,7 @@ Item {
             dim: true
             // nf-md-chevron_left, or chevron_up
             glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
-            label: head.back ? "Back to panel" : "Collapse into the bubble"
+            label: head.back ? BackLabel.of(head) : "Collapse into the bubble"
             onClicked: head.closeRequested()
         }
     }

@@ -1,4 +1,4 @@
-// Home's status glyphs: network, volume (the wheel over it steps the volume), Bluetooth, and in the full rest pill the tray and Do not disturb.
+// Home's status glyphs: network, volume (the wheel over it steps the volume), Bluetooth, and in the full rest pill the tray, Do not disturb and the muted microphone.
 import QtQuick
 import qs.services.state
 import qs.services.system
@@ -49,5 +49,11 @@ Row {
         visible: status.full && IslaState.dnd
         color: Theme.inkDim
         text: Theme.glyph.bellOff
+    }
+    Glyph {
+        size: 13
+        visible: status.full && SystemStatus.micMuted
+        color: Theme.danger
+        text: Theme.glyph.microphoneOff
     }
 }

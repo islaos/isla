@@ -1,4 +1,4 @@
-// The Lyrics row in the pill: the microphone and the current line, rolling as the song goes.
+// The Lyrics row in the pill: the quote mark and the current line, rolling as the song goes.
 import QtQuick
 import qs.apps.spotify.lyrics
 import qs.glances.kit
@@ -20,7 +20,7 @@ GlanceRow {
         anchors.verticalCenter: parent.verticalCenter
         size: 15
         color: Theme.accent
-        text: String.fromCodePoint(0xF036C)
+        text: Theme.glyph.formatQuoteOpen
     }
 
     LyricLine {

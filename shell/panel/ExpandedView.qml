@@ -3,17 +3,19 @@ import QtQuick
 import qs.notifications
 import qs.panel.hub
 import qs.pill
+import qs.services.island
 import qs.services.system
 import qs.services.state
 import qs.ui
 
 // The panel a click on Home (or Super+I) opens. The time grows where the
 // compact clock sat in spirit, with the weather beside it; the status trio
-// becomes buttons into Noctalia's control center. Below, inset sections
-// concentric with the pill stack up: what is live or just arrived (a call,
-// agents at work, a running timer, a notification), what is playing, a
-// tile per glance (the pill only carries what is live), the island's own
-// apps, the tray with the tools at its end, and the latest notifications.
+// becomes buttons into the Control center, each at its page. Below, inset
+// sections concentric with the pill stack up: what is live or just
+// arrived (a call, agents at work, a running timer, a notification), what
+// is playing, a tile per glance (the pill only carries what is live), the
+// island's own apps, the tray with the tools at its end, and the latest
+// notifications.
 // A glance tile or live chip opens that glance's card, which closes back
 // here. Keys: Tab between sections, arrows inside, Enter opens, Esc closes.
 Activity {
@@ -166,6 +168,7 @@ Activity {
             id: buttons
 
             focusIndex: keys.indexIn("status")
+            onPageRequested: page => expanded.deck.hub.run(() => ControlCenter.open(expanded.deck, page))
         }
     }
 

@@ -39,12 +39,14 @@ Item {
     property bool localMove: false
 
     // The open view: "" (none), "glance" (openEntry's card), "panel",
-    // "notifications", "settings" or "notification" (a banner).
+    // "notifications", "settings", "control" (the Control center, its page
+    // through ControlCenter) or "notification" (a banner).
     property string openView: ""
     property var openEntry: null
     readonly property string openKey: openEntry ? openEntry.key : ""
-    // The open glance card came from the panel (Home's hub): its own
-    // close, Esc and Super+Alt+Up go back to the panel.
+    // The open view came from the panel (Home's hub) or another view
+    // through hub.run (the Control center): its own close, Esc, a push
+    // and Super+Alt+Up go back there (hub.back).
     property bool fromPanel: false
     // This island's panel view (ExpandedView), for the dev hooks.
     property Item panel: null
@@ -251,7 +253,7 @@ Item {
     }
 
     // Opens a view that is not a glance card: "panel", "notifications",
-    // "settings" or "notification".
+    // "settings", "control" or "notification".
     function openScreen(view, entry) {
         prepareOpen();
         openEntry = entry ?? current;
@@ -269,15 +271,15 @@ Item {
             bubbles.closeCard();
     }
 
-    // Back to the same glance with the shrinking pairs. A view the panel
-    // opened goes back to the panel on its own close, Esc, a push or the
-    // key; a click outside, an app opening or the view's source going away
-    // close the island as before.
+    // Back to the same glance with the shrinking pairs. A view opened from
+    // the panel or the Control center goes back there on its own close,
+    // Esc, a push or the key; a click outside, an app opening or the view's
+    // source going away close the island as before.
     function close(how) {
         if (openView === "")
             return;
         if (fromPanel && ["card", "esc", "push", "key"].includes(how)) {
-            openScreen("panel");
+            hub.back();
             return;
         }
         const was = openView;

@@ -66,16 +66,31 @@ Scope {
         // opens it (an app view or the launcher there closes first), or
         // closed when it is already open there.
         function toggleHome(): void {
-            const d = Decks.focused();
-            if (!d)
-                return;
-            if (d.openView === "panel") {
-                d.close("key");
-                return;
-            }
-            if (d.appOpen)
-                IslaState.closeApps("");
-            d.openScreen("panel");
+            Decks.toggleHome();
+        }
+
+        // Super+C: the Control center on the focused monitor, or closed
+        // where it is open. openControl opens it at a page ("sound"; one
+        // it does not have yet opens its front).
+        function toggleControl(): void {
+            ControlCenter.toggle(Decks.focused());
+        }
+
+        function openControl(page: string): void {
+            ControlCenter.open(Decks.focused(), page);
+        }
+
+        // The volume keys (XF86AudioRaiseVolume, LowerVolume, Mute):
+        // `action` is up, down or mute, on the default output, with its
+        // OSD. Prints the volume ("62%", "Muted") or the usage.
+        function volume(action: string): string {
+            return SystemStatus.volumeKey(action);
+        }
+
+        // The microphone keys (XF86AudioMicMute): `action` is mute, up or
+        // down, on the default input, with its OSD.
+        function mic(action: string): string {
+            return SystemStatus.micKey(action);
         }
 
         // Super+Alt+= / Super+Alt+- / Super+Alt+0: the interface size, a
@@ -111,23 +126,12 @@ Scope {
 
         // Closes the open view or bubble card: back to the same glance.
         function glanceClose(): void {
-            const d = Decks.focused();
-            if (!d)
-                return;
-            if (d.bubbles.cardKey !== "")
-                d.bubbles.closeCard();
-            else
-                d.close("key");
+            Decks.closeOpen();
         }
 
         // Super+Alt+Up: dismisses a temporary glance, else closes.
         function glanceDismiss(): void {
-            const d = Decks.focused();
-            d?.resolve();
-            if (d && d.current && d.current.kind === "temp")
-                d.temps.dismiss(d.currentKey);
-            else
-                glanceClose();
+            Decks.dismiss();
         }
 
         // Super+Alt+Home: Home, crossfading.
@@ -142,20 +146,12 @@ Scope {
 
         // Super+Alt+B: the glance on screen into a bubble.
         function glanceDetach(): void {
-            const d = Decks.focused();
-            if (d) {
-                d.resolve();
-                d.bubbles.detach(d.currentKey);
-            }
+            Decks.detach();
         }
 
         // Shift+F10 / Menu: the quick actions of the glance on screen.
         function glanceMenu(): void {
-            const d = Decks.focused();
-            if (d) {
-                d.resolve();
-                d.menu.show(d.currentKey, "pill");
-            }
+            Decks.menu();
         }
 
         // The Spotify app view on the focused monitor.

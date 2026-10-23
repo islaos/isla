@@ -1,4 +1,4 @@
-// Dev IPC (target isladevpanel): opens the panel, the notifications screen or the island settings on a monitor's deck, reports the hub, fakes their data.
+// Dev IPC (target isladevpanel): opens the panel, the notifications screen, the island settings or the Control center on a monitor's deck, reports the hub, fakes their data.
 import QtQuick
 import Quickshell.Io
 import qs.apps.spotify
@@ -23,7 +23,9 @@ import qs.services.island
 // notification rows. `tile(screen, name)` opens a glance from the hub as
 // a click on its tile does, `chip(screen, key)` a live strip entry (a
 // carousel key: "call", "notif:1", "timer") as a click on its chip
-// ("ok", "no deck", "no glance", "no chip").
+// ("ok", "no deck", "no glance", "no chip"). `control(screen, page)`
+// opens the Control center at `page` as the panel's status buttons do
+// (from the panel when it is open), "ok" or "no deck".
 IpcHandler {
     target: "isladevpanel"
 
@@ -42,6 +44,17 @@ IpcHandler {
         if (!d)
             return "no deck";
         d.close("ipc");
+        return "ok";
+    }
+
+    function control(screen: string, page: string): string {
+        const d = Decks.deck(screen);
+        if (!d)
+            return "no deck";
+        if (d.openView === "panel")
+            d.hub.run(() => ControlCenter.open(d, page));
+        else
+            ControlCenter.open(d, page);
         return "ok";
     }
 

@@ -48,6 +48,8 @@ Item {
     property bool fromPanel: false
     // This island's panel view (ExpandedView), for the dev hooks.
     property Item panel: null
+    // The pill's wheel (PillWheel): resolve() settles its pending scrub.
+    property var wheel: null
     // An app view, the launcher or the share picker is up (the window).
     property bool appOpen: false
     // SPEC 2.5: a view, an app, a bubble card, edit mode or the menu.
@@ -179,10 +181,12 @@ Item {
             jump(i, ms);
     }
 
-    // The position came to rest: a new current glance is announced and,
-    // with IslaState.sync "sync", mirrored on the other monitors.
-    function settle() {
-        const i = clampIndex(Math.round(pos.value));
+    // The position came to rest (or resolve() committed its target `at`):
+    // a new current glance is announced and, with IslaState.sync "sync",
+    // mirrored on the other monitors. Once per glance: the rest after an
+    // early commit finds it current already.
+    function settle(at) {
+        const i = clampIndex(at ?? Math.round(pos.value));
         if (i === index || i < 0)
             return;
         const from = current;
@@ -208,10 +212,24 @@ Item {
         go(i);
     }
 
+    // An action on the glance on screen, taken while the pill pages, acts
+    // on the glance it is heading to: a pending wheel scrub settles now,
+    // and the pager's target becomes current while the spring finishes. A
+    // sideways drag's fractional target is no glance yet: left alone.
+    function resolve() {
+        if (wheel)
+            wheel.resolve();
+        if (Number.isInteger(pos.target))
+            settle(pos.target);
+    }
+
     // Click or Enter on the current glance.
     function activate(how) {
+        if (openView !== "")
+            return;
+        resolve();
         const e = current;
-        if (!e || openView !== "")
+        if (!e)
             return;
         menu.hide();
         const d = defOf(e);

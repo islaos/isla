@@ -1,4 +1,4 @@
-// Dev IPC (target isladevinput): opens the quick actions card and drives edit mode on a monitor's island, for scene scripts.
+// Dev IPC (target isladevinput): opens the quick actions card, drives edit mode and scrubs the wheel on a monitor's island, for scene scripts.
 import QtQuick
 import Quickshell.Io
 import qs.services.island
@@ -12,6 +12,9 @@ import qs.services.island
 // - editToggle(screen, name): the chip's eye (Show in pill / Home only);
 //   returns the working pill set.
 // - editDone(screen): Pronto (applies and leaves).
+// - wheel(screen, px): a touchpad's pixel stream, space separated deltas
+//   (positive pages forward) fed to the pill's wheel at once; it settles
+//   150 ms after, as after a real stream. The sandbox only sends notches.
 IpcHandler {
     target: "isladevinput"
 
@@ -19,6 +22,7 @@ IpcHandler {
         const d = Decks.deck(screen);
         if (!d)
             return "no deck";
+        d.resolve();
         d.menu.show(key || d.currentKey, "pill", "key");
         return d.menu.open ? "ok" : "refused";
     }
@@ -60,6 +64,15 @@ IpcHandler {
         if (!d)
             return "no deck";
         d.edit.exit(true);
+        return "ok";
+    }
+
+    function wheel(screen: string, px: string): string {
+        const d = Decks.deck(screen);
+        if (!d || !d.wheel)
+            return "no deck";
+        for (const p of px.split(/\s+/).filter(s => s !== ""))
+            d.wheel.scrub(Number(p));
         return "ok";
     }
 }

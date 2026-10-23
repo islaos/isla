@@ -52,6 +52,14 @@ MouseArea {
         longPress.stop();
         deck.menu.hide();
         deck.pos.velocity = 0;
+        // Down and up act on the glance the pill is heading to; a wheel
+        // scrub that resolve() settles let go of the gesture flag the
+        // press still holds.
+        if (down.axis === "down" || down.axis === "up") {
+            deck.resolve();
+            deck.gesture = true;
+            down.key = deck.currentKey;
+        }
         if (down.axis !== "down")
             return;
         const b = deck.bubbles;
@@ -151,8 +159,10 @@ MouseArea {
         }
         if (mouse.button === Qt.MiddleButton)
             return d.jumpTo("home");
-        if (mouse.button === Qt.RightButton)
+        if (mouse.button === Qt.RightButton) {
+            d.resolve();
             return d.menu.show(d.currentKey, "pill", "pointer");
+        }
         begin(mouse);
     }
 

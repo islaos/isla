@@ -123,6 +123,7 @@ Scope {
         // Super+Alt+Up: dismisses a temporary glance, else closes.
         function glanceDismiss(): void {
             const d = Decks.focused();
+            d?.resolve();
             if (d && d.current && d.current.kind === "temp")
                 d.temps.dismiss(d.currentKey);
             else
@@ -142,15 +143,19 @@ Scope {
         // Super+Alt+B: the glance on screen into a bubble.
         function glanceDetach(): void {
             const d = Decks.focused();
-            if (d)
+            if (d) {
+                d.resolve();
                 d.bubbles.detach(d.currentKey);
+            }
         }
 
         // Shift+F10 / Menu: the quick actions of the glance on screen.
         function glanceMenu(): void {
             const d = Decks.focused();
-            if (d)
+            if (d) {
+                d.resolve();
                 d.menu.show(d.currentKey, "pill");
+            }
         }
 
         // The Spotify app view on the focused monitor.

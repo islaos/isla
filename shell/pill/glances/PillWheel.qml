@@ -48,6 +48,21 @@ MouseArea {
         settle.restart();
     }
 
+    // Settles a scrub in progress now, as its timer would: on the nearest
+    // glance, at most one from where it started. Deck.resolve calls it
+    // before an action reads the glance on screen.
+    function resolve() {
+        const s = _scrub;
+        settle.stop();
+        _scrub = null;
+        if (!s)
+            return;
+        deck.gesture = false;
+        const base = Math.round(s.p);
+        deck.go(Math.max(base - 1, Math.min(base + 1, Math.round(deck.pos.value))));
+    }
+
+    Component.onCompleted: deck.wheel = wheel
     onWheel: w => {
         const horizontal = Math.abs(w.angleDelta.x) > Math.abs(w.angleDelta.y);
         const angle = horizontal ? w.angleDelta.x : w.angleDelta.y;
@@ -65,14 +80,6 @@ MouseArea {
         id: settle
 
         interval: G.T.wheelSettle
-        onTriggered: {
-            const s = wheel._scrub;
-            wheel._scrub = null;
-            wheel.deck.gesture = false;
-            if (!s)
-                return;
-            const base = Math.round(s.p);
-            wheel.deck.go(Math.max(base - 1, Math.min(base + 1, Math.round(wheel.deck.pos.value))));
-        }
+        onTriggered: wheel.resolve()
     }
 }

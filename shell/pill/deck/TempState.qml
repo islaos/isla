@@ -3,6 +3,7 @@ import QtQuick
 import qs.services.island
 import qs.services.state
 import qs.services.system
+import qs.pill.deck.temps
 
 // SPEC 2.4 and 3: temporary entries { key, id, kind: "temp", data, after,
 // dwell, spoken } join the carousel right after the glance on screen when
@@ -37,6 +38,11 @@ QtObject {
             notification: 5000,
             peek: 3000
         })
+
+    // Keeping or dropping the temps the pager pages away from.
+    readonly property TempPaging paging: TempPaging {
+        temps: temps
+    }
 
     function has(key) {
         return list.some(e => e.key === key);
@@ -103,6 +109,7 @@ QtObject {
         leaving = {};
         elapsed = {};
         list = [];
+        paging.away = [];
     }
 
     // Paged away or run out off screen: a notification is kept in
@@ -226,25 +233,6 @@ QtObject {
         clock++;
     }
 
-    // The pager settled on a new glance. An arrival is announced by its
-    // content, not its place in the carousel.
-    function paged(to, from) {
-        const stacked = arriving !== "" && to !== null && to.key === arriving;
-        arriving = "";
-        if (stacked && to.spoken)
-            deck.say(to.spoken);
-        if (!from || from.kind !== "temp" || !has(from.key))
-            return;
-        if (leaving[from.key])
-            drop(from.key, leaving[from.key]);
-        else if (stacked)
-            return;
-        else if (from.id === "notification")
-            keep(from.key);
-        else if (from.id === "peek")
-            drop(from.key, "away");
-    }
-
     // The track changed: a 3 s peek (unless the setting is off). `data`
     // ({ title, artist, art }) stands in for Media (dev fakes).
     function peek(data) {
@@ -284,14 +272,6 @@ QtObject {
                     data: null
                 })
         });
-    }
-
-    property Connections pagerHook: Connections {
-        target: temps.deck
-
-        function onChanged(entry, from) {
-            temps.paged(entry, from);
-        }
     }
 
     property Connections mediaHook: Connections {

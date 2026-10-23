@@ -6,6 +6,7 @@ import qs.apps.calendar.view.kit
 import qs.apps.calendar.view.rows
 import qs.services.state
 import qs.services.system
+import qs.ui.motion
 import "search-marks.js" as Marks
 import "../kit/glyphs.js" as G
 
@@ -52,6 +53,8 @@ Item {
         title: "Nothing for \"" + search.view.search.trim() + "\""
         text: "Search covers the visible calendars, 2 weeks back and 6 ahead."
     }
+
+    MotionPane {}
 
     Flickable {
         id: scroller

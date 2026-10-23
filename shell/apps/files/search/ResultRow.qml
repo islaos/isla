@@ -4,6 +4,7 @@ import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
+import qs.ui.motion
 import "search-text.js" as SearchText
 
 Item {
@@ -57,7 +58,7 @@ Item {
         anchors.topMargin: 1
         anchors.bottomMargin: 1
         radius: 14
-        color: row.lit ? Theme.selected : (hitMouse.containsMouse ? Theme.hover : "transparent")
+        color: row.lit ? Theme.selected : (hitMouse.hot ? Theme.hover : "transparent")
 
         FileThumb {
             id: thumb
@@ -136,11 +137,10 @@ Item {
             renderType: Theme.textRendering
         }
 
-        MouseArea {
+        MotionArea {
             id: hitMouse
 
             anchors.fill: parent
-            hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: {
                 row.finder.pick(row.modelData.n);

@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Widgets
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 Item {
     id: row
@@ -116,13 +117,10 @@ Item {
         }
     }
 
-    MouseArea {
+    MotionArea {
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        // Only real pointer motion selects, so a list scrolling
-        // under a resting cursor doesn't steal the selection.
-        onPositionChanged: row.hovered()
+        onMoved: row.hovered()
         onClicked: row.clicked()
     }
 }

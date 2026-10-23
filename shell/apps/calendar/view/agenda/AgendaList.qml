@@ -7,6 +7,7 @@ import qs.apps.calendar.view.kit
 import qs.apps.calendar.view.rows
 import qs.services.state
 import qs.services.system
+import qs.ui.motion
 import "agenda-items.js" as Items
 import "../calendar-days.js" as Days
 
@@ -126,6 +127,10 @@ ListView {
     cacheBuffer: 100000
     model: items
     onContentYChanged: sticky()
+
+    MotionPane {
+        parent: list
+    }
 
     delegate: Loader {
         id: slot

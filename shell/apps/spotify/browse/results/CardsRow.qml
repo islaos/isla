@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import qs.services.state
+import qs.ui.motion
 
 // 150 tall; cards 96 wide, 12 apart, from x 8. The pointer lifts a card's
 // cover 2 px with a shadow. A click hands the card to `picked`.
@@ -29,7 +30,7 @@ Item {
 
                 required property var modelData
 
-                readonly property bool hovered: mouse.containsMouse
+                readonly property bool hovered: mouse.hot
 
                 width: 96
                 height: 140
@@ -101,11 +102,10 @@ Item {
                     }
                 }
 
-                MouseArea {
+                MotionArea {
                     id: mouse
 
                     anchors.fill: parent
-                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: cards.picked(card.modelData)
                 }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 // Find's result list: hits under group headers, or a line saying why there are none.
 import QtQuick
 import qs.services.state
+import qs.ui.motion
 
 ListView {
     id: list
@@ -19,6 +20,10 @@ ListView {
         finder: list.finder
         width: list.width
         onFocusRequested: list.focusRequested()
+    }
+
+    MotionPane {
+        parent: list
     }
 
     Text {

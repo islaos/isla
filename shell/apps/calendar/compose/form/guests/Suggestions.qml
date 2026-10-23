@@ -4,6 +4,7 @@ import QtQuick
 import qs.apps.calendar.compose.kit
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 import "../../glyphs.js" as G
 
 Rectangle {
@@ -93,7 +94,7 @@ Rectangle {
 
         height: Math.max(38, texts.implicitHeight + 8)
         radius: 10
-        color: lit || mouse.containsMouse ? Theme.fillHover : "transparent"
+        color: lit || mouse.hot ? Theme.fillHover : "transparent"
 
         Avatar {
             id: avatar
@@ -141,11 +142,10 @@ Rectangle {
                 renderType: Theme.textRendering
             }
         }
-        MouseArea {
+        MotionArea {
             id: mouse
 
             anchors.fill: parent
-            hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: row.clicked()
         }

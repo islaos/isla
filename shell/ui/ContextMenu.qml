@@ -181,7 +181,11 @@ Item {
             zoom: menu.zoom
             width: main.px(menu.panelWidth)
             items: menu.items
-            onEntered: i => menu.openSub(i)
+            // Moving along an open submenu's row keeps its rows and selection.
+            onEntered: i => {
+                if (i !== menu.subFor)
+                    menu.openSub(i);
+            }
             onTriggered: i => menu.trigger(main, i)
         }
 

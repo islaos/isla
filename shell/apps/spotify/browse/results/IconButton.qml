@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // Quiet: no fill at rest and a dim glyph; the pointer brings a fill and ink.
 // Solid: an ink disc with a sheet glyph (one per surface: the play action).
@@ -62,11 +63,10 @@ Item {
         }
     }
 
-    MouseArea {
+    MotionArea {
         id: mouse
 
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: button.clicked()
     }

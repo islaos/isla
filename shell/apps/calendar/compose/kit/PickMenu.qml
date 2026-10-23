@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // Rows are plain objects:
 //   { text, dot, glyph, tag, checked, hint, enabled, danger, action }
@@ -65,7 +66,8 @@ Rectangle {
     Component.onCompleted: Qt.callLater(reveal)
     onRowsChanged: Qt.callLater(reveal)
 
-    MouseArea {
+    // Also records hover over headers, separators and disabled rows (MotionPane).
+    MotionArea {
         anchors.fill: parent
         acceptedButtons: Qt.AllButtons
         onWheel: wheel => wheel.accepted = true

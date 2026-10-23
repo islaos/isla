@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.calendar
 import qs.apps.calendar.view.kit
 import qs.services.state
+import qs.ui.motion
 import "../../core/dates.js" as Dates
 import "../calendar-days.js" as Days
 import "../kit/glyphs.js" as G
@@ -27,7 +28,7 @@ Rectangle {
     // 46 (all day 36), taller when the text size grows.
     height: Math.max(ev.allDay ? 36 : 46, textColumn.implicitHeight + 6, timeColumn.implicitHeight + 8)
     radius: 14
-    color: selected ? Theme.fillHover : mouse.containsMouse ? Theme.fill : "transparent"
+    color: selected ? Theme.fillHover : mouse.hot ? Theme.fill : "transparent"
     border.width: ev.invite ? 1 : 0
     border.color: Qt.alpha(Theme.accent, 0.42)
     opacity: past && !searchRow ? 0.45 : 1
@@ -36,11 +37,10 @@ Rectangle {
         id: clock
     }
 
-    MouseArea {
+    MotionArea {
         id: mouse
 
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: row.clicked()
     }

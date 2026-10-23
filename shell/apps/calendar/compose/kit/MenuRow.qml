@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 Item {
     id: item
@@ -159,12 +160,11 @@ Item {
         }
     }
 
-    MouseArea {
+    MotionArea {
         anchors.fill: parent
         enabled: !item.header && !item.separator && !item.foot && !item.off
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onEntered: item.hover()
+        onMoved: item.hover()
         onClicked: item.pick()
     }
 }

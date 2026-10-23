@@ -4,6 +4,7 @@ import QtQuick.Effects
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 // 48 tall: art 40 at x 8 (or the track number), title 14 and subtitle 12.5
 // at x 60, the trail at the right. The list draws the highlight; the row
@@ -115,13 +116,10 @@ Item {
         }
     }
 
-    MouseArea {
+    MotionArea {
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        // Only real pointer motion selects, so a list scrolling under a
-        // resting pointer does not steal the selection.
-        onPositionChanged: item.hovered(item.index)
+        onMoved: item.hovered(item.index)
         onClicked: item.picked(item.index)
     }
 

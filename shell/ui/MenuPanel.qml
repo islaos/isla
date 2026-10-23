@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import qs.services.state
+import qs.ui.motion
 
 // One column of a ContextMenu. Items are plain objects:
 //   { text, glyph, shortcut, danger, enabled, checked, action, sub }
@@ -77,6 +78,7 @@ Rectangle {
         offset.y: 12
         color: Theme.shadow
     }
+    MotionPane {}
 
     Column {
         id: column
@@ -166,12 +168,11 @@ Rectangle {
                     }
                 }
 
-                MouseArea {
+                MotionArea {
                     anchors.fill: parent
-                    hoverEnabled: true
                     enabled: panel.selectable(row.index)
                     cursorShape: Qt.PointingHandCursor
-                    onEntered: {
+                    onMoved: {
                         panel.current = row.index;
                         panel.entered(row.index);
                     }

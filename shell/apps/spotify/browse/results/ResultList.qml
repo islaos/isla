@@ -6,6 +6,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 import "../selection.js" as Selection
 
 // One list of typed rows (headers 32, heroes 128, card rows 150, notes 84,
@@ -200,6 +201,7 @@ Item {
     HoverHandler {
         onHoveredChanged: if (!hovered) pane.pointerLeft()
     }
+    MotionPane {}
 
     Item {
         id: content

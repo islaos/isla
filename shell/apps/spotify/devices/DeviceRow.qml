@@ -4,6 +4,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.ui.motion
 
 Item {
     id: row
@@ -132,12 +133,10 @@ Item {
         }
     }
 
-    MouseArea {
+    MotionArea {
         anchors.fill: parent
-        hoverEnabled: true
         cursorShape: row.device.isRestricted ? Qt.ArrowCursor : Qt.PointingHandCursor
-        onPositionChanged: row.hovered()
-        onEntered: row.hovered()
+        onMoved: row.hovered()
         onClicked: row.picked()
     }
 }

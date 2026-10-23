@@ -33,4 +33,12 @@ GlanceDef {
     function actions(entry) {
         return Actions.rows(Calendar, CalGlyph, AgendaClock.now);
     }
+
+    // The hub tile: the event the mini counts down to or runs, or the
+    // glance's own line for a free day ("Nothing today", "Free the rest of
+    // the day"), "Connect account" signed out, "syncing…" while loading.
+    function hubText(entry) {
+        const m = Glance.glance(Calendar, AgendaClock.now);
+        return m.mode === "signedOut" ? m.when : m.mode === "loading" ? m.rest : m.title;
+    }
 }

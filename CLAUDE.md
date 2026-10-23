@@ -13,8 +13,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |---|---|
 |`shell/`|the Quickshell config; `shell.qml` is the entrypoint|
 |`shell/pill/`|the island window and the Activity priority machinery; `deck/` is each monitor's state machine (carousel, open view, idle return, bubbles, temporary glances, menu, edit), `glances/` the pager with its input and dots, `bubbles/`, `menu/` and `edit/` what hangs around the pill|
-|`shell/glances/`|the carousel's glances, one folder per kind (`home`, `agents`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `vpn`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
-|`shell/panel/`|the panel a click on Home opens (ExpandedView) and its dock, media card and tray menu|
+|`shell/glances/`|the glances, one folder per kind (`home`, `agents`, `calendar`, `timer`, `media`, `lyrics`, `weather`, `vpn`, `notification`, `peek`, `pending`, `call`, `meeting`), each a GlanceDef with its row, bubble mini, card and quick actions; the pill's carousel shows Home, live and temporary glances, Pending and the ones put in the pill (`glancePill`), the panel's hub all of them; `kit/` the base types, `parts/` shared card parts, `Glances.qml` the registry|
+|`shell/panel/`|the panel a click on Home or Super+I opens (ExpandedView), Isla's hub: header, status, media card, tray and tray menu; `hub/` its live strip, glance tiles, app grid, tools and keyboard navigation|
 |`shell/settings/`|the island settings card (Island settings)|
 |`shell/osd/`, `shell/launcher/`, `shell/notifications/`|the volume and layout OSDs, the app launcher, notifications (service, banner, history)|
 |`shell/share/`|the screen share picker the portal asks through `isla-share-picker` (SharePicker request state, SharePickerView and its parts)|
@@ -45,6 +45,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/vpn/`|`fake-nordvpn.sh`, a stand-in for the `nordvpn` CLI so sandbox tests never touch the real VPN (`docs/sandbox.md`)|
+|`tools/tray/`|`fake_tray.py`, fake tray apps on the sandbox's bus, to fill the panel's tray row (`docs/sandbox.md`)|
 |`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, in the sandbox (`docs/sandbox.md`)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|

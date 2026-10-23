@@ -23,6 +23,7 @@ CardBody {
             art: Media.art
             title: Media.title
             sub: (Media.artist ? Media.artist + ", " : "") + "synced lyrics"
+            back: card.fromPanel
             onFold: card.closeRequested()
         }
     }

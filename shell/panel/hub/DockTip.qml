@@ -1,9 +1,9 @@
-// The dock's tooltip: the hovered button's name and keybind, over the dock and centred on the button.
+// A hub row's tooltip: the hovered button's name and keybind, over the row and centred on the button.
 import QtQuick
 import qs.services.state
 
 // `target` carries `tipTitle` and `tipHint`; the tooltip stays inside
-// its parent (the dock) and slides between buttons while shown. The tip
+// its parent (HoverTip, over the row) and slides between buttons while shown. The tip
 // chip, inverse in both modes, so it floats clear of the dock.
 Rectangle {
     id: tip

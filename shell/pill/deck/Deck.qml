@@ -7,14 +7,13 @@ import qs.glances.kit
 import qs.services.island
 import qs.services.state
 import qs.ui
-import "compose.js" as Compose
 
 // Per monitor (gestures SPEC 2): the carousel `entries` ({ key, id, kind,
 // data }), the pager position `pos` (a fractional index), Home's
 // `awake` and `upper` layer, and the open view. Sub-objects own the rest:
-// `home` (Home's forms, rest, pin), `idle` (rest return, hover
-// expansion, workspace flash), `bubbles`, `temps` (temporary glances),
-// `menu` (quick actions) and `edit`.
+// `carousel` (composing the entries), `home` (Home's forms, rest, pin),
+// `idle` (rest return, hover expansion, workspace flash), `bubbles`,
+// `temps` (temporary glances), `menu` (quick actions) and `edit`.
 Item {
     id: deck
 
@@ -44,6 +43,11 @@ Item {
     property string openView: ""
     property var openEntry: null
     readonly property string openKey: openEntry ? openEntry.key : ""
+    // The open glance card came from the panel (Home's hub): its own
+    // close, Esc and Super+Alt+Up go back to the panel.
+    property bool fromPanel: false
+    // This island's panel view (ExpandedView), for the dev hooks.
+    property Item panel: null
     // An app view, the launcher or the share picker is up (the window).
     property bool appOpen: false
     // SPEC 2.5: a view, an app, a bubble card, edit mode or the menu.
@@ -89,17 +93,12 @@ Item {
     readonly property EditState edit: EditState {
         deck: deck
     }
-
-    // The carousel, rebuilt whenever a dependency changes. The first build
-    // waits one tick (`started`): reading every def's `available` creates
-    // the singletons behind them, which settle their own state while the
-    // binding runs and would make it loop.
-    property bool started: false
-    readonly property var composed: !started ? [] : Compose.compose(Glances.defs.map(d => ({
-                name: d.name,
-                available: d.available,
-                liveRank: d.liveRank
-            })), IslaState.glanceOrder, IslaState.glanceHidden, bubbles.names, temps.list)
+    readonly property DeckCarousel carousel: DeckCarousel {
+        deck: deck
+    }
+    readonly property DeckPanel hub: DeckPanel {
+        deck: deck
+    }
 
     // The text the screen reader announces (a polite live region).
     property string announcement: ""
@@ -129,29 +128,6 @@ Item {
     function labelOf(entry) {
         const d = defOf(entry);
         return d ? d.label : "";
-    }
-
-    // Replaces the carousel, keeping the glance on screen where it is.
-    // `keepNext`: the key to stay on through the next rebuild when the one
-    // on screen leaves it (a detached glance hands the pill to Home at
-    // once, as the mock's compose(keep) does).
-    property string keepNext: ""
-
-    function apply(list) {
-        const keep = list.some(e => e.key === keepNext) ? keepNext : currentKey;
-        keepNext = "";
-        const was = index;
-        entries = list;
-        let i = list.findIndex(e => e.key === keep);
-        if (i < 0)
-            i = Math.min(was, list.length - 1);
-        i = Math.max(0, i);
-        const shift = i - was;
-        index = i;
-        if (shift !== 0) {
-            pos.value += shift;
-            pos.target += shift;
-        }
     }
 
     function clampIndex(i) {
@@ -222,7 +198,7 @@ Item {
     }
 
     // Sync: another monitor settled on `key`. Skipped when the glance is
-    // not in this carousel (bubbled, hidden) or a view, a layer or a
+    // not in this carousel (bubbled, Home only) or a view, a layer or a
     // gesture is up here; opening is never synced.
     function follow(key) {
         const i = indexOf(key);
@@ -245,9 +221,11 @@ Item {
             open(e);
     }
 
-    // Opens `entry`'s card on the island.
+    // Opens `entry`'s card on the island; opened inside hub.run (from the
+    // panel), closing it goes back to the panel.
     function open(entry) {
         prepareOpen();
+        fromPanel = hub.opening;
         openEntry = entry;
         openView = "glance";
         say(labelOf(entry) + ", open");
@@ -259,6 +237,7 @@ Item {
     function openScreen(view, entry) {
         prepareOpen();
         openEntry = entry ?? current;
+        fromPanel = view !== "panel" && hub.opening;
         openView = view;
         say((view === "panel" ? "Panel" : labelOf(openEntry)) + ", open");
         opened(view);
@@ -272,13 +251,21 @@ Item {
             bubbles.closeCard();
     }
 
-    // Back to the same glance with the shrinking pairs.
+    // Back to the same glance with the shrinking pairs. A view the panel
+    // opened goes back to the panel on its own close, Esc, a push or the
+    // key; a click outside, an app opening or the view's source going away
+    // close the island as before.
     function close(how) {
         if (openView === "")
             return;
+        if (fromPanel && ["card", "esc", "push", "key"].includes(how)) {
+            openScreen("panel");
+            return;
+        }
         const was = openView;
         openView = "";
         openEntry = null;
+        fromPanel = false;
         say("Closed, " + labelOf(current));
         closed(was);
     }
@@ -308,7 +295,6 @@ Item {
         spoke(text);
     }
 
-    onComposedChanged: apply(composed)
     // Later, not inside the change: the window's current activity decides
     // appOpen, and closing the view now would change what it is choosing
     // from while it chooses (a binding loop on ActivityStage.current).
@@ -318,7 +304,7 @@ Item {
             close("app");
     }
     function start() {
-        started = true;
+        carousel.started = true;
         home.place();
     }
 

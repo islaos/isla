@@ -44,6 +44,8 @@ CardBody {
             title: Weather.temperatureLabel + " " + Weather.condition
             sub: card.range()
             note: card.updated()
+            back: card.fromPanel
+            onFold: card.closeRequested()
         }
     }
 

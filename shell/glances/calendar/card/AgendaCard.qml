@@ -19,6 +19,7 @@ FocusScope {
 
     property bool shown: false
     property bool inBubble: false
+    property bool fromPanel: false
     property var deck: null
 
     signal closeRequested
@@ -127,6 +128,7 @@ FocusScope {
 
                     width: parent.width
                     inBubble: card.inBubble
+                    back: card.fromPanel
                     line: Model.headline(Calendar.today, AgendaClock.now, card.loading, session.answers)
                     onCloseRequested: card.closeRequested()
                 }

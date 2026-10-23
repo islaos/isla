@@ -17,7 +17,7 @@ client of the Paseo daemon's WebSocket.
 
 |Moment|Surface|
 |---|---|
-|agents run|the chip after Home's clock at rest: the star (Laguna) and the running count; the `agents` glance right after Home in the carousel|
+|agents run|the chip after Home's clock at rest: the star (Laguna) and the running count; the `agents` tile on the panel's hub (in the carousel too when put in the pill)|
 |an agent waits|the chip turns Coral with a dot and the waiting count; the `agents` glance goes live (rank 15, under a call and a meeting) and becomes the rest target, its pager dot in the accent|
 |a new prompt|on the focused island a temporary glance `agentask` that never leaves by time (like a ringing call); on a busy island an ear. At most three at once; the rest wait in the overview|
 |a click on it|the prompt card: who asks what, the command in mono (or the file, the plan), the reason and the provider's actions; a question shows its options and the reply field|

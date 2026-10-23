@@ -12,10 +12,10 @@
     { id: 'spotify', name: 'Spotify', shortcut: 'Super+S', running: true },
     { id: 'files', name: 'Files', shortcut: 'Super+E', icon: 'folder' },
   ];
-  // The other end of the dock (AppDock.qml), with each tooltip's hint.
+  // The panel's tools (hub/PanelTools.qml), with each tooltip's hint.
   const SYSTEM = [
     { id: 'search', icon: 'magnify', name: 'Search apps', shortcut: 'Super' },
-    { id: 'pin', icon: 'arrow_collapse_h', name: 'Expanded pill', shortcut: 'Super+I' },
+    { id: 'pin', icon: 'arrow_collapse_h', name: 'Expanded pill', shortcut: '' },
     { id: 'settings', icon: 'cog', name: 'Island settings', shortcut: '' },
     { id: 'power', icon: 'power', name: 'Power', shortcut: '' },
   ];
@@ -38,8 +38,9 @@
     return b;
   }
 
-  // AppDock.qml: 40 tall on the panel's fill, the apps at the start and
-  // search, the pin, settings and power at the end. `d.onApp(id)` opens an
+  // The panel's apps and tools (hub/AppGrid.qml, hub/PanelTools.qml) in
+  // one 40 tall row on the panel's fill, the apps at the start and search,
+  // the pin, settings and power at the end. `d.onApp(id)` opens an
   // app; the system buttons only show their tooltip here.
   function dock(d) {
     const apps = h('span', 'i-dock-apps', ISLA_APPS.map((app) => dockButton(app, d.onApp)));

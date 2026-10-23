@@ -1,4 +1,4 @@
-// The Agenda card's header: day tile, long date and what is left of the day, New event and Open calendar, and the chevron back into the bubble.
+// The Agenda card's header: day tile, long date and what is left of the day, New event and Open calendar, and the chevron back into the bubble or the panel.
 import QtQuick
 import QtQuick.Layouts
 import qs.glances.calendar.widgets
@@ -14,6 +14,8 @@ Item {
 
     property string line
     property bool inBubble: false
+    // Opened from the panel: the chevron goes back there.
+    property bool back: false
 
     signal closeRequested
 
@@ -89,14 +91,16 @@ Item {
             label: "Open calendar"
             onClicked: Calendar.openApp()
         }
-        // Grown out of a bubble: the chevron shrinks it back.
+        // Grown out of a bubble the chevron shrinks it back; opened from
+        // the panel it points left and goes back there.
         IconButton {
-            visible: head.inBubble
+            visible: head.inBubble || head.back
             size: "lg"
             bare: true
             dim: true
-            glyph: CalGlyph.chevronUp
-            label: "Collapse into the bubble"
+            // nf-md-chevron_left, or chevron_up
+            glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
+            label: head.back ? "Back to panel" : "Collapse into the bubble"
             onClicked: head.closeRequested()
         }
     }

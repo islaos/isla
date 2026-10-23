@@ -3,7 +3,7 @@ import QtQuick
 import qs.services.state
 
 // The rest form is the minimal pill, or the expanded composition while
-// Super+I pinned it (IslaState.pinned). The rest target is the first live
+// Pin expanded pill pinned it (IslaState.pinned). The rest target is the first live
 // activity in the carousel, else Home in its rest form. Off screen after
 // a far jump, Home goes back to its rest form, so it never comes back
 // showing a stale flash.
@@ -92,7 +92,7 @@ QtObject {
         }
     }
 
-    // Super+I (or the menu's Pin expanded pill) on this monitor, after the setting
+    // Pin expanded pill (Home's quick action) on this monitor, after the setting
     // flipped: pinning from another glance crossfades to Home. Every
     // monitor on Home follows the setting (onPinnedChanged).
     function pinHere() {

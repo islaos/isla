@@ -43,6 +43,7 @@ GlanceCard {
             glyph: String.fromCodePoint(0xF06A9)
             title: "Agents"
             sub: Agents.summary
+            back: card.fromPanel
             onFold: card.closeRequested()
         }
 

@@ -45,6 +45,7 @@ GlanceCard {
                 title: card.ringing ? Calls.inviteWhere : Calls.heading
                 sub: card.ringing ? Calls.caller + " is calling..." : Calls.state === "ended" ? "Ended, " + Calls.endedMin + " min" : "Live, " + Calls.elapsed + (Calls.muted ? ", microphone muted" : "")
                 subColor: card.ringing || Calls.state === "ended" ? Theme.inkDim : Theme.success
+                back: card.fromPanel
                 onFold: card.closeRequested()
             }
         }

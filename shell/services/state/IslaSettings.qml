@@ -7,11 +7,13 @@ JsonAdapter {
     property bool dnd: false
     // The island (gestures SPEC section 8): ms without a touch before the
     // rest return (0 never), what hovering does ("none" or "expand"), the
-    // expanded Home's modules in order, whether Super+I pinned it, the
+    // expanded Home's modules in order, whether it is pinned, the
     // workspaces on the resting pill (and only their number), the 3 s
-    // track peek, glances per monitor or synced, the carousel's order
-    // (IslaState.glanceOrder adds the glances it lacks) and hidden
-    // glances, and reduced motion.
+    // track peek, glances per monitor or synced, the glances' order
+    // (IslaState.glanceOrder adds the glances it lacks), the static
+    // glances shown in the pill (the rest are on Home only; the old
+    // `glanceHidden` key is ignored, so everyone starts slim), and
+    // reduced motion.
     property int idleDelay: 8000
     property string hover: "none"
     property var expandWith: ["clock", "event", "weather"]
@@ -21,7 +23,7 @@ JsonAdapter {
     property bool trackPeek: true
     property string sync: "monitor"
     property var glanceOrder: []
-    property var glanceHidden: []
+    property var glancePill: []
     property bool reducedMotion: false
     // Demo mode (Demo, never saved itself) hides the playing song too.
     property bool demoHidesMusic: false

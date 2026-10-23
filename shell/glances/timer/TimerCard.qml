@@ -45,6 +45,7 @@ CardBody {
             glyph: String.fromCodePoint(0xF13AB)
             title: "Timer"
             sub: card.sub()
+            back: card.fromPanel
             onFold: card.closeRequested()
         }
     }

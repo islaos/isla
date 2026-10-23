@@ -5,7 +5,10 @@ import qs.ui
 
 // 48 tall, padding 0 4, 12 between parts (mock .x-head). The badge is a
 // 40 px accent tinted disc with `glyph`, or `art` (40, r10) when set. The
-// trail is the fold chevron (28 px disc, emits fold()) unless `note` is set.
+// trail is the fold chevron (28 px disc, emits fold()) unless `note` is
+// set; with `back` (the card came from the panel) it points left, reads
+// "Back to panel" and shows after a note too, and the deck takes the fold
+// back there.
 Item {
     id: head
 
@@ -15,6 +18,7 @@ Item {
     property string title
     property string sub
     property string note: ""
+    property bool back: false
 
     signal fold
 
@@ -78,7 +82,8 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 4
         anchors.verticalCenter: parent.verticalCenter
-        width: head.note !== "" ? note.implicitWidth : 28
+        // A note alone, the chevron alone, or (back to the panel) both.
+        width: (head.note !== "" ? note.implicitWidth : 0) + (chevron.visible ? 28 : 0) + (head.note !== "" && chevron.visible ? 8 : 0)
         height: 28
 
         Label {
@@ -92,13 +97,18 @@ Item {
         }
 
         CircleButton {
-            anchors.fill: parent
-            visible: head.note === ""
+            id: chevron
+
+            anchors.right: parent.right
+            width: 28
+            height: 28
+            visible: head.note === "" || head.back
             diameter: 28
             glyphSize: 16
             dim: true
-            label: "Close"
-            glyph: String.fromCodePoint(0xF0143)
+            label: head.back ? "Back to panel" : "Close"
+            // nf-md-chevron_left / chevron_up
+            glyph: String.fromCodePoint(head.back ? 0xF0141 : 0xF0143)
             onClicked: head.fold()
 
             Rectangle {

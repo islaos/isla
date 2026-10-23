@@ -117,6 +117,8 @@ GlanceCard {
                 width: parent.width
                 prompt: card.prompt
                 agent: card.agent
+                back: card.fromPanel
+                onFold: card.closeRequested()
             }
 
             Loader {

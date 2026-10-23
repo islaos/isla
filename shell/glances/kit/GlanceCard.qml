@@ -12,6 +12,9 @@ Item {
     property string screenName
     property bool shown: false
     property bool inBubble: false
+    // Opened from the panel: closing goes back to it, and a head's
+    // chevron reads "Back to panel".
+    property bool fromPanel: false
     property real radius: 34
 
     // The card's own close (its chevron, an action that ends it).

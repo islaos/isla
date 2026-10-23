@@ -19,8 +19,8 @@ not "Pin Expanded Pill"), except the product names.
 |bubble|a glance popped out beside the pill|
 |card|what a glance opens|
 |quick actions|the menu of a glance (right click)|
-|edit mode|reordering and hiding glances|
-|panel|what a click on Home opens|
+|edit mode|reordering glances and choosing which ones show in the pill|
+|panel|what a click on Home (or Super+I) opens: the hub, with every glance and app|
 |rest|the pill when nothing is happening ("Return to rest after")|
 
 ## Glances
@@ -48,7 +48,8 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Island settings|the settings card and its quick action|
 |Edit glances|enter edit mode; "Done" leaves it|
-|Pin expanded pill|Super+I, Home's quick action|
+|Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
+|Pin expanded pill|Home's quick action (no keybind)|
 |Pop out as bubble / Return to island|bubble quick actions|
 |Do not disturb|the switch; "Turn on Do not disturb" as a button|
 |Demo mode, Hide music too|Super+Alt+P and Island settings; its OSD says "Demo mode On" or "Off"; a hidden real notification reads "{app}", "New message"|

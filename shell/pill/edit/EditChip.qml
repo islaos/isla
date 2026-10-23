@@ -7,15 +7,16 @@ import qs.ui
 
 // The mock's .f-chip: 36 px, radius 18, fill, padding 0 6 0 11 (Home,
 // which has no eye, 0 12 0 11), gap 5, glyph 15, name 13 bold, the eye a
-// 26 px round button. Hidden: transparent with a 1 px ring, glyph and
-// name at 0.38. Jiggles ±1.3 deg (250 ms alternate, a random phase; still
+// 26 px round button ("Show in pill" / "Home only"). Home only:
+// transparent with a 1 px ring, glyph and name at 0.38. Jiggles ±1.3 deg
+// (250 ms alternate, a random phase; still
 // under reduced motion). Lifted: scale 1.08, 1 px lower, a shadow, no
 // jiggle. The editor places it (`x`) and handles its drag.
 Item {
     id: chip
 
     required property string name
-    property bool hidden: false
+    property bool homeOnly: false
     property bool lifted: false
     property bool focusRing: false
     property bool jiggling: false
@@ -63,8 +64,8 @@ Item {
         radius: 18
         y: chip.lifted ? 1 : 0
         scale: chip.lifted ? 1.08 : 1
-        color: chip.lifted ? Theme.fillHover : chip.hidden ? "transparent" : Theme.fill
-        border.width: chip.hidden && !chip.lifted ? 1 : 0
+        color: chip.lifted ? Theme.fillHover : chip.homeOnly ? "transparent" : Theme.fill
+        border.width: chip.homeOnly && !chip.lifted ? 1 : 0
         border.color: Theme.fillHover
 
         Row {
@@ -78,13 +79,13 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 size: 15
                 text: chip.def ? chip.def.glyph : ""
-                color: chip.hidden ? Theme.inkDisabled : Theme.ink
+                color: chip.homeOnly ? Theme.inkDisabled : Theme.ink
             }
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: chip.def ? chip.def.label : chip.name
-                color: chip.hidden ? Theme.inkDisabled : Theme.ink
+                color: chip.homeOnly ? Theme.inkDisabled : Theme.ink
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.bold: true
@@ -98,11 +99,14 @@ Item {
                 visible: chip.hasEye
                 anchors.verticalCenter: parent.verticalCenter
                 color: eye.containsMouse ? Theme.fillHover : "transparent"
+                Accessible.role: Accessible.Button
+                Accessible.name: chip.homeOnly ? "Show in pill" : "Home only"
+                Accessible.onPressAction: chip.eyeClicked()
 
                 Glyph {
                     anchors.centerIn: parent
                     size: 15
-                    // The mock keeps the open eye; the dimmed chip says hidden.
+                    // The mock keeps the open eye; the dimmed chip says Home only.
                     text: String.fromCodePoint(0xF0208)
                     color: eye.containsMouse ? Theme.ink : Theme.inkDim
                 }

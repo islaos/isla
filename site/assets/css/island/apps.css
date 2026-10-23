@@ -1,4 +1,4 @@
-/* The panel's dock (AppDock.qml): Isla's apps as round buttons, then search, the pin, settings and power. */
+/* The panel's apps (hub/AppGrid.qml) and tools (hub/PanelTools.qml), kept in one row here: round buttons, then search, the pin, settings and power. */
 .i-dock {
   display: flex;
   justify-content: space-between;

@@ -1,15 +1,16 @@
 pragma ComponentBehavior: Bound
 
-// Recent notifications list inside the hover panel, with the notifications screen, Do Not Disturb and Clear.
+// The latest notifications on the panel, with the notifications screen, Do not disturb and Clear.
 import QtQuick
 import qs.services.island
 import qs.services.state
 import qs.ui
 
-// The last notifications, newest first, inside the expanded island. The
-// header row carries the notifications screen (Pending and today's
-// history, on this island's deck), Do Not Disturb and Clear; a click on a
-// row opens it.
+// The last notifications, newest first, inside the panel. The header row
+// opens the notifications screen (Pending and today's history, on this
+// island's deck), and carries Do not disturb and Clear; a click on a row
+// opens it. `focusIndex` is the hub's keyboard focus (0 the header, then
+// the rows; -1 none) and activate(i) what Enter does there.
 Item {
     id: section
 
@@ -24,7 +25,10 @@ Item {
 
     readonly property var items: NotificationCenter.history
     readonly property int rowHeight: 52
-    readonly property int maxRows: 3
+    property int maxRows: 3
+    // The header, then the rows: the hub's keyboard stops.
+    readonly property int count: 1 + rows
+    property int focusIndex: -1
     readonly property int fit: Math.min(items.length, maxRows)
     readonly property int rows: hold ? heldRows : fit
 
@@ -36,10 +40,42 @@ Item {
             heldRows = fit;
     }
 
+    function activate(i) {
+        if (i === 0)
+            openScreen();
+        else if (items[i - 1])
+            NotificationCenter.open(items[i - 1]);
+    }
+
+    // The notifications screen, which goes back to the panel when it closes.
+    function openScreen() {
+        const d = Decks.deck(screenName);
+        if (d)
+            d.hub.run(() => d.openScreen("notifications"));
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: Math.min(20, height / 2)
         color: Theme.raised
+    }
+
+    // The header opens the notifications screen, like its expand button.
+    MouseArea {
+        width: parent.width
+        height: 40
+        cursorShape: Qt.PointingHandCursor
+        onClicked: section.activate(0)
+    }
+
+    Rectangle {
+        width: parent.width
+        height: 40
+        radius: 20
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.accent
+        visible: section.focusIndex === 0
     }
 
     Text {
@@ -69,7 +105,7 @@ Item {
             label: "Open all notifications"
             // nf-md-arrow_expand
             glyph: String.fromCodePoint(0xF0616)
-            onClicked: Decks.deck(section.screenName)?.openScreen("notifications")
+            onClicked: section.openScreen()
         }
 
         CircleButton {
@@ -105,6 +141,7 @@ Item {
             id: row
 
             required property var modelData
+            required property int index
             readonly property var n: modelData
 
             width: list.width
@@ -122,6 +159,16 @@ Item {
                         duration: 120
                     }
                 }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 2
+                radius: 16
+                color: "transparent"
+                border.width: 2
+                border.color: Theme.accent
+                visible: section.focusIndex === row.index + 1
             }
 
             Artwork {

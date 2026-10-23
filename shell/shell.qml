@@ -109,13 +109,29 @@ ShellRoot {
             IslaState.toggleDnd();
         }
 
-        // Super+I: pins the expanded Home as the rest form on every
-        // monitor, or the minimal pill again. Persisted.
+        // Pins the expanded Home as the rest form on every monitor, or the
+        // minimal pill again (Home's Pin expanded pill). Persisted.
         function togglePinned(): void {
             IslaState.togglePinned();
             const d = Decks.focused();
             if (d)
                 d.home.pinHere();
+        }
+
+        // Super+I: the panel on the focused monitor, as a click on Home
+        // opens it (an app view or the launcher there closes first), or
+        // closed when it is already open there.
+        function toggleHome(): void {
+            const d = Decks.focused();
+            if (!d)
+                return;
+            if (d.openView === "panel") {
+                d.close("key");
+                return;
+            }
+            if (d.appOpen)
+                IslaState.closeApps("");
+            d.openScreen("panel");
         }
 
         // Super+Alt+= / Super+Alt+- / Super+Alt+0: the interface size, a

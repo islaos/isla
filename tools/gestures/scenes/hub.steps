@@ -1,0 +1,122 @@
+# Scenes of Home's hub (mocks/home-hub, option A): the panel as the hub, its keys, cards opened from it and back, the slim carousel.
+# The scenes start slim (glancePill empty, the default; the qs CLI drops a bare "[]", a blank " " empties a list) and read `isladevpanel hub DP-2` for the asserts in docs/sandbox.md.
+scene hub-carousel
+ipc isladevstate setPref glancePill " "
+wait 900
+
+scene hub-open
+ipc isladevstate setPref glancePill " "
+ipc isla toggleHome
+wait 900
+
+# The busiest state the height budget is about: a call, an agent prompt, notifications, the running timer, media, every tile.
+# base.steps already plays media and starts the timer; they are started again here so the scene says what it shows.
+scene hub-busy
+ipc isladevstate setPref glancePill " "
+ipc isladevmedia play "Maré Alta" "Os Vagalumes"
+ipc isladevtimer start 252 Chá
+ipc isladevcall live
+ipc isladevpaseo at 6
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+ipc isladevnotif notify slack Bruno "subi a release, conferem?"
+wait 600
+ipc isla toggleHome
+wait 900
+
+scene hub-card
+ipc isladevstate setPref glancePill " "
+ipc isla toggleHome
+wait 700
+ipc isladevpanel tile DP-2 weather
+wait 900
+
+# Esc on a card the hub opened: back to the panel.
+scene hub-back
+ipc isladevstate setPref glancePill " "
+ipc isla toggleHome
+wait 700
+ipc isladevpanel tile DP-2 weather
+wait 900
+key Escape
+wait 900
+
+# The first key shows the ring on the first item; Tab to the glances, Down and Right inside the grid.
+scene hub-keys
+ipc isladevstate setPref glancePill " "
+ipc isla toggleHome
+wait 700
+key Tab
+key Tab
+key Tab
+key Down
+key Right
+wait 400
+
+scene hub-keys-enter
+ipc isladevstate setPref glancePill " "
+ipc isla toggleHome
+wait 700
+key Tab
+key Tab
+key Tab
+key Return
+wait 900
+
+# Super+I over an app view: the app closes, the panel opens.
+scene hub-over-app
+ipc isladevstate setPref glancePill " "
+ipc isla openFiles
+wait 1200
+ipc isla toggleHome
+wait 900
+
+scene hub-reduced
+ipc isladevstate setPref glancePill " "
+ipc isladevstate setPref reducedMotion true
+ipc isla toggleHome
+wait 160
+
+# DP-4 (1920x1080) at interface size 150%, the busiest state: the panel must stay inside the window.
+scene hub-dp4-150
+ipc isladevstate setPref glancePill " "
+ipc isladevstate setPref uiScale 1.5
+ipc isladevmedia play "Maré Alta" "Os Vagalumes"
+ipc isladevtimer start 252 Chá
+ipc isladevcall live
+ipc isladevpaseo at 6
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+ipc isladevnotif notify slack Bruno "subi a release, conferem?"
+hypr focusmonitor DP-4
+wait 600
+ipc isla toggleHome
+wait 900
+twomon
+
+scene hub-edit
+ipc isladevstate setPref glancePill " "
+ipc isladevinput edit DP-2
+wait 700
+ipc isladevinput editToggle DP-2 weather
+wait 400
+
+# A temporary glance's chip (a notification banner) opened from the hub, then Esc: back to the panel.
+scene hub-temp-esc
+ipc isladevstate setPref glancePill " "
+ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
+wait 600
+ipc isla toggleHome
+wait 700
+ipc isladevpanel chip DP-2 notif:1
+wait 900
+key Escape
+wait 900
+
+# A timer bubble that rings while out: dragged back, it is no longer live and becomes the timer done glance, not a vanished bubble.
+scene hub-bubble-return
+ipc isladevstate setPref glancePill " "
+ipc isladevtimer start 3 Chá
+wait 400
+ipc isladevbubble detach DP-2 timer
+wait 4000
+ipc isladevbubble merge DP-2 timer
+wait 1200

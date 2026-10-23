@@ -56,6 +56,15 @@ QtObject {
             description: "Browse, search and print files"
             keywords: ["files", "folders", "documents"]
             onOpenRequested: screen => list.state.openFiles(screen)
+        },
+        IslaApp {
+            name: "Calendar"
+            // nf-md-calendar: the icon theme has no calendar tile.
+            glyph: String.fromCodePoint(0xF00ED)
+            shortcut: "Super+Alt+C"
+            description: "Agenda, week and month"
+            keywords: ["calendar", "events", "meetings", "agenda"]
+            onOpenRequested: screen => list.state.openCalendar(screen)
         }
     ]
 }

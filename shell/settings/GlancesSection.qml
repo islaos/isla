@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The settings card's Glances group: the carousel's order as chips (hidden ones faded) and Edit, which enters edit mode.
+// The settings card's Glances group: the glances' order as chips (Home only ones faded) and Edit, which enters edit mode.
 import QtQuick
 import qs.glances
 import qs.glances.kit
@@ -8,8 +8,8 @@ import qs.services.state
 import qs.ui
 
 // Gestures mock `.f-set-glances`: padding 12 12 12 16, 10 apart. The chips
-// are the carousel's own glances, in IslaState.glanceOrder (temporary,
-// live and Pending kinds are not in it); a hidden one is at 40%. Edit
+// are the static glances, in IslaState.glanceOrder (temporary, live and
+// Pending kinds are not in it); one on Home only is at 40%. Edit
 // closes the card and opens the chips row on the pill (`editRequested`).
 Reveal {
     id: section
@@ -58,7 +58,7 @@ Reveal {
                 wrapMode: Text.WordWrap
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Math.round(16 * Theme.text)
-                text: "Order and which ones show; holding the pill also edits"
+                text: "Order, and which ones show in the pill; holding the pill also edits"
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
@@ -78,7 +78,7 @@ Reveal {
 
                     glyph: modelData.glyph
                     text: modelData.label
-                    opacity: IslaState.glanceHidden.includes(modelData.name) ? 0.4 : 1
+                    opacity: modelData.name === "home" || IslaState.glancePill.includes(modelData.name) ? 1 : 0.4
                 }
             }
         }

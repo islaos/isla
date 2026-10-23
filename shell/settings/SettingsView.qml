@@ -150,7 +150,7 @@ Activity {
                     SettingRow {
                         stacked: true
                         title: "Expanded pill shows"
-                        sub: "In the chosen order. Shows on hover (if on) and with Super+I"
+                        sub: "In the chosen order. Shows on hover (if on) and while pinned"
 
                         ModuleChips {
                             width: parent.width

@@ -46,6 +46,7 @@ CardBody {
             glyph: String.fromCodePoint(0xF075A)
             title: "Now playing"
             sub: card.source()
+            back: card.fromPanel
             onFold: card.closeRequested()
         }
     }

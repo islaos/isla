@@ -14,8 +14,10 @@ Activity {
     required property var deck
     required property string screenName
 
-    // The entry on screen, kept while the card fades out.
+    // The entry on screen, kept while the card fades out, and whether the
+    // panel opened it (its head then reads "Back to panel").
     property var entry: null
+    property bool fromPanel: false
     readonly property var def: entry ? Glances.def(entry.id) : null
     readonly property GlanceCard card: loader.item as GlanceCard
 
@@ -27,13 +29,20 @@ Activity {
     implicitWidth: card ? card.implicitWidth : 420
     implicitHeight: card ? card.implicitHeight : 120
     onDismissRequested: deck.close("outside")
+    // Esc from inside the card (a card or its loader may hold the focus
+    // rather than the window's keys item): the deck's top layer, else the
+    // card closes (back to the panel when it came from there). Cards with
+    // their own Esc take it first.
+    Keys.onEscapePressed: deck.pressEscape()
 
     // Takes the deck's open entry while a glance card is open; the last
     // one stays while the card fades out. Deck.open() sets the entry
     // before the view, so both changes call it.
     function take() {
-        if (deck.openView === "glance" && deck.openEntry)
+        if (deck.openView === "glance" && deck.openEntry) {
             entry = deck.openEntry;
+            fromPanel = deck.fromPanel;
+        }
     }
 
     Connections {
@@ -69,6 +78,7 @@ Activity {
             item.entry = Qt.binding(() => view.entry);
             item.screenName = view.screenName;
             item.shown = Qt.binding(() => view.shown);
+            item.fromPanel = Qt.binding(() => view.fromPanel);
             view.card.closeRequested.connect(() => view.deck.close("card"));
         }
     }

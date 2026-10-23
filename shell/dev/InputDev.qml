@@ -9,7 +9,8 @@ import qs.services.island
 // - menuHide(screen): closes the card.
 // - edit(screen): enters edit mode (as a 450 ms long press).
 // - editMove(screen, name, to): moves the chip `name` to slot `to`.
-// - editToggle(screen, name): the chip's eye (hide or show).
+// - editToggle(screen, name): the chip's eye (Show in pill / Home only);
+//   returns the working pill set.
 // - editDone(screen): Pronto (applies and leaves).
 IpcHandler {
     target: "isladevinput"
@@ -51,7 +52,7 @@ IpcHandler {
         if (!d)
             return "no deck";
         d.edit.toggle(name);
-        return d.edit.hidden.join(",");
+        return d.edit.pill.join(",");
     }
 
     function editDone(screen: string): string {

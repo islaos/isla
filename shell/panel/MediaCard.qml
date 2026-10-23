@@ -1,17 +1,16 @@
-// Now playing card in the hover panel: art with the cover's glow, titles and like, transport, a seekable bar and the lyric line.
+// Now playing card in the panel: art with the cover's glow, titles and like, transport and a seekable bar.
 import QtQuick
 import Quickshell.Widgets
 import qs.apps.spotify
 import qs.apps.spotify.kit
-import qs.apps.spotify.lyrics
 import qs.services.state
 import qs.services.system
 import qs.ui
 
-// Now playing, inside the expanded island: art, title and artist, the
-// transport, and a progress bar that seeks on release. When Spotify is the
-// player (Media.fromSpotify) it also shows the like heart, a glow of the
-// cover's color behind the art, and the current lyric line under the bar.
+// Now playing, inside the panel: art, title and artist, the transport,
+// and a progress bar that seeks on release. When Spotify is the player
+// (Media.fromSpotify) it also shows the like heart and a glow of the
+// cover's color behind the art. The lyric line is the hub's Lyrics tile.
 // Spotify polls while the card is on screen.
 Item {
     id: card
@@ -22,9 +21,8 @@ Item {
     readonly property real position: Media.fromSpotify ? Media.spotifyPosition : mprisPosition
     // While dragging, the bar shows where the release will seek to.
     readonly property real shownPosition: bar.pressed ? bar.preview : position
-    readonly property bool hasLyric: Media.lyricsAvailable && lyric.available
 
-    implicitHeight: hasLyric ? 136 : 106
+    implicitHeight: 106
 
     function sync() {
         mprisPosition = Media.mprisPosition();
@@ -186,20 +184,6 @@ Item {
             Media.seekTo(seconds);
             card.mprisPosition = seconds;
         }
-    }
-
-    LyricLine {
-        id: lyric
-
-        x: 14
-        // Centered in the 24 px row under the bar.
-        y: bar.y + bar.height + 8 + Math.round((24 - implicitHeight) / 2)
-        width: parent.width - 28
-        height: implicitHeight
-        visible: card.hasLyric
-        live: card.live && Media.fromSpotify
-        pixelSize: 14
-        bold: true
     }
 
     component TimeLabel: Text {

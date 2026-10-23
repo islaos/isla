@@ -58,7 +58,11 @@ Activity {
 
     onDismissRequested: finish()
     onShownChanged: if (shown && !replying) forceActiveFocus()
-    Keys.onEscapePressed: finish()
+    // Esc: back to where it opened from (the panel, when its chip did).
+    Keys.onEscapePressed: {
+        replying = false;
+        deck.close("esc");
+    }
 
     Connections {
         target: banner.deck

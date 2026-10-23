@@ -19,6 +19,7 @@ Item {
 
     property bool shown: false
     property bool inBubble: false
+    property bool fromPanel: false
     property string kept: ""
     property string note: ""
 
@@ -63,6 +64,7 @@ Item {
                 title: "Two events at " + choice.later
                 sub: choice.a ? Markup.esc(Fmt.nick(choice.a.title) + " starts in " + Fmt.clock(choice.a.start - LiveMeeting.now) + " · " + Fmt.nick(choice.b.title) + " at " + Fmt.hm(choice.b.start)) : ""
                 chevron: choice.inBubble
+                back: choice.fromPanel
                 onFold: choice.closeRequested()
             }
         }

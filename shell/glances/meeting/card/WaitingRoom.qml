@@ -19,6 +19,7 @@ Item {
 
     property bool shown: false
     property bool inBubble: false
+    property bool fromPanel: false
 
     signal closeRequested
 
@@ -88,6 +89,7 @@ Item {
                 countLabel: room.lead > 0 ? "to start" : "started"
                 labelAbove: room.lead <= 0
                 chevron: room.inBubble
+                back: room.fromPanel
                 onFold: room.closeRequested()
             }
         }

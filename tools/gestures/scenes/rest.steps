@@ -12,7 +12,7 @@ ipc isladevstate setPref expandWith 'media event weather'
 move @pill
 wait 900
 
-# Super+I is bound to `isla togglePinned` (modules/hyprland.conf; the sandbox has no binds).
+# The mock's Super+I is Pin expanded pill, `isla togglePinned` (Home's quick action; Super+I now opens the panel).
 scene super-i
 ipc isla togglePinned
 wait 900

@@ -1,4 +1,4 @@
-// Dev IPC (target isladevpanel): opens the panel, the notifications screen or the island settings on a monitor's deck; fakes their data.
+// Dev IPC (target isladevpanel): opens the panel, the notifications screen or the island settings on a monitor's deck, reports the hub, fakes their data.
 import QtQuick
 import Quickshell.Io
 import qs.apps.spotify
@@ -15,9 +15,15 @@ import qs.services.island
 // `pend(summary)` puts the newest history notification with that summary
 // in Pendentes too, returns the Pendentes count or "none".
 // `lyrics(mode)` sets the Spotify mock's lyrics source ("ok", "offline",
-// "hang"; isladevmedia play turns the mock on): "offline" leaves the
-// media card without its lyric line, as the mock's panel draws it. Scenes
-// that use it set "ok" back after their shot. Returns "ok" or "no mock".
+// "hang"; isladevmedia play turns the mock on). Scenes that use it set
+// "ok" back after their shot. Returns "ok" or "no mock".
+// `hub(screen)` reports the panel's hub as JSON: open, height, the
+// keyboard sections ("name:count") and focus ("name:index", "" before a
+// key), the live strip's keys, the glance tiles, apps per row and the
+// notification rows. `tile(screen, name)` opens a glance from the hub as
+// a click on its tile does, `chip(screen, key)` a live strip entry (a
+// carousel key: "call", "notif:1", "timer") as a click on its chip
+// ("ok", "no deck", "no glance", "no chip").
 IpcHandler {
     target: "isladevpanel"
 
@@ -36,6 +42,37 @@ IpcHandler {
         if (!d)
             return "no deck";
         d.close("ipc");
+        return "ok";
+    }
+
+    function hub(screen: string): string {
+        const d = Decks.deck(screen);
+        return d && d.panel ? JSON.stringify(d.panel.hubState()) : "no deck";
+    }
+
+    function tile(screen: string, name: string): string {
+        const d = Decks.deck(screen);
+        if (!d)
+            return "no deck";
+        if (!d.defOf({ id: name }))
+            return "no glance";
+        d.hub.open({
+            key: name,
+            id: name,
+            kind: "glance",
+            data: null
+        });
+        return "ok";
+    }
+
+    function chip(screen: string, key: string): string {
+        const d = Decks.deck(screen);
+        if (!d)
+            return "no deck";
+        const e = d.entries.find(x => x.key === key && (x.kind === "live" || x.kind === "temp"));
+        if (!e)
+            return "no chip";
+        d.hub.open(e);
         return "ok";
     }
 

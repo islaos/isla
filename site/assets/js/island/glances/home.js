@@ -52,7 +52,7 @@
   };
 
   // Home in the carousel: the minimal pill, or the expanded pill while it
-  // is pinned (Pin expanded pill, Super+I).
+  // is pinned (Pin expanded pill).
   Views.glance_home = (d) =>
     d && d.pinned ? Views.glance_home_expanded(d) : Views.compact(Object.assign({ music: P.playing(d) }, d, { minimal: true }));
 })();

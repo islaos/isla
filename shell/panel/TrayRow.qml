@@ -1,8 +1,9 @@
 pragma ComponentBehavior: Bound
 
-// The hover panel's tray row: one icon button per tray app, opening its window or menu.
+// The panel's tray row: one icon button per tray app, opening its window or menu.
 import QtQuick
 import Quickshell.Widgets
+import qs.panel.hub
 import qs.services.desktop
 import qs.services.state
 import qs.services.system
@@ -11,13 +12,44 @@ import qs.services.system
 // middle click is the app's secondary action, a right click toggles its
 // menu. The owner shows the menu (`showMenuRequested`, `toggleMenuRequested`)
 // and tells the row which item's menu is open (`menuItem`) to highlight it.
+// The panel's tools sit at the row's other end: `room` is the width the
+// tray apps may use, and those that do not fit hide behind a "+N" button
+// (`moreRequested`, the owner lists them in a menu). `focusIndex` is the
+// stop the hub's keyboard focus is on (-1 none): the shown apps, then
+// "+N"; activate(i) is a left click there.
 Item {
     id: tray
 
     property var menuItem: null
+    property int focusIndex: -1
+    property real room: width
+    readonly property var items: SystemStatus.trayItems
+    readonly property int count: items.length
+    // 30 px buttons 2 apart from x 8; "+N" takes one more slot.
+    readonly property int fits: Math.max(0, Math.floor((room - 8 + 2) / 32))
+    readonly property int shown: count <= fits ? count : Math.max(0, fits - 1)
+    readonly property var hidden: items.slice(shown)
+    // The keyboard stops: the shown apps and "+N".
+    readonly property int stops: shown + (hidden.length > 0 ? 1 : 0)
 
     signal showMenuRequested(var item)
     signal toggleMenuRequested(var item)
+    // "+N": the owner shows `hidden` in a menu under `button`.
+    signal moreRequested(Item button)
+
+    function activate(i) {
+        if (i === shown && hidden.length > 0) {
+            moreRequested(more);
+            return;
+        }
+        if (items[i])
+            open(items[i]);
+    }
+
+    // Raises the app's window, else shows its menu.
+    function open(item) {
+        Windows.activateTrayItem(item, () => tray.showMenuRequested(item));
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -32,21 +64,17 @@ Item {
         spacing: 2
 
         Repeater {
-            model: SystemStatus.trayItems
+            model: tray.items
 
             delegate: Item {
                 id: trayItem
 
                 required property var modelData
+                required property int index
 
                 width: 30
                 height: 30
-
-                // A left click on an app without a window to raise
-                // falls back to its menu.
-                function openMenu() {
-                    tray.showMenuRequested(trayItem.modelData);
-                }
+                visible: index < tray.shown
 
                 Rectangle {
                     anchors.fill: parent
@@ -85,12 +113,55 @@ Item {
                         else if (event.button === Qt.RightButton && item.hasMenu)
                             tray.toggleMenuRequested(item);
                         else if (event.button === Qt.LeftButton)
-                            Windows.activateTrayItem(item, () => trayItem.openMenu());
+                            tray.activate(trayItem.index);
                     }
+                }
+
+                HubRing {
+                    shown: tray.focusIndex === trayItem.index
+                    cornerRadius: 15
                 }
 
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.tooltipTitle || modelData.title || modelData.id
+            }
+        }
+
+        Rectangle {
+            id: more
+
+            width: 30
+            height: 30
+            radius: 15
+            visible: tray.hidden.length > 0
+            color: moreMouse.containsMouse ? Theme.fillHover : "transparent"
+
+            Accessible.role: Accessible.Button
+            Accessible.name: tray.hidden.length + " more tray apps"
+
+            Text {
+                anchors.centerIn: parent
+                text: "+" + tray.hidden.length
+                font.family: Theme.font
+                font.pixelSize: Theme.fs(12)
+                font.weight: Font.Bold
+                font.features: { "tnum": 1 }
+                color: Theme.inkDim
+                renderType: Theme.textRendering
+            }
+
+            MouseArea {
+                id: moreMouse
+
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: tray.moreRequested(more)
+            }
+
+            HubRing {
+                shown: tray.focusIndex === tray.shown
+                cornerRadius: 15
             }
         }
     }
@@ -99,7 +170,7 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: 16
         anchors.verticalCenter: parent.verticalCenter
-        visible: SystemStatus.trayItems.length === 0
+        visible: tray.count === 0
         text: "No tray apps running"
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

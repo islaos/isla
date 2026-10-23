@@ -4,13 +4,16 @@ import qs.glances.kit
 import qs.services.island
 import "actions.js" as Actions
 
-// One TimerService for every monitor. The idle return never fires on it
-// while it counts or rings (SPEC 3.1).
+// One TimerService for every monitor. Live while it counts or is paused
+// (at the front of the carousel and the rest target, as Agents while they
+// work); the idle return never fires on it while it counts or rings
+// (SPEC 3.1).
 GlanceDef {
     name: "timer"
     label: "Timer"
     glyph: String.fromCodePoint(0xF13AB)
     busyGuard: TimerService.state === "running" || TimerService.state === "done"
+    liveRank: TimerService.state === "running" || TimerService.state === "paused" ? 10 : 0
     // The bubble pulses while it rings (read by the bubbles slice).
     readonly property bool alert: TimerService.state === "done"
     row: Component {

@@ -76,8 +76,9 @@ PanelWindow {
         screenName: win.modelData.name
     }
 
+    // The panel takes the keys itself (its hub navigation).
     onCurrentChanged: {
-        if (current === expanded || current === cardView)
+        if (current === cardView)
             keys.forceActiveFocus();
     }
 
@@ -273,8 +274,7 @@ PanelWindow {
                     id: expanded
 
                     screenName: win.modelData.name
-                    open: deck.openView === "panel"
-                    onCloseRequested: deck.close("outside")
+                    deck: deck
                 }
 
                 GlanceCardView {
@@ -354,8 +354,8 @@ PanelWindow {
             }
         }
 
-        // Takes Esc while the panel, a glance card or a deck layer (menu,
-        // bubble card, edit) holds the keyboard: the top one closes.
+        // Takes Esc while a glance card or a deck layer (menu, bubble card,
+        // edit) holds the keyboard: the top one closes.
         Item {
             id: keys
 

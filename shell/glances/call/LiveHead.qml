@@ -12,6 +12,8 @@ Item {
     property string title
     property string sub
     property color subColor: Theme.inkDim
+    // The card came from the panel: the chevron reads "Back to panel".
+    property bool back: false
 
     signal fold
 
@@ -62,6 +64,7 @@ Item {
 
         x: parent.width - 4 - width
         anchors.verticalCenter: parent.verticalCenter
+        back: head.back
         onClicked: head.fold()
     }
 }

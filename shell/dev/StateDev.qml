@@ -11,7 +11,7 @@ import qs.services.state
 //   '"expand"', setPref idleDelay 5000, setPref pinned true). The qs CLI
 //   splits arguments at commas, so a bare string works too (setPref hover
 //   expand) and lists are space separated (setPref expandWith "media event
-//   weather"; "[]" empties one). Returns "ok" or an error.
+//   weather"; a blank " " empties one: the CLI drops a bare "[]"). Returns "ok" or an error.
 // - reset(): every island setting back to its default, every deck closed
 //   (menu, edit, bubble card, view), bubbles merged, temporary glances and
 //   Pendentes cleared, each deck on Início at rest.
@@ -32,10 +32,11 @@ Scope {
             wsNumber: false,
             trackPeek: true,
             sync: "monitor",
-            // The mock has no VPN glance: hidden, so the scenes' carousel
-            // matches it wherever NordVPN is installed.
+            // The mock's carousel (no VPN glance there): every glance it
+            // shows is in the pill, so its scenes match wherever NordVPN is
+            // installed.
             glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn"],
-            glanceHidden: ["vpn"],
+            glancePill: ["calendar", "timer", "media", "lyrics", "weather"],
             reducedMotion: false,
             // The mock's sizes (notifications included, which ship at 1.2),
             // so scene shots compare with it.
@@ -91,7 +92,7 @@ Scope {
         }
 
         // Calm first: leaving a still open edit mode applies it, which would
-        // write a stale glanceOrder/glanceHidden over the defaults. Calm again
+        // write a stale glanceOrder/glancePill over the defaults. Calm again
         // after, so Início rests in the default (unpinned) form.
         function reset(): string {
             for (const d of Decks.all)

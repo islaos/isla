@@ -8,7 +8,8 @@ import qs.services.state
 // (styled: the overlap in danger). The count column (gap 1, right
 // aligned): the number 24 bold accent tabular on a 26 px line and its
 // label 11.5 faint, the label above the number from T0 (`labelAbove`).
-// In a bubble a bare 28 px chevron_up after the count closes the card.
+// In a bubble a bare 28 px chevron_up after the count closes the card;
+// opened from the panel (`back`) a chevron_left goes back there.
 Item {
     id: head
 
@@ -20,6 +21,7 @@ Item {
     property string countLabel
     property bool labelAbove: false
     property bool chevron: false
+    property bool back: false
 
     signal fold
 
@@ -97,12 +99,13 @@ Item {
 
         x: head.width - 6 - width
         anchors.verticalCenter: parent.verticalCenter
-        visible: head.chevron
+        visible: head.chevron || head.back
         size: "sm"
         bare: true
         dim: true
-        glyph: CalGlyph.chevronUp
-        label: "Collapse into bubble"
+        // nf-md-chevron_left, or chevron_up
+        glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
+        label: head.back ? "Back to panel" : "Collapse into bubble"
         onClicked: head.fold()
     }
 }

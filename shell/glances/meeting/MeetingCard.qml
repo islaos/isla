@@ -57,6 +57,7 @@ GlanceCard {
         visible: !card.choosing
         shown: card.shown && !card.choosing
         inBubble: card.inBubble
+        fromPanel: card.fromPanel
         onCloseRequested: card.closeRequested()
     }
 
@@ -67,6 +68,7 @@ GlanceCard {
         visible: card.choosing
         shown: card.shown && card.choosing
         inBubble: card.inBubble
+        fromPanel: card.fromPanel
         onCloseRequested: card.closeRequested()
     }
 }

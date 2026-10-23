@@ -1,14 +1,15 @@
-// The deck's edit mode: the chips row's working order and hidden set, applied to the island prefs on exit.
+// The deck's edit mode: the chips row's working order and pill set, applied to the island prefs on exit.
 import QtQuick
 import qs.glances
 import qs.services.state
 
 // SPEC 4.6: `on` while the chips row is up (shell/pill/edit draws it).
-// `order` and `hidden` are the working copies of IslaState.glanceOrder
-// and glanceHidden, one chip per registered static glance (live ones
-// rank themselves). Leaving always applies (Esc and a click outside too:
-// nothing is lost) and keeps the glance on screen if it is still visible,
-// else Home.
+// `order` and `pill` are the working copies of IslaState.glanceOrder and
+// glancePill, one chip per static glance (IslaState.glanceNames; live
+// ones rank themselves, while they work too). The eye moves a glance
+// between the pill and Home only. Leaving always applies (Esc and a click
+// outside too: nothing is lost) and keeps the glance on screen if it is
+// still visible, else Home.
 QtObject {
     id: edit
 
@@ -16,7 +17,11 @@ QtObject {
 
     property bool on: false
     property var order: []
-    property var hidden: []
+    property var pill: []
+
+    function inPill(name) {
+        return name === "home" || pill.includes(name);
+    }
 
     function enter() {
         if (on)
@@ -26,13 +31,10 @@ QtObject {
         d.close("edit");
         const saved = IslaState.glanceOrder;
         const names = saved.includes("home") ? saved : ["home"].concat(saved);
-        order = names.filter(n => {
-            const def = Glances.def(n);
-            return def !== null && def.liveRank === 0;
-        });
-        hidden = IslaState.glanceHidden.filter(n => order.includes(n) && n !== "home");
+        order = names.filter(n => Glances.def(n) !== null && IslaState.glanceNames.includes(n));
+        pill = IslaState.glancePill.filter(n => order.includes(n) && n !== "home");
         on = true;
-        d.say("Edit mode: drag to reorder, the eye hides, Done applies");
+        d.say("Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies");
     }
 
     // Moves the chip `name` to slot `to`; the others close ranks.
@@ -48,9 +50,9 @@ QtObject {
         const def = Glances.def(name);
         if (!def || !def.hideable)
             return;
-        const was = hidden.includes(name);
-        hidden = was ? hidden.filter(n => n !== name) : hidden.concat([name]);
-        deck.say(def.label + (was ? " shown" : " hidden"));
+        const was = pill.includes(name);
+        pill = was ? pill.filter(n => n !== name) : pill.concat([name]);
+        deck.say(def.label + (was ? " on Home only" : " shown in pill"));
     }
 
     // Applies the order (always: Esc applies too) and leaves. Names the
@@ -65,11 +67,11 @@ QtObject {
         const was = d.currentKey;
         const rest = IslaState.glanceOrder.filter(n => !order.includes(n));
         IslaState.setIslandPref("glanceOrder", order.concat(rest));
-        const keep = IslaState.glanceHidden.filter(n => !order.includes(n));
-        IslaState.setIslandPref("glanceHidden", keep.concat(hidden));
+        const keep = IslaState.glancePill.filter(n => !order.includes(n));
+        IslaState.setIslandPref("glancePill", keep.concat(order.filter(n => pill.includes(n))));
         if (d.indexOf(was) < 0)
             d.jumpTo("home");
-        const shown = order.filter(n => !hidden.includes(n)).map(n => Glances.def(n).label);
-        d.say("Glances saved: " + shown.join(", "));
+        const shown = order.filter(n => inPill(n)).map(n => Glances.def(n).label);
+        d.say("In the pill: " + shown.join(", "));
     }
 }

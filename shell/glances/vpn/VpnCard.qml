@@ -46,6 +46,7 @@ CardBody {
             glyph: Words.shield(Vpn)
             title: Words.title(Vpn)
             sub: Words.sub(Vpn)
+            back: card.fromPanel
             onFold: card.closeRequested()
         }
     }

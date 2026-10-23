@@ -27,7 +27,7 @@
         d.pinned = !d.pinned;
         P.changed(d, 'home');
         return d.pinned ? 'Expanded pill pinned' : 'Expanded pill unpinned';
-      }, { on: !!d.pinned, keep: true, hint: 'Super+I' }),
+      }, { on: !!d.pinned, keep: true }),
       act('cog', 'Island settings', (deck) => {
         deck.open('home');
         return 'Panel open: Island settings is its gear button';

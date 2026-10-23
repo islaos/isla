@@ -46,7 +46,6 @@ GlanceDef {
             {
                 label: "Pin expanded pill",
                 glyph: String.fromCodePoint(IslaState.pinned ? 0xF0403 : 0xF0931),
-                hint: "Super+I",
                 on: IslaState.pinned,
                 keep: true,
                 run: deck => {

@@ -103,6 +103,7 @@ GlanceCard {
         AgendaCard {
             shown: card.shown
             inBubble: card.inBubble
+            fromPanel: card.fromPanel
             deck: card.deck
             onCloseRequested: card.closeRequested()
             onAccountCard: (kind, id) => card.showAccount(kind, id)

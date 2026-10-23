@@ -46,9 +46,9 @@ Singleton {
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
     readonly property string sync: saved.sync
-    // Every carousel glance in its first-run order; a saved order lacks
-    // the ones added since it was saved, which join right after the
-    // glance before them here (Agents after Home).
+    // Every static glance in its first-run order (the pill and Home's
+    // grid); a saved order lacks the ones added since it was saved, which
+    // join right after the glance before them here (Agents after Home).
     readonly property var glanceNames: ["home", "agents", "calendar", "timer", "media", "lyrics", "weather", "vpn"]
     readonly property var glanceOrder: {
         const order = saved.glanceOrder.slice();
@@ -58,7 +58,9 @@ Singleton {
         });
         return order;
     }
-    readonly property var glanceHidden: saved.glanceHidden
+    // The static glances the user put in the pill; every other one is on
+    // Home only. Home, live, temporary glances and Pending always show.
+    readonly property var glancePill: saved.glancePill
     readonly property bool reducedMotion: saved.reducedMotion
     readonly property bool demoHidesMusic: saved.demoHidesMusic
     // Appearance: "auto", "light" or "dark", and the theme of each mode
@@ -309,7 +311,7 @@ Singleton {
         saved.dnd = !saved.dnd;
     }
 
-    // Super+I: the expanded Home is the rest form, or the minimal pill.
+    // Pin expanded pill: the expanded Home is the rest form, or the minimal pill.
     function togglePinned() {
         saved.pinned = !saved.pinned;
     }

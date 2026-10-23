@@ -140,3 +140,29 @@ tools/gestures/compare_traces.py click-open           # settle, overshoot, RMS, 
   removed while hovered can leave the deck hovered, its timers paused.
 - A checkout that changes the sandbox runs its own build:
   `nix build .#isla-sandbox -o /tmp/sb` and `ISLA_SANDBOX_BIN=/tmp/sb/bin/isla-sandbox`.
+
+## Home's hub
+
+The panel is the hub (`mocks/home-hub`, option A, and its `PLAN.md`).
+`tools/gestures/scenes/hub.steps` holds its scenes, played like the
+gestures ones (`run-scenes.sh hub-open hub-busy hub-keys ...`); they set
+`glancePill` empty, the slim carousel every user starts with, since
+`isladevstate reset` puts the mock's glances in the pill. `hub-busy` and
+`hub-dp4-150` raise an agent prompt, so start the sandbox with the fake
+Paseo helper (`docs/paseo.md`). Three dev calls check what a shot cannot:
+
+```bash
+$S qs ipc call isladevpanel hub DP-2           # {"open":true,"height":622,"sections":["status:3",...],"focus":"glances:4",...}
+$S qs ipc call isladevpanel tile DP-2 timer    # opens a glance from the hub, as its tile does
+$S qs ipc call isladevpanel chip DP-2 notif:1  # opens a live strip entry, as its chip does
+```
+
+The panel must stay under 640 px tall at 100% in its busiest state (a
+call, notifications, the running timer, media, every tile): 1920x1080 at
+interface size 150% leaves 720 layout px (`hub-dp4-150`). Measure the
+open with `tools/perf/open-budget.sh 3 toggleHome:toggleHome` against the
+same run on `main`.
+
+The sandbox has no tray apps. `tools/tray/fake_tray.py N` puts N fake
+ones on its bus (its header has the `run` line), enough to fill the tray
+row past its "+N" button.

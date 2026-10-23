@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Edit mode on the island: a 56 px row of glance chips to reorder by dragging and hide with the eye, and an accent Done.
+// Edit mode on the island: a 56 px row of glance chips to reorder by dragging and move between the pill and Home only with the eye, and an accent Done.
 import QtQuick
 import qs.pill
 import qs.services.state
@@ -10,7 +10,8 @@ import qs.ui
 // deck.edit.on; padding 0 10, chips 6 apart, Done 8 after them. A
 // dragged chip follows the pointer and swaps slots once its centre
 // crosses a neighbour's centre; the others slide 220 ms OutCubic. Keys:
-// Left/Right move the focused chip, Tab picks one, H or Space hides,
+// Left/Right move the focused chip, Tab picks one, H or Space toggles
+// Show in pill / Home only,
 // Enter and Esc apply. The deck's EditState holds the order.
 Activity {
     id: editor
@@ -114,7 +115,7 @@ Activity {
                     property real baseX: 0
 
                     name: modelData
-                    hidden: editor.edit.hidden.includes(modelData)
+                    homeOnly: !editor.edit.inPill(modelData)
                     focusRing: editor.keyboardFocus && editor.focusName === modelData
                     jiggling: editor.shown
                     // Not anchored to the parent: a chip losing it on a rebuild warned.

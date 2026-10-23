@@ -1,5 +1,6 @@
 // The deck's bubbles: up to two glances detached beside the pill, the card one has open, and the ears.
 import QtQuick
+import qs.services.island
 
 // SPEC 2.3 and 2.5. `list` holds { key, id, side, from } (right first,
 // then left; `from` "pull" or "edge", where it buds from); a bubbled glance
@@ -92,7 +93,7 @@ QtObject {
         const wasCurrent = deck.currentKey === key;
         deck.menu.hide();
         if (wasCurrent)
-            deck.keepNext = "home";
+            deck.carousel.keepNext = "home";
         list = list.concat([
             {
                 key: key,
@@ -118,8 +119,12 @@ QtObject {
     }
 
     // Puts the bubble `key` back in the carousel at its place; the pager
-    // crossfades to it while the bubble sinks into the pill.
-    function merge(key) {
+    // crossfades to it while the bubble sinks into the pill. A glance that
+    // stopped being live while out (a timer that ran out, agents that
+    // stopped) has no place there any more: a timer that rang is announced
+    // as the timer done glance, any other went to Home only. `opening`: the
+    // caller opens its card next, so nothing is announced.
+    function merge(key, opening) {
         const b = find(key);
         if (!b)
             return;
@@ -127,8 +132,15 @@ QtObject {
             cardKey = "";
         deck.menu.hide();
         list = list.filter(x => x.key !== key);
-        jumpHere(key);
-        deck.say(deck.labelOf(b) + " returned to the island");
+        if (deck.indexOf(key) >= 0) {
+            jumpHere(key);
+            deck.say(deck.labelOf(b) + " returned to the island");
+        } else if (opening !== true) {
+            if (b.id === "timer" && TimerService.state === "done")
+                deck.temps.timerDone();
+            else
+                deck.say(deck.labelOf(b) + " is on Home only");
+        }
     }
 
     // Grows the bubble `key` into its card, in place (never over an open
@@ -155,10 +167,13 @@ QtObject {
         const b = find(key);
         if (!b)
             return;
-        merge(key);
-        const e = deck.entryAt(deck.indexOf(key));
-        if (e)
-            deck.open(e);
+        merge(key, true);
+        deck.open(deck.entryAt(deck.indexOf(key)) ?? {
+            key: b.key,
+            id: b.id,
+            kind: "glance",
+            data: null
+        });
     }
 
     // An arrival while the island is busy: { key, glyph, icon, title, ring
@@ -204,7 +219,7 @@ QtObject {
     }
 
     readonly property Connections lives: Connections {
-        target: state.deck
+        target: state.deck.carousel
 
         function onComposedChanged() {
             Qt.callLater(state.dropGone);

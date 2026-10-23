@@ -1,10 +1,13 @@
-// A card's fold chevron: a 28 px round button on the fill with chevron_up in ink dim, closing the card.
+// A card's fold chevron: a 28 px round button on the fill with chevron_up in ink dim, closing the card; chevron_left, "Back to panel", with `back`.
 import QtQuick
 import qs.services.state
 import qs.ui
 
 Rectangle {
     id: fold
+
+    // The card came from the panel: closing goes back there.
+    property bool back: false
 
     signal clicked
 
@@ -14,13 +17,14 @@ Rectangle {
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Close"
+    Accessible.name: fold.back ? "Back to panel" : "Close"
 
     Glyph {
         anchors.centerIn: parent
         size: 16
         color: Theme.inkDim
-        text: LiveStyle.chevronUp
+        // nf-md-chevron_left, or chevron_up
+        text: fold.back ? String.fromCodePoint(0xF0141) : LiveStyle.chevronUp
     }
 
     MouseArea {

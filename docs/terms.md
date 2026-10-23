@@ -2,7 +2,7 @@
 
 Isla's own UI is English: labels, tooltips, placeholders, spoken
 (screen reader) text, toasts and the notifications the shell posts. Pages
-of the web apps (Slack, WhatsApp) follow their account's language and are
+of the web apps (Slack, WhatsApp, Discord, Telegram) follow their account's language and are
 not translated. Dates and times use Qt's formatting (`Qt.formatTime`,
 `Qt.locale().toString`), never hand-written month or weekday names.
 

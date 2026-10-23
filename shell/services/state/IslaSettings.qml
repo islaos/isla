@@ -47,6 +47,10 @@ JsonAdapter {
     property bool slackChannelBanners: true
     property real slackZoom: 1.4
     property real whatsappZoom: 1
+    property bool discordRunning: false
+    property real discordZoom: 1
+    property bool telegramRunning: false
+    property real telegramZoom: 1
     property string filesView: "list"
     property string filesSort: "name"
     property bool filesSortDesc: false

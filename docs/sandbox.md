@@ -29,7 +29,7 @@ $S run <cmd>                           # anything with the sandbox env
 $S stop                                # kills all it started, deletes the dir
 ```
 
-Start options: `--with-logins` copies the WhatsApp and Slack web profiles and
+Start options: `--with-logins` copies the WhatsApp, Slack, Discord and Telegram web profiles and
 the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
 shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves

@@ -26,6 +26,10 @@ Singleton {
     property string filesScreen: ""
     // Output the Slack view is open on; empty when closed.
     property string slackScreen: ""
+    // Output the Discord view is open on; empty when closed.
+    property string discordScreen: ""
+    // Output the Telegram view is open on; empty when closed.
+    property string telegramScreen: ""
     // Output the calendar app is open on; empty when closed. The request
     // it consumes on open (openCalendar), or null.
     property string calendarScreen: ""
@@ -90,11 +94,13 @@ Singleton {
     readonly property bool slackFolded: saved.slackFolded
     readonly property bool slackPillCount: saved.slackPillCount
     readonly property bool slackChannelBanners: saved.slackChannelBanners
-    // Text size in a web app's view (Slack, WhatsApp) on top of the monitor
-    // scale, changed with Ctrl+= / Ctrl+- / Ctrl+0 there. The view grows
-    // with it (WebAppView). Saved as "<appId>Zoom".
+    // Text size in a web app's view (Slack, WhatsApp, Discord, Telegram) on
+    // top of the monitor scale, changed with Ctrl+= / Ctrl+- / Ctrl+0 there. The
+    // view grows with it (WebAppView). Saved as "<appId>Zoom".
     readonly property real slackZoom: saved.slackZoom
     readonly property real whatsappZoom: saved.whatsappZoom
+    readonly property real discordZoom: saved.discordZoom
+    readonly property real telegramZoom: saved.telegramZoom
 
     // `step` is "in", "out" or "reset" (back to the app's default).
     function zoomApp(appId, step) {
@@ -139,10 +145,10 @@ Singleton {
     }
 
     // Closes the launcher and every app view but `keep` ("spotify",
-    // "whatsapp", "files", "slack", "calendar"): one view at a time.
+    // "files", "calendar" or one of webApps): one view at a time.
     function closeApps(keep) {
         launcherOpen = false;
-        for (const app of ["spotify", "whatsapp", "files", "slack", "calendar"])
+        for (const app of ["spotify", "files", "calendar"].concat(webApps))
             if (app !== keep)
                 root[app + "Screen"] = "";
     }
@@ -197,25 +203,19 @@ Singleton {
     property int whatsappUnread: 0
 
     function openWhatsApp(screen) {
-        closeApps("whatsapp");
-        saved.whatsappRunning = true;
-        whatsappScreen = targetScreen(screen);
+        openWebApp("whatsapp", screen);
     }
 
     function closeWhatsApp() {
-        whatsappScreen = "";
+        closeWebApp("whatsapp");
     }
 
     function toggleWhatsApp() {
-        if (whatsappScreen !== "")
-            closeWhatsApp();
-        else
-            openWhatsApp();
+        toggleWebApp("whatsapp");
     }
 
     function quitWhatsApp() {
-        whatsappScreen = "";
-        saved.whatsappRunning = false;
+        quitWebApp("whatsapp");
     }
 
     // Files on `screen` (an output name), or on the focused monitor.
@@ -269,31 +269,62 @@ Singleton {
     property int slackUnread: 0
 
     function openSlack(screen) {
-        closeApps("slack");
-        saved.slackRunning = true;
-        slackScreen = targetScreen(screen);
+        openWebApp("slack", screen);
     }
 
     function closeSlack() {
-        slackScreen = "";
+        closeWebApp("slack");
     }
 
     function toggleSlack() {
-        if (slackScreen !== "")
-            closeSlack();
-        else
-            openSlack();
+        toggleWebApp("slack");
     }
 
     function quitSlack() {
-        slackScreen = "";
-        saved.slackRunning = false;
+        quitWebApp("slack");
     }
 
     // slackFolded, slackPillCount or slackChannelBanners.
     function setSlackPref(key, value) {
         if (saved[key] !== value)
             saved[key] = value;
+    }
+
+    // The web apps (WebApp): each runs in the background from its first
+    // open on, so its notifications arrive, and starts with the island
+    // again after a restart, until its Quit. Saved as "<appId>Running";
+    // its view's monitor is "<appId>Screen".
+    readonly property var webApps: ["whatsapp", "slack", "discord", "telegram"]
+
+    // Discord and Telegram run in the background like WhatsApp. Their
+    // unread counts are read off the page; 0 while it is not running.
+    readonly property bool discordRunning: saved.discordRunning
+    property int discordUnread: 0
+    readonly property bool telegramRunning: saved.telegramRunning
+    property int telegramUnread: 0
+
+    // A web app (one of webApps) on `screen`, or the focused monitor.
+    function openWebApp(appId, screen) {
+        closeApps(appId);
+        saved[appId + "Running"] = true;
+        root[appId + "Screen"] = targetScreen(screen);
+    }
+
+    function closeWebApp(appId) {
+        root[appId + "Screen"] = "";
+    }
+
+    function toggleWebApp(appId) {
+        if (root[appId + "Screen"] !== "")
+            closeWebApp(appId);
+        else
+            openWebApp(appId);
+    }
+
+    // Stops the background page until the next open.
+    function quitWebApp(appId) {
+        closeWebApp(appId);
+        saved[appId + "Running"] = false;
     }
 
     // The island's own apps (IslaApp): buttons in the hover panel and

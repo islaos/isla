@@ -115,12 +115,10 @@ Scope {
         if (!done.returnTo)
             return;
         Qt.callLater(() => {
-            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || IslaState.whatsappScreen !== "" || IslaState.slackScreen !== "")
+            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || IslaState.webApps.some(app => IslaState[app + "Screen"] !== ""))
                 return;
-            if (done.returnTo === "whatsapp")
-                IslaState.openWhatsApp(done.screen);
-            else if (done.returnTo === "slack")
-                IslaState.openSlack(done.screen);
+            if (IslaState.webApps.includes(done.returnTo))
+                IslaState.openWebApp(done.returnTo, done.screen);
         });
     }
 

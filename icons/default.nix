@@ -21,6 +21,10 @@ let
     ];
     slack = [ "com.slack.Slack" ];
     discord = [ "com.discordapp.Discord" ];
+    telegram = [
+      "org.telegram.desktop"
+      "telegram-desktop"
+    ];
     vscode = [
       "code"
       "visual-studio-code"

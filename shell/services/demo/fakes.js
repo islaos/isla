@@ -1,4 +1,4 @@
-// Demo mode's invented notifications by kind (slack, whatsapp, calendar, generic): sender, text, picture and what a click opens.
+// Demo mode's invented notifications by kind (slack, whatsapp, discord, telegram, calendar, generic): sender, text, picture and what a click opens.
 .pragma library
 
 // `entry` is the desktop entry the island's own apps answer to; `reply`
@@ -14,6 +14,14 @@ const notices = {
         { app: "WhatsApp", entry: "isla-whatsapp", summary: "Lucas Prado", body: "Are we still on for dinner on Friday? I booked a table for 8.", face: "LP", hue: "#e5793b", reply: true, opens: "whatsapp" },
         { app: "WhatsApp", entry: "isla-whatsapp", summary: "Beach trip", body: "Rafael Lima: Who's bringing the speaker?", face: "BT", hue: "#c05ccf", reply: true, opens: "whatsapp" },
         { app: "WhatsApp", entry: "isla-whatsapp", summary: "Ana Souza", body: "Landing in 20 min, see you at arrivals!", face: "AS", hue: "#5b8def", reply: true, opens: "whatsapp" }
+    ],
+    discord: [
+        { app: "Discord", entry: "isla-discord", summary: "Rafael Lima (#raid-night, Night Owls)", body: "Starting in 10, grab your gear!", face: "RL", hue: "#5865f2", reply: false, opens: "discord" },
+        { app: "Discord", entry: "isla-discord", summary: "Marina Costa", body: "Did you see the patch notes? The new map looks huge.", face: "MC", hue: "#3fae7a", reply: false, opens: "discord" }
+    ],
+    telegram: [
+        { app: "Telegram", entry: "isla-telegram", summary: "Lucas Prado", body: "Sent you the photos from the trip, check the shared album.", face: "LP", hue: "#2aabee", reply: false, opens: "telegram" },
+        { app: "Telegram", entry: "isla-telegram", summary: "Book club", body: "Ana Souza: Next pick is up, vote by Sunday!", face: "BC", hue: "#c05ccf", reply: false, opens: "telegram" }
     ],
     calendar: [
         { app: "Calendar", entry: "isla-calendar", summary: "Daily standup", body: "In 10 min, Room 2", face: "", hue: "", reply: false, opens: "calendar" },

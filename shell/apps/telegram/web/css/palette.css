@@ -1,0 +1,128 @@
+/*
+ * Telegram Web A's palette: its --color-* properties mapped to the island's.
+ *
+ * Telegram Web A, restyled to live inside the island. This is the first of
+ * the stylesheet partials in css/; Telegram.qml lists their order, joins
+ * them into one <style> and injects it on <html> on every load of the
+ * page, together with the island palette (the --isla-* properties,
+ * PagePalette, docs/themes.md), pushed again on every theme change.
+ *
+ * Every surface of Web A reads its --color-* custom properties, which it
+ * writes inline on <html> as the theme changes; only !important outranks
+ * those, so every value here carries it. The map holds in both of
+ * Telegram's themes (html.theme-dark, html.theme-light): the page keeps
+ * its own (shell.qml makes pages prefer dark) and only the values change.
+ */
+
+html,
+body {
+  background: var(--isla-sheet) !important;
+}
+
+html {
+  /* Surfaces: the chat on the sheet, the chat list and the right column
+   * raised (layout.css rounds them), menus over both. */
+  --color-background: var(--isla-sheet) !important;
+  --color-background-secondary: var(--isla-sheet) !important;
+  --color-background-secondary-accent: var(--isla-raised) !important;
+  --color-background-sidebar: var(--isla-raised) !important;
+  --color-background-selected: var(--isla-selected) !important;
+  --color-background-compact-menu: var(--isla-overlay) !important;
+  --color-background-compact-menu-reactions: var(--isla-overlay) !important;
+  --color-background-compact-menu-hover: var(--isla-fill-hover) !important;
+  --color-background-menu-separator: var(--isla-line) !important;
+  --color-webpage-initial-background: var(--isla-raised) !important;
+  --color-skeleton-background: var(--isla-fill) !important;
+  --color-skeleton-foreground: var(--isla-fill-hover) !important;
+  --color-toast-background: var(--isla-overlay) !important;
+
+  /* Outgoing bubbles: the island's own bubble color (the accent mixed into
+   * the sheet), ink text on it. */
+  --color-background-own: var(--isla-bubble-out) !important;
+  --color-background-own-apple: var(--isla-bubble-out) !important;
+  --color-background-own-selected: var(--isla-accent-tint2) !important;
+  --color-own-links: var(--isla-accent) !important;
+  --color-accent-own: var(--isla-accent) !important;
+  --color-message-meta-own: var(--isla-ink-dim) !important;
+  --color-text-meta-colored: var(--isla-accent) !important;
+  --color-reply-own-hover: var(--isla-fill-hover) !important;
+  --color-reply-own-active: var(--isla-fill-press) !important;
+  --color-reply-own-hover-apple: var(--isla-fill-hover) !important;
+  --color-reply-own-active-apple: var(--isla-fill-press) !important;
+  --color-code-own: var(--isla-ink) !important;
+  --color-message-reaction: var(--isla-fill) !important;
+  --color-message-reaction-hover: var(--isla-fill-hover) !important;
+  --color-message-reaction-own: var(--isla-fill) !important;
+  --color-message-reaction-hover-own: var(--isla-fill-hover) !important;
+  --color-voice-transcribe-button: var(--isla-fill) !important;
+  --color-voice-transcribe-button-own: var(--isla-fill) !important;
+
+  /* Rows. */
+  --color-chat-hover: var(--isla-fill) !important;
+  --color-chat-active: var(--isla-selected) !important;
+  --color-chat-active-greyed: var(--isla-fill-hover) !important;
+  --color-item-hover: var(--isla-fill) !important;
+  --color-item-active: var(--isla-fill-press) !important;
+  --color-reply-hover: var(--isla-fill) !important;
+  --color-reply-active: var(--isla-fill-press) !important;
+  --color-interactive-element-hover: var(--isla-fill) !important;
+  --color-forum-hover-unread-topic-hover: var(--isla-fill-hover) !important;
+  --color-forum-unread-topic-hover: var(--isla-fill-hover) !important;
+
+  /* Text and icons. */
+  --color-text: var(--isla-ink) !important;
+  --color-text-rgb: var(--isla-ink-rgb) !important;
+  --color-chat-username: var(--isla-ink) !important;
+  --color-composer-button: var(--isla-ink) !important;
+  --color-text-secondary: var(--isla-ink-dim) !important;
+  --color-text-secondary-rgb: var(--isla-ink-dim-rgb) !important;
+  --color-text-secondary-apple: var(--isla-ink-dim) !important;
+  --color-icon-secondary: var(--isla-ink-dim) !important;
+  --color-list-icon: var(--isla-ink-dim) !important;
+  --color-message-non-contact: var(--isla-ink-dim) !important;
+  --color-text-meta: var(--isla-ink-faint) !important;
+  --color-text-meta-rgb: var(--isla-ink-faint-rgb) !important;
+  --color-text-meta-apple: var(--isla-ink-faint) !important;
+  --color-placeholders: var(--isla-ink-faint) !important;
+  --color-gray: var(--isla-ink-faint) !important;
+
+  /* Lines and fields. */
+  --color-borders: var(--isla-line) !important;
+  --color-dividers: var(--isla-line) !important;
+  --color-dividers-android: var(--isla-line) !important;
+  --color-borders-input: var(--isla-border) !important;
+  --color-scrollbar: var(--isla-fill-hover) !important;
+  --color-interactive-inactive: var(--isla-fill-hover) !important;
+  --color-interactive-buffered: var(--isla-fill-hover) !important;
+
+  /* Accent: the theme's accent replaces Telegram's violet and blue, as
+   * text, links and fills. */
+  --color-primary: var(--isla-accent) !important;
+  --color-primary-shade: rgba(var(--isla-accent-rgb), 0.86) !important;
+  --color-primary-shade-darker: rgba(var(--isla-accent-rgb), 0.74) !important;
+  --color-primary-shade-rgb: var(--isla-accent-rgb) !important;
+  --color-primary-opacity: var(--isla-accent-tint) !important;
+  --color-primary-opacity-hover: var(--isla-accent-tint2) !important;
+  --color-primary-tint: var(--isla-accent-tint) !important;
+  --color-active: var(--isla-accent) !important;
+  --color-active-darker: rgba(var(--isla-accent-rgb), 0.86) !important;
+  --color-interactive-active: var(--isla-accent) !important;
+  --color-links: var(--isla-accent) !important;
+  --color-code: var(--isla-accent) !important;
+  --color-code-bg: var(--isla-fill) !important;
+  --color-code-own-bg: var(--isla-fill) !important;
+  --color-telegram-blue: var(--isla-accent) !important;
+
+  /* Status. */
+  --color-error: var(--isla-danger) !important;
+  --color-error-shade: var(--isla-danger) !important;
+  --color-warning: var(--isla-warning) !important;
+  --color-success: var(--isla-success) !important;
+  --color-green: var(--isla-success-fill) !important;
+  --color-text-green: var(--isla-success) !important;
+}
+
+/* The island font, except where Telegram means monospace. */
+body :not(code, pre, code *, pre *) {
+  font-family: var(--isla-font), Roboto, "Helvetica Neue", sans-serif;
+}

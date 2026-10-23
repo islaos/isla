@@ -71,15 +71,16 @@ let
   # Quickshell with QtWebEngine, the island's runtime.
   quickshellWebEngine = islaPackages.quickshell-webengine;
 
-  # Links for the apps the island replaces (Spotify, Slack, WhatsApp).
-  # Their isla-* desktop entries run `isla-open <app> [link]`: a scheme link
-  # (spotify:, slack://, whatsapp://) opens in the island's view, which
-  # opens on its own when the link names nothing it can show, as the
-  # desktop app would. `isla-open browser [url]...` is the default web
-  # browser: links those apps own (open.spotify.com, Slack workspace links,
-  # wa.me and WhatsApp Web) go to the island the same way; everything else,
-  # and whatever the island turns down or cannot take (Quickshell is not
-  # running, Spotify is signed out), goes to Chrome. ISLA_QS points the IPC
+  # Links for the apps the island replaces (Spotify, Slack, WhatsApp,
+  # Discord, Telegram). Their isla-* desktop entries run `isla-open <app>
+  # [link]`: a scheme link (spotify:, slack://, whatsapp://, discord://,
+  # tg://) opens in the island's view, which opens on its own when the link names nothing it
+  # can show, as the desktop app would. `isla-open browser [url]...` is the
+  # default web browser: links those apps own (open.spotify.com, Slack
+  # workspace links, wa.me and WhatsApp Web, Discord channels and invites,
+  # t.me) go to the island the same way; everything else, and whatever the
+  # island turns down or cannot take (Quickshell is not running, Spotify
+  # is signed out), goes to Chrome. ISLA_QS points the IPC
   # at another Quickshell, e.g. isla-sandbox's.
   islaOpen = pkgs.writeShellApplication {
     name = "isla-open";
@@ -92,11 +93,13 @@ let
       app=''${1:-browser}
       [ "$#" -gt 0 ] && shift
       case "$app" in
-        spotify | slack | whatsapp)
+        spotify | slack | whatsapp | discord | telegram)
           case "$app" in
             spotify) call=openSpotifyUri show=openSpotify ;;
             slack) call=openSlackUrl show=openSlack ;;
             whatsapp) call=openWhatsAppUrl show=openWhatsApp ;;
+            discord) call=openDiscordUrl show=openDiscord ;;
+            telegram) call=openTelegramUrl show=openTelegram ;;
           esac
           if [ -z "''${1:-}" ] || ! opened "$(ipc "$call" "$1")"; then
             ipc "$show" >/dev/null
@@ -110,6 +113,8 @@ let
               http://open.spotify.com/* | https://open.spotify.com/*) call=openSpotifyUri ;;
               https://slack.com/* | https://*.slack.com/*) call=openSlackUrl ;;
               http://wa.me/* | https://wa.me/* | https://www.wa.me/* | https://api.whatsapp.com/send* | https://web.whatsapp.com | https://web.whatsapp.com/* | https://chat.whatsapp.com/*) call=openWhatsAppUrl ;;
+              https://discord.com/channels/* | https://discord.gg/* | https://discord.com/invite/*) call=openDiscordUrl ;;
+              https://t.me/* | https://telegram.me/*) call=openTelegramUrl ;;
             esac
             if [ -z "$call" ] || ! opened "$(ipc "$call" "$url")"; then
               rest+=("$url")
@@ -120,7 +125,7 @@ let
           fi
           ;;
         *)
-          echo "usage: isla-open spotify|slack|whatsapp [link] | isla-open browser [url]..." >&2
+          echo "usage: isla-open spotify|slack|whatsapp|discord|telegram [link] | isla-open browser [url]..." >&2
           exit 2
           ;;
       esac
@@ -129,7 +134,7 @@ let
 
   # Demo mode from a terminal, for screen recordings (docs/demo.md):
   # `isla-demo on|off|toggle|status`, and `isla-demo notify KIND` for a
-  # fake notification (slack, whatsapp, calendar or generic). ISLA_QS
+  # fake notification (slack, whatsapp, discord, telegram, calendar or generic). ISLA_QS
   # points it at another Quickshell, e.g. isla-sandbox's.
   islaDemo = pkgs.writeShellApplication {
     name = "isla-demo";
@@ -139,7 +144,7 @@ let
         on | off | toggle | status) exec "''${qs[@]}" ipc call isla demo "$1" ;;
         notify) exec "''${qs[@]}" ipc call isla demoNotify "''${2:-generic}" ;;
         *)
-          echo "usage: isla-demo on|off|toggle|status | isla-demo notify slack|whatsapp|calendar|generic" >&2
+          echo "usage: isla-demo on|off|toggle|status | isla-demo notify slack|whatsapp|discord|telegram|calendar|generic" >&2
           exit 2
           ;;
       esac
@@ -219,10 +224,10 @@ in
     ++ lib.optional (!hasGnome) pkgs.gnome-control-center;
 
     xdg = {
-      # The island's Spotify, Slack and WhatsApp for the rest of the desktop:
-      # other launchers list them, and their links open in the island
-      # (isla-open). The island's own launcher skips isla-* entries, it lists
-      # these apps already.
+      # The island's Spotify, Slack, WhatsApp, Discord and Telegram for the
+      # rest of the desktop: other launchers list them, and their links open in the
+      # island (isla-open). The island's own launcher skips isla-* entries,
+      # it lists these apps already.
       desktopEntries = {
         isla-spotify = {
           name = "Spotify";
@@ -259,6 +264,28 @@ in
           ];
           mimeType = [ "x-scheme-handler/whatsapp" ];
         };
+        isla-discord = {
+          name = "Discord";
+          genericName = "Chat";
+          exec = "${lib.getExe islaOpen} discord %u";
+          icon = "discord";
+          categories = [
+            "Network"
+            "InstantMessaging"
+          ];
+          mimeType = [ "x-scheme-handler/discord" ];
+        };
+        isla-telegram = {
+          name = "Telegram";
+          genericName = "Messenger";
+          exec = "${lib.getExe islaOpen} telegram %u";
+          icon = "telegram";
+          categories = [
+            "Network"
+            "InstantMessaging"
+          ];
+          mimeType = [ "x-scheme-handler/tg" ];
+        };
         # The default web browser: Chrome, but for the links above.
         isla-browser = {
           name = "Chrome (Isla links)";
@@ -280,6 +307,8 @@ in
         "x-scheme-handler/spotify" = "isla-spotify.desktop";
         "x-scheme-handler/slack" = "isla-slack.desktop";
         "x-scheme-handler/whatsapp" = "isla-whatsapp.desktop";
+        "x-scheme-handler/discord" = "isla-discord.desktop";
+        "x-scheme-handler/tg" = "isla-telegram.desktop";
         "x-scheme-handler/http" = lib.mkBefore [ "isla-browser.desktop" ];
         "x-scheme-handler/https" = lib.mkBefore [ "isla-browser.desktop" ];
         "inode/directory" = "isla-files.desktop";

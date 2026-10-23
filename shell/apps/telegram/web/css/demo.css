@@ -1,0 +1,61 @@
+/* Demo mode: chat names, previews, pictures, messages and media blurred, the layout and motion kept. */
+
+/*
+ * The same look as WhatsApp's and Slack's (Demo.qml): text people wrote
+ * and who they are as a soft blur, pictures as flat discs, media as a heavy
+ * blur clipped to its box. Everything stays clickable. Signed-in hooks are
+ * Web A's readable class names, best effort like layout.css.
+ */
+html.isla-demo {
+  --isla-demo-text: blur(6px);
+  --isla-demo-text-opacity: 0.85;
+  --isla-demo-media: blur(18px) saturate(0.7);
+}
+
+/* Pictures of people, groups and channels anywhere: flat discs (their
+ * initials hidden too). */
+html.isla-demo :is(.Avatar, .ProfilePhoto) :is(img, video, .inner, .letters) {
+  visibility: hidden !important;
+}
+
+html.isla-demo :is(.Avatar, .ProfilePhoto) {
+  background: var(--isla-fill-hover) !important;
+}
+
+/* The chat list and search: names, previews, folders' chat names. */
+html.isla-demo :is(#LeftColumn, #RightColumn) :is(.ListItem .title, .ListItem .subtitle, .ListItem .last-message, .ListItem h3, .fullName, .handle, .search-result) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* The chat's header: its name and status, the pinned message. */
+html.isla-demo #MiddleColumn .MiddleHeader :is(.ChatInfo, .HeaderPinnedMessage) {
+  filter: var(--isla-demo-text) !important;
+}
+
+/* Messages: who wrote, what, replies, link previews and the composer;
+ * times and ticks stay. */
+html.isla-demo #MiddleColumn :is(.message-title, .text-content, .EmbeddedMessage, .WebPage, .Document .file-title, .ContactInfo, .poll-question),
+html.isla-demo #editable-message-text {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* The profile column: names, phone, bio, shared media. */
+html.isla-demo #RightColumn :is(.ProfileInfo, .ChatExtra, .shared-media) {
+  filter: var(--isla-demo-text) !important;
+}
+
+/* Photos, videos and stickers: a heavy blur inside their box. */
+html.isla-demo #MiddleColumn :is(.media-inner, .Album, .sticker-media, .WebPage-media) {
+  overflow: hidden !important;
+}
+
+html.isla-demo #MiddleColumn :is(.media-inner, .Album, .sticker-media, .WebPage-media) :is(img, video, canvas) {
+  filter: var(--isla-demo-media) !important;
+}
+
+/* The sign-in screen's QR code is a live login: never in a recording. */
+html.isla-demo #auth-qr-form .qr-container {
+  filter: blur(10px) !important;
+}

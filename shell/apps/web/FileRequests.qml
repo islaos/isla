@@ -14,7 +14,7 @@ import qs.apps.files
 Scope {
     id: root
 
-    // The app ("whatsapp", "slack") Files reopens after its pick, and the
+    // The web app (its appId) Files reopens after its pick, and the
     // monitor it is on.
     property string returnTo
     property string screen

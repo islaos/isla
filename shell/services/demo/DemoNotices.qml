@@ -71,10 +71,8 @@ Singleton {
     }
 
     function open(app) {
-        if (app === "slack")
-            IslaState.openSlack();
-        else if (app === "whatsapp")
-            IslaState.openWhatsApp();
+        if (IslaState.webApps.includes(app))
+            IslaState.openWebApp(app);
         else if (app === "calendar")
             IslaState.openCalendar("", null);
     }

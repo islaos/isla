@@ -7,8 +7,9 @@ import Quickshell
 import qs.services.state
 
 // One switch the whole shell reads. While `active`:
-// - Slack's and WhatsApp's pages blur what people wrote and who they are
-//   (WebApp sets `html.isla-demo`, the apps' demo CSS partials);
+// - the web apps' pages (Slack, WhatsApp, Discord, Telegram) blur what
+//   people wrote and who they are (WebApp sets `html.isla-demo`, the
+//   apps' demo CSS partials);
 // - real notifications never show (critical ones neither) and read as
 //   their app's name and "New message" wherever they are listed; only the
 //   fakes DemoNotices sends present, and their replies are never sent;

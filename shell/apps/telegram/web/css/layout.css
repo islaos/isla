@@ -1,0 +1,55 @@
+/* Telegram Web A's layout in the island: the chat list and the right column as rounded raised cards beside the chat. */
+
+/*
+ * Signed-in screens are best effort: written against Web A's readable ids
+ * and classes (#LeftColumn, #MiddleColumn, #RightColumn, .Composer), not
+ * checked on a signed-in page yet.
+ */
+
+html {
+  --isla-gap: 6px;
+  --isla-card-radius: 22px;
+}
+
+/* The chat list: a raised card, inset from the island's edge. */
+#LeftColumn {
+  margin: var(--isla-gap) 0 var(--isla-gap) 0 !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  border: none !important;
+  background: var(--isla-raised) !important;
+}
+
+/* The profile and search column, the same card on the right. */
+#RightColumn {
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* The chat's wallpaper gives way to the sheet; bubbles carry the colors. */
+#MiddleColumn,
+#MiddleColumn .Transition,
+#MiddleColumn .background {
+  background: var(--isla-sheet) !important;
+}
+
+#MiddleColumn .background {
+  opacity: 0 !important;
+}
+
+/* The header and the composer: rounded island fields. */
+#MiddleColumn .MiddleHeader {
+  background: var(--isla-sheet) !important;
+  border: none !important;
+}
+
+#MiddleColumn .Composer .composer-wrapper,
+#MiddleColumn .Composer .Button.send {
+  border-radius: 20px !important;
+}
+
+/* Thin scroll bars in the island's fill. */
+* {
+  scrollbar-color: var(--isla-fill-hover) transparent;
+}

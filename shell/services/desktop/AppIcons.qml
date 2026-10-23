@@ -29,6 +29,8 @@ Singleton {
             "spotify-client": "spotify",
             "steam": "steam",
             "sunshine": "sunshine",
+            "telegram": "telegram",
+            "telegram-desktop": "telegram",
             "thunderbird": "thunderbird",
             "whatsapp": "whatsapp",
             "zed": "zed"

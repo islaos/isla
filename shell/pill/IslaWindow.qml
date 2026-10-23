@@ -5,10 +5,12 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.apps.calendar
+import qs.apps.discord
 import qs.apps.files
-import qs.apps.files.picker
 import qs.apps.slack
 import qs.apps.spotify
+import qs.apps.telegram
+import qs.apps.web.pick
 import qs.apps.whatsapp
 import qs.glances.meeting
 import qs.launcher
@@ -84,13 +86,13 @@ PanelWindow {
 
     screen: modelData
     anchors.top: true
-    // Room for the largest state (Files, WhatsApp or Slack), the shadow
-    // under it and an ear on each side (up to 212 px plus its 8 px gap, at
-    // the notifications' size), at the interface size, within the monitor.
+    // Room for the largest state (Files or a web app), the shadow under it
+    // and an ear on each side (up to 212 px plus its 8 px gap, at the
+    // notifications' size), at the interface size, within the monitor.
     // The views lay out in 100% pixels inside `stage`.
-    implicitWidth: Math.min(modelData.width, Math.ceil(Theme.ui * Math.max(760, Math.max(whatsapp.implicitWidth, slack.implicitWidth, files.implicitWidth) + 2 * Math.ceil(224 * Theme.notice))))
-    // WhatsApp and Slack count their picker tray hanging under them.
-    implicitHeight: Math.min(modelData.height, Math.ceil(Theme.ui * Math.max(520, whatsapp.implicitHeight + pick.gap + pick.trayHeight + 48, slack.implicitHeight + pick.gap + pick.trayHeight + 48, files.implicitHeight + 48)))
+    implicitWidth: Math.min(modelData.width, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
+    // The web apps count their picker tray hanging under them.
+    implicitHeight: Math.min(modelData.height, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -163,38 +165,11 @@ PanelWindow {
             shape: shape
         }
 
-        // The web apps' file picker (WhatsApp's or Slack's): a second body
-        // budding under the pill while the page on screen waits for files
-        // (its pickRequest). Part of this surface, so the focus grab and the
-        // input mask cover it too; drawn before the pill so the neck tucks
-        // under its edge.
-        PickBud {
+        WebAppPick {
             id: pick
 
-            // The web view on screen and its page, or null.
-            readonly property Item host: whatsapp.shown ? whatsapp : slack.shown ? slack : null
-            readonly property var page: host === whatsapp ? WhatsApp : host === slack ? Slack : null
-            // The zoom of the web view on screen, or WhatsApp's while none is.
-            readonly property real hostFactor: host === slack ? slack.factor : whatsapp.factor
-
-            open: page !== null && page.pickRequest !== null
-            x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
-            y: shape.bodyHeight
-            width: (host || whatsapp).implicitWidth
-            trayHeight: Math.round(232 * hostFactor)
-            tray.request: page ? page.pickRequest : null
-            tray.multiple: page ? page.pickMultiple : true
-            tray.factor: hostFactor
-            tray.previewHost: host || whatsapp
-        }
-
-        Connections {
-            target: pick.tray
-
-            function onAnswered(paths) {
-                if (pick.page)
-                    pick.page.answerPick(paths);
-            }
+            shape: shape
+            views: [whatsapp, slack, discord, telegram]
         }
 
         // Bubbles, ears and the quick actions card, drawn under the pill so
@@ -244,10 +219,9 @@ PanelWindow {
 
                 // The states, by priority: the glance pager 0 (always
                 // wanted), volume OSD 40, the panel and glance cards 50,
-                // notification banner 90, Spotify, WhatsApp, Slack, Files and
-                // Calendar
-                // 95 (never open together), launcher and screen share picker
-                // 100 (the picker closes the launcher).
+                // notification banner 90, Spotify, the web apps, Files and
+                // Calendar 95 (never open together), launcher and screen
+                // share picker 100 (the picker closes the launcher).
 
                 GlancePager {
                     id: pager
@@ -322,6 +296,22 @@ PanelWindow {
                 // hidden.
                 SlackView {
                     id: slack
+
+                    output: win.modelData
+                    picker: pick.tray
+                }
+
+                // Discord's web app, opened from IPC (toggleDiscord, Super+G).
+                DiscordView {
+                    id: discord
+
+                    output: win.modelData
+                    picker: pick.tray
+                }
+
+                // Telegram Web A, opened from IPC (toggleTelegram, Super+T).
+                TelegramView {
+                    id: telegram
 
                     output: win.modelData
                     picker: pick.tray

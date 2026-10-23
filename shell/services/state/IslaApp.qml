@@ -10,8 +10,8 @@ QtObject {
     // Icon theme name; drawn instead of the glyph when the theme has it.
     // The hover panel's dock draws its white "isla-mono-<icon>" twin.
     property string icon
-    // A web app running in the background (WhatsApp, Slack): the id the
-    // dock's right-click menu reloads it by ("whatsapp", "slack"), "" for
+    // A web app running in the background (IslaState.webApps): the id the
+    // dock's right-click menu reloads it by ("whatsapp", "discord"), "" for
     // the rest.
     property string webApp
     readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""

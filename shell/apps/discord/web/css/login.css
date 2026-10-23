@@ -1,0 +1,41 @@
+/* Discord's sign-in screen (the form and the QR code), recolored and fitted to the island. */
+
+/* The page behind the card: the artwork, the wordmark and the stars give
+ * way to the island's sheet; the island already says where we are. The
+ * prefixes of hashed class names (characterBackground_..., authBox__...)
+ * are the only hooks this screen has. */
+[class*="characterBackground_"] {
+  background: var(--isla-sheet) !important;
+}
+
+[class*="characterBackground_"] > img:is([class*="artwork_"], [class*="logoWithText_"]) {
+  display: none !important;
+}
+
+/* The card: a raised island card, no shadow or outline, centered in the
+ * pill whatever its height. */
+form[class*="authBox_"] {
+  background: var(--isla-raised) !important;
+  border-radius: 28px !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+[class*="characterBackground_"] > [class*="wrapper_"] {
+  min-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* The QR code stays black on white so it scans, rounded like the card. */
+[class*="qrCodeContainer_"][role="img"] {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* The primary button and links in the accent (palette.css) read the
+ * control tokens; the passkey and register links are text buttons. */
+form[class*="authBox_"] button[data-mana-component="text-button"] {
+  color: var(--isla-accent) !important;
+}

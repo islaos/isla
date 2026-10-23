@@ -1,0 +1,185 @@
+/*
+ * Discord's palette: its theme's custom properties mapped to the island's.
+ *
+ * Discord's web app, restyled to live inside the island. This is the first
+ * of the stylesheet partials in css/; Discord.qml lists their order, joins
+ * them into one <style> and injects it on <html> on every load of the
+ * page, together with the island palette (the --isla-* properties,
+ * PagePalette, docs/themes.md), pushed again on every theme change.
+ *
+ * Discord's class names are hashed per build ("sidebar_c48ade"), so the
+ * colors never target a class: every surface reads the design system's
+ * custom properties (--background-*, --text-*, --interactive-*, ...),
+ * which Discord defines on its theme classes (.theme-dark, .theme-light,
+ * .theme-darker, .theme-midnight) on <html> and on some nested parts (the
+ * sign-in card, popouts). They are redefined here on the same classes,
+ * with !important, so they win wherever Discord sets them; users' profile
+ * themes (.custom-user-profile-theme) keep their own colors. The map holds
+ * in both modes: the page stays in Discord's own theme (shell.qml makes
+ * pages prefer dark) and only the values change.
+ */
+
+html,
+body {
+  background: var(--isla-sheet) !important;
+}
+
+:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight):not(.custom-user-profile-theme) {
+  /* The frame, the server rail and the chat: the island's sheet. */
+  --app-frame-background: var(--isla-sheet) !important;
+  --app-frame-border: transparent !important;
+  --background-base-lowest: var(--isla-sheet) !important;
+  --background-base-low: var(--isla-sheet) !important;
+  --background-gradient-lowest: var(--isla-sheet) !important;
+  --chat-background: var(--isla-sheet) !important;
+  --chat-background-default: var(--isla-sheet) !important;
+  --home-background: var(--isla-sheet) !important;
+  --guild-profile-banner-background-default: var(--isla-sheet) !important;
+
+  /* The channel list, the member list and the user panel: raised cards
+   * (layout.css rounds them). */
+  --background-base-lower: var(--isla-raised) !important;
+  --panel-bg: var(--isla-raised) !important;
+  --channel-background-default: var(--isla-raised) !important;
+  --custom-channel-members-bg: var(--isla-raised) !important;
+  --background-accent: var(--isla-raised-high) !important;
+  --background-secondary-alt: var(--isla-raised-high) !important;
+
+  /* Popouts, menus, modals and cards over the page. */
+  --background-surface-high: var(--isla-overlay) !important;
+  --background-surface-higher: var(--isla-overlay) !important;
+  --background-surface-highest: var(--isla-raised-high) !important;
+  --bg-surface-raised: var(--isla-overlay) !important;
+  --modal-background: var(--isla-overlay) !important;
+  --modal-footer-background: var(--isla-overlay) !important;
+  --card-background-default: var(--isla-raised) !important;
+  --card-primary-pressed-bg: var(--isla-raised-high) !important;
+  --card-secondary-bg: var(--isla-fill) !important;
+  --card-secondary-pressed-bg: var(--isla-fill-press) !important;
+  --user-profile-overlay-background: var(--isla-raised-high) !important;
+  --user-profile-toolbar-background: var(--isla-raised-high) !important;
+  --user-profile-activity-toolbar-background: var(--isla-raised-high) !important;
+  --user-profile-note-background-focus: var(--isla-input) !important;
+  --background-scrim: var(--isla-scrim) !important;
+
+  /* Translucent wells and rows, which sit on any surface. */
+  --background-mod-muted: var(--isla-fill) !important;
+  --background-mod-subtle: var(--isla-fill) !important;
+  --background-mod-normal: var(--isla-fill-hover) !important;
+  --background-mod-strong: var(--isla-fill-press) !important;
+  --interactive-background-default: transparent !important;
+  --interactive-background-hover: var(--isla-fill-hover) !important;
+  --interactive-background-active: var(--isla-fill-press) !important;
+  --interactive-background-selected: var(--isla-accent-tint) !important;
+  --message-background-hover: var(--isla-fill) !important;
+  --user-profile-background-hover: var(--isla-fill-hover) !important;
+  --user-profile-overlay-background-hover: var(--isla-fill-hover) !important;
+  --control-secondary-background-default: var(--isla-fill) !important;
+  --control-secondary-background-hover: var(--isla-fill-hover) !important;
+  --control-secondary-background-active: var(--isla-fill-press) !important;
+  --control-icon-only-background-hover: var(--isla-fill-hover) !important;
+  --control-icon-only-border-hover: transparent !important;
+  --redesign-button-tertiary-pressed-background: var(--isla-fill-press) !important;
+
+  /* Text and icons. */
+  --text-default: var(--isla-ink) !important;
+  --text-strong: var(--isla-ink) !important;
+  --text-subtle: var(--isla-ink-dim) !important;
+  --text-muted: var(--isla-ink-faint) !important;
+  --text-invert: var(--isla-sheet) !important;
+  --text-code: var(--isla-ink) !important;
+  --chat-text-muted: var(--isla-ink-faint) !important;
+  --channels-default: var(--isla-ink-faint) !important;
+  --channel-icon: var(--isla-ink-faint) !important;
+  --channel-text-area-placeholder: var(--isla-ink-faint) !important;
+  --textbox-markdown-syntax: var(--isla-ink-faint) !important;
+  --interactive-text-default: var(--isla-ink-dim) !important;
+  --interactive-text-hover: var(--isla-ink) !important;
+  --interactive-text-active: var(--isla-ink) !important;
+  --interactive-icon-default: var(--isla-ink-dim) !important;
+  --interactive-icon-hover: var(--isla-ink) !important;
+  --interactive-icon-active: var(--isla-ink) !important;
+  --interactive-muted: var(--isla-ink-disabled) !important;
+  --icon-default: var(--isla-ink) !important;
+  --icon-strong: var(--isla-ink) !important;
+  --icon-subtle: var(--isla-ink-dim) !important;
+  --icon-muted: var(--isla-ink-faint) !important;
+  --control-icon-only-icon-default: var(--isla-ink-dim) !important;
+  --control-icon-only-icon-hover: var(--isla-ink) !important;
+  --redesign-button-tertiary-text: var(--isla-ink) !important;
+  --redesign-button-tertiary-pressed-text: var(--isla-ink) !important;
+
+  /* Fields. */
+  --input-background-default: var(--isla-input) !important;
+  --input-border-default: var(--isla-border) !important;
+  --input-border-hover: var(--isla-border) !important;
+  --input-border-active: var(--isla-accent) !important;
+  --input-text-default: var(--isla-ink) !important;
+  --input-placeholder-text-default: var(--isla-ink-faint) !important;
+  --input-icon-default: var(--isla-ink-dim) !important;
+
+  /* Lines. */
+  --border-muted: var(--isla-line) !important;
+  --border-subtle: var(--isla-line) !important;
+  --border-normal: var(--isla-line) !important;
+  --border-strong: var(--isla-border) !important;
+  --border-focus: var(--isla-accent) !important;
+  --chat-border: var(--isla-line) !important;
+  --card-border-default: var(--isla-line) !important;
+  --user-profile-border: var(--isla-line) !important;
+  --user-profile-toolbar-border: transparent !important;
+  --scrollbar-auto-thumb: var(--isla-fill-hover) !important;
+  --scrollbar-auto-track: transparent !important;
+  --scrollbar-auto-scrollbar-color-thumb: var(--isla-fill-hover) !important;
+  --scrollbar-auto-scrollbar-color-track: transparent !important;
+  --scrollbar-thin-thumb: var(--isla-fill-hover) !important;
+  --scrollbar-thin-track: transparent !important;
+
+  /* Accent: the theme's accent replaces Discord's blurple, as text and
+   * glyphs (links, mentions, the brand icon) and as fills (the primary
+   * button, the selected server) under ink-on-accent. */
+  --background-brand: var(--isla-accent) !important;
+  --text-brand: var(--isla-accent) !important;
+  --text-link: var(--isla-accent) !important;
+  --icon-brand: var(--isla-accent) !important;
+  --icon-link: var(--isla-accent) !important;
+  --control-brand-foreground: var(--isla-accent) !important;
+  --control-primary-background-default: var(--isla-accent) !important;
+  --control-primary-background-hover: rgba(var(--isla-accent-rgb), 0.86) !important;
+  --control-primary-background-active: rgba(var(--isla-accent-rgb), 0.74) !important;
+  --control-primary-text-default: var(--isla-ink-on-accent) !important;
+  --control-primary-text-hover: var(--isla-ink-on-accent) !important;
+  --control-primary-text-active: var(--isla-ink-on-accent) !important;
+  --interactive-accent-background-default: var(--isla-fill) !important;
+  --interactive-accent-background-hover: var(--isla-accent) !important;
+  --interactive-accent-background-selected: var(--isla-accent) !important;
+  --interactive-accent-background-active: rgba(var(--isla-accent-rgb), 0.74) !important;
+  --button-outline-brand-background-hover: var(--isla-accent) !important;
+  --button-outline-brand-border-active: var(--isla-accent) !important;
+  --mention-background: var(--isla-accent-tint) !important;
+  --mention-foreground: var(--isla-accent) !important;
+  --background-code: var(--isla-fill) !important;
+
+  /* Status: the island's danger, success and warning. */
+  --status-danger: var(--isla-danger) !important;
+  --status-positive: var(--isla-success-fill) !important;
+  --status-positive-background: var(--isla-success-fill) !important;
+  --status-warning: var(--isla-warning) !important;
+  --status-warning-background: var(--isla-warning) !important;
+  --text-feedback-critical: var(--isla-danger) !important;
+  --text-feedback-positive: var(--isla-success) !important;
+  --text-feedback-warning: var(--isla-warning) !important;
+  --icon-feedback-critical: var(--isla-danger) !important;
+  --icon-feedback-positive: var(--isla-success) !important;
+  --icon-feedback-warning: var(--isla-warning) !important;
+  --border-feedback-critical: var(--isla-danger) !important;
+  --input-border-error-default: var(--isla-danger) !important;
+  --background-feedback-critical: var(--isla-danger-tint) !important;
+  --background-feedback-notification: var(--isla-danger) !important;
+  --icon-feedback-notification: var(--isla-danger) !important;
+
+  /* The island font, except where Discord means monospace. */
+  --font-primary: var(--isla-font), "gg sans", "Noto Sans", sans-serif !important;
+  --font-display: var(--isla-font), "gg sans", "Noto Sans", sans-serif !important;
+  --font-headline: var(--isla-font), "gg sans", "Noto Sans", sans-serif !important;
+}

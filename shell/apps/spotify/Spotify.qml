@@ -193,7 +193,7 @@ Singleton {
         controls.play(spec);
     }
 
-    // IPC (shell.qml openSpotifyUri): "playing", "signed-out" or "unsupported".
+    // IPC (IslaIpc openSpotifyUri): "playing", "signed-out" or "unsupported".
     function openUri(link) {
         return controls.openUri(link);
     }

@@ -1,0 +1,61 @@
+/* Telegram Web A's sign-in screens (QR code, phone number, code, password), fitted to the island. */
+
+/* Each sign-in step is a form with a stable id (#auth-qr-form,
+ * #auth-phone-number-form, #auth-code-form, #auth-password-form): a raised
+ * island card in the middle of the sheet. */
+#root > .Transition.is-auth {
+  background: var(--isla-sheet) !important;
+}
+
+[id^="auth-"][id$="-form"] {
+  background: var(--isla-sheet) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  scrollbar-width: none;
+}
+
+/* The card is taller than the pill: scaled down to fit, as WhatsApp's. */
+[id^="auth-"][id$="-form"] > .auth-form {
+  zoom: 0.72;
+}
+
+[id^="auth-"][id$="-form"] > .auth-form {
+  background: var(--isla-raised) !important;
+  border-radius: 28px !important;
+  padding: 28px 32px !important;
+  margin: 16px auto !important;
+}
+
+/* The QR code stays black on white so it scans, rounded like the card.
+ * It is an SVG of clipped dots: scaled, their joints antialias into seams,
+ * so it draws with crisp edges. */
+#auth-qr-form .qr-container {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+#auth-qr-form .qr-container svg {
+  shape-rendering: crispEdges;
+}
+
+/* The steps' numbers and the buttons in the island's accent. */
+#auth-qr-form ol li::before {
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
+}
+
+.auth-form .Button.primary:not(.auth-button) {
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
+}
+
+.auth-form .Button.auth-button {
+  color: var(--isla-accent) !important;
+  border-radius: 14px !important;
+}
+
+.auth-form .input-group input {
+  background: var(--isla-input) !important;
+  border-radius: 14px !important;
+}

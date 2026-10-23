@@ -31,6 +31,9 @@ QtObject {
     readonly property string clearAll: String.fromCodePoint(0xF039F)
     readonly property string whatsapp: String.fromCodePoint(0xF05A3)
     readonly property string slack: String.fromCodePoint(0xF04B1)
+    readonly property string discord: String.fromCodePoint(0xF066F)
+    // Font Awesome's paper plane in a circle (Material has no Telegram).
+    readonly property string telegram: String.fromCodePoint(0xF2C6)
     readonly property string spotify: String.fromCodePoint(0xF04C7)
 
     // A banner's reply (notifications/ReplyField).

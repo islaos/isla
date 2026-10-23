@@ -13,7 +13,7 @@ import qs.services.state
 Singleton {
     id: root
 
-    // Isla's own entries (isla-*: Spotify, Slack and WhatsApp for the rest
+    // Isla's own entries (isla-*: Spotify and the web apps for the rest
     // of the desktop) are left out: the launcher lists those apps from
     // IslaState.apps.
     readonly property var entries: DesktopEntries.applications.values

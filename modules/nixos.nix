@@ -7,9 +7,9 @@
 {
   options.modules.isla.enable = lib.mkEnableOption "the system side of Isla (Chrome link policy)";
 
-  # The island replaces the Spotify, Slack and WhatsApp apps, and their
-  # sites hand links to an app through its scheme (slack://, spotify:,
-  # whatsapp://), which isla-open answers (modules/home.nix). Chrome
+  # The island replaces the Spotify, Slack, WhatsApp, Discord and Telegram
+  # apps, and their sites hand links to an app through its scheme (slack://,
+  # spotify:, whatsapp://, discord://, tg://), which isla-open answers (modules/home.nix). Chrome
   # launches those from the apps' own sites without asking first.
   # "https://slack.com" also matches every workspace's subdomain. Chrome
   # also stops asking to be the default browser: isla-browser is, and
@@ -31,6 +31,14 @@
             "https://whatsapp.com"
             "https://wa.me"
           ];
+        }
+        {
+          protocol = "discord";
+          allowed_origins = [ "https://discord.com" ];
+        }
+        {
+          protocol = "tg";
+          allowed_origins = [ "https://t.me" ];
         }
       ];
       DefaultBrowserSettingEnabled = false;

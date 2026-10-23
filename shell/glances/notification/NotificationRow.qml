@@ -20,14 +20,13 @@ TempRow {
     readonly property int faceSize: Math.round(36 * k)
     readonly property int maxText: Math.round(300 * k)
 
-    // The ring takes the app's colour, as the mock's tiles do: WhatsApp's
-    // and Slack's brand colors are identity, only the arc uses them.
+    // The ring takes the app's colour, as the mock's tiles do: the web
+    // apps' brand colors are identity, only the arc uses them.
+    readonly property var tones: [[/whatsapp/i, "#25d366"], [/slack/i, "#ecb22e"], [/discord/i, "#5865f2"], [/telegram/i, "#2aabee"]]
+
     function toneFor(desktopEntry) {
-        if (/whatsapp/i.test(desktopEntry))
-            return "#25d366";
-        if (/slack/i.test(desktopEntry))
-            return "#ecb22e";
-        return Theme.accent;
+        const tone = tones.find(([pattern]) => pattern.test(desktopEntry));
+        return tone ? tone[1] : Theme.accent;
     }
 
     implicitHeight: Math.round(56 * k)

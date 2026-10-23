@@ -137,7 +137,7 @@ Singleton {
         return m + ":" + String(s % 60).padStart(2, "0");
     }
 
-    // Media keys (shell.qml `isla spotify <action>`): playPause, play, pause,
+    // Media keys (IslaIpc `isla spotify <action>`): playPause, play, pause,
     // next, previous. Spotify Connect drives them when Spotify is signed in
     // and is the player, or no other app plays (so they reach a phone that
     // MPRIS never sees); else the MPRIS player. Returns "spotify", "mpris",

@@ -39,6 +39,32 @@ QtObject {
             onQuitRequested: list.state.quitSlack()
         },
         IslaApp {
+            name: "Discord"
+            glyph: Theme.glyph.discord
+            icon: "discord"
+            shortcut: "Super+G"
+            description: "Servers and friends in the island"
+            keywords: ["chat", "messages", "voice", "games"]
+            unread: list.state.discordUnread
+            running: list.state.discordRunning
+            webApp: "discord"
+            onOpenRequested: screen => list.state.openWebApp("discord", screen)
+            onQuitRequested: list.state.quitWebApp("discord")
+        },
+        IslaApp {
+            name: "Telegram"
+            glyph: Theme.glyph.telegram
+            icon: "telegram"
+            shortcut: "Super+T"
+            description: "Chats and channels in the island"
+            keywords: ["chat", "messages", "channels"]
+            unread: list.state.telegramUnread
+            running: list.state.telegramRunning
+            webApp: "telegram"
+            onOpenRequested: screen => list.state.openWebApp("telegram", screen)
+            onQuitRequested: list.state.quitWebApp("telegram")
+        },
+        IslaApp {
             name: "Spotify"
             glyph: Theme.glyph.spotify
             icon: "spotify"

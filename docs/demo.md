@@ -21,9 +21,11 @@ switch it before the recording starts.
 
 `shell/services/demo/Demo.qml` is the switch every part reads.
 
-- Slack and WhatsApp: WebApp sets the class `isla-demo` on the page's
-  `<html>`, which turns on each app's demo partials (Slack's
-  `web/css/demo/`, WhatsApp's `web/css/demo.css`, last in the cascade):
+- Slack, WhatsApp, Discord and Telegram: WebApp sets the class
+  `isla-demo` on the page's `<html>`, which turns on each app's demo
+  partials (Slack's `web/css/demo/`, the others' `web/css/demo.css`, last
+  in the cascade; Discord's and Telegram's also blur their sign-in QR
+  code):
   text gets a soft blur, pictures of people and workspaces become plain
   discs and media a heavy blur, so message text, names, conversation and
   channel names, previews, search results, threads, attachments, profile
@@ -59,7 +61,7 @@ Spotify app view, and anything outside Isla (other windows, Noctalia).
 
 ## Fake notifications
 
-`isla-demo notify slack|whatsapp|calendar|generic` (IPC `demoNotify`)
+`isla-demo notify slack|whatsapp|discord|telegram|calendar|generic` (IPC `demoNotify`)
 posts an invented notification (`shell/services/demo/fakes.js`: Ana
 Souza, #design, Beach trip, Daily standup ...), cycling through each
 kind's list. Fakes show even in demo mode and Do Not Disturb, as a

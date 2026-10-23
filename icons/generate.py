@@ -130,6 +130,7 @@ APPS = [
     dict(id="slack", name="Slack", glyph=lambda: g_si("slack", [[2, 3], [5, 4], [6, 7], [0, 1]]),
          dark=["#36c5f0", "#2eb67d", "#ecb22e", "#e01e5a"], scale=0.88),
     dict(id="discord", name="Discord", glyph=lambda: g_si("discord"), dark=["#6b76f4"], light=["#5865f2"], scale=0.96),
+    dict(id="telegram", name="Telegram", glyph=lambda: g_si("telegram"), dark=["#2aabee"], light=["#229ed9"], scale=0.94),
     dict(id="vscode", name="Visual Studio Code", glyph=lambda: g_si("visualstudiocode"),
          dark=[("lin", 0, 0, 0, 1, [(0, "#4fc1ff"), (1, "#0a7ad4")])],
          light=[("lin", 0, 0, 0, 1, [(0, "#2aa6f5"), (1, "#0065a9")])], scale=0.88),

@@ -15,8 +15,9 @@ Nothing shows on the real screens and no real input reaches it.
 Commands:
   start CONFIG_DIR [OPTIONS]
                          start a sandbox; prints export lines to eval
-      --with-logins      copy the WhatsApp/Slack web profiles and the
-                         Spotify client id (Spotify stays signed out)
+      --with-logins      copy the web apps' profiles (WhatsApp, Slack,
+                         Discord, Telegram) and the Spotify client id
+                         (Spotify stays signed out)
       --with-spotify-login
                          copy the Spotify token too; the sandbox never
                          refreshes it (ISLA_SPOTIFY_NO_REFRESH=1), so it

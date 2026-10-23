@@ -1,0 +1,48 @@
+/* Demo mode: names, messages, previews and pictures blurred, the layout and motion kept. */
+
+/*
+ * The same look as WhatsApp's and Slack's (Demo.qml): text people wrote
+ * and who they are as a soft blur, pictures as flat discs, media as a heavy
+ * blur clipped to its box. Everything stays clickable. Signed-in hooks are
+ * Discord's class name prefixes, best effort like layout.css.
+ */
+html.isla-demo {
+  --isla-demo-text: blur(6px);
+  --isla-demo-text-opacity: 0.85;
+  --isla-demo-media: blur(18px) saturate(0.7);
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+}
+
+/* Avatars and server icons anywhere: flat discs. */
+html.isla-demo :is(img[class*="avatar"], img[class*="icon_"], [class*="avatar_"] img, [class*="blobContainer_"] img, foreignObject img) {
+  content: var(--isla-demo-disc) !important;
+}
+
+/* Names: servers, channels, people, the user panel, headers, the member
+ * list, direct messages. */
+html.isla-demo :is([class^="sidebar_"], [class*=" sidebar_"], [class^="membersWrap_"], [class*=" membersWrap_"], [class^="privateChannels_"], [class*=" privateChannels_"], [class^="panels_"], [class*=" panels_"]) :is([class*="name_"], [class*="title_"], [class*="subtext_"], [class*="subtitle_"], [class*="activity_"], [class*="overflow_"]),
+html.isla-demo section[aria-label] :is(h1, h2, h3, [class*="title_"], [class*="topic_"]),
+html.isla-demo [data-list-item-id^="guildsnav"] [class*="text_"] {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* Messages: who wrote, what, replies, embeds and the composer. */
+html.isla-demo :is([class*="username_"], [class*="messageContent_"], [class*="repliedTextContent_"], [class*="embed"], [class^="markup_"], [class*=" markup_"], [role="textbox"]) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* Images, videos and attachments: a heavy blur inside their box. */
+html.isla-demo :is([class*="imageWrapper_"], [class*="mosaicItem"], [class*="attachment_"]) {
+  overflow: hidden !important;
+}
+
+html.isla-demo :is([class*="imageWrapper_"], [class*="mosaicItem"], [class*="attachment_"]) :is(img, video) {
+  filter: var(--isla-demo-media) !important;
+}
+
+/* The sign-in screen's QR code is a live login: never in a recording. */
+html.isla-demo [class*="qrCodeContainer_"][role="img"] {
+  filter: blur(10px) !important;
+}

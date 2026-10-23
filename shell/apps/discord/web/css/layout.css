@@ -1,0 +1,49 @@
+/* Discord's layout in the island: the channel list and the member list as rounded raised cards, the frame's chrome trimmed. */
+
+/*
+ * Signed-in screens are best effort: written against the class name
+ * prefixes Discord's stylesheet defines (sidebar_, panels_, chat_,
+ * membersWrap_), not checked on a signed-in page yet. A hashed class is
+ * matched by its stable prefix, at the start of the class list or after a
+ * space, so "sidebar_" never also catches "sidebarList_".
+ */
+
+html {
+  --isla-gap: 6px;
+  --isla-card-radius: 22px;
+}
+
+/* The island font everywhere but code blocks. */
+body :not(code, pre, code *, pre *, [class*="emoji"]) {
+  font-family: var(--isla-font), "gg sans", "Noto Sans", sans-serif;
+}
+
+/* The channel list and its user panel: one raised card. */
+:is([class^="sidebar_"], [class*=" sidebar_"]) {
+  margin: var(--isla-gap) 0 var(--isla-gap) 0 !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) {
+  border-radius: 0 0 var(--isla-card-radius) var(--isla-card-radius) !important;
+  border: none !important;
+}
+
+/* The member list: a raised card beside the chat. */
+:is([class^="membersWrap_"], [class*=" membersWrap_"]) {
+  margin: var(--isla-gap) 0 var(--isla-gap) var(--isla-gap) !important;
+  border-radius: var(--isla-card-radius) !important;
+  overflow: hidden !important;
+}
+
+/* The chat's composer: rounded like the island's fields. */
+:is([class^="channelTextArea_"], [class*=" channelTextArea_"]) > div {
+  border-radius: 18px !important;
+}
+
+/* Thin scroll bars in the island's fill. */
+* {
+  scrollbar-color: var(--isla-fill-hover) transparent;
+}

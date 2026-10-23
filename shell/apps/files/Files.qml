@@ -213,10 +213,10 @@ Singleton {
         });
     }
 
-    // A pick made inside the shell (WhatsApp's and Slack's saves and folder
+    // A pick made inside the shell (the web apps' saves and folder
     // uploads), shaped like the `pick` event; `callback(paths)` gets the
-    // absolute paths or null. `returnTo` ("whatsapp" or "slack") reopens
-    // that app on the same monitor once Files closes; `screen` picks the
+    // absolute paths or null. `returnTo` (a web app's id) reopens that app
+    // on the same monitor once Files closes; `screen` picks the
     // monitor (default: the focused one). Returns the pick's id.
     function pickLocal(spec, callback) {
         return picks.pickLocal(spec, callback);

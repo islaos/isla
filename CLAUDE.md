@@ -2,7 +2,7 @@
 
 A Dynamic Island style shell for Hyprland, written in Quickshell QML: one pill
 at the top center that is the bar, the app launcher, notifications, Spotify,
-WhatsApp, Slack and a file manager (Isla Files). Private flake, consumed by the
+WhatsApp, Slack, Discord, Telegram and a file manager (Isla Files). Private flake, consumed by the
 `host-config` NixOS config as its optional `isla` input.
 
 Read `INDEX.md` first: the map of every source file, one line each.
@@ -21,7 +21,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/ui/`|shared widgets (Glyph, CircleButton, Reveal, Spring, ...)|
 |`shell/services/`|cross-cutting singletons: `state/` (IslaState, Theme), `system/` (clock, media, OSD, status, weather, windows), `desktop/` (app icons and index), `island/` (Decks, Pending, TimerService), `calendar/` (the calendar provider the glances read), `vpn/` (NordVPN through its CLI), `paseo/` (Paseo's agents through isla-paseo), `core/` (CoreProcess, the stdio helper process), `demo/` (demo mode and its fake notifications)|
 |`shell/dev/`|test hooks loaded only with `ISLA_DEV=1` (`isladev*` IPC targets)|
-|`shell/apps/`|one folder per app (`calendar`, `files`, `spotify`, `slack`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
+|`shell/apps/`|one folder per app (`calendar`, `discord`, `files`, `spotify`, `slack`, `telegram`, `whatsapp`): its singleton and view at the root, parts in subfolders; `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, ...)|
 |`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|

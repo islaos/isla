@@ -1,4 +1,4 @@
-// The Desk's drag and drop: what a drag carries, dropping it on a folder, and shelf drags.
+// The Desk's drag and drop: what a drag carries, dropping it on a folder, shelf drags, and drags out of the island.
 import QtQuick
 import qs.apps.files
 
@@ -14,6 +14,10 @@ QtObject {
     property var paths: []
     property bool active: false
     property bool fromShelf: false
+    // The drag left the island and is a system drag now (SystemDrag):
+    // other apps can take it. The focus grab stays up through it (letting
+    // it go would end the drag), and the drop does not clear it.
+    property bool outside: false
     // Shift held at the drop: copy instead of move.
     property bool copy: false
 
@@ -25,10 +29,33 @@ QtObject {
         active = list.length > 0;
     }
 
+    // The pointer left the island: the internal drag ends (its chip hides)
+    // and the system drag takes over. Its drops, the Desk's own included,
+    // only copy: an external drop never moves the sources.
+    function leave() {
+        if (!active || outside)
+            return;
+        copy = true;
+        outside = true;
+    }
+
+    // The release: drops the internal drag. A system drag ends on its own
+    // (ended), the pointer belongs to the compositor until then.
     function finish(asCopy) {
+        if (outside)
+            return;
         copy = asCopy;
         if (active)
             proxy.Drag.drop();
+        reset();
+    }
+
+    function ended() {
+        outside = false;
+        reset();
+    }
+
+    function reset() {
         active = false;
         paths = [];
         fromShelf = false;

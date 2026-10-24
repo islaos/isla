@@ -9,7 +9,8 @@
 #   glanceNext:glancePrev, a page to the next glance and back; a running
 #   timer gives the carousel that second glance). Each call is measured on
 #   its own: the island of MONITOR (default DP-2, focused first) records
-#   its frames for 1.5 s from the call. Needs a sandbox started with
+#   its frames for 1.5 s from the call, or WINDOW's (switcher@DP-2: the
+#   window switcher's overlay, while it is mapped). Needs a sandbox started with
 #   ISLA_DEV=1 (isladevframes, isladevtimer). Prints per call, over the
 #   rounds:
 #     toggleHome 236 fps, worst 9 ms, late 1.0, busy 31%  ...
@@ -68,7 +69,7 @@ ticks() {
 # "<frames> <ms of motion> <worst gap ms> <late frames> <busy %>" for one call.
 measure() {
   local t0 t1 w0 w1 gaps
-  sb qs ipc call isladevframes start "$monitor" >/dev/null
+  sb qs ipc call isladevframes start "${WINDOW:-$monitor}" >/dev/null
   w0=$(date +%s%N) t0=$(ticks)
   isla "$1" >/dev/null
   sleep 1.5

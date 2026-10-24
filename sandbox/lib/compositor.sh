@@ -46,11 +46,22 @@ xwayland {
     enabled = false
 }
 
-# Same as the real config: the island and the pairing scrim animate
-# themselves, and the scrim stays under the island.
+# Same as the real config: the island, the scrim and the window switcher
+# animate themselves, and the scrim stays under the island.
 layerrule = match:namespace ^isla$, no_anim on
 layerrule = match:namespace ^isla-scrim$, no_anim on
 layerrule = match:namespace ^isla-scrim$, order 1
+layerrule = match:namespace ^isla-switcher$, no_anim on
+
+# Same as the real config: Alt+Tab drives the window switcher through
+# custom events, Alt's release through a transparent release bind
+# (modules/hyprland.conf).
+bind = ALT, Tab, event, isla-switcher next
+bind = ALT SHIFT, Tab, event, isla-switcher prev
+bindrtn = ALT, ALT_L, event, isla-switcher commit
+bindrtn = ALT SHIFT, ALT_L, event, isla-switcher commit
+bindrtn = ALT, ALT_R, event, isla-switcher commit
+bindrtn = ALT SHIFT, ALT_R, event, isla-switcher commit
 EOF
 }
 

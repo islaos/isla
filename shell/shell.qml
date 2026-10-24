@@ -49,6 +49,7 @@ import qs.pill
 import qs.scrim
 import qs.services.bluetooth
 import qs.services.power
+import qs.switcher
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -58,7 +59,8 @@ ShellRoot {
     // the calendar: its helper, the live meeting and its banners. And the
     // Bluetooth pairing agent (isla-system), registered before any pairing.
     // Game mode puts back what a previous run left changed, then follows
-    // GameMode's games (through the same helper).
+    // GameMode's games (through the same helper). The window switcher's
+    // focus history is kept from the start.
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
@@ -66,6 +68,7 @@ ShellRoot {
         CalendarNotices.start();
         Pairing.start();
         GameMode.start();
+        Switcher.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -83,12 +86,13 @@ ShellRoot {
         delegate: IslaWindow {}
     }
 
-    // The scrim behind a card over the island (pairing, the session
-    // countdown), one per monitor, mapped only while a card shows there.
+    // The scrim behind a card or overlay outside the island's own surface
+    // (the pairing card, the session countdown, the window switcher), one
+    // per monitor, mapped only while one holds it there.
     Variants {
         model: Quickshell.screens
 
-        delegate: CardScrim {}
+        delegate: Scrim {}
     }
 
     // Keep awake (services/power/KeepAwake): an idle inhibitor on the
@@ -98,6 +102,15 @@ ShellRoot {
         window: islands.instances.length > 0 ? islands.instances[0] : null
         enabled: KeepAwake.on
     }
+
+    // The window switcher (Alt+Tab), drawn on the focused monitor.
+    Variants {
+        model: Quickshell.screens
+
+        delegate: SwitcherWindow {}
+    }
+
+    SwitcherIpc {}
 
     IslaIpc {
         windows: islands

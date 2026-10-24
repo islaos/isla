@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.core
+import qs.services.island
 import qs.services.state
 
 // HANDOFF "Slice 4". lock() is the one place that knows the locker: today
@@ -114,6 +115,15 @@ Singleton {
             cardSeen = true;
         else if (cardSeen && action !== "")
             cancel();
+    }
+
+    // The scrim behind the countdown card, on its monitor. The card holds
+    // the island's focus grab, and a click on the scrim ends the grab,
+    // which cancels the countdown: the scrim answers no click itself.
+    ScrimHold {
+        active: root.action !== ""
+        screen: root.screen
+        catches: false
     }
 
     Timer {

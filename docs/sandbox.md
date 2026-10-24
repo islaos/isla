@@ -255,6 +255,29 @@ $S fake stream; $S fake stream remove Music
 $S run pw-play sound.wav                # any client works, through $S run
 ```
 
+## Window switcher
+
+The sandbox's compositor carries Isla's Alt+Tab binds
+(`modules/hyprland.conf`), so the virtual keyboard drives the switcher as
+a real one would. Open a few windows (any Wayland client through
+`hyprctl dispatch exec`, e.g. `foot` from nixpkgs), then:
+
+```bash
+$S hyprctl dispatch exec "[workspace 2 silent] foot -T two"
+$S hold alt; $S key Tab; $S key Tab; $S key shift+Tab   # Alt held: steps
+$S hold none                                            # Alt's release switches
+$S key alt+Tab                                          # a quick tap: the previous window
+$S hyprctl activewindow -j | jq .title
+$S hyprctl dispatch movetoworkspacesilent "special:minimized,title:^two$"   # the Minimized group
+```
+
+`qs ipc call isla-switcher next` arms it without Alt held (it then ends on
+Esc, Enter, any key but a lone modifier, a click, or the 10 s timeout).
+`WINDOW=switcher@DP-2
+tools/perf/frame-rate.sh 3 isla-switcher.next:isla-switcher.cancel` times
+its open and close. Both sandboxes share the iGPU: time it while the
+other one is idle, or the numbers drop for reasons of their own.
+
 ## Slow CPU mode
 
 Isla must stay fluid with the CPU in power-saver at about 1 GHz.

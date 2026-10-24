@@ -94,20 +94,17 @@ Singleton {
         return result;
     }
 
-    // One window, its class completed and app named from Hyprland's
-    // toplevel and the desktop entries. With no entry the class names it:
-    // its last reverse-DNS word ("dev.zed.Zed" is Zed), for the icon too.
+    // One window, its class completed from Hyprland's toplevel and its app
+    // named from the desktop entries (AppIcons.forClass).
     function window(handle, cls, title, address) {
         const toplevel = toplevelAt(address);
         const klass = cls || (toplevel && toplevel.wayland ? toplevel.wayland.appId : "");
-        const entry = klass ? DesktopEntries.heuristicLookup(klass) : null;
-        const word = klass.substring(klass.lastIndexOf(".") + 1);
-        const icon = name => name ? Quickshell.iconPath(name, true) : "";
+        const named = AppIcons.forClass(klass);
         return {
             handle: handle,
             title: title || (toplevel ? toplevel.title : "") || klass,
-            app: entry ? entry.name : word.charAt(0).toUpperCase() + word.slice(1),
-            icon: icon(entry ? entry.icon : "") || icon(klass) || icon(word.toLowerCase()) || AppIcons.lookup([klass, word])
+            app: named.app,
+            icon: named.icon
         };
     }
 

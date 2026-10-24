@@ -11,8 +11,9 @@
 //   scroll DY          DY wheel steps, positive is down
 //   key COMBO          e.g. Return, Escape, ctrl+a, super (a tap)
 //   type TEXT          ASCII text on a US keymap
-//   hold [MODS]        keep modifiers down (ctrl, ctrl+shift) for clicks
-//                      and drags that follow; none (default) lets go
+//   hold [MODS]        keep modifiers down (ctrl, ctrl+shift, ralt for the
+//                      right Alt) for the keys, clicks and drags that follow;
+//                      none (default) lets go
 #define _GNU_SOURCE
 #include <linux/input-event-codes.h>
 #include <stdio.h>
@@ -116,6 +117,7 @@ struct modifier {
 static const struct modifier modifiers[] = {
     {"ctrl", XKB_MOD_NAME_CTRL, "Control_L"},
     {"alt", XKB_MOD_NAME_ALT, "Alt_L"},
+    {"ralt", XKB_MOD_NAME_ALT, "Alt_R"},
     {"shift", XKB_MOD_NAME_SHIFT, "Shift_L"},
     {"super", XKB_MOD_NAME_LOGO, "Super_L"},
 };

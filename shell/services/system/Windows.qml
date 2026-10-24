@@ -15,6 +15,38 @@ import Quickshell.Hyprland
 Singleton {
     id: root
 
+    // The special workspace each monitor shows, by monitor name ("" for
+    // none), from Hyprland's activespecial events; a monitor with no event
+    // since the shell started reads the `hyprctl monitors` taken at start.
+    property var specialShown: ({})
+
+    // Called once at shell start, so it hears activespecial from then on
+    // (singletons load on first use), and reads every monitor's shown
+    // special workspace once.
+    function start() {
+        Hyprland.refreshMonitors();
+    }
+
+    function specialOn(monitor) {
+        if (monitor.name in specialShown)
+            return specialShown[monitor.name];
+        const ipc = monitor.lastIpcObject;
+        return ipc && ipc.specialWorkspace ? String(ipc.specialWorkspace.name ?? "") : "";
+    }
+
+    Connections {
+        target: Hyprland
+
+        function onRawEvent(event) {
+            if (event.name !== "activespecial")
+                return;
+            const [name, monitor] = event.parse(2);
+            root.specialShown = Object.assign({}, root.specialShown, {
+                [monitor]: name
+            });
+        }
+    }
+
     // Lowercased names an app may go by, from loose labels such as a tray
     // item's id ("Slack_status_icon_1", "indicator-solaar", "spotify-client").
     function namesFor(labels) {
@@ -79,7 +111,9 @@ Singleton {
     }
 
     // Brings the window to the focused workspace if it was minimized (the
-    // special:minimized workspace), then focuses it.
+    // special:minimized workspace), then focuses it; with the minimized
+    // windows shown (Super+Tab) on that monitor, they hide again, as
+    // host config's hypr-minimize-toggle does on Super+D.
     function focus(toplevel) {
         const raw = String(toplevel.address);
         const address = "address:" + (raw.startsWith("0x") ? raw : "0x" + raw);
@@ -88,6 +122,8 @@ Singleton {
             const monitor = Hyprland.focusedMonitor;
             const target = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : 1;
             Hyprland.dispatch("movetoworkspacesilent " + target + "," + address);
+            if (monitor && specialOn(monitor) === "special:minimized")
+                Hyprland.dispatch("togglespecialworkspace minimized");
         }
         Hyprland.dispatch("focuswindow " + address);
     }

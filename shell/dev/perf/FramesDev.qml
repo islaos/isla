@@ -1,11 +1,13 @@
-// Dev IPC (target isladevframes): when a monitor's island window swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
+// Dev IPC (target isladevframes): when a monitor's island window (or switcher overlay) swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.island
+import qs.switcher
 
 // `qs ipc call isladevframes start DP-2` starts recording the time of
-// every frame DP-2's island swaps; `stop` stops and answers the gaps
+// every frame DP-2's island swaps (`switcher@DP-2`: the window switcher's
+// overlay there, while it is mapped); `stop` stops and answers the gaps
 // between consecutive frames in ms, space separated ("" when fewer than
 // two). The swap arrives on the GUI thread, so a busy GUI thread shows as
 // late frames, which is the point. One push per frame, only between start
@@ -16,7 +18,10 @@ Scope {
     // At 240 Hz this is a minute.
     readonly property int maxFrames: 14400
 
-    property QtObject window: null
+    // What is recorded: a monitor's island, or `switcher@<monitor>`, whose
+    // window exists only while the overlay is mapped, so it is followed.
+    property string recorded: ""
+    readonly property QtObject window: recorded === "" ? null : recorded.startsWith("switcher@") ? (Switcher.overlays[recorded.substring(9)] ?? null) : (Decks.deck(recorded)?.pos.window ?? null)
     property var times: []
 
     Connections {
@@ -33,17 +38,16 @@ Scope {
         target: "isladevframes"
 
         function start(screen: string): string {
-            const deck = Decks.deck(screen);
-            if (!deck || !deck.pos.window)
-                return "no deck";
+            if (!screen.startsWith("switcher@") && !Decks.deck(screen)?.pos.window)
+                return "no window";
             root.times = [];
-            root.window = deck.pos.window;
+            root.recorded = screen;
             return "ok";
         }
 
         function stop(): string {
             const t = root.times;
-            root.window = null;
+            root.recorded = "";
             root.times = [];
             const gaps = [];
             for (let i = 1; i < t.length; i++)

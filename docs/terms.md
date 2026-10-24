@@ -22,6 +22,7 @@ not "Pin Expanded Pill"), except the product names.
 |edit mode|reordering glances and choosing which ones show in the pill|
 |panel|what a click on Home (or Super+I) opens: the hub, with every glance and app|
 |rest|the pill when nothing is happening ("Return to rest after")|
+|window switcher|the Alt+Tab overlay: the open windows by recency, grouped per workspace; its head reads "Workspace {n}" and "Tab next, Shift+Tab back, Esc cancel. Release Alt to switch."; the windows Super+D minimized come last, in a group labelled "Minimized", and choosing one brings it back to the current workspace|
 
 ## Glances
 

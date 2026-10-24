@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import qs.services.core
+import qs.services.island
 import qs.services.state
 import "bluetooth.js" as Words
 
@@ -119,6 +120,22 @@ Singleton {
             root.requests = [];
             root.pairing = [];
             root.agentRegistered = false;
+        }
+    }
+
+    // The scrim behind the card, on its monitor. A card that holds the
+    // keyboard holds the island's focus grab too, and a click on the scrim
+    // ends the grab, which declines it; a card that holds neither (a device
+    // started it) is declined by the click on the scrim itself. Only one of
+    // the two acts, so one click never declines two requests.
+    ScrimHold {
+        active: root.current !== null
+        screen: root.screen
+        catches: !root.cardKeyboard
+        onClicked: {
+            const r = root.current;
+            if (r !== null)
+                root.answer(r.request, false, "");
         }
     }
 

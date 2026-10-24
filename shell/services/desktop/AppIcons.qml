@@ -54,4 +54,17 @@ Singleton {
     function tray(item) {
         return lookup([item.id, item.title, item.tooltipTitle]) || item.icon;
     }
+
+    // An app's name and icon URL from a window class (its Wayland app id),
+    // through the desktop entries. With no entry the class names it: its
+    // last reverse-DNS word ("dev.zed.Zed" is Zed), for the icon too.
+    function forClass(klass) {
+        const entry = klass ? DesktopEntries.heuristicLookup(klass) : null;
+        const word = klass.substring(klass.lastIndexOf(".") + 1);
+        const icon = name => name ? Quickshell.iconPath(name, true) : "";
+        return {
+            app: entry ? entry.name : word.charAt(0).toUpperCase() + word.slice(1),
+            icon: icon(entry ? entry.icon : "") || icon(klass) || icon(word.toLowerCase()) || lookup([klass, word])
+        };
+    }
 }

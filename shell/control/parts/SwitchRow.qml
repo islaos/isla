@@ -41,7 +41,8 @@ Item {
     Column {
         id: text
 
-        x: 48
+        // Without a glyph the text takes its slot (the recolor rows).
+        x: row.glyph !== "" ? 48 : 12
         anchors.verticalCenter: parent.verticalCenter
         width: toggle.x - 8 - x
         spacing: 4

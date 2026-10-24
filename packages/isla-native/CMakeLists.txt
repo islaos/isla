@@ -12,4 +12,5 @@ qt_standard_project_setup(REQUIRES 6.5)
 set(QML_INSTALL_DIR "lib/qt-6/qml" CACHE STRING "Where each module's directory is installed")
 
 # One line per module: its directory holds its CMakeLists.txt and src/.
+add_subdirectory(fade)
 add_subdirectory(graph)

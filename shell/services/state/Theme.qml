@@ -31,100 +31,72 @@ Singleton {
     readonly property var tokens: active.tokens
 
     // The island's body: at rest, and while a view is open on it.
-    readonly property color rest: lerp("rest")
-    readonly property color sheet: lerp("sheet")
+    readonly property alias rest: shown.rest
+    readonly property alias sheet: shown.sheet
     // Surfaces above the sheet: cards, sidebars and inset groups; a card
     // on a card; menus, popovers and modals; a row under the pointer; the
     // selected row (text on it moves up one level); fields.
-    readonly property color raised: lerp("raised")
-    readonly property color raisedHigh: lerp("raisedHigh")
-    readonly property color overlay: lerp("overlay")
-    readonly property color hover: lerp("hover")
-    readonly property color selected: lerp("selected")
-    readonly property color input: lerp("input")
+    readonly property alias raised: shown.raised
+    readonly property alias raisedHigh: shown.raisedHigh
+    readonly property alias overlay: shown.overlay
+    readonly property alias hover: shown.hover
+    readonly property alias selected: shown.selected
+    readonly property alias input: shown.input
     // Text: primary, secondary, tertiary, disabled. All but disabled hold
     // WCAG AA on every surface above.
-    readonly property color ink: lerp("ink")
-    readonly property color inkDim: lerp("inkDim")
-    readonly property color inkFaint: lerp("inkFaint")
-    readonly property color inkDisabled: lerp("inkDisabled")
+    readonly property alias ink: shown.ink
+    readonly property alias inkDim: shown.inkDim
+    readonly property alias inkFaint: shown.inkFaint
+    readonly property alias inkDisabled: shown.inkDisabled
     // Hairlines between areas; 1 px boundaries of fields and controls
     // (3:1); translucent ink fills for buttons and wells, at rest, hovered
     // and pressed, over any surface.
-    readonly property color line: lerp("line")
-    readonly property color border: lerp("border")
-    readonly property color fill: lerp("fill")
-    readonly property color fillHover: lerp("fillHover")
-    readonly property color fillPress: lerp("fillPress")
+    readonly property alias line: shown.line
+    readonly property alias border: shown.border
+    readonly property alias fill: shown.fill
+    readonly property alias fillHover: shown.fillHover
+    readonly property alias fillPress: shown.fillPress
     // The accent, legible as text on every surface and a fill under
     // inkOnAccent; its tints for keyboard selection, remote devices,
     // badges. Not named onAccent: QML reads "on" plus a capital as a
     // signal handler.
-    readonly property color accent: lerp("accent")
-    readonly property color inkOnAccent: lerp("inkOnAccent")
-    readonly property color accentTint: lerp("accentTint")
-    readonly property color accentTint2: lerp("accentTint2")
-    readonly property color danger: lerp("danger")
-    readonly property color dangerTint: lerp("dangerTint")
-    readonly property color inkOnDanger: lerp("inkOnDanger")
-    readonly property color success: lerp("success")
-    readonly property color successFill: lerp("successFill")
-    readonly property color inkOnSuccess: lerp("inkOnSuccess")
-    readonly property color successTint: lerp("successTint")
-    readonly property color warning: lerp("warning")
-    readonly property color warningTint: lerp("warningTint")
+    readonly property alias accent: shown.accent
+    readonly property alias inkOnAccent: shown.inkOnAccent
+    readonly property alias accentTint: shown.accentTint
+    readonly property alias accentTint2: shown.accentTint2
+    readonly property alias danger: shown.danger
+    readonly property alias dangerTint: shown.dangerTint
+    readonly property alias inkOnDanger: shown.inkOnDanger
+    readonly property alias success: shown.success
+    readonly property alias successFill: shown.successFill
+    readonly property alias inkOnSuccess: shown.inkOnSuccess
+    readonly property alias successTint: shown.successTint
+    readonly property alias warning: shown.warning
+    readonly property alias warningTint: shown.warningTint
     // Something waits on the user (an agent asking): Coral.
-    readonly property color attention: lerp("attention")
-    readonly property color attentionTint: lerp("attentionTint")
+    readonly property alias attention: shown.attention
+    readonly property alias attentionTint: shown.attentionTint
     // Tooltips and key hints, inverse in both modes.
-    readonly property color tip: lerp("tip")
-    readonly property color tipInk: lerp("tipInk")
+    readonly property alias tip: shown.tip
+    readonly property alias tipInk: shown.tipInk
     // Behind modal sheets; the island's shadow while open; at rest.
-    readonly property color scrim: lerp("scrim")
-    readonly property color shadow: lerp("shadow")
-    readonly property color restShadow: lerp("restShadow")
+    readonly property alias scrim: shown.scrim
+    readonly property alias shadow: shown.shadow
+    readonly property alias restShadow: shown.restShadow
     // A switch's knob; WhatsApp's outgoing bubble (opaque).
-    readonly property color knob: lerp("knob")
-    readonly property color bubbleOut: lerp("bubbleOut")
+    readonly property alias knob: shown.knob
+    readonly property alias bubbleOut: shown.bubbleOut
 
-    // The crossfade: `from` is what was on screen when the tokens changed,
-    // `progress` runs 0 to 1, every token mixes between the two.
-    property var from: tokens
-    property real progress: 1
-
-    function lerp(name) {
-        const b = Qt.color(tokens[name]);
-        if (progress >= 1)
-            return b;
-        const a = Qt.color(from[name]);
-        const t = progress;
-        return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, a.a + (b.a - a.a) * t);
+    // The colors on screen, which the crossfade moves to `tokens` over
+    // 360 ms (140 ms under reduced motion): in C++ with Isla.Fade, at once
+    // without it (TokenCrossfade).
+    TokenColors {
+        id: shown
     }
-
-    // The colors on screen now, mid-fade included, as the next fade's start.
-    function snapshot() {
-        const out = {};
-        for (const name of Object.keys(tokens))
-            out[name] = root[name].toString();
-        return out;
-    }
-
-    property var shown: tokens
-    onTokensChanged: {
-        from = progress >= 1 ? shown : snapshot();
-        shown = tokens;
-        fade.restart();
-    }
-
-    NumberAnimation {
-        id: fade
-
-        target: root
-        property: "progress"
-        from: 0
-        to: 1
+    TokenCrossfade {
+        target: shown
+        tokens: root.tokens
         duration: root.reducedMotion ? 140 : 360
-        easing.type: Easing.OutCubic
     }
 
     // Reduced motion: springs snap, Reveal becomes a short crossfade, lyric

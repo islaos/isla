@@ -134,6 +134,8 @@ QtObject {
     readonly property string thermometer: String.fromCodePoint(0xF050F)
     readonly property string weatherSunset: String.fromCodePoint(0xF059A)
     readonly property string monitorOff: String.fromCodePoint(0xF0D90)
+    // Appearance (appearance/): where the palette's colors come from.
+    readonly property string palette: String.fromCodePoint(0xF03D8)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
     // The System glance (glances/system): `chip` is System itself, the

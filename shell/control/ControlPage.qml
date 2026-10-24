@@ -20,6 +20,9 @@ Item {
     property string glyph: Theme.glyph.tune
     property Component trailing: null
     property var sections: []
+    // The card's width on this page: 420, wider for a page that needs it
+    // (HANDOFF "Card on the island"; ControlView springs to it).
+    property int cardWidth: 420
     default property alias content: column.data
 
     readonly property var allSections: [view.keys.group("head", head.stops, head.stops, i => head.activate(i))].concat(sections ?? [])

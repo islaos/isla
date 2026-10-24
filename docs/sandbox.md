@@ -401,6 +401,44 @@ agents glance animating. Judge by the instructions: the busy share moves
 with the host's load and CPU power profile, the instruction count barely.
 Compare two versions in the same sandbox, one right after the other.
 
+`tools/perf/theme-switch.sh` measures a theme switch the same way: it
+opens the hub on DP-2 and the Control center on DP-4 (or the
+`MONITOR:open:close` views given), flips the appearance between light
+and dark (`isla appearance`) a few times, one second each, and prints each
+flip's busy share and instructions, their mean and the idle pair.
+
+```bash
+ISLA_SANDBOX=$DIR PERF=$PERF tools/perf/theme-switch.sh 6
+```
+
+## The palette writer
+
+The writer (`docs/themes.md`, "Palette") runs only with
+`ISLA_PALETTE_WRITER=1`, an `ISLA_*` variable the sandbox passes on. The
+sandbox runs with the service's PATH, which has no matugen while the Home
+Manager option is off: `ISLA_MATUGEN` points at one. Everything it writes
+lands in the sandbox's XDG dirs, `hyprctl` reaches the sandbox's
+compositor and `dconf` its own session bus; terminals and editors are
+never signalled. The start copies Noctalia's cached community palettes.
+The crossfade is Isla.Fade's, from `isla-native` like the System glance's
+graphs: without `--env QML_IMPORT_PATH=...` (below) a switch is instant
+and the log says `theme switches without the crossfade`.
+
+```bash
+export ISLA_PALETTE_WRITER=1
+export ISLA_MATUGEN=$(nix build --no-link --print-out-paths nixpkgs#matugen)/bin/matugen
+eval "$(isla-sandbox start <checkout>/shell --with-system-fakes \
+  --env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml)"
+$S qs ipc call isla-theme toggle             # light <-> dark
+$S qs ipc call isla-theme status             # {"writer":true,"mode":"dark",...}
+cat $DIR/config/isla/colors.json $DIR/config/hypr/isla-colors.conf
+$S hyprctl getoption general:col.active_border
+$S run dconf read /org/gnome/desktop/interface/color-scheme
+$S qs ipc call isla-theme image ~/Pictures/wallpapers/some.png
+$S qs ipc call isla-theme source wallpaper
+$S qs ipc call isla-theme open               # the Control center's Appearance page
+```
+
 ## Comparing the gestures with their mock
 
 `tools/gestures/` drives the sandbox through the scenes of the gestures mock

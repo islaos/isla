@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
 import QtQuick
+import qs.appearance
 import qs.control.bluetooth
 import qs.control.display
 import qs.control.network
@@ -35,7 +36,8 @@ Activity {
             network: networkPage,
             bluetooth: bluetoothPage,
             power: powerPage,
-            display: displayPage
+            display: displayPage,
+            appearance: appearancePage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -46,6 +48,8 @@ Activity {
     // island's window leaves (in the island's pixels, under its shadow).
     readonly property real maxBody: Math.min(900, (Window.height > 0 ? Window.height / Theme.ui - 48 : 800) - 16 - 40 - 12 - 12)
     property real pageHeight: 120
+    // The page's card width (ControlPage.cardWidth: 420, 640 for wide pages).
+    property real pageWidth: 420
     property var pageItem: null
 
     // A new page starts with the keys at its top, still lit if they were.
@@ -99,7 +103,7 @@ Activity {
     wanted: deck.openView === "control"
     keyboard: true
     radius: 34
-    implicitWidth: 420
+    implicitWidth: pageWidth
     implicitHeight: pageHeight
     onDismissRequested: deck.close("outside")
     onShownChanged: {
@@ -178,6 +182,14 @@ Activity {
     }
 
     Component {
+        id: appearancePage
+
+        AppearancePage {
+            view: view
+        }
+    }
+
+    Component {
         id: powerPage
 
         PowerPage {
@@ -217,6 +229,16 @@ Activity {
                 target: view
                 property: "pageHeight"
                 value: (slot.item as Item)?.implicitHeight ?? 120
+            }
+            // Left as it is when the page goes: two pages of the same width
+            // would otherwise have the leaving one restore the width it
+            // found (420) over the one the arriving page just wrote.
+            Binding {
+                when: slot.live && slot.item !== null
+                target: view
+                property: "pageWidth"
+                value: (slot.item as ControlPage)?.cardWidth ?? 420
+                restoreMode: Binding.RestoreNone
             }
 
             Timer {

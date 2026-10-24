@@ -18,12 +18,14 @@ copy_in() {
   chmod -R u+w "$to"
 }
 
-# The theme and the look the island reads.
+# The theme and the look the island reads, and Noctalia's cached community
+# palettes (the palette writer's Community source).
 copy_look() {
   local k
   for k in isla/colors.json isla/weather.json fontconfig gtk-3.0/settings.ini gtk-4.0/settings.ini; do
     copy_in "$user_config/$k" "$sandbox/config/$k"
   done
+  copy_in "$user_state/noctalia/community-palettes" "$sandbox/state/noctalia/community-palettes"
 }
 
 copy_logins() {

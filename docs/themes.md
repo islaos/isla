@@ -9,12 +9,75 @@ Views never use literal colors; they read `Theme.<token>` in QML or
 
 Island settings, "Appearance": Automatic, Light or Dark (state.json
 `appearance`: `auto`, `light`, `dark`; IPC `isla appearance <mode>`).
-Automatic follows the system: `colors.json`'s `mode`, which Noctalia
-rewrites on its light and dark toggle (Super+Shift+T), or, without that
-file, the freedesktop portal's `color-scheme` (Noctalia sets the GNOME one,
-which the portal reports). "Light theme" and "Dark theme" pick the theme of
+Automatic follows the system: `colors.json`'s `mode`, which the palette's
+writer rewrites on the light and dark toggle (Super+Shift+T; Noctalia, or
+Isla with the writer on), or, without that file, the freedesktop portal's
+`color-scheme`. "Light theme" and "Dark theme" pick the theme of
 each mode (`lightTheme`, `darkTheme`). A switch crossfades every color over
 360 ms (140 ms with reduced motion); the web pages restyle at once.
+
+## Palette
+
+The palette is the system's: `colors.json`, Hyprland's borders, GTK and the
+recolored apps all take it. Noctalia writes it today. With the Home Manager
+option `modules.isla.palette.enable` (off by default, since two writers
+must never run at once) Isla writes it instead
+(`shell/services/palette/`), and the Control center's Appearance page (`qs -c isla ipc call
+isla-theme open`, or the Control center's Dark mode chevron) sets it. Off,
+the page shows `colors.json` read only.
+
+- **Mode:** state.json `paletteMode` (`light`, `dark`). Super+Shift+T
+  (`isla-theme toggle`) flips it, and the island with it when its
+  Appearance forces a mode; Appearance's Light and Dark set it too,
+  Automatic leaves the island following it. `ThemePalette.setMode` is the one
+  setter.
+- **Colors from** (`paletteSource`):
+  - `wallpaper`: `matugen image <paletteImage> --json hex` with the
+    `paletteScheme` (`tonal-spot`, `vibrant`, `monochrome`); one run gives
+    both modes and its base16 set gives the terminal colors. `isla-theme
+    image <path>` sets the image.
+  - `builtin`: Laguna (Isla's brand) or ADW (GNOME's Adwaita, ported),
+    `paletteBuiltin` (`shell/services/palette/palettes.js`).
+  - `community`: the palettes Noctalia already cached in
+    `~/.local/state/noctalia/community-palettes`, by name
+    (`paletteCommunity`). Isla ships none of them, since their repository
+    states no license; without the cache only the ported ADW is offered.
+  - `custom`: `~/.config/isla/palette.json`, watched. Per mode, either
+    Noctalia's format or `colors.json`'s keys, with an optional
+    `terminal` (`background`, `foreground`, `cursor`, `cursorText`,
+    `selectionBg`, `selectionFg`, `normal` and `bright` as 8 colors each).
+    Colors may be `#rgb`, `#rrggbb`, `#rrggbbaa` or `rgba(r, g, b, a)`;
+    alpha is dropped and every file gets `#rrggbb`. A role that is no
+    color counts as missing, and the page names the missing ones:
+
+    ```json
+    {
+      "light": { "primary": "#3584e4", "secondary": "#2e3436", "tertiary": "#2ec27e",
+                 "surface": "#fafafa", "surface_container": "#ffffff",
+                 "on_surface": "#2e3436", "error": "#e01b24" },
+      "dark": { "primary": "#3584e4", "secondary": "#1b467c", "tertiary": "#ffffff",
+                "surface": "#242424", "surface_container": "#1e1e1e",
+                "on_surface": "#ffffff", "error": "#c01c28" }
+    }
+    ```
+- **Recolor apps with the palette** (`paletteTargets`, `{id: bool}`), all
+  under `$XDG_CONFIG_HOME`:
+
+  |Id|Writes|Applied|
+  |---|---|---|
+  |`hyprland`|`hypr/isla-colors.conf`|live through `hyprctl keyword` (never `hyprctl reload`); the host sources the file for the next start|
+  |`isla`|`isla/colors.json`|the island watches it|
+  |`gtk`|dconf `gtk-theme` (`adw-gtk3`, `adw-gtk3-dark`) and `color-scheme`|live (GTK 3 apps, libadwaita, the portal)|
+  |`ghostty`|`ghostty/themes/isla`|`theme = isla`, on Ghostty's next config reload|
+  |`qt`|`qt6ct/colors/isla.conf`|qt6ct's color scheme `isla`|
+  |`btop`|`btop/themes/isla.theme`|`color_theme = "isla"`|
+  |`kitty`|`kitty/isla-colors.conf`|`include isla-colors.conf`, on kitty's next config reload|
+  |`helix`|`helix/themes/isla.toml`|`theme = "isla"`, on `:config-reload`|
+
+  Off by default: Qt, kitty and Helix. Terminals and editors are never
+  signalled: that would reach processes outside the sandbox.
+  `templates.js` renders them, `write-palette.sh` writes them atomically,
+  150 ms after the last change and only when the output changed.
 
 ## Built-in themes
 
@@ -103,7 +166,9 @@ white or black can reach there, never below AA.
 
 ## Where they go
 
-- QML: `Theme.<token>` (`shell/services/state/Theme.qml`), crossfading.
+- QML: `Theme.<token>` (`shell/services/state/Theme.qml`), crossfading
+  in C++ (`TokenFade` of `Isla.Fade`, `packages/isla-native`; without the
+  module a switch is instant, never a broken shell).
   `Theme.tokens` holds the target values as strings, `Theme.dark` the mode,
   `Theme.mix(a, b, t)` mixes two colors (hovers of solid fills), and
   `Theme.legibleTint(hue, ratio)` moves an identity hue (file kinds,

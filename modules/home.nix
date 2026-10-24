@@ -5,7 +5,8 @@
 #
 # Written for a Hyprland session with Noctalia (programs.noctalia): Isla
 # replaces Noctalia's bar, its notification daemon and most of its OSDs,
-# and takes its palette from a Noctalia template.
+# and takes its palette from a Noctalia template, or with palette.enable
+# writes the palette, light and dark and the app templates itself.
 #
 # flake.nix applies `self` (lib.modules.importApply): Quickshell, the web
 # views' dictionaries and the sandbox come from the flake's own packages,
@@ -199,6 +200,11 @@ let
   webDictionaries = islaPackages.web-dictionaries;
   # Headless Hyprland harness for testing Isla away from the live session.
   islaSandbox = islaPackages.isla-sandbox;
+  # Noctalia's `started` hook with the palette writer: Isla's GTK keys and
+  # borders again, a no-op when the island is not running.
+  paletteReapply = pkgs.writeShellScript "isla-palette-reapply" ''
+    ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
+  '';
 in
 {
   # The clipboard history's watchers and the clipboardPersist option.
@@ -218,6 +224,20 @@ in
         white glyphs with no tile, or full-color marks on a light tile.
       '';
     };
+    palette.enable = lib.mkEnableOption ''
+      Isla's palette writer: Isla owns light and dark (Super+Shift+T) and the
+      palette, and writes colors.json, ~/.config/hypr/isla-colors.conf, GTK's
+      dconf keys and the app templates. Off while Noctalia writes them: two
+      writers must never run at once, so this also makes Isla the only one,
+      forcing off every Noctalia template (colors.json and the host's border
+      template, whose post hook runs `hyprctl reload`), every Noctalia hook
+      of the host's (its GTK theme sync; `started` re-applies Isla's palette
+      instead) and Noctalia's color-scheme sync; Noctalia's own mode follows
+      Isla's (its lock screen). One prerequisite stays on the host:
+      its hyprland.conf must `source = ~/.config/hypr/isla-colors.conf`
+      instead of noctalia-colors.conf, so the borders survive a Hyprland
+      restart. Templates turned on in Noctalia's own Settings window land in
+      its settings.toml, outside Nix: turn them off there'';
   };
 
   config = lib.mkIf cfg.enable {
@@ -226,6 +246,10 @@ in
       islaSandbox
       islaOpen
       islaDemo
+    ]
+    # The GTK 3 themes the palette writer switches between.
+    ++ lib.optional cfg.palette.enable pkgs.adw-gtk3
+    ++ [
       # The base the Isla icon theme inherits (gtk.iconTheme below).
       pkgs.adwaita-icon-theme
       # nm-connection-editor, the Network page's More settings: the binary
@@ -366,11 +390,27 @@ in
     };
 
     programs.noctalia.settings = {
-      # Same palette for the island (../shell), as JSON it watches live.
-      theme.templates.user.isla_colors = {
-        input_path = "${./isla-colors.json}";
-        output_path = "$XDG_CONFIG_HOME/isla/colors.json";
-      };
+      # Same palette for the island (../shell), as JSON it watches live,
+      # until Isla writes it itself (palette.enable). Then Noctalia renders
+      # no template and no hook of the host's: its border template (with
+      # its `hyprctl reload`) and GTK theme sync would be a second writer.
+      # `started` re-applies Isla's palette instead, since a switch resets
+      # gtk-theme (the host's GTK module) and Noctalia starts after it; it
+      # does nothing when the island is not running. Nor does Noctalia
+      # write color-scheme (Noctalia from 5.3; 5.2 warns about the key and
+      # writes the same value Isla tells it with theme-mode-set).
+      theme.templates.user =
+        if cfg.palette.enable then
+          lib.mkForce { }
+        else
+          {
+            isla_colors = {
+              input_path = "${./isla-colors.json}";
+              output_path = "$XDG_CONFIG_HOME/isla/colors.json";
+            };
+          };
+      hooks = lib.mkIf cfg.palette.enable (lib.mkForce { started = "${paletteReapply}"; });
+      theme.sync_color_scheme = lib.mkIf cfg.palette.enable false;
       # The island replaces the top bar; Noctalia keeps notifications, lock
       # screen, OSDs, wallpaper, control center and theming.
       bar.default.enabled = false;
@@ -427,35 +467,43 @@ in
     # `modules.isla.ddc` gives it i2c); the System glance draws its graphs
     # with Isla.Graph, from QML_IMPORT_PATH. The launcher's modes read and
     # copy the clipboard (cliphist, wl-copy), calculate with qalc inside
-    # bubblewrap (calc.js) and read the emoji names from ISLA_EMOJI_TEST.
+    # bubblewrap (calc.js) and read the emoji names from ISLA_EMOJI_TEST; the palette
+    # writer (palette.enable) runs matugen and dconf.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
     # under QTWEBENGINE_DICTIONARIES_PATH.
     systemd.user.services.quickshell.Service.Environment = [
       "PATH=${
-        lib.makeBinPath [
-          pkgs.python3
-          pkgs.libnotify
-          pkgs.pipewire
-          pkgs.hyprsunset
-          pkgs.util-linux
-          pkgs.ddcutil
-          islaFiles
-          islaCalendar
-          islaPaseo
-          islaSystem
-          pkgs.cliphist
-          pkgs.wl-clipboard
-          pkgs.libqalculate
-          pkgs.bubblewrap
-        ]
+        lib.makeBinPath (
+          [
+            pkgs.python3
+            pkgs.libnotify
+            pkgs.pipewire
+            pkgs.hyprsunset
+            pkgs.util-linux
+            pkgs.ddcutil
+            islaFiles
+            islaCalendar
+            islaPaseo
+            islaSystem
+            pkgs.cliphist
+            pkgs.wl-clipboard
+            pkgs.libqalculate
+            pkgs.bubblewrap
+          ]
+          ++ lib.optionals cfg.palette.enable [
+            pkgs.matugen
+            pkgs.dconf
+          ]
+        )
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
       "ISLA_EMOJI_TEST=${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
     ]
+    ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and
@@ -496,6 +544,15 @@ in
 
     # The island's binds and window rules, after the host's own config so
     # they land in the same submap as the rest of its binds.
-    wayland.windowManager.hyprland.extraConfig = lib.mkAfter (builtins.readFile ./hyprland.conf);
+    # With the palette writer, Super+Shift+T is Isla's light and dark toggle
+    # (replacing the host's Noctalia bind).
+    wayland.windowManager.hyprland.extraConfig = lib.mkAfter (
+      builtins.readFile ./hyprland.conf
+      + lib.optionalString cfg.palette.enable ''
+        # Light and dark through Isla's palette writer (isla-theme IPC).
+        unbind = $mainMod SHIFT, T
+        bind = $mainMod SHIFT, T, exec, qs -c isla ipc call isla-theme toggle
+      ''
+    );
   };
 }

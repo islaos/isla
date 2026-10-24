@@ -76,4 +76,17 @@ JsonAdapter {
     // while it is off; a start that finds it puts it back.
     property int keepAwakeFor: 60
     property var gameRestore: null
+    // The palette Isla writes once it owns it (modules.isla.palette.enable,
+    // services/palette): the system's light or dark mode, where the colors
+    // come from ("wallpaper", "builtin", "community", "custom"), the
+    // built-in and community palette picked, matugen's scheme
+    // ("tonal-spot", "vibrant", "monochrome") and image, and the apps it
+    // recolors ({id: bool}; a missing id takes ThemePalette's default).
+    property string paletteMode: "light"
+    property string paletteSource: "community"
+    property string paletteBuiltin: "laguna"
+    property string paletteCommunity: "ADW"
+    property string paletteScheme: "tonal-spot"
+    property string paletteImage: ""
+    property var paletteTargets: ({})
 }

@@ -12,7 +12,8 @@ import qs.ui.motion
 // `inkDim`, `fillHover` faded in on a real hover (HoverFill). `options` is
 // [[value, label], ...]; `picked(value)` asks the owner to store it. With
 // keyboard focus (Tab, or `focused` from a HubKeys owner) Left and Right
-// move the choice (move()), and the accent ring shows.
+// move the choice (move()), and the accent ring shows. Off `available`
+// it fades to 0.34 and takes no pointer, keys or focus.
 Rectangle {
     id: seg
 
@@ -20,12 +21,15 @@ Rectangle {
     property var current
     property string label
     property bool focused: false
+    property bool available: true
 
     signal picked(var value)
 
     readonly property int at: options.findIndex(o => o[0] === current)
 
     function move(dir) {
+        if (!available)
+            return;
         const i = Math.max(0, Math.min(options.length - 1, at + dir));
         if (i !== at)
             picked(options[i][0]);
@@ -35,7 +39,8 @@ Rectangle {
     implicitHeight: 36
     radius: 18
     color: Theme.fill
-    activeFocusOnTab: true
+    opacity: available ? 1 : 0.34
+    activeFocusOnTab: available
 
     Accessible.role: Accessible.PageTabList
     Accessible.name: label + ": " + (at >= 0 ? options[at][1] : "")
@@ -43,7 +48,7 @@ Rectangle {
     Keys.onRightPressed: move(1)
 
     HubRing {
-        shown: seg.activeFocus || seg.focused
+        shown: seg.available && (seg.activeFocus || seg.focused)
         cornerRadius: seg.radius
     }
 
@@ -118,6 +123,7 @@ Rectangle {
                     id: mouse
 
                     anchors.fill: parent
+                    enabled: seg.available
                     cursorShape: Qt.PointingHandCursor
                     onClicked: seg.picked(option.modelData[0])
                 }

@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -40,6 +40,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import qs.appearance
 import qs.apps.calendar
 import qs.apps.calendar.live
 import qs.apps.calendar.notify
@@ -50,6 +51,7 @@ import qs.pill
 import qs.scrim
 import qs.services.bluetooth
 import qs.services.display
+import qs.services.palette
 import qs.services.power
 import qs.switcher
 
@@ -64,7 +66,8 @@ ShellRoot {
     // GameMode's games (through the same helper). The window switcher's
     // focus history is kept from the start.
     // Night light keeps its schedule from the start (hyprsunset runs
-    // only while the screen is warm).
+    // only while the screen is warm). The palette writer, when Isla owns
+    // the palette, writes from the start.
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
@@ -74,6 +77,7 @@ ShellRoot {
         GameMode.start();
         Switcher.start();
         NightLight.start();
+        ThemePalette.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -129,4 +133,7 @@ ShellRoot {
 
     // `isla-system`: Super+M's System card.
     SystemIpc {}
+
+    // Light and dark, the palette and the Appearance page.
+    ThemeIpc {}
 }

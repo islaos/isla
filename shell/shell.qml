@@ -44,19 +44,23 @@ import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
 import qs.dev
+import qs.pairing
 import qs.pill
+import qs.services.bluetooth
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
 ShellRoot {
     // The Files core runs all session: it answers the file manager and
     // file chooser D-Bus names even while no Files view is open. So does
-    // the calendar: its helper, the live meeting and its banners.
+    // the calendar: its helper, the live meeting and its banners. And the
+    // Bluetooth pairing agent (isla-system), registered before any pairing.
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
         LiveCalendar.start();
         CalendarNotices.start();
+        Pairing.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -72,6 +76,14 @@ ShellRoot {
         model: Quickshell.screens
 
         delegate: IslaWindow {}
+    }
+
+    // The scrim behind the pairing card, one per monitor, mapped only
+    // while the card shows there.
+    Variants {
+        model: Quickshell.screens
+
+        delegate: PairingScrim {}
     }
 
     IslaIpc {

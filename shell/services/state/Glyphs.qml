@@ -110,6 +110,14 @@ QtObject {
     readonly property string eyeOff: String.fromCodePoint(0xF0209)
     readonly property string alert: String.fromCodePoint(0xF05D6)
     readonly property string appCog: String.fromCodePoint(0xF0675)
+    // The Bluetooth page (control/bluetooth): a device by its kind
+    // (headphones and headsets are the earbuds, speakers the wireless one).
+    readonly property string keyboard: String.fromCodePoint(0xF030C)
+    readonly property string mouse: String.fromCodePoint(0xF037D)
+    readonly property string controller: String.fromCodePoint(0xF0B83)
+    readonly property string tablet: String.fromCodePoint(0xF04F7)
+    readonly property string cellphone: String.fromCodePoint(0xF011C)
+    readonly property string laptop: String.fromCodePoint(0xF0322)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
 }

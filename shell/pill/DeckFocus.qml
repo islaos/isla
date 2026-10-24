@@ -1,4 +1,4 @@
-// Moves the island's keys to `keys` while a deck layer is up, then back to the item that had them.
+// Moves the island's keys to `keys` while a deck layer is up, then back to the item that had them; the pairing card closes the layers.
 import QtQuick
 
 // A deck layer (the menu card, a bubble card, edit mode) takes the keys from
@@ -6,7 +6,8 @@ import QtQuick
 // if that item is still in the app view on screen (not under the share
 // picker, not an app another one replaced). The Home panel puts its keys
 // back itself (ExpandedView.refocus), so only app views (canKeepOpen) are
-// handled here.
+// handled here. The pairing card (pairing/) takes the keys itself: the
+// layers up as it comes close, so an outside click declines it.
 QtObject {
     id: deckFocus
 
@@ -17,6 +18,12 @@ QtObject {
     required property Item current
 
     property Item before: null
+
+    // Later: closing edit mode changes what the island chooses from.
+    onCurrentChanged: if ((current as Activity)?.name === "pairing")
+        Qt.callLater(() => {
+            while (deckFocus.deck.dismissLayer()) {}
+        })
 
     function inside(item, root) {
         let up = item;

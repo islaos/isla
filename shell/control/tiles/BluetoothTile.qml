@@ -1,10 +1,9 @@
-// The Bluetooth tile: the adapter's power (BlueZ through Quickshell.Bluetooth) and how many devices are connected.
+// The Bluetooth tile: the adapter's power (BlueZ through Quickshell.Bluetooth) and how many devices are connected; its chevron opens the Bluetooth page.
 import QtQuick
 import qs.services.state
 import qs.services.system
 
-// Left out without an adapter. Until the Bluetooth page (slice 3), the
-// chevron opens Noctalia's Bluetooth panel, as the panel's button did.
+// Left out without an adapter.
 TileDef {
     readonly property var adapter: SystemStatus.adapter
     readonly property int connected: on ? adapter.devices.values.filter(d => d.connected).length : 0
@@ -23,7 +22,6 @@ TileDef {
     }
 
     function detail(view) {
-        view.deck.close("action");
-        IslaState.noctalia(["panel-toggle", "control-center", "bluetooth"]);
+        view.go("bluetooth");
     }
 }

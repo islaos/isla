@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Networking
 import qs.control.parts
+import qs.control.states
 import qs.services.network
 import qs.services.state
 import qs.ui

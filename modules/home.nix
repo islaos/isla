@@ -180,6 +180,10 @@ let
   # The Paseo helper (../shell/services/paseo): the Paseo daemon's agents
   # and prompts over its WebSocket, spoken to over stdio.
   islaPaseo = pkgs.callPackage ../packages/isla-paseo { };
+  # The system helper (../shell/services/core/IslaSystem.qml): the BlueZ
+  # pairing agent, registered as a plain agent while Noctalia keeps the
+  # default one (packages/isla-system/PROTOCOL.md, "Registration").
+  islaSystem = pkgs.callPackage ../packages/isla-system { };
   # The calendar signs in through GNOME Online Accounts (goa-daemon) and
   # its Online Accounts panel. A GNOME system already has both; elsewhere
   # (Hyprland) Isla brings them, the panel alone of gnome-control-center
@@ -408,7 +412,8 @@ in
     # Files starts isla-files, the calendar isla-calendar (which opens
     # the Online Accounts panel from the user's profile, on PATH below)
     # and the agents isla-paseo (which reaches paseo-desktop, there too);
-    # the Sound page moves an app to another output with pw-metadata.
+    # the Bluetooth page pairs through isla-system; the Sound page moves
+    # an app to another output with pw-metadata.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -422,6 +427,7 @@ in
           islaFiles
           islaCalendar
           islaPaseo
+          islaSystem
         ]
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"

@@ -18,6 +18,9 @@ QtObject {
 
     // The pointer is over a bubble or an ear.
     property bool hovered: false
+    // The pairing card is over the island (pairing/): the bubbles tuck
+    // away and none grows into its card.
+    property bool covered: false
 
     property var list: []
     property string cardKey: ""
@@ -146,7 +149,7 @@ QtObject {
     // Grows the bubble `key` into its card, in place (never over an open
     // island view). Opening the other bubble closes the first.
     function openCard(key) {
-        if (!has(key) || deck.openView !== "" || deck.appOpen || cardKey === key)
+        if (!has(key) || deck.openView !== "" || deck.appOpen || covered || cardKey === key)
             return;
         deck.menu.hide();
         cardKey = key;

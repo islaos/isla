@@ -2,9 +2,13 @@ pragma ComponentBehavior: Bound
 
 // The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
 import QtQuick
+import qs.control.bluetooth
+import qs.control.network
 import qs.control.parts
+import qs.control.sound
 import qs.panel.hub
 import qs.pill
+import qs.services.bluetooth
 import qs.services.island
 import qs.services.state
 
@@ -26,7 +30,8 @@ Activity {
     readonly property var pages: ({
             front: frontPage,
             sound: soundPage,
-            network: networkPage
+            network: networkPage,
+            bluetooth: bluetoothPage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -98,6 +103,17 @@ Activity {
         if (shown)
             keys.forceActiveFocus();
     }
+    // Closed for real: the next open starts at the front until
+    // ControlCenter asks for a page, so a page left open last time
+    // (Bluetooth, which holds the adapter discoverable) never comes up for
+    // a moment first. A view the Control center opens inside hub.run (the
+    // VPN card) comes back to the page it left, so its stack stays.
+    onWantedChanged: if (!wanted) {
+        if (!deck.hub.opening)
+            stack = ["front"];
+        Discoverable.release(view);
+    }
+    Component.onDestruction: Discoverable.release(view)
 
     Connections {
         target: ControlCenter
@@ -137,6 +153,14 @@ Activity {
         id: networkPage
 
         NetworkPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: bluetoothPage
+
+        BluetoothPage {
             view: view
         }
     }

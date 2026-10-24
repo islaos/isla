@@ -1,5 +1,6 @@
 // Dev only (ISLA_DEV=1): the island's test hooks, one IpcHandler per area, for the sandbox and its scene scripts.
 import Quickshell
+import qs.dev.bluetooth
 import qs.dev.calendar
 import qs.dev.paseo
 import qs.dev.perf
@@ -20,4 +21,5 @@ Scope {
     CalendarDevHooks {}
     PaseoDev {}
     FramesDev {}
+    BluetoothDev {}
 }

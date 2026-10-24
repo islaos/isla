@@ -10,13 +10,16 @@ import qs.services.state
 Rectangle {
     id: bar
 
+    // What it waits for, for screen readers ("Connecting", "Scanning").
+    property string label: "Connecting"
+
     implicitHeight: 4
     radius: 2
     color: Theme.fill
     clip: true
 
     Accessible.role: Accessible.ProgressBar
-    Accessible.name: "Connecting"
+    Accessible.name: label
 
     Rectangle {
         id: segment

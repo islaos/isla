@@ -6,6 +6,7 @@
 #           | strength SSID N | remove SSID
 #   fake wired [list] | plug [--speed MBPS] | unplug
 #   fake bt [list] | add NAME [--kind K] [--paired] [--connected] [--battery N] [--code N]
+#           [--io IO] [--legacy] | type NAME [--code N] | cancel NAME | ask NAME authorize|service
 #           | remove NAME | agents
 #   fake power [get] | set PROFILE | hold PROFILE APP_ID [REASON] | release COOKIE
 #   fake session [get] | lock | unlock | idle on|off | active on|off | locked-hint on|off
@@ -69,7 +70,13 @@ def wired(bus, args):
 def bt(bus, args):
     bluez = mock(bus, BLUEZ)
     if args.action == "add":
-        bluez.IslaAddDevice(args.name, args.kind, args.paired, args.connected, args.battery, args.code)
+        bluez.IslaAddDevice(args.name, args.kind, args.paired, args.connected, args.battery, args.code, args.io, args.legacy)
+    elif args.action == "type":
+        bluez.IslaType(args.name, args.code)
+    elif args.action == "cancel":
+        bluez.IslaCancel(args.name)
+    elif args.action == "ask":
+        bluez.IslaAsk(args.name, args.rest[0] if args.rest else "")
     elif args.action == "remove":
         bluez.IslaRemoveDevice(args.name)
     elif args.action == "agents":
@@ -145,6 +152,8 @@ def parser():
     p.add_argument("--connected", action="store_true")
     p.add_argument("--battery", type=int, default=-1)
     p.add_argument("--code", type=int, default=-1)
+    p.add_argument("--io", default="")
+    p.add_argument("--legacy", action="store_true")
     return p
 
 

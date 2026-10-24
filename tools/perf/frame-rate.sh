@@ -2,8 +2,9 @@
 # Measures the frame rate a sandbox island actually achieves, and its GUI thread's busy share, while its motions play (the hub opening, a glance paging).
 #
 # Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/frame-rate.sh [ROUNDS] [ACTION...]
-#   ACTION is a pair of `isla` IPC calls, there:back, each `fn` or
-#   `fn=arg` (openControl=network:toggleControl) (default
+#   ACTION is a pair of IPC calls, there:back, each `fn` or `fn=arg` on
+#   the `isla` target (openControl=network:toggleControl), or
+#   `target.fn[=arg]` on another (isladevbt.pair=K380:isladevbt.answer=0) (default
 #   toggleHome:toggleHome, the hub opening and closing, and
 #   glanceNext:glancePrev, a page to the next glance and back; a running
 #   timer gives the carousel that second glance). Each call is measured on
@@ -30,8 +31,12 @@ actions=("$@")
 [ ${#actions[@]} -gt 0 ] || actions=(toggleHome:toggleHome glanceNext:glancePrev)
 monitor=${MONITOR:-DP-2}
 sb() { ${ISLA_SANDBOX_BIN:-isla-sandbox} -s "$sandbox" "$@"; }
-# One `isla` IPC call, `fn` or `fn=arg`.
-isla() { if [[ $1 == *=* ]]; then sb qs ipc call isla "${1%%=*}" "${1#*=}"; else sb qs ipc call isla "$1"; fi; }
+# One IPC call: `fn` or `fn=arg` on `isla`, `target.fn[=arg]` on another.
+isla() {
+  local target=isla fn=${1%%=*}
+  [[ $fn == *.* ]] && target=${fn%%.*} fn=${fn#*.}
+  if [[ $1 == *=* ]]; then sb qs ipc call "$target" "$fn" "${1#*=}"; else sb qs ipc call "$target" "$fn"; fi
+}
 
 # The sandbox's Quickshell: the process whose environment names the sandbox.
 pid=

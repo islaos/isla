@@ -11,6 +11,7 @@ import Quickshell.Services.SystemTray
 import qs.services.audio
 import qs.services.network
 import qs.services.state
+import "../bluetooth/names.js" as Names
 
 // Live status for the island's indicators, reduced to what the views draw:
 // a glyph, an on/off state and a one-line description per subsystem.
@@ -126,7 +127,7 @@ Singleton {
     readonly property bool bluetoothOn: adapter !== null && adapter.enabled
     readonly property var bluetoothDevice: bluetoothOn ? (adapter.devices.values.find(d => d.connected) ?? null) : null
     readonly property string bluetoothGlyph: !bluetoothOn ? Theme.glyph.bluetoothOff : (bluetoothDevice ? Theme.glyph.bluetoothConnected : Theme.glyph.bluetooth)
-    readonly property string bluetoothLabel: !bluetoothOn ? "Bluetooth off" : (bluetoothDevice ? bluetoothDevice.name : "Bluetooth on")
+    readonly property string bluetoothLabel: !bluetoothOn ? "Bluetooth off" : (bluetoothDevice ? Names.safe(bluetoothDevice.name) : "Bluetooth on")
 
     readonly property var trayItems: SystemTray.items.values
     readonly property bool trayNeedsAttention: trayItems.some(i => i.status === Status.NeedsAttention)

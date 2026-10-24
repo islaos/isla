@@ -7,8 +7,9 @@ import qs.ui.motion
 // HANDOFF "Row": min height 52 (`compact` 48, a pick list's), padding 8 12,
 // gap 12, radius 14 (10 compact); the 20 px glyph in a 24 px slot, so text
 // starts at 48; title 14 bold, line 12 (`subColor`, dim), 4 apart, both
-// elide. Trailing: a 12 px dim word (`trailText`, "Open VPN") and a 16 px
-// mark (`trail`, in `trailColor`), 8 apart. Hover (real pointer motion
+// elide. Trailing: an item of the row's own (`trailing`, a battery), a
+// 12 px dim word (`trailText`, "Open VPN") and a 16 px mark (`trail`, in
+// `trailColor`), 8 apart. Hover (real pointer motion
 // only, unless `hoverable` is off: an open row's area is lit already) and
 // `selected` fill it; pressed, fill press.
 Item {
@@ -22,6 +23,7 @@ Item {
     property string trail
     property string trailText
     property color trailColor: Theme.inkDim
+    property Component trailing: null
     property bool compact: false
     property bool selected: false
     property bool hoverable: true
@@ -102,6 +104,13 @@ Item {
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
+
+        Loader {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: active
+            active: row.trailing !== null
+            sourceComponent: row.trailing
+        }
 
         Text {
             anchors.verticalCenter: parent.verticalCenter

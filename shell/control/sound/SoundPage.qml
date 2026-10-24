@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 // The Control center's Sound page: the output and input with their pick lists, volumes and the input level, then each app's volume and output.
 import QtQuick
 import Quickshell.Services.Pipewire
+import qs.control
 import qs.control.parts
-import qs.control.sound
 import qs.services.audio
 import qs.services.state
 
@@ -99,7 +99,8 @@ ControlPage {
             topPadding: 8
             bottomPadding: 12
             wrapMode: Text.WordWrap
-            lineHeight: 1.5
+            lineHeight: Math.round(20 * Theme.text)
+            lineHeightMode: Text.FixedHeight
             text: "Apps that play sound show here."
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)

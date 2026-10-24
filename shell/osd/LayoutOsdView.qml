@@ -35,8 +35,8 @@ Activity {
                 anchors.verticalCenter: parent.verticalCenter
                 size: 17
                 color: Theme.ink
-                // nf-md-keyboard
-                text: String.fromCodePoint(0xF030C)
+                // The layout's glyph (the keyboard glyph is a keyboard device).
+                text: Theme.glyph.translate
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter

@@ -59,13 +59,17 @@ Activity {
         list.positionViewAtBeginning();
     }
 
+    // A fresh open starts empty; coming back from under the pairing card or
+    // the share picker (shownBefore) keeps the query.
     onShownChanged: {
-        if (shown) {
+        if (!shown)
+            return;
+        if (!shownBefore) {
             input.text = "";
             selected = 0;
             highlightY.snap();
-            input.forceActiveFocus();
         }
+        input.forceActiveFocus();
     }
 
     Reveal {

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The Control center's Network page: the wired connection, Wi-Fi with the connected, known and other networks, then the VPN and More settings.
 import QtQuick
-import qs.control.network
+import qs.control
 import qs.control.parts
 import qs.services.network
 import qs.services.state

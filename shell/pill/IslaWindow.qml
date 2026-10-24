@@ -18,6 +18,7 @@ import qs.launcher
 import qs.notifications
 import qs.notifications.screen
 import qs.osd
+import qs.pairing
 import qs.panel
 import qs.pill.deck
 import qs.pill.edit
@@ -49,8 +50,9 @@ PanelWindow {
     readonly property Activity current: body.current as Activity
     readonly property string mode: current ? current.name : "glances"
     // An app view or the launcher: anything ranked above the panel that is
-    // not the notification banner.
-    readonly property bool appOpen: current !== null && current !== banner && current.priority > expanded.priority
+    // not the notification banner or the pairing card (the deck stays as it
+    // is under the card, and comes back after it).
+    readonly property bool appOpen: current !== null && current !== banner && mode !== "pairing" && current.priority > expanded.priority
 
     readonly property int compactHeight: 32
 
@@ -62,6 +64,7 @@ PanelWindow {
         monitor: win.monitor
         shape: shape
         appOpen: win.appOpen
+        bubbles.covered: win.mode === "pairing"
         onJumpStarting: target => motion.prepareJump(pager.shapeAt(target))
     }
 
@@ -223,7 +226,8 @@ PanelWindow {
                 // cards and the screens (notifications, settings, Control
                 // center) 50, notification banner 90, Spotify, the web apps,
                 // Files and Calendar 95 (never open together), launcher and
-                // screen share picker 100 (the picker closes the launcher).
+                // screen share picker 100 (the picker closes the launcher),
+                // the Bluetooth pairing card 110 (over anything open).
 
                 GlancePager {
                     id: pager
@@ -348,6 +352,13 @@ PanelWindow {
                 // The screen share picker, asked through IPC (pickShare) by
                 // isla-share-picker when an app starts a screen share.
                 SharePickerView {
+                    screenName: win.modelData.name
+                }
+
+                // The Bluetooth pairing card, asked by isla-system's agent
+                // (services/bluetooth/Pairing) on the monitor that had the
+                // focus; whatever it covers comes back after the answer.
+                PairingView {
                     screenName: win.modelData.name
                 }
             }

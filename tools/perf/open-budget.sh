@@ -2,8 +2,9 @@
 # Measures how much work a sandbox island's GUI thread does while apps open and close, and while it idles.
 #
 # Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/open-budget.sh [ROUNDS] [APP...]
-#   APP is a pair of `isla` IPC calls, open:close, each `fn` or `fn=arg`
-#   (openControl=network:toggleControl) (default: Slack, WhatsApp,
+#   APP is a pair of IPC calls, open:close, each `fn` or `fn=arg` on the
+#   `isla` target (openControl=network:toggleControl), or `target.fn[=arg]`
+#   on another (isladevbt.pair=K380:isladevbt.answer=0) (default: Slack, WhatsApp,
 #   Spotify, Files, the launcher). Each round opens every app on DP-2 and
 #   closes it while `perf stat` watches the GUI thread for 2.5 s; then 5 s
 #   with nothing happening give the idle cost. Prints, per app (mean over
@@ -29,8 +30,12 @@ command -v "$perf" >/dev/null || {
   exit 2
 }
 sb() { ${ISLA_SANDBOX_BIN:-isla-sandbox} -s "$sandbox" "$@"; }
-# One `isla` IPC call, `fn` or `fn=arg`.
-isla() { if [[ $1 == *=* ]]; then sb qs ipc call isla "${1%%=*}" "${1#*=}"; else sb qs ipc call isla "$1"; fi; }
+# One IPC call: `fn` or `fn=arg` on `isla`, `target.fn[=arg]` on another.
+isla() {
+  local target=isla fn=${1%%=*}
+  [[ $fn == *.* ]] && target=${fn%%.*} fn=${fn#*.}
+  if [[ $1 == *=* ]]; then sb qs ipc call "$target" "$fn" "${1#*=}"; else sb qs ipc call "$target" "$fn"; fi
+}
 
 # The sandbox's Quickshell: the process whose environment names the sandbox.
 pid=

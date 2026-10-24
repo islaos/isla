@@ -167,7 +167,8 @@ Group {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        lineHeight: 1.5
+        lineHeight: Math.round(20 * Theme.text)
+        lineHeightMode: Text.FixedHeight
         text: Networks.wired && Networks.wired.connected ? "Wi-Fi is off. The wired connection keeps you online." : "Wi-Fi is off. Turn it on to see networks."
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

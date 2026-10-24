@@ -46,8 +46,11 @@ xwayland {
     enabled = false
 }
 
-# Same as the real config: the island animates itself.
+# Same as the real config: the island and the pairing scrim animate
+# themselves, and the scrim stays under the island.
 layerrule = match:namespace ^isla$, no_anim on
+layerrule = match:namespace ^isla-scrim$, no_anim on
+layerrule = match:namespace ^isla-scrim$, order 1
 EOF
 }
 

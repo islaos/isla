@@ -102,6 +102,21 @@ not "Pin Expanded Pill"), except the product names.
 |Wi-Fi passwords have at least 8 characters.; Wi-Fi passwords have at most 63 characters, or 64 hex digits.; That password did not work for {network}.; {network} is out of range.; Could not connect to {network}.; Set up {network} in More settings first.|the Network page's errors: a wrong key only for the key-related failures, any other failure "Could not connect", the last for enterprise and WEP networks|
 |VPN, NordVPN, off; NordVPN, connected to {country}; Open VPN|the Network page's VPN row, into the VPN card|
 |More settings|the last row of a Control center page; on the Network page "Hidden networks, static IP, proxies" (nm-connection-editor)|
+|Bluetooth, My devices, Other devices, Scan, Scanning|the Bluetooth page and its groups|
+|Visible as "{name}" while this page is open; Off; No adapter|the Bluetooth row's line: the adapter is discoverable only while the page is open|
+|Connected, Connecting, Disconnecting, Paired, Not paired, Pairing, Pair|a device row's line, and the word ending an Other devices row|
+|Forget device, Disconnect, Connect, Forgot {device}|an open device row's buttons, and the toast after Forget device|
+|Paired with {device}; Could not pair with {device}|the toasts after a pairing the page started (a decline says nothing)|
+|Battery {n}%|a device's battery, for screen readers|
+|Turn on Bluetooth to use {devices}.; Turn on Bluetooth to use your devices.; No Bluetooth adapter was found.; Devices you pair show here.; Scan to find devices in pairing mode.|the Bluetooth page's empty lines: off (naming the paired devices), no adapter, no paired device, not scanning|
+|{device} and {device}; {device}, {device} and {n} more|a list of device names in a sentence: at most two names|
+|A Bluetooth device|a device whose name is empty once made safe to show|
+|Pair with {device}?, Accept, Decline, Declines by itself in 30 s.|the pairing card; Accept pairs, Decline, Esc, a click outside and the timeout refuse|
+|Click the card to answer with the keyboard.|the pairing card's foot when a device started the request: the card takes the keyboard only once clicked|
+|Check that it shows the same code. If you did not start this, decline.|the pairing card comparing a code|
+|It asks to pair without a code.; Allow {device} to connect?; It asks to use {service}. If you did not expect this, decline.|the pairing card for a pairing with no code, and for a device that is not trusted asking for a profile (audio, calls, media controls, keyboard and mouse input, file transfer, your contacts, your messages, network sharing, a Bluetooth service)|
+|Type the PIN {device} shows.; Type the 6 digit code {device} shows.; PIN; Code|the pairing card asking for a PIN or a passkey, and its field|
+|Pair with {device}, Type this code on {device}, then press Enter on it., Type this PIN on {device}, then press Enter on it., Cancel, Cancels by itself in 30 s.|the pairing card showing a code to type on the device|
 
 ## Settings rows
 

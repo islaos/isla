@@ -28,8 +28,9 @@ Item {
             b: pillB
         })
     // Bubbles tuck away while the island has a view open, an app, the
-    // launcher or edit mode, and park beside the pill's last resting width.
-    readonly property bool hidden: deck.openView !== "" || deck.appOpen || deck.edit.on
+    // launcher, edit mode or the pairing card, and park beside the pill's
+    // last resting width.
+    readonly property bool hidden: deck.openView !== "" || deck.appOpen || deck.bubbles.covered || deck.edit.on
     property real restW: shape.bodyWidth
 
     property var bubbles: ({})

@@ -57,6 +57,8 @@
           isla-calendar = pkgs.callPackage ./packages/isla-calendar { };
           # The Paseo daemon's agents and prompts, for shell/services/paseo.
           isla-paseo = pkgs.callPackage ./packages/isla-paseo { };
+          # The BlueZ pairing agent, for shell/services/core/IslaSystem.qml.
+          isla-system = pkgs.callPackage ./packages/isla-system { };
           # The web views' Qt (packages/qtwebengine-vsync): the patched
           # QtWebEngine, the Quickshell that loads it with Isla's native QML
           # types (packages/isla-motion) and the dictionaries it converts.
@@ -104,6 +106,7 @@
                   "isla-files"
                   "isla-calendar"
                   "isla-paseo"
+                  "isla-system"
                 ]
             );
           };

@@ -112,7 +112,7 @@ logs in `$DIR/fakes/<name>.log`):
 |Service|Template|At start|
 |---|---|---|
 |NetworkManager|`isla_network`|`enp6s0` plugged at 1 Gb/s ("Wired connection 1", connects); `wlan0` with Isla Home (WPA2, saved, connects), Cafe Aurora (open), Neighbor 5G (WPA2); 192.168.15.20 and .42 on 192.168.15.1, DNS 1.1.1.1 and 9.9.9.9|
-|BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (asks to confirm 482915)|
+|BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (a phone: pairing compares 482915)|
 |power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles`)|`isla_power`|balanced, no holds|
 |logind|`isla_logind`|session `isla` of the user on seat0, active|
 |UPower, polkit|stock `upower`, `polkitd`|no devices; polkit refuses every action|
@@ -120,10 +120,9 @@ logs in `$DIR/fakes/<name>.log`):
 Isla's templates add what the stock ones lack: an access point accepts
 only its PSK, and an activation takes 0.8 s, then fails as NetworkManager
 does (the device FAILED with reason NO_SECRETS, which Quickshell turns into
-`connectionFailed(NoSecrets)`); a device added with `--code` pairs only
-after the agent registered through `RegisterAgent` answers
-`RequestConfirmation` for that code; a power profile hold switches the
-profile; Suspend, PowerOff and Reboot only log the call. As in the real
+`connectionFailed(NoSecrets)`); BlueZ pairs as bluetoothd does (below); a
+power profile hold switches the profile; Suspend, PowerOff and Reboot only
+log the call. As in the real
 daemons, a failed connect keeps its profile (the network becomes known, and
 a retry with another PSK goes through `Update` and `ActivateConnection`,
 unless it was added with `persist=volatile`), and a moment later the
@@ -156,9 +155,15 @@ $S fake wifi add "Far" --unreachable                  # listed, but out of range
 $S fake wifi strength "Cafe Aurora" 20                # the signal moves, as a rescan reports
 $S fake wired                                         # the cable: plugged, speed, connected
 $S fake wired unplug; $S fake wired plug --speed 2500
-$S fake bt add "K380" --kind keyboard --code 123456   # pairing asks the agent to confirm 123456
+$S fake bt add "K380" --kind keyboard                 # pairing displays a passkey to type on it
+$S fake bt type "K380"                                # the user types it on the keyboard (--code N: a wrong one)
+$S fake bt add "Pad" --kind computer --io display-only --code 123456   # the agent types 123456
+$S fake bt add "Old Keys" --kind computer --legacy --code 1234         # legacy: the agent types the PIN
 $S fake bt add "Buds" --kind headphones --paired --connected --battery 40
-$S fake bt remove "K380"; $S fake bt agents
+$S fake bt cancel "Pixel 9"                           # the device gives up a pairing in progress
+$S fake bt ask "Pixel 9" authorize                    # the device pairs from its side (the default agent is asked)
+$S fake bt ask "Pixel 9" service                      # a device that is not trusted asks for audio
+$S fake bt remove "K380"; $S fake bt agents           # agents with their capability, and the default
 $S fake power set power-saver
 $S fake power hold performance com.valvesoftware.Steam "Playing a game"   # prints the cookie
 $S fake power release 1
@@ -169,9 +174,39 @@ $S fake polkit allow org.freedesktop.NetworkManager.network-control
 ```
 
 Kinds for `fake bt add`: headset, headphones, speaker, mouse, keyboard,
-gamepad, phone, computer. Anything else on the bus works too, through
+gamepad, tablet, phone, computer. Anything else on the bus works too, through
 dbusmock's `org.freedesktop.DBus.Mock` interface on each object (`busctl
 --system call ... org.freedesktop.DBus.Mock ...`).
+
+BlueZ pairing (`bt_pairing.py` beside the template), as bluetoothd does it:
+`Device1.Pair` asks the agent registered from the caller's own connection,
+else the default agent; an agent is never the default until it calls
+`RequestDefaultAgent`, and leaves with its owner. The call follows Secure
+Simple Pairing's table for the agent's capability and the device's IO
+(`--io`: display-only, display-yes-no, keyboard-only, keyboard-display,
+no-io; by default a keyboard is keyboard-only, a phone display-yes-no, a
+computer keyboard-display, anything else no-io): a phone asks
+`RequestConfirmation`, a keyboard `DisplayPasskey` (then `fake bt type`),
+a display-only device `RequestPasskey`, a headset nothing (Just Works);
+`--legacy` asks `RequestPinCode` (`DisplayPinCode` for a keyboard). The
+code is `--code`, else one made from the name (`fake bt` lists it). A
+right answer sets `Paired` and `Bonded` (the caller sets `Trusted`);
+`CancelPairing` and `fake bt cancel` call the agent's `Cancel` and fail
+`Pair` with `AuthenticationCanceled`, and an answer after that never
+completes it. A display ends with the agent's `Cancel`, as BlueZ dismisses
+it. Devices with `--battery` carry `org.bluez.Battery1`. `Connect` and
+`Disconnect` set `Connected`, and `StartDiscovery` and `StopDiscovery` set
+`Discovering`, each with its signal (the stock ones raise or leave the
+property stale). As bluetoothd does, setting `Discoverable` on an adapter
+that is not powered fails with `org.bluez.Error.NotReady`, and powering it
+off clears `Discoverable` (`bt_adapter.py`).
+
+The island's Bluetooth pairing agent is `isla-system` (from PATH, or
+`ISLA_SYSTEM_BIN`): to try a helper built from the checkout, start the
+sandbox with `--env ISLA_SYSTEM_BIN=$PWD/packages/isla-system/target/release/isla-system`
+(after `cargo build --release` in `packages/isla-system`); `--env
+ISLA_SYSTEM_BIN=false` runs the island without it (pairing then fails at
+once with "Could not pair with ...").
 
 polkit: the stock template answers `CheckAuthorization` from `fake polkit
 allow` and accepts `RegisterAuthenticationAgent` without doing anything,

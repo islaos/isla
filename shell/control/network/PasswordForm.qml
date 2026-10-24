@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The open row's password form: the field with its key glyph and show or hide button, the error under it, then Cancel and Connect.
 import QtQuick
 import qs.control.parts
+import qs.control.states
 import qs.services.state
 import qs.ui
 

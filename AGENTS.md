@@ -77,12 +77,16 @@ import; anything else needs one.
 ## Flake outputs
 
 - `homeManagerModules.default`: option `modules.isla.enable` (default off) and
-  `modules.isla.iconStyle` (`tile`, `mono`, `color`). Expects Hyprland and
-  Noctalia (`programs.noctalia`) in the same Home Manager config. Takes
+  `modules.isla.iconStyle` (`tile`, `mono`, `color`). Isla is the whole
+  shell: `palette.enable`, `wallpaper.enable`, `lock.enable`,
+  `polkit.enable`, `clipboardPersist` and `bluetooth.defaultAgent` default
+  on, each there so a host can turn one off. Expects Hyprland in the same
+  Home Manager config. Takes
   Quickshell, the dictionaries and the sandbox from this flake's packages.
   For the calendar it brings goa-daemon (its D-Bus service file) and the
   Online Accounts panel, unless the host already runs GNOME.
-- `nixosModules.default`: option `modules.isla.enable` (default off).
+- `nixosModules.default`: option `modules.isla.enable` (default off), and
+  `modules.isla.lock.enable` (default on: the `isla-lock` PAM service).
 - `packages.x86_64-linux`: `isla-files`, `isla-calendar`, `isla-paseo`, `isla-system`,
   `quickshell-webengine`, `qtwebengine`, `isla-motion`, `isla-native`,
   `web-dictionaries`, `isla-sandbox`, `quality`, `site` (the landing page as

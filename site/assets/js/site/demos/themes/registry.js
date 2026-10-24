@@ -1,12 +1,12 @@
-// The themes demo's registry: the built-ins, the Noctalia sample palettes and the theme file, each resolved for a mode.
+// The themes demo's registry: the built-ins, the sample palettes for the Palette theme and the theme file, each resolved for a mode.
 (function () {
   'use strict';
 
   const S = window.IslaSite;
   const { Color: C, themeFile } = S;
 
-  // Invented desktop palettes standing in for Noctalia's colors.json, each
-  // in its dark and light mode (Noctalia rewrites the file on Super+Shift+T).
+  // Invented desktop palettes standing in for colors.json, each in its
+  // dark and light mode (the palette writer rewrites it on Super+Shift+T).
   const PALETTES = {
     heather: {
       name: 'Heather',
@@ -32,8 +32,8 @@
     2
   );
 
-  // Noctalia's own roles as a theme file would give them (builtins.js).
-  function noctaliaFile(p, mode) {
+  // The palette's own roles as a theme file would give them (builtins.js).
+  function paletteFile(p, mode) {
     const tokens = {
       sheet: p.surface,
       raised: p.surface_container,
@@ -69,12 +69,12 @@
   }
 
   // Every theme of `mode` ('dark' or 'light'): the built-in of the mode,
-  // Noctalia on `palette`, and the theme file when its variant is the mode.
+  // Palette on `palette`, and the theme file when its variant is the mode.
   function themesFor(mode, palette, file) {
     const builtin = mode === 'dark' ? { id: 'dark', name: 'Dark', cls: '' } : { id: 'light', name: 'Light', cls: 'isla-theme-light' };
     const out = [resolved(builtin, derivedOnce(`{"extends":"${mode}"}`))];
-    const noctalia = { id: 'noctalia', name: 'Noctalia', cls: 'isla-theme-noctalia', data: { palette, mode } };
-    out.push(resolved(noctalia, derivedOnce(noctaliaFile(PALETTES[palette][mode], mode))));
+    const own = { id: 'palette', name: 'Palette', cls: 'isla-theme-palette', data: { palette, mode } };
+    out.push(resolved(own, derivedOnce(paletteFile(PALETTES[palette][mode], mode))));
     if (file && file.variant === mode) out.push(resolved({ id: 'file', name: file.name, cls: '', props: file.props }, file));
     return out;
   }

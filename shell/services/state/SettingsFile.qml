@@ -10,6 +10,12 @@ FileView {
     // The file was read (or found missing): the adapter holds what was
     // saved, not just its defaults. It loads after the shell starts.
     property bool settled: false
+    // Rewrites values older versions saved: called with the file as saved
+    // (parsed), it returns the new object or null. Applied before
+    // `settled`, after the load handler returns, as one synchronous write
+    // the adapter then reads whole: changes made through the adapter one
+    // by one would each reload the previous write over the next.
+    property var migrate: null
 
     readonly property Process mkdir: Process {
         command: ["mkdir", "-p", file.dir]
@@ -20,7 +26,21 @@ FileView {
     printErrors: false
     // A first run has no file yet: write the defaults so the next
     // toggle has something to update.
-    onLoaded: settled = true
+    onLoaded: {
+        let raw = null;
+        try {
+            raw = JSON.parse(text());
+        } catch (e) {}
+        Qt.callLater(() => {
+            const next = raw && typeof raw === "object" && file.migrate ? file.migrate(raw) : null;
+            if (next) {
+                file.blockWrites = true;
+                file.setText(JSON.stringify(next, null, 2));
+                file.blockWrites = false;
+            }
+            file.settled = true;
+        });
+    }
     onLoadFailed: error => {
         settled = true;
         if (error === FileViewError.FileNotFound)

@@ -5,10 +5,9 @@ import QtQuick
 import Quickshell
 import qs.services.state
 
-// Off by default: Noctalia draws the wallpaper today, and two background
-// layers must never run at once, so the layer (wallpaper/WallpaperLayer)
-// and every change here wait for ISLA_WALLPAPER=1 (the Home Manager option
-// sets it). The choices are state.json keys (IslaSettings' wallpaper*). A
+// On by default: the layer (wallpaper/WallpaperLayer) and every change
+// here wait for ISLA_WALLPAPER=1, which the Home Manager option sets; off,
+// the host draws its own. The choices are state.json keys (IslaSettings' wallpaper*). A
 // change also becomes the palette's image (`paletteImage`), which matugen
 // reads while the palette's source is the wallpaper.
 Singleton {

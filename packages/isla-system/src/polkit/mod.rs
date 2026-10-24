@@ -3,8 +3,8 @@
 //! helper, and the helper (never this agent) tells polkitd who
 //! authenticated. PROTOCOL.md, "Polkit".
 //!
-//! Off unless `ISLA_POLKIT=1` (Isla's `modules.isla.polkit.enable`): polkit
-//! takes one agent per session, and Noctalia's holds it until then.
+//! Off unless `ISLA_POLKIT=1` (Isla's `modules.isla.polkit.enable`, on by
+//! default): polkit takes one agent per session, which the host's may hold.
 
 mod agent;
 mod flow;

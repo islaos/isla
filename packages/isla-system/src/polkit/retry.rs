@@ -1,6 +1,6 @@
 //! Reasons to try registering again while not registered, each on a
 //! thread of its own: polkitd's `Authority.Changed` (an agent registered,
-//! unregistered or vanished, as Noctalia's does at a switch), and the
+//! unregistered or vanished, as another agent does at a switch), and the
 //! user's logind `Display` changing (a display session that appears after
 //! the island started). Only the owners of polkitd's and logind's names
 //! count. Blocks on signals; polls nothing.

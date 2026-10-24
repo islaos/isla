@@ -1,10 +1,10 @@
-// Isla's built-in themes (Dark, Light, Noctalia) as theme files would write them, from the live palette.
+// Isla's built-in themes (Dark, Light, Palette) as theme files would write them, from the live palette.
 .pragma library
 
 // Each entry has the shape of a user theme file (docs/themes.md): an id, a
 // name, a variant and the tokens it gives; derive.js fills in the rest.
-// `palette` is colors.json (ThemeColors): Noctalia rewrites it on its
-// light and dark toggle (Super+Shift+T).
+// `palette` is colors.json (ThemeColors): the palette writer rewrites it on
+// the light and dark toggle (Super+Shift+T).
 
 // The palette's light color, which plays ink on a dark sheet: `on_surface`
 // in a dark palette, `surface` in a light one.
@@ -47,10 +47,10 @@ function light(palette) {
     };
 }
 
-// Noctalia: the palette's own roles. When the asked variant is not the
-// palette's mode (Light forced while Noctalia is dark, say), the brand's
+// Palette: the palette's own roles. When the asked variant is not the
+// palette's mode (Light forced while the palette is dark, say), the brand's
 // surfaces stand in and only the accent comes from the palette.
-function noctalia(palette, variant) {
+function ownPalette(palette, variant) {
     const own = palette.mode === variant || (variant === "dark" && palette.mode !== "light");
     let tokens;
     if (own)
@@ -80,8 +80,8 @@ function noctalia(palette, variant) {
             accent: palette.primary
         };
     return {
-        id: "noctalia",
-        name: "Noctalia",
+        id: "palette",
+        name: "Palette",
         variant: variant,
         tokens: tokens
     };
@@ -89,5 +89,5 @@ function noctalia(palette, variant) {
 
 // Every built-in entry, the defaults first.
 function all(palette) {
-    return [dark(palette), light(palette), noctalia(palette, "dark"), noctalia(palette, "light")];
+    return [dark(palette), light(palette), ownPalette(palette, "dark"), ownPalette(palette, "light")];
 }

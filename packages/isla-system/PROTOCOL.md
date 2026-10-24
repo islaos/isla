@@ -48,7 +48,7 @@ asks becomes a `request` event; the island answers it with `answer`.
   every time `org.bluez` gets a new owner (bluetoothd restarted). It waits
   on `NameOwnerChanged`; nothing polls.
 - **Not the default agent** unless asked: one bluetoothd allows a single
-  default agent, and Noctalia holds it on a desktop that still runs it.
+  default agent, which another agent may hold.
   As a plain agent it still gets every question about the pairings it
   starts itself (`pair` below): BlueZ asks the caller's own agent first,
   then the default one. Incoming pairings and `AuthorizeService` go to the
@@ -57,7 +57,7 @@ asks becomes a `request` event; the island answers it with `answer`.
   `agent {"default": true}`, makes it the default (`RequestDefaultAgent`).
   `agent {"default": false}` gives the default up by registering again as
   a plain agent. The Home Manager option `modules.isla.bluetooth.defaultAgent`
-  sets the variable on the quickshell unit, whose child the helper is.
+  (on by default) sets the variable on the quickshell unit, whose child the helper is.
 - `{"event": "agent", "registered": true, "default": false}` reports each
   change.
 - Calls from anyone but the owner of `org.bluez` are refused.
@@ -161,10 +161,9 @@ commands below answer `offline`.
   every change of the user's logind `Display` (a display session that
   appears after the island started; only from logind's name owner). It
   waits on those signals and polls nothing.
-- polkitd takes one agent per session. While another one holds it
-  (Noctalia's), registering fails: the helper logs it once and takes the
-  session as soon as the other agent leaves (`Changed`). Isla's module
-  turns Noctalia's agent off when it turns this one on.
+- polkitd takes one agent per session. While another one holds it,
+  registering fails: the helper logs it once and takes the session as
+  soon as the other agent leaves (`Changed`).
 - polkitd going away withdraws every open request, queued or shown (their
   cookies died with it); the new polkitd gets the agent again.
 - `{"event": "polkitAgent", "registered": true}` reports each change.

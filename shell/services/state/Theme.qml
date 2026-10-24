@@ -16,7 +16,7 @@ import qs.services.theme
 Singleton {
     id: root
 
-    // Automatic follows colors.json's mode (Noctalia's Super+Shift+T), or
+    // Automatic follows colors.json's mode (the palette writer's Super+Shift+T), or
     // the desktop's color-scheme without that file; Light and Dark force it.
     readonly property bool dark: {
         if (IslaState.appearance === "light")

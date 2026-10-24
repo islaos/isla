@@ -1,4 +1,4 @@
-# Isla's lock screen and idle behind `modules.isla.lock.enable` (off by
+# Isla's lock screen and idle behind `modules.isla.lock.enable` (on by
 # default): isla-lock.service (../../shell/lock.qml in a Quickshell process
 # of its own, under ./isla-lock-session.sh, which starts it again if it
 # dies while locked), `isla-lock` (./isla-lock.sh) that starts it, hypridle
@@ -8,10 +8,7 @@
 # Lock and Suspend going through isla-lock (ISLA_LOCKER), and Hyprland's
 # misc:allow_session_lock_restore.
 #
-# Noctalia locks today, so this waits for the Noctalia removal to be on;
-# while it is on, Noctalia's lock screen is turned off (its logind
-# integration would answer the same Lock signal, and it locks before
-# sleep). The PAM service is the system's half: the NixOS module's
+# The PAM service is the system's half: the NixOS module's
 # `modules.isla.lock.enable` adds security.pam.services.isla-lock, without
 # which nothing could unlock (PAM falls back to `other`, which denies).
 #
@@ -115,12 +112,16 @@ let
   hasPam = osConfig != null && (osConfig.security.pam.services ? isla-lock);
 in
 {
-  options.modules.isla.lock.enable = lib.mkEnableOption ''
-    Isla's lock screen (isla-lock) and idle (hypridle): Super+L, lock on
-    sleep and after idle, Turn off monitors after idle. Turns Noctalia's
-    lock screen off. Needs the NixOS module's modules.isla.lock.enable for
-    its PAM service
-  '';
+  options.modules.isla.lock.enable =
+    lib.mkEnableOption ''
+      Isla's lock screen (isla-lock) and idle (hypridle): Super+L, lock on
+      sleep and after idle, Turn off monitors after idle. Needs the NixOS
+      module's modules.isla.lock.enable (on by default too) for its PAM
+      service. Off, the host brings its own locker
+    ''
+    // {
+      default = true;
+    };
 
   config = lib.mkIf (cfg.enable && cfg.lock.enable) {
     assertions = [
@@ -211,7 +212,7 @@ in
     };
 
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
-      # Super+L locks with Isla's lock; replaces the host's Noctalia bind.
+      # Super+L locks with Isla's lock.
       unbind = $mainMod, L
       bind = $mainMod, L, exec, ${lib.getExe islaLock}
 
@@ -225,12 +226,5 @@ in
       # a console fixes it. Only with Isla's lock on.
       misc:allow_session_lock_restore = true
     '';
-
-    # One locker: Noctalia's lock screen, its logind integration and its
-    # lock before suspend go off.
-    programs.noctalia.settings.lockscreen = {
-      enabled = false;
-      lock_before_suspend = false;
-    };
   };
 }

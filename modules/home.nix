@@ -3,10 +3,10 @@
 # links, Isla Files as the file manager and file picker, the Isla icon
 # theme, and its Hyprland binds (./hyprland.conf).
 #
-# Written for a Hyprland session with Noctalia (programs.noctalia): Isla
-# replaces Noctalia's bar, its notification daemon and most of its OSDs,
-# and takes its palette from a Noctalia template, or with palette.enable
-# writes the palette, light and dark and the app templates itself.
+# Isla is the whole shell of a Hyprland session: the bar, notifications,
+# OSDs, the palette (light and dark and the app templates), the wallpaper,
+# the lock screen and the polkit and Bluetooth agents. Each of those has an
+# option, on by default, so a host can still turn one off.
 #
 # flake.nix applies `self` (lib.modules.importApply): Quickshell, the web
 # views' dictionaries and the sandbox come from the flake's own packages,
@@ -171,8 +171,8 @@ let
     text = builtins.readFile ./share-picker.sh;
   };
 
-  # Isla's app icons, the GTK icon theme under Hyprland, so the island, the
-  # Noctalia switcher and GTK apps all draw the same ones.
+  # Isla's app icons, the GTK icon theme under Hyprland, so the island and
+  # GTK apps draw the same ones.
   islaIcons = pkgs.callPackage ../icons { style = cfg.iconStyle; };
   # The core of Isla Files (../shell/apps/files): listing, file operations,
   # thumbnails, search, printing and scanning, spoken to over stdio.
@@ -207,9 +207,8 @@ let
   # Headless Hyprland harness for testing Isla away from the live session.
   islaSandbox = islaPackages.isla-sandbox;
   # Isla's GTK keys and borders again, after a switch reset gtk-theme (the
-  # islaPaletteReapply activation step; Noctalia's `started` hook while it
-  # runs). A no-op when the island is not running; `timeout` keeps a hung
-  # island from stalling a switch.
+  # islaPaletteReapply activation step). A no-op when the island is not
+  # running; `timeout` keeps a hung island from stalling a switch.
   paletteReapply = pkgs.writeShellScript "isla-palette-reapply" ''
     ${pkgs.coreutils}/bin/timeout 5 ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
   '';
@@ -244,41 +243,49 @@ in
         white glyphs with no tile, or full-color marks on a light tile.
       '';
     };
-    palette.enable = lib.mkEnableOption ''
-      Isla's palette writer: Isla owns light and dark (Super+Shift+T) and the
-      palette, and writes colors.json, ~/.config/hypr/isla-colors.conf, GTK's
-      dconf keys and the app templates. Off while Noctalia writes them: two
-      writers must never run at once, so this also makes Isla the only one,
-      forcing off every Noctalia template (colors.json and the host's border
-      template, whose post hook runs `hyprctl reload`), every Noctalia hook
-      of the host's (its GTK theme sync; `started` re-applies Isla's palette
-      instead) and Noctalia's color-scheme sync; Noctalia's own mode follows
-      Isla's (its lock screen). One prerequisite stays on the host:
-      its hyprland.conf must `source = ~/.config/hypr/isla-colors.conf`
-      instead of noctalia-colors.conf, so the borders survive a Hyprland
-      restart. Templates turned on in Noctalia's own Settings window land in
-      its settings.toml, outside Nix: turn them off there'';
-    wallpaper.enable = lib.mkEnableOption ''
-      Isla's wallpaper: a background layer per output, the Wallpaper page
-      (Super+Shift+W) and, with the palette writer on its Wallpaper source,
-      the palette following it. Off while Noctalia draws the wallpaper; this
-      also turns Noctalia's off, so two layers never draw at once'';
-    bluetooth.defaultAgent = lib.mkEnableOption ''
-      Isla's pairing agent as BlueZ's default (ISLA_BT_DEFAULT_AGENT=1):
-      incoming pairings and service authorizations ask the island. Off
-      while Noctalia holds the default agent: bluetoothd takes one'';
-    polkit.enable = lib.mkEnableOption ''
-      Isla's polkit authentication agent: isla-system registers it for the
-      display session and the island asks for the password in a dialog
-      centred over the dimmed desktop. Off while Noctalia's agent answers:
-      polkit takes one agent per session, so this also turns Noctalia's off
-      (`shell.polkit_agent`)'';
+    palette.enable =
+      lib.mkEnableOption ''
+        Isla's palette writer: Isla owns light and dark (Super+Shift+T) and the
+        palette, and writes colors.json, ~/.config/hypr/isla-colors.conf, GTK's
+        dconf keys and the app templates. The host's hyprland.conf must
+        `source = ~/.config/hypr/isla-colors.conf`, so the borders survive a
+        Hyprland restart. Off, nothing writes them: the island keeps its brand
+        colors and the Appearance rows only show colors.json''
+      // {
+        default = true;
+      };
+    wallpaper.enable =
+      lib.mkEnableOption ''
+        Isla's wallpaper: a background layer per output, the Wallpaper page
+        (Super+Shift+W) and, with the palette writer on its Wallpaper source,
+        the palette following it. Off, the host draws its own''
+      // {
+        default = true;
+      };
+    bluetooth.defaultAgent =
+      lib.mkEnableOption ''
+        Isla's pairing agent as BlueZ's default (ISLA_BT_DEFAULT_AGENT=1):
+        incoming pairings and service authorizations ask the island. Off,
+        it stays a plain agent, for the pairings it starts itself, and
+        another default agent may take them''
+      // {
+        default = true;
+      };
+    polkit.enable =
+      lib.mkEnableOption ''
+        Isla's polkit authentication agent: isla-system registers it for the
+        display session and the island asks for the password in a dialog
+        centred over the dimmed desktop. Off, the host runs its own agent:
+        polkit takes one per session''
+      // {
+        default = true;
+      };
   };
 
   config = lib.mkIf cfg.enable {
-    # Noctalia's `started` hook re-applied Isla's palette after a switch
-    # reset gtk-theme (the host's GTK module, in dconfSettings). Without
-    # Noctalia the switch does it: a no-op when the island is not running.
+    # A switch resets gtk-theme (the host's GTK module, in dconfSettings):
+    # re-apply Isla's palette after it, a no-op when the island is not
+    # running.
     home.activation.islaPaletteReapply = lib.mkIf cfg.palette.enable (
       lib.hm.dag.entryAfter [ "dconfSettings" ] ''
         run ${paletteReapply}
@@ -384,8 +391,8 @@ in
 
       # Ahead of the apps the island replaces, and of Chrome for web links,
       # which isla-browser falls back to. Folders (xdg-open, Chrome's
-      # Downloads, Noctalia) open in Isla Files, whose entry comes with its
-      # package (xdg.portal below).
+      # Downloads) open in Isla Files, whose entry comes with its package
+      # (xdg.portal below).
       mimeApps.defaultApplications = {
         "x-scheme-handler/spotify" = "isla-spotify.desktop";
         "x-scheme-handler/slack" = "isla-slack.desktop";
@@ -433,61 +440,6 @@ in
       };
     };
 
-    programs.noctalia.settings = {
-      # Same palette for the island (../shell), as JSON it watches live,
-      # until Isla writes it itself (palette.enable). Then Noctalia renders
-      # no template and no hook of the host's: its border template (with
-      # its `hyprctl reload`) and GTK theme sync would be a second writer.
-      # `started` re-applies Isla's palette instead, since a switch resets
-      # gtk-theme (the host's GTK module) and Noctalia starts after it; it
-      # does nothing when the island is not running. Nor does Noctalia
-      # write color-scheme (Noctalia from 5.3; 5.2 warns about the key and
-      # writes the same value Isla tells it with theme-mode-set).
-      theme.templates.user =
-        if cfg.palette.enable then
-          lib.mkForce { }
-        else
-          {
-            isla_colors = {
-              input_path = "${./isla-colors.json}";
-              output_path = "$XDG_CONFIG_HOME/isla/colors.json";
-            };
-          };
-      hooks = lib.mkIf cfg.palette.enable (lib.mkForce { started = "${paletteReapply}"; });
-      theme.sync_color_scheme = lib.mkIf cfg.palette.enable false;
-      # The island replaces the top bar; Noctalia keeps notifications, lock
-      # screen, OSDs, wallpaper, control center and theming.
-      bar.default.enabled = false;
-      # The island shows volume, brightness and track changes itself.
-      osd.kinds = {
-        volume = false;
-        volume_output = false;
-        volume_input = false;
-        brightness = false;
-        media = false;
-        # Super+Space layout switches show in the island instead.
-        keyboard_layout = false;
-        # Status toggles the island already shows through its glyphs and
-        # control-center buttons; their popups would be the only ones left
-        # outside the island.
-        lock_keys = false;
-        wifi = false;
-        bluetooth = false;
-        dnd = false;
-        power_profile = false;
-        caffeine = false;
-        nightlight = false;
-        privacy = false;
-        keyboard_backlight = false;
-      };
-      # The island owns org.freedesktop.Notifications (banners, history).
-      notification.enable_daemon = false;
-      # Isla draws the wallpaper itself (wallpaper.enable).
-      wallpaper.enabled = lib.mkIf cfg.wallpaper.enable false;
-      # Isla answers polkit itself (polkit.enable): one agent per session.
-      shell.polkit_agent = lib.mkIf cfg.polkit.enable (lib.mkForce false);
-    };
-
     # The island shell: an Apple Dynamic Island style pill at the top center
     # that is the bar, the app launcher, Spotify, WhatsApp and Isla Files.
     # Quickshell QML in ../shell.
@@ -500,7 +452,7 @@ in
     };
     systemd.user.services.quickshell.Unit = {
       PartOf = [ config.wayland.systemd.target ];
-      # Restart on switch when the QML changes, like the noctalia unit does.
+      # Restart on switch when the QML changes.
       X-Restart-Triggers = [ "${shell}" ];
     };
     # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
@@ -613,9 +565,9 @@ in
     };
 
     # Isla's icons win for the apps it draws, Adwaita (which the theme
-    # inherits) for the rest. Quickshell, the island included, and Noctalia
-    # read the GTK theme name; shell/shell.qml also names it, so the island
-    # does not depend on the platform theme.
+    # inherits) for the rest. Quickshell, the island included, reads the
+    # GTK theme name; shell/shell.qml also names it, so the island does not
+    # depend on the platform theme.
     gtk.iconTheme = lib.mkForce {
       name = "Isla";
       package = islaIcons;
@@ -624,7 +576,7 @@ in
     # The island's binds and window rules, after the host's own config so
     # they land in the same submap as the rest of its binds.
     # With the palette writer, Super+Shift+T is Isla's light and dark toggle;
-    # with the wallpaper, Super+Shift+W its page (replacing Noctalia's binds).
+    # with the wallpaper, Super+Shift+W its page.
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter (
       builtins.readFile ./hyprland.conf
       + lib.optionalString cfg.palette.enable ''
@@ -633,7 +585,7 @@ in
         bind = $mainMod SHIFT, T, exec, qs -c isla ipc call isla-theme toggle
       ''
       + lib.optionalString cfg.wallpaper.enable ''
-        # The Wallpaper page (replacing the host's Noctalia wallpaper panel).
+        # The Wallpaper page.
         unbind = $mainMod SHIFT, W
         bind = $mainMod SHIFT, W, exec, qs -c isla ipc call isla-wallpaper open
       ''

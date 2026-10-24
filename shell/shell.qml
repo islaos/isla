@@ -106,8 +106,8 @@ ShellRoot {
         DevHooks {}
     }
 
-    // Each output's wallpaper, only while Isla draws it (Noctalia does
-    // until modules.isla.wallpaper.enable).
+    // Each output's wallpaper, only while Isla draws it
+    // (modules.isla.wallpaper.enable).
     LazyLoader {
         active: Wallpaper.enabled
 
@@ -146,7 +146,7 @@ ShellRoot {
     // With Isla's lock on (modules.isla.lock, ISLA_LOCKER): what the lock
     // screen (shell/lock.qml, its own process) may show, the count of
     // notifications waiting and the weather line, and its backdrops,
-    // baked ahead of any lock. Nothing of it while Noctalia locks.
+    // baked ahead of any lock. Nothing of it while another locker locks.
     LazyLoader {
         active: Session.islaLocker !== ""
 

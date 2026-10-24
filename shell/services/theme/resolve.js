@@ -67,8 +67,11 @@ function parseFile(fileName, text, errors) {
 }
 
 // The entry `id` in `entries`, of `variant` when there is one.
+// "noctalia" is the Palette theme's id before #45: theme files that still
+// extend it, and a saved choice read before its migration, find "palette".
 function find(entries, id, variant) {
-    return entries.find(e => e.id === id && e.variant === variant) || entries.find(e => e.id === id) || null;
+    const want = id === "noctalia" ? "palette" : id;
+    return entries.find(e => e.id === want && e.variant === variant) || entries.find(e => e.id === want) || null;
 }
 
 // The entry's `extends` chain, child first, and the variant it ends up

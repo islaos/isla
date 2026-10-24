@@ -2,14 +2,9 @@
 # user services (every copy goes through isla-clip-store: 200 items, copies
 # apps mark as passwords skipped, a copy its app clears again soon after
 # dropped, the copy time noted), and wl-clip-persist behind
-# `modules.isla.clipboardPersist`, off by default.
-#
-# Noctalia keeps the clipboard alive after the copying app exits
-# (clipboard_keep_from_closed_apps, on by default) and keeps its own
-# history: a second keeper would fight it over the selection, so
-# wl-clip-persist waits for the Noctalia removal to turn it on. The
-# watchers only read the selection through the data control protocol and
-# never offer one, so they run beside Noctalia now.
+# `modules.isla.clipboardPersist`, on by default. The watchers only read
+# the selection through the data control protocol and never offer one,
+# so they run beside any clipboard keeper.
 {
   config,
   lib,
@@ -51,10 +46,10 @@ in
 {
   options.modules.isla.clipboardPersist = lib.mkOption {
     type = lib.types.bool;
-    default = false;
+    default = true;
     description = ''
       Keep the clipboard after the copying app exits (wl-clip-persist).
-      Off while Noctalia does it; the Noctalia removal turns it on.
+      Off, a copy dies with its app unless the host keeps it.
     '';
   };
 

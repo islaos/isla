@@ -47,7 +47,7 @@ not "Pin Expanded Pill"), except the product names.
 |Tailscale|new: tailscaled's state, exit node and peers (the glance and its card)|
 |NixOS|new: a NixOS switch while it runs (a live glance and its card)|
 |Screen recorder|new: a recording while it runs (a live glance, no card)|
-|Scratchpad|new: the note card, one plain text note (Noctalia's Notes plugin)|
+|Scratchpad|new: the note card, one plain text note|
 
 ## Actions and states
 
@@ -136,7 +136,7 @@ not "Pin Expanded Pill"), except the product names.
 |Power, Power mode, Power saver, Balanced, Performance|the Power page and the Power mode tile; the tile is on while not Balanced|
 |Lower clocks and quieter fans.; The default for daily work.; Full clocks for games and builds. The GPU stays awake.; Held at {mode} by {app}.; Held at {mode} by {app} while {game} runs.|the line under the mode buttons; Isla's own hold reads "Game mode"|
 |Keep awake, For, 30 min, 1 h, 2 h, Until I turn it off|the idle inhibitor (not Caffeine) and its durations|
-|No lock and no monitors off for {n} more minutes; ... for {h} h {m} min more; ... until you turn it off; Off: the screen locks after {n} min idle; Off; For {n} min, Until off|Keep awake's line on the Power page (just "Off" while Noctalia locks or Lock after is Never), and the tile's state|
+|No lock and no monitors off for {n} more minutes; ... for {h} h {m} min more; ... until you turn it off; Off: the screen locks after {n} min idle; Off; For {n} min, Until off|Keep awake's line on the Power page (just "Off" while another locker locks or Lock after is Never), and the tile's state|
 |Game mode, {game} running|the tile: Do not disturb, the minimal pill, no animations or blur, Performance|
 |Session, Lock, Suspend, Log out, Restart, Shut down|the Power page's session buttons|
 |{Action} in {n} s, {Action} now, Cancel; Your apps close and the computer starts again.; Your apps close and the computer turns off.; Your apps close and Hyprland exits.; {App} has unsaved changes in {file}; Could not {action}: {reason}|the session countdown card|
@@ -203,10 +203,10 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Appearance|the Settings app's section (`isla-theme open`, the Wallpaper page's settings button) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while Noctalia does|
-|Colors from|where the palette comes from: Wallpaper, Built-in, Community, Custom; lines "Generated from the wallpaper with matugen", "Isla, {palette}", "Community palette {palette}", "Your file, ~/.config/isla/palette.json"; "Noctalia, through colors.json" while Noctalia writes it|
+|Appearance|the Settings app's section (`isla-theme open`, the Wallpaper page's settings button) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while its writer is off|
+|Colors from|where the palette comes from: Wallpaper, Built-in, Custom; lines "Generated from the wallpaper with matugen", "Isla, {palette}", "Your file, ~/.config/isla/palette.json"; "colors.json, as it is" while the palette writer is off, with "Isla's palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is." under it|
 |Scheme|matugen's scheme for the wallpaper: Tonal spot, Vibrant, Monochrome|
-|Palette|the built-in (Laguna, ADW) or community palette chosen|
+|Palette|the built-in palette chosen (Laguna, ADW); also the built-in theme on the palette's own roles|
 |Recolor apps with the palette|the group of switches: Hyprland borders, Isla, GTK and libadwaita, Ghostty, Qt, btop, kitty, Helix|
 |Wallpaper and theme, Previous, Next, Random, Browse Wallhaven, Both monitors (All monitors past two), {folder}, {n} images|the Wallpaper page (Super+Shift+W, `isla-wallpaper open`); Browse Wallhaven opens the Wallhaven page whoever draws the wallpaper. The Display page's row line: {wallpaper}, "{wallpaper}, accent from the wallpaper", or "Isla's wallpaper is off"|
 |Put images in {folder} to choose them here.; Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.|the Wallpaper page's empty and off states; its line while off: "Isla's wallpaper is off"|
@@ -215,7 +215,7 @@ not "Pin Expanded Pill"), except the product names.
 |Categories (General, Anime, People), Rating (Safe, Sketchy, NSFW), Size (Any, At least, Exactly), Ratio (Any, Wide, Portrait, 16:9, 16:10, 21:9, 32:9, 48:9, 9:16, 10:16, 9:18, 1:1, 3:2, 4:3, 5:4; Choose, Done; "{n} ratios" in the head), Sort (Top, Latest, Random, Relevance, Views, Favorites, Hot), Order (Descending, Ascending)|the Wallhaven filters; Ratio is a pick list, any number at once; "NSFW needs an API key, under the key button"|
 |Download, Set as wallpaper; {n} wallpapers; Saved to {folder}; Wallpaper set on both monitors; Saved to {folder}. Isla's wallpaper is off, so it was not set.|the Wallhaven page's buttons, count and toasts|
 |API key, kept in the keyring; API key; Remove key, Save; API key kept in the keyring; API key removed; No keyring is running, so the key can't be saved.|the Wallhaven key button, its form, toasts and its error with no Secret Service (Save is off; the key lives in the keyring, never in Isla's files)|
-|No wallpaper yet: pick one and its colors follow; matugen could not read this image; No file yet: create ~/.config/isla/palette.json (see docs/themes.md); {palette} is not in Noctalia's cache; {palette} has no light palette; {palette} misses colors: {roles}|the palette's errors|
+|No wallpaper yet: pick one and its colors follow; matugen could not read this image; No file yet: create ~/.config/isla/palette.json (see docs/themes.md); palette.json misses colors: {roles}|the palette's errors|
 
 ## Settings app
 
@@ -286,7 +286,7 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Island settings|Applies to every monitor|
 |Appearance|Automatic, Light, Dark; "Automatic follows the system (Super+Shift+T)"|
-|Light theme, Dark theme|one choice per theme of that variant, by its name (Light, Dark, Noctalia, a theme file's `name`)|
+|Light theme, Dark theme|one choice per theme of that variant, by its name (Light, Dark, Palette, a theme file's `name`)|
 |Open themes folder|Your own themes: JSON files, see docs/themes.md; its button is "Open"|
 |On hover|Nothing, Expand|
 |Expanded pill shows|Clock, Media, Next event, Weather, Workspaces, Network and sound|

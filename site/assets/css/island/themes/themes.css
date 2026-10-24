@@ -1,6 +1,6 @@
-/* Scoped island themes (Light, the Noctalia palettes, the crossfade) and the Island settings card the themes demo shows. */
+/* Scoped island themes (Light, the Palette theme's palettes, the crossfade) and the Island settings card the themes demo shows. */
 @import url("crossfade.css");
-@import url("noctalia.css");
+@import url("palette.css");
 @import url("settings.css");
 
 /* Light (builtins.js): everything light, the resting pill included, set off

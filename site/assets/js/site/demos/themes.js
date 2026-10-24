@@ -145,9 +145,9 @@
     ctl.appearance = radios('Appearance', 'seg', (v) => ((state.appearance = v), render('appearance')), ' ');
     ctl.dark = radios('Dark theme', 'chips', (v) => ((state.darkTheme = v), render('appearance')));
     ctl.light = radios('Light theme', 'chips', (v) => ((state.lightTheme = v), render('appearance')));
-    ctl.palette = radios('Noctalia palette', 'chips', (v) => {
+    ctl.palette = radios('Desktop palette', 'chips', (v) => {
       state.palette = v;
-      state[mode() + 'Theme'] = 'noctalia';
+      state[mode() + 'Theme'] = 'palette';
       render('appearance');
     });
     ctl.ui = radios('Interface size', 'seg', (v) => setSize('ui', v));

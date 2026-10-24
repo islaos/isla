@@ -25,7 +25,9 @@ in
     # isla-lock (the Home Manager module's modules.isla.lock.enable) checks
     # the password through its own PAM service: the host's default auth
     # (pam_unix), as for any screen locker.
-    lock.enable = lib.mkEnableOption "the isla-lock PAM service, for Isla's lock screen";
+    lock.enable = lib.mkEnableOption "the isla-lock PAM service, for Isla's lock screen" // {
+      default = true;
+    };
     # The screen recorder's gpu-screen-recorder captures a monitor through
     # gsr-kms-server, which needs CAP_SYS_ADMIN to read the display's
     # framebuffers: nixpkgs' module installs it with that capability

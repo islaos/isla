@@ -42,7 +42,7 @@ function awakeLine(minutes) {
 }
 
 // Keep awake's line while off: when the screen locks on idle (`seconds`,
-// 0 while nothing locks on idle: Noctalia's lock, or Never).
+// 0 while nothing locks on idle: another locker, or Never).
 function awakeOffLine(seconds) {
     return seconds > 0 ? "Off: the screen locks after " + span(Math.max(1, Math.round(seconds / 60))) + " idle" : "Off";
 }

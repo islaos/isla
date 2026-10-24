@@ -7,7 +7,7 @@ import qs.services.palette
 import qs.services.state
 
 // HANDOFF slice 8. Each switch is a ThemePalette target (templates.js). While
-// Noctalia owns the palette they show the defaults, unavailable. Keys:
+// the palette writer is off they show the defaults, unavailable. Keys:
 // one stop per switch, two per row (`focusIndex`, -1 none); activate(i)
 // flips one.
 Group {

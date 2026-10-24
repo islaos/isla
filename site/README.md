@@ -14,7 +14,7 @@ All paths below are relative to `site/`.
   part of the shell (`glances/` the glance rows and cards, `deck/` the
   carousel with its bubbles, quick actions and edit mode, `notify/`,
   `calendar/`, `music/`, `slack/`, `whatsapp/`), each glance registered in
-  `Isla.Glances`; `themes/` (css only) holds the scoped Light, Noctalia
+  `Isla.Glances`; `themes/` (css only) holds the scoped Light, Palette
   and custom themes. `assets/js/files/` (with `assets/css/files.css` and
   its partials in `assets/css/files/`) recreates Isla Files and the
   WhatsApp picker on sample files;

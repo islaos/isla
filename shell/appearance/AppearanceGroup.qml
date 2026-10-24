@@ -6,29 +6,28 @@ import qs.services.palette
 import qs.services.state
 import qs.settings
 
-// HANDOFF slice 8, "Appearance". While Isla owns the palette (ThemePalette.writer)
-// every control writes through ThemePalette; while Noctalia does, Appearance
-// stays the island's own mode and the palette rows show colors.json read
-// only, saying why. Keys: one stop per segmented control (Appearance,
-// Colors from, then the source's own), `focusIndex` the focused one (-1
-// none); adjust(i, dir) is Left and Right on it.
+// HANDOFF slice 8, "Appearance". While Isla writes the palette (ThemePalette.writer)
+// every control writes through ThemePalette; with the writer off,
+// Appearance stays the island's own mode and the palette rows show
+// colors.json read only, saying why. Keys: one stop per segmented control
+// (Appearance, Colors from, then the source's own), `focusIndex` the
+// focused one (-1 none); adjust(i, dir) is Left and Right on it.
 Group {
     id: group
 
     property int focusIndex: -1
     readonly property bool owner: ThemePalette.writer
-    // The source's own choice: Scheme, a built-in or a community palette.
+    // The source's own choice: Scheme or a built-in palette.
     readonly property bool hasChoice: owner && ThemePalette.source !== "custom"
     readonly property int stops: owner ? (hasChoice ? 3 : 2) : 1
 
     function adjust(i, dir) {
-        [appearance, source, ThemePalette.source === "wallpaper" ? scheme : ThemePalette.source === "builtin" ? builtins : community][i]?.move(dir);
+        [appearance, source, ThemePalette.source === "wallpaper" ? scheme : builtins][i]?.move(dir);
         return true;
     }
     readonly property var sourceSubs: ({
             wallpaper: "Generated from the wallpaper with matugen",
             builtin: "Isla, " + (ThemePalette.builtinOptions.find(o => o[0] === ThemePalette.builtin)?.[1] ?? "Laguna"),
-            community: "Community palette " + ThemePalette.community,
             custom: "Your file, ~/.config/isla/palette.json"
         })
 
@@ -51,7 +50,7 @@ Group {
     ChoiceRow {
         glyph: Theme.glyph.palette
         title: "Colors from"
-        sub: group.owner ? group.sourceSubs[ThemePalette.source] : "Noctalia, through colors.json"
+        sub: group.owner ? group.sourceSubs[ThemePalette.source] : "colors.json, as it is"
 
         Segmented {
             id: source
@@ -59,7 +58,7 @@ Group {
             focused: group.focusIndex === 1
             label: "Colors from"
             available: group.owner
-            options: [["wallpaper", "Wallpaper"], ["builtin", "Built-in"], ["community", "Community"], ["custom", "Custom"]]
+            options: [["wallpaper", "Wallpaper"], ["builtin", "Built-in"], ["custom", "Custom"]]
             current: group.owner ? ThemePalette.source : ""
             onPicked: value => ThemePalette.set("paletteSource", value)
         }
@@ -83,7 +82,7 @@ Group {
                 visible: !group.owner
                 wrapMode: Text.WordWrap
                 lineHeight: 1.5
-                text: "Noctalia writes the palette while it runs. Isla takes it over with modules.isla.palette.enable, never both at once."
+                text: "Isla's palette writer is off (modules.isla.palette.enable): nothing writes colors.json, so the island reads it as it is."
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 color: Theme.inkDim
@@ -121,23 +120,6 @@ Group {
             options: ThemePalette.builtinOptions
             current: ThemePalette.builtin
             onPicked: value => ThemePalette.set("paletteBuiltin", value)
-        }
-    }
-
-    ChoiceRow {
-        visible: group.owner && ThemePalette.source === "community"
-        title: "Palette"
-        sub: "From Noctalia's community list, cached offline"
-
-        below: PaletteChips {
-            id: community
-
-            focused: group.focusIndex === 2
-            width: parent.width
-            label: "Palette"
-            names: ThemePalette.communityOptions
-            current: ThemePalette.community
-            onPicked: name => ThemePalette.set("paletteCommunity", name)
         }
     }
 }

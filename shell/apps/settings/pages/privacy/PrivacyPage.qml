@@ -11,7 +11,7 @@ import qs.services.state
 // switches are state.json keys that isla-clip-store reads on every copy
 // (modules/clip-store.sh), so they apply at the next copy. Keep copies is
 // wl-clip-persist behind the Nix option `modules.isla.clipboardPersist`
-// (off while Noctalia keeps the clipboard): shown, not switched here.
+// (on by default): shown, not switched here.
 // Clear history takes the pins too. The in-use dots switch writes the
 // resting pill's `inUseDots` (IslaSettings), which hides its dots.
 // Keyboard stops: the three switches, Clear, then the dots switch.

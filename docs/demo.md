@@ -57,7 +57,7 @@ switch it before the recording starts.
   view still does, keep it closed).
 
 Not covered: Slack huddle participants in the island's call glance, the
-Spotify app view, and anything outside Isla (other windows, Noctalia).
+Spotify app view, and anything outside Isla (other windows).
 
 ## Fake notifications
 

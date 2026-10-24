@@ -6,8 +6,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Noctalia's light and dark toggle (Super+Shift+T) rewrites colors.json
-// and the GNOME color-scheme, which the portal reports. Theme follows
+// The palette writer's light and dark toggle (Super+Shift+T) rewrites
+// colors.json and the GNOME color-scheme, which the portal reports. Theme follows
 // colors.json while it exists (ThemeRegistry.paletteLoaded); this is the
 // fallback, so it only runs while there is no palette file.
 Singleton {

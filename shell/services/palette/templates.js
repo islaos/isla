@@ -19,8 +19,8 @@ function hyprRgba(c, a) {
     return "rgba(" + strip(c).slice(0, 6) + Color.hex2(v ? a : 0) + ")";
 }
 
-// colors.json: the island's palette file (ThemeColors), keys kept as
-// Noctalia's template wrote them.
+// colors.json: the island's palette file (ThemeColors), the
+// Material-style role keys.
 function colorsJson(r) {
     const keys = ["primary", "on_primary", "secondary", "tertiary", "surface", "surface_container", "surface_container_high", "on_surface", "on_surface_variant", "outline", "error"];
     const out = {

@@ -7,7 +7,7 @@ import qs.services.system
 
 // For scene scripts against the system fakes (--with-system-fakes):
 //   locker(cmd)  the command Lock runs, words split on spaces ("" puts
-//                Noctalia's back); the sandbox points it at the fake
+//                the default back); the sandbox points it at the fake
 //                logind (`busctl --system call ... LockSessions`), so a
 //                Lock shows in `isla-sandbox fake session`
 //   awake(s)     Keep awake on for `s` seconds, to watch it end ("ok")
@@ -29,7 +29,7 @@ IpcHandler {
 
     function locker(cmd: string): string {
         const words = cmd.trim().split(/\s+/).filter(w => w !== "");
-        Session.lockCommand = words.length > 0 ? words : ["noctalia", "msg", "session", "lock"];
+        Session.lockCommand = words.length > 0 ? words : Session.defaultLock;
         return JSON.stringify(Session.lockCommand);
     }
 

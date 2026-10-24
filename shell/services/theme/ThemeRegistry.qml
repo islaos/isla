@@ -12,7 +12,7 @@ import "resolve.js" as Resolve
 
 // Theme reads the active theme's tokens from here (resolve) and the island
 // settings list the themes per variant (options). The palette file
-// (colors.json, which Noctalia rewrites on Super+Shift+T) and every theme
+// (colors.json, which the palette writer rewrites on Super+Shift+T) and every theme
 // file are watched: an edit applies on save. docs/themes.md is the format.
 Singleton {
     id: root

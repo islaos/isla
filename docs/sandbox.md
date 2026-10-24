@@ -670,12 +670,10 @@ option sets it on a desk); its log is `$DIR/isla-lock.log`. Pick the
 sandbox's own process by its environment (`ISLA_SANDBOX_OWNED=$DIR`),
 never a live one. A monitor that goes and comes back while locked gets a
 surface of its own: `$S hyprctl output remove DP-4`, then `$S hyprctl
-output create headless DP-4`. The backdrop is the wallpaper (Isla's own
-with `ISLA_WALLPAPER=1`, else the one in Noctalia's settings), baked by
+output create headless DP-4`. The backdrop is Isla's wallpaper (with
+`ISLA_WALLPAPER=1`; without it the plain dark ground), baked by
 the island into `$DIR/cache/isla/lock-SCREEN-KEY.png`: the sandbox has none,
-so pick one with Isla's wallpaper on, or write
-`$DIR/state/noctalia/settings.toml` with a `[wallpaper.default] path =
-"..."` (the island bakes as it changes). The
+so pick one with Isla's wallpaper on (the island bakes as it changes). The
 facts the island leaves for the lock (`$DIR/r/isla-lock.json`: the
 notifications waiting, the weather line) come from `isladevnotif` and
 `isladevweather`; on a desk the quickshell service deletes the file as it
@@ -808,7 +806,7 @@ sandbox runs with the service's PATH, which has no matugen while the Home
 Manager option is off: `ISLA_MATUGEN` points at one. Everything it writes
 lands in the sandbox's XDG dirs, `hyprctl` reaches the sandbox's
 compositor and `dconf` its own session bus; terminals and editors are
-never signalled. The start copies Noctalia's cached community palettes.
+never signalled.
 The crossfade is Isla.Fade's, from `isla-native` like the System glance's
 graphs: without `--env QML_IMPORT_PATH=...` (below) a switch is instant
 and the log says `theme switches without the crossfade`.

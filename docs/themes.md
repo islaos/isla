@@ -10,8 +10,8 @@ Views never use literal colors; they read `Theme.<token>` in QML or
 Island settings, "Appearance": Automatic, Light or Dark (state.json
 `appearance`: `auto`, `light`, `dark`; IPC `isla appearance <mode>`).
 Automatic follows the system: `colors.json`'s `mode`, which the palette's
-writer rewrites on the light and dark toggle (Super+Shift+T; Noctalia, or
-Isla with the writer on), or, without that file, the freedesktop portal's
+writer rewrites on the light and dark toggle (Super+Shift+T), or, without
+that file, the freedesktop portal's
 `color-scheme`. "Light theme" and "Dark theme" pick the theme of
 each mode (`lightTheme`, `darkTheme`). A switch crossfades every color over
 360 ms (140 ms with reduced motion); the web pages restyle at once.
@@ -19,12 +19,11 @@ each mode (`lightTheme`, `darkTheme`). A switch crossfades every color over
 ## Palette
 
 The palette is the system's: `colors.json`, Hyprland's borders, GTK and the
-recolored apps all take it. Noctalia writes it today. With the Home Manager
-option `modules.isla.palette.enable` (off by default, since two writers
-must never run at once) Isla writes it instead
-(`shell/services/palette/`), and the Settings app's Appearance (`qs -c isla ipc call
+recolored apps all take it. Isla writes it (`shell/services/palette/`)
+while the Home Manager option `modules.isla.palette.enable` is on, its
+default, and the Settings app's Appearance (`qs -c isla ipc call
 isla-theme open`, or the Wallpaper page's settings button) sets it. Off,
-that section shows `colors.json` read only.
+nothing writes it and that section shows `colors.json` read only.
 
 - **Mode:** state.json `paletteMode` (`light`, `dark`). Super+Shift+T
   (`isla-theme toggle`) flips it, and the island with it when its
@@ -37,14 +36,14 @@ that section shows `colors.json` read only.
     both modes and its base16 set gives the terminal colors. Every
     wallpaper change (the Wallpaper page, `isla-wallpaper`) sets the image,
     as does `isla-theme image <path>`.
-  - `builtin`: Laguna (Isla's brand) or ADW (GNOME's Adwaita, ported),
-    `paletteBuiltin` (`shell/services/palette/palettes.js`).
-  - `community`: the palettes Noctalia already cached in
-    `~/.local/state/noctalia/community-palettes`, by name
-    (`paletteCommunity`). Isla ships none of them, since their repository
-    states no license; without the cache only the ported ADW is offered.
+  - `builtin`: Laguna (Isla's brand) or ADW (GNOME's Adwaita, ported, the
+    default), `paletteBuiltin` (`shell/services/palette/palettes.js`). A
+    state.json saved by an older Isla with the `community` source (read
+    from Noctalia's offline cache) moves here once, to the built-in of the
+    same name (`shell/services/state/migrate.js`).
   - `custom`: `~/.config/isla/palette.json`, watched. Per mode, either
-    Noctalia's format or `colors.json`'s keys, with an optional
+    the m-prefixed keys of the built-ins (`mPrimary`, `mSurface`, ...) or
+    `colors.json`'s keys, with an optional
     `terminal` (`background`, `foreground`, `cursor`, `cursorText`,
     `selectionBg`, `selectionFg`, `normal` and `bright` as 8 colors each).
     Colors may be `#rgb`, `#rrggbb`, `#rrggbbaa` or `rgba(r, g, b, a)`;
@@ -86,7 +85,7 @@ that section shows `colors.json` read only.
 |---|---|---|---|
 |`dark`|Dark|dark|The island and every view on pure black; the ladder above it derived at 1.28:1 per step; ink and accent from the palette. The default dark theme.|
 |`light`|Light|light|Everything light, the resting pill included (a soft shadow sets it off the wallpaper): the light-final mock's option B, text darkened to AA.|
-|`noctalia`|Noctalia|both|The palette's own roles (`surface`, `surface_container`, `surface_container_high`, `on_surface`, ...), text corrected to AA. When the asked mode is not the palette's (Light forced while Noctalia is dark), brand surfaces stand in and only the accent comes from the palette.|
+|`palette`|Palette|both|The palette's own roles (`surface`, `surface_container`, `surface_container_high`, `on_surface`, ...), text corrected to AA. When the asked mode is not the palette's (Light forced while the palette is dark), brand surfaces stand in and only the accent comes from the palette. Its id was `noctalia` before #45: a saved choice is renamed once on load, and `noctalia` stays an alias, so a theme file's `"extends": "noctalia"` still finds it (`resolve.js`, `find`).|
 
 They live in `shell/services/theme/builtins.js`, written the way a theme
 file is.
@@ -117,7 +116,7 @@ it there to try it.
 |---|---|
 |`name`|Shown in the settings. Default: the file name.|
 |`variant`|`"dark"` or `"light"`: the list it shows in. Required unless `extends` gives it.|
-|`extends`|A theme id to start from: `dark`, `light`, `noctalia`, or another file as `file:<name>` (its file name without `.json`). The file's tokens override the parent's.|
+|`extends`|A theme id to start from: `dark`, `light`, `palette`, or another file as `file:<name>` (its file name without `.json`). The file's tokens override the parent's.|
 |`tokens`|Token name to color. Colors: `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgba(r, g, b, a)` (0 to 255, alpha 0 to 1), or `palette:<role>` for a `colors.json` role (`primary`, `surface`, `on_surface`, ...).|
 |`contrast`|`"auto"` (default): text and status colors are moved, keeping their hue, until they hold their contrast targets; each move is logged. `"exact"`: kept as given.|
 |`ladder`|The least contrast ratio between adjacent surface steps the derivation uses (default 1.28 dark, 1.09 light).|

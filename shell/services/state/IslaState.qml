@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Shell-wide state and actions: open views, app launching, Noctalia panels, saved settings.
+// Shell-wide state and actions: open views, app launching, saved settings.
 
 import QtQuick
 import Quickshell
@@ -8,10 +8,10 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "steps.js" as Steps
+import "migrate.js" as Migrate
 
 // Shell-wide state and actions: where the launcher is open, launching apps,
-// opening Noctalia panels, and the settings that survive restarts. Windows
-// only read from here.
+// and the settings that survive restarts. Windows only read from here.
 Singleton {
     id: root
 
@@ -386,11 +386,6 @@ Singleton {
         Quickshell.execDetached(["hypr-focus-or-launch", ...entry.command]);
     }
 
-    // Opens a Noctalia panel, e.g. ["panel-toggle", "control-center", "audio"].
-    function noctalia(args) {
-        Quickshell.execDetached(["noctalia", "msg"].concat(args));
-    }
-
     // The persisted settings; read them through the properties above and
     // change them through the functions, not directly.
     readonly property IslaSettings saved: IslaSettings {}
@@ -399,5 +394,6 @@ Singleton {
     readonly property SettingsFile file: SettingsFile {
         dir: root.stateDir
         adapter: root.saved
+        migrate: Migrate.apply
     }
 }

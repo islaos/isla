@@ -8,9 +8,9 @@
 // surface_container_high, on_surface, on_surface_variant, outline, error),
 // plus `terminal`: {background, foreground, cursor, cursorText,
 // selectionBg, selectionFg, normal: [8], bright: [8]} for the terminal
-// templates. Sources give it as Noctalia's community format (`mPrimary`,
-// ... and `terminal`), Noctalia's catalog (six roles), matugen's JSON or
-// colors.json's own keys (palette.json).
+// templates. Sources give it as the m-prefixed keys (`mPrimary`, ... and
+// `terminal`, the built-ins' shape), matugen's JSON or colors.json's own
+// keys (palette.json).
 
 // GNOME's terminal colors (ADW), the ANSI set for palettes without one.
 const ansi = {
@@ -24,9 +24,9 @@ const ansi = {
     }
 };
 
-// Built-in palettes in Noctalia's community format, one entry per mode.
-// Laguna is the brand's (the island's own defaults, ThemeColors); ADW is
-// GNOME's Adwaita, ported from the community palette the desk ran.
+// Built-in palettes in the m-prefixed keys, one entry per mode. Laguna is
+// the brand's (the island's own defaults, ThemeColors); ADW is GNOME's
+// Adwaita, ported from the community palette the desk ran.
 const builtins = [
     {
         id: "laguna",
@@ -168,17 +168,17 @@ function terminal(roles, mode, given) {
     };
 }
 
-// Noctalia's ANSI objects ({black, red, ...}) as lists.
+// ANSI objects ({black, red, ...}) as lists.
 function ansiList(o) {
     if (!o || typeof o !== "object")
         return null;
     return ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].map(k => o[k]);
 }
 
-// One mode of a palette in Noctalia's community format. Isla's ladder
-// needs a third surface; it sits 2% from the surface toward the text, and
-// the outline 26% toward it, as Noctalia's own rendering of ADW does.
-function fromNoctalia(p, mode) {
+// One mode of a palette in the m-prefixed keys. Isla's ladder needs a
+// third surface; it sits 2% from the surface toward the text, and the
+// outline 26% toward it, as the desk's rendering of ADW did.
+function fromMKeys(p, mode) {
     const surface = p.mSurface;
     const ink = p.mOnSurface || (mode === "light" ? mix(surface, "#000000", 0.85) : mix(surface, "#ffffff", 0.92));
     const roles = {
@@ -201,19 +201,6 @@ function fromNoctalia(p, mode) {
         bright: ansiList(t.bright)
     }) : null);
     return normalised(roles);
-}
-
-// One mode of a catalog entry (primary, secondary, tertiary, error,
-// surface, surfaceVariant).
-function fromCatalog(p, mode) {
-    return fromNoctalia({
-        mPrimary: p.primary,
-        mSecondary: p.secondary,
-        mTertiary: p.tertiary,
-        mError: p.error,
-        mSurface: p.surface,
-        mSurfaceVariant: p.surfaceVariant
-    }, mode);
 }
 
 // One mode of `matugen image --json hex` output: colors.json's keys are
@@ -239,7 +226,7 @@ function fromMatugen(json, mode) {
     return normalised(roles);
 }
 
-// One mode of palette.json: either Noctalia's format per mode
+// One mode of palette.json: either the m-prefixed keys per mode
 // ({dark: {mPrimary, ...}, light: {...}}) or colors.json's keys per mode
 // ({dark: {primary, surface, ...}}). The other mode stands in when one is
 // missing.
@@ -248,8 +235,8 @@ function fromCustom(json, mode) {
     if (!p || typeof p !== "object")
         return null;
     if (p.mPrimary)
-        return fromNoctalia(p, mode);
-    const roles = fromNoctalia({
+        return fromMKeys(p, mode);
+    const roles = fromMKeys({
         mPrimary: p.primary,
         mOnPrimary: p.on_primary,
         mSecondary: p.secondary,

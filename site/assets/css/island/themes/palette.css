@@ -1,5 +1,5 @@
-/* The Noctalia theme on three invented desktop palettes, dark and light: the palette's own roles, text corrected to AA (shell derive.js). */
-.isla-theme-noctalia[data-palette='heather'][data-mode='dark'] {
+/* The Palette theme on three invented desktop palettes, dark and light: the palette's own roles, text corrected to AA (shell derive.js). */
+.isla-theme-palette[data-palette='heather'][data-mode='dark'] {
   --pill: #2a2433;
   --raised: #332c3d;
   --overlay: #3d3548;
@@ -18,7 +18,7 @@
   --shadow-strength: 1;
   --rest-shadow: 0 0 0 transparent;
 }
-.isla-theme-noctalia[data-palette='heather'][data-mode='light'] {
+.isla-theme-palette[data-palette='heather'][data-mode='light'] {
   --pill: #f8f2fb;
   --raised: #efe8f3;
   --overlay: #e8e0ed;
@@ -37,7 +37,7 @@
   --shadow-strength: 0.33;
   --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
 }
-.isla-theme-noctalia[data-palette='fjord'][data-mode='dark'] {
+.isla-theme-palette[data-palette='fjord'][data-mode='dark'] {
   --pill: #1d2528;
   --raised: #252f33;
   --overlay: #2e393e;
@@ -56,7 +56,7 @@
   --shadow-strength: 1;
   --rest-shadow: 0 0 0 transparent;
 }
-.isla-theme-noctalia[data-palette='fjord'][data-mode='light'] {
+.isla-theme-palette[data-palette='fjord'][data-mode='light'] {
   --pill: #f4fafb;
   --raised: #e9f1f2;
   --overlay: #e1eaec;
@@ -75,7 +75,7 @@
   --shadow-strength: 0.33;
   --rest-shadow: 0 2px 12px rgba(16, 24, 40, 0.16);
 }
-.isla-theme-noctalia[data-palette='ember'][data-mode='dark'] {
+.isla-theme-palette[data-palette='ember'][data-mode='dark'] {
   --pill: #2b221d;
   --raised: #352a24;
   --overlay: #40332c;
@@ -94,7 +94,7 @@
   --shadow-strength: 1;
   --rest-shadow: 0 0 0 transparent;
 }
-.isla-theme-noctalia[data-palette='ember'][data-mode='light'] {
+.isla-theme-palette[data-palette='ember'][data-mode='light'] {
   --pill: #fff8f5;
   --raised: #f8ebe4;
   --overlay: #f2e3dc;

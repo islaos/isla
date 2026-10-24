@@ -1,4 +1,4 @@
-// The palette file's colors (Noctalia's colors.json) with Isla's brand roles as defaults, read by ThemeRegistry.
+// The palette file's colors (colors.json, the palette writer's) with Isla's brand roles as defaults, read by ThemeRegistry.
 
 import Quickshell.Io
 

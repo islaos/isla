@@ -10,7 +10,9 @@ import qs.services.state
 
 // HANDOFF "Slice 4". lock() is the one place that knows the locker:
 // isla-lock when modules.isla.lock is on (ISLA_LOCKER, its path), else
-// Noctalia's (`noctalia msg session lock`).
+// logind's LockSession("auto") through busctl (the user's display
+// session, as the island runs in a user unit outside it), for whatever
+// locker the host runs instead.
 // ask() starts a countdown (`action` "logout", "reboot" or "poweroff") on
 // a monitor; at its deadline now() asks isla-system to call logind
 // (packages/isla-system/PROTOCOL.md, "Session"). The card owns the go
@@ -29,9 +31,9 @@ import qs.services.state
 // holds its flock (a lock up before the request; the probe runs before
 // lock() is asked, so it never sees this request's own lock starting). A
 // hint left true by a lock that is gone never passes. Nothing within
-// `lockWait` ms fails closed: the machine stays awake. Noctalia's locker
-// has no such report, so there the suspend goes on once its command exits
-// 0 (it asked the locker to lock).
+// `lockWait` ms fails closed: the machine stays awake. Another locker
+// has no such report, so there the suspend goes on once busctl exits
+// 0 (logind asked the locker to lock).
 Singleton {
     id: root
 
@@ -50,10 +52,11 @@ Singleton {
     // The hint was false at some point since this suspend asked to lock.
     property bool sawUnlocked: false
     property int calls: 0
-    // isla-lock's path, empty while Noctalia locks.
+    // isla-lock's path, empty while the host's own locker locks.
     readonly property string islaLocker: Quickshell.env("ISLA_LOCKER") ?? ""
+    readonly property var defaultLock: islaLocker !== "" ? [islaLocker] : ["busctl", "--system", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "LockSession", "s", "auto"]
     // The command lock() runs (shell/dev swaps it for a test locker).
-    property var lockCommand: islaLocker !== "" ? [islaLocker] : ["noctalia", "msg", "session", "lock"]
+    property var lockCommand: defaultLock
 
     // isla-lock starts the lock in a user unit of its own, so the lock
     // outlives the island; it locks once even when asked twice.

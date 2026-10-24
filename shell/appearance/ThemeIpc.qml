@@ -5,21 +5,21 @@ import qs.services.palette
 import qs.services.state
 
 // `qs -c isla ipc call isla-theme toggle`. The palette calls do nothing
-// while Noctalia owns the palette (ThemePalette.writer off); `status` says so.
+// while the palette writer is off (ThemePalette.writer); `status` says so.
 IpcHandler {
     target: "isla-theme"
 
     // The other mode, GTK and the recolored apps with it.
     function toggle(): string {
         ThemePalette.toggle();
-        return ThemePalette.writer ? ThemePalette.mode : "off: Noctalia owns the palette";
+        return ThemePalette.writer ? ThemePalette.mode : "off: the palette writer is off";
     }
 
     // GTK, color-scheme and the borders again from the current state
-    // (Noctalia's `started` hook, after a switch reset gtk-theme).
+    // (after a switch reset gtk-theme).
     function reapply(): string {
         if (!ThemePalette.writer)
-            return "off: Noctalia owns the palette";
+            return "off: the palette writer is off";
         return ThemePalette.reapply() ? "ok" : "no palette yet";
     }
 
@@ -27,21 +27,21 @@ IpcHandler {
         if (value !== "light" && value !== "dark")
             return "mode is light or dark";
         ThemePalette.setMode(value);
-        return ThemePalette.writer ? "ok" : "off: Noctalia owns the palette";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
     }
 
-    // "wallpaper", "builtin", "community" or "custom".
+    // "wallpaper", "builtin" or "custom".
     function source(value: string): string {
-        if (!["wallpaper", "builtin", "community", "custom"].includes(value))
-            return "source is wallpaper, builtin, community or custom";
+        if (!["wallpaper", "builtin", "custom"].includes(value))
+            return "source is wallpaper, builtin or custom";
         ThemePalette.set("paletteSource", value);
-        return ThemePalette.writer ? "ok" : "off: Noctalia owns the palette";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
     }
 
     // The image the "wallpaper" source generates from.
     function image(path: string): string {
         ThemePalette.set("paletteImage", path);
-        return ThemePalette.writer ? "ok" : "off: Noctalia owns the palette";
+        return ThemePalette.writer ? "ok" : "off: the palette writer is off";
     }
 
     // The Settings app's Appearance on the focused monitor.

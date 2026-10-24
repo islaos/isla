@@ -45,7 +45,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
-|`modules/clipboard.nix`, `modules/clip-store.sh`|the clipboard history's watchers (`wl-paste --watch isla-clip-store`: cliphist, 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, copy times) and `modules.isla.clipboardPersist` (wl-clip-persist, off while Noctalia keeps the clipboard)|
+|`modules/clipboard.nix`, `modules/clip-store.sh`|the clipboard history's watchers (`wl-paste --watch isla-clip-store`: cliphist, 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, copy times) and `modules.isla.clipboardPersist` (wl-clip-persist, on by default)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, and i2c access for DDC/CI brightness (`modules.isla.ddc`)|
 |`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
@@ -76,13 +76,13 @@ import; anything else needs one.
 ## Flake outputs
 
 - `homeManagerModules.default`: options `modules.isla.enable` (default off),
-  `modules.isla.iconStyle` (`tile`, `mono`, `color`),
-  `modules.isla.clipboardPersist` (default off, wl-clip-persist),
-  `modules.isla.palette.enable` (default off: Isla writes the palette
-  instead of Noctalia, `docs/themes.md`) and
-  `modules.isla.wallpaper.enable` (default off: Isla draws the wallpaper
-  instead of Noctalia). Expects Hyprland and Noctalia
-  (`programs.noctalia`) in the same Home Manager config. Takes Quickshell,
+  `modules.isla.iconStyle` (`tile`, `mono`, `color`), and, default on so
+  Isla is the whole shell, `modules.isla.clipboardPersist`
+  (wl-clip-persist), `modules.isla.palette.enable` (Isla writes the
+  palette, `docs/themes.md`), `modules.isla.wallpaper.enable`,
+  `modules.isla.lock.enable`, `modules.isla.polkit.enable` and
+  `modules.isla.bluetooth.defaultAgent`. Expects Hyprland in the same Home
+  Manager config. Takes Quickshell,
   the dictionaries and the sandbox from this flake's packages.
   For the calendar it brings goa-daemon (its D-Bus service file) and the
   Online Accounts panel, unless the host already runs GNOME.

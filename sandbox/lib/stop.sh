@@ -58,6 +58,8 @@ cmd_stop() {
 
 cmd_restart() {
   need_sandbox
+  # A gone namespace says so here, before Quickshell is killed.
+  ns_prefix
   # shellcheck disable=SC2046
   kill $(owned_quickshell) 2>/dev/null || true
   sleep 0.5

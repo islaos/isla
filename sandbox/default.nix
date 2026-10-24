@@ -1,10 +1,11 @@
 # isla-sandbox: runs an Isla config in a headless Hyprland of its own (own
 # D-Bus session, own XDG dirs, virtual monitors and input), so agents test
 # the island without touching the live session. Hyprland and hyprctl come
-# from PATH, the session's own; the system fakes, PipeWire and the slow CPU
-# scope are the package's. Usage: `isla-sandbox help`.
+# from PATH, the session's own; the namespace's tools, the system fakes,
+# PipeWire and the slow CPU scope are the package's. Usage: `isla-sandbox help`.
 {
   stdenv,
+  bash,
   runCommand,
   runtimeShell,
   shellcheck,
@@ -29,6 +30,7 @@
   python3,
   pipewire,
   wireplumber,
+  tini,
   # The checkout's spell checking dictionaries (flake.nix passes the ones
   # converted by Isla's own QtWebEngine), which the sandbox's web views use
   # whatever the live service has (lib/start.sh, write_env).
@@ -77,23 +79,28 @@ let
     '';
   };
 
-  # The entrypoint and the lib/ it sources, side by side in the store; the
-  # entrypoint finds lib/ from its own path. Checked like writeShellApplication
-  # checks its text, following the sources.
+  # The entrypoint and the lib/, namespace/ and fakes/ it sources, side by
+  # side in the store; the entrypoint finds them from its own path. The VPN
+  # and brightness fakes from tools/ join fakes/ (start.sh, write_env).
+  # Checked like writeShellApplication checks its text, following the sources.
   scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
     share=$out/share/isla-sandbox
     mkdir -p "$share"
     cp ${./isla-sandbox.sh} "$share/isla-sandbox.sh"
     cp -r ${./lib} "$share/lib"
+    cp -r ${./namespace} "$share/namespace"
     cp -r ${./fakes} "$share/fakes"
     chmod -R u+w "$share"
-    shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/fakes/*.sh
+    cp ${../tools/vpn/fake-nordvpn.sh} "$share/fakes/fake-nordvpn.sh"
+    cp ${../tools/display/fake-ddcutil.sh} "$share/fakes/fake-ddcutil.sh"
+    shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/namespace/*.sh "$share"/fakes/*.sh
   '';
 in
 writeShellApplication {
   name = "isla-sandbox";
   runtimeInputs = [
     input
+    bash
     coreutils
     dbus
     findutils
@@ -108,6 +115,7 @@ writeShellApplication {
     python
     pipewire
     wireplumber
+    tini
   ];
   text = ''
     export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries

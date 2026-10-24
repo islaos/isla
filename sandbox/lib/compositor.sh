@@ -75,14 +75,12 @@ start_session_bus() {
 # seat (no logind session, so no VT and no input devices), and no export
 # of its variables to systemd or D-Bus. $1 is the card.
 start_hyprland() {
-  local dir=$sandbox rt=$sandbox/r sig="" display="" vars
+  local dir=$sandbox rt=$sandbox/r sig="" display=""
   write_hyprland_conf "$dir/hyprland.conf"
-  mapfile -d '' vars <"$dir/env"
-  (cd "$dir" && exec env -i "${vars[@]}" \
-    LIBSEAT_BACKEND=noop AQ_DRM_DEVICES="$1" \
-    HYPRLAND_NO_SD_NOTIFY=1 HYPRLAND_NO_SD_VARS=1 HYPRLAND_NO_CRASHREPORTER=1 \
-    "$(resolve setsid)" "$(resolve Hyprland)" --config "$dir/hyprland.conf" \
-    >"$dir/hyprland.log" 2>&1 </dev/null) &
+  (cd "$dir" && ns_prefix LIBSEAT_BACKEND=noop AQ_DRM_DEVICES="$1" \
+    HYPRLAND_NO_SD_NOTIFY=1 HYPRLAND_NO_SD_VARS=1 HYPRLAND_NO_CRASHREPORTER=1 &&
+    exec "${ns_enter[@]}" "$(resolve setsid)" "$(resolve Hyprland)" --config "$dir/hyprland.conf" \
+      >"$dir/hyprland.log" 2>&1 </dev/null) &
 
   for _ in $(seq 100); do
     sig=$(find "$rt/hypr" -mindepth 2 -maxdepth 2 -name .socket.sock -printf '%h\n' 2>/dev/null | head -n1 || true)

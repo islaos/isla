@@ -1,5 +1,6 @@
 # isla-sandbox start: parse its options, lay out the sandbox dir and its
-# environment, then bring up the bus, Hyprland, input and Quickshell.
+# environment, then bring up its namespace (namespace/), the buses,
+# Hyprland, input and Quickshell.
 # sandbox and prog are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
@@ -7,7 +8,7 @@
 # entries).
 parse_start_args() {
   start_config="" start_logins=0 start_spotify=0 start_extra=()
-  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0
+  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
@@ -15,6 +16,7 @@ parse_start_args() {
     # Its RTKit requests must reach a fake bus, never the host's RTKit.
     --with-audio) start_with_audio=1 start_with_fakes=1 ;;
     --slow-cpu) start_with_slow_cpu=1 ;;
+    --with-real-paseo) start_real_paseo=1 ;;
     --with-spotify-login)
       start_spotify=1
       start_extra+=("ISLA_SPOTIFY_NO_REFRESH=1")
@@ -37,7 +39,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--devtools PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--devtools PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }
@@ -64,22 +66,26 @@ write_env() {
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:
-  # its GPU tile hides, as on a host without one. The caller's ISLA_* and
-  # --env come after and win: ISLA_SYSTEM_GPU=1 shows it (with
-  # ISLA_SYSTEM_FAKE=1, the fake GPU).
-  printf '%s\0' "ISLA_SYSTEM_GPU=0"
+  # its GPU tile hides, as on a host without one. The VPN and brightness
+  # drive fakes (fakes/), never the desk's tunnel or monitors. The caller's
+  # ISLA_* and --env come after and win: ISLA_SYSTEM_GPU=1 shows the GPU
+  # (with ISLA_SYSTEM_FAKE=1, the fake one).
+  printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"
     fi
   done < <(env -0)
   [ ${#start_extra[@]} -eq 0 ] || printf '%s\0' "${start_extra[@]}"
+  # The Paseo daemon listens on loopback, which the sandbox shares: only
+  # --with-real-paseo lets the glance reach it (and answer real agents).
+  [ "$start_real_paseo" = 1 ] || printf '%s\0' "ISLA_PASEO_FAKE=1"
   # libdbus, sd-bus, GDBus, Qt D-Bus and zbus take the system bus from
-  # this variable. It only redirects: the real bus's socket stays reachable
-  # by path, and setuid programs (pkexec) drop the variable (docs/sandbox.md).
-  # Without the fakes it names a socket that never exists, so nothing the
-  # sandbox runs (Quickshell's PowerProfiles, UPower and BlueZ, isla-system's
-  # session actions and holds) falls back to the real system bus.
+  # this variable: the fakes' bus, or without them a dead socket, so
+  # nothing the sandbox runs (Quickshell's PowerProfiles, UPower and BlueZ,
+  # isla-system's session actions and holds) finds a system bus. In the
+  # namespace /run/dbus leads to the same place, for whatever ignores or
+  # drops the variable.
   if [ "$start_with_fakes" = 1 ]; then
     printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/system_bus_socket"
   else
@@ -115,7 +121,6 @@ start_quickshell() {
 cmd_start() {
   local qs card slow=""
   parse_start_args "$@"
-  refuse_real_input
   if [ "$start_with_slow_cpu" = 1 ]; then
     slow=$(slow_cpu_plan) || exit 1
     echo "$prog: slow CPU: Quickshell on CPUs ${slow% *}, quota ${slow#* }% of one CPU" >&2
@@ -142,6 +147,7 @@ cmd_start() {
   fi
   write_env >"$sandbox/env"
   [ -z "$slow" ] || echo "$slow" >"$sandbox/slow-cpu"
+  start_namespace
   start_session_bus
   if [ "$start_with_fakes" = 1 ]; then
     start_system_fakes

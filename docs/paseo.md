@@ -48,7 +48,9 @@ glance and the chip disappear and the notifications show again.
 ## Trying it in the sandbox
 
 Never answer a prompt of the live daemon from a test: those are real
-agents. Use the fake helper:
+agents. The sandbox runs the fake helper on its own (`ISLA_PASEO_FAKE=1`
+unless it starts with `--with-real-paseo`, `docs/sandbox.md`); the lines
+below pick a fresh build and a paused clock:
 
 ```bash
 (cd packages/isla-paseo && cargo build --release)

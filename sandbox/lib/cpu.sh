@@ -24,18 +24,19 @@ slow_cpu_plan() {
 }
 
 # Like in_sandbox, under the cap: systemd-run talks to the real user
-# manager (the sandbox env points at the sandbox's own bus), then the
-# command runs with exactly the sandbox environment, pinned by taskset.
+# manager from outside the namespace (in it, the user's bus is the
+# sandbox's), then the command enters the namespace and runs with exactly
+# the sandbox environment, pinned by taskset.
 # A 1 ms quota period keeps the throttling finer than a 240 Hz frame.
 slow_cpu_run() {
-  local cpus quota vars cmd
+  local cpus quota cmd
   read -r cpus quota <"$sandbox/slow-cpu"
-  mapfile -d '' vars <"$sandbox/env"
   cmd=$(resolve "$1")
   shift
+  ns_prefix
   env -i XDG_RUNTIME_DIR="$user_rt" DBUS_SESSION_BUS_ADDRESS="$user_bus" \
     "$(resolve systemd-run)" --user --scope --quiet --collect \
     --description="isla-sandbox slow CPU ($sandbox)" \
     -p CPUQuota="$quota%" -p CPUQuotaPeriodSec=1ms -- \
-    "$(resolve env)" -i "${vars[@]}" "$(resolve taskset)" -c "$cpus" "$cmd" "$@"
+    "${ns_enter[@]}" "$(resolve taskset)" -c "$cpus" "$cmd" "$@"
 }

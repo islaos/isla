@@ -1,6 +1,8 @@
 # isla-sandbox shared helpers: errors, the sandbox pick, running commands in
-# its environment and printing its export lines. Sourced by isla-sandbox.sh.
-# shellcheck shell=bash
+# its namespace and environment and printing its export lines. Sourced by
+# isla-sandbox.sh.
+# ns_enter is set by ns_prefix (namespace/holder.sh).
+# shellcheck shell=bash disable=SC2154
 
 prog=isla-sandbox
 
@@ -15,18 +17,27 @@ need_sandbox() {
 }
 
 # Absolute path from this script's PATH, so tools given to the package
-# still resolve under the sandbox's own PATH (the service's).
+# still resolve under the sandbox's own PATH (the service's). Never a
+# setuid or setcap wrapper of /run/wrappers, which the namespace hides.
 resolve() {
-  type -P "$1" 2>/dev/null || echo "$1"
+  local p
+  for p in $(type -aP "$1" 2>/dev/null); do
+    if [[ $p != /run/wrappers/* ]]; then
+      echo "$p"
+      return
+    fi
+  done
+  echo "$1"
 }
 
-# Run a command with exactly the sandbox environment.
+# Run a command in the sandbox's namespace (namespace/holder.sh) with
+# exactly its environment.
 in_sandbox() {
-  local vars cmd
-  mapfile -d '' vars <"$sandbox/env"
+  local cmd
   cmd=$(resolve "$1")
   shift
-  env -i "${vars[@]}" "$cmd" "$@"
+  ns_prefix
+  "${ns_enter[@]}" "$cmd" "$@"
 }
 
 sb_quickshell() {

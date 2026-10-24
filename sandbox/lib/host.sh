@@ -1,21 +1,9 @@
-# isla-sandbox host probes: the input safety check, the DRM card to render
-# on, and the quickshell service's binary and environment from systemd.
+# isla-sandbox host probes: the DRM card to render on, and the quickshell
+# service's binary and environment from systemd.
 # shellcheck shell=bash
 
 user_rt=/run/user/$(id -u)
 user_bus=unix:path=$user_rt/bus
-
-# The compositor opens input devices through a no-op seat; it must not
-# be able to read the real keyboard and mouse. Joysticks are fine (game
-# pads get a uaccess ACL): the compositor's libinput ignores them.
-refuse_real_input() {
-  local i
-  for i in /dev/input/event*; do
-    if [ -r "$i" ] && ! udevadm info -q property -n "$i" 2>/dev/null | grep -qx 'ID_INPUT_JOYSTICK=1'; then
-      die "$i is readable by $(id -un); the sandbox would receive the real input"
-    fi
-  done
-}
 
 # A DRM card none of whose connectors has a monitor: the compositor needs a
 # GPU to allocate buffers, and on such a card it lights nothing.

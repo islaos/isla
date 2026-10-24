@@ -10,7 +10,14 @@ Runs an Isla config (Quickshell, the same binary and environment as the
 user's quickshell service) inside a headless Hyprland with two virtual
 monitors, DP-2 2560x1440 at 0,0 and DP-4 1920x1080 at 2560,0, on its own
 D-Bus session bus and its own XDG dirs under DIR (/tmp/isla-XXXXXX).
-Nothing shows on the real screens and no real input reaches it.
+Nothing shows on the real screens and no real input reaches it. All it
+runs lives in a user, mount and pid namespace with a /run and /dev of its
+own: the system bus, the user's runtime dir (session bus, Wayland,
+Hyprland, PipeWire) and the X11 sockets lead to the sandbox's own or to
+nothing, no other daemon's socket or device is there, the live session's
+processes are out of sight, and no_new_privs keeps setuid programs such
+as pkexec and file capabilities from raising anything. The VPN, the
+monitors' brightness and Paseo run against fakes.
 
 Commands:
   start CONFIG_DIR [OPTIONS]
@@ -25,21 +32,23 @@ Commands:
       --with-system-fakes
                          a private system bus with fake NetworkManager,
                          BlueZ, UPower, power profiles, logind and polkit;
-                         DBUS_SYSTEM_BUS_ADDRESS points there, but the real
-                         bus stays reachable by path and to setuid programs
-                         such as pkexec (docs/sandbox.md)
+                         without it the sandbox has no system bus
       --with-audio       a private PipeWire with two null sinks (Studio
                          speakers, Headset) and a null source (Desk
                          microphone); implies --with-system-fakes
       --slow-cpu         Quickshell capped to about 1 GHz on two CPUs
                          (ISLA_SANDBOX_SLOW_MHZ, ISLA_SANDBOX_SLOW_CPUS)
       --devtools PORT    QtWebEngine remote debugging on 127.0.0.1:PORT
+      --with-real-paseo  the Paseo glance talks to the real daemon on
+                         loopback (and can answer real agents) instead of
+                         its fake (ISLA_PASEO_FAKE=1)
       --env KEY=VALUE    extra environment for Quickshell (repeatable;
                          ISLA_* variables of the caller pass on their own)
   stop                   stop the sandbox, kill what it started, remove DIR
   list                   list running sandboxes
   env                    print the export lines again
-  run CMD [ARGS]         run CMD inside the sandbox (bus, display, dirs)
+  run CMD [ARGS]         run CMD inside the sandbox (namespace, bus,
+                         display, dirs)
   qs ARGS                quickshell -p CONFIG_DIR ARGS, e.g.
                          qs ipc call isla toggleLauncher
   restart                restart Quickshell (after editing the QML)

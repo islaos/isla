@@ -25,7 +25,7 @@ $S hold ctrl; $S press; $S move 900 700; $S release; $S hold   # Ctrl+drag
 $S qs ipc call isla toggleLauncher
 $S notify "Title" "Body"               # notify-send on the sandbox bus
 $S restart                             # Quickshell again, after QML edits
-$S run <cmd>                           # anything with the sandbox env
+$S run <cmd>                           # anything in the sandbox's namespace and env
 $S stop                                # kills all it started, deletes the dir
 ```
 
@@ -39,8 +39,10 @@ the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
 shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves
 QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
-`ISLA_*` variables of the caller pass through. `--with-system-fakes`,
-`--with-audio` and `--slow-cpu` have their own sections below.
+`ISLA_*` variables of the caller pass through. `--with-real-paseo` lets
+the Paseo glance reach the real daemon ("The namespace").
+`--with-system-fakes`, `--with-audio` and `--slow-cpu` have their own
+sections below.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
 
 `ISLA_SANDBOX_QUICKSHELL=/abs/path/bin/quickshell` starts another Quickshell
@@ -67,19 +69,17 @@ Quickshell, never the service) is the only test of that path.
 Limits:
 
 - It needs a DRM card with no monitor connected (here the Intel iGPU) for
-  buffers, and it refuses to start if the user can read a keyboard or mouse
-  device. Override the card with `ISLA_SANDBOX_DRM_DEVICE`.
+  buffers. Override the card with `ISLA_SANDBOX_DRM_DEVICE`.
 - No audio unless started `--with-audio`, no tray apps, no MPRIS players
   unless started with `run`. Volume and media views show their empty states.
-- Without `--with-system-fakes`, `DBUS_SYSTEM_BUS_ADDRESS` names a socket
-  inside the sandbox that never exists, so system-bus clients that honour
-  the variable (Quickshell's Wi-Fi, Bluetooth, power profiles, UPower, and
-  `isla-system`) find no bus: every system action is refused. `isla-system`
-  also answers `offline` for session actions, power holds and BlueZ when
-  it runs in a sandbox (`ISLA_SANDBOX_OWNED`) whose system bus is not the
-  sandbox's own. The real bus stays reachable by path, so anything that
-  opens `/run/dbus/system_bus_socket` itself, or a setuid program, still
-  reaches it: test system pages only with the fakes.
+- Without `--with-system-fakes` the sandbox has no system bus:
+  `DBUS_SYSTEM_BUS_ADDRESS` and, in its namespace, the default socket path
+  lead to a dead socket, so system-bus clients (Quickshell's Wi-Fi,
+  Bluetooth, power profiles, UPower, and `isla-system`) find no bus: every
+  system action is refused. `isla-system` also answers `offline` for
+  session actions, power holds and BlueZ when it runs in a sandbox
+  (`ISLA_SANDBOX_OWNED`) whose system bus is not the sandbox's own, a
+  second fence behind the namespace.
 - A copied WhatsApp session uses the same device identity as the live one.
   Keep its use short, and check that the live view is still signed in after.
 - A copied Spotify token works until its access token expires (at most an
@@ -89,14 +89,16 @@ Limits:
   while the token is a copy.
 - Apps it opens (`xdg-open`, launcher entries) run in the sandbox, not on
   the real screens.
-- The VPN glance drives the real `nordvpn` CLI, so a connect from the
-  sandbox would move the desk's own traffic. Start it with
-  `ISLA_NORDVPN=$PWD/tools/vpn/fake-nordvpn.sh` (an `ISLA_*` variable,
-  passed through): the fake keeps its state under
-  `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`), connects
-  in 2 s, and starts logged out with `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`.
-- Brightness runs `ddcutil`, which would write the desk's real monitors
-  over i2c. Start it with `ISLA_DDCUTIL=$PWD/tools/display/fake-ddcutil.sh`:
+- The VPN glance drives `ISLA_NORDVPN`, which the sandbox points at the
+  fake `nordvpn` CLI (`tools/vpn/fake-nordvpn.sh`, packaged in the
+  sandbox's `fakes/`; an `ISLA_NORDVPN` of the caller wins): it keeps its
+  state under `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`),
+  connects in 2 s, and starts logged out with
+  `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`. The real daemon's socket is not in the
+  namespace, so the real CLI fails there.
+- Brightness drives `ISLA_DDCUTIL`, which the sandbox points at the fake
+  `ddcutil` (`tools/display/fake-ddcutil.sh`, packaged likewise; the
+  monitors' `/dev/i2c-*` are not in the namespace):
   DP-2 on bus 4 (72%) and DP-4 on bus 6 (64%), state and a call log
   (`calls.log`, one line per call start and end, `OVERLAP` when two runs,
   detect included, shared a bus) under `$XDG_RUNTIME_DIR/isla-fake-ddcutil`
@@ -109,12 +111,94 @@ Limits:
   call fails, once). Isla caches the detect in `$XDG_CACHE_HOME/isla/ddc.json`
   (the sandbox's own) and detects again when the cache lacks a screen or
   the screens change.
+- The Paseo glance's helper runs in its fake mode (`ISLA_PASEO_FAKE=1`,
+  `docs/paseo.md`) unless the sandbox starts with `--with-real-paseo`:
+  the daemon listens on loopback, which the namespace shares, and the
+  island could answer real agents' prompts.
 - Night light runs `hyprsunset` against the sandbox's own compositor, so
   it never tints the desk; the service's PATH may lack it, so pass
   `ISLA_HYPRSUNSET=$(nix build --no-link --print-out-paths --inputs-from .
   nixpkgs#hyprsunset)/bin/hyprsunset`. `$S qs ipc call isla-night status`
   says the state, the warmth and the temperature on screen;
   `isladevclock set` moves the schedule's clock.
+
+## The namespace
+
+Everything the sandbox runs (its buses, the fakes, PipeWire, Hyprland,
+Quickshell, the input helper, whatever they spawn, and every `$S run`, `$S
+qs`, `$S hyprctl`) lives in an unprivileged user, mount, pid and IPC namespace
+of its own (`sandbox/namespace/`). Its init is `tini`, which reaps
+orphans; its host pid, start time and user namespace are in
+`$DIR/namespace`, written once the mounts below are in place. Commands
+enter it with `nsenter` after checking the holder is still that process,
+and check from inside that they landed in that namespace.
+
+Processes in it run as the user, with no capabilities and with
+`no_new_privs` (`setpriv`), so neither a setuid bit nor a file capability
+raises anything: `pkexec` and `sudo` give up (`pkexec must be setuid
+root`) before they open any bus, and nothing inside can undo the mounts
+(unmounting needs a capability; a nested namespace gets them locked).
+Nested user namespaces still work, so the launcher's `bwrap` runs `qalc`.
+The user's supplementary groups still count for permission checks
+(docker, i2c, nordvpn, ...), which is why everything those groups open
+is left out of the namespace's `/run` and `/dev`.
+
+What the namespace has of its own:
+
+- **`/run`**, a read only tmpfs with only the symlinks `current-system`,
+  `booted-system`, `opengl-driver` and `opengl-driver-32`, `udev` and
+  `systemd/resolve` bound read only (device enumeration, DNS through
+  `/etc/resolv.conf`), and:
+  - `/run/dbus`, whose `system_bus_socket` links to the fakes' bus
+    (`$DIR/r/system_bus_socket`) or, without `--with-system-fakes`, to a
+    dead socket (`$DIR/r/no_system_bus`), so a process that drops
+    `DBUS_SYSTEM_BUS_ADDRESS` reaches the same bus, or none;
+  - `/run/user/$UID`, the sandbox's runtime dir (`$DIR/r`): its session
+    bus, its compositor's `wayland-*` and `hypr/`, its PipeWire with
+    `--with-audio`, and no user manager. A live Hyprland signature,
+    `WAYLAND_DISPLAY` or no variables at all reach the sandbox or nothing.
+
+  Every other daemon's socket is absent: NordVPN, Docker, CUPS, the host's
+  sshd, polkit's agent helper, systemd's varlink services, tailscale. So
+  are the setuid wrappers of `/run/wrappers` (isla-sandbox resolves its
+  tools past them, e.g. Hyprland's own binary).
+- **`/dev`**, a read only tmpfs with only `dri`, `null`, `zero`, `full`,
+  `random`, `urandom`, `tty`, a `pts` instance of its own (`ptmx`), a
+  `shm` of its own and the `fd`, `stdin`, `stdout`, `stderr` links. No
+  `i2c` (the monitors), `input`, `uinput`, `rfkill`, `snd`, `hidraw`,
+  `video` or `fb`; the virtual pointer and keyboard are Wayland protocols.
+- **`/proc`**, the pid namespace's own: the live session's processes are
+  neither visible nor signalable (`pkill quickshell` inside sees only the
+  sandbox's).
+- **System V IPC and POSIX message queues**, the IPC namespace's own: no
+  live session's shared memory, semaphores or queues (`ipcs` inside is
+  empty).
+- **`/sys/fs/cgroup`**, an empty read only tmpfs: the user manager
+  delegates its cgroups to the user, and their `cgroup.kill` and
+  `cgroup.freeze` would stop the live session's apps.
+- **`/sys/fs/fuse/connections`**, an empty read only tmpfs: the user's
+  FUSE connections' `abort` files would kill the live document portal and
+  gvfs. With these two covered, nothing else in `/sys` is writable by the
+  user.
+- **`/tmp/.X11-unix`**, empty, so `DISPLAY=:0` finds no live Xwayland
+  (the sandbox runs none).
+
+Directories are covered rather than sockets: a restart of a live service
+replaces its socket, which would take a bind on the old one with it, and
+a directory also covers sockets made after the sandbox started.
+
+Shared with the host: the network, loopback TCP included, which the web
+views need. Anything listening there is reachable from inside: CUPS on
+`127.0.0.1:631` (`lp` would print on real paper), the host's sshd on
+`:22`, the Postgres (`:5432`) and Redis (`:6379`) other agents use, and
+the Paseo daemon (`127.0.0.1:6767`) to any client given its address,
+which is why the glance runs its fake unless `--with-real-paseo`. Also
+shared: `$HOME`, the rest of `/tmp` (the sandbox dir, other sandboxes'),
+`/nix`, `/etc`, `/var` and the rest of `/sys` (read only to the user).
+The host side (`stop`, the input FIFOs,
+`tools/perf/*.sh`, a shell that sourced the export lines) works as before;
+such a shell runs outside the namespace, so run what must see only the
+sandbox through `$S run`.
 
 ## System fakes
 
@@ -124,12 +208,9 @@ no service activation) and puts `DBUS_SYSTEM_BUS_ADDRESS` on it for
 Quickshell, the compositor and everything `$S run` starts. libdbus, sd-bus,
 GDBus, Qt D-Bus and zbus all take the bus from that variable, so `nmcli`,
 `busctl --system`, `systemctl suspend` and Quickshell's own services reach
-the fakes. The real system bus is only unadvertised, not hidden: its socket
-(`/run/dbus/system_bus_socket`) is still there for any process that opens it
-by path, and setuid or setcap programs such as `pkexec` drop the variable
-and reach the real polkitd, which prompts in the live session. Never run
-them in the sandbox. Hiding the real bus (a user and mount namespace that
-binds the private socket over the real path) comes before the polkit slice.
+the fakes. In the sandbox's namespace the default socket path leads there
+too ("The namespace"), so a process that drops the variable, or a setuid
+program such as `pkexec`, never reaches the real bus.
 
 On it, python-dbusmock serves (`sandbox/fakes/`, one process each, call
 logs in `$DIR/fakes/<name>.log`), and GameMode joins the sandbox's own

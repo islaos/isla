@@ -63,7 +63,6 @@ Activity {
         id: push
 
         anchors.fill: parent
-        enabled: view.shown
         deck: view.deck
     }
 

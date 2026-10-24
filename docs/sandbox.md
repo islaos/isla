@@ -953,6 +953,24 @@ The sandbox has no tray apps. `tools/tray/fake_tray.py N` puts N fake
 ones on its bus (its header has the `run` line), enough to fill the tray
 row past its "+N" button.
 
+## Hidden views
+
+Every view of the island (an Activity: an app, a card, the panel, an
+OSD) stays in the island body under the pill while another one is on
+screen. `Activity` turns itself off while hidden (`enabled: shown`): no
+press, wheel, drop, key or cursor reaches it. Hover is not stopped by a
+disabled ancestor, so a visible `MouseArea` with `hoverEnabled` or a
+`HoverHandler` there keeps its own `shown` gate. After a change to a view,
+check that nothing hidden is left live, on each monitor. Pointer handlers
+are in no list QML can read, so the scan lists them through `Isla.Probe`
+from `isla-native`: start the sandbox with
+`--env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml`,
+or the scan answers `blind: ...` instead of a list.
+
+```bash
+$S qs ipc call isladevhidden scan DP-2   # [] when clean; else {view, kind, object, x, y, w, h, takes: ["press"|"hover"|"focus"|"grab"]}
+```
+
 ## Annotate
 
 Annotate draws with `Isla.Ink` from `isla-native`, which the sandbox

@@ -270,10 +270,13 @@ Activity {
         desk: view
     }
 
+    // Fades with the frame, so an open sheet or Quick Look leaves with the
+    // Desk instead of staying whole until the island clips it.
     DeskOverlays {
         id: overlays
 
         anchors.fill: parent
+        opacity: frame.progress
         desk: view
     }
 }

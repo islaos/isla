@@ -89,7 +89,7 @@ Item {
         PickButton {
             size: 38
             text: "Preview"
-            enabled: settings.controller.caps !== null && !settings.controller.busy
+            available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(true)
         }
         PickButton {
@@ -97,7 +97,7 @@ Item {
             accent: true
             glyph: FileIcons.scan
             text: settings.controller.pages.length > 0 ? "Scan page " + (settings.controller.pages.length + 1) : "Scan"
-            enabled: settings.controller.caps !== null && !settings.controller.busy
+            available: settings.controller.caps !== null && !settings.controller.busy
             onClicked: settings.controller.start(false)
         }
     }

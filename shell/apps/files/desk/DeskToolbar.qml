@@ -25,13 +25,13 @@ Item {
         IconButton {
             glyph: FileIcons.back
             label: "Back"
-            enabled: toolbar.desk.history.back.length > 0
+            available: toolbar.desk.history.back.length > 0
             onClicked: toolbar.desk.history.goBack()
         }
         IconButton {
             glyph: FileIcons.forward
             label: "Forward"
-            enabled: toolbar.desk.history.forward.length > 0
+            available: toolbar.desk.history.forward.length > 0
             onClicked: toolbar.desk.history.goForward()
         }
     }
@@ -150,7 +150,7 @@ Item {
         }
         IconButton {
             visible: !toolbar.desk.folder.isTrash && !toolbar.desk.pick.picking
-            enabled: toolbar.desk.ops.canWrite()
+            available: toolbar.desk.ops.canWrite()
             glyph: FileIcons.newFolder
             label: "New folder"
             onClicked: toolbar.desk.ops.newFolder()
@@ -158,7 +158,7 @@ Item {
         DeskButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: toolbar.desk.folder.isTrash && !toolbar.desk.pick.picking
-            enabled: toolbar.desk.folder.entries.length > 0
+            available: toolbar.desk.folder.entries.length > 0
             text: "Empty Trash"
             danger: true
             fontSize: 12

@@ -6,6 +6,9 @@ import qs.ui
 Rectangle {
     id: button
 
+    // Its own flag, not `enabled`: a parent turned off (the view closing)
+    // must not dim it, only the button's own state.
+    property bool available: true
     property string text
     property string glyph
     property string keyHint
@@ -23,7 +26,8 @@ Rectangle {
     implicitWidth: row.implicitWidth + (small ? 24 : 30)
     implicitHeight: small ? 28 : 34
     radius: height / 2
-    opacity: enabled ? 1 : 0.45
+    enabled: available
+    opacity: available ? 1 : 0.45
     color: accent ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : danger ? (hovered ? Qt.lighter(Theme.danger, 1.08) : Theme.danger) : ghost ? (hovered ? Theme.fill : Qt.alpha(Theme.fill, 0)) : hovered ? Theme.fillHover : Theme.fill
     scale: mouse.pressed ? 0.96 : 1
     activeFocusOnTab: true

@@ -3,6 +3,7 @@ import Quickshell
 import qs.dev.annotate
 import qs.dev.bluetooth
 import qs.dev.calendar
+import qs.dev.input
 import qs.dev.paseo
 import qs.dev.perf
 import qs.dev.power
@@ -29,4 +30,5 @@ Scope {
     PowerDev {}
     ToolsDev {}
     AnnotateDev {}
+    HiddenInputDev {}
 }

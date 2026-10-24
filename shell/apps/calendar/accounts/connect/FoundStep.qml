@@ -53,7 +53,7 @@ Column {
             accent: true
             text: "Done"
             keyCap: "Enter"
-            enabled: found.anyPicked
+            available: found.anyPicked
             onClicked: found.finish()
         }
         ActionButton {

@@ -66,7 +66,7 @@ Item {
             accent: true
             glyph: FileIcons.attach
             text: footer.controller.selected.length > 0 ? "Attach " + footer.controller.selected.length : "Attach"
-            enabled: footer.controller.selected.length > 0 || (footer.controller.entries[footer.controller.cursor] !== undefined && !footer.controller.entries[footer.controller.cursor].dir)
+            available: footer.controller.selected.length > 0 || (footer.controller.entries[footer.controller.cursor] !== undefined && !footer.controller.entries[footer.controller.cursor].dir)
             onClicked: footer.controller.attach()
         }
     }

@@ -18,7 +18,7 @@ OptionRow {
 
         PrintSegmented {
             anchors.verticalCenter: parent.verticalCenter
-            enabled: pagesOption.controller.options === null || pagesOption.controller.options.pageRanges !== false
+            available: pagesOption.controller.options === null || pagesOption.controller.options.pageRanges !== false
             options: [
                 {
                     "value": true,

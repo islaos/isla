@@ -171,13 +171,10 @@ Activity {
     // arms a press does nothing but restart the wait (it never reaches
     // Decline, Accept or the field, and its release is this area's too);
     // once armed it passes through. Any click on a card a device started
-    // gives it the keyboard. Only while the card is on screen: a hidden
-    // Activity stays in the island body, under the pill, and this area
-    // would otherwise eat the first press on the island after a start.
+    // gives it the keyboard.
     MouseArea {
         anchors.fill: parent
         z: 1
-        enabled: view.shown
         onPressed: mouse => {
             view.clicked = true;
             mouse.accepted = !view.armed;

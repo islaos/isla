@@ -9,6 +9,9 @@ import qs.ui
 Rectangle {
     id: button
 
+    // Its own flag, not `enabled`: a parent turned off (the view closing)
+    // must not dim it, only the button's own state.
+    property bool available: true
     property string text
     property string glyph
     property string keyCap
@@ -28,7 +31,8 @@ Rectangle {
     implicitWidth: row.implicitWidth + padStart + padEnd
     implicitHeight: Math.max(small ? 28 : 34, row.implicitHeight + 10)
     radius: height / 2
-    opacity: enabled ? 1 : 0.4
+    enabled: available
+    opacity: available ? 1 : 0.4
     scale: mouse.pressed ? 0.96 : 1
     color: {
         if (accent)

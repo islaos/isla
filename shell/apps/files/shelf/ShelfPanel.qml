@@ -216,7 +216,7 @@ Rectangle {
             primary: true
             glyph: FileIcons.move
             text: "Move " + panel.count + (panel.folderVeiled ? " here" : " to " + panel.folderName)
-            enabled: panel.canDrop
+            available: panel.canDrop
             onClicked: panel.desk.ops.dropShelf(false)
         }
         Row {
@@ -227,7 +227,7 @@ Rectangle {
                 width: (parent.width - 8) / 2
                 glyph: FileIcons.copy
                 text: "Copy here"
-                enabled: panel.canDrop
+                available: panel.canDrop
                 onClicked: panel.desk.ops.dropShelf(true)
             }
             DeskButton {
@@ -250,7 +250,7 @@ Rectangle {
                 glyph: FileIcons.printer
                 text: "Print"
                 fontSize: 12
-                enabled: Files.shelf.some(item => !item.dir)
+                available: Files.shelf.some(item => !item.dir)
                 onClicked: panel.desk.printPaths(Files.shelf.filter(item => !item.dir).map(item => item.path))
             }
             DeskButton {

@@ -9,6 +9,9 @@ import qs.ui
 Item {
     id: button
 
+    // Its own flag, not `enabled`: a parent turned off (the view closing)
+    // must not dim it, only the button's own state.
+    property bool available: true
     property string glyph
     property string label
     property bool on: false
@@ -21,7 +24,8 @@ Item {
 
     implicitWidth: diameter
     implicitHeight: diameter
-    opacity: enabled ? 1 : 0.35
+    enabled: available
+    opacity: available ? 1 : 0.35
 
     Accessible.role: Accessible.Button
     Accessible.name: label

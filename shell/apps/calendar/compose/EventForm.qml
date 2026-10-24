@@ -217,7 +217,7 @@ FocusScope {
                 accent: true
                 text: "Save"
                 keyHint: "Ctrl ↵"
-                enabled: !form.busy
+                available: !form.busy
                 onClicked: form.save()
             }
         }

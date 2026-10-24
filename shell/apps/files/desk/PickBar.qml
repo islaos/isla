@@ -157,7 +157,7 @@ Item {
         IconButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: bar.desk.pick.save || bar.desk.pick.folders
-            enabled: bar.desk.ops.canWrite()
+            available: bar.desk.ops.canWrite()
             glyph: FileIcons.newFolder
             label: "New folder"
             onClicked: bar.desk.ops.newFolder()
@@ -171,7 +171,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: bar.desk.pick.acceptLabel
             primary: true
-            enabled: bar.desk.pick.ready
+            available: bar.desk.pick.ready
             onClicked: bar.desk.pick.accept()
         }
     }

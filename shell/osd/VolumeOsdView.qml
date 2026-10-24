@@ -84,8 +84,5 @@ Activity {
         }
     }
 
-    // Only while the meter is up: hidden, it would take the pill's wheel.
-    VolumeWheel {
-        enabled: osd.shown
-    }
+    VolumeWheel {}
 }

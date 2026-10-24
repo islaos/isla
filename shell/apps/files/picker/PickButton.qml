@@ -9,6 +9,9 @@ import qs.ui
 Rectangle {
     id: button
 
+    // Its own flag, not `enabled`: a parent turned off (the view closing)
+    // must not dim it, only the button's own state.
+    property bool available: true
     property string text
     property string glyph
     property bool accent: false
@@ -24,7 +27,8 @@ Rectangle {
     implicitHeight: size
     radius: height / 2
     color: accent ? (hovered ? Theme.mix(Theme.accent, Theme.inkOnAccent, 0.12) : Theme.accent) : (hovered ? Theme.fillHover : (quiet ? "transparent" : Theme.fill))
-    opacity: enabled ? 1 : 0.4
+    enabled: available
+    opacity: available ? 1 : 0.4
     scale: mouse.pressed ? 0.96 : 1
     Accessible.role: Accessible.Button
     Accessible.name: text

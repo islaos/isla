@@ -104,7 +104,7 @@ SheetCard {
             danger: true
             glyph: G.trash
             text: "Delete"
-            enabled: !sheet.busy
+            available: !sheet.busy
             onClicked: sheet.confirm()
         }
     ]

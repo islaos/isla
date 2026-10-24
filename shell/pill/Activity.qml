@@ -56,6 +56,15 @@ Item {
         shownBefore = true
     // True on the one activity the island is showing.
     readonly property bool shown: (parent as ActivityStage)?.current === activity
+    // Hidden, an activity still sits in the island body under the pill, so
+    // it takes no press, wheel, drop, key or cursor until it is on screen
+    // (a disabled subtree is skipped, its handlers included, and gives its
+    // focus back on return). Hover still reaches a visible MouseArea or
+    // HoverHandler under it: those keep their own `shown` gate. A view's
+    // onShownChanged runs before this updates: a forceActiveFocus() there
+    // lands once the view is enabled, so `activeFocus` reads false until
+    // then; react to onActiveFocusChanged, never read it right after.
+    enabled: shown
 
     // A click outside the island ended the focus grab of a keyboard
     // activity; it should close itself.

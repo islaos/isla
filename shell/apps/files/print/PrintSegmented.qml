@@ -8,6 +8,9 @@ import qs.services.state
 Rectangle {
     id: control
 
+    // Its own flag, not `enabled`: a parent turned off (the view closing)
+    // must not dim it, only the button's own state.
+    property bool available: true
     // [{"value": any, "label": string}]
     property var options: []
     property var value
@@ -19,7 +22,8 @@ Rectangle {
     implicitHeight: size
     radius: height / 2
     color: Theme.fill
-    opacity: enabled ? 1 : 0.4
+    enabled: available
+    opacity: available ? 1 : 0.4
 
     Row {
         id: row

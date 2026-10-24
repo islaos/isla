@@ -140,7 +140,7 @@ Column {
             accent: true
             text: "Use this address"
             keyCap: "Enter"
-            enabled: form.phase === "ok"
+            available: form.phase === "ok"
             onClicked: form.use()
         }
         ActionButton {

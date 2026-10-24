@@ -67,7 +67,7 @@ Item {
             size: 38
             text: "Discard"
             visible: tray.controller.pages.length > 0
-            enabled: !tray.controller.busy
+            available: !tray.controller.busy
             onClicked: tray.controller.discard()
         }
         PickButton {
@@ -75,7 +75,7 @@ Item {
             accent: true
             text: tray.controller.pages.length > 1 && tray.controller.format === "pdf" ? "Save " + tray.controller.pages.length + " pages" : "Save"
             visible: tray.controller.pages.length > 0
-            enabled: !tray.controller.busy
+            available: !tray.controller.busy
             onClicked: tray.controller.save()
         }
     }

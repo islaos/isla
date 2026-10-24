@@ -185,10 +185,13 @@ Activity {
             onFixWanted: account => activity.fix(account)
         }
 
+        // Fades with the frame, so an open sheet or popover leaves with
+        // the app instead of staying whole until the island clips it.
         AppOverlays {
             id: overlays
 
             anchors.fill: parent
+            opacity: frame.progress
             view: activity.view
             onAccountsNavigate: target => activity.islandCard(target === "connect" ? "connect" : "options")
         }

@@ -3,7 +3,8 @@
 # graphs, drawn by the scene graph, never a Canvas; fade/: Isla.Fade, the
 # theme's color crossfade; ink/: Isla.Ink, Annotate's strokes as scene
 # graph geometry and its PNG export; text/: Isla.Text, the Scratchpad's
-# line height and raw text). A new module is a new
+# line height and raw text; probe/: Isla.Probe,
+# dev only, the pointer handlers an item holds). A new module is a new
 # directory plus its add_subdirectory line in CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
 # either would rebuild Quickshell against the patched QtWebEngine's dev

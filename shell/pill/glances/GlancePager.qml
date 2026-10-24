@@ -109,7 +109,6 @@ Activity {
     // volume glyph) take their input first.
     PillWheel {
         anchors.fill: parent
-        enabled: pager.shown
         deck: pager.deck
     }
 
@@ -117,7 +116,6 @@ Activity {
         id: input
 
         anchors.fill: parent
-        enabled: pager.shown
         deck: pager.deck
     }
 

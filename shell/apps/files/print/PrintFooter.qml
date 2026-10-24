@@ -48,7 +48,7 @@ Item {
             accent: true
             glyph: FileIcons.printer
             text: footer.controller.files.length > 1 ? "Print " + footer.controller.files.length : "Print"
-            enabled: footer.controller.canPrint
+            available: footer.controller.canPrint
             onClicked: footer.controller.submit()
         }
     }

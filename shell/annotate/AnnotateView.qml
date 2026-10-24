@@ -55,15 +55,20 @@ Activity {
 
     // While the screen is being copied the pointer is blank over the
     // whole island window, the toolbar not yet on screen included (the
-    // first copy comes before it shows), and the toolbar, though
+    // first copy comes before it shows), and the island, though
     // invisible, takes no click.
     IslandBlank {
         parent: view.QsWindow.contentItem
         active: view.here && Annotate.islandHidden
     }
 
+    // On the island body, over every activity, not in this one: the first
+    // copy runs while this view is still hidden, and so disabled, and a
+    // click there would reach the pager.
     MouseArea {
+        parent: view.parent
         anchors.fill: parent
+        z: 1
         visible: view.here && Annotate.islandHidden
         acceptedButtons: Qt.AllButtons
     }

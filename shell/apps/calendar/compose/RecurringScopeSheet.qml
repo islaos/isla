@@ -83,7 +83,7 @@ SheetCard {
             accent: true
             glyph: sheet.series ? "" : G.send
             text: sheet.series ? "Save" : "Send"
-            enabled: !sheet.busy
+            available: !sheet.busy
             onClicked: sheet.apply(sheet.series ? notifyRow.visible && notifyRow.checked : true)
         }
     ]

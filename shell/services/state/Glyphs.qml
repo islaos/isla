@@ -147,4 +147,12 @@ QtObject {
     readonly property string swapVertical: String.fromCodePoint(0xF04E2)
     readonly property string arrowDown: String.fromCodePoint(0xF0045)
     readonly property string arrowUp: String.fromCodePoint(0xF005D)
+    // The launcher's modes (launcher/): clipboard items, the calculator,
+    // emoji. HANDOFF's `delete` is `deleteOutline`: `delete` is a
+    // JavaScript keyword.
+    readonly property string clipboard: String.fromCodePoint(0xF014D)
+    readonly property string text: String.fromCodePoint(0xF09ED)
+    readonly property string deleteOutline: String.fromCodePoint(0xF09E7)
+    readonly property string calculator: String.fromCodePoint(0xF00EC)
+    readonly property string emoticon: String.fromCodePoint(0xF01F2)
 }

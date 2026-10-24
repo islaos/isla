@@ -1,18 +1,26 @@
 pragma ComponentBehavior: Bound
 
-// The launcher activity: a search capsule that lists matching apps and focuses or launches them.
+// The launcher activity: the field, and below it the mode its first character picks (apps and system results, calculator, emoji, clipboard).
 import QtQuick
+import qs.launcher.apps
+import qs.launcher.calc
+import qs.launcher.clipboard
+import qs.launcher.emoji
+import qs.launcher.parts
 import qs.pill
-import qs.services.desktop
+import qs.services.launcher
 import qs.services.state
 import qs.ui
+import "modes.js" as Modes
 
-// The island as a launcher. It opens as a bare search capsule listing the
-// apps that already have a window, and grows a row per match while typing.
-// Enter hands the entry to hypr-focus-or-launch, so an open app is focused
-// instead of started twice; the selected row says which will happen. The
-// island's own apps (WhatsApp, Spotify) match by name too and open their
-// view here.
+// The island as a launcher, 580 wide. It opens as the bare field listing
+// the apps that already have a window and grows with what the query
+// finds. `=` first calculates (and converts units), `:` picks an emoji,
+// `>` opens the clipboard history; plain text searches apps and the
+// system (Control center pages, quick toggles, session actions), with a
+// calculator block on top when it reads as a sum. Each mode is its own
+// body (one at a time, created with the launcher on screen); this view
+// owns the field and routes the keys.
 Activity {
     id: launcher
 
@@ -22,177 +30,154 @@ Activity {
     radius: 28
     onDismissRequested: IslaState.closeLauncher()
 
-    readonly property int searchHeight: 56
-    readonly property int rowHeight: 46
-    readonly property int maxRows: 7
-    readonly property int inset: 8
-    readonly property string query: input.text.trim()
-    readonly property var results: shown ? AppIndex.search(input.text) : []
-    readonly property bool empty: query !== "" && results.length === 0
-    readonly property int rows: empty ? 1 : Math.min(results.length, maxRows)
-    property int selected: 0
+    readonly property var parsed: Modes.parse(field.text)
+    readonly property LauncherBody current: body.item as LauncherBody
+    readonly property real bodyHeight: current ? current.contentHeight : 0
 
     implicitWidth: 580
-    implicitHeight: searchHeight + (rows > 0 ? rows * rowHeight + inset + 2 : 0)
+    implicitHeight: 64 + (bodyHeight > 0 ? bodyHeight + 8 : 0)
 
-    function move(delta) {
-        if (results.length === 0)
-            return;
-        selected = (selected + delta + results.length) % results.length;
-        list.positionViewAtIndex(selected, ListView.Contain);
+    // The keys that move the selection: [in a list, in the emoji grid].
+    // Up, Down, Tab, Shift+Tab; Ctrl+N/J and Ctrl+P/K too; the grid's
+    // arrows walk it by cell and by row.
+    readonly property var moves: ({
+            [Qt.Key_Down]: [1, 8],
+            [Qt.Key_Up]: [-1, -8],
+            [Qt.Key_Tab]: [1, 1],
+            [Qt.Key_Backtab]: [-1, -1],
+            [Qt.Key_Right]: [0, 1],
+            [Qt.Key_Left]: [0, -1]
+        })
+    readonly property var ctrlMoves: Object.assign({
+        [Qt.Key_N]: [1, 8],
+        [Qt.Key_J]: [1, 8],
+        [Qt.Key_P]: [-1, -8],
+        [Qt.Key_K]: [-1, -8]
+    }, moves)
+
+    // True when the key moved (or would move) the selection.
+    function moveKey(event) {
+        const pair = ((event.modifiers & Qt.ControlModifier) ? ctrlMoves : moves)[event.key];
+        const delta = pair ? pair[launcher.parsed.mode === "emoji" ? 1 : 0] : 0;
+        if (delta !== 0 && current)
+            current.move(delta);
+        return delta !== 0;
     }
 
-    function activate(index) {
-        if (index < 0 || index >= results.length)
-            return;
-        const result = results[index];
-        if (result.app) {
-            result.app.openRequested(IslaState.launcherScreen);
+    // Enter (Shift+Enter copies an emoji without pasting it), Delete (a
+    // clipboard item), Escape.
+    function actKey(event) {
+        const k = event.key;
+        if (k === Qt.Key_Escape)
             IslaState.closeLauncher();
-        } else {
-            IslaState.launch(result.entry);
-        }
-    }
-
-    onResultsChanged: {
-        selected = 0;
-        list.positionViewAtBeginning();
+        else if (k === Qt.Key_Return || k === Qt.Key_Enter)
+            current?.activate((event.modifiers & Qt.ShiftModifier) !== 0);
+        else if (k === Qt.Key_Delete && launcher.parsed.mode === "clip")
+            current?.remove();
+        else
+            return false;
+        return true;
     }
 
     // A fresh open starts empty; coming back from under the pairing card or
-    // the share picker (shownBefore) keeps the query.
+    // the share picker (shownBefore) keeps the query and asks its sum again.
+    // Hidden, the calculator stops: an Enter still waiting copies nothing.
     onShownChanged: {
-        if (!shown)
+        if (!shown) {
+            Calculator.cancel();
             return;
-        if (!shownBefore) {
-            input.text = "";
-            selected = 0;
-            highlightY.snap();
         }
-        input.forceActiveFocus();
+        if (!shownBefore)
+            field.text = "";
+        else if (launcher.parsed.mode === "calc" || Calculator.looksLikeMath(launcher.parsed.query))
+            Calculator.ask(launcher.parsed.query);
+        field.focusText();
     }
 
     Reveal {
         shown: launcher.shown
         delay: 40
-        width: parent.width
-        height: launcher.searchHeight
+        x: 8
+        y: 8
+        width: parent.width - 16
+        height: 48
         fromScale: 0.97
 
-        Glyph {
-            x: 22
-            anchors.verticalCenter: parent.verticalCenter
-            size: 19
-            color: Theme.inkDim
-            text: Theme.glyph.search
-        }
+        LauncherField {
+            id: field
 
-        TextInput {
-            id: input
-
-            x: 52
-            width: parent.width - x - 22
-            anchors.verticalCenter: parent.verticalCenter
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(18)
-            color: Theme.ink
-            selectionColor: Theme.accentTint2
-            selectedTextColor: Theme.ink
-            cursorDelegate: Rectangle {
-                width: 2
-                radius: 1
-                color: Theme.accent
-            }
-            clip: true
-            focus: true
-            Accessible.name: "Search apps"
-
-            Keys.onPressed: event => {
-                const ctrl = event.modifiers & Qt.ControlModifier;
-                if (event.key === Qt.Key_Escape) {
-                    IslaState.closeLauncher();
-                } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                    launcher.activate(launcher.selected);
-                } else if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab || (ctrl && (event.key === Qt.Key_N || event.key === Qt.Key_J))) {
-                    launcher.move(1);
-                } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Backtab || (ctrl && (event.key === Qt.Key_P || event.key === Qt.Key_K))) {
-                    launcher.move(-1);
-                } else {
-                    return;
-                }
-                event.accepted = true;
-            }
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: input.text === ""
-                text: "Search apps"
-                font: input.font
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
+            anchors.fill: parent
+            mode: launcher.parsed.mode
+            onKeyPressed: event => {
+                if (launcher.moveKey(event) || launcher.actKey(event))
+                    event.accepted = true;
             }
         }
-    }
-
-    Spring {
-        id: highlightY
-
-        target: launcher.selected * launcher.rowHeight
-        response: 0.3
-        dampingFraction: 0.82
     }
 
     Reveal {
-        shown: launcher.shown && launcher.rows > 0
+        id: reveal
+
+        shown: launcher.shown && launcher.bodyHeight > 0
         delay: 90
-        x: launcher.inset
-        y: launcher.searchHeight
-        width: parent.width - 2 * launcher.inset
-        height: launcher.rows * launcher.rowHeight
+        x: 8
+        y: 64
+        width: parent.width - 16
+        height: launcher.bodyHeight
         fromScale: 0.98
         transformOrigin: Item.Top
 
-        ListView {
-            id: list
+        Loader {
+            id: body
 
-            anchors.fill: parent
-            visible: !launcher.empty
-            model: launcher.results
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-
-            // Declared children land in the content item, under the rows,
-            // and keep their binding: ListView's own highlight would have its
-            // position overwritten by the view.
-            Rectangle {
-                y: highlightY.value
-                z: -1
-                width: list.width
-                height: launcher.rowHeight
-                radius: 18
-                // The selected row: its text moves up one level (LauncherRow).
-                color: Theme.selected
-            }
-
-            delegate: LauncherRow {
-                width: list.width
-                height: launcher.rowHeight
-                current: index === launcher.selected
-                onHovered: launcher.selected = index
-                onClicked: launcher.activate(index)
+            width: parent.width
+            // Kept through the fade out, so the body leaves with its content.
+            active: launcher.shown || reveal.visible
+            sourceComponent: {
+                switch (launcher.parsed.mode) {
+                case "calc":
+                    return calcBody;
+                case "emoji":
+                    return emojiBody;
+                case "clip":
+                    return clipBody;
+                default:
+                    return appsBody;
+                }
             }
         }
+    }
 
-        Text {
-            x: 16
-            height: launcher.rowHeight
-            visible: launcher.empty
-            verticalAlignment: Text.AlignVCenter
-            text: "No apps match \u201c" + launcher.query + "\u201d"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
+    Component {
+        id: appsBody
+
+        AppsBody {
+            query: launcher.parsed.query
+            live: launcher.shown
+        }
+    }
+
+    Component {
+        id: calcBody
+
+        CalcBody {
+            query: launcher.parsed.query
+        }
+    }
+
+    Component {
+        id: emojiBody
+
+        EmojiBody {
+            query: launcher.parsed.query
+        }
+    }
+
+    Component {
+        id: clipBody
+
+        ClipBody {
+            query: launcher.parsed.query
         }
     }
 }

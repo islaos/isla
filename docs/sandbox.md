@@ -312,6 +312,31 @@ tools/perf/frame-rate.sh 3 isla-switcher.next:isla-switcher.cancel` times
 its open and close. Both sandboxes share the iGPU: time it while the
 other one is idle, or the numbers drop for reasons of their own.
 
+## Launcher modes
+
+The launcher's modes run `cliphist`, `wl-copy`, `wl-paste`, `bwrap` and
+`qalc` from the service's PATH and read the emoji names from
+`ISLA_EMOJI_TEST` (`modules/home.nix`). Until a switch puts them in the
+live service's environment, which the sandbox copies, hand them to the
+sandbox, and run the clipboard watchers the module runs as user services:
+
+```bash
+T=$(nix build --no-link --print-out-paths nixpkgs#cliphist nixpkgs#wl-clipboard nixpkgs#libqalculate nixpkgs#bubblewrap nixpkgs#gawk | sed 's|$|/bin|' | paste -sd:)
+export ISLA_EMOJI_TEST=$(nix build --no-link --print-out-paths nixpkgs#unicode-emoji)/share/unicode/emoji/emoji-test.txt
+isla-sandbox start ./shell --with-system-fakes --env "PATH=$T:$PATH"
+$S run bash -c "PATH=$T:\$PATH; exec wl-paste --watch bash $PWD/modules/clip-store.sh text" &
+$S run bash -c "PATH=$T:\$PATH; exec wl-paste --type image --watch bash $PWD/modules/clip-store.sh image" &
+$S run wl-copy "nix run .#quality"          # lands in the sandbox's cliphist
+$S run wl-copy --sensitive "hunter22"       # a KeePassXC style copy: skipped
+$S qs ipc call isla openLauncher; $S type ">" # the clipboard mode
+```
+
+The history lives in the sandbox's `cache/cliphist/db`, the pins in its
+`state/isla/`; nothing reaches the live clipboard. Enter pastes with
+Hyprland's `sendshortcut` into the sandbox's focused window (Ctrl+V, or
+Ctrl+Shift+V to a terminal). qalc runs inside `bwrap` (user namespaces,
+no setuid), the sandbox's XDG dirs bound read only into it.
+
 ## Slow CPU mode
 
 Isla must stay fluid with the CPU in power-saver at about 1 GHz.

@@ -1,0 +1,98 @@
+pragma ComponentBehavior: Bound
+
+// The launcher's field: the mode's glyph, the text, the placeholder naming the prefixes, and the mode chips on the right.
+import QtQuick
+import qs.services.state
+import qs.ui
+import "modes.js" as Modes
+
+// HANDOFF slice 12: 48 high, radius 20, `fill`, padding 0 8 0 16, gap 12;
+// glyph 18 ink dim (search, emoticon in emoji mode, clipboard in
+// clipboard mode); text 15, placeholder 13 ink faint. Keys the field does
+// not use itself go to `keyPressed` (the launcher moves and activates).
+Rectangle {
+    id: field
+
+    property string mode: "apps"
+    property alias text: input.text
+
+    signal keyPressed(var event)
+
+    function focusText() {
+        input.forceActiveFocus();
+    }
+
+    implicitHeight: 48
+    radius: 20
+    color: Theme.fill
+
+    Glyph {
+        id: glyph
+
+        x: 16
+        anchors.verticalCenter: parent.verticalCenter
+        size: 18
+        color: Theme.inkDim
+        text: field.mode === "emoji" ? Theme.glyph.emoticon : field.mode === "clip" ? Theme.glyph.clipboard : Theme.glyph.search
+    }
+
+    TextInput {
+        id: input
+
+        x: glyph.x + 18 + 12
+        width: chips.x - x - 12
+        anchors.verticalCenter: parent.verticalCenter
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(15)
+        color: Theme.ink
+        selectionColor: Theme.accentTint2
+        selectedTextColor: Theme.ink
+        cursorDelegate: Rectangle {
+            width: 2
+            radius: 1
+            color: Theme.accent
+        }
+        clip: true
+        focus: true
+        Accessible.name: "Search apps and settings"
+        Keys.onPressed: event => field.keyPressed(event)
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            elide: Text.ElideRight
+            visible: input.text === ""
+            text: "Search apps and settings, = to calculate, : emoji, > clipboard"
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(13)
+            color: Theme.inkFaint
+            renderType: Theme.textRendering
+        }
+    }
+
+    Row {
+        id: chips
+
+        x: parent.width - width - 8
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 4
+
+        Repeater {
+            model: Modes.chips()
+
+            ModeChip {
+                id: chip
+
+                required property var modelData
+
+                prefix: modelData.prefix
+                label: modelData.label
+                active: field.mode === chip.modelData.mode
+                onClicked: {
+                    input.text = Modes.toggled(input.text, chip.prefix);
+                    input.forceActiveFocus();
+                }
+            }
+        }
+    }
+}

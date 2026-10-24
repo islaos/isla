@@ -201,6 +201,9 @@ let
   islaSandbox = islaPackages.isla-sandbox;
 in
 {
+  # The clipboard history's watchers and the clipboardPersist option.
+  imports = [ ./clipboard.nix ];
+
   options.modules.isla = {
     enable = lib.mkEnableOption "Isla, the island shell for Hyprland";
     iconStyle = lib.mkOption {
@@ -422,7 +425,9 @@ in
     # hyprsunset while the screen is warm, under util-linux's setpriv so it
     # dies with the island, and brightness runs ddcutil (the system side's
     # `modules.isla.ddc` gives it i2c); the System glance draws its graphs
-    # with Isla.Graph, from QML_IMPORT_PATH.
+    # with Isla.Graph, from QML_IMPORT_PATH. The launcher's modes read and
+    # copy the clipboard (cliphist, wl-copy), calculate with qalc inside
+    # bubblewrap (calc.js) and read the emoji names from ISLA_EMOJI_TEST.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -440,11 +445,16 @@ in
           islaCalendar
           islaPaseo
           islaSystem
+          pkgs.cliphist
+          pkgs.wl-clipboard
+          pkgs.libqalculate
+          pkgs.bubblewrap
         ]
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
+      "ISLA_EMOJI_TEST=${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
     ]
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would

@@ -149,6 +149,23 @@ not "Pin Expanded Pill"), except the product names.
 |Mb/s, Gb/s, kb/s|network rates, in bits|
 |Loading|the loading bar's name for screen readers, where a graph, a value or the process list will appear|
 
+## Launcher
+
+|Term|Use|
+|---|---|
+|Search apps and settings, = to calculate, : emoji, > clipboard|the launcher field's placeholder; the chips on its right are the three prefixes|
+|Calculator, Emoji, Clipboard|the launcher's modes, opened by typing `=`, `:` or `>` first (or a chip)|
+|Isla|a system result's tag: a Control center page, a quick toggle, Island settings or a session action|
+|Lock, Locks the screen; Restart, Shut down, Asks first, 10 s countdown|the session actions among the system results: Lock locks at once, the others open the Power page's countdown card|
+|Nothing matches "{q}". Start with = to calculate, : for emoji or > for the clipboard.|no app or system result|
+|{expression} = {result}; Enter copies the result|the calculator's block|
+|Type a sum or a conversion, like 42 km in mi.; Nothing to calculate in "{q}".|the calculator's empty and failed states|
+|Enter pastes, Shift+Enter copies only; No emoji match "{q}".|emoji mode's footer and empty state|
+|Clear history, Pin, Unpin, Delete|clipboard mode's actions; pinned items stay through Clear history|
+|Pinned, 2 min ago; Image, 1280 x 720 PNG|a clipboard row's line and an image's title|
+|Enter paste, Delete remove; 200 items. Copies that apps mark as passwords are skipped.|clipboard mode's footer: the keys beside Clear history, the sentence on a line under them; only copies with the password hint (x-kde-passwordManagerHint) are skipped, never claimed for every password manager|
+|Copy something and it shows here.; Nothing copied matches "{q}".|clipboard mode's empty states|
+
 ## Settings rows
 
 |Title|Subtitle or options|

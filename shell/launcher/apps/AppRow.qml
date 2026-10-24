@@ -1,4 +1,4 @@
-// One launcher result row: icon, name, detail and the Enter hint on the selected one.
+// One app result in the launcher: icon, name over its detail, and what Enter does on the selected one.
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -6,11 +6,14 @@ import qs.services.state
 import qs.ui
 import qs.ui.motion
 
+// HANDOFF slice 12 "Results": 52 high, the 28 px icon where a row's glyph
+// slot is, so the text starts at 48 like a system result's; name 14 bold
+// over the detail 12 dim. The list draws the selected fill; a 4 px accent
+// dot at the left edge marks an app that already has a window.
 Item {
     id: row
 
     required property var modelData
-    required property int index
     property bool current: false
 
     // Real pointer motion over the row, and a click on it.
@@ -19,11 +22,11 @@ Item {
 
     // Already has a window: Enter will switch to it.
     Rectangle {
-        x: 6
+        x: 2
         anchors.verticalCenter: parent.verticalCenter
-        width: 5
-        height: 5
-        radius: 2.5
+        width: 4
+        height: 4
+        radius: 2
         color: Theme.accent
         visible: row.modelData.open
     }
@@ -33,7 +36,7 @@ Item {
 
         readonly property var app: row.modelData.app
 
-        x: 16
+        x: 10
         anchors.verticalCenter: parent.verticalCenter
         implicitSize: 28
         // Rasterized at the interface size, sharp under the island's scale.
@@ -44,8 +47,8 @@ Item {
         asynchronous: true
     }
 
-    // An island app the icon theme lacks: its glyph on the
-    // island's fill, the size of an icon.
+    // An island app the icon theme lacks: its glyph on the island's fill,
+    // the size of an icon.
     Rectangle {
         anchors.fill: icon
         radius: width / 2
@@ -59,42 +62,47 @@ Item {
         }
     }
 
-    Text {
-        id: name
-
-        x: icon.x + icon.width + 12
+    Column {
+        x: 48
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(implicitWidth, action.x - x - 12)
-        elide: Text.ElideRight
-        text: row.modelData.name
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(15)
-        font.weight: Font.Bold
-        color: Theme.ink
-        renderType: Theme.textRendering
-    }
+        width: action.x - 12 - x
+        spacing: 4
 
-    Text {
-        x: name.x + name.width + 10
-        anchors.baseline: name.baseline
-        width: Math.max(0, action.x - x - 12)
-        elide: Text.ElideRight
-        text: row.modelData.detail
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        color: row.current ? Theme.ink : Theme.inkDim
-        renderType: Theme.textRendering
+        Text {
+            width: parent.width
+            elide: Text.ElideRight
+            text: row.modelData.name
+            textFormat: Text.PlainText
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(14)
+            font.weight: Font.Bold
+            color: Theme.ink
+            renderType: Theme.textRendering
+        }
+        Text {
+            width: parent.width
+            elide: Text.ElideRight
+            visible: text !== ""
+            text: row.modelData.detail || ""
+            textFormat: Text.PlainText
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(12)
+            color: Theme.inkDim
+            renderType: Theme.textRendering
+        }
     }
 
     Row {
         id: action
 
-        x: parent.width - width - 16
+        x: parent.width - width - 12
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 6
+        spacing: 8
         opacity: row.current ? 1 : 0
 
         Behavior on opacity {
+            enabled: !Theme.reducedMotion
+
             NumberAnimation {
                 duration: 140
                 easing.type: Easing.OutCubic
@@ -106,13 +114,13 @@ Item {
             text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
-            color: Theme.ink
+            color: Theme.inkDim
             renderType: Theme.textRendering
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
-            size: 14
-            color: Theme.ink
+            size: 16
+            color: Theme.inkDim
             text: Theme.glyph.enter
         }
     }

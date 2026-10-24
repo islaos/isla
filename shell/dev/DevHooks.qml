@@ -22,6 +22,7 @@ Scope {
     CalendarDevHooks {}
     PaseoDev {}
     FramesDev {}
+    InUseDev {}
     BluetoothDev {}
     PowerDev {}
 }

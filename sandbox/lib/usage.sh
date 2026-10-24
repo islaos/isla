@@ -69,14 +69,16 @@ Commands:
   type TEXT              type ASCII TEXT on the virtual keyboard
   log                    print the Quickshell log path
   fake AREA ...          drive the fakes: wifi, wired, bt, power, session,
-                         polkit, tailscale (--with-system-fakes), stream
-                         (--with-audio), switch (a replayed NixOS switch);
+                         polkit, tailscale (--with-system-fakes), stream,
+                         capture, camera add, share (--with-audio),
+                         camera open, switch (a replayed NixOS switch);
                          e.g. fake wifi add Office --psk hunter22, fake
                          wired unplug, fake bt add
                          Keyboard --kind keyboard --code 123456, fake power
                          hold performance com.example.Game, fake session
                          lock, fake stream add Music, fake tailscale
-                         operator off, fake switch fail; docs/sandbox.md
+                         operator off, fake switch fail, fake capture add
+                         Discord, fake camera open Zoom; docs/sandbox.md
 
 The sandbox is picked with -s DIR or \$ISLA_SANDBOX (set by the export
 lines). ISLA_SANDBOX_DRM_DEVICE forces the DRM card the compositor renders

@@ -35,6 +35,8 @@ source "$lib_dir/../fakes/audio.sh"
 source "$lib_dir/../namespace/holder.sh"
 # shellcheck source=namespace/mounts.sh
 source "$lib_dir/../namespace/mounts.sh"
+# shellcheck source=fakes/inuse.sh
+source "$lib_dir/../fakes/inuse.sh"
 
 sandbox=${ISLA_SANDBOX:-}
 if [ "${1:-}" = -s ]; then

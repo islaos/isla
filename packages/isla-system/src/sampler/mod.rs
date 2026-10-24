@@ -10,7 +10,7 @@ mod host;
 mod memory;
 mod network;
 mod nvml;
-mod procs;
+pub(crate) mod procs;
 mod sysfs;
 #[cfg(test)]
 mod tests;

@@ -93,6 +93,8 @@ QtObject {
     readonly property string earbuds: String.fromCodePoint(0xF184F)
     readonly property string microphone: String.fromCodePoint(0xF036C)
     readonly property string microphoneOff: String.fromCodePoint(0xF036D)
+    // The "In use" group: an app using a camera.
+    readonly property string camera: String.fromCodePoint(0xF0100)
     readonly property string swapHorizontal: String.fromCodePoint(0xF04E1)
     // The Network page (control/network): signal by strength, the lock
     // variants for secured networks (a bare lock means locking the screen).

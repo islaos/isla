@@ -31,6 +31,9 @@
   pipewire,
   wireplumber,
   tini,
+  # The in-use fakes' video (fakes/inuse.sh): a test pattern into the
+  # sandbox's PipeWire and an app reading it.
+  gst_all_1,
   # The checkout's spell checking dictionaries (flake.nix passes the ones
   # converted by Isla's own QtWebEngine), which the sandbox's web views use
   # whatever the live service has (lib/start.sh, write_env).
@@ -116,9 +119,11 @@ writeShellApplication {
     pipewire
     wireplumber
     tini
+    gst_all_1.gstreamer
   ];
   text = ''
     export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries
+    export ISLA_SANDBOX_GST_PLUGINS=${gst_all_1.gstreamer.out}/lib/gstreamer-1.0:${gst_all_1.gst-plugins-base}/lib/gstreamer-1.0:${pipewire}/lib/gstreamer-1.0
     exec ${runtimeShell} ${scripts}/share/isla-sandbox/isla-sandbox.sh "$@"
   '';
 }

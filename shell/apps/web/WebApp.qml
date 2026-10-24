@@ -7,6 +7,7 @@ import Quickshell
 import qs.apps.files
 import qs.apps.web.notify
 import qs.services.demo
+import qs.services.privacy.grants
 
 // One web app in the island (WhatsApp.qml, Slack.qml are singletons built
 // on this): the page, shared by every monitor, and the profile under it.
@@ -250,11 +251,16 @@ Singleton {
     }
 
     // Granted to the app's own hosts only; the profile remembers the answer.
+    // A camera granted is recorded so the in-use rows can name the app.
     function answerPermission(permission) {
-        if (permissions.includes(permission.permissionType) && ownsHost(WebPage.hostOf(permission.origin)))
-            permission.grant();
-        else
+        if (!permissions.includes(permission.permissionType) || !ownsHost(WebPage.hostOf(permission.origin))) {
             permission.deny();
+            return;
+        }
+        permission.grant();
+        const type = permission.permissionType;
+        if (type === WebEnginePermission.PermissionType.MediaVideoCapture || type === WebEnginePermission.PermissionType.MediaAudioVideoCapture)
+            WebCamera.grant(appName);
     }
 
     // getDisplayMedia, a screen share. On Wayland Chromium captures through

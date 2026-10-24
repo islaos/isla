@@ -88,6 +88,11 @@ cmd_fake() {
     [ -S "$sandbox/r/isla/switch.sock" ] || die "isla-system is not listening on $sandbox/r/isla/switch.sock"
     in_sandbox python3 "$fakes_dir/switch.py" "$sandbox/r/isla/switch.sock" "$@"
     ;;
+  capture | camera | share)
+    local area=$1
+    shift
+    "cmd_$area" "$@"
+    ;;
   *)
     [ -S "$sandbox/r/system_bus_socket" ] || die "no system fakes: start the sandbox with --with-system-fakes"
     in_sandbox python3 "$fakes_dir/fake.py" "$@"

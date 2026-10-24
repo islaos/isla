@@ -399,6 +399,29 @@ $S fake stream; $S fake stream remove Music
 $S run pw-play sound.wav                # any client works, through $S run
 ```
 
+### In use: microphone, camera, screen share
+
+The in-use dots on the resting pill and the Control center's "In use"
+group read PipeWire and `isla-system`'s camera watch (a checkout's helper,
+as above). These fakes stay inside the sandbox: its PipeWire, and a
+stand-in camera under `$DIR/cameras`, which the sandbox's `isla-system`
+watches instead of the host's `/dev` (`ISLA_SYSTEM_VIDEO_DIR`; inside a
+sandbox the helper refuses any directory outside it). Names are letters,
+digits, `.`, `_` and `-`.
+
+```bash
+$S fake capture add Discord             # Discord records the Desk microphone into /dev/null
+$S fake camera add Meet                 # a test pattern Video/Source that Meet reads (GStreamer)
+$S fake camera open Zoom                # Zoom holds $DIR/cameras/video0 open: the V4L2 path
+$S fake share add Chrome                # Chrome reads a source named as xdph names it (media.name xdph-streaming-Chrome)
+$S fake camera; $S fake share; $S fake capture   # what runs
+$S fake camera remove Meet; $S fake camera close Zoom; $S fake share remove Chrome
+```
+
+Isla's share picker has its own flow: `$S qs ipc call isla pickShare
+$DIR/answer ""` opens it, and choosing a screen records the grant (its
+asker names a share read by Isla's own process).
+
 ## Window switcher
 
 The sandbox's compositor carries Isla's Alt+Tab binds

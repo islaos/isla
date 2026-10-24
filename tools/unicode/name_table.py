@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Writes shell/services/bluetooth/name-table.js: the Unicode ranges names.js drops, folds into spaces and caps as combining marks, from Python's unicodedata and the UCD's Default_Ignorable_Code_Point.
+# Writes shell/services/text/name-table.js: the Unicode ranges names.js drops, folds into spaces and caps as combining marks, from Python's unicodedata and the UCD's Default_Ignorable_Code_Point.
 #
 # QML's JavaScript has no Unicode property escapes (/\p{Cf}/u matches
 # nothing), so the categories ship as ranges. Run it again when Python's
@@ -11,7 +11,7 @@ import re
 import sys
 import unicodedata
 
-OUT = pathlib.Path(__file__).resolve().parents[2] / "shell/services/bluetooth/name-table.js"
+OUT = pathlib.Path(__file__).resolve().parents[2] / "shell/services/text/name-table.js"
 SPACE_CONTROLS = {0x09, 0x0A, 0x0B, 0x0C, 0x0D}
 # Blank but neither ignorable nor a space: Braille pattern blank.
 BLANK = {0x2800}

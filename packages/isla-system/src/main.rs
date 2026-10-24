@@ -1,16 +1,18 @@
 //! isla-system: the system helper of the Isla island shell. The BlueZ
 //! pairing agent (bluetoothd's questions become `request` events, the
 //! island's answers go back), logind's session actions, power profile holds,
-//! GameMode's clients, the System glance's sampler (`sample` events while
-//! watched), Tailscale through tailscaled's LocalAPI (`tailscale` events
-//! while watched) and the NixOS switch listener (`switch` events). JSON
+//! GameMode's clients, the apps holding a camera open (`camera` events),
+//! the System glance's sampler (`sample` events while watched), Tailscale
+//! through tailscaled's LocalAPI (`tailscale` events while watched) and
+//! the NixOS switch listener (`switch` events). JSON
 //! requests on stdin, one per line, replies and events on stdout
 //! (PROTOCOL.md). Each area is a module with its own `handle`.
 //!
 //! `ISLA_BT_DEFAULT_AGENT=1` registers the agent as BlueZ's default;
 //! `ISLA_SYSTEM_FAKE=1` samples a synthetic machine, `ISLA_SYSTEM_GPU=0`
 //! hides the GPU; `ISLA_TAILSCALE_SOCKET` and `ISLA_SWITCH_SOCKET` move
-//! the two sockets.
+//! the two sockets; `ISLA_SYSTEM_VIDEO_DIR` is where the camera nodes are
+//! (`/dev`).
 //!
 //! Inside an isla-sandbox (`ISLA_SANDBOX_OWNED`), the system bus is used
 //! only when `DBUS_SYSTEM_BUS_ADDRESS` is the sandbox's own: otherwise no
@@ -18,8 +20,10 @@
 //! `offline`, so a sandbox never reboots or pairs the real machine.
 //! Tailscale is fenced the same way (only a socket inside the sandbox).
 //! The sampler and the switch listener need no bus and run anywhere.
+//! The camera watch, inside a sandbox, looks only under its directory.
 
 mod bluez;
+mod camera;
 mod gamemode;
 mod login;
 mod power;
@@ -40,6 +44,8 @@ struct Areas {
     sampler: sampler::Sampler,
     /// Tailscale's LocalAPI: no bus, fenced by its socket's path.
     tailscale: tailscale::Tailscale,
+    /// The camera holders: no bus, fenced by its directory.
+    camera: camera::Camera,
     bluez: Option<bluez::Bluez>,
     /// The system connection of the session actions and the power holds,
     /// kept for the whole process: the holds live as long as it does.
@@ -52,6 +58,7 @@ fn main() {
     let default_agent = std::env::var("ISLA_BT_DEFAULT_AGENT").is_ok_and(|v| v == "1");
     let sampler = sampler::start();
     let tailscale = tailscale::start();
+    let camera = camera::start();
     // The switch listener is the whole process's, bus or not.
     let switch = switch::start();
     let areas = if sandbox::system_allowed() {
@@ -62,13 +69,14 @@ fn main() {
         Areas {
             sampler,
             tailscale,
+            camera,
             bluez: bluez::start(default_agent),
             power: system.as_ref().map(power::start),
             system,
         }
     } else {
         eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
-        Areas { sampler, tailscale, bluez: None, power: None, system: None }
+        Areas { sampler, tailscale, camera, bluez: None, power: None, system: None }
     };
     gamemode::start();
     for line in std::io::stdin().lock().lines() {
@@ -96,6 +104,8 @@ fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.sampler.handle(req) else { return };
     req = rest;
     let Err(rest) = areas.tailscale.handle(req) else { return };
+    req = rest;
+    let Err(rest) = areas.camera.handle(req) else { return };
     req = rest;
     if let Some(bluez) = &areas.bluez {
         let Err(rest) = bluez.handle(req) else { return };

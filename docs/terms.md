@@ -102,7 +102,7 @@ not "Pin Expanded Pill"), except the product names.
 |Plays on {device}, move to the next output|an app's routing chip, for screen readers|
 |Microphone muted|the microphone OSD while muted, with the device's name|
 |No output, No input, No microphone, Virtual device|missing devices, and a null device's line|
-|In use, {app} is using the microphone, Since {time}, Mute, Unmute, Microphone muted for every app|the Control center's "In use" group: an app recording a microphone; Mute mutes the microphone for every app, its toast says so|
+|In use, {app} is using the microphone, {app} is using the camera, {app} is sharing your screen, Since {time}, Mute, Unmute, Microphone muted for every app|the Control center's "In use" group: an app recording a microphone, using a camera or sharing the screen; Mute mutes the microphone for every app, its toast says so; a camera or a screen share has no button; "An app" names one whose name is empty once cleaned, "Isla" a camera or share of its own web apps it cannot name|
 |Network, Wired, Wi-Fi, Known networks, Other networks|the Network page and its groups|
 |Connected, {speed}, {device}; Cable unplugged; Not connected; Connecting|the wired row's line ("Connected, 1 Gb/s, enp6s0")|
 |Connected to {network}, On, not connected, Off|the Wi-Fi row's line|

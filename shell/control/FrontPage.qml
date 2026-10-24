@@ -1,10 +1,12 @@
 pragma ComponentBehavior: Bound
 
-// The Control center's front: the head with the layout chip, the apps using the microphone, the quick toggle tiles, and the quick volume slider into the Sound page.
+// The Control center's front: the head with the layout chip, the apps using the microphone, a camera or the screen, the quick toggle tiles, and the quick volume slider into the Sound page.
 import QtQuick
+import qs.control.inuse
 import qs.control.parts
 import qs.services.audio
 import qs.services.display
+import qs.services.privacy
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -18,8 +20,9 @@ import qs.ui
 ControlPage {
     id: page
 
-    // Something records a microphone: the "In use" group leads.
-    readonly property bool inUse: Captures.streams.length > 0
+    // Something uses the microphone, a camera or the screen: the "In use"
+    // group leads. Only its microphone rows (Mute) take a key stop.
+    readonly property bool inUse: InUse.any
     readonly property bool brightness: Ddc.usable.length > 0
 
     title: "Control center"

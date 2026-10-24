@@ -24,8 +24,10 @@ Singleton {
     property var request: null
     // Output name the picker shows on: the focused monitor at request time.
     property string screen: ""
-    // What was last shared, for the island's sharing segment: {kind
-    // ("screen", "window", "region"), label, at (ms)}, or null.
+    // What was last shared, for the island's sharing segment and the "In
+    // use" group: {kind ("screen", "window", "region"), label, app (who
+    // asked, best guess: Slack while its huddle is live, else ""), at
+    // (ms)}, or null.
     property var shared: null
 
     // Opens the picker for a new request; one still pending is cancelled.
@@ -50,6 +52,7 @@ Singleton {
             shared = {
                 kind: line.split(":")[0],
                 label: label || "",
+                app: asker(),
                 at: Date.now()
             };
         request = null;
@@ -69,6 +72,13 @@ Singleton {
     // already gave up cannot hang it, and it never creates a file in its place.
     function write(fifo, line) {
         Quickshell.execDetached(["sh", "-c", "[ -p \"$2\" ] && exec 3<>\"$2\" && printf '%s\\n' \"$1\" >&3", "sh", line, fifo]);
+    }
+
+    // The island's own web app asking, as far as the picker can tell:
+    // Slack while its huddle is live.
+    function asker() {
+        const huddle = SlackCalls.huddle;
+        return huddle !== null && huddle.channel ? "Slack" : "";
     }
 
     // The subtitle: Slack's huddle when one is live (the island's Slack is

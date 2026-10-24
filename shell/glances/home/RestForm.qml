@@ -1,7 +1,8 @@
-// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, the muted microphone, Keep awake and Game mode marks and the agents chip.
+// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, the in-use dots, the muted microphone, Keep awake and Game mode marks and the agents chip.
 import QtQuick
 import qs.glances.agents.live
 import qs.glances.agents.parts
+import qs.glances.home.privacy
 import qs.services.power
 import qs.services.state
 import qs.services.system
@@ -13,10 +14,12 @@ import qs.ui
 // monitor's workspace leads, 8 px before the art, and the left padding
 // drops to 10. Slack's count chip sits before the clock while its "Mention
 // count in the pill" is on, and the agents chip (the star and counts)
-// after the clock while Paseo agents run or wait. While the microphone is
-// muted a 13 px mark in danger follows the clock (HANDOFF "OSDs"), then
-// 13 px dim marks while Keep awake (`coffee`) or Game mode (`gamepad`) is
-// on (HANDOFF "Slice 14", "Slice 4").
+// after the clock while Paseo agents run or wait. Right after the clock,
+// 8 px on, the in-use dots while an app uses the microphone, a camera or
+// the screen (HANDOFF "In-use dots"; Game mode's minimal pill keeps them).
+// While the microphone is muted a 13 px mark in danger follows (HANDOFF
+// "OSDs"), then 13 px dim marks while Keep awake (`coffee`) or Game mode
+// (`gamepad`) is on (HANDOFF "Slice 14", "Slice 4").
 Item {
     id: form
 
@@ -88,6 +91,11 @@ Item {
         }
 
         ClockText {}
+
+        // Its own 8 px lead slides in with it.
+        InUseDots {
+            anchors.verticalCenter: parent.verticalCenter
+        }
 
         Item {
             width: 8

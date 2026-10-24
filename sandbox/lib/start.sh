@@ -49,7 +49,7 @@ make_sandbox_dir() {
   # Short path: Hyprland's socket path must fit in sun_path (108 bytes).
   sandbox=$(mktemp -d /tmp/isla-XXXXXX)
   mkdir -m 700 "$sandbox/r"
-  mkdir -p "$sandbox/config" "$sandbox/state" "$sandbox/cache" "$sandbox/data"
+  mkdir -p "$sandbox/config" "$sandbox/state" "$sandbox/cache" "$sandbox/data" "$sandbox/cameras"
   echo "$start_config" >"$sandbox/configdir"
   echo "$1" >"$sandbox/quickshell"
 }
@@ -69,8 +69,10 @@ write_env() {
   # its GPU tile hides, as on a host without one. The VPN and brightness
   # drive fakes (fakes/), never the desk's tunnel or monitors. The caller's
   # ISLA_* and --env come after and win: ISLA_SYSTEM_GPU=1 shows the GPU
-  # (with ISLA_SYSTEM_FAKE=1, the fake one).
-  printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh"
+  # (with ISLA_SYSTEM_FAKE=1, the fake one). The camera watch looks at the
+  # sandbox's stand-in devices (fakes/inuse.sh), never the host's.
+  printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" \
+    "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras"
   # Tailscale reads the fake tailscaled (fakes/tailscaled.py) with the
   # fakes; without them isla-system finds no socket inside the sandbox and
   # never falls back to the host's.

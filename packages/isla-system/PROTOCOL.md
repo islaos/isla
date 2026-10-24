@@ -27,7 +27,8 @@ to a user who is neither root nor its operator), and the pairing results
 below.
 
 The helper is organised by area (`src/bluez/`, `src/login.rs`,
-`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`, `src/sampler/`,
+`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`, `src/camera/`,
+`src/sampler/`,
 `src/tailscale/`, `src/switch/`). Each area handles its own commands.
 Every call to a service runs on its own thread, so stdin is never
 blocked; the sampler (System sampler below), Tailscale (behind its own
@@ -204,6 +205,48 @@ signals come through match rules, and calls go only to the unique name
 that owns `com.feralinteractive.GameMode` now, which D-Bus never
 activates. It subscribes before its first look and polls nothing. Without
 a session bus it logs to stderr and emits nothing.
+
+## Camera
+
+Apps that open a camera themselves (V4L2, as Chrome does without the
+camera portal) never show in PipeWire, so the helper reports who holds a
+video device open:
+
+```
+{"event": "camera", "holders": [{"pid": 4242, "name": "chrome", "own": false}]}
+```
+
+Once at start, then after every change. `{"id": 5, "cmd": "camera"}`
+answers the last list, `{"holders": [...]}`, for a view that loads after
+the start event. The reply and the events are written under one lock, so
+no reply goes out after a newer event; a client that has seen any event
+can drop the reply. One thread keeps an inotify watch
+on the directory (`IN_CREATE`, `IN_DELETE`, `IN_MOVED_TO`, `IN_ATTRIB`, so
+a camera plugged in later, or whose permissions udev sets just after it
+appears, is watched too) and on each `video<N>` node in it (`IN_OPEN`,
+`IN_CLOSE_WRITE`, `IN_CLOSE_NOWRITE`). It blocks in `read` until one of
+those happens; a burst of events (an app probing every camera) settles
+for 150 ms (at most 1 s) and is one look. Only then does it scan
+`/proc/<pid>/fd` for links to a watched node, like `fuser`; nothing runs
+between events. A list equal to the last one is not repeated.
+
+- `name` is the process's `comm` (bytes that are not UTF-8, as when the
+  kernel cut a character at 15 bytes, become U+FFFD), cleaned of NixOS's
+  wrapper marks; the island names the app from it and cleans it for
+  display. `own` is true when the island (the helper's parent) is among
+  the process's parents: one of its web apps through QtWebEngine.
+  Nothing else about the process is sent.
+- A camera replugged as the same `video<N>` while an app still holds the
+  old node gets a watch of its own: every `IN_CREATE`, `IN_MOVED_TO` and
+  `IN_ATTRIB` adds the node again (the same inode keeps its watch).
+- Only the user's own processes can be read, which are the apps that
+  matter. PipeWire, WirePlumber and pipewire-media-session are left out:
+  an app reading a camera through PipeWire is its PipeWire client, which
+  the island sees with the app's own name.
+- `ISLA_SYSTEM_VIDEO_DIR` names the directory (default `/dev`). Inside an
+  isla-sandbox it must lie under the sandbox's directory, or nothing is
+  watched: the sandbox points it at stand-in files of its own and never
+  reports the machine's cameras.
 
 ## System sampler
 

@@ -94,4 +94,7 @@ JsonAdapter {
     // ~/Pictures/wallpapers) and the image of each output ({name: path}).
     property string wallpaperDir: ""
     property var wallpapers: ({})
+    // The resting pill's in-use dots (microphone, camera, screen share);
+    // the Settings app's "Show in-use dots on the pill" switch.
+    property bool inUseDots: true
 }

@@ -1,5 +1,6 @@
 //! The sandbox fence: inside an isla-sandbox the helper touches only the
-//! sandbox's own system bus and sockets, never the machine's.
+//! sandbox's own system bus and sockets and watches only its own paths,
+//! never the machine's.
 
 /// Whether the system bus may be used: always outside a sandbox; inside
 /// one (`ISLA_SANDBOX_OWNED`, its directory) only when
@@ -39,6 +40,20 @@ fn owned_dir(owned: Option<&str>) -> Option<&str> {
     owned.map(|d| d.trim_end_matches('/')).filter(|d| !d.is_empty())
 }
 
+/// Whether a path of the machine may be watched: anywhere outside a
+/// sandbox; inside one only under its directory, so a sandbox never
+/// reports the machine's own devices.
+pub fn path_allowed(path: &std::path::Path) -> bool {
+    path_inside(std::env::var("ISLA_SANDBOX_OWNED").ok().as_deref(), path.to_str())
+}
+
+fn path_inside(owned: Option<&str>, path: Option<&str>) -> bool {
+    match owned_dir(owned) {
+        None => true,
+        Some(dir) => path.is_some_and(|path| inside(dir, path)),
+    }
+}
+
 /// The socket of a single `unix:path=...` address: no `;` list (libdbus
 /// tries each in turn, so a later one could be the machine's), no other
 /// transport, no other keys beside it.
@@ -66,7 +81,7 @@ fn inside(dir: &str, path: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{allowed, pick};
+    use super::{allowed, path_inside, pick};
 
     const DIR: Option<&str> = Some("/tmp/isla-AbC123");
 
@@ -84,6 +99,15 @@ mod tests {
         assert!(!allowed(DIR, Some("unix:path=/run/dbus/system_bus_socket")));
         assert!(!allowed(DIR, Some("unix:path=/tmp/isla-AbC1234/r/system_bus_socket")), "another sandbox");
         assert!(!allowed(DIR, Some("unix:path=/tmp/isla-AbC123")), "the directory itself");
+    }
+
+    #[test]
+    fn a_sandbox_watches_only_its_own_paths() {
+        assert!(path_inside(None, Some("/dev")));
+        assert!(path_inside(DIR, Some("/tmp/isla-AbC123/dev")));
+        assert!(!path_inside(DIR, Some("/dev")), "the machine's cameras");
+        assert!(!path_inside(DIR, Some("/tmp/isla-AbC123/../../dev")));
+        assert!(!path_inside(DIR, None), "a path that is no string");
     }
 
     #[test]

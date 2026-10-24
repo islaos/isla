@@ -5,6 +5,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.services.island
 import qs.services.polkit
+import qs.services.modal
 import qs.services.state
 import qs.ui.motion
 
@@ -24,6 +25,11 @@ PanelWindow {
     readonly property string screenName: modelData ? modelData.name : ""
     readonly property bool here: screenName !== "" && Polkit.screen === screenName
     readonly property bool up: Polkit.shown && here
+    // It takes the keyboard once the switcher or the overview has
+    // unmapped: Hyprland gives the keys to a window as a layer holding the
+    // pointer unmaps, which would leave the dialog's grab without them
+    // (Modal).
+    readonly property bool keys: up && !Modal.overlayMapped
     // Room for the card's shadow (blur 80, 24 down) on every side.
     readonly property int margin: 112
 
@@ -39,7 +45,7 @@ PanelWindow {
 
     WlrLayershell.namespace: "isla-polkit"
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: up ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: keys ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     // For the dev frame timing (isladevframes).
     readonly property QtObject frames: stage.Window.window
@@ -48,7 +54,7 @@ PanelWindow {
 
     HyprlandFocusGrab {
         windows: [win]
-        active: win.up
+        active: win.keys
         onCleared: Polkit.cancel()
     }
 

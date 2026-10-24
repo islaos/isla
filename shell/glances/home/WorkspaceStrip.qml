@@ -8,7 +8,9 @@ import qs.ui
 
 // Numbers of the workspaces that exist on one monitor. An accent lens rides
 // a spring to the active one and carries its own copy of the digits, so any
-// digit it passes over inverts exactly where the lens covers it.
+// digit it passes over inverts exactly where the lens covers it. A
+// workspace asking for attention (Hyprland's urgent) sits on the
+// attention tint with attention digits.
 Item {
     id: strip
 
@@ -49,11 +51,18 @@ Item {
                 width: strip.cell
                 height: strip.cell
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: strip.cell / 2
+                    color: Theme.attentionTint
+                    visible: slot.modelData.urgent
+                }
+
                 Digit {
                     width: strip.cell
                     height: strip.cell
                     workspace: slot.modelData
-                    color: slot.modelData.urgent ? Theme.danger : Theme.inkDim
+                    color: slot.modelData.urgent ? Theme.attention : Theme.inkDim
                 }
 
                 MouseArea {

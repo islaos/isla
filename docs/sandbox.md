@@ -543,6 +543,36 @@ The polkit dialog's open and close the same way:
 org.example.perf:isla-polkit.cancel"` (an action may be an `isla-sandbox
 fake` command).
 
+## Workspace overview and alerts
+
+The sandbox's compositor carries the Super+grave bind, so `$S key
+super+grave` toggles the overview on the focused monitor, as does `$S qs
+ipc call isla-overview toggle` (open, close, status). Spread windows over
+workspaces on both monitors first:
+
+```bash
+for ws in 1 2 3; do for n in a b; do
+  $S hyprctl dispatch exec "[workspace $ws silent] foot -T w$ws$n"
+done; done
+$S key super+grave; $S qs ipc call isla-overview status
+```
+
+A window asks for attention when it rings the bell with foot's
+`bell.urgent` on: foot then requests activation, which Hyprland turns
+into its `urgent` event for a window that is not focused. Start one on
+another workspace and let it ring:
+
+```bash
+$S hyprctl dispatch exec "[workspace 3 silent] foot -o bell.urgent=yes -T Ring sh -c 'sleep 3; printf \"\\a\"; sleep 600'"
+```
+
+The pill flashes "Foot asks for attention" with workspace 3 on the
+attention tint; going to workspace 3, or focusing that window, clears
+it. `WINDOW=overview@DP-2 tools/perf/frame-rate.sh 3
+isla-overview.toggle:isla-overview.toggle` times the overview's open and
+close; it calls the IPC target, so the bind's own event path is cheaper
+than what it measures.
+
 ## Launcher modes
 
 The launcher's modes run `cliphist`, `wl-copy`, `wl-paste`, `bwrap` and

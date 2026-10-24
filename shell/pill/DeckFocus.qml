@@ -1,5 +1,7 @@
-// Moves the island's keys to `keys` while a deck layer is up, then back to the item that had them; a card over the scrim closes the layers.
+// The island's keys: its focus grab (which yields to the switcher and the overview, and ends them when a view starts wanting the keys), and moving the keys to `keys` while a deck layer is up, then back to the item that had them; a card over the scrim closes the layers.
 import QtQuick
+import Quickshell.Hyprland
+import qs.services.modal
 
 // A deck layer (the menu card, a bubble card, edit mode) takes the keys from
 // what had them (an app's field) and gives them back when it closes, only
@@ -12,11 +14,57 @@ import QtQuick
 QtObject {
     id: deckFocus
 
-    // The window's Deck, the item that takes the keys for the deck's
-    // layers, and the activity on screen.
+    // The island's window, its Deck, the item that takes the keys for the
+    // deck's layers, the activity on screen, whether the island wants the
+    // grab, and Keep open reopening an app (no grab meanwhile).
+    required property var window
     required property var deck
     required property Item keys
     required property Item current
+    property bool grabWanted: false
+    property bool reopening: false
+
+    // A view starting to want the keys (the launcher, the Control center
+    // opened by a bind) ends an overlay that holds them (Modal).
+    onGrabWantedChanged: if (grabWanted)
+        Modal.islandWantsKeys()
+
+    // What a click outside the island closes: the deck's layer on top,
+    // else the keyboard activity.
+    function dismiss() {
+        if (deck.dismissLayer())
+            return;
+        if (current)
+            (current as Activity).dismissRequested();
+    }
+
+    // A click anywhere outside the island ends the grab, which dismisses.
+    // It waits while an overlay (switcher, overview) is still mapped: a
+    // grab taken then loses the keyboard as the overlay unmaps (Modal).
+    readonly property HyprlandFocusGrab grab: HyprlandFocusGrab {
+        windows: [deckFocus.window]
+        active: deckFocus.grabWanted && !deckFocus.reopening && !Modal.overlayMapped
+        onCleared: deckFocus.dismiss()
+    }
+
+    // An overlay coming up takes the keyboard for good, not as one click
+    // outside would: every deck layer closes, then the view under them if
+    // it holds the grab itself (it wants the keys and is not kept open,
+    // IslaWindow's rule), so no grab comes back and takes the keys from
+    // the window the overlay picks. A banner or a kept-open app under a
+    // layer stays. A card over the scrim (covers) waits under the overlay.
+    readonly property Connections overlays: Connections {
+        target: Modal
+
+        function onOverlayShown() {
+            const view = deckFocus.current as Activity;
+            if (!deckFocus.grabWanted || view?.covers)
+                return;
+            while (deckFocus.deck.dismissLayer()) {}
+            if (view && view.keyboard && !view.keptOpen)
+                view.dismissRequested();
+        }
+    }
 
     property Item before: null
 

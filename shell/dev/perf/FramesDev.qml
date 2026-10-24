@@ -1,19 +1,20 @@
-// Dev IPC (target isladevframes): when a monitor's island window (or the switcher's or polkit's overlay) swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
+// Dev IPC (target isladevframes): when a monitor's island window (or the switcher's, the overview's or polkit's overlay) swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.overview
 import qs.services.island
 import qs.services.polkit
 import qs.switcher
 
 // `qs ipc call isladevframes start DP-2` starts recording the time of
-// every frame DP-2's island swaps (`switcher@DP-2`: the window switcher's
-// overlay there, while it is mapped; `polkit@DP-2`: the polkit dialog's);
-// `stop` stops and answers the gaps
-// between consecutive frames in ms, space separated ("" when fewer than
-// two). The swap arrives on the GUI thread, so a busy GUI thread shows as
-// late frames, which is the point. One push per frame, only between start
-// and stop.
+// every frame DP-2's island swaps (`switcher@DP-2`, `overview@DP-2`,
+// `polkit@DP-2`: the window switcher's, the overview's or the polkit
+// dialog's overlay there, while it is mapped); `stop` stops and answers
+// the gaps between consecutive frames in ms, space separated ("" when
+// fewer than two). The swap arrives on the GUI thread, so a busy GUI
+// thread shows as late frames, which is the point. One push per frame,
+// only between start and stop.
 Scope {
     id: root
 
@@ -21,10 +22,10 @@ Scope {
     readonly property int maxFrames: 14400
 
     // What is recorded: a monitor's island, or `switcher@<monitor>` or
-    // `polkit@<monitor>`, whose window exists only while the overlay is
+    // `overview@<monitor>` or `polkit@<monitor>`, whose window exists only while the overlay is
     // mapped, so it is followed.
     property string recorded: ""
-    readonly property var overlay: recorded.startsWith("switcher@") ? Switcher.overlays : recorded.startsWith("polkit@") ? Polkit.overlays : null
+    readonly property var overlay: recorded.startsWith("switcher@") ? Switcher.overlays : recorded.startsWith("overview@") ? Overview.overlays : recorded.startsWith("polkit@") ? Polkit.overlays : null
     readonly property QtObject window: recorded === "" ? null : overlay ? (overlay[recorded.substring(recorded.indexOf("@") + 1)] ?? null) : (Decks.deck(recorded)?.pos.window ?? null)
     property var times: []
 

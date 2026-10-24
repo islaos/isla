@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview), and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -49,6 +49,7 @@ import qs.apps.settings
 import qs.notifications
 import qs.dev
 import qs.glances.system
+import qs.overview
 import qs.pill
 import qs.polkit
 import qs.scrim
@@ -159,6 +160,15 @@ ShellRoot {
     }
 
     SwitcherIpc {}
+
+    // The workspace overview (Super+grave), drawn on the focused monitor.
+    Variants {
+        model: Quickshell.screens
+
+        delegate: OverviewWindow {}
+    }
+
+    OverviewIpc {}
 
     // The polkit dialog (modules.isla.polkit.enable), centred on the
     // focused monitor over every monitor's scrim.

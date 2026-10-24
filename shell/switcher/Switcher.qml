@@ -4,9 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-import qs.services.bluetooth
-import qs.services.polkit
-import qs.services.power
+import qs.services.modal
 import qs.services.state
 import qs.services.system
 import "switcher.js" as Order
@@ -75,17 +73,10 @@ Singleton {
         idle.restart();
     }
 
-    // A pairing card or the session countdown is modal (it dims the
-    // monitor and may hold the island's focus grab, which the switcher's
-    // own grab would end, and that declines the pairing or cancels the
-    // countdown), and so is a polkit request: the switcher neither arms
-    // nor shows while one is up, and one arriving ends it (below).
-    function blocked() {
-        return Pairing.current !== null || Session.action !== "" || Polkit.current !== null;
-    }
-
+    // Never over a pairing card, the session countdown or a polkit
+    // request (Modal): the switcher neither arms nor shows while one is up.
     function arm(delta) {
-        if (blocked())
+        if (Modal.up)
             return;
         const list = Order.tabOrder(WindowHistory.sorted(Hyprland.toplevels.values.filter(Order.switchable)));
         if (list.length === 0)
@@ -155,6 +146,22 @@ Singleton {
     onHoldsKeysChanged: if (!holdsKeys && pending !== null)
         flush()
 
+    // A pairing card, the countdown or a polkit request arriving while it
+    // shows, or a view a bind opens on an island: it ends, and the card or
+    // view takes the keyboard once the overlay has let it go.
+    Connections {
+        target: Modal
+
+        function onUpChanged() {
+            if (Modal.up)
+                root.cancel();
+        }
+
+        function onIslandKeys() {
+            root.cancel();
+        }
+    }
+
     // A window closed while armed: it leaves the list, the selection stays
     // on the same window when it can.
     function prune() {
@@ -180,15 +187,6 @@ Singleton {
             commit();
         else if (name === "cancel")
             cancel();
-    }
-
-    Connections {
-        target: Polkit
-
-        function onCurrentChanged() {
-            if (Polkit.current !== null)
-                root.cancel();
-        }
     }
 
     Connections {
@@ -231,7 +229,7 @@ Singleton {
         // A card that arrived during the show delay wins: the switcher
         // ends instead of taking the keyboard over it.
         onTriggered: {
-            if (root.armed && !root.blocked())
+            if (root.armed && !Modal.up)
                 root.shown = true;
             else
                 root.cancel();

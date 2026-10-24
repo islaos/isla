@@ -186,4 +186,6 @@ QtObject {
     readonly property string formatText: String.fromCodePoint(0xF0284)
     readonly property string eraser: String.fromCodePoint(0xF01FE)
     readonly property string snowflake: String.fromCodePoint(0xF0717)
+    // The workspace overview (overview/).
+    readonly property string grid: String.fromCodePoint(0xF0570)
 }

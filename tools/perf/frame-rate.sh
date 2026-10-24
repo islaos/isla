@@ -10,8 +10,9 @@
 #   glanceNext:glancePrev, a page to the next glance and back; a running
 #   timer gives the carousel that second glance). Each call is measured on
 #   its own: the island of MONITOR (default DP-2, focused first) records
-#   its frames for 1.5 s from the call, or WINDOW's (switcher@DP-2: the
-#   window switcher's overlay, while it is mapped). Needs a sandbox started with
+#   its frames for 1.5 s from the call, or WINDOW's (switcher@DP-2,
+#   overview@DP-2: the window switcher's or the workspace overview's
+#   overlay, while it is mapped). Needs a sandbox started with
 #   ISLA_DEV=1 (isladevframes, isladevtimer). Prints per call, over the
 #   rounds:
 #     toggleHome 236 fps, worst 9 ms, late 1.0, busy 31%  ...

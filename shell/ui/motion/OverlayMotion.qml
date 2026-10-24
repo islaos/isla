@@ -17,6 +17,10 @@ QtObject {
     readonly property real scale: Theme.reducedMotion ? 1 : grow.value
     readonly property real opacity: Theme.reducedMotion ? plain : fade.value
     readonly property bool visible: shown || opacity > 0.001
+    // Shown and at rest: the springs have reached their targets and
+    // stopped (not merely not started yet, as in the turn that opens).
+    // Under reduced motion they snap, so at once.
+    readonly property bool settled: shown && !grow.moving && !fade.moving && grow.value > 0.999 && fade.value > 0.999
 
     onShownChanged: {
         if (shown && fade.value < 0.001) {

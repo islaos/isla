@@ -1,4 +1,4 @@
-// The scrim behind a card or overlay outside the island (the pairing card, the window switcher): its monitor dims, and a click on it reaches no window behind.
+// The scrim behind a card or overlay outside the island (the pairing card, the window switcher, the workspace overview): its monitor dims, and a click on it reaches no window behind.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland

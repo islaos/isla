@@ -129,25 +129,15 @@ PanelWindow {
         })
     WlrLayershell.keyboardFocus: keepOpen.reopening ? WlrKeyboardFocus.None : wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    // A click anywhere outside the island ends the grab, which closes the
-    // deck's layer on top, else the keyboard activity; Esc and launching
-    // close it from the inside. An app kept open (KeepOpen) drops the grab:
-    // a click outside reaches the window behind and leaves the app up, and
-    // a click back on the island (focus on demand) gives it the keys again.
-    // A deck layer over a kept app still takes the grab, so an outside click
-    // closes that layer and the app stays.
+    // A click anywhere outside the island ends the grab (DeckFocus), which
+    // closes the deck's layer on top, else the keyboard activity; Esc and
+    // launching close it from the inside. An app kept open (KeepOpen) drops
+    // the grab: a click outside reaches the window behind and leaves the app
+    // up, and a click back on the island (focus on demand) gives it the keys
+    // again. A deck layer over a kept app still takes the grab, so an
+    // outside click closes that layer and the app stays.
     readonly property bool keptOpen: current !== null && current.keptOpen
     readonly property bool grabWanted: wantsKeyboard && (!keptOpen || deck.wantsKeyboard)
-    HyprlandFocusGrab {
-        windows: [win]
-        active: win.grabWanted && !keepOpen.reopening
-        onCleared: {
-            if (deck.dismissLayer())
-                return;
-            if (win.current)
-                win.current.dismissRequested();
-        }
-    }
 
     // Everything the island draws, at the interface size: laid out in 100%
     // pixels and scaled as one, so the pill's shape, springs and input
@@ -392,9 +382,12 @@ PanelWindow {
     }
 
     DeckFocus {
+        window: win
         deck: deck
         keys: keys
         current: win.current
+        grabWanted: win.grabWanted
+        reopening: keepOpen.reopening
     }
 
     // The IPC's toggleKeepOpen: false when nothing on screen can be kept open.

@@ -23,6 +23,8 @@ not "Pin Expanded Pill"), except the product names.
 |panel|what a click on Home (or Super+I) opens: the hub, with every glance and app|
 |rest|the pill when nothing is happening ("Return to rest after")|
 |window switcher|the Alt+Tab overlay: the open windows by recency, grouped per workspace; its head reads "Workspace {n}" and "Tab next, Shift+Tab back, Esc cancel. Release Alt to switch."; the windows Super+D minimized come last, in a group labelled "Minimized", and choosing one brings it back to the current workspace|
+|workspace overview|the Super+grave overlay: every workspace of every monitor at once, one section per monitor, each workspace a miniature of its windows; its head reads "Workspaces" and "Drag a window onto a workspace to move it."; each monitor's workspace on screen wears the accent ring, so two monitors show two rings; a workspace asking for attention keeps its `inkDim` label and gets the attention dot, as in the window switcher|
+|asks for attention|a window that wants the user (Hyprland's urgent): its workspace wears the attention tint in the pill's strip, and the workspace flash reads "{App} asks for attention" (the window's title when it has no app id, else "A window asks for attention"); focusing the window or its workspace clears it|
 
 ## Glances
 

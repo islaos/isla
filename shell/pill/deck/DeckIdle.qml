@@ -1,5 +1,6 @@
 // The deck's timers: the idle return to rest (with its guards), the optional hover expansion and the workspace flash.
 import QtQuick
+import qs.services.attention
 import qs.services.state
 
 // SPEC 3.1: the idle timer runs only while every guard holds, restarts
@@ -10,7 +11,9 @@ import qs.services.state
 // flashes the strip and clock for 1.2 s (held while hovered or pressed),
 // unless a view, a bubble card or a temporary glance is up or workspaces
 // are already on screen; from another glance Home flashes in its place
-// and the glance comes back, crossfading 220 ms each way.
+// and the glance comes back, crossfading 220 ms each way. A window asking
+// for attention on this monitor (Attention) flashes too, even with the
+// strip on screen: the flash names who asks.
 Item {
     id: idle
 
@@ -60,12 +63,20 @@ Item {
             d.say("Workspace " + ws.id);
     }
 
-    function show() {
+    // A window on this monitor asks for attention.
+    function alert(toplevel) {
+        show(true);
+        deck.say(Attention.phrase(toplevel));
+    }
+
+    // `named`: the flash names a window asking for attention, which no
+    // other form shows.
+    function show(named) {
         const d = deck;
         if (d.busy || !d.current || d.current.kind === "temp")
             return;
         const home = d.currentKey === "home";
-        if (home && stripShown(d.awake.target === 1 ? d.upper : "rest"))
+        if (home && !named && stripShown(d.awake.target === 1 ? d.upper : "rest"))
             return;
         if (!home) {
             flashBack = d.currentKey;
@@ -146,6 +157,16 @@ Item {
 
         function onActiveWorkspaceChanged() {
             idle.flash();
+        }
+    }
+
+    Connections {
+        target: Attention
+
+        function onRaised(toplevel) {
+            const ws = toplevel.workspace;
+            if (ws !== null && ws.monitor === idle.deck.monitor)
+                idle.alert(toplevel);
         }
     }
 

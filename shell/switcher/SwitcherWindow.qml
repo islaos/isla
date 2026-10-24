@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.services.island
+import qs.services.modal
 import qs.services.state
 import qs.ui.motion
 
@@ -33,9 +34,14 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: motion.visible
-    // Faded out: the switcher drops its list (Switcher.hidden).
-    onVisibleChanged: if (!visible && here)
-        Switcher.hidden()
+    // Faded out: the switcher drops its list (Switcher.hidden). While
+    // mapped a card waits to take the keyboard (Modal.mapOverlay).
+    onVisibleChanged: {
+        Modal.mapOverlay(win, visible);
+        if (!visible && here)
+            Switcher.hidden();
+    }
+    Component.onDestruction: Modal.mapOverlay(win, false)
     mask: Region {
         item: win.up ? card : null
     }

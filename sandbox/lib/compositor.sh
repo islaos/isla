@@ -48,15 +48,16 @@ xwayland {
     enabled = false
 }
 
-# Same as the real config: the island, the scrim, Annotate's drawing layer
-# and the window switcher animate themselves, and the scrim and the
-# drawing layer stay under the island.
+# Same as the real config: the island, the scrim, Annotate's drawing layer,
+# the window switcher and the workspace overview animate themselves, and
+# the scrim and the drawing layer stay under the island.
 layerrule = match:namespace ^isla$, no_anim on
 layerrule = match:namespace ^isla-scrim$, no_anim on
 layerrule = match:namespace ^isla-scrim$, order 1
 layerrule = match:namespace ^isla-annotate$, no_anim on
 layerrule = match:namespace ^isla-annotate$, order 1
 layerrule = match:namespace ^isla-switcher$, no_anim on
+layerrule = match:namespace ^isla-overview$, no_anim on
 
 # Same as the real config: Alt+Tab drives the window switcher through
 # custom events, Alt's release through a transparent release bind
@@ -67,6 +68,10 @@ bindrtn = ALT, ALT_L, event, isla-switcher commit
 bindrtn = ALT SHIFT, ALT_L, event, isla-switcher commit
 bindrtn = ALT, ALT_R, event, isla-switcher commit
 bindrtn = ALT SHIFT, ALT_R, event, isla-switcher commit
+
+# Same as the real config: Super+grave toggles the workspace overview
+# through a custom event.
+bind = SUPER, grave, event, isla-overview toggle
 EOF
 }
 

@@ -1,9 +1,11 @@
 pragma ComponentBehavior: Bound
 
-// Home's row: the resting pill crossfading into its upper layer (expanded or workspace flash) as the deck wakes.
+// Home's row: the resting pill crossfading into its upper layer (expanded or workspace flash, with who asks for attention) as the deck wakes.
 import QtQuick
 import QtQuick.Effects
+import Quickshell.Widgets
 import qs.glances.kit
+import qs.services.attention
 import qs.services.state
 import qs.services.system
 
@@ -103,7 +105,57 @@ GlanceRow {
             }
 
             ClockText {}
+
+            // A window on this monitor asks for attention (Attention): its
+            // app icon 14 and "{App} asks for attention", 8 apart.
+            Row {
+                id: alert
+
+                readonly property var window: row.monitor ? Attention.on(row.monitor) : null
+                readonly property var named: Attention.named(window)
+
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 8
+                visible: window !== null
+
+                IconImage {
+                    anchors.verticalCenter: parent.verticalCenter
+                    implicitSize: 14
+                    backer.sourceSize.width: actualSize * Theme.ui
+                    backer.sourceSize.height: actualSize * Theme.ui
+                    source: alert.named.icon
+                    visible: alert.named.icon !== ""
+                    asynchronous: true
+                }
+
+                // A window title standing in for its app may be long: the
+                // name stops at 200 px and ends in an ellipsis, and "asks
+                // for attention" always shows after it, a space apart.
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 3
+
+                    AlertText {
+                        width: Math.min(implicitWidth, 200)
+                        text: Attention.name(alert.window)
+                        elide: Text.ElideRight
+                    }
+
+                    AlertText {
+                        text: "asks for attention"
+                    }
+                }
+            }
         }
+    }
+
+    // The alert's words: the name is the window's own, so never markup.
+    component AlertText: Text {
+        textFormat: Text.PlainText
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(12)
+        color: Theme.attention
+        renderType: Theme.textRendering
     }
 
     // One form, centred, at `level` (0 hidden, 1 shown): eased opacity,

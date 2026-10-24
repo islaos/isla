@@ -136,6 +136,10 @@ QtObject {
     readonly property string monitorOff: String.fromCodePoint(0xF0D90)
     // Appearance (appearance/): where the palette's colors come from.
     readonly property string palette: String.fromCodePoint(0xF03D8)
+    // The Wallpaper page: a random wallpaper, and Browse Wallhaven (hidden
+    // until Noctalia is removed).
+    readonly property string shuffle: String.fromCodePoint(0xF049D)
+    readonly property string imageSearch: String.fromCodePoint(0xF0977)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
     // The System glance (glances/system): `chip` is System itself, the

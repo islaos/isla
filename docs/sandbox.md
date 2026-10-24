@@ -439,6 +439,24 @@ $S qs ipc call isla-theme source wallpaper
 $S qs ipc call isla-theme open               # the Control center's Appearance page
 ```
 
+## The wallpaper
+
+Isla's wallpaper layer and the Wallpaper page's picks run only with
+`ISLA_WALLPAPER=1` (passed on like any `ISLA_*`). The sandbox's
+`~/Pictures/wallpapers` is the real one (HOME is shared), read only; the
+picks land in the sandbox's state.json. Thumbnails come from Isla Files'
+core into the sandbox's `$XDG_CACHE_HOME/thumbnails`.
+
+```bash
+export ISLA_WALLPAPER=1 ISLA_PALETTE_WRITER=1
+eval "$(isla-sandbox start <checkout>/shell)"
+$S qs ipc call isla-wallpaper open           # the Wallpaper and theme page
+$S qs ipc call isla-wallpaper next DP-2      # only DP-2 changes
+$S qs ipc call isla-wallpaper random ""      # every output
+$S qs ipc call isla-wallpaper status         # {"enabled":true,"DP-2":"...","DP-4":"..."}
+$S shot DP-4 dp4.png
+```
+
 ## Comparing the gestures with their mock
 
 `tools/gestures/` drives the sandbox through the scenes of the gestures mock

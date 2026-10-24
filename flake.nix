@@ -63,6 +63,9 @@
           # Isla's C++ QML modules outside Quickshell's build (Isla.Graph):
           # on nixpkgs-isla's stock Qt, away from the patched scope's rebuilds.
           isla-native = isla.pkgs.callPackage ./packages/isla-native { };
+          # WebP and other image plugins for the wallpaper layer: the stock
+          # Qt's, on the very qtbase Isla's scope runs (binary cache only).
+          qtimageformats = isla.pkgs.qt6.qtimageformats;
           # The web views' Qt (packages/qtwebengine-vsync): the patched
           # QtWebEngine, the Quickshell that loads it with Isla's native QML
           # types (packages/isla-motion) and the dictionaries it converts.

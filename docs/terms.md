@@ -170,11 +170,13 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Appearance|the Control center page (`isla-theme open`, the Dark mode tile's chevron) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while Noctalia does|
+|Appearance|the Control center page (`isla-theme open`, the Wallpaper page's settings button) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while Noctalia does|
 |Colors from|where the palette comes from: Wallpaper, Built-in, Community, Custom; lines "Generated from the wallpaper with matugen", "Isla, {palette}", "Community palette {palette}", "Your file, ~/.config/isla/palette.json"; "Noctalia, through colors.json" while Noctalia writes it|
 |Scheme|matugen's scheme for the wallpaper: Tonal spot, Vibrant, Monochrome|
 |Palette|the built-in (Laguna, ADW) or community palette chosen|
 |Recolor apps with the palette|the group of switches: Hyprland borders, Isla, GTK and libadwaita, Ghostty, Qt, btop, kitty, Helix|
+|Wallpaper and theme, Previous, Next, Random, Both monitors (All monitors past two), {folder}, {n} images|the Wallpaper page (Super+Shift+W, `isla-wallpaper open`); Browse Wallhaven waits for Noctalia's removal. The Display page's row line: {wallpaper}, "{wallpaper}, accent from the wallpaper", or "Noctalia draws it"|
+|Put images in {folder} to choose them here.; Noctalia draws the wallpaper while it runs. Isla takes it over with modules.isla.wallpaper.enable.|the Wallpaper page's empty and off states|
 |No wallpaper yet: pick one and its colors follow; matugen could not read this image; No file yet: create ~/.config/isla/palette.json (see docs/themes.md); {palette} is not in Noctalia's cache; {palette} has no light palette; {palette} misses colors: {roles}|the palette's errors|
 
 ## Settings rows

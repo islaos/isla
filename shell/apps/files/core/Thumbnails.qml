@@ -43,6 +43,12 @@ Scope {
         return "";
     }
 
+    // Whether `entry`'s thumbnail is known: made, or failed for good
+    // (thumbFor then answers "" for ever).
+    function settled(entry) {
+        return thumbs[entry.path + "|" + entry.mtime] !== undefined;
+    }
+
     // A `thumb` event: the core made the thumbnail of `message.path`.
     function arrived(message) {
         const queued = thumbQueue[message.path];

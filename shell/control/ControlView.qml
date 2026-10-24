@@ -14,6 +14,7 @@ import qs.pill
 import qs.services.bluetooth
 import qs.services.island
 import qs.services.state
+import qs.wallpaper
 
 // HANDOFF "Control center screen". `pages` maps a page name to its
 // component; ControlCenter.open(deck, page) brings the screen up at one
@@ -37,7 +38,8 @@ Activity {
             bluetooth: bluetoothPage,
             power: powerPage,
             display: displayPage,
-            appearance: appearancePage
+            appearance: appearancePage,
+            wallpaper: wallpaperPage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -185,6 +187,14 @@ Activity {
         id: appearancePage
 
         AppearancePage {
+            view: view
+        }
+    }
+
+    Component {
+        id: wallpaperPage
+
+        WallpaperPage {
             view: view
         }
     }

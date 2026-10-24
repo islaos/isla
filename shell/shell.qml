@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -54,6 +54,8 @@ import qs.services.display
 import qs.services.palette
 import qs.services.power
 import qs.switcher
+import qs.services.wallpaper
+import qs.wallpaper
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -85,6 +87,18 @@ ShellRoot {
         active: Quickshell.env("ISLA_DEV") === "1"
 
         DevHooks {}
+    }
+
+    // Each output's wallpaper, only while Isla draws it (Noctalia does
+    // until modules.isla.wallpaper.enable).
+    LazyLoader {
+        active: Wallpaper.enabled
+
+        Variants {
+            model: Quickshell.screens
+
+            delegate: WallpaperLayer {}
+        }
     }
 
     Variants {
@@ -136,4 +150,7 @@ ShellRoot {
 
     // Light and dark, the palette and the Appearance page.
     ThemeIpc {}
+
+    // The Wallpaper page and the wallpaper of each output.
+    WallpaperIpc {}
 }

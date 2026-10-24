@@ -190,6 +190,9 @@ let
   # glance's graphs), on the shell's QML import path (packages/isla-native
   # says why they are not built into Quickshell).
   islaNative = islaPackages.isla-native;
+  # Qt's image plugins beyond qtbase's (WebP, TIFF, ...) for the wallpaper
+  # layer, on the service's QT_PLUGIN_PATH.
+  islaImageFormats = islaPackages.qtimageformats;
   # The calendar signs in through GNOME Online Accounts (goa-daemon) and
   # its Online Accounts panel. A GNOME system already has both; elsewhere
   # (Hyprland) Isla brings them, the panel alone of gnome-control-center
@@ -238,6 +241,11 @@ in
       instead of noctalia-colors.conf, so the borders survive a Hyprland
       restart. Templates turned on in Noctalia's own Settings window land in
       its settings.toml, outside Nix: turn them off there'';
+    wallpaper.enable = lib.mkEnableOption ''
+      Isla's wallpaper: a background layer per output, the Wallpaper page
+      (Super+Shift+W) and, with the palette writer on its Wallpaper source,
+      the palette following it. Off while Noctalia draws the wallpaper; this
+      also turns Noctalia's off, so two layers never draw at once'';
   };
 
   config = lib.mkIf cfg.enable {
@@ -438,6 +446,8 @@ in
       };
       # The island owns org.freedesktop.Notifications (banners, history).
       notification.enable_daemon = false;
+      # Isla draws the wallpaper itself (wallpaper.enable).
+      wallpaper.enabled = lib.mkIf cfg.wallpaper.enable false;
     };
 
     # The island shell: an Apple Dynamic Island style pill at the top center
@@ -501,9 +511,11 @@ in
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
+      "QT_PLUGIN_PATH=${islaImageFormats}/${pkgs.qt6.qtbase.qtPluginPrefix}"
       "ISLA_EMOJI_TEST=${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
     ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
+    ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and
@@ -544,14 +556,19 @@ in
 
     # The island's binds and window rules, after the host's own config so
     # they land in the same submap as the rest of its binds.
-    # With the palette writer, Super+Shift+T is Isla's light and dark toggle
-    # (replacing the host's Noctalia bind).
+    # With the palette writer, Super+Shift+T is Isla's light and dark toggle;
+    # with the wallpaper, Super+Shift+W its page (replacing Noctalia's binds).
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter (
       builtins.readFile ./hyprland.conf
       + lib.optionalString cfg.palette.enable ''
         # Light and dark through Isla's palette writer (isla-theme IPC).
         unbind = $mainMod SHIFT, T
         bind = $mainMod SHIFT, T, exec, qs -c isla ipc call isla-theme toggle
+      ''
+      + lib.optionalString cfg.wallpaper.enable ''
+        # The Wallpaper page (replacing the host's Noctalia wallpaper panel).
+        unbind = $mainMod SHIFT, W
+        bind = $mainMod SHIFT, W, exec, qs -c isla ipc call isla-wallpaper open
       ''
     );
   };

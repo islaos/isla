@@ -93,6 +93,12 @@ Singleton {
         return thumbnails.thumbFor(entry, size);
     }
 
+    // Whether thumbFor's answer for `entry` is final ("" then means none
+    // can be made).
+    function thumbSettled(entry) {
+        return thumbnails.settled(entry);
+    }
+
     function fileUrl(path) {
         return Format.fileUrl(path);
     }

@@ -23,7 +23,7 @@ recolored apps all take it. Noctalia writes it today. With the Home Manager
 option `modules.isla.palette.enable` (off by default, since two writers
 must never run at once) Isla writes it instead
 (`shell/services/palette/`), and the Control center's Appearance page (`qs -c isla ipc call
-isla-theme open`, or the Control center's Dark mode chevron) sets it. Off,
+isla-theme open`, or the Wallpaper page's settings button) sets it. Off,
 the page shows `colors.json` read only.
 
 - **Mode:** state.json `paletteMode` (`light`, `dark`). Super+Shift+T
@@ -34,8 +34,9 @@ the page shows `colors.json` read only.
 - **Colors from** (`paletteSource`):
   - `wallpaper`: `matugen image <paletteImage> --json hex` with the
     `paletteScheme` (`tonal-spot`, `vibrant`, `monochrome`); one run gives
-    both modes and its base16 set gives the terminal colors. `isla-theme
-    image <path>` sets the image.
+    both modes and its base16 set gives the terminal colors. Every
+    wallpaper change (the Wallpaper page, `isla-wallpaper`) sets the image,
+    as does `isla-theme image <path>`.
   - `builtin`: Laguna (Isla's brand) or ADW (GNOME's Adwaita, ported),
     `paletteBuiltin` (`shell/services/palette/palettes.js`).
   - `community`: the palettes Noctalia already cached in

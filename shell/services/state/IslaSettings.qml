@@ -89,4 +89,9 @@ JsonAdapter {
     property string paletteScheme: "tonal-spot"
     property string paletteImage: ""
     property var paletteTargets: ({})
+    // The wallpaper Isla draws once it owns it (modules.isla.wallpaper.enable,
+    // services/wallpaper): the folder it picks from ("" for
+    // ~/Pictures/wallpapers) and the image of each output ({name: path}).
+    property string wallpaperDir: ""
+    property var wallpapers: ({})
 }

@@ -2,15 +2,17 @@
 import QtQuick
 import qs.control.parts
 import qs.services.display
+import qs.services.palette
 import qs.services.state
+import qs.services.wallpaper
 
-// HANDOFF "Slice 5" group 3. Wallpaper and theme opens Island settings
-// (Appearance) until the Wallpaper and theme card lands (slice 9):
-// openWallpaper() is the one place that changes, and the row gets the
-// wallpaper's name as its line then. Turn off monitors closes the island
-// and blanks every monitor; any key or pointer motion wakes them. More
-// settings ("Scale, refresh rate, arrangement") joins with the
-// Settings app (slice 15). Keyboard stops: the two rows.
+// HANDOFF "Slice 5" group 3. Wallpaper and theme opens the Control
+// center's Wallpaper page (back returns here); its line names the
+// wallpaper, and says the accent follows it when the palette comes from
+// it. Turn off monitors closes the island and blanks every monitor; any
+// key or pointer motion wakes them. More settings ("Scale, refresh rate,
+// arrangement") joins with the Settings app (slice 15). Keyboard stops:
+// the two rows.
 Group {
     id: group
 
@@ -20,6 +22,16 @@ Group {
 
     readonly property int stops: 2
 
+    // "Recife", "Recife, accent from the wallpaper", or who draws it.
+    readonly property string wallpaperLine: {
+        if (!Wallpaper.enabled)
+            return "Noctalia draws it";
+        const path = Wallpaper.pathFor(Wallpaper.outputs[0] ?? "");
+        const name = path.split("/").pop().replace(/\.[^.]+$/, "");
+        const accent = ThemePalette.writer && ThemePalette.source === "wallpaper";
+        return name === "" ? "" : accent ? name + ", accent from the wallpaper" : name;
+    }
+
     function activate(i) {
         if (i === 0)
             openWallpaper();
@@ -27,10 +39,8 @@ Group {
             monitorsOff();
     }
 
-    // From the Control center, so the settings' back returns here.
     function openWallpaper() {
-        const d = view.deck;
-        d.hub.run(() => d.openScreen("settings"), "control");
+        view.go("wallpaper");
     }
 
     function monitorsOff() {
@@ -41,6 +51,7 @@ Group {
     ListRow {
         glyph: Theme.glyph.image
         title: "Wallpaper and theme"
+        sub: group.wallpaperLine
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0
         onClicked: group.openWallpaper()

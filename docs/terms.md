@@ -179,6 +179,21 @@ not "Pin Expanded Pill"), except the product names.
 |Pinned, 2 min ago; Image, 1280 x 720 PNG|a clipboard row's line and an image's title|
 |Enter paste, Delete remove; 200 items. Copies that apps mark as passwords are skipped.|clipboard mode's footer: the keys beside Clear history, the sentence on a line under them; only copies with the password hint (x-kde-passwordManagerHint) are skipped, never claimed for every password manager|
 |Copy something and it shows here.; Nothing copied matches "{q}".|clipboard mode's empty states|
+|Annotate the screen; Draw over the frozen screen, then copy (Super+Shift+D)|the launcher's result that opens Annotate|
+
+## Annotate
+
+|Term|Use|
+|---|---|
+|Annotate the screen|the toolbar the pill becomes (Super+Shift+D), its name for screen readers|
+|Pen, Highlighter, Arrow, Box, Text, Eraser|the tools; the Eraser takes whole strokes|
+|Coral, Blue, Green, White|the ink colors' names for screen readers|
+|Freeze the screen|the snowflake: the screen copied once and drawn under the strokes, inside a 3 px accent frame; off, the strokes go over the live screen|
+|Undo, Copy, Copied, Done|Undo takes the last stroke away; Copy copies the image and says Copied for a moment; Done copies it, saves it to Pictures/Screenshots and closes|
+|Annotate|the screenshot notification's button: the shot opens under the toolbar|
+|Annotated screenshot; Copied, and saved to Pictures/Screenshots|Done's notification, with Open and Folder like a screenshot's|
+|The annotated screenshot was not saved|the notification when the image could not be written, with the reason|
+|Annotate is unavailable|the island's note for a moment when Isla.Ink did not load|
 
 ## Appearance and palette
 

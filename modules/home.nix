@@ -36,8 +36,9 @@ let
 
   # GNOME-style screenshots: the screen freezes, a drag picks a region or a
   # click picks a window (`area`), the shot is copied and saved to
-  # ~/Pictures/Screenshots, and the island shows it with Edit (satty, to
-  # annotate and crop) and Folder buttons; a click on it opens the image.
+  # ~/Pictures/Screenshots, and the island shows it with Annotate (Isla's
+  # own toolbar over the shot), Edit (satty, to crop) and Folder buttons;
+  # a click on it opens the image.
   # Mode: area (default), output (the monitor under the cursor), active.
   screenshot = pkgs.writeShellApplication {
     name = "isla-screenshot";
@@ -59,10 +60,11 @@ let
       grimblast "''${freeze[@]}" copysave "$mode" "$file" >/dev/null || exit 0
       action=$(notify-send --app-name=Screenshot --icon="$file" \
         --hint="string:image-path:$file" \
-        --action=default=Open --action=edit=Edit --action=folder=Folder \
+        --action=default=Open --action=annotate=Annotate --action=edit=Edit --action=folder=Folder \
         --wait "Screenshot captured" "Copied, and saved to Pictures/Screenshots") || exit 0
       case "$action" in
         default) xdg-open "$file" ;;
+        annotate) ${quickshellWebEngine}/bin/qs -c isla ipc call isla-annotate file "$file" ;;
         edit) satty --filename "$file" --output-filename "$file" --copy-command wl-copy --early-exit ;;
         folder) xdg-open "$dir" ;;
       esac

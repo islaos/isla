@@ -16,6 +16,9 @@
 //   hold [MODS]        keep modifiers down (ctrl, ctrl+shift, ralt for the
 //                      right Alt) for the keys, clicks and drags that follow;
 //                      none (default) lets go
+//   drag HZ W H X1 Y1 X2 Y2 ...
+//                      left button down at the first point, to each next
+//                      point at HZ motion events a second, up at the last
 #define _GNU_SOURCE
 #include <linux/input-event-codes.h>
 #include <stdio.h>
@@ -261,6 +264,42 @@ static void button(uint32_t code, int pressed) {
     zwlr_virtual_pointer_v1_frame(pointer);
 }
 
+// A drag along a path at a pointer's report rate: each motion is sent at
+// once (flushed), 1/HZ after the previous one.
+static const char *drag(char *rest) {
+    unsigned hz, w, h, x, y;
+    int used = 0;
+    if (!rest || sscanf(rest, "%u %u %u%n", &hz, &w, &h, &used) != 3 || hz == 0 || hz > 2000)
+        return "usage: drag HZ W H X1 Y1 X2 Y2 ...";
+    rest += used;
+    struct wl_display *display = wl_proxy_get_display((struct wl_proxy *)pointer);
+    const long step = 1000000000L / hz;
+    int points = 0;
+    const char *error = NULL;
+    while (sscanf(rest, "%u %u%n", &x, &y, &used) == 2) {
+        rest += used;
+        if (x > w || y > h) {
+            error = "a point lies outside the layout";
+            break;
+        }
+        if (points > 0) {
+            struct timespec pause = {step / 1000000000L, step % 1000000000L};
+            nanosleep(&pause, NULL);
+        }
+        zwlr_virtual_pointer_v1_motion_absolute(pointer, now_ms(), x, y, w, h);
+        zwlr_virtual_pointer_v1_frame(pointer);
+        if (points == 0)
+            button(BTN_LEFT, 1);
+        wl_display_flush(display);
+        points++;
+    }
+    if (points > 0)
+        button(BTN_LEFT, 0);
+    if (!error && points < 2)
+        error = "usage: drag HZ W H X1 Y1 X2 Y2 ...";
+    return error;
+}
+
 static const char *run(char *line) {
     char *rest = NULL, *cmd = strtok_r(line, " ", &rest);
     uint32_t code;
@@ -298,6 +337,8 @@ static const char *run(char *line) {
         return key_state(rest, strcmp(cmd, "keydown") == 0);
     } else if (strcmp(cmd, "type") == 0) {
         return type_text(rest ? rest : "");
+    } else if (strcmp(cmd, "drag") == 0) {
+        return drag(rest);
     } else if (strcmp(cmd, "hold") == 0) {
         return hold_mods(rest);
     } else {

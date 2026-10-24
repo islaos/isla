@@ -49,7 +49,7 @@ make_sandbox_dir() {
   # Short path: Hyprland's socket path must fit in sun_path (108 bytes).
   sandbox=$(mktemp -d /tmp/isla-XXXXXX)
   mkdir -m 700 "$sandbox/r"
-  mkdir -p "$sandbox/config" "$sandbox/state" "$sandbox/cache" "$sandbox/data" "$sandbox/cameras"
+  mkdir -p "$sandbox/config" "$sandbox/state" "$sandbox/cache" "$sandbox/data" "$sandbox/cameras" "$sandbox/pictures" "$sandbox/videos"
   echo "$start_config" >"$sandbox/configdir"
   echo "$1" >"$sandbox/quickshell"
 }
@@ -62,7 +62,7 @@ write_env() {
   # spell checking dictionaries give way to the checkout's (default.nix).
   # The bus and audio addresses and config dirs are the sandbox's own or
   # the defaults (which resolve inside the sandbox's XDG dirs).
-  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR)='
+  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|XDG_(PICTURES|VIDEOS)_DIR|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR)='
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:
@@ -73,6 +73,10 @@ write_env() {
   # sandbox's stand-in devices (fakes/inuse.sh), never the host's.
   printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" \
     "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras"
+  # Shots and recordings (Annotate's Done, isla-screenshot, the recorder)
+  # land in the sandbox's own folders, never the shared $HOME's; --env
+  # comes after and may point them elsewhere.
+  printf '%s\0' "XDG_PICTURES_DIR=$dir/pictures" "XDG_VIDEOS_DIR=$dir/videos"
   # Tailscale reads the fake tailscaled (fakes/tailscaled.py) with the
   # fakes; without them isla-system finds no socket inside the sandbox and
   # never falls back to the host's.

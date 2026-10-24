@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import qs.annotate
 import qs.apps.calendar
 import qs.apps.discord
 import qs.apps.files
@@ -227,8 +228,8 @@ PanelWindow {
                 // settings, Control center) 50, notification banner 90, Spotify, the web apps,
                 // Files, Calendar and Settings 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
-                // the session countdown 105 and the Bluetooth pairing card
-                // 110 (over anything open).
+                // the Annotate toolbar 104, the session countdown 105 and
+                // the Bluetooth pairing card 110 (over anything open).
 
                 GlancePager {
                     id: pager
@@ -356,6 +357,10 @@ PanelWindow {
                 // The countdown before Log out, Restart and Shut down
                 // (services/power/Session) on the monitor it was asked on.
                 SessionView {}
+
+                // Annotate's toolbar (Super+Shift+D, isla-annotate) and,
+                // while it runs, its drawing layer over this monitor.
+                AnnotateView { screenName: win.modelData.name }
 
                 // The Bluetooth pairing card, asked by isla-system's agent
                 // (services/bluetooth/Pairing) on the monitor that had the

@@ -1,0 +1,133 @@
+pragma ComponentBehavior: Bound
+
+// Annotate's toolbar in the pill: Pen, Highlighter, Arrow, Box, Text and Eraser, the four ink colors, Freeze the screen, Undo, Copy and Done.
+import QtQuick
+import qs.control.parts
+import qs.services.annotate
+import qs.services.state
+
+// HANDOFF "Beyond Noctalia", Annotate (the concept's `.ann`): 52 high,
+// padding 0 8 0 12, items 4 apart; separators 8 clear on each side; the
+// colors 4 in from their slots; Copy and Done 4 further apart. Nothing
+// takes a click while Copy or Done flatten (`busy`), without dimming for
+// that blink. Copy says Copied for a moment in the same width. Every
+// click also tells the drawing layer to take the keyboard back (`use`),
+// once the button is let go, so the focus never moves between a press
+// and its release.
+Row {
+    id: bar
+
+    readonly property bool busy: Annotate.phase !== "drawing"
+    readonly property var tools: [["pen", Theme.glyph.pen, "Pen"], ["marker", Theme.glyph.marker, "Highlighter"], ["arrow", Theme.glyph.arrowTopRight, "Arrow"], ["box", Theme.glyph.rectangleOutline, "Box"], ["text", Theme.glyph.formatText, "Text"], ["eraser", Theme.glyph.eraser, "Eraser"]]
+
+    function use(action) {
+        action();
+        Annotate.toolbarUsed();
+    }
+
+    height: 52
+    leftPadding: 12
+    enabled: !busy
+    rightPadding: 8
+    spacing: 4
+
+    Accessible.role: Accessible.ToolBar
+    Accessible.name: "Annotate the screen"
+
+    Repeater {
+        model: bar.tools
+
+        ToolButton {
+            required property var modelData
+
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: modelData[1]
+            label: modelData[2]
+            on: Annotate.tool === modelData[0]
+            onClicked: bar.use(() => Annotate.setTool(modelData[0]))
+        }
+    }
+
+    Divider {
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    Repeater {
+        model: Annotate.colors.length
+
+        ColorDot {
+            required property int index
+
+            anchors.verticalCenter: parent.verticalCenter
+            tint: Annotate.colors[index]
+            label: Annotate.colorNames[index]
+            on: Annotate.color === index
+            onClicked: bar.use(() => Annotate.setColor(index))
+        }
+    }
+
+    Divider {
+        anchors.verticalCenter: parent.verticalCenter
+    }
+
+    ToolButton {
+        anchors.verticalCenter: parent.verticalCenter
+        glyph: Theme.glyph.snowflake
+        label: "Freeze the screen"
+        on: Annotate.frozen
+        available: Annotate.file === ""
+        onClicked: bar.use(Annotate.toggleFreeze)
+    }
+
+    RoundButton {
+        anchors.verticalCenter: parent.verticalCenter
+        glyph: Theme.glyph.undo
+        label: "Undo"
+        enabled: Annotate.strokes > 0
+        opacity: Annotate.strokes > 0 ? 1 : 0.34
+        onClicked: bar.use(Annotate.undo)
+    }
+
+    TextMetrics {
+        id: copiedWidth
+
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(12)
+        font.weight: Font.Bold
+        text: "Copied"
+    }
+
+    // Copy and Done sit 4 further out than the rest.
+    Item {
+        anchors.verticalCenter: parent.verticalCenter
+        width: copy.width + 4
+        height: copy.height
+
+        PillButton {
+            id: copy
+
+            x: 4
+            width: Math.max(implicitWidth, Math.ceil(copiedWidth.advanceWidth) + 16 + 8 + 24)
+            small: true
+            glyph: Annotate.copied ? Theme.glyph.check : Theme.glyph.copy
+            text: Annotate.copied ? "Copied" : "Copy"
+            onClicked: bar.use(Annotate.copy)
+        }
+    }
+
+    Item {
+        anchors.verticalCenter: parent.verticalCenter
+        width: done.width + 4
+        height: done.height
+
+        PillButton {
+            id: done
+
+            x: 4
+            small: true
+            primary: true
+            text: "Done"
+            onClicked: Annotate.done()
+        }
+    }
+}

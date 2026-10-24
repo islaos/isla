@@ -14,3 +14,4 @@ set(QML_INSTALL_DIR "lib/qt-6/qml" CACHE STRING "Where each module's directory i
 # One line per module: its directory holds its CMakeLists.txt and src/.
 add_subdirectory(fade)
 add_subdirectory(graph)
+add_subdirectory(ink)

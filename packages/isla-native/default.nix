@@ -1,7 +1,8 @@
 # isla-native: Isla's C++ QML modules that live outside Quickshell's build,
 # one directory per module (graph/: Isla.Graph, the System glance's live
 # graphs, drawn by the scene graph, never a Canvas; fade/: Isla.Fade, the
-# theme's color crossfade). A new module is a new
+# theme's color crossfade; ink/: Isla.Ink, Annotate's strokes as scene
+# graph geometry and its PNG export). A new module is a new
 # directory plus its add_subdirectory line in CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
 # either would rebuild Quickshell against the patched QtWebEngine's dev

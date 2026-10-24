@@ -75,9 +75,22 @@ Singleton {
     // /dev/null, or the pipe it holds would keep the command from ending).
     function copy(item, then) {
         const type = item.kind === "image" ? ["--type", "image/" + item.ext] : [];
-        const script = item.pinned ? "f=$1; shift; [ -f \"$f\" ] && wl-copy \"$@\" <\"$f\" >/dev/null 2>&1" : "id=$1; dir=$2; shift 2; umask 077; t=''; mkdir -p \"$dir\" && t=$(mktemp \"$dir/copy.XXXXXX\") && cliphist decode \"$id\" >\"$t\" && wl-copy \"$@\" <\"$t\" >/dev/null 2>&1; r=$?; rm -f \"$t\"; [ $r -eq 0 ]";
-        const args = item.pinned ? [pins.blob(item.pin)] : [item.id, previewDir];
-        cmd.run(script, args.concat(type).map(String), code => {
+        if (item.pinned) {
+            copyFile(pins.blob(item.pin), type, then);
+            return;
+        }
+        const script = "id=$1; dir=$2; shift 2; umask 077; t=''; mkdir -p \"$dir\" && t=$(mktemp \"$dir/copy.XXXXXX\") && cliphist decode \"$id\" >\"$t\" && wl-copy \"$@\" <\"$t\" >/dev/null 2>&1; r=$?; rm -f \"$t\"; [ $r -eq 0 ]";
+        cmd.run(script, [item.id, previewDir].concat(type).map(String), code => {
+            if (code === 0 && then)
+                then();
+        });
+    }
+
+    // A file's bytes into the clipboard (a pin, Annotate's PNG), on
+    // wl-copy's stdin from the file, in the same queue as every copy;
+    // `flags` are wl-copy's (["--type", "image/png"]).
+    function copyFile(path, flags, then) {
+        cmd.run("f=$1; shift; [ -f \"$f\" ] && wl-copy \"$@\" <\"$f\" >/dev/null 2>&1", [path].concat(flags).map(String), code => {
             if (code === 0 && then)
                 then();
         });

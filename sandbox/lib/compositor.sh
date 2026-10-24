@@ -48,11 +48,14 @@ xwayland {
     enabled = false
 }
 
-# Same as the real config: the island, the scrim and the window switcher
-# animate themselves, and the scrim stays under the island.
+# Same as the real config: the island, the scrim, Annotate's drawing layer
+# and the window switcher animate themselves, and the scrim and the
+# drawing layer stay under the island.
 layerrule = match:namespace ^isla$, no_anim on
 layerrule = match:namespace ^isla-scrim$, no_anim on
 layerrule = match:namespace ^isla-scrim$, order 1
+layerrule = match:namespace ^isla-annotate$, no_anim on
+layerrule = match:namespace ^isla-annotate$, order 1
 layerrule = match:namespace ^isla-switcher$, no_anim on
 
 # Same as the real config: Alt+Tab drives the window switcher through

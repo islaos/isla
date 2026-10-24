@@ -176,4 +176,13 @@ QtObject {
     readonly property string textRecognition: String.fromCodePoint(0xF113D)
     // The polkit dialog (polkit/): an app asks for administrator rights.
     readonly property string shieldLock: String.fromCodePoint(0xF099D)
+    // Annotate's toolbar (annotate/toolbar): its tools and Freeze the
+    // screen.
+    readonly property string pen: String.fromCodePoint(0xF03EA)
+    readonly property string marker: String.fromCodePoint(0xF0652)
+    readonly property string arrowTopRight: String.fromCodePoint(0xF005C)
+    readonly property string rectangleOutline: String.fromCodePoint(0xF0E5F)
+    readonly property string formatText: String.fromCodePoint(0xF0284)
+    readonly property string eraser: String.fromCodePoint(0xF01FE)
+    readonly property string snowflake: String.fromCodePoint(0xF0717)
 }

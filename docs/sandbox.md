@@ -23,6 +23,7 @@ $S click; $S scroll 3; $S key Escape; $S type "fire"
 $S click back; $S click forward        # mouse side buttons
 $S hold ctrl; $S press; $S move 900 700; $S release; $S hold   # Ctrl+drag
 $S keydown Escape; sleep 1.5; $S keyup Escape   # a held key: the client repeats it
+$S drag 600 500 700 560 800 520        # left drag along points at 240 Hz (--hz N)
 $S qs ipc call isla toggleLauncher
 $S notify "Title" "Body"               # notify-send on the sandbox bus
 $S restart                             # Quickshell again, after QML edits
@@ -844,3 +845,40 @@ same run on `main`.
 The sandbox has no tray apps. `tools/tray/fake_tray.py N` puts N fake
 ones on its bus (its header has the `run` line), enough to fill the tray
 row past its "+N" button.
+
+## Annotate
+
+Annotate draws with `Isla.Ink` from `isla-native`, which the sandbox
+takes from its `QML_IMPORT_PATH` like the System glance's graphs; without
+it the island says "Annotate is unavailable". `drag` draws: a left drag
+along the points, timed by the input helper at a mouse's report rate.
+The clipboard is the sandbox's own (`$S run`), and so are Pictures and
+Videos: `XDG_PICTURES_DIR` and `XDG_VIDEOS_DIR` point at `$DIR/pictures`
+and `$DIR/videos`, so Done and `isla-screenshot` never write into the
+shared `$HOME` (`--env` may point them elsewhere). The sandbox draws its
+pointer in software, into every screen copy: Annotate blanks it for the
+frames it copies in.
+
+```bash
+ISLA_DEV=1 isla-sandbox start <checkout>/shell --with-system-fakes \
+  --env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml
+$S move 1280 700; $S qs ipc call isla-annotate open    # on the focused monitor
+$S drag 600 500 700 560 800 520 900 600                # a pen stroke, 240 Hz
+$S qs ipc call isla-annotate status                    # {"phase":"drawing","tool":"pen","strokes":1,...}
+$S qs ipc call isla-annotate copy                      # or Copy on the toolbar
+$S run wl-paste -t image/png | file -                  # PNG image data, 2560 x 1440 (file runs outside)
+$S qs ipc call isla-annotate done                      # copied, and saved to $DIR/pictures/Screenshots
+$S hyprctl keyword monitor DP-4,1920x1080@60,2560x0,1,transform,1   # DP-4 turned, for a rotated session
+```
+
+`isla-annotate file PATH` opens an image under the toolbar, as the
+screenshot notification's Annotate does. Annotate is a screen tool
+(`ToolRun`): while text from a region or the color picker runs, `open`
+does nothing, and the other way round. Locking (the lock screen's
+sandbox setup above, `isladevpower lock`) ends a session: `status`
+reads phase "" once the locked hint is set, which needs the checkout's
+`isla-system` (`ISLA_SYSTEM_BIN`). `tools/perf/ink-latency.sh` draws
+strokes at 240 Hz and prints the time from each pointer event to the
+swap of the frame that drew it (`isladevannotate`); run it at the desk's
+rate (`hyprctl keyword monitor DP-2,2560x1440@240,...`), normal and
+`--slow-cpu`, and `ink-latency.sh 1 240 2400` for a 10 s scribble.

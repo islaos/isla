@@ -63,6 +63,9 @@ Commands:
   click [BUTTON]         click left (default), right, middle, back or
                          forward (the side buttons)
   press|release [BUTTON] hold or let go of a button (drags)
+  drag [--hz N] X1 Y1 X2 Y2 ...
+                         a left drag along the points at N motion events
+                         a second (default 240), like a mouse drawing
   hold [MODS]            keep modifiers down for the clicks and drags that
                          follow: ctrl, ctrl+shift; none (default) lets go
   scroll DY              scroll DY wheel steps, positive is down

@@ -1,12 +1,13 @@
 pragma Singleton
 
-// The one screen tool that may run: the color picker and text from a region never overlap, and neither starts while the launcher is on screen.
+// The one screen tool that may run: the color picker, text from a region and Annotate never overlap, and none starts while the launcher is on screen.
 import QtQuick
 import Quickshell
 import qs.services.state
 
 // grimblast's cleanup kills every hyprpicker (its freeze layer is one),
-// so a pick and a region selection at once would end each other: start()
+// so a pick and a region selection at once would end each other, and
+// Annotate's frozen copy would hold the other's freeze layer: start()
 // refuses a second tool until finish(). Refused from the open launcher
 // (a result, or a key or IPC call while it shows), the launcher still
 // closes and the island says "Another screen tool is running"; a key
@@ -17,7 +18,7 @@ import qs.services.state
 Singleton {
     id: root
 
-    // "color", "text" or "" when none runs.
+    // "color", "text", "annotate" or "" when none runs.
     property string running: ""
     property var pending: null
 

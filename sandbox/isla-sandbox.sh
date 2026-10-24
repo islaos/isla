@@ -59,6 +59,7 @@ hyprctl) need_sandbox && in_sandbox hyprctl "$@" ;;
 notify) need_sandbox && in_sandbox notify-send "$@" ;;
 shot) cmd_shot "$@" ;;
 move) need_sandbox && cmd_move "$@" ;;
+drag) need_sandbox && cmd_drag "$@" ;;
 click) need_sandbox && input_cmd click "${1:-left}" ;;
 press) need_sandbox && input_cmd button "${1:-left}" press ;;
 release) need_sandbox && input_cmd button "${1:-left}" release ;;

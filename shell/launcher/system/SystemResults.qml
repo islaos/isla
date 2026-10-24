@@ -1,6 +1,7 @@
-// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools and the session actions, ranked against the query.
+// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Pick a color, Text from a region, Annotate the screen) and the session actions, ranked against the query.
 import QtQuick
 import qs.control
+import qs.services.annotate
 import qs.services.desktop
 import qs.services.island
 import qs.services.state
@@ -52,6 +53,13 @@ QtObject {
             glyph: Theme.glyph.textRecognition,
             words: "ocr text recognition read extract copy scan",
             act: () => ScreenText.grab()
+        },
+        {
+            title: "Annotate the screen",
+            sub: "Draw over the frozen screen, then copy (Super+Shift+D)",
+            glyph: Theme.glyph.pen,
+            words: "annotate draw pen highlighter screenshot markup",
+            act: screen => Annotate.open(screen, "")
         }
     ]
     // Lock locks at once, as the Power page's Lock does; Restart and Shut

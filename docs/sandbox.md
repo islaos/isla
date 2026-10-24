@@ -470,6 +470,28 @@ Hyprland's `sendshortcut` into the sandbox's focused window (Ctrl+V, or
 Ctrl+Shift+V to a terminal). qalc runs inside `bwrap` (user namespaces,
 no setuid), the sandbox's XDG dirs bound read only into it.
 
+## Screen tools
+
+The color picker runs `hyprpicker`, text from a region `grimblast` (its
+slurp and grim) and `tesseract` from the service's PATH
+(`modules/home.nix`); until a switch puts them there, hand them to the
+sandbox. A window with known text and colour gives both something to
+read; the sandbox's virtual pointer drives the lens and the selection:
+
+```bash
+T=$(nix build --no-link --print-out-paths --impure --expr 'with builtins.getFlake (toString ./.); with inputs.nixpkgs.legacyPackages.x86_64-linux; symlinkJoin { name = "t"; paths = [ hyprpicker grimblast wl-clipboard foot (tesseract.override { enableLanguages = [ "eng" "por" ]; }) ]; }')/bin
+isla-sandbox start ./shell --with-system-fakes --env "PATH=$T:$PATH"
+$S hyprctl dispatch exec "foot -o colors-dark.background=fb9769 sh -c 'echo Isla reads this; sleep 1d'"
+$S qs ipc call isla-picker pick; sleep 1.5; $S move 1500 900; $S click
+$S run wl-paste -n                              # #FB9769
+$S qs ipc call isla-ocr grab; sleep 1.5; $S move 12 14; $S press; $S move 600 80; $S release
+$S run wl-paste -n                              # Isla reads this
+```
+
+Escape cancels either with no result. With `ISLA_DEV=1`, `isladevtools
+color "#FB9769"`, `text 12` (0: No text found) and `failed text` show
+the results without running the tools, for shots and `frame-rate.sh`.
+
 ## Slow CPU mode
 
 Isla must stay fluid with the CPU in power-saver at about 1 GHz.

@@ -20,9 +20,23 @@ QtObject {
     function show(entryKey, where, by) {
         if (!entryKey || deck.edit.on)
             return;
+        if ((where ?? "pill") === "pill" && !hasRows(entryKey))
+            return;
         menu.target = where ?? "pill";
         menu.how = by ?? "key";
         menu.key = entryKey;
+    }
+
+    // The pill's card has something to list: the glance's actions, or Pop
+    // out as bubble (QuickActions.rowsOf). A bubble's card always has
+    // Return to island.
+    function hasRows(entryKey) {
+        const e = deck.entries.find(x => x.key === entryKey);
+        const d = e ? deck.defOf(e) : null;
+        if (!d)
+            return true;
+        const b = deck.bubbles;
+        return d.actions(e).length > 0 || (d.bubbleable && (typeof b.canBubble !== "function" || b.canBubble(e.key)));
     }
 
     function hide() {

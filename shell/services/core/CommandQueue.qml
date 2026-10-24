@@ -5,7 +5,9 @@ import Quickshell.Io
 // A script runs through `sh -c` with its arguments as $1..., and its exit
 // code appended to stdout, so a single StdioCollector carries both (like
 // the VPN's CliProcess). Commands never overlap: a write asked while a
-// read runs waits for it.
+// read runs waits for it. `input`, when given, is written to the
+// script's stdin, which then closes: text of any size, and never in an
+// argv `ps` shows (an argument stalls at the kernel's argv limit).
 Process {
     id: proc
 
@@ -13,11 +15,12 @@ Process {
     property var current: null
 
     // `done(code, out)` is called once the command ends; may be omitted.
-    function run(script, args, done) {
+    function run(script, args, done, input) {
         queue.push({
             script: script,
             args: args,
-            done: done
+            done: done,
+            input: input
         });
         next();
     }
@@ -27,7 +30,15 @@ Process {
             return;
         current = queue.shift();
         command = ["sh", "-c", current.script + "\necho \"isla-exit:$?\"", "sh"].concat(current.args);
+        stdinEnabled = current.input !== undefined;
         running = true;
+    }
+
+    onStarted: {
+        if (!stdinEnabled || !current)
+            return;
+        write(current.input);
+        stdinEnabled = false;
     }
 
     // The output may end before the process is reaped: the next command

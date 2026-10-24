@@ -166,7 +166,7 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Search apps and settings, = to calculate, : emoji, > clipboard|the launcher field's placeholder; the chips on its right are the three prefixes|
 |Calculator, Emoji, Clipboard|the launcher's modes, opened by typing `=`, `:` or `>` first (or a chip)|
-|Isla|a system result's tag: a Control center page, a quick toggle, Island settings or a session action|
+|Isla|a system result's tag: a Control center page, a quick toggle, Island settings, a screen tool or a session action|
 |Lock, Locks the screen; Restart, Shut down, Asks first, 10 s countdown|the session actions among the system results: Lock locks at once, the others open the Power page's countdown card|
 |Nothing matches "{q}". Start with = to calculate, : for emoji or > for the clipboard.|no app or system result|
 |{expression} = {result}; Enter copies the result|the calculator's block|
@@ -211,6 +211,18 @@ not "Pin Expanded Pill"), except the product names.
 |Name; Trusted devices; Connects without asking; Asks before it connects; Bluetooth did not take that name. Try a shorter one.|Bluetooth's adapter group in the app: the name other devices see, and Trusted per paired device|
 |NixOS generation, nixpkgs, Hyprland, Isla, Quickshell, GPU driver; switched {n} h ago; From {date}, {n} days ago|About's rows: nixpkgs is the date of the nixpkgs the system was built from (nixos-version), not the flake.lock's update time|
 |Clear history; Clear all {n}? Pending ones go too.; Cancel; All read; Nothing here. Messages that arrive while Do not disturb is on wait in this list.|the notifications screen: Clear history asks first in a bar; the head's line and the note once it is empty|
+
+## Screen tools
+
+|Term|Use|
+|---|---|
+|Screen tool|the color picker or text from a region, as one kind: the head of its result's quick actions when it has no color to name|
+|Pick a color; Copies its hex, also rgb and hsl (Super+Shift+C)|the color picker's launcher result (HANDOFF's "Color picker"); hyprpicker's zoom lens picks|
+|{hex}, copied, also rgb and hsl|the color picker's result on the island; its quick actions are Copy {rgb} and Copy {hsl}|
+|Text from a region; Copies the text it reads (Super+Shift+X)|the text recognition's launcher result; the region is chosen as for a screenshot|
+|{n} lines copied, por, eng; No text found|text from a region's result on the island: the lines with text copied, and the languages read, Portuguese first. The text is copied as sensitive, so it can be pasted but stays out of the clipboard history: screen text can hold tokens and codes|
+|Could not pick a color; Could not read text|a screen tool that failed (not one cancelled with Escape, nor ended by another screenshot)|
+|Another screen tool is running|a screen tool asked for from the launcher while the other one runs: the launcher closes and nothing starts|
 
 ## Settings rows
 

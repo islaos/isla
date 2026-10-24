@@ -1,0 +1,90 @@
+// A screen tool's result in the pill: the picked color's swatch and hex, or "12 lines copied" from a region, a dim line after it and the dwell ring.
+import QtQuick
+import qs.glances.notification
+import qs.glances.parts
+import qs.services.state
+import qs.ui
+
+// HANDOFF "Beyond Noctalia": one line in a 56 tall temporary row, padding
+// 0 16 0 20, gap 8. A color: the 14 px swatch (radius 4, a 1 px line
+// so white shows on the light pill), the hex 14 bold, "copied, also rgb
+// and hsl" 12 dim. Text: `textRecognition` in accent, "12 lines copied",
+// "por, eng"; "No text found" with the glyph dim. A failure: `alert` in
+// danger and what failed. A tool asked while the other runs: that tool's
+// glyph dim and "Another screen tool is running". The ring of its dwell
+// 12 after.
+TempRow {
+    id: row
+
+    readonly property var note: entry && entry.data ? entry.data : ({})
+    readonly property bool picked: note.kind === "color"
+    readonly property bool failed: note.failed === true
+    readonly property bool busy: note.kind === "busy"
+    readonly property bool empty: !picked && !failed && !busy && !(note.lines > 0)
+
+    implicitWidth: 20 + line.implicitWidth + 16
+
+    function title() {
+        if (busy)
+            return "Another screen tool is running";
+        if (failed)
+            return picked ? "Could not pick a color" : "Could not read text";
+        if (picked)
+            return note.hex;
+        if (empty)
+            return "No text found";
+        return (note.lines === 1 ? "1 line" : note.lines + " lines") + " copied";
+    }
+
+    Row {
+        id: line
+
+        x: 20
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.picked && !row.failed
+            width: 14
+            height: 14
+            radius: 4
+            color: row.note.hex ?? "transparent"
+            border.width: 1
+            border.color: Theme.line
+        }
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !row.picked || row.failed
+            size: 18
+            color: row.failed ? Theme.danger : row.empty || row.busy ? Theme.inkDim : Theme.accent
+            text: row.failed ? Theme.glyph.alert : row.busy && row.note.tool === "color" ? Theme.glyph.eyedropper : Theme.glyph.textRecognition
+        }
+
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            bold: true
+            tnum: true
+            text: row.title()
+        }
+
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !row.failed && !row.empty && !row.busy
+            size: 12
+            color: Theme.inkDim
+            text: row.picked ? "copied, also rgb and hsl" : "por, eng"
+        }
+
+        Item {
+            width: 4
+            height: 1
+        }
+
+        LifeRing {
+            anchors.verticalCenter: parent.verticalCenter
+            value: row.remaining
+        }
+    }
+}

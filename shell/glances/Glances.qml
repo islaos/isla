@@ -20,6 +20,7 @@ import qs.glances.vpn
 import qs.glances.system
 import qs.glances.tailscale
 import qs.glances.nixos
+import qs.glances.tools
 
 // One GlanceDef per kind, global; adding a glance is one more line in
 // `defs`, and a carousel glance's name in IslaState.glanceNames too (its
@@ -50,7 +51,8 @@ Singleton {
         MeetingGlance {},
         AgentsGlance {},
         AskGlance {},
-        NoteGlance {}
+        NoteGlance {},
+        ToolGlance {}
     ]
 
     function def(name): GlanceDef {

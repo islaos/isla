@@ -90,11 +90,17 @@ Singleton {
         copy(item, () => Paste.send());
     }
 
-    function copyText(text, then) {
-        cmd.run("wl-copy -- \"$1\" >/dev/null 2>&1", [text], code => {
+    // The text goes to wl-copy on stdin, written by the process itself:
+    // never in an argv (wl-copy serves an argument from its own argv,
+    // which `ps` shows while it holds the clipboard), and of any size.
+    // `sensitive` marks it as a secret (x-kde-passwordManagerHint), so the
+    // history watcher skips it.
+    function copyText(text, then, sensitive) {
+        const flags = sensitive ? ["--sensitive"] : [];
+        cmd.run("wl-copy --type 'text/plain;charset=utf-8' \"$@\" >/dev/null 2>&1", flags, code => {
             if (code === 0 && then)
                 then();
-        });
+        }, String(text));
     }
 
     function pasteText(text) {

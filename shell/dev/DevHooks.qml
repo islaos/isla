@@ -5,6 +5,7 @@ import qs.dev.calendar
 import qs.dev.paseo
 import qs.dev.perf
 import qs.dev.power
+import qs.dev.tools
 
 // shell.qml loads this only with ISLA_DEV=1. Each area adds its own
 // IpcHandler file here (target "isladev" for the deck, "isladev<Area>"
@@ -25,4 +26,5 @@ Scope {
     InUseDev {}
     BluetoothDev {}
     PowerDev {}
+    ToolsDev {}
 }

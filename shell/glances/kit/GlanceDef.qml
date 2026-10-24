@@ -48,8 +48,9 @@ QtObject {
     }
 
     // A custom click (or Enter) on the glance; true when handled, else
-    // the deck opens `card`.
-    function activate(deck, entry) {
+    // the deck opens `card`. `how` is "click" (the pointer) or "key"
+    // (glanceOpen, Enter); a menu opened by key focuses its first row.
+    function activate(deck, entry, how) {
         return false;
     }
 

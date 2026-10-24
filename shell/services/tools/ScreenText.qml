@@ -1,0 +1,86 @@
+pragma Singleton
+
+// Text from a region: the screenshot's region selection on a frozen screen, tesseract (Portuguese, then English) at low priority, the text to the clipboard and "12 lines copied" on the island.
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import qs.services.clipboard
+import "text.js" as Ocr
+
+// grab() runs ocr.sh once through ToolRun (one tool at a time, after the
+// launcher has left the screen), off the GUI thread: grimblast's `area`,
+// the same selection as isla-screenshot (drag a region or click a
+// window), into a private file under $XDG_RUNTIME_DIR, then tesseract
+// under nice 19 with one thread; the file is deleted however it ends.
+// `por+eng` keeps Portuguese accents that `eng+por` drops at UI sizes,
+// and reads English the same. Cancelled (10) or terminated (143): no
+// result. The text is copied as sensitive, so the clipboard history
+// skips it: screen text can hold tokens and codes.
+Singleton {
+    id: root
+
+    readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-ocr"
+    readonly property string script: Qt.resolvedUrl("ocr.sh").toString().replace(/^file:\/\//, "")
+    property int code: -1
+
+    function grab() {
+        ToolRun.start("text", () => {
+            code = -1;
+            out.done = false;
+            proc.running = true;
+        });
+    }
+
+    // The exit code and the output both arrive; whichever is last ends it.
+    function settle() {
+        if (code < 0 || proc.running || !out.done)
+            return;
+        ToolRun.finish();
+        done(code, out.text);
+        code = -1;
+    }
+
+    function done(c, text) {
+        if (c === 10 || c === 143)
+            return;
+        if (c !== 0) {
+            ToolNotes.show({
+                kind: "text",
+                failed: true,
+                lines: 0
+            }, "Could not read text");
+            return;
+        }
+        const t = Ocr.clean(text);
+        const note = {
+            kind: "text",
+            failed: false,
+            lines: t.lines
+        };
+        if (t.lines === 0)
+            ToolNotes.show(note, "No text found");
+        else
+            Clipboard.copyText(t.text, () => ToolNotes.show(note, (t.lines === 1 ? "1 line" : t.lines + " lines") + " copied"), true);
+    }
+
+    Process {
+        id: proc
+
+        command: ["bash", root.script, root.dir]
+        stdout: StdioCollector {
+            id: out
+
+            property bool done: false
+
+            onStreamFinished: {
+                done = true;
+                Qt.callLater(root.settle);
+            }
+        }
+        // Killed by a signal (not through its own trap): no result either.
+        onExited: (c, status) => {
+            root.code = status === 0 ? c : 143;
+            Qt.callLater(root.settle);
+        }
+    }
+}

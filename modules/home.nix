@@ -210,6 +210,14 @@ let
   paletteReapply = pkgs.writeShellScript "isla-palette-reapply" ''
     ${pkgs.coreutils}/bin/timeout 5 ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
   '';
+  # Text from a region (../shell/services/tools/ScreenText.qml): tesseract
+  # with English and Portuguese only, not every language nixpkgs carries.
+  ocr = pkgs.tesseract.override {
+    enableLanguages = [
+      "eng"
+      "por"
+    ];
+  };
 in
 {
   # The clipboard history's watchers and the clipboardPersist option.
@@ -494,6 +502,9 @@ in
     # copy the clipboard (cliphist, wl-copy), calculate with qalc inside
     # bubblewrap (calc.js) and read the emoji names from ISLA_EMOJI_TEST; the palette
     # writer (palette.enable) runs matugen and dconf.
+    # The screen tools (services/tools) pick a color with hyprpicker and
+    # read a region's text with grimblast (the screenshot's selection)
+    # and tesseract, its English and Portuguese data only.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -516,6 +527,9 @@ in
             pkgs.wl-clipboard
             pkgs.libqalculate
             pkgs.bubblewrap
+            pkgs.hyprpicker
+            pkgs.grimblast
+            ocr
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen

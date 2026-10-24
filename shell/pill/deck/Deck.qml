@@ -225,7 +225,7 @@ Item {
             settle(pos.target);
     }
 
-    // Click or Enter on the current glance.
+    // Click or Enter on the current glance; `how` is "click" or "key".
     function activate(how) {
         if (openView !== "")
             return;
@@ -235,7 +235,7 @@ Item {
             return;
         menu.hide();
         const d = defOf(e);
-        if (d && d.activate(deck, e))
+        if (d && d.activate(deck, e, how))
             return;
         if (d && d.card)
             open(e);

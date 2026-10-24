@@ -170,4 +170,8 @@ QtObject {
     // The NixOS switch (glances/nixos): `nix` names it, `sync` runs.
     readonly property string nix: String.fromCodePoint(0xF1105)
     readonly property string sync: String.fromCodePoint(0xF04E6)
+    // The screen tools (services/tools): the color picker and text from
+    // a region.
+    readonly property string eyedropper: String.fromCodePoint(0xF020A)
+    readonly property string textRecognition: String.fromCodePoint(0xF113D)
 }

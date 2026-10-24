@@ -1,9 +1,10 @@
-// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, and the session actions, ranked against the query.
+// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools and the session actions, ranked against the query.
 import QtQuick
 import qs.control
 import qs.services.desktop
 import qs.services.island
 import qs.services.state
+import qs.services.tools
 import qs.services.power
 
 // Created with the open launcher only (its Loader), so the toggles'
@@ -33,6 +34,24 @@ QtObject {
                 IslaState.closeApps("");
                 d?.openScreen("settings");
             }
+        }
+    ]
+    // The screen tools close the launcher and start once it has left the
+    // screen (ToolRun), so the frozen screen they show never has it.
+    readonly property var tools: [
+        {
+            title: "Pick a color",
+            sub: "Copies its hex, also rgb and hsl (Super+Shift+C)",
+            glyph: Theme.glyph.eyedropper,
+            words: "color colour picker eyedropper pipette hex rgb hsl",
+            act: () => ScreenColor.pick()
+        },
+        {
+            title: "Text from a region",
+            sub: "Copies the text it reads (Super+Shift+X)",
+            glyph: Theme.glyph.textRecognition,
+            words: "ocr text recognition read extract copy scan",
+            act: () => ScreenText.grab()
         }
     ]
     // Lock locks at once, as the Power page's Lock does; Restart and Shut
@@ -94,7 +113,7 @@ QtObject {
         if (q === "")
             return [];
         const found = [];
-        for (const def of pages.concat(toggles, session)) {
+        for (const def of pages.concat(toggles, tools, session)) {
             const word = def.words.split(" ").some(w => w.startsWith(q)) ? 440 : 0;
             const score = Math.max(AppIndex.rank(def.title, q), word);
             if (score > 0)

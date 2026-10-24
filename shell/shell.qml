@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -57,6 +57,7 @@ import qs.services.keyboard
 import qs.services.monitors
 import qs.services.palette
 import qs.services.power
+import qs.services.tools
 import qs.switcher
 import qs.services.wallpaper
 import qs.wallpaper
@@ -165,4 +166,7 @@ ShellRoot {
 
     // `isla-settings`: the Settings app (Super+Shift+comma).
     SettingsIpc {}
+
+    // `isla-picker` and `isla-ocr`: the color picker and text from a region.
+    ToolsIpc {}
 }

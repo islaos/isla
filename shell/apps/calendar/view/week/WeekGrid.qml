@@ -109,6 +109,8 @@ Item {
         contentHeight: 8 + (Layout.H1 - Layout.H0) * Layout.HH + 8
 
         Item {
+            id: hours
+
             y: 8
             width: scroller.width
             height: (Layout.H1 - Layout.H0) * Layout.HH
@@ -159,7 +161,7 @@ Item {
 
                     x: 44 + index * week.columnWidth
                     width: week.columnWidth
-                    height: parent.height
+                    height: hours.height
                     view: week.view
                     day: modelData
                 }

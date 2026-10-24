@@ -54,6 +54,21 @@ Item {
                     action: () => menus.form.set("recur", k)
                 }));
     }
+    // Keys of the time field while its list is open (the field keeps the
+    // keyboard): Up, Down and Return move and pick, Esc closes only the list.
+    function timeKey(event) {
+        if (!timePop.shown)
+            return false;
+        if (event.key === Qt.Key_Escape) {
+            timePop.close();
+            return true;
+        }
+        return timeMenu.handleKey(event);
+    }
+    // A real edit in the time field drops the lit row, so Return commits the typed time.
+    function timeEdited() {
+        timeMenu.current = -1;
+    }
 
     PanePopover {
         id: datePop
@@ -77,12 +92,16 @@ Item {
         grabsFocus: false
 
         PickMenu {
+            id: timeMenu
+
             implicitWidth: 160
             maxHeight: 232
             rows: timePop.shown ? menus.timeRows(menus.form.timeFor) : []
             onDone: {
                 timePop.close();
-                menus.form.forceActiveFocus();
+                const field = timePop.anchor as TimeField;
+                if (field)
+                    field.settle();
             }
         }
     }

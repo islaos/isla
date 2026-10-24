@@ -9,7 +9,8 @@ import qs.ui.motion
 //   { text, dot, glyph, tag, checked, hint, enabled, danger, action }
 //   { title, sub, glyph }   { separator: true }   { foot: "..." }
 // A row's `action` runs, then `done` asks the owner to close the menu. Up,
-// Down and Return move and pick; the list scrolls past `maxHeight`.
+// Down and Return move and pick (handleKey, for owners that keep the
+// keyboard elsewhere); the list scrolls past `maxHeight`.
 Rectangle {
     id: menu
 
@@ -42,8 +43,39 @@ Rectangle {
             run();
         done();
     }
+    // Up and Down light a row (the first press the checked one), Return picks
+    // the lit one; true when the key was used.
+    function handleKey(event) {
+        const k = event.key;
+        if (k === Qt.Key_Up || k === Qt.Key_Down) {
+            const checked = rows.findIndex(r => r.checked === true);
+            if (current < 0 && selectable(checked))
+                current = checked;
+            else
+                step(k === Qt.Key_Up ? -1 : 1);
+            show(current);
+            return true;
+        }
+        if ((k === Qt.Key_Return || k === Qt.Key_Enter) && !(event.modifiers & Qt.ControlModifier) && selectable(current)) {
+            trigger(current);
+            return true;
+        }
+        return false;
+    }
+    // Scrolls row i into view.
+    function show(i) {
+        const at = repeater.itemAt(i);
+        if (!at)
+            return;
+        if (at.y < flick.contentY)
+            flick.contentY = at.y;
+        else if (at.y + at.height > flick.contentY + flick.height)
+            flick.contentY = at.y + at.height - flick.height;
+    }
     // Scrolls the checked row into view (time lists open on the current time).
+    // The Column places its rows later, at polish: lay them out first.
     function reveal() {
+        column.forceLayout();
         const i = rows.findIndex(r => r.checked === true);
         const at = i < 0 ? null : repeater.itemAt(i);
         if (!at)
@@ -59,12 +91,13 @@ Rectangle {
     border.color: Theme.border
     focus: true
 
-    Keys.onUpPressed: step(-1)
-    Keys.onDownPressed: step(1)
-    Keys.onReturnPressed: trigger(current)
-    Keys.onEnterPressed: trigger(current)
+    Keys.onPressed: event => event.accepted = handleKey(event)
     Component.onCompleted: Qt.callLater(reveal)
-    onRowsChanged: Qt.callLater(reveal)
+    onRowsChanged: {
+        if (!selectable(current))
+            current = -1;
+        Qt.callLater(reveal);
+    }
 
     // Also records hover over headers, separators and disabled rows (MotionPane).
     MotionArea {

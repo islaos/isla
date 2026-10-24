@@ -45,11 +45,20 @@ FocusScope {
         next.end = Draft.hmOf(Math.min(Draft.minOf(hm) + len, 24 * 60 - 15));
         f = next;
     }
+    // Ctrl+Enter saves, but does nothing while a menu holding the keyboard is
+    // open (date, reminder, repeat); the time list leaves it to its field.
     function handleKey(event) {
         if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && (event.modifiers & Qt.ControlModifier)) {
             event.accepted = true;
-            save();
+            if (view.popover === "" || view.popover === "time")
+                save();
+        } else if (menus.timeKey(event)) {
+            event.accepted = true;
         }
+    }
+    // A real edit in a time field.
+    function timeEdited() {
+        menus.timeEdited();
     }
     function openDate(anchor) {
         menus.datePop.open(anchor);
@@ -64,7 +73,14 @@ FocusScope {
     function openMenu(name, anchor) {
         (name === "reminder" ? menus.reminderPop : menus.repeatPop).open(anchor);
     }
+    // The picker takes the keyboard while open and gives it back on close to
+    // the field that had it, except a time field (its focus would reopen its
+    // list): that one hands it to the title, a text field, so the view's
+    // one-letter shortcuts stay off.
     function openPicker(anchor) {
+        const typing = form.Window.activeFocusItem;
+        if (typing && typing.parent as TimeField)
+            body.titleInput.forceActiveFocus();
         view.draft = Object.assign({}, view.draft || {}, {
             calendarId: f.calendarId
         });

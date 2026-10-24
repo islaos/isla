@@ -53,6 +53,8 @@ Item {
             }
         }
         Grid {
+            id: grid
+
             x: 2
             width: parent.width - 2
             columns: people.columns
@@ -65,7 +67,7 @@ Item {
                 PersonRow {
                     required property var modelData
 
-                    width: (people.columns === 2 ? (parent.width - 10) / 2 : parent.width)
+                    width: (people.columns === 2 ? (grid.width - 10) / 2 : grid.width)
                     person: modelData
                 }
             }

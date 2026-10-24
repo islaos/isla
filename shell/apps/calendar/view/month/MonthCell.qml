@@ -37,6 +37,8 @@ Rectangle {
     }
 
     Column {
+        id: column
+
         x: 4
         y: 4
         width: parent.width - 8
@@ -67,7 +69,7 @@ Rectangle {
             MonthItem {
                 required property var modelData
 
-                width: parent.width
+                width: column.width
                 event: modelData
                 now: Clock.now
                 selected: cell.view.selectedId === modelData.id

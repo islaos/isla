@@ -52,7 +52,8 @@ Row {
 
             required property var modelData
 
-            anchors.verticalCenter: parent.verticalCenter
+            // Every bit is one text line tall, so the Row lines them up without
+            // an anchor (which reads a null parent while the Repeater drops it).
             height: label.implicitHeight
             spacing: 4
 

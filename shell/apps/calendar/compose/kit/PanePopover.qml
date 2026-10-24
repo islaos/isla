@@ -49,8 +49,9 @@ Item {
         }
     }
 
-    // A press outside closes it and goes on to what is under it; a press
-    // on the anchor only closes (the anchor would reopen it).
+    // A press outside closes it and goes on to what is under it; a left press
+    // on the anchor only closes (the anchor would reopen it); other buttons on
+    // the anchor go to it and keep it open (a middle-click paste in the field).
     MouseArea {
         anchors.fill: parent
         enabled: pop.shown
@@ -58,7 +59,12 @@ Item {
         onPressed: mouse => {
             const a = pop.anchor;
             const p = a ? a.mapFromItem(pop, mouse.x, mouse.y) : null;
-            mouse.accepted = !!(p && a.contains(p));
+            const onAnchor = !!(p && a.contains(p));
+            if (onAnchor && mouse.button !== Qt.LeftButton) {
+                mouse.accepted = false;
+                return;
+            }
+            mouse.accepted = onAnchor;
             pop.close();
         }
     }

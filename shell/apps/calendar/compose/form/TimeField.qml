@@ -1,4 +1,4 @@
-// A typeable time chip (30 high, 46 px input): "10:05", "9h30" or "14"; focus opens the 15 min list, Enter or leaving commits, Esc reverts.
+// A typeable time chip (30 high, 46 px input): "10:05", "9h30" or "14"; focus, Up or Down open the 15 min list, Enter or leaving commits, Esc reverts.
 import QtQuick
 import qs.services.state
 import "../draft.js" as Draft
@@ -12,6 +12,8 @@ Rectangle {
     signal committed(var hm)
     signal opened(Item anchor)
     signal closed
+    // A real edit (keys, an input method's commit, a paste), never a set by code.
+    signal edited
     // Keys the form wants first (Ctrl+Enter).
     signal keyPressed(KeyEvent event)
 
@@ -37,6 +39,12 @@ Rectangle {
         commit();
         input.focus = false;
         closed();
+    }
+    // After a pick in the list: the field keeps the keyboard, the picked time selected.
+    function settle() {
+        input.text = Draft.fmt(value);
+        input.forceActiveFocus();
+        input.selectAll();
     }
 
     implicitWidth: input.width + 8
@@ -65,6 +73,7 @@ Rectangle {
         selectedTextColor: Theme.inkOnAccent
         renderType: Theme.textRendering
         Accessible.name: field.label
+        onTextEdited: field.edited()
         onActiveFocusChanged: {
             if (activeFocus) {
                 selectAll();
@@ -87,6 +96,10 @@ Rectangle {
                 input.text = Draft.fmt(field.value);
                 input.focus = false;
                 field.closed();
+            } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
+                // The list is closed (the form takes these keys while it is open).
+                event.accepted = true;
+                field.opened(field);
             }
         }
     }

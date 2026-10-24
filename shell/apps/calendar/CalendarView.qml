@@ -95,9 +95,10 @@ Activity {
             view.compose(r.compose);
     }
 
+    // Hidden (a save landing after the app closed changes the pane): no-op.
     function refocus() {
         Qt.callLater(() => {
-            if (activity.view.sheet === "" && !activity.view.searching)
+            if (activity.shown && activity.view.sheet === "" && !activity.view.searching)
                 scope.forceActiveFocus();
         });
     }

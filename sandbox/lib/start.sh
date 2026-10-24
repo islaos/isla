@@ -71,6 +71,11 @@ write_env() {
   # ISLA_* and --env come after and win: ISLA_SYSTEM_GPU=1 shows the GPU
   # (with ISLA_SYSTEM_FAKE=1, the fake one).
   printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh"
+  # Tailscale reads the fake tailscaled (fakes/tailscaled.py) with the
+  # fakes; without them isla-system finds no socket inside the sandbox and
+  # never falls back to the host's.
+  [ "$start_with_fakes" = 0 ] ||
+    printf '%s\0' "ISLA_TAILSCALE_SOCKET=$dir/r/tailscaled.sock"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

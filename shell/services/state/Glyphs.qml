@@ -161,4 +161,9 @@ QtObject {
     readonly property string deleteOutline: String.fromCodePoint(0xF09E7)
     readonly property string calculator: String.fromCodePoint(0xF00EC)
     readonly property string emoticon: String.fromCodePoint(0xF01F2)
+    // Tailscale (glances/tailscale): `vpn`, apart from NordVPN's shields.
+    readonly property string vpn: String.fromCodePoint(0xF0582)
+    // The NixOS switch (glances/nixos): `nix` names it, `sync` runs.
+    readonly property string nix: String.fromCodePoint(0xF1105)
+    readonly property string sync: String.fromCodePoint(0xF04E6)
 }

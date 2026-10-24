@@ -1,20 +1,23 @@
 //! isla-system: the system helper of the Isla island shell. The BlueZ
 //! pairing agent (bluetoothd's questions become `request` events, the
 //! island's answers go back), logind's session actions, power profile holds,
-//! GameMode's clients and the System glance's sampler (`sample` events
-//! while watched). JSON requests on stdin, one per line, replies
-//! and events on stdout (PROTOCOL.md). Each area is a module with its own
-//! `handle`.
+//! GameMode's clients, the System glance's sampler (`sample` events while
+//! watched), Tailscale through tailscaled's LocalAPI (`tailscale` events
+//! while watched) and the NixOS switch listener (`switch` events). JSON
+//! requests on stdin, one per line, replies and events on stdout
+//! (PROTOCOL.md). Each area is a module with its own `handle`.
 //!
 //! `ISLA_BT_DEFAULT_AGENT=1` registers the agent as BlueZ's default;
 //! `ISLA_SYSTEM_FAKE=1` samples a synthetic machine, `ISLA_SYSTEM_GPU=0`
-//! hides the GPU.
+//! hides the GPU; `ISLA_TAILSCALE_SOCKET` and `ISLA_SWITCH_SOCKET` move
+//! the two sockets.
 //!
 //! Inside an isla-sandbox (`ISLA_SANDBOX_OWNED`), the system bus is used
 //! only when `DBUS_SYSTEM_BUS_ADDRESS` is the sandbox's own: otherwise no
 //! area connects, and session actions, power holds and BlueZ answer
-//! `offline`, so a sandbox never reboots or pairs the real machine. The
-//! sampler needs no bus and runs anywhere.
+//! `offline`, so a sandbox never reboots or pairs the real machine.
+//! Tailscale is fenced the same way (only a socket inside the sandbox).
+//! The sampler and the switch listener need no bus and run anywhere.
 
 mod bluez;
 mod gamemode;
@@ -24,6 +27,8 @@ mod proto;
 mod sampler;
 mod sandbox;
 mod sleep;
+mod switch;
+mod tailscale;
 
 use std::io::BufRead;
 
@@ -33,6 +38,8 @@ use zbus::blocking::Connection;
 struct Areas {
     /// The System glance's sampler: no bus, so present everywhere.
     sampler: sampler::Sampler,
+    /// Tailscale's LocalAPI: no bus, fenced by its socket's path.
+    tailscale: tailscale::Tailscale,
     bluez: Option<bluez::Bluez>,
     /// The system connection of the session actions and the power holds,
     /// kept for the whole process: the holds live as long as it does.
@@ -44,6 +51,9 @@ fn main() {
     proto::event("ready", serde_json::json!({ "version": env!("CARGO_PKG_VERSION") }));
     let default_agent = std::env::var("ISLA_BT_DEFAULT_AGENT").is_ok_and(|v| v == "1");
     let sampler = sampler::start();
+    let tailscale = tailscale::start();
+    // The switch listener is the whole process's, bus or not.
+    let switch = switch::start();
     let areas = if sandbox::system_allowed() {
         let system = Connection::system().map_err(|error| eprintln!("isla-system: system bus: {error}")).ok();
         if let Some(conn) = &system {
@@ -51,13 +61,14 @@ fn main() {
         }
         Areas {
             sampler,
+            tailscale,
             bluez: bluez::start(default_agent),
             power: system.as_ref().map(power::start),
             system,
         }
     } else {
         eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
-        Areas { sampler, bluez: None, power: None, system: None }
+        Areas { sampler, tailscale, bluez: None, power: None, system: None }
     };
     gamemode::start();
     for line in std::io::stdin().lock().lines() {
@@ -71,15 +82,20 @@ fn main() {
         }
     }
     // stdin closed: the island is gone, and nothing may stay accepted.
-    // The power holds go with the process.
+    // The power holds go with the process; the switch socket is removed.
     if let Some(bluez) = &areas.bluez {
         bluez.close();
+    }
+    if let Some(switch) = &switch {
+        switch.close();
     }
     std::process::exit(0);
 }
 
 fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.sampler.handle(req) else { return };
+    req = rest;
+    let Err(rest) = areas.tailscale.handle(req) else { return };
     req = rest;
     if let Some(bluez) = &areas.bluez {
         let Err(rest) = bluez.handle(req) else { return };

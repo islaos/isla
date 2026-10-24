@@ -60,7 +60,7 @@ Singleton {
     // Every static glance in its first-run order (the pill and Home's
     // grid); a saved order lacks the ones added since it was saved, which
     // join right after the glance before them here (Agents after Home).
-    readonly property var glanceNames: ["home", "agents", "calendar", "timer", "media", "lyrics", "weather", "vpn", "system"]
+    readonly property var glanceNames: ["home", "agents", "calendar", "timer", "media", "lyrics", "weather", "vpn", "tailscale", "system"]
     readonly property var glanceOrder: {
         const order = saved.glanceOrder.slice();
         glanceNames.forEach((name, i) => {

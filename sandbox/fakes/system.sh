@@ -61,6 +61,10 @@ start_system_fakes() {
   name=$(basename "$t" .py)
   in_sandbox setsid "$(resolve python3)" -m dbusmock --session -t "$t" -l "$sandbox/fakes/$name.log" \
     >>"$sandbox/fakes/$name.out" 2>&1 </dev/null &
+  # tailscaled's LocalAPI (write_env points ISLA_TAILSCALE_SOCKET here), so
+  # the Tailscale glance never reads or changes the host's tailscaled.
+  in_sandbox setsid "$(resolve python3)" "$fakes_dir/tailscaled.py" serve "$sandbox/r/tailscaled.sock" \
+    >>"$sandbox/fakes/tailscaled.out" 2>&1 </dev/null &
   if ! in_sandbox python3 "$fakes_dir/fake.py" wait; then
     tail -n 5 "$sandbox"/fakes/*.out >&2 || true
     die "the system fakes did not come up, output above"
@@ -73,6 +77,16 @@ cmd_fake() {
   stream)
     shift
     cmd_stream "$@"
+    ;;
+  tailscale)
+    shift
+    [ -S "$sandbox/r/tailscaled.sock" ] || die "no fake tailscaled: start the sandbox with --with-system-fakes"
+    in_sandbox python3 "$fakes_dir/tailscaled.py" ctl "$sandbox/r/tailscaled.sock" "$@"
+    ;;
+  switch)
+    shift
+    [ -S "$sandbox/r/isla/switch.sock" ] || die "isla-system is not listening on $sandbox/r/isla/switch.sock"
+    in_sandbox python3 "$fakes_dir/switch.py" "$sandbox/r/isla/switch.sock" "$@"
     ;;
   *)
     [ -S "$sandbox/r/system_bus_socket" ] || die "no system fakes: start the sandbox with --with-system-fakes"

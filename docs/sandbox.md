@@ -335,6 +335,35 @@ tiles as on a host without NVIDIA. For shots only,
 with the concept's (an RTX 3060 Ti, two disks, chrome, slack, zed and
 spotify on top). Super+M is `$S qs ipc call isla-system toggle`.
 
+Tailscale: with the fakes the sandbox runs a fake tailscaled
+(`sandbox/fakes/tailscaled.py`) on `$DIR/r/tailscaled.sock` and points
+the checkout's `isla-system` at it (`ISLA_TAILSCALE_SOCKET`). Inside a
+sandbox the helper only takes a socket under the sandbox's directory, so
+without the fakes the Tailscale glance hides rather than reading the
+host's tailscaled. The fake's tailnet is `example.ts.net`: this desktop,
+four peers online (`homelab` an exit node) and three offline (`ipad` an
+offline exit node). It lets changes through as the operator; `$S fake
+tailscale operator off` makes it answer 403 like the host does for a
+user who is not, and `state Stopped|NeedsLogin|NeedsMachineAuth|Running`,
+`peer homelab offline` and `restart` (ends the watch streams, as a
+restarting tailscaled) move it.
+
+NixOS switch: the checkout's `isla-system` listens on
+`$DIR/r/isla/switch.sock` (the sandbox's `XDG_RUNTIME_DIR`). `$S fake
+switch` replays a recorded switch into it (`sandbox/fakes/switch.py`):
+the start marker, 1.5 s of evaluating, a recorded `nix build` log of a
+trivial derivation (`switch/switch-ok.jsonl`, 7 builds) stretched to
+about 4 s, 2 s of activating, and the end marker. `fake switch units`
+ends the same replay with status 4 (switched, some services failed);
+`fail` replays a failing top derivation (`switch-fail.jsonl`), `chain` a
+leaf failing under two parents (`switch-chain.jsonl`) and `eval` an
+evaluation error thrown deep in a call chain (`switch-eval.jsonl`, its
+stack frames first, as nix 2.34 logs it), each with status 1; `--speed N`, `--evaluate S` and `--activate S` change the
+timing. It never runs nix. To record a new fixture, run a cheap `nix
+build` with `--option json-log-path` pointing at a listening socket and
+keep only the realise, copy, builds, build and substitute activities,
+without any line that names a cache's URL.
+
 polkit: the stock template answers `CheckAuthorization` from `fake polkit
 allow` and accepts `RegisterAuthenticationAgent` without doing anything,
 so a polkit agent started in the sandbox registers with the fake and never

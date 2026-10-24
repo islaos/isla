@@ -22,13 +22,17 @@ system bus only when `DBUS_SYSTEM_BUS_ADDRESS` points inside that sandbox's
 directory), `notFound` (no such
 pairing request, device, display session or hold), `invalid` (bad
 fields), `unknown` (an unknown command), `failed` (the service refused;
-its own words in `message`), and the pairing results below.
+its own words in `message`), `denied` (tailscaled refused a prefs change
+to a user who is neither root nor its operator), and the pairing results
+below.
 
 The helper is organised by area (`src/bluez/`, `src/login.rs`,
-`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`, `src/sampler/`).
-Each area handles its own commands. Every call to a service runs on
-its own thread, so stdin is never blocked; the sampler (System sampler
-below) runs whether or not there is a system bus, inside a sandbox too.
+`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`, `src/sampler/`,
+`src/tailscale/`, `src/switch/`). Each area handles its own commands.
+Every call to a service runs on its own thread, so stdin is never
+blocked; the sampler (System sampler below), Tailscale (behind its own
+fence) and the switch listener need no system bus and run inside a
+sandbox too.
 
 ## Bluetooth
 
@@ -334,3 +338,183 @@ hidden; NVMe 41 degrees; load 1.2, 0.9, 0.7, up 3 days 4 h; processes
 chrome, slack, zed and spotify. The timing is the real one.
 `ISLA_SYSTEM_GPU=0` hides the GPU in either mode (reply `gpu` false, `gpu`
 null in samples).
+
+## Tailscale
+
+tailscaled's LocalAPI on its Unix socket: `ISLA_TAILSCALE_SOCKET`, else
+`/var/run/tailscale/tailscaled.sock`. Plain HTTP/1.0 with
+`Host: local-tailscaled.sock` and `Connection: close`, so the server never
+chunks: it sends the body and closes. `GET /localapi/v0/status` and
+`GET /localapi/v0/prefs` answer any local user; `PATCH /localapi/v0/prefs`
+needs root or tailscaled's operator user, others get HTTP 403. Request
+sockets have 5 s read and write timeouts.
+
+**Sandbox fence:** inside an isla-sandbox (`ISLA_SANDBOX_OWNED` set) only
+an `ISLA_TAILSCALE_SOCKET` under the sandbox's directory is used (the same
+path check as the system bus); without one Tailscale is absent, never the
+machine's socket.
+
+### Requests
+
+```
+{"id": 1, "cmd": "tailscaleProbe"}                   reply {"present": true}
+{"id": 2, "cmd": "tailscaleWatch"}                   reply {}
+{"id": 3, "cmd": "tailscaleUnwatch"}                 reply {}
+{"id": 4, "cmd": "tailscaleSet", "running": false}   reply {}
+{"id": 5, "cmd": "tailscaleSet", "exitNode": "nXYZ"} reply {}
+```
+
+- `tailscaleProbe`: whether the socket path is a socket now (a stat, no
+  connection); false when absent or fenced.
+- `tailscaleWatch`: `offline` when there is no socket; otherwise starts
+  the watch unless it runs (idempotent) and replies at once.
+- `tailscaleUnwatch`: stops the watch; the last event sent is forgotten,
+  so the next watch sends its first event again.
+- `tailscaleSet`: exactly one of `running` (a bool) or `exitNode` (a
+  string, the peer's `id`; "" turns the exit node off), else `invalid`.
+  `running` sends `{"WantRunning": b, "WantRunningSet": true}`, `exitNode`
+  sends `{"ExitNodeID": id, "ExitNodeIDSet": true, "ExitNodeIP": "",
+  "ExitNodeIPSet": true}`, on its own thread. HTTP 200 replies `{}`; 403 is
+  `denied` (tailscaled's first line in `message`); no socket or no daemon
+  is `offline`; any other status or I/O error is `failed`.
+
+### The watch
+
+While watched, one thread holds `GET /localapi/v0/watch-ipn-bus?mask=274`
+(NotifyInitialState, NotifyNoPrivateKeys, NotifyRateLimit), which sends one
+`ipn.Notify` JSON object per line, forever. Lines are counted, never kept.
+The stream connecting and each read holding a line wake a refresher thread,
+which waits 150 ms, drains its wakes (a burst is one look), then reads
+`/status` and `/prefs` and sends the `tailscale` event when it differs from
+the last one sent.
+
+- The stream ending (EOF, an error, tailscaled restarting) sends
+  `{"event": "tailscale", "state": "unavailable"}` (unless that was the
+  last), then, while still watched, reconnects after 1, 2, 4, 8, 16, 30,
+  30... s, back to 1 after a stream that delivered a line. The wait is on a
+  stop channel, so unwatch ends it at once.
+- `tailscaleUnwatch` shuts the stream socket down (the blocked read
+  returns) and drops the stop channel; both threads exit. A generation
+  checked under the same lock as the last event makes a stale session's
+  late look impossible. At rest no thread wakes and no socket is open.
+
+### The event
+
+```
+{"event": "tailscale", "state": "running", "tailnet": "example.ts.net",
+ "self": {"name": "desktop", "ip": "100.101.102.103"},
+ "operator": false,
+ "exitNode": {"id": "nABC123CNTRL", "name": "homelab"},
+ "peers": [{"id": "n123", "name": "atlas", "os": "linux", "ip": "100.64.0.2",
+            "online": true, "exitNode": false, "exitNodeOption": true}]}
+```
+
+- `state` from Status.BackendState: Running `running`, Stopped `stopped`,
+  NeedsLogin `needsLogin`, NeedsMachineAuth `needsMachineAuth`,
+  InUseOtherUser `otherUser`, anything else (Starting, NoState) `starting`.
+  `unavailable` (no daemon) carries no other field.
+- `tailnet`: CurrentTailnet.Name, "" when null.
+- `self`: Self's name and first TailscaleIPs entry.
+- `name` (self and peers): the first label of DNSName (trailing dot
+  dropped), else HostName; control characters removed; at most 64
+  characters. `ip`: the first of TailscaleIPs, "" when none. `os`: OS as
+  given, at most 32 characters. `id`: the peer's ID (the StableNodeID
+  `exitNode` takes).
+- `exitNode`: the peer with `ExitNode: true` as `{id, name}`, else null.
+- `peers`: every Peer entry, online first, then by name case-insensitively,
+  then id; at most 100.
+- `operator`: the helper runs as uid 0, or Prefs.OperatorUser is the
+  user's name (`USER`, else the password database's name for the uid).
+
+## NixOS switch
+
+A listener for the user's `switch` command, for the whole process (no bus,
+so inside a sandbox too: the sandbox sets its own `XDG_RUNTIME_DIR`).
+
+- Socket: `ISLA_SWITCH_SOCKET`, else `$XDG_RUNTIME_DIR/isla/switch.sock`;
+  neither set means no listener (a stderr line). A missing parent directory
+  is created 0700; a file already at the path is removed, then the socket
+  is bound and made 0600. stdin closing removes it.
+- Accepting blocks: at rest the listener costs nothing. Each connection
+  gets a reader thread, at most 8 at once (more are closed at once). A line
+  longer than 64 KiB is skipped whole; a leading `@nix ` is dropped; a line
+  that is not JSON or not one of the writers' is ignored. A marker is the
+  whole of its connection: the reader closes it after the line. A
+  connection joins once a line parses (a nix action or a marker). Until
+  then it keeps a 15 min read timeout (long enough for a whole system's
+  evaluation before nix's first line), and when all 8 slots are taken a
+  new connection evicts the oldest one that has not joined (shut down, its
+  reader ends), so silent or junk writers cannot lock nix out; only when
+  every slot has joined is a new one refused.
+- Readers never touch stdout: they parse and update one shared run (a
+  mutex and a condition variable), so nix's blocking log writes are always
+  drained. One emitter thread sends the latest state, at most one event
+  every 250 ms, and only when it differs from the last sent.
+
+### Writers
+
+- nix, through `--option json-log-path <socket>`: each nix process
+  connects and writes its internal-json log: `{"action": "start", "id": N,
+  "type": T, ...}`, `{"action": "stop", "id": N}`, `{"action": "result",
+  "id": N, "type": R, "fields": [...]}`, `{"action": "msg", "level": L,
+  "msg": "..."}`.
+- the `switch` script, one connection per line:
+  `{"isla": "switch", "phase": "start"}` and
+  `{"isla": "switch", "phase": "end", "status": 0}`.
+
+### The run
+
+- A `start` marker starts a "marked" run; a nix line on a connection while
+  no run is `running` starts an unmarked one. Either: state `running`,
+  phase `evaluating`, counts 0, error "". A nix connection joins the run
+  with its first line.
+- Each connection maps the ids of its builds and copy paths activities to
+  their types (from `start`), at most 256 open at once; others are not kept. A
+  progress result (type 105) on a builds activity (type 104) sets the
+  builds' done and expected to `fields[0]` and `fields[1]`; on a copy paths
+  activity (type 103, substitutions) the downloads'.
+- The phase, recomputed on every change: `building` while the builds'
+  activity is open (not stopped, its connection open), expected > 0 and
+  done < expected; else `downloading`, the same for the downloads; else
+  `activating` once every nix connection of the run has closed (at least
+  one joined); else unchanged. Only an open activity holds its phase: nix
+  often stops its builds activity below the expected count (the fixture
+  ends at 7 of 8), and the last counts stay in the event.
+- `done` and `expected` in the event: the downloads' while `downloading`,
+  else the builds'.
+- The first `msg` of level 0 (an error) of a run sets the error; later ones
+  are dropped (a failing leaf comes first, then every parent says only "1
+  dependency failed"), and so is "error (ignored): ..." (nix's own note for
+  a failed json-log-path connect, which fails nothing). The text is
+  `raw_msg` when present (nix 2.34 puts up to three stack frames with code
+  excerpts before the real line in `msg`; `raw_msg` is the error alone),
+  else `msg`; then ANSI escapes removed, a leading `error:` removed, each
+  line trimmed, empty lines dropped, a build failure's `Output paths:`
+  list and `For full logs, run:` hint dropped, store paths shown by name
+  (`/nix/store/<hash>-` removed), joined with "\n". The head (before
+  `Last N log lines:`) is cut at 600 characters; of the log tail (25 lines
+  by default) only its last line stays, whole up to 600, after the
+  `Last N log lines:` line.
+- The `end` marker: `done` for status 0 and for 4 (nixos-rebuild: the new
+  generation is active but some units failed), else `failed`. The status
+  goes in the event; the error stays what nix said, "" when it said
+  nothing, so the island picks its own words.
+- An unmarked run ends when its last nix connection closes: `failed`
+  (status 1) if an error came, else `done` (status 0).
+- A marked run with no nix connection open and no marker for 30 min goes
+  `idle` (the script was killed before its end). The emitter's wait has
+  this timeout only while a run is `running`; otherwise it waits with none.
+
+### The event
+
+```
+{"event": "switch", "state": "running", "phase": "building", "done": 41, "expected": 63, "error": "", "status": 0}
+```
+
+`state`: `idle`, `running`, `done`, `failed`. Nothing is sent at start: the
+island assumes `idle`. Fixtures (trimmed from a real `nix build` with
+`json-log-path`, each line `<ms> <json>`): `sandbox/fakes/switch/switch-ok.jsonl`
+and `switch-fail.jsonl`, plus `switch-chain.jsonl` (a leaf failing under two
+parents) and `switch-eval.jsonl` (an evaluation error thrown deep in a call
+chain); `src/switch/tests.rs` replays excerpts of the first two and
+`src/switch/real_logs.rs` the last two.

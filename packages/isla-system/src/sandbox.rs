@@ -1,5 +1,5 @@
 //! The sandbox fence: inside an isla-sandbox the helper touches only the
-//! sandbox's own system bus, never the machine's.
+//! sandbox's own system bus and sockets, never the machine's.
 
 /// Whether the system bus may be used: always outside a sandbox; inside
 /// one (`ISLA_SANDBOX_OWNED`, its directory) only when
@@ -13,10 +13,30 @@ pub fn system_allowed() -> bool {
 }
 
 fn allowed(owned: Option<&str>, address: Option<&str>) -> bool {
-    let Some(dir) = owned.map(|d| d.trim_end_matches('/')).filter(|d| !d.is_empty()) else {
-        return true;
-    };
+    let Some(dir) = owned_dir(owned) else { return true };
     address.and_then(socket_path).is_some_and(|path| inside(dir, path))
+}
+
+/// The socket a service is reached on: the `var` override, else `default`;
+/// inside a sandbox only an override under the sandbox's directory, and
+/// None otherwise (never the machine's socket).
+pub fn socket(var: &str, default: &str) -> Option<String> {
+    let owned = std::env::var("ISLA_SANDBOX_OWNED").ok();
+    let over = std::env::var(var).ok();
+    pick(owned.as_deref(), over.as_deref(), default)
+}
+
+fn pick(owned: Option<&str>, over: Option<&str>, default: &str) -> Option<String> {
+    let over = over.filter(|path| !path.is_empty());
+    match owned_dir(owned) {
+        None => Some(over.unwrap_or(default).to_string()),
+        Some(dir) => over.filter(|path| inside(dir, path)).map(str::to_string),
+    }
+}
+
+/// The sandbox's directory, without a trailing slash; None outside one.
+fn owned_dir(owned: Option<&str>) -> Option<&str> {
+    owned.map(|d| d.trim_end_matches('/')).filter(|d| !d.is_empty())
 }
 
 /// The socket of a single `unix:path=...` address: no `;` list (libdbus
@@ -46,7 +66,7 @@ fn inside(dir: &str, path: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::allowed;
+    use super::{allowed, pick};
 
     const DIR: Option<&str> = Some("/tmp/isla-AbC123");
 
@@ -81,5 +101,17 @@ mod tests {
         assert!(!allowed(DIR, Some("unix:path=/run/x,path=/tmp/isla-AbC123/x")), "two paths");
         assert!(!allowed(DIR, Some("unix:path=")));
         assert!(allowed(DIR, Some("unix:path=/tmp/isla-AbC123/r/system_bus_socket,guid=0123")));
+    }
+
+    #[test]
+    fn a_sandbox_reaches_only_its_own_sockets() {
+        let default = "/var/run/tailscale/tailscaled.sock";
+        assert_eq!(pick(None, None, default).as_deref(), Some(default));
+        assert_eq!(pick(None, Some("/tmp/ts.sock"), default).as_deref(), Some("/tmp/ts.sock"));
+        assert_eq!(pick(DIR, None, default), None, "never the machine's socket");
+        assert_eq!(pick(DIR, Some("/run/ts.sock"), default), None);
+        assert_eq!(pick(DIR, Some("/tmp/isla-AbC123/../ts.sock"), default), None);
+        let own = "/tmp/isla-AbC123/r/ts.sock";
+        assert_eq!(pick(DIR, Some(own), default).as_deref(), Some(own));
     }
 }

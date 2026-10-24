@@ -1,0 +1,146 @@
+0 {"action":"msg","level":3,"msg":"these 7 derivations will be built:"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/0lp2hs09bqfh8kljc7s8pqbz2jqdy7bw-isla-fixture-4.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/5cls4sp5vj3w4i2s79bv7c43ci1n71pb-isla-fixture-5.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/9mgs1y3r8ymbc3jrka721xkxvj9yap6v-isla-fixture-2.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/9npa6dgbdvyddm0xhl90wkj7w750klqq-isla-fixture-6.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/dzlw823hqpw4yn8rjrv7zyd7x2sgr74n-isla-fixture-3.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/y6mxifm0qkpicnwsfybv1ya62ljxgsf1-isla-fixture-1.drv"}
+1 {"action":"msg","level":3,"msg":"  /nix/store/kn46x0h4k53vj8lcmnz4jxyajkgdihp6-isla-fixture-top.drv"}
+1 {"action":"start","id":8581181448650795,"level":0,"parent":0,"text":"","type":102}
+1 {"action":"start","id":8581181448650796,"level":0,"parent":0,"text":"","type":104}
+1 {"action":"start","id":8581181448650797,"level":0,"parent":0,"text":"","type":103}
+1 {"action":"result","fields":[0,0,0,0],"id":8581181448650796,"type":105}
+1 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+1 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+1 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,1,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,2,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,3,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,4,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,5,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,6,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[0,7,0,0],"id":8581181448650796,"type":105}
+2 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+2 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+2 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+24 {"action":"start","fields":["/nix/store/y6mxifm0qkpicnwsfybv1ya62ljxgsf1-isla-fixture-1.drv","",1,1],"id":8581181448650799,"level":3,"parent":0,"text":"building '/nix/store/y6mxifm0qkpicnwsfybv1ya62ljxgsf1-isla-fixture-1.drv'","type":105}
+24 {"action":"result","fields":[0,7,1,0],"id":8581181448650796,"type":105}
+24 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+24 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+24 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+43 {"action":"start","fields":["/nix/store/9mgs1y3r8ymbc3jrka721xkxvj9yap6v-isla-fixture-2.drv","",1,1],"id":8581181448650800,"level":3,"parent":0,"text":"building '/nix/store/9mgs1y3r8ymbc3jrka721xkxvj9yap6v-isla-fixture-2.drv'","type":105}
+43 {"action":"result","fields":[0,7,2,0],"id":8581181448650796,"type":105}
+43 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+43 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+43 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+43 {"action":"result","fields":["building part 1"],"id":8581181448650799,"type":101}
+45 {"action":"result","fields":[1,8,1,0],"id":8581181448650796,"type":105}
+45 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+45 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+45 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+45 {"action":"stop","id":8581181448650799}
+56 {"action":"start","fields":["/nix/store/dzlw823hqpw4yn8rjrv7zyd7x2sgr74n-isla-fixture-3.drv","",1,1],"id":8581181448650801,"level":3,"parent":0,"text":"building '/nix/store/dzlw823hqpw4yn8rjrv7zyd7x2sgr74n-isla-fixture-3.drv'","type":105}
+56 {"action":"result","fields":[1,7,2,0],"id":8581181448650796,"type":105}
+56 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+56 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+56 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+56 {"action":"result","fields":["building part 2"],"id":8581181448650800,"type":101}
+58 {"action":"result","fields":[2,8,1,0],"id":8581181448650796,"type":105}
+58 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+58 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+58 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+58 {"action":"stop","id":8581181448650800}
+64 {"action":"start","fields":["/nix/store/0lp2hs09bqfh8kljc7s8pqbz2jqdy7bw-isla-fixture-4.drv","",1,1],"id":8581181448650802,"level":3,"parent":0,"text":"building '/nix/store/0lp2hs09bqfh8kljc7s8pqbz2jqdy7bw-isla-fixture-4.drv'","type":105}
+64 {"action":"result","fields":[2,7,2,0],"id":8581181448650796,"type":105}
+64 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+64 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+64 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+64 {"action":"result","fields":["building part 3"],"id":8581181448650801,"type":101}
+66 {"action":"result","fields":[3,8,1,0],"id":8581181448650796,"type":105}
+66 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+66 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+66 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+66 {"action":"stop","id":8581181448650801}
+73 {"action":"start","fields":["/nix/store/5cls4sp5vj3w4i2s79bv7c43ci1n71pb-isla-fixture-5.drv","",1,1],"id":8581181448650803,"level":3,"parent":0,"text":"building '/nix/store/5cls4sp5vj3w4i2s79bv7c43ci1n71pb-isla-fixture-5.drv'","type":105}
+73 {"action":"result","fields":[3,7,2,0],"id":8581181448650796,"type":105}
+73 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+73 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+73 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+73 {"action":"result","fields":["building part 4"],"id":8581181448650802,"type":101}
+75 {"action":"result","fields":[4,8,1,0],"id":8581181448650796,"type":105}
+75 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+75 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+75 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+75 {"action":"stop","id":8581181448650802}
+81 {"action":"start","fields":["/nix/store/9npa6dgbdvyddm0xhl90wkj7w750klqq-isla-fixture-6.drv","",1,1],"id":8581181448650804,"level":3,"parent":0,"text":"building '/nix/store/9npa6dgbdvyddm0xhl90wkj7w750klqq-isla-fixture-6.drv'","type":105}
+81 {"action":"result","fields":[4,7,2,0],"id":8581181448650796,"type":105}
+81 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+81 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+81 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+81 {"action":"result","fields":["building part 5"],"id":8581181448650803,"type":101}
+83 {"action":"result","fields":[5,8,1,0],"id":8581181448650796,"type":105}
+83 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+83 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+83 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+83 {"action":"stop","id":8581181448650803}
+83 {"action":"result","fields":["building part 6"],"id":8581181448650804,"type":101}
+84 {"action":"result","fields":[6,8,0,0],"id":8581181448650796,"type":105}
+84 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+84 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+84 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+84 {"action":"stop","id":8581181448650804}
+91 {"action":"start","fields":["/nix/store/kn46x0h4k53vj8lcmnz4jxyajkgdihp6-isla-fixture-top.drv","",1,1],"id":8581181448650805,"level":3,"parent":0,"text":"building '/nix/store/kn46x0h4k53vj8lcmnz4jxyajkgdihp6-isla-fixture-top.drv'","type":105}
+91 {"action":"result","fields":[6,7,1,0],"id":8581181448650796,"type":105}
+91 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+91 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+91 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+93 {"action":"result","fields":[7,8,0,0],"id":8581181448650796,"type":105}
+93 {"action":"result","fields":[0,0,0,0],"id":8581181448650797,"type":105}
+93 {"action":"result","fields":[101,0],"id":8581181448650795,"type":106}
+93 {"action":"result","fields":[100,0],"id":8581181448650795,"type":106}
+93 {"action":"stop","id":8581181448650805}
+93 {"action":"stop","id":8581181448650797}
+93 {"action":"stop","id":8581181448650796}
+93 {"action":"stop","id":8581181448650795}

@@ -1,0 +1,72 @@
+0 {"action":"msg","level":3,"msg":"these 4 derivations will be built:"}
+20 {"action":"msg","level":3,"msg":"  /nix/store/rvc6vnkmv75zlkmp8ski148gxa8y953z-isla-ok.drv"}
+40 {"action":"msg","level":3,"msg":"  /nix/store/yffzgs66kcicwp1iyq41ibl6l7la2fxi-isla-leaf.drv"}
+60 {"action":"msg","level":3,"msg":"  /nix/store/4xwrm2dks6v1f4h7pr6y6daky7m07hls-isla-mid.drv"}
+80 {"action":"msg","level":3,"msg":"  /nix/store/sgybv5dhmn7v4avz4m7xxh5391h5yfr9-isla-top.drv"}
+100 {"action":"start","id":10840458800398361,"level":0,"parent":0,"text":"","type":102}
+120 {"action":"start","id":10840458800398362,"level":0,"parent":0,"text":"","type":104}
+140 {"action":"start","id":10840458800398363,"level":0,"parent":0,"text":"","type":103}
+160 {"action":"result","fields":[0,0,0,0],"id":10840458800398362,"type":105}
+180 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+200 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+220 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+240 {"action":"result","fields":[0,1,0,0],"id":10840458800398362,"type":105}
+260 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+280 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+300 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+320 {"action":"result","fields":[0,1,0,0],"id":10840458800398362,"type":105}
+340 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+360 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+380 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+400 {"action":"result","fields":[0,2,0,0],"id":10840458800398362,"type":105}
+420 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+440 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+460 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+480 {"action":"result","fields":[0,2,0,0],"id":10840458800398362,"type":105}
+500 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+520 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+540 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+560 {"action":"result","fields":[0,2,0,0],"id":10840458800398362,"type":105}
+580 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+600 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+620 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+640 {"action":"result","fields":[0,3,0,0],"id":10840458800398362,"type":105}
+660 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+680 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+700 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+720 {"action":"result","fields":[0,4,0,0],"id":10840458800398362,"type":105}
+740 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+760 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+780 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+800 {"action":"start","fields":["/nix/store/yffzgs66kcicwp1iyq41ibl6l7la2fxi-isla-leaf.drv","",1,1],"id":10840458800398365,"level":3,"parent":0,"text":"building '/nix/store/yffzgs66kcicwp1iyq41ibl6l7la2fxi-isla-leaf.drv'","type":105}
+820 {"action":"result","fields":[0,4,1,0],"id":10840458800398362,"type":105}
+840 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+860 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+880 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+900 {"action":"start","fields":["/nix/store/rvc6vnkmv75zlkmp8ski148gxa8y953z-isla-ok.drv","",1,1],"id":10840458800398366,"level":3,"parent":0,"text":"building '/nix/store/rvc6vnkmv75zlkmp8ski148gxa8y953z-isla-ok.drv'","type":105}
+920 {"action":"result","fields":[0,4,2,0],"id":10840458800398362,"type":105}
+940 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+960 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+980 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+1000 {"action":"result","fields":["compiling the leaf"],"id":10840458800398365,"type":101}
+1020 {"action":"result","fields":["leaf.c:3: error: expected ; before }"],"id":10840458800398365,"type":101}
+1040 {"action":"result","fields":[0,4,1,1],"id":10840458800398362,"type":105}
+1060 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+1080 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+1100 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+1120 {"action":"stop","id":10840458800398365}
+1140 {"action":"msg","level":0,"msg":"\u001b[31;1merror:\u001b[0m Cannot build '\u001b[35;1m/nix/store/yffzgs66kcicwp1iyq41ibl6l7la2fxi-isla-leaf.drv\u001b[0m'.\n       Reason: \u001b[31;1mbuilder failed with exit code 1\u001b[0m.\n       Output paths:\n         \u001b[35;1m/nix/store/3pax8hyjfvyp5rjncxd1w4za5in0cd0b-isla-leaf\u001b[0m\n       Last 2 log lines:\n       > compiling the leaf\n       > leaf.c:3: error: expected ; before }\n       For full logs, run:\n         \u001b[1mnix log /nix/store/yffzgs66kcicwp1iyq41ibl6l7la2fxi-isla-leaf.drv\u001b[0m"}
+1160 {"action":"stop","id":10840458800398366}
+1180 {"action":"result","fields":[0,1,0,1],"id":10840458800398362,"type":105}
+1200 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+1220 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+1240 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+1260 {"action":"msg","level":0,"msg":"\u001b[31;1merror:\u001b[0m Cannot build '\u001b[35;1m/nix/store/4xwrm2dks6v1f4h7pr6y6daky7m07hls-isla-mid.drv\u001b[0m'.\n       Reason: \u001b[31;1m1 dependency failed\u001b[0m.\n       Output paths:\n         \u001b[35;1m/nix/store/ijj7zfanlfykdd51izda22s54flcrfab-isla-mid\u001b[0m"}
+1280 {"action":"result","fields":[0,0,0,1],"id":10840458800398362,"type":105}
+1300 {"action":"result","fields":[0,0,0,0],"id":10840458800398363,"type":105}
+1320 {"action":"result","fields":[101,0],"id":10840458800398361,"type":106}
+1340 {"action":"result","fields":[100,0],"id":10840458800398361,"type":106}
+1360 {"action":"stop","id":10840458800398363}
+1380 {"action":"stop","id":10840458800398362}
+1400 {"action":"stop","id":10840458800398361}
+1420 {"action":"msg","column":null,"file":null,"level":0,"line":null,"msg":"\u001b[31;1merror:\u001b[0m Cannot build '\u001b[35;1m/nix/store/sgybv5dhmn7v4avz4m7xxh5391h5yfr9-isla-top.drv\u001b[0m'.\n       Reason: \u001b[31;1m1 dependency failed\u001b[0m.\n       Output paths:\n         \u001b[35;1m/nix/store/wwfp30sfr5x83lkqqjlww53m6hav8kv7-isla-top\u001b[0m","raw_msg":"Cannot build '\u001b[35;1m/nix/store/sgybv5dhmn7v4avz4m7xxh5391h5yfr9-isla-top.drv\u001b[0m'.\nReason: \u001b[31;1m1 dependency failed\u001b[0m.\nOutput paths:\n  \u001b[35;1m/nix/store/wwfp30sfr5x83lkqqjlww53m6hav8kv7-isla-top\u001b[0m"}

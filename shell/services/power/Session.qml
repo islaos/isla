@@ -20,7 +20,8 @@ import qs.services.state
 // runs with no card on screen. Once the call is out (`running`) nothing
 // cancels it, and a reply for an older call is ignored (`call`). A failed
 // call keeps the card up with logind's words in `error`.
-// Suspend locks first, so the machine wakes up locked. With isla-lock it
+// Suspend locks first, so the machine wakes up locked (unless Lock
+// before sleep is off, IdleSettings: then it sleeps as is). With isla-lock it
 // waits for a live lock: logind's LockedHint (IslaSystem.locked), which
 // isla-lock sets once the compositor covered every screen and its
 // supervisor clears as a lock starts and ends, either rising from false
@@ -66,6 +67,11 @@ Singleton {
     function suspend() {
         if (suspending)
             return;
+        // Lock before sleep off (Settings, Lock and idle): it sleeps as is.
+        if (islaLocker !== "" && !IdleSettings.lockBeforeSleep) {
+            sleepNow();
+            return;
+        }
         suspending = true;
         if (islaLocker === "") {
             lock();

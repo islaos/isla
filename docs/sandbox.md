@@ -727,6 +727,12 @@ $S qs ipc call isla-settings open sound
 $S run pw-metadata -n settings              # clock.force-rate after a pick
 ```
 
+Lock and idle shows only where Isla's lock runs: start the sandbox as
+the lock section above does (`ISLA_LOCKER=$PWD/tools/lock/sandbox-lock.sh`).
+Its choices write the sandbox's `$XDG_STATE_HOME/isla/idle.json`
+(`cat $DIR/state/isla/idle.json`), and Preview the lock screen locks the
+sandbox (`isla-test` unlocks).
+
 ## Comparing the gestures with their mock
 
 `tools/gestures/` drives the sandbox through the scenes of the gestures mock

@@ -7,6 +7,7 @@ import qs.apps.settings.pages.about
 import qs.apps.settings.pages.island
 import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
+import qs.apps.settings.pages.lockidle
 import qs.apps.settings.pages.privacy
 import qs.control.bluetooth
 import qs.control.bluetooth.more
@@ -21,7 +22,7 @@ import qs.wallpaper
 // No second implementation of a page: Network, Bluetooth, Sound, Power,
 // Appearance and Wallpaper are the Control center's, and Displays is its
 // Display page, which shows the arrangement, refresh rate and scale only
-// here (`view.embedded`). Lock and idle joins with the lock screen.
+// here (`view.embedded`).
 QtObject {
     id: pages
 
@@ -36,6 +37,7 @@ QtObject {
             location: location,
             appearance: appearance,
             wallpaper: wallpaper,
+            lockidle: lockidle,
             keyboard: keyboard,
             privacy: privacy,
             island: island,
@@ -96,6 +98,11 @@ QtObject {
     }
     readonly property Component wallpaper: Component {
         WallpaperPage {
+            view: pages.host
+        }
+    }
+    readonly property Component lockidle: Component {
+        LockIdlePage {
             view: pages.host
         }
     }

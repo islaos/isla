@@ -3,6 +3,7 @@ pragma Singleton
 // Keep awake: no idle lock and no monitors off for 30 min, 1 h, 2 h or until turned off; the islands' IdleInhibitor follows `on`, and a wall-clock deadline turns it off.
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import qs.services.core
 import qs.services.state
 import qs.services.system
@@ -96,5 +97,14 @@ Singleton {
             root.check();
             root.arm();
         }
+    }
+
+    // With Apps can keep the screen awake off, hypridle ignores Wayland's
+    // inhibitors, this island's included (isla-idle): Keep awake then also
+    // holds a systemd idle inhibitor, which hypridle still honours. It dies
+    // with the island: setpriv's parent death signal, on both processes.
+    Process {
+        running: root.on && !!Quickshell.env("ISLA_LOCKER") && !IdleSettings.appsKeepAwake
+        command: ["setpriv", "--pdeathsig", "TERM", "systemd-inhibit", "--what=idle", "--who=Isla", "--why=Keep awake", "--mode=block", "setpriv", "--pdeathsig", "TERM", "sleep", "infinity"]
     }
 }

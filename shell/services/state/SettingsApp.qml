@@ -15,8 +15,8 @@ Singleton {
     property string screen: ""
     property string page: "network"
     // What the host has for the sections that need it (sections.js
-    // `needs`); the Lock and idle section adds "lock".
-    readonly property var has: []
+    // `needs`): "lock" while Isla's lock screen runs (ISLA_LOCKER).
+    readonly property var has: Quickshell.env("ISLA_LOCKER") ? ["lock"] : []
 
     function open(where, section) {
         IslaState.closeApps("settings");

@@ -228,6 +228,16 @@ bucket holds only Qt and Quickshell binaries, no Isla code. It used to be
 a release of the host-config repo, which stopped serving when that repo went
 private: release downloads of a private repo answer 404 to any token.
 
+The cache holds the runtime outputs, not the `-dev` ones. Anything that
+compiles against the patched scope needs those, so changing
+`quickshell-webengine` or `isla-motion` rebuilds QtWebEngine (Chromium)
+unless the host still has them. `isla-native` (Isla's other C++ QML
+modules, one directory each: `Isla.Graph`, the System glance's graphs)
+builds on the pin's stock Qt from cache.nixos.org instead and reaches the
+shell through `QML_IMPORT_PATH` (modules/home.nix): it links only public
+Qt Quick API, and at runtime its `libQt6Quick.so.6` is the patched one the
+shell has already loaded under that soname.
+
 ## Bumping
 
 1. Set the new revision in `flake.nix` (`nixpkgs-isla.url`), usually the

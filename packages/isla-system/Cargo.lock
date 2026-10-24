@@ -356,6 +356,7 @@ dependencies = [
  "async-channel",
  "async-io",
  "futures-lite",
+ "libc",
  "serde_json",
  "zbus",
 ]

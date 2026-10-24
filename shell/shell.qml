@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -45,6 +45,7 @@ import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
 import qs.dev
+import qs.glances.system
 import qs.pill
 import qs.scrim
 import qs.services.bluetooth
@@ -125,4 +126,7 @@ ShellRoot {
 
     // `isla-night` and `isla-display`.
     DisplayIpc {}
+
+    // `isla-system`: Super+M's System card.
+    SystemIpc {}
 }

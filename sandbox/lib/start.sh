@@ -63,6 +63,11 @@ write_env() {
   service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR)='
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
+  # The System glance's sampler never reads the host's GPU (NVML) here:
+  # its GPU tile hides, as on a host without one. The caller's ISLA_* and
+  # --env come after and win: ISLA_SYSTEM_GPU=1 shows it (with
+  # ISLA_SYSTEM_FAKE=1, the fake GPU).
+  printf '%s\0' "ISLA_SYSTEM_GPU=0"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

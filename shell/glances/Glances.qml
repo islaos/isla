@@ -17,6 +17,7 @@ import qs.glances.lyrics
 import qs.glances.weather
 import qs.glances.meeting
 import qs.glances.vpn
+import qs.glances.system
 
 // One GlanceDef per kind, global; adding a glance is one more line in
 // `defs`, and a carousel glance's name in IslaState.glanceNames too (its
@@ -39,6 +40,7 @@ Singleton {
         LyricsGlance {},
         WeatherGlance {},
         VpnGlance {},
+        SystemGlance {},
         CallGlance {},
         RingGlance {},
         MeetingGlance {},

@@ -182,8 +182,13 @@ let
   islaPaseo = pkgs.callPackage ../packages/isla-paseo { };
   # The system helper (../shell/services/core/IslaSystem.qml): the BlueZ
   # pairing agent, registered as a plain agent while Noctalia keeps the
-  # default one (packages/isla-system/PROTOCOL.md, "Registration").
+  # default one (packages/isla-system/PROTOCOL.md, "Registration"), and the
+  # System glance's sampler, which runs only while the glance shows.
   islaSystem = pkgs.callPackage ../packages/isla-system { };
+  # Isla's C++ QML modules outside Quickshell (Isla.Graph, the System
+  # glance's graphs), on the shell's QML import path (packages/isla-native
+  # says why they are not built into Quickshell).
+  islaNative = islaPackages.isla-native;
   # The calendar signs in through GNOME Online Accounts (goa-daemon) and
   # its Online Accounts panel. A GNOME system already has both; elsewhere
   # (Hyprland) Isla brings them, the panel alone of gnome-control-center
@@ -416,7 +421,8 @@ in
     # an app to another output with pw-metadata; night light runs
     # hyprsunset while the screen is warm, under util-linux's setpriv so it
     # dies with the island, and brightness runs ddcutil (the system side's
-    # `modules.isla.ddc` gives it i2c).
+    # `modules.isla.ddc` gives it i2c); the System glance draws its graphs
+    # with Isla.Graph, from QML_IMPORT_PATH.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -438,6 +444,7 @@ in
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
+      "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
     ]
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would

@@ -136,4 +136,15 @@ QtObject {
     readonly property string monitorOff: String.fromCodePoint(0xF0D90)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
+    // The System glance (glances/system): `chip` is System itself, the
+    // rest its tiles and readings (its temperatures use `thermometer`,
+    // above).
+    readonly property string chip: String.fromCodePoint(0xF061A)
+    readonly property string cpu: String.fromCodePoint(0xF0EE0)
+    readonly property string gpu: String.fromCodePoint(0xF08AE)
+    readonly property string memory: String.fromCodePoint(0xF035B)
+    readonly property string harddisk: String.fromCodePoint(0xF02CA)
+    readonly property string swapVertical: String.fromCodePoint(0xF04E2)
+    readonly property string arrowDown: String.fromCodePoint(0xF0045)
+    readonly property string arrowUp: String.fromCodePoint(0xF005D)
 }

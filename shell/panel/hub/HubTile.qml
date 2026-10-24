@@ -4,7 +4,7 @@ import qs.services.state
 import qs.ui
 
 // 48 tall, radius 16. The name (11 px, ink dim) sits 7 from the top and
-// the glance's own mini (the bubble's, 32 tall) under it, never wider
+// the glance's own mini (its `hub`, else the bubble's, 32 tall) under it, never wider
 // than the tile (a long one, Lyrics' line, elides), then the glance's
 // hubText() if it has one, elided; both only exist while `live` (the
 // panel on screen), so a closed panel costs nothing.
@@ -65,7 +65,7 @@ Item {
 
             height: 32
             active: tile.live
-            sourceComponent: tile.def.mini
+            sourceComponent: tile.def.hub ?? tile.def.mini
             onLoaded: {
                 const it = item as Item;
                 if ("deck" in it)

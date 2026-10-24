@@ -1,13 +1,13 @@
 pragma Singleton
 
-// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, session, power holds, GameMode), and `resumed` when the machine wakes up.
+// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, session, power holds, GameMode, the System glance's sampler), and `resumed` when the machine wakes up.
 import QtQuick
 import Quickshell
 
 // Started once (shell.qml calls start()) and kept running: the pairing
 // agent must be registered before any pairing starts. Its events come out
 // as `event(message)` for the services that read them (services/bluetooth,
-// services/power, the System glance's sampler later); `request(cmd, args,
+// services/power, services/sampler); `request(cmd, args,
 // cb)` sends a command, cb(ok, result or error code). `resumed` fires when
 // logind says the machine woke up (PROTOCOL.md, "Resume"): QML timers run
 // on the monotonic clock, which stops while asleep, so anything waiting on
@@ -17,6 +17,8 @@ Singleton {
     id: root
 
     readonly property bool available: helper.available
+    // Never started, or stopped too often: gone for the session.
+    readonly property bool failed: helper.failed
 
     signal event(var message)
     signal resumed

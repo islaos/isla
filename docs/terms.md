@@ -135,6 +135,20 @@ not "Pin Expanded Pill"), except the product names.
 |Finding monitors|the brightness group's loading bar, for screen readers, while the first detect runs|
 |Wallpaper and theme, Turn off monitors, Any key or the mouse wakes them|the Display page's last group|
 
+## System
+
+|Term|Use|
+|---|---|
+|System|the glance, its hub tile and its card (Super+M)|
+|CPU, GPU, Memory, Disks, Network, Top processes|the card's tiles and groups|
+|Open btop|the card's head button and the glance's quick action: btop in the default terminal|
+|Up {n} days, {h} h; Up {h} h, {m} min; Up {m} min; load {n}|the card's line under "System"|
+|{n}° smoothed|the CPU temperature, averaged over the cores and smoothed|
+|of {total}, swap {used}; {used} of {total}|memory and disk captions, sizes in binary units read as GB and TB|
+|{interface}, bridges hidden|the network group's line when virtual links (bridges, veth, tun) are left out|
+|Mb/s, Gb/s, kb/s|network rates, in bits|
+|Loading|the loading bar's name for screen readers, where a graph, a value or the process list will appear|
+
 ## Settings rows
 
 |Title|Subtitle or options|

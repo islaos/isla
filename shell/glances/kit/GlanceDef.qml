@@ -35,6 +35,9 @@ QtObject {
     property bool attention: false
     property Component row: null
     property Component mini: null
+    // Home's hub tile, when it says more than the bubble (the System
+    // glance's temperature); null shows `mini` there too.
+    property Component hub: null
     property Component card: null
 
     // Quick action rows for `entry` (the carousel entry, or a bubble's):

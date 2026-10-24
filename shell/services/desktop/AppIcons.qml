@@ -15,8 +15,10 @@ Singleton {
     id: root
 
     // Lowercase labels to theme icon names: a tray item's id, title or
-    // tooltip title, a notification's desktop entry or app name.
+    // tooltip title, a notification's desktop entry or app name, a
+    // process' name in the System card's top processes.
     readonly property var byLabel: ({
+            "chrome": "google-chrome",
             "discord": "discord",
             "firefox": "firefox",
             "google chrome": "google-chrome",
@@ -33,7 +35,8 @@ Singleton {
             "telegram-desktop": "telegram",
             "thunderbird": "thunderbird",
             "whatsapp": "whatsapp",
-            "zed": "zed"
+            "zed": "zed",
+            "zed-editor": "zed"
         })
 
     // Icon URL for the first label that names an app, "" for none. A label

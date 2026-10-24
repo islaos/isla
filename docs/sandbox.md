@@ -238,7 +238,21 @@ The island's Bluetooth pairing agent is `isla-system` (from PATH, or
 sandbox with `--env ISLA_SYSTEM_BIN=$PWD/packages/isla-system/target/release/isla-system`
 (after `cargo build --release` in `packages/isla-system`); `--env
 ISLA_SYSTEM_BIN=false` runs the island without it (pairing then fails at
-once with "Could not pair with ...").
+once with "Could not pair with ...", and the System glance hides).
+
+The System glance reads the same helper's sampler, so it needs a
+checkout's `isla-system` as above, and the checkout's graphs (`Isla.Graph`,
+which the live session takes from its own `QML_IMPORT_PATH`):
+`--env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml`.
+Start it with `--with-system-fakes` like any sandbox: the same helper is
+the Bluetooth agent, which would otherwise register on the real system
+bus. The sampler itself reads the host's `/proc` and sensors (read only),
+so `nix run nixpkgs#stress-ng -- --cpu 2 --timeout 30` moves its CPU
+numbers; the sandbox sets `ISLA_SYSTEM_GPU=0`, so the card shows its three
+tiles as on a host without NVIDIA. For shots only,
+`--env ISLA_SYSTEM_FAKE=1 --env ISLA_SYSTEM_GPU=1` replaces every number
+with the concept's (an RTX 3060 Ti, two disks, chrome, slack, zed and
+spotify on top). Super+M is `$S qs ipc call isla-system toggle`.
 
 polkit: the stock template answers `CheckAuthorization` from `fake polkit
 allow` and accepts `RegisterAuthenticationAgent` without doing anything,

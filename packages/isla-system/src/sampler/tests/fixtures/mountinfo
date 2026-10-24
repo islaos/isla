@@ -1,0 +1,16 @@
+39 1 8:2 / / rw,noatime shared:1 - ext4 /dev/sda2 rw
+42 39 0:27 / /run rw,nosuid,nodev shared:2 - tmpfs tmpfs rw,size=16401072k,nr_inodes=819200,mode=755
+40 39 0:7 / /dev rw,nosuid shared:8 - devtmpfs devtmpfs rw,size=3280216k,nr_inodes=8177843,mode=755
+46 39 0:35 / /proc rw,nosuid,nodev,noexec,relatime shared:11 - proc proc rw
+49 39 0:24 / /sys rw,nosuid,nodev,noexec,relatime shared:12 - sysfs sysfs rw
+50 39 8:2 /nix/store /nix/store ro,nosuid,nodev,noatime shared:18 - ext4 /dev/sda2 rw
+26 49 0:23 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:14 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting
+28 49 0:26 / /sys/firmware/efi/efivars rw,nosuid,nodev,noexec,relatime shared:16 - efivarfs efivarfs rw
+72 39 0:53 / /tmp rw,nosuid,nodev shared:186 - tmpfs tmpfs rw,size=32802144k
+231 42 8:33 / /run/media/user/SDDA rw,noatime shared:201 - ntfs3 /dev/sdc1 rw,uid=1000,gid=100,windows_names,acl,iocharset=utf8,prealloc
+236 39 0:56 / /usr/bin ro,nosuid,nodev,relatime shared:206 - fuse envfs ro,user_id=0,group_id=0,default_permissions,allow_other
+143 39 8:1 / /boot rw,relatime shared:191 - vfat /dev/sda1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+268 42 0:69 / /run/user/1000 rw,nosuid,nodev,relatime shared:578 - tmpfs tmpfs rw,size=6560428k,nr_inodes=1640107,mode=700,uid=1000,gid=100
+684 39 0:71 / /var/lib/docker/rootfs/overlayfs/45747f337c23 rw,relatime shared:638 - overlay overlay rw,lowerdir=/var/lib/docker/snapshots/465/fs,upperdir=/var/lib/docker/snapshots/1470/fs
+816 42 0:5 net:[4026532843] /run/docker/netns/e8c7c2bc3cf9 rw shared:677 - nsfs nsfs rw
+612 268 0:67 / /run/user/1000/gvfs rw,nosuid,nodev,relatime shared:539 - fuse.gvfsd-fuse gvfsd-fuse rw,user_id=1000,group_id=100

@@ -150,18 +150,26 @@ Singleton {
     // (Slack and other Electron apps get the click but stay behind, or
     // minimized), so focus would stay wherever it was. Isla's own apps
     // (desktop entry "isla-...", e.g. the Slack view) have no window: their
-    // action opens them in the island.
+    // action opens them in the island. Says what it did: "invoked" (the
+    // default action ran), "focused", "launched" (hypr-focus-or-launch,
+    // once no window matched) or "none".
     function open(n) {
         const fallback = n.actions.find(a => a.identifier === "default");
         if (fallback)
             fallback.invoke();
         const own = fallback && n.desktopEntry.startsWith("isla-");
-        if (!own && !Windows.focusApp([n.desktopEntry, n.appName]) && !fallback) {
+        let did = fallback ? "invoked" : "none";
+        if (!own && Windows.focusApp([n.desktopEntry, n.appName]))
+            did = fallback ? did : "focused";
+        else if (!own && !fallback) {
             const entry = entryFor(n);
-            if (entry)
+            if (entry) {
                 IslaState.focusOrLaunch(entry);
+                did = "launched";
+            }
         }
         dismiss(n);
+        return did;
     }
 
     function invoke(n, action) {

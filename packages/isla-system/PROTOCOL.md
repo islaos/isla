@@ -46,7 +46,7 @@ asks becomes a `request` event; the island answers it with `answer`.
   every time `org.bluez` gets a new owner (bluetoothd restarted). It waits
   on `NameOwnerChanged`; nothing polls.
 - **Not the default agent** unless asked: one bluetoothd allows a single
-  default agent, and on the desktop Noctalia holds it until it is removed.
+  default agent, and Noctalia holds it on a desktop that still runs it.
   As a plain agent it still gets every question about the pairings it
   starts itself (`pair` below): BlueZ asks the caller's own agent first,
   then the default one. Incoming pairings and `AuthorizeService` go to the
@@ -54,7 +54,8 @@ asks becomes a `request` event; the island answers it with `answer`.
 - `ISLA_BT_DEFAULT_AGENT=1` in the helper's environment, or the request
   `agent {"default": true}`, makes it the default (`RequestDefaultAgent`).
   `agent {"default": false}` gives the default up by registering again as
-  a plain agent. The removal slice flips the island to ask for it.
+  a plain agent. The Home Manager option `modules.isla.bluetooth.defaultAgent`
+  sets the variable on the quickshell unit, whose child the helper is.
 - `{"event": "agent", "registered": true, "default": false}` reports each
   change.
 - Calls from anyone but the owner of `org.bluez` are refused.

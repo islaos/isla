@@ -182,9 +182,9 @@ let
   # and prompts over its WebSocket, spoken to over stdio.
   islaPaseo = pkgs.callPackage ../packages/isla-paseo { };
   # The system helper (../shell/services/core/IslaSystem.qml): the BlueZ
-  # pairing agent, registered as a plain agent while Noctalia keeps the
-  # default one (packages/isla-system/PROTOCOL.md, "Registration"), and the
-  # System glance's sampler, which runs only while the glance shows.
+  # pairing agent, BlueZ's default one when bluetooth.defaultAgent is on,
+  # else a plain agent (packages/isla-system/PROTOCOL.md, "Registration"),
+  # and the System glance's sampler, which runs only while the glance shows.
   islaSystem = pkgs.callPackage ../packages/isla-system { };
   # Isla's C++ QML modules outside Quickshell (Isla.Graph, the System
   # glance's graphs), on the shell's QML import path (packages/isla-native
@@ -203,10 +203,12 @@ let
   webDictionaries = islaPackages.web-dictionaries;
   # Headless Hyprland harness for testing Isla away from the live session.
   islaSandbox = islaPackages.isla-sandbox;
-  # Noctalia's `started` hook with the palette writer: Isla's GTK keys and
-  # borders again, a no-op when the island is not running.
+  # Isla's GTK keys and borders again, after a switch reset gtk-theme (the
+  # islaPaletteReapply activation step; Noctalia's `started` hook while it
+  # runs). A no-op when the island is not running; `timeout` keeps a hung
+  # island from stalling a switch.
   paletteReapply = pkgs.writeShellScript "isla-palette-reapply" ''
-    ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
+    ${pkgs.coreutils}/bin/timeout 5 ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
   '';
 in
 {
@@ -246,9 +248,22 @@ in
       (Super+Shift+W) and, with the palette writer on its Wallpaper source,
       the palette following it. Off while Noctalia draws the wallpaper; this
       also turns Noctalia's off, so two layers never draw at once'';
+    bluetooth.defaultAgent = lib.mkEnableOption ''
+      Isla's pairing agent as BlueZ's default (ISLA_BT_DEFAULT_AGENT=1):
+      incoming pairings and service authorizations ask the island. Off
+      while Noctalia holds the default agent: bluetoothd takes one'';
   };
 
   config = lib.mkIf cfg.enable {
+    # Noctalia's `started` hook re-applied Isla's palette after a switch
+    # reset gtk-theme (the host's GTK module, in dconfSettings). Without
+    # Noctalia the switch does it: a no-op when the island is not running.
+    home.activation.islaPaletteReapply = lib.mkIf cfg.palette.enable (
+      lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+        run ${paletteReapply}
+      ''
+    );
+
     home.packages = [
       screenshot
       islaSandbox
@@ -516,6 +531,7 @@ in
     ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
     ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
+    ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and

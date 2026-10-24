@@ -6,9 +6,11 @@
 //! profile holds, GameMode's clients, the apps holding a camera open
 //! (`camera` events), the System glance's sampler (`sample` events while
 //! watched), Tailscale through tailscaled's LocalAPI (`tailscale` events
-//! while watched) and the NixOS switch listener (`switch` events). JSON
-//! requests on stdin, one per line, replies and events on stdout
-//! (PROTOCOL.md). Each area is a module with its own `handle`.
+//! while watched), the Wallhaven browser (searches, thumbnails and
+//! downloads through curl, the API key in the keyring) and the NixOS switch
+//! listener (`switch` events). JSON requests on stdin, one per line,
+//! replies and events on stdout (PROTOCOL.md). Each area is a module with
+//! its own `handle`.
 //!
 //! `ISLA_BT_DEFAULT_AGENT=1` registers the agent as BlueZ's default;
 //! `ISLA_POLKIT=1` serves the polkit agent; `ISLA_SYSTEM_FAKE=1` samples a
@@ -21,9 +23,11 @@
 //! area connects, and session actions, power holds, BlueZ and polkit answer
 //! `offline`, so a sandbox never reboots, pairs or authenticates on the
 //! real machine. Tailscale is fenced the same way (only a socket inside the
-//! sandbox). The sampler and the switch listener need no bus and run
-//! anywhere. The camera watch, inside a sandbox, looks only under its
-//! directory.
+//! sandbox), and so is Wallhaven: inside a sandbox only the fake site on an
+//! `ISLA_WALLHAVEN_SOCKET` under it (else `offline`, never wallhaven.cc),
+//! and `ISLA_SECRET_TOOL` (a fake keyring) is honoured only there. The
+//! sampler and the switch listener need no bus and run anywhere. The camera
+//! watch, inside a sandbox, looks only under its directory.
 
 mod bluez;
 mod camera;
@@ -38,6 +42,7 @@ mod sandbox;
 mod sleep;
 mod switch;
 mod tailscale;
+mod wallhaven;
 
 use std::io::BufRead;
 
@@ -52,6 +57,8 @@ struct Areas {
     tailscale: tailscale::Tailscale,
     /// The camera holders: no bus, fenced by its directory.
     camera: camera::Camera,
+    /// Wallhaven through curl: no bus, fenced by its fake socket.
+    wallhaven: wallhaven::Wallhaven,
     bluez: Option<bluez::Bluez>,
     polkit: Option<polkit::Polkit>,
     /// The system connection of the session actions and the power holds,
@@ -66,6 +73,7 @@ fn main() {
     let sampler = sampler::start();
     let tailscale = tailscale::start();
     let camera = camera::start();
+    let wallhaven = wallhaven::start();
     // The switch listener is the whole process's, bus or not.
     let switch = switch::start();
     let areas = if sandbox::system_allowed() {
@@ -78,6 +86,7 @@ fn main() {
             sampler,
             tailscale,
             camera,
+            wallhaven,
             bluez: bluez::start(default_agent),
             polkit: if polkit::wanted() { polkit::start() } else { None },
             power: system.as_ref().map(power::start),
@@ -85,7 +94,7 @@ fn main() {
         }
     } else {
         eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
-        Areas { sampler, tailscale, camera, bluez: None, polkit: None, power: None, system: None }
+        Areas { sampler, tailscale, camera, wallhaven, bluez: None, polkit: None, power: None, system: None }
     };
     gamemode::start();
     for line in std::io::stdin().lock().lines() {
@@ -119,6 +128,8 @@ fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.tailscale.handle(req) else { return };
     req = rest;
     let Err(rest) = areas.camera.handle(req) else { return };
+    req = rest;
+    let Err(rest) = areas.wallhaven.handle(req) else { return };
     req = rest;
     if let Some(bluez) = &areas.bluez {
         let Err(rest) = bluez.handle(req) else { return };

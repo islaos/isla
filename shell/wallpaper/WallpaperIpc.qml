@@ -5,13 +5,13 @@ import qs.services.island
 import qs.services.wallpaper
 
 // `qs -c isla ipc call isla-wallpaper next DP-2`. `output` "" is every
-// output. The changes do nothing while Noctalia draws the wallpaper
-// (Wallpaper.enabled off); `status` says so.
+// output. The changes do nothing while Isla's wallpaper is off
+// (Wallpaper.enabled false); the reply says so.
 IpcHandler {
     target: "isla-wallpaper"
 
     function reply(): string {
-        return Wallpaper.enabled ? "ok" : "off: Noctalia draws the wallpaper";
+        return Wallpaper.enabled ? "ok" : "off: Isla's wallpaper is off (modules.isla.wallpaper.enable)";
     }
 
     // "" when `output` is every output or a connected one, else the error.

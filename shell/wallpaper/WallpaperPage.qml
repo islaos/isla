@@ -5,7 +5,9 @@ import QtQuick
 import qs.appearance
 import qs.control
 import qs.control.parts
+import qs.services.island
 import qs.services.state
+import qs.services.wallhaven
 import qs.services.wallpaper
 
 // HANDOFF "Slice 9" (Super+Shift+W, the Display page's row): the head
@@ -21,8 +23,8 @@ ControlPage {
 
     cardWidth: 640
     title: "Wallpaper and theme"
-    // Super+Shift+W is Noctalia's panel while Noctalia draws the wallpaper.
-    sub: owner ? "Super+Shift+W" : "Noctalia draws the wallpaper"
+    // Super+Shift+W is bound to this page only with Isla's wallpaper on.
+    sub: owner ? "Super+Shift+W" : "Isla's wallpaper is off"
     glyph: Theme.glyph.image
     trailing: Component {
         RoundButton {
@@ -37,7 +39,7 @@ ControlPage {
             return true;
         }),
         view.keys.group("tiles", owner ? Wallpaper.images.length : 0, 3, i => Wallpaper.set(Wallpaper.images[i].path, picker.target)),
-        view.keys.group("buttons", owner && Wallpaper.images.length > 0 ? 3 : 0, 3, i => picker.press(i)),
+        view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])),
         view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))
     ]
     onShownChanged: if (shown)
@@ -58,6 +60,18 @@ ControlPage {
         }
         onFocusStopChanged: if (focusStop.startsWith("tile:"))
             reveal(Number(focusStop.slice(5)))
+        // Wallhaven's Set as wallpaper aims at the monitors chosen here.
+        // The Settings app has no Wallhaven section: the app closes and
+        // the Control center's page opens on the same island.
+        onBrowse: {
+            Wallhaven.target = target;
+            if (page.view.embedded) {
+                page.view.leave();
+                ControlCenter.open(page.view.deck, "wallhaven");
+            } else {
+                page.view.go("wallhaven");
+            }
+        }
     }
 
     AppearanceGroup {

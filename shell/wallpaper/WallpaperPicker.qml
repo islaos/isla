@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Wallpaper page's picker: the folder and the monitors it sets, the grid of wallpapers, and Previous, Next and Random.
+// The Wallpaper page's picker: the folder and the monitors it sets, the grid of wallpapers, and Previous, Next, Random and Browse Wallhaven.
 import QtQuick
 import Quickshell
 import qs.appearance
@@ -14,11 +14,12 @@ import qs.ui
 // bold dim) with Both monitors and each output on the right; the grid, 3
 // columns 8 apart, two rows tall, scrolling past them (GridView: only the
 // tiles in view exist and ask for thumbnails); the small quiet buttons, 8
-// apart. Browse Wallhaven waits for Noctalia's removal (hidden). An empty
-// folder says what to do; while Noctalia draws the wallpaper the picks are
-// off and a line says why. Keys: the targets, then the tiles, then the
-// buttons (`focusStop` names the focused stop, "target", "tile:i" or
-// "button:i").
+// apart. Browse Wallhaven (`browse`) works whoever draws the wallpaper; the
+// other three only while Isla does and the folder has images. An empty
+// folder says what to do; while Isla's wallpaper is off the picks are off
+// and a line says why. Keys: the targets, then the tiles, then the
+// buttons that work (`focusStop` names the focused stop, "target",
+// "tile:i" or "button:i", i counting `buttons`).
 Reveal {
     id: picker
 
@@ -39,6 +40,10 @@ Reveal {
     readonly property real tileHeight: Math.round(tileWidth * 9 / 16)
     // The image the target shows (the first output's for "every").
     readonly property string current: Wallpaper.pathFor(target || Wallpaper.outputs[0])
+    // The buttons that work now, by their place: Previous, Next, Random, Browse Wallhaven.
+    readonly property var buttons: owner && images.length > 0 ? [0, 1, 2, 3] : [3]
+
+    signal browse
 
     function stepTarget(dir) {
         targets.move(dir);
@@ -49,14 +54,16 @@ Reveal {
         grid.positionViewAtIndex(i, GridView.Contain);
     }
 
-    // Previous, Next or Random (0, 1, 2).
+    // Previous, Next, Random or Browse Wallhaven (0 to 3).
     function press(button) {
         if (button === 0)
             Wallpaper.previous(target);
         else if (button === 1)
             Wallpaper.next(target);
-        else
+        else if (button === 2)
             Wallpaper.random(target);
+        else
+            browse();
     }
 
     width: parent ? parent.width : 0
@@ -139,7 +146,7 @@ Reveal {
             topPadding: 8
             wrapMode: Text.WordWrap
             lineHeight: 1.5
-            text: !picker.owner ? "Noctalia draws the wallpaper while it runs. Isla takes it over with modules.isla.wallpaper.enable." : "Put images in " + Wallpaper.dirLabel + " to choose them here."
+            text: !picker.owner ? "Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable." : "Put images in " + Wallpaper.dirLabel + " to choose them here."
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
@@ -148,12 +155,9 @@ Reveal {
 
         Row {
             spacing: 8
-            visible: picker.images.length > 0
-            opacity: picker.owner ? 1 : 0.34
-            enabled: picker.owner
 
             Repeater {
-                model: [["Previous", Theme.glyph.back], ["Next", Theme.glyph.forward], ["Random", Theme.glyph.shuffle]]
+                model: [["Previous", Theme.glyph.back], ["Next", Theme.glyph.forward], ["Random", Theme.glyph.shuffle], ["Browse Wallhaven", Theme.glyph.imageSearch]]
 
                 delegate: PillButton {
                     required property var modelData
@@ -162,7 +166,8 @@ Reveal {
                     small: true
                     text: modelData[0]
                     glyph: modelData[1]
-                    focused: picker.focusStop === "button:" + index
+                    available: picker.buttons.includes(index)
+                    focused: picker.focusStop === "button:" + picker.buttons.indexOf(index)
                     onClicked: picker.press(index)
                 }
             }

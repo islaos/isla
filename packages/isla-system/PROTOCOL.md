@@ -23,16 +23,17 @@ directory), `notFound` (no such
 pairing request, device, display session or hold), `invalid` (bad
 fields), `unknown` (an unknown command), `failed` (the service refused;
 its own words in `message`), `denied` (tailscaled refused a prefs change
-to a user who is neither root nor its operator), and the pairing results
-below.
+to a user who is neither root nor its operator), the Wallhaven codes
+(Wallhaven below) and the pairing results below.
 
 The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
-`src/switch/`). Each area handles its own commands. Every call to a
-service runs on its own thread, so stdin is never blocked; the sampler
-(System sampler below), Tailscale (behind its own fence) and the switch
-listener need no system bus and run inside a
+`src/wallhaven/`, `src/switch/`). Each area handles its own commands.
+Every call to a service runs on its own thread, so stdin is never
+blocked; the sampler (System sampler below), Tailscale and Wallhaven
+(each behind its own fence) and the switch listener need no system bus
+and run inside a
 sandbox too.
 
 ## Bluetooth
@@ -642,6 +643,149 @@ the last one sent.
   then id; at most 100.
 - `operator`: the helper runs as uid 0, or Prefs.OperatorUser is the
   user's name (`USER`, else the password database's name for the uid).
+
+## Wallhaven
+
+The Wallhaven browser: searches through wallhaven.cc's API, thumbnails
+into a cache, full wallpapers into a folder, all through `curl` (from
+PATH, as an argv, never a shell), and the API key in the user's keyring
+through `secret-tool`. Nothing runs until a request; at rest no thread or
+process is left.
+
+**Sandbox fence:** outside an isla-sandbox `ISLA_WALLHAVEN_SOCKET` is
+ignored and the real site is used. Inside one (`ISLA_SANDBOX_OWNED` set)
+only an `ISLA_WALLHAVEN_SOCKET` under the sandbox's directory is used (the
+fake site, `sandbox/fakes/wallhaven.py`, through `curl --unix-socket`);
+without one every network command answers `offline`, never the real
+site. `ISLA_SECRET_TOOL` replaces `secret-tool` only inside a sandbox (the
+fake keyring, `tools/wallhaven/fake-secret-tool.sh`).
+
+### Requests
+
+```
+{"id": 1, "cmd": "wallhavenSearch", "q": "ocean", "sorting": "toplist", "order": "desc",
+ "categories": "111", "purity": "100", "atleast": "2560x1440", "resolutions": "",
+ "ratios": "", "topRange": "1M", "seed": "", "page": 1}
+    reply {"items": [{"id": "xekg7z", "width": 3840, "height": 2160, "purity": "sfw",
+            "category": "anime", "size": 14454271, "type": "image/png"}],
+           "page": 1, "lastPage": 2, "total": 37, "seed": "", "keyed": false}
+{"id": 2, "cmd": "wallhavenThumb", "wallpaper": "xekg7z"}
+    reply {"path": "/home/u/.cache/isla/wallhaven/xekg7z.jpg"}
+{"id": 3, "cmd": "wallhavenCancel"}                  reply {}
+{"id": 3, "cmd": "wallhavenCancel", "wallpaper": "xekg7z"}    reply {}
+{"id": 4, "cmd": "wallhavenDownload", "wallpaper": "xekg7z", "dir": "/home/u/Pictures/wallpapers"}
+    reply {"path": "/home/u/Pictures/wallpapers/wallhaven-xekg7z.png", "existed": false}
+{"id": 5, "cmd": "wallhavenKey", "key": "AbC..."}    reply {"stored": true}
+{"id": 6, "cmd": "wallhavenKeyring"}                 reply {"keyring": true, "keyed": false}
+```
+
+Error codes: `invalid` (bad arguments), `offline` (fenced, or curl could
+not resolve or connect: exits 6, 7), `timeout` (curl exit 28, a stalled
+download), `tooLarge` (curl exit 63, or over the cap after the fact),
+`notImage` (the content type or the magic bytes are not an image), `key`
+(HTTP 401: the key was refused), `busy` (HTTP 429, or a download of that
+wallpaper already running), `unknownId` (the id came from no search of
+this process), `keyring` (secret-tool missing or failed on store or
+clear), `cancelled` (a queued thumb dropped by `wallhavenCancel`),
+`failed` (anything else; the HTTP status or curl's exit in `message`).
+
+- `wallhavenSearch`, on its own thread. Absent (or "") string arguments
+  take the defaults: sorting `date_added`, order `desc`, categories `111`,
+  purity `100`, page 1. `sorting` in relevance, random, date_added, views,
+  favorites, toplist, hot; `order` desc or asc; `categories` and `purity`
+  three 0/1 digits, not `000`; `atleast` `WxH` (2 to 5 digits each);
+  `resolutions` a comma list of `WxH`; `ratios` a comma list of
+  `landscape`, `portrait` or `WxH` (1 or 2 digits); `topRange` one of 1d,
+  3d, 1w, 1M, 3M, 6M, 1y; `seed` 6 letters or digits; `page` 1 to 9999; `q`
+  at most 200 characters. Anything else is `invalid`. The query sent: `q`
+  percent-encoded (RFC 3986 unreserved characters kept), purity with the
+  NSFW bit (the third) cleared without a key (`100` if that leaves
+  `000`), `resolutions` or else `atleast` (never both), `topRange` only
+  with toplist, `seed` only with random. HTTP 401 is `key`, 429 `busy`,
+  any other non-200 or a reply that is not `application/json` `failed`.
+  The reply: `items` from `data` (an entry whose id is not
+  `[a-z0-9]{1,16}` or whose `path` or `thumbs.large` fails the URL rule
+  is skipped; width and height from `dimension_x`/`dimension_y`, size
+  from `file_size`, type from `file_type`), `page`, `lastPage`, `total`
+  from `meta.current_page`, `last_page`, `total`, `seed` from
+  `meta.seed` ("" for null), and `keyed`: whether a key was found. The
+  process keeps each item's thumb and full URLs by id, across searches (an
+  id always has the same URLs, so two searches finishing out of order
+  both stay resolvable); past 5000 ids the ones seen longest ago go.
+- `wallhavenThumb`: a cached thumb (`<id>.jpg`, `.png` or `.webp`) replies
+  at once and its mtime is bumped (the cache is an LRU by mtime);
+  otherwise the id must come from a search (`unknownId`) and the fetch is
+  queued. The queue is FIFO, served by at most four worker threads,
+  spawned on demand and gone when it is empty. A second request for an id
+  queued or being fetched is answered by the same fetch.
+- `wallhavenCancel`: fails every queued (not yet running) thumb with
+  `cancelled`, or with `wallpaper` only that id's (a tile scrolled away
+  before its thumb was fetched); running fetches finish.
+- `wallhavenDownload`, on its own thread: `dir` absolute, without a `..`
+  part, and inside a sandbox under the sandbox's directory (else
+  `invalid`), created when missing. An existing
+  `wallhaven-<id>.{jpg,png,webp}` there replies `existed: true` without
+  fetching. Else the image downloads to `dir/.wallhaven-<id>.part` (hidden,
+  so the wallpaper folder's lister skips it), is checked and renamed to
+  `wallhaven-<id>.<ext>`; the part file is removed on every failure. One
+  download per wallpaper at a time (`busy`).
+- `wallhavenKey`, on its own thread: "" runs `secret-tool clear service
+  isla-wallhaven` (reply `stored: false`); else the key must be 8 to 128
+  letters or digits (`invalid`) and goes to `secret-tool store --label
+  "Isla: Wallhaven API key" service isla-wallhaven` on stdin, without a
+  newline (reply `stored: true`). A failure is `keyring`.
+- `wallhavenKeyring`, on its own thread: runs `secret-tool lookup service
+  isla-wallhaven` and never replies with the key. `keyed`: it printed a
+  valid key. secret-tool exits 1 both when nothing is stored and when no
+  Secret Service runs; only the second writes to stderr, so a failure
+  with anything on stderr (or no secret-tool at all) is `keyring: false`.
+  stderr's words are dropped, never logged.
+
+### The key
+
+Every search looks it up (`secret-tool lookup service isla-wallhaven`,
+stdout trimmed; killed after 20 s; a failure or an empty answer is no
+key). Only a key of 8 to 128 letters or digits is used. It reaches curl
+on curl's stdin (`--config -`, `header = "X-API-Key: KEY"`; stdin is empty
+without one), only for searches and only when the URL is the API
+(`<scheme>://wallhaven.cc/api/`; any other URL drops it): never in an
+argv, a log line or a file.
+Logs carry error codes, messages and URLs without queries only.
+
+### Network
+
+The real site is `https://wallhaven.cc/api/v1/search?...`, and thumb and
+full URLs must be `https://` with host `wallhaven.cc` or `*.wallhaven.cc`,
+no userinfo, no port, a path, printable ASCII without curl's glob
+characters (the URL rule); curl gets `--proto =https`. With the fake socket
+the same holds with `http://` (`--unix-socket PATH`, `--proto =http`).
+Redirects are never followed (no `--location`): a 3xx from the API or an
+image host is `failed` ("HTTP 302"), so every request, and the key, stays
+on the host the URL rule allowed. Every transfer: `--silent --show-error
+--user-agent isla-wallhaven --config - --retry 2 --retry-max-time 40`
+(curl's own backoff, for timeouts, 408, 429 and 5xx) and `--write-out
+"%{http_code} %{content_type}"`, the body into a file (a retry truncates a
+file, but would append to a pipe).
+
+| Transfer | Limits | Checks |
+|---|---|---|
+| Search | `--connect-timeout 10 --max-time 15 --max-filesize 2097152`; body into `search-N.part` in the cache, read and removed | 200, `application/json` |
+| Thumb | the same; into `<id>.part` in the cache | 200, `image/jpeg`, `png` or `webp`, magic bytes |
+| Full | `--connect-timeout 15 --speed-limit 1024 --speed-time 15 --max-time 600 --max-filesize 52428800` | as the thumb, and at most 50 MiB on disk (chunked replies carry no Content-Length) |
+
+Magic bytes: JPEG `FF D8 FF`, PNG `89 50 4E 47 0D 0A 1A 0A`, WEBP `RIFF`,
+4 bytes, `WEBP`; they pick the file's extension (`.jpg`, `.png`, `.webp`),
+whatever the URL says.
+
+### Files
+
+- The thumb cache: `$XDG_CACHE_HOME/isla/wallhaven/` (else
+  `$HOME/.cache/isla/wallhaven/`), mode 0700, `<id>.<ext>` written as
+  `<id>.part` and renamed. Inside a sandbox only a cache under the
+  sandbox's directory is used (without one, thumbs and searches fail).
+- Eviction, when the last thumb worker exits and at each page-1 search:
+  `.part` files older than an hour go; past 64 MiB the oldest thumbs (by
+  mtime) go until at most 48 MiB is left.
 
 ## NixOS switch
 

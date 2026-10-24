@@ -18,7 +18,11 @@ Singleton {
     readonly property var saved: IslaState.saved
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property string dir: saved.wallpaperDir || home + "/Pictures/wallpapers"
+    // Inside an isla-sandbox (which shares $HOME) the folder is always the
+    // sandbox's own <sandbox>/wallpapers, so a test never lists or writes
+    // the user's wallpapers.
+    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || ""
+    readonly property string dir: sandbox !== "" ? sandbox + "/wallpapers" : saved.wallpaperDir || home + "/Pictures/wallpapers"
     // The folder as the page says it ("~/Pictures/wallpapers").
     readonly property string dirLabel: dir.startsWith(home + "/") ? "~" + dir.slice(home.length) : dir
     readonly property var images: folder.images

@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -64,6 +64,7 @@ import qs.services.power
 import qs.services.tools
 import qs.switcher
 import qs.services.wallpaper
+import qs.wallhaven
 import qs.wallpaper
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
@@ -203,4 +204,7 @@ ShellRoot {
 
     // `isla-annotate`: Super+Shift+D, the screenshot's Annotate.
     AnnotateIpc {}
+
+    // The Wallhaven page, with words to search.
+    WallhavenIpc {}
 }

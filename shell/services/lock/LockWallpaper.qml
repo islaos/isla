@@ -10,8 +10,9 @@ import "wallpaper.js" as Noctalia
 // Isla's wallpaper (modules.isla.wallpaper) keeps each output's image in
 // $XDG_STATE_HOME/isla/state.json (`wallpapers`: {output: path}); an
 // output without one shows another's, and with no pick at all the
-// folder's first image (`wallpaperDir`, else ~/Pictures/wallpapers), as
-// services/wallpaper's pathFor does. Noctalia keeps it in
+// folder's first image (`wallpaperDir`, else ~/Pictures/wallpapers; in a
+// sandbox always its own `wallpapers`), as services/wallpaper's pathFor
+// does. Noctalia keeps it in
 // $XDG_STATE_HOME/noctalia/settings.toml (`[wallpaper.monitors.DP-2]
 // path`, `[wallpaper.default] path`). Either file is followed through
 // inotify: the island bakes the lock's backdrops as it changes
@@ -25,6 +26,10 @@ Singleton {
     readonly property bool isla: Quickshell.env("ISLA_WALLPAPER") === "1"
     readonly property string home: Quickshell.env("HOME")
     readonly property string stateDir: Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state")
+    // Inside an isla-sandbox (which shares $HOME) the folder is the
+    // sandbox's own, as services/wallpaper's: never the user's.
+    readonly property string sandbox: Quickshell.env("ISLA_SANDBOX_OWNED") || ""
+    readonly property string defaultDir: sandbox !== "" ? sandbox + "/wallpapers" : home + "/Pictures/wallpapers"
     property var paths: ({
             monitors: {},
             fallback: ""
@@ -52,7 +57,7 @@ Singleton {
         } catch (e) {
             state = {};
         }
-        dir = state.wallpaperDir || home + "/Pictures/wallpapers";
+        dir = sandbox !== "" ? defaultDir : state.wallpaperDir || defaultDir;
         const map = state.wallpapers ?? {};
         const monitors = {};
         for (const name of Object.keys(map))
@@ -71,7 +76,7 @@ Singleton {
         onFileChanged: reload()
         onLoaded: root.take(root.isla ? root.fromState(text()) : Noctalia.parse(text()))
         onLoadFailed: if (root.isla)
-            root.dir = root.home + "/Pictures/wallpapers"
+            root.dir = root.defaultDir
     }
 
     // Only with Isla's wallpaper: the images for no pick at all.

@@ -358,6 +358,48 @@ user who is not, and `state Stopped|NeedsLogin|NeedsMachineAuth|Running`,
 `peer homelab offline` and `restart` (ends the watch streams, as a
 restarting tailscaled) move it.
 
+Wallhaven: the sandbox never reaches wallhaven.cc. With the fakes it runs
+a fake Wallhaven (`sandbox/fakes/wallhaven.py`, its catalogue and images
+in `wallhaven_art.py`) on `$DIR/r/wallhaven.sock`, and the checkout's
+`isla-system` sends its curl requests there (`ISLA_WALLHAVEN_SOCKET`,
+`curl --unix-socket`); inside a sandbox the helper only takes a socket
+under the sandbox's directory, so without the fakes every Wallhaven
+request answers `offline`. The fake answers `/api/v1/search` in the real
+API's shape from 150 made up wallpapers (`fk0001` to `fk0150`: general,
+anime and people; sfw, sketchy and nsfw; 1920x1080 to 5120x2880, some
+21:9 and portrait), honouring the query, categories, purity, sorting
+(random with a seed), order, atleast, resolutions, ratios and pages of
+24. Thumbs and full images are PNGs it draws (a gradient with rings, a
+hue per wallpaper). NSFW entries need the fake API key `fakekey12345678`;
+any other key gets HTTP 401. `$S fake wallhaven mode NAME` makes full
+downloads fail: `slow` (headers, then 40 s of nothing), `html`, `lie`
+(image/jpeg holding HTML), `huge` (a 60 MB Content-Length), `chunked-huge`
+(60 MB chunked), `error` (HTTP 500), back with `ok`; `redirect` answers
+every path (the API, thumbs and full images) with a 302 to another host.
+`$S fake wallhaven delay SORTING SECONDS` makes searches with that sorting
+answer late (`delay toplist 3`, then Latest: two first pages finish out of
+order; 0 clears it; `delay thumb TENTHS` slows each thumb by that many
+tenths of a second), and `throttle PAGE` answers that page and later with
+HTTP 429 (`throttle off`). `$S fake wallhaven stats` counts its search,
+thumb and full requests (nothing should be fetched while the browser is
+idle), the requests that named another host (`foreign`) or carried the
+key outside the API (`keyOutsideApi`, always 0). Its log, with each
+search's query, is `$DIR/fakes/wallhaven.out`.
+The API key goes to a fake keyring (`tools/wallhaven/fake-secret-tool.sh`,
+as `ISLA_SECRET_TOOL`, set with or without the fakes and honoured only
+inside a sandbox): `$XDG_RUNTIME_DIR/fake-keyring/isla-wallhaven`, with
+every call's arguments (never the key) in `fake-keyring/calls.log`.
+`$S run sh -c 'touch "$XDG_RUNTIME_DIR/fake-keyring/off"'` makes it act as a
+session with no Secret Service (the key form says no keyring runs);
+removing the file brings it back.
+
+Wallpapers: the sandbox shares `$HOME`, so inside one the wallpaper folder
+is always `$DIR/wallpapers` (Wallpaper.qml ignores `wallpaperDir` and
+`~/Pictures/wallpapers` there; copy test images in), isla-system refuses a
+Wallhaven download into any folder outside `$DIR`, and the thumb cache is
+`$DIR/cache/isla/wallhaven` (`XDG_CACHE_HOME`). Nothing a test downloads
+lands in the user's folder, cache or keyring.
+
 NixOS switch: the checkout's `isla-system` listens on
 `$DIR/r/isla/switch.sock` (the sandbox's `XDG_RUNTIME_DIR`). `$S fake
 switch` replays a recorded switch into it (`sandbox/fakes/switch.py`):
@@ -723,10 +765,11 @@ $S qs ipc call isla-theme open               # the Settings app's Appearance
 ## The wallpaper
 
 Isla's wallpaper layer and the Wallpaper page's picks run only with
-`ISLA_WALLPAPER=1` (passed on like any `ISLA_*`). The sandbox's
-`~/Pictures/wallpapers` is the real one (HOME is shared), read only; the
-picks land in the sandbox's state.json. Thumbnails come from Isla Files'
-core into the sandbox's `$XDG_CACHE_HOME/thumbnails`.
+`ISLA_WALLPAPER=1` (passed on like any `ISLA_*`). The sandbox's folder is
+its own `$DIR/wallpapers` ("Wallpapers" above; HOME is shared, so the
+real `~/Pictures/wallpapers` is never read or written): copy test images
+in. The picks land in the sandbox's state.json. Thumbnails come from Isla
+Files' core into the sandbox's `$XDG_CACHE_HOME/thumbnails`.
 
 ```bash
 export ISLA_WALLPAPER=1 ISLA_PALETTE_WRITER=1

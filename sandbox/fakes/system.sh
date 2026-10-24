@@ -70,6 +70,10 @@ start_system_fakes() {
   # the Tailscale glance never reads or changes the host's tailscaled.
   in_sandbox setsid "$(resolve python3)" "$fakes_dir/tailscaled.py" serve "$sandbox/r/tailscaled.sock" \
     >>"$sandbox/fakes/tailscaled.out" 2>&1 </dev/null &
+  # Wallhaven's API and images (write_env points ISLA_WALLHAVEN_SOCKET
+  # here), so the Wallhaven browser never reaches wallhaven.cc.
+  in_sandbox setsid "$(resolve python3)" "$fakes_dir/wallhaven.py" serve "$sandbox/r/wallhaven.sock" \
+    >>"$sandbox/fakes/wallhaven.out" 2>&1 </dev/null &
   if ! in_sandbox python3 "$fakes_dir/fake.py" wait; then
     tail -n 5 "$sandbox"/fakes/*.out >&2 || true
     die "the system fakes did not come up, output above"
@@ -87,6 +91,11 @@ cmd_fake() {
     shift
     [ -S "$sandbox/r/tailscaled.sock" ] || die "no fake tailscaled: start the sandbox with --with-system-fakes"
     in_sandbox python3 "$fakes_dir/tailscaled.py" ctl "$sandbox/r/tailscaled.sock" "$@"
+    ;;
+  wallhaven)
+    shift
+    [ -S "$sandbox/r/wallhaven.sock" ] || die "no fake Wallhaven: start the sandbox with --with-system-fakes"
+    in_sandbox python3 "$fakes_dir/wallhaven.py" ctl "$sandbox/r/wallhaven.sock" "$@"
     ;;
   switch)
     shift

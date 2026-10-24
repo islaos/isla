@@ -35,6 +35,47 @@ fn pick(owned: Option<&str>, over: Option<&str>, default: &str) -> Option<String
     }
 }
 
+/// Where a web service is reached: the real site, a fake on a Unix socket,
+/// or nowhere (a sandbox without its own fake).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Net {
+    Real,
+    Socket(String),
+    Off,
+}
+
+/// The fake socket in `var`, with no default outside: outside a sandbox the
+/// variable is ignored and the real site is used; inside one only a socket
+/// under the sandbox's directory, else Off (never the real site).
+pub fn fake_socket(var: &str) -> Net {
+    let owned = std::env::var("ISLA_SANDBOX_OWNED").ok();
+    let over = std::env::var(var).ok();
+    net(owned.as_deref(), over.as_deref())
+}
+
+fn net(owned: Option<&str>, over: Option<&str>) -> Net {
+    let Some(dir) = owned_dir(owned) else { return Net::Real };
+    match over.filter(|path| !path.is_empty() && inside(dir, path)) {
+        Some(path) => Net::Socket(path.to_string()),
+        None => Net::Off,
+    }
+}
+
+/// The secret-tool to run: `secret-tool` from PATH; `ISLA_SECRET_TOOL`
+/// only inside a sandbox (a fake keyring), ignored outside.
+pub fn secret_tool() -> String {
+    let owned = std::env::var("ISLA_SANDBOX_OWNED").ok();
+    let over = std::env::var("ISLA_SECRET_TOOL").ok();
+    tool(owned.as_deref(), over.as_deref())
+}
+
+fn tool(owned: Option<&str>, over: Option<&str>) -> String {
+    match (owned_dir(owned), over.filter(|path| !path.is_empty())) {
+        (Some(_), Some(path)) => path.to_string(),
+        _ => "secret-tool".to_string(),
+    }
+}
+
 /// The sandbox's directory, without a trailing slash; None outside one.
 fn owned_dir(owned: Option<&str>) -> Option<&str> {
     owned.map(|d| d.trim_end_matches('/')).filter(|d| !d.is_empty())
@@ -81,7 +122,7 @@ fn inside(dir: &str, path: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{allowed, path_inside, pick};
+    use super::{Net, allowed, net, path_inside, pick, tool};
 
     const DIR: Option<&str> = Some("/tmp/isla-AbC123");
 
@@ -137,5 +178,26 @@ mod tests {
         assert_eq!(pick(DIR, Some("/tmp/isla-AbC123/../ts.sock"), default), None);
         let own = "/tmp/isla-AbC123/r/ts.sock";
         assert_eq!(pick(DIR, Some(own), default).as_deref(), Some(own));
+    }
+
+    #[test]
+    fn a_fake_site_is_used_only_inside_its_sandbox() {
+        assert_eq!(net(None, None), Net::Real);
+        assert_eq!(net(None, Some("/tmp/wh.sock")), Net::Real, "the variable is ignored outside");
+        assert_eq!(net(DIR, None), Net::Off, "never the real site from a sandbox");
+        assert_eq!(net(DIR, Some("")), Net::Off);
+        assert_eq!(net(DIR, Some("/tmp/wh.sock")), Net::Off);
+        assert_eq!(net(DIR, Some("/tmp/isla-AbC123/r/../../wh.sock")), Net::Off);
+        let own = "/tmp/isla-AbC123/r/wallhaven.sock";
+        assert_eq!(net(DIR, Some(own)), Net::Socket(own.to_string()));
+    }
+
+    #[test]
+    fn the_secret_tool_override_needs_a_sandbox() {
+        assert_eq!(tool(None, None), "secret-tool");
+        assert_eq!(tool(None, Some("/tmp/fake.sh")), "secret-tool");
+        assert_eq!(tool(Some(""), Some("/tmp/fake.sh")), "secret-tool");
+        assert_eq!(tool(DIR, Some("")), "secret-tool");
+        assert_eq!(tool(DIR, Some("/tmp/fake.sh")), "/tmp/fake.sh");
     }
 }

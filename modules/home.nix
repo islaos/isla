@@ -519,7 +519,9 @@ in
     # writer (palette.enable) runs matugen and dconf.
     # The screen tools (services/tools) pick a color with hyprpicker and
     # read a region's text with grimblast (the screenshot's selection)
-    # and tesseract, its English and Portuguese data only.
+    # and tesseract, its English and Portuguese data only. The Wallhaven
+    # page's searches and downloads run curl from isla-system, and its API
+    # key goes to the keyring through libsecret's secret-tool.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -545,6 +547,8 @@ in
             pkgs.hyprpicker
             pkgs.grimblast
             ocr
+            pkgs.curl
+            pkgs.libsecret
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen

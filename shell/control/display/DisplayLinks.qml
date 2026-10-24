@@ -26,7 +26,7 @@ Group {
     // "Recife", "Recife, accent from the wallpaper", or who draws it.
     readonly property string wallpaperLine: {
         if (!Wallpaper.enabled)
-            return "Noctalia draws it";
+            return "Isla's wallpaper is off";
         const path = Wallpaper.pathFor(Wallpaper.outputs[0] ?? "");
         const name = path.split("/").pop().replace(/\.[^.]+$/, "");
         const accent = ThemePalette.writer && ThemePalette.source === "wallpaper";

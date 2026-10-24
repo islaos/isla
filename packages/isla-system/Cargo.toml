@@ -2,7 +2,7 @@
 name = "isla-system"
 version = "0.1.0"
 edition = "2024"
-description = "System helper for the Isla island shell: the BlueZ pairing agent, the polkit agent, session actions, power profile holds, GameMode, camera holders, the System glance sampler, Tailscale and the NixOS switch listener"
+description = "System helper for the Isla island shell: the BlueZ pairing agent, the polkit agent, session actions, power profile holds, GameMode, camera holders, the System glance sampler, Tailscale, the Wallhaven browser and the NixOS switch listener"
 license = "MIT"
 publish = false
 

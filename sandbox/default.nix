@@ -83,8 +83,8 @@ let
   };
 
   # The entrypoint and the lib/, namespace/ and fakes/ it sources, side by
-  # side in the store; the entrypoint finds them from its own path. The VPN
-  # and brightness fakes from tools/ join fakes/ (start.sh, write_env).
+  # side in the store; the entrypoint finds them from its own path. The VPN,
+  # brightness and keyring fakes from tools/ join fakes/ (start.sh, write_env).
   # Checked like writeShellApplication checks its text, following the sources.
   scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
     share=$out/share/isla-sandbox
@@ -96,6 +96,7 @@ let
     chmod -R u+w "$share"
     cp ${../tools/vpn/fake-nordvpn.sh} "$share/fakes/fake-nordvpn.sh"
     cp ${../tools/display/fake-ddcutil.sh} "$share/fakes/fake-ddcutil.sh"
+    cp ${../tools/wallhaven/fake-secret-tool.sh} "$share/fakes/fake-secret-tool.sh"
     shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/namespace/*.sh "$share"/fakes/*.sh
   '';
 in

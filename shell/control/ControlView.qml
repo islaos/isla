@@ -13,6 +13,7 @@ import qs.pill
 import qs.services.bluetooth
 import qs.services.island
 import qs.services.state
+import qs.wallhaven
 import qs.wallpaper
 
 // HANDOFF "Control center screen". `pages` maps a page name to its
@@ -37,7 +38,8 @@ Activity {
             bluetooth: bluetoothPage,
             power: powerPage,
             display: displayPage,
-            wallpaper: wallpaperPage
+            wallpaper: wallpaperPage,
+            wallhaven: wallhavenPage
         })
     // The pages' host contract (shared with the Settings app's PageHost):
     // a card page, not one embedded in the app.
@@ -201,6 +203,14 @@ Activity {
         id: wallpaperPage
 
         WallpaperPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: wallhavenPage
+
+        WallhavenPage {
             view: view
         }
     }

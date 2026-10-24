@@ -204,8 +204,13 @@ not "Pin Expanded Pill"), except the product names.
 |Scheme|matugen's scheme for the wallpaper: Tonal spot, Vibrant, Monochrome|
 |Palette|the built-in (Laguna, ADW) or community palette chosen|
 |Recolor apps with the palette|the group of switches: Hyprland borders, Isla, GTK and libadwaita, Ghostty, Qt, btop, kitty, Helix|
-|Wallpaper and theme, Previous, Next, Random, Both monitors (All monitors past two), {folder}, {n} images|the Wallpaper page (Super+Shift+W, `isla-wallpaper open`); Browse Wallhaven waits for Noctalia's removal. The Display page's row line: {wallpaper}, "{wallpaper}, accent from the wallpaper", or "Noctalia draws it"|
-|Put images in {folder} to choose them here.; Noctalia draws the wallpaper while it runs. Isla takes it over with modules.isla.wallpaper.enable.|the Wallpaper page's empty and off states|
+|Wallpaper and theme, Previous, Next, Random, Browse Wallhaven, Both monitors (All monitors past two), {folder}, {n} images|the Wallpaper page (Super+Shift+W, `isla-wallpaper open`); Browse Wallhaven opens the Wallhaven page whoever draws the wallpaper. The Display page's row line: {wallpaper}, "{wallpaper}, accent from the wallpaper", or "Isla's wallpaper is off"|
+|Put images in {folder} to choose them here.; Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable.|the Wallpaper page's empty and off states; its line while off: "Isla's wallpaper is off"|
+|Wallhaven|the Control center page that searches wallhaven.cc (Super+Alt+W, `isla-wallhaven open {words}`, the launcher); its line names the filters: "wallhaven.cc, safe for work, 2560x1440 and up"|
+|Search wallpapers; Top, Latest, Random; Filters, Hide filters|the Wallhaven page's field, its sort and the filters button|
+|Categories (General, Anime, People), Rating (Safe, Sketchy, NSFW), Size (Any, At least, Exactly), Ratio (Any, Wide, Portrait, 16:9, 16:10, 21:9, 32:9, 48:9, 9:16, 10:16, 9:18, 1:1, 3:2, 4:3, 5:4; Choose, Done; "{n} ratios" in the head), Sort (Top, Latest, Random, Relevance, Views, Favorites, Hot), Order (Descending, Ascending)|the Wallhaven filters; Ratio is a pick list, any number at once; "NSFW needs an API key, under the key button"|
+|Download, Set as wallpaper; {n} wallpapers; Saved to {folder}; Wallpaper set on both monitors; Saved to {folder}. Isla's wallpaper is off, so it was not set.|the Wallhaven page's buttons, count and toasts|
+|API key, kept in the keyring; API key; Remove key, Save; API key kept in the keyring; API key removed; No keyring is running, so the key can't be saved.|the Wallhaven key button, its form, toasts and its error with no Secret Service (Save is off; the key lives in the keyring, never in Isla's files)|
 |No wallpaper yet: pick one and its colors follow; matugen could not read this image; No file yet: create ~/.config/isla/palette.json (see docs/themes.md); {palette} is not in Noctalia's cache; {palette} has no light palette; {palette} misses colors: {roles}|the palette's errors|
 
 ## Settings app

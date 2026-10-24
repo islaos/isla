@@ -8,8 +8,9 @@ import qs.services.state
 // Every glance of IslaState.glanceOrder that has something to show
 // (`available`), whether it is in the pill or on Home only: the grid
 // keeps its places, so the hub reads the same each time. Home is the
-// panel itself and Media is the media card above. Tiles are 48 tall, 8
-// apart.
+// panel itself and Media is the media card above. An optional glance
+// (IslaState.glanceOptional, the Scratchpad) has a tile only once it is
+// in the pill. Tiles are 48 tall, 8 apart.
 Item {
     id: grid
 
@@ -26,6 +27,8 @@ Item {
     readonly property real tileWidth: (width - (cols - 1) * gap) / cols
     readonly property var names: IslaState.glanceOrder.filter(n => {
         if (n === "home" || n === "media")
+            return false;
+        if (IslaState.glanceOptional.includes(n) && !IslaState.glancePill.includes(n))
             return false;
         const d = Glances.def(n);
         return d !== null && d.available;

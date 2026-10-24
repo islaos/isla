@@ -522,6 +522,11 @@ in
     # and tesseract, its English and Portuguese data only. The Wallhaven
     # page's searches and downloads run curl from isla-system, and its API
     # key goes to the keyring through libsecret's secret-tool.
+    # The screen recorder (services/recorder/record.sh) runs
+    # gpu-screen-recorder in a unit of its own (systemd-run, from the system
+    # profile), picks a region with slurp and keeps its state with jq and
+    # util-linux's flock; the system side's `modules.isla.recorder` lets it
+    # capture without a prompt.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -549,6 +554,9 @@ in
             ocr
             pkgs.curl
             pkgs.libsecret
+            pkgs.gpu-screen-recorder
+            pkgs.slurp
+            pkgs.jq
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen

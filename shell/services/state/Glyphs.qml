@@ -188,4 +188,11 @@ QtObject {
     readonly property string snowflake: String.fromCodePoint(0xF0717)
     // The workspace overview (overview/).
     readonly property string grid: String.fromCodePoint(0xF0570)
+    // The screen recorder (glances/recorder): `recordCircle` names it,
+    // `stop` ends a recording, and `folder` (Isla Files) shows the file.
+    // The scratchpad (glances/notes): `noteText`.
+    readonly property string recordCircle: String.fromCodePoint(0xF0EC3)
+    readonly property string stop: String.fromCodePoint(0xF04DB)
+    readonly property string folder: String.fromCodePoint(0xF024B)
+    readonly property string noteText: String.fromCodePoint(0xF11D7)
 }

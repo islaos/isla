@@ -46,6 +46,8 @@ not "Pin Expanded Pill"), except the product names.
 |Agent|new: an agent's prompt and its finished or failed peek|
 |Tailscale|new: tailscaled's state, exit node and peers (the glance and its card)|
 |NixOS|new: a NixOS switch while it runs (a live glance and its card)|
+|Screen recorder|new: a recording while it runs (a live glance, no card)|
+|Scratchpad|new: the note card, one plain text note (Noctalia's Notes plugin)|
 
 ## Actions and states
 
@@ -262,6 +264,21 @@ not "Pin Expanded Pill"), except the product names.
 |Password|the field's placeholder; PAM's own prompt (a verification code) when it asks something else|
 |Type your password to allow it.; That password did not work.; Could not check the password. Try again.|the dialog's errors: an empty Authenticate, a wrong password (PAM's own words follow it, a count of tries left only when PAM gives one), the helper refusing the answer|
 |The password check could not start.; The password check stopped answering.|a request that failed before any password (PAM's own words instead when it gave some, such as a locked account); the dialog stays until Close, and the next request waits behind it|
+
+## Screen recorder and Scratchpad
+
+|Term|Use|
+|---|---|
+|Record the screen; Record the screen with the microphone; Record a region; Record a region with the microphone|the recorder's launcher results; lines "The focused monitor (Super+Alt+R)", "The focused monitor, with sound", "Drag a region or click a window (Super+Shift+R)", "Drag a region or click a window, with sound"|
+|Stop recording, Saves it to Videos/Isla|the one recorder result while a recording runs; Stop recording is also the row's button|
+|{elapsed}, {monitor}, with mic; Region on {monitor}; Saving|the recorder's live row: "02:14 DP-2, with mic"; Saving while the file is finalized|
+|Stop and save|the recorder glance's quick action|
+|Recording saved; Show in Files, Copy path|the toast once the file is saved, in ~/Videos/Isla as "Recording {date} at {time}.mp4"|
+|Recording stopped early|the toast when the recorder ended by itself (a full disk, a monitor gone, a crash) with frames on disk: the file is kept, with Show in Files and Copy path|
+|Could not record the screen; Could not select a region; No monitor to record; Could not start recording|a recording that failed, with the recorder's last line when it has one|
+|Scratchpad; Saved as you type, {path}; Copy all, Copied; Your note (Super+N)|the note card's head, its copy button and toast, and its launcher result|
+|Not saved, {path}; Could not save the note ({reason}). It stays here until a save works.; Could not read the note, {path}; Could not read {file} ({reason}). Check the file, then open the Scratchpad again.|the note card's head line and inline error when a save fails (the text stays in the card) or the file cannot be read (the card stays read only)|
+|Scratchpad hidden|edit mode's spoken line when the eye takes the Scratchpad out of the pill: it then has no tile on Home either (it is reached with Super+N or the launcher)|
 
 ## Settings rows
 

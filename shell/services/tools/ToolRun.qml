@@ -18,7 +18,9 @@ import qs.services.state
 Singleton {
     id: root
 
-    // "color", "text", "annotate" or "" when none runs.
+    // "color", "text", "annotate", "record" (the recorder's region
+    // selection, or its monitor lookup, services/recorder) or "" when
+    // none runs.
     property string running: ""
     property var pending: null
 

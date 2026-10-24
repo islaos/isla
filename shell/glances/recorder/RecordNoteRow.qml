@@ -1,0 +1,90 @@
+// How a recording ended, in the pill: "Recording saved" (or "Recording stopped early", the recorder having ended by itself) with Show in Files and Copy path, or why it could not record, and the dwell ring.
+import QtQuick
+import qs.apps.files
+import qs.glances.notification
+import qs.glances.parts
+import qs.services.clipboard
+import qs.services.state
+import qs.ui
+
+// A 56 tall temporary row, padding 0 16 0 20, gap 8 (the screen tools'
+// result row). Saved: `recordCircle` in the accent, "Recording saved" 14
+// bold, then two small buttons; either closes the row. Ended by itself
+// with frames on disk: `alert` in attention and "Recording stopped early",
+// the same two buttons. Failed: `alert` in danger, "Could not record the
+// screen" and the recorder's reason dim, elided at 260. The ring of its
+// dwell 12 after.
+TempRow {
+    id: row
+
+    readonly property var note: entry && entry.data ? entry.data : ({})
+    readonly property bool saved: note.saved === true
+    readonly property bool early: saved && note.early === true
+
+    implicitWidth: 20 + line.implicitWidth + 16
+
+    function done() {
+        if (row.temps)
+            row.temps.dismiss(row.key);
+    }
+
+    Row {
+        id: line
+
+        x: 20
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            size: 18
+            color: row.early ? Theme.attention : row.saved ? Theme.accent : Theme.danger
+            text: row.saved && !row.early ? Theme.glyph.recordCircle : Theme.glyph.alert
+        }
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            bold: true
+            text: row.early ? "Recording stopped early" : row.saved ? "Recording saved" : "Could not record the screen"
+        }
+        Label {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !row.saved && text !== ""
+            width: Math.min(implicitWidth, 260)
+            elide: Text.ElideRight
+            size: 12
+            color: Theme.inkDim
+            text: row.note.error ?? ""
+            textFormat: Text.PlainText
+        }
+        Item {
+            visible: row.saved
+            width: 4
+            height: 1
+        }
+        PillButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.saved
+            size: "sm"
+            text: "Show in Files"
+            onClicked: {
+                Files.show("items", [row.note.file]);
+                row.done();
+            }
+        }
+        PillButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.saved
+            size: "sm"
+            text: "Copy path"
+            onClicked: Clipboard.copyText(row.note.file, () => row.done())
+        }
+        Item {
+            width: 4
+            height: 1
+        }
+        LifeRing {
+            anchors.verticalCenter: parent.verticalCenter
+            value: row.remaining
+        }
+    }
+}

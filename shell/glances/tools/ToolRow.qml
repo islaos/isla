@@ -59,7 +59,7 @@ TempRow {
             visible: !row.picked || row.failed
             size: 18
             color: row.failed ? Theme.danger : row.empty || row.busy ? Theme.inkDim : Theme.accent
-            text: row.failed ? Theme.glyph.alert : !row.busy ? Theme.glyph.textRecognition : row.note.tool === "color" ? Theme.glyph.eyedropper : row.note.tool === "annotate" ? Theme.glyph.pen : Theme.glyph.textRecognition
+            text: row.failed ? Theme.glyph.alert : !row.busy ? Theme.glyph.textRecognition : row.note.tool === "color" ? Theme.glyph.eyedropper : row.note.tool === "annotate" ? Theme.glyph.pen : row.note.tool === "record" ? Theme.glyph.recordCircle : Theme.glyph.textRecognition
         }
 
         Label {

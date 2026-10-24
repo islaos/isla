@@ -78,6 +78,12 @@ write_env() {
   # land in the sandbox's own folders, never the shared $HOME's; --env
   # comes after and may point them elsewhere.
   printf '%s\0' "XDG_PICTURES_DIR=$dir/pictures" "XDG_VIDEOS_DIR=$dir/videos"
+  # The screen recorder records with the fake (fakes/fake-gsr.sh, an
+  # ffmpeg test pattern; the namespace has no KMS capture to give
+  # gpu-screen-recorder). `--env ISLA_GSR=` tries the real recorder. It
+  # encodes on the iGPU with the package's iHD driver (default.nix).
+  printf '%s\0' "ISLA_GSR=$fakes_dir/fake-gsr.sh" "ISLA_FAKE_GSR_FFMPEG=$(command -v ffmpeg)" \
+    "ISLA_FAKE_GSR_LIBVA=${ISLA_SANDBOX_LIBVA:-}"
   # Tailscale reads the fake tailscaled (fakes/tailscaled.py) and Wallhaven
   # the fake site (fakes/wallhaven.py) with the fakes; without them
   # isla-system finds no socket inside the sandbox and never falls back to

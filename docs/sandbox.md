@@ -687,6 +687,38 @@ unlocking) and the lock's idle cost. The lock runs in its caller's
 cgroup: in a `--slow-cpu` sandbox, lock through the island (`$S qs ipc
 call isladevpower lock`), so it shares the island's capped scope.
 
+## Screen recorder
+
+The recorder (`shell/services/recorder/record.sh`) runs
+`gpu-screen-recorder`, `slurp` and `jq` from the service's PATH; hand
+them over as for the launcher modes. The real `gpu-screen-recorder`
+cannot record there: its KMS capture needs `gsr-kms-server` with
+CAP_SYS_ADMIN, which it asks for through `pkexec` ("pkexec must be setuid
+root", the namespace's `no_new_privs`), and its EGL fails on the NVIDIA
+card. So the sandbox records with `fakes/fake-gsr.sh` (`ISLA_GSR`, honoured
+only inside a sandbox): ffmpeg, under nice 19 at 30 fps, encodes a small
+test pattern scaled to the region's or monitor's size with VAAPI on the
+iGPU's `renderD128` (the package's iHD driver, `ISLA_FAKE_GSR_LIBVA`),
+x264 at 1280 wide at most without it, and a 440 Hz tone for the
+microphone, until SIGINT finalizes the file. `--env ISLA_GSR=` tries the
+real recorder. Files land in the sandbox's own `$DIR/videos/Isla`
+(`XDG_VIDEOS_DIR`), never `~/Videos`. There is no user manager inside, so
+the runner starts in its own session (`setsid`) instead of a transient
+unit; either way it outlives `$S restart`, and `$S stop` ends it.
+
+```bash
+T=$(nix build --no-link --print-out-paths nixpkgs#gpu-screen-recorder nixpkgs#slurp nixpkgs#jq | sed 's|$|/bin|' | paste -sd:)
+isla-sandbox start ./shell --with-system-fakes --env "PATH=$T:$PATH"
+$S qs ipc call isla-recorder start monitor mic    # the focused monitor
+$S qs ipc call isla-recorder status               # recording, seconds, DP-2, ...
+$S restart                                        # the glance finds it again
+$S qs ipc call isla-recorder stop                 # "Recording saved"
+$S qs ipc call isla-recorder start region none    # then drag with $S press/move/release
+```
+
+State is in the sandbox's `$XDG_RUNTIME_DIR/isla/recorder` (`pid`,
+`lock`, `log`, `state.json`).
+
 ## Slow CPU mode
 
 Isla must stay fluid with the CPU in power-saver at about 1 GHz.
@@ -752,7 +784,11 @@ with the host's load and CPU power profile, the instruction count barely.
 Compare two versions in the same sandbox, one right after the other.
 It and `theme-switch.sh` (below) run `perf` inside the sandbox's namespace
 (`$S run`): from outside its user namespace perf counts nothing, and every
-app reads `0M`.
+app reads `0M`. They reach the sandbox through `isla-sandbox` on PATH,
+and an installed one that predates the namespace (#27) runs perf outside
+it, which reads `0M` too: point them at the checkout's build with
+`ISLA_SANDBOX_BIN` (`nix build .#isla-sandbox -o /tmp/sb`, then
+`ISLA_SANDBOX_BIN=/tmp/sb/bin/isla-sandbox`).
 
 `tools/perf/theme-switch.sh` measures a theme switch the same way: it
 opens the hub on DP-2 and the Control center on DP-4 (or the

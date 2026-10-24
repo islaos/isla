@@ -85,6 +85,7 @@ Item {
             width: area.width - x - 6
             elide: Text.ElideRight
             text: tile.live ? tile.def.hubText(tile.entry) : ""
+            textFormat: Text.PlainText
             visible: text !== "" && width > 16
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)

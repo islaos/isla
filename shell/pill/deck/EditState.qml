@@ -5,9 +5,10 @@ import qs.services.state
 
 // SPEC 4.6: `on` while the chips row is up (shell/pill/edit draws it).
 // `order` and `pill` are the working copies of IslaState.glanceOrder and
-// glancePill, one chip per static glance (IslaState.glanceNames; live
-// ones rank themselves, while they work too). The eye moves a glance
-// between the pill and Home only. Leaving always applies (Esc and a click
+// glancePill, one chip per static glance (IslaState.glanceNames and
+// glanceOptional; live ones rank themselves, while they work too). The
+// eye moves a glance between the pill and Home only (an optional one
+// between the pill and nowhere). Leaving always applies (Esc and a click
 // outside too: nothing is lost) and keeps the glance on screen if it is
 // still visible, else Home.
 QtObject {
@@ -31,7 +32,7 @@ QtObject {
         d.close("edit");
         const saved = IslaState.glanceOrder;
         const names = saved.includes("home") ? saved : ["home"].concat(saved);
-        order = names.filter(n => Glances.def(n) !== null && IslaState.glanceNames.includes(n));
+        order = names.filter(n => Glances.def(n) !== null && (IslaState.glanceNames.includes(n) || IslaState.glanceOptional.includes(n)));
         pill = IslaState.glancePill.filter(n => order.includes(n) && n !== "home");
         on = true;
         d.say("Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies");
@@ -52,7 +53,7 @@ QtObject {
             return;
         const was = pill.includes(name);
         pill = was ? pill.filter(n => n !== name) : pill.concat([name]);
-        deck.say(def.label + (was ? " on Home only" : " shown in pill"));
+        deck.say(def.label + (was ? (IslaState.glanceOptional.includes(name) ? " hidden" : " on Home only") : " shown in pill"));
     }
 
     // Applies the order (always: Esc applies too) and leaves. Names the

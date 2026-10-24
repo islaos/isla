@@ -21,6 +21,8 @@ import qs.glances.system
 import qs.glances.tailscale
 import qs.glances.nixos
 import qs.glances.tools
+import qs.glances.notes
+import qs.glances.recorder
 
 // One GlanceDef per kind, global; adding a glance is one more line in
 // `defs`, and a carousel glance's name in IslaState.glanceNames too (its
@@ -46,6 +48,9 @@ Singleton {
         TailscaleGlance {},
         SystemGlance {},
         NixosGlance {},
+        RecorderGlance {},
+        RecordNoteGlance {},
+        NotesGlance {},
         CallGlance {},
         RingGlance {},
         MeetingGlance {},

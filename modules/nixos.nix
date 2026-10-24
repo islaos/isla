@@ -1,4 +1,4 @@
-# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, and the lock screen's PAM service.
+# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, the lock screen's PAM service, and the screen recorder's capture.
 {
   config,
   lib,
@@ -26,6 +26,12 @@ in
     # the password through its own PAM service: the host's default auth
     # (pam_unix), as for any screen locker.
     lock.enable = lib.mkEnableOption "the isla-lock PAM service, for Isla's lock screen";
+    # The screen recorder's gpu-screen-recorder captures a monitor through
+    # gsr-kms-server, which needs CAP_SYS_ADMIN to read the display's
+    # framebuffers: nixpkgs' module installs it with that capability
+    # (/run/wrappers, which the recorder finds first). Without it the
+    # recorder asks for the capability through pkexec every time.
+    recorder.enable = lib.mkEnableOption "screen recording without a prompt (gsr-kms-server with CAP_SYS_ADMIN)";
   };
 
   config = lib.mkIf cfg.enable (
@@ -75,6 +81,9 @@ in
       })
       (lib.mkIf cfg.lock.enable {
         security.pam.services.isla-lock = { };
+      })
+      (lib.mkIf cfg.recorder.enable {
+        programs.gpu-screen-recorder.enable = true;
       })
     ]
   );

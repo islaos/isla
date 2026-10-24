@@ -61,12 +61,14 @@ Singleton {
     // grid); a saved order lacks the ones added since it was saved, which
     // join right after the glance before them here (Agents after Home).
     readonly property var glanceNames: ["home", "agents", "calendar", "timer", "media", "lyrics", "weather", "vpn", "tailscale", "system"]
+    // Static glances shown nowhere until put in the pill (the concept's
+    // Scratchpad: "a glance tile on the hub if pinned"): edit mode lists
+    // them after the rest, and once in the pill they show there and on
+    // Home's grid.
+    readonly property var glanceOptional: ["notes"]
     readonly property var glanceOrder: {
-        const order = saved.glanceOrder.slice();
-        glanceNames.forEach((name, i) => {
-            if (!order.includes(name))
-                order.splice(i > 0 ? order.indexOf(glanceNames[i - 1]) + 1 : 0, 0, name);
-        });
+        const order = saved.glanceOrder.slice(), all = glanceNames.concat(glanceOptional);
+        all.forEach((name, i) => order.includes(name) || order.splice(i > 0 ? order.indexOf(all[i - 1]) + 1 : 0, 0, name));
         return order;
     }
     // The static glances the user put in the pill; every other one is on

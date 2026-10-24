@@ -23,6 +23,10 @@
   gnused,
   grim,
   jq,
+  # The fake screen recorder's encoder (tools/recorder/fake-gsr.sh) and
+  # the iGPU's VA driver it encodes with, which the host may not install.
+  ffmpeg-headless,
+  intel-media-driver,
   libnotify,
   procps,
   systemd,
@@ -84,7 +88,8 @@ let
 
   # The entrypoint and the lib/, namespace/ and fakes/ it sources, side by
   # side in the store; the entrypoint finds them from its own path. The VPN,
-  # brightness and keyring fakes from tools/ join fakes/ (start.sh, write_env).
+  # brightness, keyring and screen recorder fakes from tools/ join fakes/
+  # (start.sh, write_env).
   # Checked like writeShellApplication checks its text, following the sources.
   scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
     share=$out/share/isla-sandbox
@@ -97,6 +102,7 @@ let
     cp ${../tools/vpn/fake-nordvpn.sh} "$share/fakes/fake-nordvpn.sh"
     cp ${../tools/display/fake-ddcutil.sh} "$share/fakes/fake-ddcutil.sh"
     cp ${../tools/wallhaven/fake-secret-tool.sh} "$share/fakes/fake-secret-tool.sh"
+    cp ${../tools/recorder/fake-gsr.sh} "$share/fakes/fake-gsr.sh"
     shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/namespace/*.sh "$share"/fakes/*.sh
   '';
 in
@@ -112,6 +118,7 @@ writeShellApplication {
     gnused
     grim
     jq
+    ffmpeg-headless
     libnotify
     procps
     systemd
@@ -125,6 +132,7 @@ writeShellApplication {
   text = ''
     export ISLA_SANDBOX_DICTIONARIES=${web-dictionaries}/share/qtwebengine_dictionaries
     export ISLA_SANDBOX_GST_PLUGINS=${gst_all_1.gstreamer.out}/lib/gstreamer-1.0:${gst_all_1.gst-plugins-base}/lib/gstreamer-1.0:${pipewire}/lib/gstreamer-1.0
+    export ISLA_SANDBOX_LIBVA=${intel-media-driver}/lib/dri
     exec ${runtimeShell} ${scripts}/share/isla-sandbox/isla-sandbox.sh "$@"
   '';
 }

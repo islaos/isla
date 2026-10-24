@@ -1,9 +1,11 @@
-// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Pick a color, Text from a region, Annotate the screen) and the session actions, ranked against the query.
+// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Pick a color, Text from a region, Annotate the screen), the Scratchpad, the screen recorder and the session actions, ranked against the query.
 import QtQuick
 import qs.control
+import qs.glances.notes
 import qs.services.annotate
 import qs.services.desktop
 import qs.services.island
+import qs.services.recorder
 import qs.services.state
 import qs.services.tools
 import qs.services.power
@@ -79,6 +81,30 @@ QtObject {
         action("Restart", Theme.glyph.restart, "reboot", "reboot"),
         action("Shut down", Theme.glyph.power, "power off shutdown poweroff", "poweroff")
     ]
+    // The Scratchpad opens its card; the recorder's results start a
+    // recording (after the launcher has left the screen, Recorder), or
+    // are one Stop recording while one runs.
+    readonly property var notes: [
+        {
+            title: "Scratchpad",
+            sub: "Your note (Super+N)",
+            glyph: Theme.glyph.noteText,
+            words: "notes note scratchpad jot write text",
+            act: screen => NotesActions.open(Decks.deck(screen))
+        }
+    ]
+    readonly property var recorder: Recorder.recording ? [
+        {
+            title: "Stop recording",
+            sub: "Saves it to Videos/Isla",
+            glyph: Theme.glyph.stop,
+            words: "record recording screen video capture stop save",
+            act: () => {
+                IslaState.closeLauncher();
+                Recorder.stop();
+            }
+        }
+    ] : [record("Record the screen", "The focused monitor (Super+Alt+R)", "monitor", false), record("Record the screen with the microphone", "The focused monitor, with sound", "monitor", true), record("Record a region", "Drag a region or click a window (Super+Shift+R)", "region", false), record("Record a region with the microphone", "Drag a region or click a window, with sound", "region", true)]
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
     // tiles (Night light, Wi-Fi, ...): Power mode steps through three
@@ -113,6 +139,16 @@ QtObject {
         };
     }
 
+    function record(title, sub, kind, mic) {
+        return {
+            title: title,
+            sub: sub,
+            glyph: Theme.glyph.recordCircle,
+            words: "record recording screen video capture screencast" + (mic ? " microphone mic voice sound" : "") + (kind === "region" ? " region area window" : " monitor"),
+            act: () => Recorder.start(kind, mic)
+        };
+    }
+
     // The title ranks like an app's name (AppIndex.rank); the extra words
     // only when one starts with the query ("audio" finds Sound, "wi" does
     // not find every "switch"). A step behind an app of the same name:
@@ -122,7 +158,7 @@ QtObject {
         if (q === "")
             return [];
         const found = [];
-        for (const def of pages.concat(toggles, tools, session)) {
+        for (const def of pages.concat(toggles, tools, notes, recorder, session)) {
             const word = def.words.split(" ").some(w => w.startsWith(q)) ? 440 : 0;
             const score = Math.max(AppIndex.rank(def.title, q), word);
             if (score > 0)

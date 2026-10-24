@@ -27,12 +27,24 @@
 # latest change; any other change forgets it, so a hinted copy and its
 # clear never touch the item before them, and any copy after the password
 # (a TOTP code, say) leaves the password in the history.
+#
+# The Settings app's Clipboard and privacy writes two switches into
+# Isla's state.json: `clipHistory` false stores nothing at all, and
+# `clipSkipSecrets` false stores a hinted (sensitive) copy like any other.
+# A missing file or key keeps them on.
 
 mode=${1:-text}
 state="${XDG_STATE_HOME:-$HOME/.local/state}/isla"
 times="$state/clipboard-times"
 last="$state/clipboard-last"
 window=360
+
+history=true
+skip_secrets=true
+if [ -r "$state/state.json" ]; then
+  read -r history skip_secrets < <(jq -r '[(.clipHistory != false), (.clipSkipSecrets != false)] | @tsv' "$state/state.json" 2>/dev/null || echo "true true") || true
+fi
+[ "$history" = false ] && exit 0
 
 # The plain watcher's last stored copy leaves the history, if recent.
 forget() {
@@ -47,8 +59,10 @@ forget() {
 
 case "${CLIPBOARD_STATE:-data}" in
 sensitive | nil)
-  [ "$mode" = image ] || rm -f "$last"
-  exit 0
+  if [ "$CLIPBOARD_STATE" = nil ] || [ "$skip_secrets" != false ]; then
+    [ "$mode" = image ] || rm -f "$last"
+    exit 0
+  fi
   ;;
 clear)
   [ "$mode" = image ] || forget

@@ -572,7 +572,7 @@ $S hyprctl getoption general:col.active_border
 $S run dconf read /org/gnome/desktop/interface/color-scheme
 $S qs ipc call isla-theme image ~/Pictures/wallpapers/some.png
 $S qs ipc call isla-theme source wallpaper
-$S qs ipc call isla-theme open               # the Control center's Appearance page
+$S qs ipc call isla-theme open               # the Settings app's Appearance
 ```
 
 ## The wallpaper
@@ -591,6 +591,30 @@ $S qs ipc call isla-wallpaper next DP-2      # only DP-2 changes
 $S qs ipc call isla-wallpaper random ""      # every output
 $S qs ipc call isla-wallpaper status         # {"enabled":true,"DP-2":"...","DP-4":"..."}
 $S shot DP-4 dp4.png
+```
+
+## The Settings app
+
+`isla-settings` opens the app at a section (`sections.js`'s ids;
+`open ""` keeps the last one). Every write stays in the sandbox:
+Displays' scale and refresh rate go to the sandbox's Hyprland through
+`hyprctl keyword monitor` and come back after 15 s unless kept; Keyboard
+reorders the sandbox Hyprland's `input:kb_layout` (give it two layouts
+first); Location writes the sandbox's `$XDG_CONFIG_HOME/isla/weather.json`;
+Clipboard and privacy writes its state.json and wipes its own cliphist.
+Pass `ISLA_XKB_RULES` for the layouts' names, as the Home Manager module
+does.
+
+```bash
+eval "$(isla-sandbox start <checkout>/shell --with-system-fakes \
+  --env ISLA_PASEO_BIN=false \
+  --env ISLA_NORDVPN=$PWD/tools/vpn/fake-nordvpn.sh \
+  --env ISLA_DDCUTIL=$PWD/tools/display/fake-ddcutil.sh \
+  --env ISLA_XKB_RULES=$(nix build --no-link --print-out-paths nixpkgs#xkeyboard_config)/share/X11/xkb/rules/evdev.lst)"
+$S qs ipc call isla-settings open displays    # or network, location, keyboard, privacy, about, ...
+$S qs ipc call isla-settings status           # {"screen":"DP-2","section":"displays"}
+$S hyprctl keyword input:kb_layout us,br      # two layouts for Keyboard
+$S qs ipc call isla-settings toggle           # Super+Shift+comma
 ```
 
 ## Comparing the gestures with their mock

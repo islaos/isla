@@ -1,6 +1,7 @@
 // The settings card's Size group: the interface size, the text size on top of it, and how large notifications open.
 import QtQuick
 import qs.services.state
+import qs.settings
 
 // Each choice applies at once to every island (IslaState.setIslandPref);
 // Theme turns them into its `ui`, `text` and `notice` factors.

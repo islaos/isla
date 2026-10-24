@@ -91,6 +91,14 @@ QtObject {
             description: "Agenda, week and month"
             keywords: ["calendar", "events", "meetings", "agenda"]
             onOpenRequested: screen => list.state.openCalendar(screen)
+        },
+        IslaApp {
+            name: "Settings"
+            glyph: Theme.glyph.appCog
+            shortcut: "Super+Shift+,"
+            description: "Network, sound, displays, appearance and more"
+            keywords: ["settings", "preferences", "system", "control", "displays", "keyboard", "location", "privacy", "about"]
+            onOpenRequested: screen => SettingsApp.open(screen, "")
         }
     ]
 }

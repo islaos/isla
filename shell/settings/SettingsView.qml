@@ -5,17 +5,16 @@ import QtQuick
 import QtQuick.Effects
 import qs.notifications.screen
 import qs.pill
-import qs.services.demo
 import qs.services.state
+import qs.settings.body
 import qs.ui
 
 // 420 wide, radius 34, padding 14 12 12, groups 8 apart (gestures mock
-// `x_settings`). Every control writes through IslaState.setIslandPref, so
-// state.json and every island follow at once. At most 760 tall (the
-// light-final mock) and never taller than the window allows, it scrolls,
-// its last lines fading into the sheet while more is below. Keyboard: Tab
-// walks the controls (the focused one scrolls into view), arrows pick in a
-// segmented control, Space flips a switch or chip, Esc closes.
+// `x_settings`): the head, then IslandSettingsBody, which the Settings
+// app hosts too. At most 760 tall (the light-final mock) and never taller
+// than the window allows, it scrolls, its last lines fading into the
+// sheet while more is below. Keyboard: Tab walks the controls (the
+// focused one scrolls into view), Esc closes.
 Activity {
     id: view
 
@@ -31,10 +30,6 @@ Activity {
     // Room in the island's window, under its shadow, in the island's
     // pixels (the window is at the interface size).
     readonly property real room: Window.height > 0 ? Window.height / Theme.ui - 48 : 800
-
-    function set(key, value) {
-        IslaState.setIslandPref(key, value);
-    }
 
     // Scrolls the focused control into view.
     function follow(item) {
@@ -131,157 +126,9 @@ Activity {
                     }
                 }
 
-                AppearanceSection {
+                IslandSettingsBody {
+                    width: parent.width
                     shown: view.shown
-                    delay: 80
-                }
-
-                SizeSection {
-                    shown: view.shown
-                    delay: 100
-                }
-
-                SettingsCard {
-                    shown: view.shown
-                    delay: 120
-
-                    SettingRow {
-                        title: "On hover"
-                        sub: "Clicking always opens"
-
-                        Segmented {
-                            label: "On hover"
-                            options: [["none", "Nothing"], ["expand", "Expand"]]
-                            current: IslaState.hover
-                            onPicked: value => view.set("hover", value)
-                        }
-                    }
-                    SettingRow {
-                        stacked: true
-                        title: "Expanded pill shows"
-                        sub: "In the chosen order. Shows on hover (if on) and while pinned"
-
-                        ModuleChips {
-                            width: parent.width
-                        }
-                    }
-                }
-
-                SettingsCard {
-                    shown: view.shown
-                    delay: 160
-
-                    SettingRow {
-                        title: "Show workspaces on the island"
-                        sub: "Off: they only show for 1.2 s when switching"
-
-                        Toggle {
-                            label: "Show workspaces on the island"
-                            checked: IslaState.workspaces
-                            onToggled: value => view.set("workspaces", value)
-                        }
-                    }
-                    SettingRow {
-                        indent: true
-                        off: !IslaState.workspaces
-                        title: "Only the number on the minimal pill"
-                        sub: "Instead of the full strip"
-
-                        Toggle {
-                            label: "Only the number on the minimal pill"
-                            available: IslaState.workspaces
-                            checked: IslaState.wsNumber
-                            onToggled: value => view.set("wsNumber", value)
-                        }
-                    }
-                }
-
-                SettingsCard {
-                    shown: view.shown
-                    delay: 200
-
-                    // Five choices leave the text no room beside them at
-                    // larger text sizes: under it, as the size rows.
-                    SettingRow {
-                        stacked: true
-                        title: "Return to rest after"
-                        sub: "With no input and the pointer off the island"
-
-                        Segmented {
-                            label: "Return to rest after"
-                            options: [[5000, "5 s"], [8000, "8 s"], [15000, "15 s"], [30000, "30 s"], [0, "Never"]]
-                            current: IslaState.idleDelay
-                            onPicked: value => view.set("idleDelay", value)
-                        }
-                    }
-                    SettingRow {
-                        title: "Glances on monitors"
-
-                        Segmented {
-                            label: "Glances on monitors"
-                            options: [["monitor", "Each its own"], ["sync", "Synced"]]
-                            current: IslaState.sync
-                            onPicked: value => view.set("sync", value)
-                        }
-                    }
-                }
-
-                SettingsCard {
-                    shown: view.shown
-                    delay: 240
-
-                    SettingRow {
-                        title: "Peek at the track on song change"
-                        sub: "The new song shows in the pill for 3 s"
-
-                        Toggle {
-                            label: "Peek at the track on song change"
-                            checked: IslaState.trackPeek
-                            onToggled: value => view.set("trackPeek", value)
-                        }
-                    }
-                    SettingRow {
-                        title: "Reduced motion"
-                        sub: "No springs, slides or blur"
-
-                        Toggle {
-                            label: "Reduced motion"
-                            checked: IslaState.reducedMotion
-                            onToggled: value => view.set("reducedMotion", value)
-                        }
-                    }
-                }
-
-                SettingsCard {
-                    shown: view.shown
-                    delay: 260
-
-                    SettingRow {
-                        title: "Demo mode"
-                        sub: "Hides messages, names, events and file names for screen recordings. Super+Alt+P"
-
-                        Toggle {
-                            label: "Demo mode"
-                            checked: Demo.active
-                            onToggled: value => Demo.set(value)
-                        }
-                    }
-                    SettingRow {
-                        indent: true
-                        title: "Hide music too"
-                        sub: "The song, its cover and lyrics, in demo mode"
-
-                        Toggle {
-                            label: "Hide music too"
-                            checked: IslaState.demoHidesMusic
-                            onToggled: value => view.set("demoHidesMusic", value)
-                        }
-                    }
-                }
-
-                GlancesSection {
-                    shown: view.shown
-                    delay: 300
                     onEditRequested: view.deck.edit.enter()
                 }
             }

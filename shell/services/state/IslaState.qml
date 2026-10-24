@@ -152,9 +152,12 @@ Singleton {
     }
 
     // Closes the launcher and every app view but `keep` ("spotify",
-    // "files", "calendar" or one of webApps): one view at a time.
+    // "files", "calendar", "settings" or one of webApps): one view at a
+    // time. Apps kept outside this file (SettingsApp) follow appsClosing.
+    signal appsClosing(string keep)
     function closeApps(keep) {
         launcherOpen = false;
+        appsClosing(keep);
         for (const app of ["spotify", "files", "calendar"].concat(webApps))
             if (app !== keep)
                 root[app + "Screen"] = "";

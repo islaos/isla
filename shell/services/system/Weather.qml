@@ -14,8 +14,10 @@ import "forecast.js" as Forecast
 //
 // The place comes from $XDG_CONFIG_HOME/isla/weather.json,
 // {"latitude": .., "longitude": .., "name": ".."}, when it exists, and
-// otherwise from IP geolocation. Any failure just leaves `ready` false, and
-// the views hide the weather.
+// otherwise from IP geolocation. The Settings app's Location writes the
+// file (setManual, or setAutomatic's empty object) and it is watched, so
+// the weather and night light follow at once. Any failure just leaves
+// `ready` false, and the views hide the weather.
 Singleton {
     id: root
 
@@ -24,6 +26,8 @@ Singleton {
     property real latitude: NaN
     property real longitude: NaN
     property string place: ""
+    // The place comes from weather.json (Manual), not from the network.
+    property bool manual: false
 
     property bool ready: false
     property real temperature: 0
@@ -132,20 +136,58 @@ Singleton {
         max = f.max;
     }
 
+    // Location, Manual: this place from now on.
+    function setManual(lat, lon, name) {
+        writeConfig(JSON.stringify({
+            latitude: lat,
+            longitude: lon,
+            name: name
+        }, null, 2) + "\n");
+    }
+
+    // Location, Automatic: the network's place again.
+    function setAutomatic() {
+        writeConfig("{}\n");
+    }
+
+    // The folder may not exist yet: made first, then the file written.
+    function writeConfig(text) {
+        mkdir.pending = text;
+        mkdir.running = true;
+    }
+
+    Process {
+        id: mkdir
+
+        property string pending
+
+        command: ["mkdir", "-p", root.configPath.slice(0, root.configPath.lastIndexOf("/"))]
+        onExited: config.setText(pending)
+    }
+
     FileView {
+        id: config
+
         path: root.configPath
         printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
         onLoaded: {
             try {
                 const c = JSON.parse(text());
                 if (typeof c.latitude === "number" && typeof c.longitude === "number") {
+                    root.manual = true;
                     root.setPlace(c.latitude, c.longitude, c.name || "");
                     return;
                 }
             } catch (e) {}
+            root.manual = false;
             root.locate();
         }
-        onLoadFailed: root.locate()
+        onLoadFailed: {
+            root.manual = false;
+            root.locate();
+        }
     }
 
     Timer {

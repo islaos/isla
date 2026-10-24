@@ -1,5 +1,6 @@
-// The Display page's last group: Wallpaper and theme, and Turn off monitors with its key.
+// The Display page's last group: Wallpaper and theme, Turn off monitors with its key, and More settings into the Settings app's Displays.
 import QtQuick
+import qs.control
 import qs.control.parts
 import qs.services.display
 import qs.services.palette
@@ -11,8 +12,8 @@ import qs.services.wallpaper
 // wallpaper, and says the accent follows it when the palette comes from
 // it. Turn off monitors closes the island and blanks every monitor; any
 // key or pointer motion wakes them. More settings ("Scale, refresh rate,
-// arrangement") joins with the Settings app (slice 15). Keyboard stops:
-// the two rows.
+// arrangement") opens the Settings app's Displays, which hosts this page
+// with the arrangement and scale above it. Keyboard stops: the rows.
 Group {
     id: group
 
@@ -20,7 +21,7 @@ Group {
     // The hub keys' focused stop, -1 for none.
     property int focusIndex: -1
 
-    readonly property int stops: 2
+    readonly property int stops: 2 + more.stops
 
     // "Recife", "Recife, accent from the wallpaper", or who draws it.
     readonly property string wallpaperLine: {
@@ -35,8 +36,10 @@ Group {
     function activate(i) {
         if (i === 0)
             openWallpaper();
-        else
+        else if (i === 1)
             monitorsOff();
+        else
+            more.clicked();
     }
 
     function openWallpaper() {
@@ -44,7 +47,7 @@ Group {
     }
 
     function monitorsOff() {
-        view.deck.close("action");
+        view.leave();
         Screens.monitorsOff();
     }
 
@@ -70,5 +73,14 @@ Group {
             anchors.verticalCenter: parent.verticalCenter
             keys: "Super+Shift+O"
         }
+    }
+
+    MoreRow {
+        id: more
+
+        view: group.view
+        section: "displays"
+        sub: "Scale, refresh rate, arrangement"
+        focused: group.focusIndex === 2
     }
 }

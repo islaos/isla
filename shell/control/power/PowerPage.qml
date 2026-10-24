@@ -11,7 +11,7 @@ import qs.services.state
 // mode ("Performance, kept awake" while Keep awake is on) and a `tune`
 // round button to the front. Opened by the hub's power tool, the Power
 // mode, Keep awake and Game mode tiles' chevrons, and IPC openControl
-// power. "More settings" joins with the Settings app (slice 15).
+// power. The Settings app hosts it as is (Power), with no More settings.
 ControlPage {
     id: page
 

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // "Expanded pill shows": the expanded Home's modules as chips, an ordered multi-select written to expandWith.
 import QtQuick
 import qs.services.state
+import qs.settings
 
 // Every module is a chip (gestures mock `composition`): a click adds it at
 // the end or takes it out, and the number on a chosen one says its place

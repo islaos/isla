@@ -1,4 +1,4 @@
-// The Appearance group: light or dark, where the palette's colors come from with its swatches, and that source's own choice; hosted by the Control center's Appearance page and, later, the Wallpaper card and the Settings app.
+// The Appearance group: light or dark, where the palette's colors come from with its swatches, and that source's own choice; hosted by the Wallpaper card and the Settings app's Appearance.
 import QtQuick
 import qs.control.states
 import qs.control.parts

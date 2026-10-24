@@ -1,11 +1,11 @@
-// The clipboard's shell commands (cliphist, wl-copy), one at a time in the order asked, each answered with its exit code and output.
+// Shell commands run one at a time in the order asked, each answered with its exit code and output (the clipboard, the monitors, the sound cards).
 import QtQuick
 import Quickshell.Io
 
 // A script runs through `sh -c` with its arguments as $1..., and its exit
 // code appended to stdout, so a single StdioCollector carries both (like
-// the VPN's CliProcess). Commands never overlap: a delete asked while the
-// list is read waits for it.
+// the VPN's CliProcess). Commands never overlap: a write asked while a
+// read runs waits for it.
 Process {
     id: proc
 

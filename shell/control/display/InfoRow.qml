@@ -4,9 +4,10 @@ import qs.services.state
 import qs.ui
 
 // HANDOFF "Row" without hover (concept `.row.is-static`): min height 52,
-// the 20 px glyph in a 24 px slot (none leaves the text at 12), title 14
-// bold, line 12, 4 apart, both eliding before the trailing control (its
-// children, right aligned 12 in).
+// the 20 px glyph in a 24 px slot (none leaves the text at 12, or at 48
+// with `indent`, under the row above's), title 14 bold, line 12, 4 apart,
+// both eliding before the trailing control (its children, right aligned
+// 12 in).
 Item {
     id: row
 
@@ -15,6 +16,7 @@ Item {
     property string title
     property string sub
     property color subColor: Theme.inkDim
+    property bool indent: false
     default property alias trailing: trail.data
 
     width: parent ? parent.width : 0
@@ -36,7 +38,7 @@ Item {
     Column {
         id: text
 
-        x: row.glyph !== "" ? 48 : 12
+        x: row.glyph !== "" || row.indent ? 48 : 12
         anchors.verticalCenter: parent.verticalCenter
         height: row.sub !== "" ? implicitHeight : Theme.fs(18)
         width: (trail.width > 0 ? trail.x - 8 : row.width - 12) - x

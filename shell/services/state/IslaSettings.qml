@@ -94,6 +94,14 @@ JsonAdapter {
     // ~/Pictures/wallpapers) and the image of each output ({name: path}).
     property string wallpaperDir: ""
     property var wallpapers: ({})
+    // The Settings app: the keyboard layouts' order over Nix's
+    // (services/keyboard/Layouts, "" for Nix's own), and the clipboard
+    // history on and password manager copies skipped (both read by
+    // modules/clip-store.sh from this file).
+    property string kbLayouts: ""
+    property string kbVariants: ""
+    property bool clipHistory: true
+    property bool clipSkipSecrets: true
     // The resting pill's in-use dots (microphone, camera, screen share);
     // the Settings app's "Show in-use dots on the pill" switch.
     property bool inUseDots: true

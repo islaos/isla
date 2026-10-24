@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 // The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
 import QtQuick
-import qs.appearance
 import qs.control.bluetooth
 import qs.control.display
 import qs.control.network
@@ -38,9 +37,11 @@ Activity {
             bluetooth: bluetoothPage,
             power: powerPage,
             display: displayPage,
-            appearance: appearancePage,
             wallpaper: wallpaperPage
         })
+    // The pages' host contract (shared with the Settings app's PageHost):
+    // a card page, not one embedded in the app.
+    readonly property bool embedded: false
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
     readonly property bool canGoBack: stack.length > 1 || deck.fromPanel
@@ -80,6 +81,19 @@ Activity {
 
     function toast(text) {
         toastItem.show(text);
+    }
+
+    // A page's action that leaves the island (Lock, Turn off monitors,
+    // the connection editor): the screen closes first.
+    function leave() {
+        deck.close("action");
+    }
+
+    // More settings: the Settings app at `section` on this monitor, the
+    // screen closed under it.
+    function openSettings(section) {
+        deck.close("action");
+        SettingsApp.open(screenName, section);
     }
 
     // The VPN card, from the Control center (deck.hub.run), so the card's
@@ -179,14 +193,6 @@ Activity {
         id: displayPage
 
         DisplayPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: appearancePage
-
-        AppearancePage {
             view: view
         }
     }

@@ -5,6 +5,7 @@ import QtQuick
 import qs.glances
 import qs.glances.kit
 import qs.services.state
+import qs.settings
 import qs.ui
 
 // Gestures mock `.f-set-glances`: padding 12 12 12 16, 10 apart. The chips

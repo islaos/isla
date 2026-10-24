@@ -10,8 +10,9 @@ import qs.settings
 // `warning` while on. Warmth runs 6500 K at the left to 3200 K at the
 // right. Under the schedule: Manual's note, Sunset to sunrise's times and
 // place, or Custom's From and To. Keyboard stops: the switch, the warmth
-// slider, the schedule (Left and Right choose), and Custom's two fields
-// (Left and Right move them 15 min, Enter types).
+// slider, the schedule (Left and Right choose), then Sunset to sunrise's
+// Change location link, or Custom's two fields (Left and Right move them
+// 15 min, Enter types).
 Group {
     id: group
 
@@ -20,14 +21,16 @@ Group {
     property int focusIndex: -1
 
     readonly property bool custom: NightLight.schedule === "custom"
-    readonly property int stops: custom ? 5 : 3
+    readonly property int stops: custom ? 5 : NightLight.schedule === "sun" ? 4 : 3
     readonly property var options: [["manual", "Manual"], ["sun", "Sunset to sunrise"], ["custom", "Custom"]]
 
     function activate(i) {
         if (i === 0)
             NightLight.toggle();
-        else if (i === 3 || i === 4)
+        else if (custom && (i === 3 || i === 4))
             times.edit(i - 3);
+        else if (i === 3)
+            times.openLocation();
     }
 
     function adjust(i, dir) {
@@ -35,7 +38,7 @@ Group {
             warmth.step(dir);
         else if (i === 2)
             schedule.move(dir);
-        else if (i === 3 || i === 4)
+        else if (custom && (i === 3 || i === 4))
             times.step(i - 3, dir);
         else
             return false;

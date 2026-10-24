@@ -11,8 +11,8 @@ import qs.services.state
 // HANDOFF "Sound page". Head: back (to the front, or to the panel when it
 // opened here), "Sound", the output's name, and a `tune` round button to
 // the front. Every node it shows is tracked while it is on screen (their
-// volumes read 0 otherwise); none once it is gone. "More settings" joins
-// with the Settings app (slice 15).
+// volumes read 0 otherwise); none once it is gone. "More settings" opens
+// the Settings app's Sound.
 ControlPage {
     id: page
 
@@ -28,7 +28,8 @@ ControlPage {
     sections: [
         view.keys.group("output", outGroup.stops, 1, i => outGroup.activate(i), (i, dir) => outGroup.adjust(i, dir)),
         view.keys.group("input", inGroup.stops, 1, i => inGroup.activate(i), (i, dir) => inGroup.adjust(i, dir)),
-        view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir))
+        view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir)),
+        view.keys.group("more", more.stops, 1, () => more.clicked())
     ]
 
     function pressApp(i) {
@@ -106,6 +107,15 @@ ControlPage {
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
             renderType: Theme.textRendering
+        }
+
+        MoreRow {
+            id: more
+
+            view: page.view
+            section: "sound"
+            sub: "Card profiles, sample rate"
+            focused: page.view.keys.indexIn("more") === 0
         }
     }
 }

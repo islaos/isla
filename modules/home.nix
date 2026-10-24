@@ -528,10 +528,14 @@ in
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
       "QT_PLUGIN_PATH=${islaImageFormats}/${pkgs.qt6.qtbase.qtPluginPrefix}"
       "ISLA_EMOJI_TEST=${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
+      # The Settings app's Keyboard: the layouts' names.
+      "ISLA_XKB_RULES=${pkgs.xkeyboard_config}/share/X11/xkb/rules/evdev.lst"
     ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
     ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
     ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
+    # Clipboard and privacy shows whether the Nix option keeps copies.
+    ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and
@@ -543,6 +547,11 @@ in
       "__EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json"
       "VK_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json"
     ];
+
+    # Isla's revision for the Settings app's About (facts.sh reads it): a
+    # file, not the service's environment, so a commit that leaves the
+    # QML alone never restarts the island.
+    xdg.dataFile."isla/rev".text = "${self.shortRev or self.dirtyShortRev or "unknown"}\n";
 
     # Spotify Connect device the island's Spotify view plays on, so music
     # does not depend on the official app being open. Logs in once with

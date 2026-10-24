@@ -1,4 +1,4 @@
-// One Control center page's frame: its head, then its groups in a column that scrolls inside the card when it outgrows it.
+// One Control center page's frame: its head, then its groups in a column that scrolls inside the card when it outgrows it; in the Settings app, the groups alone.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -9,6 +9,9 @@ import qs.ui
 // leaves). A concrete page sets its head (title, sub, glyph, trailing),
 // its keyboard `sections` (HubKeys groups, top to bottom) and its groups,
 // each revealed `delay` after the page shows, 40 ms apart.
+// Hosted by the Settings app (`view.embedded`, HANDOFF "Slice 15") the
+// page has no head (the app's heading names it) and no frame: its groups
+// fill its width, and the app's main area scrolls them.
 Item {
     id: page
 
@@ -25,10 +28,11 @@ Item {
     property int cardWidth: 420
     default property alias content: column.data
 
-    readonly property var allSections: [view.keys.group("head", head.stops, head.stops, i => head.activate(i))].concat(sections ?? [])
-    readonly property real bodyHeight: Math.min(column.implicitHeight, view.maxBody)
+    readonly property bool embedded: view.embedded === true
+    readonly property var allSections: (embedded ? [] : [view.keys.group("head", head.stops, head.stops, i => head.activate(i))]).concat(sections ?? [])
+    readonly property real bodyHeight: embedded ? column.implicitHeight : Math.min(column.implicitHeight, view.maxBody)
 
-    implicitHeight: 16 + head.implicitHeight + 12 + bodyHeight + 12
+    implicitHeight: embedded ? bodyHeight : 16 + head.implicitHeight + 12 + bodyHeight + 12
 
     function scrollTop() {
         flick.contentY = 0;
@@ -39,7 +43,8 @@ Item {
         y: 16
         width: page.width - 24
         height: head.implicitHeight
-        shown: page.shown
+        // Embedded it never reveals (Reveal keeps it invisible at 0).
+        shown: page.shown && !page.embedded
         delay: 80
         fromScale: 0.96
         transformOrigin: Item.Left
@@ -53,24 +58,26 @@ Item {
             sub: page.sub
             back: page.view.canGoBack
             backLabel: page.view.backLabel
-            trailing: page.trailing
+            trailing: page.embedded ? null : page.trailing
             focusIndex: page.view.keys.indexIn("head")
             onBackRequested: page.view.back()
         }
     }
 
+    // Embedded it never scrolls itself (so a focus ring scrolls the app's
+    // own Flickable, the first interactive one above it).
     Flickable {
         id: flick
 
-        x: 12
-        y: 16 + head.implicitHeight + 12
-        width: page.width - 24
+        x: page.embedded ? 0 : 12
+        y: page.embedded ? 0 : 16 + head.implicitHeight + 12
+        width: page.width - (page.embedded ? 0 : 24)
         height: page.bodyHeight
         contentWidth: width
         contentHeight: column.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
-        interactive: contentHeight > height
-        clip: true
+        interactive: !page.embedded && contentHeight > height
+        clip: !page.embedded
 
         Column {
             id: column

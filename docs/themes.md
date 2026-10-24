@@ -22,9 +22,9 @@ The palette is the system's: `colors.json`, Hyprland's borders, GTK and the
 recolored apps all take it. Noctalia writes it today. With the Home Manager
 option `modules.isla.palette.enable` (off by default, since two writers
 must never run at once) Isla writes it instead
-(`shell/services/palette/`), and the Control center's Appearance page (`qs -c isla ipc call
+(`shell/services/palette/`), and the Settings app's Appearance (`qs -c isla ipc call
 isla-theme open`, or the Wallpaper page's settings button) sets it. Off,
-the page shows `colors.json` read only.
+that section shows `colors.json` read only.
 
 - **Mode:** state.json `paletteMode` (`light`, `dark`). Super+Shift+T
   (`isla-theme toggle`) flips it, and the island with it when its

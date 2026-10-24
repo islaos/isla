@@ -53,7 +53,7 @@ ControlPage {
         id: links
 
         view: page.view
-        shown: page.shown
+        shown: page.shown && links.stops > 0
         delay: 160
         focusIndex: page.view.keys.indexIn("links")
     }

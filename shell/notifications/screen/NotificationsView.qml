@@ -1,7 +1,8 @@
 pragma ComponentBehavior: Bound
 
-// The notifications screen activity: Pending, then today's history, mark all read, and a back chevron to the panel.
+// The notifications screen activity: Pending, then today's history, mark all read and Clear history (asked first), the cleared note, and a back chevron to the panel.
 import QtQuick
+import qs.control.parts
 import qs.notifications
 import qs.pill
 import qs.services.island
@@ -14,8 +15,10 @@ import qs.ui
 // back there (DeckPanel's backLabel); from the Pending glance or
 // the quick actions it has none. Up to four Pending (the rest counted
 // on the foot), then up to three of today's others, then Mark all as
-// read. A click on a row opens it and closes the island; Reply answers
-// in place (the activity always holds the keyboard).
+// read and Clear history, which asks first in a bar (HANDOFF "Slice
+// 15"); with nothing left, the cleared note. A click on a row opens it
+// and closes the island; Reply answers in place (the activity always
+// holds the keyboard); Esc puts the question away first.
 Activity {
     id: view
 
@@ -30,16 +33,33 @@ Activity {
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
+    // Clear history asked, waiting for the bar's answer.
+    property bool confirming: false
 
     readonly property var pending: Pending.items
     readonly property var today: NotificationCenter.history.filter(n => NotificationCenter.arrivedAt(n).toDateString() === now.toDateString())
     readonly property var pendingShown: pending.slice(0, 4)
     readonly property var older: today.filter(n => !pending.includes(n)).slice(0, fromPanel ? 3 : 2)
     readonly property int more: pending.length - pendingShown.length
+    readonly property bool cleared: NotificationCenter.history.length === 0 && pending.length === 0
 
     function subLine() {
+        if (cleared)
+            return "All read";
         const p = pending.length;
         return (p === 0 ? "nothing pending" : p + " pending") + ", " + today.length + " today";
+    }
+
+    function clearAll() {
+        confirming = false;
+        NotificationCenter.clearHistory();
+    }
+
+    function pressEscape() {
+        if (confirming)
+            confirming = false;
+        else
+            deck.pressEscape();
     }
 
     function openRow(n) {
@@ -73,6 +93,7 @@ Activity {
     onDismissRequested: deck.close("outside")
     onShownChanged: {
         replying = null;
+        confirming = false;
         now = new Date();
         if (shown)
             keys.forceActiveFocus();
@@ -104,7 +125,7 @@ Activity {
         id: keys
 
         anchors.fill: parent
-        Keys.onEscapePressed: view.deck.pressEscape()
+        Keys.onEscapePressed: view.pressEscape()
 
         Column {
             id: column
@@ -135,13 +156,27 @@ Activity {
             }
 
             ScreenSection {
-                shown: view.shown
+                shown: view.shown && !view.cleared
                 delay: 90
                 text: "Pending"
             }
 
             Reveal {
-                shown: view.shown
+                shown: view.shown && view.cleared
+                delay: 100
+                fromScale: 0.97
+                width: parent.width
+                height: clearedNote.implicitHeight
+
+                ClearedNote {
+                    id: clearedNote
+
+                    width: parent.width
+                }
+            }
+
+            Reveal {
+                shown: view.shown && !view.cleared
                 delay: 100
                 fromScale: 0.97
                 width: parent.width
@@ -189,17 +224,45 @@ Activity {
             }
 
             Reveal {
-                shown: view.shown
+                shown: view.shown && !view.cleared
                 delay: 170
                 fromScale: 0.97
                 width: parent.width
-                height: 40
+                height: view.confirming ? bar.implicitHeight : 40
 
-                MarkAllRead {
-                    anchors.fill: parent
-                    available: view.pending.length > 0
-                    more: view.more
-                    onClicked: Pending.clear()
+                Row {
+                    width: parent.width
+                    height: 40
+                    spacing: 8
+                    visible: !view.confirming
+
+                    MarkAllRead {
+                        width: parent.width - clear.width - 8
+                        height: 40
+                        available: view.pending.length > 0
+                        more: view.more
+                        onClicked: Pending.clear()
+                    }
+
+                    PillButton {
+                        id: clear
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        glyph: Theme.glyph.clearAll
+                        text: "Clear history"
+                        onClicked: view.confirming = true
+                    }
+                }
+
+                ClearBar {
+                    id: bar
+
+                    width: parent.width
+                    visible: view.confirming
+                    count: NotificationCenter.history.length
+                    pending: view.pending.length > 0
+                    onCancelled: view.confirming = false
+                    onConfirmed: view.clearAll()
                 }
             }
         }

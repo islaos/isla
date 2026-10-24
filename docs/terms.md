@@ -113,7 +113,7 @@ not "Pin Expanded Pill"), except the product names.
 |Password, Show password, Hide password, Cancel, Connect, Connected to {network}|the password form, and the toast once a network connects|
 |Wi-Fi passwords have at least 8 characters.; Wi-Fi passwords have at most 63 characters, or 64 hex digits.; That password did not work for {network}.; {network} is out of range.; Could not connect to {network}.; Set up {network} in More settings first.|the Network page's errors: a wrong key only for the key-related failures, any other failure "Could not connect", the last for enterprise and WEP networks|
 |VPN, NordVPN, off; NordVPN, connected to {country}; Open VPN|the Network page's VPN row, into the VPN card|
-|More settings|the last row of a Control center page; on the Network page "Hidden networks, static IP, proxies" (nm-connection-editor)|
+|More settings|the last row of a Control center page: on the Network page "Hidden networks, static IP, proxies" (nm-connection-editor); on Sound "Card profiles, sample rate", on Bluetooth "Adapter name, trusted devices" and on Display "Scale, refresh rate, arrangement", each opening the Settings app at that section. The app has no More settings rows|
 |Bluetooth, My devices, Other devices, Scan, Scanning|the Bluetooth page and its groups|
 |Visible as "{name}" while this page is open; Off; No adapter|the Bluetooth row's line: the adapter is discoverable only while the page is open|
 |Connected, Connecting, Disconnecting, Paired, Not paired, Pairing, Pair|a device row's line, and the word ending an Other devices row|
@@ -141,7 +141,7 @@ not "Pin Expanded Pill"), except the product names.
 |Both monitors|the Control center's brightness row, into the Display page|
 |On until {time}, On, Turns on at sunset, {time}; Turns on at {time}; Off|night light's line on the Display page|
 |Until {time}, At sunset, At {time}, On, Off|the Night light tile's state|
-|Stays as you set it until you turn it off.; Sunset {time}, sunrise {time} in {place}, eased over 30 min.; Sunset to sunrise needs your location, which is not known yet.; The sun does not set or rise here today.|the schedule's hint (the last one in a polar day or night)|
+|Stays as you set it until you turn it off.; Sunset {time}, sunrise {time} in {place}, eased over 30 min.; Sunset to sunrise needs your location, which is not known yet.; The sun does not set or rise here today.; Change location|the schedule's hint (the third one in a polar day or night); its link opens the Settings app's Location|
 |Another night light is running. Turn it off, then turn this one on again.; Night light needs hyprsunset, which is not installed.; Night light stopped: hyprsunset quit. Turn it off and on to try again.|night light's errors: a hyprsunset Isla did not start holds the screen's colour, none is installed, it quit by itself|
 |Finding monitors|the brightness group's loading bar, for screen readers, while the first detect runs|
 |Wallpaper and theme, Turn off monitors, Any key or the mouse wakes them|the Display page's last group|
@@ -181,7 +181,7 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Appearance|the Control center page (`isla-theme open`, the Wallpaper page's settings button) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while Noctalia does|
+|Appearance|the Settings app's section (`isla-theme open`, the Wallpaper page's settings button) and its first row: Automatic, Light, Dark; "Super+Shift+T switches; GTK and apps follow" while Isla writes the palette, "The island's own mode" while Noctalia does|
 |Colors from|where the palette comes from: Wallpaper, Built-in, Community, Custom; lines "Generated from the wallpaper with matugen", "Isla, {palette}", "Community palette {palette}", "Your file, ~/.config/isla/palette.json"; "Noctalia, through colors.json" while Noctalia writes it|
 |Scheme|matugen's scheme for the wallpaper: Tonal spot, Vibrant, Monochrome|
 |Palette|the built-in (Laguna, ADW) or community palette chosen|
@@ -189,6 +189,25 @@ not "Pin Expanded Pill"), except the product names.
 |Wallpaper and theme, Previous, Next, Random, Both monitors (All monitors past two), {folder}, {n} images|the Wallpaper page (Super+Shift+W, `isla-wallpaper open`); Browse Wallhaven waits for Noctalia's removal. The Display page's row line: {wallpaper}, "{wallpaper}, accent from the wallpaper", or "Noctalia draws it"|
 |Put images in {folder} to choose them here.; Noctalia draws the wallpaper while it runs. Isla takes it over with modules.isla.wallpaper.enable.|the Wallpaper page's empty and off states|
 |No wallpaper yet: pick one and its colors follow; matugen could not read this image; No file yet: create ~/.config/isla/palette.json (see docs/themes.md); {palette} is not in Noctalia's cache; {palette} has no light palette; {palette} misses colors: {roles}|the palette's errors|
+
+## Settings app
+
+|Term|Use|
+|---|---|
+|Settings|the app (Super+Shift+comma, the launcher, the hub's app row, `isla-settings`); "Island settings" stays the card's name and the app's section that hosts it|
+|System, Look, Session, Isla|the sidebar's groups|
+|Network, Bluetooth, Sound, Displays, Power, Location, Appearance, Wallpaper, Lock and idle, Keyboard, Clipboard and privacy, Island settings, About|the sections, in the sidebar's order; Displays hosts the Display page|
+|Arrangement|the Displays preview, for screen readers: each monitor's name and mode|
+|Refresh rate, {n} Hz; 100%, 125%, 150%|a monitor's choices under its row|
+|Changes apply for this session, Keep, {n} s; They go back on their own unless you keep them; Hyprland's own rules come back when it reloads; Hyprland did not take the change.|the Displays row: a scale or rate change goes back after 15 s unless kept|
+|Location, Automatic, Manual; For the weather and the sunset of night light|Location's row|
+|Approximate, from your network: {place}. The weather glance already uses the same place.; Finding your place from the network.; Set to {place}. Type another city to change it.; Type your city and press Enter.; City, then Enter|Location's hint and its field's placeholder|
+|Looking up the city; No place called {q}. Try the nearest city.; Could not reach the place search. Check the connection and try again.|the city search's loading bar and errors|
+|Sunset today, Sunrise; Not known yet; The sun stays up; The sun stays down|Location's last row|
+|Layouts, in order; Active; Move up; Next layout; Shows the layout on the island|Keyboard's rows|
+|Clipboard history; Keep copies after the app closes; Skip password managers; Clear history, Clear, Pinned items too, Clipboard history cleared; Show in-use dots on the pill|Clipboard and privacy's rows and toast; Keep copies is the Nix option: "Set clipboardPersist in Nix; applies after the next switch"|
+|NixOS generation, nixpkgs, Hyprland, Isla, Quickshell, GPU driver; switched {n} h ago; From {date}, {n} days ago|About's rows: nixpkgs is the date of the nixpkgs the system was built from (nixos-version), not the flake.lock's update time|
+|Clear history; Clear all {n}? Pending ones go too.; Cancel; All read; Nothing here. Messages that arrive while Do not disturb is on wait in this list.|the notifications screen: Clear history asks first in a bar; the head's line and the note once it is empty|
 
 ## Settings rows
 

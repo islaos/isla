@@ -10,9 +10,10 @@ import qs.services.wallpaper
 
 // HANDOFF "Slice 9" (Super+Shift+W, the Display page's row): the head
 // ("Wallpaper and theme", back to the page under it), its trailing
-// `appCog` opening the Appearance page until the Settings app (slice 15)
-// takes it; the picker, then slice 8's Appearance group. The folder is
-// listed again each time the page shows, so a folder made since appears.
+// `appCog` opening the Settings app's Appearance; the picker, then slice
+// 8's Appearance group. The Settings app hosts this page as its
+// Wallpaper, without the head. The folder is listed again each time the
+// page shows, so a folder made since appears.
 ControlPage {
     id: page
 
@@ -27,7 +28,7 @@ ControlPage {
         RoundButton {
             label: "Open in Settings"
             glyph: Theme.glyph.appCog
-            onClicked: page.view.go("appearance")
+            onClicked: page.view.openSettings("appearance")
         }
     }
     sections: [

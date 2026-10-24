@@ -12,7 +12,8 @@ import qs.services.state
 // round button to the front. Opened from the panel's Bluetooth button and
 // the Bluetooth tile's chevron. Only the page on screen exists, so its
 // scan and the adapter's discoverable end with it. The pairing card
-// (pairing/) is the island's own, above any page.
+// (pairing/) is the island's own, above any page. "More settings", in a
+// group of its own, opens the Settings app's Bluetooth.
 ControlPage {
     id: page
 
@@ -28,7 +29,7 @@ ControlPage {
             onClicked: page.view.front()
         }
     }
-    sections: [view.keys.group("adapter", mine.stopKeys.length, 1, i => mine.activate(i)), view.keys.group("others", actions.on ? others.stopKeys.length : 0, 1, i => others.activate(i))]
+    sections: [view.keys.group("adapter", mine.stopKeys.length, 1, i => mine.activate(i)), view.keys.group("others", actions.on ? others.stopKeys.length : 0, 1, i => others.activate(i)), view.keys.group("more", more.stops, 1, () => more.clicked())]
 
     BluetoothState {
         id: actions
@@ -53,5 +54,20 @@ ControlPage {
         shown: page.shown && actions.on
         delay: 120
         focusIndex: page.view.keys.indexIn("others")
+    }
+
+    // A group of its own, so it is there with Bluetooth off too.
+    Group {
+        shown: page.shown && more.stops > 0
+        delay: 160
+
+        MoreRow {
+            id: more
+
+            view: page.view
+            section: "bluetooth"
+            sub: "Adapter name, trusted devices"
+            focused: page.view.keys.indexIn("more") === 0
+        }
     }
 }

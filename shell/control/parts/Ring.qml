@@ -2,9 +2,10 @@
 import QtQuick
 import qs.panel.hub
 
-// Dropped in a control like HubRing. When it shows, the Flickable it sits
-// in scrolls just enough to bring the control (and 12 px around it) into
-// view, so the arrows can walk a long page.
+// Dropped in a control like HubRing. When it shows, the first interactive
+// Flickable it sits in (the card's page, or the Settings app's main area
+// around an embedded page) scrolls just enough to bring the control (and
+// 12 px around it) into view, so the arrows can walk a long page.
 HubRing {
     id: ring
 
@@ -13,7 +14,7 @@ HubRing {
 
     function follow() {
         let up = ring.parent;
-        while (up && !(up as Flickable))
+        while (up && !(up as Flickable)?.interactive)
             up = up.parent;
         const flick = up as Flickable;
         if (!flick || !ring.parent)

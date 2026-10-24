@@ -1,8 +1,8 @@
-// The `isla-theme` IPC target: light and dark (Super+Shift+T), the palette's source and image, and the Appearance page.
+// The `isla-theme` IPC target: light and dark (Super+Shift+T), the palette's source and image, and the Settings app's Appearance.
 import QtQuick
 import Quickshell.Io
-import qs.services.island
 import qs.services.palette
+import qs.services.state
 
 // `qs -c isla ipc call isla-theme toggle`. The palette calls do nothing
 // while Noctalia owns the palette (ThemePalette.writer off); `status` says so.
@@ -44,9 +44,9 @@ IpcHandler {
         return ThemePalette.writer ? "ok" : "off: Noctalia owns the palette";
     }
 
-    // The Control center's Appearance page on the focused monitor.
+    // The Settings app's Appearance on the focused monitor.
     function open(): void {
-        ControlCenter.open(Decks.focused(), "appearance");
+        SettingsApp.open("", "appearance");
     }
 
     function status(): string {

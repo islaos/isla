@@ -64,6 +64,9 @@ Item {
 
         x: 48
         anchors.verticalCenter: parent.verticalCenter
+        // Without a line, the title alone (a hidden Text still counts in
+        // the Column's height, as in InfoRow).
+        height: row.sub !== "" ? implicitHeight : Theme.fs(18)
         width: (trailRow.width > 0 ? trailRow.x - 8 : row.width - 12) - x
         spacing: 4
 

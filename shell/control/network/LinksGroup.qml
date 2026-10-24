@@ -9,7 +9,8 @@ import qs.services.vpn
 // installed) says NordVPN's state and opens the VPN card, whose back
 // returns to the Control center. More settings ("Hidden networks, static
 // IP, proxies") starts nm-connection-editor and closes the island, as the
-// editor opens on the desktop. Keyboard stops: the VPN row, More settings.
+// editor opens on the desktop; the Settings app (`view.embedded`) has no
+// More settings rows. Keyboard stops: the VPN row, More settings.
 Group {
     id: group
 
@@ -17,7 +18,8 @@ Group {
     // The hub keys' focused stop, -1 for none.
     property int focusIndex: -1
 
-    readonly property int stops: Vpn.installed ? 2 : 1
+    readonly property bool editorRow: view.embedded !== true
+    readonly property int stops: (Vpn.installed ? 1 : 0) + (editorRow ? 1 : 0)
 
     function activate(i) {
         if (Vpn.installed && i === 0)
@@ -28,7 +30,7 @@ Group {
 
     function openEditor() {
         Quickshell.execDetached(["nm-connection-editor"]);
-        view.deck.close("action");
+        view.leave();
     }
 
     ListRow {
@@ -43,6 +45,7 @@ Group {
     }
 
     ListRow {
+        visible: group.editorRow
         glyph: Theme.glyph.appCog
         glyphColor: Theme.inkDim
         title: "More settings"

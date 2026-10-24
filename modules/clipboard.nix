@@ -25,6 +25,7 @@ let
       pkgs.cliphist
       pkgs.coreutils
       pkgs.gawk
+      pkgs.jq
     ];
     text = builtins.readFile ./clip-store.sh;
   };

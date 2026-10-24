@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -45,6 +45,7 @@ import qs.apps.calendar
 import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
+import qs.apps.settings
 import qs.notifications
 import qs.dev
 import qs.glances.system
@@ -52,6 +53,8 @@ import qs.pill
 import qs.scrim
 import qs.services.bluetooth
 import qs.services.display
+import qs.services.keyboard
+import qs.services.monitors
 import qs.services.palette
 import qs.services.power
 import qs.switcher
@@ -81,6 +84,8 @@ ShellRoot {
         Switcher.start();
         NightLight.start();
         ThemePalette.start();
+        Layouts.start();
+        MonitorConfig.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -149,7 +154,7 @@ ShellRoot {
     // `isla-system`: Super+M's System card.
     SystemIpc {}
 
-    // Light and dark, the palette and the Appearance page.
+    // Light and dark, the palette and the Settings app's Appearance.
     ThemeIpc {}
 
     // The Wallpaper page and the wallpaper of each output.
@@ -157,4 +162,7 @@ ShellRoot {
 
     // `isla-notifications`: Super+Shift+N clears the ones on screen.
     NotificationsIpc {}
+
+    // `isla-settings`: the Settings app (Super+Shift+comma).
+    SettingsIpc {}
 }

@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services.state
 import qs.services.theme
+import qs.settings
 import qs.ui
 
 // Each choice applies at once to every island (IslaState.setIslandPref);

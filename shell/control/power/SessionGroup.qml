@@ -49,7 +49,7 @@ Group {
     function activate(i) {
         const a = actions[i].id;
         if (a === "lock" || a === "suspend") {
-            view.deck.close("action");
+            view.leave();
             if (a === "lock")
                 Session.lock();
             else

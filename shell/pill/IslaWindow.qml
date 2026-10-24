@@ -7,6 +7,7 @@ import qs.apps.calendar
 import qs.apps.discord
 import qs.apps.files
 import qs.apps.slack
+import qs.apps.settings
 import qs.apps.spotify
 import qs.apps.telegram
 import qs.apps.web.pick
@@ -224,7 +225,7 @@ PanelWindow {
                 // wanted), volume, microphone and brightness OSDs 40, the
                 // panel, glance cards and the screens (notifications,
                 // settings, Control center) 50, notification banner 90, Spotify, the web apps,
-                // Files and Calendar 95 (never open together), launcher and
+                // Files, Calendar and Settings 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
                 // the session countdown 105 and the Bluetooth pairing card
                 // 110 (over anything open).
@@ -333,6 +334,13 @@ PanelWindow {
                 // and the Calendar glance.
                 CalendarView {
                     output: win.modelData
+                }
+
+                // The Settings app (SettingsApp: the launcher,
+                // Super+Shift+comma, isla-settings, More settings).
+                SettingsAppView {
+                    output: win.modelData
+                    deck: deck
                 }
 
                 LauncherView {

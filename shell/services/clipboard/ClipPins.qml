@@ -20,6 +20,10 @@ FileView {
         store.pins = store.pins.filter(p => p.key !== key);
     }
 
+    function clear() {
+        store.pins = [];
+    }
+
     function blob(key) {
         return blobs + "/" + key;
     }

@@ -1,0 +1,112 @@
+pragma ComponentBehavior: Bound
+
+// The Settings app's Keyboard: the layouts in Hyprland's order with the active one marked and Move up on the rest, and Next layout's key.
+import QtQuick
+import qs.apps.settings.parts
+import qs.control
+import qs.control.display
+import qs.control.parts
+import qs.control.states
+import qs.services.keyboard
+import qs.services.state
+import qs.services.system
+
+// HANDOFF "Slice 15", Keyboard. Hyprland changes the order at runtime
+// (services/keyboard/Layouts), so Move up applies at once and is kept in
+// Isla's state over the Nix config's order, which stays the source of the
+// layouts themselves. The active layout is the one Hyprland reports
+// (Osd.layoutName). Keyboard stops: each Move up.
+ControlPage {
+    id: page
+
+    sections: [view.keys.group("order", Math.max(0, Layouts.layouts.length - 1), 1, i => Layouts.moveUp(i + 1))]
+
+    // The keymap Hyprland switched to last (Osd), or the one read with
+    // the layouts when that is newer than any switch (a new order).
+    readonly property string activeName: Osd.layoutName !== "" ? Osd.layoutName : Layouts.activeName
+
+    function active(layout) {
+        return activeName !== "" && layout.name === activeName;
+    }
+
+    onShownChanged: if (shown)
+        Layouts.refresh()
+
+    // A new order: the keyboards start on its first layout.
+    Connections {
+        target: Layouts
+
+        function onActiveNameChanged() {
+            if (Layouts.activeName !== "")
+                Osd.layoutName = Layouts.activeName;
+        }
+    }
+
+    Group {
+        shown: page.shown
+        delay: 80
+
+        Caption {
+            text: "Layouts, in order"
+        }
+
+        LoadingBar {
+            x: 12
+            width: parent.width - 24
+            visible: !Layouts.loaded
+            label: "Reading the layouts"
+        }
+
+        Repeater {
+            model: Layouts.layouts
+
+            delegate: InfoRow {
+                id: layoutRow
+
+                required property var modelData
+                required property int index
+
+                glyph: Theme.glyph.translate
+                title: modelData.name
+                sub: modelData.variant !== "" ? modelData.code + ", " + modelData.variant : modelData.code
+
+                Row {
+                    spacing: 12
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: page.active(layoutRow.modelData)
+                        text: "Active"
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fs(12)
+                        font.weight: Font.Bold
+                        color: Theme.accent
+                        renderType: Theme.textRendering
+                    }
+
+                    PillButton {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: layoutRow.index > 0
+                        small: true
+                        text: "Move up"
+                        focused: page.view.keys.indexIn("order") === layoutRow.index - 1
+                        onClicked: Layouts.moveUp(layoutRow.index)
+                    }
+                }
+            }
+        }
+
+        InfoRow {
+            title: "Next layout"
+            sub: "Shows the layout on the island"
+
+            Keycap {
+                keys: "Super+Space"
+            }
+        }
+
+        Hint {
+            text: "The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts."
+        }
+    }
+}

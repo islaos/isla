@@ -6,8 +6,9 @@ import qs.ui
 
 // 32 px quiet buttons, 4 apart, with the hub's tooltip (name and
 // keybind). Settings opens Island settings on this island's deck; a right
-// click opens the system's. Power opens the Control center's Power page,
-// whose back returns to the panel.
+// click opens the Settings app on this monitor (closing the panel, as any
+// app does). Power opens the Control center's Power page, whose back
+// returns to the panel.
 Item {
     id: tools
 
@@ -80,17 +81,16 @@ Item {
             id: settings
 
             tipTitle: "Island settings"
-            tipHint: "Right click: system"
+            tipHint: "Right click: Settings app"
             glyph: Theme.glyph.settings
             focused: tools.focusIndex === 2
             onHoveredChanged: tips.track(settings, hovered)
             onClicked: tools.activate(2)
 
-            // Noctalia's own settings, as the button opened before.
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
-                onClicked: IslaState.noctalia(["settings-toggle"])
+                onClicked: SettingsApp.open(tools.screenName, "")
             }
         }
         Tool {

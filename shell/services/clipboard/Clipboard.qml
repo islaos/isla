@@ -3,6 +3,7 @@ pragma Singleton
 // The clipboard history for the launcher's clipboard mode: cliphist's items under Isla's pins, copy, paste, delete, pin and Clear history, and image previews.
 import QtQuick
 import Quickshell
+import qs.services.core
 import qs.services.state
 import "clip.js" as Clip
 
@@ -119,6 +120,14 @@ Singleton {
         cmd.run("cliphist wipe; rm -rf \"$1\"", [previewDir]);
     }
 
+    // The Settings app's Clear history (Clipboard and privacy): the
+    // history and every pin with its bytes.
+    function clearAll() {
+        clear();
+        pins.clear();
+        cmd.run("rm -rf \"$1\"", [pins.blobs]);
+    }
+
     function togglePin(item) {
         if (item.pinned) {
             unpin(item);
@@ -159,7 +168,7 @@ Singleton {
         });
     }
 
-    ClipCommands {
+    CommandQueue {
         id: cmd
     }
 

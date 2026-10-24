@@ -1,4 +1,4 @@
-// The panel's tools at the end of the tray row: search apps, the expanded pill pin, Island settings and power.
+// The panel's tools at the end of the tray row: search apps, the expanded pill pin, Island settings and the Power page.
 import QtQuick
 import qs.services.island
 import qs.services.state
@@ -6,7 +6,8 @@ import qs.ui
 
 // 32 px quiet buttons, 4 apart, with the hub's tooltip (name and
 // keybind). Settings opens Island settings on this island's deck; a right
-// click opens the system's.
+// click opens the system's. Power opens the Control center's Power page,
+// whose back returns to the panel.
 Item {
     id: tools
 
@@ -28,7 +29,7 @@ Item {
         else if (i === 2)
             openSettings();
         else if (i === 3)
-            IslaState.noctalia(["panel-toggle", "session"]);
+            openPower();
     }
 
     // Island settings, going back to the panel when it closes.
@@ -36,6 +37,12 @@ Item {
         const d = Decks.deck(screenName);
         if (d)
             d.hub.run(() => d.openScreen("settings"));
+    }
+
+    function openPower() {
+        const d = Decks.deck(screenName);
+        if (d)
+            d.hub.run(() => ControlCenter.open(d, "power"));
     }
 
     implicitWidth: row.implicitWidth

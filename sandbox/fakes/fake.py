@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Drives the sandbox's fake system services (Wi-Fi, Bluetooth, power profiles, logind, polkit) on its private system bus: `isla-sandbox fake AREA ...`.
+# Drives the sandbox's fake system services (Wi-Fi, Bluetooth, power profiles, logind, polkit, GameMode) on its private buses: `isla-sandbox fake AREA ...`.
 #
 # Usage (isla-sandbox runs it with the sandbox's environment):
 #   fake wifi [list] | add SSID [--strength N] [--psk PSK] [--known] [--eap | --unreachable]
@@ -12,8 +12,10 @@
 #   fake session [get] | lock | unlock | idle on|off | active on|off | locked-hint on|off
 #           | sleep on|off
 #   fake polkit allow ACTION... | allow-all on|off
+#   fake gamemode [list] | on [EXE] | off    (EXE defaults to /usr/bin/steam; on the session bus)
 #   fake wait    (start uses it: waits until every fake owns its bus name)
-# Refuses to run unless DBUS_SYSTEM_BUS_ADDRESS is a sandbox's own bus.
+# Refuses to run unless DBUS_SYSTEM_BUS_ADDRESS is a sandbox's own bus, and
+# for gamemode and wait DBUS_SESSION_BUS_ADDRESS too.
 import argparse
 import json
 import os
@@ -30,6 +32,13 @@ PPD = ("org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerPro
 LOGIND = ("org.freedesktop.login1", "/org/freedesktop/login1")
 POLKIT = ("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
 NAMES = [NM[0], BLUEZ[0], PPD[0], LOGIND[0], POLKIT[0], "org.freedesktop.UPower"]
+GAMEMODE = ("com.feralinteractive.GameMode", "/com/feralinteractive/GameMode")
+
+
+def session_bus():
+    if "/tmp/isla-" not in os.environ.get("DBUS_SESSION_BUS_ADDRESS", ""):
+        sys.exit("fake: no sandbox session bus")
+    return dbus.SessionBus()
 
 
 def mock(bus, where):
@@ -124,20 +133,34 @@ def polkit(bus, args):
         sys.exit("fake: polkit allow ACTION... | allow-all on|off")
 
 
+def gamemode(_bus, args):
+    game = mock(session_bus(), GAMEMODE)
+    if args.action in ("on", "off"):
+        game.IslaGame(args.action == "on", args.name or "/usr/bin/steam")
+    elif args.action != "list":
+        sys.exit("fake: gamemode [list] | on [EXE] | off")
+    print_json(game.IslaState())
+
+
 def wait(bus, _args):
+    session = session_bus()
+    wanted = [(bus, n) for n in NAMES] + [(session, GAMEMODE[0])]
     deadline = time.monotonic() + 15
-    missing = NAMES
+    missing = wanted
     while time.monotonic() < deadline:
-        missing = [n for n in NAMES if not bus.name_has_owner(n)]
+        missing = [(b, n) for b, n in wanted if not b.name_has_owner(n)]
         if not missing:
             return
         time.sleep(0.1)
-    sys.exit("fake: no owner yet for " + ", ".join(missing))
+    sys.exit("fake: no owner yet for " + ", ".join(n for _, n in missing))
+
+
+AREAS = {"wifi": wifi, "wired": wired, "bt": bt, "power": power, "session": session, "polkit": polkit, "gamemode": gamemode, "wait": wait}
 
 
 def parser():
     p = argparse.ArgumentParser(prog="isla-sandbox fake")
-    p.add_argument("area", choices=["wifi", "wired", "bt", "power", "session", "polkit", "wait"])
+    p.add_argument("area", choices=list(AREAS))
     p.add_argument("action", nargs="?", default="list")
     p.add_argument("name", nargs="?", default="")
     p.add_argument("rest", nargs="*")
@@ -166,9 +189,9 @@ def main():
         if not args.rest:
             sys.exit("fake: power hold PROFILE APP_ID [REASON]")
         args.rest_app, args.rest = args.rest[0], args.rest[1:]
-    bus = dbus.SystemBus()
+    bus = None if args.area == "gamemode" else dbus.SystemBus()
     try:
-        {"wifi": wifi, "wired": wired, "bt": bt, "power": power, "session": session, "polkit": polkit, "wait": wait}[args.area](bus, args)
+        AREAS[args.area](bus, args)
     except dbus.exceptions.DBusException as e:
         sys.exit(f"fake: {e.get_dbus_message()}")
 

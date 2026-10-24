@@ -2,7 +2,7 @@
 name = "isla-system"
 version = "0.1.0"
 edition = "2024"
-description = "System helper for the Isla island shell: the BlueZ pairing agent"
+description = "System helper for the Isla island shell: the BlueZ pairing agent, session actions, power profile holds and GameMode"
 license = "MIT"
 publish = false
 

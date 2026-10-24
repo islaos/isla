@@ -1,15 +1,21 @@
 # isla-sandbox system fakes: a private system bus with python-dbusmock
-# services on it, so system settings tested in the sandbox never reach the
-# real machine, and the `fake` command that drives them.
+# services on it, and GameMode on the sandbox's session bus, so system
+# settings tested in the sandbox never reach the real machine, and the
+# `fake` command that drives them.
 # sandbox, prog and lib_dir are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
 fakes_dir=$(dirname "$lib_dir")/fakes
 
 # NetworkManager, BlueZ, power profiles and logind are Isla's own templates
-# (fakes/templates); UPower and polkit are dbusmock's stock ones.
+# (fakes/templates); UPower and polkit are dbusmock's stock ones. GameMode
+# (fakes/session/isla_gamemode) lives on the session bus, as gamemoded does.
 system_fakes() {
   printf '%s\n' "$fakes_dir"/templates/isla_*.py upower polkitd
+}
+
+session_fake() {
+  printf '%s\n' "$fakes_dir/session/isla_gamemode.py"
 }
 
 # No <servicedir>, so nothing is ever activated on it; anyone may own any
@@ -34,7 +40,8 @@ EOF
 
 # The bus, then one dbusmock process per service, each logging its calls
 # to $sandbox/fakes/<name>.log. write_env pointed DBUS_SYSTEM_BUS_ADDRESS
-# at this bus for everything the sandbox runs.
+# at this bus for everything the sandbox runs; GameMode joins the session
+# bus start_session_bus brought up.
 start_system_fakes() {
   local t name
   mkdir -p "$sandbox/fakes"
@@ -42,7 +49,7 @@ start_system_fakes() {
   in_sandbox setsid "$(resolve dbus-daemon)" --config-file="$sandbox/system-bus.conf" --nofork --nopidfile \
     >"$sandbox/fakes/bus.log" 2>&1 </dev/null &
   for _ in $(seq 50); do
-    [ -S "$sandbox/r/system_bus_socket" ] && break
+    [ -S "$sandbox/r/system_bus_socket" ] && [ -S "$sandbox/r/bus" ] && break
     sleep 0.1
   done
   while IFS= read -r t; do
@@ -50,6 +57,10 @@ start_system_fakes() {
     in_sandbox setsid "$(resolve python3)" -m dbusmock --system -t "$t" -l "$sandbox/fakes/$name.log" \
       >>"$sandbox/fakes/$name.out" 2>&1 </dev/null &
   done < <(system_fakes)
+  t=$(session_fake)
+  name=$(basename "$t" .py)
+  in_sandbox setsid "$(resolve python3)" -m dbusmock --session -t "$t" -l "$sandbox/fakes/$name.log" \
+    >>"$sandbox/fakes/$name.out" 2>&1 </dev/null &
   if ! in_sandbox python3 "$fakes_dir/fake.py" wait; then
     tail -n 5 "$sandbox"/fakes/*.out >&2 || true
     die "the system fakes did not come up, output above"

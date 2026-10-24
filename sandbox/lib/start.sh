@@ -72,8 +72,14 @@ write_env() {
   # libdbus, sd-bus, GDBus, Qt D-Bus and zbus take the system bus from
   # this variable. It only redirects: the real bus's socket stays reachable
   # by path, and setuid programs (pkexec) drop the variable (docs/sandbox.md).
-  [ "$start_with_fakes" = 0 ] ||
+  # Without the fakes it names a socket that never exists, so nothing the
+  # sandbox runs (Quickshell's PowerProfiles, UPower and BlueZ, isla-system's
+  # session actions and holds) falls back to the real system bus.
+  if [ "$start_with_fakes" = 1 ]; then
     printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/system_bus_socket"
+  else
+    printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/no_system_bus"
+  fi
   [ "$start_with_audio" = 0 ] ||
     printf '%s\0' "PIPEWIRE_CONFIG_DIR=$dir/audio/pipewire" "WIREPLUMBER_CONFIG_DIR=$dir/audio/wireplumber"
   printf '%s\0' \

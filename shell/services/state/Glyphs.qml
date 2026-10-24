@@ -110,6 +110,16 @@ QtObject {
     readonly property string eyeOff: String.fromCodePoint(0xF0209)
     readonly property string alert: String.fromCodePoint(0xF05D6)
     readonly property string appCog: String.fromCodePoint(0xF0675)
+    // The Power page (control/power), its tiles and the session countdown.
+    readonly property string powerSaver: String.fromCodePoint(0xF032A)
+    readonly property string balanced: String.fromCodePoint(0xF05D1)
+    readonly property string performance: String.fromCodePoint(0xF04C5)
+    readonly property string coffee: String.fromCodePoint(0xF0176)
+    readonly property string gamepad: String.fromCodePoint(0xF0297)
+    readonly property string lock: String.fromCodePoint(0xF033E)
+    readonly property string logout: String.fromCodePoint(0xF0343)
+    readonly property string restart: String.fromCodePoint(0xF0709)
+    readonly property string powerSleep: String.fromCodePoint(0xF0904)
     // The Bluetooth page (control/bluetooth): a device by its kind
     // (headphones and headsets are the earbuds, speakers the wireless one).
     readonly property string keyboard: String.fromCodePoint(0xF030C)

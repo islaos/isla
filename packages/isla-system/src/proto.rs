@@ -28,6 +28,14 @@ pub fn event(name: &str, fields: Value) {
     send(&Value::Object(map));
 }
 
+/// A D-Bus service's own words for a refusal, else zbus's.
+pub fn bus_message(error: &zbus::Error) -> String {
+    match error {
+        zbus::Error::MethodError(_, Some(detail), _) => detail.clone(),
+        other => other.to_string(),
+    }
+}
+
 /// One request. Consuming it (`ok`, `fail`) sends the reply, so each
 /// request is answered exactly once.
 pub struct Req {

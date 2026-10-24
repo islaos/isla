@@ -23,10 +23,11 @@ GlanceRow {
     readonly property string upper: deck ? deck.upper : "expanded"
     readonly property var monitor: deck ? deck.monitor : null
     // Music in the rest pill: something plays and Media is not bubbled.
-    readonly property bool media: Media.playing && !(deck && deck.bubbles.names.includes("media"))
+    // Game mode's minimal pill has no music slots and no workspace strip.
+    readonly property bool media: Media.playing && !IslaState.gameMode && !(deck && deck.bubbles.names.includes("media"))
     readonly property real inK: Math.max(0, Math.min(1, (awake - 0.25) / 0.75))
     readonly property real outK: Math.max(0, Math.min(1, 1 - awake / 0.6))
-    readonly property Item restForm: IslaState.workspaces && !IslaState.wsNumber ? full : minimal
+    readonly property Item restForm: IslaState.workspaces && !IslaState.wsNumber && !IslaState.gameMode ? full : minimal
     readonly property Item upperForm: upper === "flash" ? flash : expanded
     // A 220 ms crossfade between the two upper layers is running.
     property bool swapping: false

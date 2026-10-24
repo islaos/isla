@@ -5,6 +5,7 @@ import QtQuick
 import qs.control.bluetooth
 import qs.control.network
 import qs.control.parts
+import qs.control.power
 import qs.control.sound
 import qs.panel.hub
 import qs.pill
@@ -31,7 +32,8 @@ Activity {
             front: frontPage,
             sound: soundPage,
             network: networkPage,
-            bluetooth: bluetoothPage
+            bluetooth: bluetoothPage,
+            power: powerPage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -161,6 +163,14 @@ Activity {
         id: bluetoothPage
 
         BluetoothPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: powerPage
+
+        PowerPage {
             view: view
         }
     }

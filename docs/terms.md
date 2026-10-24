@@ -117,6 +117,13 @@ not "Pin Expanded Pill"), except the product names.
 |It asks to pair without a code.; Allow {device} to connect?; It asks to use {service}. If you did not expect this, decline.|the pairing card for a pairing with no code, and for a device that is not trusted asking for a profile (audio, calls, media controls, keyboard and mouse input, file transfer, your contacts, your messages, network sharing, a Bluetooth service)|
 |Type the PIN {device} shows.; Type the 6 digit code {device} shows.; PIN; Code|the pairing card asking for a PIN or a passkey, and its field|
 |Pair with {device}, Type this code on {device}, then press Enter on it., Type this PIN on {device}, then press Enter on it., Cancel, Cancels by itself in 30 s.|the pairing card showing a code to type on the device|
+|Power, Power mode, Power saver, Balanced, Performance|the Power page and the Power mode tile; the tile is on while not Balanced|
+|Lower clocks and quieter fans.; The default for daily work.; Full clocks for games and builds. The GPU stays awake.; Held at {mode} by {app}.; Held at {mode} by {app} while {game} runs.|the line under the mode buttons; Isla's own hold reads "Game mode"|
+|Keep awake, For, 30 min, 1 h, 2 h, Until I turn it off|the idle inhibitor (not Caffeine) and its durations|
+|No lock and no monitors off for {n} more minutes; ... for {h} h {m} min more; ... until you turn it off; Off; For {n} min, Until off|Keep awake's line on the Power page (just "Off" while off: nothing locks on idle before slice 14's hypridle), and the tile's state|
+|Game mode, {game} running|the tile: Do not disturb, the minimal pill, no animations or blur, Performance|
+|Session, Lock, Suspend, Log out, Restart, Shut down|the Power page's session buttons|
+|{Action} in {n} s, {Action} now, Cancel; Your apps close and the computer starts again.; Your apps close and the computer turns off.; Your apps close and Hyprland exits.; {App} has unsaved changes in {file}; Could not {action}: {reason}|the session countdown card|
 
 ## Settings rows
 

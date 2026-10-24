@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands, the Files and calendar starts and the `isla` IPC handler (IslaIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor and the `isla` IPC handler (IslaIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -39,14 +39,16 @@
 
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
 import qs.apps.calendar
 import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
 import qs.dev
-import qs.pairing
 import qs.pill
+import qs.scrim
 import qs.services.bluetooth
+import qs.services.power
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -55,12 +57,15 @@ ShellRoot {
     // file chooser D-Bus names even while no Files view is open. So does
     // the calendar: its helper, the live meeting and its banners. And the
     // Bluetooth pairing agent (isla-system), registered before any pairing.
+    // Game mode puts back what a previous run left changed, then follows
+    // GameMode's games (through the same helper).
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
         LiveCalendar.start();
         CalendarNotices.start();
         Pairing.start();
+        GameMode.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -78,15 +83,26 @@ ShellRoot {
         delegate: IslaWindow {}
     }
 
-    // The scrim behind the pairing card, one per monitor, mapped only
-    // while the card shows there.
+    // The scrim behind a card over the island (pairing, the session
+    // countdown), one per monitor, mapped only while a card shows there.
     Variants {
         model: Quickshell.screens
 
-        delegate: PairingScrim {}
+        delegate: CardScrim {}
+    }
+
+    // Keep awake (services/power/KeepAwake): an idle inhibitor on the
+    // first island's window, which stays mapped, so it outlives the
+    // Control center; Hyprland and hypridle honour it.
+    IdleInhibitor {
+        window: islands.instances.length > 0 ? islands.instances[0] : null
+        enabled: KeepAwake.on
     }
 
     IslaIpc {
         windows: islands
     }
+
+    // The power mode's own IPC target, `isla-power`.
+    PowerIpc {}
 }

@@ -71,4 +71,9 @@ JsonAdapter {
     // fastest server) and the last countries chosen, newest first.
     property string vpnCountry: ""
     property var vpnRecent: []
+    // Keep awake's last duration in minutes (0: until turned off), and
+    // what Game mode changed ({dnd, values: the Hyprland options}), null
+    // while it is off; a start that finds it puts it back.
+    property int keepAwakeFor: 60
+    property var gameRestore: null
 }

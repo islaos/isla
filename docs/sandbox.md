@@ -71,10 +71,15 @@ Limits:
   device. Override the card with `ISLA_SANDBOX_DRM_DEVICE`.
 - No audio unless started `--with-audio`, no tray apps, no MPRIS players
   unless started with `run`. Volume and media views show their empty states.
-- Without `--with-system-fakes` it shares the real system bus: a Wi-Fi,
-  Bluetooth, power profile or session action there changes the real
-  machine, and a polkit agent there registers for the real session. Test
-  anything that talks to the system bus only with the fakes.
+- Without `--with-system-fakes`, `DBUS_SYSTEM_BUS_ADDRESS` names a socket
+  inside the sandbox that never exists, so system-bus clients that honour
+  the variable (Quickshell's Wi-Fi, Bluetooth, power profiles, UPower, and
+  `isla-system`) find no bus: every system action is refused. `isla-system`
+  also answers `offline` for session actions, power holds and BlueZ when
+  it runs in a sandbox (`ISLA_SANDBOX_OWNED`) whose system bus is not the
+  sandbox's own. The real bus stays reachable by path, so anything that
+  opens `/run/dbus/system_bus_socket` itself, or a setuid program, still
+  reaches it: test system pages only with the fakes.
 - A copied WhatsApp session uses the same device identity as the live one.
   Keep its use short, and check that the live view is still signed in after.
 - A copied Spotify token works until its access token expires (at most an
@@ -107,22 +112,27 @@ them in the sandbox. Hiding the real bus (a user and mount namespace that
 binds the private socket over the real path) comes before the polkit slice.
 
 On it, python-dbusmock serves (`sandbox/fakes/`, one process each, call
-logs in `$DIR/fakes/<name>.log`):
+logs in `$DIR/fakes/<name>.log`), and GameMode joins the sandbox's own
+session bus (`$DIR/r/bus`) as gamemoded does:
 
 |Service|Template|At start|
 |---|---|---|
 |NetworkManager|`isla_network`|`enp6s0` plugged at 1 Gb/s ("Wired connection 1", connects); `wlan0` with Isla Home (WPA2, saved, connects), Cafe Aurora (open), Neighbor 5G (WPA2); 192.168.15.20 and .42 on 192.168.15.1, DNS 1.1.1.1 and 9.9.9.9|
 |BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (a phone: pairing compares 482915)|
 |power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles`)|`isla_power`|balanced, no holds|
-|logind|`isla_logind`|session `isla` of the user on seat0, active|
+|logind|`isla_logind`|session `isla` of the user on seat0 (Wayland, active), the user's `Display`|
 |UPower, polkit|stock `upower`, `polkitd`|no devices; polkit refuses every action|
+|GameMode (`com.feralinteractive.GameMode`, session bus)|`isla_gamemode`|no games|
 
 Isla's templates add what the stock ones lack: an access point accepts
 only its PSK, and an activation takes 0.8 s, then fails as NetworkManager
 does (the device FAILED with reason NO_SECRETS, which Quickshell turns into
 `connectionFailed(NoSecrets)`); BlueZ pairs as bluetoothd does (below); a
 power profile hold switches the profile; Suspend, PowerOff and Reboot only
-log the call. As in the real
+log the call, and `fake session` lists them with the Lock* and Terminate*
+calls and the session's own Lock, Unlock and Terminate (as `Session.Lock`,
+...); GameMode's games come and go only through `fake gamemode`
+(`GameRegistered`, `GameUnregistered` and `ClientCount`). As in the real
 daemons, a failed connect keeps its profile (the network becomes known, and
 a retry with another PSK goes through `Update` and `ActivateConnection`,
 unless it was added with `persist=volatile`), and a moment later the
@@ -169,8 +179,10 @@ $S fake power hold performance com.valvesoftware.Steam "Playing a game"   # prin
 $S fake power release 1
 $S fake session lock                                  # the Lock signal, as loginctl lock-session
 $S fake session idle on; $S fake session active off; $S fake session sleep on
-$S fake session                                       # the flags and the power calls made
+$S fake session                                       # the flags and the power, lock and terminate calls made
 $S fake polkit allow org.freedesktop.NetworkManager.network-control
+$S fake gamemode on                                   # a game (/usr/bin/steam, or the EXE given) starts under GameMode
+$S fake gamemode off                                  # every game ends; `fake gamemode` lists them
 ```
 
 Kinds for `fake bt add`: headset, headphones, speaker, mouse, keyboard,

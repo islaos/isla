@@ -1,7 +1,8 @@
-// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, the muted microphone mark and the agents chip.
+// Home at rest, minimal: the clock with the album art and equalizer slots while something plays, optionally the workspace number before them, the muted microphone, Keep awake and Game mode marks and the agents chip.
 import QtQuick
 import qs.glances.agents.live
 import qs.glances.agents.parts
+import qs.services.power
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -13,7 +14,9 @@ import qs.ui
 // drops to 10. Slack's count chip sits before the clock while its "Mention
 // count in the pill" is on, and the agents chip (the star and counts)
 // after the clock while Paseo agents run or wait. While the microphone is
-// muted a 13 px mark in danger follows the clock (HANDOFF "OSDs").
+// muted a 13 px mark in danger follows the clock (HANDOFF "OSDs"), then
+// 13 px dim marks while Keep awake (`coffee`) or Game mode (`gamepad`) is
+// on (HANDOFF "Slice 14", "Slice 4").
 Item {
     id: form
 
@@ -100,6 +103,38 @@ Item {
             size: 13
             color: Theme.danger
             text: Theme.glyph.microphoneOff
+        }
+
+        Item {
+            width: 8
+            height: 1
+            visible: awakeMark.visible
+        }
+
+        Glyph {
+            id: awakeMark
+
+            anchors.verticalCenter: parent.verticalCenter
+            visible: KeepAwake.on
+            size: 13
+            color: Theme.inkDim
+            text: Theme.glyph.coffee
+        }
+
+        Item {
+            width: 8
+            height: 1
+            visible: gameMark.visible
+        }
+
+        Glyph {
+            id: gameMark
+
+            anchors.verticalCenter: parent.verticalCenter
+            visible: IslaState.gameMode
+            size: 13
+            color: Theme.inkDim
+            text: Theme.glyph.gamepad
         }
 
         Item {

@@ -42,6 +42,10 @@ Item {
     // Shown before since it opened: true when it comes back from under the
     // share picker or a desktop dialog, so a view skips its fresh-open reset.
     property bool shownBefore: false
+    // A card over the scrim (the pairing card, the session countdown): the
+    // deck stays as it is under it and comes back after it, its bubbles
+    // tuck away and its layers close (IslaWindow, DeckFocus).
+    property bool covers: false
     onOpenedChanged: {
         if (opened)
             return;

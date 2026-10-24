@@ -16,13 +16,19 @@ event    {"event": "request", "request": 3, "kind": "confirm", ...}
 Replies can arrive in any order. At start the helper emits
 `{"event": "ready", "version": "0.1.0"}`.
 
-Error codes (`error`): `offline` (no system bus), `notFound` (no such
-pairing request, or no such device), `invalid` (bad fields), `unknown` (an
-unknown command), and the pairing results below.
+Error codes (`error`): `offline` (no system bus, or a sandbox's fence:
+inside an isla-sandbox, `ISLA_SANDBOX_OWNED` set, the helper connects to the
+system bus only when `DBUS_SYSTEM_BUS_ADDRESS` points inside that sandbox's
+directory), `notFound` (no such
+pairing request, device, display session or hold), `invalid` (bad
+fields), `unknown` (an unknown command), `failed` (the service refused;
+its own words in `message`), and the pairing results below.
 
-The helper is organised by area (`src/bluez/` today). Each area handles its
-own commands; the System glance's sampler (`watch {kinds, interval}`,
-`unwatch`) joins as another module beside it, sampling only while watched.
+The helper is organised by area (`src/bluez/`, `src/login.rs`,
+`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`). Each area handles its own commands;
+the System glance's sampler (`watch {kinds, interval}`, `unwatch`) joins
+as another module beside them, sampling only while watched. Every call to
+a service runs on its own thread, so stdin is never blocked.
 
 ## Bluetooth
 
@@ -121,3 +127,75 @@ nothing left in the minute.
   `cancelled`, `timeout`, `exists` (already paired), `busy` (a pairing is
   in progress), `notFound`, `failed`.
 - `{"cmd": "cancelPair", "device": "..."}` calls `Device1.CancelPairing`.
+
+## Session
+
+`{"id": 1, "cmd": "session", "action": "suspend"}` asks logind
+(`org.freedesktop.login1` on the system bus) for a session action and
+replies `{}` once logind accepted the call:
+
+|Action|logind call|
+|---|---|
+|`suspend`|`Manager.Suspend(true)`|
+|`poweroff`|`Manager.PowerOff(true)`|
+|`reboot`|`Manager.Reboot(true)`|
+|`logout`|`Manager.TerminateSession(id)` of the user's display session|
+
+`true` is `interactive`: polkit may ask the user. The display session is
+the `Display` of the user's `User` object (`GetUser(uid)`); when its id
+is empty, the first of the user's `Sessions` that is on `seat0`, of
+`Type` `wayland` or `x11`, and `Active`. The helper runs as a systemd user
+service, outside any session, so it never asks `GetSessionByPID`.
+
+Errors: `invalid` (an unknown action), `offline` (no system bus),
+`notFound` (logout found no display session), `failed` (logind's error,
+its message in `message`).
+
+## Power profile holds
+
+Holds on power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles` at
+`/org/freedesktop/UPower/PowerProfiles`, system bus), for Game mode and
+Keep awake.
+
+- `{"cmd": "hold", "profile": "performance", "reason": "Game mode"}`
+  calls `HoldProfile(profile, reason, "Isla")` and replies
+  `{"cookie": 3}`. `profile` is `performance` or `power-saver`, else
+  `invalid`; the daemon's refusal is `failed`.
+- `{"cmd": "release", "cookie": 3}` calls `ReleaseProfile` and replies
+  `{}`; a cookie this helper does not hold is `notFound`.
+- `{"event": "released", "cookie": 3}`: the daemon released one of the
+  helper's holds by itself (`ProfileReleased`, sent when someone picks a
+  profile by hand, which ends every hold). Only signals from the owner of
+  the daemon's name count.
+
+Every hold lives on one system connection kept for the whole process.
+The daemon drops a hold when its holder leaves the bus, so nothing is
+released when stdin closes: the helper exiting ends them all.
+
+## Resume
+
+`{"event": "resumed"}` follows logind's `PrepareForSleep(false)` (sent only
+by the owner of `org.freedesktop.login1`): the machine woke up. The
+island's timers run on the monotonic clock, which stops while asleep, so
+services with wall clock deadlines (Keep awake, night light) check them on
+it (`IslaSystem.resumed`). No command; nothing without a system bus.
+
+## GameMode
+
+The helper follows gamemoded (`com.feralinteractive.GameMode` at
+`/com/feralinteractive/GameMode` on the session bus) and reports the games
+it optimises:
+
+```
+{"event": "gamemode", "clients": [{"pid": 123, "exe": "/usr/bin/steam"}]}
+```
+
+Once at start (an empty list while nobody owns the name), then after every
+change: the name's owner appearing or leaving (`NameOwnerChanged`),
+`GameRegistered` or `GameUnregistered`. The list is `ListGames()` and each
+game object's `Executable` (`com.feralinteractive.GameMode.Game`); a list
+equal to the last one is not repeated. It never starts gamemoded: the
+signals come through match rules, and calls go only to the unique name
+that owns `com.feralinteractive.GameMode` now, which D-Bus never
+activates. It subscribes before its first look and polls nothing. Without
+a session bus it logs to stderr and emits nothing.

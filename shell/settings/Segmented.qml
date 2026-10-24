@@ -1,20 +1,25 @@
 pragma ComponentBehavior: Bound
 
-// A settings segmented control: a few labelled values on a fill track, the chosen one on the accent tint and bold.
+// A segmented control: a few labelled values on a fill track, the chosen one raised on the overlay in bold ink.
 import QtQuick
+import qs.panel.hub
 import qs.services.state
+import qs.ui.motion
 
-// Gestures mock `.f-seg`: padding 3, segments 24 tall, 2 apart, radius 12,
-// 12 px ink dim on the fill; the current one on accent tint 2, ink, bold
-// (light-final mock). `options`
-// is [[value, label], ...]; `picked(value)` asks the owner to store it.
-// With keyboard focus Left and Right move the choice.
+// HANDOFF "Segmented": padding 4, radius 18; items 28 high, padding 0 12,
+// radius 14, 12 px; track `fill`; the chosen one on `overlay` in `ink`,
+// bold, with a 1 px `shadow` under it in the light theme; the others
+// `inkDim`, `fillHover` faded in on a real hover (HoverFill). `options` is
+// [[value, label], ...]; `picked(value)` asks the owner to store it. With
+// keyboard focus (Tab, or `focused` from a HubKeys owner) Left and Right
+// move the choice (move()), and the accent ring shows.
 Rectangle {
     id: seg
 
     property var options: []
     property var current
     property string label
+    property bool focused: false
 
     signal picked(var value)
 
@@ -26,9 +31,9 @@ Rectangle {
             picked(options[i][0]);
     }
 
-    implicitWidth: row.implicitWidth + 6
-    implicitHeight: 30
-    radius: 15
+    implicitWidth: row.implicitWidth + 8
+    implicitHeight: 36
+    radius: 18
     color: Theme.fill
     activeFocusOnTab: true
 
@@ -37,37 +42,50 @@ Rectangle {
     Keys.onLeftPressed: move(-1)
     Keys.onRightPressed: move(1)
 
-    Rectangle {
-        anchors.fill: parent
-        anchors.margins: -3
-        radius: 18
-        color: "transparent"
-        border.width: 2
-        border.color: Theme.ink
-        visible: seg.activeFocus
+    HubRing {
+        shown: seg.activeFocus || seg.focused
+        cornerRadius: seg.radius
     }
 
     Row {
         id: row
 
-        x: 3
-        y: 3
-        spacing: 2
+        x: 4
+        y: 4
 
         Repeater {
             model: seg.options
 
-            delegate: Rectangle {
+            delegate: Item {
                 id: option
 
                 required property var modelData
                 required property int index
                 readonly property bool on: index === seg.at
 
-                width: text.implicitWidth + 18
-                height: 24
-                radius: 12
-                color: on ? Theme.accentTint2 : mouse.containsMouse ? Theme.fill : "transparent"
+                width: text.implicitWidth + 24
+                height: 28
+
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.topMargin: 1
+                    anchors.bottomMargin: -1
+                    radius: 14
+                    visible: option.on && !Theme.dark
+                    color: Theme.shadow
+                }
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 14
+                    visible: option.on
+                    color: Theme.overlay
+                }
+                HoverFill {
+                    radius: 14
+                    color: Theme.fillHover
+                    under: Theme.fill
+                    on: !option.on && mouse.hot
+                }
 
                 Text {
                     id: text
@@ -81,11 +99,10 @@ Rectangle {
                     renderType: Theme.textRendering
                 }
 
-                MouseArea {
+                MotionArea {
                     id: mouse
 
                     anchors.fill: parent
-                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: seg.picked(option.modelData[0])
                 }

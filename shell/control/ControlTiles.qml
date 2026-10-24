@@ -11,8 +11,11 @@ QtObject {
         WifiTile {},
         BluetoothTile {},
         DndTile {},
+        PowerModeTile {},
+        KeepAwakeTile {},
         VpnTile {},
-        DarkModeTile {}
+        DarkModeTile {},
+        GameModeTile {}
     ]
     readonly property var shown: all.filter(t => t.available)
 }

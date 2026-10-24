@@ -116,6 +116,7 @@ Activity {
 
     name: "pairing"
     priority: 110
+    covers: true
     keyboard: started || clicked
     radius: 34
     wanted: request !== null && Pairing.screen === screenName

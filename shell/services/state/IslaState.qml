@@ -45,11 +45,18 @@ Singleton {
     readonly property int idleDelay: saved.idleDelay
     readonly property string hover: saved.hover
     readonly property var expandWith: saved.expandWith
-    readonly property bool pinned: saved.pinned
+    // Game mode (services/power/GameMode) shows the minimal pill: Pin
+    // expanded pill waits under it, untouched.
+    property bool gameMode: false
+    readonly property bool pinned: saved.pinned && !gameMode
     readonly property bool workspaces: saved.workspaces
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
     readonly property string sync: saved.sync
+    // Keep awake's last duration in minutes (0: until turned off), and
+    // what Game mode changed, to put back (GameMode).
+    readonly property int keepAwakeFor: saved.keepAwakeFor
+    readonly property var gameRestore: saved.gameRestore
     // Every static glance in its first-run order (the pill and Home's
     // grid); a saved order lacks the ones added since it was saved, which
     // join right after the glance before them here (Agents after Home).
@@ -380,8 +387,9 @@ Singleton {
     // The persisted settings; read them through the properties above and
     // change them through the functions, not directly.
     readonly property IslaSettings saved: IslaSettings {}
-
-    SettingsFile {
+    // The saved settings are in (`settled`); until then `saved` holds the
+    // defaults (GameMode waits for it before it restores).
+    readonly property SettingsFile file: SettingsFile {
         dir: root.stateDir
         adapter: root.saved
     }

@@ -1,6 +1,5 @@
 // One island per monitor: the layer window, the morphing body and every Activity in it.
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
@@ -24,6 +23,7 @@ import qs.pill.deck
 import qs.pill.edit
 import qs.pill.glances
 import qs.services.state
+import qs.session
 import qs.settings
 import qs.share
 import qs.ui
@@ -48,11 +48,10 @@ PanelWindow {
     readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === modelData.name
 
     readonly property Activity current: body.current as Activity
-    readonly property string mode: current ? current.name : "glances"
     // An app view or the launcher: anything ranked above the panel that is
-    // not the notification banner or the pairing card (the deck stays as it
-    // is under the card, and comes back after it).
-    readonly property bool appOpen: current !== null && current !== banner && mode !== "pairing" && current.priority > expanded.priority
+    // not the notification banner or a card over the scrim (the deck stays
+    // as it is under the pairing card or the countdown, and comes back).
+    readonly property bool appOpen: current !== null && current !== banner && !current.covers && current.priority > expanded.priority
 
     readonly property int compactHeight: 32
 
@@ -64,7 +63,7 @@ PanelWindow {
         monitor: win.monitor
         shape: shape
         appOpen: win.appOpen
-        bubbles.covered: win.mode === "pairing"
+        bubbles.covered: win.current !== null && win.current.covers
         onJumpStarting: target => motion.prepareJump(pager.shapeAt(target))
     }
 
@@ -227,7 +226,8 @@ PanelWindow {
                 // center) 50, notification banner 90, Spotify, the web apps,
                 // Files and Calendar 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
-                // the Bluetooth pairing card 110 (over anything open).
+                // the session countdown 105 and the Bluetooth pairing card
+                // 110 (over anything open).
 
                 GlancePager {
                     id: pager
@@ -354,6 +354,10 @@ PanelWindow {
                 SharePickerView {
                     screenName: win.modelData.name
                 }
+
+                // The countdown before Log out, Restart and Shut down
+                // (services/power/Session) on the monitor it was asked on.
+                SessionView {}
 
                 // The Bluetooth pairing card, asked by isla-system's agent
                 // (services/bluetooth/Pairing) on the monitor that had the

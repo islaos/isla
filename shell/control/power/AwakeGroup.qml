@@ -1,0 +1,80 @@
+// The Power page's Keep awake group: its switch with the time left, and while on, how long it lasts (30 min, 1 h, 2 h, until turned off).
+import QtQuick
+import qs.control.parts
+import qs.services.power
+import qs.services.state
+import qs.settings
+import "../../services/power/power.js" as Words
+
+// HANDOFF "Slice 4": the `coffee` row (accent while on), "No lock and no
+// monitors off for 52 more minutes" or "Off" (the concept's "Off: the
+// screen locks after 10 min idle" waits for slice 14's idle lock), the
+// switch; on, a "For" row with the durations. The time left
+// ticks only while the page shows it (AwakeLeft). Keyboard: the switch,
+// then the durations (Left and Right move them).
+Group {
+    id: group
+
+    property int focusIndex: -1
+    property bool live: false
+    readonly property int stops: KeepAwake.on ? 2 : 1
+
+    function activate(i) {
+        if (i === 0)
+            KeepAwake.toggle();
+    }
+
+    function adjust(i, dir) {
+        if (i !== 1)
+            return false;
+        durations.move(dir);
+        return true;
+    }
+
+    AwakeLeft {
+        id: left
+
+        active: group.live
+    }
+
+    SwitchRow {
+        glyph: Theme.glyph.coffee
+        glyphColor: KeepAwake.on ? Theme.accent : Theme.ink
+        title: "Keep awake"
+        sub: KeepAwake.on ? Words.awakeLine(left.minutes) : "Off"
+        checked: KeepAwake.on
+        focused: group.focusIndex === 0
+        onToggled: value => value ? KeepAwake.enable() : KeepAwake.disable()
+    }
+
+    Item {
+        width: parent.width
+        height: 52
+        visible: KeepAwake.on
+
+        Text {
+            x: 12
+            anchors.verticalCenter: parent.verticalCenter
+            text: "For"
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(14)
+            font.weight: Font.Bold
+            color: Theme.ink
+            renderType: Theme.textRendering
+        }
+
+        Segmented {
+            id: durations
+
+            anchors.right: parent.right
+            anchors.rightMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            activeFocusOnTab: false
+            label: "Keep awake for"
+            options: [[30, "30 min"], [60, "1 h"], [120, "2 h"], [0, "Until I turn it off"]]
+            current: KeepAwake.minutes
+            focused: group.focusIndex === 1
+            onPicked: value => KeepAwake.choose(value)
+        }
+    }
+}

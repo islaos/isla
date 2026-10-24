@@ -9,6 +9,7 @@ import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import qs.services.audio
+import qs.services.network
 import qs.services.state
 
 // Live status for the island's indicators, reduced to what the views draw:
@@ -23,12 +24,10 @@ Singleton {
     readonly property bool online: wired !== null || wifiNetwork !== null
     readonly property string networkGlyph: wired ? Theme.glyph.ethernet : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
     readonly property string networkLabel: wired ? "Wired" : (wifiNetwork ? wifiNetwork.name : "Offline")
-    // "Wired, 1 Gb/s": NetworkManager's link speed (Mb/s) when it knows it.
+    // "Wired, 1 Gb/s": NetworkManager's link speed when it knows it.
     readonly property string networkCaption: {
-        const mbps = wired ? (wired.linkSpeed ?? 0) : 0;
-        if (mbps <= 0)
-            return networkLabel;
-        return networkLabel + ", " + (mbps >= 1000 ? mbps / 1000 + " Gb/s" : mbps + " Mb/s");
+        const rate = wired ? Networks.speed(wired.linkSpeed ?? 0) : "";
+        return rate ? networkLabel + ", " + rate : networkLabel;
     }
 
     // Audio: the default sink, tracked so its volume stays live.

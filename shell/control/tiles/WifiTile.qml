@@ -1,11 +1,9 @@
-// The Wi-Fi tile: the radio on or off (NetworkManager through Quickshell.Networking), the connected network's name.
+// The Wi-Fi tile: the radio on or off (NetworkManager through Quickshell.Networking), the connected network's name; its chevron opens the Network page.
 import QtQuick
 import Quickshell.Networking
 import qs.services.state
 import qs.services.system
 
-// Until the Network page (slice 2), the chevron opens Noctalia's network
-// panel, where the panel's network button went before.
 TileDef {
     key: "wifi"
     title: "Wi-Fi"
@@ -19,7 +17,6 @@ TileDef {
     }
 
     function detail(view) {
-        view.deck.close("action");
-        IslaState.noctalia(["panel-toggle", "control-center", "network"]);
+        view.go("network");
     }
 }

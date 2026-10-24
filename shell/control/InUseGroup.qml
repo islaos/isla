@@ -89,11 +89,12 @@ Group {
                 }
             }
 
-            SmallButton {
+            PillButton {
                 id: mute
 
                 anchors.right: parent.right
                 anchors.rightMargin: 12
+                small: true
                 anchors.verticalCenter: parent.verticalCenter
                 // The button acts on every source in use, so its word does too.
                 text: Captures.allMuted ? "Unmute" : "Mute"

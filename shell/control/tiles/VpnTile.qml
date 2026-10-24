@@ -5,8 +5,8 @@ import qs.services.vpn
 
 // Left out where the nordvpn CLI is not installed. Connecting counts as on
 // (a click cancels it), its state line saying so. The chevron opens the
-// VPN card from the Control center (deck.hub.run), so the card's back,
-// Esc, push up and key return here.
+// VPN card from the Control center (ControlView.openVpn), so the card's
+// back, Esc, push up and key return here.
 TileDef {
     key: "vpn"
     title: "VPN"
@@ -21,12 +21,6 @@ TileDef {
     }
 
     function detail(view) {
-        const d = view.deck;
-        d.hub.run(() => d.open({
-                key: "vpn",
-                id: "vpn",
-                kind: "glance",
-                data: null
-            }), "control");
+        view.openVpn();
     }
 }

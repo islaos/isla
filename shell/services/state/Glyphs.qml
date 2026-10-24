@@ -94,6 +94,22 @@ QtObject {
     readonly property string microphone: String.fromCodePoint(0xF036C)
     readonly property string microphoneOff: String.fromCodePoint(0xF036D)
     readonly property string swapHorizontal: String.fromCodePoint(0xF04E1)
+    // The Network page (control/network): signal by strength, the lock
+    // variants for secured networks (a bare lock means locking the screen).
+    readonly property string wifiStrength1: String.fromCodePoint(0xF091F)
+    readonly property string wifiStrength2: String.fromCodePoint(0xF0922)
+    readonly property string wifiStrength3: String.fromCodePoint(0xF0925)
+    readonly property string wifiStrength4: String.fromCodePoint(0xF0928)
+    readonly property string wifiStrength1Lock: String.fromCodePoint(0xF0921)
+    readonly property string wifiStrength2Lock: String.fromCodePoint(0xF0924)
+    readonly property string wifiStrength3Lock: String.fromCodePoint(0xF0927)
+    readonly property string wifiStrength4Lock: String.fromCodePoint(0xF092A)
+    readonly property string information: String.fromCodePoint(0xF02FD)
+    readonly property string key: String.fromCodePoint(0xF0306)
+    readonly property string eye: String.fromCodePoint(0xF0208)
+    readonly property string eyeOff: String.fromCodePoint(0xF0209)
+    readonly property string alert: String.fromCodePoint(0xF05D6)
+    readonly property string appCog: String.fromCodePoint(0xF0675)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
 }

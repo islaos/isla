@@ -68,6 +68,7 @@ Column {
         text: header.statusHovered ? header.statusCaption
             : weatherHover.hovered && Weather.ready ? Weather.condition + (Weather.place ? " in " + Weather.place : "")
             : Clock.date
+        textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

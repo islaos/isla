@@ -83,6 +83,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             text: head.title
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
@@ -94,6 +95,7 @@ Item {
             elide: Text.ElideRight
             visible: text !== ""
             text: head.sub
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

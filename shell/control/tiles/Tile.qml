@@ -162,6 +162,7 @@ Item {
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
                 text: tile.def.state
+                textFormat: Text.PlainText
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: tile.quiet

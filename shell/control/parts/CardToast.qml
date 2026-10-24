@@ -58,6 +58,7 @@ Rectangle {
         anchors.centerIn: parent
         width: Math.min(implicitWidth, toast.width - 32)
         elide: Text.ElideRight
+        textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold

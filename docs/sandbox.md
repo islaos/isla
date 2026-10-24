@@ -111,7 +111,7 @@ logs in `$DIR/fakes/<name>.log`):
 
 |Service|Template|At start|
 |---|---|---|
-|NetworkManager|`isla_network`|`wlan0` with Isla Home (WPA2, saved, connects), Cafe Aurora (open), Neighbor 5G (WPA2)|
+|NetworkManager|`isla_network`|`enp6s0` plugged at 1 Gb/s ("Wired connection 1", connects); `wlan0` with Isla Home (WPA2, saved, connects), Cafe Aurora (open), Neighbor 5G (WPA2); 192.168.15.20 and .42 on 192.168.15.1, DNS 1.1.1.1 and 9.9.9.9|
 |BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (asks to confirm 482915)|
 |power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles`)|`isla_power`|balanced, no holds|
 |logind|`isla_logind`|session `isla` of the user on seat0, active|
@@ -126,11 +126,23 @@ after the agent registered through `RegisterAgent` answers
 profile; Suspend, PowerOff and Reboot only log the call. As in the real
 daemons, a failed connect keeps its profile (the network becomes known, and
 a retry with another PSK goes through `Update` and `ActivateConnection`,
-unless it was added with `persist=volatile`); setting `WirelessEnabled`
+unless it was added with `persist=volatile`), and a moment later the
+strongest other saved network in range reconnects. `GetSettings` never
+returns the PSK; `GetSecrets` does. `Settings.AddConnection` and `Update`
+with autoconnect start an activation that checks the PSK like any other,
+only on a device that is disconnected and available (radio on, cable in).
+`Device.Disconnect`, `DeactivateConnection` and a connection's `Delete`
+end its activation (DEACTIVATED, the device DISCONNECTED, the access point
+and IP config gone, the global state recomputed). While activated a device
+has an `IP4Config` (address, gateway, DNS) and Wi-Fi its access point's
+bit rate, so `nmcli device show` has what the Network page's details
+read. Setting `WirelessEnabled`
 false makes `wlan0` UNAVAILABLE, drops its connection and empties the scan,
 and true brings the networks back and reconnects; `Connectivity` follows
-the connection (FULL or NONE); setting `ActiveProfile` by hand releases
-every hold (`ProfileReleased`) and refuses unknown names.
+the connections (FULL while any device is activated, else NONE); `fake
+wired unplug` drops the cable (no carrier, no speed, UNAVAILABLE) and
+`plug` brings it back and reconnects; setting `ActiveProfile` by hand
+releases every hold (`ProfileReleased`) and refuses unknown names.
 
 ```bash
 $S run busctl --system tree org.bluez                 # the fake adapter and devices
@@ -139,6 +151,11 @@ $S fake wifi                                          # one JSON line per networ
 $S fake wifi add "Office" --psk hunter22 --strength 90
 $S fake wifi add "Lobby"                              # open
 $S fake wifi remove "Office"                          # out of range; a saved connection stays
+$S fake wifi add "Corp" --eap                         # WPA2 enterprise: no PSK joins it
+$S fake wifi add "Far" --unreachable                  # listed, but out of range as it is joined
+$S fake wifi strength "Cafe Aurora" 20                # the signal moves, as a rescan reports
+$S fake wired                                         # the cable: plugged, speed, connected
+$S fake wired unplug; $S fake wired plug --speed 2500
 $S fake bt add "K380" --kind keyboard --code 123456   # pairing asks the agent to confirm 123456
 $S fake bt add "Buds" --kind headphones --paired --connected --battery 40
 $S fake bt remove "K380"; $S fake bt agents

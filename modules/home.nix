@@ -216,6 +216,9 @@ in
       islaDemo
       # The base the Isla icon theme inherits (gtk.iconTheme below).
       pkgs.adwaita-icon-theme
+      # nm-connection-editor, the Network page's More settings: the binary
+      # alone, so the package's nm-applet autostart entry never lands.
+      (pkgs.writeShellScriptBin "nm-connection-editor" ''exec ${pkgs.networkmanagerapplet}/bin/nm-connection-editor "$@"'')
     ]
     # goa-daemon and its OAuth2 handler, whose desktop entry takes the
     # Google sign-in's redirect back from the browser.

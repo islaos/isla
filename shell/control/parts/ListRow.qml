@@ -6,9 +6,11 @@ import qs.ui.motion
 
 // HANDOFF "Row": min height 52 (`compact` 48, a pick list's), padding 8 12,
 // gap 12, radius 14 (10 compact); the 20 px glyph in a 24 px slot, so text
-// starts at 48; title 14 bold, line 12 dim, 4 apart, both elide. Trailing:
-// a 16 px mark (`trail`, in `trailColor`). Hover (real pointer motion
-// only) and `selected` fill it; pressed, fill press.
+// starts at 48; title 14 bold, line 12 (`subColor`, dim), 4 apart, both
+// elide. Trailing: a 12 px dim word (`trailText`, "Open VPN") and a 16 px
+// mark (`trail`, in `trailColor`), 8 apart. Hover (real pointer motion
+// only, unless `hoverable` is off: an open row's area is lit already) and
+// `selected` fill it; pressed, fill press.
 Item {
     id: row
 
@@ -16,16 +18,19 @@ Item {
     property color glyphColor: Theme.ink
     property string title
     property string sub
+    property color subColor: Theme.inkDim
     property string trail
+    property string trailText
     property color trailColor: Theme.inkDim
     property bool compact: false
     property bool selected: false
+    property bool hoverable: true
     property bool focused: false
 
     signal clicked
 
     width: parent ? parent.width : 0
-    implicitHeight: Math.max(compact ? 48 : 52, text.implicitHeight + 16)
+    implicitHeight: Math.max(compact ? 48 : 52, text.height + 16)
 
     Accessible.role: Accessible.Button
     Accessible.name: row.title + (row.sub !== "" ? ", " + row.sub : "")
@@ -34,7 +39,7 @@ Item {
     HoverFill {
         radius: row.compact ? 10 : 14
         color: Theme.fill
-        on: (row.selected || mouse.hot) && !mouse.pressed
+        on: (row.selected || row.hoverable && mouse.hot) && !mouse.pressed
     }
     HoverFill {
         radius: row.compact ? 10 : 14
@@ -57,15 +62,19 @@ Item {
 
         x: 48
         anchors.verticalCenter: parent.verticalCenter
-        width: (trailGlyph.visible ? trailGlyph.x - 8 : row.width - 12) - x
+        width: (trailRow.width > 0 ? trailRow.x - 8 : row.width - 12) - x
         spacing: 4
 
         Text {
             width: parent.width
             elide: Text.ElideRight
             text: row.title
+            textFormat: Text.PlainText
+            maximumLineCount: 1
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
+            height: Theme.fs(18)
+            verticalAlignment: Text.AlignVCenter
             font.weight: Font.Bold
             color: Theme.ink
             renderType: Theme.textRendering
@@ -75,23 +84,42 @@ Item {
             elide: Text.ElideRight
             visible: text !== ""
             text: row.sub
+            textFormat: Text.PlainText
+            maximumLineCount: 1
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(12)
+            color: row.subColor
+            height: Theme.fs(16)
+            verticalAlignment: Text.AlignVCenter
+            renderType: Theme.textRendering
+        }
+    }
+
+    Row {
+        id: trailRow
+
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 8
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.trailText !== ""
+            text: row.trailText
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim
             renderType: Theme.textRendering
         }
-    }
-
-    Glyph {
-        id: trailGlyph
-
-        anchors.right: parent.right
-        anchors.rightMargin: 12
-        anchors.verticalCenter: parent.verticalCenter
-        visible: row.trail !== ""
-        size: 16
-        color: row.trailColor
-        text: row.trail
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.trail !== ""
+            size: 16
+            color: row.trailColor
+            text: row.trail
+        }
     }
 
     Ring {

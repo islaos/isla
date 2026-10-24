@@ -2,7 +2,9 @@
 # Drives the sandbox's fake system services (Wi-Fi, Bluetooth, power profiles, logind, polkit) on its private system bus: `isla-sandbox fake AREA ...`.
 #
 # Usage (isla-sandbox runs it with the sandbox's environment):
-#   fake wifi [list] | add SSID [--strength N] [--psk PSK] [--known] | remove SSID
+#   fake wifi [list] | add SSID [--strength N] [--psk PSK] [--known] [--eap | --unreachable]
+#           | strength SSID N | remove SSID
+#   fake wired [list] | plug [--speed MBPS] | unplug
 #   fake bt [list] | add NAME [--kind K] [--paired] [--connected] [--battery N] [--code N]
 #           | remove NAME | agents
 #   fake power [get] | set PROFILE | hold PROFILE APP_ID [REASON] | release COOKIE
@@ -48,10 +50,20 @@ def print_json(text):
 def wifi(bus, args):
     nm = mock(bus, NM)
     if args.action == "add":
-        nm.IslaAddNetwork(args.name, dbus.Byte(args.strength), args.psk, args.known)
+        kind = "eap" if args.eap else "unreachable" if args.unreachable else ""
+        nm.IslaAddNetwork(args.name, dbus.Byte(args.strength), args.psk, args.known, kind)
+    elif args.action == "strength":
+        nm.IslaSetStrength(args.name, dbus.Byte(int(args.rest[0]) if args.rest else args.strength))
     elif args.action == "remove":
         nm.IslaRemoveNetwork(args.name)
     print_json(nm.IslaState())
+
+
+def wired(bus, args):
+    nm = mock(bus, NM)
+    if args.action not in ("list", "plug", "unplug"):
+        sys.exit("fake: wired [list] | plug [--speed MBPS] | unplug")
+    print_json(nm.IslaWired("" if args.action == "list" else args.action, dbus.UInt32(args.speed)))
 
 
 def bt(bus, args):
@@ -118,13 +130,16 @@ def wait(bus, _args):
 
 def parser():
     p = argparse.ArgumentParser(prog="isla-sandbox fake")
-    p.add_argument("area", choices=["wifi", "bt", "power", "session", "polkit", "wait"])
+    p.add_argument("area", choices=["wifi", "wired", "bt", "power", "session", "polkit", "wait"])
     p.add_argument("action", nargs="?", default="list")
     p.add_argument("name", nargs="?", default="")
     p.add_argument("rest", nargs="*")
     p.add_argument("--strength", type=int, default=70)
     p.add_argument("--psk", default="")
+    p.add_argument("--speed", type=int, default=1000)
     p.add_argument("--known", action="store_true")
+    p.add_argument("--eap", action="store_true")
+    p.add_argument("--unreachable", action="store_true")
     p.add_argument("--kind", default="headphones")
     p.add_argument("--paired", action="store_true")
     p.add_argument("--connected", action="store_true")
@@ -144,7 +159,7 @@ def main():
         args.rest_app, args.rest = args.rest[0], args.rest[1:]
     bus = dbus.SystemBus()
     try:
-        {"wifi": wifi, "bt": bt, "power": power, "session": session, "polkit": polkit, "wait": wait}[args.area](bus, args)
+        {"wifi": wifi, "wired": wired, "bt": bt, "power": power, "session": session, "polkit": polkit, "wait": wait}[args.area](bus, args)
     except dbus.exceptions.DBusException as e:
         sys.exit(f"fake: {e.get_dbus_message()}")
 

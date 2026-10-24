@@ -2,7 +2,8 @@
 # Measures how much work a sandbox island's GUI thread does while apps open and close, and while it idles.
 #
 # Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/open-budget.sh [ROUNDS] [APP...]
-#   APP is a pair of `isla` IPC calls, open:close (default: Slack, WhatsApp,
+#   APP is a pair of `isla` IPC calls, open:close, each `fn` or `fn=arg`
+#   (openControl=network:toggleControl) (default: Slack, WhatsApp,
 #   Spotify, Files, the launcher). Each round opens every app on DP-2 and
 #   closes it while `perf stat` watches the GUI thread for 2.5 s; then 5 s
 #   with nothing happening give the idle cost. Prints, per app (mean over
@@ -27,7 +28,9 @@ command -v "$perf" >/dev/null || {
   echo "open-budget: no perf; set PERF (see the header)" >&2
   exit 2
 }
-sb() { isla-sandbox -s "$sandbox" "$@"; }
+sb() { ${ISLA_SANDBOX_BIN:-isla-sandbox} -s "$sandbox" "$@"; }
+# One `isla` IPC call, `fn` or `fn=arg`.
+isla() { if [[ $1 == *=* ]]; then sb qs ipc call isla "${1%%=*}" "${1#*=}"; else sb qs ipc call isla "$1"; fi; }
 
 # The sandbox's Quickshell: the process whose environment names the sandbox.
 pid=
@@ -73,8 +76,8 @@ declare -A busy=() ins=()
 for _ in $(seq "$rounds"); do
   for app in "${apps[@]}"; do
     open=${app%%:*} close=${app##*:}
-    read -r b i < <(work 2.5 sb qs ipc call isla "$open")
-    sb qs ipc call isla "$close" >/dev/null
+    read -r b i < <(work 2.5 isla "$open")
+    isla "$close" >/dev/null
     sleep 1.5
     busy[$open]=$((${busy[$open]:-0} + b))
     ins[$open]=$((${ins[$open]:-0} + i))

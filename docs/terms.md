@@ -91,6 +91,17 @@ not "Pin Expanded Pill"), except the product names.
 |Microphone muted|the microphone OSD while muted, with the device's name|
 |No output, No input, No microphone, Virtual device|missing devices, and a null device's line|
 |In use, {app} is using the microphone, Since {time}, Mute, Unmute, Microphone muted for every app|the Control center's "In use" group: an app recording a microphone; Mute mutes the microphone for every app, its toast says so|
+|Network, Wired, Wi-Fi, Known networks, Other networks|the Network page and its groups|
+|Connected, {speed}, {device}; Cable unplugged; Not connected; Connecting|the wired row's line ("Connected, 1 Gb/s, enp6s0")|
+|Connected to {network}, On, not connected, Off|the Wi-Fi row's line|
+|Saved, WPA2; WPA3; Open network; Connected; Connecting|a network row's line|
+|Wi-Fi is off. The wired connection keeps you online.|the Wi-Fi group while the radio is off (without a cable: "Wi-Fi is off. Turn it on to see networks.")|
+|Signal, Security, IP address, Gateway, DNS, Speed|the connected network's details|
+|Forget network, Disconnect, Forgot {network}|the connected network's buttons, and the toast after Forget network|
+|Password, Show password, Hide password, Cancel, Connect, Connected to {network}|the password form, and the toast once a network connects|
+|Wi-Fi passwords have at least 8 characters.; Wi-Fi passwords have at most 63 characters, or 64 hex digits.; That password did not work for {network}.; {network} is out of range.; Could not connect to {network}.; Set up {network} in More settings first.|the Network page's errors: a wrong key only for the key-related failures, any other failure "Could not connect", the last for enterprise and WEP networks|
+|VPN, NordVPN, off; NordVPN, connected to {country}; Open VPN|the Network page's VPN row, into the VPN card|
+|More settings|the last row of a Control center page; on the Network page "Hidden networks, static IP, proxies" (nm-connection-editor)|
 
 ## Settings rows
 

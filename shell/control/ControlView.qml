@@ -25,7 +25,8 @@ Activity {
 
     readonly property var pages: ({
             front: frontPage,
-            sound: soundPage
+            sound: soundPage,
+            network: networkPage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -64,6 +65,17 @@ Activity {
 
     function toast(text) {
         toastItem.show(text);
+    }
+
+    // The VPN card, from the Control center (deck.hub.run), so the card's
+    // back, Esc, push up and key return here.
+    function openVpn() {
+        deck.hub.run(() => deck.open({
+                key: "vpn",
+                id: "vpn",
+                kind: "glance",
+                data: null
+            }), "control");
     }
 
     // ControlCenter's request for this island.
@@ -117,6 +129,14 @@ Activity {
         id: soundPage
 
         SoundPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: networkPage
+
+        NetworkPage {
             view: view
         }
     }

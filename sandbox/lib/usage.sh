@@ -59,9 +59,10 @@ Commands:
   key COMBO              tap a key: Return, Escape, ctrl+a, super
   type TEXT              type ASCII TEXT on the virtual keyboard
   log                    print the Quickshell log path
-  fake AREA ...          drive the fakes: wifi, bt, power, session, polkit
-                         (--with-system-fakes), stream (--with-audio); e.g.
-                         fake wifi add Office --psk hunter22, fake bt add
+  fake AREA ...          drive the fakes: wifi, wired, bt, power, session,
+                         polkit (--with-system-fakes), stream (--with-audio);
+                         e.g. fake wifi add Office --psk hunter22, fake
+                         wired unplug, fake bt add
                          Keyboard --kind keyboard --code 123456, fake power
                          hold performance com.example.Game, fake session
                          lock, fake stream add Music; docs/sandbox.md

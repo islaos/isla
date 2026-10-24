@@ -95,6 +95,26 @@ Limits:
   passed through): the fake keeps its state under
   `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`), connects
   in 2 s, and starts logged out with `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`.
+- Brightness runs `ddcutil`, which would write the desk's real monitors
+  over i2c. Start it with `ISLA_DDCUTIL=$PWD/tools/display/fake-ddcutil.sh`:
+  DP-2 on bus 4 (72%) and DP-4 on bus 6 (64%), state and a call log
+  (`calls.log`, one line per call start and end, `OVERLAP` when two runs,
+  detect included, shared a bus) under `$XDG_RUNTIME_DIR/isla-fake-ddcutil`
+  (`ISLA_FAKE_DDCUTIL_DIR`). Its knobs are files there, read on every call,
+  so a running sandbox can change them (or `ISLA_FAKE_DDCUTIL_*` at start):
+  `displays` ("DP-2:4 DP-4:6"), `dead` (connectors that do not answer
+  DDC/CI), `max` ("DP-4:255"), `garble` (a getvcp that exits 0 with output
+  that does not parse), `delay` and `detect` (seconds), `fail` (1: every
+  command fails), `failonce` (a command name, setvcp or getvcp: its next
+  call fails, once). Isla caches the detect in `$XDG_CACHE_HOME/isla/ddc.json`
+  (the sandbox's own) and detects again when the cache lacks a screen or
+  the screens change.
+- Night light runs `hyprsunset` against the sandbox's own compositor, so
+  it never tints the desk; the service's PATH may lack it, so pass
+  `ISLA_HYPRSUNSET=$(nix build --no-link --print-out-paths --inputs-from .
+  nixpkgs#hyprsunset)/bin/hyprsunset`. `$S qs ipc call isla-night status`
+  says the state, the warmth and the temperature on screen;
+  `isladevclock set` moves the schedule's clock.
 
 ## System fakes
 

@@ -63,8 +63,14 @@ Rectangle {
                 required property int index
                 readonly property bool on: index === seg.at
 
-                width: text.implicitWidth + 24
+                // Sized for the bold label, so choosing never moves the others.
+                width: Math.ceil(bold.advanceWidth) + 24
                 height: 28
+
+                Accessible.role: Accessible.PageTab
+                Accessible.name: option.modelData[1]
+                Accessible.selected: option.on
+                Accessible.onPressAction: seg.picked(option.modelData[0])
 
                 Rectangle {
                     anchors.fill: parent
@@ -97,6 +103,15 @@ Rectangle {
                     font.weight: option.on ? Font.Bold : Font.Normal
                     color: option.on ? Theme.ink : Theme.inkDim
                     renderType: Theme.textRendering
+                }
+
+                TextMetrics {
+                    id: bold
+
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fs(12)
+                    font.weight: Font.Bold
+                    text: option.modelData[1]
                 }
 
                 MotionArea {

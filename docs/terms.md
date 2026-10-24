@@ -83,7 +83,7 @@ not "Pin Expanded Pill"), except the product names.
 |Term|Use|
 |---|---|
 |Control center|the screen with the quick toggles and the system pages (Super+C); its head says "Super+C"|
-|Wi-Fi, Bluetooth, Do not disturb, VPN, Dark mode|the tiles; their state lines are "On", "Off", the network's name, "2 connected", the VPN's country, "Connecting", "Turning off"|
+|Wi-Fi, Bluetooth, Do not disturb, Night light, VPN, Dark mode|the tiles; their state lines are "On", "Off", the network's name, "2 connected", the VPN's country, "Connecting", "Turning off"|
 |Sound, Output, Input, App volumes|the Sound page and its groups|
 |Mute, Unmute, Muted|a volume row's button and value|
 |Sound plays on {device}|the toast after choosing an output|
@@ -125,6 +125,15 @@ not "Pin Expanded Pill"), except the product names.
 |Game mode, {game} running|the tile: Do not disturb, the minimal pill, no animations or blur, Performance|
 |Session, Lock, Suspend, Log out, Restart, Shut down|the Power page's session buttons|
 |{Action} in {n} s, {Action} now, Cancel; Your apps close and the computer starts again.; Your apps close and the computer turns off.; Your apps close and Hyprland exits.; {App} has unsaved changes in {file}; Could not {action}: {reason}|the session countdown card|
+|Display, Brightness, Night light, Warmth, Schedule, Manual, Sunset to sunrise, Custom, From, To|the Display page and its groups; its head says "Night light on" or "{n} monitors"|
+|Brightness, per monitor over DDC/CI; Main monitor, Second monitor; This monitor does not answer DDC/CI; Brightness needs ddcutil, which did not answer.|the brightness group: a monitor's name and line ("DP-2, 2560x1440, 155 Hz"), a monitor without DDC/CI, no ddcutil|
+|Both monitors|the Control center's brightness row, into the Display page|
+|On until {time}, On, Turns on at sunset, {time}; Turns on at {time}; Off|night light's line on the Display page|
+|Until {time}, At sunset, At {time}, On, Off|the Night light tile's state|
+|Stays as you set it until you turn it off.; Sunset {time}, sunrise {time} in {place}, eased over 30 min.; Sunset to sunrise needs your location, which is not known yet.; The sun does not set or rise here today.|the schedule's hint (the last one in a polar day or night)|
+|Another night light is running. Turn it off, then turn this one on again.; Night light needs hyprsunset, which is not installed.; Night light stopped: hyprsunset quit. Turn it off and on to try again.|night light's errors: a hyprsunset Isla did not start holds the screen's colour, none is installed, it quit by itself|
+|Finding monitors|the brightness group's loading bar, for screen readers, while the first detect runs|
+|Wallpaper and theme, Turn off monitors, Any key or the mouse wakes them|the Display page's last group|
 
 ## Settings rows
 

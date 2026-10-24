@@ -1,5 +1,6 @@
 // The Control center's tiles in the concept's order; the grid shows the available ones.
 import QtQuick
+import qs.control.display
 import qs.control.tiles
 
 // The concept's order is Wi-Fi, Bluetooth, Do not disturb, Night light,
@@ -11,6 +12,7 @@ QtObject {
         WifiTile {},
         BluetoothTile {},
         DndTile {},
+        NightTile {},
         PowerModeTile {},
         KeepAwakeTile {},
         VpnTile {},

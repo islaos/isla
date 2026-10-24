@@ -221,9 +221,9 @@ PanelWindow {
                 clip: true
 
                 // The states, by priority: the glance pager 0 (always
-                // wanted), volume and microphone OSDs 40, the panel, glance
-                // cards and the screens (notifications, settings, Control
-                // center) 50, notification banner 90, Spotify, the web apps,
+                // wanted), volume, microphone and brightness OSDs 40, the
+                // panel, glance cards and the screens (notifications,
+                // settings, Control center) 50, notification banner 90, Spotify, the web apps,
                 // Files and Calendar 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
                 // the session countdown 105 and the Bluetooth pairing card
@@ -236,21 +236,11 @@ PanelWindow {
                     screenName: win.modelData.name
                 }
 
-                VolumeOsdView {
-                    screenName: win.modelData.name
-                }
-
-                MicOsdView {
-                    screenName: win.modelData.name
-                }
-
-                LayoutOsdView {
-                    screenName: win.modelData.name
-                }
-
-                DemoOsdView {
-                    screenName: win.modelData.name
-                }
+                VolumeOsdView { screenName: win.modelData.name }
+                MicOsdView { screenName: win.modelData.name }
+                LayoutOsdView { screenName: win.modelData.name }
+                BrightnessOsdView { screenName: win.modelData.name }
+                DemoOsdView { screenName: win.modelData.name }
 
                 ExpandedView {
                     id: expanded

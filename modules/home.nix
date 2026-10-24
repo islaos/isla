@@ -413,7 +413,10 @@ in
     # the Online Accounts panel from the user's profile, on PATH below)
     # and the agents isla-paseo (which reaches paseo-desktop, there too);
     # the Bluetooth page pairs through isla-system; the Sound page moves
-    # an app to another output with pw-metadata.
+    # an app to another output with pw-metadata; night light runs
+    # hyprsunset while the screen is warm, under util-linux's setpriv so it
+    # dies with the island, and brightness runs ddcutil (the system side's
+    # `modules.isla.ddc` gives it i2c).
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -424,6 +427,9 @@ in
           pkgs.python3
           pkgs.libnotify
           pkgs.pipewire
+          pkgs.hyprsunset
+          pkgs.util-linux
+          pkgs.ddcutil
           islaFiles
           islaCalendar
           islaPaseo

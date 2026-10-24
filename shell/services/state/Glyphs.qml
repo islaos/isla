@@ -128,6 +128,12 @@ QtObject {
     readonly property string tablet: String.fromCodePoint(0xF04F7)
     readonly property string cellphone: String.fromCodePoint(0xF011C)
     readonly property string laptop: String.fromCodePoint(0xF0322)
+    // The Display page (control/display), night light and brightness.
+    readonly property string brightness: String.fromCodePoint(0xF00DF)
+    readonly property string sunThermometer: String.fromCodePoint(0xF18D7)
+    readonly property string thermometer: String.fromCodePoint(0xF050F)
+    readonly property string weatherSunset: String.fromCodePoint(0xF059A)
+    readonly property string monitorOff: String.fromCodePoint(0xF0D90)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
 }

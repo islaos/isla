@@ -7,13 +7,18 @@ import qs.ui.motion
 // Concept `.vrow`: min height 48, padding 4 12, gap 12. The button's 18 px
 // glyph lights to the accent under a moving pointer (colour only). At the
 // right either the value (48 wide, 12 dim, tabular, right aligned) or,
-// with `link`, a 136 px dim link ending in a chevron.
+// with `link`, a 136 px dim link ending in a chevron. Off `pressable` the
+// glyph only labels the slider (Warmth, a monitor's brightness). Off
+// `sliderEnabled` the slider alone fades and takes no input (a level not
+// read yet), the button and link still work.
 Item {
     id: row
 
     property string glyph
     property color glyphColor: Theme.ink
     property string buttonLabel
+    property bool pressable: true
+    property bool sliderEnabled: true
     property real value: 0
     property string valueText
     property string link
@@ -26,7 +31,8 @@ Item {
     signal linkClicked
 
     function step(dir) {
-        slider.step(dir);
+        if (sliderEnabled)
+            slider.step(dir);
     }
 
     width: parent ? parent.width : 0
@@ -40,18 +46,18 @@ Item {
         width: 24
         height: 24
 
-        Accessible.role: Accessible.Button
+        Accessible.role: row.pressable ? Accessible.Button : Accessible.NoRole
         Accessible.name: row.buttonLabel
         Accessible.onPressAction: row.buttonClicked()
 
         Glyph {
             anchors.centerIn: parent
             size: 18
-            color: buttonMouse.hot ? Theme.accent : row.glyphColor
+            color: buttonMouse.hot && row.pressable ? Theme.accent : row.glyphColor
             text: row.glyph
         }
         Ring {
-            shown: row.focusedPart === "button"
+            shown: row.focusedPart === "button" && row.pressable
             cornerRadius: 12
         }
         MotionArea {
@@ -59,6 +65,7 @@ Item {
 
             anchors.fill: parent
             anchors.margins: -4
+            enabled: row.pressable
             cursorShape: Qt.PointingHandCursor
             onClicked: row.buttonClicked()
         }
@@ -71,6 +78,8 @@ Item {
         width: trail.x - 12 + 8 - x
         anchors.verticalCenter: parent.verticalCenter
         value: row.value
+        enabled: row.sliderEnabled
+        opacity: enabled ? 1 : 0.34
         label: row.sliderLabel
         focused: row.focusedPart === "slider"
         onMoved: v => row.moved(v)

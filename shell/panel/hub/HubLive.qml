@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 // The hub's live strip: each live or temporary glance in the carousel as a chip (its mini, or its glyph and name), opening it from the panel.
 import QtQuick
+import qs.services.display
+import qs.services.island
 import qs.services.state
 import qs.ui
 
@@ -11,7 +13,10 @@ import qs.ui
 // raised fill, the glance's bubble mini inside (minis carry their own
 // padding) or, for a glance without one, its glyph and name; 6 apart.
 // Never scrolls: the chips that fit show (`shown`), and a "+N" chip says
-// how many more are in the pill. Empty: 0 tall.
+// how many more are in the pill. After them, the states worth a glance
+// that are not glances: night light while on (`sunThermometer` in
+// `warning`, "3400 K"), opening the Control center's Display page.
+// Empty: 0 tall.
 Item {
     id: strip
 
@@ -22,7 +27,12 @@ Item {
     // The chip the hub's keyboard focus is on, -1 for none.
     property int focusIndex: -1
 
-    readonly property var entries: deck ? deck.entries.filter(e => e.kind === "live" || e.kind === "temp") : []
+    readonly property var entries: (deck ? deck.entries.filter(e => e.kind === "live" || e.kind === "temp") : []).concat(NightLight.active ? [
+            {
+                key: "night",
+                page: "display"
+            }
+        ] : [])
     readonly property int count: entries.length
     // Every chip's width by entry key, for `shown`.
     property var widths: ({})
@@ -43,8 +53,13 @@ Item {
     implicitHeight: count > 0 ? 32 : 0
 
     function activate(i) {
-        if (deck && i >= 0 && i < shown)
-            deck.hub.open(entries[i]);
+        if (!deck || i < 0 || i >= shown)
+            return;
+        const e = entries[i];
+        if (e.page)
+            deck.hub.run(() => ControlCenter.open(deck, e.page));
+        else
+            deck.hub.open(e);
     }
 
     function setWidth(key, w) {
@@ -66,17 +81,18 @@ Item {
 
                 required property var modelData
                 required property int index
-                readonly property var def: strip.deck ? strip.deck.defOf(modelData) : null
+                readonly property bool night: modelData.key === "night"
+                readonly property var def: strip.deck && !night ? strip.deck.defOf(modelData) : null
                 readonly property bool hasMini: def !== null && def.mini !== null
 
-                width: hasMini ? mini.width + 8 : fallback.implicitWidth + 24
+                width: night ? nightChip.implicitWidth + 24 : hasMini ? mini.width + 8 : fallback.implicitWidth + 24
                 height: 32
                 visible: index < strip.shown
                 onWidthChanged: strip.setWidth(modelData.key, width)
                 Component.onCompleted: strip.setWidth(modelData.key, width)
 
                 Accessible.role: Accessible.Button
-                Accessible.name: (strip.deck ? strip.deck.labelOf(modelData) : "") + ", open"
+                Accessible.name: (night ? "Night light, " + NightLight.warmth + " K" : strip.deck ? strip.deck.labelOf(modelData) : "") + ", open"
                 Accessible.onPressAction: strip.activate(index)
 
                 Rectangle {
@@ -110,7 +126,7 @@ Item {
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 6
-                    visible: !chip.hasMini
+                    visible: !chip.hasMini && !chip.night
 
                     Glyph {
                         anchors.verticalCenter: parent.verticalCenter
@@ -119,12 +135,55 @@ Item {
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: strip.deck ? strip.deck.labelOf(chip.modelData) : ""
+                        text: strip.deck && !chip.night ? strip.deck.labelOf(chip.modelData) : ""
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(13)
                         font.weight: Font.Bold
                         color: Theme.ink
                         renderType: Theme.textRendering
+                    }
+                }
+
+                // Night light: the warmth's digits in a 4 ch box, so the
+                // chip keeps its width as it changes.
+                Row {
+                    id: nightChip
+
+                    x: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 8
+                    visible: chip.night
+
+                    Glyph {
+                        anchors.verticalCenter: parent.verticalCenter
+                        size: 14
+                        color: Theme.warning
+                        text: Theme.glyph.sunThermometer
+                    }
+                    Row {
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.ceil(digit.advanceWidth * 4)
+                            horizontalAlignment: Text.AlignRight
+                            text: NightLight.warmth
+                            font.family: Theme.font
+                            font.pixelSize: Theme.fs(13)
+                            font.weight: Font.Bold
+                            font.features: { "tnum": 1 }
+                            color: Theme.ink
+                            renderType: Theme.textRendering
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: " K"
+                            font.family: Theme.font
+                            font.pixelSize: Theme.fs(13)
+                            font.weight: Font.Bold
+                            color: Theme.ink
+                            renderType: Theme.textRendering
+                        }
                     }
                 }
 
@@ -166,5 +225,15 @@ Item {
                 renderType: Theme.textRendering
             }
         }
+    }
+
+    // One tabular digit at the chips' size, for the night light's 4 ch box.
+    TextMetrics {
+        id: digit
+
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(13)
+        font.weight: Font.Bold
+        text: "0"
     }
 }

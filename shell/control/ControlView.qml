@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
 import QtQuick
 import qs.control.bluetooth
+import qs.control.display
 import qs.control.network
 import qs.control.parts
 import qs.control.power
@@ -33,7 +34,8 @@ Activity {
             sound: soundPage,
             network: networkPage,
             bluetooth: bluetoothPage,
-            power: powerPage
+            power: powerPage,
+            display: displayPage
         })
     property var stack: ["front"]
     readonly property string page: stack[stack.length - 1]
@@ -163,6 +165,14 @@ Activity {
         id: bluetoothPage
 
         BluetoothPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: displayPage
+
+        DisplayPage {
             view: view
         }
     }

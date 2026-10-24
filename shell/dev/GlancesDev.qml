@@ -28,6 +28,7 @@ import "../apps/spotify/dev/ipc/dev-control.js" as Control
 //                                            plays it at 1:15 of 3:34 with "Vento Sul" queued
 //                  pause, stop               pauses; stops (no track: Mídia and Letra hide)
 //   isladevweather fake                      20° Nublado in Lisbon, six hours, rain at 17h (80%)
+//                  place "<lat> <lon> <name>"  night light's place ("" for none: not known yet)
 //                  clear                     no weather (Clima hidden) until the next real answer
 Scope {
     id: dev
@@ -185,6 +186,15 @@ Scope {
             w.max = 22;
             w.updatedAt = Date.now() - 12 * 60000;
             w.ready = true;
+            return "ok";
+        }
+        // Night light's place: "lat lon name", or "" for none (not
+        // known yet). Sets the coordinates only; the forecast is untouched.
+        function place(spec: string): string {
+            const p = spec.trim().split(/\s+/);
+            Weather.latitude = p.length >= 2 ? Number(p[0]) : NaN;
+            Weather.longitude = p.length >= 2 ? Number(p[1]) : NaN;
+            Weather.place = p.slice(2).join(" ");
             return "ok";
         }
         function clear(): string {

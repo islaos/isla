@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor and the `isla` IPC handler (IslaIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -48,6 +48,7 @@ import qs.dev
 import qs.pill
 import qs.scrim
 import qs.services.bluetooth
+import qs.services.display
 import qs.services.power
 import qs.switcher
 
@@ -61,6 +62,8 @@ ShellRoot {
     // Game mode puts back what a previous run left changed, then follows
     // GameMode's games (through the same helper). The window switcher's
     // focus history is kept from the start.
+    // Night light keeps its schedule from the start (hyprsunset runs
+    // only while the screen is warm).
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
@@ -69,6 +72,7 @@ ShellRoot {
         Pairing.start();
         GameMode.start();
         Switcher.start();
+        NightLight.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -118,4 +122,7 @@ ShellRoot {
 
     // The power mode's own IPC target, `isla-power`.
     PowerIpc {}
+
+    // `isla-night` and `isla-display`.
+    DisplayIpc {}
 }

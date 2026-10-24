@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.control.parts
 import qs.services.audio
+import qs.services.display
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -11,13 +12,15 @@ import qs.ui
 // HANDOFF "Control center screen". Opened by Super+C the head shows the
 // `tune` icon, "Control center" and the key; opened from the panel, a
 // back button to it. The quick sliders group holds the volume row (its
-// glyph mutes, its link opens Sound); the brightness row joins it with
-// DDC/CI (slice 7).
+// glyph mutes, its link opens Sound) and, where a monitor answers DDC/CI,
+// the brightness row: one slider for every such monitor (the first one's
+// level), its glyph and link opening the Display page.
 ControlPage {
     id: page
 
     // Something records a microphone: the "In use" group leads.
     readonly property bool inUse: Captures.streams.length > 0
+    readonly property bool brightness: Ddc.usable.length > 0
 
     title: "Control center"
     sub: "Super+C"
@@ -30,7 +33,7 @@ ControlPage {
         view.keys.group("tiles", grid.stops, grid.cols * 2, i => grid.activate(i)),
         // One per row for the arrows: Up and Down walk mute, slider and
         // link; Left and Right move the slider.
-        view.keys.group("sliders", 3, 1, i => page.pressSlider(i), (i, dir) => page.adjustSlider(i, dir))
+        view.keys.group("sliders", brightness ? 6 : 3, 1, i => page.pressSlider(i), (i, dir) => page.adjustSlider(i, dir))
     ]
 
     function pressSlider(i) {
@@ -38,13 +41,29 @@ ControlPage {
             SystemStatus.toggleMute();
         else if (i === 2)
             view.go("sound");
+        else if (i === 3 || i === 5)
+            view.go("display");
     }
 
     function adjustSlider(i, dir) {
-        if (i !== 1)
+        if (i === 1)
+            volume.step(dir);
+        else if (i === 4)
+            Ddc.stepAll(dir);
+        else
             return false;
-        volume.step(dir);
         return true;
+    }
+
+    // The bus map loads at once (the brightness row needs it); the levels
+    // are read once the card has opened, so ddcutil starting never
+    // competes with its motion.
+    Component.onCompleted: Ddc.ensure()
+
+    Timer {
+        running: page.shown
+        interval: 500
+        onTriggered: Ddc.refresh()
     }
 
     InUseGroup {
@@ -91,6 +110,24 @@ ControlPage {
             onButtonClicked: SystemStatus.toggleMute()
             onMoved: v => SystemStatus.setVolume(v)
             onLinkClicked: page.view.go("sound")
+        }
+
+        SliderRow {
+            id: brightRow
+
+            readonly property int stop: page.view.keys.indexIn("sliders") - 3
+
+            visible: page.brightness
+            glyph: Theme.glyph.brightness
+            buttonLabel: "Display"
+            sliderLabel: "Brightness, every monitor"
+            value: Ddc.level() / 100
+            sliderEnabled: Ddc.known
+            link: Ddc.usable.length === 2 ? "Both monitors" : Ddc.usable.length > 2 ? "All monitors" : "Display"
+            focusedPart: ["button", "slider", "link"][stop] ?? ""
+            onButtonClicked: page.view.go("display")
+            onMoved: v => Ddc.setAll(v * 100)
+            onLinkClicked: page.view.go("display")
         }
     }
 }

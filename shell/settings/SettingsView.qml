@@ -200,7 +200,10 @@ Activity {
                     shown: view.shown
                     delay: 200
 
+                    // Five choices leave the text no room beside them at
+                    // larger text sizes: under it, as the size rows.
                     SettingRow {
+                        stacked: true
                         title: "Return to rest after"
                         sub: "With no input and the pointer off the island"
 

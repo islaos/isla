@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Decides when the OSDs show: volume, microphone and layout changes, on the focused monitor.
+// Decides when the OSDs show: volume, microphone, layout and brightness changes, on the focused monitor or the one that changed.
 
 import QtQuick
 import Quickshell
@@ -18,7 +18,8 @@ import qs.services.state
 Singleton {
     id: root
 
-    // "volume", "mic", "layout", "demo", or "" when nothing is on display.
+    // "volume", "mic", "layout", "demo", "brightness", or "" when nothing
+    // is on display.
     property string kind: ""
     // Output the display is on.
     property string screen: ""
@@ -40,10 +41,15 @@ Singleton {
     property bool armed: false
 
     function show(what) {
+        const focused = Hyprland.focusedMonitor;
+        showOn(what, focused ? focused.name : IslaState.primaryScreen);
+    }
+
+    // On a given output: the brightness OSD shows on the monitor it changed.
+    function showOn(what, output) {
         if (!armed)
             return;
-        const focused = Hyprland.focusedMonitor;
-        screen = focused ? focused.name : IslaState.primaryScreen;
+        screen = output;
         kind = what;
         hide.restart();
     }

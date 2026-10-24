@@ -56,12 +56,16 @@ cmd_stop() {
   rm -rf "$sandbox"
 }
 
+# The island only: the lock screen (lock.qml, the same binary) is a
+# process of its own that an island restart must leave alone.
 cmd_restart() {
+  local pid
   need_sandbox
   # A gone namespace says so here, before Quickshell is killed.
   ns_prefix
-  # shellcheck disable=SC2046
-  kill $(owned_quickshell) 2>/dev/null || true
+  for pid in $(owned_quickshell); do
+    grep -qF lock.qml "/proc/$pid/cmdline" 2>/dev/null || kill "$pid" 2>/dev/null || true
+  done
   sleep 0.5
   start_quickshell
 }

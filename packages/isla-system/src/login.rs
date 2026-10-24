@@ -15,7 +15,7 @@ const LOGIND: &str = "org.freedesktop.login1";
 const MANAGER_PATH: &str = "/org/freedesktop/login1";
 const MANAGER: &str = "org.freedesktop.login1.Manager";
 const USER: &str = "org.freedesktop.login1.User";
-const SESSION: &str = "org.freedesktop.login1.Session";
+pub(crate) const SESSION: &str = "org.freedesktop.login1.Session";
 
 #[derive(Clone, Copy)]
 enum Action {
@@ -37,7 +37,7 @@ impl Action {
     }
 }
 
-enum Fault {
+pub(crate) enum Fault {
     NotFound,
     Bus(zbus::Error),
 }
@@ -45,6 +45,15 @@ enum Fault {
 impl From<zbus::Error> for Fault {
     fn from(error: zbus::Error) -> Fault {
         Fault::Bus(error)
+    }
+}
+
+impl std::fmt::Display for Fault {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Fault::NotFound => f.write_str("no display session"),
+            Fault::Bus(error) => f.write_str(&proto::bus_message(error)),
+        }
     }
 }
 
@@ -75,7 +84,7 @@ pub fn handle(conn: &Connection, req: Req) -> Result<(), Req> {
     Ok(())
 }
 
-fn proxy<'a>(conn: &Connection, path: &'a str, iface: &'a str) -> zbus::Result<Proxy<'a>> {
+pub(crate) fn proxy<'a>(conn: &Connection, path: &'a str, iface: &'a str) -> zbus::Result<Proxy<'a>> {
     Builder::new(conn)
         .destination(LOGIND)?
         .path(path)?
@@ -97,6 +106,13 @@ fn run(conn: &Connection, action: Action) -> Result<(), Fault> {
         }
     }
     Ok(())
+}
+
+/// The object path of the user's display session (see display_session).
+pub(crate) fn display_session_path(conn: &Connection) -> Result<OwnedObjectPath, Fault> {
+    let manager = proxy(conn, MANAGER_PATH, MANAGER)?;
+    let id = display_session(conn, &manager)?;
+    Ok(manager.call("GetSession", &(id,))?)
 }
 
 /// The user's display session: the User's `Display`, else an active

@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
+import qs.services.core
 import qs.services.demo
 import qs.services.desktop
 import qs.services.island
@@ -31,6 +32,7 @@ Singleton {
     id: root
 
     readonly property int historyLimit: 20
+    readonly property bool islaLock: (Quickshell.env("ISLA_LOCKER") ?? "") !== ""
 
     readonly property var history: {
         const all = server.trackedNotifications.values.slice().reverse();
@@ -290,11 +292,18 @@ Singleton {
     }
 
     // On the focused island: a temporary glance when it is passive, else
-    // an ear and Pending.
+    // an ear and Pending. While Isla's lock holds the session (its option
+    // on, ISLA_LOCKER, and IslaSystem.locked) nothing shows under the lock
+    // screen: it waits in Pending, whose count the lock screen shows
+    // (LockFactsFile), never the content.
     function present(n) {
         const deck = Decks.focused();
         if (!deck)
             return;
+        if (IslaSystem.locked && root.islaLock) {
+            keep(n);
+            return;
+        }
         const e = glanceEntry(n, false);
         const took = deck.temps.announce(e, {
             key: e.key,
@@ -303,8 +312,11 @@ Singleton {
             title: summaryOf(n),
             open: () => root.show(deck, n, false)
         });
-        if (took)
-            return;
+        if (!took)
+            keep(n);
+    }
+
+    function keep(n) {
         if (n.transient)
             n.expire();
         else

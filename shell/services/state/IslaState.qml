@@ -131,11 +131,13 @@ Singleton {
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 
     // The output that gets the workspace strip: ISLA_PRIMARY_OUTPUT, or
-    // Hyprland's first monitor.
+    // Hyprland's first monitor. `-` means none and never asks Hyprland:
+    // the lock screen (its own process) sets it, so it never opens the
+    // compositor's event stream through here.
     readonly property string primaryScreen: {
         const configured = Quickshell.env("ISLA_PRIMARY_OUTPUT");
         if (configured)
-            return configured;
+            return configured === "-" ? "" : configured;
         let first = null;
         for (const m of Hyprland.monitors.values)
             if (first === null || m.id < first.id)

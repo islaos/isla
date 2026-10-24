@@ -229,10 +229,16 @@ Isla's templates add what the stock ones lack: an access point accepts
 only its PSK, and an activation takes 0.8 s, then fails as NetworkManager
 does (the device FAILED with reason NO_SECRETS, which Quickshell turns into
 `connectionFailed(NoSecrets)`); BlueZ pairs as bluetoothd does (below); a
-power profile hold switches the profile; Suspend, PowerOff and Reboot only
-log the call, and `fake session` lists them with the Lock* and Terminate*
-calls and the session's own Lock, Unlock and Terminate (as `Session.Lock`,
-...); GameMode's games come and go only through `fake gamemode`
+power profile hold switches the profile; Suspend, PowerOff and Reboot (and
+their `*WithFlags` forms, which systemctl and hypridle call first) only
+log the call, and `fake session` lists them with the Lock*, Unlock* and
+Terminate* calls and the session's own Lock, Unlock, Terminate and
+SetLockedHint (as `Session.Lock`, ...). As in logind, `LockSession` and
+`UnlockSession` (and `LockSessions`, `UnlockSessions`) emit the session's
+`Lock` and `Unlock` signals, so `loginctl lock-session` reaches a locker,
+the locker's `SetLockedHint` sets `LockedHint` with its
+`PropertiesChanged`, and `GetSession` takes `auto`, `self` and `""` (the
+caller's, here the one session) as well as its id. GameMode's games come and go only through `fake gamemode`
 (`GameRegistered`, `GameUnregistered` and `ClientCount`). As in the real
 daemons, a failed connect keeps its profile (the network becomes known, and
 a retry with another PSK goes through `Update` and `ActivateConnection`,
@@ -491,6 +497,73 @@ $S run wl-paste -n                              # Isla reads this
 Escape cancels either with no result. With `ISLA_DEV=1`, `isladevtools
 color "#FB9769"`, `text 12` (0: No text found) and `failed text` show
 the results without running the tools, for shots and `frame-rate.sh`.
+
+## Lock screen
+
+The lock screen is its own Quickshell process (`shell/lock.qml`) under a
+supervisor (`modules/lock/isla-lock-session.sh`) that starts it again if
+it dies while locked. On a desk it runs as `isla-lock.service`, a user
+unit of its own, so the island or hypridle stopping never takes it down.
+The sandbox has no user manager: `tools/lock/sandbox-lock.sh` runs the
+same supervisor directly, detached in its own session, after the same
+shared flock check `isla-lock` makes. Use it as the island's
+`ISLA_LOCKER` (its Lock and Suspend), its `ISLA_LOCK_BAKE` (the
+backdrops, `bake`), hypridle's `lock_cmd`, and for the lock's dev IPC.
+`$S restart` restarts the island only and leaves the lock screen alone.
+
+Its PAM config lives in `$DIR/pam`, never `/etc/pam.d`: `pam_exec` runs
+the same script, which takes only the test password `isla-test`. `pam
+twice` adds a second prompt (pam_stress's "STRESS Password: ", which wants
+`4242`), `pam locked` refuses before asking with a message, as faillock
+does in a lockout, and `pam error` makes PAM itself fail. The real
+password and `pam_unix` are never involved. Start with the fakes, so the
+locked hint and the session calls go to the fake logind, and a checkout's
+`isla-system` (the island waits on its `locked` event before a suspend):
+
+```bash
+(cd packages/isla-system && cargo build --release)
+ISLA_LOCKER=$PWD/tools/lock/sandbox-lock.sh ISLA_DEV=1 isla-sandbox start ./shell --with-system-fakes \
+  --env "ISLA_LOCK_BAKE=$PWD/tools/lock/sandbox-lock.sh bake" \
+  --env ISLA_SYSTEM_BIN=$PWD/packages/isla-system/target/release/isla-system
+L="$S run $PWD/tools/lock/sandbox-lock.sh"
+$L                                                  # lock (the island's Lock does the same)
+$L ipc state                                        # secure, the hint, PAM, caps, layout, surfaces
+$S type wrong; $S key Return                        # shakes: "That password did not work."
+$S type isla-test; $S key Return                    # unlocks: exit 10, the supervisor clears the hint
+$L pam twice; $L pam locked; $L pam error           # a second prompt; a lockout; PAM fails
+$L pam ok; $L pam delay 2                           # works again; "Unlocking" for 2 s
+$L ipc media "Vento Sul" "Os Vagalumes" true        # a fake player for shots
+$L idle 20 10                                       # hypridle: lock after 20 s, monitors off after 10 s
+$S run loginctl lock-session                        # the fake's Lock signal: hypridle runs the lock
+$S fake session sleep on; $S fake session sleep off # PrepareForSleep: the lock's clock turns at once
+$S fake session                                     # Session.SetLockedHint true, then false
+$S run env ISLA_LOCK_CONFIG_TEST=$PWD/broken.qml $PWD/tools/lock/sandbox-lock.sh   # the watchdog
+```
+
+A `kill -9`, a `kill -SEGV` (the crash handler is off) or a `qs kill` of
+the lock screen leaves the sandbox's outputs locked (ext-session-lock),
+and the supervisor starts it again, which takes the lock back
+(`allow_session_lock_restore`, set in the sandbox's compositor as the lock
+option sets it on a desk); its log is `$DIR/isla-lock.log`. Pick the
+sandbox's own process by its environment (`ISLA_SANDBOX_OWNED=$DIR`),
+never a live one. A monitor that goes and comes back while locked gets a
+surface of its own: `$S hyprctl output remove DP-4`, then `$S hyprctl
+output create headless DP-4`. The backdrop is the wallpaper (Isla's own
+with `ISLA_WALLPAPER=1`, else the one in Noctalia's settings), baked by
+the island into `$DIR/cache/isla/lock-SCREEN-KEY.png`: the sandbox has none,
+so pick one with Isla's wallpaper on, or write
+`$DIR/state/noctalia/settings.toml` with a `[wallpaper.default] path =
+"..."` (the island bakes as it changes). The
+facts the island leaves for the lock (`$DIR/r/isla-lock.json`: the
+notifications waiting, the weather line) come from `isladevnotif` and
+`isladevweather`; on a desk the quickshell service deletes the file as it
+stops. A lock screen that does not lock within 10 s (`isla-lock.up` in the
+runtime dir never appears: a broken entrypoint, a hang) is stopped by the
+supervisor and counts as a crash; five in a minute end it.
+`tools/lock/lock-perf.sh` times the unlock and lock-in motions (without
+unlocking) and the lock's idle cost. The lock runs in its caller's
+cgroup: in a `--slow-cpu` sandbox, lock through the island (`$S qs ipc
+call isladevpower lock`), so it shares the island's capped scope.
 
 ## Slow CPU mode
 

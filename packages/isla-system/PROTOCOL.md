@@ -27,12 +27,12 @@ to a user who is neither root nor its operator), and the pairing results
 below.
 
 The helper is organised by area (`src/bluez/`, `src/login.rs`,
-`src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`, `src/camera/`,
-`src/sampler/`,
-`src/tailscale/`, `src/switch/`). Each area handles its own commands.
-Every call to a service runs on its own thread, so stdin is never
-blocked; the sampler (System sampler below), Tailscale (behind its own
-fence) and the switch listener need no system bus and run inside a
+`src/locked.rs`, `src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`,
+`src/camera/`, `src/sampler/`, `src/tailscale/`, `src/switch/`). Each
+area handles its own commands. Every call to a service runs on its own
+thread, so stdin is never blocked; the sampler (System sampler below),
+Tailscale (behind its own fence) and the switch listener need no system
+bus and run inside a
 sandbox too.
 
 ## Bluetooth
@@ -156,6 +156,18 @@ service, outside any session, so it never asks `GetSessionByPID`.
 Errors: `invalid` (an unknown action), `offline` (no system bus),
 `notFound` (logout found no display session), `failed` (logind's error,
 its message in `message`).
+
+## Lock
+
+`{"event": "locked", "locked": true}` reports the display session's
+`LockedHint` (the session `display_session` above finds, as
+`Manager.GetSession(id)` names it): once at start, then on every change,
+from the session's `PropertiesChanged` sent by the owner of
+`org.freedesktop.login1`. The lock screen (isla-lock) sets the hint
+through `Session.SetLockedHint` once the compositor confirmed every
+screen covered, and clears it as it unlocks. The island suspends only
+after it (Session.qml) and keeps new notifications for later while it
+holds. No command; nothing without a system bus or a display session.
 
 ## Power profile holds
 

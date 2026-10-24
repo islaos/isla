@@ -1,6 +1,6 @@
 pragma Singleton
 
-// The session actions: Lock through the current locker, Suspend after it, and Log out, Restart and Shut down behind a 10 s countdown, all through logind (isla-system).
+// The session actions: Lock through the current locker, Suspend once the lock is up, and Log out, Restart and Shut down behind a 10 s countdown, all through logind (isla-system).
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -8,8 +8,9 @@ import qs.services.core
 import qs.services.island
 import qs.services.state
 
-// HANDOFF "Slice 4". lock() is the one place that knows the locker: today
-// Noctalia's (`noctalia msg session lock`), isla-lock once slice 14 lands.
+// HANDOFF "Slice 4". lock() is the one place that knows the locker:
+// isla-lock when modules.isla.lock is on (ISLA_LOCKER, its path), else
+// Noctalia's (`noctalia msg session lock`).
 // ask() starts a countdown (`action` "logout", "reboot" or "poweroff") on
 // a monitor; at its deadline now() asks isla-system to call logind
 // (packages/isla-system/PROTOCOL.md, "Session"). The card owns the go
@@ -18,13 +19,23 @@ import qs.services.state
 // or never shows (no island on that monitor) is cancelled, so nothing
 // runs with no card on screen. Once the call is out (`running`) nothing
 // cancels it, and a reply for an older call is ignored (`call`). A failed
-// call keeps the card up with logind's words in `error`. Suspend runs only
-// after the locker command exits 0: best effort, since that command only
-// asks the locker to lock (slice 14 waits for the lock itself).
+// call keeps the card up with logind's words in `error`.
+// Suspend locks first, so the machine wakes up locked. With isla-lock it
+// waits for a live lock: logind's LockedHint (IslaSystem.locked), which
+// isla-lock sets once the compositor covered every screen and its
+// supervisor clears as a lock starts and ends, either rising from false
+// after this asked for the lock, or already true while the supervisor
+// holds its flock (a lock up before the request; the probe runs before
+// lock() is asked, so it never sees this request's own lock starting). A
+// hint left true by a lock that is gone never passes. Nothing within
+// `lockWait` ms fails closed: the machine stays awake. Noctalia's locker
+// has no such report, so there the suspend goes on once its command exits
+// 0 (it asked the locker to lock).
 Singleton {
     id: root
 
     readonly property int seconds: 10
+    readonly property int lockWait: 8000
     // The countdown on screen: its action, monitor and deadline (ms).
     property string action: ""
     property string screen: ""
@@ -35,19 +46,43 @@ Singleton {
     property bool cardShown: false
     property bool cardSeen: false
     property bool suspending: false
+    // The hint was false at some point since this suspend asked to lock.
+    property bool sawUnlocked: false
     property int calls: 0
+    // isla-lock's path, empty while Noctalia locks.
+    readonly property string islaLocker: Quickshell.env("ISLA_LOCKER") ?? ""
     // The command lock() runs (shell/dev swaps it for a test locker).
-    property var lockCommand: ["noctalia", "msg", "session", "lock"]
+    property var lockCommand: islaLocker !== "" ? [islaLocker] : ["noctalia", "msg", "session", "lock"]
 
+    // isla-lock starts the lock in a user unit of its own, so the lock
+    // outlives the island; it locks once even when asked twice.
     function lock() {
-        if (!locker.running)
+        if (islaLocker !== "")
+            Quickshell.execDetached(lockCommand);
+        else if (!locker.running)
             locker.running = true;
     }
 
-    // Locks first, so the machine wakes up locked.
     function suspend() {
+        if (suspending)
+            return;
         suspending = true;
-        lock();
+        if (islaLocker === "") {
+            lock();
+            return;
+        }
+        sawUnlocked = !IslaSystem.locked;
+        lockTimeout.restart();
+        if (IslaSystem.locked)
+            probe.running = true;
+        else
+            lock();
+    }
+
+    function lockedThenSleep() {
+        lockTimeout.stop();
+        suspending = false;
+        sleepNow();
     }
 
     function sleepNow() {
@@ -115,6 +150,47 @@ Singleton {
             cardSeen = true;
         else if (cardSeen && action !== "")
             cancel();
+    }
+
+    // The hint rose after this suspend asked for the lock: it is up.
+    Connections {
+        target: IslaSystem
+        enabled: root.islaLocker !== "" && root.suspending
+
+        function onLockedChanged() {
+            if (!IslaSystem.locked)
+                root.sawUnlocked = true;
+            else if (root.sawUnlocked)
+                root.lockedThenSleep();
+        }
+    }
+
+    // The hint was already true: a lock is live only if its supervisor
+    // holds the flock (exclusive; isla-lock's own check is shared, so it
+    // never counts). Then lock() is asked anyway (it does nothing over a
+    // live lock), and a lock that is gone has to rise again.
+    Process {
+        id: probe
+
+        command: ["flock", "-n", "-s", (Quickshell.env("XDG_RUNTIME_DIR") ?? "/tmp") + "/isla-lock.lock", "true"]
+        onExited: code => {
+            if (!root.suspending)
+                return;
+            if (code !== 0 && IslaSystem.locked)
+                root.lockedThenSleep();
+            else
+                root.lock();
+        }
+    }
+
+    Timer {
+        id: lockTimeout
+
+        interval: root.lockWait
+        onTriggered: if (root.suspending) {
+            console.warn("session: the lock was not up after", root.lockWait, "ms, not suspending");
+            root.suspending = false;
+        }
     }
 
     // The scrim behind the countdown card, on its monitor. The card holds

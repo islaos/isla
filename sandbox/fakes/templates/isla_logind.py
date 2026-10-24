@@ -1,11 +1,17 @@
-# isla-sandbox logind: dbusmock's logind template with the sandbox user's display session, and Mock methods to lock it, mark it idle or inactive, and announce sleep.
+# isla-sandbox logind: dbusmock's logind template with the sandbox user's display session, its lock signals and locked hint as logind keeps them, and Mock methods to lock it, mark it idle or inactive, and announce sleep.
 #
 # Loaded by `isla-sandbox start --with-system-fakes` and driven by
-# `isla-sandbox fake session ...`. Suspend, PowerOff, Reboot, the Lock* and
-# Terminate* calls and the session's own Lock, Unlock and Terminate only
-# log their call (`fake session` lists them), so a session action tested in
-# the sandbox never reaches the real machine. The session is the user's
-# `Display`, a Wayland one on seat0, so a logout finds it.
+# `isla-sandbox fake session ...`. Suspend, PowerOff, Reboot (and their
+# *WithFlags forms) and the Terminate* calls only log their call (`fake
+# session` lists them), so a session action tested in the sandbox never
+# reaches the real machine. As in logind, LockSession and UnlockSession
+# (and LockSessions, UnlockSessions) emit the session's Lock and Unlock
+# signals, which a locker (hypridle) follows, and the locker reports the
+# lock through the session's SetLockedHint. GetSession takes the session's
+# id or the caller's ("", "self", "auto": the sandbox's one session), and
+# the paths session/auto and session/self (loginctl's) act on it. The
+# session is the user's `Display`, a Wayland one on seat0, so a logout
+# finds it.
 import json
 import os
 import pwd
@@ -20,8 +26,24 @@ SESSION_ID = "isla"
 SESSION = "/org/freedesktop/login1/session/" + SESSION_ID
 SESSION_IFACE = "org.freedesktop.login1.Session"
 SETTABLE = ("Active", "IdleHint", "LockedHint")
-MANAGER_CALLS = ("PowerOff", "Reboot", "Suspend", "Hibernate", "HybridSleep", "SuspendThenHibernate")
-SESSION_CALLS = ("Lock", "Unlock", "Terminate")
+SLEEPS = ("PowerOff", "Reboot", "Suspend", "Hibernate", "HybridSleep", "SuspendThenHibernate")
+MANAGER_CALLS = SLEEPS + tuple(name + "WithFlags" for name in SLEEPS)
+SESSION_CALLS = ("Lock", "Unlock", "Terminate", "SetLockedHint")
+# The names that resolve to the session: its id, and the caller's own,
+# which outside a session logind takes as the user's display session.
+SESSION_NAMES = ("", "self", "auto", SESSION_ID)
+
+
+def session_path(name):
+    """The session's object path for a name GetSession accepts, as logind resolves it."""
+    if name not in SESSION_NAMES:
+        raise dbus.exceptions.DBusException(f"No session '{name}' known", name="org.freedesktop.login1.NoSuchSession")
+    return dbus.ObjectPath(SESSION)
+
+
+def emit_on_session(name, signal):
+    """The session's Lock or Unlock, as logind emits it for (Un)LockSession."""
+    dbusmock.get_object(str(session_path(name))).EmitSignal(SESSION_IFACE, signal, "", [])
 
 
 def load(mock, parameters):
@@ -39,11 +61,39 @@ def load(mock, parameters):
             ("GetUser", "u", "o", 'ret = "/org/freedesktop/login1/user/%d" % args[0]'),
             # systemctl sets one before it suspends or powers off.
             ("SetWallMessage", "sb", "", ""),
-        ],
+            # The stock ones return a path that does not exist and emit nothing.
+            ("GetSession", "s", "o", lambda _self, name: session_path(name)),
+            ("LockSession", "s", "", lambda _self, name: emit_on_session(name, "Lock")),
+            ("UnlockSession", "s", "", lambda _self, name: emit_on_session(name, "Unlock")),
+            ("LockSessions", "", "", lambda _self: emit_on_session(SESSION_ID, "Lock")),
+            ("UnlockSessions", "", "", lambda _self: emit_on_session(SESSION_ID, "Unlock")),
+        ]
+        # systemctl and hypridle call these first (flags 0), the plain
+        # forms only on an old logind.
+        + [(name + "WithFlags", "t", "", "") for name in SLEEPS],
     )
     session = dbusmock.get_object(SESSION)
     session.AddMethod(SESSION_IFACE, "SetIdleHint", "b", "", 'self.UpdateProperties("", {"IdleHint": args[0]})')
     session.Set(SESSION_IFACE, "Type", dbus.String("wayland"))
+    # logind's special paths for the caller's session (`loginctl
+    # lock-session` calls Lock on session/auto): they act on the session,
+    # whose own path emits the signals and carries the hint.
+    for alias in ("auto", "self"):
+        mock.AddObject(
+            "/org/freedesktop/login1/session/" + alias,
+            SESSION_IFACE,
+            {"Id": SESSION_ID},
+            [
+                ("Lock", "", "", lambda _self: emit_on_session(SESSION_ID, "Lock")),
+                ("Unlock", "", "", lambda _self: emit_on_session(SESSION_ID, "Unlock")),
+                (
+                    "SetLockedHint",
+                    "b",
+                    "",
+                    lambda _self, on: session.UpdateProperties(SESSION_IFACE, {"LockedHint": dbus.Boolean(on)}),
+                ),
+            ],
+        )
 
 
 @dbus.service.method(MOCK_IFACE, in_signature="b", out_signature="")
@@ -84,7 +134,7 @@ def IslaState(self):
     calls = [
         logged(at, str(name), args)
         for at, name, args in self.call_log
-        if name in MANAGER_CALLS or str(name).startswith(("Terminate", "Lock"))
+        if name in MANAGER_CALLS or str(name).startswith(("Terminate", "Lock", "Unlock"))
     ]
     calls += [logged(at, "Session." + str(name), args) for at, name, args in session.call_log if name in SESSION_CALLS]
     state = {k: bool(props[k]) for k in SETTABLE}

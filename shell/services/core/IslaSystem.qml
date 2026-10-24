@@ -1,6 +1,6 @@
 pragma Singleton
 
-// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, session, power holds, GameMode, the System glance's sampler), and `resumed` when the machine wakes up.
+// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, session, power holds, GameMode, the System glance's sampler), `resumed` when the machine wakes up, and whether the session is locked.
 import QtQuick
 import Quickshell
 
@@ -13,10 +13,15 @@ import Quickshell
 // on the monotonic clock, which stops while asleep, so anything waiting on
 // a wall clock deadline (Keep awake, night light) checks it then. The
 // helper blocks on D-Bus while idle, so running it costs nothing.
+// `locked` is logind's LockedHint of the display session (PROTOCOL.md,
+// "Lock"), which the lock screen sets once every screen is covered; false
+// while the helper is down, so nothing waiting on it goes ahead blind.
 Singleton {
     id: root
 
     readonly property bool available: helper.available
+    readonly property bool locked: helper.available && lockedHint
+    property bool lockedHint: false
     // Never started, or stopped too often: gone for the session.
     readonly property bool failed: helper.failed
 
@@ -42,6 +47,8 @@ Singleton {
                 helper.markReady();
             else if (m.event === "resumed")
                 root.resumed();
+            else if (m.event === "locked")
+                root.lockedHint = m.locked === true;
             else
                 root.event(m);
         }

@@ -35,6 +35,8 @@ misc {
     disable_hyprland_logo = true
     disable_splash_rendering = true
     background_color = rgb(5b6170)
+    # Same as the real config: a restarted lock screen takes the lock back.
+    allow_session_lock_restore = true
 }
 
 ecosystem {

@@ -8,6 +8,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services.demo
 import qs.services.state
+import "layout.js" as Layout
 
 // The island is the session's only on-screen display. It reacts to state,
 // not to keys: whatever moved the default sink or source (the volume and
@@ -26,15 +27,7 @@ Singleton {
     // Active keyboard layout name (Hyprland's keymap name, e.g.
     // "English (US)", "Portuguese (Brazil)") and its short code.
     property string layoutName: ""
-    readonly property string layoutCode: {
-        const n = layoutName.toLowerCase();
-        if (n.indexOf("brazil") >= 0)
-            return "BR";
-        if (n.indexOf("english (us)") >= 0 || n === "english")
-            return "US";
-        const m = layoutName.match(/\(([^)]+)\)/);
-        return (m ? m[1] : layoutName).slice(0, 3).toUpperCase();
-    }
+    readonly property string layoutCode: Layout.code(layoutName)
 
     // State settling at startup (the sink appearing, a player's first
     // metadata) is not a change worth announcing.

@@ -1,12 +1,13 @@
 //! isla-system: the system helper of the Isla island shell. The BlueZ
 //! pairing agent (bluetoothd's questions become `request` events, the
-//! island's answers go back), logind's session actions, power profile holds,
-//! GameMode's clients, the apps holding a camera open (`camera` events),
-//! the System glance's sampler (`sample` events while watched), Tailscale
-//! through tailscaled's LocalAPI (`tailscale` events while watched) and
-//! the NixOS switch listener (`switch` events). JSON
-//! requests on stdin, one per line, replies and events on stdout
-//! (PROTOCOL.md). Each area is a module with its own `handle`.
+//! island's answers go back), logind's session actions, the session's lock
+//! (`locked` events), power profile holds, GameMode's clients, the apps
+//! holding a camera open (`camera` events), the System glance's sampler
+//! (`sample` events while watched), Tailscale through tailscaled's
+//! LocalAPI (`tailscale` events while watched) and the NixOS switch
+//! listener (`switch` events). JSON requests on stdin, one per line,
+//! replies and events on stdout (PROTOCOL.md). Each area is a module with
+//! its own `handle`.
 //!
 //! `ISLA_BT_DEFAULT_AGENT=1` registers the agent as BlueZ's default;
 //! `ISLA_SYSTEM_FAKE=1` samples a synthetic machine, `ISLA_SYSTEM_GPU=0`
@@ -25,6 +26,7 @@
 mod bluez;
 mod camera;
 mod gamemode;
+mod locked;
 mod login;
 mod power;
 mod proto;
@@ -65,6 +67,7 @@ fn main() {
         let system = Connection::system().map_err(|error| eprintln!("isla-system: system bus: {error}")).ok();
         if let Some(conn) = &system {
             sleep::start(conn);
+            locked::start(conn);
         }
         Areas {
             sampler,

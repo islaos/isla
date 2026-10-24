@@ -32,8 +32,8 @@ fn logind_name() -> BusName<'static> {
     WellKnownName::from_static_str_unchecked(LOGIND).into()
 }
 
-/// Only logind itself may say the machine woke up.
-fn from_logind(dbus: &DBusProxy<'_>, message: &Message) -> bool {
+/// Only logind itself may say the machine woke up (or the session locked).
+pub(crate) fn from_logind(dbus: &DBusProxy<'_>, message: &Message) -> bool {
     let header = message.header();
     let Some(sender) = header.sender() else { return false };
     dbus.get_name_owner(logind_name()).is_ok_and(|owner| owner.as_str() == sender.as_str())

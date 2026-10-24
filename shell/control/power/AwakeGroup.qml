@@ -7,8 +7,9 @@ import qs.settings
 import "../../services/power/power.js" as Words
 
 // HANDOFF "Slice 4": the `coffee` row (accent while on), "No lock and no
-// monitors off for 52 more minutes" or "Off" (the concept's "Off: the
-// screen locks after 10 min idle" waits for slice 14's idle lock), the
+// monitors off for 52 more minutes", or while off "Off: the screen locks
+// after 10 min idle" (hypridle's Lock after, IdleSettings; just "Off"
+// while Noctalia locks or it is Never), the
 // switch; on, a "For" row with the durations. The time left
 // ticks only while the page shows it (AwakeLeft). Keyboard: the switch,
 // then the durations (Left and Right move them).
@@ -41,7 +42,7 @@ Group {
         glyph: Theme.glyph.coffee
         glyphColor: KeepAwake.on ? Theme.accent : Theme.ink
         title: "Keep awake"
-        sub: KeepAwake.on ? Words.awakeLine(left.minutes) : "Off"
+        sub: KeepAwake.on ? Words.awakeLine(left.minutes) : Words.awakeOffLine(Session.islaLocker !== "" ? IdleSettings.lockAfter : 0)
         checked: KeepAwake.on
         focused: group.focusIndex === 0
         onToggled: value => value ? KeepAwake.enable() : KeepAwake.disable()

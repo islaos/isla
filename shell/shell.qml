@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -53,6 +53,7 @@ import qs.pill
 import qs.scrim
 import qs.services.bluetooth
 import qs.services.display
+import qs.services.island
 import qs.services.keyboard
 import qs.services.monitors
 import qs.services.palette
@@ -131,6 +132,19 @@ ShellRoot {
     IdleInhibitor {
         window: islands.instances.length > 0 ? islands.instances[0] : null
         enabled: KeepAwake.on
+    }
+
+    // With Isla's lock on (modules.isla.lock, ISLA_LOCKER): what the lock
+    // screen (shell/lock.qml, its own process) may show, the count of
+    // notifications waiting and the weather line, and its backdrops,
+    // baked ahead of any lock. Nothing of it while Noctalia locks.
+    LazyLoader {
+        active: Session.islaLocker !== ""
+
+        Scope {
+            LockFactsFile {}
+            LockBakes {}
+        }
     }
 
     // The window switcher (Alt+Tab), drawn on the focused monitor.

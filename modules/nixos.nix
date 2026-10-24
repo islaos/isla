@@ -1,4 +1,4 @@
-# Isla's system half: the Chrome policy behind the island's app links, and i2c access for monitor brightness over DDC/CI.
+# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, and the lock screen's PAM service.
 {
   config,
   lib,
@@ -22,6 +22,10 @@ in
         description = "Users added to the i2c group, so their island can reach the monitors.";
       };
     };
+    # isla-lock (the Home Manager module's modules.isla.lock.enable) checks
+    # the password through its own PAM service: the host's default auth
+    # (pam_unix), as for any screen locker.
+    lock.enable = lib.mkEnableOption "the isla-lock PAM service, for Isla's lock screen";
   };
 
   config = lib.mkIf cfg.enable (
@@ -68,6 +72,9 @@ in
         users.users = lib.genAttrs cfg.ddc.users (_: {
           extraGroups = [ config.hardware.i2c.group ];
         });
+      })
+      (lib.mkIf cfg.lock.enable {
+        security.pam.services.isla-lock = { };
       })
     ]
   );

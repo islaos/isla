@@ -18,6 +18,9 @@ import qs.services.system
 //   ask(screen)  the Restart countdown on that monitor, as the Power
 //                page's button asks it; cancel() ends it (for the perf
 //                tools' open:close pairs)
+//   suspend()    Suspend, as the Power page's button asks it (lock first)
+//   lock()       Lock, as the Power page's button asks it (a --slow-cpu
+//                sandbox's lock then runs under the island's cap)
 //   state()      {"mode", "held", "awake": {on, until, minutes}, "game":
 //                {on, auto, clients, cookie, restore}, "session": {action,
 //                screen, left, error}}
@@ -51,6 +54,16 @@ IpcHandler {
 
     function cancel(): string {
         Session.cancel();
+        return "ok";
+    }
+
+    function lock(): string {
+        Session.lock();
+        return "ok";
+    }
+
+    function suspend(): string {
+        Session.suspend();
         return "ok";
     }
 

@@ -61,6 +61,11 @@ path = "screenshots"
 rules = ["loose-files"]
 reason = "reference screenshots of the island: image assets, not sources"
 
+[[exempt]]
+path = "shell/lock.qml"
+rules = ["naming"]
+reason = "the lock screen's Quickshell entrypoint, lower case like shell.qml: a PascalCase file would be a type of the root module"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

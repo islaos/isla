@@ -220,8 +220,12 @@ let
   };
 in
 {
-  # The clipboard history's watchers and the clipboardPersist option.
-  imports = [ ./clipboard.nix ];
+  # The clipboard history's watchers and the clipboardPersist option; the
+  # lock screen and idle behind modules.isla.lock.enable.
+  imports = [
+    ./clipboard.nix
+    (lib.modules.importApply ./lock { inherit self shell; })
+  ];
 
   options.modules.isla = {
     enable = lib.mkEnableOption "Isla, the island shell for Hyprland";

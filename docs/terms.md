@@ -132,10 +132,12 @@ not "Pin Expanded Pill"), except the product names.
 |Power, Power mode, Power saver, Balanced, Performance|the Power page and the Power mode tile; the tile is on while not Balanced|
 |Lower clocks and quieter fans.; The default for daily work.; Full clocks for games and builds. The GPU stays awake.; Held at {mode} by {app}.; Held at {mode} by {app} while {game} runs.|the line under the mode buttons; Isla's own hold reads "Game mode"|
 |Keep awake, For, 30 min, 1 h, 2 h, Until I turn it off|the idle inhibitor (not Caffeine) and its durations|
-|No lock and no monitors off for {n} more minutes; ... for {h} h {m} min more; ... until you turn it off; Off; For {n} min, Until off|Keep awake's line on the Power page (just "Off" while off: nothing locks on idle before slice 14's hypridle), and the tile's state|
+|No lock and no monitors off for {n} more minutes; ... for {h} h {m} min more; ... until you turn it off; Off: the screen locks after {n} min idle; Off; For {n} min, Until off|Keep awake's line on the Power page (just "Off" while Noctalia locks or Lock after is Never), and the tile's state|
 |Game mode, {game} running|the tile: Do not disturb, the minimal pill, no animations or blur, Performance|
 |Session, Lock, Suspend, Log out, Restart, Shut down|the Power page's session buttons|
 |{Action} in {n} s, {Action} now, Cancel; Your apps close and the computer starts again.; Your apps close and the computer turns off.; Your apps close and Hyprland exits.; {App} has unsaved changes in {file}; Could not {action}: {reason}|the session countdown card|
+|Lock screen; Password, Unlocking; Caps Lock is off, Caps Lock is on; That password did not work. Try again.; Could not check the password. Try again.; {n} notifications hidden (1 notification hidden); Unlock, Previous, Play, Pause, Next, Suspend, Restart, Shut down|the lock screen (isla-lock): its field and the line under it, the footer; Restart and Shut down ask with the countdown's words|
+|Lock after, Turn off monitors after|the idle settings (idle.json) hypridle follows; the Settings app's Lock and idle section (slice 15)|
 |Display, Brightness, Night light, Warmth, Schedule, Manual, Sunset to sunrise, Custom, From, To|the Display page and its groups; its head says "Night light on" or "{n} monitors"|
 |Brightness, per monitor over DDC/CI; Main monitor, Second monitor; This monitor does not answer DDC/CI; Brightness needs ddcutil, which did not answer.|the brightness group: a monitor's name and line ("DP-2, 2560x1440, 155 Hz"), a monitor without DDC/CI, no ddcutil|
 |Both monitors|the Control center's brightness row, into the Display page|

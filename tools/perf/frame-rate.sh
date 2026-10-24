@@ -15,10 +15,14 @@
 #   ISLA_DEV=1 (isladevframes, isladevtimer). Prints per call, over the
 #   rounds:
 #     toggleHome 236 fps, worst 9 ms, late 1.0, busy 31%  ...
-#   fps is frames per second over the motion (the gaps over 50 ms before
-#   its first frame and after its last are rest, not motion; the first one
-#   is mostly the IPC call's own latency, so a stall right at the start
-#   hides there), worst the longest gap between two frames inside it,
+#   fps is frames per second over the motion: from the first run of five
+#   gaps of 50 ms or less to the last such run. Gaps outside it are rest,
+#   not motion. The first is mostly the IPC call's own latency, so a stall
+#   right at the start hides there. So are the lone frames an island at rest
+#   draws for a ticking text (a timer's ring every 200 ms, a clock each
+#   second): two such sources can land frames a few ms apart, and a trim at
+#   the first short gap would count the 200 ms of rest between them as a
+#   stall. worst is the longest gap between two frames inside the motion,
 #   stalls included, late the frames per run that came over 1.5 frame times
 #   after the one before, and busy the share of the wall time between the
 #   call and the end of recording that the GUI thread spent on a CPU.
@@ -84,9 +88,12 @@ measure() {
   t1=$(ticks) w1=$(date +%s%N)
   gaps=$(sb qs ipc call isladevframes stop)
   awk -v hz="$hz" -v ticks=$((t1 - t0)) -v clk="$(getconf CLK_TCK)" -v wall_ms=$(((w1 - w0) / 1000000)) '
-    { a = 1; b = NF
-      while (a <= b && $a > 50) a++
-      while (b >= a && $b > 50) b--
+    # The motion: from the first run of `run` gaps of 50 ms or less to
+    # the last one; lone rest frames never make such a run.
+    function short(i, j) { if (i < 1) return 0; for (j = i; j < i + run; j++) if (j > NF || $j > 50) return 0; return 1 }
+    { run = 5; a = 1; b = NF
+      while (a <= NF && !short(a)) a++
+      while (b >= a && !short(b - run + 1)) b--
       for (i = a; i <= b; i++) { g = $i; n++; span += g
         if (g > worst) worst = g; if (g > 1500 / hz) late++ } }
     END { printf "%d %d %d %d %d\n", n, span, worst, late, ticks * 100000 / (clk * wall_ms) }' <<<"$gaps"

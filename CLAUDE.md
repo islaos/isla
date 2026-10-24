@@ -63,6 +63,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|
+|`docs/freeze.md`|if the island freezes: Ctrl+Alt+Backspace (`isla-restart`), which kills and restarts it, a core dump in progress included|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|

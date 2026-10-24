@@ -154,6 +154,19 @@ let
     '';
   };
 
+  # Ctrl+Alt+Backspace (./hyprland.conf): kills the island's whole unit
+  # with SIGKILL, which also aborts a core dump still being written, and
+  # starts it again. Never asks Quickshell, which may be frozen, and never
+  # touches isla-lock.service, so a locked session stays locked.
+  islaRestart = pkgs.writeShellApplication {
+    name = "isla-restart";
+    runtimeInputs = [ pkgs.systemd ];
+    text = ''
+      systemctl --user kill --signal=SIGKILL quickshell.service || true
+      exec systemctl --user restart quickshell.service
+    '';
+  };
+
   # The screen share picker xdg-desktop-portal-hyprland runs for each
   # ScreenCast session (./share-picker.sh): the island's own picker over
   # IPC, hyprland-share-picker when the island is not running, and slurp
@@ -297,6 +310,7 @@ in
       islaSandbox
       islaOpen
       islaDemo
+      islaRestart
     ]
     # The GTK 3 themes the palette writer switches between.
     ++ lib.optional cfg.palette.enable pkgs.adw-gtk3

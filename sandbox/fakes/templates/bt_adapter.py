@@ -1,12 +1,14 @@
-# The adapter of isla_bluez.py as bluetoothd keeps it: PowerState beside Powered, discovery that sets Discovering, Discoverable refused while not powered and dropped as the power goes.
+# The adapter of isla_bluez.py as bluetoothd keeps it: PowerState beside Powered, discovery that sets Discovering, Discoverable refused while not powered and dropped as the power goes, an empty Alias back to the system name.
 #
 # The stock template has no PowerState (Quickshell's adapter `state` reads
 # it: without it the adapter is never Enabled); its Start and
 # StopDiscovery raise without a discovery filter set and never emit; and
 # it takes Discoverable on a powered off adapter, where bluetoothd answers
 # org.bluez.Error.NotReady (and clears Discoverable when Powered goes
-# false). install() fixes all three on hci0.
+# false); and it keeps an empty Alias, which bluetoothd turns back into the
+# adapter's Name. install() fixes all four on hci0.
 import dbus
+from gi.repository import GLib
 from dbusmock.templates import bluez5
 
 
@@ -24,6 +26,11 @@ class AdapterProps(dict):
     def __setitem__(self, name, value):
         if name == "Discoverable" and value and not self.get("Powered"):
             raise dbus.exceptions.DBusException("Not Ready", name="org.bluez.Error.NotReady")
+        if name == "Alias" and str(value) == "":
+            # Set reports the value it was given ("") after this returns:
+            # the Name it became goes out right after that.
+            value = dbus.String(self.get("Name", ""))
+            GLib.idle_add(lambda: self.emit({"Alias": value}) and False)
         super().__setitem__(name, value)
         if name != "Powered":
             return

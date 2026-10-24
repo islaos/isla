@@ -49,6 +49,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/unicode/`|`name_table.py`, the generator of the Unicode ranges `shell/services/text/names.js` drops and caps (QML has no `\p{...}`)|
+|`tools/audio/`|`fake-pw-cards.sh`, a stand-in for pw-dump and pw-cli's profile change, so the Settings app's sound cards show in the sandbox (`docs/sandbox.md`)|
 |`tools/vpn/`|`fake-nordvpn.sh`, a stand-in for the `nordvpn` CLI so sandbox tests never touch the real VPN (`docs/sandbox.md`)|
 |`tools/tray/`|`fake_tray.py`, fake tray apps on the sandbox's bus, to fill the panel's tray row (`docs/sandbox.md`)|
 |`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, and `frame-rate.sh`, the frame rate an island achieves while the hub opens and a glance pages, in the sandbox, normal or `--slow-cpu` (`docs/sandbox.md`)|

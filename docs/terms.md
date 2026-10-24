@@ -206,6 +206,9 @@ not "Pin Expanded Pill"), except the product names.
 |Sunset today, Sunrise; Not known yet; The sun stays up; The sun stays down|Location's last row|
 |Layouts, in order; Active; Move up; Next layout; Shows the layout on the island|Keyboard's rows|
 |Clipboard history; Keep copies after the app closes; Skip password managers; Clear history, Clear, Pinned items too, Clipboard history cleared; Show in-use dots on the pill|Clipboard and privacy's rows and toast; Keep copies is the Nix option: "Set clipboardPersist in Nix; applies after the next switch"|
+|Card profiles; Reading the sound cards; No sound card with profiles was found.; PipeWire did not take that profile.|Sound's cards group in the app: each card's profile from its pick list|
+|Sample rate; Automatic, 44.1 kHz, 48 kHz, 96 kHz; Automatic, running at {rate}; Automatic, nothing playing; For this session, until PipeWire restarts|Sound's sample rate row (PipeWire's clock.force-rate)|
+|Name; Trusted devices; Connects without asking; Asks before it connects; Bluetooth did not take that name. Try a shorter one.|Bluetooth's adapter group in the app: the name other devices see, and Trusted per paired device|
 |NixOS generation, nixpkgs, Hyprland, Isla, Quickshell, GPU driver; switched {n} h ago; From {date}, {n} days ago|About's rows: nixpkgs is the date of the nixpkgs the system was built from (nixos-version), not the flake.lock's update time|
 |Clear history; Clear all {n}? Pending ones go too.; Cancel; All read; Nothing here. Messages that arrive while Do not disturb is on wait in this list.|the notifications screen: Clear history asks first in a bar; the head's line and the note once it is empty|
 

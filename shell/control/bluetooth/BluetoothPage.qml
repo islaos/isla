@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Control center's Bluetooth page: the adapter's switch and My devices with their battery, then Other devices while scanning, each paired through isla-system's agent.
+// The Control center's Bluetooth page: the adapter's switch and My devices with their battery, then Other devices while scanning, each paired through isla-system's agent; in the Settings app, the adapter's name and trusted devices last.
 import QtQuick
 import Quickshell.Bluetooth
 import qs.control
@@ -13,7 +13,8 @@ import qs.services.state
 // the Bluetooth tile's chevron. Only the page on screen exists, so its
 // scan and the adapter's discoverable end with it. The pairing card
 // (pairing/) is the island's own, above any page. "More settings", in a
-// group of its own, opens the Settings app's Bluetooth.
+// group of its own, opens the Settings app's Bluetooth, which hosts this
+// page with AdapterMore (the name, Trusted per device) last.
 ControlPage {
     id: page
 
@@ -29,7 +30,9 @@ ControlPage {
             onClicked: page.view.front()
         }
     }
-    sections: [view.keys.group("adapter", mine.stopKeys.length, 1, i => mine.activate(i)), view.keys.group("others", actions.on ? others.stopKeys.length : 0, 1, i => others.activate(i)), view.keys.group("more", more.stops, 1, () => more.clicked())]
+    sections: [view.keys.group("adapter", mine.stopKeys.length, 1, i => mine.activate(i)), view.keys.group("others", actions.on ? others.stopKeys.length : 0, 1, i => others.activate(i)), view.keys.group("more", more.stops, 1, () => more.clicked())].concat(embedded ? [view.keys.group("names", page.extra?.stops ?? 0, 1, i => page.extra.activate(i))] : [])
+    // The Settings app's adapter group, untyped: its stops and keys.
+    readonly property var extra: names.item
 
     BluetoothState {
         id: actions
@@ -68,6 +71,24 @@ ControlPage {
             section: "bluetooth"
             sub: "Adapter name, trusted devices"
             focused: page.view.keys.indexIn("more") === 0
+        }
+    }
+
+    // The host's component (the Settings app's AdapterMore), so the
+    // Control center never compiles its types.
+    Loader {
+        id: names
+
+        width: parent.width
+        active: page.embedded
+        visible: active
+        sourceComponent: page.view.extras?.bluetooth ?? null
+        onLoaded: {
+            item.adapter = Qt.binding(() => page.adapter);
+            item.view = page.view;
+            item.delay = 160;
+            item.shown = Qt.binding(() => page.shown);
+            item.focusIndex = Qt.binding(() => page.view.keys.indexIn("names"));
         }
     }
 }

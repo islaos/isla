@@ -9,11 +9,13 @@ import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
 import qs.apps.settings.pages.privacy
 import qs.control.bluetooth
+import qs.control.bluetooth.more
 import qs.control.display
 import qs.control.display.scale
 import qs.control.network
 import qs.control.power
 import qs.control.sound
+import qs.control.sound.more
 import qs.wallpaper
 
 // No second implementation of a page: Network, Bluetooth, Sound, Power,
@@ -63,10 +65,18 @@ QtObject {
     // What the app adds to the Control center's pages it hosts
     // (PageHost.extras): only this file names their types.
     readonly property var extras: ({
-            displays: displayExtras
+            displays: displayExtras,
+            sound: cardsExtras,
+            bluetooth: adapterExtras
         })
     readonly property Component displayExtras: Component {
         DisplayExtras {}
+    }
+    readonly property Component cardsExtras: Component {
+        CardsGroup {}
+    }
+    readonly property Component adapterExtras: Component {
+        AdapterMore {}
     }
 
     readonly property Component power: Component {

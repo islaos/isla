@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Control center's Sound page: the output and input with their pick lists, volumes and the input level, then each app's volume and output.
+// The Control center's Sound page: the output and input with their pick lists, volumes and the input level, then each app's volume and output; in the Settings app, the cards' profiles and the sample rate last.
 import QtQuick
 import Quickshell.Services.Pipewire
 import qs.control
@@ -12,7 +12,8 @@ import qs.services.state
 // opened here), "Sound", the output's name, and a `tune` round button to
 // the front. Every node it shows is tracked while it is on screen (their
 // volumes read 0 otherwise); none once it is gone. "More settings" opens
-// the Settings app's Sound.
+// the Settings app's Sound, which hosts this page with the cards group
+// (CardsGroup) last.
 ControlPage {
     id: page
 
@@ -30,7 +31,9 @@ ControlPage {
         view.keys.group("input", inGroup.stops, 1, i => inGroup.activate(i), (i, dir) => inGroup.adjust(i, dir)),
         view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir)),
         view.keys.group("more", more.stops, 1, () => more.clicked())
-    ]
+    ].concat(embedded ? [view.keys.group("cards", page.extra?.stops ?? 0, 1, i => page.extra.activate(i), (i, dir) => page.extra.adjust(i, dir))] : [])
+    // The Settings app's cards group, untyped: its stops and keys.
+    readonly property var extra: cards.item
 
     function pressApp(i) {
         const a = apps.itemAt(Math.floor(i / 2)) as AppStream;
@@ -116,6 +119,22 @@ ControlPage {
             section: "sound"
             sub: "Card profiles, sample rate"
             focused: page.view.keys.indexIn("more") === 0
+        }
+    }
+
+    // The host's component (the Settings app's CardsGroup), so the
+    // Control center never compiles its types.
+    Loader {
+        id: cards
+
+        width: parent.width
+        active: page.embedded
+        visible: active
+        sourceComponent: page.view.extras?.sound ?? null
+        onLoaded: {
+            item.shown = Qt.binding(() => page.shown);
+            item.delay = 200;
+            item.focusIndex = Qt.binding(() => page.view.keys.indexIn("cards"));
         }
     }
 }

@@ -42,13 +42,22 @@ view() {
 # The sandbox's Quickshell: the process whose environment names the sandbox.
 pid=
 for p in $(pgrep -f '/bin/\.?quickshell(-wrapped)? '); do
-  if tr '\0' '\n' <"/proc/$p/environ" 2>/dev/null | grep -q "$sandbox"; then
+  if tr '\0' '\n' <"/proc/$p/environ" 2>/dev/null | grep -qx "ISLA_SANDBOX_OWNED=$sandbox"; then
     pid=$p
     break
   fi
 done
 [ -n "$pid" ] || {
   echo "theme-switch: no Quickshell in $sandbox" >&2
+  exit 2
+}
+
+# The same process as the sandbox's pid namespace numbers it (the last
+# NSpid field): perf counts a task only from inside its user namespace
+# (the sandbox's own, see docs/sandbox.md), so it runs there with that pid.
+inner=$(awk '/^NSpid:/ { print $NF }' "/proc/$pid/status")
+[ -n "$inner" ] || {
+  echo "theme-switch: no namespace pid for $pid" >&2
   exit 2
 }
 
@@ -66,7 +75,7 @@ work() {
   shift
   out=$(mktemp)
   t0=$(ticks)
-  "$perf" stat -x, -e instructions:u -t "$pid" -o "$out" -- sleep "$secs" &
+  sb run "$perf" stat -x, -e instructions:u -t "$inner" -o "$out" -- sleep "$secs" &
   local stat=$!
   sleep 0.3
   "$@" >/dev/null

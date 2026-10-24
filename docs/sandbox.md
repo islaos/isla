@@ -510,6 +510,9 @@ otherwise reaches the real Paseo daemon, and any running agent keeps the
 agents glance animating. Judge by the instructions: the busy share moves
 with the host's load and CPU power profile, the instruction count barely.
 Compare two versions in the same sandbox, one right after the other.
+It and `theme-switch.sh` (below) run `perf` inside the sandbox's namespace
+(`$S run`): from outside its user namespace perf counts nothing, and every
+app reads `0M`.
 
 `tools/perf/theme-switch.sh` measures a theme switch the same way: it
 opens the hub on DP-2 and the Control center on DP-4 (or the

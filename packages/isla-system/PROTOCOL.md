@@ -3,8 +3,8 @@
 JSON lines over stdio, like isla-paseo. The island
 (`shell/services/core/IslaSystem.qml`) starts one long-running helper and
 writes one request per line to its stdin; the helper writes replies and
-events, one per line, to stdout. Logs go to stderr and never carry a code
-or a PIN.
+events, one per line, to stdout. Logs go to stderr and never carry a code,
+a PIN or a password.
 
 ```
 request  {"id": 7, "cmd": "answer", "request": 3, "accept": true}
@@ -26,13 +26,13 @@ its own words in `message`), `denied` (tailscaled refused a prefs change
 to a user who is neither root nor its operator), and the pairing results
 below.
 
-The helper is organised by area (`src/bluez/`, `src/login.rs`,
-`src/locked.rs`, `src/sleep.rs`, `src/power.rs`, `src/gamemode.rs`,
-`src/camera/`, `src/sampler/`, `src/tailscale/`, `src/switch/`). Each
-area handles its own commands. Every call to a service runs on its own
-thread, so stdin is never blocked; the sampler (System sampler below),
-Tailscale (behind its own fence) and the switch listener need no system
-bus and run inside a
+The helper is organised by area (`src/bluez/`, `src/polkit/`,
+`src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
+`src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
+`src/switch/`). Each area handles its own commands. Every call to a
+service runs on its own thread, so stdin is never blocked; the sampler
+(System sampler below), Tailscale (behind its own fence) and the switch
+listener need no system bus and run inside a
 sandbox too.
 
 ## Bluetooth
@@ -133,6 +133,167 @@ nothing left in the minute.
   `cancelled`, `timeout`, `exists` (already paired), `busy` (a pairing is
   in progress), `notFound`, `failed`.
 - `{"cmd": "cancelPair", "device": "..."}` calls `Device1.CancelPairing`.
+
+## Polkit
+
+With `ISLA_POLKIT=1` (Isla's `modules.isla.polkit.enable`) the helper is
+the session's polkit authentication agent: it serves
+`org.freedesktop.PolicyKit1.AuthenticationAgent` at `/org/isla/polkit/agent`
+on the system bus. Without the variable it serves nothing, and the
+commands below answer `offline`.
+
+### Registration
+
+- `Authority.RegisterAuthenticationAgent(subject, locale, object_path)`,
+  signature `(sa{sv})ss`: polkitd declares the path a string, and its
+  GDBus refuses an object path (`o`) with `InvalidArgs` (a unit test
+  pins both calls' signatures; `UnregisterAuthenticationAgent` is
+  `(sa{sv})s`). The subject is `("unix-session", {"session-id": id})`,
+  the user's display session found as for logout (Session below); polkitd
+  accepts it from a process outside any session (a user service) because
+  it finds that process's session the same way (its user's display). The
+  locale is `C`, so polkitd's messages come in English as the island's
+  words do.
+- It registers at start, every time `org.freedesktop.PolicyKit1` gets a
+  new owner, and, while not registered, on every `Authority.Changed`
+  polkitd sends (as any agent registers, unregisters or vanishes) and
+  every change of the user's logind `Display` (a display session that
+  appears after the island started; only from logind's name owner). It
+  waits on those signals and polls nothing.
+- polkitd takes one agent per session. While another one holds it
+  (Noctalia's), registering fails: the helper logs it once and takes the
+  session as soon as the other agent leaves (`Changed`). Isla's module
+  turns Noctalia's agent off when it turns this one on.
+- polkitd going away withdraws every open request, queued or shown (their
+  cookies died with it); the new polkitd gets the agent again.
+- `{"event": "polkitAgent", "registered": true}` reports each change.
+- The island going away (stdin closed) cancels every request and
+  unregisters.
+- Calls from anyone but the owner of `org.freedesktop.PolicyKit1` are
+  refused (`NotAuthorized`).
+
+### Requests
+
+polkitd's `BeginAuthentication` waits its turn: one request is on the
+island at a time, the others wait in the order they came. Its turn
+starts with:
+
+```
+{"event": "polkitRequest", "request": 1,
+ "action": "org.freedesktop.systemd1.manage-units",
+ "message": "Authentication is required to restart 'bluetooth.service'.",
+ "icon": "",
+ "name": "systemctl",
+ "wants": "restart bluetooth.service",
+ "program": "systemd-257.6/bin/systemctl",
+ "pid": 48213,                         // polkit.subject-pid, or null
+ "ancestry": [{"pid": 48213, "name": "systemctl", "exe": "/nix/store/...-systemd-257.6/bin/systemctl"},
+              {"pid": 4790, "name": "zsh", "exe": "..."}, {"pid": 4781, "name": "ghostty", "exe": "..."}],
+ "identities": [{"uid": 1000, "name": "aly", "fullName": "Aly", "me": true}],
+ "identity": 1000}
+```
+
+- polkitd 127 sends the agent two details, `polkit.subject-pid` and
+  `polkit.caller-pid`, and nothing a process could have chosen; the agent
+  reads only the subject's pid. Everything else comes from the kernel.
+- `program`: the executable the kernel reports for the subject
+  (`/proc/<pid>/exe`), "" when it cannot be read (another user's process,
+  or gone); a Nix store path without its `/nix/store/<hash>-` prefix, so
+  the package and the file name fit the Details row. pkexec's own request
+  names pkexec's parent (its subject): "zsh wants to run ...".
+- `name`: the program's file name; for a multi-call binary (coreutils,
+  busybox, toybox, uutils) with the tool argv[0] names: "coreutils (as
+  sleep)"; argv[0], which the process chooses, never stands alone.
+  `wants`: polkit's message without its "Authentication is required to",
+  "" when the message has another shape. The island's title is "{name}
+  wants to {wants}", the name made safe and isolated
+  (`shell/services/text/names.js`), else the message itself.
+- `ancestry`: the subject and its parents from `/proc/<pid>/stat`, nearest
+  first, at most 32, each with its executable's full path (`exe`) and name
+  as above ("" when unreadable; Nix's `.name-wrapped` is `name`), never
+  `comm`, which a process sets itself; the island matches them to a
+  window's pid for "Started from".
+- Every string shown comes without control, bidi or other format
+  characters, private use characters, and cut short.
+- `identities`: the `unix-user` identities polkitd allows (it expands
+  groups into their users), each once. The first one asked for is the
+  island's own user when listed, else polkitd's first.
+
+Then the helper's conversation, as libpolkit-agent-1 holds it:
+
+```
+{"event": "polkitPrompt", "request": 1, "prompt": "Password: ", "echo": false}
+{"event": "polkitMessage", "request": 1, "text": "...", "error": true}
+{"event": "polkitFailed", "request": 1}
+{"event": "polkitEnd", "request": 1, "result": "allowed"}
+```
+
+- `polkitPrompt`: PAM asks (`PAM_PROMPT_ECHO_OFF` or `_ON`, `echo` true
+  for a response that may show as typed). A conversation may ask more
+  than once (a password, then a code).
+- `polkitMessage`: `PAM_ERROR_MSG` (`error` true) or `PAM_TEXT_INFO`.
+  Nothing counts tries: a count of tries left reaches the island only
+  when PAM's own words say it.
+- `polkitFailed`: PAM refused a response; a new conversation starts for
+  the same user, as polkit's own agents do, and asks again.
+- `polkitEnd`: `allowed`, `cancelled` (the island), `withdrawn` (polkitd's
+  `CancelAuthentication`, or polkitd gone), or `failed` with a `reason`
+  (`helper`: it could not start or ended before any response; `timeout`:
+  it sent nothing for 60 s; `unknown user`, `no user`). Only `allowed`
+  returns success to polkitd; anything else is an error (`Cancelled` or
+  `Failed`), answered at once. A request polkitd cancels while it waits is
+  never shown. A `failed` one keeps the island's turn until its card is
+  dismissed (`polkitCancel`), polkitd goes away, or 120 s pass: the next
+  request waits behind its error.
+
+Commands, each `{}` or `notFound` (no such request):
+
+- `{"cmd": "polkitAnswer", "request": 1, "response": "..."}`: the response
+  to the helper's prompt, once per prompt. `notAsked` while the helper is
+  not asking (before its first prompt, as with a fingerprint first, or
+  after the answer went): nothing reaches the helper, and the island keeps
+  the text for the next prompt. `invalid` when longer than 511 bytes (the
+  helper's PAM_MAX_RESP_SIZE) or holding a line break.
+- `{"cmd": "polkitIdentity", "request": 1, "uid": 0}`: authenticate as
+  another listed user; the conversation starts again for them.
+- `{"cmd": "polkitCancel", "request": 1}`: ends the request, or dismisses
+  a failed one.
+- `{"cmd": "polkitResolve", "command": "kitty", "exe": "/nix/store/.../bin/kitty"}`
+  replies `{"same": true}` when a desktop entry's command runs that very
+  program: the command resolved through PATH (a bare name) and links to a
+  canonical file equals `exe`, or is the Nix wrapper of it
+  (`.<name>-wrapped` in the same directory). The island names the origin
+  by the entry only then.
+
+### The helper and the password
+
+- The helper is polkit's own: `/run/polkit/agent-helper.socket` (the
+  user's name, then the cookie, one line each), else
+  `/run/wrappers/bin/polkit-agent-helper-1 USER` (the cookie on stdin).
+  Each response goes as one line. The helper runs PAM and, on success,
+  tells polkitd itself (`AuthenticationAgentResponse2`): the agent never
+  vouches for anyone, so a bug in it can fail or mislabel a request but
+  never allow one. Lines from the helper are C-unescaped and at most 4096
+  bytes; a longer one, or the helper closing, ends the conversation.
+- The password: the island sends it once, in `polkitAnswer`. The helper
+  takes it out of the parsed request into a buffer zeroed on drop
+  (`zeroize`), writes it to the helper from another zeroed buffer, and
+  zeroes every stdin line once handled. It is never logged, never part of
+  a reply or an error (`invalid` says only that it is too long). Copies
+  the helper does not own (the kernel's pipe, `BufReader`'s buffer until
+  overwritten, serde's scratch for escaped strings) are out of its reach.
+  On the island the field empties once the helper took the text and on
+  every failure, and the text is never kept in a property
+  (`shell/services/polkit/Polkit.qml`). It is sent only while the helper
+  asks, and only once the dialog has armed (600 ms with no key or click,
+  the field emptied as it arms), so typing meant for another window never
+  becomes a try.
+- Inside an isla-sandbox the real helper is never run: it would check the
+  user's real password through PAM. Only `ISLA_POLKIT_HELPER`, an absolute
+  path to a fake that speaks the same protocol (`sandbox/fakes/polkit/`),
+  and only behind the sandbox's fence (`ISLA_SANDBOX_OWNED` set and
+  `DBUS_SYSTEM_BUS_ADDRESS` inside it); without it every request fails.
+  Outside a sandbox the variable is ignored.
 
 ## Session
 

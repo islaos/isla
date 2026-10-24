@@ -13,7 +13,7 @@ pub fn system_allowed() -> bool {
     )
 }
 
-fn allowed(owned: Option<&str>, address: Option<&str>) -> bool {
+pub(crate) fn allowed(owned: Option<&str>, address: Option<&str>) -> bool {
     let Some(dir) = owned_dir(owned) else { return true };
     address.and_then(socket_path).is_some_and(|path| inside(dir, path))
 }

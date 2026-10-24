@@ -1,9 +1,9 @@
 # isla-system: the system helper of the Isla island shell
 # (shell/services/core/IslaSystem.qml): the BlueZ pairing agent whose
-# requests the island answers, logind's session actions, power profile
-# holds, GameMode's clients, the System glance's sampler, Tailscale through
-# tailscaled's LocalAPI and the NixOS switch listener. See PROTOCOL.md next
-# to this file.
+# requests the island answers, the polkit authentication agent, logind's
+# session actions, power profile holds, GameMode's clients, the System
+# glance's sampler, Tailscale through tailscaled's LocalAPI and the NixOS
+# switch listener. See PROTOCOL.md next to this file.
 {
   lib,
   rustPlatform,

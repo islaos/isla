@@ -1,6 +1,6 @@
 pragma Singleton
 
-// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, session, power holds, GameMode, the System glance's sampler), `resumed` when the machine wakes up, and whether the session is locked.
+// The isla-system helper (packages/isla-system): one process for the whole session, its requests and events (Bluetooth pairing, polkit, session, power holds, GameMode, the System glance's sampler), `resumed` when the machine wakes up, and whether the session is locked.
 import QtQuick
 import Quickshell
 

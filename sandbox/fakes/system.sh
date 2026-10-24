@@ -8,10 +8,11 @@
 fakes_dir=$(dirname "$lib_dir")/fakes
 
 # NetworkManager, BlueZ, power profiles and logind are Isla's own templates
-# (fakes/templates); UPower and polkit are dbusmock's stock ones. GameMode
-# (fakes/session/isla_gamemode) lives on the session bus, as gamemoded does.
+# (fakes/templates), polkit too (fakes/polkit, with its fake agent helper);
+# UPower is dbusmock's stock one. GameMode (fakes/session/isla_gamemode)
+# lives on the session bus, as gamemoded does.
 system_fakes() {
-  printf '%s\n' "$fakes_dir"/templates/isla_*.py upower polkitd
+  printf '%s\n' "$fakes_dir"/templates/isla_*.py "$fakes_dir/polkit/isla_polkit.py" upower
 }
 
 session_fake() {
@@ -45,6 +46,10 @@ EOF
 start_system_fakes() {
   local t name
   mkdir -p "$sandbox/fakes"
+  # The polkit agent helper isla-system runs here (ISLA_POLKIT_HELPER,
+  # write_env): the fake, never polkit's setuid one.
+  printf '#!/bin/sh\nexec %s %s "$@"\n' "$(resolve python3)" "$fakes_dir/polkit/helper.py" >"$sandbox/polkit-helper"
+  chmod 700 "$sandbox/polkit-helper"
   write_system_bus_conf "$sandbox/system-bus.conf"
   in_sandbox setsid "$(resolve dbus-daemon)" --config-file="$sandbox/system-bus.conf" --nofork --nopidfile \
     >"$sandbox/fakes/bus.log" 2>&1 </dev/null &

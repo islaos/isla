@@ -64,6 +64,8 @@ press) need_sandbox && input_cmd button "${1:-left}" press ;;
 release) need_sandbox && input_cmd button "${1:-left}" release ;;
 scroll) need_sandbox && input_cmd scroll "${1:?usage: $prog scroll DY}" ;;
 key) need_sandbox && input_cmd key "${1:?usage: $prog key COMBO}" ;;
+keydown) need_sandbox && input_cmd keydown "${1:?usage: $prog keydown KEY}" ;;
+keyup) need_sandbox && input_cmd keyup "${1:?usage: $prog keyup KEY}" ;;
 type) need_sandbox && input_cmd type "${1:?usage: $prog type TEXT}" ;;
 hold) need_sandbox && input_cmd hold "${1:-none}" ;;
 log) need_sandbox && echo "$sandbox/quickshell.log" ;;

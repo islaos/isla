@@ -22,6 +22,7 @@ $S move 1280 15                        # pointer, layout coordinates; hover foll
 $S click; $S scroll 3; $S key Escape; $S type "fire"
 $S click back; $S click forward        # mouse side buttons
 $S hold ctrl; $S press; $S move 900 700; $S release; $S hold   # Ctrl+drag
+$S keydown Escape; sleep 1.5; $S keyup Escape   # a held key: the client repeats it
 $S qs ipc call isla toggleLauncher
 $S notify "Title" "Body"               # notify-send on the sandbox bus
 $S restart                             # Quickshell again, after QML edits
@@ -222,7 +223,8 @@ session bus (`$DIR/r/bus`) as gamemoded does:
 |BlueZ|`isla_bluez`|adapter `hci0` "Isla sandbox", Studio Buds (paired, connected, 74%), MX Keys (paired, 58%), Pixel 9 (a phone: pairing compares 482915)|
 |power-profiles-daemon (`org.freedesktop.UPower.PowerProfiles`)|`isla_power`|balanced, no holds|
 |logind|`isla_logind`|session `isla` of the user on seat0 (Wayland, active), the user's `Display`|
-|UPower, polkit|stock `upower`, `polkitd`|no devices; polkit refuses every action|
+|UPower|stock `upower`|no devices|
+|polkit|`isla_polkit` (`fakes/polkit/`)|refuses every action; no agent until one registers|
 |GameMode (`com.feralinteractive.GameMode`, session bus)|`isla_gamemode`|no games|
 
 Isla's templates add what the stock ones lack: an access point accepts
@@ -286,6 +288,7 @@ $S fake power hold performance com.valvesoftware.Steam "Playing a game"   # prin
 $S fake power release 1
 $S fake session lock                                  # the Lock signal, as loginctl lock-session
 $S fake session idle on; $S fake session active off; $S fake session sleep on
+$S fake session auth on                               # Reboot, PowerOff and Suspend ask the fake polkit first
 $S fake session                                       # the flags and the power, lock and terminate calls made
 $S fake polkit allow org.freedesktop.NetworkManager.network-control
 $S fake gamemode on                                   # a game (/usr/bin/steam, or the EXE given) starts under GameMode
@@ -370,12 +373,54 @@ build` with `--option json-log-path` pointing at a listening socket and
 keep only the realise, copy, builds, build and substitute activities,
 without any line that names a cache's URL.
 
-polkit: the stock template answers `CheckAuthorization` from `fake polkit
-allow` and accepts `RegisterAuthenticationAgent` without doing anything,
-so a polkit agent started in the sandbox registers with the fake and never
-for the real session. It never starts an authentication (that would run
-the real `polkit-agent-helper-1` against PAM), so the polkit dialog is
-tested from a dev fake flow of its own.
+polkit (`fakes/polkit/isla_polkit.py`): `CheckAuthorization` answers from
+`fake polkit allow`; agents register and unregister as with polkitd (one
+per session, a second one refused, an agent gone with its connection,
+`Changed` sent as agents come and go), so an agent started in the sandbox
+registers with the fake and never for the real session. As polkitd's
+GDBus does, it checks the calls' signatures: an object path (`o`) where
+polkitd declares a string is `InvalidArgs`. Isla's agent is isla-system's
+and is off unless `ISLA_POLKIT=1`, so start the sandbox with `--env
+ISLA_POLKIT=1` (and a checkout's `ISLA_SYSTEM_BIN`, above) to try it.
+`fake polkit begin` asks the registered agent as polkitd does
+(`BeginAuthentication` with a fresh cookie) and prints the cookie; `fake
+polkit cancel COOKIE` is polkitd's `CancelAuthentication`; `fake polkit
+restart` plays polkitd restarting (its name goes with every agent and
+request, and comes back a second later); `fake polkit` lists the agents
+and every request with its end: `authorized` once the helper answered for
+its cookie and the agent returned, `denied`, `restarted`, or the agent's
+error. As polkitd 127, `begin` sends the agent only `polkit.subject-pid`
+(`--pid`) and `polkit.caller-pid` (the fake's own); the dialog names the
+subject by the executable the kernel reports for it. `fake session
+display off` clears the user's logind `Display` and `on` sets it back:
+with `fake session active off` and `fake polkit restart` the agent finds
+no display session, and registers once `display on` says it appeared.
+
+The real `polkit-agent-helper-1` never runs in the sandbox: it would check
+the user's real password, and the namespace hides its socket and setuid
+wrapper anyway. `start --with-system-fakes` points
+`ISLA_POLKIT_HELPER` at `fakes/polkit/helper.py`, which speaks the real
+helper's protocol and reports a success to the fake polkitd; isla-system
+takes that variable only inside a sandbox whose system bus is its own.
+Its passwords: `isla-test` succeeds, `isla-otp` asks a verification code
+next (`123456`), `isla-locked` answers with PAM's "The account is locked
+due to 3 failed logins.", `isla-hang` never answers (the agent gives up
+after 60 s), anything else fails after 1 s. `fake polkit pam MODE` picks
+the PAM stack it plays from the next conversation on: `password` (the
+default), `info-first` (a fingerprint line, the password prompt 2 s
+later), `refuse` (the account is locked, before any prompt).
+
+```bash
+$S fake polkit begin org.freedesktop.systemd1.manage-units --pid "$PID"   # the dialog; PID's ancestry names the app
+$S fake polkit begin org.freedesktop.policykit.exec --pid "$PID" \
+  --message "Authentication is needed to run \`/run/current-system/sw/bin/true' as the super user"
+$S fake polkit begin org.example.two --user "$USER" --user root    # two users: the choice shows
+$S fake polkit cancel isla-0123abcd4567
+$S fake polkit pam info-first                                      # PAM speaks before it asks
+$S fake polkit restart                                             # polkitd restarts: the request goes
+$S fake polkit                                                     # agents and requests
+$S qs ipc call isla-polkit status                                  # the dialog's state, never the password
+```
 
 To check that a run left the machine alone, note the host's state before
 and after, read only, outside the sandbox's variables (a shell that sourced
@@ -450,6 +495,10 @@ Esc, Enter, any key but a lone modifier, a click, or the 10 s timeout).
 tools/perf/frame-rate.sh 3 isla-switcher.next:isla-switcher.cancel` times
 its open and close. Both sandboxes share the iGPU: time it while the
 other one is idle, or the numbers drop for reasons of their own.
+The polkit dialog's open and close the same way:
+`WINDOW=polkit@DP-2 tools/perf/frame-rate.sh 3 "fake polkit begin
+org.example.perf:isla-polkit.cancel"` (an action may be an `isla-sandbox
+fake` command).
 
 ## Launcher modes
 

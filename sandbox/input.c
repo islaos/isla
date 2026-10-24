@@ -11,6 +11,8 @@
 //   scroll DY          DY wheel steps, positive is down
 //   key COMBO          e.g. Return, Escape, ctrl+a, super (a tap)
 //   type TEXT          ASCII text on a US keymap
+//   keydown KEY        press KEY and keep it down (the client repeats it),
+//   keyup KEY          until keyup lets it go; a modifier's state is not set
 //   hold [MODS]        keep modifiers down (ctrl, ctrl+shift, ralt for the
 //                      right Alt) for the keys, clicks and drags that follow;
 //                      none (default) lets go
@@ -194,6 +196,22 @@ static const char *hold_mods(char *mods) {
     return NULL;
 }
 
+// Presses (`down`) or releases one key, for a key held down: the client
+// sees a press, then repeats it itself, until the release.
+static const char *key_state(const char *name, int down) {
+    if (!name || !*name)
+        return "usage: keydown|keyup KEY";
+    xkb_keysym_t sym = xkb_keysym_from_name(name, XKB_KEYSYM_NO_FLAGS);
+    if (sym == XKB_KEY_NoSymbol)
+        sym = xkb_keysym_from_name(name, XKB_KEYSYM_CASE_INSENSITIVE);
+    uint32_t code;
+    int shifted;
+    if (sym == XKB_KEY_NoSymbol || find_key(sym, &code, &shifted) < 0)
+        return "unknown key";
+    key_event(code, down);
+    return NULL;
+}
+
 static const char *type_text(const char *text) {
     uint32_t shift = mod_mask(XKB_MOD_NAME_SHIFT), shift_code;
     int shifted;
@@ -276,6 +294,8 @@ static const char *run(char *line) {
         if (!rest || !*rest)
             return "usage: key COMBO";
         return press_combo(rest);
+    } else if (strcmp(cmd, "keydown") == 0 || strcmp(cmd, "keyup") == 0) {
+        return key_state(rest, strcmp(cmd, "keydown") == 0);
     } else if (strcmp(cmd, "type") == 0) {
         return type_text(rest ? rest : "");
     } else if (strcmp(cmd, "hold") == 0) {

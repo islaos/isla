@@ -115,6 +115,21 @@ pub(crate) fn display_session_path(conn: &Connection) -> Result<OwnedObjectPath,
     Ok(manager.call("GetSession", &(id,))?)
 }
 
+/// The user's display session id (polkit's agent registers for it), or
+/// None when logind has none.
+pub fn display_session_id(conn: &Connection) -> Option<String> {
+    let manager = proxy(conn, MANAGER_PATH, MANAGER).ok()?;
+    display_session(conn, &manager).ok()
+}
+
+/// The user's logind object path (`GetUser(uid)`), whose `Display` names
+/// the display session.
+pub fn user_path(conn: &Connection) -> Option<String> {
+    let manager = proxy(conn, MANAGER_PATH, MANAGER).ok()?;
+    let uid = std::fs::metadata("/proc/self").ok()?.uid();
+    manager.call::<_, _, OwnedObjectPath>("GetUser", &(uid,)).ok().map(|p| p.to_string())
+}
+
 /// The user's display session: the User's `Display`, else an active
 /// graphical session on seat0. The island runs as a user service, outside
 /// any session, so GetSessionByPID would find none.

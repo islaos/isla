@@ -1,4 +1,4 @@
-# isla-sandbox logind: dbusmock's logind template with the sandbox user's display session, its lock signals and locked hint as logind keeps them, and Mock methods to lock it, mark it idle or inactive, and announce sleep.
+# isla-sandbox logind: dbusmock's logind template with the sandbox user's display session, its lock signals and locked hint as logind keeps them, and Mock methods to lock it, mark it idle or inactive, announce sleep, and make power actions ask polkit.
 #
 # Loaded by `isla-sandbox start --with-system-fakes` and driven by
 # `isla-sandbox fake session ...`. Suspend, PowerOff, Reboot (and their
@@ -11,7 +11,13 @@
 # id or the caller's ("", "self", "auto": the sandbox's one session), and
 # the paths session/auto and session/self (loginctl's) act on it. The
 # session is the user's `Display`, a Wayland one on seat0, so a logout
-# finds it.
+# finds it; `fake session display off` clears it (`on` sets it back, with
+# PropertiesChanged, as a display session that appears late). With `fake
+# session auth on`, an interactive Suspend, PowerOff or Reboot first asks
+# the fake polkit (its `IslaBegin`: the caller as the subject, logind as
+# the caller) and returns only once that request ends: as logind does when
+# another user is logged in, so the island's countdown waits on its own
+# polkit prompt.
 import json
 import os
 import pwd
@@ -19,8 +25,10 @@ import pwd
 import dbus
 import dbusmock
 from dbusmock import MOCK_IFACE
+from dbusmock.mockobject import loggedmethod
 from dbusmock.templates import logind
 from dbusmock.templates.logind import *  # noqa: F403 (the stock Mock methods and bus names)
+from gi.repository import GLib
 
 SESSION_ID = "isla"
 SESSION = "/org/freedesktop/login1/session/" + SESSION_ID
@@ -32,6 +40,13 @@ SESSION_CALLS = ("Lock", "Unlock", "Terminate", "SetLockedHint")
 # The names that resolve to the session: its id, and the caller's own,
 # which outside a session logind takes as the user's display session.
 SESSION_NAMES = ("", "self", "auto", SESSION_ID)
+POLKIT = ("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
+# What logind asks polkit when another user is logged in, and its message.
+ASKS = {
+    "Reboot": ("org.freedesktop.login1.reboot-multiple-sessions", "reboot the system while other users are logged in"),
+    "PowerOff": ("org.freedesktop.login1.power-off-multiple-sessions", "power off the system while other users are logged in"),
+    "Suspend": ("org.freedesktop.login1.suspend-multiple-sessions", "suspend the system while other users are logged in"),
+}
 
 
 def session_path(name):
@@ -44,6 +59,39 @@ def session_path(name):
 def emit_on_session(name, signal):
     """The session's Lock or Unlock, as logind emits it for (Un)LockSession."""
     dbusmock.get_object(str(session_path(name))).EmitSignal(SESSION_IFACE, signal, "", [])
+
+
+def asking(name):
+    """A power action that, while auth is on, waits for a polkit request of its own."""
+
+    @dbus.service.method(logind.MAIN_IFACE, in_signature="b", sender_keyword="sender", async_callbacks=("ok", "err"))
+    def call(self, interactive, sender=None, ok=None, err=None):
+        if not (getattr(self, "isla_ask_auth", False) and interactive):
+            ok()
+            return
+        action, what = ASKS[name]
+        pid = self.connection.get_object("org.freedesktop.DBus", "/org/freedesktop/DBus").GetConnectionUnixProcessID(sender)
+        polkit = self.connection.get_object(*POLKIT, introspect=False)
+        # As polkitd: the subject is the process asking logind, the caller logind.
+        details = dbus.Dictionary({"polkit.subject-pid": str(pid), "polkit.caller-pid": str(os.getpid())}, signature="ss")
+        message = f"Authentication is required to {what}."
+        cookie = polkit.IslaBegin(action, message, details, dbus.Array([os.getuid()], signature="u"), dbus_interface=MOCK_IFACE)
+
+        def ended():
+            requests = json.loads(polkit.IslaState(dbus_interface=MOCK_IFACE))["requests"]
+            state = next((r["state"] for r in requests if r["cookie"] == cookie), "gone")
+            if state == "pending":
+                return True
+            if state == "authorized":
+                ok()
+            else:
+                err(dbus.exceptions.DBusException("Access denied", name="org.freedesktop.DBus.Error.AccessDenied"))
+            return False
+
+        GLib.timeout_add(200, ended)
+
+    call.__name__ = name
+    return call
 
 
 def load(mock, parameters):
@@ -94,6 +142,24 @@ def load(mock, parameters):
                 ),
             ],
         )
+    # Over the stock ones, which only log.
+    for name in ASKS:
+        mock.methods[logind.MAIN_IFACE][name] = ("b", "", "", loggedmethod(mock, asking(name)))
+
+
+@dbus.service.method(MOCK_IFACE, in_signature="b", out_signature="")
+def IslaAskAuth(self, on):
+    """Whether interactive power actions first ask polkit (`fake session auth on|off`)."""
+    self.isla_ask_auth = on
+
+
+@dbus.service.method(MOCK_IFACE, in_signature="b", out_signature="")
+def IslaDisplay(self, on):
+    """Sets or clears the user's `Display` (with its PropertiesChanged): a display session that appears late."""
+    uid = os.getuid()
+    value = (SESSION_ID, dbus.ObjectPath(SESSION)) if on else ("", dbus.ObjectPath("/"))
+    user = dbusmock.get_object(f"/org/freedesktop/login1/user/{uid}")
+    user.Set("org.freedesktop.login1.User", "Display", dbus.Struct(value, signature="so"))
 
 
 @dbus.service.method(MOCK_IFACE, in_signature="b", out_signature="")

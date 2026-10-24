@@ -174,4 +174,6 @@ QtObject {
     // a region.
     readonly property string eyedropper: String.fromCodePoint(0xF020A)
     readonly property string textRecognition: String.fromCodePoint(0xF113D)
+    // The polkit dialog (polkit/): an app asks for administrator rights.
+    readonly property string shieldLock: String.fromCodePoint(0xF099D)
 }

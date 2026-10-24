@@ -4,7 +4,8 @@
 # Usage: ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/frame-rate.sh [ROUNDS] [ACTION...]
 #   ACTION is a pair of IPC calls, there:back, each `fn` or `fn=arg` on
 #   the `isla` target (openControl=network:toggleControl), or
-#   `target.fn[=arg]` on another (isladevbt.pair=K380:isladevbt.answer=0) (default
+#   `target.fn[=arg]` on another (isladevbt.pair=K380:isladevbt.answer=0),
+#   or an `isla-sandbox fake` command (fake polkit begin ACTION) (default
 #   toggleHome:toggleHome, the hub opening and closing, and
 #   glanceNext:glancePrev, a page to the next glance and back; a running
 #   timer gives the carousel that second glance). Each call is measured on
@@ -32,8 +33,15 @@ actions=("$@")
 [ ${#actions[@]} -gt 0 ] || actions=(toggleHome:toggleHome glanceNext:glancePrev)
 monitor=${MONITOR:-DP-2}
 sb() { ${ISLA_SANDBOX_BIN:-isla-sandbox} -s "$sandbox" "$@"; }
-# One IPC call: `fn` or `fn=arg` on `isla`, `target.fn[=arg]` on another.
+# One IPC call: `fn` or `fn=arg` on `isla`, `target.fn[=arg]` on another;
+# or `fake ...`, an isla-sandbox fake command (`fake polkit begin ACTION`).
 isla() {
+  if [[ $1 == "fake "* ]]; then
+    local words
+    read -ra words <<<"$1"
+    sb "${words[@]}"
+    return
+  fi
   local target=isla fn=${1%%=*}
   [[ $fn == *.* ]] && target=${fn%%.*} fn=${fn#*.}
   if [[ $1 == *=* ]]; then sb qs ipc call "$target" "$fn" "${1#*=}"; else sb qs ipc call "$target" "$fn"; fi

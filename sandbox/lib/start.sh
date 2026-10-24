@@ -92,9 +92,10 @@ write_env() {
   # nothing the sandbox runs (Quickshell's PowerProfiles, UPower and BlueZ,
   # isla-system's session actions and holds) finds a system bus. In the
   # namespace /run/dbus leads to the same place, for whatever ignores or
-  # drops the variable.
+  # drops the variable. With the fakes, isla-system's polkit agent runs the
+  # fake helper they wrote.
   if [ "$start_with_fakes" = 1 ]; then
-    printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/system_bus_socket"
+    printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/system_bus_socket" "ISLA_POLKIT_HELPER=$dir/polkit-helper"
   else
     printf '%s\0' "DBUS_SYSTEM_BUS_ADDRESS=unix:path=$dir/r/no_system_bus"
   fi

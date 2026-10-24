@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -50,6 +50,7 @@ import qs.notifications
 import qs.dev
 import qs.glances.system
 import qs.pill
+import qs.polkit
 import qs.scrim
 import qs.services.bluetooth
 import qs.services.display
@@ -57,6 +58,7 @@ import qs.services.island
 import qs.services.keyboard
 import qs.services.monitors
 import qs.services.palette
+import qs.services.polkit
 import qs.services.power
 import qs.services.tools
 import qs.switcher
@@ -155,6 +157,20 @@ ShellRoot {
     }
 
     SwitcherIpc {}
+
+    // The polkit dialog (modules.isla.polkit.enable), centred on the
+    // focused monitor over every monitor's scrim.
+    LazyLoader {
+        active: Polkit.enabled
+
+        Variants {
+            model: Quickshell.screens
+
+            delegate: PolkitWindow {}
+        }
+    }
+
+    PolkitIpc {}
 
     IslaIpc {
         windows: islands

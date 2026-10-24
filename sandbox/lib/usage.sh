@@ -31,8 +31,9 @@ Commands:
                          signs out when the access token expires (< 1 h)
       --with-system-fakes
                          a private system bus with fake NetworkManager,
-                         BlueZ, UPower, power profiles, logind and polkit;
-                         without it the sandbox has no system bus
+                         BlueZ, UPower, power profiles, logind and polkit
+                         (with a fake polkit agent helper); without it the
+                         sandbox has no system bus
       --with-audio       a private PipeWire with two null sinks (Studio
                          speakers, Headset) and a null source (Desk
                          microphone); implies --with-system-fakes
@@ -66,6 +67,7 @@ Commands:
                          follow: ctrl, ctrl+shift; none (default) lets go
   scroll DY              scroll DY wheel steps, positive is down
   key COMBO              tap a key: Return, Escape, ctrl+a, super
+  keydown|keyup KEY      hold a key down (the client repeats it) and let go
   type TEXT              type ASCII TEXT on the virtual keyboard
   log                    print the Quickshell log path
   fake AREA ...          drive the fakes: wifi, wired, bt, power, session,

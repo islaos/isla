@@ -2,7 +2,7 @@
 name = "isla-system"
 version = "0.1.0"
 edition = "2024"
-description = "System helper for the Isla island shell: the BlueZ pairing agent, session actions, power profile holds, GameMode, camera holders, the System glance sampler, Tailscale and the NixOS switch listener"
+description = "System helper for the Isla island shell: the BlueZ pairing agent, the polkit agent, session actions, power profile holds, GameMode, camera holders, the System glance sampler, Tailscale and the NixOS switch listener"
 license = "MIT"
 publish = false
 
@@ -14,6 +14,7 @@ futures-lite = "2"
 libc = "0.2"
 serde_json = "1"
 zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+zeroize = "1"
 
 [profile.release]
 lto = "thin"

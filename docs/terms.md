@@ -227,6 +227,20 @@ not "Pin Expanded Pill"), except the product names.
 |Could not pick a color; Could not read text|a screen tool that failed (not one cancelled with Escape, nor ended by another screenshot)|
 |Another screen tool is running|a screen tool asked for from the launcher while the other one runs: the launcher closes and nothing starts|
 
+## Authentication
+
+|Term|Use|
+|---|---|
+|{program} wants to {what}|the polkit dialog's title: the requesting program's file name as the kernel reports it (pkexec's request names the shell that ran it: "zsh wants to run ..."), and polkit's message without its "Authentication is required to"; polkit's message itself when it has another shape or no program is known|
+|{program} (as {tool})|a multi-call binary (coreutils, busybox, toybox, uutils) in the title and Details: "coreutils (as sleep)"; the tool alone never names it|
+|Started from {app}. Type your password to allow it.|the line under the title; "Started from" only when a window's process is in the program's ancestry: {app} is that window's desktop entry name when the entry runs that very program (resolved paths), else the program's file name|
+|Details; Action, Program, Process, Identity|the link and the block it opens; Program is the executable's path, a Nix store path without its hash ("coreutils-9.5/bin/coreutils"); Process reads "pid {pid}, from {program}" ("Unknown" without a pid), Identity "{full name} ({login}), you"|
+|Authenticate, Cancel, Close|the polkit dialog's buttons (Authenticate works once the password is asked for and shows the loading bar while it is checked; Close replaces Cancel when the request already failed); screen readers name the dialog "Authentication" and the bar "Checking"|
+|Authenticate as|the user choice when more than one user may answer; "{login} (you)" for the island's own user|
+|Password|the field's placeholder; PAM's own prompt (a verification code) when it asks something else|
+|Type your password to allow it.; That password did not work.; Could not check the password. Try again.|the dialog's errors: an empty Authenticate, a wrong password (PAM's own words follow it, a count of tries left only when PAM gives one), the helper refusing the answer|
+|The password check could not start.; The password check stopped answering.|a request that failed before any password (PAM's own words instead when it gave some, such as a locked account); the dialog stays until Close, and the next request waits behind it|
+
 ## Settings rows
 
 |Title|Subtitle or options|

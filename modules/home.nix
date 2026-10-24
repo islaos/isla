@@ -184,7 +184,8 @@ let
   # The system helper (../shell/services/core/IslaSystem.qml): the BlueZ
   # pairing agent, BlueZ's default one when bluetooth.defaultAgent is on,
   # else a plain agent (packages/isla-system/PROTOCOL.md, "Registration"),
-  # and the System glance's sampler, which runs only while the glance shows.
+  # the polkit agent with polkit.enable ("Polkit"), and the System glance's
+  # sampler, which runs only while the glance shows.
   islaSystem = pkgs.callPackage ../packages/isla-system { };
   # Isla's C++ QML modules outside Quickshell (Isla.Graph, the System
   # glance's graphs), on the shell's QML import path (packages/isla-native
@@ -264,6 +265,12 @@ in
       Isla's pairing agent as BlueZ's default (ISLA_BT_DEFAULT_AGENT=1):
       incoming pairings and service authorizations ask the island. Off
       while Noctalia holds the default agent: bluetoothd takes one'';
+    polkit.enable = lib.mkEnableOption ''
+      Isla's polkit authentication agent: isla-system registers it for the
+      display session and the island asks for the password in a dialog
+      centred over the dimmed desktop. Off while Noctalia's agent answers:
+      polkit takes one agent per session, so this also turns Noctalia's off
+      (`shell.polkit_agent`)'';
   };
 
   config = lib.mkIf cfg.enable {
@@ -475,6 +482,8 @@ in
       notification.enable_daemon = false;
       # Isla draws the wallpaper itself (wallpaper.enable).
       wallpaper.enabled = lib.mkIf cfg.wallpaper.enable false;
+      # Isla answers polkit itself (polkit.enable): one agent per session.
+      shell.polkit_agent = lib.mkIf cfg.polkit.enable (lib.mkForce false);
     };
 
     # The island shell: an Apple Dynamic Island style pill at the top center
@@ -554,6 +563,7 @@ in
     ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
     # Clipboard and privacy shows whether the Nix option keeps copies.
     ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"
+    ++ lib.optional cfg.polkit.enable "ISLA_POLKIT=1"
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and

@@ -10,8 +10,11 @@
 #           | remove NAME | agents
 #   fake power [get] | set PROFILE | hold PROFILE APP_ID [REASON] | release COOKIE
 #   fake session [get] | lock | unlock | idle on|off | active on|off | locked-hint on|off
-#           | sleep on|off
-#   fake polkit allow ACTION... | allow-all on|off
+#           | sleep on|off | auth on|off | display on|off
+#           (auth: power actions ask the fake polkit first; display: the user's Display, a session appearing late)
+#   fake polkit [list] | allow ACTION... | allow-all on|off | cancel COOKIE | restart
+#           | pam password|info-first|refuse
+#           | begin ACTION [--message M] [--pid PID] [--user NAME]...
 #   fake gamemode [list] | on [EXE] | off    (EXE defaults to /usr/bin/steam; on the session bus)
 #   fake wait    (start uses it: waits until every fake owns its bus name)
 # Refuses to run unless DBUS_SYSTEM_BUS_ADDRESS is a sandbox's own bus, and
@@ -19,6 +22,7 @@
 import argparse
 import json
 import os
+import pwd
 import sys
 import time
 
@@ -120,7 +124,21 @@ def session(bus, args):
         login.IslaSetSession(SESSION_FLAGS[args.action], on_off(args.name))
     elif args.action == "sleep":
         login.IslaPrepareForSleep(on_off(args.name))
+    elif args.action == "auth":
+        login.IslaAskAuth(on_off(args.name))
+    elif args.action == "display":
+        login.IslaDisplay(on_off(args.name))
     print_json(login.IslaState())
+
+
+def polkit_begin(authority, args):
+    """polkitd 127 sends the agent only two details: the subject's pid and
+    the caller's (here this process, as a mechanism asking polkitd would be)."""
+    details = {"polkit.caller-pid": str(os.getpid())}
+    if args.pid:
+        details["polkit.subject-pid"] = str(args.pid)
+    uids = [pwd.getpwnam(u).pw_uid for u in args.user] or [os.getuid()]
+    print(authority.IslaBegin(args.name, args.message, dbus.Dictionary(details, signature="ss"), dbus.Array(uids, signature="u")))
 
 
 def polkit(bus, args):
@@ -129,8 +147,26 @@ def polkit(bus, args):
         authority.SetAllowed(dbus.Array([args.name, *args.rest], signature="s"))
     elif args.action == "allow-all":
         authority.AllowUnknown(on_off(args.name))
+    elif args.action == "begin" and args.name:
+        polkit_begin(authority, args)
+    elif args.action == "cancel" and args.name:
+        authority.IslaCancel(args.name)
+    elif args.action == "restart":
+        authority.IslaRestart()
+    elif args.action == "pam" and args.name in ("password", "info-first", "refuse"):
+        polkit_pam(args.name)
+    elif args.action == "list":
+        print(json.dumps(json.loads(authority.IslaState()), indent=1))
     else:
-        sys.exit("fake: polkit allow ACTION... | allow-all on|off")
+        sys.exit("fake: polkit [list] | allow ACTION... | allow-all on|off | begin ACTION [...] | cancel COOKIE | restart | pam MODE")
+
+
+def polkit_pam(stack):
+    """The PAM stack the fake helper plays from now on (fakes/polkit/helper.py)."""
+    socket = os.environ["DBUS_SYSTEM_BUS_ADDRESS"].removeprefix("unix:path=")
+    sandbox = os.path.dirname(os.path.dirname(socket))
+    with open(os.path.join(sandbox, "polkit-helper.mode"), "w", encoding="utf-8") as f:
+        f.write(stack + "\n")
 
 
 def gamemode(_bus, args):
@@ -177,6 +213,9 @@ def parser():
     p.add_argument("--code", type=int, default=-1)
     p.add_argument("--io", default="")
     p.add_argument("--legacy", action="store_true")
+    p.add_argument("--message", default="Authentication is required to restart 'bluetooth.service'.")
+    p.add_argument("--pid", type=int, default=0)
+    p.add_argument("--user", action="append", default=[])
     return p
 
 

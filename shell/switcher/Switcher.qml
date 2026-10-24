@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import qs.services.bluetooth
+import qs.services.polkit
 import qs.services.power
 import qs.services.state
 import qs.services.system
@@ -77,9 +78,10 @@ Singleton {
     // A pairing card or the session countdown is modal (it dims the
     // monitor and may hold the island's focus grab, which the switcher's
     // own grab would end, and that declines the pairing or cancels the
-    // countdown): the switcher neither arms nor shows while one is up.
+    // countdown), and so is a polkit request: the switcher neither arms
+    // nor shows while one is up, and one arriving ends it (below).
     function blocked() {
-        return Pairing.current !== null || Session.action !== "";
+        return Pairing.current !== null || Session.action !== "" || Polkit.current !== null;
     }
 
     function arm(delta) {
@@ -178,6 +180,15 @@ Singleton {
             commit();
         else if (name === "cancel")
             cancel();
+    }
+
+    Connections {
+        target: Polkit
+
+        function onCurrentChanged() {
+            if (Polkit.current !== null)
+                root.cancel();
+        }
     }
 
     Connections {

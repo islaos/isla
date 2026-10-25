@@ -1,5 +1,5 @@
 //! The thumbnail work queue and its low priority worker threads, which
-//! emit one `thumb` event per finished request.
+//! emit one `thumb` event per finished (or dropped) request.
 
 use std::collections::{HashSet, VecDeque};
 use std::path::{Path, PathBuf};
@@ -13,6 +13,10 @@ use super::generate::make;
 
 /// Workers making thumbnails in parallel.
 const WORKERS: usize = 3;
+/// Jobs waiting at most. Past it the oldest are dropped (a folder scrolled
+/// past long ago), each with a `dropped` event so the island asks again
+/// if it shows that file again.
+const MAX_WAITING: usize = 256;
 
 /// Pending work. `queued` holds every (path, size) waiting or in progress,
 /// so asking again for one of them adds nothing: its event is coming.
@@ -51,8 +55,20 @@ impl Queue {
                 state.jobs.push_back((path, size));
             }
         }
+        let excess = state.jobs.len().saturating_sub(MAX_WAITING);
+        let dropped: Vec<_> = state.jobs.drain(..excess).collect();
+        for job in &dropped {
+            state.queued.remove(job);
+        }
         drop(state);
         self.wake.notify_all();
+        for (path, size) in dropped {
+            let path = path.to_string_lossy();
+            crate::proto::event(
+                "thumb",
+                json!({"path": path, "size": size.dir(), "thumb": "", "dropped": true}),
+            );
+        }
     }
 
     fn pop(&self) -> (PathBuf, Size) {

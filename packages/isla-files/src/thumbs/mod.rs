@@ -9,12 +9,14 @@
 //!
 //! Layout: `cache` names and validates cached files, `queue` runs the
 //! workers, `generate` makes one thumbnail, `render` decodes images,
-//! `tools` drives ffmpeg and pdftoppm, `write` encodes and stores PNGs.
+//! `tools` drives ffmpeg and pdftoppm, `sandbox` runs them confined,
+//! `write` encodes and stores PNGs.
 
 mod cache;
 mod generate;
 mod queue;
 mod render;
+mod sandbox;
 mod tools;
 mod write;
 
@@ -28,6 +30,7 @@ use serde_json::json;
 use crate::proto::{Handled, Req};
 
 pub use cache::{cached, uri_for};
+pub use sandbox::jail_main;
 
 /// The spec's size buckets.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]

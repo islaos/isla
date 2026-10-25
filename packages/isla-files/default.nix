@@ -6,7 +6,9 @@
 # video thumbnails (ffmpeg), PDF thumbnails (pdftoppm), the Wayland
 # clipboard (wl-copy) and scanner discovery (avahi-browse). Those come with
 # the package; systemd-run (launching apps in their own scope) is the
-# system's.
+# system's. The thumbnail tools parse untrusted files, so they run in
+# bubblewrap (also on its PATH), jailed by isla-files itself
+# (src/thumbs/sandbox/).
 #
 # It also ships the desktop integration (bus/): the xdg-desktop-portal
 # FileChooser backend `isla.portal`, D-Bus activation files for it and for
@@ -20,6 +22,7 @@
   libarchive,
   ffmpeg-headless,
   poppler-utils,
+  bubblewrap,
   wl-clipboard,
   avahi,
 }:
@@ -52,6 +55,7 @@ rustPlatform.buildRustPackage {
         lib.makeBinPath [
           ffmpeg-headless
           poppler-utils
+          bubblewrap
           wl-clipboard
           avahi
         ]

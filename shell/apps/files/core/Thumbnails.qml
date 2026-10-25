@@ -49,12 +49,15 @@ Scope {
         return thumbs[entry.path + "|" + entry.mtime] !== undefined;
     }
 
-    // A `thumb` event: the core made the thumbnail of `message.path`.
+    // A `thumb` event: the core made the thumbnail of `message.path`, or
+    // dropped the request (its queue was full): then nothing is settled,
+    // and the bump lets a tile still showing that file ask again.
     function arrived(message) {
         const queued = thumbQueue[message.path];
         const key = queued ? queued.key : message.path;
         delete thumbQueue[message.path];
-        thumbs[key] = message.thumb;
+        if (!message.dropped)
+            thumbs[key] = message.thumb;
         thumbBump.restart();
     }
 

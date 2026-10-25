@@ -4,7 +4,8 @@
 //! also serves other apps on the session bus (bus/).
 //!
 //! `isla-files open [PATH|URI...]` and `isla-files wake NAME` are the
-//! command lines of the desktop entry and the D-Bus activation files.
+//! command lines of the desktop entry and the D-Bus activation files;
+//! `isla-files jail TOOL ARGS...` is the thumbnail sandbox's (thumbs/).
 
 mod bus;
 mod entry;
@@ -25,6 +26,11 @@ const HANDLERS: &[fn(Req) -> Handled] =
     &[fs::handle, thumbs::handle, search::handle, preview::handle, print::handle, scan::handle, bus::handle];
 
 fn main() {
+    // Before anything else: inside bubblewrap, the thumbnail tools' jail.
+    let raw: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
+    if raw.first().is_some_and(|command| command == "jail") {
+        thumbs::jail_main(&raw[1..]);
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     if let Some(command) = args.first() {
         let run = match command.as_str() {

@@ -38,3 +38,9 @@ jobs:
         run: nix build -L .#checks.x86_64-linux.isla-native-wallpaper
       - name: Wallpaper player fuzz pass
         run: nix build -L .#checks.x86_64-linux.isla-wallpaper-player-fuzz
+      # Ubuntu's AppArmor refuses unprivileged user namespaces, which the
+      # check's bubblewrap needs inside the build.
+      - name: Isla Files thumbnail sandbox tests
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          nix build -L .#checks.x86_64-linux.isla-files-sandbox

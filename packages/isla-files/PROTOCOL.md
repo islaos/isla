@@ -180,7 +180,57 @@ folders, symlinks as symlinks, modes and mtimes, to a hidden temp file in
 Each path then gets `{"event": "thumb", "path", "size", "thumb"}` with the
 PNG path, or `"thumb": ""` if none can be made (SVG included: QML draws SVG
 itself). Requests are queued; asking again for a queued path does not
-duplicate work.
+duplicate work. At most 256 wait: past that the oldest are dropped, each
+with `{"event": "thumb", "path", "size", "thumb": "", "dropped": true}`,
+which settles nothing (ask again to get it).
+
+The tools that parse a file for its thumbnail (`ffmpeg`, `ffprobe`,
+`pdftoppm`) never run as the user does. Each runs in bubblewrap, the video
+wallpaper player's profile (`--unshare-all --die-with-parent --new-session
+--cap-drop ALL --clearenv`, only `/nix/store`, a private `/dev` and `/proc`,
+and for `pdftoppm` the system's `/etc/fonts` from the store): no home, no
+`/run/user`, no `/tmp`, no network, Wayland or D-Bus. With a systemd user
+manager, bubblewrap starts in the player's scope (`systemd-run --user
+--scope --expand-environment=no -p MemoryMax=1G -p MemorySwapMax=0 -p
+CPUQuota=200% -p TasksMax=64`; the flag keeps systemd-run from filling
+`$VAR` in the tool's arguments), so the tool's memory and tasks never
+count against the island; the probe, its 1 to 15 minute backoff and the
+fallback (bubblewrap alone, logged, in an isla-sandbox or without a user
+manager; the jail's 3 GiB address space cap is then the only memory cap,
+charged to the island) are the player's (`src/thumbs/sandbox/scope.rs`).
+The file is opened by the core
+(symlinks resolved, then the name checked with `fstatat(AT_SYMLINK_NOFOLLOW)`
+as a regular file, opened with `O_NOFOLLOW` and compared by device and
+inode) and inherited read only on fd 3; ffmpeg reads it with
+`-protocol_whitelist fd` and a demuxer and decoder allowlist per use
+(`src/thumbs/tools.rs`). The output comes back through a pipe on fd 5,
+capped at 16 MiB, and is decoded only within the bucket's size. A file's
+runs (ffprobe, then ffmpeg) share one 15 s budget, and none starts with
+less than 2 s of it left: a budget spent by a tool that ran is the file's
+doing, a fail marker, so a hostile file never runs again on every visit.
+The jail also refuses to run without a user namespace of its own (a
+setuid bubblewrap leaves the host's identity `uid_map`, where
+`RLIMIT_NPROC` would count all of the user's tasks).
+
+Inside, `isla-files jail` (this binary, bound at `/jail`) runs first, as
+the player does in its own `main`: Landlock (ABI 3 or newer; no writes but
+to device nodes, so fd 3 cannot be reopened writable through
+`/proc/self/fd`; no exec but of the tool and its ELF interpreter, which
+can still map another program itself, in the same jail; ABI 6 also scopes
+abstract sockets and signals), limits (30 s of processor time, 1 GiB of
+data, 3 GiB of address space, shared mappings included, 64 tasks, no
+real-time priority, no file writes, no core), and the player's seccomp
+denylist plus System V shared memory, `chmod`, `chown`, `utimes`, xattr
+removal and the inode flag and fs-verity ioctls (a read only fd still lets
+its owner change those). `execve` is denied; `execveat` passes only with
+the jail's tool fd and `AT_EMPTY_PATH`, which the jail's own exec uses
+(an absolute path ignores the fd, so Landlock is what limits the
+program). Then it writes `J` on fd 4 (close on exec) and execs the tool.
+The core uses a tool's output only after that `J`: without bubblewrap,
+user namespaces or Landlock there is no thumbnail and no fail marker,
+never an unsandboxed run. Tools are taken from `PATH` only where they
+resolve into the Nix store. The check `isla-files-sandbox` runs hostile
+stubs through all of it (`src/thumbs/sandbox/tests.rs`).
 
 ## Search, recents
 

@@ -99,7 +99,8 @@ intent back.
 - **Thumbnails** follow the freedesktop spec in `$XDG_CACHE_HOME/thumbnails`
   (`large` 256 px, `x-large` 512 px; PNG with `Thumb::URI`/`Thumb::MTime`),
   so Nautilus and Isla share them. Images natively (`image` crate), video
-  through `ffmpeg`, PDF through `pdftoppm`; failures go to `fail/isla-files`.
+  through `ffmpeg`, PDF through `pdftoppm`, both sandboxed (PROTOCOL.md,
+  "Thumbnails"); failures go to `fail/isla-files`.
 - **Trash** follows the freedesktop trash spec: home trash for the home
   file system, `$topdir/.Trash/$uid` (sticky, not a symlink) or
   `$topdir/.Trash-$uid` elsewhere. Restore, delete forever, empty.
@@ -131,8 +132,8 @@ intent back.
 
 - `quickshell` is built with `qt6.qtmultimedia` (Quick Look video/audio).
 - The `quickshell` unit's PATH gains `isla-files`; the package wraps the
-  core with `ffmpeg-headless`, `poppler-utils`, `wl-clipboard` and `avahi`
-  and links libarchive.
+  core with `ffmpeg-headless`, `poppler-utils`, `bubblewrap`,
+  `wl-clipboard` and `avahi` and links libarchive.
 - Super+E opens Files. Under Hyprland, Files is the folder handler
   (`xdg.mimeApps`), and `xdg.portal` adds the package and prefers `isla`
   for FileChooser (x-d-p reads both at start: relogin or restart

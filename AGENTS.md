@@ -109,7 +109,9 @@ import; anything else needs one.
   test the same way, and `checks.x86_64-linux.isla-native-wallpaper`
   Isla.Wallpaper's FenceWait test. `checks.x86_64-linux.isla-wallpaper-player-fuzz` is a
   libFuzzer pass (fixed seed and run count) over the wallpaper player's
-  packet checks and packet handling.
+  packet checks and packet handling. `checks.x86_64-linux.isla-files-sandbox`
+  is `isla-files` with its ignored tests on: the thumbnail tools' sandbox
+  against a hostile stub, and video and PDF thumbnails through it.
 
 ## Testing
 
@@ -145,7 +147,7 @@ CI. The repo is private, so the page never links to code or GitHub.
 
 `nix run .#quality` runs every gate; CI (`.github/workflows/quality.yml`) runs
 it, plus a `nix fmt` check and builds of `checks.x86_64-linux.isla-native-emoji`,
-`isla-native-wave`, `isla-native-wallpaper` and `isla-wallpaper-player-fuzz` (which `nix flake check --no-build` skips), on pushes to `main` and `ci/*`
+`isla-native-wave`, `isla-native-wallpaper`, `isla-wallpaper-player-fuzz` and `isla-files-sandbox` (which `nix flake check --no-build` skips), on pushes to `main` and `ci/*`
 branches and on pull requests to `main`. The pre-commit hook runs nixfmt and
 `quality --fast` (everything but qmllint and clippy). The checker in
 `scripts/quality` is shared with other repos; only `.quality.toml` differs.

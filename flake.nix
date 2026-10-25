@@ -203,6 +203,25 @@
           # Isla's intake machines, fixed seed and run count (about a
           # minute); its log is the output.
           isla-wallpaper-player-fuzz = self.packages.${system}.isla-wallpaper-player.fuzz;
+          # isla-files' thumbnail sandbox (src/thumbs/sandbox/): hostile stub
+          # tools' escapes, exec and memory and thread bombs all fail, a run
+          # the jail never confirmed is refused, and mp4, webm, mkv and PDF
+          # thumbnails come out through bubblewrap, Landlock and seccomp. They
+          # need user namespaces in the build, so the package's own build
+          # skips them (#[ignore]).
+          isla-files-sandbox = self.packages.${system}.isla-files.overrideAttrs (old: {
+            pname = "isla-files-sandbox-check";
+            nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [
+              pkgs.bubblewrap
+              pkgs.ffmpeg-headless
+              pkgs.poppler-utils
+              pkgs.python3
+            ];
+            checkFlags = (old.checkFlags or [ ]) ++ [
+              "--include-ignored"
+              "thumbs::"
+            ];
+          });
         }
       );
 

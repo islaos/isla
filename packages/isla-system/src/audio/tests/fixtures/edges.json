@@ -1,0 +1,86 @@
+[
+  {
+    "input": "",
+    "expected": {
+      "cards": [],
+      "rate": 0
+    }
+  },
+  {
+    "input": "not json",
+    "expected": {
+      "cards": [],
+      "rate": 0
+    }
+  },
+  {
+    "input": "{}",
+    "expected": {
+      "cards": [],
+      "rate": 0
+    }
+  },
+  {
+    "input": "null",
+    "expected": {
+      "cards": [],
+      "rate": 0
+    }
+  },
+  {
+    "input": "[]",
+    "expected": {
+      "cards": [],
+      "rate": 0
+    }
+  },
+  {
+    "input": "[{\"id\":1,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\",\"device.description\":\"\",\"device.nick\":\"Nick\"},\"params\":{\"EnumProfile\":[{\"index\":0,\"name\":\"off\",\"description\":\"Off\",\"available\":\"yes\"},{\"index\":1,\"name\":\"a\",\"description\":\"\",\"available\":\"no\"},{\"index\":2,\"name\":\"\",\"available\":\"unknown\"},{\"index\":3,\"name\":\"b\",\"description\":\"B\",\"available\":\"no\"}],\"Profile\":[{\"index\":1}]}}},{\"id\":2,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\",\"device.name\":\"only.name\"},\"params\":{\"EnumProfile\":[{\"index\":0,\"available\":\"no\"}]}}},{\"id\":3,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\"},\"params\":{\"EnumProfile\":[{\"index\":5,\"name\":\"x\",\"available\":\"no\"}],\"Profile\":[{\"index\":5}]}}},{\"id\":4,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\",\"device.description\":\"Null params\"},\"params\":null}},{\"id\":5,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\",\"device.description\":\"No current\"},\"params\":{\"EnumProfile\":[{\"index\":7,\"description\":\"Seven\"}],\"Profile\":[]}}},{\"id\":6,\"type\":\"PipeWire:Interface:Device\",\"info\":{\"props\":{\"media.class\":\"Video/Device\"},\"params\":{\"EnumProfile\":[{\"index\":0}]}}},{\"id\":7,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"props\":{\"media.class\":\"Audio/Device\"},\"params\":{\"EnumProfile\":[{\"index\":0}]}}},{\"id\":8,\"type\":\"PipeWire:Interface:Device\"},{\"id\":10,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Source\"},\"params\":{\"Format\":[{\"rate\":96000}]}}},{\"id\":11,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"idle\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[{\"rate\":88200}]}}},{\"id\":12,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[]}}},{\"id\":13,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[{\"rate\":0}]}}},{\"id\":14,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":null}},{\"id\":15,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[{\"rate\":\"48000\"}]}}},{\"id\":16,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[{\"rate\":44100}]}}},{\"id\":17,\"type\":\"PipeWire:Interface:Node\",\"info\":{\"state\":\"running\",\"props\":{\"media.class\":\"Audio/Sink\"},\"params\":{\"Format\":[{\"rate\":192000}]}}}]",
+    "expected": {
+      "cards": [
+        {
+          "id": 1,
+          "description": "Nick",
+          "profiles": [
+            {
+              "index": 0,
+              "description": "Off"
+            },
+            {
+              "index": 1,
+              "description": "a"
+            },
+            {
+              "index": 2,
+              "description": "Profile 2"
+            }
+          ],
+          "current": 1
+        },
+        {
+          "id": 3,
+          "description": "Sound card",
+          "profiles": [
+            {
+              "index": 5,
+              "description": "x"
+            }
+          ],
+          "current": 5
+        },
+        {
+          "id": 5,
+          "description": "No current",
+          "profiles": [
+            {
+              "index": 7,
+              "description": "Seven"
+            }
+          ],
+          "current": -1
+        }
+      ],
+      "rate": 44100
+    }
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "cards": [
+    {
+      "id": 80,
+      "description": "GA104 High Definition Audio Controller",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 1,
+          "description": "Digital Stereo (HDMI) Output"
+        },
+        {
+          "index": 2,
+          "description": "Digital Stereo (HDMI 2) Output"
+        },
+        {
+          "index": 9,
+          "description": "Pro Audio"
+        }
+      ],
+      "current": 2
+    },
+    {
+      "id": 78,
+      "description": "USB Microphone",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 1,
+          "description": "Analog Stereo Input"
+        },
+        {
+          "index": 2,
+          "description": "Digital Stereo (IEC958) Input"
+        },
+        {
+          "index": 3,
+          "description": "Pro Audio"
+        }
+      ],
+      "current": 1
+    },
+    {
+      "id": 65,
+      "description": "Wireless Headset - Wireless Mode",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 1,
+          "description": "Analog Stereo Output + Mono Input"
+        },
+        {
+          "index": 2,
+          "description": "Analog Stereo Output"
+        },
+        {
+          "index": 3,
+          "description": "Digital Stereo (IEC958) Output + Mono Input"
+        },
+        {
+          "index": 4,
+          "description": "Digital Stereo (IEC958) Output"
+        },
+        {
+          "index": 5,
+          "description": "Pro Audio"
+        },
+        {
+          "index": 6,
+          "description": "Mono Input"
+        }
+      ],
+      "current": 1
+    },
+    {
+      "id": 77,
+      "description": "Built-in Audio",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 11,
+          "description": "Digital Stereo (IEC958) Output + Analog Stereo Input"
+        },
+        {
+          "index": 12,
+          "description": "Digital Stereo (IEC958) Output"
+        },
+        {
+          "index": 30,
+          "description": "Pro Audio"
+        }
+      ],
+      "current": 11
+    },
+    {
+      "id": 94,
+      "description": "USB Webcam",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 1,
+          "description": "Analog Stereo Input"
+        },
+        {
+          "index": 2,
+          "description": "Digital Stereo (IEC958) Input"
+        },
+        {
+          "index": 3,
+          "description": "Pro Audio"
+        }
+      ],
+      "current": 1
+    },
+    {
+      "id": 102,
+      "description": "Bluetooth Earbuds",
+      "profiles": [
+        {
+          "index": 0,
+          "description": "Off"
+        },
+        {
+          "index": 131073,
+          "description": "High Fidelity Playback (A2DP Sink, codec SBC)"
+        },
+        {
+          "index": 131074,
+          "description": "High Fidelity Playback (A2DP Sink, codec SBC-XQ)"
+        },
+        {
+          "index": 131076,
+          "description": "High Fidelity Playback (A2DP Sink, codec AAC)"
+        }
+      ],
+      "current": 131076
+    }
+  ],
+  "rate": 48000
+}

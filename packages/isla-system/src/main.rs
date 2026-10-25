@@ -7,8 +7,9 @@
 //! (`camera` events), the System glance's sampler (`sample` events while
 //! watched), Tailscale through tailscaled's LocalAPI (`tailscale` events
 //! while watched), the Wallhaven browser (searches, thumbnails and
-//! downloads through curl, the API key in the keyring) and the NixOS switch
-//! listener (`switch` events). JSON requests on stdin, one per line,
+//! downloads through curl, the API key in the keyring), the NixOS switch
+//! listener (`switch` events) and the Sound page's cards (pw-dump parsed
+//! here, `audioCards`). JSON requests on stdin, one per line,
 //! replies and events on stdout (PROTOCOL.md). Each area is a module with
 //! its own `handle`.
 //!
@@ -16,7 +17,8 @@
 //! `ISLA_POLKIT=1` serves the polkit agent; `ISLA_SYSTEM_FAKE=1` samples a
 //! synthetic machine, `ISLA_SYSTEM_GPU=0` hides the GPU;
 //! `ISLA_TAILSCALE_SOCKET` and `ISLA_SWITCH_SOCKET` move the two sockets;
-//! `ISLA_SYSTEM_VIDEO_DIR` is where the camera nodes are (`/dev`).
+//! `ISLA_SYSTEM_VIDEO_DIR` is where the camera nodes are (`/dev`);
+//! `ISLA_PW_DUMP` stands in for pw-dump.
 //!
 //! Inside an isla-sandbox (`ISLA_SANDBOX_OWNED`), the system bus is used
 //! only when `DBUS_SYSTEM_BUS_ADDRESS` is the sandbox's own: otherwise no
@@ -29,6 +31,7 @@
 //! sampler and the switch listener need no bus and run anywhere. The camera
 //! watch, inside a sandbox, looks only under its directory.
 
+mod audio;
 mod bluez;
 mod camera;
 mod gamemode;
@@ -124,6 +127,8 @@ fn main() {
 
 fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.sampler.handle(req) else { return };
+    req = rest;
+    let Err(rest) = audio::handle(req) else { return };
     req = rest;
     let Err(rest) = areas.tailscale.handle(req) else { return };
     req = rest;

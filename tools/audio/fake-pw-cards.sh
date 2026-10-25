@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# A stand-in for pw-dump and pw-cli's set-param Profile for the sandbox, whose PipeWire has no sound cards: two cards with their profiles and a running output, a profile change kept, every call logged.
+# A stand-in for pw-dump and pw-cli's set-param Profile for the sandbox, whose PipeWire has no sound cards: two cards with their profiles and a running output over a real host's graph, a profile change kept, every call logged.
 #
 # Usage: ISLA_PW_DUMP=tools/audio/fake-pw-cards.sh and
 # ISLA_PW_CLI=tools/audio/fake-pw-cards.sh. Without arguments it prints
 # what pw-dump would for the cards (their Device objects) and one running
 # sink (its Node, with the rate it plays at: the sandbox PipeWire's
-# clock.force-rate when one is set, else 48000); with
-# `set-param ID Profile JSON` it takes the profile's index, as pw-cli does.
-# State (the profile of each card, calls.log) lives in
-# ${ISLA_FAKE_PW_DIR:-${XDG_RUNTIME_DIR:-/tmp}/isla-fake-pw-cards}; a file
-# `fail` there makes the next set-param fail, once.
+# clock.force-rate when one is set, else 48000), followed by the rest of
+# a real host's graph (isla-system's scrubbed fixture, about 120 objects
+# and 270 KB, its own sound cards and the objects sharing these ids left
+# out; ISLA_FAKE_PW_GRAPH names another file of one object per line, empty
+# for none); with `set-param ID Profile JSON` it takes the profile's
+# index, as pw-cli does. State (the profile of each card, calls.log) lives
+# in ${ISLA_FAKE_PW_DIR:-${XDG_RUNTIME_DIR:-/tmp}/isla-fake-pw-cards}; a
+# file `fail` there makes the next set-param fail, once.
 set -euo pipefail
 
 dir="${ISLA_FAKE_PW_DIR:-${XDG_RUNTIME_DIR:-/tmp}/isla-fake-pw-cards}"
@@ -66,4 +69,11 @@ headset=$(device 52 "USB Headset" "$(current 52 1)" \
 rate=$({ pw-metadata -n settings 2>/dev/null || true; } | sed -n "s/.*key:'clock.force-rate' value:'\([0-9]*\)'.*/\1/p")
 [[ ${rate:-0} -gt 0 ]] || rate=48000
 sink=$(printf '{"id":61,"type":"PipeWire:Interface:Node","info":{"state":"running","props":{"media.class":"Audio/Sink","node.name":"alsa_output.builtin"},"params":{"Format":[{"mediaType":"audio","mediaSubtype":"raw","format":"S32LE","rate":%s,"channels":2}]}}}' "$rate")
-printf '[%s,%s,%s]\n' "$builtin" "$headset" "$sink"
+# The real graph behind them, without its own cards or these three ids.
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+graph=${ISLA_FAKE_PW_GRAPH-$here/../../packages/isla-system/src/audio/tests/fixtures/pw-dump.jsonl}
+rest=""
+if [[ -n $graph ]]; then
+  rest=$(grep -v -e '"media.class":"Audio/Device"' -e '^{"id":\(41\|52\|61\),' "$graph" | paste -sd, -)
+fi
+printf '[%s,%s,%s%s]\n' "$builtin" "$headset" "$sink" "${rest:+,$rest}"

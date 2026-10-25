@@ -29,12 +29,11 @@ to a user who is neither root nor its operator), the Wallhaven codes
 The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
-`src/wallhaven/`, `src/switch/`). Each area handles its own commands.
-Every call to a service runs on its own thread, so stdin is never
-blocked; the sampler (System sampler below), Tailscale and Wallhaven
-(each behind its own fence) and the switch listener need no system bus
-and run inside a
-sandbox too.
+`src/wallhaven/`, `src/switch/`, `src/audio/`). Each area handles its own
+commands. Every call to a service runs on its own thread, so stdin is
+never blocked; the sampler (System sampler below), Tailscale and Wallhaven
+(each behind its own fence), the switch listener and the sound cards need
+no system bus and run inside a sandbox too.
 
 ## Bluetooth
 
@@ -878,3 +877,39 @@ and `switch-fail.jsonl`, plus `switch-chain.jsonl` (a leaf failing under two
 parents) and `switch-eval.jsonl` (an evaluation error thrown deep in a call
 chain); `src/switch/tests.rs` replays excerpts of the first two and
 `src/switch/real_logs.rs` the last two.
+
+## Sound cards
+
+The Settings app's Sound reads its sound cards here (`src/audio/`), so the
+whole PipeWire graph is parsed once in the helper, never on the island's
+GUI thread. No bus, so inside a sandbox too (the sandbox's own PipeWire).
+
+`{"cmd": "audioCards"}` runs `pw-dump` (from PATH, as an argv, never a
+shell; `ISLA_PW_DUMP` replaces it, the sandbox's
+`tools/audio/fake-pw-cards.sh`) on its own thread and replies:
+
+```
+{"cards": [{"id": 77, "description": "Built-in Audio",
+            "profiles": [{"index": 1, "description": "Analog Stereo Output"}],
+            "current": 1}],
+ "rate": 48000}
+```
+
+- `cards`: every `PipeWire:Interface:Device` whose `media.class` is
+  `Audio/Device`. `current` is the index of its `Profile` param, -1
+  without one. `profiles` are its `EnumProfile` entries whose `available`
+  is not `"no"`, plus the one in use; each `description` is the profile's
+  description, else its name, else `Profile <index>`. A card's
+  `description` is its `device.description`, else `device.nick`, else
+  `device.name`, else `Sound card`. A card left with no profile is left
+  out.
+- `rate`: the `rate` of the first `Format` of the first `Audio/Sink` node
+  in state `running` that has a positive one; 0 while nothing plays.
+- It always succeeds: a pw-dump that cannot run, fails, prints no JSON
+  array or runs past 5 s (it is killed then) is `{"cards": [], "rate":
+  0}`, with a stderr line (pw-dump's own stderr goes to the helper's).
+  Invalid UTF-8 in the dump becomes U+FFFD rather than losing it.
+
+The fields keep the island's earlier JavaScript (`cards.js`) semantics;
+`src/audio/tests/` checks them against its recorded outputs on a real
+host's dump (scrubbed) and on edge cases.

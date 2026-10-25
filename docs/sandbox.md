@@ -869,17 +869,23 @@ $S hyprctl keyword input:kb_layout us,br      # two layouts for Keyboard
 $S qs ipc call isla-settings toggle           # Super+Shift+comma
 ```
 
-Sound's card profiles read pw-dump and set them with pw-cli; the
+Sound's card profiles come from isla-system (`audioCards`, which runs
+pw-dump and parses it in the helper) and are set with pw-cli; the
 sandbox's PipeWire has no cards, so `tools/audio/fake-pw-cards.sh` stands
 in for both (its state and calls.log in
 `$XDG_RUNTIME_DIR/isla-fake-pw-cards`; a file `fail` there fails the next
-change). The sample rate writes PipeWire's settings metadata: run it with
+change). Its dump is two cards and a running sink over a real host's
+graph, isla-system's scrubbed fixture, so the dump has a real size. The
+helper inherits `ISLA_PW_DUMP` from the island; set `ISLA_SYSTEM_BIN` to
+a checkout's build when the installed isla-system predates `audioCards`.
+The sample rate writes PipeWire's settings metadata: run it with
 `--with-audio`, so it is the sandbox's own PipeWire. Bluetooth's name and
 Trusted go to the fake BlueZ (`--with-system-fakes`).
 
 ```bash
 --env ISLA_PW_DUMP=$PWD/tools/audio/fake-pw-cards.sh \
---env ISLA_PW_CLI=$PWD/tools/audio/fake-pw-cards.sh --with-audio
+--env ISLA_PW_CLI=$PWD/tools/audio/fake-pw-cards.sh --with-audio \
+--env ISLA_SYSTEM_BIN=$(nix build --no-link --print-out-paths .#isla-system)/bin/isla-system
 $S qs ipc call isla-settings open sound
 $S run pw-metadata -n settings              # clock.force-rate after a pick
 ```

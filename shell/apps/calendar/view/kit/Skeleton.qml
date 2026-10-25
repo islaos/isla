@@ -14,11 +14,12 @@ Column {
     Repeater {
         model: skeleton.rows
 
+        // The pulse fades the row itself: its bars never overlap, so the
+        // pixels match fading each, and no script runs per frame.
         Item {
             id: row
 
             required property int index
-            readonly property real pulse: pulser.value
 
             width: skeleton.width
             height: 40
@@ -30,7 +31,6 @@ Column {
                 height: 12
                 radius: 6
                 color: Theme.fillHover
-                opacity: row.pulse
             }
             Rectangle {
                 x: 58
@@ -39,7 +39,6 @@ Column {
                 height: 22
                 radius: 2
                 color: Theme.fillHover
-                opacity: row.pulse
             }
             Rectangle {
                 x: 72
@@ -48,35 +47,24 @@ Column {
                 height: 12
                 radius: 6
                 color: Theme.fillHover
-                opacity: row.pulse
             }
 
-            QtObject {
-                id: pulser
+            SequentialAnimation on opacity {
+                running: !Theme.reducedMotion
+                loops: Animation.Infinite
 
-                property real value: 1
-
-                property SequentialAnimation anim: SequentialAnimation {
-                    running: !Theme.reducedMotion
-                    loops: Animation.Infinite
-
-                    PauseAnimation {
-                        duration: row.index * 120
-                    }
-                    NumberAnimation {
-                        target: pulser
-                        property: "value"
-                        to: 0.4
-                        duration: 700
-                        easing.type: Easing.InOutSine
-                    }
-                    NumberAnimation {
-                        target: pulser
-                        property: "value"
-                        to: 1
-                        duration: 700
-                        easing.type: Easing.InOutSine
-                    }
+                PauseAnimation {
+                    duration: row.index * 120
+                }
+                NumberAnimation {
+                    to: 0.4
+                    duration: 700
+                    easing.type: Easing.InOutSine
+                }
+                NumberAnimation {
+                    to: 1
+                    duration: 700
+                    easing.type: Easing.InOutSine
                 }
             }
         }

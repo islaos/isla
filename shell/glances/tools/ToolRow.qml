@@ -85,6 +85,7 @@ TempRow {
         LifeRing {
             anchors.verticalCenter: parent.verticalCenter
             value: row.remaining
+            drainMs: row.drainMs
         }
     }
 }

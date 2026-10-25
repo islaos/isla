@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The agents' activity glyph: an eight-ray star whose rays grow in sequence while it turns slowly.
 import QtQuick
 import qs.services.state
+import qs.ui.wave
 
 // The redesign prototype's star (kit.css .k-sp-star): eight rays 45
 // degrees apart, each scaling between 0.42 and 1 in turn (a 1.2 s wave
@@ -11,42 +12,30 @@ import qs.services.state
 // (accent) by default; callers pass Coral (Theme.attention) when an
 // agent waits.
 //
-// Qt's animation clock ticks for every monitor's frames together (about
-// 395 times a second with the desk's 155 and 240 Hz, docs/qt.md "The
-// animation driver"), so an animation on `phase` would recompute the
-// rays on every monitor's frames. The wave and the turn are read from
-// the clock once per frame of the star's own window instead, just before
-// it is drawn: the same values at the same moments, and nothing while
-// that window draws nothing (its monitor off). Like the animations it
-// replaces, both start over from 0 whenever the star starts moving.
+// A ray's scale is 0.42 + 0.58 * sin^2(PI * (t / 1.2 - i / 8)), a raised
+// sine with the ray's phase, so each ray's Oscillator (Isla.Wave) writes
+// it straight into the ray's Scale, once per frame of the star's window
+// (docs/qt.md, "The animation driver"), and the turn is a
+// NumberAnimation on rotation: no script runs per frame. Both start over
+// from 0 whenever the star starts moving. Without Isla.Wave the rays hold
+// at 0.75.
 Item {
     id: spark
 
     property real size: 12
     property color color: Theme.accent
     property bool active: true
-    property real phase: 0
     readonly property bool moving: active && visible && !Theme.reducedMotion
 
     implicitWidth: size
     implicitHeight: size
 
-    // Only keeps the clock and the window's frames going; read on each frame.
-    FrameAnimation {
-        id: clock
-
+    NumberAnimation on rotation {
         running: spark.moving
-    }
-
-    Connections {
-        target: spark.Window.window
-        enabled: spark.moving
-
-        function onAfterAnimating() {
-            const t = clock.elapsedTime;
-            spark.phase = t / 1.2 % 1;
-            spark.rotation = t / 8 % 1 * 360;
-        }
+        loops: Animation.Infinite
+        from: 0
+        to: 360
+        duration: 8000
     }
 
     Repeater {
@@ -56,12 +45,32 @@ Item {
             id: ray
 
             required property int index
-            // How far the wave is past this ray, 0..1.
-            readonly property real lag: (spark.phase - index / 8 + 1) % 1
-            readonly property real grow: spark.moving ? 0.42 + 0.58 * Math.pow(Math.sin(Math.PI * lag), 2) : 0.75
 
             anchors.fill: parent
             rotation: index * 45
+
+            // Owned by the ray; starts over from 0 on every start.
+            Component.onCompleted: Waves.create(ray, {
+                target: grow,
+                property: "yScale",
+                from: 0.42,
+                to: 1,
+                speed: 2 * Math.PI / 1.2,
+                phase: -Math.PI * ray.index / 4 - Math.PI / 2,
+                resume: false,
+                window: Qt.binding(() => spark.Window.window),
+                enabled: Qt.binding(() => spark.moving),
+                running: Qt.binding(() => spark.moving)
+            })
+
+            Connections {
+                target: spark
+
+                function onMovingChanged() {
+                    if (!spark.moving)
+                        grow.yScale = 0.75;
+                }
+            }
 
             // A ray from 0.14 to 0.5 of the size out, growing from its
             // inner end.
@@ -73,9 +82,11 @@ Item {
                 y: spark.size * 0.36 - height
                 color: spark.color
                 transform: Scale {
+                    id: grow
+
                     origin.x: 0
                     origin.y: spark.size * 0.36
-                    yScale: ray.grow
+                    yScale: 0.75
                 }
             }
         }

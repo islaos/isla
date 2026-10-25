@@ -128,6 +128,7 @@ TempRow {
             size: Math.round(18 * row.k)
             stroke: 2.5 * row.k
             value: row.remaining
+            drainMs: row.drainMs
             color: row.toneFor(row.n ? row.n.desktopEntry : "")
         }
     }

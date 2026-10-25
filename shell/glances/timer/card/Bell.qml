@@ -16,23 +16,30 @@ Item {
     property bool glyphShown: true
     property real size: 36
     property real glyphSize: 19
-    // 0..1 along the pulse.
-    property real pulse: 0
+    // The pulse animates the ring's margins, border and opacity directly
+    // (alpha 0.55 times 1 to 0), so no script runs per frame.
     readonly property bool moving: ringing && visible && !Theme.reducedMotion
 
     implicitWidth: size
     implicitHeight: size
 
     // The box-shadow pulse: a ring outside the disc, 0 to 6 px wide, fading.
-    Rectangle {
+    Item {
         anchors.centerIn: parent
-        width: bell.size + 12 * bell.pulse
-        height: width
-        radius: width / 2
-        color: "transparent"
-        border.width: 6 * bell.pulse
-        border.color: Qt.alpha(Theme.accent, 0.55 * (1 - bell.pulse))
-        visible: bell.disc && bell.moving && bell.pulse > 0.01
+        width: bell.size
+        height: bell.size
+        visible: bell.disc && bell.moving
+
+        Rectangle {
+            id: ring
+
+            anchors.fill: parent
+            // Qt clamps a radius to half the smaller side: a circle at any size.
+            radius: 1000
+            color: "transparent"
+            border.width: 0
+            border.color: Qt.alpha(Theme.accent, 0.55)
+        }
     }
 
     Rectangle {
@@ -58,18 +65,16 @@ Item {
         running: bell.moving
         loops: Animation.Infinite
         onStopped: {
-            bell.pulse = 0;
+            ring.anchors.margins = 0;
+            ring.border.width = 0;
+            ring.opacity = 1;
             glyph.rotation = 0;
         }
 
         ParallelAnimation {
-            NumberAnimation {
-                target: bell
-                property: "pulse"
-                from: 0
-                to: 1
-                duration: 550
-                easing.type: Easing.InOutSine
+            BellPulse {
+                ringItem: ring
+                rising: true
             }
             SequentialAnimation {
                 NumberAnimation {
@@ -93,12 +98,9 @@ Item {
             }
         }
         ParallelAnimation {
-            NumberAnimation {
-                target: bell
-                property: "pulse"
-                to: 0
-                duration: 550
-                easing.type: Easing.InOutSine
+            BellPulse {
+                ringItem: ring
+                rising: false
             }
             NumberAnimation {
                 target: glyph
@@ -106,6 +108,40 @@ Item {
                 to: 0
                 duration: 165
             }
+        }
+    }
+
+    // Half the pulse, 550 ms InOutSine: the ring out to 6 px and faded
+    // (`rising`), or back.
+    component BellPulse: ParallelAnimation {
+        id: half
+
+        required property Item ringItem
+        required property bool rising
+
+        NumberAnimation {
+            target: half.ringItem
+            property: "anchors.margins"
+            from: half.rising ? 0 : -6
+            to: half.rising ? -6 : 0
+            duration: 550
+            easing.type: Easing.InOutSine
+        }
+        NumberAnimation {
+            target: half.ringItem
+            property: "border.width"
+            from: half.rising ? 0 : 6
+            to: half.rising ? 6 : 0
+            duration: 550
+            easing.type: Easing.InOutSine
+        }
+        NumberAnimation {
+            target: half.ringItem
+            property: "opacity"
+            from: half.rising ? 1 : 0
+            to: half.rising ? 0 : 1
+            duration: 550
+            easing.type: Easing.InOutSine
         }
     }
 }

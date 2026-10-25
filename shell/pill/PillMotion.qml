@@ -89,17 +89,18 @@ QtObject {
         dampingFraction: 0.9
     }
 
-    // The morph is over once the three springs rest and no jump fades.
+    // The morph is over once the three springs rest and no jump fades:
+    // checked when one of them changes, and once 16 ms after the morph
+    // starts (a morph whose springs never move).
+    readonly property bool settled: !widthSpring.moving && !heightSpring.moving && !radiusSpring.moving && !(deck && deck.jumping)
+    onSettledChanged: if (settled && morphing && !settleCheck.running)
+        morphing = false
+
     readonly property Timer settleCheck: Timer {
         id: settleCheck
 
         interval: 16
-        repeat: true
-        onTriggered: {
-            if (widthSpring.moving || heightSpring.moving || radiusSpring.moving || motion.deck.jumping)
-                return;
-            stop();
-            motion.morphing = false;
-        }
+        onTriggered: if (motion.settled)
+            motion.morphing = false
     }
 }

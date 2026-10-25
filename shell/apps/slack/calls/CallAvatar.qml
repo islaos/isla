@@ -14,7 +14,8 @@ import qs.ui
 // microphone badge at the bottom right, cut out of `cutout` (the surface
 // under it). `halos` green rings, 2px wide from `haloInset` pixels out,
 // swell to 1.45 and fade over 1.6 s (OutCubic), each half a loop behind
-// the last: an incoming call ringing.
+// the last: an incoming call ringing. Halos and ring animate their drawn
+// properties directly, so no script runs per frame.
 Item {
     id: avatar
 
@@ -27,31 +28,26 @@ Item {
     property bool breathing: true
     property bool muted: false
     property color cutout: Theme.sheet
-    // 0..1 while the ring breathes.
-    property real spread: 0
     property int halos: 0
     property real haloInset: 4
-    property real haloPhase: 0
 
     readonly property string name: person ? person.name : ""
 
     implicitWidth: size
     implicitHeight: size
 
-    NumberAnimation on haloPhase {
-        running: avatar.halos > 0 && avatar.visible
-        from: 0
-        to: 1
-        duration: 1600
-        loops: Animation.Infinite
-    }
-
     Repeater {
         model: avatar.halos
 
         delegate: Rectangle {
+            id: halo
+
             required property int index
-            readonly property real eased: 1 - Math.pow(1 - (avatar.haloPhase + 1 - index * 0.5) % 1, 3)
+            // How far into its loop the halo starts, and its OutCubic
+            // level there: the first loop runs on from it (OutCubic is
+            // self-similar, so that part is OutCubic too).
+            readonly property real lead: index % 2 === 1 ? 0.5 : 0
+            readonly property real leadLevel: 1 - Math.pow(1 - lead, 3)
 
             anchors.centerIn: parent
             width: avatar.size + 2 * (avatar.haloInset + 2)
@@ -60,37 +56,59 @@ Item {
             color: "transparent"
             border.width: 2
             border.color: Theme.successFill
-            scale: 1 + 0.45 * eased
-            opacity: 0.75 * (1 - eased)
+            scale: 1 + 0.45 * leadLevel
+            opacity: 0.75 * (1 - leadLevel)
+
+            SequentialAnimation {
+                running: avatar.visible
+
+                HaloSwell {
+                    target: halo
+                    level: halo.leadLevel
+                    duration: 1600 * (1 - halo.lead)
+                }
+                SequentialAnimation {
+                    loops: Animation.Infinite
+
+                    HaloSwell {
+                        target: halo
+                        level: 0
+                        duration: 1600
+                    }
+                }
+            }
         }
     }
 
     Rectangle {
-        readonly property real outer: avatar.gap + avatar.ringWidth + avatar.spread
+        id: speakRing
 
-        anchors.centerIn: parent
+        anchors.fill: parent
+        anchors.margins: -(avatar.gap + avatar.ringWidth)
         visible: avatar.ring
-        width: avatar.size + 2 * outer
-        height: width
-        radius: width / 2
+        // Qt clamps a radius to half the smaller side: a circle at any size.
+        radius: 1000
         color: "transparent"
-        border.width: avatar.ringWidth + avatar.spread
-        border.color: Qt.alpha(Theme.successFill, 1 - 0.4 * avatar.spread)
+        border.width: avatar.ringWidth
+        border.color: Theme.successFill
     }
 
-    SequentialAnimation on spread {
+    // The speaking ring swells a pixel out and to 0.6 alpha, 1.1 s each way.
+    SequentialAnimation {
         running: avatar.ring && avatar.breathing && avatar.visible
         loops: Animation.Infinite
 
-        NumberAnimation {
-            to: 1
-            duration: 1100
-            easing.type: Easing.InOutSine
+        RingSwell {
+            target: speakRing
+            outer: avatar.gap + avatar.ringWidth
+            width0: avatar.ringWidth
+            rising: true
         }
-        NumberAnimation {
-            to: 0
-            duration: 1100
-            easing.type: Easing.InOutSine
+        RingSwell {
+            target: speakRing
+            outer: avatar.gap + avatar.ringWidth
+            width0: avatar.ringWidth
+            rising: false
         }
     }
 
@@ -175,6 +193,69 @@ Item {
                 color: Theme.inkOnDanger
                 text: CallStyle.microphoneOff
             }
+        }
+    }
+
+    // One halo loop from `level` (OutCubic): scale 1 to 1.45, opacity
+    // 0.75 to 0.
+    component HaloSwell: ParallelAnimation {
+        id: swell
+
+        required property Item target
+        required property real level
+        property int duration: 1600
+
+        NumberAnimation {
+            target: swell.target
+            property: "scale"
+            from: 1 + 0.45 * swell.level
+            to: 1.45
+            duration: swell.duration
+            easing.type: Easing.OutCubic
+        }
+        NumberAnimation {
+            target: swell.target
+            property: "opacity"
+            from: 0.75 * (1 - swell.level)
+            to: 0
+            duration: swell.duration
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    // Half the speaking ring's breath, InOutSine: a pixel out, its border a
+    // pixel wider and its opacity to 0.6 (`rising`), or back.
+    component RingSwell: ParallelAnimation {
+        id: ringSwell
+
+        required property Item target
+        required property real outer
+        required property real width0
+        required property bool rising
+
+        NumberAnimation {
+            target: ringSwell.target
+            property: "anchors.margins"
+            from: -(ringSwell.outer + (ringSwell.rising ? 0 : 1))
+            to: -(ringSwell.outer + (ringSwell.rising ? 1 : 0))
+            duration: 1100
+            easing.type: Easing.InOutSine
+        }
+        NumberAnimation {
+            target: ringSwell.target
+            property: "border.width"
+            from: ringSwell.width0 + (ringSwell.rising ? 0 : 1)
+            to: ringSwell.width0 + (ringSwell.rising ? 1 : 0)
+            duration: 1100
+            easing.type: Easing.InOutSine
+        }
+        NumberAnimation {
+            target: ringSwell.target
+            property: "opacity"
+            from: ringSwell.rising ? 1 : 0.6
+            to: ringSwell.rising ? 0.6 : 1
+            duration: 1100
+            easing.type: Easing.InOutSine
         }
     }
 }

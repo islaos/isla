@@ -50,27 +50,38 @@ Item {
     Timer {
         interval: 3000
         running: check.hz > 0
-        onTriggered: sampler.start()
-    }
-
-    Connections {
-        target: check.Window.window
-
-        function onFrameSwapped() {
-            if (sampler.running)
-                check.frames++;
+        onTriggered: {
+            check.frames = 0;
+            sampler.start();
+            span.start();
         }
     }
 
-    // One second of animation.
+    // Counts this island's frames only while sampling.
+    Connections {
+        target: check.Window.window
+        enabled: sampler.running
+
+        function onFrameSwapped() {
+            check.frames++;
+        }
+    }
+
+    // One second of animation: the clock counts its ticks with no script
+    // per tick, read once at the end.
     FrameAnimation {
         id: sampler
+    }
 
+    Timer {
+        id: span
+
+        interval: 1000
         onTriggered: {
-            if (elapsedTime < 1)
-                return;
-            stop();
-            check.report(elapsedTime, currentFrame);
+            const seconds = sampler.elapsedTime;
+            const ticks = sampler.currentFrame;
+            sampler.stop();
+            check.report(seconds, ticks);
         }
     }
 }

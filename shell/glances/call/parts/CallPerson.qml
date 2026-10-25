@@ -6,25 +6,44 @@ import qs.services.state
 // Mock .x-call-person: the picture (CallAvatar, initials until it loads)
 // with a 3 px ring in the people group's raised color, gap 8, the first
 // name 12.5 dim, in ink while speaking; a speaker's success halo grows
-// 7 px past the ring and fades, 1.2 s a cycle (still under reduced motion).
+// 7 px past the ring and fades, 1.2 s a cycle (still under reduced
+// motion). The halo's margins, border and opacity are animated directly,
+// so no script runs per frame.
 Item {
     id: cell
 
     property var person: null
     property bool speaking: false
-    property real halo: 0
 
     // The 3 px ring overhangs the 48 px picture's slot. The name's line box
     // is fixed at 18 so the grid is the mock's 100 (padding 14 and 12).
     implicitHeight: 48 + 8 + 18
 
-    NumberAnimation on halo {
+    ParallelAnimation {
         running: cell.speaking && cell.visible && !Theme.reducedMotion
-        from: 0
-        to: 1
-        duration: 1200
         loops: Animation.Infinite
-        easing.type: Easing.OutCubic
+        onStopped: {
+            halo.anchors.margins = 0;
+            halo.border.width = 0;
+            halo.opacity = 1;
+        }
+
+        HaloValue {
+            target: halo
+            property: "anchors.margins"
+            to: -7
+        }
+        HaloValue {
+            target: halo
+            property: "border.width"
+            to: 7
+        }
+        HaloValue {
+            target: halo
+            property: "opacity"
+            from: 1
+            to: 0
+        }
     }
 
     Rectangle {
@@ -38,14 +57,15 @@ Item {
         color: Theme.raised
 
         Rectangle {
-            anchors.centerIn: parent
+            id: halo
+
+            anchors.fill: parent
             visible: cell.speaking
-            width: parent.width + 14 * cell.halo
-            height: width
-            radius: width / 2
+            // Qt clamps a radius to half the smaller side: a circle at any size.
+            radius: 1000
             color: "transparent"
-            border.width: 7 * cell.halo
-            border.color: Qt.alpha(Theme.successFill, 0.5 * (1 - cell.halo))
+            border.width: 0
+            border.color: Qt.alpha(Theme.successFill, 0.5)
         }
 
         CallAvatar {
@@ -68,5 +88,11 @@ Item {
         font.pixelSize: Theme.fs(13)
         color: cell.speaking ? Theme.ink : Theme.inkDim
         renderType: Theme.textRendering
+    }
+
+    component HaloValue: NumberAnimation {
+        from: 0
+        duration: 1200
+        easing.type: Easing.OutCubic
     }
 }

@@ -7,9 +7,11 @@
 # clock, lyric timeline and the items they move per frame in C++;
 # emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
 # the flake check isla-native-emoji (passthru.emojiTest is the file both
-# the check and the shell read); probe/: Isla.Probe,
-# dev only, the pointer handlers an item holds). A new module is a new
-# directory plus its add_subdirectory line in CMakeLists.txt.
+# the check and the shell read); wave/: Isla.Wave, waves written straight
+# into QML properties, so the Spark and the waveform run no script per
+# frame; probe/: Isla.Probe, dev only, the pointer handlers an item holds).
+# A new module is a new directory plus its add_subdirectory line in
+# CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
 # either would rebuild Quickshell against the patched QtWebEngine's dev
 # output, which the binary cache does not hold (a Chromium build). flake.nix

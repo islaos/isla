@@ -30,30 +30,53 @@ Rectangle {
     Accessible.role: Accessible.Button
     Accessible.name: text
 
+    // The Join pulse: a ring 0 to 6 px out, fading from 0.55, 0.8 s, then
+    // 0.8 s still; a steady 2 px accent ring under reduced motion. Its
+    // margins, border and opacity are animated directly, so no script runs
+    // per frame.
     Rectangle {
         id: halo
 
-        property real spread: Theme.reducedMotion ? 2 : 0
-
-        anchors.centerIn: parent
-        width: parent.width + 2 * spread
-        height: parent.height + 2 * spread
-        radius: height / 2
+        anchors.fill: parent
+        anchors.margins: Theme.reducedMotion ? -2 : 0
+        // Qt clamps a radius to half the smaller side: a pill at any size.
+        radius: 1000
         color: "transparent"
-        border.width: Theme.reducedMotion ? 2 : spread
-        border.color: Qt.alpha(Theme.accent, Theme.reducedMotion ? 1 : 0.55 * (1 - spread / 6))
+        border.width: Theme.reducedMotion ? 2 : 0
+        border.color: Theme.reducedMotion ? Theme.accent : Qt.alpha(Theme.accent, 0.55)
         visible: button.pulse
         z: -1
 
-        SequentialAnimation on spread {
+        SequentialAnimation {
             running: button.pulse && !Theme.reducedMotion
             loops: Animation.Infinite
+            onStopped: halo.opacity = 1
 
-            NumberAnimation {
-                from: 0
-                to: 6
-                duration: 800
-                easing.type: Easing.InOutSine
+            ParallelAnimation {
+                NumberAnimation {
+                    target: halo
+                    property: "anchors.margins"
+                    from: 0
+                    to: -6
+                    duration: 800
+                    easing.type: Easing.InOutSine
+                }
+                NumberAnimation {
+                    target: halo
+                    property: "border.width"
+                    from: 0
+                    to: 6
+                    duration: 800
+                    easing.type: Easing.InOutSine
+                }
+                NumberAnimation {
+                    target: halo
+                    property: "opacity"
+                    from: 1
+                    to: 0
+                    duration: 800
+                    easing.type: Easing.InOutSine
+                }
             }
             PauseAnimation {
                 duration: 800

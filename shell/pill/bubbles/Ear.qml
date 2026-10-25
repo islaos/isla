@@ -121,7 +121,7 @@ Item {
         tether.target = 1;
         if (reduced)
             fade = 0;
-        clock.running = true;
+        steps.stop();
     }
 
     // Dev frames (isladevbubble earPose), the mock's frozen ear: "enter"
@@ -129,7 +129,7 @@ Item {
     // 0.75) or "exit" (0.35, 0.9, 0.3, 0.8).
     function freeze(pose) {
         frozen = true;
-        clock.running = false;
+        steps.stop();
         if (pose === "exit")
             phase = "out";
         const at = pose === "exit" ? [0.35, 0.9, 0.3, 0.8] : [0.45, 0.9, 0.3, 0.75];
@@ -148,7 +148,7 @@ Item {
             fade = 1;
         }
         Qt.callLater(() => ear.started = true);
-        clock.running = true;
+        steps.restart();
     }
 
     Behavior on fade {
@@ -157,33 +157,59 @@ Item {
         }
     }
 
-    // The entry's steps, the hold count and the exit's end.
-    FrameAnimation {
-        id: clock
+    // The entry's steps: the neck thins from 60 ms, the content fades in
+    // from 100 ms, the hold starts at 520 ms.
+    Timer {
+        id: steps
 
-        property real t: 0
+        property int step: 0
 
+        interval: 60
         onTriggered: {
-            const e = ear;
-            t += frameTime * 1000;
-            if (e.phase === "in") {
-                if (t > 60)
-                    e.tether.target = 0;
-                if (t > 100)
-                    e.ink.target = 1;
-                if (t > 520)
-                    e.phase = "hold";
-            } else if (e.phase === "hold") {
-                if (!e.hovered && !e.entry.ring)
-                    e.held += frameTime * 1000;
-                if (e.held >= 4000)
-                    e.deck.bubbles.dropEar(e.key);
-            } else if (e.reduced ? e.fade < 0.01 : e.o.value <= e.hiddenAt + 3) {
-                running = false;
-                e.host.removeEar(e, true);
+            if (ear.phase !== "in" || ear.frozen)
+                return;
+            if (step === 0) {
+                ear.tether.target = 0;
+                step = 1;
+                interval = 40;
+                start();
+            } else if (step === 1) {
+                ear.ink.target = 1;
+                step = 2;
+                interval = 420;
+                start();
+            } else {
+                ear.phase = "hold";
             }
         }
     }
+
+    // The 4 s hold, counted while the pointer is off it and no call rings:
+    // a Timer for what is left, settled when the count pauses.
+    readonly property bool counting: phase === "hold" && !frozen && !hovered && !entry.ring
+    property real countStart: 0
+    onCountingChanged: {
+        if (counting) {
+            countStart = Date.now();
+            hold.interval = Math.max(0, 4000 - held);
+            hold.start();
+        } else if (hold.running) {
+            hold.stop();
+            held += Date.now() - countStart;
+        }
+    }
+
+    Timer {
+        id: hold
+
+        onTriggered: ear.deck.bubbles.dropEar(ear.key)
+    }
+
+    // The exit's end: behind the edge (or faded out). Read on the exit's
+    // frames only.
+    readonly property bool gone: phase === "out" && !frozen && (reduced ? fade < 0.01 : o.value <= hiddenAt + 3)
+    onGoneChanged: if (gone)
+        host.removeEar(ear, true)
 
     BubbleBody {
         anchors.fill: parent

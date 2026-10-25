@@ -19,14 +19,28 @@ Item {
     // 0 parked (pill level: the resting pill's color and shadow), 1 open
     // as a card (a view: the sheet and the open island's shadow).
     property real open: 0
-    // An accent ring and glow: 0 off, else the pulse level 0 to 1.
+    // An accent ring and glow while `alert`; `beating` pulses them (else
+    // they hold at the pulse's low end, or its high end under reduced
+    // motion).
     property bool alert: false
-    property real pulse: 0
+    property bool beating: false
 
     default property alias content: inner.data
 
     readonly property real clampedRadius: Math.max(0, Math.min(bottomRadius, height / 2, width / 2))
     readonly property color bodyColor: open <= 0 ? Theme.rest : open >= 1 ? Theme.sheet : Theme.mix(Theme.rest, Theme.sheet, open)
+
+    // The alert at pulse level `p` (0 or 1), when no animation drives it.
+    function pose(p) {
+        glowLow.opacity = 1 - p;
+        glowHigh.opacity = p;
+        ringHigh.opacity = p;
+    }
+
+    readonly property bool reduced: Theme.reducedMotion
+    onReducedChanged: if (!beat.running)
+        pose(reduced ? 1 : 0)
+    Component.onCompleted: pose(reduced ? 1 : 0)
 
     RectangularShadow {
         anchors.fill: parent
@@ -50,30 +64,98 @@ Item {
     }
 
     // The alert's glow and 1.5 to 2 px ring (SPEC 4.3; static under
-    // reduced motion).
+    // reduced motion). Both ends are drawn once and never change while it
+    // pulses: the pulse animates only opacities, so no geometry, blur or
+    // shadow is recomputed per frame and no script runs. The glow
+    // crossfades its low and high shadows (cached; at mid pulse within
+    // 0.06 alpha of the intermediate shadow at its brightest); the high
+    // ring fades in over the low one, exactly 0.6 + 0.4 p inside the low
+    // ring's 1.5 px.
     RectangularShadow {
+        id: glowLow
+
         anchors.fill: parent
         visible: body.alert
         radius: body.clampedRadius
-        blur: 10 + 12 * body.pulse
-        spread: 1 + 5 * body.pulse
-        offset.y: 2 + body.pulse
-        color: Qt.alpha(Theme.accent, 0.35 + 0.25 * body.pulse)
+        blur: 10
+        spread: 1
+        offset.y: 2
+        color: Qt.alpha(Theme.accent, 0.35)
+        cached: true
     }
-    Rectangle {
-        readonly property real ring: 1.5 + 0.5 * body.pulse
+    RectangularShadow {
+        id: glowHigh
 
+        anchors.fill: parent
         visible: body.alert
-        x: -ring
-        y: -ring
-        width: body.width + 2 * ring
-        height: body.height + 2 * ring
-        color: Qt.alpha(Theme.accent, 0.6 + 0.4 * body.pulse)
+        radius: body.clampedRadius
+        blur: 22
+        spread: 6
+        offset.y: 3
+        color: Qt.alpha(Theme.accent, 0.6)
+        cached: true
+    }
+    // Filled accent shapes under the body: the band outside it is the ring.
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -1.5
+        visible: body.alert
+        color: Qt.alpha(Theme.accent, 0.6)
         topLeftRadius: body.topRadius
         topRightRadius: body.topRadius
-        bottomLeftRadius: body.clampedRadius + ring
-        bottomRightRadius: body.clampedRadius + ring
+        bottomLeftRadius: body.clampedRadius + 1.5
+        bottomRightRadius: body.clampedRadius + 1.5
         antialiasing: true
+    }
+    Rectangle {
+        id: ringHigh
+
+        anchors.fill: parent
+        anchors.margins: -2
+        visible: body.alert
+        color: Theme.accent
+        topLeftRadius: body.topRadius
+        topRightRadius: body.topRadius
+        bottomLeftRadius: body.clampedRadius + 2
+        bottomRightRadius: body.clampedRadius + 2
+        antialiasing: true
+    }
+
+    SequentialAnimation {
+        id: beat
+
+        running: body.alert && body.beating
+        loops: Animation.Infinite
+        onStopped: body.pose(body.reduced ? 1 : 0)
+
+        ParallelAnimation {
+            PulseFade {
+                target: glowLow
+                to: 0
+            }
+            PulseFade {
+                target: glowHigh
+                to: 1
+            }
+            PulseFade {
+                target: ringHigh
+                to: 1
+            }
+        }
+        ParallelAnimation {
+            PulseFade {
+                target: glowLow
+                to: 1
+            }
+            PulseFade {
+                target: glowHigh
+                to: 0
+            }
+            PulseFade {
+                target: ringHigh
+                to: 0
+            }
+        }
     }
 
     Rectangle {
@@ -151,5 +233,12 @@ Item {
                 direction: PathArc.Counterclockwise
             }
         }
+    }
+
+    // Half a pulse: 0.55 s ease-in-out on one layer's opacity.
+    component PulseFade: NumberAnimation {
+        property: "opacity"
+        duration: 550
+        easing.type: Easing.InOutSine
     }
 }

@@ -27,9 +27,6 @@ QtObject {
     property real lift: 0
     // Keys on their way out, and how: "dismiss", "timeout", "open", ...
     property var leaving: ({})
-    // ms each key has counted, and a counter rows bind their ring to.
-    property var elapsed: ({})
-    property int clock: 0
     // The arrival the pager is sliding to: reaching it keeps the temp it
     // left (a stack), instead of sending it to Pending.
     property string arriving: ""
@@ -44,6 +41,11 @@ QtObject {
         temps: temps
     }
 
+    // The dwell counts, settled when one starts or pauses (rows read them).
+    readonly property TempCounts counts: TempCounts {
+        temps: temps
+    }
+
     function has(key) {
         return list.some(e => e.key === key);
     }
@@ -54,13 +56,6 @@ QtObject {
 
     function dwellOf(e) {
         return e.dwell ?? dwells[e.id] ?? 0;
-    }
-
-    // Fraction of the dwell left (the ring), 1 for one that never runs out.
-    function left(key) {
-        const e = entry(key);
-        const ms = clock >= 0 && e ? dwellOf(e) : 0;
-        return ms > 0 ? Math.max(0, 1 - (elapsed[key] ?? 0) / ms) : 1;
     }
 
     // An arrival on this deck: a temporary glance while the island is
@@ -78,8 +73,7 @@ QtObject {
     // Inserts `e` after the glance on screen and pages to it. One already
     // there starts its count again.
     function arrive(e) {
-        elapsed[e.key] = 0;
-        clock++;
+        counts.restart(e.key);
         if (has(e.key))
             return;
         const cur = deck.current;
@@ -107,7 +101,7 @@ QtObject {
         lift = 0;
         arriving = "";
         leaving = {};
-        elapsed = {};
+        counts.reset();
         list = [];
         paging.away = [];
     }
@@ -200,7 +194,7 @@ QtObject {
         const next = Object.assign({}, leaving);
         delete next[key];
         leaving = next;
-        delete elapsed[key];
+        counts.forget(key);
         list = list.filter(x => x.key !== key);
         const n = e.data ? e.data.n : null;
         if (n && n.transient && n.tracked && how !== "keep" && how !== "open")
@@ -215,22 +209,6 @@ QtObject {
             keep(key);
         else
             drop(key, "timeout");
-    }
-
-    // One frame of every running count.
-    function tick(ms) {
-        const held = deck.openView !== "";
-        for (const e of list.slice()) {
-            const total = dwellOf(e);
-            if (held || total <= 0 || leaving[e.key])
-                continue;
-            if (deck.currentKey === e.key && (deck.hovered || deck.gesture || lift !== 0))
-                continue;
-            elapsed[e.key] = (elapsed[e.key] ?? 0) + ms;
-            if (elapsed[e.key] >= total)
-                expire(e.key);
-        }
-        clock++;
     }
 
     // The track changed: a 3 s peek (unless the setting is off). `data`
@@ -281,11 +259,6 @@ QtObject {
             if (Osd.armed && Decks.focused() === temps.deck)
                 temps.peek(null);
         }
-    }
-
-    property FrameAnimation ticker: FrameAnimation {
-        running: temps.list.some(e => temps.dwellOf(e) > 0)
-        onTriggered: temps.tick(frameTime * 1000)
     }
 
     // TimerService (the timer slice) may be missing from this checkout:

@@ -173,28 +173,23 @@ Item {
     function fly() {
         mode = "fly";
         hoverStale = true;
-        watch.running = true;
+        Qt.callLater(landed);
     }
 
     // Sinks into the pill (merge) or back into it (a pull let go early).
     function sink(how) {
         mode = how;
-        watch.running = true;
+        Qt.callLater(landed);
     }
 
-    // A flight, a close or a sink ended this frame; true when nothing is
-    // left to watch.
+    // A flight, a close or a sink ended: parks it or removes it.
     function landed() {
-        const flying = xs.moving || ys.moving || ss.moving;
         if (mode === "fly" && !flying)
             mode = "park";
-        else if (mode === "closing" && !bw.moving && !bh.moving)
+        else if (mode === "closing" && !resizing)
             mode = "park";
-        else if (sinking && (Math.abs(xs.value - xs.target) < 3 && ss.value < 0.62 || !xs.moving && !ss.moving))
+        else if (sunk)
             host.removeBubble(bubble);
-        else
-            return !(mode === "fly" || mode === "closing" || sinking);
-        return true;
     }
 
     function beginDrag() {
@@ -226,7 +221,7 @@ Item {
             content.checkFit();
         } else if (mode === "card") {
             mode = Theme.reducedMotion ? "park" : "closing";
-            watch.running = true;
+            Qt.callLater(bubble.landed);
         }
     }
 
@@ -242,15 +237,20 @@ Item {
         }
     }
 
-    // Ends the flight, the card's close and the sink.
-    FrameAnimation {
-        id: watch
-
-        onTriggered: {
-            if (bubble.landed())
-                running = false;
-        }
-    }
+    // Ends the flight, the card's close and the sink (landed() does
+    // nothing in other modes): checked when a spring starts or stops, once
+    // after the mode changes (springs that never move), and on a sink's
+    // frames once it nears the pill (the one end that is not a spring
+    // stopping; read only while sinking).
+    readonly property bool flying: xs.moving || ys.moving || ss.moving
+    readonly property bool resizing: bw.moving || bh.moving
+    readonly property bool sunk: sinking && (Math.abs(xs.value - xs.target) < 3 && ss.value < 0.62 || !xs.moving && !ss.moving)
+    onFlyingChanged: landed()
+    onResizingChanged: landed()
+    // Later: the sink's springs start once their targets rebind, and
+    // landed() reads `sunk` again then.
+    onSunkChanged: if (sunk)
+        Qt.callLater(landed)
 
     BubbleBody {
         anchors.fill: parent
@@ -262,7 +262,7 @@ Item {
         // ramp as the card's height.
         open: Geometry.clamp((bubble.bh.value - 32) / 40, 0, 1)
         alert: alarm.on
-        pulse: alarm.pulse
+        beating: alarm.beating
 
         BubbleInput {
             id: input

@@ -22,7 +22,6 @@ Column {
 
             required property real modelData
             required property int index
-            property real level: 1
 
             width: skeleton.width
             height: 40
@@ -30,7 +29,7 @@ Column {
             SequentialAnimation {
                 running: !Theme.reducedMotion && bar.visible
                 onRunningChanged: if (!running)
-                    bar.level = 1
+                    line.opacity = 1
 
                 PauseAnimation {
                     duration: bar.index * 120
@@ -39,16 +38,16 @@ Column {
                     loops: Animation.Infinite
 
                     NumberAnimation {
-                        target: bar
-                        property: "level"
+                        target: line
+                        property: "opacity"
                         from: 1
                         to: 0.4
                         duration: 700
                         easing.type: Easing.InOutQuad
                     }
                     NumberAnimation {
-                        target: bar
-                        property: "level"
+                        target: line
+                        property: "opacity"
                         from: 0.4
                         to: 1
                         duration: 700
@@ -64,7 +63,6 @@ Column {
                 anchors.leftMargin: 10
                 anchors.rightMargin: 10
                 spacing: 10
-                opacity: bar.level
 
                 Rectangle {
                     Layout.preferredWidth: 38

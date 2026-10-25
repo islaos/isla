@@ -12,59 +12,128 @@ import qs.ui
 // ease-in-out; a steady 2 px ring without glow under reduced motion.
 // IslaWindow draws it under the pill and hands it the deck and the
 // IslaShape.
+//
+// Both ends are drawn once and never change while it breathes: the
+// breath animates only opacities, so no geometry, blur or shadow is
+// recomputed per frame and no script runs. The glow crossfades its low
+// and high shadows (cached; at mid breath within 0.02 alpha of the
+// intermediate shadow); the high ring fades in over the low one, which
+// gives exactly 0.55 + 0.45 k inside the low ring's 1.5 px; between them
+// the outer half pixel fades from clear to solid, as the growing ring
+// covered it.
 Item {
     id: breath
 
     required property var deck
     required property IslaShape shape
-    property real phase: 0
 
     readonly property bool on: LiveMeeting.phase === "start" && deck !== null && deck.openKey === "meeting"
-    readonly property real k: Theme.reducedMotion ? 1 : phase
+    readonly property bool reduced: Theme.reducedMotion
+
+    // The look at breath `k` (0 or 1), when no animation drives it.
+    function pose(k) {
+        glowLow.opacity = 1 - k;
+        glowHigh.opacity = k;
+        ringHigh.opacity = k;
+    }
 
     visible: on
     x: shape.x + shape.shoulder
     width: shape.bodyWidth
     height: shape.bodyHeight
 
-    SequentialAnimation on phase {
-        running: breath.on && breath.visible && !Theme.reducedMotion
-        loops: Animation.Infinite
+    onReducedChanged: pose(reduced ? 1 : 0)
+    Component.onCompleted: pose(reduced ? 1 : 0)
 
-        NumberAnimation {
-            from: 0
-            to: 1
-            duration: 1200
-            easing.type: Easing.InOutSine
+    SequentialAnimation {
+        running: breath.on && breath.visible && !breath.reduced
+        loops: Animation.Infinite
+        onStopped: breath.pose(breath.reduced ? 1 : 0)
+
+        ParallelAnimation {
+            Fade {
+                target: glowLow
+                to: 0
+            }
+            Fade {
+                target: glowHigh
+                to: 1
+            }
+            Fade {
+                target: ringHigh
+                to: 1
+            }
         }
-        NumberAnimation {
-            to: 0
-            duration: 1200
-            easing.type: Easing.InOutSine
+        ParallelAnimation {
+            Fade {
+                target: glowLow
+                to: 1
+            }
+            Fade {
+                target: glowHigh
+                to: 0
+            }
+            Fade {
+                target: ringHigh
+                to: 0
+            }
         }
     }
 
     RectangularShadow {
+        id: glowLow
+
         anchors.fill: parent
-        visible: !Theme.reducedMotion
+        visible: !breath.reduced
         radius: breath.shape.clampedRadius
-        blur: 10 + 16 * breath.k
-        spread: 1 + 5 * breath.k
-        color: Qt.alpha(Theme.accent, 0.18 + 0.2 * breath.k)
+        blur: 10
+        spread: 1
+        color: Qt.alpha(Theme.accent, 0.18)
+        cached: true
+    }
+    RectangularShadow {
+        id: glowHigh
+
+        anchors.fill: parent
+        visible: !breath.reduced
+        radius: breath.shape.clampedRadius
+        blur: 26
+        spread: 6
+        color: Qt.alpha(Theme.accent, 0.38)
+        cached: true
     }
 
-    // The ring, its square top hidden above the screen edge.
+    // The 1.5 px ring, its square top hidden above the screen edge.
     Rectangle {
-        readonly property real w: 1.5 + 0.5 * breath.k
-        readonly property real above: breath.shape.clampedRadius + 4
-
-        x: -w
-        y: -above
-        width: parent.width + 2 * w
-        height: parent.height + w + above
-        radius: breath.shape.clampedRadius + w
+        anchors.fill: parent
+        anchors.leftMargin: -1.5
+        anchors.rightMargin: -1.5
+        anchors.bottomMargin: -1.5
+        anchors.topMargin: -(breath.shape.clampedRadius + 4)
+        radius: breath.shape.clampedRadius + 1.5
         color: "transparent"
-        border.width: w
-        border.color: Qt.alpha(Theme.accent, 0.55 + 0.45 * breath.k)
+        border.width: 1.5
+        border.color: Qt.alpha(Theme.accent, 0.55)
+    }
+    // The 2 px ring, its square top hidden above the screen edge.
+    Rectangle {
+        id: ringHigh
+
+        anchors.fill: parent
+        anchors.leftMargin: -2
+        anchors.rightMargin: -2
+        anchors.bottomMargin: -2
+        anchors.topMargin: -(breath.shape.clampedRadius + 4)
+        radius: breath.shape.clampedRadius + 2
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.accent
+    }
+
+    // Half a breath: 1.2 s ease-in-out on one layer's opacity.
+    component Fade: NumberAnimation {
+        property: "opacity"
+        duration: 1200
+        easing.type: Easing.InOutSine
     }
 }

@@ -112,14 +112,29 @@ rates this took the GUI thread from 24.5% to 19% busy over an app's
 open and close.
 
 The agents' star (`glances/agents/parts/Spark.qml`) can turn for hours
-while agents work, on every monitor at once, so it reads its wave and
-turn from a `FrameAnimation`'s clock on its own window's
-`afterAnimating` instead of animating them: the same values at the same
-moments, computed once per frame of the window that draws it, and not at
-all while that window draws nothing. Every looping animation runs only
-while its item is visible (a page off the pager, a hidden bubble or row
-stops it); like before, it starts over from its first frame when it
-shows again, which is how it looks whenever its state begins.
+while agents work, on every monitor at once, and the waveform
+(`ui/Waveform.qml`) bobs for as long as music plays. Their waves come from
+`Isla.Wave`'s `Oscillator` (`packages/isla-native/wave`), which writes
+each ray's scale or bar's height straight into the property once per
+frame of its window, on `afterAnimating`: the same values at the same
+moments, no script, and nothing while that window draws nothing. Every
+looping animation runs only while its item is visible (a page off the
+pager, a hidden bubble or row stops it); like before, it starts over from
+its first frame when it shows again, which is how it looks whenever its
+state begins.
+
+No script runs per frame. A looping pulse animates the drawn properties
+themselves (a halo's `anchors.margins`, `border.width` and `opacity`)
+with the easing the old phase had, never a `phase` property read by
+bindings: each binding would run on every tick. A glow and its ring
+(the meeting's breath, a bubble's alert) are drawn once at each end, the
+shadows `cached`, and only their opacities animate: nothing about a
+shadow or its geometry changes per frame.
+A count that ends something (a temporary glance's dwell, an ear's hold)
+is a Timer settled when the count pauses, and its ring drains with its
+own NumberAnimation. A check that ends a motion reads the springs'
+`moving` changes, or a binding that reads values only while that motion
+runs (`sinking && ...`).
 
 The springs themselves run in C++: `shell/ui/Spring.qml` is a thin
 `NativeSpring` (`packages/isla-motion`, QML module `Isla.Motion`) that

@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import qs.services.island
 import qs.services.polkit
 import qs.services.modal
+import qs.services.nixos
 import qs.services.state
 import qs.ui.motion
 
@@ -39,6 +40,9 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: motion.visible
+    onVisibleChanged: Polkit.mapDialog(visible)
+    Component.onDestruction: if (visible)
+        Polkit.mapDialog(false)
     mask: Region {
         item: win.up ? card : null
     }
@@ -52,8 +56,12 @@ PanelWindow {
     onFramesChanged: if (screenName !== "")
         Polkit.register(screenName, frames)
 
+    // The NixOS switch's request lets the islands in: the card that waits
+    // for this password (its log, the pill) stays usable without ending
+    // the grab, which would cancel the request; the island takes neither
+    // the grab nor the keyboard meanwhile (DeckFocus, IslaWindow).
     HyprlandFocusGrab {
-        windows: [win]
+        windows: NixSwitch.asking ? [win].concat(Object.values(Polkit.islands)) : [win]
         active: win.keys
         onCleared: Polkit.cancel()
     }

@@ -293,6 +293,18 @@ in
       // {
         default = true;
       };
+    nixos.switchCommand = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "update-sys";
+      description = ''
+        The command the NixOS card's Switch runs, as the transient user unit
+        isla-switch with ISLA_SWITCH=1 (shell/services/nixos/switch.sh): it
+        must read no stdin, ask for elevation through polkit (pkexec) and
+        print plain progress, which the card shows as its log. Null, the
+        card has no Switch and the glance shows only switches run elsewhere.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -492,7 +504,9 @@ in
     # gpu-screen-recorder in a unit of its own (systemd-run, from the system
     # profile), picks a region with slurp and keeps its state with jq and
     # util-linux's flock; the system side's `modules.isla.recorder` lets it
-    # capture without a prompt.
+    # capture without a prompt. The NixOS card's Switch
+    # (services/nixos/switch.sh) runs nixos.switchCommand the same way, in
+    # the unit isla-switch, with util-linux's flock and jq.
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -545,6 +559,13 @@ in
     # Clipboard and privacy shows whether the Nix option keeps copies.
     ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"
     ++ lib.optional cfg.polkit.enable "ISLA_POLKIT=1"
+    # The NixOS card's Switch (nixos.switchCommand), quoted for systemd so
+    # a command with arguments stays one variable; % is a specifier there.
+    ++
+      lib.optional (cfg.nixos.switchCommand != null)
+        ''"ISLA_SWITCH_COMMAND=${
+          lib.replaceStrings [ "\\" "\"" "%" ] [ "\\\\" "\\\"" "%%" ] cfg.nixos.switchCommand
+        }"''
     # The island and its web views render on the NVIDIA card only, never on
     # the iGPU or a software driver. Qt Quick draws with EGL (glvnd would
     # fall back to Mesa); Chromium, on that driver, renders with Vulkan and

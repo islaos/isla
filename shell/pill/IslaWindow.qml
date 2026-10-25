@@ -24,6 +24,7 @@ import qs.panel
 import qs.pill.deck
 import qs.pill.edit
 import qs.pill.glances
+import qs.services.nixos
 import qs.services.state
 import qs.session
 import qs.share
@@ -126,7 +127,10 @@ PanelWindow {
             if (!win.wantsKeyboard)
                 keepOpen.rested = false;
         })
-    WlrLayershell.keyboardFocus: keepOpen.reopening ? WlrKeyboardFocus.None : wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // While the dialog asks for the NixOS switch's password, a click on
+    // the island never takes the keyboard from its field (PolkitWindow
+    // keeps the island in its grab then; NixSwitch.holdsIsland).
+    WlrLayershell.keyboardFocus: keepOpen.reopening || NixSwitch.holdsIsland ? WlrKeyboardFocus.None : wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     // A click anywhere outside the island ends the grab (DeckFocus), which
     // closes the deck's layer on top, else the keyboard activity; Esc and

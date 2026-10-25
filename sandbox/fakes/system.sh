@@ -99,6 +99,11 @@ cmd_fake() {
     ;;
   switch)
     shift
+    # `next KIND`: how the card's next Switch ends (fakes/switch_run.py).
+    if [ "${1:-}" = next ]; then
+      case ${2:-} in ok | units | fail) echo "$2" >"$sandbox/switch-run.mode" ;; *) die "fake switch next ok|units|fail" ;; esac
+      return
+    fi
     [ -S "$sandbox/r/isla/switch.sock" ] || die "isla-system is not listening on $sandbox/r/isla/switch.sock"
     in_sandbox python3 "$fakes_dir/switch.py" "$sandbox/r/isla/switch.sock" "$@"
     ;;

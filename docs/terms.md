@@ -45,7 +45,7 @@ not "Pin Expanded Pill"), except the product names.
 |Agents|new: Paseo's agents (the glance, its overview card, the chip at rest)|
 |Agent|new: an agent's prompt and its finished or failed peek|
 |Tailscale|new: tailscaled's state, exit node and peers (the glance and its card)|
-|NixOS|new: a NixOS switch while it runs (a live glance and its card)|
+|NixOS|new: the NixOS switch: a static glance whose card starts one (Switch) when the island has a switch command, and a live glance while one runs|
 |Screen recorder|new: a recording while it runs (a live glance, no card)|
 |Scratchpad|new: the note card, one plain text note|
 
@@ -84,8 +84,14 @@ not "Pin Expanded Pill"), except the product names.
 |Log in with tailscale login in a terminal.; An admin of the tailnet has to approve this device.; Another user of this computer runs Tailscale.; tailscaled is not running.|the Tailscale card's line when the switch cannot turn it on|
 |No other devices in this tailnet yet.|the Tailscale card's empty peers|
 |Tailscale is not running.; Tailscale refused: {reason}; Tailscale did not answer. Try again.|the Tailscale card's error line after a change fails|
-|Switching, Switched, Switched, some services failed, Switch failed, evaluating, downloading {n} of {m}, building {n} of {m}, activating, Dismiss|the NixOS glance and card; "Switching" also names its loading bar|
+|Switching, Switched, Switched, some services failed, switching (the phase line when the island came back mid-run and the phase is unknown), Switch failed, evaluating, downloading {n} of {m}, building {n} of {m}, activating, Dismiss|the NixOS glance and card; "Switching" also names its loading bar|
 |The new generation is active.; The new generation is active. systemctl --failed lists what did not start.; The switch failed. Its log is in the terminal that ran it.|the NixOS card's line once the switch ended, when nix gave no error of its own|
+|Switch, Show log, Hide log, Copy log, Copied, Cancel, Cancel switch, Try again, Follow the end|the NixOS card's buttons (Switch at rest, the log buttons and Cancel while the island's switch builds, Try again after a failure) and Cancel switch in its quick actions; Follow the end is the log's arrow back to its last line|
+|Builds this computer's configuration and switches to it. It asks for your password before anything changes.|the NixOS card's line at rest, beside Switch; the password dialog is the confirm step|
+|Waiting for your password, waiting for your password|the NixOS card's subtitle and phase while polkit's dialog asks for the switch's activation|
+|Switched at {time}, Switched with failed services at {time}, Switch failed at {time}, Switch cancelled at {time}, Cancelled at {time}, nothing changed (the password dialog dismissed), No switch from here yet|the NixOS card's subtitle at rest and Home's tile: the last switch the island ran or saw ("on {date} at {time}" before today)|
+|The build is done. Cancel in the password dialog to stop without changes.; Activating cannot be cancelled. The island restarts during it and comes back here.|the NixOS card's line once Cancel is gone|
+|The new generation is active, but these did not start: {units}.; The switch failed. Show log has the details.; The switch could not start.; Not authorized, or pkexec is not available. Nothing was switched.; The activation refused the new system. Nothing was switched.|the NixOS card's lines for the island's own switch|
 |Agents, Waiting, Running, Done, Review, Open Paseo, Open in Paseo|the agents overview and quick actions; "3 running, 1 waiting", "Nothing running"|
 |{provider} wants to run a command, {provider} asks, {provider} has a plan|a prompt's title (also "wants to edit a file", "to read a file", "to open a page", "to search", "to change mode", "to use {tool}")|
 |Reply to {provider}, Question 1 of 3, Already answered|a prompt card; the actions are the provider's own labels (Deny, Always allow, Allow once; Deny, Allow by default; Implement for a plan)|

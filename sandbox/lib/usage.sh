@@ -89,7 +89,8 @@ Commands:
                          ok, slow, html, lie, huge, chunked-huge, error,
                          redirect), fake wallhaven delay toplist 3, fake
                          wallhaven throttle 2|off,
-                         fake switch fail, fake capture add Discord, fake
+                         fake switch fail, fake switch next units (how
+                         the card's Switch ends), fake capture add Discord, fake
                          camera open Zoom; docs/sandbox.md
 
 The sandbox is picked with -s DIR or \$ISLA_SANDBOX (set by the export

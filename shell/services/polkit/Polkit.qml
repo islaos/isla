@@ -55,6 +55,12 @@ Singleton {
     // The dialog's QQuickWindow by monitor, for the dev frame timing
     // (isladevframes, `polkit@<monitor>`).
     property var overlays: ({})
+    // The island's window by monitor (DeckFocus), for a dialog whose grab
+    // lets the island in (PolkitWindow).
+    property var islands: ({})
+    // The dialog's windows mapped now (PolkitWindow), which a grab given
+    // back after the dialog waits for.
+    property int mapped: 0
 
     readonly property bool held: Pairing.current !== null || (Session.action !== "" && !Session.running) || IslaSystem.locked
     readonly property bool shown: current !== null && !held
@@ -78,6 +84,19 @@ Singleton {
 
     // The Details block: [label, value, monospace].
     readonly property var details: current ? [["Action", current.action, true], ["Program", current.program || "Unknown", true], ["Process", Words.process(current.pid, origin), true], ["Identity", Words.identity(user), false]] : []
+
+    function mapDialog(on) {
+        mapped = Math.max(0, mapped + (on ? 1 : -1));
+    }
+
+    function registerIsland(screenName, window) {
+        const next = Object.assign({}, islands);
+        if (window)
+            next[screenName] = window;
+        else
+            delete next[screenName];
+        islands = next;
+    }
 
     // The field must empty: a submit went out, a try failed, the request
     // changed.

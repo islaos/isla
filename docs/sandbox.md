@@ -416,6 +416,30 @@ build` with `--option json-log-path` pointing at a listening socket and
 keep only the realise, copy, builds, build and substitute activities,
 without any line that names a cache's URL.
 
+The card's Switch (`modules.isla.nixos.switchCommand`, the island's
+`ISLA_SWITCH_COMMAND`) runs `shell/services/nixos/switch.sh`, which in the
+sandbox always starts its own session (never a unit of the host's user
+manager) and runs only a command under the sandbox's directory. `start`
+drops the live service's command and points it at `$DIR/fake-switch`,
+`sandbox/fakes/switch_run.py`: about 12 s of build lines on stdout (into
+`$DIR/r/isla/switch.log`, which the card's log tails) with the start
+marker and a recorded nix log into the socket, then the fake polkitd's
+request as update-sys's pkexec makes it (`org.example.update-sys.activate`,
+a child of it as the subject, as pkexec is; start with `--with-system-fakes --env ISLA_POLKIT=1` so Isla's
+dialog takes it; the password is `isla-test`, Cancel there ends the
+switch with status 126, a refused password 127; while the switch waits for its password the islands are inside the dialog's grab, so a click on the pill or the card's Show log keeps the request), then 5 s of activation lines and the end marker.
+`fake switch next ok|units|fail` picks how the next one ends: 0, 4 (with
+switch-to-configuration's "the following units failed:" line), or 1
+with a failed build that never asks for the password. The card's Cancel
+(while it builds) sends SIGTERM, which exits 143. A run outlives a
+`restart` of the island, which finds it again with its log.
+
+```bash
+$S fake switch next units      # the card's next Switch ends with failed services
+$S qs ipc call isla-polkit status
+cat "$DIR/r/isla/switch/state.json"   # running or ended, its pid and exit code
+```
+
 polkit (`fakes/polkit/isla_polkit.py`): `CheckAuthorization` answers from
 `fake polkit allow`; agents register and unregister as with polkitd (one
 per session, a second one refused, an agent gone with its connection,

@@ -86,6 +86,8 @@ QtObject {
     readonly property string translate: String.fromCodePoint(0xF05CA)
     readonly property string chevronLeft: String.fromCodePoint(0xF0141)
     readonly property string chevronDown: String.fromCodePoint(0xF0140)
+    // Hide log on the NixOS card (Show log is chevronDown).
+    readonly property string chevronUp: String.fromCodePoint(0xF0143)
     readonly property string bellOutline: String.fromCodePoint(0xF009C)
     readonly property string themeLightDark: String.fromCodePoint(0xF050E)
     readonly property string vpnOn: String.fromCodePoint(0xF0565)

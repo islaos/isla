@@ -58,6 +58,10 @@ make_sandbox_dir() {
   mkdir -p "$sandbox/config" "$sandbox/state" "$sandbox/cache" "$sandbox/data" "$sandbox/cameras" "$sandbox/pictures" "$sandbox/videos"
   echo "$start_config" >"$sandbox/configdir"
   echo "$1" >"$sandbox/quickshell"
+  # The NixOS card's Switch runs this (ISLA_SWITCH_COMMAND, write_env):
+  # the fake switch, with the python that has dbus for its polkit request.
+  printf '#!/bin/sh\nexec %s %s "$@"\n' "$(resolve python3)" "$fakes_dir/switch_run.py" >"$sandbox/fake-switch"
+  chmod 700 "$sandbox/fake-switch"
 }
 
 # The sandbox environment, NUL separated, on stdout.
@@ -68,7 +72,7 @@ write_env() {
   # spell checking dictionaries give way to the checkout's (default.nix).
   # The bus and audio addresses and config dirs are the sandbox's own or
   # the defaults (which resolve inside the sandbox's XDG dirs).
-  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|XDG_(PICTURES|VIDEOS)_DIR|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR)='
+  service_env | grep -zvE '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|DBUS_(SESSION|SYSTEM)_BUS_ADDRESS|XDG_RUNTIME_DIR|SSH_AUTH_SOCK|XDG_(CONFIG|STATE|CACHE|DATA)_HOME|XDG_(PICTURES|VIDEOS)_DIR|__EGL_VENDOR_LIBRARY_FILENAMES|VK_DRIVER_FILES|QTWEBENGINE_DICTIONARIES_PATH|PIPEWIRE_(REMOTE|RUNTIME_DIR|CONFIG_DIR|STATE_DIR)|PULSE_(SERVER|RUNTIME_PATH)|WIREPLUMBER_CONFIG_DIR|ISLA_SWITCH_COMMAND)='
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:
@@ -84,6 +88,10 @@ write_env() {
   # land in the sandbox's own folders, never the shared $HOME's; --env
   # comes after and may point them elsewhere.
   printf '%s\0' "XDG_PICTURES_DIR=$dir/pictures" "XDG_VIDEOS_DIR=$dir/videos"
+  # The NixOS card's Switch runs the fake switch (fakes/switch_run.py),
+  # never the host's: the live service's command is dropped above, and
+  # switch.sh refuses any command outside the sandbox's directory.
+  printf '%s\0' "ISLA_SWITCH_COMMAND=$dir/fake-switch"
   # The screen recorder records with the fake (fakes/fake-gsr.sh, an
   # ffmpeg test pattern; the namespace has no KMS capture to give
   # gpu-screen-recorder). `--env ISLA_GSR=` tries the real recorder. It

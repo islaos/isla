@@ -2,6 +2,8 @@
 import QtQuick
 import Quickshell.Hyprland
 import qs.services.modal
+import qs.services.nixos
+import qs.services.polkit
 
 // A deck layer (the menu card, a bubble card, edit mode) takes the keys from
 // what had them (an app's field) and gives them back when it closes, only
@@ -40,10 +42,13 @@ QtObject {
 
     // A click anywhere outside the island ends the grab, which dismisses.
     // It waits while an overlay (switcher, overview) is still mapped: a
-    // grab taken then loses the keyboard as the overlay unmaps (Modal).
+    // grab taken then loses the keyboard as the overlay unmaps (Modal),
+    // and while the dialog asking for the NixOS switch's password holds
+    // the island (NixSwitch.holdsIsland): a new grab would end the
+    // dialog's, which cancels its request.
     readonly property HyprlandFocusGrab grab: HyprlandFocusGrab {
         windows: [deckFocus.window]
-        active: deckFocus.grabWanted && !deckFocus.reopening && !Modal.overlayMapped
+        active: deckFocus.grabWanted && !deckFocus.reopening && !Modal.overlayMapped && !NixSwitch.holdsIsland
         onCleared: deckFocus.dismiss()
     }
 
@@ -67,6 +72,11 @@ QtObject {
     }
 
     property Item before: null
+
+    // The polkit dialog lets the island into its grab for the NixOS
+    // switch's request (PolkitWindow).
+    Component.onCompleted: Polkit.registerIsland(deck.screenName, window)
+    Component.onDestruction: Polkit.registerIsland(deck.screenName, null)
 
     // Later: closing edit mode changes what the island chooses from.
     onCurrentChanged: if ((current as Activity)?.covers)

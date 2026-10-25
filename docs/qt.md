@@ -193,6 +193,27 @@ to answer a drag`; a healthy page answers in a few milliseconds and drags
 in, out of and within it work as before. Taking the 3 s out entirely needs
 a QtWebEngine patch, which means a Chromium build.
 
+## Known Qt bugs
+
+**A plain `.js` `WorkerScript` source loses its top-level `let` and
+`const` (Qt 6.11.2, unpatched).** `WorkerScript::ready`
+(`src/qmlworkerscript/qquickworkerscript.cpp:373`) runs a non-module
+worker's root function directly in `engine->rootContext()`, the 32-byte
+global context. The type loader compiled that file as a script imported
+by QML (`src/qml/qml/qqmlscriptblob.cpp:88`), whose top-level lexical
+declarations are locals of a scope the caller provides: the QML import
+path makes one (`QQmlScriptData::scriptValueForContext` calls
+`ExecutableCompilationUnit::instantiate()`, `qqmlscriptdata.cpp:85`, and
+`Heap::Module::init` sizes its `CallContext` by `nLocals`,
+`jsruntime/qv4module.cpp:32-38`), the worker does not. So the first
+`let` is read and written 16 bytes into the next heap object and is never
+marked. The emoji worker's `let list` shared the text pointer of a
+`"done"` string (one is allocated per iterator step,
+`jsruntime/qv4iterator.cpp:26`) and crashed in
+`Lookup::getterProto` reading `list.slice`. Worker scripts are ES
+modules (`.mjs`), which `WorkerScript::ready` instantiates as modules
+with a scope of their own, whatever their top level declares.
+
 ## The pin
 
 Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the

@@ -56,7 +56,11 @@ Singleton {
     WorkerScript {
         id: worker
 
-        source: "emoji-worker.js"
+        // An ES module, never a plain .js: Qt 6.11 runs a plain worker
+        // script in the engine's global context, which has no slots for
+        // top-level let and const, so `list` landed in the next heap
+        // object (a GC'd "done" string) and the worker crashed.
+        source: "emoji-worker.mjs"
         onMessage: msg => {
             if (msg.op === "parsed") {
                 root.ready = true;

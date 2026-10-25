@@ -29,3 +29,6 @@ jobs:
         run: nix fmt && git diff --exit-code
       - name: Quality gates
         run: nix run .#quality
+      # flake check --no-build skips it: Isla.Emoji's parity and model tests.
+      - name: Emoji search tests
+        run: nix build -L .#checks.x86_64-linux.isla-native-emoji

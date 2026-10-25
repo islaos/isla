@@ -166,6 +166,16 @@
           };
           # Proves the landing page still bundles.
           inherit (self.packages.${system}) site;
+          # Isla.Emoji's parity and model tests (packages/isla-native/emoji/
+          # tests) on the emoji list the shell reads; CI builds it by name.
+          # The parity test's one function compares about 8500 full result
+          # lists (about 90 s here), so its Qt Test watchdog is raised to
+          # 20 min in emoji/CMakeLists.txt, for that test only.
+          isla-native-emoji = self.packages.${system}.isla-native.overrideAttrs (old: {
+            pname = "isla-native-emoji-check";
+            doCheck = true;
+            cmakeFlags = old.cmakeFlags ++ [ (lib.cmakeFeature "ISLA_EMOJI_TEST" old.passthru.emojiTest) ];
+          });
         }
       );
 

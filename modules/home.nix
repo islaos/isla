@@ -534,7 +534,8 @@ in
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
       "QT_PLUGIN_PATH=${islaImageFormats}/${pkgs.qt6.qtbase.qtPluginPrefix}"
-      "ISLA_EMOJI_TEST=${pkgs.unicode-emoji}/share/unicode/emoji/emoji-test.txt"
+      # The file isla-native's emoji check tests (passthru.emojiTest).
+      "ISLA_EMOJI_TEST=${islaNative.emojiTest}"
       # The Settings app's Keyboard: the layouts' names.
       "ISLA_XKB_RULES=${pkgs.xkeyboard_config}/share/X11/xkb/rules/evdev.lst"
     ]

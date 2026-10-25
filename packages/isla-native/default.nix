@@ -5,7 +5,9 @@
 # graph geometry and its PNG export; text/: Isla.Text, the Scratchpad's
 # line height and raw text; playback/: Isla.Playback, Spotify's playback
 # clock, lyric timeline and the items they move per frame in C++;
-# probe/: Isla.Probe,
+# emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
+# the flake check isla-native-emoji (passthru.emojiTest is the file both
+# the check and the shell read); probe/: Isla.Probe,
 # dev only, the pointer handlers an item holds). A new module is a new
 # directory plus its add_subdirectory line in CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -21,6 +23,7 @@
   cmake,
   ninja,
   qt6,
+  unicode-emoji,
 }:
 
 stdenv.mkDerivation {
@@ -43,5 +46,14 @@ stdenv.mkDerivation {
   ];
   dontWrapQtApps = true;
 
+  # No tests here: a switch builds this, and a failing test would cost every
+  # module, not just its own. flake.nix's isla-native-emoji check turns the
+  # check phase on with ISLA_EMOJI_TEST set to emojiTest.
+  doCheck = false;
+
   cmakeFlags = [ (lib.cmakeFeature "QML_INSTALL_DIR" qt6.qtbase.qtQmlPrefix) ];
+
+  # The emoji list Isla.Emoji searches: the shell's ISLA_EMOJI_TEST
+  # (modules/home.nix) and the file the check tests, one store path.
+  passthru.emojiTest = "${unicode-emoji}/share/unicode/emoji/emoji-test.txt";
 }

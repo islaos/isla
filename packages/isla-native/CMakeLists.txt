@@ -11,10 +11,14 @@ qt_standard_project_setup(REQUIRES 6.5)
 
 set(QML_INSTALL_DIR "lib/qt-6/qml" CACHE STRING "Where each module's directory is installed")
 
+# BUILD_TESTING and ctest: a module's tests run in the package's check phase.
+include(CTest)
+
 # One line per module: its directory holds its CMakeLists.txt and src/.
 add_subdirectory(fade)
 add_subdirectory(graph)
 add_subdirectory(ink)
 add_subdirectory(playback)
+add_subdirectory(emoji)
 add_subdirectory(text)
 add_subdirectory(probe)

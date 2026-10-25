@@ -16,37 +16,45 @@ import qs.ui.motion
 LauncherBody {
     id: body
 
-    readonly property var results: Emoji.results
+    // Isla.Emoji's EmojiModel (roles emoji and name), null when unavailable.
+    readonly property var results: Emoji.model
+    readonly property int count: results ? results.count : 0
     readonly property int columns: 8
     readonly property int pitch: 68
-    readonly property int rows: Math.min(Math.ceil(results.length / columns), 4)
-    readonly property bool empty: Emoji.ready && results.length === 0
+    readonly property int rows: Math.min(Math.ceil(count / columns), 4)
+    readonly property bool empty: Emoji.ready && count === 0
+    readonly property bool noted: Emoji.unavailable || Emoji.missing || empty
     readonly property real gridHeight: rows > 0 ? rows * pitch - 8 : 0
-    contentHeight: Emoji.missing || empty ? note.implicitHeight : rows > 0 ? gridHeight + 12 + footer.height : 0
+    contentHeight: noted ? note.implicitHeight : rows > 0 ? gridHeight + 12 + footer.height : 0
     property int selected: 0
 
     function move(delta) {
-        if (results.length === 0)
+        if (count === 0)
             return;
-        selected = Math.max(0, Math.min(results.length - 1, selected + delta));
+        selected = Math.max(0, Math.min(count - 1, selected + delta));
         grid.positionViewAtIndex(selected, GridView.Contain);
     }
 
     function activate(copyOnly) {
-        const item = results[selected];
-        if (!item)
+        const emoji = results ? results.emojiAt(selected) : "";
+        if (emoji === "")
             return;
         if (copyOnly)
-            Clipboard.copyText(item.e, () => IslaState.closeLauncher());
+            Clipboard.copyText(emoji, () => IslaState.closeLauncher());
         else
-            Clipboard.pasteText(item.e);
+            Clipboard.pasteText(emoji);
     }
 
     onQueryChanged: Emoji.search(query)
     Component.onCompleted: Emoji.search(query)
-    onResultsChanged: {
-        selected = 0;
-        grid.positionViewAtBeginning();
+
+    Connections {
+        target: body.results
+
+        function onRowsChanged() {
+            body.selected = 0;
+            grid.positionViewAtBeginning();
+        }
     }
 
     GridView {
@@ -63,7 +71,7 @@ LauncherBody {
         delegate: Rectangle {
             id: cell
 
-            required property var modelData
+            required property string emoji
             required property int index
 
             width: grid.cellWidth - 8
@@ -79,7 +87,7 @@ LauncherBody {
 
             Text {
                 anchors.centerIn: parent
-                text: cell.modelData.e
+                text: cell.emoji
                 font.pixelSize: 28
                 renderType: Theme.textRendering
             }
@@ -120,7 +128,8 @@ LauncherBody {
             anchors.verticalCenter: parent.verticalCenter
             width: keys.x - 12 - x
             elide: Text.ElideRight
-            text: body.results[body.selected] ? body.results[body.selected].n : ""
+            // results.count notifies on every new result, even of the same size.
+            text: body.results && body.results.count > 0 ? body.results.nameAt(body.selected) : ""
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -141,7 +150,7 @@ LauncherBody {
         id: note
 
         width: parent.width
-        visible: Emoji.missing || body.empty
-        text: Emoji.missing ? "The emoji list is missing: ISLA_EMOJI_TEST names no file." : "No emoji match \u201c" + body.query + "\u201d."
+        visible: body.noted
+        text: Emoji.unavailable ? "Emoji search is unavailable: the Isla.Emoji module is missing." : Emoji.missing ? "The emoji list is missing: ISLA_EMOJI_TEST names no file." : "No emoji match \u201c" + body.query + "\u201d."
     }
 }

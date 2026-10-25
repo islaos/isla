@@ -1,75 +1,40 @@
 pragma Singleton
 
-// The launcher's emoji: Unicode's emoji-test.txt read and parsed once, the first time emoji mode opens, and searched by name on a worker thread.
+// The launcher's emoji: Isla.Emoji's search over Unicode's emoji-test.txt, made the first time emoji mode opens; without the module, emoji mode says it is unavailable.
 import QtQuick
-import QtQml.WorkerScript
 import Quickshell
-import Quickshell.Io
 
 // ISLA_EMOJI_TEST is the file's path (modules/home.nix sets it to nixpkgs'
-// unicode-emoji). Nothing is read until search() is first called; the
-// parsed list then lives in the worker, so a search never blocks the GUI
-// thread. `results` answers the latest search only.
+// unicode-emoji). Nothing imports Isla.Emoji by name but EmojiNative.qml,
+// loaded here by URL at the first search: a shell whose QML_IMPORT_PATH
+// lacks the module still loads, and only emoji mode is lost. `model`
+// answers the latest search only (roles emoji and name).
 Singleton {
     id: root
 
-    readonly property string path: Quickshell.env("ISLA_EMOJI_TEST") || ""
-    // { e, n, k }: the emoji, its name, its subgroup's words.
-    property var results: []
-    property bool ready: false
-    property bool missing: false
-    readonly property int limit: 400
+    // The EmojiSearch, null before the first search or without the module.
+    property var engine: null
+    property bool unavailable: false
+    readonly property var model: engine ? engine.model : null
+    readonly property bool ready: engine ? engine.ready : false
+    readonly property bool missing: engine ? engine.missing : false
 
-    property string query: ""
-    property int seq: 0
-    property bool started: false
-
-    function search(q) {
-        query = q;
-        if (!started) {
-            started = true;
-            if (path === "")
-                missing = true;
-            else
-                file.path = path;
-        }
-        if (ready)
-            worker.sendMessage({
-                op: "search",
-                query: q,
-                limit: limit,
-                seq: ++seq
-            });
+    function search(q: string) {
+        if (engine === null && !unavailable)
+            create();
+        if (engine !== null)
+            engine.search(q);
     }
 
-    FileView {
-        id: file
-
-        printErrors: false
-        onLoaded: worker.sendMessage({
-            op: "parse",
-            text: file.text()
-        })
-        onLoadFailed: root.missing = true
-    }
-
-    WorkerScript {
-        id: worker
-
-        // An ES module, never a plain .js: Qt 6.11 runs a plain worker
-        // script in the engine's global context, which has no slots for
-        // top-level let and const, so `list` landed in the next heap
-        // object (a GC'd "done" string) and the worker crashed.
-        source: "emoji-worker.mjs"
-        onMessage: msg => {
-            if (msg.op === "parsed") {
-                root.ready = true;
-                // The file's text is in the worker now.
-                file.path = "";
-                root.search(root.query);
-            } else if (msg.seq === root.seq) {
-                root.results = msg.results;
-            }
+    function create() {
+        const component = Qt.createComponent(Qt.resolvedUrl("EmojiNative.qml"), Component.PreferSynchronous);
+        if (component.status !== Component.Ready) {
+            unavailable = true;
+            console.warn("isla: emoji search is unavailable (Isla.Emoji did not load): " + component.errorString().trim());
+            return;
         }
+        engine = component.createObject(root, {
+            path: Quickshell.env("ISLA_EMOJI_TEST") || ""
+        });
     }
 }

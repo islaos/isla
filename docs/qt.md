@@ -219,9 +219,10 @@ path makes one (`QQmlScriptData::scriptValueForContext` calls
 marked. The emoji worker's `let list` shared the text pointer of a
 `"done"` string (one is allocated per iterator step,
 `jsruntime/qv4iterator.cpp:26`) and crashed in
-`Lookup::getterProto` reading `list.slice`. Worker scripts are ES
-modules (`.mjs`), which `WorkerScript::ready` instantiates as modules
-with a scope of their own, whatever their top level declares.
+`Lookup::getterProto` reading `list.slice`. The emoji search is native
+now (`Isla.Emoji`), so Isla has no worker scripts left; a new one must be
+an ES module (`.mjs`), which `WorkerScript::ready` instantiates as a
+module with a scope of its own, whatever its top level declares.
 
 ## The pin
 

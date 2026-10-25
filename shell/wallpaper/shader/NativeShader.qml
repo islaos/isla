@@ -1,4 +1,4 @@
-// Isla.Wallpaper's shader wallpaper: the one file that imports Isla.Wallpaper (with Isla.Wave's ShaderClock), compiled by URL in ShaderKit so a missing module costs the moving wallpapers alone.
+// Isla.Wallpaper's shader wallpaper: the shaders' one file importing Isla.Wallpaper (with Isla.Wave's ShaderClock), compiled by URL in ShaderKit so a missing module costs the moving wallpapers alone.
 import QtQuick
 import Isla.Wallpaper
 import Isla.Wave

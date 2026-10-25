@@ -1,6 +1,6 @@
 pragma Singleton
 
-// The wallpaper Isla draws (modules.isla.wallpaper.enable): the folder's images, each output's image or moving wallpaper with its poster, and picking, next, previous and random.
+// The wallpaper Isla draws (modules.isla.wallpaper.enable): the folder's images and videos, each output's image or moving wallpaper with its poster, and picking, next, previous and random.
 import QtQuick
 import Quickshell
 import qs.services.state
@@ -25,6 +25,7 @@ Singleton {
     // The folder as the page says it ("~/Pictures/wallpapers").
     readonly property string dirLabel: dir.startsWith(home + "/") ? "~" + dir.slice(home.length) : dir
     readonly property var images: folder.images
+    readonly property var videos: folder.videos
     readonly property bool folderExists: folder.exists
     // The outputs' names, in Quickshell's order.
     readonly property var outputs: Quickshell.screens.map(s => s.name)
@@ -79,8 +80,12 @@ Singleton {
     // changes nothing (false). The saved map is the start, so an unplugged
     // monitor keeps its image; each connected one keeps what it shows now
     // (an output with no image of its own shows another's), so setting one
-    // never moves the rest. A still replaces the moving wallpaper there.
+    // never moves the rest. A still replaces the moving wallpaper there. A
+    // video is never a still (the lock screen and matugen read stills): it
+    // goes to setMotion.
     function set(path, output) {
+        if (Videos.isVideo(path))
+            return setMotion(path, output);
         if (!enabled || !path || targets(output).length === 0)
             return false;
         const next = Object.assign({}, saved.wallpapers ?? {});
@@ -100,18 +105,21 @@ Singleton {
         return true;
     }
 
-    // A moving wallpaper (`source` "shader:<name>") on `output` ("" for
-    // every one). The still under it stays until the layer writes the
-    // poster (posterReady), which then takes its place.
+    // A moving wallpaper (`source` "shader:<name>" or a video's absolute
+    // path) on `output` ("" for every one). The still under it stays until
+    // the layer writes the poster (posterReady), which then takes its
+    // place. Picking a video again tries it again if it failed before.
     function setMotion(source, output) {
         const names = targets(output);
-        if (!enabled || Shaders.nameOf(source) === "" || names.length === 0)
+        const kind = Shaders.nameOf(source) !== "" ? "shader" : Videos.isVideo(source) ? "video" : "";
+        if (!enabled || kind === "" || names.length === 0)
             return false;
+        Videos.forget(source);
         const next = Object.assign({}, motion);
         for (const name of names) {
             const was = motion[name];
             next[name] = {
-                kind: "shader",
+                kind: kind,
                 source: source,
                 poster: was && was.source === source ? was.poster : ""
             };
@@ -246,16 +254,25 @@ Singleton {
         set(pool[Math.floor(Math.random() * pool.length)].path, output);
     }
 
-    // The shader `by` places from the one on `output` (or the first
-    // output's) in Shaders' order, wrapping; with `by` 0, another at
-    // random. From a still it starts at the first.
+    // The source `by` places from the one on `output` (or the first
+    // output's) among `sources`, wrapping; with `by` 0, another at random.
+    // From a still or another kind it starts at the first.
+    function stepAmong(sources, output, by) {
+        if (sources.length === 0)
+            return;
+        const now = sources.indexOf(motionFor(output || outputs[0])?.source ?? "");
+        let at = now < 0 ? 0 : ((now + by) % sources.length + sources.length) % sources.length;
+        if (by === 0 && sources.length > 1)
+            at = (Math.max(now, 0) + 1 + Math.floor(Math.random() * (sources.length - 1))) % sources.length;
+        setMotion(sources[at], output);
+    }
+
     function stepShader(output, by) {
-        const list = Shaders.list;
-        const now = list.findIndex(s => "shader:" + s.name === (motionFor(output || outputs[0])?.source ?? ""));
-        let at = now < 0 ? 0 : ((now + by) % list.length + list.length) % list.length;
-        if (by === 0 && list.length > 1)
-            at = (Math.max(now, 0) + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
-        setMotion("shader:" + list[at].name, output);
+        stepAmong(Shaders.list.map(s => "shader:" + s.name), output, by);
+    }
+
+    function stepVideo(output, by) {
+        stepAmong(videos.map(v => v.path), output, by);
     }
 
     function refresh() {

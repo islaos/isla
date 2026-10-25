@@ -1,4 +1,4 @@
-// Dev IPC for moving wallpapers (isladevwallpaper): each output's pause reason and the signals behind it, its shader's step rate and poster, as JSON.
+// Dev IPC for moving wallpapers (isladevwallpaper): each output's pause reason and the signals behind it, its shader's step rate, its video's player state, and the poster, as JSON.
 import QtQuick
 import Quickshell.Io
 import qs.services.wallpaper
@@ -7,13 +7,16 @@ import qs.services.wallpaper
 //   state()       {"watching", "stopped", "signals": {gameWindow, locked,
 //                 powerSaver, monitorsOff, forcedOff}, "outputs": {DP-2:
 //                 {reason, playing, motion, still, fps, covered,
-//                 fullscreen}}}
+//                 fullscreen, layer: {slots: [{..., video: {status,
+//                 error, fps, decoder, hasFrame}}]}}}}
 //   reason(o)     the reason on output `o` alone ("" plays)
 //   monitorsOff() as Isla's Turn off monitors marks it, without DPMS (the
 //                 sandbox's outputs have none); input a second later, or
 //                 monitorsOn(), clears it
 //   rate(r)       the shaders' frame rate: "24", "30", "60" or "display"
 //   behind(on)    Pause behind windows "1" or "0"
+//   decoder(d)    the videos' decoder: "auto", "gpu" or "cpu"
+//   cap(on)       Limit to 30 fps "1" or "0"
 //   race(shader, rate, path, o) setMotion, setShaderRate and set in one turn
 IpcHandler {
     target: "isladevwallpaper"
@@ -37,7 +40,14 @@ IpcHandler {
                             ready: s.ready,
                             opacity: s.opacity,
                             status: s.fx ? s.fx.status : -1,
-                            shader: s.fx ? String(s.fx.fragmentShader) : ""
+                            shader: s.fx ? String(s.fx.fragmentShader) : "",
+                            video: s.movie ? {
+                                status: s.movie.status,
+                                error: s.movie.error,
+                                fps: s.movie.fps,
+                                decoder: s.movie.decoderUsed,
+                                hasFrame: s.movie.hasFrame
+                            } : null
                         }))
             } : null
         };
@@ -87,6 +97,16 @@ IpcHandler {
         Wallpaper.setMotion("shader:" + shader, "");
         Wallpaper.setShaderRate(rate === "display" ? rate : Number(rate));
         Wallpaper.set(path, output);
+        return "ok";
+    }
+
+    function decoder(d: string): string {
+        Videos.setDecoder(d);
+        return Videos.decoder;
+    }
+
+    function cap(on: string): string {
+        Videos.setCap30(on === "1");
         return "ok";
     }
 

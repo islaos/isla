@@ -4,21 +4,26 @@ Isla draws the wallpaper itself while `modules.isla.wallpaper.enable` is on
 (`ISLA_WALLPAPER=1`): one window per output on Hyprland's background layer
 (`shell/wallpaper/WallpaperLayer.qml`, namespace `isla-wallpaper`), picked in
 the Wallpaper and theme page (Super+Shift+W) or through `isla-wallpaper`.
-This page covers moving wallpapers. Phase 1a ships shader wallpapers; video
-files and Wallpaper Engine's items are later phases, below.
+This page covers moving wallpapers. Phase 1a ships shader wallpapers, phase
+1b video files from the wallpaper folder; Wallpaper Engine's items are later
+phases, below.
 
 ## Pieces
 
 |Piece|What|
 |---|---|
-|`services/wallpaper/Wallpaper.qml`|the folder's images, each output's still and moving wallpaper, picks (`set`, `setMotion`, `setShaderRate`, `stepShader`), the poster hand-off (`posterReady`)|
+|`services/wallpaper/Wallpaper.qml`|the folder's images and videos, each output's still and moving wallpaper, picks (`set`, `setMotion`, `setShaderRate`, `stepShader`, `stepVideo`), the poster hand-off (`posterReady`)|
 |`services/wallpaper/WallpaperActivity.qml`|whether each output's moving wallpaper plays (`playing(output)`, `reason(output)`, `stopped`, `hold`)|
 |`services/wallpaper/Shaders.qml`|the built-in shaders: names, titles, light and dark colors, the poster key|
-|`wallpaper/WallpaperLayer.qml`, `WallpaperSlot.qml`|two slots, each an image or a shader, crossfaded on the GPU|
-|`wallpaper/WallpaperPoster.qml`|the poster of the output's shader, written once per key|
-|`wallpaper/shader/`|ShaderKit (NativeShader loaded by URL), NativeShader (the only file importing Isla.Wallpaper, and Isla.Wave for the clock), the picker's ShaderTile and PlaybackGroup|
-|`packages/isla-native/wallpaper/`|`Isla.Wallpaper`: `PosterWriter`, the shaders as `.qsb` built by the pinned Qt's `qsb`|
+|`services/wallpaper/Videos.qml`|which sources are videos, the Decoder and Limit to 30 fps settings, the videos that cannot play this session (`broken`)|
+|`wallpaper/WallpaperLayer.qml`, `WallpaperSlot.qml`|two slots, each an image, a shader or a video, crossfaded on the GPU|
+|`wallpaper/WallpaperPoster.qml`|the poster of the output's shader, written once per key (a video's comes from its slot)|
+|`wallpaper/PlaybackGroup.qml`|the picker's Playback group: why it is paused, Frame rate (shaders), Decoder and Limit to 30 fps (videos), Pause behind windows|
+|`wallpaper/shader/`|ShaderKit (NativeShader loaded by URL), NativeShader (Isla.Wallpaper's shader, and Isla.Wave for the clock), the picker's ShaderTile|
+|`wallpaper/video/`|VideoKit (NativeVideo and NativeTile loaded by URL), NativeVideo (VideoWallpaper and its poster), NativeTile (VideoCheck and VideoPreview), the picker's VideoTile and VideoBadge|
+|`packages/isla-native/wallpaper/`|`Isla.Wallpaper`: `PosterWriter`, the shaders as `.qsb` built by the pinned Qt's `qsb`, and the video items (`VideoWallpaper`, `VideoPreview`, `VideoCheck`) with the player's launch, its packets and the dmabuf import|
 |`packages/isla-native/wave/`|`Isla.Wave`'s `ShaderClock`, on its window's `WindowClock`|
+|`packages/isla-wallpaper-player/`|the sandboxed decoder: libmpv on a surfaceless EGL context, frames out as dmabufs; its protocol in `proto/` (both sides compile it) and `PROTOCOL.md`|
 
 ## State
 
@@ -28,18 +33,23 @@ files and Wallpaper Engine's items are later phases, below.
   wallpaper, its poster once written. The lock screen (`LockWallpaper`,
   `LockBakes`, `lock-bake.sh`) and matugen (`paletteImage`) read only this,
   so they work unchanged.
-- `wallpaperMotion[output]`: `{kind: "shader", source: "shader:<name>",
-  poster}`; absent means a still. `kind` will also be `"video"` (source an
-  absolute path) and `"workshop"` (`workshop:<id>`).
+- `wallpaperMotion[output]`: `{kind, source, poster}`; absent means a
+  still. `kind` `"shader"` (source `shader:<name>`) or `"video"` (source the
+  file's absolute path); phase 2 adds `"workshop"` (`workshop:<id>`), a
+  Workshop item played by the same player.
 - `wallpaperPauseBehindWindows` (default true).
 - `wallpaperShaderRate`: `24`, `30` (default), `60` or `"display"`, one for
   every shader. An older per-wallpaper `fullRate: true` becomes
   `"display"` (`services/state/migrate.js`).
+- `wallpaperVideoDecoder`: `"auto"` (default), `"gpu"` or `"cpu"`, one for
+  every video ("Videos", the decode policy).
+- `wallpaperVideoCap`: Limit to 30 fps (default false: each video plays at
+  its own rate).
 
 Picking an image clears that output's moving wallpaper; picking a shader
-keeps the still under it until the poster is written, then the poster
-takes its place, and becomes the palette's image when the pick aimed at
-that output or the palette read the still it replaces.
+or a video keeps the still under it until the poster is written, then the
+poster takes its place, and becomes the palette's image when the pick
+aimed at that output or the palette read the still it replaces.
 
 ## Shaders
 
@@ -96,6 +106,95 @@ shader rounds the tile's corners itself (`radius`, a mask in the same
 pass), so no clipping layer renders it twice: each step costs the island's
 window one frame, about 31 a second while the pointer rests on a tile.
 
+## Videos
+
+mp4, webm and mkv files in the wallpaper folder, picked in the Videos
+source or with `isla-wallpaper video <path> [output]`. Isla never decodes
+them itself: `isla-wallpaper-player` (`packages/isla-wallpaper-player`,
+`ISLA_WALLPAPER_PLAYER`) does, in a sandbox, and hands back frames.
+
+**The player.** libmpv's render API on a surfaceless EGL context, on the
+render node Qt draws with (`EGL_EXT_device_query` on Qt's display, else
+the node whose driver matches the EGL vendor). It renders each frame at
+the output's pixel size (cropped to fill) into one of three GL textures
+exported as dmabufs (`EGL_MESA_image_dma_buf_export`), and sends its index
+with a sync_file that signals when the render is done. `VideoWallpaper`
+imports the three once as EGLImages on Qt's render thread. A frame goes
+to the render thread only once its fences signal: its sync_file merged
+with the dmabuf's implicit write fence (`DMA_BUF_IOCTL_EXPORT_SYNC_FILE`),
+watched by a socket notifier on the GUI thread (`FenceWait`), so nothing
+waits anywhere; the render is usually done before the packet arrives.
+The buffer it replaced goes back with a fence of Isla's own once the frame
+that replaced it is queued, so the player's GPU waits on Isla's reads and
+nothing is copied. If the import fails, the player is asked for the
+fallback: it draws the picture it holds into a sealed memfd at once, then
+every frame the same way, uploaded by Isla (one copy each way, about four
+times the CPU; `ISLA_VIDEO_NO_DMABUF=1` forces it for testing). Frames
+come at the video's own rate on mpv's clock, never at the monitor's; Limit
+to 30 fps skips frames above 30 (60 fps content becomes an even 30). The
+protocol is fixed 72 byte packets over a `SOCK_SEQPACKET` pair with fds
+by `SCM_RIGHTS` (`proto/wallproto.h`, `PROTOCOL.md`); both sides check
+every packet, and Isla also checks their order (`proto/intake.h`: one
+dmabuf `Buffers`, a memfd one only after its `Fallback`, a fence on every
+dmabuf frame, at most twice the video's rate); anything else kills the
+player. Isla handles at most 16 packets and 16 KiB of its log per event
+loop turn, and closes the log after 20 lines or 64 KiB, so a flooding
+player cannot hold the GUI thread.
+
+**How a pause works.** The player runs only while it has something to
+show. A pick starts it prerolled: it draws the first frame and holds; the
+slot fades in on it, the poster is grabbed from it, and only then, with
+that frame on screen, does `Play` go out. A pause
+(any reason below) ends the player at once: its decoder, its GPU context
+and its VRAM go, and the frame on screen stays (the imported buffer
+outlives the process; the two other buffers are freed). Playing again
+starts a new player at the time the last one stopped, prerolled, so the
+picture continues where it was. A window Qt unexposes (a monitor off, a
+game scanned out) stops it too. A game (`stopped`) unloads the video, so
+its last buffer goes too, and the poster crossfades in.
+
+**Restarts.** A player that ends without being asked (a crash, a
+malformed packet, no frame 15 s after its start) restarts after 1, 4 and
+15 s, then the video is marked broken for the session and the output
+shows its still. An error the player reports (not a video, too large,
+unsupported, damaged, no GPU) is final at once; picking the video again
+tries again. A new source always gets a new video item, so a poster grab
+of the old one dies with it.
+
+**The decode policy** (Decoder, `wallpaperVideoDecoder`). NVDEC keeps the
+NVIDIA card in P2 while it decodes, about 12 W more board power, where
+software decoding keeps it in P3 but costs 28 to 37% of a core at 1440p30
+(the phase 0 spike). Graphics card is `hwdec=nvdec` (zero copy through the
+CUDA interop; it falls back to software without NVDEC, and a stream NVDEC
+refuses, 4:4:4 or 10-bit H.264 say, is set up again without the interop,
+so the card leaves P2 and the Playback group says processor). Processor is
+`hwdec=no` with `gpu-hwdec-interop=no`, so mpv never opens a CUDA context.
+Automatic decides per video from its probe: the processor for H.264, VP8
+and VP9 up to a pixel rate threshold, the graphics card above it. The
+threshold waits for the processor's package power (RAPL, root only), so
+Automatic is the graphics card for now. The Playback group's first row
+says what decodes the video shown.
+
+**Posters.** A video's poster is its first frame on screen, grabbed from
+its slot (`PosterWriter`) while the player holds the preroll, keyed by the
+file's identity (device, inode, size, modification time) and the output's
+size: an edited file gets a new one.
+
+**The picker.** `VideoCheck` asks a Still player once per file for its
+facts and first frame at 400x225; Isla encodes the thumbnail itself
+(`$XDG_CACHE_HOME/isla/wallpaper/videos/<sha256>.png`, with a `.json` of
+the facts or the error), one check at a time for the whole process. A
+tile shows checking (the loading bar), the thumbnail, or why it cannot
+play, and is then not pickable. Under the pointer a Preview player decodes
+the first 2 s at 320x180 on the processor into a memfd once, then loops
+them from memory; the tile fades the preview in over the thumbnail and out
+when the pointer leaves, when the player ends at once. Neither mode opens
+a GPU node.
+
+Without Isla.Wallpaper or the player the picker has no Videos source,
+`isla-wallpaper video` answers that videos are off, and a saved video
+shows its still.
+
 ## When it pauses
 
 Hyprland keeps sending frame callbacks to a covered background layer, so
@@ -104,7 +203,7 @@ event, nothing polled; the first that holds is the reason:
 
 |Reason|Signal|Effect|
 |---|---|---|
-|`game`|GameMode's clients (isla-system's `gamemode` event), or any window Hyprland marks `content game`|every output; `stopped`: each shader is unloaded and its poster crossfades in, until the game ends|
+|`game`|GameMode's clients (isla-system's `gamemode` event), or any window Hyprland marks `content game`|every output; `stopped`: each shader and video is unloaded (a video's player and buffers with it, freeing its VRAM) and its poster crossfades in, until the game ends|
 |`locked`|logind's LockedHint (`IslaSystem.locked`)|every output|
 |`monitor-off`|Isla's own Turn off monitors, until the next input. hypridle's monitors off is not mirrored (it follows D-Bus ScreenSaver inhibits, which Quickshell's idle monitor does not see): a monitor really off sends no frame callbacks, Qt unexposes the window and the clock stops by itself|every output|
 |`power-saver`|power-profiles-daemon's profile (`Power.mode`)|every output|
@@ -119,7 +218,8 @@ fullscreen mode and content type come from `hyprctl clients` (`lastIpcObject`),
 read again once per batch of `openwindow`, `changefloatingmode`,
 `movewindowv2` and `fullscreen` events, and only while some output has a
 moving wallpaper. With stills only, none of this runs. A paused shader
-keeps its last frame on screen and costs nothing: no timer, no frames.
+keeps its last frame on screen and costs nothing: no timer, no frames. A
+paused video keeps its last frame too, and its player has exited.
 
 ## Security
 
@@ -127,17 +227,46 @@ Shaders download nothing and read no file: the four are compiled into
 Isla.Wallpaper at build time, and nothing a user picks is ever compiled at
 run time. The poster is written by Isla from its own pixels.
 
-The later phases bring untrusted media, and keep it out of the shell
-process (which holds the web apps' sessions, the polkit password field and
-keyring access):
+Videos and the later phases bring untrusted media, and keep it out of the
+shell process (which holds the web apps' sessions, the polkit password
+field and keyring access):
 
 - **Phase 1b, video files** (mp4, webm, mkv from the wallpaper folder):
-  decoded by `isla-wallpaper-player`, a helper in bubblewrap with no
-  Wayland, network, home or D-Bus, under a memory and CPU capped scope and
-  a seccomp filter. Isla opens the file, checks its magic bytes and size,
-  and hands over only the fd; the helper hands back dmabufs and RGBA
-  posters with checked sizes. Decoder limits: no config or scripts, fd
-  protocol only, mov and matroska demuxers, h264, hevc, vp8, vp9 and av1.
+  decoded by `isla-wallpaper-player`, never in the shell. Isla opens the
+  file from its folder's fd without following a link
+  (`fstatat(AT_SYMLINK_NOFOLLOW)`, then `openat(O_NOFOLLOW)`), checks that
+  it is a regular file of at most 1 GiB whose first bytes are ISO-BMFF (an
+  mp4 or mov brand) or EBML (DocType webm or matroska), and hands over
+  only the fd; the extension only lists it. The player runs in bubblewrap
+  (`--unshare-all`, `--clearenv`, `--cap-drop ALL`, `--new-session`,
+  `--die-with-parent`; the store read only, a private `/dev`, `/proc` and
+  `/tmp`; no home, `/run/user`, Wayland, D-Bus, network or audio), and in
+  Play mode only the render node (with Mesa, `/sys/dev/char` and the
+  node's PCI directory too, read only) and, on NVIDIA, `/dev/nvidia0..N`,
+  `nvidiactl` and `nvidia-uvm` (NVDEC needs them; never `nvidia-uvm-tools`
+  or `nvidia-modeset`; the GPU driver staying reachable is the accepted
+  risk). A systemd user scope caps it (MemoryMax 1G, MemorySwapMax 0,
+  CPUQuota 200%, TasksMax 64), probed by running `true` in one, off the
+  GUI thread, before the first player spawns. Without a user manager, in
+  an isla-sandbox, or when the probe fails, the player runs in bubblewrap
+  and seccomp alone, the island logs a warning, and the Playback group's
+  first line says "Running without resource limits"; a failed probe is
+  tried again after 1 minute, doubling up to 15. Refusing would leave such
+  hosts (the sandbox among them) with no video at all, and the caps limit
+  resources, not access. Before reading a packet the player applies
+  Landlock (no writing, truncating, creating or removing files outside
+  `/tmp`; so the video's fd cannot be reopened writable through
+  `/proc/self/fd`) and its own seccomp filter on every thread
+  (`PROTOCOL.md`). Landlock fails closed: with Landlock off (not built in,
+  or switched off at boot) or older than Linux 6.2, no video plays ("Video
+  needs Landlock" on the tile and in the Playback group) and the still
+  stays. Decoder
+  limits: no config or scripts, fd protocol only, the mov and matroska
+  demuxers, h264, hevc, vp8, vp9 and av1, at most 7680x4320, 240 fps and
+  6 h. Only pixels and checked numbers come back: dmabufs that must be
+  dmabufs, sync_files that must be sync_files, memfds sealed against
+  shrinking and as large as their slots, sizes equal to what Isla asked.
+  The thumbnails are encoded by Isla from those pixels.
 - **Phase 2, Wallpaper Engine's `video` items** from Steam's workshop
   folder (found through `libraryfolders.vdf`), played by the same helper;
   `project.json` capped and its `file` resolved inside the item's folder.

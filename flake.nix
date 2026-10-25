@@ -63,6 +63,10 @@
           # Isla's C++ QML modules outside Quickshell's build (Isla.Graph):
           # on nixpkgs-isla's stock Qt, away from the patched scope's rebuilds.
           isla-native = isla.pkgs.callPackage ./packages/isla-native { };
+          # The video wallpaper's sandboxed decoder (libmpv, EGL), on
+          # nixpkgs-isla's mpv; `.headless` is its test client and flood
+          # player, `.flood` the same with the frame flood as main program.
+          isla-wallpaper-player = isla.pkgs.callPackage ./packages/isla-wallpaper-player { };
           # WebP and other image plugins for the wallpaper layer: the stock
           # Qt's, on the very qtbase Isla's scope runs (binary cache only).
           qtimageformats = isla.pkgs.qt6.qtimageformats;
@@ -187,6 +191,18 @@
               (lib.cmakeFeature "ISLA_QT_QML" old.passthru.qtQml)
             ];
           });
+          # Isla.Wallpaper's FenceWait test (packages/isla-native/wallpaper/
+          # tests): a dropped frame never fires, even on a reused fd number.
+          isla-native-wallpaper = self.packages.${system}.isla-native.overrideAttrs (old: {
+            pname = "isla-native-wallpaper-check";
+            doCheck = true;
+            cmakeFlags = old.cmakeFlags ++ [ (lib.cmakeBool "ISLA_WALLPAPER_TESTS" true) ];
+          });
+          # isla-wallpaper-player's libFuzzer harness over the packet checks,
+          # its Session state machine, real fd passing through receive() and
+          # Isla's intake machines, fixed seed and run count (about a
+          # minute); its log is the output.
+          isla-wallpaper-player-fuzz = self.packages.${system}.isla-wallpaper-player.fuzz;
         }
       );
 

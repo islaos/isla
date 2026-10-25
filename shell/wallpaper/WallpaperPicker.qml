@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Wallpaper page's picker: Images or Shaders, the monitors it sets, the grid of wallpapers or shaders, the Playback group, and Previous, Next, Random and Browse Wallhaven.
+// The Wallpaper page's picker: Images, Shaders or Videos, the monitors it sets, the grid, the Playback group, and Previous, Next, Random and Browse Wallhaven.
 import QtQuick
 import Quickshell
 import qs.appearance
@@ -10,6 +10,7 @@ import qs.services.wallpaper
 import qs.settings
 import qs.ui
 import qs.wallpaper.shader
+import qs.wallpaper.video
 
 // HANDOFF "Slice 9": the label ("~/Pictures/wallpapers, 14 images", 12
 // bold dim) with Both monitors and each output on the right; the grid, 3
@@ -19,10 +20,11 @@ import qs.wallpaper.shader
 // other three only while Isla does and the folder has images. An empty
 // folder says what to do; while Isla's wallpaper is off the picks are off
 // and a line says why. With Isla.Wallpaper loaded and Isla's wallpaper
-// on, the source switch (Images, Shaders) leads the first row and the
-// label moves under it (review/animated-wallpaper/ui, direction A); the
-// Shaders source shows the built-in shaders, the Playback group under
-// them, and Previous, Next and Random step through the shaders. Keys: the
+// on, the source switch (Images, Shaders, and Videos with the player
+// installed) leads the first row and the label moves under it
+// (review/animated-wallpaper/ui and ui-1b, direction A); the Shaders and
+// Videos sources show the shaders or the folder's videos, the Playback
+// group under them, and Previous, Next and Random step through them. Keys: the
 // source, the targets, then the tiles, the Playback group and the
 // buttons that work (`focusStop` names the focused stop, "source",
 // "target", "tile:i", "play:i" or "button:i", i counting `buttons`).
@@ -42,22 +44,33 @@ Reveal {
 
     readonly property bool owner: Wallpaper.enabled
     readonly property bool canShade: owner && ShaderKit.ok
-    // "images" or "shaders"; it opens on what the target shows.
-    property string kind: canShade && Wallpaper.motionFor(Wallpaper.outputs[0]) ? "shaders" : "images"
+    readonly property bool canPlay: owner && VideoKit.ok
+    // "images", "shaders" or "videos"; it opens on what the first output
+    // shows.
+    property string kind: {
+        const kind = Wallpaper.motionFor(Wallpaper.outputs[0])?.kind;
+        return kind === "shader" && canShade ? "shaders" : kind === "video" && canPlay ? "videos" : "images";
+    }
     readonly property bool shading: canShade && kind === "shaders"
+    readonly property bool playingVideos: canPlay && kind === "videos"
+    // A moving source: the Playback group and stepping through it.
+    readonly property bool moving: shading || playingVideos
     readonly property var images: Wallpaper.images
-    readonly property var model: shading ? Shaders.list : images
+    readonly property var videos: Wallpaper.videos
+    readonly property var model: shading ? Shaders.list : playingVideos ? videos : images
     readonly property real tileWidth: Math.floor((picker.width - 16) / 3)
     readonly property real tileHeight: Math.round(tileWidth * 9 / 16)
     // What the target shows (the first output's for "every"): the image,
     // or the shader's source.
     readonly property string current: Wallpaper.pathFor(target || Wallpaper.outputs[0])
-    // Without Isla.Wallpaper a saved shader is not drawn: the still is.
-    readonly property string currentMotion: canShade ? (Wallpaper.motionFor(target || Wallpaper.outputs[0])?.source ?? "") : ""
+    // Without Isla.Wallpaper a saved moving wallpaper is not drawn: the
+    // still is.
+    readonly property string currentMotion: canShade || canPlay ? (Wallpaper.motionFor(target || Wallpaper.outputs[0])?.source ?? "") : ""
     // The buttons that work now, by their place: Previous, Next, Random, Browse Wallhaven.
-    readonly property var buttons: shading ? [0, 1, 2] : owner && images.length > 0 ? [0, 1, 2, 3] : [3]
+    readonly property var buttons: shading ? [0, 1, 2] : playingVideos ? (videos.length > 0 ? [0, 1, 2] : []) : owner && images.length > 0 ? [0, 1, 2, 3] : [3]
     readonly property alias playback: play
     readonly property string folderLine: Wallpaper.dirLabel + ", " + (images.length === 1 ? "1 image" : images.length + " images")
+    readonly property string videoLine: Wallpaper.dirLabel + ", " + (videos.length === 1 ? "1 video" : videos.length + " videos")
 
     signal browse
 
@@ -78,6 +91,8 @@ Reveal {
     function pick(i) {
         if (shading)
             Wallpaper.setMotion("shader:" + Shaders.list[i].name, target);
+        else if (playingVideos)
+            Wallpaper.setMotion(videos[i].path, target);
         else
             Wallpaper.set(images[i].path, target);
     }
@@ -86,6 +101,8 @@ Reveal {
     function press(button) {
         if (shading)
             Wallpaper.stepShader(target, [-1, 1, 0][button]);
+        else if (playingVideos)
+            Wallpaper.stepVideo(target, [-1, 1, 0][button]);
         else if (button === 0)
             Wallpaper.previous(target);
         else if (button === 1)
@@ -114,10 +131,10 @@ Reveal {
                 id: source
 
                 anchors.verticalCenter: parent.verticalCenter
-                visible: picker.canShade
+                visible: picker.canShade || picker.canPlay
                 label: "Wallpapers"
                 focused: picker.focusStop === "source"
-                options: [["images", "Images"], ["shaders", "Shaders"]]
+                options: [["images", "Images"]].concat(picker.canShade ? [["shaders", "Shaders"]] : [], picker.canPlay ? [["videos", "Videos"]] : [])
                 current: picker.kind
                 onPicked: value => picker.kind = value
             }
@@ -126,7 +143,7 @@ Reveal {
                 anchors.verticalCenter: parent.verticalCenter
                 x: 4
                 width: targets.x - 12 - x
-                visible: !picker.canShade
+                visible: !source.visible
                 text: picker.folderLine
             }
 
@@ -146,8 +163,8 @@ Reveal {
         Label {
             x: 4
             width: parent.width - 8
-            visible: picker.canShade
-            text: picker.shading ? Shaders.list.length + " shaders, drawn on the GPU" : picker.folderLine
+            visible: source.visible
+            text: picker.shading ? Shaders.list.length + " shaders, drawn on the GPU" : picker.playingVideos ? picker.videoLine : picker.folderLine
         }
 
         GridView {
@@ -174,7 +191,7 @@ Reveal {
                 Loader {
                     width: picker.tileWidth
                     height: picker.tileHeight
-                    sourceComponent: picker.shading ? shaderTile : imageTile
+                    sourceComponent: picker.shading ? shaderTile : picker.playingVideos ? videoTile : imageTile
                 }
 
                 Component {
@@ -199,17 +216,28 @@ Reveal {
                         onPicked: picker.pick(cell.index)
                     }
                 }
+
+                Component {
+                    id: videoTile
+
+                    VideoTile {
+                        video: cell.modelData
+                        selected: picker.currentMotion === cell.modelData.path
+                        focused: picker.focusStop === "tile:" + cell.index
+                        onPicked: picker.pick(cell.index)
+                    }
+                }
             }
         }
 
         Text {
             x: 12
             width: parent.width - 24
-            visible: !picker.shading && (picker.images.length === 0 || !picker.owner)
+            visible: !picker.owner || (picker.playingVideos ? picker.videos.length === 0 : !picker.shading && picker.images.length === 0)
             topPadding: 8
             wrapMode: Text.WordWrap
             lineHeight: 1.5
-            text: !picker.owner ? "Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable." : "Put images in " + Wallpaper.dirLabel + " to choose them here."
+            text: !picker.owner ? "Isla's wallpaper is off, so a pick changes nothing. Turn it on with modules.isla.wallpaper.enable." : picker.playingVideos ? "Put videos (mp4, webm, mkv) in " + Wallpaper.dirLabel + " to choose them here." : "Put images in " + Wallpaper.dirLabel + " to choose them here."
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkDim
@@ -219,8 +247,9 @@ Reveal {
         PlaybackGroup {
             id: play
 
-            visible: picker.shading
-            shown: picker.shown && picker.shading
+            visible: picker.moving
+            shown: picker.shown && picker.moving
+            videos: picker.playingVideos
             target: picker.target
             focusIndex: picker.focusStop.startsWith("play:") ? Number(picker.focusStop.slice(5)) : -1
         }
@@ -236,7 +265,7 @@ Reveal {
                     required property int index
 
                     small: true
-                    visible: !picker.shading || index < 3
+                    visible: !picker.moving || index < 3
                     text: modelData[0]
                     glyph: modelData[1]
                     available: picker.buttons.includes(index)

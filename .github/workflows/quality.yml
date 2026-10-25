@@ -34,3 +34,7 @@ jobs:
         run: nix build -L .#checks.x86_64-linux.isla-native-emoji
       - name: Isla.Wave tests
         run: nix build -L .#checks.x86_64-linux.isla-native-wave
+      - name: Isla.Wallpaper tests
+        run: nix build -L .#checks.x86_64-linux.isla-native-wallpaper
+      - name: Wallpaper player fuzz pass
+        run: nix build -L .#checks.x86_64-linux.isla-wallpaper-player-fuzz

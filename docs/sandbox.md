@@ -923,6 +923,50 @@ fullscreen 1` `maximized` and `fullscreenstate 2 0` (Super+Shift+F)
 three.
 `isladevwallpaper rate 24|30|60|display` sets the frame rate.
 
+#### Videos
+
+Video wallpapers need, besides this checkout's isla-native, this
+checkout's player: `nix build .#isla-wallpaper-player`, then start with
+`ISLA_WALLPAPER_PLAYER=<out>/bin/isla-wallpaper-player` in the caller's
+environment (an `ISLA_*` variable, passed on). The sandbox renders on
+Mesa (the iGPU): the player renders there too, on the processor (no
+NVDEC; Graphics card falls back to it), and its bubblewrap gets the iGPU's
+render node with the node's sysfs. The scope (MemoryMax, CPUQuota) is
+skipped inside a sandbox, which has no user manager. Make test clips with
+ffmpeg in `$DIR/wallpapers`, never download them (`packages/isla-wallpaper-player/tools/make-clips.sh`
+draws clips the headless client can check); a file whose first bytes are
+not a video, one over 1 GiB (`truncate -s 1100M`) and an mpeg4 `.mkv` give
+the picker's three refusals. Thumbnails land in the sandbox's
+`$XDG_CACHE_HOME/isla/wallpaper/videos`, posters with the shaders'.
+
+```bash
+$S qs ipc call isla-wallpaper video $DIR/wallpapers/clip.mp4 DP-2   # a video on DP-2
+$S qs ipc call isladevwallpaper state      # slots[].video: {status, error, fps, decoder, hasFrame}
+$S qs ipc call isladevwallpaper decoder cpu   # auto, gpu or cpu
+$S qs ipc call isladevwallpaper cap 1      # Limit to 30 fps
+$S fake gamemode on                        # stopped: every player exits, the posters show
+```
+
+One player per output plays (`pgrep -f bin/isla-wallpaper-player$`); a
+pause (`isla-wallpaper pause DP-2`, a tiled window, Power saver) leaves
+that output's frame on screen with no player, and play starts one again
+where it stopped. `kill -9` on a player restarts it after 1 s. Hovering a
+ready tile runs one Preview player until the pointer leaves.
+`packages/isla-wallpaper-player/tools/` has the headless client (frames
+checked without Isla), the bubblewrap prefix Isla uses (`bwrap-player.sh`)
+and a soak of repeated starts.
+
+`ISLA_VIDEO_NO_DMABUF=1` at start makes every dmabuf import fail, so the
+memfd fallback runs (the log says "did not import" and "fell back to a
+memfd"): pick, pause, play and `kill -9` work the same. Hostile players
+for the flood checks are `nix build .#isla-wallpaper-player.flood`: point
+`ISLA_WALLPAPER_PLAYER` at its `bin/isla-wallpaper-flood-frames` (valid
+frames as fast as the socket takes them: killed on the 65th, "sent a Frame
+out of order, unfenced or too fast", restarted three times, then the still)
+or `bin/isla-wallpaper-flood-log` (legit frames, stderr flooded: 20 lines
+logged, then the pipe closes and the video plays on). `frame-rate.sh`
+during either reads the same as without.
+
 ## The Settings app
 
 `isla-settings` opens the app at a section (`sections.js`'s ids;

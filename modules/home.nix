@@ -206,6 +206,10 @@ let
   # glance's graphs), on the shell's QML import path (packages/isla-native
   # says why they are not built into Quickshell).
   islaNative = islaPackages.isla-native;
+  # The video wallpapers' decoder (packages/isla-wallpaper-player): Isla
+  # runs it in bubblewrap with no home, network, Wayland or D-Bus and
+  # hands it the file as an fd (docs/wallpaper/README.md, "Videos").
+  islaWallpaperPlayer = islaPackages.isla-wallpaper-player;
   # Qt's image plugins beyond qtbase's (WebP, TIFF, ...) for the wallpaper
   # layer, on the service's QT_PLUGIN_PATH.
   islaImageFormats = islaPackages.qtimageformats;
@@ -554,7 +558,12 @@ in
       "ISLA_XKB_RULES=${pkgs.xkeyboard_config}/share/X11/xkb/rules/evdev.lst"
     ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
-    ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
+    ++ lib.optionals cfg.wallpaper.enable [
+      "ISLA_WALLPAPER=1"
+      # Video wallpapers: the player and the bubblewrap it runs in.
+      "ISLA_WALLPAPER_PLAYER=${lib.getExe islaWallpaperPlayer}"
+      "ISLA_BWRAP=${lib.getExe pkgs.bubblewrap}"
+    ]
     ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
     # Clipboard and privacy shows whether the Nix option keeps copies.
     ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"

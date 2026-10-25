@@ -1,14 +1,16 @@
-// The `isla-wallpaper` IPC target: the Wallpaper page (Super+Shift+W), setting an output's image or shader, next, previous and random, pausing and playing a moving wallpaper.
+// The `isla-wallpaper` IPC target: the Wallpaper page (Super+Shift+W), setting an output's image, shader or video, next, previous and random, pausing and playing a moving wallpaper.
 import QtQuick
 import Quickshell.Io
 import qs.services.island
 import qs.services.wallpaper
 import qs.wallpaper.shader
+import qs.wallpaper.video
 
 // `qs -c isla ipc call isla-wallpaper next DP-2`. `output` "" is every
 // output. The changes do nothing while Isla's wallpaper is off
 // (Wallpaper.enabled false); the reply says so. `shader drift DP-2` puts
-// a built-in shader there (Shaders' names); `pause` and `play` hold or
+// a built-in shader there (Shaders' names), `video /abs/clip.mp4 DP-2` a
+// video file, played by the sandboxed player; `pause` and `play` hold or
 // let go of a moving wallpaper by hand, until the next start. status
 // adds each output's moving source and its pause reason.
 IpcHandler {
@@ -60,7 +62,9 @@ IpcHandler {
         const out = {
             enabled: Wallpaper.enabled,
             dir: Wallpaper.dir,
-            images: Wallpaper.images.length
+            images: Wallpaper.images.length,
+            videos: Wallpaper.videos.length,
+            broken: Videos.broken
         };
         out.motion = {};
         out.paused = {};
@@ -80,6 +84,17 @@ IpcHandler {
         if (!ShaderKit.ok)
             return "off: Isla.Wallpaper did not load, so shaders are off";
         Wallpaper.setMotion("shader:" + name, output);
+        return reply();
+    }
+
+    function video(path: string, output: string): string {
+        if (unknown(output) !== "")
+            return unknown(output);
+        if (!Videos.isVideo(path))
+            return "not a video: an absolute path to an mp4, webm or mkv file";
+        if (!VideoKit.ok)
+            return "off: video wallpapers need Isla.Wallpaper and isla-wallpaper-player";
+        Wallpaper.setMotion(path, output);
         return reply();
     }
 

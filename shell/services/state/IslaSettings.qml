@@ -92,14 +92,18 @@ JsonAdapter {
     // services/wallpaper): the folder it picks from ("" for
     // ~/Pictures/wallpapers) and the still of each output ({name: path}:
     // the image, or a moving wallpaper's poster), the moving wallpaper of
-    // each output ({name: {kind: "shader", source: "shader:<name>",
-    // poster}}, docs/wallpaper/README.md), whether windows in front of it
-    // pause it, and the shaders' frame rate (24, 30, 60 or "display").
+    // each output ({name: {kind: "shader" or "video", source:
+    // "shader:<name>" or a video's path, poster}}, docs/wallpaper/README.md),
+    // whether windows in front of it pause it, the shaders' frame rate (24,
+    // 30, 60 or "display"), and the videos' decoder ("auto", "gpu", "cpu")
+    // and their cap at 30 fps.
     property string wallpaperDir: ""
     property var wallpapers: ({})
     property var wallpaperMotion: ({})
     property bool wallpaperPauseBehindWindows: true
     property var wallpaperShaderRate: 30
+    property string wallpaperVideoDecoder: "auto"
+    property bool wallpaperVideoCap: false
     // The Settings app: the keyboard layouts' order over Nix's
     // (services/keyboard/Layouts, "" for Nix's own), and the clipboard
     // history on and password manager copies skipped (both read by

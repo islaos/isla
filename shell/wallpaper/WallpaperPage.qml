@@ -34,7 +34,7 @@ ControlPage {
         }
     }
     sections: [
-        view.keys.group("source", picker.canShade ? 1 : 0, 1, () => {}, (i, dir) => {
+        view.keys.group("source", picker.canShade || picker.canPlay ? 1 : 0, 1, () => {}, (i, dir) => {
             picker.stepSource(dir);
             return true;
         }),
@@ -43,7 +43,7 @@ ControlPage {
             return true;
         }),
         view.keys.group("tiles", owner ? picker.model.length : 0, 3, i => picker.pick(i)),
-        view.keys.group("play", picker.shading ? 3 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
+        view.keys.group("play", picker.shading ? 3 : picker.playingVideos ? 4 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
         view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])),
         view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))
     ]

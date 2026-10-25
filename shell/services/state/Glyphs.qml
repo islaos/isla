@@ -148,10 +148,14 @@ QtObject {
     readonly property string imageSearch: String.fromCodePoint(0xF0977)
     readonly property string filterVariant: String.fromCodePoint(0xF0236)
     // Moving wallpapers: a shader's badge, Match the display, Pause
-    // behind windows.
+    // behind windows; a video wallpaper's badge (`filmstrip`: `video` is a
+    // video call), the videos' Decoder, and a video Isla cannot play.
     readonly property string motionPlay: String.fromCodePoint(0xF158F)
     readonly property string wave: String.fromCodePoint(0xF0F2E)
     readonly property string windowMaximize: String.fromCodePoint(0xF05AF)
+    readonly property string filmstrip: String.fromCodePoint(0xF0230)
+    readonly property string movieCog: String.fromCodePoint(0xF16F5)
+    readonly property string fileAlert: String.fromCodePoint(0xF0A4C)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
     // The System glance (glances/system): `chip` is System itself, the

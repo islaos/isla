@@ -13,8 +13,11 @@
 # no script per frame and wake no other window (its tests: the flake check
 # isla-native-wave); probe/: Isla.Probe, dev only, the pointer handlers an
 # item holds; wallpaper/: Isla.Wallpaper, the moving wallpapers' posters
-# (their clock is Isla.Wave's ShaderClock) and the built-in shaders
-# compiled to .qsb by qtshadertools' qsb at build time).
+# (their clock is Isla.Wave's ShaderClock), the built-in shaders compiled
+# to .qsb by qtshadertools' qsb at build time, and the video wallpaper's
+# items, which run the sandboxed isla-wallpaper-player and import its
+# frames (EGL dmabufs); they compile the player's protocol from
+# ../isla-wallpaper-player/proto).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -30,6 +33,7 @@
   cmake,
   ninja,
   qt6,
+  libGL,
   unicode-emoji,
 }:
 
@@ -51,6 +55,7 @@ stdenv.mkDerivation {
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtshadertools
+    libGL
   ];
   dontWrapQtApps = true;
 
@@ -59,7 +64,10 @@ stdenv.mkDerivation {
   # check phase on with ISLA_EMOJI_TEST set to emojiTest.
   doCheck = false;
 
-  cmakeFlags = [ (lib.cmakeFeature "QML_INSTALL_DIR" qt6.qtbase.qtQmlPrefix) ];
+  cmakeFlags = [
+    (lib.cmakeFeature "QML_INSTALL_DIR" qt6.qtbase.qtQmlPrefix)
+    (lib.cmakeFeature "ISLA_WALLPAPER_PROTO" "${../isla-wallpaper-player/proto}")
+  ];
 
   # The emoji list Isla.Emoji searches: the shell's ISLA_EMOJI_TEST
   # (modules/home.nix) and the file the check tests, one store path.

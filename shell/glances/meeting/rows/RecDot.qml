@@ -1,11 +1,15 @@
 // The in-call green dot (mock .cl-rec): 8 px with a halo breathing from 3 px at 0.25 to 4.5 px at 0.12, 2 s; still under reduced motion.
 import QtQuick
 import qs.services.state
+import qs.ui.wave
 
 // The breath animates the halo's margins and opacity (alpha 0.25 times
-// 1 to 0.48) directly, so no script runs per frame for the whole call.
+// 1 to 0.48) directly, on this window's frames only (WaveLoop), so the
+// whole call runs no script per frame and wakes no other window.
 Item {
     id: dot
+
+    readonly property bool breathing: visible && !Theme.reducedMotion
 
     implicitWidth: 8
     implicitHeight: 8
@@ -21,7 +25,6 @@ Item {
             anchors.fill: parent
             // Qt clamps a radius to half the smaller side: a circle at any size.
             radius: 1000
-            anchors.margins: -3
             color: Qt.alpha(Theme.success, 0.25)
         }
     }
@@ -31,47 +34,22 @@ Item {
         color: Theme.success
     }
 
-    SequentialAnimation {
-        running: dot.visible && !Theme.reducedMotion
-        loops: Animation.Infinite
-        onStopped: {
-            halo.anchors.margins = -3;
-            halo.opacity = 1;
-        }
-
-        ParallelAnimation {
-            NumberAnimation {
-                target: halo
-                property: "anchors.margins"
-                from: -3
-                to: -4.5
-                duration: 1000
-                easing.type: Easing.InOutSine
-            }
-            NumberAnimation {
-                target: halo
-                property: "opacity"
-                from: 1
-                to: 0.48
-                duration: 1000
-                easing.type: Easing.InOutSine
-            }
-        }
-        ParallelAnimation {
-            NumberAnimation {
-                target: halo
-                property: "anchors.margins"
-                to: -3
-                duration: 1000
-                easing.type: Easing.InOutSine
-            }
-            NumberAnimation {
-                target: halo
-                property: "opacity"
-                to: 1
-                duration: 1000
-                easing.type: Easing.InOutSine
-            }
-        }
+    WaveLoop {
+        target: halo
+        prop: "anchors.margins"
+        keys: [-3, -4.5, -3]
+        durations: [1000, 1000]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: -3
+        running: dot.breathing
+    }
+    WaveLoop {
+        target: halo
+        prop: "opacity"
+        keys: [1, 0.48, 1]
+        durations: [1000, 1000]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 1
+        running: dot.breathing
     }
 }

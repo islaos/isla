@@ -29,9 +29,10 @@
 // one timer at the primary screen's refresh rate, read once at startup: 60
 // fps for good if the shell starts before the monitors reach their mode,
 // judder on every other monitor. The simple driver advances on wall time
-// in each window's own frame. Its cost: while anything animates, an island
-// that drew a frame in the meantime keeps drawing at its rate until the
-// animation ends.
+// in each window's own frame. Its cost: while anything runs on Qt's
+// animation timer, every exposed window (each island, each wallpaper)
+// draws every frame at its rate; long-running loops therefore step on
+// their own window only (Isla.Wave, docs/qt.md "The animation driver").
 //@ pragma Env QSG_USE_SIMPLE_ANIMATION_DRIVER = 1
 // App icons come from the Isla icon theme (../isla-icons, installed by Home
 // Manager), whatever theme the platform plugin would report.

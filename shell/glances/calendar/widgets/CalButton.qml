@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // Sizes: "sm" 28 (pad 12, 12.5 px, glyph 15, gap 6), "md" 34 (pad 15,
 // 13 px, glyph 16, gap 7), "lg" 44 (pad 22, 15 px, glyph 19); a parent may
@@ -41,55 +42,36 @@ Item {
     // alpha at mid cycle, back in by the end. The level is sin(PI * h) for
     // h an InOutSine 0 to 1 over 1.6 s; both halves are a spline of that
     // curve (within 0.0008, 0.005 px), animating the halo's margins and
-    // opacity directly so no script runs per frame.
-    SequentialAnimation {
-        running: button.pulse && button.visible && !Theme.reducedMotion
-        loops: Animation.Infinite
-        onStopped: halo.opacity = 1
-
-        ParallelAnimation {
-            HaloStep {
-                target: halo
-                property: "anchors.margins"
-                from: 0
-                to: -6
-                easing.bezierCurve: button.swellCurve
-            }
-            HaloStep {
-                target: halo
-                property: "opacity"
-                from: 1
-                to: 0
-                easing.bezierCurve: button.swellCurve
-            }
-        }
-        ParallelAnimation {
-            HaloStep {
-                target: halo
-                property: "anchors.margins"
-                from: -6
-                to: 0
-                easing.bezierCurve: button.settleCurve
-            }
-            HaloStep {
-                target: halo
-                property: "opacity"
-                from: 0
-                to: 1
-                easing.bezierCurve: button.settleCurve
-            }
-        }
-    }
+    // opacity directly, on this window's frames only (WaveLoop).
+    readonly property bool pulsing: pulse && visible && !Theme.reducedMotion
     // sin(PI * InOutSine(q / 2)) for q 0 to 1, as four cubic segments, and
     // its mirror for the way back.
     readonly property list<real> swellCurve: [0.0833, 0.0, 0.1667, 0.0412, 0.25, 0.1193, 0.3333, 0.1974, 0.4167, 0.3137, 0.5, 0.444, 0.5833, 0.5743, 0.6667, 0.7173, 0.75, 0.8247, 0.8333, 0.9321, 0.9167, 1.0, 1.0, 1.0]
     readonly property list<real> settleCurve: [0.0833, 0.0, 0.1667, 0.0679, 0.25, 0.1753, 0.3333, 0.2827, 0.4167, 0.4257, 0.5, 0.556, 0.5833, 0.6863, 0.6667, 0.8026, 0.75, 0.8807, 0.8333, 0.9588, 0.9167, 1.0, 1.0, 1.0]
 
+    WaveLoop {
+        target: halo
+        prop: "anchors.margins"
+        keys: [0, -6, 0]
+        durations: [800, 800]
+        easings: [button.swellCurve, button.settleCurve]
+        rest: Theme.reducedMotion ? -2 : 0
+        running: button.pulsing
+    }
+    WaveLoop {
+        target: halo
+        prop: "opacity"
+        keys: [1, 0, 1]
+        durations: [800, 800]
+        easings: [button.swellCurve, button.settleCurve]
+        rest: 1
+        running: button.pulsing
+    }
+
     Rectangle {
         id: halo
 
         anchors.fill: face
-        anchors.margins: Theme.reducedMotion ? -2 : 0
         visible: button.pulse
         // Qt clamps a radius to half the smaller side: a pill at any size.
         radius: 1000
@@ -187,11 +169,5 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: button.clicked()
-    }
-
-    // Half a pulse: 0.8 s on a spline easing.
-    component HaloStep: NumberAnimation {
-        duration: 800
-        easing.type: Easing.BezierSpline
     }
 }

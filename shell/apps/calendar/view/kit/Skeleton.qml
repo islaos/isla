@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // Loading placeholder rows (40 px: time, bar, title), pulsing quietly while the first sync runs.
 import QtQuick
 import qs.services.state
+import qs.ui.wave
 
 Column {
     id: skeleton
@@ -15,7 +16,7 @@ Column {
         model: skeleton.rows
 
         // The pulse fades the row itself: its bars never overlap, so the
-        // pixels match fading each, and no script runs per frame.
+        // pixels match fading each; on this window's frames only (WaveLoop).
         Item {
             id: row
 
@@ -49,23 +50,16 @@ Column {
                 color: Theme.fillHover
             }
 
-            SequentialAnimation on opacity {
-                running: !Theme.reducedMotion
-                loops: Animation.Infinite
-
-                PauseAnimation {
-                    duration: row.index * 120
-                }
-                NumberAnimation {
-                    to: 0.4
-                    duration: 700
-                    easing.type: Easing.InOutSine
-                }
-                NumberAnimation {
-                    to: 1
-                    duration: 700
-                    easing.type: Easing.InOutSine
-                }
+            // Each round waits its row's 120 ms steps, then 1 to 0.4 and
+            // back over 1.4 s.
+            WaveLoop {
+                target: row
+                prop: "opacity"
+                keys: [1, 1, 0.4, 1]
+                durations: [row.index * 120, 700, 700]
+                easings: [Easing.Linear, Easing.InOutSine, Easing.InOutSine]
+                rest: 1
+                running: !Theme.reducedMotion && row.visible
             }
         }
     }

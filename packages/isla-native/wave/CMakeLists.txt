@@ -1,10 +1,10 @@
-# Isla.Wave: waves written straight into QML properties (Oscillator).
+# Isla.Wave: waves and looping keyframes written straight into QML properties, stepped by one window's frames (Oscillator, Cycle), with Cycle's easing test.
 qt_add_qml_module(islawave
     URI Isla.Wave
     VERSION 1.0
     PLUGIN_TARGET islawave
     OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Isla/Wave"
-    SOURCES src/oscillator.h src/oscillator.cpp
+    SOURCES src/oscillator.h src/oscillator.cpp src/cycle.h src/cycle.cpp src/windowclock.h src/windowclock.cpp
 )
 target_include_directories(islawave PRIVATE src)
 target_link_libraries(islawave PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)
@@ -15,3 +15,22 @@ install(FILES
     "${CMAKE_BINARY_DIR}/Isla/Wave/islawave.qmltypes"
     DESTINATION "${QML_INSTALL_DIR}/Isla/Wave"
 )
+
+# ISLA_WAVE_TESTS: flake.nix's isla-native-wave check turns it on; the
+# package's own build builds no test.
+option(ISLA_WAVE_TESTS "Build Isla.Wave's tests" OFF)
+if(BUILD_TESTING AND ISLA_WAVE_TESTS)
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    add_executable(cycletest tests/cycletest.cpp)
+    target_link_libraries(cycletest PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
+    add_dependencies(cycletest islawave)
+    # The module from this build, not an installed one.
+    target_compile_definitions(cycletest PRIVATE ISLA_WAVE_BUILD_QML="${CMAKE_BINARY_DIR}")
+    add_test(NAME cycletest COMMAND cycletest)
+    # Qt's own QML modules (QtQml): a Nix build has them in qtdeclarative's
+    # store path, which no import path names; the check passes it.
+    set(ISLA_QT_QML "" CACHE PATH "Qt's QML modules, for the tests")
+    if(ISLA_QT_QML)
+        set_tests_properties(cycletest PROPERTIES ENVIRONMENT "QML_IMPORT_PATH=${ISLA_QT_QML}")
+    endif()
+endif()

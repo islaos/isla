@@ -2,13 +2,15 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // The ringing answers: a solid circle with one glyph in `ink`, a step
 // toward it on hover and scaled down while pressed. `breathing` (Answer)
 // swells it to 1.06 with a halo that grows 8 px and fades, 1.4 s a cycle;
 // still under reduced motion. The breath animates the halo's margins,
-// border and opacity and the swell's scale directly, so no script runs
-// per frame (the press reads the swell only while held).
+// border and opacity and the swell's scale directly, on this window's
+// frames only (WaveLoop): no script per frame (the press reads the swell
+// only while held), no other window woken.
 Item {
     id: button
 
@@ -72,26 +74,42 @@ Item {
         }
     }
 
-    SequentialAnimation {
+    // 1.4 s a breath, 700 ms InOutSine each way.
+    WaveLoop {
+        target: halo
+        prop: "anchors.margins"
+        keys: [0, -8, 0]
+        durations: [700, 700]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 0
         running: button.swelling
-        loops: Animation.Infinite
-        onStopped: {
-            halo.anchors.margins = 0;
-            halo.border.width = 0;
-            halo.opacity = 1;
-            swell.scale = 1;
-        }
-
-        BreathHalf {
-            haloItem: halo
-            swellItem: swell
-            rising: true
-        }
-        BreathHalf {
-            haloItem: halo
-            swellItem: swell
-            rising: false
-        }
+    }
+    WaveLoop {
+        target: halo
+        prop: "border.width"
+        keys: [0, 8, 0]
+        durations: [700, 700]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 0
+        running: button.swelling
+    }
+    WaveLoop {
+        target: halo
+        prop: "opacity"
+        keys: [1, 0, 1]
+        durations: [700, 700]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 1
+        running: button.swelling
+    }
+    WaveLoop {
+        target: swell
+        prop: "scale"
+        keys: [1, 1.06, 1]
+        durations: [700, 700]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 1
+        running: button.swelling
     }
 
     MouseArea {
@@ -101,48 +119,5 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: button.clicked()
-    }
-
-    // Half a breath, 700 ms InOutSine: the halo out 8 px and faded and the
-    // button at 1.06 (`rising`), or back.
-    component BreathHalf: ParallelAnimation {
-        id: half
-
-        required property Item haloItem
-        required property Item swellItem
-        required property bool rising
-
-        NumberAnimation {
-            target: half.haloItem
-            property: "anchors.margins"
-            from: half.rising ? 0 : -8
-            to: half.rising ? -8 : 0
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: half.haloItem
-            property: "border.width"
-            from: half.rising ? 0 : 8
-            to: half.rising ? 8 : 0
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: half.haloItem
-            property: "opacity"
-            from: half.rising ? 1 : 0
-            to: half.rising ? 0 : 1
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: half.swellItem
-            property: "scale"
-            from: half.rising ? 1 : 1.06
-            to: half.rising ? 1.06 : 1
-            duration: 700
-            easing.type: Easing.InOutSine
-        }
     }
 }

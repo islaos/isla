@@ -111,17 +111,67 @@ same curve, at the rate the monitor draws. In the sandbox at the desk's
 rates this took the GUI thread from 24.5% to 19% busy over an app's
 open and close.
 
-The agents' star (`glances/agents/parts/Spark.qml`) can turn for hours
-while agents work, on every monitor at once, and the waveform
-(`ui/Waveform.qml`) bobs for as long as music plays. Their waves come from
-`Isla.Wave`'s `Oscillator` (`packages/isla-native/wave`), which writes
-each ray's scale or bar's height straight into the property once per
-frame of its window, on `afterAnimating`: the same values at the same
-moments, no script, and nothing while that window draws nothing. Every
-looping animation runs only while its item is visible (a page off the
-pager, a hidden bubble or row stops it); like before, it starts over from
-its first frame when it shows again, which is how it looks whenever its
-state begins.
+Any animation on that clock also makes every exposed window render each
+of its frames, whether anything in it changed or not. The simple driver
+is not tied to vsync (`QSGElapsedTimerAnimationDriver::isVSyncDependent()`
+is false, `qsgcontext.cpp`), so the threaded loop
+(`qsgthreadedrenderloop.cpp`) runs no shared animation timer: each
+window's `polishAndSync` advances the driver and then calls
+`window->requestUpdate()` on itself for as long as the driver runs, and
+`animationStarted()` posts an update to every window. Qt says so in
+`polishAndSync`: "one can end up in a situation where a non-animating
+window gets updates continuously because there is an animation running
+in some other window". One pulse on DP-2 thus kept DP-4's island and both
+wallpaper windows drawing at 240 and 155 fps, our own
+`QAbstractAnimation`s included.
+
+The driver stays all the same, in `shell.qml` and `lock.qml` (the
+sandbox gets it from those pragmas; nothing else sets it). The default
+driver, with more than one window exposed, falls back to one timer at
+the primary screen's rate read at startup, 6 ms with a 155 Hz primary:
+a 240 Hz monitor would show each step for one or two frames (judder),
+and a shell started before the monitors reach their mode would animate
+at 60 fps for good. The simple driver keeps every monitor at its own
+rate; its cost is the above, and the lock pays it too (one surface per
+screen, all drawing while any of its motions runs).
+
+So a motion that loops for long (the meeting's breath, a bubble's alert,
+Join's halo, the in-call dot, the ringing bell and answer button, the
+speakers' halos, the skeletons, edit mode's jiggle, the agents' star,
+the waveform, Spotify's equalizer) never runs on Qt's animation timer:
+`Isla.Wave` (`packages/isla-native/wave`) steps it on its own window's
+frames only. `WindowClock` runs its clients on that window's
+`afterAnimating` (emitted on every `polishAndSync`) and asks that window
+alone for the next frame; `Cycle`, through `shell/ui/wave/WaveLoop.qml`,
+is a looping keyframe track (keys, durations, easings, as a
+SequentialAnimation of NumberAnimations), and `Oscillator` writes a sine
+product (the star's rays, the waveform's bars). Both write the property
+straight from C++. In the sandbox at a meeting's start (the waiting room
+breathing on DP-2, 155 and 240 Hz, wallpapers on), DP-4's island went
+from 242 frames a second to none and both wallpaper threads went idle:
+the render threads' CPU fell from 4.29 and 3.02 s to 1.47 and 1.17 s
+over 30 s (two rounds each, against main).
+
+What still runs on Qt's timer, and so still wakes every window while it
+runs: springs and Behaviors (a motion's length), the theme crossfade,
+a temporary glance's draining ring (its dwell, 3 to 5 s), and these,
+which can run for minutes:
+
+|What|While|Bounded by|
+|---|---|---|
+|Spotify's `Isla.Playback` clock and break dots|a Spotify view or card is on screen and playing|the view; kept open (Keep open) it runs for as long as music plays|
+|the NixOS switch's indeterminate `LoadingBar`|a switch runs and has no build counts yet, its card on screen|the switch's evaluation, minutes|
+|the calendar accounts panel's spinner (`PanelFooter`)|the island waits for an account to be added in Online Accounts|the user; not gated on visibility|
+|the VPN shield's pulse|`Vpn.busy` (connecting or disconnecting), the glyph on screen|the `nordvpn` command answering (polled every second meanwhile)|
+|loading spinners and skeleton sweeps (Spotify, the file picker, the calendar, the system tiles)|their item is on screen and loading|the request; a stuck request shows its spinner for as long as it hangs|
+
+None is unbounded by design; the Spotify clock is the one that runs for
+long in daily use.
+
+Every looping motion runs only while its item is visible (a page off
+the pager, a hidden bubble or row stops it); like before, it starts over
+from its first frame when it shows again, which is how it looks whenever
+its state begins.
 
 No script runs per frame. A looping pulse animates the drawn properties
 themselves (a halo's `anchors.margins`, `border.width` and `opacity`)

@@ -14,11 +14,11 @@ import qs.ui.wave
 //
 // A ray's scale is 0.42 + 0.58 * sin^2(PI * (t / 1.2 - i / 8)), a raised
 // sine with the ray's phase, so each ray's Oscillator (Isla.Wave) writes
-// it straight into the ray's Scale, once per frame of the star's window
-// (docs/qt.md, "The animation driver"), and the turn is a
-// NumberAnimation on rotation: no script runs per frame. Both start over
-// from 0 whenever the star starts moving. Without Isla.Wave the rays hold
-// at 0.75.
+// it straight into the ray's Scale, and the turn is a WaveLoop on
+// rotation: no script runs per frame, and both step on the star's own
+// window's frames only (docs/qt.md, "The animation driver"). Both start
+// over from 0 whenever the star starts moving. Without Isla.Wave the rays
+// hold at 0.75 and the star does not turn.
 Item {
     id: spark
 
@@ -30,12 +30,12 @@ Item {
     implicitWidth: size
     implicitHeight: size
 
-    NumberAnimation on rotation {
+    WaveLoop {
+        target: spark
+        prop: "rotation"
+        keys: [0, 360]
+        durations: [8000]
         running: spark.moving
-        loops: Animation.Infinite
-        from: 0
-        to: 360
-        duration: 8000
     }
 
     Repeater {

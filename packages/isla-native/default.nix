@@ -8,9 +8,11 @@
 # Isla.Scroll, the long lists' row window and scroll thumb, followed in C++;
 # emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
 # the flake check isla-native-emoji (passthru.emojiTest is the file both
-# the check and the shell read); wave/: Isla.Wave, waves written straight
-# into QML properties, so the Spark and the waveform run no script per
-# frame; probe/: Isla.Probe, dev only, the pointer handlers an item holds).
+# the check and the shell read); wave/: Isla.Wave, loops and waves
+# written straight into QML properties on one window's frames, so they run
+# no script per frame and wake no other window (its tests: the flake check
+# isla-native-wave); probe/: Isla.Probe, dev only, the pointer handlers an
+# item holds).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -59,4 +61,6 @@ stdenv.mkDerivation {
   # The emoji list Isla.Emoji searches: the shell's ISLA_EMOJI_TEST
   # (modules/home.nix) and the file the check tests, one store path.
   passthru.emojiTest = "${unicode-emoji}/share/unicode/emoji/emoji-test.txt";
+  # Qt's own QML modules, for the Isla.Wave check's QML (flake.nix).
+  passthru.qtQml = "${qt6.qtdeclarative}/${qt6.qtbase.qtQmlPrefix}";
 }

@@ -4,6 +4,7 @@ import QtQuick.Effects
 import qs.glances
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // The mock's .f-chip: 36 px, radius 18, fill, padding 0 6 0 11 (Home,
 // which has no eye, 0 12 0 11), gap 5, glyph 15, name 13 bold, the eye a
@@ -132,36 +133,18 @@ Item {
         }
     }
 
-    SequentialAnimation {
+    // A random start up to 250 ms in, then -1.3 to 1.3 degrees and back,
+    // 250 ms each way, on this window's frames only (WaveLoop).
+    readonly property int jiggleDelay: Math.round(Math.random() * 250)
+
+    WaveLoop {
+        target: inner
+        prop: "rotation"
+        keys: [-1.3, 1.3, -1.3]
+        durations: [250, 250]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        delay: chip.jiggleDelay
+        rest: 0
         running: chip.jiggling && !chip.lifted && chip.visible && !Theme.reducedMotion
-        loops: Animation.Infinite
-        onRunningChanged: {
-            if (!running)
-                inner.rotation = 0;
-        }
-
-        PauseAnimation {
-            duration: Math.round(Math.random() * 250)
-        }
-        SequentialAnimation {
-            loops: Animation.Infinite
-
-            NumberAnimation {
-                target: inner
-                property: "rotation"
-                from: -1.3
-                to: 1.3
-                duration: 250
-                easing.type: Easing.InOutSine
-            }
-            NumberAnimation {
-                target: inner
-                property: "rotation"
-                from: 1.3
-                to: -1.3
-                duration: 250
-                easing.type: Easing.InOutSine
-            }
-        }
     }
 }

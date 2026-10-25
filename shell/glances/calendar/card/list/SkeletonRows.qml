@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import qs.services.state
+import qs.ui.wave
 
 // Mock .c-skel: rows 40 tall, gap 6, padding 0 10, gap 10: a 38 x 12 time,
 // a 4 x 22 bar, a 12 px line at 72, 54, 64, 46, 60% of the row. Fill hover,
@@ -26,34 +27,17 @@ Column {
             width: skeleton.width
             height: 40
 
-            SequentialAnimation {
+            // 120 ms a row after the one above, then 1 to 0.4 and back over
+            // 1.4 s, on this window's frames only (WaveLoop).
+            WaveLoop {
+                target: line
+                prop: "opacity"
+                keys: [1, 0.4, 1]
+                durations: [700, 700]
+                easings: [Easing.InOutQuad, Easing.InOutQuad]
+                delay: bar.index * 120
+                rest: 1
                 running: !Theme.reducedMotion && bar.visible
-                onRunningChanged: if (!running)
-                    line.opacity = 1
-
-                PauseAnimation {
-                    duration: bar.index * 120
-                }
-                SequentialAnimation {
-                    loops: Animation.Infinite
-
-                    NumberAnimation {
-                        target: line
-                        property: "opacity"
-                        from: 1
-                        to: 0.4
-                        duration: 700
-                        easing.type: Easing.InOutQuad
-                    }
-                    NumberAnimation {
-                        target: line
-                        property: "opacity"
-                        from: 0.4
-                        to: 1
-                        duration: 700
-                        easing.type: Easing.InOutQuad
-                    }
-                }
             }
 
             RowLayout {

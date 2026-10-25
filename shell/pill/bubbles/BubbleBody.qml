@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import qs.services.state
+import qs.ui.wave
 
 // Fills its parent. The shoulder facing the island is the 4 px fillet, the
 // outer one 9 px, so two fillets meet at the top edge (SPEC 4.3). A body
@@ -30,18 +31,6 @@ Item {
     readonly property real clampedRadius: Math.max(0, Math.min(bottomRadius, height / 2, width / 2))
     readonly property color bodyColor: open <= 0 ? Theme.rest : open >= 1 ? Theme.sheet : Theme.mix(Theme.rest, Theme.sheet, open)
 
-    // The alert at pulse level `p` (0 or 1), when no animation drives it.
-    function pose(p) {
-        glowLow.opacity = 1 - p;
-        glowHigh.opacity = p;
-        ringHigh.opacity = p;
-    }
-
-    readonly property bool reduced: Theme.reducedMotion
-    onReducedChanged: if (!beat.running)
-        pose(reduced ? 1 : 0)
-    Component.onCompleted: pose(reduced ? 1 : 0)
-
     RectangularShadow {
         anchors.fill: parent
         radius: body.clampedRadius
@@ -66,11 +55,11 @@ Item {
     // The alert's glow and 1.5 to 2 px ring (SPEC 4.3; static under
     // reduced motion). Both ends are drawn once and never change while it
     // pulses: the pulse animates only opacities, so no geometry, blur or
-    // shadow is recomputed per frame and no script runs. The glow
-    // crossfades its low and high shadows (cached; at mid pulse within
-    // 0.06 alpha of the intermediate shadow at its brightest); the high
-    // ring fades in over the low one, exactly 0.6 + 0.4 p inside the low
-    // ring's 1.5 px.
+    // shadow is recomputed per frame and no script runs, and it steps on
+    // this window's frames only (WaveLoop). The glow crossfades its low and
+    // high shadows (cached; at mid pulse within 0.06 alpha of the
+    // intermediate shadow at its brightest); the high ring fades in over
+    // the low one, exactly 0.6 + 0.4 p inside the low ring's 1.5 px.
     RectangularShadow {
         id: glowLow
 
@@ -121,41 +110,35 @@ Item {
         antialiasing: true
     }
 
-    SequentialAnimation {
-        id: beat
-
+    // Over 1.1 s the low glow fades out and back while the high glow and
+    // ring fade in and out; at rest the low pose, the high one under
+    // reduced motion.
+    WaveLoop {
+        target: glowLow
+        prop: "opacity"
+        keys: [1, 0, 1]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: Theme.reducedMotion ? 0 : 1
         running: body.alert && body.beating
-        loops: Animation.Infinite
-        onStopped: body.pose(body.reduced ? 1 : 0)
-
-        ParallelAnimation {
-            PulseFade {
-                target: glowLow
-                to: 0
-            }
-            PulseFade {
-                target: glowHigh
-                to: 1
-            }
-            PulseFade {
-                target: ringHigh
-                to: 1
-            }
-        }
-        ParallelAnimation {
-            PulseFade {
-                target: glowLow
-                to: 1
-            }
-            PulseFade {
-                target: glowHigh
-                to: 0
-            }
-            PulseFade {
-                target: ringHigh
-                to: 0
-            }
-        }
+    }
+    WaveLoop {
+        target: glowHigh
+        prop: "opacity"
+        keys: [0, 1, 0]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: Theme.reducedMotion ? 1 : 0
+        running: body.alert && body.beating
+    }
+    WaveLoop {
+        target: ringHigh
+        prop: "opacity"
+        keys: [0, 1, 0]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: Theme.reducedMotion ? 1 : 0
+        running: body.alert && body.beating
     }
 
     Rectangle {
@@ -233,12 +216,5 @@ Item {
                 direction: PathArc.Counterclockwise
             }
         }
-    }
-
-    // Half a pulse: 0.55 s ease-in-out on one layer's opacity.
-    component PulseFade: NumberAnimation {
-        property: "opacity"
-        duration: 550
-        easing.type: Easing.InOutSine
     }
 }

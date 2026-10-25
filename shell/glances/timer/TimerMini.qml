@@ -4,6 +4,7 @@ import qs.glances.parts
 import qs.services.island
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 import "../parts/format.js" as Fmt
 
 Item {
@@ -38,14 +39,15 @@ Item {
             visible: mini.done
             transformOrigin: Item.Top
 
-            SequentialAnimation on rotation {
+            // The ding every 1.1 s: 14, -12, 6 and 0 degrees, 165 ms each,
+            // then still; on this window's frames only (WaveLoop).
+            WaveLoop {
+                target: bell
+                prop: "rotation"
+                keys: [0, 14, -12, 6, 0, 0]
+                durations: [165, 165, 165, 165, 440]
+                rest: 0
                 running: mini.done && bell.visible && !Theme.reducedMotion
-                loops: Animation.Infinite
-                NumberAnimation { to: 14; duration: 165 }
-                NumberAnimation { to: -12; duration: 165 }
-                NumberAnimation { to: 6; duration: 165 }
-                NumberAnimation { to: 0; duration: 165 }
-                PauseAnimation { duration: 440 }
             }
         }
         Label {

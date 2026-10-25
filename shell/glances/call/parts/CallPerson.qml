@@ -2,13 +2,14 @@
 import QtQuick
 import qs.apps.slack.calls
 import qs.services.state
+import qs.ui.wave
 
 // Mock .x-call-person: the picture (CallAvatar, initials until it loads)
 // with a 3 px ring in the people group's raised color, gap 8, the first
 // name 12.5 dim, in ink while speaking; a speaker's success halo grows
 // 7 px past the ring and fades, 1.2 s a cycle (still under reduced
 // motion). The halo's margins, border and opacity are animated directly,
-// so no script runs per frame.
+// on this window's frames only (WaveLoop).
 Item {
     id: cell
 
@@ -19,31 +20,33 @@ Item {
     // is fixed at 18 so the grid is the mock's 100 (padding 14 and 12).
     implicitHeight: 48 + 8 + 18
 
-    ParallelAnimation {
+    // 1.2 s a cycle, OutCubic, starting over.
+    WaveLoop {
+        target: halo
+        prop: "anchors.margins"
+        keys: [0, -7]
+        durations: [1200]
+        easings: [Easing.OutCubic]
+        rest: 0
         running: cell.speaking && cell.visible && !Theme.reducedMotion
-        loops: Animation.Infinite
-        onStopped: {
-            halo.anchors.margins = 0;
-            halo.border.width = 0;
-            halo.opacity = 1;
-        }
-
-        HaloValue {
-            target: halo
-            property: "anchors.margins"
-            to: -7
-        }
-        HaloValue {
-            target: halo
-            property: "border.width"
-            to: 7
-        }
-        HaloValue {
-            target: halo
-            property: "opacity"
-            from: 1
-            to: 0
-        }
+    }
+    WaveLoop {
+        target: halo
+        prop: "border.width"
+        keys: [0, 7]
+        durations: [1200]
+        easings: [Easing.OutCubic]
+        rest: 0
+        running: cell.speaking && cell.visible && !Theme.reducedMotion
+    }
+    WaveLoop {
+        target: halo
+        prop: "opacity"
+        keys: [1, 0]
+        durations: [1200]
+        easings: [Easing.OutCubic]
+        rest: 1
+        running: cell.speaking && cell.visible && !Theme.reducedMotion
     }
 
     Rectangle {
@@ -88,11 +91,5 @@ Item {
         font.pixelSize: Theme.fs(13)
         color: cell.speaking ? Theme.ink : Theme.inkDim
         renderType: Theme.textRendering
-    }
-
-    component HaloValue: NumberAnimation {
-        from: 0
-        duration: 1200
-        easing.type: Easing.OutCubic
     }
 }

@@ -1,4 +1,4 @@
-// Oscillator: the wave, its clock and the direct property write.
+// Oscillator: the wave, its start and stop on its window's clock, and the direct property write.
 #include "oscillator.h"
 
 #include <QtQml/qqmlinfo.h>
@@ -10,12 +10,7 @@ Oscillator::Oscillator(QObject *parent) : QObject(parent) {}
 
 Oscillator::~Oscillator()
 {
-    m_job.stop();
-}
-
-void OscillatorClock::updateCurrentTime(int)
-{
-    m_oscillator->tick();
+    detach();
 }
 
 void Oscillator::componentComplete()
@@ -23,9 +18,8 @@ void Oscillator::componentComplete()
     m_ready = true;
     bind();
     if (m_running) {
-        m_clock.start();
-        m_prevTickNs = m_clock.nsecsElapsed();
-        m_job.start();
+        m_startNs = WindowClock::now();
+        attach();
     }
 }
 
@@ -108,8 +102,8 @@ void Oscillator::setModPhase(qreal modPhase)
     setParam(m_modPhase, modPhase);
 }
 
-// FrameAnimation's running: a start measures the first tick from the
-// moment it starts; a stop keeps the clock's time unless `resume` is off.
+// A start counts from now; a stop keeps the time reached unless `resume`
+// is off, which starts the next run over at 0.
 void Oscillator::setRunning(bool running)
 {
     if (m_running == running)
@@ -119,15 +113,15 @@ void Oscillator::setRunning(bool running)
     if (!m_ready)
         return;
     if (m_running) {
-        m_clock.start();
-        m_prevTickNs = m_clock.nsecsElapsed();
-        m_job.start();
         if (!m_resume) {
             m_time = 0;
             write();
         }
+        m_base = m_time;
+        m_startNs = WindowClock::now();
+        attach();
     } else {
-        m_job.stop();
+        detach();
     }
 }
 
@@ -150,26 +144,20 @@ void Oscillator::setEnabled(bool enabled)
 
 void Oscillator::setWindow(QObject *window)
 {
-    if (m_window == window)
+    auto *quickWindow = qobject_cast<QQuickWindow *>(window);
+    if (m_window == quickWindow)
         return;
-    disconnect(m_frames);
-    m_window = nullptr;
-    if (auto *quickWindow = qobject_cast<QQuickWindow *>(window)) {
-        m_window = window;
-        m_frames = connect(quickWindow, &QQuickWindow::afterAnimating, this, &Oscillator::afterAnimating);
-    } else if (window) {
-        qmlWarning(this) << "window is not a QQuickWindow; writing on every clock tick";
-    }
+    detach();
+    m_window = quickWindow;
     emit windowChanged();
+    attach();
 }
 
 void Oscillator::restart()
 {
     m_time = 0;
-    if (m_running) {
-        m_clock.start();
-        m_prevTickNs = m_clock.nsecsElapsed();
-    }
+    m_base = 0;
+    m_startNs = WindowClock::now();
     write();
 }
 
@@ -187,27 +175,24 @@ void Oscillator::write()
     m_prop.write(valueAt(m_time));
 }
 
-// One tick of the animation clock, timed by the wall clock between ticks
-// like FrameAnimation's frameTime. With a window the write waits for its
-// next frame; without one it happens now.
-void Oscillator::tick()
+void Oscillator::frame(qint64 nowNs)
 {
-    if (!m_running)
-        return;
-    const qint64 now = m_clock.nsecsElapsed();
-    m_time += qreal(now - m_prevTickNs) / 1000000000.0;
-    m_prevTickNs = now;
-    if (m_window)
-        m_pending = true;
-    else
-        write();
+    m_time = m_base + qreal(nowNs - m_startNs) / 1e9;
+    write();
 }
 
-// Emitted by the window once the clock has advanced for its frame.
-void Oscillator::afterAnimating()
+void Oscillator::attach()
 {
-    if (!m_pending)
+    if (!m_ready || !m_running || !m_window)
         return;
-    m_pending = false;
-    write();
+    m_clock = WindowClock::of(qobject_cast<QQuickWindow *>(m_window));
+    if (m_clock)
+        m_clock->add(this);
+}
+
+void Oscillator::detach()
+{
+    if (m_clock)
+        m_clock->remove(this);
+    m_clock = nullptr;
 }

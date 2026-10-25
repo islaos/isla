@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 Rectangle {
     id: button
@@ -18,6 +19,7 @@ Rectangle {
     property bool pulse: false
     property color textColor: accent ? Theme.inkOnAccent : (ghost && !mouse.containsMouse ? Theme.inkDim : Theme.ink)
     readonly property bool hovered: mouse.containsMouse
+    readonly property bool pulsing: pulse && visible && !Theme.reducedMotion
 
     signal clicked
 
@@ -32,55 +34,45 @@ Rectangle {
 
     // The Join pulse: a ring 0 to 6 px out, fading from 0.55, 0.8 s, then
     // 0.8 s still; a steady 2 px accent ring under reduced motion. Its
-    // margins, border and opacity are animated directly, so no script runs
-    // per frame.
+    // margins, border and opacity are animated directly, on this window's
+    // frames only (WaveLoop).
     Rectangle {
         id: halo
 
         anchors.fill: parent
-        anchors.margins: Theme.reducedMotion ? -2 : 0
         // Qt clamps a radius to half the smaller side: a pill at any size.
         radius: 1000
         color: "transparent"
-        border.width: Theme.reducedMotion ? 2 : 0
         border.color: Theme.reducedMotion ? Theme.accent : Qt.alpha(Theme.accent, 0.55)
         visible: button.pulse
         z: -1
 
-        SequentialAnimation {
-            running: button.pulse && !Theme.reducedMotion
-            loops: Animation.Infinite
-            onStopped: halo.opacity = 1
-
-            ParallelAnimation {
-                NumberAnimation {
-                    target: halo
-                    property: "anchors.margins"
-                    from: 0
-                    to: -6
-                    duration: 800
-                    easing.type: Easing.InOutSine
-                }
-                NumberAnimation {
-                    target: halo
-                    property: "border.width"
-                    from: 0
-                    to: 6
-                    duration: 800
-                    easing.type: Easing.InOutSine
-                }
-                NumberAnimation {
-                    target: halo
-                    property: "opacity"
-                    from: 1
-                    to: 0
-                    duration: 800
-                    easing.type: Easing.InOutSine
-                }
-            }
-            PauseAnimation {
-                duration: 800
-            }
+        WaveLoop {
+            target: halo
+            prop: "anchors.margins"
+            keys: [0, -6, -6]
+            durations: [800, 800]
+            easings: [Easing.InOutSine, Easing.Linear]
+            rest: Theme.reducedMotion ? -2 : 0
+            running: button.pulsing
+        }
+        WaveLoop {
+            target: halo
+            prop: "border.width"
+            keys: [0, 6, 6]
+            durations: [800, 800]
+            easings: [Easing.InOutSine, Easing.Linear]
+            rest: Theme.reducedMotion ? 2 : 0
+            running: button.pulsing
+        }
+        WaveLoop {
+            target: halo
+            prop: "opacity"
+            keys: [1, 0, 0]
+            durations: [800, 800]
+            easings: [Easing.InOutSine, Easing.Linear]
+            rest: 1
+            running: button.pulsing
         }
     }
 

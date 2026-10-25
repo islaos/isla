@@ -4,6 +4,7 @@ import QtQuick.Effects
 import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // calendar-final SPEC 6.1 and live.css cl-breathe, start (0 to T+3) while
 // the waiting room is open on the island (Esc folding it, Join or T+3
@@ -15,12 +16,13 @@ import qs.ui
 //
 // Both ends are drawn once and never change while it breathes: the
 // breath animates only opacities, so no geometry, blur or shadow is
-// recomputed per frame and no script runs. The glow crossfades its low
-// and high shadows (cached; at mid breath within 0.02 alpha of the
-// intermediate shadow); the high ring fades in over the low one, which
-// gives exactly 0.55 + 0.45 k inside the low ring's 1.5 px; between them
-// the outer half pixel fades from clear to solid, as the growing ring
-// covered it.
+// recomputed per frame and no script runs; and it steps on this island's
+// frames only (WaveLoop), never waking the other monitors. The glow
+// crossfades its low and high shadows (cached; at mid breath within 0.02
+// alpha of the intermediate shadow); the high ring fades in over the low
+// one, which gives exactly 0.55 + 0.45 k inside the low ring's 1.5 px;
+// between them the outer half pixel fades from clear to solid, as the
+// growing ring covered it.
 Item {
     id: breath
 
@@ -30,54 +32,40 @@ Item {
     readonly property bool on: LiveMeeting.phase === "start" && deck !== null && deck.openKey === "meeting"
     readonly property bool reduced: Theme.reducedMotion
 
-    // The look at breath `k` (0 or 1), when no animation drives it.
-    function pose(k) {
-        glowLow.opacity = 1 - k;
-        glowHigh.opacity = k;
-        ringHigh.opacity = k;
-    }
-
     visible: on
     x: shape.x + shape.shoulder
     width: shape.bodyWidth
     height: shape.bodyHeight
 
-    onReducedChanged: pose(reduced ? 1 : 0)
-    Component.onCompleted: pose(reduced ? 1 : 0)
-
-    SequentialAnimation {
+    // Over 2.4 s the low glow fades out and back while the high glow and
+    // ring fade in and out; at rest the low pose, the high one under
+    // reduced motion.
+    WaveLoop {
+        target: glowLow
+        prop: "opacity"
+        keys: [1, 0, 1]
+        durations: [1200, 1200]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: breath.reduced ? 0 : 1
         running: breath.on && breath.visible && !breath.reduced
-        loops: Animation.Infinite
-        onStopped: breath.pose(breath.reduced ? 1 : 0)
-
-        ParallelAnimation {
-            Fade {
-                target: glowLow
-                to: 0
-            }
-            Fade {
-                target: glowHigh
-                to: 1
-            }
-            Fade {
-                target: ringHigh
-                to: 1
-            }
-        }
-        ParallelAnimation {
-            Fade {
-                target: glowLow
-                to: 1
-            }
-            Fade {
-                target: glowHigh
-                to: 0
-            }
-            Fade {
-                target: ringHigh
-                to: 0
-            }
-        }
+    }
+    WaveLoop {
+        target: glowHigh
+        prop: "opacity"
+        keys: [0, 1, 0]
+        durations: [1200, 1200]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: breath.reduced ? 1 : 0
+        running: breath.on && breath.visible && !breath.reduced
+    }
+    WaveLoop {
+        target: ringHigh
+        prop: "opacity"
+        keys: [0, 1, 0]
+        durations: [1200, 1200]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: breath.reduced ? 1 : 0
+        running: breath.on && breath.visible && !breath.reduced
     }
 
     RectangularShadow {
@@ -128,12 +116,5 @@ Item {
         color: "transparent"
         border.width: 2
         border.color: Theme.accent
-    }
-
-    // Half a breath: 1.2 s ease-in-out on one layer's opacity.
-    component Fade: NumberAnimation {
-        property: "opacity"
-        duration: 1200
-        easing.type: Easing.InOutSine
     }
 }

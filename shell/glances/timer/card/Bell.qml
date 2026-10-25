@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // Mock .f-bell: 36 px disc at the accent 18 %, a 6 px accent ring pulsing
 // out every 1.1 s, the bell glyph swinging 14, -12, 6 degrees. `disc`
@@ -16,8 +17,9 @@ Item {
     property bool glyphShown: true
     property real size: 36
     property real glyphSize: 19
-    // The pulse animates the ring's margins, border and opacity directly
-    // (alpha 0.55 times 1 to 0), so no script runs per frame.
+    // The pulse animates the ring's margins, border and opacity (alpha 0.55
+    // times 1 to 0) and the glyph's swing directly, on this window's frames
+    // only (WaveLoop): no script per frame, no other window woken.
     readonly property bool moving: ringing && visible && !Theme.reducedMotion
 
     implicitWidth: size
@@ -61,87 +63,42 @@ Item {
         }
     }
 
-    SequentialAnimation {
+    // 1.1 s a beat: the ring out to 6 px and faded over 550 ms InOutSine
+    // and back; the glyph to 14, -12 and 6 degrees in 165 ms steps, held
+    // to the half beat, back to 0 in 165 ms, then still.
+    WaveLoop {
+        target: ring
+        prop: "anchors.margins"
+        keys: [0, -6, 0]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 0
         running: bell.moving
-        loops: Animation.Infinite
-        onStopped: {
-            ring.anchors.margins = 0;
-            ring.border.width = 0;
-            ring.opacity = 1;
-            glyph.rotation = 0;
-        }
-
-        ParallelAnimation {
-            BellPulse {
-                ringItem: ring
-                rising: true
-            }
-            SequentialAnimation {
-                NumberAnimation {
-                    target: glyph
-                    property: "rotation"
-                    to: 14
-                    duration: 165
-                }
-                NumberAnimation {
-                    target: glyph
-                    property: "rotation"
-                    to: -12
-                    duration: 165
-                }
-                NumberAnimation {
-                    target: glyph
-                    property: "rotation"
-                    to: 6
-                    duration: 165
-                }
-            }
-        }
-        ParallelAnimation {
-            BellPulse {
-                ringItem: ring
-                rising: false
-            }
-            NumberAnimation {
-                target: glyph
-                property: "rotation"
-                to: 0
-                duration: 165
-            }
-        }
     }
-
-    // Half the pulse, 550 ms InOutSine: the ring out to 6 px and faded
-    // (`rising`), or back.
-    component BellPulse: ParallelAnimation {
-        id: half
-
-        required property Item ringItem
-        required property bool rising
-
-        NumberAnimation {
-            target: half.ringItem
-            property: "anchors.margins"
-            from: half.rising ? 0 : -6
-            to: half.rising ? -6 : 0
-            duration: 550
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: half.ringItem
-            property: "border.width"
-            from: half.rising ? 0 : 6
-            to: half.rising ? 6 : 0
-            duration: 550
-            easing.type: Easing.InOutSine
-        }
-        NumberAnimation {
-            target: half.ringItem
-            property: "opacity"
-            from: half.rising ? 1 : 0
-            to: half.rising ? 0 : 1
-            duration: 550
-            easing.type: Easing.InOutSine
-        }
+    WaveLoop {
+        target: ring
+        prop: "border.width"
+        keys: [0, 6, 0]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 0
+        running: bell.moving
+    }
+    WaveLoop {
+        target: ring
+        prop: "opacity"
+        keys: [1, 0, 1]
+        durations: [550, 550]
+        easings: [Easing.InOutSine, Easing.InOutSine]
+        rest: 1
+        running: bell.moving
+    }
+    WaveLoop {
+        target: glyph
+        prop: "rotation"
+        keys: [0, 14, -12, 6, 6, 0, 0]
+        durations: [165, 165, 165, 55, 165, 385]
+        rest: 0
+        running: bell.moving
     }
 }

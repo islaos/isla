@@ -1,46 +1,26 @@
-// Oscillator: a raised sine (optionally deepened by a second one) written straight into a QML property on Qt's animation clock.
+// Oscillator: a raised sine (optionally deepened by a second one) written straight into a QML property, stepped by one window's frames.
 #pragma once
 
-#include <QtCore/qabstractanimation.h>
-#include <QtCore/qelapsedtimer.h>
 #include <QtCore/qpointer.h>
 #include <QtQml/qqml.h>
 #include <QtQml/qqmlparserstatus.h>
 #include <QtQml/qqmlproperty.h>
 
-class Oscillator;
+#include "windowclock.h"
 
-// The clock's tick: an animation that never ends, whose every update is one
-// tick of Qt's animation clock (QUnifiedTimer), the one FrameAnimation and
-// every QML animation run on. Public QtCore API, as NativeSpring's.
-class OscillatorClock : public QAbstractAnimation
-{
-public:
-    explicit OscillatorClock(Oscillator *oscillator) : m_oscillator(oscillator) {}
-    int duration() const override { return -1; }
-
-protected:
-    void updateCurrentTime(int) override;
-
-private:
-    Oscillator *m_oscillator;
-};
-
-// Writes, on every tick while `running`, into `target`'s `property`:
+// Writes, on every frame of `window` while `running`, into `target`'s
+// `property`:
 //   from + (to - from) * w(speed * t + phase) * (1 - depth + depth * w(modSpeed * t + modPhase))
-// with w(x) = (1 + sin x) / 2 and t the seconds the clock has run (frame
-// times added up, like FrameAnimation's). A wave QML would otherwise
+// with w(x) = (1 + sin x) / 2 and t the seconds it has run. A wave QML would otherwise
 // recompute in a binding per frame (a phase-shifted sin^2, a product of
 // two sines) costs no script at all. Stopped, `t` keeps its place
 // (`resume`, the default) or starts over at 0 on the next start;
 // restart() puts it back at 0. While `enabled` is false nothing is written;
 // turning it on, setting a parameter or restart() writes the current value
-// at once. With a `window` (a QQuickWindow) the clock's time adds up and
-// the value is written once per frame of that window, on its
-// afterAnimating, as Spring.window does: Qt's clock ticks for every
-// monitor's frames, and nothing is written while that window draws
-// nothing.
-class Oscillator : public QObject, public QQmlParserStatus
+// at once. Its window's frames are its clock (WindowClock): it never runs
+// on Qt's animation timer, so it wakes no other window, and without a
+// window nothing moves.
+class Oscillator : public QObject, public QQmlParserStatus, public FrameClient
 {
     Q_OBJECT
     Q_INTERFACES(QQmlParserStatus)
@@ -96,6 +76,7 @@ public:
 
     void classBegin() override {}
     void componentComplete() override;
+    void frame(qint64 nowNs) override;
 
 signals:
     void targetChanged();
@@ -107,18 +88,17 @@ signals:
     void enabledChanged();
 
 private:
-    friend class OscillatorClock;
-    void tick();
     void bind();
-    void afterAnimating();
+    void attach();
+    void detach();
     void write();
     void setParam(qreal &field, qreal value);
 
-    OscillatorClock m_job{this};
-    QElapsedTimer m_clock;
-    qint64 m_prevTickNs = 0;
     QPointer<QObject> m_window;
-    QMetaObject::Connection m_frames;
+    QPointer<WindowClock> m_clock;
+    // The time at the last start, and that start in ns.
+    qreal m_base = 0;
+    qint64 m_startNs = 0;
     QPointer<QObject> m_target;
     QString m_property;
     QQmlProperty m_prop;
@@ -130,7 +110,6 @@ private:
     qreal m_modSpeed = 1;
     qreal m_modPhase = 0;
     qreal m_time = 0;
-    bool m_pending = false;
     bool m_running = false;
     bool m_resume = true;
     bool m_enabled = true;

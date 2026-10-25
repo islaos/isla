@@ -176,6 +176,17 @@
             doCheck = true;
             cmakeFlags = old.cmakeFlags ++ [ (lib.cmakeFeature "ISLA_EMOJI_TEST" old.passthru.emojiTest) ];
           });
+          # Isla.Wave's Cycle easing test (packages/isla-native/wave/tests):
+          # spline lists as QML hands them over, list<real> properties
+          # included. CI builds it by name.
+          isla-native-wave = self.packages.${system}.isla-native.overrideAttrs (old: {
+            pname = "isla-native-wave-check";
+            doCheck = true;
+            cmakeFlags = old.cmakeFlags ++ [
+              (lib.cmakeBool "ISLA_WAVE_TESTS" true)
+              (lib.cmakeFeature "ISLA_QT_QML" old.passthru.qtQml)
+            ];
+          });
         }
       );
 

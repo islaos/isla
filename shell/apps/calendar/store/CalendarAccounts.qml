@@ -30,7 +30,12 @@ QtObject {
         const on = prefs.accounts || [];
         core.request("setAccounts", {
             on: on
-        }, null);
+        }, ok => {
+            if (ok) {
+                model.accountsSet = true;
+                model.changed();
+            }
+        });
         for (const id of on)
             core.request("calendars", {
                 account: id

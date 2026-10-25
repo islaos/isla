@@ -4,19 +4,16 @@ import Quickshell
 import qs.apps.calendar
 import qs.services.calendar
 import qs.services.state
-import qs.services.system
-import "../core/dates.js" as Dates
 
 // Calendar.meeting is LiveCalendar's own; everything else is bound here.
-// The glances call Calendar's actions, which land on `backend`.
+// Today and tomorrow are the helper's (CalendarStore.today, .tomorrow),
+// turned at the island clock's midnight. The glances call Calendar's
+// actions, which land on `backend`.
 Scope {
     id: bridge
 
     // LiveCalendar: the live actions.
     required property var live
-
-    // Today's local midnight in ms: changes once a day, not every minute.
-    readonly property real day: Dates.dayStart(Clock.now).getTime()
 
     Binding {
         target: Calendar
@@ -27,13 +24,13 @@ Scope {
     Binding {
         target: Calendar
         property: "today"
-        value: CalendarStore.revision >= 0 ? CalendarStore.eventsOn(new Date(bridge.day)) : []
+        value: CalendarStore.today
     }
 
     Binding {
         target: Calendar
         property: "tomorrow"
-        value: CalendarStore.revision >= 0 ? CalendarStore.eventsOn(Dates.addDays(bridge.day, 1)) : []
+        value: CalendarStore.tomorrow
     }
 
     Binding {

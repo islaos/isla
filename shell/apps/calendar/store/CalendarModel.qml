@@ -1,4 +1,4 @@
-// The helper's data as it arrives (accounts, calendars, per-account snapshots, offline) and the island's shapes built from it.
+// The helper's data as it arrives (accounts, calendars, per-account snapshots, the derived view, offline) and the island's shapes built from it.
 import QtQuick
 import qs.services.demo
 import qs.services.state
@@ -9,7 +9,9 @@ import "queries.js" as Queries
 // Fed by `handle(message)` with the helper's events (PROTOCOL.md) and by
 // the replies the store routes here. `prefs` are Isla's choices
 // (IslaState.calendarPrefs). Every change rebuilds `accounts`,
-// `calendars` and `events` once (Qt.callLater) and bumps `revision`.
+// `calendars` and `events` once (Qt.callLater) and bumps `revision`;
+// the events' order, overlaps, today, tomorrow and the live meeting come
+// from the helper (`derived`), told what to show through `shown`.
 // In demo mode the three carry invented names, addresses and text
 // (disguise.js); the raw data stays real.
 QtObject {
@@ -20,6 +22,9 @@ QtObject {
     property bool helperReady: false
     property bool fake: false
     property bool accountsKnown: false
+    // The helper answered `setAccounts`: it sent every cached snapshot
+    // before that reply, so they are in.
+    property bool accountsSet: false
     property var rawAccounts: []
     // Account id to its calendars, and to its last snapshot
     // { from, to, events }.
@@ -35,6 +40,9 @@ QtObject {
     property int revision: 0
     // Demo mode's real to invented addresses (Disguise.mask), else null.
     property var mask: null
+    // The accounts and calendars shown, for the helper's `view` request.
+    property var shown: []
+    readonly property CalendarDerived derived: CalendarDerived {}
 
     // A new invite (shaped), not on an account's first sync.
     signal invited(var event)
@@ -43,6 +51,11 @@ QtObject {
     // Connected accounts that sync and so owe a first snapshot.
     readonly property var syncing: connected.filter(a => a.state === "ok" || a.state === "ics")
     readonly property bool firstSync: syncing.some(a => !snapshots[a.id])
+    // Set with `shown` on each rebuild: everything shown is here (the
+    // accounts, the calendars, the first snapshot of each that syncs). The
+    // helper runs the live meeting only then, so a call in progress never
+    // looks over on partial data.
+    property bool complete: false
 
     readonly property string status: {
         // Fake mode connects every account on a first run (CalendarAccounts):
@@ -94,12 +107,14 @@ QtObject {
     function clear() {
         helperReady = false;
         accountsKnown = false;
+        accountsSet = false;
         rawAccounts = [];
         rawCalendars = {};
         snapshots = {};
         offline = false;
         offlineSince = 0;
         waiting = [];
+        derived.clear();
         changed();
     }
 
@@ -123,6 +138,7 @@ QtObject {
         case "calendars":
             return setCalendars(m.account, m.calendars);
         case "snapshot":
+            // The `view` it changes comes next and rebuilds.
             snapshots = Object.assign({}, snapshots, {
                 [m.account]: {
                     from: m.from,
@@ -130,7 +146,7 @@ QtObject {
                     events: m.events || []
                 }
             });
-            return changed();
+            return;
         case "synced":
             rawAccounts = rawAccounts.map(a => a.id === m.account ? Object.assign({}, a, {
                         syncedAt: m.at
@@ -145,6 +161,9 @@ QtObject {
             return;
         case "invite":
             return Qt.callLater(() => model.announce(m.invite));
+        default:
+            if (derived.handle(m))
+                changed();
         }
     }
 
@@ -193,6 +212,16 @@ QtObject {
         changed();
     }
 
+    // `complete`: the accounts known, and each connected one that syncs,
+    // or has a disk cache the helper sends on start whatever its state
+    // (`syncedAt`), with its snapshot and, when shown, its calendars.
+    function isComplete(accs) {
+        if (!helperReady || !accountsKnown || !accountsSet || (fake && !prefs.setUp))
+            return false;
+        const owing = accs.filter(a => a.connected && (a.state === "ok" || a.state === "ics" || a.syncedAt));
+        return owing.every(a => snapshots[a.id] && (a.hidden || rawCalendars[a.id] !== undefined));
+    }
+
     function rebuild() {
         const p = {
             connected: prefs.accounts || [],
@@ -213,29 +242,14 @@ QtObject {
         mask = demo ? Disguise.mask(real, accs) : null;
         accounts = accs;
         calendars = cals;
-        const list = visibleEvents(accs, cals);
-        events = Shape.merge(mask ? Disguise.spread(list) : list);
+        shown = derived.shown(accs, cals);
+        complete = isComplete(accs);
+        events = derived.build(accs, cals, snapshots, shape, mask ? Disguise.spread : null);
         revision++;
         const held = waiting;
         waiting = [];
         for (const raw of held)
             announce(raw);
-    }
-
-    function visibleEvents(accs, cals) {
-        const out = [];
-        for (const a of accs) {
-            if (!a.connected || a.hidden || a.state === "blocked" || !snapshots[a.id])
-                continue;
-            const byId = {};
-            for (const c of cals)
-                if (c.accountId === a.id && c.visible)
-                    byId[c.id] = c;
-            for (const e of snapshots[a.id].events)
-                if (byId[e.calendar] && e.status !== "cancelled")
-                    out.push(shape(e, byId[e.calendar], a));
-        }
-        return out;
     }
 
     // People to invite from one account's events (guests autocomplete);

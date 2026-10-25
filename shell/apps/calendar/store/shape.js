@@ -126,8 +126,9 @@ function meetFields(meet) {
     };
 }
 
-// One event in the provider's shape (overlaps filled by `merge`). `long`:
-// timed and 8 h or more, shown with the all-day events.
+// One event in the provider's shape (overlaps filled from the helper's
+// view, CalendarDerived). `long`: timed and 8 h or more, shown with the
+// all-day events.
 function event(e, cal, account) {
     const me = (e.attendees || []).find(a => a.self);
     const organizer = person(e.organizer || {});
@@ -165,26 +166,4 @@ function event(e, cal, account) {
         reminders: popupMinutes(e, cal),
         overlaps: []
     }, meetFields(e.meet));
-}
-
-// Takes part in overlaps (SPEC 7): timed, not long, not declined, not focus time.
-function blocks(e) {
-    return !e.allDay && !e.long && !e.focus && e.response !== "declined";
-}
-
-function dayKey(d) {
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-}
-
-// Sorted by day, all day first, then start; overlaps filled in.
-function merge(events) {
-    events.sort((a, b) => dayKey(a.start) - dayKey(b.start) || (b.allDay - a.allDay) || (a.start - b.start) || a.title.localeCompare(b.title));
-    const timed = events.filter(blocks).sort((a, b) => a.start - b.start);
-    for (let i = 0; i < timed.length; i++) {
-        for (let j = i + 1; j < timed.length && timed[j].start < timed[i].end; j++) {
-            timed[i].overlaps.push(timed[j].id);
-            timed[j].overlaps.push(timed[i].id);
-        }
-    }
-    return events;
 }

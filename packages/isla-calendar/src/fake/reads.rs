@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 
 use super::state::{Emits, State};
 use crate::model::Event;
-use crate::proto::{Failure, Req};
+use crate::proto::{self, Failure, Req};
 
 pub type Reply = Result<(Value, Emits)>;
 
@@ -29,7 +29,21 @@ pub fn set_accounts(s: &mut State, req: &Req) -> Reply {
         .filter_map(|v| v.as_str().map(str::to_owned))
         .collect();
     s.announced.retain(|id| on.contains(id));
+    // Like the real helper: an account turned on reads its disk cache, and
+    // when it synced before sends it, whatever its state; then the states
+    // known now; all before the reply. Syncs follow it.
+    let added: Vec<String> = on.iter().filter(|id| !s.on.contains(id)).cloned().collect();
     s.on = on.clone();
+    for id in &added {
+        let synced = s.disk.get(id).copied().unwrap_or(0);
+        if let Some(a) = s.accounts.iter_mut().find(|a| a.id == *id).filter(|_| synced > 0) {
+            a.synced_at = a.synced_at.max(synced);
+            let (name, fields) = s.snapshot(id);
+            proto::event(name, fields);
+        }
+    }
+    let (name, fields) = s.accounts_changed();
+    proto::event(name, fields);
     let emits = on.iter().flat_map(|id| s.sync(id)).collect();
     Ok((json!({}), emits))
 }

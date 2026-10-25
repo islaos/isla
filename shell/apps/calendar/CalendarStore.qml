@@ -35,6 +35,14 @@ Singleton {
     readonly property var calendars: db.calendars
     readonly property var events: db.events
     readonly property int revision: db.revision
+    // The helper's derived view (PROTOCOL.md, "View"): today's and
+    // tomorrow's events (all day first, then by start), the next one
+    // (timed, not long, not declined, not ended), and the live meeting
+    // as keys ({ meeting, joinable }, for LiveCalendar).
+    readonly property var today: db.derived.today
+    readonly property var tomorrow: db.derived.tomorrow
+    readonly property var nextEvent: db.derived.nextEvent
+    readonly property var liveState: db.derived.live
     readonly property var palette: [["#5fb4f0", "Blue"], ["#4fd1c5", "Turquoise"], ["#5ccf8f", "Green"], ["#e8c547", "Yellow"], ["#f6a04d", "Orange"], ["#ef7d7d", "Tomato"], ["#f08ec0", "Pink"], ["#c08ef0", "Lavender"]].map(([color, name]) => ({
                 color: color,
                 name: name
@@ -66,8 +74,15 @@ Singleton {
     function find(id) {
         return events.find(e => e.id === id) ?? null;
     }
-    function next(now) {
-        return Queries.next(events, now ?? Clock.ms());
+    // The shaped event of a helper key, or null.
+    function byKey(key) {
+        return db.derived.byKey[key] ?? null;
+    }
+    // One op on the live meeting's activity (PROTOCOL.md, `live`).
+    function liveOp(op, args) {
+        helper.request("live", Object.assign({
+            op: op
+        }, args || {}), null);
     }
     function conflicts(event) {
         return Queries.conflicts(events, event);
@@ -228,6 +243,7 @@ Singleton {
             helper.request("poll", {
                 seconds: root.pollSeconds
             }, null);
+            feed.send();
             accountsCtl.start();
         }
         onStopped: db.clear()
@@ -244,6 +260,13 @@ Singleton {
         id: writes
 
         store: root
+        core: helper
+        model: db
+    }
+
+    CalendarFeed {
+        id: feed
+
         core: helper
         model: db
     }

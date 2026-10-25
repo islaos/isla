@@ -14,22 +14,27 @@ mod model;
 mod panel;
 mod proto;
 mod sync;
+mod view;
 mod writes;
 
 use std::io::BufRead;
 
 use proto::{Handled, Req};
 
-/// Real mode's request handlers, tried in order until one takes it.
-const HANDLERS: &[fn(Req) -> Handled] = &[sync::handle, writes::handle, feed::handle, panel::handle];
+/// Real mode's request handlers, tried in order until one takes it; the
+/// derived view's come first in both modes.
+const HANDLERS: &[fn(Req) -> Handled] =
+    &[view::handle, sync::handle, writes::handle, feed::handle, panel::handle];
+const FAKE: &[fn(Req) -> Handled] = &[view::handle, fake::handle];
 
 fn main() {
     let fake = fake::enabled();
-    let handlers: &[fn(Req) -> Handled] = if fake { &[fake::handle] } else { HANDLERS };
+    let handlers: &[fn(Req) -> Handled] = if fake { FAKE } else { HANDLERS };
     if fake {
         fake::start();
     }
     proto::event("ready", serde_json::json!({ "version": env!("CARGO_PKG_VERSION"), "fake": fake }));
+    view::start();
     // After `ready`: GOA's watch and the sync worker may speak right away.
     if !fake {
         sync::start();

@@ -12,7 +12,7 @@ dates follow the system locale.
 |---|---|---|
 | `isla-calendar` | `packages/isla-calendar` | Rust helper: GOA accounts and tokens over D-Bus, the Calendar API v3, sync, cache, writes, ICS; JSON lines on stdio (`PROTOCOL.md`) |
 | `CalendarStore` | `shell/apps/calendar` | runs the helper, keeps accounts, calendars and events, the settings in state.json; every calendar view reads it |
-| `LiveCalendar` | `shell/apps/calendar/live` | the meeting phases (SPEC 6), written into `Calendar.meeting` |
+| `LiveCalendar` | `shell/apps/calendar/live` | the meeting phases (SPEC 6), written into `Calendar.meeting` from the helper's `live` event; the helper runs the phases, the merge, the overlaps and today's and tomorrow's lists (`PROTOCOL.md`, "View") |
 | `Calendar` | `shell/services/calendar` | the island's contract (`docs/calendar-provider.md`), filled from the store |
 | glances | `shell/glances/calendar`, `shell/glances/meeting` | the pill side: glance, card, bubble, live activity |
 | app | `shell/apps/calendar/{view,detail,compose,accounts}` | `CalendarView`, the island grown into the app |

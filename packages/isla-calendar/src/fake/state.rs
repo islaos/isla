@@ -30,18 +30,26 @@ pub struct State {
     pub announced: HashSet<String>,
     pub undo: HashMap<String, Undo>,
     pub serial: u64,
+    /// The fixture's `syncedAt` per account: the disk cache, read (and
+    /// reported) only when `setAccounts` turns the account on, as the real
+    /// helper does.
+    pub disk: HashMap<String, i64>,
 }
 
 impl State {
     pub fn new(fixture: Fixture) -> State {
         let window = (at_minute(fixture.base, -7 * 1440), at_minute(fixture.base, 60 * 1440));
+        let mut accounts = fixture.accounts;
+        let disk = accounts.iter_mut().map(|a| (a.id.clone(), std::mem::take(&mut a.synced_at))).collect();
         State {
-            goa: fixture.accounts.iter().map(|a| a.id.clone()).collect(),
-            accounts: fixture.accounts,
+            goa: accounts.iter().map(|a| a.id.clone()).collect(),
+            accounts,
             calendars: fixture.calendars,
             events: fixture.events,
             invite: fixture.invite,
+            offline: fixture.offline,
             window,
+            disk,
             ..State::default()
         }
     }

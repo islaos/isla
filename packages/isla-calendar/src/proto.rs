@@ -19,14 +19,16 @@ pub fn send(value: &Value) {
     }
 }
 
-/// `{"event": name, ...fields}`; `fields` must be an object (or null).
+/// `{"event": name, ...fields}`; `fields` must be an object (or null). A
+/// `snapshot` goes through the derived view (view/), which takes it in.
 pub fn event(name: &str, fields: Value) {
     let mut map = match fields {
         Value::Object(map) => map,
         _ => Map::new(),
     };
     map.insert("event".into(), Value::String(name.into()));
-    send(&Value::Object(map));
+    let line = Value::Object(map);
+    if name == "snapshot" { crate::view::relay_snapshot(&line) } else { send(&line) }
 }
 
 /// A failure the island can act on: a PROTOCOL.md error code (`reauth`,
@@ -98,11 +100,14 @@ impl Req {
             .ok_or_else(|| Failure::new("invalid", format!("missing number `{key}`")).into())
     }
 
+    /// A write's reply goes through the derived view, like a snapshot.
     pub fn ok(self, result: Value) {
-        send(&json!({ "id": self.id, "ok": true, "result": result }));
+        let line = json!({ "id": self.id, "ok": true, "result": result });
+        crate::view::relay_reply(&self, &line["result"], &line);
     }
 
     pub fn fail(self, code: &str, message: impl Display) {
+        crate::view::forget(&self);
         send(&json!({ "id": self.id, "ok": false, "error": code, "message": message.to_string() }));
     }
 

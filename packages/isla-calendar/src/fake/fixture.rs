@@ -16,6 +16,8 @@ pub struct Fixture {
     pub calendars: Vec<Calendar>,
     pub events: Vec<Event>,
     pub invite: Option<Event>,
+    /// Starts with the network down (a restart test): no sync succeeds.
+    pub offline: bool,
 }
 
 /// Reads the fixture at `path` and places it at `base`.
@@ -29,7 +31,11 @@ pub fn load(path: &str, base: NaiveDate) -> Result<Fixture> {
         .unwrap_or_default()
         .into_iter()
         .map(|mut a| {
-            a["state"] = "ok".into();
+            // A fixture may start an account in another state (a restart
+            // test); `ok` otherwise.
+            if a["state"].is_null() {
+                a["state"] = "ok".into();
+            }
             serde_json::from_value(a).context("fixture account")
         })
         .collect::<Result<_>>()?;
@@ -45,7 +51,8 @@ pub fn load(path: &str, base: NaiveDate) -> Result<Fixture> {
         Value::Null => None,
         e => Some(event(e, base)?),
     };
-    Ok(Fixture { base, accounts, calendars, events, invite })
+    let offline = take("offline").as_bool().unwrap_or(false);
+    Ok(Fixture { base, accounts, calendars, events, invite, offline })
 }
 
 /// `ISLA_CALENDAR_BASE` or today (local).

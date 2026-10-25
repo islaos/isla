@@ -136,6 +136,13 @@ function first(name) {
     return String(name || "").split(" ")[0];
 }
 
+// The tightest name for a pill: "Daily", "Refinement", "Vendor" (from "Call with the lock vendor").
+function nick(title) {
+    const s = short(title);
+    const m = s.match(/^Call with (?:the |a )?(?:\S+ )?(\S+)$/);
+    return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : s;
+}
+
 // Local midnight of the date, as a Date.
 function dayStart(date) {
     const d = new Date(date);

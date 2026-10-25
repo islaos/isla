@@ -1,4 +1,4 @@
-// Pure queries over the merged event list: a day, a range, the next event, conflicts, free time, search, guests.
+// Pure queries over the merged event list: a day, a range, conflicts, free time, search, guests.
 .pragma library
 
 .import "../core/dates.js" as Dates
@@ -17,16 +17,6 @@ function between(events, from, to) {
 function on(events, date) {
     const from = Dates.dayStart(date);
     return sortDay(between(events, from, Dates.addDays(from, 1)));
-}
-
-// The next timed, not long, not declined event not ended at `now`.
-function next(events, now) {
-    const t = +now;
-    let best = null;
-    for (const e of events)
-        if (!e.allDay && !e.long && e.response !== "declined" && e.end > t && (!best || e.start < best.start))
-            best = e;
-    return best;
 }
 
 // Other visible timed events overlapping `event` (not long, not declined, not focus).

@@ -96,6 +96,9 @@ Cancelled instances are left out. Declined events are kept
 | `restore` | `undo` | `{"event": Event}`; re-inserts a deleted event with `events.import` (same `iCalUID`), confirms a cancelled series instance again (`status: confirmed`), restores the master's old rules (`following`), or gives a declined invite its old answer |
 | `ics` | `account`, `url` | `{"count": n}`; validates the address (`https://calendar.google.com/calendar/ical/<id>/private-<hex>/basic.ics`), fetches it, stores it in the keyring (`secret-tool`, attribute `isla-calendar=<email>`), and puts the account in state `ics` |
 | `icsClear` | `account` | `{}`; forgets the address, back to the API |
+| `view` | `accounts` ([{`id`, `calendars`: [id]}]), `complete` (bool) | `{}`; what the island shows: its shown accounts in its order, each with its shown calendars, and whether its data is all there (accounts, calendars, each syncing account's first snapshot; see "View"); a `view` event follows |
+| `clock` | `offset` (ms) | `{}`; the island's dev clock offset (`Clock.offset`, 0 in normal runs), added to the helper's clock for the view |
+| `live` | `op`, its fields | `{}`; an action on the live meeting's activity (see "View"); a `live` event follows when it changes |
 
 `draft` (create and update; on update only the given fields change):
 
@@ -121,6 +124,79 @@ Cancelled instances are left out. Declined events are kept
 | `invite` | `invite` (Event; not `event`, which names the message) | an event with my `myResponse == "needsAction"` that the cache did not have before (not on the first sync of an account) |
 | `offline` | `since` (ms of the last good sync) | the network failed; data stays from the cache |
 | `online` | | the network is back |
+| `view` | `rev`, `events` ([key]), `overlaps` ([[i, [j]]]), `agenda` | the shown events changed (a snapshot, a write's reply, a `view` request) |
+| `agenda` | `rev`, `today`, `tomorrow`, `next` | the day turned or the next event ended; drop it unless `rev` is the last `view`'s |
+| `live` | `meeting`, `joinable` | the live meeting changed (a phase boundary, an action, the data) |
+
+## View
+
+The helper derives what the island would otherwise compute on its GUI
+thread, from its own copy of the island's events: every `snapshot` it
+sends replaces an account's, every successful `rsvp`, `create`,
+`update` and `restore` reply patches its `event` in (out of the
+account's list, then appended, like the island), and a successful
+`remove` drops what the island drops (the event, or with scope
+`following` / `all` the shown instances of its series from it on / all),
+in the order the lines go out. The shown events are those of the `view`
+request's accounts that have had a snapshot, on their shown calendars,
+not cancelled, in the island's order (accounts, then each snapshot's).
+
+A key is `account`, `calendar` and `id` joined by `\n`. Times follow
+the island's JavaScript Date (Qt 6.11's V4: local day, `setHours`,
+`setDate`, DST gaps and folds alike).
+
+- `events`: the shown events sorted like the island always sorted them:
+  local day of the start, all day first, start, then title by the
+  locale's collation (ICU root); events that tie on all of these go by
+  key. Every sort here is stable over this order.
+- `overlaps`: for each event index (ascending) with some, the indices of
+  the events it overlaps, in start order: timed, not long (8 h or more),
+  not focus time, not declined; an earlier event overlaps a later one
+  when the later starts before the earlier ends.
+- `agenda`: indices into `events`. `today` and `tomorrow`: the events
+  overlapping the local day of the clock's minute and the next one, all
+  day first, then by start. `next`: the earliest starting event not ended
+  that is timed, not long and not declined (the first of equals), or null.
+- `live`: `meeting` is the live meeting of `docs/calendar-provider.md`
+  with keys for events (`event`, `options` [two keys], `switchTo`
+  {`event`, `at`}), and `joinedAt`, `endedAt`, `phase`; or null.
+  `joinable` is the key of the meeting Join now would take when nothing
+  is in a call (the first live candidate), or null.
+
+The phases (calendar-final SPEC 6) run on whatever the copy holds. Until
+the island's data is complete (the last `view` request's `complete`: its
+accounts known, each connected account that syncs or has a disk cache
+with its snapshot and calendars; the helper sent every snapshot the
+island had before it, so it has them too), a joined call whose event is
+missing is held (shown as no meeting) instead of ended, and nothing is
+kept, so a call in progress survives a restart. They are computed at the next boundary
+only: a phase change of an eligible meeting (T-10, T-2, T0, T+3, T+10,
+its end), the arrival's 5 s, the ended note's 4 s, a fold's end, the
+joined call's end, the day turning, the next event's end. The wait is a
+wall clock timer (CLOCK_REALTIME, absolute, cancelled when the clock is
+set), so a deadline passed during a suspend fires at the resume and a
+clock jump looks again at once; logind's `PrepareForSleep(false)` on the
+system bus wakes it too. The activity's state lives here and is kept in
+`$XDG_STATE_HOME/isla/calendar/live.json` (written whole on a change,
+through a temporary file), so a helper restart does not bring back a
+dismissed or snoozed meeting; marks older than yesterday are pruned, and
+a file older than that is ignored. Fake mode keeps nothing, unless
+`ISLA_CALENDAR_FAKE_KEEP=1` (a restart test; the file then sits under the
+sandbox's own `XDG_STATE_HOME`).
+
+`live` ops (`event` is an event id, `at` and `until` ms on the island's
+clock):
+
+| op | fields | does |
+|---|---|---|
+| `joined` | `event`, `at` | a call opened: in the call, the fold and ended note cleared |
+| `fold` | `event`, `until` | a snooze or "N min late": the meeting stays compact until then |
+| `decline` | `event` | the meeting leaves the island (the reply is the island's `rsvp`) |
+| `dismiss` | `event` | the same, no reply; its fold cleared |
+| `leave` | `at` | the call ended: the ended note for 4 s; nothing when not in a call |
+| `switch` | | the call ends without the note (a `joined` follows) |
+| `choose` | `a`, `b`, `pick` | the overlap choice between the shown `a` and `b`: `later`, `both` (the switch plan), or the id kept (the other is declined) |
+| `dnd` | `on` | Do Not Disturb: count only, no arrival and no waiting room |
 
 ## Sync
 
@@ -160,7 +236,12 @@ from the calendar-final mock's `data.js`). Fixture events carry `startMin`
 and `endMin` (minutes from the fixture's `base` date at 00:00 local) instead
 of `start` and `end`; the helper puts `base` at `ISLA_CALENDAR_BASE`
 (`YYYY-MM-DD`), default today. Accounts are the fixture's two ("Pessoal",
-"Trabalho"); writes change the in-memory data and answer like the API
+"Trabalho"), in state `ok` unless the fixture gives one (`state`,
+`syncedAt`: reported as 0 until `setAccounts` turns the account on, which
+reads that "disk cache" and, when it synced before, sends its snapshot
+whatever its state, then `accountsChanged`, all before its reply, like
+the real helper; a top-level
+`offline: true` starts with no sync succeeding); writes change the in-memory data and answer like the API
 would (a created event with `meet` gets a made-up code). The clock is the
 process clock, so a scene runner fakes time with libfaketime.
 

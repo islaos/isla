@@ -278,7 +278,7 @@ QtObject {
 
     // The default selection: the next event from now, or the first of the day in view.
     function defaultSelection() {
-        const next = Days.sameDay(day, Clock.now) ? CalendarStore.next(new Date(Clock.ms())) : null;
+        const next = Days.sameDay(day, Clock.now) ? CalendarStore.nextEvent : null;
         return next ? next.id : firstOf(day);
     }
 

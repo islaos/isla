@@ -121,9 +121,12 @@ window's `polishAndSync` advances the driver and then calls
 `animationStarted()` posts an update to every window. Qt says so in
 `polishAndSync`: "one can end up in a situation where a non-animating
 window gets updates continuously because there is an animation running
-in some other window". One pulse on DP-2 thus kept DP-4's island and both
-wallpaper windows drawing at 240 and 155 fps, our own
-`QAbstractAnimation`s included.
+in some other window". That holds for anything on Qt's animation timer,
+a QML animation or a C++ `QAbstractAnimation` alike (our springs, Spotify's
+`PlaybackClock`): in the sandbox, `PlaybackClock` running alone, shown
+nowhere, kept both islands at 158 and 245 fps and both wallpapers
+drawing. A `Timer` or `QTimer` wakes no window (the idle shell runs
+several and draws nothing).
 
 The driver stays all the same, in `shell.qml` and `lock.qml` (the
 sandbox gets it from those pragmas; nothing else sets it). The default
@@ -161,12 +164,17 @@ which can run for minutes:
 |---|---|---|
 |Spotify's `Isla.Playback` clock and break dots|a Spotify view or card is on screen and playing|the view; kept open (Keep open) it runs for as long as music plays|
 |the NixOS switch's indeterminate `LoadingBar`|a switch runs and has no build counts yet, its card on screen|the switch's evaluation, minutes|
-|the calendar accounts panel's spinner (`PanelFooter`)|the island waits for an account to be added in Online Accounts|the user; not gated on visibility|
+|the calendar accounts panel's spinner (`PanelFooter`)|the island waits for an account to be added in Online Accounts and the panel is on screen|the user|
 |the VPN shield's pulse|`Vpn.busy` (connecting or disconnecting), the glyph on screen|the `nordvpn` command answering (polled every second meanwhile)|
 |loading spinners and skeleton sweeps (Spotify, the file picker, the calendar, the system tiles)|their item is on screen and loading|the request; a stuck request shows its spinner for as long as it hangs|
 
 None is unbounded by design; the Spotify clock is the one that runs for
-long in daily use.
+long in daily use. Moved onto `WindowClock` (tried, not merged), with the
+player on DP-2 it left both islands at full rate (DP-4's pill shows the
+playing waveform) and only the wallpapers went idle: their render threads
+from 0.50 to 0.63 s per 20 s down to 0.11 and 0.12, while the islands'
+rose about as much (render total 1.90 to 2.32 s on main, 2.32 to 2.78 on
+the try; three alternating rounds).
 
 Every looping motion runs only while its item is visible (a page off
 the pager, a hidden bubble or row stops it); like before, it starts over

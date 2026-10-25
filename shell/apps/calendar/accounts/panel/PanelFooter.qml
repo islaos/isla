@@ -40,7 +40,7 @@ Item {
                 to: 360
                 duration: 1000
                 loops: Animation.Infinite
-                running: footer.waiting && !Theme.reducedMotion
+                running: footer.waiting && spinner.visible && !Theme.reducedMotion
             }
         }
         Text {

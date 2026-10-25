@@ -846,6 +846,22 @@ flip's busy share and instructions, their mean and the idle pair.
 ISLA_SANDBOX=$DIR PERF=$PERF tools/perf/theme-switch.sh 6
 ```
 
+`tools/perf/files-stall.sh` measures the GUI thread's longest stall while
+Isla Files goes to a big folder: a 1 ms timer on the GUI thread
+(`isladevstall`, start the sandbox with `ISLA_DEV=1`) records its late
+ticks, so the longest gap bounds the longest stall from above. Each
+round starts in the folder's parent, which Files watches: nothing there
+may change while it runs, or each change reloads it. The service caps
+the JavaScript garbage collector's steps at 2 ms (`QV4_GC_TIMELIMIT`,
+`modules/home.nix`); a sandbox inherits the service's environment, so
+before a switch to that, start it with `--env QV4_GC_TIMELIMIT=2`.
+
+```bash
+mkdir -p /tmp/stall/big && (cd /tmp/stall/big && touch file-{1..10000}.txt)
+ISLA_SANDBOX=$DIR tools/perf/files-stall.sh /tmp/stall/big 5
+# open 1: max 6 over 6 5
+```
+
 ## The palette writer
 
 The writer (`docs/themes.md`, "Palette") runs only with

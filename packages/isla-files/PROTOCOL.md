@@ -12,6 +12,9 @@ error    {"id": 7, "ok": false, "error": "No such file or directory"}
 event    {"event": "dirChanged", "path": "/home/u"}
 ```
 
+A reply may come in parts: `{"id": 7, "part": [...]}` lines ahead of
+it, which carry the first items of one of its lists (see Parts).
+
 Replies can arrive in any order. Work that takes time (copy, search,
 thumbnails, print, scan) replies at once with an id and reports through
 events.
@@ -41,7 +44,7 @@ Some commands add fields (noted below).
 | cmd | args | result |
 |---|---|---|
 | `places` | | `{"places": [Place], "trashCount": n}` |
-| `list` | `path`, `hidden` (bool), `sort` (optional, see Order), `keep` (bool), `replaces` (listing id) | `{"path", "entries": [Entry], "free", "total", "writable"}`; with `sort`, `entries` in that order, and with `keep` also `listing` (id for `sort`) |
+| `list` | `path`, `hidden` (bool), `sort` (optional, see Order), `keep` (bool), `replaces` (listing id), `page` (optional, entries per line, see Parts) | `{"path", "entries": [Entry], "free", "total", "writable"}`; with `sort`, `entries` in that order, and with `keep` also `listing` (id for `sort`) |
 | `sort` | `listing`, `sort` | `{"order": [i]}`: indices into that `list` reply's `entries`, in the new order; an error once the listing is no longer kept |
 | `watch` | `paths` ([string]) | `{}`; replaces the watched set |
 | `stat` | `path` | Entry plus `mode` ("rwxr-xr-x"), `owner`, `group`, `atime`, `ctime` (change), `btime` (birth or 0), `target` (symlink target or "") |
@@ -99,6 +102,16 @@ recently listed or sorted dropped first, and `replaces`, the requester's
 previous listing, dropped at once. A listing id is a string unique
 across the core's restarts (its start time and pid, then a count), so an
 id from an earlier core names nothing.
+
+## Parts
+
+With `page` (above 0), `list` sends its `entries` `page` per line, so a
+big folder never comes as one line the island must parse at once: whole
+pages of the first entries as `{"id", "part": [Entry]}` lines, in order,
+ahead of the reply, whose `entries` holds the last `page` or fewer. The
+listing is the parts' entries followed by the reply's, and `sort`
+indices count over all of them. An error reply sends no parts. Without
+`page` (or 0) the reply is whole.
 
 ## Operations
 

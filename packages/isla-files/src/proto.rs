@@ -111,6 +111,20 @@ impl Req {
         }
     }
 
+    /// Sends `reply[key]`'s items ahead of the reply, `page` per
+    /// `{"id", "part": [...]}` line, and returns the reply holding the
+    /// last `page` or fewer, so no line carries more than `page` items
+    /// (PROTOCOL.md, "Parts"). A `page` of 0 sends the reply whole.
+    pub fn send_parts(&self, mut reply: Value, key: &str, page: usize) -> Value {
+        let Some(Value::Array(items)) = reply.get_mut(key) else { return reply };
+        let (parts, rest) = split_parts(std::mem::take(items), page);
+        for part in parts {
+            send(&serde_json::json!({ "id": self.id, "part": part }));
+        }
+        reply[key] = Value::Array(rest);
+        reply
+    }
+
     /// Runs `work` on its own thread and replies with its result. Anything
     /// slower than a few milliseconds goes through here so the reader
     /// never stalls.
@@ -119,5 +133,50 @@ impl Req {
             let result = work(&self);
             self.finish(result);
         });
+    }
+}
+
+/// `items` cut into whole pages of `page` and the rest after them, which
+/// holds the last 1 to `page` items (all of them when they fit in one page
+/// or `page` is 0).
+fn split_parts(items: Vec<Value>, page: usize) -> (Vec<Vec<Value>>, Vec<Value>) {
+    if page == 0 || items.len() <= page {
+        return (Vec::new(), items);
+    }
+    let count = (items.len() - 1) / page;
+    let mut rest = items.into_iter();
+    let parts = (0..count).map(|_| rest.by_ref().take(page).collect()).collect();
+    (parts, rest.collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::split_parts;
+    use serde_json::{Value, json};
+
+    fn items(n: usize) -> Vec<Value> {
+        (0..n).map(|i| json!(i)).collect()
+    }
+
+    /// The parts then the rest are the items in order, every part a whole
+    /// page and the rest never empty unless there were no items.
+    #[test]
+    fn parts_then_rest_are_the_items_in_order() {
+        for (n, page, parts, rest) in
+            [(0, 3, 0, 0), (2, 3, 0, 2), (3, 3, 0, 3), (4, 3, 1, 1), (6, 3, 1, 3), (7, 3, 2, 1)]
+        {
+            let (got, last) = split_parts(items(n), page);
+            assert_eq!((got.len(), last.len()), (parts, rest), "{n} items, page {page}");
+            assert!(got.iter().all(|p| p.len() == page));
+            let joined: Vec<Value> = got.into_iter().flatten().chain(last).collect();
+            assert_eq!(joined, items(n));
+        }
+    }
+
+    #[test]
+    fn a_page_of_zero_sends_the_reply_whole() {
+        let (parts, rest) = split_parts(items(5), 0);
+        assert!(parts.is_empty());
+        assert_eq!(rest.len(), 5);
     }
 }

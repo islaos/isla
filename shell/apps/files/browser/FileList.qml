@@ -35,13 +35,14 @@ Item {
         return "Modified";
     }
 
+    // A new key and its direction go in one write, so they change once
+    // (SettingsFile.batch).
     function sortBy(key) {
-        if (IslaState.filesSort === key)
-            IslaState.setFilesPref("filesSortDesc", !IslaState.filesSortDesc);
-        else {
+        const again = IslaState.filesSort === key;
+        IslaState.file.batch(() => {
             IslaState.setFilesPref("filesSort", key);
-            IslaState.setFilesPref("filesSortDesc", key === "modified" || key === "size");
-        }
+            IslaState.setFilesPref("filesSortDesc", again ? !IslaState.filesSortDesc : key === "modified" || key === "size");
+        });
     }
 
     Item {
@@ -118,7 +119,10 @@ Item {
         anchors.bottom: parent.bottom
         width: parent.width
         clip: true
-        model: root.active ? root.desk.folder.entries : []
+        // A count, not the entries: a JavaScript array as the model cost
+        // about 13 ms more per change for 10,000 entries. Each row reads
+        // its entry.
+        model: root.active ? root.desk.folder.entries.length : 0
         boundsBehavior: Flickable.StopAtBounds
         reuseItems: true
         // The desk moves the cursor itself (selection, grid columns).
@@ -147,9 +151,8 @@ Item {
         delegate: Item {
             id: row
 
-            required property var modelData
             required property int index
-            readonly property var entry: modelData
+            readonly property var entry: root.desk.folder.at(index)
             readonly property bool selected: root.desk.selection.paths[entry.path] === true
             readonly property bool current: root.desk.selection.current === index
             readonly property bool renaming: root.desk.rename.path === entry.path

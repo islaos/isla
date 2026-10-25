@@ -81,9 +81,10 @@ Singleton {
     }
 
     // Sends `cmd` with `args`; `callback(ok, resultOrError)` runs with the
-    // reply. Requests made before the core is ready wait for it.
-    function request(cmd, args, callback) {
-        return coreProcess.request(cmd, args, callback);
+    // reply, and `onPart(items)` with each part before it (a paged
+    // `list`). Requests made before the core is ready wait for it.
+    function request(cmd, args, callback, onPart) {
+        return coreProcess.request(cmd, args, callback, onPart);
     }
 
     // The thumbnail to show for `entry` ("" while there is none), asking

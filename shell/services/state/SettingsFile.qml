@@ -17,7 +17,7 @@ FileView {
     // by one would each reload the previous write over the next.
     property var migrate: null
     // While true, a change to the adapter does not write the file: the
-    // one changing several keys writes them once after (Wallpaper.write).
+    // one changing several keys writes them once after (`batch`).
     property bool batching: false
 
     readonly property Process mkdir: Process {
@@ -51,4 +51,22 @@ FileView {
     }
     onAdapterUpdated: if (!file.batching)
         file.writeAdapter()
+
+    // Runs `change`, which sets several of the adapter's keys, then writes
+    // them once, synchronously (`blockWrites`). Key by key, each change
+    // started an asynchronous write, and a change landing while one was
+    // under way was read back over: the keys flipped back and forth before
+    // they settled. A batch nested in another (a key's change running a
+    // handler that changes more) joins it; only the outermost writes.
+    function batch(change) {
+        const outer = batching;
+        batching = true;
+        change();
+        batching = outer;
+        if (outer)
+            return;
+        blockWrites = true;
+        writeAdapter();
+        blockWrites = false;
+    }
 }

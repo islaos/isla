@@ -27,6 +27,7 @@ Scope {
     PaseoDev {}
     FramesDev {}
     InUseDev {}
+    StallDev {}
     BluetoothDev {}
     PowerDev {}
     ToolsDev {}

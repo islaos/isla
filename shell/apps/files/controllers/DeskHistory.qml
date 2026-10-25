@@ -30,6 +30,17 @@ QtObject {
     // A `show` request asked for the properties of `entry`.
     signal propertiesWanted(var entry)
 
+    // A new listing starts at the top, as the views did when their model
+    // was the entries; a reload puts the scroll back after (folderLoaded).
+    readonly property Connections listingWatch: Connections {
+        target: root.folder
+
+        function onEntriesChanged() {
+            if (root.scroller)
+                root.scroller.contentY = root.scroller.originY;
+        }
+    }
+
     readonly property Connections dirWatch: Connections {
         target: Files
 
@@ -144,8 +155,13 @@ QtObject {
 
     // A listing arrived: keep (or apply pending) selection and scroll.
     function folderLoaded(reload) {
+        // A new folder with nothing to select needs no index of its paths.
+        if (!reload && !pendingPaths.length)
+            return;
         const index = {};
-        folder.entries.forEach((e, i) => index[e.path] = i);
+        const entries = folder.entries;
+        for (let i = 0; i < entries.length; i++)
+            index[entries[i].path] = i;
         // Pending paths not there yet (the watcher may beat the reply)
         // keep waiting for the next listing.
         if (pendingPaths.length && selection.selectListed(pendingPaths, index)) {

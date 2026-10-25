@@ -190,27 +190,15 @@ Singleton {
         });
     }
 
-    // Every change to the wallpaper's settings ({key: value}): the keys
-    // change together (`batching` holds the per-key write), then one
-    // synchronous write of state.json (`blockWrites`). Changed key by key,
-    // each change started an asynchronous write, and a change landing while
-    // one was under way was read back over (the still, the palette image
-    // and the moving wallpaper, seen in the sandbox).
+    // Every change to the wallpaper's settings ({key: value}), written
+    // together (SettingsFile.batch): key by key, a change landing while
+    // the last write was under way was read back over (the still, the
+    // palette image and the moving wallpaper, seen in the sandbox).
     function write(values) {
-        const file = IslaState.file;
-        // A write nested in another (a key's change running a handler that
-        // writes, as onFirstChanged does) changes its keys inside the outer
-        // batch; only the outermost writes the file.
-        const outer = file.batching;
-        file.batching = true;
-        for (const key in values)
-            IslaState.setIslandPref(key, values[key]);
-        file.batching = outer;
-        if (outer)
-            return;
-        file.blockWrites = true;
-        file.writeAdapter();
-        file.blockWrites = false;
+        IslaState.file.batch(() => {
+            for (const key in values)
+                IslaState.setIslandPref(key, values[key]);
+        });
     }
 
     function register(output, layer) {

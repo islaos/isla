@@ -6,7 +6,9 @@ import qs.apps.files
 // directory, `recent:` or `trash:`) sorted by `sortKey` with folders
 // first, and reloads in place when the core says the folder changed. A
 // sort change asks the core to reorder the listing it keeps (`sort`), so
-// the GUI thread never compares names.
+// the GUI thread never compares names. A big folder comes in parts
+// (`page` entries per line), each parsed on its own, so no single parse
+// holds the GUI thread for long.
 QtObject {
     id: model
 
@@ -37,6 +39,9 @@ QtObject {
     // dropped so fast navigation never shows a stale folder.
     property int pendingId: -1
     property int sortId: -1
+    // The sort the current listing has or was last asked for, so a sort
+    // change that ends where it started asks nothing.
+    property string sortedAs: ""
     // The listing as the core sent it, its id for `sort` ("" for none), and
     // the same entries in the current sort.
     property var raw: []
@@ -47,6 +52,21 @@ QtObject {
     property var pendingLoaded: null
 
     signal loaded(bool reload)
+
+    readonly property var blank: ({
+            "name": "",
+            "path": "",
+            "parent": "",
+            "dir": false,
+            "size": 0,
+            "mtime": 0,
+            "kind": "other",
+            "mime": "",
+            "hidden": false,
+            "link": false,
+            "items": -1,
+            "thumb": ""
+        })
 
     // A restarted core keeps no listing: read the folder again.
     readonly property Connections coreWatch: Connections {
@@ -82,8 +102,12 @@ QtObject {
             "path": newPath,
             "hidden": hidden,
             "sort": sortArg(),
-            "keep": true
+            "keep": true,
+            // About half a millisecond of parsing per part.
+            "page": 250
         };
+        // The entries so far, each part's added in its own turn.
+        const got = [];
         if (listing !== "")
             args.replaces = listing;
         const id = Files.request("list", args, (ok, result) => {
@@ -98,10 +122,13 @@ QtObject {
                 model.ordered = [];
                 model.entries = [];
             } else {
+                for (const entry of result.entries)
+                    got.push(entry);
                 model.error = "";
                 model.listing = result.listing;
-                model.raw = result.entries;
-                model.ordered = result.entries;
+                model.sortedAs = asked;
+                model.raw = got;
+                model.ordered = got;
                 model.free = result.free || 0;
                 model.total = result.total || 0;
                 model.writable = result.writable === true;
@@ -114,6 +141,10 @@ QtObject {
                 model.refilter();
             }
             model.announce(reload);
+        }, part => {
+            if (id === model.pendingId)
+                for (const entry of part)
+                    got.push(entry);
         });
         pendingId = id;
     }
@@ -126,6 +157,12 @@ QtObject {
     function reload() {
         if (path !== "")
             load(path);
+    }
+
+    // The entry at `i`, or a blank one past the end (a row whose index a
+    // shorter listing has not reached yet).
+    function at(i) {
+        return entries[i] ?? blank;
     }
 
     function sortName() {
@@ -145,8 +182,9 @@ QtObject {
     // The listing in the current sort, from the core's kept copy; one it no
     // longer keeps, or that does not match, is read again.
     function resort() {
-        if (listing === "")
+        if (listing === "" || sortName() === sortedAs)
             return;
+        sortedAs = sortName();
         const kept = listing;
         const id = Files.request("sort", {
             "listing": kept,
@@ -193,8 +231,9 @@ QtObject {
         return true;
     }
 
-    onSortKeyChanged: resort()
-    onSortDescChanged: resort()
+    // A key and a direction changed together ask once.
+    onSortKeyChanged: Qt.callLater(resort)
+    onSortDescChanged: Qt.callLater(resort)
     onFilterChanged: refilter()
     onHiddenChanged: reload()
 }

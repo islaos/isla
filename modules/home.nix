@@ -556,6 +556,11 @@ in
       "ISLA_EMOJI_TEST=${islaNative.emojiTest}"
       # The Settings app's Keyboard: the layouts' names.
       "ISLA_XKB_RULES=${pkgs.xkeyboard_config}/share/X11/xkb/rules/evdev.lst"
+      # The JavaScript engine's garbage collector runs in steps of at most
+      # this many ms. Qt's default, 5, is a third of a 60 Hz frame and
+      # stalled a 240 Hz island (4.2 ms frames) while Files read a
+      # 10,000-entry folder; 2 keeps a step inside one.
+      "QV4_GC_TIMELIMIT=2"
     ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
     ++ lib.optionals cfg.wallpaper.enable [

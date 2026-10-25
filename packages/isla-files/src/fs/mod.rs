@@ -42,12 +42,13 @@ fn browse(req: Req) -> Handled {
             let spec = sort_arg(r)?;
             let reply = list::list(&r.str("path")?, r.bool("hidden", false))?;
             let replaces = r.opt_str("replaces");
-            Ok(match (spec, reply) {
+            let reply = match (spec, reply) {
                 (Some(spec), Value::Object(map)) => {
                     order::listing(map, spec, r.bool("keep", false), replaces.as_deref())
                 }
                 (_, reply) => reply,
-            })
+            };
+            Ok(r.send_parts(reply, "entries", r.u64("page", 0) as usize))
         }),
         "sort" => req.spawn(|r| {
             let spec = sort_arg(r)?.ok_or_else(|| anyhow!("missing object `sort`"))?;

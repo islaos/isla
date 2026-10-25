@@ -305,6 +305,26 @@ now (`Isla.Emoji`), so Isla has no worker scripts left; a new one must be
 an ES module (`.mjs`), which `WorkerScript::ready` instantiates as a
 module with a scope of its own, whatever its top level declares.
 
+**A computed optional call, `obj[key]?.(arg)`, calls the wrong thing
+(Qt 6.11.2).** In `Codegen::visit(CallExpression)` the computed key's
+function is loaded into `base.element`, which shares a union with
+`elementSubscript` (`qv4codegen_p.h`); the optional null check then
+reloads through `elementSubscript`, the wrong register: on a table in a
+`property var` the call silently does not happen, on a local object
+Quickshell segfaults. Plain member calls (`obj.f?.()`) are fine. Don't use
+computed optional calls in QML's JavaScript: read the function into a
+local and test it (`const take = parts[id]; if (take) take(part);`, as
+CoreProcess does).
+
+**The garbage collector's steps default to 5 ms.** V4 collects in
+incremental steps of `QV4_GC_TIMELIMIT` ms, `(1000 / 60) / 3` by
+default (`memory/qv4mm.cpp`), sized for 60 Hz and longer than a 240 Hz
+frame (4.2 ms). The service sets it to 2 (`modules/home.nix`): while
+Files read a 10,000-entry folder in parts, the collector's steps were the
+longest stalls left, about 5 ms each; at 2 ms the longest of its parsing
+turns dropped to about 3 ms, and the longest stall going to that folder from about
+50 ms on main to 6 to 12 ms (`tools/perf/files-stall.sh`).
+
 ## The pin
 
 Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the

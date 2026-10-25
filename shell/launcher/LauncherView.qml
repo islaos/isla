@@ -20,7 +20,9 @@ import "modes.js" as Modes
 // system (Control center pages, quick toggles, session actions), with a
 // calculator block on top when it reads as a sum. Each mode is its own
 // body (one at a time, created with the launcher on screen); this view
-// owns the field and routes the keys.
+// owns the field and routes the keys. Super+V opens it in clipboard mode
+// with no `>` typed (IslaState.launcherMode); a chip or Backspace on the
+// empty field lets that mode go.
 Activity {
     id: launcher
 
@@ -30,7 +32,7 @@ Activity {
     radius: 28
     onDismissRequested: IslaState.closeLauncher()
 
-    readonly property var parsed: Modes.parse(field.text)
+    readonly property var parsed: Modes.parse(field.text, IslaState.launcherMode)
     readonly property LauncherBody current: body.item as LauncherBody
     readonly property real bodyHeight: current ? current.contentHeight : 0
 
@@ -64,8 +66,9 @@ Activity {
         return delta !== 0;
     }
 
-    // Enter (Shift+Enter copies an emoji without pasting it), Delete (a
-    // clipboard item), Escape.
+    // Enter (Shift+Enter copies without pasting), Delete (a clipboard
+    // item), Backspace on the empty field (out of a mode Super+V picked),
+    // Escape.
     function actKey(event) {
         const k = event.key;
         if (k === Qt.Key_Escape)
@@ -74,9 +77,31 @@ Activity {
             current?.activate((event.modifiers & Qt.ShiftModifier) !== 0);
         else if (k === Qt.Key_Delete && launcher.parsed.mode === "clip")
             current?.remove();
+        else if (k === Qt.Key_Backspace && field.text === "" && IslaState.launcherMode !== "")
+            IslaState.launcherMode = "";
         else
             return false;
         return true;
+    }
+
+    // A chip: the mode Super+V picked turns into its typed prefix first,
+    // then the chip adds or drops its own. The text changes before the mode
+    // lets go, so no other mode's body is built on the way.
+    function pickChip(prefix) {
+        const text = Modes.unpinned(field.text, IslaState.launcherMode);
+        field.text = Modes.toggled(text, prefix);
+        IslaState.launcherMode = "";
+        field.focusText();
+    }
+
+    // Super+V on an open launcher switches it to clipboard mode, empty.
+    Connections {
+        target: IslaState
+
+        function onLauncherModeChanged() {
+            if (IslaState.launcherMode !== "" && launcher.shown)
+                field.text = "";
+        }
     }
 
     // A fresh open starts empty; coming back from under the pairing card or
@@ -112,6 +137,9 @@ Activity {
                 if (launcher.moveKey(event) || launcher.actKey(event))
                     event.accepted = true;
             }
+            onChipClicked: prefix => launcher.pickChip(prefix)
+            onTextChanged: if (field.text !== "")
+                SuperTap.typed()
         }
     }
 

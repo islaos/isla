@@ -9,7 +9,8 @@ import "modes.js" as Modes
 // HANDOFF slice 12: 48 high, radius 20, `fill`, padding 0 8 0 16, gap 12;
 // glyph 18 ink dim (search, emoticon in emoji mode, clipboard in
 // clipboard mode); text 15, placeholder 13 ink faint. Keys the field does
-// not use itself go to `keyPressed` (the launcher moves and activates).
+// not use itself go to `keyPressed` (the launcher moves and activates), a
+// chip's click to `chipClicked`, which sets the text.
 Rectangle {
     id: field
 
@@ -17,6 +18,7 @@ Rectangle {
     property alias text: input.text
 
     signal keyPressed(var event)
+    signal chipClicked(string prefix)
 
     function focusText() {
         input.forceActiveFocus();
@@ -54,7 +56,7 @@ Rectangle {
         }
         clip: true
         focus: true
-        Accessible.name: "Search apps and settings"
+        Accessible.name: field.mode === "clip" ? "Search the clipboard" : "Search apps and settings"
         Keys.onPressed: event => field.keyPressed(event)
 
         Text {
@@ -62,7 +64,8 @@ Rectangle {
             width: parent.width
             elide: Text.ElideRight
             visible: input.text === ""
-            text: "Search apps and settings, = to calculate, : emoji, > clipboard"
+            // Empty text in clipboard mode: the launcher opened in it (Super+V).
+            text: field.mode === "clip" ? "Search the clipboard, Backspace for apps" : "Search apps and settings, = to calculate, : emoji, > clipboard"
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkFaint
@@ -88,10 +91,7 @@ Rectangle {
                 prefix: modelData.prefix
                 label: modelData.label
                 active: field.mode === chip.modelData.mode
-                onClicked: {
-                    input.text = Modes.toggled(input.text, chip.prefix);
-                    input.forceActiveFocus();
-                }
+                onClicked: field.chipClicked(chip.prefix)
             }
         }
     }

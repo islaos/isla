@@ -22,6 +22,9 @@ Singleton {
     // Image previews decoded so far: history id to file URL.
     property var previews: ({})
     property var decoding: ({})
+    // The last `cliphist list` output refresh() parsed: the same again
+    // leaves `history` (and the rows built on it) alone.
+    property string raw: ""
 
     readonly property int cap: 200
     readonly property string times: IslaState.stateDir + "/clipboard-times"
@@ -42,8 +45,11 @@ Singleton {
     // the 200 cap, or deleted elsewhere) leave the runtime dir.
     function refresh() {
         cmd.run("cliphist -preview-width 300 list 2>/dev/null; printf '\\036\\n'; cat \"$1\" 2>/dev/null", [times], (code, out) => {
-            history = Clip.parse(out);
             loaded = true;
+            if (out === raw)
+                return;
+            raw = out;
+            history = Clip.parse(out);
             prune();
         });
     }

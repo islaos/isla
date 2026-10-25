@@ -11,6 +11,7 @@ import qs.apps.telegram
 import qs.apps.whatsapp
 import qs.services.demo
 import qs.services.island
+import qs.services.launcher
 import qs.services.state
 import qs.services.system
 import qs.share
@@ -39,6 +40,24 @@ Scope {
 
         function closeLauncher(): void {
             IslaState.closeLauncher();
+        }
+
+        // Super: one tap toggles the launcher, a second within a moment
+        // turns it into the panel (SuperTap).
+        function superTap(): void {
+            SuperTap.tap();
+        }
+
+        // Super+V: the launcher in clipboard mode on the focused monitor,
+        // closed when it already shows it; a launcher open in another mode
+        // switches to it.
+        function toggleClipboard(): void {
+            if (!IslaState.launcherOpen)
+                IslaState.openLauncher("", "clip");
+            else if (IslaState.launcherMode === "clip")
+                IslaState.closeLauncher();
+            else
+                IslaState.launcherMode = "clip";
         }
 
         // Floating over windows (default) or reserving the pill's strip.

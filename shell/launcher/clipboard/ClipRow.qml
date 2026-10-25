@@ -12,7 +12,8 @@ import qs.ui.motion
 Item {
     id: row
 
-    required property var modelData
+    // The clipboard item (Clipboard.items' record), looked up by the row's key.
+    required property var entry
     property bool current: false
 
     signal hovered
@@ -21,9 +22,9 @@ Item {
     ClipMark {
         id: mark
 
-        x: row.modelData.kind === "image" ? 4 : 12
+        x: row.entry.kind === "image" ? 4 : 12
         anchors.verticalCenter: parent.verticalCenter
-        item: row.modelData
+        item: row.entry
     }
 
     Column {
@@ -33,12 +34,12 @@ Item {
         spacing: 4
 
         Text {
-            readonly property bool code: row.modelData.kind === "code"
+            readonly property bool code: row.entry.kind === "code"
 
             width: parent.width
             elide: Text.ElideRight
             maximumLineCount: 1
-            text: row.modelData.title
+            text: row.entry.title
             textFormat: Text.PlainText
             font.family: code ? Theme.mono : Theme.font
             font.pixelSize: Theme.fs(code ? 12 : 14)
@@ -50,7 +51,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             visible: text !== ""
-            text: Clipboard.line(row.modelData, Clock.now.getTime())
+            text: Clipboard.line(row.entry, Clock.now.getTime())
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -79,14 +80,14 @@ Item {
 
         ClipButton {
             glyph: Theme.glyph.keptOpen
-            label: row.modelData.pinned ? "Unpin" : "Pin"
-            lit: row.modelData.pinned
-            onClicked: Clipboard.togglePin(row.modelData)
+            label: row.entry.pinned ? "Unpin" : "Pin"
+            lit: row.entry.pinned
+            onClicked: Clipboard.togglePin(row.entry)
         }
         ClipButton {
             glyph: Theme.glyph.deleteOutline
             label: "Delete"
-            onClicked: Clipboard.remove(row.modelData)
+            onClicked: Clipboard.remove(row.entry)
         }
     }
 }

@@ -14,11 +14,21 @@ function chips() {
     return CHIPS;
 }
 
-// { mode: "apps" | "calc" | "emoji" | "clip", query }.
-function parse(text) {
+// { mode: "apps" | "calc" | "emoji" | "clip", query }. A `pinned` mode (the
+// launcher opened in it, Super+V) takes the whole text as its query.
+function parse(text, pinned) {
+    if (pinned)
+        return { mode: pinned, query: text.trim() };
     const t = text.replace(/^\s+/, "");
     const chip = CHIPS.find(c => t.startsWith(c.prefix));
     return chip ? { mode: chip.mode, query: t.slice(1).trim() } : { mode: "apps", query: t.trim() };
+}
+
+// The text that means the same once the pinned mode lets go: its prefix in
+// front.
+function unpinned(text, pinned) {
+    const chip = CHIPS.find(c => c.mode === pinned);
+    return chip ? chip.prefix + text : text;
 }
 
 // The field's text after a chip's click: its prefix in front of the query,

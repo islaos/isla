@@ -56,8 +56,9 @@ Item {
             id: search
 
             tipTitle: "Search apps"
-            tipHint: "Super"
-            label: "Search apps (Super)"
+            // One tap of Super searches, two open this panel (SuperTap).
+            tipHint: "Super, Super twice: panel"
+            label: "Search apps (Super; Super twice opens the panel)"
             glyph: Theme.glyph.search
             focused: tools.focusIndex === 0
             onHoveredChanged: tips.track(search, hovered)

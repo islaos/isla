@@ -18,6 +18,18 @@ Singleton {
     property bool launcherOpen: false
     // Output name (e.g. "DP-2") the launcher is shown on.
     property string launcherScreen: ""
+    // The mode the launcher opened in ("clip" from Super+V), shown without
+    // its prefix typed; "" is the field's own pick.
+    property string launcherMode: ""
+    // The Hyprland address of the window that had the keyboard when the
+    // launcher opened: a pick pastes into it (Paste). Empty when one of
+    // Isla's own surfaces had it (an app view, the panel): Hyprland's
+    // active window is then still the last real one, which the user was
+    // not typing in, so a pick only copies.
+    property string launcherWindow: ""
+    // Typed var: qmllint reads Qt.application as QQmlApplication, without
+    // the `state` QtQuick adds.
+    readonly property var qtApp: Qt.application
     // Output the Spotify app view is open on; empty when closed.
     property string spotifyScreen: ""
     // Output the WhatsApp view is open on; empty when closed.
@@ -148,8 +160,10 @@ Singleton {
     }
 
     // On `screen` (an output name) when the caller knows it, as the hover
-    // panel does, else on the focused monitor.
-    function openLauncher(screen) {
+    // panel does, else on the focused monitor; in `mode` when given.
+    function openLauncher(screen, mode) {
+        launcherWindow = Hyprland.activeToplevel && qtApp.state !== Qt.ApplicationActive ? String(Hyprland.activeToplevel.address) : "";
+        launcherMode = mode || "";
         launcherScreen = targetScreen(screen);
         closeApps("");
         launcherOpen = true;
@@ -172,10 +186,7 @@ Singleton {
     }
 
     function toggleLauncher() {
-        if (launcherOpen)
-            closeLauncher();
-        else
-            openLauncher();
+        launcherOpen ? closeLauncher() : openLauncher();
     }
 
     // The output an app view opens on: `screen` (an output name) when the

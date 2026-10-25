@@ -590,13 +590,37 @@ $S run bash -c "PATH=$T:\$PATH; exec wl-paste --type image --watch bash $PWD/mod
 $S run wl-copy "nix run .#quality"          # lands in the sandbox's cliphist
 $S run wl-copy --sensitive "hunter22"       # a KeePassXC style copy: skipped
 $S qs ipc call isla openLauncher; $S type ">" # the clipboard mode
+$S qs ipc call isla toggleClipboard          # the same, as Super+V opens it
 ```
 
 The history lives in the sandbox's `cache/cliphist/db`, the pins in its
-`state/isla/`; nothing reaches the live clipboard. Enter pastes with
-Hyprland's `sendshortcut` into the sandbox's focused window (Ctrl+V, or
-Ctrl+Shift+V to a terminal). qalc runs inside `bwrap` (user namespaces,
-no setuid), the sandbox's XDG dirs bound read only into it.
+`state/isla/`; nothing reaches the live clipboard. Enter (or a click)
+pastes into the window that had the keyboard when the launcher opened
+(`IslaState.launcherWindow`): the item is copied, the launcher closes, and
+once Qt's application state turns inactive (the keyboard has left the
+island) and that window is active again, `Paste` sends Hyprland's
+`sendshortcut` to its address. Ctrl+V, or Ctrl+Shift+V to a terminal: a
+case-insensitive match of `kitty`, `foot`, `alacritty`, `wezterm`,
+`ghostty`, `konsole`, `ptyxis`, `console`, `terminal`, `xterm`, `rio` or
+`st-256color` in the window's class or its process name (so `footclient`,
+`org.gnome.Terminal` and a `kitty --class x` count). Opened from one of
+Isla's own views (WhatsApp, Slack, Files, Settings, the panel), with no
+window, or with focus elsewhere or the window closed when the paste is
+due, the item is only copied; Shift+Enter only copies. qalc runs inside
+`bwrap` (user namespaces, no setuid), the sandbox's XDG dirs bound read
+only into it.
+
+The sandbox's compositor has no Super binds; to drive Super+V and the
+Super taps with the virtual keyboard, bind them as the real config does,
+against the sandbox's own `qs -p`:
+
+```bash
+$S hyprctl keyword bindr "SUPER, Super_L, exec, qs -p $PWD/shell ipc call isla superTap"
+$S hyprctl keyword bind "SUPER, V, exec, qs -p $PWD/shell ipc call isla toggleClipboard"
+```
+
+One Super tap toggles the launcher at once; a second within
+`SuperTap.doubleTap` (300 ms), with nothing typed, turns it into the panel.
 
 ## Screen tools
 

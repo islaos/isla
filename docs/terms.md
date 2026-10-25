@@ -20,7 +20,7 @@ not "Pin Expanded Pill"), except the product names.
 |card|what a glance opens|
 |quick actions|the menu of a glance (right click)|
 |edit mode|reordering glances and choosing which ones show in the pill|
-|panel|what a click on Home (or Super+I) opens: the hub, with every glance and app|
+|panel|what a click on Home, Super+I or a double tap of Super opens: the hub, with every glance and app|
 |rest|the pill when nothing is happening ("Return to rest after")|
 |window switcher|the Alt+Tab overlay: the open windows by recency, grouped per workspace; its head reads "Workspace {n}" and "Tab next, Shift+Tab back, Esc cancel. Release Alt to switch."; the windows Super+D minimized come last, in a group labelled "Minimized", and choosing one brings it back to the current workspace|
 |workspace overview|the Super+grave overlay: every workspace of every monitor at once, one section per monitor, each workspace a miniature of its windows; its head reads "Workspaces" and "Drag a window onto a workspace to move it."; each monitor's workspace on screen wears the accent ring, so two monitors show two rings; a workspace asking for attention keeps its `inkDim` label and gets the attention dot, as in the window switcher|
@@ -54,7 +54,7 @@ not "Pin Expanded Pill"), except the product names.
 |Term|Use|
 |---|---|
 |Island settings|the Settings app's section for the island itself (glyph `island`); Home's quick action and the launcher's result open the app there. Not a place of its own|
-|Search apps, Settings, Power|the panel's tools at the end of the tray row, their tooltips with the keybind (Super, Super+Shift+,); Settings opens the app at its last section and its Close goes back to the panel|
+|Search apps, Settings, Power|the panel's tools at the end of the tray row, their tooltips with the keybind ("Super, Super twice: panel", Super+Shift+,); Settings opens the app at its last section and its Close goes back to the panel|
 |Edit glances|enter edit mode; "Done" leaves it|
 |Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
 |Pin expanded pill|the expanded pill as the rest form: Home's quick action and a switch in Island settings; no keybind|
@@ -174,6 +174,10 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Search apps and settings, = to calculate, : emoji, > clipboard|the launcher field's placeholder; the chips on its right are the three prefixes|
 |Calculator, Emoji, Clipboard|the launcher's modes, opened by typing `=`, `:` or `>` first (or a chip)|
+|Super tap, double tap of Super|a tap of Super alone opens or closes the launcher; a second tap within 300 ms, with nothing typed, turns it into the panel|
+|clipboard history (Super+V)|the launcher opened straight in clipboard mode, with no `>` typed; Super+V again closes it|
+|Search the clipboard, Backspace for apps|the field's placeholder in clipboard mode opened by Super+V; Backspace on the empty field (or a chip) goes back to the field's own modes|
+|paste, copy|a clipboard item picked with Enter or a click is pasted into the window that had the keyboard when the launcher opened (copied, the launcher closes, the paste follows); opened from one of Isla's own views (an app, the panel) it is only copied; Shift+Enter only copies it|
 |Isla|a system result's tag: a Control center page, a quick toggle, Island settings, a screen tool or a session action|
 |Lock, Locks the screen; Restart, Shut down, Asks first, 10 s countdown|the session actions among the system results: Lock locks at once, the others open the Power page's countdown card|
 |Nothing matches "{q}". Start with = to calculate, : for emoji or > for the clipboard.|no app or system result|
@@ -182,7 +186,7 @@ not "Pin Expanded Pill"), except the product names.
 |Enter pastes, Shift+Enter copies only; No emoji match "{q}".|emoji mode's footer and empty state|
 |Clear history, Pin, Unpin, Delete|clipboard mode's actions; pinned items stay through Clear history|
 |Pinned, 2 min ago; Image, 1280 x 720 PNG|a clipboard row's line and an image's title|
-|Enter paste, Delete remove; 200 items. Copies that apps mark as passwords are skipped.|clipboard mode's footer: the keys beside Clear history, the sentence on a line under them; only copies with the password hint (x-kde-passwordManagerHint) are skipped, never claimed for every password manager|
+|Enter paste, Shift+Enter copy, Delete remove; 200 items. Copies that apps mark as passwords are skipped.|clipboard mode's footer: the keys beside Clear history, the sentence on a line under them; only copies with the password hint (x-kde-passwordManagerHint) are skipped, never claimed for every password manager|
 |Copy something and it shows here.; Nothing copied matches "{q}".|clipboard mode's empty states|
 |Annotate the screen; Draw over the frozen screen, then copy (Super+Shift+D)|the launcher's result that opens Annotate|
 

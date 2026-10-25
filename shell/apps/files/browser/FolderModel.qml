@@ -1,12 +1,12 @@
-// One folder's listing from the core, sorted folders first and reloaded in place on change.
+// One folder's listing from the core, in the core's sort order with folders first, reloaded in place on change.
 import QtQuick
 import qs.apps.files
 
 // One folder's listing for the Desk: asks the core for `path` (an absolute
-// directory, `recent:` or `trash:`), keeps the reply sorted by `sortKey` with
-// folders first, and reloads in place when the core says the folder changed.
-// Sorting is one O(n log n) pass over precomputed keys per reply or sort
-// change, so big folders stay cheap.
+// directory, `recent:` or `trash:`) sorted by `sortKey` with folders
+// first, and reloads in place when the core says the folder changed. A
+// sort change asks the core to reorder the listing it keeps (`sort`), so
+// the GUI thread never compares names.
 QtObject {
     id: model
 
@@ -36,42 +36,91 @@ QtObject {
     // A reply for this request id is the one that counts; older ones are
     // dropped so fast navigation never shows a stale folder.
     property int pendingId: -1
+    property int sortId: -1
+    // The listing as the core sent it, its id for `sort` ("" for none), and
+    // the same entries in the current sort.
     property var raw: []
+    property string listing: ""
+    property var ordered: []
+    // A listing that arrived while the sort changed is announced (`loaded`)
+    // once its rows are in that sort: whether it was a reload, else null.
+    property var pendingLoaded: null
 
     signal loaded(bool reload)
 
+    // A restarted core keeps no listing: read the folder again.
+    readonly property Connections coreWatch: Connections {
+        target: Files
+
+        function onReady() {
+            if (model.listing !== "")
+                model.reload();
+        }
+    }
+
+    function sortArg() {
+        return {
+            "key": sortKey,
+            "desc": sortDesc
+        };
+    }
+
     function load(newPath) {
-        const reload = newPath === path && revision > 0;
+        // A listing not yet announced is read again as what it was.
+        const reload = newPath === path && (pendingLoaded !== null ? pendingLoaded : revision > 0);
         if (!reload) {
             path = newPath;
             entries = [];
             raw = [];
+            ordered = [];
+            listing = "";
             error = "";
         }
         loading = true;
-        const id = Files.request("list", {
+        const asked = sortName();
+        const args = {
             "path": newPath,
-            "hidden": hidden
-        }, (ok, result) => {
+            "hidden": hidden,
+            "sort": sortArg(),
+            "keep": true
+        };
+        if (listing !== "")
+            args.replaces = listing;
+        const id = Files.request("list", args, (ok, result) => {
             if (id !== model.pendingId)
                 return;
             model.loading = false;
+            model.pendingLoaded = null;
             if (!ok) {
                 model.error = String(result);
+                model.listing = "";
                 model.raw = [];
+                model.ordered = [];
                 model.entries = [];
             } else {
                 model.error = "";
+                model.listing = result.listing;
                 model.raw = result.entries;
+                model.ordered = result.entries;
                 model.free = result.free || 0;
                 model.total = result.total || 0;
                 model.writable = result.writable === true;
-                model.resort();
+                // The sort changed while the folder was read.
+                if (asked !== model.sortName()) {
+                    model.pendingLoaded = reload;
+                    model.resort();
+                    return;
+                }
+                model.refilter();
             }
-            model.revision++;
-            model.loaded(reload);
+            model.announce(reload);
         });
         pendingId = id;
+    }
+
+    function announce(reload) {
+        revision++;
+        loaded(reload);
     }
 
     function reload() {
@@ -79,31 +128,12 @@ QtObject {
             load(path);
     }
 
-    // Natural order: "file 2" before "file 10", case and accents aside.
-    function chunks(name) {
-        return name.toLowerCase().match(/(\d+|\D+)/g) || [""];
+    function sortName() {
+        return sortKey + (sortDesc ? " desc" : "");
     }
 
-    function natural(a, b) {
-        const n = Math.min(a.length, b.length);
-        for (let i = 0; i < n; i++) {
-            const x = a[i];
-            const y = b[i];
-            if (x === y)
-                continue;
-            const dx = x.charCodeAt(0) >= 48 && x.charCodeAt(0) <= 57;
-            const dy = y.charCodeAt(0) >= 48 && y.charCodeAt(0) <= 57;
-            if (dx && dy) {
-                const d = parseInt(x, 10) - parseInt(y, 10);
-                if (d !== 0)
-                    return d;
-                continue;
-            }
-            return x.localeCompare(y);
-        }
-        return a.length - b.length;
-    }
-
+    // The time the date column shows: deletion in the trash, last use in
+    // recent files, else modification.
     function timeOf(entry) {
         if (isTrash)
             return entry.deleted || entry.mtime;
@@ -112,32 +142,39 @@ QtObject {
         return entry.mtime;
     }
 
+    // The listing in the current sort, from the core's kept copy; one it no
+    // longer keeps, or that does not match, is read again.
     function resort() {
-        const key = sortKey;
-        const sign = sortDesc ? -1 : 1;
-        const keep = filter;
-        const rows = (keep ? raw.filter(keep) : raw).map(entry => ({
-                    "entry": entry,
-                    "name": chunks(entry.name),
-                    "time": timeOf(entry),
-                    "size": entry.dir ? entry.items : entry.size
-                }));
-        rows.sort((a, b) => {
-            // Folders stay on top whatever the direction.
-            if (a.entry.dir !== b.entry.dir)
-                return a.entry.dir ? -1 : 1;
-            let d = 0;
-            if (key === "modified")
-                d = a.time - b.time;
-            else if (key === "size")
-                d = a.size - b.size;
-            else if (key === "kind")
-                d = a.entry.kind.localeCompare(b.entry.kind);
-            if (d === 0)
-                d = natural(a.name, b.name);
-            return d * sign;
+        if (listing === "")
+            return;
+        const kept = listing;
+        const id = Files.request("sort", {
+            "listing": kept,
+            "sort": sortArg()
+        }, (ok, result) => {
+            if (id !== model.sortId || kept !== model.listing)
+                return;
+            const raw = model.raw;
+            if (!ok || result.order.length !== raw.length) {
+                // A read in flight sorts its own listing when it lands.
+                if (!model.loading)
+                    model.reload();
+                return;
+            }
+            model.ordered = result.order.map(i => raw[i]);
+            model.refilter();
+            if (model.pendingLoaded !== null) {
+                const reload = model.pendingLoaded;
+                model.pendingLoaded = null;
+                model.announce(reload);
+            }
         });
-        const next = rows.map(row => row.entry);
+        sortId = id;
+    }
+
+    function refilter() {
+        const keep = filter;
+        const next = keep ? ordered.filter(keep) : ordered;
         // A new array resets the views (delegates, an open rename field),
         // so a reload that changed nothing keeps the old one.
         if (!same(entries, next))
@@ -158,6 +195,6 @@ QtObject {
 
     onSortKeyChanged: resort()
     onSortDescChanged: resort()
-    onFilterChanged: resort()
+    onFilterChanged: refilter()
     onHiddenChanged: reload()
 }

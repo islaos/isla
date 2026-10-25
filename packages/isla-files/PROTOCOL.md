@@ -41,7 +41,8 @@ Some commands add fields (noted below).
 | cmd | args | result |
 |---|---|---|
 | `places` | | `{"places": [Place], "trashCount": n}` |
-| `list` | `path`, `hidden` (bool) | `{"path", "entries": [Entry], "free", "total", "writable"}` |
+| `list` | `path`, `hidden` (bool), `sort` (optional, see Order), `keep` (bool), `replaces` (listing id) | `{"path", "entries": [Entry], "free", "total", "writable"}`; with `sort`, `entries` in that order, and with `keep` also `listing` (id for `sort`) |
+| `sort` | `listing`, `sort` | `{"order": [i]}`: indices into that `list` reply's `entries`, in the new order; an error once the listing is no longer kept |
 | `watch` | `paths` ([string]) | `{}`; replaces the watched set |
 | `stat` | `path` | Entry plus `mode` ("rwxr-xr-x"), `owner`, `group`, `atime`, `ctime` (change), `btime` (birth or 0), `target` (symlink target or "") |
 | `du` | `path` | `{"size", "files", "dirs"}` (recursive, may take a while) |
@@ -70,6 +71,34 @@ Events: `dirChanged {path}` (debounced 150 ms, for watched paths, also
 `trash:` when the trash changes), `placesChanged {}` (also when the
 bookmarks file changes, its `gtk-3.0` directory is created, moved or
 swapped, or, for a symlinked file, its target changes).
+
+## Order
+
+`sort` is `{"key", "desc", "folders"}`: `key` `name` (default),
+`modified`, `size` (folders by `items`), `kind` or `newest`; `desc`
+(bool, default false); `folders` `first` (default) or `last`, which holds
+in either direction. Time is `deleted` in the trash, `used` for recent
+files, else `mtime`. Ties on the key go by name, and `desc` reverses
+both. `newest` is the picker tray's: each side newest first, then by
+name, `desc` ignored.
+
+Names compare naturally, a total order sorted stably: lower-cased, cut
+into ASCII digit runs and the rest, compared run by run. Two numbers
+compare by value (exactly, at any length); two text runs by the
+collation of the first of `LC_ALL`, `LC_COLLATE`, `LANG` that is set
+(UTF-16 code units for `C`, `POSIX` or none), as Qt's `localeCompare`;
+a text run sits below every number when it collates before "0" (space,
+punctuation) and above every number otherwise, so non-ASCII digits
+(`٣`, `３`) are text. Then fewer runs first, then fewer leading zeros in
+the first numbers that differ in them (`file 1`, `file 01`), then the
+names' UTF-16 code units, so distinct names never tie.
+
+With `keep`, the core keeps a sorted listing's sort keys, so `sort`
+reorders it without reading the disk again: up to 8 listings, the least
+recently listed or sorted dropped first, and `replaces`, the requester's
+previous listing, dropped at once. A listing id is a string unique
+across the core's restarts (its start time and pid, then a count), so an
+id from an earlier core names nothing.
 
 ## Operations
 
@@ -146,7 +175,7 @@ duplicate work.
 |---|---|---|
 | `search` | `query`, `root` (default home), `content` (bool), `hidden` (bool), `limit` (default 200) | `{"search"}` |
 | `cancelSearch` | `search` | `{}` |
-| `recents` | `limit` (default 50) | `{"entries": [Entry + used]}` |
+| `recents` | `limit` (default 50), `sort` (optional, see Order) | `{"entries": [Entry + used]}` |
 
 Search events, batched every ~60 ms:
 

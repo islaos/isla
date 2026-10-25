@@ -34,9 +34,17 @@ QtObject {
     property var types: []
     readonly property bool filtering: types.length > 0 && !showAll
     readonly property var shelfMatches: Files.shelf.filter(e => !e.dir && Logic.matches(ctrl.types, e))
-    readonly property var entries: Logic.arrange(raw.filter(e => e.dir || !ctrl.filtering || Logic.matches(ctrl.types, e)), folder)
+    readonly property var entries: {
+        const list = raw.filter(e => e.dir || !ctrl.filtering || Logic.matches(ctrl.types, e));
+        return folder === "shelf" ? Logic.filesFirst(list) : list;
+    }
     readonly property var chips: Logic.chips(shelfMatches.length > 0, Files.places)
     readonly property string typesLabel: Logic.typesLabel(types)
+    // Files newest first (recents by last use), folders after them.
+    readonly property var newest: ({
+            "key": "newest",
+            "folders": "last"
+        })
 
     // The shelf changes under the picker (a file added from the Desk).
     readonly property Connections shelfWatch: Connections {
@@ -79,7 +87,8 @@ QtObject {
         loading = true;
         const asked = request;
         Files.request("recents", {
-            "limit": 200
+            "limit": 200,
+            "sort": ctrl.newest
         }, (ok, result) => {
             if (ctrl.request !== asked || ctrl.folder !== "recent:")
                 return;
@@ -138,12 +147,14 @@ QtObject {
         };
         if (target === "recent:")
             Files.request("recents", {
-                "limit": 200
+                "limit": 200,
+                "sort": newest
             }, done);
         else
             Files.request("list", {
                 "path": target,
-                "hidden": false
+                "hidden": false,
+                "sort": newest
             }, done);
     }
 

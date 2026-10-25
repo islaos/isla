@@ -1,4 +1,4 @@
-// Pure helpers for the picker tray: accepted types, type matching and labels, place chips, ordering.
+// Pure helpers for the picker tray: accepted types, type matching and labels, place chips, the shelf's order.
 .pragma library
 
 // The request's accepted types, lower case, without the catch-alls.
@@ -72,17 +72,10 @@ function chips(shelfMatches, places) {
     return list;
 }
 
-// Files newest first (recents by last use, the shelf as collected),
-// folders after them.
-function arrange(list, folder) {
-    const files = list.filter(e => !e.dir);
-    const dirs = list.filter(e => e.dir);
-    if (folder !== "shelf") {
-        const key = e => e.used || e.mtime || 0;
-        files.sort((a, b) => key(b) - key(a));
-        dirs.sort((a, b) => key(b) - key(a));
-    }
-    return files.concat(dirs);
+// The shelf as collected, files before folders. Folders and recent files
+// come from the core already ordered (`newest`).
+function filesFirst(list) {
+    return list.filter(e => !e.dir).concat(list.filter(e => e.dir));
 }
 
 // The 1-based pick number of `path`, or 0 when it is not picked.

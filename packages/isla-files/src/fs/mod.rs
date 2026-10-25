@@ -6,6 +6,7 @@ mod jobs;
 mod list;
 pub mod names;
 mod openwith;
+mod order;
 mod places;
 mod recents;
 mod shelf;
@@ -37,7 +38,21 @@ pub fn handle(req: Req) -> Handled {
 fn browse(req: Req) -> Handled {
     match req.cmd.as_str() {
         "places" => req.spawn(|_| Ok(places::places())),
-        "list" => req.spawn(|r| list::list(&r.str("path")?, r.bool("hidden", false))),
+        "list" => req.spawn(|r| {
+            let spec = sort_arg(r)?;
+            let reply = list::list(&r.str("path")?, r.bool("hidden", false))?;
+            let replaces = r.opt_str("replaces");
+            Ok(match (spec, reply) {
+                (Some(spec), Value::Object(map)) => {
+                    order::listing(map, spec, r.bool("keep", false), replaces.as_deref())
+                }
+                (_, reply) => reply,
+            })
+        }),
+        "sort" => req.spawn(|r| {
+            let spec = sort_arg(r)?.ok_or_else(|| anyhow!("missing object `sort`"))?;
+            order::resort(&r.str("listing")?, spec)
+        }),
         "watch" => {
             let result = req.strs("paths").map(|paths| {
                 watch::set(&paths);
@@ -48,7 +63,13 @@ fn browse(req: Req) -> Handled {
         "stat" => req.spawn(|r| list::stat(&path_arg(r, "path")?)),
         "du" => req.spawn(|r| list::du(&path_arg(r, "path")?)),
         "complete" => req.spawn(|r| list::complete(&r.str("prefix")?)),
-        "recents" => req.spawn(|r| Ok(json!({ "entries": recents::recents(r.u64("limit", 50) as usize) }))),
+        "recents" => req.spawn(|r| {
+            let mut entries = recents::recents(r.u64("limit", 50) as usize);
+            if let Some(spec) = sort_arg(r)? {
+                order::sort(&mut entries, spec);
+            }
+            Ok(json!({ "entries": entries }))
+        }),
         _ => return Err(req),
     }
     Ok(())
@@ -165,6 +186,11 @@ fn absolute(path: String) -> Result<PathBuf> {
 
 fn path_arg(req: &Req, key: &str) -> Result<PathBuf> {
     absolute(req.str(key)?)
+}
+
+/// The optional `sort` argument (PROTOCOL.md, "Order").
+fn sort_arg(req: &Req) -> Result<Option<order::Spec>> {
+    req.get("sort").map(order::Spec::parse).transpose()
 }
 
 fn paths_arg(req: &Req, key: &str) -> Result<Vec<PathBuf>> {

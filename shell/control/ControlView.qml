@@ -92,10 +92,28 @@ Activity {
     }
 
     // More settings: the Settings app at `section` on this monitor, the
-    // screen closed under it.
+    // screen closed under it; the app's Close reopens this page with the
+    // pages walked under it (marked as opened from the panel again when
+    // the panel had opened it). The deck is found again by its monitor
+    // then, so a monitor gone meanwhile reopens nothing.
     function openSettings(section) {
+        const name = screenName;
+        const fromPanel = deck.fromPanel;
+        const at = page;
+        const was = stack.slice();
+        const reopen = () => {
+            const d = Decks.deck(name);
+            if (!d)
+                return;
+            if (fromPanel)
+                d.hub.run(() => ControlCenter.open(d, at));
+            else
+                ControlCenter.open(d, at);
+            if (view.deck === d)
+                view.show(was);
+        };
         deck.close("action");
-        SettingsApp.open(screenName, section);
+        SettingsApp.open(name, section, reopen);
     }
 
     // The VPN card, from the Control center (deck.hub.run), so the card's

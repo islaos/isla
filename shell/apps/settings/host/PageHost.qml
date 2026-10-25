@@ -44,7 +44,8 @@ QtObject {
         app.go(section);
     }
 
-    // A page's Esc and back close the app (it has no stack).
+    // A page's Esc and back close the app (it has no stack), back where
+    // it was opened from; an action that leaves the island does not.
     function back() {
         SettingsApp.close();
     }
@@ -54,7 +55,7 @@ QtObject {
     }
 
     function leave() {
-        SettingsApp.close();
+        SettingsApp.dismiss();
     }
 
     function toast(text) {
@@ -63,7 +64,7 @@ QtObject {
 
     // The VPN card on this island, the app closed under it.
     function openVpn() {
-        SettingsApp.close();
+        SettingsApp.dismiss();
         deck.open({
             key: "vpn",
             id: "vpn",

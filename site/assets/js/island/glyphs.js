@@ -58,7 +58,7 @@
     stop: '\u{F04DB}', restart: '\u{F0709}', refresh: '\u{F0450}', pin: '\u{F0403}', pencil: '\u{F03EB}',
     eye_off: '\u{F0209}', reply: '\u{F045A}', check_circle: '\u{F05E0}', account_multiple: '\u{F000E}',
     chevron_up: '\u{F0143}', sleep: '\u{F04B2}', swap: '\u{F04E1}', arrow_expand: '\u{F0616}',
-    clear_all: '\u{F039F}', arrow_collapse_h: '\u{F084C}', arrow_expand_h: '\u{F084E}',
+    clear_all: '\u{F039F}', island: '\u{F104F}',
     theme_light_dark: '\u{F050E}', format_size: '\u{F027F}', spellcheck: '\u{F04C6}', google: '\u{F02AD}',
     gesture_swipe: '\u{F0ABF}', gesture_tap_hold: '\u{F0D77}', gesture_swipe_down: '\u{F073D}',
     cursor_click: '\u{F0CFD}', speedometer: '\u{F04C5}', format_quote: '\u{F0757}', code_json: '\u{F0626}',

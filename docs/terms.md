@@ -53,10 +53,11 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Island settings|the settings card and its quick action|
+|Island settings|the Settings app's section for the island itself (glyph `island`); Home's quick action and the launcher's result open the app there. Not a place of its own|
+|Search apps, Settings, Power|the panel's tools at the end of the tray row, their tooltips with the keybind (Super, Super+Shift+,); Settings opens the app at its last section and its Close goes back to the panel|
 |Edit glances|enter edit mode; "Done" leaves it|
 |Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
-|Pin expanded pill|Home's quick action (no keybind)|
+|Pin expanded pill|the expanded pill as the rest form: Home's quick action and a switch in Island settings; no keybind|
 |Keep open / Stop keeping open|the button beside an open app: kept open, a click outside leaves the app on screen|
 |Pop out as bubble / Return to island|bubble quick actions|
 |Do not disturb|the switch; "Turn on Do not disturb" as a button|
@@ -221,7 +222,7 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Settings|the app (Super+Shift+comma, the launcher, the hub's app row, `isla-settings`); "Island settings" stays the card's name and the app's section that hosts it|
+|Settings|the app (Super+Shift+comma, the launcher, the hub's app row, the panel's Settings, `isla-settings`), the only settings place; its Close (and Esc) goes back to the view that opened it (the panel, the Control center page of a More settings row), a click outside or an app opening closes it outright|
 |System, Look, Session, Isla|the sidebar's groups|
 |Network, Bluetooth, Sound, Displays, Power, Location, Appearance, Wallpaper, Lock and idle, Keyboard, Clipboard and privacy, Island settings, About|the sections, in the sidebar's order; Displays hosts the Display page|
 |Arrangement|the Displays preview, for screen readers: each monitor's name and mode|
@@ -284,11 +285,11 @@ not "Pin Expanded Pill"), except the product names.
 
 |Title|Subtitle or options|
 |---|---|
-|Island settings|Applies to every monitor|
 |Appearance|Automatic, Light, Dark; "Automatic follows the system (Super+Shift+T)"|
 |Light theme, Dark theme|one choice per theme of that variant, by its name (Light, Dark, Palette, a theme file's `name`)|
 |Open themes folder|Your own themes: JSON files, see docs/themes.md; its button is "Open"|
 |On hover|Nothing, Expand|
+|Pin expanded pill|Rest as the expanded pill, not the minimal one|
 |Expanded pill shows|Clock, Media, Next event, Weather, Workspaces, Network and sound|
 |Show workspaces on the island|Off: they only show for 1.2 s when switching|
 |Only the number on the minimal pill|Instead of the full strip|

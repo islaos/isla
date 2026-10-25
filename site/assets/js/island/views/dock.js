@@ -1,4 +1,4 @@
-// The panel's dock (Isla's apps, search, the pin, settings, power) and its notification list.
+// The panel's dock (Isla's apps, search, settings, power) and its notification list.
 (function () {
   'use strict';
 
@@ -15,8 +15,7 @@
   // The panel's tools (hub/PanelTools.qml), with each tooltip's hint.
   const SYSTEM = [
     { id: 'search', icon: 'magnify', name: 'Search apps', shortcut: 'Super' },
-    { id: 'pin', icon: 'arrow_collapse_h', name: 'Expanded pill', shortcut: '' },
-    { id: 'settings', icon: 'cog', name: 'Island settings', shortcut: '' },
+    { id: 'settings', icon: 'cog', name: 'Settings', shortcut: 'Super+Shift+,' },
     { id: 'power', icon: 'power', name: 'Power', shortcut: '' },
   ];
 
@@ -40,13 +39,11 @@
 
   // The panel's apps and tools (hub/AppGrid.qml, hub/PanelTools.qml) in
   // one 40 tall row on the panel's fill, the apps at the start and search,
-  // the pin, settings and power at the end. `d.onApp(id)` opens an
-  // app; the system buttons only show their tooltip here.
+  // settings and power at the end. `d.onApp(id)` opens an app; the system
+  // buttons only show their tooltip here.
   function dock(d) {
     const apps = h('span', 'i-dock-apps', ISLA_APPS.map((app) => dockButton(app, d.onApp)));
-    const pinned = d.pinned ? Object.assign({}, SYSTEM[1], { icon: 'arrow_expand_h' }) : SYSTEM[1];
-    const system = [SYSTEM[0], pinned, SYSTEM[2], SYSTEM[3]];
-    const sys = h('span', 'i-dock-sys', system.map((item) => dockButton(item, null, 'is-quiet')));
+    const sys = h('span', 'i-dock-sys', SYSTEM.map((item) => dockButton(item, null, 'is-quiet')));
     return rv(h('div', 'i-dock', [apps, sys]), 155, '0.97');
   }
 

@@ -26,7 +26,6 @@ import qs.pill.edit
 import qs.pill.glances
 import qs.services.state
 import qs.session
-import qs.settings
 import qs.share
 import qs.ui
 
@@ -254,11 +253,6 @@ PanelWindow {
                 }
 
                 NotificationsView {
-                    deck: deck
-                    screenName: win.modelData.name
-                }
-
-                SettingsView {
                     deck: deck
                     screenName: win.modelData.name
                 }

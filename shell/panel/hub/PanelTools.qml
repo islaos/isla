@@ -1,14 +1,16 @@
-// The panel's tools at the end of the tray row: search apps, the expanded pill pin, Island settings and the Power page.
+// The panel's tools at the end of the tray row: search apps, Settings and the Power page.
 import QtQuick
 import qs.services.island
 import qs.services.state
 import qs.ui
 
 // 32 px quiet buttons, 4 apart, with the hub's tooltip (name and
-// keybind). Settings opens Island settings on this island's deck; a right
-// click opens the Settings app on this monitor (closing the panel, as any
-// app does). Power opens the Control center's Power page, whose back
-// returns to the panel.
+// keybind): three actions, each a destination. Settings opens the
+// Settings app on this monitor at its last section (the panel closes
+// under it, as under any app), and its Close reopens the panel. Power
+// opens the Control center's Power page, whose back returns to the
+// panel. Pin expanded pill is a preference, in Island settings and
+// Home's quick actions, so it has no tool here.
 Item {
     id: tools
 
@@ -20,24 +22,20 @@ Item {
     // edge (the tray row's width), so a long one never leaves the panel.
     property real tipSpan: width
 
-    readonly property int count: 4
+    readonly property int count: 3
 
     function activate(i) {
         if (i === 0)
             IslaState.openLauncher(screenName);
         else if (i === 1)
-            IslaState.togglePinned();
-        else if (i === 2)
             openSettings();
-        else if (i === 3)
+        else if (i === 2)
             openPower();
     }
 
-    // Island settings, going back to the panel when it closes.
     function openSettings() {
-        const d = Decks.deck(screenName);
-        if (d)
-            d.hub.run(() => d.openScreen("settings"));
+        const name = screenName;
+        SettingsApp.open(name, "", () => Decks.deck(name)?.openScreen("panel"));
     }
 
     function openPower() {
@@ -66,41 +64,23 @@ Item {
             onClicked: tools.activate(0)
         }
         Tool {
-            id: pin
-
-            tipTitle: "Pin expanded pill"
-            on: IslaState.pinned
-            quiet: !IslaState.pinned
-            // nf-md-arrow_collapse_horizontal / arrow_expand_horizontal
-            glyph: String.fromCodePoint(IslaState.pinned ? 0xF084E : 0xF084C)
-            focused: tools.focusIndex === 1
-            onHoveredChanged: tips.track(pin, hovered)
-            onClicked: tools.activate(1)
-        }
-        Tool {
             id: settings
 
-            tipTitle: "Island settings"
-            tipHint: "Right click: Settings app"
+            tipTitle: "Settings"
+            tipHint: "Super+Shift+,"
             glyph: Theme.glyph.settings
-            focused: tools.focusIndex === 2
+            focused: tools.focusIndex === 1
             onHoveredChanged: tips.track(settings, hovered)
-            onClicked: tools.activate(2)
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.RightButton
-                onClicked: SettingsApp.open(tools.screenName, "")
-            }
+            onClicked: tools.activate(1)
         }
         Tool {
             id: power
 
             tipTitle: "Power"
             glyph: Theme.glyph.power
-            focused: tools.focusIndex === 3
+            focused: tools.focusIndex === 2
             onHoveredChanged: tips.track(power, hovered)
-            onClicked: tools.activate(3)
+            onClicked: tools.activate(2)
         }
     }
 

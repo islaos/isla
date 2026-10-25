@@ -60,8 +60,8 @@ GlanceDef {
             },
             {
                 label: "Island settings",
-                glyph: Theme.glyph.settings,
-                run: deck => deck.openScreen("settings")
+                glyph: Theme.glyph.island,
+                run: deck => SettingsApp.open(deck.screenName, "island")
             }
         ];
     }

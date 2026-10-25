@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The settings card's Glances group: the glances' order as chips (Home only ones faded) and Edit, which enters edit mode.
+// Island settings' Glances group: the glances' order as chips (Home only ones faded) and Edit, which enters edit mode.
 import QtQuick
 import qs.glances
 import qs.glances.kit

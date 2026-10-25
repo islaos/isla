@@ -46,7 +46,7 @@ ControlPage {
     }
 
     function previewLock() {
-        SettingsApp.close();
+        SettingsApp.dismiss();
         Session.lock();
     }
 

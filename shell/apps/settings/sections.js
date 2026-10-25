@@ -23,7 +23,7 @@ const groups = [
         { id: "privacy", title: "Clipboard and privacy", glyph: "clipboard" }
     ] },
     { title: "Isla", items: [
-        { id: "island", title: "Island settings", glyph: "settings" },
+        { id: "island", title: "Island settings", glyph: "island" },
         { id: "about", title: "About", glyph: "information" }
     ] }
 ];

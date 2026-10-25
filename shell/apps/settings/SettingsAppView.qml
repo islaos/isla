@@ -9,7 +9,7 @@ import qs.services.state
 import "sections.js" as Sections
 
 // HANDOFF "Slice 15". Opened through SettingsApp (the launcher, the hub's
-// app row and the right click on its cog, Super+Shift+comma,
+// app row and the panel's Settings, Super+Shift+comma, Island settings,
 // `isla-settings open [section]`, a More settings row). An app view like
 // Calendar (priority 95, kept open on request). Its frame (SettingsFrame:
 // sidebar, heading, page, keys) exists only while the app is open and for
@@ -63,7 +63,7 @@ Activity {
     wanted: SettingsApp.screen === output.name
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
-    onDismissRequested: SettingsApp.close()
+    onDismissRequested: SettingsApp.dismiss()
     onShownChanged: frame?.shownChanged(shown)
     onSectionChanged: frame?.sectionChanged()
     onWantedChanged: if (!wanted)

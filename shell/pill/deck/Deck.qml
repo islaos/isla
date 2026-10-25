@@ -39,8 +39,8 @@ Item {
     property bool localMove: false
 
     // The open view: "" (none), "glance" (openEntry's card), "panel",
-    // "notifications", "settings", "control" (the Control center, its page
-    // through ControlCenter) or "notification" (a banner).
+    // "notifications", "control" (the Control center, its page through
+    // ControlCenter) or "notification" (a banner).
     property string openView: ""
     property var openEntry: null
     readonly property string openKey: openEntry ? openEntry.key : ""
@@ -253,7 +253,7 @@ Item {
     }
 
     // Opens a view that is not a glance card: "panel", "notifications",
-    // "settings", "control" or "notification".
+    // "control" or "notification".
     function openScreen(view, entry) {
         prepareOpen();
         openEntry = entry ?? current;

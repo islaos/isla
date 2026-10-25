@@ -31,13 +31,9 @@ QtObject {
         {
             title: "Island settings",
             sub: "Appearance, size and glances",
-            glyph: Theme.glyph.settings,
+            glyph: Theme.glyph.island,
             words: "preferences appearance theme size glances",
-            act: screen => {
-                const d = Decks.deck(screen);
-                IslaState.closeApps("");
-                d?.openScreen("settings");
-            }
+            act: screen => SettingsApp.open(screen, "island")
         }
     ]
     // The screen tools close the launcher and start once it has left the

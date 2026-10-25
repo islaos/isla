@@ -1,7 +1,7 @@
-/* Scoped island themes (Light, the Palette theme's palettes, the crossfade) and the Island settings card the themes demo shows. */
+/* Scoped island themes (Light, the Palette theme's palettes, the crossfade) and the themes demo's swatches. */
 @import url("crossfade.css");
 @import url("palette.css");
-@import url("settings.css");
+@import url("swatch.css");
 
 /* Light (builtins.js): everything light, the resting pill included, set off
    the wallpaper by a soft shadow; ink #474962 darkened to 9:1 and Laguna to

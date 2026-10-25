@@ -166,6 +166,9 @@ QtObject {
     readonly property string emoticon: String.fromCodePoint(0xF01F2)
     // The Settings app (apps/settings/): its Location section.
     readonly property string mapMarker: String.fromCodePoint(0xF034E)
+    // Island settings, the Settings app's section for the island itself
+    // (the cog, `settings`, is Settings, the app).
+    readonly property string island: String.fromCodePoint(0xF104F)
     // Tailscale (glances/tailscale): `vpn`, apart from NordVPN's shields.
     readonly property string vpn: String.fromCodePoint(0xF0582)
     // The NixOS switch (glances/nixos): `nix` names it, `sync` runs.

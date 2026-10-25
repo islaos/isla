@@ -28,10 +28,9 @@
         P.changed(d, 'home');
         return d.pinned ? 'Expanded pill pinned' : 'Expanded pill unpinned';
       }, { on: !!d.pinned, keep: true }),
-      act('cog', 'Island settings', (deck) => {
-        deck.open('home');
-        return 'Panel open: Island settings is its gear button';
-      }),
+      // The shell opens the Settings app at Island settings, which this
+      // page has no view of; it says so.
+      act('island', 'Island settings', () => 'Settings opens at Island settings (Super+Shift+,)'),
     ],
   };
 

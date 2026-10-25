@@ -1,4 +1,4 @@
-// The settings card's Size group: the interface size, the text size on top of it, and how large notifications open.
+// Island settings' Size group: the interface size, the text size on top of it, and how large notifications open.
 import QtQuick
 import qs.services.state
 import qs.settings

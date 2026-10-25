@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The island's settings (gestures SPEC 8) as their groups, top to bottom: hosted by the Island settings card and the Settings app's Island settings.
+// The island's settings (gestures SPEC 8) as their groups, top to bottom: the Settings app's Island settings.
 import QtQuick
 import qs.services.demo
 import qs.services.state
@@ -46,6 +46,19 @@ Column {
                 options: [["none", "Nothing"], ["expand", "Expand"]]
                 current: IslaState.hover
                 onPicked: value => body.set("hover", value)
+            }
+        }
+        // Game mode hides the pin and keeps the saved one; the switch
+        // waits with it rather than write over it.
+        SettingRow {
+            title: "Pin expanded pill"
+            sub: "Rest as the expanded pill, not the minimal one"
+
+            Toggle {
+                label: "Pin expanded pill"
+                available: !IslaState.gameMode
+                checked: IslaState.pinned
+                onToggled: value => body.set("pinned", value)
             }
         }
         SettingRow {

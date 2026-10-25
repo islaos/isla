@@ -1,4 +1,4 @@
-// The themes demo: Appearance, a theme per mode, a live theme file and the sizes, on an island showing the panel, its settings or a notification.
+// The themes demo: Appearance, a theme per mode, a live theme file and the sizes, on an island showing the panel or a notification.
 (function () {
   'use strict';
 
@@ -51,23 +51,12 @@
     });
   const NOTE = { notification: { app: message.app, summary: message.from, body: message.text, when: 'now', actions: ['Reply', 'Mark as read'] } };
 
-  // (Re)builds a state at the text size, keeping the settings' scroll.
+  // (Re)builds a state at the text size.
   function define(name, data) {
-    const old = island.views[name];
-    const top = old && old.scroller ? old.scroller.scrollTop : 0;
     const view = island.define(name, data);
     scaleText(view.el, state.text);
-    if (view.scroller) view.scroller.scrollTop = top;
     island.refit(name);
     return view;
-  }
-
-  // The settings card mirrors the controls; `group` scrolls it into view.
-  function mirror(all, group) {
-    const data = { view: 'island_settings', appearance: state.appearance, light: all.light, dark: all.dark };
-    Object.assign(data, { lightTheme: pick(all, 'light').id, darkTheme: pick(all, 'dark').id, ui: state.ui, text: state.text, notice: state.notice });
-    const view = define('settings', data);
-    if (group && island.current === 'settings') view.scrollTo(group);
   }
 
   // Puts the theme on the island's host: its class (and palette), or a
@@ -98,7 +87,7 @@
   const readout = h('p', 'th-readout');
   readout.setAttribute('aria-live', 'polite');
 
-  function render(group) {
+  function render() {
     const all = lists();
     const m = mode();
     const theme = pick(all, m);
@@ -109,7 +98,6 @@
     ctl.light.setOptions(chipsOf(all.light), pick(all, 'light').id);
     ctl.palette.setOptions(paletteChips(m), state.palette);
     readout.textContent = readoutText(theme, m);
-    mirror(all, group);
   }
 
   function showView(name) {
@@ -127,7 +115,6 @@
     if (key === 'text') ['panel', 'notification'].forEach((name) => define(name, name === 'panel' ? panelData() : NOTE));
     if (key === 'notice' && state.view !== 'notification') showView('notification');
     island.setScale(scaleFor(island.current));
-    mirror(lists(), 'size');
   }
 
   // A valid edit of the theme file applies at once and picks it in its
@@ -135,25 +122,25 @@
   function onFile(next) {
     file = next;
     state[next.variant + 'Theme'] = 'file';
-    render('appearance');
+    render();
   }
 
   const percent = (values) => values.map((v) => ({ value: v, label: Math.round(v * 100) + '%' }));
 
   function buildControls() {
     ctl.view = radios('Show', 'seg', showView);
-    ctl.appearance = radios('Appearance', 'seg', (v) => ((state.appearance = v), render('appearance')), ' ');
-    ctl.dark = radios('Dark theme', 'chips', (v) => ((state.darkTheme = v), render('appearance')));
-    ctl.light = radios('Light theme', 'chips', (v) => ((state.lightTheme = v), render('appearance')));
+    ctl.appearance = radios('Appearance', 'seg', (v) => ((state.appearance = v), render()), ' ');
+    ctl.dark = radios('Dark theme', 'chips', (v) => ((state.darkTheme = v), render()));
+    ctl.light = radios('Light theme', 'chips', (v) => ((state.lightTheme = v), render()));
     ctl.palette = radios('Desktop palette', 'chips', (v) => {
       state.palette = v;
       state[mode() + 'Theme'] = 'palette';
-      render('appearance');
+      render();
     });
     ctl.ui = radios('Interface size', 'seg', (v) => setSize('ui', v));
     ctl.text = radios('Text size', 'seg', (v) => setSize('text', v));
     ctl.notice = radios('Notifications', 'seg', (v) => setSize('notice', v));
-    ctl.view.setOptions([{ value: 'panel', label: 'Panel' }, { value: 'settings', label: 'Island settings' }, { value: 'notification', label: 'Notification' }], state.view);
+    ctl.view.setOptions([{ value: 'panel', label: 'Panel' }, { value: 'notification', label: 'Notification' }], state.view);
     ctl.appearance.setOptions([{ value: 'auto', label: 'Automatic' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], state.appearance);
     ctl.ui.setOptions(percent([0.9, 1, 1.1, 1.25, 1.5]), state.ui);
     ctl.text.setOptions(percent([0.9, 1, 1.15, 1.3, 1.5]), state.text);
@@ -169,5 +156,5 @@
   render();
   island.show('panel');
   fit();
-  system.addEventListener('change', () => render('appearance'));
+  system.addEventListener('change', () => render());
 })();

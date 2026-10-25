@@ -1,4 +1,4 @@
-# Scenes of the group "Botão direito e edição" (mock src/scenes/actions.js): quick actions, edit mode, settings.
+# Scenes of the group "Botão direito e edição" (mock src/scenes/actions.js): quick actions and edit mode (the mock's settings card is the Settings app's Island settings now, outside the island).
 scene rightclick-home
 move @pill
 wait 600
@@ -74,15 +74,3 @@ wait 500
 move 1600 29
 click
 wait 900
-
-# Início rows: Editar glances, Não perturbe, Fixar a pílula expandida, Notificações, Configurações da ilha.
-scene settings
-ipc isladevstate setPref hover '"expand"'
-ipc isladevstate setPref expandWith 'media event weather'
-move @pill
-wait 600
-click right
-wait 900
-move @qa:4
-click
-wait 1000

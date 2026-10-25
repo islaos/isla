@@ -1,4 +1,4 @@
-// Dev IPC (target isladevpanel): opens the panel, the notifications screen, the island settings or the Control center on a monitor's deck, reports the hub, fakes their data.
+// Dev IPC (target isladevpanel): opens the panel, the notifications screen or the Control center on a monitor's deck, reports the hub, fakes their data.
 import QtQuick
 import Quickshell.Io
 import qs.apps.spotify
@@ -6,7 +6,7 @@ import qs.notifications
 import qs.services.island
 
 // `qs ipc call isladevpanel open DP-2 notifications` opens that view as a
-// click would ("panel", "notifications" or "settings"); opening
+// click would ("panel" or "notifications"); opening
 // "notifications" while the panel is open gives it the back chevron, as
 // the panel's expand button does. `close DP-2` closes the open view.
 // Both return "ok", or "no deck" / "bad view". `clearHistory` dismisses
@@ -33,7 +33,7 @@ IpcHandler {
         const d = Decks.deck(screen);
         if (!d)
             return "no deck";
-        if (!["panel", "notifications", "settings"].includes(view))
+        if (!["panel", "notifications"].includes(view))
             return "bad view";
         d.openScreen(view);
         return "ok";

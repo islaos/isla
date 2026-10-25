@@ -1,4 +1,4 @@
-// A group of settings on the island's settings card: rows on a raised card, radius 22, padding 6.
+// A group of settings in Island settings: rows on a raised card, radius 22, padding 6.
 import QtQuick
 import qs.services.state
 import qs.ui

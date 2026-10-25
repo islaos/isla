@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The settings card's Appearance group: Automatic, Light or Dark, the theme of each mode with its swatch, and the themes folder.
+// Island settings' Appearance group: Automatic, Light or Dark, the theme of each mode with its swatch, and the themes folder.
 import QtQuick
 import qs.services.state
 import qs.services.theme

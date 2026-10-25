@@ -23,7 +23,7 @@ Singleton {
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property var wifiNetwork: wifi ? (wifi.networks.values.find(n => n.connected) ?? null) : null
     readonly property bool online: wired !== null || wifiNetwork !== null
-    readonly property string networkGlyph: wired ? Theme.glyph.ethernet : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
+    readonly property string networkGlyph: wired ? Theme.glyph.lan : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
     readonly property string networkLabel: wired ? "Wired" : (wifiNetwork ? wifiNetwork.name : "Offline")
     // "Wired, 1 Gb/s": NetworkManager's link speed when it knows it.
     readonly property string networkCaption: {

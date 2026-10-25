@@ -5,7 +5,7 @@ import qs.control.parts
 import qs.services.network
 import qs.services.state
 
-// HANDOFF "Slice 2", group 1: `ethernet` in the accent, "Wired", "Connected,
+// HANDOFF "Slice 2", group 1: `lan` in the accent, "Wired", "Connected,
 // 1 Gb/s, enp6s0" in the accent or "Cable unplugged" dim, then the switch:
 // on connects the saved profile, off disconnects the device. Without a
 // cable the switch is off and unavailable. The page leaves the group out
@@ -31,7 +31,7 @@ Group {
     }
 
     SwitchRow {
-        glyph: Theme.glyph.ethernet
+        glyph: Theme.glyph.lan
         glyphColor: group.up ? Theme.accent : Theme.ink
         title: "Wired"
         sub: !group.link ? "Cable unplugged" : group.up ? ["Connected", Networks.speed(group.dev.linkSpeed), group.dev.name].filter(s => s !== "").join(", ") : group.joining ? "Connecting" : "Not connected"

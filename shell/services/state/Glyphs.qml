@@ -5,7 +5,9 @@ import QtQuick
 QtObject {
     readonly property string wifi: String.fromCodePoint(0xF05A9)
     readonly property string wifiOff: String.fromCodePoint(0xF05AA)
-    readonly property string ethernet: String.fromCodePoint(0xF0200)
+    // Wired: MDI `lan`, a line weight that sits with wifi, volume and
+    // Bluetooth (`ethernet`, the solid jack, read as a filled block).
+    readonly property string lan: String.fromCodePoint(0xF0317)
     readonly property string volumeHigh: String.fromCodePoint(0xF057E)
     readonly property string volumeMedium: String.fromCodePoint(0xF0580)
     readonly property string volumeLow: String.fromCodePoint(0xF057F)

@@ -46,9 +46,10 @@ Singleton {
     readonly property string art: Demo.hidesMusic ? "" : fromSpotify ? Spotify.track.image : active ? (player.trackArtUrl || "") : ""
     // Seconds.
     readonly property real length: fromSpotify ? Spotify.track.durationMs / 1000 : active && player.lengthSupported ? player.length : 0
-    // Spotify's interpolated position, in seconds; MPRIS positions are read
-    // with mprisPosition() since they do not notify.
-    readonly property real spotifyPosition: fromSpotify ? Spotify.progressMs / 1000 : 0
+    // Spotify's position in whole seconds (its bars follow the clock in
+    // C++, MediaSeekBar); MPRIS positions are read with mprisPosition()
+    // since they do not notify.
+    readonly property real spotifyPosition: fromSpotify ? Spotify.elapsedSec : 0
     readonly property bool canSeek: length > 0 && (fromSpotify || player.canSeek)
     readonly property bool canGoNext: fromSpotify || (active && player.canGoNext)
     readonly property bool canGoPrevious: fromSpotify || (active && player.canGoPrevious)

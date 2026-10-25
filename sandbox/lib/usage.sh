@@ -40,6 +40,9 @@ Commands:
       --slow-cpu         Quickshell capped to about 1 GHz on two CPUs
                          (ISLA_SANDBOX_SLOW_MHZ, ISLA_SANDBOX_SLOW_CPUS)
       --devtools PORT    QtWebEngine remote debugging on 127.0.0.1:PORT
+      --qml-debug PORT   Quickshell's QML debugger on PORT, for qmlprofiler
+                         (tools/perf/binding-rate.sh); Quickshell then runs
+                         offline, in a network namespace with only loopback
       --with-real-paseo  the Paseo glance talks to the real daemon on
                          loopback (and can answer real agents) instead of
                          its fake (ISLA_PASEO_FAKE=1)

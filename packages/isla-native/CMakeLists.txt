@@ -15,5 +15,6 @@ set(QML_INSTALL_DIR "lib/qt-6/qml" CACHE STRING "Where each module's directory i
 add_subdirectory(fade)
 add_subdirectory(graph)
 add_subdirectory(ink)
+add_subdirectory(playback)
 add_subdirectory(text)
 add_subdirectory(probe)

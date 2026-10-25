@@ -152,7 +152,7 @@ function state(s, theme) {
         hosts: names, open: names.filter(function (n) { return hosts[n].isOpen(); }), reduced: theme.reducedMotion,
         auth: s.authState, authReason: s.authReason, authError: s.authError, online: s.online, premium: s.premium,
         rateLimited: s.rateLimited, stateKnown: s.stateKnown, track: trackState(s.track), playing: s.isPlaying,
-        progress: Math.round(s.progressMs), shuffle: s.shuffle, repeat: s.repeat, volume: s.volume, muted: s.muted, liked: s.liked,
+        progress: Math.round(s.clock ? s.clock.progressMs() : s.elapsedSec * 1000), shuffle: s.shuffle, repeat: s.repeat, volume: s.volume, muted: s.muted, liked: s.liked,
         device: s.device ? s.device.name : null, devices: (s.devices || []).length, context: s.contextUri, notice: s.notice,
         noticeKind: s.noticeKind, lyrics: lyrics.state || null, currentLine: s.currentLine,
         queuedByYou: (s.queuedByYou || []).length, mock: mockState()

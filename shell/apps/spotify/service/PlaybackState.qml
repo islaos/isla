@@ -4,7 +4,9 @@ import Quickshell
 import "format.js" as Format
 
 // Polling runs only while `active` (a view is shown): playback state every
-// 2 s, with the position interpolated between polls.
+// 2 s, with the position interpolated between polls by `clock`, Isla.Playback's
+// PlaybackClock, in C++ each frame (clock/NativeClock.qml). Without the
+// module the position stands at the last poll, and lyrics are unavailable.
 Scope {
     id: playback
 
@@ -35,14 +37,28 @@ Scope {
     // The cover's dominant color, black without a track.
     readonly property color coverTone: tone.color
 
+    // The position Spotify reported (ms) and when (Date.now()).
     property real progressBase: 0
     property real progressStamp: 0
-    property real now: Date.now()
-    readonly property real progressMs: track ? Math.max(0, Math.min(track.durationMs, progressBase + (isPlaying ? now - progressStamp : 0))) : 0
+    // Isla.Playback's PlaybackClock, or null when the module did not load.
+    readonly property var clock: _clockType.status === Component.Ready ? _clockType.createObject(playback, {
+        playback: playback
+    }) : null
+    // Whole seconds played and left, for the time labels.
+    readonly property int elapsedSec: clock ? clock.elapsedSec : Math.floor(_polledMs / 1000)
+    readonly property int remainingSec: clock ? clock.remainingSec : Math.max(0, Math.floor(((track ? track.durationMs : 0) - _polledMs) / 1000))
 
+    readonly property real _polledMs: track ? Math.max(0, Math.min(track.durationMs, progressBase)) : 0
+    readonly property Component _clockType: Qt.createComponent(Qt.resolvedUrl("clock/NativeClock.qml"), Component.PreferSynchronous)
     property real _holdUntil: 0
     property bool _stateInFlight: false
-    property bool _endFetched: false
+
+    // The position now (ms), for a one-off read.
+    function positionMs() {
+        if (clock)
+            return clock.progressMs();
+        return track ? Math.max(0, Math.min(track.durationMs, progressBase + (isPlaying ? Date.now() - progressStamp : 0))) : 0;
+    }
 
     function applyState(s) {
         stateKnown = true;
@@ -62,7 +78,8 @@ Scope {
         // moment; keep the optimistic values unless the track moved.
         if (Date.now() > _holdUntil || changed)
             takeFlags(s);
-        _endFetched = false;
+        if (clock)
+            clock.rearm();
         if (changed)
             checkLiked();
     }
@@ -109,7 +126,6 @@ Scope {
     function pinPosition(ms) {
         progressBase = ms;
         progressStamp = Date.now();
-        now = progressStamp;
     }
 
     // Keeps optimistic values over the stale state the API reports for a
@@ -143,17 +159,20 @@ Scope {
         onTriggered: playback.fetchState()
     }
 
-    // Moves the interpolated position, and asks for the next track's state
-    // as soon as the current one should have ended.
-    // Offline the clock stops at the last known position; the next answer pins it again.
-    FrameAnimation {
-        running: playback.active && playback.isPlaying && playback.track !== null && playback.api.online
-        onTriggered: {
-            playback.now = Date.now();
-            if (!playback._endFetched && playback.track && playback.progressMs >= playback.track.durationMs) {
-                playback._endFetched = true;
-                refetch.restart();
-            }
+    // Asks for the next track's state as soon as the current one should
+    // have ended (once per state). Offline the clock stops at the last
+    // known position; the next answer pins it again.
+    Connections {
+        target: playback.clock
+        ignoreUnknownSignals: true
+
+        function onEnded() {
+            refetch.restart();
         }
+    }
+
+    Component.onCompleted: {
+        if (!clock)
+            console.warn("isla: Spotify's position moves only at each poll, and its lyrics are unavailable (Isla.Playback did not load): " + _clockType.errorString().trim());
     }
 }

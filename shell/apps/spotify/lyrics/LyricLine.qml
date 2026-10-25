@@ -6,7 +6,6 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
-import "../service/lyrics/lyrics.js" as Lyrics
 
 // Shows Spotify's current lyric line at `pixelSize` (line height 4/3 of
 // it), on one line, clipped to its width and to `clipPadding` px above and
@@ -30,12 +29,13 @@ Item {
     property color color: Theme.ink
     // 700 on the panel card and glances; 400 in the player's strip.
     property bool bold: false
-    readonly property bool available: Spotify.track !== null && Lyrics.isSynced(Spotify.lyrics)
+    readonly property bool available: Spotify.track !== null && Spotify.lyricsSynced
     readonly property real contentWidth: (front ? a : b).contentWidth
 
     readonly property bool previewing: previewMs >= 0
-    readonly property real atMs: previewing ? previewMs + Spotify.lyricsOffsetMs : Spotify.lyricsPositionMs
-    readonly property int line: !available ? -2 : previewing ? Lyrics.lineAt(Spotify.lyrics.lines, atMs) : Spotify.currentLine
+    // The previewed moment on the lyrics clock (offset applied).
+    readonly property real atMs: previewMs + Spotify.lyricsOffsetMs
+    readonly property int line: !available ? -2 : previewing ? (Spotify.lyrics.lines.length > 0 ? Spotify.clock.lineAt(atMs) : -1) : Spotify.currentLine
     readonly property real lineHeight: Math.round(pixelSize * Theme.text * 4 / 3)
 
     // a is in front while true.
@@ -153,7 +153,7 @@ Item {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Lyrics start in " + (slot.index === -1 && slot.lines.length > 0 ? Spotify.formatTime(Math.max(0, slot.lines[0].t - lyricLine.atMs)) : "")
+                text: "Lyrics start in " + (slot.index === -1 && slot.lines.length > 0 ? Spotify.formatTime(lyricLine.previewing ? Math.max(0, slot.lines[0].t - lyricLine.atMs) : Spotify.lyricsUntilFirstMs) : "")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(lyricLine.pixelSize)
                 color: Theme.inkFaint
@@ -193,8 +193,9 @@ Item {
 
             visible: slot.wordMode && !slot.isBreak
             words: slot.wordMode ? slot.lines[slot.index].words : []
-            endMs: slot.wordMode ? Lyrics.lineEnd(slot.lines, slot.index) : 0
-            positionMs: slot.wordMode ? lyricLine.atMs : 0
+            lineIndex: slot.index
+            live: !lyricLine.previewing
+            atMs: lyricLine.atMs
             pixelSize: lyricLine.pixelSize
             bold: lyricLine.bold
             lineHeight: lyricLine.lineHeight

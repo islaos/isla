@@ -37,7 +37,7 @@ Scope {
             return;
         }
         const playing = !playback.isPlaying;
-        playback.pinPosition(playback.progressMs);
+        playback.pinPosition(playback.positionMs());
         playback.isPlaying = playing;
         playback.hold();
         commands.command("PUT", playing ? "/me/player/play" : "/me/player/pause", {}, null);
@@ -68,7 +68,7 @@ Scope {
     }
 
     function seekBy(deltaMs) {
-        seek(playback.progressMs + deltaMs);
+        seek(playback.positionMs() + deltaMs);
     }
 
     function setVolume(percent) {

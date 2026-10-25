@@ -15,15 +15,14 @@ import qs.ui.motion
 Item {
     id: row
 
-    // { t, text, words } of a timed line, or { text } of a plain one.
+    // { t, text, words } of a timed line (line `lineIndex` of the
+    // lyrics), or { text } of a plain one.
     property var line: ({ t: 0, text: "", words: null })
+    property int lineIndex: -1
     property bool plain: false
     property bool current: false
     property bool focused: false
     property bool wordMode: false
-    property real endMs: 0
-    property real positionMs: 0
-    property real progress: 0
     readonly property bool isBreak: !plain && line.text === ""
     readonly property bool hovered: mouse.containsMouse && !plain
 
@@ -122,8 +121,7 @@ Item {
         sourceComponent: WordLine {
             width: label.width
             words: row.line.words
-            endMs: row.endMs
-            positionMs: row.positionMs
+            lineIndex: row.lineIndex
         }
     }
 
@@ -132,7 +130,7 @@ Item {
         y: 4
         height: 30
         visible: row.isBreak
-        progress: row.current ? row.progress : 0
+        live: row.current
         breathing: row.current
         // Unlit dots match the other lines (light: ink 62%).
         restAlpha: Theme.dark ? 0.34 : 0.62

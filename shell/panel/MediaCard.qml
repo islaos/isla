@@ -179,6 +179,8 @@ Item {
         height: 18
         length: Media.length
         seekable: Media.canSeek
+        clock: Spotify.clock
+        follow: Media.fromSpotify
         fraction: Media.length > 0 ? Math.max(0, Math.min(1, card.shownPosition / Media.length)) : 0
         onSeek: seconds => {
             Media.seekTo(seconds);

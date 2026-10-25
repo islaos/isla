@@ -8,7 +8,7 @@
 # entries).
 parse_start_args() {
   start_config="" start_logins=0 start_spotify=0 start_extra=()
-  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0
+  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0 start_qml_debug=""
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
@@ -26,6 +26,12 @@ parse_start_args() {
       start_extra+=("QTWEBENGINE_REMOTE_DEBUGGING=127.0.0.1:$2")
       shift
       ;;
+    # Quickshell's QML debugger, for qmlprofiler (tools/perf/binding-rate.sh).
+    --qml-debug)
+      [[ ${2:-} =~ ^[0-9]+$ ]] || die "--qml-debug needs a port"
+      start_qml_debug=$2
+      shift
+      ;;
     --env)
       [[ ${2:-} == ?*=* ]] || die "--env needs KEY=VALUE"
       start_extra+=("$2")
@@ -39,7 +45,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--devtools PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--devtools PORT] [--qml-debug PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }
@@ -125,11 +131,26 @@ write_env() {
     "ISLA_SANDBOX_OWNED=$dir"
 }
 
-# Under the CPU cap when the sandbox was started with --slow-cpu (cpu.sh).
+# Under the CPU cap when the sandbox was started with --slow-cpu (cpu.sh),
+# with the QML debugger open with --qml-debug.
 start_quickshell() {
-  local run=in_sandbox
+  local run=in_sandbox debug=() netns=()
   [ ! -f "$sandbox/slow-cpu" ] || run=slow_cpu_run
-  "$run" setsid "$(cat "$sandbox/quickshell")" -p "$(cat "$sandbox/configdir")" \
+  if [ -f "$sandbox/qml-debug" ]; then
+    debug=(--debug "$(cat "$sandbox/qml-debug")")
+    # The debugger listens on every interface (Quickshell names no host)
+    # and the sandbox shares the host's network: Quickshell runs in a
+    # network namespace of its own with only loopback up, in a user
+    # namespace nested in the sandbox's (which may create one), its
+    # capabilities dropped before Quickshell starts. Its Wayland, D-Bus and
+    # helper sockets are files and still reach it; the network does not
+    # (weather, LRCLIB). qmlprofiler joins it (tools/perf/binding-rate.sh).
+    # shellcheck disable=SC2016 # expanded by the inner bash
+    netns=("$(resolve unshare)" --user --map-current-user --keep-caps --net
+      "$(resolve bash)" -c '"$0" link set lo up && exec "$1" --inh-caps=-all --ambient-caps=-all -- "${@:2}"'
+      "$(resolve ip)" "$(resolve setpriv)")
+  fi
+  "$run" setsid "${netns[@]}" "$(cat "$sandbox/quickshell")" -p "$(cat "$sandbox/configdir")" "${debug[@]}" \
     >>"$sandbox/quickshell.log" 2>&1 </dev/null &
   for _ in $(seq 150); do
     sb_quickshell ipc show >/dev/null 2>&1 && return 0
@@ -167,6 +188,7 @@ cmd_start() {
   fi
   write_env >"$sandbox/env"
   [ -z "$slow" ] || echo "$slow" >"$sandbox/slow-cpu"
+  [ -z "$start_qml_debug" ] || echo "$start_qml_debug" >"$sandbox/qml-debug"
   start_namespace
   start_session_bus
   if [ "$start_with_fakes" = 1 ]; then

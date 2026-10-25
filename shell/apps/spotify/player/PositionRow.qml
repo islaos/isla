@@ -10,7 +10,8 @@ import qs.services.state
 // 540 x 20: elapsed (40), the scrubber (452), the time left (40), 4 apart.
 // While dragging, the labels show the release point in ink and
 // `previewMs` carries it (the lyric strip shows that moment's line);
-// nothing is sent until release.
+// nothing is sent until release. The scrubber follows Spotify's clock in
+// C++; the labels change once a second.
 Item {
     id: position
 
@@ -18,7 +19,6 @@ Item {
     property bool showKeys: false
     readonly property real duration: track ? track.durationMs : 0
     readonly property real previewMs: seek.dragging ? seek.dragValue * duration : -1
-    readonly property real atMs: previewMs >= 0 ? previewMs : Spotify.progressMs
     readonly property alias scrubber: seek
 
     implicitWidth: 540
@@ -37,7 +37,7 @@ Item {
     }
 
     Time {
-        text: position.track ? Spotify.formatTime(position.atMs) : "0:00"
+        text: position.track ? Spotify.formatTime(position.previewMs >= 0 ? position.previewMs : Spotify.elapsedSec * 1000) : "0:00"
     }
 
     Scrubber {
@@ -48,10 +48,12 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         label: "Playback position"
         enabledInput: position.track !== null
-        value: position.duration > 0 ? Spotify.progressMs / position.duration : 0
+        clock: Spotify.clock
+        // Whole seconds: the clock moves the bar itself.
+        value: position.duration > 0 ? Spotify.elapsedSec * 1000 / position.duration : 0
         keyStep: position.duration > 0 ? 5000 / position.duration : 0.05
         tipText: f => Spotify.formatTime(f * position.duration)
-        spokenValue: Spotify.formatTime(Spotify.progressMs) + " of " + Spotify.formatTime(position.duration)
+        spokenValue: Spotify.formatTime(Spotify.elapsedSec * 1000) + " of " + Spotify.formatTime(position.duration)
         onMoved: v => Spotify.seek(v * position.duration)
 
         KeyTip {
@@ -64,6 +66,6 @@ Item {
     Time {
         anchors.right: parent.right
         horizontalAlignment: Text.AlignRight
-        text: position.track ? "-" + Spotify.formatTime(position.duration - position.atMs) : "0:00"
+        text: position.track ? "-" + Spotify.formatTime(position.previewMs >= 0 ? position.duration - position.previewMs : Spotify.remainingSec * 1000) : "0:00"
     }
 }

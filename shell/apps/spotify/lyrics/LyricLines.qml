@@ -6,7 +6,6 @@ import QtQuick.Effects
 import qs.apps.spotify
 import qs.services.state
 import qs.ui
-import "../service/lyrics/lyrics.js" as Lyrics
 
 // Shows Spotify.lyrics when timed (word, synced) or plain. Following keeps
 // the current line at 36% of the pane (spring 0.5/0.86); the wheel frees
@@ -161,13 +160,11 @@ Item {
                         required property int index
 
                         line: modelData
+                        lineIndex: index
                         plain: pane.plain
                         wordMode: pane.lyrics.state === "word"
                         current: !pane.plain && index === pane.current
                         focused: index === pane.focusLine
-                        endMs: pane.plain ? 0 : Lyrics.lineEnd(pane.rows, index)
-                        positionMs: current ? Spotify.lyricsPositionMs : 0
-                        progress: current ? Spotify.currentLineProgress : 0
                         onSeek: pane.seekTo(index)
                     }
                 }

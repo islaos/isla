@@ -31,6 +31,7 @@
   procps,
   systemd,
   util-linux,
+  iproute2,
   python3,
   pipewire,
   wireplumber,
@@ -123,6 +124,7 @@ writeShellApplication {
     procps
     systemd
     util-linux
+    iproute2
     python
     pipewire
     wireplumber

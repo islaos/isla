@@ -1,5 +1,6 @@
 // The now playing box of the Media card: art 56, title and artist, previous, play and next, the seekable progress row.
 import QtQuick
+import qs.apps.spotify
 import qs.glances.parts
 import qs.panel
 import qs.services.state
@@ -119,6 +120,8 @@ Rectangle {
         height: 18
         length: Media.length
         seekable: Media.canSeek
+        clock: Spotify.clock
+        follow: Media.fromSpotify
         fraction: Media.length > 0 ? Math.max(0, Math.min(1, box.shownPosition / Media.length)) : 0
         onSeek: seconds => {
             Media.seekTo(seconds);

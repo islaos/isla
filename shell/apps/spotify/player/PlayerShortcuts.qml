@@ -14,7 +14,7 @@ Row {
     readonly property alias queue: queueButton
     readonly property alias lyrics: lyricsButton
     readonly property string lyricsState: Spotify.lyrics ? Spotify.lyrics.state : "none"
-    readonly property bool lyricsMissing: Spotify.track === null || lyricsState === "missing" || lyricsState === "instrumental"
+    readonly property bool lyricsMissing: Spotify.track === null || lyricsState === "missing" || lyricsState === "instrumental" || lyricsState === "unavailable"
 
     signal browse(string section)
     signal openLyrics

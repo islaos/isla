@@ -10,8 +10,9 @@ import qs.ui
 // SpotifyView sizes it 580 x 388 (the island is 458 with its mini player),
 // toggles `shown`, routes keys through handleKey() first and listens to
 // back(). States follow Spotify.lyrics.state: word and synced lines, plain
-// text, instrumental, missing and offline (with Try again), loading
-// (line-shaped bones) and none (episodes).
+// text, instrumental, missing and offline (with Try again), unavailable
+// (Isla.Playback did not load), loading (line-shaped bones) and none
+// (episodes).
 Item {
     id: lyricsView
 
@@ -126,6 +127,7 @@ Item {
                     instrumental: { glyph: Icons.note, title: "Instrumental", text: "This track has no words. Enjoy the music.", action: "", primary: false },
                     missing: { glyph: Icons.lyricsMissing, title: "No lyrics for this song", text: "LRCLIB doesn\u2019t have them yet. They may show up later.", action: "Try again", primary: false },
                     offline: { glyph: Icons.lyricsOffline, title: "Can\u2019t reach LRCLIB", text: "Lyrics come back when the connection does.", action: "Try again", primary: true },
+                    unavailable: { glyph: Icons.lyricsMissing, title: "Lyrics are unavailable", text: "Isla\u2019s playback module didn\u2019t load.", action: "", primary: false },
                     none: { glyph: Icons.lyricsEpisode, title: "Episodes have no lyrics", text: "Lyrics come back with the next song.", action: "", primary: false }
                 })[lyricsView.lyricsState === "none" && !Spotify.track ? "" : lyricsView.lyricsState] || null
             glyph: copy ? copy.glyph : ""

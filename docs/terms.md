@@ -93,6 +93,7 @@ not "Pin Expanded Pill"), except the product names.
 |Done in 2m 14s, Finished, ready to review, Failed, N agents finished, Open the overview|finished and failed agents|
 |Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 |Add to sidebar / Remove from sidebar|Isla Files: a folder's menu adds it to the sidebar's Folders (the GTK bookmarks, shared with other file managers); a bookmark's right-click menu removes it|
+|Lyrics are unavailable|Spotify's lyrics view when Isla.Playback did not load: "Isla's playback module didn't load."|
 
 ## Control center
 

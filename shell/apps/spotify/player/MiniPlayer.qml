@@ -1,6 +1,7 @@
 // The player folded into a 60 px capsule at the foot of the browse and lyrics presentations.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.kit
 import qs.apps.spotify.view.hints
 import qs.services.state
 import qs.ui
@@ -74,8 +75,15 @@ Item {
         }
     }
 
-    // Position as a hairline under the titles.
+    // Position as a hairline under the titles: its fill anchors to the
+    // clock's edge (kit/Follow.qml), moved in C++, or without the module to
+    // the polled position.
     Rectangle {
+        id: hairline
+
+        property Item edge: null
+
+        Component.onCompleted: edge = Follow.edge(hairline, Spotify.clock, {})
         x: mini.textX
         y: parent.height - 11
         width: buttons.x - x - 10
@@ -85,8 +93,15 @@ Item {
         visible: mini.track !== null
         clip: true
 
+        Item {
+            id: polledEdge
+
+            width: !hairline.edge && mini.track && mini.track.durationMs > 0 ? parent.width * Spotify.elapsedSec * 1000 / mini.track.durationMs : 0
+        }
+
         Rectangle {
-            width: mini.track && mini.track.durationMs > 0 ? parent.width * Spotify.progressMs / mini.track.durationMs : 0
+            anchors.left: parent.left
+            anchors.right: hairline.edge ? hairline.edge.right : polledEdge.right
             height: parent.height
             color: Theme.inkDim
         }

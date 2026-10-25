@@ -1,7 +1,6 @@
 // LRCLIB lookups one at a time: /api/get, then /api/search within 2 s, honoring Retry-After; mock mode answers from dev/mock/lyrics.js.
 import QtQuick
 import Quickshell
-import "lyrics.js" as Lyrics
 import "../../dev/mock/lyrics.js" as MockLyrics
 
 // lookup(track, urgent, cb) queues a lookup for a normalized Spotify track
@@ -108,9 +107,22 @@ Scope {
                 client.finish(job, { kind: "offline", record: null });
                 return;
             }
-            const match = Lyrics.pickMatch(body, Math.round((t.durationMs || 0) / 1000));
+            const match = client.pickMatch(body, Math.round((t.durationMs || 0) / 1000));
             client.finish(job, match ? { kind: "hit", record: match } : { kind: "miss", record: null });
         });
+    }
+
+    // The search result whose duration is within 2 s of the track's, or null.
+    function pickMatch(results, durationSec) {
+        if (!Array.isArray(results))
+            return null;
+        let best = null;
+        for (const r of results) {
+            const off = Math.abs((r.duration || 0) - durationSec);
+            if (off <= 2 && (best === null || off < Math.abs(best.duration - durationSec)))
+                best = r;
+        }
+        return best;
     }
 
     // cb(status, body); a 429 or 503 waits Retry-After and asks again.

@@ -131,6 +131,15 @@ every QML animation, timed by the wall clock between ticks). It uses
 public Qt API only. The wrapper (`quickshell-webengine`) finds the module
 through its QML import path; qmllint reads a build on the consumer's Qt.
 
+Spotify's position and lyrics follow the same rule: `Isla.Playback`
+(`packages/isla-native/playback`) steps the interpolated position on the
+same animation clock, matches it against the lyric lines, and sets the
+geometry of what moves with it itself: the position bars anchor their
+fill and knob to a `ProgressEdge`, the sung words are `LyricFill` clips,
+a break's dots are `BreakDot`s. QML binds only to values that change on
+a line switch or once a second; `tools/perf/binding-rate.sh` counts what
+still runs (docs/sandbox.md, "Spotify's playback and lyrics").
+
 ## Empty texts and the viewport
 
 Whenever an item moves or resizes, Qt Quick tells its subtree

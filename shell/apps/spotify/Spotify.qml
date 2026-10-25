@@ -74,7 +74,13 @@ Singleton {
     readonly property string contextUri: playback.contextUri
     readonly property bool stateKnown: playback.stateKnown
     readonly property bool hasTrack: playback.hasTrack
-    readonly property real progressMs: playback.progressMs
+    // Whole seconds played and left (the position itself moves in C++, `clock`).
+    readonly property int elapsedSec: playback.elapsedSec
+    readonly property int remainingSec: playback.remainingSec
+    // Isla.Playback's PlaybackClock (null without the module): the position
+    // interpolated and the lyrics followed in C++ each frame; progressMs(),
+    // lineAt(ms). Bars anchor to its ProgressEdge (kit/Follow.qml).
+    readonly property var clock: playback.clock
 
     readonly property string notice: commands.notice
     readonly property bool noticeIsError: commands.noticeIsError
@@ -89,14 +95,14 @@ Singleton {
     readonly property color coverTone: playback.coverTone
 
     // Lyrics area (service/lyrics): { state, lines: [{ t, text, words }], plain, source },
-    // state none | loading | word | synced | plain | instrumental | missing | offline.
+    // state none | loading | word | synced | plain | instrumental | missing | offline | unavailable.
     readonly property var lyrics: lyricsService.lyrics
     readonly property int lyricsOffsetMs: lyricsService.offsetMs
-    // progressMs + lyricsOffsetMs: the clock lines and words are matched against.
-    readonly property real lyricsPositionMs: lyricsService.positionMs
+    // Word or synced lyrics with lines, which `clock` follows.
+    readonly property bool lyricsSynced: lyricsService.synced
     readonly property int currentLine: lyricsService.currentLine
-    readonly property var currentWords: lyricsService.currentWords
-    readonly property real currentLineProgress: lyricsService.currentLineProgress
+    // Time before the first line, in whole seconds (as ms).
+    readonly property real lyricsUntilFirstMs: lyricsService.untilFirstMs
     readonly property bool lyricStrip: lyricsService.lyricStrip
 
     // Queue and devices area.
@@ -353,7 +359,7 @@ Singleton {
         id: lyricsService
 
         track: root.track
-        progressMs: root.progressMs
+        playback: playback
         api: api
         mock: root.mock
         active: root.active

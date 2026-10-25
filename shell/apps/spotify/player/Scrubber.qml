@@ -7,7 +7,11 @@ import qs.services.state
 // (or with keyboard focus), and a tooltip that follows the pointer. A drag
 // previews (`dragging`, `dragValue`) and commits on release; `live` commits
 // while dragging too (the volume). The wheel steps `step` when live;
-// Left/Right step `keyStep` and commit at once.
+// Left/Right step `keyStep` and commit at once. With `clock` (Spotify's
+// PlaybackClock, the position) the fill and the knob anchor to its edges
+// (kit/Follow.qml) and move in C++ with no binding per frame, except while
+// dragging; `value` then stands in only without Isla.Playback and for the
+// hidden tooltip.
 Item {
     id: scrubber
 
@@ -27,12 +31,18 @@ Item {
     // The surface under the slider: a 2 px ring of it parts the knob from the track.
     property color halo: Theme.sheet
     property real dragValue: 0
+    property var clock: null
+    property Item _fillEdge: null
+    property Item _knobEdge: null
+    readonly property bool following: _fillEdge !== null && _knobEdge !== null && !dragging
     readonly property bool dragging: mouse.pressed
     readonly property bool hovered: mouse.containsMouse || pinHover >= 0
     readonly property bool lifted: enabledInput && (hovered || dragging || activeFocus)
     readonly property real shownValue: dragging ? dragValue : Math.max(0, Math.min(1, value))
-    // Where the tooltip points: the pointer, else the knob.
-    readonly property real tipValue: dragging ? dragValue : mouse.containsMouse ? valueAt(mouse.mouseX) : pinHover >= 0 ? pinHover : shownValue
+    // Where the tooltip points: the pointer, else the knob. Following, the
+    // clock's fraction is read per frame only while keyboard focus shows
+    // the tooltip on the knob; hidden, it stands at `value`.
+    readonly property real tipValue: dragging ? dragValue : mouse.containsMouse ? valueAt(mouse.mouseX) : pinHover >= 0 ? pinHover : following && activeFocus ? clock.fraction : shownValue
 
     signal moved(real value)
 
@@ -47,8 +57,15 @@ Item {
     }
 
     function stepBy(delta) {
-        const v = Math.max(0, Math.min(1, value + delta));
+        const v = Math.max(0, Math.min(1, (following ? clock.fraction : value) + delta));
         moved(v);
+    }
+
+    Component.onCompleted: {
+        _fillEdge = Follow.edge(track, clock, {});
+        _knobEdge = Follow.edge(scrubber, clock, {
+            rounded: true
+        });
     }
 
     Keys.onLeftPressed: event => {
@@ -77,18 +94,34 @@ Item {
             }
         }
 
+        // The fill's edge when not following the clock.
+        Item {
+            id: valueEdge
+
+            width: scrubber.following ? 0 : track.width * scrubber.shownValue
+        }
+
         Rectangle {
-            width: track.width * scrubber.shownValue
+            anchors.left: parent.left
+            anchors.right: scrubber.following ? scrubber._fillEdge.right : valueEdge.right
             height: parent.height
             radius: parent.radius
             color: scrubber.enabledInput ? Theme.ink : Theme.inkFaint
         }
     }
 
+    // The knob's edge when not following the clock (its centre, rounded).
+    Item {
+        id: knobValueEdge
+
+        width: scrubber.following ? 0 : Math.round(scrubber.width * scrubber.shownValue)
+    }
+
     Item {
         id: knob
 
-        x: Math.round(scrubber.width * scrubber.shownValue - 6)
+        anchors.left: scrubber.following ? scrubber._knobEdge.right : knobValueEdge.right
+        anchors.leftMargin: -6
         anchors.verticalCenter: parent.verticalCenter
         width: 12
         height: 12

@@ -1037,3 +1037,29 @@ strokes at 240 Hz and prints the time from each pointer event to the
 swap of the frame that drew it (`isladevannotate`); run it at the desk's
 rate (`hyprctl keyword monitor DP-2,2560x1440@240,...`), normal and
 `--slow-cpu`, and `ink-latency.sh 1 240 2400` for a 10 s scribble.
+
+## Spotify's playback and lyrics
+
+Spotify's position and lyrics move with `Isla.Playback` from
+`isla-native` (the position interpolated, the lines parsed once per
+track, the bars, the sung words and a break's dots moved in C++ every
+frame), which the sandbox takes from its `QML_IMPORT_PATH` like the other
+modules; without it the position moves only at each poll, the lyrics view
+says "Lyrics are unavailable" and the line surfaces hide.
+`ISLA_SPOTIFY_MOCK=1` plays the mock catalog, whose "Sal na Pele" has
+word timing. `--qml-debug PORT` opens Quickshell's QML debugger, and
+`tools/perf/binding-rate.sh` records through it the bindings, JavaScript
+functions and signal handlers run per second, with their busiest sources:
+with the lyrics view open and playing, nothing should run at the frame
+rate. The debugger listens on every interface, so with `--qml-debug`
+Quickshell runs in a network namespace of its own with only loopback,
+which `binding-rate.sh` joins: nothing outside reaches the port, and in
+that mode the island is offline too (weather, LRCLIB, the Spotify API's
+real host; the mock catalog needs no network).
+
+```bash
+ISLA_DEV=1 isla-sandbox start <checkout>/shell --with-system-fakes --qml-debug 37210 \
+  --env ISLA_SPOTIFY_MOCK=1 \
+  --env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml
+ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/binding-rate.sh 10
+```

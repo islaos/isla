@@ -1,13 +1,23 @@
 // The media card's progress bar: 4 px at rest, 6 px with a 12 px knob on hover, seeks on release.
 import QtQuick
+import qs.apps.spotify.kit
 import qs.services.state
 
 // Shows `fraction` (0..1); while pressed it previews where the release will
 // land (`preview`, seconds of `length`) and emits `seek(seconds)` on release.
+// With `clock` (Spotify's PlaybackClock, set once at creation) and `follow`
+// (Spotify is the player) the fill and the knob anchor to its edges
+// (kit/Follow.qml) and move in C++ with no binding per frame, except while
+// pressed.
 Item {
     id: bar
 
     property real fraction: 0
+    property var clock: null
+    property bool follow: false
+    property Item _fillEdge: null
+    property Item _knobEdge: null
+    readonly property bool following: follow && _fillEdge !== null && _knobEdge !== null && !pressed
     property real length: 0
     property bool seekable: true
     readonly property bool pressed: mouse.pressed
@@ -17,6 +27,16 @@ Item {
     signal seek(real seconds)
 
     implicitHeight: 18
+
+    Component.onCompleted: {
+        _fillEdge = Follow.edge(groove, clock, {
+            active: Qt.binding(() => bar.follow),
+            minimum: Qt.binding(() => groove.height)
+        });
+        _knobEdge = Follow.edge(bar, clock, {
+            active: Qt.binding(() => bar.follow)
+        });
+    }
 
     Rectangle {
         id: groove
@@ -34,16 +54,32 @@ Item {
             }
         }
 
+        // The fill's edge when not following the clock.
+        Item {
+            id: fractionEdge
+
+            width: bar.following ? 0 : Math.max(groove.height, groove.width * bar.fraction)
+        }
+
         Rectangle {
-            width: Math.max(groove.height, groove.width * bar.fraction)
+            anchors.left: parent.left
+            anchors.right: bar.following ? bar._fillEdge.right : fractionEdge.right
             height: parent.height
             radius: parent.radius
             color: Theme.ink
         }
     }
 
+    // The knob's centre when not following the clock.
+    Item {
+        id: knobEdge
+
+        width: bar.following ? 0 : bar.width * bar.fraction
+    }
+
     Rectangle {
-        x: bar.width * bar.fraction - 6
+        anchors.left: bar.following ? bar._knobEdge.right : knobEdge.right
+        anchors.leftMargin: -6
         anchors.verticalCenter: parent.verticalCenter
         width: 12
         height: 12

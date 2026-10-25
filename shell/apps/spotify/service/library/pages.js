@@ -33,10 +33,11 @@ function loadAlbum(env, arg, cb) {
     const uri = uriOf("album", arg);
     Join.gets(env.api, { album: { path: "/albums/" + arg.id }, saved: Join.contains(uri) }, res => {
         if (!res.album.ok)
-            return Join.fail(cb, res.album.error);
+            return Join.fail(cb, res.album.error, res.album.status);
         const a = res.album.body;
         const rows = Lists.albumTrackRows(a.tracks, a.uri || uri, Format.imageOf(a.images, 64) || arg.image || "");
-        cb(Join.page([albumHero(a, Join.savedOf(res.saved)), ...rows], a.tracks ? a.tracks.next : "", rows.length === 0));
+        const total = a.tracks && typeof a.tracks.total === "number" ? a.tracks.total : rows.length;
+        cb(Lists.pagedResult([albumHero(a, Join.savedOf(res.saved)), ...rows], 1, total, rows.length === 0));
     });
 }
 
@@ -63,9 +64,10 @@ function finishPlaylist(hero, answer, uri, known, cb) {
     if (!answer.ok && !known)
         return cb(Join.page([hero, Rows.lockedNote()], ""));
     if (!answer.ok)
-        return Join.fail(cb, answer.error);
+        return Join.fail(cb, answer.error, answer.status);
     const rows = Lists.playlistItemRows(answer.body, uri);
-    cb(Join.page([hero, ...rows], answer.body.next, rows.length === 0));
+    const total = typeof answer.body.total === "number" ? answer.body.total : rows.length;
+    cb(Lists.pagedResult([hero, ...rows], 1, total, rows.length === 0));
 }
 
 // arg.readable (from the row) lets the items load alongside the metadata;
@@ -79,7 +81,7 @@ function loadPlaylist(env, arg, cb) {
         requests.items = items;
     Join.gets(env.api, requests, res => {
         if (!res.meta.ok)
-            return Join.fail(cb, res.meta.error);
+            return Join.fail(cb, res.meta.error, res.meta.status);
         const p = res.meta.body;
         const readable = Rows.playlistReadable(p, env.me);
         const hero = playlistHero(p, env.me, Join.savedOf(res.saved));
@@ -140,7 +142,7 @@ function loadArtist(env, arg, cb) {
         saved: Join.contains(uriOf("artist", arg))
     }, res => {
         if (!res.artist.ok)
-            return Join.fail(cb, res.artist.error);
+            return Join.fail(cb, res.artist.error, res.artist.status);
         const a = res.artist.body;
         const rows = [artistHero(a, Join.savedOf(res.saved)), ...mostPlayed(a.id || arg.id, res), ...albumSections(res.albums)];
         cb(Join.page(rows, "", rows.length === 1));
@@ -170,7 +172,7 @@ function loadShow(env, arg, cb) {
         saved: Join.contains(uri)
     }, res => {
         if (!res.show.ok)
-            return Join.fail(cb, res.show.error);
+            return Join.fail(cb, res.show.error, res.show.status);
         const s = res.show.body;
         const hero = showHero(s, s.uri || uri, Join.savedOf(res.saved));
         const episodes = res.episodes.ok ? Rows.itemsOf(res.episodes.body).filter(e => e.uri) : [];

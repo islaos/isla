@@ -94,6 +94,9 @@ not "Pin Expanded Pill"), except the product names.
 |Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 |Add to sidebar / Remove from sidebar|Isla Files: a folder's menu adds it to the sidebar's Folders (the GTK bookmarks, shared with other file managers); a bookmark's right-click menu removes it|
 |Lyrics are unavailable|Spotify's lyrics view when Isla.Playback did not load: "Isla's playback module didn't load."|
+|Home, Playlists, Albums, Artists, Liked, Recent, Queue|Spotify's library tabs; their lists are headed "Your playlists", "Your albums", "Artists you follow"|
+|Recently added, Your order, A to Z|a Spotify list's sort control (Liked Songs and Your albums: Recently added or A to Z; Your playlists: Your order or A to Z; Artists you follow: A to Z only); "Sorting, 1,250 of 5,000" while A to Z loads the whole list|
+|fast-scroll bar, index bubble|a long list's draggable bar and the bubble beside it while dragging: the letter (A to Z, digits and symbols under "#"), the month added ("Mar 2024"), or the position ("1,240")|
 
 ## Control center
 

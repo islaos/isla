@@ -1,50 +1,67 @@
 pragma ComponentBehavior: Bound
 
-// Browser result pane: typed rows with one springing highlight, springing scroll, edge fades and its states.
+// Browser result pane: typed rows drawn by a small pool of recycled slots, one springing highlight, springing scroll, the fast-scroll bar and its states.
 import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
+import qs.apps.spotify.browse.results.kit
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.ui.scroll
 import "../selection.js" as Selection
 
 // One list of typed rows (headers 32, heroes 128, card rows 150, notes 84,
-// items 48). One highlight springs between rows (0.3/0.82): accent tint
-// when the keyboard moved it, a neutral fill under the pointer. The content
-// scrolls on a spring (0.36/0.9) and fades over 18 px at a cut edge. While
-// loading it shows skeleton rows, on failure the error state, and with no
-// rows `emptyCopy` ({ glyph: an Icons name, title, text }), under the hero when the page
-// is only its hero. Isla's queued rows drag to reorder and collapse when
-// removed; the list reports both and the browser commits them.
+// items and placeholders 48). Only the rows in view (and 48 px around)
+// exist: a pool of slots, each showing the row of its index modulo the
+// pool, so a scroll by one row rebinds one slot and 5,000 rows cost what
+// a dozen do. Isla.Scroll's RowWindow (ScrollKit) follows the scroll in
+// C++: it moves the content, says which rows are in view and their index
+// key, so no binding runs per frame. Rows coming into view that are
+// placeholders ask for their page through need(first, last).
+//
+// One highlight springs between rows (0.3/0.82): accent tint when the
+// keyboard moved it, a neutral fill under the pointer. The content scrolls
+// on a spring (0.36/0.9) and fades over 18 px at a cut edge. While loading
+// it shows skeleton rows, on failure the error state, and with no rows
+// `emptyCopy` ({ glyph: an Icons name, title, text }), under the hero when
+// the page is only its hero. The fast-scroll bar overlays the right edge.
 Item {
     id: pane
 
     property var rows: []
+    // One index key per row for the fast-scroll bubble, or none.
+    property var keys: []
     property int selected: -1
     property bool byKeyboard: true
     property bool loading: false
     property string error: ""
     property var emptyCopy: null
     property bool roundSkeleton: false
-    // Draws the page's hero row (the browser supplies a DrillHero).
+    // Draws the page's hero row (the browser supplies a DrillHero), and the
+    // trailing control of a sortable header (the browser's sort button).
     property Component heroComponent: null
+    property Component sortComponent: null
     property bool stale: false
+    // Isla's queued rows can be dragged and removed (the Queue page).
+    property bool reorderable: false
     // Page swap progress and the stale dim (see swap()).
     property real fade: 1
     property real dim: stale ? 0.55 : 1
+    // The fast-scroll bar is dragged: rows hold their art loads.
+    readonly property bool holdArt: bar.dragging
 
     readonly property var tops: Selection.topsOf(rows)
     readonly property real total: tops[tops.length - 1]
-    readonly property real scrollY: scroll.value
     readonly property string playingUri: Spotify.track ? Spotify.track.uri : ""
     readonly property var queuedUris: (Spotify.queuedByYou || []).map(r => r.uri)
-    readonly property var queuedIndexes: rows.map((r, i) => r.inQueue !== undefined ? i : -1).filter(i => i >= 0)
     readonly property bool heroOnly: rows.length > 0 && rows.every(r => r.kind === "hero")
-
-    property int dragIndex: -1
-    property real dragDy: 0
-    property int removing: -1
+    readonly property alias queue: drag
+    // Slots: enough 32 px rows to cover the view and 48 px on each side.
+    readonly property int poolSize: Math.ceil((height + 96) / 32) + 1
+    property var window: null
+    readonly property int first: window ? window.first : 0
+    readonly property int last: window ? window.last : -1
 
     signal hovered(int index)
     signal pointerLeft
@@ -54,7 +71,8 @@ Item {
     signal moveQueued(int from, int to)
     signal removeQueued(int queueIndex)
     signal retry
-    signal endReached
+    // Rows first..last came into view (some may be placeholders).
+    signal need(int first, int last)
 
     // A page swap slides the pane in from the side it came from (22 px,
     // 260 ms); results of an older query dim to 0.55 until the new ones land.
@@ -68,8 +86,6 @@ Item {
         scroll.target = Math.max(0, Math.min(v, total - height));
         if (snap)
             scroll.snap();
-        if (scroll.target > total - height - 4 * 48)
-            endReached();
     }
 
     function ensureVisible(i) {
@@ -77,46 +93,34 @@ Item {
             scrollTo(Selection.scrollFor(rows, tops, i, scroll.target, height));
     }
 
+    // Where Down (or Up) starts with nothing selected: just above the top
+    // row in view (below the bottom one), so the keys pick up where the
+    // list was scrolled to.
+    function edgeRow(down) {
+        if (!window || rows.length === 0)
+            return -1;
+        return down ? window.rowAt(offset() + 1) - 1 : window.rowAt(offset() + height - 1) + 1;
+    }
+
+    // The scroll offset now: read on demand, never bound (it moves every frame).
+    function offset(): real {
+        return scroll.value;
+    }
+
+    // The slot showing row i, if it is in view.
+    function slotAt(i) {
+        const slot = repeater.itemAt(i % poolSize) as ListSlot;
+        return slot && slot.index === i ? slot : null;
+    }
+
     function flashRow(i) {
-        const slot = repeater.itemAt(i) as ListSlot;
+        const slot = slotAt(i);
         if (slot && slot.itemRow)
             slot.itemRow.flash();
     }
 
-    // Collapses Isla's queued row at list index i, then reports it.
-    function removeAt(i) {
-        if (i < 0 || rows[i].inQueue === undefined || removing >= 0)
-            return;
-        removing = i;
-        removeCommit.restart();
-    }
-
     function isPlaying(row) {
         return row.uri !== undefined && row.uri !== "" && playingUri !== "" && (row.uri === playingUri || row.uri === Spotify.contextUri);
-    }
-
-    // The slot offset of row i while the queued row at dragIndex is dragged
-    // (the others make room) or while a row above it collapses.
-    function shiftOf(i) {
-        if (removing >= 0)
-            return i > removing ? -48 : 0;
-        if (dragIndex < 0 || rows[i].inQueue === undefined)
-            return 0;
-        const from = queuedIndexes.indexOf(dragIndex);
-        const at = queuedIndexes.indexOf(i);
-        const slot = Math.max(0, Math.min(queuedIndexes.length - 1, Math.round(from + dragDy / 48)));
-        const order = queuedIndexes.map((_, j) => j).filter(j => j !== from);
-        order.splice(slot, 0, from);
-        return (order.indexOf(at) - at) * 48;
-    }
-
-    function drop() {
-        const from = queuedIndexes.indexOf(dragIndex);
-        const slot = Math.max(0, Math.min(queuedIndexes.length - 1, Math.round(from + dragDy / 48)));
-        dragIndex = -1;
-        dragDy = 0;
-        if (slot !== from)
-            moveQueued(from, slot);
     }
 
     clip: true
@@ -128,11 +132,24 @@ Item {
         }
     }
 
+    Component.onCompleted: window = ScrollKit.window(pane, {
+        source: scroll,
+        content: content,
+        buffer: 48,
+        tops: Qt.binding(() => pane.tops),
+        keys: Qt.binding(() => pane.keys),
+        viewport: Qt.binding(() => pane.height)
+    })
     onRowsChanged: {
-        removing = -1;
-        dragIndex = -1;
-        scrollTo(Math.min(scroll.target, total - height), true);
+        drag.reset();
+        // Only a list that got shorter than the scroll snaps: a page
+        // landing under a scroll in flight lets it finish.
+        if (scroll.target > Math.max(0, total - height))
+            scrollTo(total - height, true);
+        needs.restart();
     }
+    onFirstChanged: needs.restart()
+    onLastChanged: needs.restart()
     onSelectedChanged: {
         if (selected < 0)
             return;
@@ -141,14 +158,23 @@ Item {
             highlight.snap();
     }
 
+    // Placeholders ask once the view settles for a moment, so a fast drag
+    // through thousands of rows fetches only where it stops.
     Timer {
-        id: removeCommit
+        id: needs
 
-        interval: 200
-        onTriggered: {
-            if (pane.removing >= 0)
-                pane.removeQueued(pane.rows[pane.removing].inQueue);
-        }
+        interval: 90
+        onTriggered: if (pane.last >= pane.first && pane.rows.length > 0)
+            pane.need(pane.first, pane.last)
+    }
+
+    QueueDrag {
+        id: drag
+
+        rows: pane.rows
+        active: pane.reorderable
+        onMoveQueued: (from, to) => pane.moveQueued(from, to)
+        onRemoveQueued: i => pane.removeQueued(i)
     }
 
     ParallelAnimation {
@@ -203,12 +229,12 @@ Item {
     }
     MotionPane {}
 
+    // RowWindow sets its y (-scroll) in C++.
     Item {
         id: content
 
         width: pane.width
         height: pane.total
-        y: -scroll.value
         visible: !pane.loading && pane.error === ""
 
         Rectangle {
@@ -219,7 +245,7 @@ Item {
             height: pane.selected >= 0 && pane.selected < pane.rows.length ? Selection.heightOf(pane.rows[pane.selected]) : 48
             radius: 12
             color: pane.byKeyboard ? Theme.selected : Theme.hover
-            opacity: pane.selected >= 0 && pane.dragIndex < 0 ? 1 : 0
+            opacity: pane.selected >= 0 && drag.dragIndex < 0 ? 1 : 0
 
             Behavior on opacity {
                 NumberAnimation {
@@ -237,7 +263,7 @@ Item {
         Repeater {
             id: repeater
 
-            model: pane.rows
+            model: pane.poolSize
 
             delegate: ListSlot {
                 list: pane
@@ -245,37 +271,25 @@ Item {
         }
     }
 
-    // Cut edges fade into the sheet over 18 px.
-    Rectangle {
-        width: parent.width
-        height: 18
-        visible: content.visible && scroll.value > 1
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: Theme.sheet
-            }
-            GradientStop {
-                position: 1
-                color: Qt.alpha(Theme.sheet, 0)
-            }
-        }
+    EdgeFades {
+        anchors.fill: parent
+        shown: content.visible
+        atStart: pane.window ? pane.window.atStart : true
+        atEnd: pane.window ? pane.window.atEnd : true
     }
-    Rectangle {
-        y: parent.height - height
-        width: parent.width
-        height: 18
-        visible: content.visible && pane.total - scroll.value > pane.height + 1
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: Qt.alpha(Theme.sheet, 0)
-            }
-            GradientStop {
-                position: 1
-                color: Theme.sheet
-            }
-        }
+
+    FastScroll {
+        id: bar
+
+        anchors.right: parent.right
+        height: parent.height
+        visible: content.visible && range > 1
+        source: scroll
+        contentHeight: pane.total
+        viewport: pane.height
+        key: pane.window ? pane.window.key : ""
+        moving: pane.window ? pane.window.moving : false
+        onSeek: offset => pane.scrollTo(offset, true)
     }
 
     SkeletonRows {

@@ -45,8 +45,10 @@ function page(rows, next, empty) {
     return res;
 }
 
-function fail(cb, error) {
-    cb({ rows: [], next: "", error: error });
+// `missing`: Spotify says the thing is gone (404), so a restored page
+// falls back to the one under it.
+function fail(cb, error, status) {
+    cb({ rows: [], next: "", error: error, missing: status === 404 });
 }
 
 // Whether the item at `uri` is in the library, from a /me/library/contains answer.

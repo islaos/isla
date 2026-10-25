@@ -11,9 +11,9 @@ function heightOf(row) {
 function topsOf(rows) {
     const tops = [];
     let y = 0;
-    for (const r of rows) {
+    for (let i = 0; i < rows.length; i++) {
         tops.push(y);
-        y += heightOf(r);
+        y += HEIGHTS[rows[i].kind] || 48;
     }
     tops.push(y);
     return tops;

@@ -9,8 +9,11 @@ import "library/recent.js" as Recent
 import "library/search.js" as Search
 
 // load(kind, arg, cb) answers cb({ rows, next, error }), plus `empty: true`
-// when a drill page holds only its hero. Rows are built in rows.js; `next`
-// is the URL loadMore() follows ("" for none). Kinds:
+// when a drill page holds only its hero and `missing: true` when Spotify
+// says it is gone (404). Rows are built in rows.js. Paged kinds (playlists,
+// albums, liked, playlist, album) answer their first page with `paged:
+// true`, the item `total` and the `prefix` rows before the items; loadAt()
+// fetches the page of 50 at an item offset. Kinds:
 //   home       arg null. "Jump back in" cards (up to 5 recently played
 //              contexts), "Your top songs this month" (4), "Your artists"
 //              cards (5), "Your playlists" (4). A failed or empty section is
@@ -20,10 +23,14 @@ import "library/search.js" as Search
 //              playlist | show. All: sections Songs (4), Artists, Albums,
 //              Playlists, Podcasts (3 each) from limit 5; one type: its rows
 //              (limit 10), no header.
-//   playlists  paged /me/playlists: header "Your playlists" with the count,
-//              then playlist rows.
-//   liked      paged /me/tracks: the Liked Songs hero, then songs playing in
-//              the collection context.
+//   playlists  /me/playlists: header "Your playlists" with the count (it
+//              holds the sort), then playlist rows.
+//   albums     /me/albums: header "Your albums", then album rows with
+//              `addedAt`.
+//   artists    /me/following, every page followed at once: header "Artists
+//              you follow", then artist rows (`complete: true`).
+//   liked      /me/tracks: the Liked Songs hero, then songs (with
+//              `addedAt`) playing in the collection context.
 //   recent     recently played under day headers (Today, Yesterday, weekday),
 //              meta "4 min ago", "2 h ago" or "22:14"; rows keep `context`.
 //   queue      arg { contextUri }: "Playing now" and "Next from <context>"
@@ -70,6 +77,8 @@ Scope {
             resume: Home.loadResume,
             search: Search.loadSearch,
             playlists: Lists.loadPlaylists,
+            albums: Lists.loadAlbums,
+            artists: Lists.loadArtists,
             liked: Lists.loadLiked,
             recent: Recent.loadRecent,
             queue: Queue.loadQueue,
@@ -83,12 +92,10 @@ Scope {
             loader(env(), typeof arg === "string" ? { id: arg } : arg, cb);
     }
 
-    // Follows a page's `next` URL for playlists, liked, playlist and album;
-    // the page's rows only, without its header or hero.
-    function loadMore(kind, arg, url, cb) {
-        const mapper = Lists.pageMapper(kind, typeof arg === "string" ? { id: arg } : arg, library.me);
-        if (mapper && url)
-            Lists.loadPage(env(), url, {}, mapper, cb);
+    // The page of a paged kind at item `offset`: cb({ rows, error }), the
+    // items only, without the header or hero.
+    function loadAt(kind, arg, offset, cb) {
+        Lists.loadAt(env(), kind, typeof arg === "string" ? { id: arg } : arg, offset, cb);
     }
 
     // Saves (on) or removes an album, playlist, artist or show; cb(ok).

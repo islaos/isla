@@ -5,7 +5,7 @@ import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 
-// 34 tall. `mode` picks what shows: "tabs" (Home ... Queue, with the Queue
+// 34 tall. `mode` picks what shows: "tabs" (Home, Playlists, Albums, Artists, Liked, Recent, Queue, with the Queue
 // count), "filters" (All, Songs ... while a query is typed; tabs leave up
 // 4 px, filters arrive from 4 px below) or "drill" (back, title, kind). At
 // the right: "Shift Enter to queue" while the keyboard selects a queueable
@@ -30,6 +30,8 @@ Item {
     readonly property var tabs: [
         { id: "home", label: "Home" },
         { id: "playlists", label: "Playlists" },
+        { id: "albums", label: "Albums" },
+        { id: "artists", label: "Artists" },
         { id: "liked", label: "Liked" },
         { id: "recent", label: "Recent" },
         { id: "queue", label: "Queue" }
@@ -48,6 +50,8 @@ Item {
     signal backClicked
 
     ChipBar {
+        id: tabBar
+
         x: 12
         y: 3
         items: bar.tabs
@@ -97,12 +101,15 @@ Item {
         onBackClicked: bar.backClicked()
     }
 
+    // The hint, where the bar leaves it room (the seven tabs may not).
     Row {
+        id: hint
+
         anchors.right: parent.right
         anchors.rightMargin: 18
         y: 9
         spacing: 2
-        opacity: bar.queueHint && !bar.countShown ? 1 : 0
+        opacity: bar.queueHint && !bar.countShown && (bar.mode !== "tabs" || tabBar.x + tabBar.implicitWidth + 12 <= hint.x) ? 1 : 0
 
         Behavior on opacity {
             NumberAnimation {

@@ -200,4 +200,6 @@ QtObject {
     readonly property string stop: String.fromCodePoint(0xF04DB)
     readonly property string folder: String.fromCodePoint(0xF024B)
     readonly property string noteText: String.fromCodePoint(0xF11D7)
+    // A list's sort control (Spotify: Recently added, Your order, A to Z).
+    readonly property string sort: String.fromCodePoint(0xF04BA)
 }

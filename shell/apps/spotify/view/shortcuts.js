@@ -29,6 +29,8 @@ var SHEET = [
             ["Search (or just type)", "/"],
             ["Library lists", "Tab"],
             ["Move in a list", ["Up", "Down"]],
+            ["First, last in a list", [["Home"], ["End"]]],
+            ["Sort the list", ["Ctrl", "O"]],
             ["Play the selection", "Enter"],
             ["Add to queue", ["Shift", "Enter"]],
             ["Open, go back", ["Right", "Left"]],

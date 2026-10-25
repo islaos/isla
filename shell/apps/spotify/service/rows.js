@@ -27,9 +27,9 @@ function row(kind, glyph, fields) {
     }, fields);
 }
 
-// "1 song", "12 songs".
+// "1 song", "12 songs", "5,000 songs" (the system locale's grouping).
 function count(n, word) {
-    return n === 1 ? "1 " + word : n + " " + word + "s";
+    return n === 1 ? "1 " + word : Number(n).toLocaleString(Qt.locale(), "f", 0) + " " + word + "s";
 }
 
 // A duration in whole minutes: "42 min", "1 h 5 min".

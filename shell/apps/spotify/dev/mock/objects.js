@@ -1,6 +1,7 @@
-// Mock Spotify objects: the catalog's fixtures as Web API JSON (artists, albums, tracks, shows, episodes, playlists, devices).
+// Mock Spotify objects: the catalog's fixtures (and the large library's) as Web API JSON: artists, albums, tracks, shows, episodes, playlists, devices.
 .pragma library
 .import "catalog.js" as Catalog
+.import "large.js" as Large
 
 // Shapes follow the Web API after the February 2026 changes (playlist
 // `items` instead of `tracks`). Covers are file:// URLs into covers/, in the
@@ -26,23 +27,37 @@ function base(type, id, name) {
     return { id: id, name: name, type: type, uri: "spotify:" + type + ":" + id, href: l.href, external_urls: l.external_urls };
 }
 
+// The catalog's artist, else the large library's when built; lookups are maps.
+function artistDef(key) {
+    var big = Large.peek();
+    return Catalog.artists[key] || (big && big.artists[key]) || null;
+}
+
 function artistSimple(key) {
-    var a = Catalog.artists[key];
+    var a = artistDef(key);
     return base("artist", a.id, a.name);
 }
 
 function artist(key) {
+    var a = artistDef(key);
     var o = artistSimple(key);
-    o.images = images("artist-" + key);
-    o.genres = Catalog.artists[key].genres.slice();
+    o.images = images(a.cover || "artist-" + key);
+    o.genres = a.genres.slice();
     return o;
 }
 
+function byId(list) {
+    var map = {};
+    list.forEach(function (d) { map[d.id] = d; });
+    return map;
+}
+
+var catalogAlbums = byId(Catalog.albumDefs);
+var catalogPlaylists = byId(Catalog.playlists);
+
 function albumDef(id) {
-    for (var i = 0; i < Catalog.albumDefs.length; i++)
-        if (Catalog.albumDefs[i].id === id)
-            return Catalog.albumDefs[i];
-    return null;
+    var big = Large.peek();
+    return catalogAlbums[id] || (big && big.albums[id]) || null;
 }
 
 function albumSimple(def) {
@@ -51,7 +66,7 @@ function albumSimple(def) {
     o.total_tracks = def.tracks.length;
     o.release_date = String(def.year);
     o.release_date_precision = "year";
-    o.images = images("album-" + def.id);
+    o.images = images(def.cover || "album-" + def.id);
     o.artists = [artistSimple(def.artist)];
     return o;
 }
@@ -137,10 +152,8 @@ function allTracks() {
 }
 
 function playlistDef(id) {
-    for (var i = 0; i < Catalog.playlists.length; i++)
-        if (Catalog.playlists[i].id === id)
-            return Catalog.playlists[i];
-    return null;
+    var big = Large.peek();
+    return catalogPlaylists[id] || (big && big.playlists[id]) || null;
 }
 
 // Whether Spotify lists the playlist's items: owned or collaborative.
@@ -149,8 +162,11 @@ function readable(p) {
 }
 
 // Spotify's cover for a playlist without its own: the 2x2 mosaic with four
-// or more albums, else the first album's cover, none while empty.
+// or more albums, else the first album's cover, none while empty. Generated
+// playlists carry theirs in `cover`.
 function playlistCover(p) {
+    if (p.cover !== undefined)
+        return p.cover;
     var albums = [];
     p.tracks.forEach(function (id) {
         var a = id.substring(0, id.lastIndexOf("-"));
@@ -166,7 +182,7 @@ function playlistItem(id) {
     return { added_at: "2026-09-20T18:00:00Z", added_by: { id: Catalog.me.id, type: "user" }, is_local: false, item: item(id) };
 }
 
-// A playlist; `full` adds the items page (only when Spotify lists them).
+// A playlist; `full` adds the first items page of 100 (only when Spotify lists them).
 function playlist(p, full) {
     var o = base("playlist", p.id, p.name);
     var u = Catalog.users[p.owner];
@@ -178,10 +194,10 @@ function playlist(p, full) {
     o.images = images(playlistCover(p));
     o.items = { href: o.href + "/items", total: p.total || p.tracks.length };
     if (full && readable(p)) {
-        o.items.items = p.tracks.map(playlistItem);
+        o.items.items = p.tracks.slice(0, 100).map(playlistItem);
         o.items.limit = 100;
         o.items.offset = 0;
-        o.items.next = null;
+        o.items.next = p.tracks.length > 100 ? o.href + "/items?offset=100&limit=100" : null;
     }
     return o;
 }

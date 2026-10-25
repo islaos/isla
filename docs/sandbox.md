@@ -1063,3 +1063,23 @@ ISLA_DEV=1 isla-sandbox start <checkout>/shell --with-system-fakes --qml-debug 3
   --env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml
 ISLA_SANDBOX=/tmp/isla-XXXX tools/perf/binding-rate.sh 10
 ```
+
+Long lists: `--env ISLA_SPOTIFY_MOCK_LIBRARY=large` grows the mock library
+to 5,000 liked songs (dated over eight years), 320 followed artists (with
+accented, digit, symbol and non-Latin names), 240 saved albums and 126
+playlists, one of them, "Arquivo 2019" (`arquivo`), with 1,200 songs.
+`spotifydev set '{"gonePlaylists":["arquivo"]}'` makes a playlist answer
+404, to check that a restored page falls back to the one under it. The
+lists draw only the rows in view with `Isla.Scroll` from `isla-native`
+(the row window and the fast-scroll thumb, followed in C++); without it
+they follow the scroll in QML bindings and log one warning. Where Spotify
+was left (presentation, tab, query, sorts, pages, scroll, selection) is in
+`$XDG_STATE_HOME/isla/spotify-place-mock.json` in mock mode, so start the
+sandbox with a scratch `XDG_STATE_HOME` (`--env XDG_STATE_HOME=...`) to
+begin from nothing; `spotifydev state` reports the browser's `scrollY`,
+`first`, `last`, the bubble's `key`, the placeholder count and the page's
+sort and progress.
+`spotifydev set '{"errors":{"/me/tracks":429}}'` makes Liked's pages answer
+429 with Retry-After `retryAfter` (`{"rateLimited":true}` does it for every
+request), and the store's `calls` counts the library requests per path
+(`{"calls":{}}` clears it), to see what a like or an A to Z sort costs.

@@ -1,6 +1,7 @@
 // Spotify transport: play, pause, skip, seek, volume, shuffle, repeat, like, and starting rows, specs and links.
 import QtQuick
 import Quickshell
+import qs.apps.spotify.service.place
 import "links.js" as Links
 
 // Every action updates the state optimistically and holds it against the
@@ -163,8 +164,9 @@ Scope {
     }
 
     // Plays what a link names (see links.js): a track or an episode alone,
-    // an album, playlist, artist or show as the context. Returns "playing",
-    // "signed-out" (nothing played) or "unsupported".
+    // an album, playlist, artist or show as the context. Returns "playing"
+    // (the next open shows the player, not the saved place), "signed-out"
+    // (nothing played) or "unsupported".
     function openUri(link) {
         const uri = Links.uriOf(link);
         if (uri === "")
@@ -173,6 +175,7 @@ Scope {
             return "signed-out";
         const kind = uri.split(":")[1];
         play(kind === "track" || kind === "episode" ? { uris: [uri] } : { context_uri: uri });
+        SpotifyPlace.openOn("player");
         return "playing";
     }
 

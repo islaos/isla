@@ -114,6 +114,8 @@ Singleton {
     readonly property bool premium: auth.premium
     readonly property bool rateLimited: api.rateLimited
     readonly property string authReason: auth.authReason
+    // Isla's last library write: { serial, keys } (the browser's stale pages).
+    readonly property var libraryWrite: api.lastWrite
     readonly property string noticeKind: notice === "" ? "" : commands.noticeKind
     readonly property string noticeGlyph: notice === "" ? "" : Icons[commands.noticeGlyph] !== undefined ? Icons[commands.noticeGlyph] : commands.noticeGlyph
     // Offline: when the next attempt goes out (ms since the epoch).
@@ -216,8 +218,8 @@ Singleton {
         library.load(kind, arg, cb);
     }
 
-    function loadMore(kind, arg, url, cb) {
-        library.loadMore(kind, arg, url, cb);
+    function loadAt(kind, arg, offset, cb) {
+        library.loadAt(kind, arg, offset, cb);
     }
 
     // Browse area.

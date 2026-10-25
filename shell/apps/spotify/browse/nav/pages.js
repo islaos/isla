@@ -1,9 +1,15 @@
-// Browser page rules: the root page for a section or query, drill-in labels, empty copy, and the Queue page's rows.
+// Browser page rules: the root page for a section or query, drill-in labels, empty copy, sort labels and the Queue page's rows.
 .pragma library
 
-const TABS = ["home", "playlists", "liked", "recent", "queue"];
+const TABS = ["home", "playlists", "albums", "artists", "liked", "recent", "queue"];
 const FILTERS = ["all", "track", "artist", "album", "playlist", "show"];
 const LABELS = { album: "Album", artist: "Artist", playlist: "Playlist", show: "Podcast" };
+// What a list's sort control says (docs/terms.md).
+const SORTS = { added: "Recently added", order: "Your order", name: "A to Z" };
+
+function sortLabel(sort) {
+    return SORTS[sort] || "";
+}
 
 // The root page spec: the search for a typed query, else the section.
 function rootSpec(section, filter, query, contextUri) {
@@ -36,6 +42,8 @@ function emptyOf(page, query) {
         home: { glyph: "history", title: "Nothing here yet", text: "Play something in Spotify and Home fills up from your history." },
         search: { glyph: "noResults", title: "No results for \u201c" + query + "\u201d", text: "Check the spelling, or try an artist or album name." },
         playlists: { glyph: "playlist", title: "No playlists yet", text: "Playlists you make or follow in Spotify show up here." },
+        albums: { glyph: "album", title: "No saved albums yet", text: "Albums you save in Spotify show up here." },
+        artists: { glyph: "artist", title: "You don\u2019t follow any artists yet", text: "Artists you follow in Spotify show up here." },
         liked: { glyph: "heartOutline", title: "No liked songs yet", text: "Tap the heart next to a title and the song shows up here." },
         recent: { glyph: "history", title: "Nothing played yet", text: "What you play in Spotify shows up here, from any device." },
         queue: { glyph: "queue", title: "The queue is empty", text: "Play something, or press Shift Enter on a song to queue it." },

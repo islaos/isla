@@ -8,13 +8,16 @@ import qs.services.state
 // A 128 tall row: the cover (round for artists, a mosaic or a glyph tile
 // for playlists) with a shadow at (8, 12), and at x 120 the kind, the title
 // (700 20/26), the facts and the actions: play (the one solid disc), shuffle
-// (not for podcasts) and save (when the page can be saved).
+// (not for podcasts), save (when the page can be saved) and, for a list
+// with a sort (Liked Songs), the browser's sort control.
 Item {
     id: hero
 
     // The page's hero row (rows.js): { kindLabel, title, facts, image,
-    // mosaic, round, glyph, play, shuffle, save: { uri, saved } | null }.
+    // mosaic, round, glyph, play, shuffle, save: { uri, saved } | null,
+    // sortable }.
     property var row: ({})
+    property Component sortComponent: null
     property bool saved: row.save ? row.save.saved === true : false
 
     // Playback started from the hero.
@@ -112,7 +115,7 @@ Item {
         Row {
             id: actions
 
-            visible: hero.row.play !== null && hero.row.play !== undefined || hero.row.save !== null && hero.row.save !== undefined
+            visible: hero.row.play !== null && hero.row.play !== undefined || hero.row.save !== null && hero.row.save !== undefined || sort.active
             spacing: 6
 
             IconButton {
@@ -141,6 +144,13 @@ Item {
                 glyph: hero.saved ? Icons.heart : Icons.heartOutline
                 label: hero.saved ? "Remove from your library" : "Save to your library"
                 onClicked: hero.toggleSaved()
+            }
+            Loader {
+                id: sort
+
+                anchors.verticalCenter: parent.verticalCenter
+                active: hero.row.sortable === true && hero.sortComponent !== null
+                sourceComponent: hero.sortComponent
             }
         }
     }

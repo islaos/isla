@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import "../dev/mock-backend.js" as Mock
+import "library/writes.js" as Writes
 
 // Calls api.spotify.com with XMLHttpRequest, or dev/mock-backend.js when
 // `mock` is on. Only endpoints still open to Development Mode apps after
@@ -25,6 +26,15 @@ Scope {
     signal backoffEnded
 
     property var _mockQueue: []
+    // The last library write Isla made (a like, a save, a playlist change):
+    // the browser's page keys it makes stale (library/writes.js), the uris
+    // it named and whether it removed them.
+    property var lastWrite: ({
+            serial: 0,
+            keys: [],
+            uris: [],
+            removed: false
+        })
 
     readonly property string base: "https://api.spotify.com/v1"
 
@@ -90,6 +100,15 @@ Scope {
         cb = cb || function () {};
         const split = splitUrl(path);
         const query = Object.assign({}, split.query, opts.query || {});
+        const stale = opts.retried ? [] : Writes.staleKeys(method, split.path, query);
+        if (stale.length > 0) {
+            const done = cb;
+            cb = (status, body, err) => {
+                if (status >= 200 && status < 300)
+                    api.lastWrite = { serial: api.lastWrite.serial + 1, keys: stale, uris: String(query.uris || "").split(",").filter(u => u), removed: method === "DELETE" };
+                done(status, body, err);
+            };
+        }
 
         if (mock) {
             _mockQueue.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });

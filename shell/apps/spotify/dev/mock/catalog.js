@@ -1,4 +1,4 @@
-// Mock Spotify fixtures, ported from the design mock's data.js: artists, albums, the show, playlists, history.
+// Mock Spotify fixtures, ported from the design mock's data.js: artists, albums, the show, playlists, the library, history.
 .pragma library
 
 // The design mock (isla-mocks spotify-final, assets/js/data.js) is the source
@@ -76,6 +76,23 @@ var playlists = [
         "signal-park-2", "cerrado-4", "faisca-1", "neon-coast-2", "cerrado-3"] },
     { id: "nova", name: "Nova playlist", owner: "marina.ilha", collaborative: false, tracks: [] }
 ];
+
+// When each liked song was saved (the `added_at` of GET /me/tracks), newest first like `liked`.
+var likedAdded = {
+    "correnteza-1": "2026-10-20T21:14:05Z", "neon-coast-1": "2026-10-08T19:02:41Z", "girassol-2": "2026-09-21T08:47:12Z",
+    "quiet-weather-1": "2026-08-30T23:10:58Z", "paper-satellites-2": "2026-07-14T17:25:33Z", "cerrado-4": "2026-05-29T12:03:09Z",
+    "neon-coast-4": "2026-04-02T22:41:50Z", "girassol-1": "2026-02-11T10:16:27Z", "correnteza-3": "2025-12-24T18:55:02Z",
+    "signal-park-4": "2025-10-05T14:30:44Z", "quiet-weather-3": "2025-08-17T20:08:19Z", "neon-coast-2": "2025-06-12T09:37:56Z"
+};
+
+// Saved albums (GET /me/albums), newest first: [album id, added_at].
+var savedAlbums = [
+    ["correnteza", "2026-10-12T20:31:07Z"], ["neon-coast", "2026-08-03T18:44:21Z"],
+    ["quiet-weather", "2026-05-19T09:12:55Z"], ["girassol", "2026-02-27T21:06:40Z"]
+];
+
+// Followed artists (GET /me/following) in follow order, as the API lists them (not by name).
+var followed = ["mare", "lumen", "pines", "vera", "nadia"];
 
 // Liked songs, newest first (PUT/DELETE /me/library change the live copy in player-state.js).
 var liked = ["correnteza-1", "neon-coast-1", "girassol-2", "quiet-weather-1", "paper-satellites-2", "cerrado-4",

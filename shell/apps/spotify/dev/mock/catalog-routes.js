@@ -1,9 +1,14 @@
-// Mock Spotify catalog endpoints: search, library, playlists, albums, artists, shows and the user's top items.
+// Mock Spotify catalog endpoints: search, the library (liked songs, saved albums, followed artists, playlists), albums, artists, shows and top items.
 .pragma library
 .import "catalog.js" as Catalog
 .import "objects.js" as Objects
 .import "responses.js" as Responses
 .import "player-state.js" as State
+.import "large.js" as Large
+
+// Search, top items, recently played and the queue only ever see the
+// catalog; the large library (store.library "large", large.js) adds to the
+// library lists and resolves through the album, artist and playlist routes.
 
 // Accent and case insensitive, like Spotify's matching.
 function fold(text) {
@@ -66,14 +71,60 @@ function search(method, query) {
     return Responses.ok(res);
 }
 
+// The large library when the store uses it (built on first use), else null.
+function large() {
+    return State.store.library === "large" ? Large.data() : null;
+}
+
+function gone(id) {
+    return State.store.gonePlaylists.indexOf(id) >= 0;
+}
+
 function myPlaylists(method, query) {
-    return Responses.badLimit(query, 50) || Responses.page(allPlaylists(), query, "/me/playlists");
+    var big = large();
+    var defs = (big ? Catalog.playlists.concat(big.playlistList) : Catalog.playlists).filter(function (p) { return !gone(p.id); });
+    return Responses.badLimit(query, 50) || Responses.page(defs, query, "/me/playlists", function (p) { return Objects.playlist(p, false); });
+}
+
+// When a liked song was saved: this session, the catalog's date, the large library's.
+function likedAt(id) {
+    var big = Large.peek();
+    return State.store.likedAt[id] || Catalog.likedAdded[id] || (big && big.likedAt[id]) || "2026-09-20T18:00:00Z";
 }
 
 function likedTracks(method, query) {
     return Responses.badLimit(query, 50) || Responses.page(State.store.likedList, query, "/me/tracks", function (id) {
-        return { added_at: "2026-09-20T18:00:00Z", track: Objects.item(id) };
+        return { added_at: likedAt(id), track: Objects.item(id) };
     });
+}
+
+// GET /me/albums: items { added_at, album }, newest first.
+function savedAlbums(method, query) {
+    var big = large();
+    var list = big ? Catalog.savedAlbums.concat(big.saved) : Catalog.savedAlbums;
+    return Responses.badLimit(query, 50) || Responses.page(list, query, "/me/albums", function (e) {
+        return { added_at: e[1], album: Objects.album(e[0]) };
+    });
+}
+
+// GET /me/following?type=artist: cursor paged by the last item's id, in follow order.
+function following(method, query) {
+    if (query.type !== "artist")
+        return Responses.error(400, "Invalid type");
+    var bad = Responses.badLimit(query, 50);
+    if (bad)
+        return bad;
+    var big = large();
+    var ids = big ? Catalog.followed.concat(big.followed) : Catalog.followed;
+    var limit = parseInt(query.limit || "20");
+    var start = query.after ? ids.indexOf(query.after) + 1 : 0;
+    var slice = ids.slice(start, start + limit);
+    var url = "https://api.spotify.com/v1/me/following?type=artist";
+    var after = start + limit < ids.length && slice.length ? slice[slice.length - 1] : null;
+    return Responses.ok({ artists: {
+        href: url + (query.after ? "&after=" + query.after : "") + "&limit=" + limit, items: slice.map(Objects.artist), limit: limit,
+        next: after ? url + "&after=" + after + "&limit=" + limit : null, cursors: { after: after }, total: ids.length
+    } });
 }
 
 function isSaved(uri) {
@@ -86,7 +137,7 @@ function libraryContains(method, query) {
     return Responses.ok(String(query.uris || "").split(",").map(isSaved));
 }
 
-// PUT saves the items in `uris`, DELETE removes them.
+// PUT saves the items in `uris` (dated now), DELETE removes them.
 function libraryUpdate(method, query) {
     var s = State.store;
     String(query.uris || "").split(",").forEach(function (uri) {
@@ -94,23 +145,26 @@ function libraryUpdate(method, query) {
         var at = s.likedList.indexOf(id);
         if (id === s.track)
             s.liked = method === "PUT";
-        if (method === "PUT" && at < 0 && uri.indexOf(":track:") > 0)
+        if (method === "PUT" && at < 0 && uri.indexOf(":track:") > 0) {
             s.likedList.unshift(id);
+            s.likedAt[id] = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+        }
         if (method === "DELETE" && at >= 0)
             s.likedList.splice(at, 1);
     });
     return Responses.ok(null);
 }
 
+// GET /playlists/{id}: 404 for missing and gone (store.gonePlaylists) playlists.
 function playlist(method, query, match) {
     var p = Objects.playlistDef(match[1]);
-    return p ? Responses.ok(Objects.playlist(p, true)) : Responses.error(404, "Resource not found");
+    return p && !gone(p.id) ? Responses.ok(Objects.playlist(p, true)) : Responses.error(404, "Resource not found");
 }
 
 // GET /playlists/{id}/items: 403 for playlists the user neither owns nor collaborates on.
 function playlistItems(method, query, match) {
     var p = Objects.playlistDef(match[1]);
-    if (!p)
+    if (!p || gone(p.id))
         return Responses.error(404, "Resource not found");
     if (!Objects.readable(p))
         return Responses.error(403, "Forbidden");
@@ -130,7 +184,7 @@ function albumTracks(method, query, match) {
 }
 
 function artist(method, query, match) {
-    return Catalog.artists[match[1]] ? Responses.ok(Objects.artist(match[1])) : Responses.error(404, "Resource not found");
+    return Objects.artistDef(match[1]) ? Responses.ok(Objects.artist(match[1])) : Responses.error(404, "Resource not found");
 }
 
 // GET /artists/{id}/albums: include_groups filters, limit at most 10 (the live account rejects 20).
@@ -139,7 +193,9 @@ function artistAlbums(method, query, match) {
     if (bad)
         return bad;
     var groups = String(query.include_groups || "album,single,compilation,appears_on").split(",");
-    var own = Catalog.albumDefs.filter(function (d) { return d.artist === match[1] && groups.indexOf(d.type) >= 0; });
+    var big = Large.peek();
+    var defs = Catalog.albumDefs.filter(function (d) { return d.artist === match[1]; });
+    var own = defs.concat(big && big.byArtist[match[1]] || []).filter(function (d) { return groups.indexOf(d.type) >= 0; });
     return Responses.page(own, Object.assign({ limit: "10" }, query), match[0], function (d) {
         return Object.assign(Objects.albumSimple(d), { album_group: d.type });
     });
@@ -178,6 +234,8 @@ var routes = [
     { pattern: /^\/search$/, handler: search },
     { pattern: /^\/me\/playlists$/, handler: myPlaylists },
     { pattern: /^\/me\/tracks$/, handler: likedTracks },
+    { pattern: /^\/me\/albums$/, handler: savedAlbums },
+    { pattern: /^\/me\/following$/, handler: following },
     { pattern: /^\/me\/library\/contains$/, handler: libraryContains },
     { pattern: /^\/me\/library$/, handler: libraryUpdate },
     { pattern: /^\/me\/top\/tracks$/, handler: topTracks },

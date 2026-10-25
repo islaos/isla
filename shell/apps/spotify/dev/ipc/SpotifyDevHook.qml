@@ -1,5 +1,6 @@
 // Dev IPC for Spotify in mock mode (`spotifydev`), one per SpotifyView host; IslaWindow loads it only while Spotify.mock.
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import qs.apps.spotify
 import qs.services.state
@@ -10,6 +11,7 @@ import "dev-control.js" as Control
 // as Super+S and the `isla` IPC do. The dev harness loads it the same way
 // with `controls` { open(), close(), isOpen() } of its own. Every host
 // registers in dev-control.js; the first one serves the IPC.
+// ISLA_SPOTIFY_MOCK_LIBRARY=large gives the mock its large library (mock/large.js).
 //
 // `qs ipc call spotifydev <fn> <args>` (in the sandbox: `isla-sandbox qs ipc
 // call ...`). Functions an area has not landed yet do nothing and return
@@ -47,7 +49,10 @@ Item {
     }
 
     visible: false
-    Component.onCompleted: serving = Control.register(hostName, Object.assign({ view: view }, controls || monitorControls(hostName)))
+    Component.onCompleted: {
+        Control.setLibrary(Quickshell.env("ISLA_SPOTIFY_MOCK_LIBRARY") || "");
+        serving = Control.register(hostName, Object.assign({ view: view }, controls || monitorControls(hostName)));
+    }
     Component.onDestruction: Control.unregister(hostName)
 
     IpcHandler {

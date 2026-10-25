@@ -23,6 +23,8 @@ import qs.ui
 // the preferred size, centered and top-anchored, so it holds still while
 // the pill moves. One cover flies between the presentations' anchors; the
 // aura glows behind it; Alt held shows key hints. Keys: view/KeyModel.qml.
+// It opens where it was left (view/PlaceKeeper.qml, SpotifyPlace): the
+// presentation and the browser's pages, scroll and selection.
 Item {
     id: view
 
@@ -133,15 +135,24 @@ Item {
 
     onShownChanged: {
         showKeys = false;
-        if (!shown)
+        if (!shown) {
+            place.closed();
             return;
+        }
         if (!resumed) {
-            presentation = "player";
             devicesOpen = false;
-            if (browser.depth === 0)
-                browser.reset("home");
+            presentation = place.opened();
         }
         content.forceActiveFocus();
+    }
+    onPresentationChanged: if (shown)
+        place.save()
+
+    PlaceKeeper {
+        id: place
+
+        view: view
+        browser: browser
     }
 
     // Polling follows whichever island is showing Spotify.

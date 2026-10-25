@@ -4,7 +4,8 @@
 # theme's color crossfade; ink/: Isla.Ink, Annotate's strokes as scene
 # graph geometry and its PNG export; text/: Isla.Text, the Scratchpad's
 # line height and raw text; playback/: Isla.Playback, Spotify's playback
-# clock, lyric timeline and the items they move per frame in C++;
+# clock, lyric timeline and the items they move per frame in C++; scroll/:
+# Isla.Scroll, the long lists' row window and scroll thumb, followed in C++;
 # emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
 # the flake check isla-native-emoji (passthru.emojiTest is the file both
 # the check and the shell read); wave/: Isla.Wave, waves written straight

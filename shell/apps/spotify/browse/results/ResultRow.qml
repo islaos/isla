@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs.apps.spotify.kit
+import qs.apps.spotify.browse.results.kit
 import qs.services.state
 import qs.ui
 import qs.ui.motion
@@ -26,6 +27,13 @@ Item {
     property bool lifted: false
     property real dragDy: 0
     property bool collapsing: false
+    // While the fast-scroll bar is dragged: the art shows its tile and
+    // starts no image load.
+    property bool holdArt: false
+    // A recycled slot handing this row another item: no motion carries over.
+    property string _key: ""
+    property bool _fresh: false
+    property real liftScale: lifted ? 1.02 : 1
 
     readonly property bool inQueue: row.inQueue !== undefined
     // On the keyboard's selected row (Theme.selected) text moves up a level.
@@ -46,29 +54,46 @@ Item {
 
     height: 48
     z: lifted ? 3 : 0
-    scale: lifted ? 1.02 : collapsing ? 0.96 : 1
-    opacity: collapsing ? 0 : 1
-    transform: Translate {
-        y: item.lifted ? item.dragDy : shiftSpring.value
-    }
-
-    Behavior on opacity {
-        NumberAnimation {
-            duration: 200
-            easing.type: Easing.InQuad
+    transform: [
+        Translate {
+            y: item.lifted ? item.dragDy : shiftSpring.value
+        },
+        Scale {
+            origin.x: item.width / 2
+            origin.y: item.height / 2
+            xScale: item.liftScale
+            yScale: item.liftScale
         }
-    }
-    Behavior on scale {
+    ]
+
+    Behavior on liftScale {
         NumberAnimation {
             duration: 200
             easing.type: Easing.OutCubic
         }
     }
 
+    onRowChanged: {
+        const key = row && row.key !== undefined ? String(row.key) : "";
+        if (key === _key)
+            return;
+        _key = key;
+        _fresh = true;
+        Qt.callLater(() => {
+            shiftSpring.snap();
+            item._fresh = false;
+        });
+    }
+    Collapse {
+        target: item
+        collapsing: item.collapsing
+    }
+
     Spring {
         id: shiftSpring
 
         target: item.shift
+        snaps: Theme.reducedMotion || item._fresh
         response: 0.3
         dampingFraction: 0.8
     }
@@ -153,8 +178,8 @@ Item {
         x: 8
         y: 4
         visible: item.row.num === undefined
-        image: item.row.image || ""
-        mosaic: item.row.mosaic || []
+        image: item.holdArt ? "" : item.row.image || ""
+        mosaic: item.holdArt ? [] : item.row.mosaic || []
         round: item.row.round === true
         glyph: item.row.glyph || "note"
         seed: item.row.title || ""
@@ -230,7 +255,8 @@ Item {
         id: trail
 
         anchors.right: parent.right
-        anchors.rightMargin: 10
+        // 20, so the trail never sits under the 16 px fast-scroll bar.
+        anchors.rightMargin: 20
         height: parent.height
         meta: item.row.meta || ""
         action: item.action

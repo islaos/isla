@@ -1,19 +1,26 @@
 pragma ComponentBehavior: Bound
-// Spotify browser: the search field, the tabs or type filters, and one list of pages with drill-ins.
+// Spotify browser: the search field, the tabs or type filters, and one list of pages with drill-ins, which it can save and put back.
 import QtQuick
 import qs.apps.spotify
+import qs.apps.spotify.browse.nav
 import qs.apps.spotify.browse.results
+import qs.apps.spotify.browse.results.kit
 import qs.ui
 import "selection.js" as Selection
-import "pages.js" as Pages
 import "browse-keys.js" as BrowseKeys
+import "row-actions.js" as RowActions
+import "nav/pages.js" as Pages
+import "nav/index-keys.js" as IndexKeys
+import "place/place.js" as Place
 
-// 580 x 380: the field (52), the bar (34: tabs Home / Playlists / Liked /
-// Recent / Queue, type filters while a query is typed, or the drill header)
-// and the 564 x 288 list pane at (8, 92). The view puts the mini player
-// under it. Each drill-in is a page on a stack keeping its selection and
-// scroll. Keys arrive through `keyHandler` (the view's model) from the
-// field; `handleKey` takes the browse-only keys first.
+// 580 x 380: the field (52), the bar (34: tabs Home / Playlists / Albums /
+// Artists / Liked / Recent / Queue, type filters while a query is typed,
+// or the drill header) and the 564 x 288 list pane at (8, 92). The view
+// puts the mini player under it. Each drill-in is a page on a stack keeping
+// its selection, scroll and sort; place() and restorePlace() turn all of it
+// into data and back (SpotifyPlace keeps it across opens and restarts).
+// Keys arrive through `keyHandler` (the view's model) from the field;
+// `handleKey` takes the browse-only keys first.
 Item {
     id: browser
 
@@ -27,20 +34,30 @@ Item {
     property bool byKeyboard: true
     // Isla's queue index to select once the rows follow a reorder.
     property int pendingQueued: -1
+    property bool _restoring: false
 
     readonly property var page: pages.page
     readonly property var rows: page && page.kind === "queue" ? Pages.queueRows(pages.rows, Spotify.queuedByYou) : pages.rows
     readonly property int depth: pages.depth
     readonly property var selectedRow: selected >= 0 && selected < rows.length ? rows[selected] : null
-    readonly property string query: field.text.trim()
-    readonly property bool inField: field.inputFocused
+    readonly property string query: field ? field.text.trim() : ""
+    readonly property bool inField: field ? field.inputFocused : false
     // For the dev harness: the page cache (cleared between scenes) and the
     // list (scrollTo pins a scene's scroll).
     property alias pageCache: pages.cache
-    readonly property alias list: results
+    readonly property ResultList list: chrome.results
+    readonly property SearchField field: chrome.field
+    readonly property ResultList results: chrome.results
+    readonly property SectionTabs tabs: chrome.tabs
+    readonly property var keys: {
+        pages.revision;
+        return IndexKeys.keysOf(page);
+    }
 
     // Emitted after Enter or a click started something.
     signal played
+    // The page, tab, query or sort changed: the place is worth saving.
+    signal placeMoved
 
     implicitHeight: 380
 
@@ -49,6 +66,7 @@ Item {
         selected = -1;
         results.scrollTo(0, true);
         results.swap(0);
+        placeMoved();
     }
 
     function reset(sec) {
@@ -72,9 +90,25 @@ Item {
         root();
     }
 
+    // The next sort of the list on top (Recently added or Your order, A to Z).
+    function cycleSort() {
+        const choices = page ? pages.choices[page.kind] : null;
+        if (!choices)
+            return false;
+        pages.setSort(page.kind, Pages.cycle(choices, page.sort, 1));
+        selected = -1;
+        results.scrollTo(0, true);
+        placeMoved();
+        return true;
+    }
+
     function refreshLive() {
         if (depth === 1 && section === "queue" && query === "")
             pages.load(page, true);
+    }
+
+    function retry() {
+        pages.load(page, true);
     }
 
     function select(i, keyboard) {
@@ -85,53 +119,49 @@ Item {
     }
 
     function move(delta) {
-        const i = Selection.step(rows, selected, delta);
+        // A selection scrolled out of view is left behind: the keys start
+        // from the rows on screen.
+        const kept = selected >= 0 && selected >= results.first && selected <= results.last;
+        const i = Selection.step(rows, kept ? selected : results.edgeRow(delta > 0), delta);
         if (i >= 0)
             select(i, true);
     }
 
-    // Enter: play the row (Isla's queued rows play now and leave the
-    // list), open it when it has nothing to play, or retry a failed page.
-    function activate(index) {
-        if (page && page.error !== "") {
-            pages.load(page, true);
-            return false;
-        }
-        const at = index === undefined ? selected : index;
-        const row = rows[at];
-        if (!row)
-            return false;
-        if (row.inQueue !== undefined) {
-            Spotify.play({ uris: [row.uri] });
-            Spotify.queueRemove(row.inQueue);
-        } else if (!Spotify.activate(row)) {
-            return open(at);
-        }
-        played();
-        return true;
+    // Home and End: the first or the last row of the list.
+    function jump(toEnd) {
+        move(toEnd ? rows.length : -rows.length);
+        if (!toEnd)
+            results.scrollTo(0);
     }
 
-    // A Home card: open its page, or play it (Liked Songs).
+    function activate(index) {
+        return RowActions.activate(browser, Spotify, index);
+    }
+
     function pickCard(card) {
-        if (card.open)
-            openPage(card.open.kind, card.open);
-        else if (Spotify.activate(card))
-            played();
+        RowActions.pickCard(browser, Spotify, card);
     }
 
     function queueSelected() {
-        const row = selectedRow;
-        if (!row || !row.queueable)
-            return;
-        if (query !== "")
-            tabs.flashCount();
-        Spotify.addToQueue(row);
-        results.flashRow(selected);
+        RowActions.queueSelected(browser, Spotify);
+    }
+
+    function flashQueueCount() {
+        tabs.flashCount();
     }
 
     function open(index) {
         const row = rows[index];
         return row && row.open ? openPage(row.open.kind, row.open) : false;
+    }
+
+    // The top page keeps its scroll and keyboard selection (a page still
+    // waiting to land on its saved place keeps that).
+    function keepPlace() {
+        if (!page || page.pendingPlace)
+            return;
+        page.lastSelected = byKeyboard ? selected : -1;
+        page.scrollY = results.offset();
     }
 
     // Pushes the page of an album, artist, playlist or show; arg is a
@@ -140,15 +170,26 @@ Item {
         const spec = Pages.drillSpec(kind, arg);
         if (!spec)
             return false;
-        if (page) {
-            page.lastSelected = selected;
-            page.scrollY = results.scrollY;
-        }
+        keepPlace();
         pages.open(spec, false);
         selected = -1;
         results.scrollTo(0, true);
         results.swap(1);
+        placeMoved();
         return true;
+    }
+
+    // Lands where the page was left: at once when its rows are here, else
+    // once they load (a restored page under the top one).
+    function settle() {
+        const p = page;
+        if (p.rows.length === 0 || p.loading || p.progress >= 0) {
+            p.pendingPlace = true;
+            return;
+        }
+        p.pendingPlace = false;
+        results.scrollTo(p.scrollY, true);
+        select(p.lastSelected < rows.length ? p.lastSelected : -1, true);
     }
 
     function back() {
@@ -156,8 +197,32 @@ Item {
             return false;
         pages.pop();
         results.swap(-1);
-        results.scrollTo(page.scrollY, true);
-        select(page.lastSelected < rows.length ? page.lastSelected : -1, true);
+        settle();
+        placeMoved();
+        return true;
+    }
+
+    // The place as data (place/place.js), for SpotifyPlace.
+    function place() {
+        keepPlace();
+        return Place.snapshot(browser, pages.stack, pages.sorts);
+    }
+
+    // Puts a saved place back; false when it holds no pages.
+    function restorePlace(saved) {
+        const specs = Place.specsOf(saved, Spotify.contextUri);
+        if (!specs)
+            return false;
+        _restoring = true;
+        section = Place.sectionOf(saved);
+        filter = Place.filterOf(saved);
+        field.text = typeof saved.query === "string" ? saved.query.trim() : "";
+        pages.sorts = Place.sortsOf(saved, pages.sorts, pages.choices);
+        pages.restore(specs);
+        _restoring = false;
+        selected = -1;
+        results.scrollTo(0, true);
+        settle();
         return true;
     }
 
@@ -170,17 +235,11 @@ Item {
     }
 
     function moveQueued(delta) {
-        const row = selectedRow;
-        if (!row || row.inQueue === undefined)
-            return false;
-        pendingQueued = Math.max(0, Math.min(Spotify.queuedByYou.length - 1, row.inQueue + delta));
-        if (pendingQueued !== row.inQueue)
-            Spotify.queueMove(row.inQueue, delta);
-        return true;
+        return RowActions.moveQueued(browser, Spotify, delta);
     }
 
     function removeSelected() {
-        results.removeAt(selected);
+        results.queue.removeAt(selected);
     }
 
     // Browse-only keys (browse-keys.js), ahead of the view's key model.
@@ -188,7 +247,11 @@ Item {
         return BrowseKeys.handle(browser, event, inField);
     }
 
+    onShownChanged: if (shown)
+        pages.refreshStale()
     onQueryChanged: {
+        if (_restoring)
+            return;
         if (query === "") {
             filter = "all";
             debounce.stop();
@@ -210,7 +273,15 @@ Item {
         id: pages
 
         onLoaded: (p, fromCache, first) => {
-            if (p === browser.page && first && p.kind === "search")
+            if (p !== browser.page)
+                return;
+            // Only a page put back from a saved place steps back when it is
+            // gone; one opened by hand keeps its error and Try again.
+            if (p.missing && p.restored && browser.depth > 1)
+                browser.back();
+            else if (p.pendingPlace)
+                browser.settle();
+            else if (first && p.kind === "search")
                 browser.move(1);
         }
     }
@@ -222,85 +293,25 @@ Item {
         onTriggered: browser.root()
     }
 
-    Reveal {
-        shown: browser.shown
-        delay: 40
-        width: parent.width
-        height: 52
-        fromScale: 0.97
+    Component {
+        id: sortControl
 
-        SearchField {
-            id: field
-
-            anchors.fill: parent
-            keyHandler: browser.keyHandler
-            busy: debounce.running
+        SortButton {
+            // The page is mutated in place: revision re-reads it.
+            label: browser.page && pages.revision >= 0 ? Pages.sortLabel(browser.page.sort) : ""
+            loaded: browser.page && pages.revision >= 0 && browser.page.progress >= 0 ? browser.page.progress : -1
+            total: browser.page && pages.revision >= 0 ? browser.page.total : 0
+            onClicked: browser.cycleSort()
         }
     }
 
-    Reveal {
-        shown: browser.shown
-        delay: 80
-        y: 52
-        width: parent.width
-        height: 34
-        fromScale: 0.98
+    BrowseChrome {
+        id: chrome
 
-        SectionTabs {
-            id: tabs
-
-            anchors.fill: parent
-            mode: browser.depth > 1 ? "drill" : browser.query !== "" ? "filters" : "tabs"
-            section: browser.section
-            filter: browser.filter
-            drillTitle: !browser.page ? "" : browser.page.title || (browser.rows.length > 0 && browser.rows[0].kind === "hero" ? browser.rows[0].title : "")
-            drillKind: browser.page ? browser.page.kindLabel : ""
-            queueCount: Spotify.queuedByYou.length
-            queueHint: browser.byKeyboard && browser.selectedRow !== null && browser.selectedRow.queueable === true
-            onSectionPicked: id => browser.setSection(id)
-            onFilterPicked: id => browser.setFilter(id)
-            onBackClicked: browser.back()
-        }
-    }
-
-    Reveal {
-        shown: browser.shown
-        delay: 110
-        x: 8
-        y: 92
-        width: 564
-        height: 288
-        fromScale: 0.98
-        transformOrigin: Item.Top
-
-        ResultList {
-            id: results
-
-            width: parent.width
-            height: parent.height
-            rows: browser.rows
-            selected: browser.selected
-            byKeyboard: browser.byKeyboard
-            stale: debounce.running && browser.query !== ""
-            loading: pages.loading && browser.rows.length === 0
-            error: pages.error
-            roundSkeleton: browser.page !== null && browser.page.kind === "artist"
-            emptyCopy: Pages.emptyOf(browser.page, browser.query)
-            heroComponent: Component {
-                DrillHero {
-                    row: browser.rows.length > 0 ? browser.rows[0] : ({})
-                    onPlayed: browser.played()
-                }
-            }
-            onHovered: i => browser.select(i, false)
-            onPointerLeft: if (!browser.byKeyboard) browser.selected = -1
-            onPicked: i => browser.activate(i)
-            onOpened: i => browser.open(i)
-            onCardPicked: card => browser.pickCard(card)
-            onMoveQueued: (from, to) => Spotify.queueMove(from, to - from)
-            onRemoveQueued: i => Spotify.queueRemove(i)
-            onRetry: pages.load(browser.page, true)
-            onEndReached: pages.loadMore()
-        }
+        anchors.fill: parent
+        browser: browser
+        pages: pages
+        busy: debounce.running
+        sortComponent: sortControl
     }
 }

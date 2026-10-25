@@ -8,6 +8,7 @@ import qs.dev.paseo
 import qs.dev.perf
 import qs.dev.power
 import qs.dev.tools
+import qs.dev.wallpaper
 
 // shell.qml loads this only with ISLA_DEV=1. Each area adds its own
 // IpcHandler file here (target "isladev" for the deck, "isladev<Area>"
@@ -31,4 +32,5 @@ Scope {
     ToolsDev {}
     AnnotateDev {}
     HiddenInputDev {}
+    WallpaperDev {}
 }

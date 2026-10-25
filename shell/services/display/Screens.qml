@@ -36,6 +36,10 @@ Singleton {
         Hyprland.refreshMonitors();
     }
 
+    // Emitted as the monitors go off on Isla's own ask (WallpaperActivity
+    // pauses until any input wakes them).
+    signal turnedOff
+
     function monitorsOff() {
         off.restart();
     }
@@ -48,6 +52,9 @@ Singleton {
         id: off
 
         interval: 500
-        onTriggered: Quickshell.execDetached(["hyprctl", "dispatch", "dpms", "off"])
+        onTriggered: {
+            Quickshell.execDetached(["hyprctl", "dispatch", "dpms", "off"]);
+            root.turnedOff();
+        }
     }
 }

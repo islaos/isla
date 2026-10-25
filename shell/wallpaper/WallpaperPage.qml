@@ -34,11 +34,16 @@ ControlPage {
         }
     }
     sections: [
+        view.keys.group("source", picker.canShade ? 1 : 0, 1, () => {}, (i, dir) => {
+            picker.stepSource(dir);
+            return true;
+        }),
         view.keys.group("target", owner ? 1 : 0, 1, () => {}, (i, dir) => {
             picker.stepTarget(dir);
             return true;
         }),
-        view.keys.group("tiles", owner ? Wallpaper.images.length : 0, 3, i => Wallpaper.set(Wallpaper.images[i].path, picker.target)),
+        view.keys.group("tiles", owner ? picker.model.length : 0, 3, i => picker.pick(i)),
+        view.keys.group("play", picker.shading ? 3 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
         view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])),
         view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))
     ]
@@ -52,10 +57,14 @@ ControlPage {
         delay: 80
         focusStop: {
             const keys = page.view.keys;
+            if (keys.indexIn("source") >= 0)
+                return "source";
             if (keys.indexIn("target") >= 0)
                 return "target";
             if (keys.indexIn("tiles") >= 0)
                 return "tile:" + keys.indexIn("tiles");
+            if (keys.indexIn("play") >= 0)
+                return "play:" + keys.indexIn("play");
             return keys.indexIn("buttons") >= 0 ? "button:" + keys.indexIn("buttons") : "";
         }
         onFocusStopChanged: if (focusStop.startsWith("tile:"))

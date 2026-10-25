@@ -12,7 +12,9 @@
 # written straight into QML properties on one window's frames, so they run
 # no script per frame and wake no other window (its tests: the flake check
 # isla-native-wave); probe/: Isla.Probe, dev only, the pointer handlers an
-# item holds).
+# item holds; wallpaper/: Isla.Wallpaper, the moving wallpapers' posters
+# (their clock is Isla.Wave's ShaderClock) and the built-in shaders
+# compiled to .qsb by qtshadertools' qsb at build time).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -48,6 +50,7 @@ stdenv.mkDerivation {
   buildInputs = [
     qt6.qtbase
     qt6.qtdeclarative
+    qt6.qtshadertools
   ];
   dontWrapQtApps = true;
 

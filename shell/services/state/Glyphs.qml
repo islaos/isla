@@ -147,6 +147,11 @@ QtObject {
     readonly property string shuffle: String.fromCodePoint(0xF049D)
     readonly property string imageSearch: String.fromCodePoint(0xF0977)
     readonly property string filterVariant: String.fromCodePoint(0xF0236)
+    // Moving wallpapers: a shader's badge, Match the display, Pause
+    // behind windows.
+    readonly property string motionPlay: String.fromCodePoint(0xF158F)
+    readonly property string wave: String.fromCodePoint(0xF0F2E)
+    readonly property string windowMaximize: String.fromCodePoint(0xF05AF)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
     // The System glance (glances/system): `chip` is System itself, the

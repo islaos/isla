@@ -16,6 +16,9 @@ FileView {
     // the adapter then reads whole: changes made through the adapter one
     // by one would each reload the previous write over the next.
     property var migrate: null
+    // While true, a change to the adapter does not write the file: the
+    // one changing several keys writes them once after (Wallpaper.write).
+    property bool batching: false
 
     readonly property Process mkdir: Process {
         command: ["mkdir", "-p", file.dir]
@@ -46,5 +49,6 @@ FileView {
         if (error === FileViewError.FileNotFound)
             file.mkdir.running = true;
     }
-    onAdapterUpdated: file.writeAdapter()
+    onAdapterUpdated: if (!file.batching)
+        file.writeAdapter()
 }

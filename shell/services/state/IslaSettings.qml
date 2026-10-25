@@ -90,9 +90,16 @@ JsonAdapter {
     property var paletteTargets: ({})
     // The wallpaper Isla draws (modules.isla.wallpaper.enable,
     // services/wallpaper): the folder it picks from ("" for
-    // ~/Pictures/wallpapers) and the image of each output ({name: path}).
+    // ~/Pictures/wallpapers) and the still of each output ({name: path}:
+    // the image, or a moving wallpaper's poster), the moving wallpaper of
+    // each output ({name: {kind: "shader", source: "shader:<name>",
+    // poster}}, docs/wallpaper/README.md), whether windows in front of it
+    // pause it, and the shaders' frame rate (24, 30, 60 or "display").
     property string wallpaperDir: ""
     property var wallpapers: ({})
+    property var wallpaperMotion: ({})
+    property bool wallpaperPauseBehindWindows: true
+    property var wallpaperShaderRate: 30
     // The Settings app: the keyboard layouts' order over Nix's
     // (services/keyboard/Layouts, "" for Nix's own), and the clipboard
     // history on and password manager copies skipped (both read by

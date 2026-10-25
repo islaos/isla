@@ -893,6 +893,36 @@ $S qs ipc call isla-wallpaper status         # {"enabled":true,"DP-2":"...","DP-
 $S shot DP-4 dp4.png
 ```
 
+### Moving wallpapers
+
+Shader wallpapers (`docs/wallpaper/README.md`) need this checkout's isla-native
+on the import path (`nix build .#isla-native`, then `--env
+QML_IMPORT_PATH=<out>/lib/qt-6/qml:...`); without it the picker offers no
+shaders, which is also worth one start. Posters land in the sandbox's own
+`$XDG_CACHE_HOME/isla/wallpaper/posters`. `--with-system-fakes` gives the
+pause signals their fakes: power-profiles-daemon (`powerprofilesctl set
+power-saver` inside `$S run`), logind's locked hint and GameMode.
+
+```bash
+$S qs ipc call isla-wallpaper shader aurora DP-2   # a shader on DP-2 only
+$S qs ipc call isla-wallpaper pause DP-2           # held by hand; play lets go
+$S qs ipc call isladevwallpaper state              # per output: reason, playing, fps, still, covered
+$S qs ipc call isladevwallpaper reason DP-2        # "", "windows", "power-saver", ...
+$S qs ipc call isladevwallpaper monitorsOff        # as Turn off monitors (no DPMS here); monitorsOn clears
+$S qs ipc call isladevwallpaper rate 60             # the shaders' frame rate: 24, 30, 60 or display
+$S qs ipc call isladevframes start wallpaper@DP-2  # the wallpaper window's frames, then stop
+```
+
+With a shader playing on DP-2 and nothing else moving, `wallpaper@DP-2`
+swaps about 30 frames a second (every `round(hz / 30)`th refresh) and
+DP-4's island, DP-2's island and `wallpaper@DP-4` swap none. A tiled
+window on DP-2's workspace (`$S hyprctl dispatch exec foot`; `$S run`
+does not map it there) makes the reason `windows`, `hyprctl dispatch
+fullscreen 1` `maximized` and `fullscreenstate 2 0` (Super+Shift+F)
+`fullscreen`; Pause behind windows off (`isladevwallpaper behind 0`) plays through all
+three.
+`isladevwallpaper rate 24|30|60|display` sets the frame rate.
+
 ## The Settings app
 
 `isla-settings` opens the app at a section (`sections.js`'s ids;

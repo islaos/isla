@@ -155,6 +155,14 @@ from 242 frames a second to none and both wallpaper threads went idle:
 the render threads' CPU fell from 4.29 and 3.02 s to 1.47 and 1.17 s
 over 30 s (two rounds each, against main).
 
+A motion slower than the window uses `WindowClock::wake()` instead: the
+client runs once on a precise timer between frames, and its write dirties
+the item, which asks that window alone for one frame. A shader wallpaper
+(`ShaderClock`, `docs/wallpaper/README.md`) steps so at 24 to 60 fps on a
+155 or 240 Hz monitor with nothing asked between steps; a write on
+`afterAnimating` instead would dirty the item inside the frame and ask for
+a second, empty one per step.
+
 What still runs on Qt's timer, and so still wakes every window while it
 runs: springs and Behaviors (a motion's length), the theme crossfade,
 a temporary glance's draining ring (its dwell, 3 to 5 s), and these,

@@ -1,4 +1,4 @@
-// One-time rewrites of values older versions saved in state.json: the "noctalia" theme, now "palette", and the community palette source, now its built-in.
+// One-time rewrites of values older versions saved in state.json: the "noctalia" theme, now "palette", the community palette source, now its built-in, and a moving wallpaper's own Match the display, now the shader frame rate.
 .pragma library
 
 .import "../palette/palettes.js" as Palettes
@@ -29,5 +29,35 @@ function apply(raw) {
         delete next.paletteCommunity;
         changed = true;
     }
+    if (moveFullRate(next))
+        changed = true;
     return changed ? next : null;
+}
+
+// A moving wallpaper with `fullRate` (the per-wallpaper Match the
+// display) makes the one shader frame rate "display"; the key goes.
+function moveFullRate(next) {
+    const motion = next.wallpaperMotion;
+    if (!motion || typeof motion !== "object")
+        return false;
+    let found = false;
+    let on = false;
+    const rewritten = {};
+    for (const [output, entry] of Object.entries(motion)) {
+        if (entry && typeof entry === "object" && "fullRate" in entry) {
+            found = true;
+            on = on || entry.fullRate === true;
+            const copy = Object.assign({}, entry);
+            delete copy.fullRate;
+            rewritten[output] = copy;
+        } else {
+            rewritten[output] = entry;
+        }
+    }
+    if (!found)
+        return false;
+    next.wallpaperMotion = rewritten;
+    if (on)
+        next.wallpaperShaderRate = "display";
+    return true;
 }

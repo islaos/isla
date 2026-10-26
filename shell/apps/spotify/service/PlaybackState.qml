@@ -49,7 +49,7 @@ Scope {
     readonly property int remainingSec: clock ? clock.remainingSec : Math.max(0, Math.floor(((track ? track.durationMs : 0) - _polledMs) / 1000))
 
     readonly property real _polledMs: track ? Math.max(0, Math.min(track.durationMs, progressBase)) : 0
-    readonly property Component _clockType: Qt.createComponent(Qt.resolvedUrl("clock/NativeClock.qml"), Component.PreferSynchronous)
+    readonly property Component _clockType: Qt.createComponent(Qt.resolvedUrl("clock/NativeClock.qml"), Component.PreferSynchronous, playback)
     property real _holdUntil: 0
     property bool _stateInFlight: false
 

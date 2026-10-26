@@ -368,7 +368,7 @@ Scope {
         // "on", "off" or "no app" (nothing there can be kept open).
         function toggleKeepOpen(): string {
             const d = Decks.focused();
-            const w = d ? ipc.windows.instances.find(i => i.modelData.name === d.screenName) : null;
+            const w = d ? ipc.windows.instances.find(i => i.screenName === d.screenName) : null;
             if (!w || !w.toggleKeepOpen())
                 return "no app";
             return w.keptOpen ? "on" : "off";

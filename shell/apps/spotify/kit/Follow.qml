@@ -10,7 +10,7 @@ import Quickshell
 Singleton {
     id: follow
 
-    readonly property Component edgeType: Qt.createComponent(Qt.resolvedUrl("native/Edge.qml"), Component.PreferSynchronous)
+    readonly property Component edgeType: Qt.createComponent(Qt.resolvedUrl("native/Edge.qml"), Component.PreferSynchronous, follow)
 
     // A ProgressEdge on `parent` for Spotify's `clock`, with `props`
     // (active, minimum, rounded, as bindings where they change); null

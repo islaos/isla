@@ -19,13 +19,18 @@ Activity {
     id: activity
 
     required property ShellScreen output
+    // The monitor's name and size, kept as they were once it goes away
+    // (each reads itself), until the island under this view goes too.
+    readonly property string outputName: output ? output.name : outputName
+    readonly property int outputWidth: output ? output.width : outputWidth
+    readonly property int outputHeight: output ? output.height : outputHeight
     required property var deck
 
     readonly property int baseWidth: 1000
     readonly property int baseHeight: 660
     // Like CalendarView: the monitor's height (never below 0.85), still
     // fitting it under the interface size (Theme.ui).
-    property real factor: Math.min(Math.max(0.85, output.height / 1440), output.width * 0.9 / Theme.ui / baseWidth, output.height * 0.85 / Theme.ui / baseHeight)
+    property real factor: Math.min(Math.max(0.85, outputHeight / 1440), outputWidth * 0.9 / Theme.ui / baseWidth, outputHeight * 0.85 / Theme.ui / baseHeight)
 
     readonly property var groups: Sections.visible(SettingsApp.has)
     readonly property var all: Sections.flat(SettingsApp.has)
@@ -60,7 +65,7 @@ Activity {
     keyboard: true
     canKeepOpen: true
     radius: 28
-    wanted: SettingsApp.screen === output.name
+    wanted: SettingsApp.screen === outputName
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: SettingsApp.dismiss()
@@ -75,7 +80,7 @@ Activity {
         app: activity
         keys: activity.frame?.keys ?? null
         deck: activity.deck
-        screenName: activity.output.name
+        screenName: activity.outputName
     }
 
     readonly property PageComponents pages: PageComponents {

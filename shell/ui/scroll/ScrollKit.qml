@@ -10,8 +10,8 @@ import Quickshell
 Singleton {
     id: kit
 
-    readonly property Component windowType: Qt.createComponent(Qt.resolvedUrl("native/Window.qml"), Component.PreferSynchronous)
-    readonly property Component thumbType: Qt.createComponent(Qt.resolvedUrl("native/Thumb.qml"), Component.PreferSynchronous)
+    readonly property Component windowType: Qt.createComponent(Qt.resolvedUrl("native/Window.qml"), Component.PreferSynchronous, kit)
+    readonly property Component thumbType: Qt.createComponent(Qt.resolvedUrl("native/Thumb.qml"), Component.PreferSynchronous, kit)
     readonly property bool ready: windowType.status === Component.Ready && thumbType.status === Component.Ready
 
     readonly property Component windowFallback: Component {

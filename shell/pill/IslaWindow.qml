@@ -45,9 +45,16 @@ PanelWindow {
     id: win
 
     required property ShellScreen modelData
+    // The monitor's name and size. modelData goes null when the monitor
+    // goes away, a moment before Variants deletes this window; these keep
+    // their last value then (each reads itself), so nothing under the
+    // window re-evaluates against a missing screen.
+    readonly property string screenName: modelData ? modelData.name : screenName
+    readonly property int screenWidth: modelData ? modelData.width : screenWidth
+    readonly property int screenHeight: modelData ? modelData.height : screenHeight
 
     readonly property var monitor: Hyprland.monitorFor(modelData)
-    readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === modelData.name
+    readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === screenName
 
     readonly property Activity current: body.current as Activity
     // An app view or the launcher: anything ranked above the panel that is
@@ -61,7 +68,7 @@ PanelWindow {
     Deck {
         id: deck
 
-        screenName: win.modelData.name
+        screenName: win.screenName
         monitor: win.monitor
         shape: shape
         appOpen: win.appOpen
@@ -80,7 +87,7 @@ PanelWindow {
 
     // A log line on whether this island animates at its monitor's rate.
     FrameRateCheck {
-        screenName: win.modelData.name
+        screenName: win.screenName
     }
 
     // The panel takes the keys itself (its hub navigation).
@@ -95,9 +102,9 @@ PanelWindow {
     // and an ear on each side (up to 212 px plus its 8 px gap, at the
     // notifications' size), at the interface size, within the monitor.
     // The views lay out in 100% pixels inside `stage`.
-    implicitWidth: Math.min(modelData.width, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
+    implicitWidth: Math.min(screenWidth, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
     // The web apps count their picker tray hanging under them.
-    implicitHeight: Math.min(modelData.height, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
+    implicitHeight: Math.min(screenHeight, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -121,10 +128,11 @@ PanelWindow {
     // mode) take the keyboard the same way.
     readonly property bool wantsKeyboard: (current !== null && current.keyboard) || deck.wantsKeyboard
     // At rest for a whole turn (not the launcher replacing a kept app): the
-    // next open is a normal one, with no reopen step.
+    // next open is a normal one, with no reopen step. A monitor that went
+    // meanwhile has taken this island with it.
     onWantsKeyboardChanged: if (!wantsKeyboard)
         Qt.callLater(() => {
-            if (!win.wantsKeyboard)
+            if (win && !win.wantsKeyboard)
                 keepOpen.rested = false;
         })
     // While the dialog asks for the NixOS switch's password, a click on
@@ -228,19 +236,19 @@ PanelWindow {
                     id: pager
 
                     deck: deck
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
-                VolumeOsdView { screenName: win.modelData.name }
-                MicOsdView { screenName: win.modelData.name }
-                LayoutOsdView { screenName: win.modelData.name }
-                BrightnessOsdView { screenName: win.modelData.name }
-                DemoOsdView { screenName: win.modelData.name }
+                VolumeOsdView { screenName: win.screenName }
+                MicOsdView { screenName: win.screenName }
+                LayoutOsdView { screenName: win.screenName }
+                BrightnessOsdView { screenName: win.screenName }
+                DemoOsdView { screenName: win.screenName }
 
                 ExpandedView {
                     id: expanded
 
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                     deck: deck
                 }
 
@@ -248,7 +256,7 @@ PanelWindow {
                     id: cardView
 
                     deck: deck
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 // Edit mode's chips row (48) while the deck edits.
@@ -258,23 +266,23 @@ PanelWindow {
 
                 NotificationsView {
                     deck: deck
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 ControlView {
                     deck: deck
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 NotificationView {
                     id: banner
 
                     deck: deck
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 SpotifyActivity {
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
@@ -339,7 +347,7 @@ PanelWindow {
                 // The screen share picker, asked through IPC (pickShare) by
                 // isla-share-picker when an app starts a screen share.
                 SharePickerView {
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
 
                 // The countdown before Log out, Restart and Shut down
@@ -348,13 +356,17 @@ PanelWindow {
 
                 // Annotate's toolbar (Super+Shift+D, isla-annotate) and,
                 // while it runs, its drawing layer over this monitor.
-                AnnotateView { screenName: win.modelData.name }
+                AnnotateView {
+                    id: annotate
+
+                    screenName: win.screenName
+                }
 
                 // The Bluetooth pairing card, asked by isla-system's agent
                 // (services/bluetooth/Pairing) on the monitor that had the
                 // focus; whatever it covers comes back after the answer.
                 PairingView {
-                    screenName: win.modelData.name
+                    screenName: win.screenName
                 }
             }
         }
@@ -377,6 +389,12 @@ PanelWindow {
             height: shape.bodyHeight
             radius: shape.radius
         }
+    }
+
+    // Annotate's blank pointer over the whole window (AnnotateView), a
+    // child of the window from the start.
+    IslandBlank {
+        active: annotate.blanking
     }
 
     DeckFocus {

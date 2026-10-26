@@ -9,11 +9,13 @@ import Quickshell
 // QML_IMPORT_PATH lacks isla-native still loads, the picker offers no
 // shaders and a layer shows the still (a poster, or the image picked
 // before). A component that failed to load never reaches a Loader (`ok`
-// first).
+// first). The component is the singleton's child: a parentless one is
+// JavaScript's, which the garbage collector deletes once no script holds
+// it, and a layer made later (a monitor plugged in) would find none.
 Singleton {
     id: root
 
-    readonly property Component effect: Qt.createComponent(Qt.resolvedUrl("NativeShader.qml"), Component.PreferSynchronous)
+    readonly property Component effect: Qt.createComponent(Qt.resolvedUrl("NativeShader.qml"), Component.PreferSynchronous, root)
     readonly property bool ok: effect !== null && effect.status === Component.Ready
 
     Component.onCompleted: {

@@ -27,10 +27,15 @@ Activity {
     property int baseWidth
     property int baseHeight
     property int minWidth
-    readonly property real factor: Math.max(minWidth / baseWidth, output.height / 1440)
+    readonly property real factor: Math.max(minWidth / baseWidth, outputHeight / 1440)
+    // The monitor's name and size, kept as they were once it goes away
+    // (each reads itself), until the island under this view goes too.
+    readonly property string outputName: output ? output.name : outputName
+    readonly property int outputWidth: output ? output.width : outputWidth
+    readonly property int outputHeight: output ? output.height : outputHeight
     // The monitor in the island's pixels.
-    readonly property real roomWidth: output.width / Theme.ui
-    readonly property real roomHeight: output.height / Theme.ui
+    readonly property real roomWidth: outputWidth / Theme.ui
+    readonly property real roomHeight: outputHeight / Theme.ui
     // Keeps the page's square corners inside the rounded bottom corners
     // (an inset of at least radius * (1 - 1/sqrt 2)).
     readonly property int inset: 10
@@ -56,9 +61,9 @@ Activity {
     keyboard: true
     canKeepOpen: true
     radius: 28
-    wanted: app.screen === output.name && app.pendingFile === null
+    wanted: app.screen === outputName && app.pendingFile === null
     // Still open behind the desktop's file dialog: stays kept open.
-    opened: app.screen === output.name
+    opened: app.screen === outputName
     implicitWidth: fitWidth + railWidth
     // Taller in step; past the monitor's limit the page scrolls vertically
     // inside the app, as it always does.
@@ -94,7 +99,7 @@ Activity {
     // monitor's hidden frame loads the page at startup, so notifications
     // arrive before the first open. It waits for the injected style and
     // script, or the page would load without them.
-    readonly property bool preload: app.running && app.sourcesLoaded && output.name === IslaState.primaryScreen
+    readonly property bool preload: app.running && app.sourcesLoaded && outputName === IslaState.primaryScreen
     onPreloadChanged: if (preload && app.view === null) app.attach(frameItem)
     Component.onCompleted: if (preload && app.view === null) app.attach(frameItem)
 

@@ -31,7 +31,7 @@ Flow {
     // native/WordFill.qml imports Isla.Playback, so it is compiled by URL: this file
     // loads without the module (the lyrics then say they are unavailable,
     // and no word line is ever made).
-    readonly property Component wordFill: Qt.createComponent(Qt.resolvedUrl("native/WordFill.qml"), Component.PreferSynchronous)
+    readonly property Component wordFill: Qt.createComponent(Qt.resolvedUrl("native/WordFill.qml"), Component.PreferSynchronous, line)
 
     TextMetrics {
         id: space

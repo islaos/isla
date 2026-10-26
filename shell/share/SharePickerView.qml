@@ -169,9 +169,10 @@ Activity {
                 ScreenTile {
                     factor: view.factor
                     active: view.wanted
-                    live: modelData.name !== view.screenName
+                    // A screen that went away, a moment before its tile.
+                    live: !!modelData && modelData.name !== view.screenName
                     selected: view.selected === index
-                    anchors.bottom: parent.bottom
+                    anchors.bottom: parent ? parent.bottom : undefined
                     onPicked: view.selected = index
                     onShared: view.share()
                 }

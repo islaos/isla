@@ -16,11 +16,16 @@ Activity {
     id: activity
 
     required property ShellScreen output
+    // The monitor's name and size, kept as they were once it goes away
+    // (each reads itself), until the island under this view goes too.
+    readonly property string outputName: output ? output.name : outputName
+    readonly property int outputWidth: output ? output.width : outputWidth
+    readonly property int outputHeight: output ? output.height : outputHeight
 
     readonly property int baseWidth: 1040
     readonly property int baseHeight: 680
     // Like FilesView: the monitor's height (never below 0.85), still fitting it under the interface size (Theme.ui).
-    property real factor: Math.min(Math.max(0.85, output.height / 1440), output.width * 0.9 / Theme.ui / baseWidth, output.height * 0.85 / Theme.ui / baseHeight)
+    property real factor: Math.min(Math.max(0.85, outputHeight / 1440), outputWidth * 0.9 / Theme.ui / baseWidth, outputHeight * 0.85 / Theme.ui / baseHeight)
 
     readonly property ViewState view: ViewState {
         onToastRequested: (text, actionLabel, action) => overlays.toast(text, actionLabel, action)
@@ -45,7 +50,7 @@ Activity {
     keyboard: true
     canKeepOpen: true
     radius: 28
-    wanted: IslaState.calendarScreen === output.name
+    wanted: IslaState.calendarScreen === outputName
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: IslaState.closeCalendar()
@@ -80,7 +85,7 @@ Activity {
     // IslaState.calendarRequest: { day, mode, eventId, compose, search }, read once.
     function takeRequest() {
         const r = IslaState.calendarRequest;
-        if (!shown || !r || IslaState.calendarScreen !== output.name)
+        if (!shown || !r || IslaState.calendarScreen !== outputName)
             return;
         IslaState.calendarRequest = null;
         if (r.mode)
@@ -203,7 +208,7 @@ Activity {
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.view = activity.view;
-            item.screen = activity.output.name;
+            item.screen = activity.outputName;
         }
     }
 }

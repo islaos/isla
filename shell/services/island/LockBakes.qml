@@ -25,18 +25,23 @@ Scope {
             id: one
 
             required property ShellScreen modelData
-            readonly property string wallpaper: LockWallpaper.pathFor(modelData.name)
-            readonly property string key: [modelData.name, wallpaper, modelData.width, modelData.height].join(" ")
+            // Kept as they were once the monitor goes (each reads itself),
+            // until Variants deletes this delegate.
+            readonly property string name: modelData ? modelData.name : name
+            readonly property int width: modelData ? modelData.width : width
+            readonly property int height: modelData ? modelData.height : height
+            readonly property string wallpaper: LockWallpaper.pathFor(name)
+            readonly property string key: [name, wallpaper, width, height].join(" ")
             property bool again: false
 
             function bake() {
-                if (root.baker.length === 0 || wallpaper === "" || modelData.width <= 0)
+                if (root.baker.length === 0 || wallpaper === "" || width <= 0)
                     return;
                 if (baking.running) {
                     again = true;
                     return;
                 }
-                baking.command = root.baker.concat([modelData.name, wallpaper, String(modelData.width), String(modelData.height)]);
+                baking.command = root.baker.concat([name, wallpaper, String(width), String(height)]);
                 baking.running = true;
             }
 
@@ -48,7 +53,7 @@ Scope {
 
                 onExited: code => {
                     if (code !== 0)
-                        console.warn("isla: no lock backdrop for", one.modelData.name);
+                        console.warn("isla: no lock backdrop for", one.name);
                     if (one.again) {
                         one.again = false;
                         one.bake();

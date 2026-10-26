@@ -25,7 +25,11 @@ PanelWindow {
 
     required property ShellScreen modelData
 
-    readonly property string output: modelData.name
+    // The output's name and size, kept as they were once it goes away
+    // (each reads itself), until Variants deletes this layer.
+    readonly property string output: modelData ? modelData.name : output
+    readonly property int outputWidth: modelData ? modelData.width : outputWidth
+    readonly property int outputHeight: modelData ? modelData.height : outputHeight
     readonly property string path: Wallpaper.pathFor(output)
     readonly property var motion: Wallpaper.motionFor(output)
     // A shader or a video the module can draw, else the still (its
@@ -53,7 +57,7 @@ PanelWindow {
     // The window has the output's size: until then (0x0, then a default
     // while it maps) nothing decodes, since an empty size would decode the
     // file at full resolution and every step would decode it again.
-    readonly property bool sized: width > 0 && Math.abs(width - modelData.width) < 1 && Math.abs(height - modelData.height) < 1
+    readonly property bool sized: width > 0 && Math.abs(width - outputWidth) < 1 && Math.abs(height - outputHeight) < 1
     // The slot on screen, 0 or 1.
     property int front: 0
     readonly property var slots: [zero, one]

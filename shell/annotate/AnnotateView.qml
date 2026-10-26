@@ -21,6 +21,15 @@ Activity {
     required property string screenName
     readonly property bool here: Annotate.screen === screenName
     readonly property bool unavailable: here && Annotate.phase === "unavailable"
+    // While the screen is being copied the pointer is blank over the
+    // whole island window, the toolbar not yet on screen included (the
+    // first copy comes before it shows), and the island, though
+    // invisible, takes no click. The window holds that IslandBlank
+    // itself (IslaWindow): a `parent` bound to QsWindow.contentItem
+    // changes while Qt hands the window down the tree, which leaves the
+    // MouseArea a window reference too many, freed with the window and
+    // read again when the monitor goes.
+    readonly property bool blanking: here && Annotate.islandHidden
 
     name: "annotate"
     priority: 104
@@ -36,7 +45,7 @@ Activity {
         target: view.QsWindow.contentItem
         property: "opacity"
         value: 0
-        when: view.here && Annotate.islandHidden
+        when: view.blanking
         restoreMode: Binding.RestoreBindingOrValue
     }
 
@@ -53,15 +62,6 @@ Activity {
         }
     }
 
-    // While the screen is being copied the pointer is blank over the
-    // whole island window, the toolbar not yet on screen included (the
-    // first copy comes before it shows), and the island, though
-    // invisible, takes no click.
-    IslandBlank {
-        parent: view.QsWindow.contentItem
-        active: view.here && Annotate.islandHidden
-    }
-
     // On the island body, over every activity, not in this one: the first
     // copy runs while this view is still hidden, and so disabled, and a
     // click there would reach the pager.
@@ -69,7 +69,7 @@ Activity {
         parent: view.parent
         anchors.fill: parent
         z: 1
-        visible: view.here && Annotate.islandHidden
+        visible: view.blanking
         acceptedButtons: Qt.AllButtons
     }
 

@@ -13,7 +13,7 @@ QtObject {
     property var tokens: ({})
     property int duration: 360
 
-    readonly property Component type: Qt.createComponent(Qt.resolvedUrl("fade/NativeFade.qml"), Component.PreferSynchronous)
+    readonly property Component type: Qt.createComponent(Qt.resolvedUrl("fade/NativeFade.qml"), Component.PreferSynchronous, crossfade)
     property QtObject fade: null
 
     // Every token of the map the target has, at once.

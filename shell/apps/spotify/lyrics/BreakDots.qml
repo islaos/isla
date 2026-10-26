@@ -24,7 +24,7 @@ Row {
     // this file loads without the module (no dot shows then). Only a ready
     // component may be the delegate: a Repeater incubating one that failed
     // crashes Quickshell.
-    readonly property Component dot: Qt.createComponent(Qt.resolvedUrl("native/BreakDot.qml"), Component.PreferSynchronous)
+    readonly property Component dot: Qt.createComponent(Qt.resolvedUrl("native/BreakDot.qml"), Component.PreferSynchronous, dots)
 
     spacing: size
 

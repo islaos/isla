@@ -325,6 +325,33 @@ longest stalls left, about 5 ms each; at 2 ms the longest of its parsing
 turns dropped to about 3 ms, and the longest stall going to that folder from about
 50 ms on main to 6 to 12 ms (`tools/perf/files-stall.sh`).
 
+**An item reparented into its window by a binding keeps that window
+after it goes (Qt 6.11.2, Quickshell 0.3.1).** With
+`parent: x.QsWindow.contentItem` inside a PanelWindow, the binding runs
+while Qt's `QQuickItemPrivate::refWindow()` is still handing the new
+window down the content item's `childItems` (the attached `QsWindow`
+signals `windowChanged` from inside it). `setParentItem` appends the item
+to that list, the loop reaches it, and it is counted twice
+(`windowRefCount` 2). When the monitor goes, Quickshell's
+`deleteWindow(false)` drops the content item's window, which takes one
+count away, and the `QQuickWindow` is freed. The item still points at
+it, and its destructor's `derefWindow()` segfaults when Variants deletes
+the delegate. So never bind `parent` to `QsWindow.contentItem` or
+`QsWindow.window`: declare the item as a child of the PanelWindow
+itself, as IslaWindow does Annotate's `IslandBlank`. The PR that closed
+#61 has a 30-line repro on stock Quickshell.
+
+**A component from `Qt.createComponent` with no parent can be deleted
+while a property still holds it.** It belongs to JavaScript, and V4's
+collector deletes a parentless JavaScript-owned object once no script
+value references it. A QML property holding it does not count, and
+reads null afterwards without notifying (so `ok` bindings on it stay
+true). VideoKit's `video` went this way once a shader and then a video
+were picked, and the next video layer (a monitor plugged in again) found
+no component. Pass the singleton as the third argument
+(`Qt.createComponent(url, Component.PreferSynchronous, root)`), as
+ShaderKit and VideoKit do: an object with a parent is never collected.
+
 ## The pin
 
 Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the

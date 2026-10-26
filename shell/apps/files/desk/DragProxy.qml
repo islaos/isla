@@ -22,7 +22,7 @@ Rectangle {
     // a screen sits right above, where the pointer can go on past it.
     readonly property real edgeInset: 6
     readonly property var output: desk.output
-    readonly property bool screenAbove: Quickshell.screens.some(s => s.y + s.height === output.y && s.x < output.x + output.width && s.x + s.width > output.x)
+    readonly property bool screenAbove: !!output && Quickshell.screens.some(s => s.y + s.height === output.y && s.x < output.x + output.width && s.x + s.width > output.x)
     readonly property bool pastEdge: x + 14 < edgeInset || x + 14 > desk.width - edgeInset || y + 14 > desk.height - edgeInset || (screenAbove && y + 14 < edgeInset)
 
     visible: desk.dnd.active && !desk.dnd.outside

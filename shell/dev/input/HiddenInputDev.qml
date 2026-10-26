@@ -27,11 +27,16 @@ IpcHandler {
     function load() {
         if (probe !== null || blind !== "")
             return;
-        const c = Qt.createComponent(Qt.resolvedUrl("Probe.qml"), Component.PreferSynchronous);
+        const c = Qt.createComponent(Qt.resolvedUrl("Probe.qml"), Component.PreferSynchronous, dev);
         if (c.status === Component.Ready)
             probe = c.createObject(dev);
         else
             blind = c.errorString().trim() || "Isla.Probe did not load";
+        // A failed load stays failed: no retry, each with a component of its own.
+        if (probe === null) {
+            blind = blind || "Isla.Probe could not be created";
+            c.destroy();
+        }
     }
 
     function stage(deck) {

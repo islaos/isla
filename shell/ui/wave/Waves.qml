@@ -12,8 +12,8 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property Component oscillator: Qt.createComponent(Qt.resolvedUrl("NativeOscillator.qml"), Component.PreferSynchronous)
-    readonly property Component cycle: Qt.createComponent(Qt.resolvedUrl("NativeCycle.qml"), Component.PreferSynchronous)
+    readonly property Component oscillator: Qt.createComponent(Qt.resolvedUrl("NativeOscillator.qml"), Component.PreferSynchronous, root)
+    readonly property Component cycle: Qt.createComponent(Qt.resolvedUrl("NativeCycle.qml"), Component.PreferSynchronous, root)
     readonly property bool ok: oscillator !== null && oscillator.status === Component.Ready && cycle !== null && cycle.status === Component.Ready
 
     // An Oscillator writing into `target`'s `property` with `props`, owned

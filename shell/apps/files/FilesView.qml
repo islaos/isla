@@ -25,13 +25,18 @@ Activity {
     id: view
 
     required property ShellScreen output
+    // The monitor's name and size, kept as they were once it goes away
+    // (each reads itself), until the island under this view goes too.
+    readonly property string outputName: output ? output.name : outputName
+    readonly property int outputWidth: output ? output.width : outputWidth
+    readonly property int outputHeight: output ? output.height : outputHeight
 
     readonly property int baseWidth: 1040
     readonly property int baseHeight: 680
     // Writable so the dev harness can try other monitor sizes. The island
     // scales it by the interface size (Theme.ui); it still fits the
     // monitor then.
-    property real factor: Math.min(Math.max(0.85, output.height / 1440), output.width * 0.9 / Theme.ui / baseWidth, output.height * 0.85 / Theme.ui / baseHeight)
+    property real factor: Math.min(Math.max(0.85, outputHeight / 1440), outputWidth * 0.9 / Theme.ui / baseWidth, outputHeight * 0.85 / Theme.ui / baseHeight)
     readonly property int sidebarWidth: Math.round(200 * Math.min(1, factor))
     readonly property int shelfWidth: Math.round(300 * Math.min(1, factor))
 
@@ -98,7 +103,7 @@ Activity {
         picking: view.pick.picking
     }
     readonly property DeskPick pick: DeskPick {
-        screen: view.output.name
+        screen: view.outputName
         folder: view.folder
         selection: view.selection
         history: view.history
@@ -128,7 +133,7 @@ Activity {
     keyboard: true
     canKeepOpen: true
     radius: 28
-    wanted: IslaState.filesScreen === output.name
+    wanted: IslaState.filesScreen === outputName
     implicitWidth: Math.round(baseWidth * factor)
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: IslaState.closeFiles()
@@ -160,7 +165,7 @@ Activity {
         if (pick.picking && pick.begin())
             return true;
         const request = Files.showing;
-        if (!request || request.screen !== output.name)
+        if (!request || request.screen !== outputName)
             return false;
         Files.showing = null;
         history.show(request);

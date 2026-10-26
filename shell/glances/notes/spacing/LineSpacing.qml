@@ -19,8 +19,8 @@ Singleton {
     function load() {
         if (line !== null)
             return;
-        line = Qt.createComponent(Qt.resolvedUrl("NoteLineHeight.qml"), Component.PreferSynchronous);
-        raw = Qt.createComponent(Qt.resolvedUrl("NoteRawText.qml"), Component.PreferSynchronous);
+        line = Qt.createComponent(Qt.resolvedUrl("NoteLineHeight.qml"), Component.PreferSynchronous, root);
+        raw = Qt.createComponent(Qt.resolvedUrl("NoteRawText.qml"), Component.PreferSynchronous, root);
         if (ok)
             return;
         const bad = line.status !== Component.Ready ? line : raw;

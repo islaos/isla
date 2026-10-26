@@ -10,7 +10,7 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property Component graph: Qt.createComponent(Qt.resolvedUrl("../graph/LiveGraph.qml"), Component.PreferSynchronous)
+    readonly property Component graph: Qt.createComponent(Qt.resolvedUrl("../graph/LiveGraph.qml"), Component.PreferSynchronous, root)
     readonly property bool ok: graph !== null && graph.status === Component.Ready
 
     Component.onCompleted: {

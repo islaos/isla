@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services.core
 import qs.services.island
+import qs.services.state
 import qs.services.tools
 import "../text/names.js" as Names
 
@@ -27,10 +28,22 @@ Singleton {
     // "stopping" (saving).
     property string phase: "idle"
     readonly property bool recording: phase === "recording" || phase === "stopping"
-    // While recording: { file, monitor, region, mic, started (ms) }.
+    // While recording: { file, monitor, region, audio, started (ms) }.
     property var info: null
-    // "DP-2, with mic", "Region on DP-2".
-    readonly property string line: info ? (info.region ? "Region on " + Names.isolate(info.monitor, "a monitor") : Names.safe(info.monitor, "Monitor")) + (info.mic ? ", with mic" : "") : ""
+    // The audio a recording takes: "none", "mic" (the default input),
+    // "system" (the default output) or "both" mixed. `audio` is the
+    // remembered one (state.json's recordAudio, "system" by default),
+    // which the keys record with; a choice in the launcher keeps it.
+    readonly property var audios: ["none", "mic", "system", "both"]
+    readonly property string audio: audios.includes(IslaState.saved.recordAudio) ? IslaState.saved.recordAudio : "system"
+    readonly property var audioWords: ({
+            none: "",
+            mic: ", with mic",
+            system: ", with system audio",
+            both: ", with system audio and mic"
+        })
+    // "DP-2, with system audio", "Region on DP-2, with mic".
+    readonly property string line: info ? (info.region ? "Region on " + Names.isolate(info.monitor, "a monitor") : Names.safe(info.monitor, "Monitor")) + (audioWords[info.audio] ?? "") : ""
 
     function attach() {
         cmd.run("bash \"$1\" status", [script], (code, out) => {
@@ -41,16 +54,26 @@ Singleton {
     }
 
     // `kind` "region" (the selection first) or "monitor" (the focused
-    // one); false while a recording runs or starts, or another screen tool
-    // runs.
-    function start(kind, mic) {
+    // one), `audio` one of audios or "last" (the remembered one; anything
+    // else is none); false while a recording runs or starts, or another
+    // screen tool runs.
+    function start(kind, audio) {
         if (phase !== "idle")
             return false;
+        const sound = audio === "last" ? root.audio : audios.includes(audio) ? audio : "none";
         phase = "starting";
-        if (ToolRun.start("record", () => begin(kind, mic)))
+        if (ToolRun.start("record", () => begin(kind, sound)))
             return true;
         phase = "idle";
         return false;
+    }
+
+    // A start the user chose the audio for: that audio is remembered for
+    // the keys once it starts.
+    function choose(kind, audio) {
+        if (!start(kind, audio) || !audios.includes(audio) || audio === root.audio)
+            return;
+        IslaState.file.batch(() => IslaState.setIslandPref("recordAudio", audio));
     }
 
     function stop() {
@@ -61,21 +84,21 @@ Singleton {
     }
 
     // A key's toggle: stops the recording, else starts `kind`.
-    function toggle(kind, mic) {
+    function toggle(kind, audio) {
         if (recording)
             stop();
         else
-            start(kind, mic);
+            start(kind, audio);
     }
 
-    function begin(kind, mic) {
+    function begin(kind, audio) {
         if (kind === "region") {
             phase = "picking";
             cmd.run("bash \"$1\" pick", [script], (code, out) => {
                 ToolRun.finish();
                 const parts = out.trim().split(" ");
                 if (code === 0 && parts[0])
-                    launch(parts[0], parts[1] || "", mic);
+                    launch(parts[0], parts[1] || "", audio);
                 else
                     fail(code === 10 ? "" : "Could not select a region");
             });
@@ -85,15 +108,15 @@ Singleton {
             ToolRun.finish();
             const name = out.trim();
             if (name)
-                launch(name, name, mic);
+                launch(name, name, audio);
             else
                 fail("No monitor to record");
         });
     }
 
-    function launch(target, monitor, mic) {
+    function launch(target, monitor, audio) {
         phase = "starting";
-        cmd.run("bash \"$1\" start \"$2\" \"$3\" \"$4\"", [script, target, monitor, mic ? "1" : "0"], (code, out) => {
+        cmd.run("bash \"$1\" start \"$2\" \"$3\" \"$4\"", [script, target, monitor, audio], (code, out) => {
             const s = parse(out);
             if (code === 0 && s && s.state === "recording") {
                 follow(s);
@@ -112,11 +135,12 @@ Singleton {
     // rest). The resting pill's danger dot (InUseDots) covers the rest: a
     // swipe back to Home, an island busy now, a monitor plugged in later.
     function follow(s) {
+        // A recording an older record.sh started says `mic` instead.
         info = {
             file: s.file,
             monitor: s.monitor,
             region: s.region,
-            mic: s.mic,
+            audio: audios.includes(s.audio) ? s.audio : s.mic ? "mic" : "none",
             started: s.started
         };
         phase = "recording";

@@ -80,7 +80,9 @@ QtObject {
     ]
     // The Scratchpad opens its card; the recorder's results start a
     // recording (after the launcher has left the screen, Recorder), or
-    // are one Stop recording while one runs.
+    // are one Stop recording while one runs: per kind, one with the
+    // remembered audio (the keys'), then one per other audio, which the
+    // keys then keep.
     readonly property var notes: [
         {
             title: "Scratchpad",
@@ -90,6 +92,19 @@ QtObject {
             act: screen => NotesActions.open(Decks.deck(screen))
         }
     ]
+    // An audio choice in a result's title, and the words it answers to.
+    readonly property var audioTitles: ({
+            none: " without sound",
+            mic: " with the microphone",
+            system: " with system audio",
+            both: " with system audio and the microphone"
+        })
+    readonly property var audioWords: ({
+            none: " silent mute",
+            mic: " microphone mic voice sound",
+            system: " system audio sound desktop speakers",
+            both: " system audio sound desktop speakers microphone mic voice"
+        })
     readonly property var recorder: Recorder.recording ? [
         {
             title: "Stop recording",
@@ -101,7 +116,7 @@ QtObject {
                 Recorder.stop();
             }
         }
-    ] : [record("Record the screen", "The focused monitor (Super+Alt+R)", "monitor", false), record("Record the screen with the microphone", "The focused monitor, with sound", "monitor", true), record("Record a region", "Drag a region or click a window (Super+Shift+R)", "region", false), record("Record a region with the microphone", "Drag a region or click a window, with sound", "region", true)]
+    ] : records("monitor", "Record the screen", "The focused monitor", "Super+Alt+R").concat(records("region", "Record a region", "Drag a region or click a window", "Super+Shift+R"))
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
     // tiles (Night light, Wi-Fi, ...): Power mode steps through three
@@ -136,13 +151,19 @@ QtObject {
         };
     }
 
-    function record(title, sub, kind, mic) {
+    function records(kind, title, place, key) {
+        const kept = Recorder.audio;
+        const others = Recorder.audios.filter(a => a !== kept).map(a => record(title + audioTitles[a], place + "; the record keys keep this audio", kind, a, () => Recorder.choose(kind, a)));
+        return [record(title, place + Recorder.audioWords[kept] + " (" + key + ")", kind, kept, () => Recorder.start(kind, "last"))].concat(others);
+    }
+
+    function record(title, sub, kind, audio, act) {
         return {
             title: title,
             sub: sub,
             glyph: Theme.glyph.recordCircle,
-            words: "record recording screen video capture screencast" + (mic ? " microphone mic voice sound" : "") + (kind === "region" ? " region area window" : " monitor"),
-            act: () => Recorder.start(kind, mic)
+            words: "record recording screen video capture screencast" + audioWords[audio] + (kind === "region" ? " region area window" : " monitor"),
+            act: act
         };
     }
 

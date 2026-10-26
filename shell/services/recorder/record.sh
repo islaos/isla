@@ -4,9 +4,11 @@
 # Usage:
 #   record.sh pick                 a region, "WxH+X+Y MONITOR" (10: cancelled)
 #   record.sh focused              the focused monitor's name
-#   record.sh start TARGET MONITOR MIC
-#                                  TARGET is a monitor name or WxH+X+Y, MIC 1
-#                                  or 0; prints the state once it records
+#   record.sh start TARGET MONITOR AUDIO
+#                                  TARGET is a monitor name or WxH+X+Y, AUDIO
+#                                  none, mic, system or both (1 and 0, the
+#                                  old MIC flag, read as mic and none);
+#                                  prints the state once it records
 #                                  (11: failed to start, 12: one runs)
 #   record.sh stop                 SIGINT to the recording, then waits for it
 #                                  to save; prints the final state
@@ -19,7 +21,11 @@
 # (held by the runner and the recorder as long as either lives), `log`
 # (the recorder's output) and `state.json`: { state: "recording", "saved",
 # "ended" (stopped by itself, a file kept) or "failed", file, monitor,
-# region, mic, started, ended, error }.
+# region, audio, started, ended, error }.
+#
+# Audio is one track: the default input (mic), the default output (system:
+# what the speakers play), or both mixed (gpu-screen-recorder's
+# "default_output|default_input").
 #
 # The runner lives outside the island: a transient user unit when a user
 # manager runs (systemd-run, so restarting quickshell.service leaves it),
@@ -41,10 +47,10 @@ state() {
 # write STATE [ERROR]: the state file, atomically, from the run's fields.
 write() {
   jq -n --arg state "$1" --arg error "${2:-}" --arg file "$file" --arg monitor "$monitor" \
-    --argjson region "$region" --argjson mic "$mic" --argjson started "$started" \
+    --argjson region "$region" --arg audio "$audio" --argjson started "$started" \
     --argjson ended "$(date +%s%3N)" \
     '{state: $state, file: $file, monitor: $monitor, region: ($region == 1),
-      mic: ($mic == 1), started: $started, ended: $ended, error: $error}' \
+      audio: $audio, started: $started, ended: $ended, error: $error}' \
     >"$dir/state.json.tmp" && mv -f "$dir/state.json.tmp" "$dir/state.json"
 }
 
@@ -72,8 +78,19 @@ focused() {
   monitors | jq -r '.[] | select(.focused) | .name'
 }
 
+# audio_choice NAME: the audio choice, the old MIC flag read as one;
+# anything else is none.
+audio_choice() {
+  case $1 in
+  mic | 1) echo mic ;;
+  system | both) echo "$1" ;;
+  *) echo none ;;
+  esac
+}
+
 start() {
-  local target=$1 monitor=$2 mic=$3 out file unit env=()
+  local target=$1 monitor=$2 audio out file unit env=()
+  audio=$(audio_choice "$3")
   mkdir -p "$dir" || exit 11
   locked && exit 12
   out="${XDG_VIDEOS_DIR:-$HOME/Videos}/Isla"
@@ -87,9 +104,9 @@ start() {
     done
     unit="isla-recorder-$(date +%s)"
     systemd-run --user --quiet --collect --unit="$unit" -p KillSignal=SIGINT -p TimeoutStopSec=20 \
-      "${env[@]}" bash "$self" run "$target" "$monitor" "$mic" "$file" >/dev/null 2>&1 || exit 11
+      "${env[@]}" bash "$self" run "$target" "$monitor" "$audio" "$file" >/dev/null 2>&1 || exit 11
   else
-    setsid -f bash "$self" run "$target" "$monitor" "$mic" "$file" </dev/null >/dev/null 2>&1 || exit 11
+    setsid -f bash "$self" run "$target" "$monitor" "$audio" "$file" </dev/null >/dev/null 2>&1 || exit 11
   fi
   # The runner writes its state once the recorder is started.
   for _ in $(seq 50); do
@@ -109,7 +126,7 @@ start() {
 # SIGINT to the whole unit) reaches both.
 run() {
   local target=$1 gsr=gpu-screen-recorder child="" args
-  monitor=$2 mic=$3 file=$4 region=0 started=$(date +%s%3N)
+  monitor=$2 audio=$3 file=$4 region=0 started=$(date +%s%3N)
   exec 9>"$dir/lock"
   flock -n 9 || exit 12
   rm -f "$dir/stopping"
@@ -121,7 +138,11 @@ run() {
     args=(-w "$target")
   fi
   args+=(-f 60 -c mp4 -cursor yes -o "$file")
-  [ "$mic" = 1 ] && args+=(-a default_input)
+  case $audio in
+  mic) args+=(-a default_input) ;;
+  system) args+=(-a default_output) ;;
+  both) args+=(-a "default_output|default_input") ;;
+  esac
   [ -n "${ISLA_SANDBOX_OWNED:-}" ] && [ -n "${ISLA_GSR:-}" ] && gsr=$ISLA_GSR
   trap ': >"$dir/stopping"; [ -n "$child" ] && kill -INT "$child" 2>/dev/null' INT TERM HUP
   "$gsr" "${args[@]}" >"$dir/log" 2>&1 &

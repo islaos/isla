@@ -298,9 +298,10 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Record the screen; Record the screen with the microphone; Record a region; Record a region with the microphone|the recorder's launcher results; lines "The focused monitor (Super+Alt+R)", "The focused monitor, with sound", "Drag a region or click a window (Super+Shift+R)", "Drag a region or click a window, with sound"|
+|Record the screen; Record a region|the recorder's launcher results with the remembered audio (the record keys'); lines "The focused monitor, with system audio (Super+Alt+R)", "Drag a region or click a window, with system audio (Super+Shift+R)" (no audio words without sound)|
+|Record the screen with system audio; with the microphone; with system audio and the microphone; without sound (and the same for Record a region)|the launcher's results for the other audio choices, line "The focused monitor; the record keys keep this audio" (or "Drag a region or click a window; ..."): the choice becomes the remembered one. System audio is what the speakers play|
 |Stop recording, Saves it to Videos/Isla|the one recorder result while a recording runs; Stop recording is also the row's button|
-|{elapsed}, {monitor}, with mic; Region on {monitor}; Saving|the recorder's live row: "02:14 DP-2, with mic"; Saving while the file is finalized|
+|{elapsed}, {monitor}, with mic; with system audio; with system audio and mic; Region on {monitor}; Saving|the recorder's live row and its quick actions' head: "02:14 DP-2, with system audio"; Saving while the file is finalized|
 |Stop and save|the recorder glance's quick action|
 |Recording saved; Show in Files, Copy path|the toast once the file is saved, in ~/Videos/Isla as "Recording {date} at {time}.mp4"|
 |Recording stopped early|the toast when the recorder ended by itself (a full disk, a monitor gone, a crash) with frames on disk: the file is kept, with Show in Files and Copy path|

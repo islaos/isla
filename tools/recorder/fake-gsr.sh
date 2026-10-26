@@ -3,10 +3,13 @@
 #
 # Usage: ISLA_GSR=tools/recorder/fake-gsr.sh (record.sh honours it only
 # inside a sandbox), then gpu-screen-recorder's arguments: -w MONITOR or
-# -w region -region WxH+X+Y, -a SOURCE (a 440 Hz tone stands for the
-# microphone), -f FPS, -o FILE; the rest is ignored. A monitor's size
-# comes from the sandbox's hyprctl. SIGINT ends it as it ends
-# gpu-screen-recorder: the file is finalized and playable.
+# -w region -region WxH+X+Y, -a SOURCE (default_input, default_output or
+# both joined by "|"; a 440 Hz tone stands for the microphone, 660 Hz for
+# the system's output, both mixed into one track), -f FPS, -o FILE; the
+# rest is ignored. The audio asked for is written in the file's comment
+# tag ("isla-fake-gsr audio=default_output"), for ffprobe to check. A
+# monitor's size comes from the sandbox's hyprctl. SIGINT ends it as it
+# ends gpu-screen-recorder: the file is finalized and playable.
 # To stay out of the island's way it runs under nice 19 at 30 fps at
 # most, drawing a small pattern that the GPU scales to the asked size;
 # without VAAPI it encodes with x264 at 1280 wide at most.
@@ -15,14 +18,14 @@
 # host may lack); ISLA_FAKE_GSR_FAIL=1 fails at start, as a recorder
 # without an encoder.
 set -u
-target="" region="" out="" fps=60 audio=0
+target="" region="" out="" fps=60 audio=""
 while [ $# -gt 0 ]; do
   case $1 in
   -w) target=$2 && shift ;;
   -region) region=$2 && shift ;;
   -o) out=$2 && shift ;;
   -f) fps=$2 && shift ;;
-  -a) audio=1 && shift ;;
+  -a) audio=$2 && shift ;;
   -*) [ $# -gt 1 ] && shift ;;
   esac
   shift
@@ -44,9 +47,18 @@ w=$((w / 2 * 2)) h=$((h / 2 * 2))
 ffmpeg=(nice -n 19 "${ISLA_FAKE_GSR_FFMPEG:-ffmpeg}")
 [ -n "${ISLA_FAKE_GSR_LIBVA:-}" ] && export LIBVA_DRIVERS_PATH=$ISLA_FAKE_GSR_LIBVA LIBVA_DRIVER_NAME=iHD
 input=(-hide_banner -nostdin -loglevel error -re -f lavfi -i "testsrc2=size=320x180:rate=$fps")
-[ "$audio" = 1 ] && input+=(-f lavfi -i "sine=frequency=440:sample_rate=48000")
-sound=()
-[ "$audio" = 1 ] && sound=(-c:a aac -b:a 128k)
+tones=()
+[[ "|$audio|" == *"|default_input|"* ]] && tones+=(440)
+[[ "|$audio|" == *"|default_output|"* ]] && tones+=(660)
+for t in "${tones[@]}"; do
+  input+=(-f lavfi -i "sine=frequency=$t:sample_rate=48000")
+done
+sound=(-metadata "comment=isla-fake-gsr audio=${audio:-none}")
+if [ "${#tones[@]}" = 2 ]; then
+  sound+=(-filter_complex "[1:a][2:a]amix=inputs=2[a]" -map 0:v -map "[a]" -c:a aac -b:a 128k)
+elif [ "${#tones[@]}" = 1 ]; then
+  sound+=(-c:a aac -b:a 128k)
+fi
 if [ -e /dev/dri/renderD128 ] &&
   "${ffmpeg[@]}" -hide_banner -loglevel quiet -vaapi_device /dev/dri/renderD128 -f lavfi -i "testsrc2=size=64x64" \
     -frames:v 1 -vf format=nv12,hwupload -c:v h264_vaapi -f null - 2>/dev/null; then

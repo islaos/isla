@@ -115,4 +115,7 @@ JsonAdapter {
     // The resting pill's in-use dots (microphone, camera, screen share);
     // the Settings app's "Show in-use dots on the pill" switch.
     property bool inUseDots: true
+    // The audio the record keys record with (services/recorder/Recorder):
+    // "none", "mic", "system" or "both"; a choice in the launcher keeps it.
+    property string recordAudio: "system"
 }

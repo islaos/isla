@@ -860,7 +860,10 @@ only inside a sandbox): ffmpeg, under nice 19 at 30 fps, encodes a small
 test pattern scaled to the region's or monitor's size with VAAPI on the
 iGPU's `renderD128` (the package's iHD driver, `ISLA_FAKE_GSR_LIBVA`),
 x264 at 1280 wide at most without it, and a 440 Hz tone for the
-microphone, until SIGINT finalizes the file. `--env ISLA_GSR=` tries the
+microphone (`-a default_input`), 660 Hz for system audio
+(`-a default_output`) or both mixed, until SIGINT finalizes the file;
+the audio it was asked for is in the file's comment tag (`ffprobe -v
+error -show_entries format_tags=comment FILE`). `--env ISLA_GSR=` tries the
 real recorder. Files land in the sandbox's own `$DIR/videos/Isla`
 (`XDG_VIDEOS_DIR`), never `~/Videos`. There is no user manager inside, so
 the runner starts in its own session (`setsid`) instead of a transient
@@ -869,8 +872,8 @@ unit; either way it outlives `$S restart`, and `$S stop` ends it.
 ```bash
 T=$(nix build --no-link --print-out-paths nixpkgs#gpu-screen-recorder nixpkgs#slurp nixpkgs#jq | sed 's|$|/bin|' | paste -sd:)
 isla-sandbox start ./shell --with-system-fakes --env "PATH=$T:$PATH"
-$S qs ipc call isla-recorder start monitor mic    # the focused monitor
-$S qs ipc call isla-recorder status               # recording, seconds, DP-2, ...
+$S qs ipc call isla-recorder start monitor mic    # the focused monitor; none, mic, system, both or last
+$S qs ipc call isla-recorder status               # recording, seconds, DP-2, monitor, mic, file
 $S restart                                        # the glance finds it again
 $S qs ipc call isla-recorder stop                 # "Recording saved"
 $S qs ipc call isla-recorder start region none    # then drag with $S press/move/release

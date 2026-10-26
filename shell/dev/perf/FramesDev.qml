@@ -45,6 +45,15 @@ Scope {
     IpcHandler {
         target: "isladevframes"
 
+        // The overview's open latency, before `stop`: ms from
+        // Overview.open() to each of the first `count` frames swapped
+        // after it, space separated (the first draws the card where its
+        // motion starts, the next ones its steps).
+        function lead(count: int): string {
+            const from = Overview.openedAt;
+            return root.times.filter(t => t >= from).slice(0, count).map(t => t - from).join(" ");
+        }
+
         function start(screen: string): string {
             if (!screen.includes("@") && !Decks.deck(screen)?.pos.window)
                 return "no window";

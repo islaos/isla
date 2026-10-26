@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell.Hyprland
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // Numbers of the workspaces that exist on one monitor. An accent lens rides
 // a spring to the active one and carries its own copy of the digits, so any
@@ -29,13 +30,14 @@ Item {
     implicitWidth: Math.max(1, workspaces.length) * (cell + gap) - gap
     implicitHeight: cell
 
-    Spring {
-        id: lensX
-
-        target: Math.max(0, strip.activeIndex) * (strip.cell + strip.gap)
-        response: 0.36
-        dampingFraction: 0.72
-    }
+    // The lens slides on the island's frames alone (Waves.windowSpring):
+    // a workspace switch wakes no other window.
+    readonly property var lensX: Waves.windowSpring(strip, {
+        target: Qt.binding(() => Math.max(0, strip.activeIndex) * (strip.cell + strip.gap)),
+        response: 0.36,
+        dampingFraction: 0.72,
+        window: Qt.binding(() => strip.Window.window)
+    })
 
     Row {
         spacing: strip.gap
@@ -77,19 +79,19 @@ Item {
     Rectangle {
         id: lens
 
-        x: lensX.value
+        x: strip.lensX.value
         width: strip.cell
         height: strip.cell
         radius: height / 2
         color: Theme.accent
         clip: true
-        opacity: strip.activeIndex >= 0 ? 1 : 0
 
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutCubic
-            }
+        WaveTween {
+            target: lens
+            prop: "opacity"
+            to: strip.activeIndex >= 0 ? 1 : 0
+            duration: 160
+            easing: Easing.OutCubic
         }
 
         Row {

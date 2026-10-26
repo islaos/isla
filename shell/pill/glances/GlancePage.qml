@@ -7,6 +7,7 @@ import qs.glances
 import qs.glances.kit
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // At signed distance d from the position (SPEC 4.1): slides d * travel
 // (0.6 pill widths), shrinks to 0.9, blurs up to 6 px and fades 1 - |d|.
@@ -38,27 +39,28 @@ Item {
     property bool sized: false
     readonly property bool springs: sized && row !== null && row.springSize
 
-    property Spring wSpring: Spring {
-        target: page.row ? page.row.implicitWidth : 120
-        response: 0.44
-        dampingFraction: 0.74
-        follow: !page.springs
-        window: page.Window.window
-    }
-    property Spring hSpring: Spring {
-        target: page.row ? page.row.implicitHeight : 32
-        response: 0.5
-        dampingFraction: 0.72
-        follow: !page.springs
-        window: page.Window.window
-    }
-    property Spring rSpring: Spring {
-        target: page.row ? page.row.radius : 16
-        response: 0.42
-        dampingFraction: 0.9
-        follow: !page.springs
-        window: page.Window.window
-    }
+    // Stepped by the island's frames alone (Waves.windowSpring).
+    readonly property var wSpring: Waves.windowSpring(page, {
+        target: Qt.binding(() => page.row ? page.row.implicitWidth : 120),
+        response: 0.44,
+        dampingFraction: 0.74,
+        follow: Qt.binding(() => !page.springs),
+        window: Qt.binding(() => page.Window.window)
+    })
+    readonly property var hSpring: Waves.windowSpring(page, {
+        target: Qt.binding(() => page.row ? page.row.implicitHeight : 32),
+        response: 0.5,
+        dampingFraction: 0.72,
+        follow: Qt.binding(() => !page.springs),
+        window: Qt.binding(() => page.Window.window)
+    })
+    readonly property var rSpring: Waves.windowSpring(page, {
+        target: Qt.binding(() => page.row ? page.row.radius : 16),
+        response: 0.42,
+        dampingFraction: 0.9,
+        follow: Qt.binding(() => !page.springs),
+        window: Qt.binding(() => page.Window.window)
+    })
 
     onRowChanged: {
         sized = false;

@@ -163,8 +163,27 @@ the item, which asks that window alone for one frame. A shader wallpaper
 `afterAnimating` instead would dirty the item inside the frame and ask for
 a second, empty one per step.
 
+The overlays outside the island (the workspace overview, the window
+switcher, the polkit dialog) and the scrim under them step on their own
+window too. `OverlayMotion`'s springs are `FrameSpring`s (NativeSpring's
+closed form, settle test and step cap on a `WindowClock`, through
+`shell/ui/wave/WaveSpring.qml`), and the scrim's fade, the overview
+tiles' crossfade and its cells' hover ring are `FrameTween`s (a
+Behavior's NumberAnimation, through `WaveTween.qml`). Opening the
+overview in the sandbox kept both islands and both wallpapers drawing
+through its open, about 160 frames a second each on the 240 Hz monitor
+and 42 on the 60 Hz one; now they draw none. Without Isla.Wave both fall
+back to Spring and NumberAnimation.
+
+The island's own springs (the deck's page position and Home's wake, the
+pill's size, each glance page's size, the workspace strip's lens) are
+`FrameSpring`s too, made by `Waves.windowSpring`: a workspace switch
+flashes the strip on that island and wakes no other window. In the
+sandbox it drew about 260 frames on each wallpaper and 65 on the other
+island before; now none, and only the switching island draws.
+
 What still runs on Qt's timer, and so still wakes every window while it
-runs: springs and Behaviors (a motion's length), the theme crossfade,
+runs: the island's other Behaviors (a motion's length), the theme crossfade,
 a temporary glance's draining ring (its dwell, 3 to 5 s), and these,
 which can run for minutes:
 

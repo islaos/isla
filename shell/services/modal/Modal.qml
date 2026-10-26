@@ -20,7 +20,9 @@ Singleton {
     id: root
 
     readonly property bool up: Pairing.current !== null || Session.action !== "" || Polkit.current !== null
-    // The overlay windows mapped now.
+    // The overlay windows mapped now: up or fading out (the overview's
+    // surface stays mapped while closed, empty on the background layer,
+    // and counts only while it shows or fades).
     property var mapped: []
     // Mapped, or unmapped less than `settle` ago: the compositor handles
     // the unmap (and its refocus) after the requests sent with it, so a

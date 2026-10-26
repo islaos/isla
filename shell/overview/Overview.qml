@@ -25,7 +25,10 @@ Singleton {
     property bool shown: false
     // The monitor the overlay shows on: the focused one when opened.
     property string screen: ""
-    // HyprlandMonitors at open, left to right; cleared once hidden.
+    // Every HyprlandMonitor, left to right, which lays out each monitor's
+    // card before it opens; and the same list at open, which builds the
+    // grid, cleared once hidden.
+    readonly property var arranged: Hyprland.monitors.values.slice().sort((a, b) => a.x - b.x || a.y - b.y)
     property var monitors: []
     // The output names at open: one of them going away closes it.
     property var screens: []
@@ -38,9 +41,10 @@ Singleton {
     property bool holdsKeys: false
     property var pending: null
 
-    // The overlay's QQuickWindow by monitor, for the dev frame timing
-    // (isladevframes).
+    // The overlay's QQuickWindow by monitor, and when open() last ran
+    // (Date.now()), for the dev frame timing (isladevframes).
     property var overlays: ({})
+    property double openedAt: 0
 
     function register(screenName, window) {
         overlays = Object.assign({}, overlays, {
@@ -58,11 +62,12 @@ Singleton {
     function open() {
         if (shown || Modal.up)
             return;
+        openedAt = Date.now();
         // Every window's place, read afresh: the tiles capture only once
         // it has come (WindowPlaces.ready).
         WindowPlaces.clear();
         WindowPlaces.fetch();
-        monitors = Hyprland.monitors.values.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+        monitors = arranged;
         screens = Quickshell.screens.map(s => s.name);
         const focused = Hyprland.focusedWorkspace;
         selected = focused && focused.id > 0 ? focused : null;

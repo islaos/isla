@@ -11,6 +11,9 @@ import QtQuick
 QtObject {
     id: queue
 
+    // Two at once, as before: one at a time, or turns spaced one or two
+    // frames apart, gave more late frames at 1 GHz in the sandbox (10
+    // per open against 3.4 while capturing), not fewer.
     property int slots: 2
     // Turns may start (the card's open has settled).
     property bool open: false

@@ -698,6 +698,19 @@ isla-overview.toggle:isla-overview.toggle` times the overview's open and
 close; it calls the IPC target, so the bind's own event path is cheaper
 than what it measures.
 
+The open's latency is measured inside: with `isladevframes start
+overview@DP-2` recording, `isladevframes lead 3` answers the ms from
+`Overview.open()` to each of the first three frames the overlay swapped
+(call it before `stop`). The overview's surface stays mapped while closed
+(card-sized and empty on the background layer: `hyprctl layers`), and its
+grid stays built, hidden, with nothing capturing; only the first open on
+a monitor builds it. The scrim maps afresh on every show, and again on a
+`fullscreen`, `workspacev2` or `activespecial` event for its monitor while
+it shows, since Hyprland keeps a layer under a fullscreen or maximized
+window otherwise (`hyprctl dispatch fullscreenstate 2 0`, `fullscreen 1`,
+`togglespecialworkspace`). The first open after a start pays the shaders'
+compilation.
+
 ## Launcher modes
 
 The launcher's modes run `cliphist`, `wl-copy`, `wl-paste`, `bwrap` and
@@ -890,6 +903,11 @@ $S hyprctl keyword monitor DP-2,2560x1440@240,0x0,1; $S restart
 ISLA_SANDBOX=$DIR tools/perf/frame-rate.sh 3
 # toggleHome 238 fps, worst 6 ms, late 0.3, busy 31%  toggleHome (back) ...  glanceNext ...
 ```
+
+Hyprland 0.56 answers that keyword `ok` but leaves the headless output at
+60 Hz (`$S hyprctl monitors`): set the rate on the `monitor = DP-2, ...`
+line of `$DIR/hyprland.conf` and `$S hyprctl reload` (the sandbox's
+compositor, never the desk's) instead.
 
 To compare a branch with main, export main's shell (no worktree needed)
 and run both in the same mode, one right after the other:

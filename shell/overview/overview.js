@@ -57,6 +57,20 @@ function cellWidth(sections, room, fixed) {
     return Math.max(minCell, Math.min(maxCell, Math.floor((room - rest) / perWidth)));
 }
 
+// The card's height as its column lays it out, known before any cell is
+// built: paddings (20 each side), the head (40) and its gap (16), then
+// per section its label when `labelled`, its rows of cells (a box of
+// `cell` times the aspect, rounded, and its label) with their gaps, and
+// the gaps between sections. A monitor with no workspace has no rows.
+function cardHeight(sections, cell, labelled) {
+    var height = 40 + 40 + 16;
+    for (var i = 0; i < sections.length; i++) {
+        var rows = sections[i].count > 0 ? rowsOf(sections[i].count) : 0;
+        height += (labelled ? labelHeight : 0) + rows * (Math.round(cell * sections[i].aspect) + labelHeight) + Math.max(0, rows - 1) * gap + (i > 0 ? sectionGap : 0);
+    }
+    return height;
+}
+
 // Every workspace's place, in the card's order: [{workspace, row, col}],
 // rows counted across the monitor sections from the top.
 function places(sections) {

@@ -8,8 +8,8 @@
 # Isla.Scroll, the long lists' row window and scroll thumb, followed in C++;
 # emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
 # the flake check isla-native-emoji (passthru.emojiTest is the file both
-# the check and the shell read); wave/: Isla.Wave, loops and waves
-# written straight into QML properties on one window's frames, so they run
+# the check and the shell read); wave/: Isla.Wave, loops, waves, springs
+# and tweens written straight into QML properties on one window's frames, so they run
 # no script per frame and wake no other window (its tests: the flake check
 # isla-native-wave); probe/: Isla.Probe, dev only, the pointer handlers an
 # item holds; wallpaper/: Isla.Wallpaper, the moving wallpapers' posters

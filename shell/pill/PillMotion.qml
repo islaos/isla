@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // The pill chases the activity on screen with the growing pairs (width
 // 0.44 / 0.74, height 0.5 / 0.72) or the shrinking ones (0.38 / 0.86,
@@ -48,8 +49,8 @@ QtObject {
             if (Theme.reducedMotion)
                 return;
             motion.startMorph();
-            widthSpring.velocity += 90;
-            widthSpring.kick();
+            motion.widthSpring.velocity += 90;
+            motion.widthSpring.kick();
         }
     }
 
@@ -61,33 +62,28 @@ QtObject {
         startMorph();
     }
 
-    readonly property Spring widthSpring: Spring {
-        id: widthSpring
-
-        target: motion.current ? motion.current.implicitWidth : 200
-        follow: motion.direct
-        window: motion.window
-        response: motion.growing ? 0.44 : 0.38
-        dampingFraction: motion.growing ? 0.74 : 0.86
-    }
-    readonly property Spring heightSpring: Spring {
-        id: heightSpring
-
-        target: motion.current ? motion.current.implicitHeight : motion.restHeight
-        follow: motion.direct
-        window: motion.window
-        response: motion.growing ? 0.5 : 0.4
-        dampingFraction: motion.growing ? 0.72 : 0.88
-    }
-    readonly property Spring radiusSpring: Spring {
-        id: radiusSpring
-
-        target: motion.current ? motion.current.radius : motion.restHeight / 2
-        follow: motion.direct
-        window: motion.window
-        response: 0.42
+    // Stepped by the island's frames alone (Waves.windowSpring).
+    readonly property var widthSpring: Waves.windowSpring(motion, {
+        target: Qt.binding(() => motion.current ? motion.current.implicitWidth : 200),
+        follow: Qt.binding(() => motion.direct),
+        window: Qt.binding(() => motion.window),
+        response: Qt.binding(() => motion.growing ? 0.44 : 0.38),
+        dampingFraction: Qt.binding(() => motion.growing ? 0.74 : 0.86)
+    })
+    readonly property var heightSpring: Waves.windowSpring(motion, {
+        target: Qt.binding(() => motion.current ? motion.current.implicitHeight : motion.restHeight),
+        follow: Qt.binding(() => motion.direct),
+        window: Qt.binding(() => motion.window),
+        response: Qt.binding(() => motion.growing ? 0.5 : 0.4),
+        dampingFraction: Qt.binding(() => motion.growing ? 0.72 : 0.88)
+    })
+    readonly property var radiusSpring: Waves.windowSpring(motion, {
+        target: Qt.binding(() => motion.current ? motion.current.radius : motion.restHeight / 2),
+        follow: Qt.binding(() => motion.direct),
+        window: Qt.binding(() => motion.window),
+        response: 0.42,
         dampingFraction: 0.9
-    }
+    })
 
     // The morph is over once the three springs rest and no jump fades:
     // checked when one of them changes, and once 16 ms after the morph

@@ -17,10 +17,23 @@ Column {
     property bool capturing: false
     property CaptureQueue queue: null
     property DragGhost ghost: null
+    // The card's order of this section's first cell, and how many cells
+    // of the card may be made by now (OverviewCard.built).
+    property int first: 0
+    property int built: 0
 
     // Its logical geometry, where Hyprland places the windows.
     readonly property var screen: monitor ? Plan.screenOf(Quickshell.screens, monitor.name) : null
     readonly property real aspect: Plan.aspectOf(screen)
+    // Its workspaces, by number; held while the overview is closed, read
+    // once as it is made.
+    property var workspaces: monitor ? Plan.workspacesOf(Hyprland.workspaces.values, monitor) : []
+
+    Binding on workspaces {
+        when: section.capturing
+        value: section.monitor ? Plan.workspacesOf(Hyprland.workspaces.values, section.monitor) : []
+        restoreMode: Binding.RestoreNone
+    }
 
     Text {
         height: Plan.labelHeight
@@ -40,21 +53,40 @@ Column {
 
         Repeater {
             // Keeps the cells of the workspaces that stay (and their
-            // captures) when one comes or goes.
+            // captures) when one comes or goes. Held while closed, as the
+            // card's shapes are (OverviewCard).
             model: ScriptModel {
-                values: section.monitor ? Plan.workspacesOf(Hyprland.workspaces.values, section.monitor) : []
+                values: section.workspaces
             }
 
-            delegate: WorkspaceCell {
-                required property var modelData
+            // Each cell is made in its turn (OverviewCard.buildMore, a few
+            // per frame), so building the grid never holds a frame of the
+            // open; its slot keeps the cell's size meanwhile. Once made it
+            // stays, whatever comes or goes before it.
+            delegate: Loader {
+                id: slot
 
-                workspace: modelData
-                boxWidth: section.cell
-                boxHeight: Math.round(section.cell * section.aspect)
-                screen: section.screen
-                capturing: section.capturing
-                queue: section.queue
-                ghost: section.ghost
+                required property var modelData
+                required property int index
+                readonly property bool due: section.first + index < section.built
+
+                width: section.cell
+                height: Math.round(section.cell * section.aspect) + Plan.labelHeight
+                active: false
+                onDueChanged: if (due)
+                    active = true
+                Component.onCompleted: if (due)
+                    active = true
+
+                sourceComponent: WorkspaceCell {
+                    workspace: slot.modelData
+                    boxWidth: section.cell
+                    boxHeight: Math.round(section.cell * section.aspect)
+                    screen: section.screen
+                    capturing: section.capturing
+                    queue: section.queue
+                    ghost: section.ghost
+                }
             }
         }
     }

@@ -8,6 +8,7 @@ import Quickshell.Widgets
 import qs.overview
 import qs.services.desktop
 import qs.services.state
+import qs.ui.wave
 import "../overview.js" as Plan
 
 // The capture is the switcher's (shell/switcher/strip/WindowPreview): a
@@ -37,8 +38,16 @@ Item {
     property DragGhost ghost: null
 
     // Hyprland's {at, size, floating, fullscreen}, read as the overview
-    // opened (WindowPlaces), else what Quickshell last read.
-    readonly property var place: WindowPlaces.of(toplevel) ?? (toplevel ? toplevel.lastIpcObject : null)
+    // opened (WindowPlaces), else what Quickshell last read. Held while
+    // the overview is closed (the tile is kept, hidden, between opens):
+    // nothing about a window moving reaches it until the next open.
+    property var place: null
+
+    Binding on place {
+        when: tile.capturing
+        value: WindowPlaces.of(tile.toplevel) ?? (tile.toplevel ? tile.toplevel.lastIpcObject : null)
+        restoreMode: Binding.RestoreNone
+    }
     readonly property var rect: Plan.rectOf(place, screen, Quickshell.screens, boxWidth, boxHeight)
     // The window's own size, so only its own resize captures again.
     readonly property string windowSize: place && place.size ? place.size.join("x") : ""
@@ -119,8 +128,12 @@ Item {
         else
             finish();
     }
-    onCapturingChanged: if (!capturing)
-        snapped = false
+    // Closed: back to the icon at once, with no fade on frames no one
+    // sees; the next open captures again.
+    onCapturingChanged: if (!capturing) {
+        snapped = false;
+        coverFade.jump();
+    }
     // The window resized (a move re-tiles its workspace): one new frame
     // once the app has redrawn.
     onWindowSizeChanged: if (snapped)
@@ -190,20 +203,23 @@ Item {
     // Until a snapshot lands: the raised surface and the app icon, then a
     // 140 ms crossfade to the snapshot by fading this cover out (the
     // snapshot itself stays fully drawn: a layer under opacity 0 is never
-    // processed, so it could not grab). Opacity only; reduced motion cuts.
+    // processed, so it could not grab), on the overlay's frames alone.
+    // Opacity only; reduced motion cuts.
     Rectangle {
+        id: cover
+
         anchors.fill: parent
         color: Theme.raised
-        opacity: tile.snapped ? 0 : 1
         visible: opacity > 0.001
 
-        Behavior on opacity {
-            enabled: !Theme.reducedMotion
+        WaveTween {
+            id: coverFade
 
-            NumberAnimation {
-                duration: 140
-                easing.type: Easing.OutCubic
-            }
+            target: cover
+            prop: "opacity"
+            to: tile.snapped ? 0 : 1
+            duration: Theme.reducedMotion ? 0 : 140
+            easing: Easing.OutCubic
         }
 
         IconImage {

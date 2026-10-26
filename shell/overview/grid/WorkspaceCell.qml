@@ -7,6 +7,7 @@ import qs.overview
 import qs.panel.hub
 import qs.services.state
 import qs.ui.motion
+import qs.ui.wave
 import "../overview.js" as Plan
 
 Item {
@@ -22,9 +23,32 @@ Item {
     property CaptureQueue queue: null
     property DragGhost ghost: null
 
-    readonly property bool shown: workspace !== null && workspace.active
+    // The workspace's live facts, held while the overview is closed (the
+    // cell is kept, hidden, between opens), so nothing in the hidden grid
+    // changes and no frame of the overlay's window is drawn for it; they
+    // catch up as it opens.
+    property bool shown: false
+    property bool attention: false
+    property var toplevels: null
     readonly property bool keyFocus: Overview.keyed && Overview.selected === workspace
-    readonly property bool attention: workspace !== null && workspace.urgent
+
+    Binding on shown {
+        when: cell.capturing
+        value: cell.workspace !== null && cell.workspace.active
+        restoreMode: Binding.RestoreNone
+    }
+
+    Binding on attention {
+        when: cell.capturing
+        value: cell.workspace !== null && cell.workspace.urgent
+        restoreMode: Binding.RestoreNone
+    }
+
+    Binding on toplevels {
+        when: cell.capturing
+        value: cell.workspace ? cell.workspace.toplevels : null
+        restoreMode: Binding.RestoreNone
+    }
     // A window from another workspace is held over this one.
     readonly property bool dropHot: drop.containsDrag && ghost !== null && ghost.toplevel !== null && ghost.toplevel.workspace !== workspace
 
@@ -50,10 +74,11 @@ Item {
             radius: 14
             color: "transparent"
 
-            // The live model, so a refresh or a move rebuilds no tile
-            // (each would capture again).
+            // The live model while it shows, so a refresh or a move
+            // rebuilds no tile (each would capture again); held while
+            // closed.
             Repeater {
-                model: cell.workspace ? cell.workspace.toplevels : null
+                model: cell.toplevels
 
                 delegate: WindowTile {
                     required property var modelData
@@ -72,23 +97,23 @@ Item {
 
         // Hover and a window held over it: a 2 px fillHover ring inside
         // the box, over the windows and under the accent ring; colour
-        // only, faded by opacity.
+        // only, faded by opacity on the overlay's frames alone.
         Rectangle {
+            id: hoverRing
+
             anchors.fill: parent
             radius: 14
             color: "transparent"
             border.width: 2
             border.color: Theme.fillHover
-            opacity: area.hot || cell.dropHot ? 1 : 0
             visible: opacity > 0.001
 
-            Behavior on opacity {
-                enabled: !Theme.reducedMotion
-
-                NumberAnimation {
-                    duration: 140
-                    easing.type: Easing.OutCubic
-                }
+            WaveTween {
+                target: hoverRing
+                prop: "opacity"
+                to: area.hot || cell.dropHot ? 1 : 0
+                duration: Theme.reducedMotion ? 0 : 140
+                easing: Easing.OutCubic
             }
         }
 

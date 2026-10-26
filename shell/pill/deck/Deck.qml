@@ -7,6 +7,7 @@ import qs.glances.kit
 import qs.services.island
 import qs.services.state
 import qs.ui
+import qs.ui.wave
 
 // Per monitor (gestures SPEC 2): the carousel `entries` ({ key, id, kind,
 // data }), the pager position `pos` (a fractional index), Home's
@@ -65,18 +66,18 @@ Item {
     readonly property bool hovered: pillHovered || bubbles.hovered || menu.hovered
     property bool gesture: false
 
-    readonly property Spring pos: Spring {
-        response: 0.36
-        dampingFraction: 0.8
-        epsilon: 0.0005
-        window: deck.Window.window
-    }
+    // Stepped by this island's frames alone (Waves.windowSpring).
+    readonly property var pos: islandSpring(0.36, 0.8, 0.0005)
     // 0 Home at rest, 1 its upper layer.
-    readonly property Spring awake: Spring {
-        response: 0.44
-        dampingFraction: 0.74
-        epsilon: 0.002
-        window: deck.Window.window
+    readonly property var awake: islandSpring(0.44, 0.74, 0.002)
+
+    function islandSpring(response, damping, epsilon) {
+        return Waves.windowSpring(deck, {
+            response: response,
+            dampingFraction: damping,
+            epsilon: epsilon,
+            window: Qt.binding(() => deck.Window.window)
+        });
     }
 
     readonly property DeckHome home: DeckHome {

@@ -191,8 +191,10 @@
               (lib.cmakeFeature "ISLA_QT_QML" old.passthru.qtQml)
             ];
           });
-          # Isla.Wallpaper's FenceWait test (packages/isla-native/wallpaper/
-          # tests): a dropped frame never fires, even on a reused fd number.
+          # Isla.Wallpaper's tests (packages/isla-native/wallpaper/tests):
+          # FenceWait (a dropped frame never fires, even on a reused fd
+          # number) and VideoFile (a Workshop video opens only beneath its
+          # item, through no symlink).
           isla-native-wallpaper = self.packages.${system}.isla-native.overrideAttrs (old: {
             pname = "isla-native-wallpaper-check";
             doCheck = true;

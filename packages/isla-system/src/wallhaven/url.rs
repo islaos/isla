@@ -26,19 +26,8 @@ fn wallhaven_host(host: &str) -> bool {
     labels_ok && (host == "wallhaven.cc" || host.ends_with(".wallhaven.cc"))
 }
 
-/// RFC 3986 percent-encoding: unreserved characters kept, every other byte
-/// as `%XX`.
-pub fn encode(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for b in text.bytes() {
-        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
-            out.push(b as char);
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
-    out
-}
+/// RFC 3986 percent-encoding, shared with the Workshop.
+pub use crate::web::encode;
 
 #[cfg(test)]
 mod tests {

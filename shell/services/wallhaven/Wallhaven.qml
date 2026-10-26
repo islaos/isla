@@ -74,9 +74,10 @@ Singleton {
         IslaSystem.request("wallhavenCancel", {}, null);
     }
 
-    // Changes one filter (or the words) and searches again from page 1.
+    // Changes one filter (or the words) and searches again from page 1;
+    // the same value searches again after a failure (the error says to).
     function change(name, value) {
-        if (filters[name] === value)
+        if (filters[name] === value && error === "")
             return;
         filters[name] = value;
         search();

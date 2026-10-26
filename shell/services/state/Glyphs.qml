@@ -156,6 +156,13 @@ QtObject {
     readonly property string filmstrip: String.fromCodePoint(0xF0230)
     readonly property string movieCog: String.fromCodePoint(0xF16F5)
     readonly property string fileAlert: String.fromCodePoint(0xF0A4C)
+    // Wallpaper Engine's Workshop: Steam (its source, its page, Get in
+    // Steam), and the subscribed items Isla never plays: a scene, a web
+    // wallpaper, a program.
+    readonly property string steam: String.fromCodePoint(0xF04D3)
+    readonly property string cube: String.fromCodePoint(0xF01A7)
+    readonly property string web: String.fromCodePoint(0xF059F)
+    readonly property string program: String.fromCodePoint(0xF0614)
     // Lyrics (glances/lyrics): the microphone means the microphone.
     readonly property string formatQuoteOpen: String.fromCodePoint(0xF0757)
     // The System glance (glances/system): `chip` is System itself, the

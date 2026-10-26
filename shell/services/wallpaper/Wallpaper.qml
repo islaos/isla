@@ -255,14 +255,6 @@ Singleton {
         setMotion(sources[at], output);
     }
 
-    function stepShader(output, by) {
-        stepAmong(Shaders.list.map(s => "shader:" + s.name), output, by);
-    }
-
-    function stepVideo(output, by) {
-        stepAmong(videos.map(v => v.path), output, by);
-    }
-
     function refresh() {
         folder.refresh();
     }

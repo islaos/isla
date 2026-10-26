@@ -15,6 +15,7 @@ import qs.services.island
 import qs.services.state
 import qs.wallhaven
 import qs.wallpaper
+import qs.workshop
 
 // HANDOFF "Control center screen". `pages` maps a page name to its
 // component; ControlCenter.open(deck, page) brings the screen up at one
@@ -39,7 +40,8 @@ Activity {
             power: powerPage,
             display: displayPage,
             wallpaper: wallpaperPage,
-            wallhaven: wallhavenPage
+            wallhaven: wallhavenPage,
+            workshop: workshopPage
         })
     // The pages' host contract (shared with the Settings app's PageHost):
     // a card page, not one embedded in the app.
@@ -229,6 +231,14 @@ Activity {
         id: wallhavenPage
 
         WallhavenPage {
+            view: view
+        }
+    }
+
+    Component {
+        id: workshopPage
+
+        WorkshopPage {
             view: view
         }
     }

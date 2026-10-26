@@ -4,7 +4,6 @@
 
 mod download;
 mod fetch;
-mod ids;
 mod key;
 mod params;
 mod search;
@@ -12,7 +11,6 @@ mod thumbs;
 mod url;
 
 use std::collections::HashSet;
-use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicU64;
 use std::sync::{Arc, Mutex};
@@ -21,6 +19,7 @@ use serde_json::json;
 
 use crate::proto::Req;
 use crate::sandbox::{self, Net};
+use crate::web::ids::Ids;
 use fetch::{Fail, fail};
 
 /// The two URLs a search gave a wallpaper.
@@ -36,10 +35,10 @@ pub struct Shared {
     /// The thumb cache, None without XDG_CACHE_HOME or HOME.
     cache: Option<PathBuf>,
     /// id -> URLs from this process's searches.
-    ids: Mutex<ids::Ids>,
+    ids: Mutex<Ids<Urls>>,
     /// Wallpapers being downloaded now.
     downloads: Mutex<HashSet<String>>,
-    thumbs: Mutex<thumbs::Queue>,
+    thumbs: Mutex<crate::web::thumbs::Queue>,
     /// Names the searches' body files apart.
     searches: AtomicU64,
 }
@@ -51,23 +50,10 @@ pub struct Wallhaven {
 /// Resolves the fence, the secret-tool and the cache directory once;
 /// nothing runs until a request.
 pub fn start() -> Wallhaven {
-    let cache = std::env::var("XDG_CACHE_HOME")
-        .ok()
-        .map(PathBuf::from)
-        .filter(|dir| dir.is_absolute())
-        .or_else(|| {
-            std::env::var("HOME")
-                .ok()
-                .filter(|home| home.starts_with('/'))
-                .map(|home| Path::new(&home).join(".cache"))
-        })
-        .map(|dir| dir.join("isla/wallhaven"))
-        // Inside a sandbox (which shares $HOME) only a cache under it.
-        .filter(|dir| sandbox::path_allowed(dir));
     let shared = Shared {
         net: sandbox::fake_socket("ISLA_WALLHAVEN_SOCKET"),
         tool: sandbox::secret_tool(),
-        cache,
+        cache: crate::web::cache_home("wallhaven"),
         ids: Mutex::default(),
         downloads: Mutex::default(),
         thumbs: Mutex::default(),
@@ -79,11 +65,7 @@ pub fn start() -> Wallhaven {
 impl Shared {
     /// The cache directory, created mode 0700.
     fn cache_dir(&self) -> Result<&Path, Fail> {
-        let dir = self.cache.as_deref().ok_or_else(|| fail("failed", "no cache directory"))?;
-        let made = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(dir);
-        made.and_then(|()| std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700)))
-            .map_err(|error| fail("failed", format!("cache directory: {error}")))?;
-        Ok(dir)
+        crate::web::private_dir(self.cache.as_deref())
     }
 
     /// `offline` when fenced off the network.
@@ -118,14 +100,14 @@ impl Wallhaven {
             "wallhavenThumb" => self.thumb(req),
             "wallhavenCancel" => {
                 let only = req.str("wallpaper").map(str::to_string);
-                thumbs::cancel(&self.shared, only.as_deref());
+                thumbs::cancel(self.shared.as_ref(), only.as_deref());
                 req.ok(json!({}));
             }
             "wallhavenDownload" => download::start(&self.shared, req),
             "wallhavenKey" => self.key(req),
             "wallhavenKeyring" => {
                 let tool = self.shared.tool.clone();
-                std::thread::spawn(move || match key::probe(&tool) {
+                std::thread::spawn(move || match key::KEYRING.probe(&tool) {
                     Ok(keyed) => req.ok(json!({ "keyring": true, "keyed": keyed })),
                     Err(_) => req.ok(json!({ "keyring": false, "keyed": false })),
                 });
@@ -170,7 +152,8 @@ impl Wallhaven {
         }
         let tool = self.shared.tool.clone();
         std::thread::spawn(move || {
-            let done = if key.is_empty() { key::clear(&tool) } else { key::store(&tool, &key) };
+            let done =
+                if key.is_empty() { key::KEYRING.clear(&tool) } else { key::KEYRING.store(&tool, &key) };
             match done {
                 Ok(()) => req.ok(json!({ "stored": !key.is_empty() })),
                 Err(message) => reject(req, "key", &fail("keyring", message)),

@@ -399,6 +399,101 @@ every call's arguments (never the key) in `fake-keyring/calls.log`.
 session with no Secret Service (the key form says no keyring runs);
 removing the file brings it back.
 
+Steam Workshop: the sandbox never reaches Steam or reads the host's Steam
+folder. With the fakes it runs a fake Steam (`sandbox/fakes/steam/api.py`,
+its catalogue in `catalogue.py`, its images in `art.py`) on
+`$DIR/r/steam.sock`, and the checkout's `isla-system` sends its curl
+requests there (`ISLA_STEAM_SOCKET`); inside a sandbox the helper only
+takes a socket under the sandbox's directory, so without the fakes every
+Workshop request answers `offline`. Host `api.steampowered.com` answers
+`/IPublishedFileService/QueryFiles/v1/` in the real API's shape
+(`publishedfileid` and `file_size` strings, `{"response":{"total":0}}`
+with no array when nothing matches) from 500 made up Wallpaper Engine
+items of every type (Video, Scene, Web, Application) and rating
+(Everyone, Questionable, Mature) with genre and resolution tags,
+honouring requiredtags, excludedtags, match_all_tags, search_text,
+query_type 0, 1, 3 (with `days`), 9, 12 and 21, page and numperpage (24
+asked, default 1, at most 100). The key is `0123456789ABCDEF0123456789ABCDEF`;
+any other key, or none, gets Steam's HTTP 403 page. Some Video and
+Everyone items are hostile, for isla-system's own filter: `result` 9,
+banned, consumer appid 730, an id with a letter, previews on another host,
+with userinfo, a port, curl glob characters or none, and titles with
+control and bidi characters, a tab and an escape sequence, blanks only,
+Japanese, or 169 characters. Previews (`/ugc/N/HEX/` on
+`images.steamusercontent.com`) are JPEG, PNG and GIF drawings of 320x180
+to 640x360. `$S fake steam mode NAME` changes the answers: `error` (HTTP
+500 everywhere), `redirect` (a 302 to another host everywhere) and, for
+previews only, `html`, `lie` (image/jpeg holding HTML), `huge` (3 MiB)
+and `giant` (a 9000x9000 header); back with `ok`. `filter off` makes the
+API ignore the tags (every type and rating comes back), `delay trend|popular|recent
+SECONDS` makes searches of that sort answer late (`delay preview TENTHS`
+slows each preview), `throttle PAGE` answers that page and later with
+HTTP 429 (`throttle off`), and `stats` counts searches, previews,
+forbidden (403) answers, `foreign` requests (another host or path) and
+`keyOutsideApi` (the key anywhere but the API's query: always 0). Its log
+is `$DIR/fakes/steam.out`, every key shown as `REDACTED`. The key goes to
+the fake keyring as `fake-keyring/isla-steam`.
+The fakes also lay out a Steam root at `$DIR/steam` (`ISLA_STEAM_ROOT`;
+inside a sandbox isla-system takes no other): its
+`steamapps/libraryfolders.vdf` lists `$DIR/steam` (apps 730),
+`$DIR/media/SDDA/SteamLibrary` (apps 431960 and 730, the Wallpaper Engine
+library, on a fake removable drive: `$DIR/media/.SDDA-store` bind mounted
+on `$DIR/media/SDDA` inside the sandbox's namespace, a real mount) and
+`$DIR/media/drive/SteamLibrary` (apps 228980, absent: an unmounted drive).
+The WE library's
+`steamapps/workshop/content/431960/` holds playable videos (2 s clips
+made at start with ffmpeg into the drive's `clips/`, hardlinked: mp4, webm,
+mkv, one in a subfolder, one with an upper case `VIDEO` type, a Mature
+one, one with no title, one with a control and bidi title and 20 tags,
+one with a 350 character title), `fake.mp4` whose bytes are no video
+(listed playable; the native check refuses it), a scene, a web and an
+application item, and the malicious cases (`sandbox/fakes/steam/library_cases.py`):
+no, unknown or numeric `type`, no project.json, one of 100 KiB, bad JSON,
+a JSON array, `file` with `..`, absolute, with a backslash, missing, empty
+or with a line break, `file` a symlink out of the item or to a device
+(`/dev/null`), a folder on its path a symlink, the item dir a symlink,
+project.json a symlink or a FIFO, a missing file, a sparse 1.1 GiB
+`.mp4`, an `.exe`, a FIFO and a folder named `.mp4`; plus `notanid`, a 21
+digit dir and `readme.txt`, which listing skips.
+
+> **Warning: the fake library is hostile on purpose.** It holds a symlink
+> to a device, two FIFOs (a read blocks forever), a 1.1 GiB sparse file
+> and links out of their items. Never `cp`, `cat`, hash or read
+> `$DIR/media` or `$DIR/steam` from a script or a glob: on 2026-10-25 a
+> `cp` over `*/*.mp4` followed the device link (then `/dev/zero`) and
+> filled the shared 32 GB `/tmp` in seconds. For test clips run `$S fake
+> steam clips $DIR/wallpapers` (the three clean clips, nothing else); if
+> you must copy from the tree, `find DIR -type f -size -100M` and `cp -P`.
+
+Its build log is
+`$DIR/fakes/steam-library.out`. `$S fake steam we off|on` rewrites the
+vdf without or with 431960; `unmount` unmounts the drive and removes its
+mount point, and `mount` makes the mount point, waits 2 s, then mounts
+it, as udisks does in that order (the wait outlasts isla-system's settle,
+so only the mount table can tell); `empty|fill` leaves no items or the
+default set; `fresh` removes `steamapps/workshop` altogether (Wallpaper
+Engine installed, nothing subscribed yet); `items N` keeps N synthetic
+playable items (`1200000000` on, one clip hardlinked, for the 2000 item
+cap: `items 2500`) beside the rest; `add` makes the workshop folders when
+missing, builds one item in `workshop/downloads/431960` and moves it into
+`content` in one rename, as Steam downloads one (it prints the id); and
+`clips DIR` copies `clip.mp4`, `clip.webm` and `clip.mkv` from the drive
+(mounted or not) into DIR (under `$DIR` only), for the Videos source.
+While the picker or the Workshop page shows, `isladevworkshop source`
+follows each of these by itself (isla-system's `workshopWatch`).
+Get and Get a key run the fake xdg-open
+(`tools/open/fake-xdg-open.sh`, as `ISLA_XDG_OPEN`, set with or without the
+fakes): it opens nothing and appends its arguments, one line per call, to
+`$DIR/fakes/xdg-open.log`.
+
+```bash
+$S fake steam mode giant      # previews claim 9000x9000
+$S fake steam unmount         # the WE library's drive goes away
+$S fake steam add             # {"added": "1300000001"}
+$S fake steam clips $DIR/wallpapers   # three clean clips, nothing hostile
+cat $DIR/fakes/xdg-open.log   # steam://url/CommunityFilePage/2183485629
+```
+
 Wallpapers: the sandbox shares `$HOME`, so inside one the wallpaper folder
 is always `$DIR/wallpapers` (Wallpaper.qml ignores `wallpaperDir` and
 `~/Pictures/wallpapers` there; copy test images in), isla-system refuses a

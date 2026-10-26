@@ -19,6 +19,9 @@ public:
     VideoFile &operator=(VideoFile &&other) noexcept;
     ~VideoFile();
 
+    // `path`, or a Workshop item's `<content dir>/./<id>/<file>`: then
+    // everything after `/./` resolves beneath the content dir, through no
+    // symlink.
     static VideoFile open(const QString &path);
 
     // Read only, close-on-exec, at offset 0; -1 on an error.

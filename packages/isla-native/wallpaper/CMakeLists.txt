@@ -1,4 +1,4 @@
-# Isla.Wallpaper: moving wallpapers' posters (PosterWriter), the built-in shaders as .qsb resources (their clock is Isla.Wave's ShaderClock), video wallpapers through the sandboxed isla-wallpaper-player, and FenceWait's test.
+# Isla.Wallpaper: moving wallpapers' posters (PosterWriter), the built-in shaders as .qsb resources (their clock is Isla.Wave's ShaderClock), video wallpapers through the sandboxed isla-wallpaper-player, and the tests of FenceWait and VideoFile.
 find_package(Qt6 REQUIRED COMPONENTS ShaderTools)
 find_package(OpenGL REQUIRED COMPONENTS EGL)
 
@@ -61,4 +61,8 @@ if(BUILD_TESTING AND ISLA_WALLPAPER_TESTS)
     target_include_directories(fencewaittest PRIVATE src/video/player)
     target_link_libraries(fencewaittest PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME fencewaittest COMMAND fencewaittest)
+    add_executable(videofiletest tests/videofiletest.cpp src/video/player/videofile.h src/video/player/videofile.cpp)
+    target_include_directories(videofiletest PRIVATE src/video/player)
+    target_link_libraries(videofiletest PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME videofiletest COMMAND videofiletest)
 endif()

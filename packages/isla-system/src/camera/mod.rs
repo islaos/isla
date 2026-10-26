@@ -7,7 +7,7 @@
 
 mod holders;
 mod latest;
-mod watch;
+pub(crate) mod watch;
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;

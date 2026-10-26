@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview), a recording found again, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc, RecorderIpc, NotesIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview), a recording found again, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -70,6 +70,7 @@ import qs.switcher
 import qs.services.wallpaper
 import qs.wallhaven
 import qs.wallpaper
+import qs.workshop
 
 // Island shell: a Dynamic Island style pill at the top of every monitor that
 // is both the status bar and the app launcher.
@@ -222,6 +223,9 @@ ShellRoot {
 
     // The Wallhaven page, with words to search.
     WallhavenIpc {}
+
+    // The Steam Workshop page, with words to search.
+    WorkshopIpc {}
 
     // `isla-recorder`: the screen recorder.
     RecorderIpc {}

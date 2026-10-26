@@ -1,4 +1,4 @@
-// A video tile's badge: the filmstrip glyph and "Video", white on a 42% black pill over a picture, dim ink on the fill over the raised box.
+// A video tile's badge: the filmstrip glyph and "Video" (a Workshop item's: `steam` and "Workshop"), white on a 42% black pill over a picture, dim ink on the fill over the raised box.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -9,6 +9,7 @@ Rectangle {
     id: badge
 
     property bool onImage: true
+    property bool workshop: false
 
     width: row.implicitWidth + 14
     height: 20
@@ -26,11 +27,11 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             size: 13
             color: badge.onImage ? "white" : Theme.inkDim
-            text: Theme.glyph.filmstrip
+            text: badge.workshop ? Theme.glyph.steam : Theme.glyph.filmstrip
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: "Video"
+            text: badge.workshop ? "Workshop" : "Video"
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
             font.weight: Font.Bold

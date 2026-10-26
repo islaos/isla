@@ -24,7 +24,8 @@
   grim,
   jq,
   # The fake screen recorder's encoder (tools/recorder/fake-gsr.sh) and
-  # the iGPU's VA driver it encodes with, which the host may not install.
+  # the iGPU's VA driver it encodes with, which the host may not install;
+  # ffmpeg also makes the fake Steam library's clips (fakes/steam/library.py).
   ffmpeg-headless,
   intel-media-driver,
   libnotify,
@@ -89,8 +90,8 @@ let
 
   # The entrypoint and the lib/, namespace/ and fakes/ it sources, side by
   # side in the store; the entrypoint finds them from its own path. The VPN,
-  # brightness, keyring and screen recorder fakes from tools/ join fakes/
-  # (start.sh, write_env).
+  # brightness, keyring, screen recorder and xdg-open fakes from tools/ join
+  # fakes/ (start.sh, write_env).
   # Checked like writeShellApplication checks its text, following the sources.
   scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
     share=$out/share/isla-sandbox
@@ -104,6 +105,7 @@ let
     cp ${../tools/display/fake-ddcutil.sh} "$share/fakes/fake-ddcutil.sh"
     cp ${../tools/wallhaven/fake-secret-tool.sh} "$share/fakes/fake-secret-tool.sh"
     cp ${../tools/recorder/fake-gsr.sh} "$share/fakes/fake-gsr.sh"
+    cp ${../tools/open/fake-xdg-open.sh} "$share/fakes/fake-xdg-open.sh"
     shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/namespace/*.sh "$share"/fakes/*.sh
   '';
 in

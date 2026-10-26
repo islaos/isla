@@ -74,10 +74,45 @@ start_system_fakes() {
   # here), so the Wallhaven browser never reaches wallhaven.cc.
   in_sandbox setsid "$(resolve python3)" "$fakes_dir/wallhaven.py" serve "$sandbox/r/wallhaven.sock" \
     >>"$sandbox/fakes/wallhaven.out" 2>&1 </dev/null &
+  # Steam's Web API and Workshop previews (write_env points
+  # ISLA_STEAM_SOCKET here) and a Steam root with a Wallpaper Engine library
+  # under $sandbox/steam and $sandbox/media (ISLA_STEAM_ROOT), so the
+  # Workshop never reaches Steam or reads the host's Steam folder.
+  in_sandbox setsid "$(resolve python3)" "$fakes_dir/steam/api.py" serve "$sandbox/r/steam.sock" \
+    >>"$sandbox/fakes/steam.out" 2>&1 </dev/null &
+  in_sandbox python3 "$fakes_dir/steam/library.py" "$sandbox" build "$(resolve ffmpeg)" \
+    >>"$sandbox/fakes/steam-library.out" 2>&1 </dev/null ||
+    die "the fake Steam library did not build, see $sandbox/fakes/steam-library.out"
+  mv "$sandbox/media/SDDA" "$sandbox/media/.SDDA-store"
+  steam_drive mount 0 || die "could not mount the fake Steam drive"
   if ! in_sandbox python3 "$fakes_dir/fake.py" wait; then
     tail -n 5 "$sandbox"/fakes/*.out >&2 || true
     die "the system fakes did not come up, output above"
   fi
+}
+
+# The fake removable drive under $sandbox/media/SDDA, mounted as a real
+# mount (a bind of .SDDA-store) in the sandbox's namespace, so its
+# mount table changes as with udisks: `mount` makes the mount point,
+# waits DELAY seconds (2 from `fake steam mount`: past isla-system's
+# 0.8 s settle, so only the mount table tells), then mounts; `unmount`
+# unmounts, then removes the mount point.
+steam_drive() {
+  local pid store=$sandbox/media/.SDDA-store point=$sandbox/media/SDDA
+  pid=$(cut -d' ' -f1 "$sandbox/namespace")
+  [ -d "$store" ] || die "no fake Steam drive: start the sandbox with --with-system-fakes"
+  # util-linux's own mount tools, never the setuid wrappers on PATH; in the
+  # pid namespace too, whose /proc they read (/proc/self/mountinfo).
+  # shellcheck disable=SC2016 # expanded by the inner bash, from its arguments
+  "$(resolve nsenter)" --target "$pid" --user --mount --pid --preserve-credentials --keep-caps \
+    "$(resolve bash)" -c 'set -eu
+      if [ "$1" = mount ]; then
+        if "$5" -q "$3"; then exit 0; fi
+        mkdir -p "$3"; sleep "$4"; "$6" --bind "$2" "$3"
+      else
+        if "$5" -q "$3"; then "$7" "$3"; fi
+        rmdir "$3" 2>/dev/null || true
+      fi' _ "$1" "$store" "$point" "${2:-2}" "$(resolve mountpoint)" "$(resolve mount)" "$(resolve umount)"
 }
 
 cmd_fake() {
@@ -96,6 +131,22 @@ cmd_fake() {
     shift
     [ -S "$sandbox/r/wallhaven.sock" ] || die "no fake Wallhaven: start the sandbox with --with-system-fakes"
     in_sandbox python3 "$fakes_dir/wallhaven.py" ctl "$sandbox/r/wallhaven.sock" "$@"
+    ;;
+  steam)
+    shift
+    case ${1:-} in
+    we | empty | fill | fresh | items | add | clips)
+      [ -d "$sandbox/steam" ] || die "no fake Steam library: start the sandbox with --with-system-fakes"
+      in_sandbox python3 "$fakes_dir/steam/library.py" "$sandbox" "$@"
+      ;;
+    mount | unmount)
+      steam_drive "$1"
+      ;;
+    *)
+      [ -S "$sandbox/r/steam.sock" ] || die "no fake Steam: start the sandbox with --with-system-fakes"
+      in_sandbox python3 "$fakes_dir/steam/api.py" ctl "$sandbox/r/steam.sock" "$@"
+      ;;
+    esac
     ;;
   switch)
     shift

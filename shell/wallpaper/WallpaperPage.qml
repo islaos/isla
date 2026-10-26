@@ -42,13 +42,22 @@ ControlPage {
             picker.stepTarget(dir);
             return true;
         }),
-        view.keys.group("tiles", owner ? picker.model.length : 0, 3, i => picker.pick(i)),
-        view.keys.group("play", picker.shading ? 3 : picker.playingVideos ? 4 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
+        view.keys.group("find", 1, 1, () => picker.findField.focusInput()),
+        view.keys.group("tiles", owner ? picker.count : 0, 3, i => picker.pick(i)),
+        view.keys.group("play", picker.shading ? 3 : picker.moving ? 4 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
         view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])),
         view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))
     ]
     onShownChanged: if (shown)
         Wallpaper.refresh()
+
+    // The keys again, at `section`'s stop `at` (the search hands them back).
+    function backToKeys(section, at) {
+        view.keys.on = true;
+        view.keys.sectionName = section;
+        view.keys.index = at;
+        view.keys.forceActiveFocus();
+    }
 
     WallpaperPicker {
         id: picker
@@ -61,6 +70,8 @@ ControlPage {
                 return "source";
             if (keys.indexIn("target") >= 0)
                 return "target";
+            if (keys.indexIn("find") >= 0)
+                return "find";
             if (keys.indexIn("tiles") >= 0)
                 return "tile:" + keys.indexIn("tiles");
             if (keys.indexIn("play") >= 0)
@@ -70,15 +81,25 @@ ControlPage {
         onFocusStopChanged: if (focusStop.startsWith("tile:"))
             reveal(Number(focusStop.slice(5)))
         // Wallhaven's Set as wallpaper aims at the monitors chosen here.
-        // The Settings app has no Wallhaven section: the app closes and
-        // the Control center's page opens on the same island.
-        onBrowse: {
-            Wallhaven.target = target;
+        // The Settings app has neither page: the app closes and the
+        // Control center's page opens on the same island.
+        onBrowse: name => {
+            if (name === "wallhaven")
+                Wallhaven.target = target;
             if (page.view.embedded) {
                 page.view.leave();
-                ControlCenter.open(page.view.deck, "wallhaven");
+                ControlCenter.open(page.view.deck, name);
             } else {
-                page.view.go("wallhaven");
+                page.view.go(name);
+            }
+        }
+
+        Connections {
+            target: picker.findField
+
+            // The search's own stop; Tab and the arrows go on from there.
+            function onLeave(dir) {
+                page.backToKeys("find", 0);
             }
         }
     }

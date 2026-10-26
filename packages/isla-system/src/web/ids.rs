@@ -1,30 +1,34 @@
-//! The id map: each wallpaper id a search returned, with its thumb and full
-//! URLs, kept across searches and trimmed oldest first past its cap.
+//! The id map: each id a search returned, with what its thumb (and maybe
+//! its download) is fetched from, kept across searches and trimmed oldest
+//! first past its cap.
 
 use std::collections::HashMap;
-
-use super::Urls;
 
 /// The map's cap: past it, the ids seen longest ago go.
 pub const MAX_IDS: usize = 5000;
 
-#[derive(Default)]
-pub struct Ids {
-    /// id -> URLs and when a search last returned it.
-    map: HashMap<String, (Urls, u64)>,
+pub struct Ids<T> {
+    /// id -> value and when a search last returned it.
+    map: HashMap<String, (T, u64)>,
     clock: u64,
 }
 
-impl Ids {
-    pub fn get(&self, id: &str) -> Option<&Urls> {
-        self.map.get(id).map(|(urls, _)| urls)
+impl<T> Default for Ids<T> {
+    fn default() -> Self {
+        Ids { map: HashMap::new(), clock: 0 }
+    }
+}
+
+impl<T> Ids<T> {
+    pub fn get(&self, id: &str) -> Option<&T> {
+        self.map.get(id).map(|(value, _)| value)
     }
 
     /// Adds (or refreshes) a page's ids. An id always maps to the same
     /// URLs, so nothing is cleared when a new search starts: two searches
     /// finishing out of order both stay resolvable. Past `cap`, the ids
     /// seen longest ago go.
-    pub fn remember(&mut self, urls: Vec<(String, Urls)>, cap: usize) {
+    pub fn remember(&mut self, urls: Vec<(String, T)>, cap: usize) {
         self.clock += 1;
         for (id, urls) in urls {
             self.map.insert(id, (urls, self.clock));
@@ -50,7 +54,8 @@ impl Ids {
 
 #[cfg(test)]
 mod tests {
-    use super::{Ids, Urls};
+    use super::Ids;
+    use crate::wallhaven::Urls;
 
     fn page(ids: &[&str]) -> Vec<(String, Urls)> {
         ids.iter()

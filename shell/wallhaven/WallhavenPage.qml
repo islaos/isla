@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Control center's Wallhaven page, 640 wide: the search field with its sort, the API key and the filters when open, the results, then Download and Set as wallpaper.
 import QtQuick
 import qs.control
+import qs.control.forms
 import qs.control.parts
 import qs.services.state
 import qs.services.wallhaven
@@ -136,6 +137,8 @@ ControlPage {
         visible: active
 
         sourceComponent: KeyForm {
+            service: Wallhaven
+            hint: "Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files."
             shown: page.shown
             delay: 0
             focusIndex: page.view.keys.indexIn("key")

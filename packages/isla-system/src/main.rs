@@ -7,9 +7,11 @@
 //! (`camera` events), the System glance's sampler (`sample` events while
 //! watched), Tailscale through tailscaled's LocalAPI (`tailscale` events
 //! while watched), the Wallhaven browser (searches, thumbnails and
-//! downloads through curl, the API key in the keyring), the NixOS switch
-//! listener (`switch` events) and the Sound page's cards (pw-dump parsed
-//! here, `audioCards`). JSON requests on stdin, one per line,
+//! downloads through curl, the API key in the keyring), Wallpaper Engine's
+//! Steam Workshop (searches and previews through curl with the user's Steam
+//! Web API key, the items Steam downloaded), the NixOS switch listener
+//! (`switch` events) and the Sound page's cards (pw-dump parsed here,
+//! `audioCards`). JSON requests on stdin, one per line,
 //! replies and events on stdout (PROTOCOL.md). Each area is a module with
 //! its own `handle`.
 //!
@@ -27,7 +29,9 @@
 //! real machine. Tailscale is fenced the same way (only a socket inside the
 //! sandbox), and so is Wallhaven: inside a sandbox only the fake site on an
 //! `ISLA_WALLHAVEN_SOCKET` under it (else `offline`, never wallhaven.cc),
-//! and `ISLA_SECRET_TOOL` (a fake keyring) is honoured only there. The
+//! and so is the Workshop (`ISLA_STEAM_SOCKET`, and `ISLA_STEAM_ROOT` for
+//! the library, never the machine's Steam), and `ISLA_SECRET_TOOL` (a fake
+//! keyring) is honoured only there. The
 //! sampler and the switch listener need no bus and run anywhere. The camera
 //! watch, inside a sandbox, looks only under its directory.
 
@@ -46,6 +50,8 @@ mod sleep;
 mod switch;
 mod tailscale;
 mod wallhaven;
+mod web;
+mod workshop;
 
 use std::io::BufRead;
 
@@ -62,6 +68,8 @@ struct Areas {
     camera: camera::Camera,
     /// Wallhaven through curl: no bus, fenced by its fake socket.
     wallhaven: wallhaven::Wallhaven,
+    /// The Workshop through curl and the Steam root: fenced like Wallhaven.
+    workshop: workshop::Workshop,
     bluez: Option<bluez::Bluez>,
     polkit: Option<polkit::Polkit>,
     /// The system connection of the session actions and the power holds,
@@ -73,32 +81,32 @@ struct Areas {
 fn main() {
     proto::event("ready", serde_json::json!({ "version": env!("CARGO_PKG_VERSION") }));
     let default_agent = std::env::var("ISLA_BT_DEFAULT_AGENT").is_ok_and(|v| v == "1");
-    let sampler = sampler::start();
-    let tailscale = tailscale::start();
-    let camera = camera::start();
-    let wallhaven = wallhaven::start();
+    let mut areas = Areas {
+        sampler: sampler::start(),
+        tailscale: tailscale::start(),
+        camera: camera::start(),
+        wallhaven: wallhaven::start(),
+        workshop: workshop::start(),
+        bluez: None,
+        polkit: None,
+        power: None,
+        system: None,
+    };
     // The switch listener is the whole process's, bus or not.
     let switch = switch::start();
-    let areas = if sandbox::system_allowed() {
+    if sandbox::system_allowed() {
         let system = Connection::system().map_err(|error| eprintln!("isla-system: system bus: {error}")).ok();
         if let Some(conn) = &system {
             sleep::start(conn);
             locked::start(conn);
         }
-        Areas {
-            sampler,
-            tailscale,
-            camera,
-            wallhaven,
-            bluez: bluez::start(default_agent),
-            polkit: if polkit::wanted() { polkit::start() } else { None },
-            power: system.as_ref().map(power::start),
-            system,
-        }
+        areas.bluez = bluez::start(default_agent);
+        areas.polkit = if polkit::wanted() { polkit::start() } else { None };
+        areas.power = system.as_ref().map(power::start);
+        areas.system = system;
     } else {
         eprintln!("isla-system: in a sandbox without its own system bus: no system actions");
-        Areas { sampler, tailscale, camera, wallhaven, bluez: None, polkit: None, power: None, system: None }
-    };
+    }
     gamemode::start();
     for line in std::io::stdin().lock().lines() {
         let Ok(mut line) = line else { break };
@@ -135,6 +143,8 @@ fn dispatch(areas: &Areas, mut req: Req) {
     let Err(rest) = areas.camera.handle(req) else { return };
     req = rest;
     let Err(rest) = areas.wallhaven.handle(req) else { return };
+    req = rest;
+    let Err(rest) = areas.workshop.handle(req) else { return };
     req = rest;
     if let Some(bluez) = &areas.bluez {
         let Err(rest) = bluez.handle(req) else { return };

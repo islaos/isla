@@ -77,7 +77,8 @@ Commands:
   type TEXT              type ASCII TEXT on the virtual keyboard
   log                    print the Quickshell log path
   fake AREA ...          drive the fakes: wifi, wired, bt, power, session,
-                         polkit, tailscale, wallhaven (--with-system-fakes),
+                         polkit, tailscale, wallhaven, steam
+                         (--with-system-fakes),
                          stream, capture, camera add, share (--with-audio),
                          camera open, switch (a replayed NixOS switch);
                          e.g. fake wifi add Office --psk hunter22, fake
@@ -88,7 +89,13 @@ Commands:
                          operator off, fake wallhaven mode NAME|stats (NAME:
                          ok, slow, html, lie, huge, chunked-huge, error,
                          redirect), fake wallhaven delay toplist 3, fake
-                         wallhaven throttle 2|off,
+                         wallhaven throttle 2|off, fake steam we off|on,
+                         fake steam unmount|mount, fake steam empty|fill|fresh,
+                         fake steam items 2500, fake steam add, fake steam
+                         clips DIR (the clean test clips only), fake steam
+                         mode NAME|stats (NAME: ok, error, redirect, html,
+                         lie, huge, giant), fake steam filter off|on, fake
+                         steam delay trend 3, fake steam throttle 2|off,
                          fake switch fail, fake switch next units (how
                          the card's Switch ends), fake capture add Discord, fake
                          camera open Zoom; docs/sandbox.md

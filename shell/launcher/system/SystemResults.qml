@@ -28,6 +28,7 @@ QtObject {
         page("Power", "Power mode, Keep awake and session", Theme.glyph.power, "power mode performance balanced saver keep awake", "power"),
         page("Display", "Brightness, night light and monitors", Theme.glyph.brightness, "brightness screen monitors night light warmth", "display"),
         page("Wallhaven", "Search and download wallpapers", Theme.glyph.imageSearch, "wallpaper wallpapers background browse download", "wallhaven"),
+        page("Steam Workshop", "Wallpaper Engine videos to get in Steam", Theme.glyph.steam, "wallpaper engine workshop steam video live animated", "workshop"),
         {
             title: "Island settings",
             sub: "Appearance, size and glances",

@@ -4,7 +4,9 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#include <linux/openat2.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <unistd.h>
 
 namespace {
@@ -51,6 +53,19 @@ bool ebml(const unsigned char *b, int n)
     return false;
 }
 
+// A regular file opened for reading, -errno on a failure. O_NONBLOCK:
+// nothing here can block the GUI thread.
+int openRegular(int dirfd, const char *name)
+{
+    struct stat st;
+    if (fstatat(dirfd, name, &st, AT_SYMLINK_NOFOLLOW) != 0)
+        return -ENOENT;
+    if (!S_ISREG(st.st_mode))
+        return -EINVAL;
+    const int fd = openat(dirfd, name, O_RDONLY | O_CLOEXEC | O_NOCTTY | O_NONBLOCK | O_NOFOLLOW);
+    return fd < 0 ? -errno : fd;
+}
+
 // The entry `path` names in its folder, opened only if it is a regular
 // file itself: checked without following it (a symlink, a FIFO or a device
 // named .mp4 is never opened), then opened from the folder's fd with
@@ -63,16 +78,49 @@ int openEntry(const QString &path)
     const int dirfd = ::open(dir.constData(), O_PATH | O_DIRECTORY | O_CLOEXEC);
     if (dirfd < 0)
         return -ENOENT;
-    struct stat st;
-    int fd = -ENOENT;
-    if (fstatat(dirfd, name.constData(), &st, AT_SYMLINK_NOFOLLOW) == 0) {
-        // O_NONBLOCK: nothing here can block the GUI thread.
-        fd = S_ISREG(st.st_mode) ? openat(dirfd, name.constData(), O_RDONLY | O_CLOEXEC | O_NOCTTY | O_NONBLOCK | O_NOFOLLOW) : -EINVAL;
-        if (fd < 0 && fd != -EINVAL)
-            fd = -errno;
-    }
+    const int fd = openRegular(dirfd, name.constData());
     close(dirfd);
     return fd;
+}
+
+// A Workshop item's video, `root/./rel` (docs/wallpaper/README.md,
+// "Workshop"): everything after the `/./` resolves from the root's fd,
+// beneath it, through no symlink at all, so the file is always inside its
+// item, whatever the tree became since isla-system listed it. Found as an
+// O_PATH fd first (opening a device has side effects), then reopened
+// through it only when it is a regular file: the same inode, no race.
+// -errno on a failure.
+int openBeneath(const QString &root, const QString &rel)
+{
+    const int rootfd = ::open(root.toLocal8Bit().constData(), O_PATH | O_DIRECTORY | O_CLOEXEC);
+    if (rootfd < 0)
+        return -ENOENT;
+    struct open_how how = {};
+    how.flags = O_PATH | O_CLOEXEC | O_NOFOLLOW;
+    how.resolve = RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS | RESOLVE_NO_XDEV;
+    const int found = int(syscall(SYS_openat2, rootfd, rel.toLocal8Bit().constData(), &how, sizeof how));
+    const int error = errno;
+    close(rootfd);
+    if (found < 0)
+        return error == ENOENT ? -ENOENT : -EINVAL;
+    struct stat st;
+    int fd = -EINVAL;
+    if (fstat(found, &st) == 0 && S_ISREG(st.st_mode)) {
+        const QByteArray self = QByteArray("/proc/self/fd/") + QByteArray::number(found);
+        fd = ::open(self.constData(), O_RDONLY | O_CLOEXEC | O_NOCTTY | O_NONBLOCK);
+        if (fd < 0)
+            fd = -EINVAL;
+    }
+    close(found);
+    return fd;
+}
+
+// A path, or a Workshop item's `root/./rel`.
+int openPath(const QString &path)
+{
+    const QLatin1String mark("/./");
+    const int at = path.indexOf(mark);
+    return at > 0 ? openBeneath(path.left(at), path.mid(at + mark.size())) : openEntry(path);
 }
 
 } // namespace
@@ -111,7 +159,7 @@ int VideoFile::take()
 VideoFile VideoFile::open(const QString &path)
 {
     VideoFile f;
-    const int fd = openEntry(path);
+    const int fd = openPath(path);
     struct stat st;
     if (fd < 0 || fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
         if (fd >= 0)

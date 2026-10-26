@@ -1,35 +1,42 @@
-// The Wallhaven page's API key form: a hidden field, where the key is kept and what it unlocks, the error, then Remove key, Cancel and Save.
+// A web service's API key form (Wallhaven, the Steam Workshop): a hidden field, where the key is kept and what it unlocks, the error, then where to get one, Remove key, Cancel and Save.
 import QtQuick
 import qs.control.parts
 import qs.control.states
 import qs.services.state
-import qs.services.wallhaven
 import qs.ui
 
 // The head's key button opens it. HANDOFF "Field" with the password
 // field's show or hide button, the error state under it, and the buttons
 // (quiet, then primary) at the right. The key goes straight to
-// isla-system, which hands it to the keyring (`secret-tool`, attribute
-// `service isla-wallhaven`) and never writes it anywhere; the field is
-// cleared once it is kept. With no keyring running (Wallhaven.keyring,
-// probed as the form is created, and any `keyring` failure) the form says so
-// and Save and Remove key are off: the key is never kept anywhere else.
-// Keys: field, eye, Remove key (with a key), Cancel, Save (the last two
-// that work).
+// isla-system, which hands it to the keyring (`secret-tool`) and never
+// writes it anywhere; the field is cleared once it is kept. With no
+// keyring running (`service.keyring`, probed as the form is created, and
+// any `keyring` failure) the form says so and Save and Remove key are
+// off: the key is never kept anywhere else. `service` is the page's
+// singleton: `keyed`, `keyring`, `keyringError`, `setKey(key, cb)` and
+// `probeKeyring()`. With `linkText`, a button at the left says where to
+// get a key (`linkPressed`). Keys: field, eye, the link, Remove key (with
+// a key), Cancel, Save (the last two that work).
 Group {
     id: form
 
+    required property var service
+    // What the key is for and where it is kept, under the field.
+    property string hint
+    property string placeholder: "API key"
+    property string linkText: ""
     property int focusIndex: -1
     property bool showKey: false
     property bool saving: false
     property string error: ""
-    readonly property string shownError: error !== "" ? error : Wallhaven.keyringError
-    readonly property bool canSave: !saving && Wallhaven.keyring
-    readonly property var stopKeys: ["field", "eye"].concat(Wallhaven.keyed && canSave ? ["remove"] : [], ["cancel"], canSave ? ["save"] : [])
+    readonly property string shownError: error !== "" ? error : service.keyringError
+    readonly property bool canSave: !saving && service.keyring
+    readonly property var stopKeys: ["field", "eye"].concat(linkText !== "" ? ["link"] : [], service.keyed && canSave ? ["remove"] : [], ["cancel"], canSave ? ["save"] : [])
     readonly property int stops: stopKeys.length
     readonly property string focusKey: stopKeys[focusIndex] ?? ""
 
     signal closed
+    signal linkPressed
     // Tab or an arrow out of the field: the page's next (1) or last (-1) stop.
     signal leave(int dir)
 
@@ -43,6 +50,8 @@ Group {
             focusField();
         else if (key === "eye")
             showKey = !showKey;
+        else if (key === "link")
+            linkPressed();
         else if (key === "remove")
             remove();
         else if (key === "cancel")
@@ -60,7 +69,7 @@ Group {
     }
 
     function remove() {
-        if (Wallhaven.keyed)
+        if (service.keyed)
             store("");
     }
 
@@ -69,7 +78,7 @@ Group {
             return;
         saving = true;
         error = "";
-        Wallhaven.setKey(key, words => {
+        service.setKey(key, words => {
             form.saving = false;
             form.error = words;
             if (words === "") {
@@ -80,7 +89,7 @@ Group {
     }
 
     // The page creates the form each time it opens.
-    Component.onCompleted: Wallhaven.probeKeyring()
+    Component.onCompleted: service.probeKeyring()
 
     Item {
         width: parent.width
@@ -150,7 +159,7 @@ Group {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: input.text === ""
-                        text: Wallhaven.keyed ? "A key is kept; type another to change it" : "API key"
+                        text: form.service.keyed ? "A key is kept; type another to change it" : form.placeholder
                         font: input.font
                         color: Theme.inkFaint
                         renderType: Theme.textRendering
@@ -195,7 +204,7 @@ Group {
                 topPadding: 8
                 wrapMode: Text.WordWrap
                 lineHeight: 1.3
-                text: "Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files."
+                text: form.hint
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
@@ -206,13 +215,23 @@ Group {
                 width: parent.width
                 height: 12 + 36
 
+                PillButton {
+                    anchors.left: parent.left
+                    anchors.bottom: parent.bottom
+                    visible: form.linkText !== ""
+                    text: form.linkText
+                    glyph: Theme.glyph.openInNew
+                    focused: form.focusKey === "link"
+                    onClicked: form.linkPressed()
+                }
+
                 Row {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
                     spacing: 8
 
                     PillButton {
-                        visible: Wallhaven.keyed
+                        visible: form.service.keyed
                         text: "Remove key"
                         available: form.canSave
                         focused: form.focusKey === "remove"

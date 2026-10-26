@@ -11,18 +11,22 @@ Scope {
     id: root
 
     required property string dir
-    // [{path, name, kind, mtime}] in name order, [] until the folder is
-    // known; `kind` "image" or "video" (mp4, webm, mkv: by extension, for
-    // listing only; the player's checks decide whether one plays).
+    // [{path, name, search, kind, mtime}] in name order, [] until the
+    // folder is known; `search` the name in lower case (the picker's
+    // search, made once per listing); `kind` "image" or "video" (mp4,
+    // webm, mkv: by extension, for listing only; the player's checks
+    // decide whether one plays).
     readonly property var entries: {
         const out = [];
         if (!model.ready)
             return out;
         for (let i = 0; i < model.count; i++) {
             const path = String(model.get(i, "filePath"));
+            const name = String(model.get(i, "fileBaseName"));
             out.push({
                 path: path,
-                name: String(model.get(i, "fileBaseName")),
+                name: name,
+                search: name.toLowerCase(),
                 kind: /\.(mp4|webm|mkv)$/i.test(path) ? "video" : "image",
                 mtime: Math.floor(Number(model.get(i, "fileModified")) / 1000)
             });

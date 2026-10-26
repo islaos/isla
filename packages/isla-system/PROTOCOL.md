@@ -23,17 +23,19 @@ directory), `notFound` (no such
 pairing request, device, display session or hold), `invalid` (bad
 fields), `unknown` (an unknown command), `failed` (the service refused;
 its own words in `message`), `denied` (tailscaled refused a prefs change
-to a user who is neither root nor its operator), the Wallhaven codes
-(Wallhaven below) and the pairing results below.
+to a user who is neither root nor its operator), the Wallhaven and
+Workshop codes (Wallhaven and Workshop below) and the pairing results below.
 
 The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
-`src/wallhaven/`, `src/switch/`, `src/audio/`). Each area handles its own
+`src/wallhaven/`, `src/workshop/`, `src/switch/`, `src/audio/`; `src/web/`
+holds what Wallhaven and the Workshop share: the curl runner, the id map,
+the keyring calls and the thumbnail queue). Each area handles its own
 commands. Every call to a service runs on its own thread, so stdin is
-never blocked; the sampler (System sampler below), Tailscale and Wallhaven
-(each behind its own fence), the switch listener and the sound cards need
-no system bus and run inside a sandbox too.
+never blocked; the sampler (System sampler below), Tailscale, Wallhaven
+and the Workshop (each behind its own fence), the switch listener and the
+sound cards need no system bus and run inside a sandbox too.
 
 ## Bluetooth
 
@@ -759,9 +761,10 @@ characters (the URL rule); curl gets `--proto =https`. With the fake socket
 the same holds with `http://` (`--unix-socket PATH`, `--proto =http`).
 Redirects are never followed (no `--location`): a 3xx from the API or an
 image host is `failed` ("HTTP 302"), so every request, and the key, stays
-on the host the URL rule allowed. Every transfer: `--silent --show-error
---user-agent isla-wallhaven --config - --retry 2 --retry-max-time 40`
-(curl's own backoff, for timeouts, 408, 429 and 5xx) and `--write-out
+on the host the URL rule allowed. Every transfer: `--disable` first (the
+user's curlrc is never read), then `--silent --show-error --user-agent
+isla-wallhaven --config - --retry 2 --retry-max-time 40` (curl's own
+backoff, for timeouts, 408, 429 and 5xx), `--proto-redir =https` and `--write-out
 "%{http_code} %{content_type}"`, the body into a file (a retry truncates a
 file, but would append to a pipe).
 
@@ -784,6 +787,228 @@ whatever the URL says.
 - Eviction, when the last thumb worker exits and at each page-1 search:
   `.part` files older than an hour go; past 64 MiB the oldest thumbs (by
   mtime) go until at most 48 MiB is left.
+
+## Workshop
+
+Wallpaper Engine's (appid 431960) Steam Workshop: searches through the
+Steam Web API with the user's own key, previews into a cache, both through
+`curl` (from PATH, as an argv, never a shell), the key in the user's
+keyring through `secret-tool`, and the items Steam already downloaded. Isla
+never logs in to Steam, never runs steamcmd or Wallpaper Engine. Nothing
+runs until a request; at rest no thread or process is left.
+
+**Sandbox fence:** outside an isla-sandbox `ISLA_STEAM_SOCKET` and
+`ISLA_STEAM_ROOT` are ignored: the real hosts and
+`$HOME/.local/share/Steam` are used. Inside one (`ISLA_SANDBOX_OWNED`
+set) only an `ISLA_STEAM_SOCKET` under the sandbox's directory is used
+(the fake Steam, `sandbox/fakes/steam/`, through `curl --unix-socket`),
+else every network command answers `offline`; and only an
+`ISLA_STEAM_ROOT` under it, else `workshopLibrary` answers `steam: false`
+(never the machine's Steam). A library the vdf lists outside the sandbox's
+directory is `unreadable` and never opened. `ISLA_SECRET_TOOL` as for
+Wallhaven.
+
+### Requests
+
+```
+{"id": 1, "cmd": "workshopSearch", "q": "rain", "sort": "trend", "page": 1}
+    reply {"items": [{"id": "2183485629", "title": "Rainy window",
+            "tags": ["Video", "Everyone", "Nature"], "subscriptions": 182334,
+            "size": 48211223, "preview": true}],
+           "page": 1, "lastPage": 9, "total": 204, "keyed": true}
+{"id": 2, "cmd": "workshopThumb", "item": "2183485629"}
+    reply {"path": "/home/u/.cache/isla/workshop/2183485629.jpg"}
+{"id": 3, "cmd": "workshopCancel"}                        reply {}
+{"id": 3, "cmd": "workshopCancel", "item": "2183485629"}  reply {}
+{"id": 4, "cmd": "workshopKey", "key": "0123456789ABCDEF0123456789ABCDEF"}
+    reply {"stored": true}
+{"id": 5, "cmd": "workshopKeyring"}                       reply {"keyring": true, "keyed": false}
+{"id": 6, "cmd": "workshopLibrary"}                       reply: Library below
+{"id": 7, "cmd": "workshopWatch", "on": true}             reply {"watching": true}
+    then, after each settled change: {"event": "workshopChanged"}
+```
+
+Error codes: Wallhaven's (`invalid`, `offline`, `timeout`, `tooLarge`,
+`notImage`, `busy` for HTTP 429, `unknownId`, `keyring`, `cancelled`,
+`failed`), with `key` for HTTP 401 or 403 (Steam answers 403 for a bad
+key), plus `noKey`: a search with no valid key stored (the shell shows the
+key form).
+
+- `workshopSearch`, on its own thread. `q` at most 200 characters
+  (default ""), `sort` one of `trend` (the default; Steam's `query_type=3`
+  with `days=7`), `popular` (`query_type=9`, total unique subscriptions),
+  `recent` (`query_type=1`, publication date), `page` 1 to 400 (default
+  1); anything else is `invalid`. 24 items per page. HTTP 401 and 403 are
+  `key`, 429 `busy`, any other non-200 or a reply that is not
+  `application/json` `failed`. From `response.publishedfiledetails` an
+  item is dropped when its `result` is not 1, `banned` is true,
+  `consumer_appid` is not 431960, `publishedfileid` is not 1 to 20 digits,
+  or its tags lack `Video` or `Everyone` or hold any of `Scene`, `Web`,
+  `Application`, `Questionable`, `Mature` (even if the API ignored the
+  filter). `title` without control or bidi characters, at most 120
+  characters (else the id); `tags` the `tag` names, at most 16 of 40
+  characters; `size` from `file_size` (a string); `preview`: whether
+  `preview_url` passes the CDN rule. `total` from `response.total` (0
+  without results, when Steam sends no array), `lastPage` =
+  ceil(total / 24) between 1 and 400. The process keeps each item's
+  preview URL by id across searches, past 5000 ids the ones seen longest
+  ago go.
+- `workshopThumb`: `item` 1 to 20 digits (`invalid`). A cached preview
+  (`<id>.jpg`, `.png`, `.gif` or `.webp`) replies at once and its mtime is
+  bumped; otherwise the id must have a preview from a search (`unknownId`)
+  and the fetch is queued on Wallhaven's kind of queue (FIFO, at most four
+  workers spawned on demand, one fetch answering every request for an id).
+  Checks: HTTP 200, content type `image/jpeg`, `png`, `gif` or `webp`, at
+  most 2 MiB, magic bytes (JPEG `FF D8 FF`, PNG, `GIF87a` or `GIF89a`,
+  WEBP), and the dimensions in the header (PNG IHDR, GIF logical screen,
+  the first JPEG SOFn, WEBP `VP8 `, `VP8L` or `VP8X`) at most 2048x2048
+  (`tooLarge`); a header without dimensions is `notImage`.
+- `workshopCancel`: as `wallhavenCancel`, with `item`.
+- `workshopKey`, on its own thread: "" runs `secret-tool clear service
+  isla-steam` (reply `stored: false`); else the key must be 32
+  hexadecimal digits (`invalid`) and goes to `secret-tool store --label
+  "Isla: Steam Web API key" service isla-steam` on stdin, without a
+  newline. A failure is `keyring`.
+- `workshopKeyring`, on its own thread: as `wallhavenKeyring`, for
+  `service isla-steam` and a 32 hex digit key.
+- `workshopLibrary`, on its own thread: Library below.
+- `workshopWatch`: `on` (a boolean, else `invalid`) true starts the
+  library watch (again, if one runs, with the watch set as it is now),
+  false stops it; `watching: false` without a Steam root. See Watch below.
+
+### The key
+
+Every search looks it up (`secret-tool lookup service isla-steam`, as for
+Wallhaven); without a valid one the search is `noKey` and nothing is
+sent. The Steam Web API takes the key only as a query parameter, so the
+whole URL goes to curl on its stdin (`--config -`, one line
+`url = "..."`), never in argv; the key is only ever put in a URL whose
+host is `api.steampowered.com`, and the transfer refuses any URL that is
+neither the API's nor a CDN's. No log line, error message or file holds
+the key or a URL's query: logs carry error codes and messages only.
+
+### Network
+
+The search: `GET <scheme>://api.steampowered.com/IPublishedFileService/QueryFiles/v1/?key=KEY&query_type=Q&page=P&numperpage=24&appid=431960&creator_appid=431960&requiredtags%5B0%5D=Video&requiredtags%5B1%5D=Everyone&match_all_tags=true&excludedtags%5B0%5D=Scene&excludedtags%5B1%5D=Web&excludedtags%5B2%5D=Application&excludedtags%5B3%5D=Questionable&excludedtags%5B4%5D=Mature&return_tags=true&search_text=Q[&days=7]`,
+`search_text` percent-encoded (RFC 3986 unreserved characters kept) and
+the brackets as `%5B` `%5D`, so curl never globs. Previews (the CDN
+rule): `https://` with host `images.steamusercontent.com` or
+`steamuserimages-a.akamaihd.net`, no userinfo, no port, a path, printable
+ASCII without curl's glob characters, `"` or `\`. curl gets `--proto
+=https`; with the fake socket the same holds with `http://`
+(`--unix-socket PATH`, `--proto =http`). Redirects are never followed (no
+`--location`): a 3xx is `failed`. Every transfer: `--disable` first (the
+user's curlrc is never read: a `trace` there would write the key to disk,
+`location` follow redirects, `insecure` drop TLS checks), then `--silent
+--show-error --user-agent isla-workshop --config - --retry 2
+--retry-max-time 40 --connect-timeout 10 --max-time 15 --max-filesize
+2097152 --proto =https --proto-redir =https`, `--write-out
+"%{http_code} %{content_type}"` and the body into a file (`search-N.part`
+in the cache, read and removed; `<id>.part`, renamed to `<id>.<ext>`
+after the checks, removed on any failure).
+
+### Files
+
+- The preview cache: `$XDG_CACHE_HOME/isla/workshop/` (else
+  `$HOME/.cache/isla/workshop/`), mode 0700, evicted like Wallhaven's
+  (stale `.part` files; past 64 MiB the oldest go down to 48 MiB) when
+  the last worker exits and at each page-1 search. Inside a sandbox only
+  a cache under the sandbox's directory.
+
+### Library
+
+`<root>/steamapps/libraryfolders.vdf`, Valve's KeyValues text, at most
+1 MiB: quoted and unquoted tokens, `{}` nesting at most 16 deep, `//`
+comments, the escapes `\\ \" \n \t` (another `\x` kept as is). Missing,
+too large or malformed: `steam: false`. The libraries are the numbered
+children of `libraryfolders` (any case): the modern
+`"0" { "path" "/abs" "apps" { "431960" "123" ... } }`, or the old
+`"1" "/abs"` (the root itself then comes first, and `we` is whether
+`steamapps/appmanifest_431960.acf` exists). A path must be absolute
+without `.` or `..` parts (others are skipped); duplicates are dropped.
+
+```
+{"steam": true, "installed": true,
+ "libraries": [{"path": "/run/media/u/SDDA/SteamLibrary", "state": "ok", "we": true}],
+ "items": [{"id": "2183485629", "title": "Rainy window", "type": "video", "tags": ["Nature"],
+            "rating": "Everyone", "library": "/run/media/u/SDDA/SteamLibrary", "file": "rain.mp4",
+            "size": 48211223,
+            "path": "/run/media/u/SDDA/SteamLibrary/steamapps/workshop/content/431960/./2183485629/rain.mp4",
+            "playable": true, "reason": "", "search": "rainy window video nature"}],
+ "truncated": false, "stamp": "6f3a9c0e12d4b857"}
+```
+
+- `installed`: some library's `apps` lists 431960 (its `we`).
+- `state`: `ok`; `unmounted` (the path does not exist: removable media
+  not mounted); `unreadable` (it exists but cannot be listed, or, inside
+  a sandbox, lies outside the sandbox's directory).
+- `items`: in each `ok` library's content dir, every directory (or
+  symlink, reported as `link`) named 1 to 20 digits, the first 2000 in id
+  order (`truncated` past them); other names and plain files are skipped.
+  One entry per id: an item Steam holds in two libraries is listed once,
+  its playable copy if one plays, else the first library's. Sent sorted
+  as the picker shows them: playable first, each part by title (case
+  folded), ties in library and id order. `search`: the title, type and
+  tags in lower case, the words the picker's search matches.
+- `stamp`: 16 hex digits hashing the whole `items` list, so the shell
+  compares one string to know whether anything changed.
+- The item dir is opened with `openat(content, id, O_DIRECTORY|O_NOFOLLOW)`
+  and `project.json` with `openat(item, "project.json",
+  O_RDONLY|O_NOFOLLOW|O_NONBLOCK)` (a FIFO never blocks), which must be a
+  regular file; at most 64 KiB + 1 bytes are read. Used: `type`
+  (lowercased), `file`, `title`, `tags` (strings), `contentrating`
+  (`rating`). Title, tags and rating lose control and bidi characters;
+  the title is at most 120 characters (else the id), at most 16 tags of
+  40 characters.
+- A `video` item's `file` must be a relative path of plain parts (none
+  empty, `.` or `..`, no leading `/`, no backslash, no control
+  character); every directory part is opened with `O_NOFOLLOW` from the
+  previous part's fd (the item's first), the last with
+  `O_NOFOLLOW|O_NONBLOCK`: a regular file named `.mp4`, `.webm` or `.mkv`
+  (any case), at most 1 GiB. Then `playable: true`, `size` its size and
+  `path` `<content dir>/./<id>/<file>`: the `/./` marks the boundary
+  after which the shell's native opener resolves with
+  `openat2(RESOLVE_BENEATH|RESOLVE_NO_SYMLINKS)` from the content dir, so
+  the file stays inside the item even if the tree changes after the
+  listing.
+- Else `playable: false`, `path` "", `size` 0 and `reason`: `scene`,
+  `web`, `application` (that type), `type` (missing or another type),
+  `noProject` (no project.json), `projectTooLarge` (over 64 KiB),
+  `badJson` (not a JSON object, or project.json not a regular file),
+  `badFile` (no string `file`, or absolute, `..`, backslash, control
+  characters), `link` (the item dir, project.json or a part of `file` is a
+  symlink), `missingFile`, `notVideo` (not a regular file, or not mp4,
+  webm or mkv), `tooLarge` (over 1 GiB). `file` is set once it passed the
+  plain-path rule.
+
+### Watch
+
+While on, one thread blocks in `poll` on an inotify fd, the mount table
+(`/proc/self/mountinfo`, `POLLPRI`) when some library holds Wallpaper
+Engine, and its stop pipe; nothing runs between changes. The watch set,
+each folder with the names in it that count: `<root>/steamapps` for
+`libraryfolders.vdf` and `appmanifest_431960.acf` only (Steam rewrites
+other games' manifests on any download); every `ok` library's content
+dir, then all their item dirs, then each next level of real subfolders
+down to three (breadth first across libraries, so the budget keeps every
+library's items; symlinks never followed: `IN_DONT_FOLLOW`, and
+`file_type` never follows), any name; for a Wallpaper Engine library
+whose content dir is missing (nothing subscribed yet) or whose drive is
+not mounted, the nearest folder that exists on the way (`steamapps`, the
+library, or the drive's parent such as `/run/media/u`), for the one name
+on the way only. At most 4096 folders; inside a sandbox only folders
+under its directory. Events: create, delete, move in or out, close after
+writing, the folder itself deleted, moved or unmounted. A change is
+settled (0.8 s without another, at most 5 s). A burst of mount table
+changes alone (Docker mounts overlays all the time) counts only when it
+moved a Wallpaper Engine library's state (`ok`, `unmounted`,
+`unreadable`): else it is dropped and the round kept. Else the old
+round's watches go first, the watch set is walked again (the stop pipe
+checked between folders), armed, and only then `workshopChanged` is
+sent, so a change while the shell lists again is never missed. Stopping
+writes to the pipe and returns at once, never waiting for the thread
+(which may be walking a slow drive): the thread ends at its next poll or
+between two folders, and sends nothing after it.
 
 ## NixOS switch
 

@@ -22,16 +22,21 @@ import "../../apps/files/core/format.js" as Format
 Item {
     id: tile
 
-    // {path, name} from the folder.
+    // {path, name} from the folder, or a Workshop item's path and title.
     required property var video
+    property bool workshop: false
     property bool selected: false
     property bool focused: false
     property bool available: true
 
     signal picked
 
-    // The loaded NativeTile, untyped: it comes by URL.
-    readonly property var media: native.item
+    // The NativeTile, untyped: it comes by URL. VideoKit.makeTile makes
+    // it on a later turn, one tile a turn (createObject, never a Loader: a
+    // Loader in a delegate the grid adds after its first layout is
+    // incubated asynchronously, and nothing drives that incubation here,
+    // so it stayed empty and the tile on "Checking" for good).
+    property var media: null
     readonly property string phase: !media || media.status === "" || media.status === "checking" ? "checking" : media.status
     readonly property var why: phase === "failed" ? Words.failure(media.error, media.limit) : ["", ""]
     readonly property bool pickable: available && phase !== "failed"
@@ -44,6 +49,14 @@ Item {
     Accessible.checked: selected
     Accessible.onPressAction: if (pickable)
         picked()
+
+    Component.onCompleted: VideoKit.makeTile(tile, native, {
+        width: Qt.binding(() => native.width),
+        height: Qt.binding(() => native.height),
+        source: Qt.binding(() => tile.video.path),
+        previewing: Qt.binding(() => mouse.hot && tile.pickable && tile.phase === "ready" && !Theme.reducedMotion)
+    }, item => tile.media = item)
+    Component.onDestruction: VideoKit.cancel(tile)
 
     Item {
         id: face
@@ -74,16 +87,12 @@ Item {
                 smooth: true
             }
 
-            Loader {
+            // Where the NativeTile goes: over the thumbnail, under the fade,
+            // the badge and the name.
+            Item {
                 id: native
 
                 anchors.fill: parent
-                active: VideoKit.ok
-                sourceComponent: VideoKit.ok ? VideoKit.tile : null
-                onLoaded: {
-                    item.source = Qt.binding(() => tile.video.path);
-                    item.previewing = Qt.binding(() => mouse.hot && tile.pickable && tile.phase === "ready" && !Theme.reducedMotion);
-                }
             }
 
             Rectangle {
@@ -151,6 +160,7 @@ Item {
                 y: 8
                 visible: tile.phase !== "failed"
                 onImage: tile.phase === "ready"
+                workshop: tile.workshop
             }
 
             TileText {

@@ -34,4 +34,5 @@ Scope {
     AnnotateDev {}
     HiddenInputDev {}
     WallpaperDev {}
+    WorkshopDev {}
 }

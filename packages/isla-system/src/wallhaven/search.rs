@@ -7,8 +7,9 @@ use serde_json::{Value, json};
 
 use super::fetch::{self, Fail, Kind, fail};
 use super::params::Search;
-use super::{Shared, Urls, ids, key, reject, thumbs, url};
+use super::{Shared, Urls, key, reject, thumbs, url};
 use crate::proto::Req;
+use crate::web::ids;
 
 pub fn run(shared: &Shared, search: &Search, req: Req) {
     match fetch_page(shared, search) {
@@ -18,7 +19,7 @@ pub fn run(shared: &Shared, search: &Search, req: Req) {
 }
 
 fn fetch_page(shared: &Shared, search: &Search) -> Result<Value, Fail> {
-    let key = key::lookup(&shared.tool);
+    let key = key::KEYRING.lookup(&shared.tool);
     let dir = shared.cache_dir()?;
     if search.page == 1 {
         thumbs::evict(dir);

@@ -77,13 +77,17 @@ write_env() {
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:
   # its GPU tile hides, as on a host without one. The VPN (its link
-  # monitor too), brightness and keyring (the Wallhaven API key) drive
-  # fakes (fakes/), never the desk's tunnel, monitors or secrets. The
+  # monitor too), brightness and keyring (the Wallhaven and Steam API keys)
+  # drive fakes (fakes/), never the desk's tunnel, monitors or secrets. The
   # caller's ISLA_* and --env come after and win: ISLA_SYSTEM_GPU=1 shows
   # the GPU (with ISLA_SYSTEM_FAKE=1, the fake one). The camera watch looks
   # at the sandbox's stand-in devices (fakes/inuse.sh), never the host's.
   printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_NORDVPN_IP=$fakes_dir/fake-nordvpn.sh" \
     "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras" "ISLA_SECRET_TOOL=$fakes_dir/fake-secret-tool.sh"
+  # The Workshop's Get and "Open the Workshop in Steam" run the fake
+  # xdg-open (tools/open/fake-xdg-open.sh), which only logs its arguments to
+  # $DIR/fakes/xdg-open.log: nothing opens Steam or a browser.
+  printf '%s\0' "ISLA_XDG_OPEN=$fakes_dir/fake-xdg-open.sh"
   # Shots and recordings (Annotate's Done, isla-screenshot, the recorder)
   # land in the sandbox's own folders, never the shared $HOME's; --env
   # comes after and may point them elsewhere.
@@ -98,12 +102,15 @@ write_env() {
   # encodes on the iGPU with the package's iHD driver (default.nix).
   printf '%s\0' "ISLA_GSR=$fakes_dir/fake-gsr.sh" "ISLA_FAKE_GSR_FFMPEG=$(command -v ffmpeg)" \
     "ISLA_FAKE_GSR_LIBVA=${ISLA_SANDBOX_LIBVA:-}"
-  # Tailscale reads the fake tailscaled (fakes/tailscaled.py) and Wallhaven
-  # the fake site (fakes/wallhaven.py) with the fakes; without them
-  # isla-system finds no socket inside the sandbox and never falls back to
-  # the host's tailscaled or wallhaven.cc.
+  # Tailscale reads the fake tailscaled (fakes/tailscaled.py), Wallhaven
+  # the fake site (fakes/wallhaven.py) and the Workshop the fake Steam
+  # (fakes/steam/: its Web API and previews, its library tree under $DIR)
+  # with the fakes; without them isla-system finds no socket or Steam root
+  # inside the sandbox and never falls back to the host's tailscaled,
+  # wallhaven.cc, Steam or Steam folder.
   [ "$start_with_fakes" = 0 ] ||
-    printf '%s\0' "ISLA_TAILSCALE_SOCKET=$dir/r/tailscaled.sock" "ISLA_WALLHAVEN_SOCKET=$dir/r/wallhaven.sock"
+    printf '%s\0' "ISLA_TAILSCALE_SOCKET=$dir/r/tailscaled.sock" "ISLA_WALLHAVEN_SOCKET=$dir/r/wallhaven.sock" \
+      "ISLA_STEAM_SOCKET=$dir/r/steam.sock" "ISLA_STEAM_ROOT=$dir/steam"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

@@ -1,27 +1,17 @@
-//! The curl runner: argv per kind of transfer, the key on curl's stdin,
-//! curl's exits and HTTP statuses as error codes, and the image checks
+//! Wallhaven's transfers: limits per kind, the key on curl's stdin only
+//! for the API, HTTP statuses as error codes, and the image checks
 //! (content type, magic bytes, size).
 
-use std::io::{Read, Write};
+use std::io::Read;
 use std::path::Path;
-use std::process::{Command, Stdio};
 
 use crate::sandbox::Net;
+use crate::web::curl::{self, Transfer};
+pub use crate::web::curl::{Fail, Reply, fail, scheme};
 
 /// The full image's cap, also checked after the fact (chunked replies
 /// carry no Content-Length for curl's `--max-filesize`).
 pub const FULL_CAP: u64 = 50 * 1024 * 1024;
-
-/// A PROTOCOL.md error code and a message without the key.
-#[derive(Debug)]
-pub struct Fail {
-    pub code: &'static str,
-    pub message: String,
-}
-
-pub fn fail(code: &'static str, message: impl Into<String>) -> Fail {
-    Fail { code, message: message.into() }
-}
 
 #[derive(Clone, Copy)]
 pub enum Kind {
@@ -29,27 +19,6 @@ pub enum Kind {
     Thumb,
     Full,
 }
-
-pub struct Reply {
-    pub status: u16,
-    pub content_type: String,
-}
-
-/// No `--location`: every URL is pinned to a wallhaven.cc host (the API's,
-/// and the image URLs the API gives), so a 3xx is never followed and ends
-/// as `failed` in `status()`; a redirect cannot carry the key, or a fetch,
-/// to another host.
-const COMMON: [&str; 9] = [
-    "--silent",
-    "--show-error",
-    "--user-agent",
-    "isla-wallhaven",
-    "--config",
-    "-",
-    "--retry",
-    "2",
-    "--retry-max-time",
-];
 
 fn limits(kind: Kind) -> &'static [&'static str] {
     match kind {
@@ -71,46 +40,17 @@ fn limits(kind: Kind) -> &'static [&'static str] {
     }
 }
 
-/// The scheme URLs must have: https for the site, http for the fake.
-pub fn scheme(net: &Net) -> &'static str {
-    if matches!(net, Net::Socket(_)) { "http" } else { "https" }
-}
-
 /// Runs curl once (its own retries aside) for `url`, the body into `out`.
+/// No redirects: every URL is pinned to a wallhaven.cc host, so a 3xx ends
+/// as `failed` in `status()` and cannot carry the key, or a fetch, away.
 /// `key` goes to curl's stdin as a `--config -` header, never argv, and
 /// only to the API (`wallhaven.cc/api/`): with any other URL it is dropped.
 pub fn run(net: &Net, kind: Kind, url: &str, out: &Path, key: Option<&str>) -> Result<Reply, Fail> {
     let key = key.filter(|_| api(url, scheme(net)));
-    let proto = format!("={}", scheme(net));
-    let mut cmd = Command::new("curl");
-    cmd.args(COMMON).arg("40").args(limits(kind));
-    cmd.args(["--proto", &proto]);
-    if let Net::Socket(path) = net {
-        cmd.arg("--unix-socket").arg(path);
-    }
-    cmd.args(["--write-out", "%{http_code} %{content_type}", "--output"]).arg(out).arg("--url").arg(url);
-    cmd.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
-    let mut child = cmd.spawn().map_err(|error| fail("failed", format!("curl: {error}")))?;
-    let mut stdin = child.stdin.take().expect("piped stdin");
-    if let Some(key) = key {
-        // The key is ^[A-Za-z0-9]+$: nothing to quote.
-        let _ = stdin.write_all(format!("header = \"X-API-Key: {key}\"\n").as_bytes());
-    }
-    drop(stdin);
-    let mut written = String::new();
-    let _ = child.stdout.take().expect("piped stdout").read_to_string(&mut written);
-    let status = child.wait().map_err(|error| fail("failed", format!("curl: {error}")))?;
-    match status.code() {
-        Some(0) => {}
-        Some(6 | 7) => return Err(fail("offline", "could not reach wallhaven.cc")),
-        Some(28) => return Err(fail("timeout", "wallhaven.cc timed out")),
-        Some(63) => return Err(fail("tooLarge", "over the size cap")),
-        code => return Err(fail("failed", format!("curl exit {}", code.unwrap_or(-1)))),
-    }
-    let (code, content_type) = written.split_once(' ').unwrap_or((&written, ""));
-    let status = code.parse().unwrap_or(0);
-    let content_type = content_type.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
-    Ok(Reply { status, content_type })
+    // The key is ^[A-Za-z0-9]+$: nothing to quote.
+    let config = key.map(|key| format!("header = \"X-API-Key: {key}\"\n")).unwrap_or_default();
+    let transfer = Transfer { net, agent: "isla-wallhaven", limits: limits(kind), site: "wallhaven.cc", out };
+    curl::run(&transfer, Some(url), &config)
 }
 
 /// The HTTP statuses every transfer shares: 200 passes.

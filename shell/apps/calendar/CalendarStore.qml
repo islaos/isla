@@ -66,10 +66,10 @@ Singleton {
     }
 
     function eventsOn(date) {
-        return Queries.on(events, date);
+        return db.derived.on(date);
     }
     function eventsBetween(from, to) {
-        return Queries.between(events, from, to);
+        return db.derived.between(from, to);
     }
     function find(id) {
         return events.find(e => e.id === id) ?? null;
@@ -85,10 +85,10 @@ Singleton {
         }, args || {}), null);
     }
     function conflicts(event) {
-        return Queries.conflicts(events, event);
+        return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : [];
     }
     function freeAfter(date) {
-        return Queries.freeAfter(events, date);
+        return Queries.freeAfter(eventsOn(date));
     }
     function search(query) {
         return Queries.search(events, query, Clock.ms());

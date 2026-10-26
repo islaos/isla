@@ -96,8 +96,14 @@ Limits:
   sandbox's `fakes/`; an `ISLA_NORDVPN` of the caller wins): it keeps its
   state under `$XDG_RUNTIME_DIR/isla-fake-nordvpn` (`ISLA_FAKE_NORDVPN_DIR`),
   connects in 2 s, and starts logged out with
-  `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`. The real daemon's socket is not in the
-  namespace, so the real CLI fails there.
+  `ISLA_FAKE_NORDVPN_LOGGED_OUT=1`. It also stands in for `ip`
+  (`ISLA_NORDVPN_IP`): the VPN reads its status when the tunnel's link
+  or a route through it changes, which the fake reports as `ip -o
+  monitor link route` does. `set meshnet on` keeps the link up while the
+  VPN is off (only the default route comes and goes, as with NordVPN's
+  Meshnet), and `$S run $ISLA_NORDVPN drop` loses the tunnel behind the
+  CLI's back. The real daemon's socket is not in the namespace, so the
+  real CLI fails there.
 - Brightness drives `ISLA_DDCUTIL`, which the sandbox points at the fake
   `ddcutil` (`tools/display/fake-ddcutil.sh`, packaged likewise; the
   monitors' `/dev/i2c-*` are not in the namespace):

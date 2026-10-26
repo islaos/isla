@@ -110,6 +110,7 @@ impl Engine {
             "rev": self.rev,
             "events": self.merged.items.iter().map(|e| e.key.as_str()).collect::<Vec<_>>(),
             "overlaps": self.merged.overlaps,
+            "days": agenda::days(&self.merged.items, &self.zone, self.mirror.window()),
             "agenda": self.agenda_json(),
         });
         let mut out = vec![("view", view)];

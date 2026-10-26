@@ -76,14 +76,14 @@ write_env() {
   [ -z "${ISLA_SANDBOX_DICTIONARIES:-}" ] ||
     printf '%s\0' "QTWEBENGINE_DICTIONARIES_PATH=$ISLA_SANDBOX_DICTIONARIES"
   # The System glance's sampler never reads the host's GPU (NVML) here:
-  # its GPU tile hides, as on a host without one. The VPN, brightness and
-  # keyring (the Wallhaven API key) drive fakes (fakes/), never the desk's
-  # tunnel, monitors or secrets. The caller's ISLA_* and --env come after
-  # and win: ISLA_SYSTEM_GPU=1 shows the GPU (with ISLA_SYSTEM_FAKE=1, the
-  # fake one). The camera watch looks at the sandbox's stand-in devices
-  # (fakes/inuse.sh), never the host's.
-  printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" \
-    "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras" "ISLA_SECRET_TOOL=$fakes_dir/fake-secret-tool.sh"
+  # its GPU tile hides, as on a host without one. The VPN (its link
+  # monitor too), brightness and keyring (the Wallhaven API key) drive
+  # fakes (fakes/), never the desk's tunnel, monitors or secrets. The
+  # caller's ISLA_* and --env come after and win: ISLA_SYSTEM_GPU=1 shows
+  # the GPU (with ISLA_SYSTEM_FAKE=1, the fake one). The camera watch looks
+  # at the sandbox's stand-in devices (fakes/inuse.sh), never the host's.
+  printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_NORDVPN_IP=$fakes_dir/fake-nordvpn.sh" \
+    "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras" "ISLA_SECRET_TOOL=$fakes_dir/fake-secret-tool.sh"
   # Shots and recordings (Annotate's Done, isla-screenshot, the recorder)
   # land in the sandbox's own folders, never the shared $HOME's; --env
   # comes after and may point them elsewhere.

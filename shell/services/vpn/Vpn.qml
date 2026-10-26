@@ -6,12 +6,16 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.core
 import qs.services.state
 import "nordvpn.js" as Nord
 
-// Status is polled every 10 s, every second while the state is busy, and
-// never while a connect or disconnect runs: a poll that overlaps one is
-// discarded, so a stale "Disconnected" never undoes the optimistic state.
+// Status is read when the tunnel's link comes or goes (VpnLinks), on a
+// resume, after each command, and polled only every second while the state
+// is busy and every 10 s while a view holds a VpnWatch (the card) or the
+// link monitor is down. Never while a connect or disconnect runs: a poll
+// that overlaps one is discarded, so a stale "Disconnected" never undoes
+// the optimistic state.
 // One connect runs at a time; a newer one waits for it and wins.
 // disconnect() runs at once and cancels a connect in flight.
 Singleton {
@@ -56,6 +60,8 @@ Singleton {
     property bool pollAgain: false
     property int commands: 0
     property int pollFrom: 0
+    // Views showing the card (VpnWatch): they keep the 10 s poll on.
+    property int watchers: 0
 
     // "United_States" -> "United States"; "" -> "Fastest server".
     function name(id) {
@@ -258,9 +264,27 @@ Singleton {
         onDone: (out, code) => root.countriesDone(out, code)
     }
 
+    VpnLinks {
+        id: links
+
+        enabled: root.installed
+        onChanged: {
+            if (!root.working())
+                root.refresh();
+        }
+    }
+
+    Connections {
+        target: IslaSystem
+
+        function onResumed() {
+            root.refresh();
+        }
+    }
+
     Timer {
         interval: root.busy ? 1000 : 10000
-        running: root.installed
+        running: root.installed && (root.busy || root.watchers > 0 || !links.alive)
         repeat: true
         onTriggered: {
             if (!root.working())

@@ -101,10 +101,16 @@ fn check_merge(case: &Value, engine: &Engine, view: &Value) {
 
 /// Every agenda moment of the case, in the case's order; the expected
 /// list keeps only changes (indices into the merged order), each at the
-/// moment it first appears.
+/// moment it first appears. The view's `days` must answer today and
+/// tomorrow as the agenda does.
 fn check_agenda(case: &Value, engine: &Engine) {
     let zone = zone(case);
     let want = case["expect"]["agenda"].as_array().unwrap();
+    let days = agenda::days(engine.items(), &zone, None);
+    let day = |t: i64| {
+        let start = zone.day_start(t);
+        days.iter().find(|(d, _)| *d == start).map(|(_, list)| list.clone()).unwrap_or_default()
+    };
     let mut p = 0;
     for t in case["agenda"].as_array().unwrap() {
         let at = t.as_i64().unwrap();
@@ -114,6 +120,18 @@ fn check_agenda(case: &Value, engine: &Engine) {
         let a = agenda::at(engine.items(), &zone, at);
         let got = json!([want[p][0], a.today, a.tomorrow, a.next]);
         assert_eq!(got, want[p], "{}: agenda at {at}", case["name"]);
+        let today = zone.day_start(at - at.rem_euclid(60_000));
+        assert_eq!(day(today), a.today, "{}: days, today at {at}", case["name"]);
+        assert_eq!(day(zone.add_days(today, 1)), a.tomorrow, "{}: days, tomorrow at {at}", case["name"]);
+    }
+    // And `on` at midday of every day the events span, a day either side
+    // (the agenda's today is `on` of a day start: the same lookup above).
+    let items = engine.items();
+    let first = items.iter().map(|e| zone.day_of(e.start)).min().unwrap_or(0);
+    let last = items.iter().map(|e| zone.day_of(e.end)).max().unwrap_or(0);
+    for n in first - 1..=last + 1 {
+        let noon = zone.start_of_day(n) + 12 * 3_600_000;
+        assert_eq!(day(noon), agenda::on(items, &zone, noon), "{}: days at {noon}", case["name"]);
     }
 }
 

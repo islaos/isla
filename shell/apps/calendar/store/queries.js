@@ -1,35 +1,21 @@
-// Pure queries over the merged event list: a day, a range, conflicts, free time, search, guests.
+// Pure queries over events: conflicts, free time, search, guests (a day's and a range's events come from the helper's day index, CalendarDerived).
 .pragma library
 
 .import "../core/dates.js" as Dates
 
-function sortDay(list) {
-    return list.sort((a, b) => (b.allDay - a.allDay) || (a.start - b.start));
-}
-
-// Events overlapping [from, to).
-function between(events, from, to) {
-    const f = +from, t = +to;
-    return events.filter(e => e.start < t && e.end > f);
-}
-
-// The local day of `date`, all day first.
-function on(events, date) {
-    const from = Dates.dayStart(date);
-    return sortDay(between(events, from, Dates.addDays(from, 1)));
-}
-
-// Other visible timed events overlapping `event` (not long, not declined, not focus).
+// Other visible timed events overlapping `event` (not long, not declined,
+// not focus), from `events` (those overlapping it, or any superset).
 function conflicts(events, event) {
     if (!event || event.allDay || event.long)
         return [];
     return events.filter(e => e.id !== event.id && !e.allDay && !e.long && !e.focus && e.response !== "declined" && e.start < event.end && e.end > event.start);
 }
 
-// The end of the day's last timed (not long) event, or null.
-function freeAfter(events, date) {
+// The end of the day's last timed (not long) event, or null; `day` is
+// that day's events.
+function freeAfter(day) {
     let last = null;
-    for (const e of on(events, date))
+    for (const e of day)
         if (!e.allDay && !e.long && e.response !== "declined" && (!last || e.end > last))
             last = e.end;
     return last ? new Date(last) : null;

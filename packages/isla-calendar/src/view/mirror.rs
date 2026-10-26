@@ -12,6 +12,9 @@ use super::item::Item;
 pub struct Mirror {
     /// Account id to its last snapshot's events, in CalendarModel's order.
     snapshots: HashMap<String, Vec<Item>>,
+    /// Account id to its last snapshot's synced window [from, to), when
+    /// it said.
+    windows: HashMap<String, (i64, i64)>,
     /// The shown accounts in the island's order, each with its shown
     /// calendars.
     shown: Vec<(String, HashSet<String>)>,
@@ -21,11 +24,30 @@ pub struct Mirror {
 }
 
 impl Mirror {
-    /// A `snapshot` event's fields: the account's events, replaced.
+    /// A `snapshot` event's fields: the account's events and window,
+    /// replaced.
     pub fn snapshot(&mut self, fields: &Value) {
         let Some(account) = fields["account"].as_str() else { return };
         let events = fields["events"].as_array().map_or(&[][..], Vec::as_slice);
         self.snapshots.insert(account.to_owned(), events.iter().filter_map(Item::from_value).collect());
+        match (fields["from"].as_i64(), fields["to"].as_i64()) {
+            (Some(from), Some(to)) => self.windows.insert(account.to_owned(), (from, to)),
+            _ => self.windows.remove(account),
+        };
+    }
+
+    /// The span of the shown accounts' synced windows, or None while one
+    /// of them has a snapshot without one.
+    pub fn window(&self) -> Option<(i64, i64)> {
+        let mut span: Option<(i64, i64)> = None;
+        for (account, _) in &self.shown {
+            if !self.snapshots.contains_key(account) {
+                continue;
+            }
+            let (from, to) = *self.windows.get(account)?;
+            span = Some(span.map_or((from, to), |(f, t)| (f.min(from), t.max(to))));
+        }
+        span
     }
 
     /// A write's saved Event (`CalendarModel.patch`): out of its account's

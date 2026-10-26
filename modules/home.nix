@@ -510,7 +510,9 @@ in
     # util-linux's flock; the system side's `modules.isla.recorder` lets it
     # capture without a prompt. The NixOS card's Switch
     # (services/nixos/switch.sh) runs nixos.switchCommand the same way, in
-    # the unit isla-switch, with util-linux's flock and jq.
+    # the unit isla-switch, with util-linux's flock and jq. The VPN reads
+    # NordVPN's status when its tunnel link or route changes, which
+    # iproute2's `ip monitor` reports (services/vpn/VpnLinks.qml).
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
@@ -541,6 +543,7 @@ in
             pkgs.gpu-screen-recorder
             pkgs.slurp
             pkgs.jq
+            pkgs.iproute2
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen

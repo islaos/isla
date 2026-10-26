@@ -58,3 +58,22 @@ fn a_removal_reaches_what_the_island_drops() {
     assert_eq!(pairs(e.reach("z", "all")), ["a/z", "a/s1", "b/s1", "b/s2"]);
     assert!(e.reach("missing", "all").is_empty());
 }
+
+#[test]
+fn days_stay_inside_the_synced_window_for_an_event_ending_decades_out() {
+    let (day, h) = (86_400_000, 3_600_000);
+    let mut e = Engine::new(Zone::named(chrono_tz::UTC));
+    let mut away = raw("a", "main", "away", 10 * h);
+    away["end"] = json!(40 * 365 * day);
+    let events = [away, raw("a", "main", "s1", 3 * day + 9 * h)];
+    e.mirror.snapshot(&json!({ "account": "a", "from": -7 * day, "to": 60 * day, "events": events }));
+    e.mirror.show(&json!([{ "id": "a", "calendars": ["main"] }]), true);
+    let view = e.rebuild(0).remove(0).1;
+    let days = view["days"].as_array().unwrap();
+    // The window's days, one either side: day 0 to day 61.
+    assert_eq!(days.len(), 62);
+    assert_eq!(days.last().unwrap()[0], json!(61 * day));
+    // Inside it, each day is still every event overlapping it.
+    assert_eq!(days[3], json!([3 * day, [0, 1]]));
+    assert_eq!(days[40], json!([40 * day, [0]]));
+}

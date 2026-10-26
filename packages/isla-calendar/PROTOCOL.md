@@ -124,7 +124,7 @@ Cancelled instances are left out. Declined events are kept
 | `invite` | `invite` (Event; not `event`, which names the message) | an event with my `myResponse == "needsAction"` that the cache did not have before (not on the first sync of an account) |
 | `offline` | `since` (ms of the last good sync) | the network failed; data stays from the cache |
 | `online` | | the network is back |
-| `view` | `rev`, `events` ([key]), `overlaps` ([[i, [j]]]), `agenda` | the shown events changed (a snapshot, a write's reply, a `view` request) |
+| `view` | `rev`, `events` ([key]), `overlaps` ([[i, [j]]]), `days` ([[day, [i]]]), `agenda` | the shown events changed (a snapshot, a write's reply, a `view` request) |
 | `agenda` | `rev`, `today`, `tomorrow`, `next` | the day turned or the next event ended; drop it unless `rev` is the last `view`'s |
 | `live` | `meeting`, `joinable` | the live meeting changed (a phase boundary, an action, the data) |
 
@@ -153,6 +153,14 @@ the island's JavaScript Date (Qt 6.11's V4: local day, `setHours`,
   the events it overlaps, in start order: timed, not long (8 h or more),
   not focus time, not declined; an earlier event overlaps a later one
   when the later starts before the earlier ends.
+- `days`: for each local day some event overlaps, ascending, its start
+  (ms of local midnight, as `setHours(0, 0, 0, 0)` gives) and the indices
+  of the events overlapping it (`start < next midnight`, `end > midnight`),
+  all day first, then by start, ties in `events`' order. Only the days of
+  the shown snapshots' windows (`from` to `to`, a day either side) are
+  listed, so an event ending decades out costs no more than the window.
+  The island reads a day's or a range's events from it instead of
+  scanning every event.
 - `agenda`: indices into `events`. `today` and `tomorrow`: the events
   overlapping the local day of the clock's minute and the next one, all
   day first, then by start. `next`: the earliest starting event not ended

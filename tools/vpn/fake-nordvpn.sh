@@ -5,6 +5,11 @@
 #   State lives in ${ISLA_FAKE_NORDVPN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/isla-fake-nordvpn}; delete it to start over.
 #   The first run starts logged in, or logged out with ISLA_FAKE_NORDVPN_LOGGED_OUT=1.
 #   connect takes 2 s; login marks the account logged in about 4 s later.
+#   As nordvpnd, connect brings up the nordlynx link and its default route, and disconnect
+#   removes the route and deletes the link, unless Meshnet (`set meshnet on|off`) keeps the
+#   link up; `-o monitor link route` (ISLA_NORDVPN_IP, standing in for `ip`) prints those as
+#   `ip -o monitor link route` does. `drop` (no nordvpn command) is the tunnel lost behind
+#   the CLI's back: off, as a disconnect.
 set -euo pipefail
 
 dir="${ISLA_FAKE_NORDVPN_DIR:-${XDG_RUNTIME_DIR:-/tmp}/isla-fake-nordvpn}"
@@ -53,6 +58,56 @@ init() {
 get() { cat "$dir/$1" 2>/dev/null || true; }
 put() { printf '%s\n' "$2" >"$dir/$1"; }
 logged_in() { [[ "$(get logged)" == 1 ]]; }
+
+# One `ip -o monitor link` line for the tunnel (new, up or deleted), kept
+# in `link` (absent, down or up).
+link() {
+    local flags="<POINTOPOINT,NOARP>" state=DOWN prefix=""
+    case "$1" in
+    up) flags="<POINTOPOINT,NOARP,UP,LOWER_UP>" state=UNKNOWN ;;
+    deleted) prefix="Deleted " ;;
+    esac
+    printf '%s7: nordlynx: %s mtu 1420 qdisc noqueue state %s group default \\    link/none\n' "$prefix" "$flags" "$state" >>"$dir/links"
+    case "$1" in new) put link down ;; up) put link up ;; deleted) put link absent ;; esac
+}
+
+# The link, created if absent, then up.
+link_up() {
+    [[ "$(get link)" == up ]] && return
+    [[ "$(get link)" == down ]] || link new
+    link up
+}
+
+# The VPN's default route through the tunnel, added or deleted.
+route() {
+    local prefix=""
+    [[ "$1" == add ]] || prefix="Deleted "
+    printf '%sdefault dev nordlynx table 205 scope link \n' "$prefix" >>"$dir/links"
+}
+
+# The VPN gone (a disconnect or a drop): its route, and the link unless
+# Meshnet keeps it.
+teardown() {
+    put token ""
+    put state off
+    route delete
+    [[ "$(get meshnet)" == on ]] || link deleted
+}
+
+meshnet() {
+    case "${1:-}" in
+    on) put meshnet on; link_up ;;
+    off) put meshnet off; [[ "$(get state)" != off ]] || link deleted ;;
+    *) echo "Usage: set meshnet on|off"; exit 1 ;;
+    esac
+    echo "Meshnet is set to '${1}' successfully."
+}
+
+# The links' and routes' lines from now on, as `ip -o monitor link route` (blocks).
+monitor() {
+    touch "$dir/links"
+    exec tail -n0 -F "$dir/links"
+}
 
 # Field N (1 to 5) of a country's entry.
 field() {
@@ -113,6 +168,7 @@ connect() {
     token="$$-$RANDOM"
     put token "$token"
     put country "$c"
+    [[ "$(get state)" != off ]] || link_up
     put state connecting
     echo "Connecting to $name"
     sleep 2
@@ -120,14 +176,20 @@ connect() {
     if [[ "$(get token)" != "$token" || "$(get state)" != connecting ]]; then echo "The connection was cancelled."; exit 1; fi
     put since "$(date +%s)"
     put state connected
+    route add
     echo "You are connected to $name!"
 }
 
 disconnect() {
     if [[ "$(get state)" == off ]]; then echo "You are not connected to NordVPN."; exit 1; fi
-    put token ""
-    put state off
+    teardown
     echo "You are disconnected from NordVPN."
+}
+
+# The tunnel lost without a disconnect: nordvpnd gives up, as on a disconnect.
+drop() {
+    [[ "$(get state)" != off ]] || return 0
+    teardown
 }
 
 account() {
@@ -147,8 +209,7 @@ login() {
 
 logout() {
     if ! logged_in; then echo "You're not logged in."; exit 1; fi
-    put token ""
-    put state off
+    [[ "$(get state)" == off ]] || teardown
     put logged 0
     echo "You are logged out."
 }
@@ -164,6 +225,12 @@ disconnect | d) disconnect ;;
 account) account ;;
 login) login ;;
 logout) logout ;;
+drop) drop ;;
+set)
+    [[ "${1:-}" == meshnet ]] || { echo "Command '$cmd ${1:-}' doesn't exist."; exit 1; }
+    meshnet "${2:-}"
+    ;;
+-o) monitor ;;
 *)
     echo "Command '$cmd' doesn't exist."
     exit 1

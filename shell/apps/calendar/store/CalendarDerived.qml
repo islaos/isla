@@ -1,5 +1,6 @@
-// What the helper derives from the shown events (PROTOCOL.md, "View"): their order and overlaps, today, tomorrow, the next one and the live meeting.
+// What the helper derives from the shown events (PROTOCOL.md, "View"): their order and overlaps, each day's events, today, tomorrow, the next one and the live meeting.
 import QtQuick
+import "../core/dates.js" as Dates
 
 // CalendarModel hands it the helper's `view`, `agenda` and `live` events
 // and builds its event list through `build`, which shapes the shown raw
@@ -8,7 +9,7 @@ import QtQuick
 QtObject {
     id: derived
 
-    // The last `view` (rev, events: [key], overlaps: [[i, [j]]], agenda),
+    // The last `view` (rev, events: [key], overlaps: [[i, [j]]], days, agenda),
     // its keys' indices, and the last agenda that matches it.
     property var view: null
     property var index: ({})
@@ -23,6 +24,9 @@ QtObject {
     // The view's events as shaped (null where the island lacks one yet).
     property var slots: []
     property var byKey: ({})
+    // Day start (ms) to the indices of the events overlapping that day,
+    // in day order (the view's `days`), placed with `slots`.
+    property var days: ({})
     property var today: []
     property var tomorrow: []
     property var nextEvent: null
@@ -62,7 +66,41 @@ QtObject {
         held = [];
         slots = [];
         byKey = {};
+        days = {};
         fill();
+    }
+
+    // The events overlapping the local day of `date`, all day first, then
+    // by start: one lookup, never a scan of every event.
+    function on(date) {
+        return (days[Dates.dayStart(date).getTime()] || []).map(i => slots[i]).filter(e => e);
+    }
+
+    // The events overlapping [from, to), in the list's order, from the
+    // days the range touches, walked by date (new Date(y, m, d + k) is
+    // each day's own midnight, DST gaps included).
+    function between(from, to) {
+        const f = +from, t = +to;
+        const first = new Date(f);
+        const mark = new Uint8Array(slots.length);
+        const hit = [];
+        for (let k = 0;; k++) {
+            const d = Dates.dayStart(new Date(first.getFullYear(), first.getMonth(), first.getDate() + k)).getTime();
+            if (d >= t)
+                break;
+            for (const i of days[d] || [])
+                if (!mark[i]) {
+                    mark[i] = 1;
+                    hit.push(i);
+                }
+        }
+        const out = [];
+        for (const i of hit.sort((a, b) => a - b)) {
+            const e = slots[i];
+            if (e && e.start < t && e.end > f)
+                out.push(e);
+        }
+        return out;
     }
 
     // The accounts and calendars the helper should show: the `view`
@@ -111,8 +149,12 @@ QtObject {
             if (e)
                 keyed[view.events[i]] = e;
         });
+        const byDay = {};
+        for (const [day, list] of view ? view.days || [] : [])
+            byDay[day] = list;
         slots = out;
         byKey = keyed;
+        days = byDay;
         fill();
         built = view ? view.rev : -1;
         const pending = held;

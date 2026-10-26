@@ -38,6 +38,10 @@ CardBody {
     }
     onLoginChanged: Qt.callLater(takeKeys)
 
+    VpnWatch {
+        active: card.shown
+    }
+
     Section {
         shown: card.shown
         delay: 60

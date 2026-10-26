@@ -67,7 +67,12 @@ impl Zone {
 
     /// `Dates.dayStart`: `setHours(0, 0, 0, 0)`.
     pub fn day_start(&self, t: i64) -> i64 {
-        self.instant(self.day_of(t) * DAY)
+        self.start_of_day(self.day_of(t))
+    }
+
+    /// `day_start` of the local day number `day` (`day_of`'s numbers).
+    pub fn start_of_day(&self, day: i64) -> i64 {
+        self.instant(day * DAY)
     }
 
     /// `Dates.addDays`: `setDate(getDate() + n)`, the wall time kept.

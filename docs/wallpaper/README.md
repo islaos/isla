@@ -351,6 +351,20 @@ field and keyring access):
   as Wallhaven's thumbnails do, only after isla-system's size, type and
   dimension checks.
   Isla never launches Wallpaper Engine, Proton or anything in an item.
+- **Isla Viewer's pictures and videos** (`shell/apps/viewer/`,
+  `Isla.Viewer`): the same player and sandbox, in its View mode (a
+  picture decoded once on the processor into one sealed memfd, then the
+  player exits; the PNG, JPEG, WebP, GIF and AVIF demuxers and decoders
+  for that mode only; the size read from the header before FFmpeg sees
+  the file, at most 16384 a side and 64 megapixels, so a decompression
+  bomb is refused before it is decoded) and its Watch mode (Play's
+  sandbox, GPU node included, plus one inherited pipe the sound leaves
+  through as raw 48 kHz PCM; the sandbox still has no audio socket, and
+  Isla parses nothing in it). Isla opens each file as for a wallpaper,
+  with the viewer's own size caps (pictures 256 MiB, videos 64 GiB) and
+  the pictures' magic bytes. Edit hands Annotate the player's decoded
+  pixels as an Isla-written PNG, except for a screenshot Isla saved
+  itself, so Annotate's Qt image loader never parses a foreign file.
 - **Phase 3, `scene` items**: opt-in, off by default, through
   linux-wallpaperengine in bubblewrap behind a Wayland filter that offers
   only what a background layer needs. `web` is not planned and

@@ -3,6 +3,7 @@
 
 #include <QtCore/qobject.h>
 #include <QtQuick/qsgnode.h>
+#include <QtQuick/qsgtexture.h>
 
 #include <map>
 #include <memory>
@@ -83,6 +84,11 @@ public:
     // Applies the hand-off: imports a new set, shows the frame, trims;
     // fills `report`. `rect` is the item's.
     void apply(Handoff &h, QQuickWindow *window, const QRectF &rect, RenderReport *report);
+    // The texture on screen (null before the first frame), for a texture
+    // provider; its rect and filtering, for items that place it themselves.
+    QSGTexture *texture() const;
+    void setRect(const QRectF &rect);
+    void setFiltering(QSGTexture::Filtering filtering);
 
 private:
     void show(Handoff::Frame &f);
@@ -94,5 +100,6 @@ private:
     BufferSet *m_shownSet = nullptr;
     quint64 m_shownGen = 0;
     quint32 m_shownIndex = 0;
+    QSGTexture::Filtering m_filtering = QSGTexture::Linear;
     ReleaseHook *m_hook;
 };

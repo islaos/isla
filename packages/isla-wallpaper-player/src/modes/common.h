@@ -10,8 +10,9 @@ namespace player {
 // The eventfd both mpv callbacks write; exits on failure.
 int makeWakeFd(Channel &channel);
 
-// Ready for the probed video and the decoder that runs.
-wallproto::Packet readyPacket(const Probe &probe, wallproto::Decoder decoder);
+// Ready for the probed source (as stored, before any rotation), the
+// decoder that runs and the mode's codecs and flags.
+wallproto::Packet readyPacket(const Probe &probe, wallproto::Decoder decoder, Accept accept);
 
 struct Woken
 {

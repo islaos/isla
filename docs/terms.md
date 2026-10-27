@@ -58,7 +58,7 @@ not "Pin Expanded Pill"), except the product names.
 |Features|every Isla feature with its one line and keys, opened from there: the Features map (Super+/, the panel's tool, the launcher's `?`, "features", "help" or "shortcuts", `isla-guide`), a card over the dimmed desktop with every feature in four columns of areas (Apps, Launcher, Session, Screen, Desktop, System, Island), and the Settings app's Features section (glyph `compassOutline`), the same list by area. Both read one registry (`shell/services/guide/features.js`)|
 |Type to search, Search features, {n} features, {n} of {m} features match, Nothing matches "{q}"., Nothing to open, Try other words.|the Features map's and section's field and head lines|
 |New, New since you last looked, {n} new since your last look|a feature that landed after the last look at Features (state.json's `guideSeen`): the accent dot on the map and on the panel's tool and the Settings sidebar, the New mark and the first group in the Settings section|
-|Enter opens, Esc closes; Shows by itself, Beside an open app, Their own keys|the map's foot, and the words a row shows in place of keys: a feature no list opens (Administrator prompts, Keep open) or one with keys of its own (Volume and media keys)|
+|Enter opens, Esc closes; Shows by itself, Beside an open app, Opens a file, Their own keys|the map's foot, and the words a row shows in place of keys: a feature no list opens (Administrator prompts, Keep open, Isla Viewer, which opens on a picture or a video) or one with keys of its own (Volume and media keys)|
 |Edit glances|enter edit mode; "Done" leaves it|
 |Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
 |Pin expanded pill|the expanded pill as the rest form: Home's quick action and a switch in Island settings; no keybind|
@@ -216,7 +216,7 @@ not "Pin Expanded Pill"), except the product names.
 |Undo, Copy, Copied, Done|Undo takes the last stroke (or crop) away; Copy copies the image and says Copied for a moment; Done copies it, saves it to the screenshots folder (over the shot, from the notification's Edit) and closes|
 |Edit|the screenshot notification's button: the shot opens under Annotate's toolbar, and Done saves it over that shot (Copy still copies only)|
 |Annotated screenshot; Copied, and saved to {folder}|Done's notification, with Open, Edit and Folder like a screenshot's|
-|The screenshot was not saved|the notification when the image could not be written, with the reason|
+|The screenshot was not saved|the notification when the image could not be written, with the reason ("the file changed since it was saved" when Done would replace a shot that is no longer the file Annotate saved)|
 |Annotate is unavailable|the island's note for a moment when Isla.Ink did not load|
 
 ## Capture
@@ -230,11 +230,30 @@ not "Pin Expanded Pill"), except the product names.
 |Annotate the screen, Pick a color, Text from a region|the bar's tools, with their keys|
 |No sound, Microphone, System audio, System audio and mic|the audio button; its pick list says "System audio and microphone", with the footer "System audio is what the speakers play." and "The record keys use this too."|
 |Record; Stop recording|the bar's primary button, and the same button while a recording runs|
-|Options; Delay: Off, 3 seconds, 10 seconds; Show the pointer; Save to {folder}; Last: {file}|the Options pick list: the wait before the shot (or recording), the pointer in it (screenshots and recordings each keep their own), the folder (Pictures/Screenshots, Pictures, Desktop, Downloads; Videos/Isla, Videos, Desktop, Downloads), and the last capture (a shot opens in Annotate, a recording in Isla Files)|
+|Options; Delay: Off, 3 seconds, 10 seconds; Show the pointer; Save to {folder}; Last: {file}|the Options pick list: the wait before the shot (or recording), the pointer in it (screenshots and recordings each keep their own), the folder (Pictures/Screenshots, Pictures, Desktop, Downloads; Videos/Isla, Videos, Desktop, Downloads), and the last capture (a shot or a recording opens in Isla Viewer)|
 |Screenshot in {n}; Recording in {n}; Text in {n}; Cancel|the countdown in the pill while the screen is live|
-|Screenshot captured; Copied, and saved to {folder}; Open, Edit, Folder|a shot's notification|
+|Screenshot captured; Copied, and saved to {folder}; Open, Edit, Folder|a shot's notification; Open (and a click on it) shows the shot in Isla Viewer|
 |Close|the bar's last button (Esc steps back first: a pick list, then a recording's region)|
 |Drag a region or click a window; Click a window; Esc|the hint under the bar while it waits for a selection, gone once a drag starts|
+
+## Isla Viewer
+
+|Term|Use|
+|---|---|
+|Isla Viewer|the island grown into a viewer of pictures and videos (the screenshot notification's Open, "Recording saved"'s Open, Capture's Last, Isla Files and any app through `isla-open viewer`); the player decodes everything in its sandbox, nothing in the island. When the viewer cannot open a file (no player, a locked session), those three Opens fall back to what they did before it: the notification's to the default app, the recording's to Isla Files, a shot in Capture's Last to Annotate|
+|{n} of {total} in {folder}|the head's line under the file's name: its place among the folder's pictures and videos, in Isla Files' order ("379 of 381 in Pictures/Screenshots"); the folder under the home is named from it, the home itself "Home"|
+|Zoom out, Zoom in; Fit, 100%; {zoom}%|the head's zoom for pictures: the steps (- and +), the readout (read out as "Zoom {zoom}%"), and the pair (0 and 1), each lit while true|
+|Copy, Edit in Annotate, Show in Isla Files, Move to Trash, Info, Close|the head's actions, their keys in the tooltips (Ctrl+C, E, F, Delete, I, Esc); Copy copies a picture as a PNG the player decoded again at its full size (never the file's own bytes), a video as the file; Edit is gone for a video and waits for the picture to show, then hands Annotate the same full-size PNG, its transparency kept; its Done saves a new screenshot, or over the file when it is a screenshot Isla saved this session and still the same file|
+|Previous, Next|the round buttons on the well's sides (Left and Right)|
+|Moved to Trash; Undo|the toast after Move to Trash (no question asked), with Undo (Ctrl+Z) for 8 s, which shows the file where it came back (beside its old name when that was taken); Copied after Copy; "The file was not moved to Trash" (or Isla Files' own error) when the trash job fails, the file back in its place|
+|This picture is too large to copy (over 64 megapixels or 16384 pixels a side), This picture is too large to edit (...); This picture can't be copied, This picture can't be edited, alone or with " until it shows" (Copy while the picture loads), ": Isla has no runtime folder (XDG_RUNTIME_DIR)", ": the file is gone", ": it is not a picture Isla knows", ": Isla can't open this format", ": Isla Viewer needs Landlock", ": the file is damaged or incomplete", ": the player stopped while reading it", ": the player took too long to answer", ": the player isn't installed", ": Isla could not write its copy"|the toast when Copy or Edit could not have the player decode the picture again, or the player already refused it (the well's reason: a picture over the caps gets the too large words): nothing is copied and Annotate does not open; a picture is never shrunk to fit|
+|Scroll to zoom, drag to move, 0 to fit|the hint at the well's foot the first time a picture is zoomed in a session, for 3 s|
+|Play, Pause; Mute, Unmute; Loop; Speed: 0.5x, 1x, 1.5x, 2x; Seek, Volume|a video's transport: Space or K, M, R, [ and ]; J and L (or Shift with the arrows) seek 5 s, Up and Down are the volume; Seek and Volume name its two bars for screen readers|
+|Info; Close Info; Name, Type, Size, Dimensions, Format, Duration, Video, Sound, Modified, Folder; PNG image, JPEG image, WebP image, GIF image, AVIF image, MP4 video, WebM video, MKV video, MOV video; {codec}, animated; {codec}, {w} × {h}, {fps} fps; Plays through Isla, None; Copy path|the Info group beside the well (I) and its facts, from the folder's listing and the player; Close Info (I) at its head; Show in Isla Files and Copy path at its foot|
+|Keyboard shortcuts; All files, Pictures, Videos|the keyboard help (?) and its groups; its rows, each with its keys: "Previous, next file", "First, last file", "Copy", "Show in Isla Files", "Move to Trash", "Undo Move to Trash", "Info", "Pin the folder strip", "Close"; for pictures "Zoom in, out", "Fit, 100%", "Previous, next file while zoomed", "Move around while zoomed", "Edit in Annotate"; for videos "Play or pause", "Back, forward 5 s", "Volume", "Mute", "Loop", "Slower, faster"; the keys as written on them (Left, Right, Home, End, Page Up, Page Down, Arrows, Up, Down, Space, Delete, Esc, Ctrl+C, Ctrl+Z)|
+|Isla Viewer's module didn't load.; Isla.Viewer is missing from the shell's QML import path|the well when Isla.Viewer did not load: the viewer decodes nothing without it|
+|This file is gone; Isla can't open this file; This picture is too large ({limit}), This video is too large ({limit}); Isla can't open this format; This file is damaged or incomplete; Isla Viewer needs Landlock; This picture can't be shown, This video can't be shown|the well's error for each player error (`missing`, `not-image` or `not-video`, `too-large`, `unsupported`, `damaged`, `kernel`, then `gpu`, `crashed` and `timeout`), each with its line: "It was moved or deleted after the folder was read", "It is not a picture or a video Isla knows", "Isla opens pictures up to 16384 pixels a side and 64 megapixels" or "Isla plays videos up to 7680x4320, 240 fps and 6 hours", "Pictures: PNG, JPEG, WebP, GIF, AVIF. Videos: H.264, HEVC, VP8, VP9, AV1", "The player could not read it to the end", "The system's Landlock is off or older than Linux 6.2", "The graphics card did not take its frames", "The player stopped while reading it", "The player took too long to answer"|
+|Isla Viewer's player isn't installed; Its player or bubblewrap is missing from the system|the well for the player error `unavailable`; `isla-open viewer` sends files to Chrome instead while it lasts (the IPC answers "unavailable")|
 
 ## Appearance and palette
 
@@ -326,8 +345,8 @@ not "Pin Expanded Pill"), except the product names.
 |Stop recording, Saves it to Videos/Isla|the one recorder result while a recording runs; Stop recording is also the row's button|
 |{elapsed}, {monitor}, with mic; with system audio; with system audio and mic; Region on {monitor}; Saving|the recorder's live row and its quick actions' head: "02:14 DP-2, with system audio"; Saving while the file is finalized|
 |Stop and save|the recorder glance's quick action|
-|Recording saved; Show in Files, Copy path|the toast once the file is saved, in ~/Videos/Isla as "Recording {date} at {time}.mp4"|
-|Recording stopped early|the toast when the recorder ended by itself (a full disk, a monitor gone, a crash) with frames on disk: the file is kept, with Show in Files and Copy path|
+|Recording saved; Open, Show in Files, Copy path|the toast once the file is saved, in ~/Videos/Isla as "Recording {date} at {time}.mp4"; Open plays it in Isla Viewer (in Isla Files when the viewer cannot open it)|
+|Recording stopped early|the toast when the recorder ended by itself (a full disk, a monitor gone, a crash) with frames on disk: the file is kept, with Open, Show in Files and Copy path|
 |Could not record the screen; Could not select a region; No monitor to record; Could not start recording|a recording that failed, with the recorder's last line when it has one|
 |Scratchpad; Saved as you type, {path}; Copy all, Copied; Your note (Super+N)|the note card's head, its copy button and toast, and its launcher result|
 |Not saved, {path}; Could not save the note ({reason}). It stays here until a save works.; Could not read the note, {path}; Could not read {file} ({reason}). Check the file, then open the Scratchpad again.|the note card's head line and inline error when a save fails (the text stays in the card) or the file cannot be read (the card stays read only)|

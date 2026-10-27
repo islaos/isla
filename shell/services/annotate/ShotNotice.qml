@@ -1,17 +1,21 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
-// A saved screenshot's notification (Capture's shots, Annotate's Done): Open, Edit (Annotate on the file) and Folder, answered here while it waits.
+// A saved screenshot's notification (Capture's shots, Annotate's Done): Open (Isla Viewer), Edit (Annotate on the file) and Folder, answered here while it waits.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import qs.apps.viewer
 
 // One `notify-send --wait` per shot, as the old isla-screenshot had: it blocks
 // (no CPU) until the notification is answered or closed, and its answer
 // comes back here, so Edit opens Annotate in this island without an IPC
 // round trip. A restarted island drops the waits: their buttons then do
-// nothing. Open and Folder go to xdg-open (ISLA_XDG_OPEN in the sandbox).
+// nothing. Open (and a click on the banner) shows the shot in Isla Viewer
+// with the rest of its folder around it, or, when the viewer does not
+// open it (no player, locked), the file through xdg-open, as before the
+// viewer; Folder goes to xdg-open (ISLA_XDG_OPEN in the sandbox).
 Singleton {
     id: root
 
@@ -29,9 +33,10 @@ Singleton {
     }
 
     function act(action, path, folder) {
-        if (action === "default")
-            Quickshell.execDetached([opener, path]);
-        else if (action === "edit")
+        if (action === "default") {
+            if (Viewer.open(path, Hyprland.focusedMonitor?.name ?? "") !== "opened")
+                Quickshell.execDetached([opener, path]);
+        } else if (action === "edit")
             Annotate.open(Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "", path, "", true);
         else if (action === "folder")
             Quickshell.execDetached([opener, folder]);

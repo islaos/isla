@@ -54,7 +54,7 @@ let
     passthru = { inherit headless flood fuzz; };
 
     meta = {
-      description = "Isla's sandboxed video wallpaper decoder";
+      description = "Isla's sandboxed decoder for video wallpapers and the viewer's pictures and videos";
       mainProgram = "isla-wallpaper-player";
       platforms = lib.platforms.linux;
     };

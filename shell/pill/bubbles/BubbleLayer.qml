@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The island's bubbles and ears beside the pill, drawn on one goo layer with their necks.
 import QtQuick
+import qs.services.state
 import "geometry.js" as Geometry
 
 // Gestures SPEC 2.3, 2.5, 4.3. Mirrors the deck's BubbleState: one Bubble
@@ -53,6 +54,11 @@ Item {
             t: 0,
             b: 32
         }) : pillRect
+    // Beside a pill this wide (Isla Viewer) a second ear would hang off the
+    // monitor: only the newest arrival hangs, the others wait in
+    // BubbleState.ears and come out as it goes back.
+    readonly property bool oneEar: width - pillR < 2 * 232 * Theme.notice
+    onOneEarChanged: syncEars()
 
     // While the pill is pulled down the pointer leaves the pill's rect:
     // the pull zone under it keeps the pointer on this window.
@@ -124,7 +130,7 @@ Item {
     function syncEars() {
         const next = {};
         let order = earItems.slice();
-        for (const e of deck.bubbles.ears) {
+        for (const e of oneEar ? deck.bubbles.ears.slice(-1) : deck.bubbles.ears) {
             let it = ears[e.key];
             if (it && it.phase !== "out") {
                 it.entry = e;

@@ -254,4 +254,10 @@ QtObject {
     readonly property string dockTop: String.fromCodePoint(0xF1513)
     readonly property string magnifyPlus: String.fromCodePoint(0xF06ED)
     readonly property string incognito: String.fromCodePoint(0xF05F9)
+    // Isla Viewer (apps/viewer): zoom at the pointer (magnifyPlus stays
+    // Interface size's), Loop and Move to Trash.
+    readonly property string zoomIn: String.fromCodePoint(0xF0A63)
+    readonly property string zoomOut: String.fromCodePoint(0xF0A62)
+    readonly property string repeat: String.fromCodePoint(0xF0456)
+    readonly property string trashCanOutline: String.fromCodePoint(0xF0A7A)
 }

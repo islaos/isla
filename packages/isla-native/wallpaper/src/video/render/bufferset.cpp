@@ -9,6 +9,7 @@
 #include <QtQuick/qsgtexture.h>
 #include <QtQuick/qsgtexture_platform.h>
 
+#include <algorithm>
 #include <sys/mman.h>
 #include <unistd.h>
 
@@ -19,7 +20,7 @@
 #define GL_UNPACK_ROW_LENGTH 0x0CF2
 #endif
 
-Layout Layout::from(const wallproto::Packet &p, const FdList &fds, QSize asked, bool *ok)
+Layout Layout::from(const wallproto::Packet &p, const FdList &fds, QSize asked, bool *ok, Fit fit)
 {
     Layout l;
     l.dmabuf = p.mode == wallproto::TransportDmabuf;
@@ -30,19 +31,12 @@ Layout Layout::from(const wallproto::Packet &p, const FdList &fds, QSize asked, 
     l.fourcc = p.fourcc;
     l.count = p.index;
     l.modifier = p.modifier;
-    *ok = int(l.width) == asked.width() && int(l.height) == asked.height();
-    // A dmabuf at least as large as its rows (a bound that holds whatever
-    // the tiling), so no import reads past it.
-    const quint64 rows = quint64(l.offset) + quint64(l.width) * 4 * l.height;
-    for (int i = 0; *ok && i < fds.count(); i++) {
-        const int fd = fds.at(i);
-        if (!l.dmabuf) {
-            *ok = wallproto::isSealedMemfd(fd, l.bytes());
-            continue;
-        }
-        const off_t size = wallproto::isDmabuf(fd) ? lseek(fd, 0, SEEK_END) : -1;
-        *ok = size > 0 && quint64(size) >= rows && lseek(fd, 0, SEEK_SET) == 0;
-    }
+    // The checks are the protocol's own, Qt-free and fuzzed.
+    int raw[wallproto::kMaxFds];
+    for (int i = 0; i < fds.count(); i++)
+        raw[i] = fds.at(i);
+    *ok = wallproto::buffersFit(p, raw, fds.count(), quint32(std::max(0, asked.width())),
+                                quint32(std::max(0, asked.height())), fit == Fit::Within);
     return l;
 }
 
@@ -85,14 +79,22 @@ std::unique_ptr<BufferSet> BufferSet::create(const Layout &layout, FdList &fds, 
     f->glGenTextures(1, &tex);
     f->glBindTexture(GL_TEXTURE_2D, tex);
     f->glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, size.width(), size.height(), 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-    f->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    f->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, layout.mipmaps ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
     f->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     // XB24's fourth byte is padding (0): read it as opaque, or a fade
     // (any opacity below 1) blends the frame as if it were transparent.
     f->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_A, GL_ONE);
     f->glBindTexture(GL_TEXTURE_2D, GLuint(was));
     set->m_gl.push_back(tex);
-    set->m_textures.push_back(QNativeInterface::QSGOpenGLTexture::fromNative(tex, window, size, QQuickWindow::TextureIsOpaque));
+    QQuickWindow::CreateTextureOptions options = QQuickWindow::TextureIsOpaque;
+    if (layout.mipmaps)
+        options |= QQuickWindow::TextureHasMipmaps;
+    QSGTexture *texture = QNativeInterface::QSGOpenGLTexture::fromNative(tex, window, size, options);
+    // A plain texture's hasMipmaps() is its mipmap filtering, None until set:
+    // without this its chain is never sampled and Qt warns on each picture.
+    if (layout.mipmaps)
+        texture->setMipmapFiltering(QSGTexture::Linear);
+    set->m_textures.push_back(texture);
     return set;
 }
 
@@ -127,6 +129,8 @@ QSGTexture *BufferSet::show(quint32 i)
     f->glPixelStorei(GL_UNPACK_ROW_LENGTH, GLint(m_layout.stride / 4));
     const unsigned char *slot = m_map + quint64(m_layout.stride) * m_layout.height * i;
     f->glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, GLsizei(m_layout.width), GLsizei(m_layout.height), GL_RGBA, GL_UNSIGNED_BYTE, slot);
+    if (m_layout.mipmaps)
+        f->glGenerateMipmap(GL_TEXTURE_2D);
     f->glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
     f->glBindTexture(GL_TEXTURE_2D, GLuint(was));
     return m_textures[0];

@@ -2,6 +2,7 @@
 
 import QtQuick
 import Quickshell
+import qs.apps.viewer
 import qs.services.core
 import qs.services.state
 
@@ -115,7 +116,7 @@ Scope {
         if (!done.returnTo)
             return;
         Qt.callLater(() => {
-            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || IslaState.webApps.some(app => IslaState[app + "Screen"] !== ""))
+            if (picks.pick !== null || IslaState.launcherOpen || IslaState.filesScreen !== "" || IslaState.spotifyScreen !== "" || Viewer.screen !== "" || IslaState.webApps.some(app => IslaState[app + "Screen"] !== ""))
                 return;
             if (IslaState.webApps.includes(done.returnTo))
                 IslaState.openWebApp(done.returnTo, done.screen);

@@ -15,14 +15,21 @@ class QSGTexture;
 // for (Layout::from).
 struct Layout
 {
+    // Exact: the size asked (Play); Within: any size inside it (View and
+    // Watch fit the source in their box).
+    enum class Fit { Exact, Within };
+
     bool dmabuf = true;
+    // A memfd's texture gets a mipmap chain on each upload (a picture
+    // shown far below its size stays smooth); dmabufs never.
+    bool mipmaps = false;
     quint32 width = 0, height = 0, stride = 0, offset = 0, fourcc = 0, count = 0;
     quint64 modifier = 0;
 
     // The Buffers packet `p` with its fds, when its kinds and sizes hold:
     // dmabufs that are dmabufs, or one sealed memfd big enough for every
     // slot. `ok` false otherwise (the player is then killed).
-    static Layout from(const wallproto::Packet &p, const FdList &fds, QSize asked, bool *ok);
+    static Layout from(const wallproto::Packet &p, const FdList &fds, QSize asked, bool *ok, Fit fit = Fit::Exact);
     quint64 bytes() const { return quint64(stride) * height * count; }
 };
 

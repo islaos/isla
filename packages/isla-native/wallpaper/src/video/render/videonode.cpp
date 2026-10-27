@@ -3,7 +3,7 @@
 
 #include <QtQuick/qquickwindow.h>
 #include <QtQuick/qsgsimpletexturenode.h>
-
+#include <QtQuick/qsgtexturematerial.h>
 
 ReleaseHook::ReleaseHook(QQuickWindow *window)
 {
@@ -61,9 +61,30 @@ void VideoNode::apply(Handoff &h, QQuickWindow *window, const QRectF &rect, Rend
         h.frame.reset();
         show(f);
     }
+    setRect(rect);
+    report->shown = m_shownSet != nullptr;
+}
+
+QSGTexture *VideoNode::texture() const
+{
+    return m_picture ? m_picture->texture() : nullptr;
+}
+
+void VideoNode::setRect(const QRectF &rect)
+{
     if (m_picture && m_picture->rect() != rect)
         m_picture->setRect(rect);
-    report->shown = m_shownSet != nullptr;
+}
+
+void VideoNode::setFiltering(QSGTexture::Filtering filtering)
+{
+    if (m_filtering == filtering)
+        return;
+    m_filtering = filtering;
+    if (m_picture) {
+        m_picture->setFiltering(filtering);
+        m_picture->markDirty(QSGNode::DirtyMaterial);
+    }
 }
 
 void VideoNode::show(Handoff::Frame &f)
@@ -87,9 +108,13 @@ void VideoNode::show(Handoff::Frame &f)
     if (!m_picture) {
         m_picture = new QSGSimpleTextureNode;
         m_picture->setOwnsTexture(false);
-        m_picture->setFiltering(QSGTexture::Linear);
+        m_picture->setFiltering(m_filtering);
         appendChildNode(m_picture);
     }
+    // A mipmapped texture (a picture) samples its chain when drawn small.
+    const QSGTexture::Filtering mip = tex->hasMipmaps() ? QSGTexture::Linear : QSGTexture::None;
+    static_cast<QSGOpaqueTextureMaterial *>(m_picture->material())->setMipmapFiltering(mip);
+    static_cast<QSGOpaqueTextureMaterial *>(m_picture->opaqueMaterial())->setMipmapFiltering(mip);
     m_picture->setTexture(tex);
     m_picture->markDirty(QSGNode::DirtyMaterial);
     dropOlder();

@@ -8,9 +8,10 @@ import qs.services.annotate
 // Isla's runtime folder; "done" and "shot" (Capture's) go to the folder
 // with a fresh name (a "done" over an image the notification's Edit
 // opened replaces that image, atomically: InkExport's temporary file
-// renamed into place), "text" to the OCR's private folder, and for those
-// three the island closes as soon as the grab has the image. `area` is
-// in layer coordinates (empty: the image, or the whole screen).
+// renamed into place, and only while it is still the file Annotate
+// saved, by its identity), "text" to the OCR's private folder, and for
+// those three the island closes as soon as the grab has the image.
+// `area` is in layer coordinates (empty: the image, or the whole screen).
 Item {
     id: output
 
@@ -57,13 +58,15 @@ Item {
         const k = pixelScale();
         const crop = cut(k, area);
         const size = Qt.size(Math.round(sheet.width * k), Math.round(sheet.height * k));
+        const replace = kind === "done" && Annotate.replace;
+        const expect = replace ? Annotate.identityOf(Annotate.target) : "";
         const ok = sheet.grabToImage(result => {
             if (kind !== "copy")
                 Annotate.closing();
             else if (picture === null && !Annotate.frozen)
                 snap.drop();
             exporter.kind = kind;
-            if (!exporter.write(result.image, crop, [pathFor(kind)], kind === "shot" || (kind === "done" && !Annotate.replace)))
+            if (!exporter.write(result.image, crop, [pathFor(kind)], kind === "shot" || (kind === "done" && !replace), expect))
                 Qt.callLater(Annotate.failed, "the image was empty");
         }, size);
         if (!ok)
@@ -85,7 +88,7 @@ Item {
             else if (kind === "text")
                 Qt.callLater(Annotate.readText, paths[0]);
             else
-                Qt.callLater(Annotate.savedTo, paths[0], kind);
+                Qt.callLater(Annotate.savedTo, paths[0], kind, exporter.identityOf(paths[0]));
         }
     }
 }

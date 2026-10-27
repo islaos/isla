@@ -3,8 +3,35 @@ find_package(Qt6 REQUIRED COMPONENTS ShaderTools)
 find_package(OpenGL REQUIRED COMPONENTS EGL)
 
 # The player's protocol (packages/isla-wallpaper-player/proto), the same
-# two files the player compiles; default.nix passes its store path.
+# files the player and its fuzz harness compile (with MediaMagic, the
+# island's sniff of a file's first bytes); default.nix passes its store path.
 set(ISLA_WALLPAPER_PROTO "${CMAKE_CURRENT_SOURCE_DIR}/../../isla-wallpaper-player/proto" CACHE PATH "The player's protocol sources")
+
+# The video client Isla.Wallpaper and Isla.Viewer share (the sandbox and
+# its launch, the player's process and packets, the file checks, the frame
+# import), one static library linked into both plugins. Hidden symbols:
+# each plugin holds its own copy, so neither ever binds to the other's.
+qt_add_library(islavideoclient STATIC
+    src/video/player/fdlist.h src/video/player/videoerrors.h
+    src/video/player/videofile.h src/video/player/videofile.cpp
+    src/video/sandbox/launch.h src/video/sandbox/launch.cpp
+    src/video/sandbox/scope.h src/video/sandbox/scope.cpp
+    src/video/player/playerprocess.h src/video/player/playerprocess.cpp
+    src/video/player/fencewait.h src/video/player/fencewait.cpp
+    src/video/render/eglkit.h src/video/render/eglkit.cpp
+    src/video/render/bufferset.h src/video/render/bufferset.cpp
+    src/video/render/videonode.h src/video/render/videonode.cpp
+    "${ISLA_WALLPAPER_PROTO}/wallproto.h" "${ISLA_WALLPAPER_PROTO}/wallproto.cpp"
+    "${ISLA_WALLPAPER_PROTO}/intake.h" "${ISLA_WALLPAPER_PROTO}/intake.cpp"
+    "${ISLA_WALLPAPER_PROTO}/mediamagic.h" "${ISLA_WALLPAPER_PROTO}/mediamagic.cpp"
+)
+set_target_properties(islavideoclient PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+)
+target_include_directories(islavideoclient PUBLIC src/video/player src/video/render src/video/sandbox "${ISLA_WALLPAPER_PROTO}")
+target_link_libraries(islavideoclient PUBLIC Qt6::Core Qt6::Gui Qt6::Quick OpenGL::EGL)
 
 qt_add_qml_module(islawallpaper
     URI Isla.Wallpaper
@@ -13,23 +40,12 @@ qt_add_qml_module(islawallpaper
     OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Isla/Wallpaper"
     SOURCES
         src/posterwriter.h src/posterwriter.cpp
-        src/video/player/fdlist.h src/video/player/videoerrors.h
-        src/video/player/videofile.h src/video/player/videofile.cpp
-        src/video/sandbox/launch.h src/video/sandbox/launch.cpp
-        src/video/sandbox/scope.h src/video/sandbox/scope.cpp
-        src/video/player/playerprocess.h src/video/player/playerprocess.cpp
-        src/video/player/fencewait.h src/video/player/fencewait.cpp
-        src/video/render/eglkit.h src/video/render/eglkit.cpp
-        src/video/render/bufferset.h src/video/render/bufferset.cpp
-        src/video/render/videonode.h src/video/render/videonode.cpp
         src/video/videowallpaper.h src/video/videowallpaper.cpp src/video/videowallpaperplayer.cpp
         src/video/videopreview.h src/video/videopreview.cpp
         src/video/videocheck.h src/video/videocheck.cpp
-        "${ISLA_WALLPAPER_PROTO}/wallproto.h" "${ISLA_WALLPAPER_PROTO}/wallproto.cpp"
-        "${ISLA_WALLPAPER_PROTO}/intake.h" "${ISLA_WALLPAPER_PROTO}/intake.cpp"
 )
-target_include_directories(islawallpaper PRIVATE src src/video src/video/player src/video/render src/video/sandbox "${ISLA_WALLPAPER_PROTO}")
-target_link_libraries(islawallpaper PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick OpenGL::EGL)
+target_include_directories(islawallpaper PRIVATE src src/video)
+target_link_libraries(islawallpaper PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick islavideoclient)
 
 # Compiled by the pinned Qt's qsb at build time, into the plugin's own
 # resources: qrc:/isla/wallpaper/shaders/<name>.frag.qsb, there once the
@@ -61,8 +77,9 @@ if(BUILD_TESTING AND ISLA_WALLPAPER_TESTS)
     target_include_directories(fencewaittest PRIVATE src/video/player)
     target_link_libraries(fencewaittest PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME fencewaittest COMMAND fencewaittest)
-    add_executable(videofiletest tests/videofiletest.cpp src/video/player/videofile.h src/video/player/videofile.cpp)
-    target_include_directories(videofiletest PRIVATE src/video/player)
+    add_executable(videofiletest tests/videofiletest.cpp src/video/player/videofile.h src/video/player/videofile.cpp
+        "${ISLA_WALLPAPER_PROTO}/mediamagic.h" "${ISLA_WALLPAPER_PROTO}/mediamagic.cpp")
+    target_include_directories(videofiletest PRIVATE src/video/player "${ISLA_WALLPAPER_PROTO}")
     target_link_libraries(videofiletest PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME videofiletest COMMAND videofiletest)
 endif()

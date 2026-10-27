@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import qs.apps.files
+import qs.apps.viewer
 import qs.services.annotate
 import qs.services.core
 import qs.services.recorder
@@ -145,18 +146,24 @@ Singleton {
         later.start();
     }
 
-    // Options' last capture: a shot opens in Annotate, a recording in
-    // Isla Files.
+    // Options' last capture, a shot or a recording, opens in Isla Viewer
+    // on the same monitor once Capture's layer has left it. When the
+    // viewer does not open it (no player, locked), a shot opens in
+    // Annotate and a recording in Isla Files, as before the viewer.
     function openLast() {
         const screen = Annotate.screen;
-        const path = mode === "record" ? Recorder.lastFile : Annotate.lastSaved;
+        const record = mode === "record";
+        const path = record ? Recorder.lastFile : Annotate.lastSaved;
         Annotate.cancel();
-        if (path === "")
-            return;
-        if (mode === "record")
-            Files.show("items", [path]);
-        else
-            Qt.callLater(() => Annotate.open(screen, path));
+        if (path !== "")
+            Qt.callLater(() => {
+                if (Viewer.open(path, screen) === "opened")
+                    return;
+                if (record)
+                    Files.show("items", [path]);
+                else
+                    Annotate.open(screen, path);
+            });
     }
 
     // Esc: the pick list, then a recording's region, then the session.

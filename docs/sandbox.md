@@ -1318,8 +1318,9 @@ stage, so it needs `Isla.Ink` the same way, and the screen tools' PATH
 for what the bar hands on (hyprpicker, grimblast and tesseract for
 Super+Shift+X's own selection, foot for windows to click). The binds
 send Hyprland's custom event (`hyprctl dispatch event 'isla-capture open
-screenshot'`); the IPC takes the same words. Open, Edit and Folder on
-the shot's notification go to `ISLA_XDG_OPEN` and to Annotate; the
+screenshot'`); the IPC takes the same words. Open on the shot's
+notification opens Isla Viewer (below), Edit goes to Annotate and Folder
+to `ISLA_XDG_OPEN`; the
 notification's answer comes back to the island (`isla-notifications
 invokeLatest` is its Open). Recording from the bar goes through the
 recorder above, the fake gsr included.
@@ -1336,6 +1337,47 @@ $S qs ipc call isladevframes start annotate@DP-2       # the layer's own frames
 
 Esc steps back: a pick list, then a recording's region, then the bar; a
 countdown (Options, Delay) ends with Esc too and saves nothing.
+
+## Isla Viewer
+
+Isla Viewer decodes nothing in the island: its pictures and videos go
+through this checkout's `isla-wallpaper-player` (View and Watch modes) and
+show with `Isla.Viewer` from `isla-native`, so start the sandbox with both,
+and `--with-audio` for a video's sound (its PipeWire's null sinks):
+
+```bash
+P=$(nix build --no-link --print-out-paths .#isla-wallpaper-player)
+ISLA_DEV=1 ISLA_WALLPAPER_PLAYER=$P/bin/isla-wallpaper-player isla-sandbox start <checkout>/shell \
+  --with-system-fakes --with-audio \
+  --env QML_IMPORT_PATH=$(nix build --no-link --print-out-paths .#isla-native)/lib/qt-6/qml
+$S qs ipc call isla-capture shot monitor; $S qs ipc call isla-notifications invokeLatest   # the shot's Open
+$S qs ipc call isla-viewer open "$DIR/pictures/Screenshots/<file>.png"    # opened|missing|unsupported|locked
+$S key Right; $S key 1; $S drag 1600 900 1300 700; $S key 0                # next, 100%, pan, fit
+$S qs ipc call isladevviewer stats    # {"status":"ready","index":2,"count":6,"startMs":64,"zoomPercent":100,...}
+$S run pw-top -b -n 2                 # the viewer's stream, R while a video plays
+```
+
+Put test media in `$DIR/pictures` and `$DIR/videos` (`XDG_PICTURES_DIR`,
+`XDG_VIDEOS_DIR`), generated with ffmpeg, never copied from a glob over
+the fake Steam library. `startMs` is the time from a source to its first
+picture on screen. `isla-open viewer <path>` reaches the sandbox with
+`ISLA_QS` set to its Quickshell (the `export ISLA_QS=...` line `start`
+prints); without an answer it hands the file to `google-chrome-stable`.
+
+The sound's offset from the picture: start with
+`ISLA_VIEWER_SYNC_PROBE=1` and play a clip that flashes white and beeps
+(1 kHz, 50 ms) on every whole second, e.g.
+
+```bash
+ffmpeg -f lavfi -i "color=c=black:s=1920x1080:r=60:d=300,drawbox=c=white:t=fill:enable='lt(mod(t,1),0.05)'" \
+  -f lavfi -i "sine=f=1000:d=300:sample_rate=48000,volume='if(lt(mod(t,1),0.05),1,0)':eval=frame" \
+  -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest "$DIR/videos/sync.mp4"
+```
+
+The log then says, per second, `isla: sync probe: second N, sound X ms
+after the picture`: the time a beep's first sample leaves the sink (what
+is queued ahead of it, plus PipeWire's 1024-frame quantum) against the
+time its second's first frame went to the render thread.
 
 ## Spotify's playback and lyrics
 

@@ -1,7 +1,8 @@
-//! Restoring trash items: their origin from the info file, the restore
-//! target, and dropping the info file once an item left the trash.
+//! Restoring trash items: their origin from the info file (checked to
+//! stay where the trash may restore to), the restore target, and dropping
+//! the info file once an item left the trash.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use anyhow::{Result, anyhow};
 
@@ -20,13 +21,56 @@ pub(super) fn origin(item: &Path) -> Result<(PathBuf, i64)> {
     let info = info_path(&trash, item).ok_or_else(|| anyhow!("bad trash item"))?;
     let text = std::fs::read_to_string(&info).map_err(|e| sys::io_err(e, &info))?;
     let (path, deleted) = parse_info(&text).ok_or_else(|| anyhow!("{} has no Path", info.display()))?;
-    let path = PathBuf::from(path);
-    if path.is_absolute() {
-        return Ok((path, deleted));
+    Ok((checked_origin(Path::new(&path), &trash)?, deleted))
+}
+
+/// The info file's `Path=` made absolute: relative paths hang off the
+/// topdir (or, oddly, the home trash's dir). A path with `..` is refused,
+/// and a topdir trash (another mount, whose info files and folders anyone
+/// with that device can write) only restores under its own topdir,
+/// compared lexically with `.` dropped, and through no symlinked folder
+/// on the way (one planted there would lead the restore out).
+pub(super) fn checked_origin(path: &Path, trash: &Path) -> Result<PathBuf> {
+    if path.components().any(|c| c == Component::ParentDir) {
+        return Err(anyhow!("the trash info of {} leads out of its folder (..)", path.display()));
     }
-    // Relative paths hang off the topdir (or, oddly, the home trash's dir).
-    let base = topdir_of(&trash).or_else(|| trash.parent().map(Path::to_path_buf)).unwrap_or_default();
-    Ok((base.join(path), deleted))
+    let topdir = topdir_of(trash);
+    let whole = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        let base = topdir.clone().or_else(|| trash.parent().map(Path::to_path_buf)).unwrap_or_default();
+        base.join(path)
+    };
+    let whole: PathBuf = whole.components().filter(|c| *c != Component::CurDir).collect();
+    if let Some(top) = topdir {
+        if whole == top || !whole.starts_with(&top) {
+            return Err(anyhow!(
+                "{} is outside the drive its trash is on ({})",
+                whole.display(),
+                top.display()
+            ));
+        }
+        no_symlink_between(&top, &whole)?;
+    }
+    Ok(whole)
+}
+
+/// Every folder that exists from under `top` down to `path`'s parent is a
+/// real folder, not a symlink.
+fn no_symlink_between(top: &Path, path: &Path) -> Result<()> {
+    let mut at = top.to_path_buf();
+    let rest = path.parent().and_then(|p| p.strip_prefix(top).ok()).unwrap_or(Path::new(""));
+    for part in rest.components() {
+        at.push(part);
+        match std::fs::symlink_metadata(&at) {
+            Ok(m) if m.file_type().is_symlink() => {
+                return Err(anyhow!("{} is a link, which a restore never follows", at.display()));
+            }
+            Ok(_) => {}
+            Err(_) => break,
+        }
+    }
+    Ok(())
 }
 
 /// Drops the info file of `item` after it left the trash.

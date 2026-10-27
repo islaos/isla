@@ -1,8 +1,8 @@
-// VideoFile: open, fstat and the magic bytes of ISO-BMFF (its ftyp brands) and EBML (DocType webm or matroska).
+// VideoFile: open without following a link, fstat, the size caps and the kinds MediaMagic finds.
 #include "videofile.h"
 
+#include <algorithm>
 #include <cerrno>
-#include <cstring>
 #include <fcntl.h>
 #include <linux/openat2.h>
 #include <sys/stat.h>
@@ -13,48 +13,10 @@ namespace {
 
 constexpr int kHead = 64;
 
-quint32 be32(const unsigned char *b)
-{
-    return (quint32(b[0]) << 24) | (quint32(b[1]) << 16) | (quint32(b[2]) << 8) | quint32(b[3]);
-}
-
-// `ftyp` first, a sane box size, and a major brand mp4 and mov files use.
-bool isoBmff(const unsigned char *b, int n)
-{
-    static const char *const brands[] = {"isom", "iso2", "iso3", "iso4", "iso5", "iso6", "mp41", "mp42",
-                                         "avc1", "hvc1", "av01", "M4V ", "dash", "MSNV", "qt  "};
-    if (n < 16 || std::memcmp(b + 4, "ftyp", 4) != 0)
-        return false;
-    const quint32 size = be32(b);
-    if (size < 16 || size > 256)
-        return false;
-    for (const char *brand : brands)
-        if (std::memcmp(b + 8, brand, 4) == 0)
-            return true;
-    return false;
-}
-
-// The EBML header, then its DocType element (0x4282) with a one byte size
-// and "webm" or "matroska" in the first 64 bytes.
-bool ebml(const unsigned char *b, int n)
-{
-    static const unsigned char magic[] = {0x1a, 0x45, 0xdf, 0xa3};
-    if (n < 8 || std::memcmp(b, magic, 4) != 0)
-        return false;
-    for (int i = 4; i + 3 < n; i++) {
-        if (b[i] != 0x42 || b[i + 1] != 0x82 || (b[i + 2] & 0x80) == 0)
-            continue;
-        const int len = b[i + 2] & 0x7f;
-        const unsigned char *s = b + i + 3;
-        if (i + 3 + len > n)
-            return false;
-        return (len == 4 && std::memcmp(s, "webm", 4) == 0) || (len == 8 && std::memcmp(s, "matroska", 8) == 0);
-    }
-    return false;
-}
-
-// A regular file opened for reading, -errno on a failure. O_NONBLOCK:
-// nothing here can block the GUI thread.
+// A regular file opened for reading, -errno on a failure. O_NONBLOCK: a
+// FIFO swapped in after the check never holds the open. The calls still
+// wait on a stalled mount (FUSE, NFS); Isla.Viewer opens on a worker
+// thread (FileOpen), the wallpaper's call sites on the GUI thread.
 int openRegular(int dirfd, const char *name)
 {
     struct stat st;
@@ -139,6 +101,7 @@ VideoFile &VideoFile::operator=(VideoFile &&other) noexcept
         m_error = other.m_error;
         m_identity = other.m_identity;
         m_size = other.m_size;
+        m_kind = other.m_kind;
     }
     return *this;
 }
@@ -158,13 +121,21 @@ int VideoFile::take()
 
 VideoFile VideoFile::open(const QString &path)
 {
+    return open(path, Accept());
+}
+
+// Too large before anything is read when above every cap (the wallpaper's
+// one cap: as before kinds were told apart), then the kind, then its cap.
+VideoFile VideoFile::open(const QString &path, const Accept &accept)
+{
     VideoFile f;
+    const QString notKind = accept.videos ? QStringLiteral("not-video") : QStringLiteral("not-image");
     const int fd = openPath(path);
     struct stat st;
     if (fd < 0 || fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
         if (fd >= 0)
             close(fd);
-        f.m_error = fd == -ENOENT ? QStringLiteral("missing") : QStringLiteral("not-video");
+        f.m_error = fd == -ENOENT ? QStringLiteral("missing") : notKind;
         return f;
     }
     f.m_size = st.st_size;
@@ -174,16 +145,24 @@ VideoFile VideoFile::open(const QString &path)
                        .arg(st.st_size)
                        .arg(st.st_mtim.tv_sec)
                        .arg(st.st_mtim.tv_nsec);
+    const qint64 videoCap = accept.videos ? accept.maxVideoBytes : 0;
+    const qint64 pictureCap = accept.pictures ? accept.maxPictureBytes : 0;
     unsigned char head[kHead];
     const ssize_t n = pread(fd, head, sizeof head, 0);
-    if (st.st_size > kMaxBytes)
+    const MediaMagic::Kind kind = n > 0 ? MediaMagic::sniff(head, int(n)) : MediaMagic::Kind::None;
+    const bool picture = MediaMagic::picture(kind);
+    const bool wanted = kind != MediaMagic::Kind::None && (picture ? accept.pictures : accept.videos);
+    if (st.st_size > std::max(videoCap, pictureCap))
         f.m_error = QStringLiteral("too-large");
-    else if (n <= 0 || (!isoBmff(head, int(n)) && !ebml(head, int(n))))
-        f.m_error = QStringLiteral("not-video");
+    else if (!wanted)
+        f.m_error = notKind;
+    else if (st.st_size > (picture ? pictureCap : videoCap))
+        f.m_error = QStringLiteral("too-large");
     if (!f.m_error.isEmpty()) {
         close(fd);
         return f;
     }
+    f.m_kind = kind;
     // Back to blocking reads for the player.
     fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) & ~O_NONBLOCK);
     f.m_fd = fd;

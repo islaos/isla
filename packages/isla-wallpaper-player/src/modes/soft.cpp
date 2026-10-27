@@ -16,12 +16,6 @@ namespace {
 
 constexpr int64_t kPreviewUs = 2000000;
 
-// Rows padded to 64 bytes, as the software renderer prefers.
-uint32_t strideOf(uint32_t width)
-{
-    return (width * 4 + 63) / 64 * 64;
-}
-
 // mpv, the probe and the software renderer, then Ready and Buffers for
 // `count` slots (from the probe when `count` is 0).
 struct Soft
@@ -40,19 +34,22 @@ struct Soft
         const Packet &open = channel.session().open();
         wakeFd = makeWakeFd(channel);
         bool played = false;
-        if (!media.create(wakeFd, false, paused, open.timeUs))
+        MediaSetup setup;
+        setup.paused = paused;
+        setup.startUs = open.timeUs;
+        if (!media.create(wakeFd, setup))
             channel.fail(ErrorInternal);
         probe = media.probe(channel, videoFd, &played);
         count = slotCount == 0 ? previewSlots(probe.fpsMilli) : slotCount;
-        if (!media.startSw() || !slots.create(count, strideOf(open.width), open.height))
+        if (!media.startSw() || !slots.create(count, softStride(open.width), open.height))
             channel.fail(ErrorInternal, probe);
-        channel.send(readyPacket(probe, DecoderCpu));
+        channel.send(readyPacket(probe, DecoderCpu, Accept::Video));
         Packet b = make(Buffers);
         b.mode = TransportMemfd;
         b.width = open.width;
         b.height = open.height;
         b.index = count;
-        b.stride = strideOf(open.width);
+        b.stride = softStride(open.width);
         b.fourcc = kXbgr8888;
         const int fd = slots.fd();
         channel.send(b, &fd, 1);
@@ -85,7 +82,7 @@ struct Soft
     {
         const Packet &open = channel.session().open();
         int size[2] = {int(open.width), int(open.height)};
-        size_t stride = strideOf(open.width);
+        size_t stride = softStride(open.width);
         char format[] = "rgb0";
         mpv_render_param params[] = {{MPV_RENDER_PARAM_SW_SIZE, size},
                                      {MPV_RENDER_PARAM_SW_FORMAT, format},

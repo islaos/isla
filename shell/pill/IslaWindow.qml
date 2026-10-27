@@ -11,6 +11,7 @@ import qs.apps.slack
 import qs.apps.settings
 import qs.apps.spotify
 import qs.apps.telegram
+import qs.apps.viewer
 import qs.apps.web.pick
 import qs.apps.whatsapp
 import qs.control
@@ -101,10 +102,13 @@ PanelWindow {
     // Room for the largest state (Files or a web app), the shadow under it
     // and an ear on each side (up to 212 px plus its 8 px gap, at the
     // notifications' size), at the interface size, within the monitor.
+    // Isla Viewer takes the whole monitor (less its margins, plus the
+    // shadow), only while it is open here or leaving (Viewer.holds), so
+    // the rest of the time the canvas stays small.
     // The views lay out in 100% pixels inside `stage`.
-    implicitWidth: Math.min(screenWidth, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
+    implicitWidth: Viewer.holds(screenName) ? screenWidth : Math.min(screenWidth, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
     // The web apps count their picker tray hanging under them.
-    implicitHeight: Math.min(screenHeight, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
+    implicitHeight: Viewer.holds(screenName) ? screenHeight : Math.min(screenHeight, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -227,7 +231,7 @@ PanelWindow {
                 // wanted), volume, microphone and brightness OSDs 40, the
                 // panel, glance cards and the screens (notifications,
                 // settings, Control center) 50, notification banner 90, Spotify, the web apps,
-                // Files, Calendar and Settings 95 (never open together), launcher and
+                // Files, Calendar, Settings and Isla Viewer 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
                 // the Annotate toolbar 104, the session countdown 105 and
                 // the Bluetooth pairing card 110 (over anything open).
@@ -339,6 +343,10 @@ PanelWindow {
                     output: win.modelData
                     deck: deck
                 }
+
+                // Isla Viewer (Viewer: the screenshot notification's Open,
+                // isla-viewer, isla-open viewer for pictures and videos).
+                ViewerView { output: win.modelData }
 
                 LauncherView {
                     wanted: win.launcherHere

@@ -15,7 +15,7 @@ Step Session::handle(const Packet &p, int fds)
         return p.kind == Open ? openStep(p) : Step::Fail;
     switch (p.kind) {
     case Play:
-        if (m_open.mode != ModePlay || (m_open.flags & kFlagPreroll) == 0 || m_played)
+        if (!pooled() || (m_open.flags & kFlagPreroll) == 0 || m_played)
             return Step::Fail;
         m_played = true;
         return Step::Play;
@@ -23,9 +23,16 @@ Step Session::handle(const Packet &p, int fds)
         return releaseStep(p);
     case Fallback:
         return fallbackStep();
+    case Control:
+        return m_open.mode == ModeWatch && m_readySent ? Step::Control : Step::Fail;
     default: // a second Open
         return Step::Fail;
     }
+}
+
+bool Session::pooled() const
+{
+    return m_open.mode == ModePlay || m_open.mode == ModeWatch;
 }
 
 Step Session::openStep(const Packet &p)
@@ -35,21 +42,21 @@ Step Session::openStep(const Packet &p)
     return Step::Open;
 }
 
-// Only a buffer Isla holds, in Play mode, after Buffers.
+// Only a buffer Isla holds, in Play or Watch mode, after Buffers.
 Step Session::releaseStep(const Packet &p)
 {
-    if (m_open.mode != ModePlay || p.index >= m_count || (m_held & (1u << p.index)) == 0)
+    if (!pooled() || p.index >= m_count || (m_held & (1u << p.index)) == 0)
         return Step::Fail;
     m_held &= ~(1u << p.index);
     return Step::Release;
 }
 
-// Once, in Play mode, after the dmabufs went out. Every hold ends: Isla
-// never imported them, and releases nothing sent before the memfd's
-// Buffers.
+// Once, in Play or Watch mode, after the dmabufs went out. Every hold
+// ends: Isla never imported them, and releases nothing sent before the
+// memfd's Buffers.
 Step Session::fallbackStep()
 {
-    if (m_open.mode != ModePlay || m_count == 0 || m_transport != TransportDmabuf || m_fallback)
+    if (!pooled() || m_count == 0 || m_transport != TransportDmabuf || m_fallback)
         return Step::Fail;
     m_fallback = true;
     m_count = 0;
@@ -66,7 +73,7 @@ void Session::sentBuffers(Transport transport, uint32_t count)
 
 void Session::sentFrame(uint32_t index)
 {
-    if (m_open.mode == ModePlay && index < m_count && index < 32)
+    if (pooled() && index < m_count && index < 32)
         m_held |= 1u << index;
 }
 

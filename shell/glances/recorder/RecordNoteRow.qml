@@ -1,6 +1,7 @@
-// How a recording ended, in the pill: "Recording saved" (or "Recording stopped early", the recorder having ended by itself) with Show in Files and Copy path, or why it could not record, and the dwell ring.
+// How a recording ended, in the pill: "Recording saved" (or "Recording stopped early", the recorder having ended by itself) with Open (Isla Viewer), Show in Files and Copy path, or why it could not record, and the dwell ring.
 import QtQuick
 import qs.apps.files
+import qs.apps.viewer
 import qs.glances.notification
 import qs.glances.parts
 import qs.services.clipboard
@@ -9,11 +10,12 @@ import qs.ui
 
 // A 56 tall temporary row, padding 0 16 0 20, gap 8 (the screen tools'
 // result row). Saved: `recordCircle` in the accent, "Recording saved" 14
-// bold, then two small buttons; either closes the row. Ended by itself
-// with frames on disk: `alert` in attention and "Recording stopped early",
-// the same two buttons. Failed: `alert` in danger, "Could not record the
-// screen" and the recorder's reason dim, elided at 260. The ring of its
-// dwell 12 after.
+// bold, then three small buttons (Open, in Isla Viewer, first, or Isla
+// Files on the file when the viewer does not open it); any closes
+// the row. Ended by itself with frames on disk: `alert` in attention and
+// "Recording stopped early", the same three buttons. Failed: `alert` in
+// danger, "Could not record the screen" and the recorder's reason dim,
+// elided at 260. The ring of its dwell 12 after.
 TempRow {
     id: row
 
@@ -60,6 +62,17 @@ TempRow {
             visible: row.saved
             width: 4
             height: 1
+        }
+        PillButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: row.saved
+            size: "sm"
+            text: "Open"
+            onClicked: {
+                if (Viewer.open(row.note.file, "") !== "opened")
+                    Files.show("items", [row.note.file]);
+                row.done();
+            }
         }
         PillButton {
             anchors.verticalCenter: parent.verticalCenter

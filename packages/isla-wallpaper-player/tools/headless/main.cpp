@@ -17,9 +17,10 @@ using namespace wallproto;
 
 namespace {
 
-const char kUsage[] = "usage: isla-wallpaper-headless [--mode play|preview|still] [--decoder auto|gpu|cpu]\n"
+const char kUsage[] = "usage: isla-wallpaper-headless [--mode play|preview|still|view|watch|export] [--decoder auto|gpu|cpu]\n"
                       "  [--size WxH] [--device MINOR] [--cap30] [--preroll] [--fallback] [--check]\n"
-                      "  [--seconds S] [--timeout S] [--wrap 'ARGV PREFIX'] PLAYER VIDEO\n";
+                      "  [--audio] [--loop] [--script 'S:pause|resume|seek=MS|speed=PERMILLE|loop=0|1|delay=US|mute,...']\n"
+                      "  [--dump FILE.ppm|FILE.pam] [--seconds S] [--timeout S] [--wrap 'ARGV PREFIX'] PLAYER VIDEO\n";
 
 uint32_t pick(const char *value, const char *const names[], uint32_t first)
 {
@@ -32,7 +33,7 @@ uint32_t pick(const char *value, const char *const names[], uint32_t first)
 
 void parseValue(Options &o, const std::string &key, const char *value)
 {
-    static const char *const modes[] = {"play", "preview", "still", nullptr};
+    static const char *const modes[] = {"play", "preview", "still", "view", "watch", "export", nullptr};
     static const char *const decoders[] = {"auto", "gpu", "cpu", nullptr};
     if (key == "--mode")
         o.mode = pick(value, modes, ModePlay);
@@ -46,6 +47,10 @@ void parseValue(Options &o, const std::string &key, const char *value)
         o.seconds = std::atof(value);
     else if (key == "--timeout")
         o.timeout = std::atof(value);
+    else if (key == "--script")
+        o.script = value;
+    else if (key == "--dump")
+        o.dump = value;
     else if (key == "--wrap") {
         for (std::istringstream words(value); words.good();) {
             std::string w;
@@ -72,6 +77,10 @@ Options parse(int argc, char **argv)
             o.flags |= kFlagPreroll;
         else if (a == "--fallback")
             o.fallback = true;
+        else if (a == "--audio")
+            o.flags |= kFlagAudio;
+        else if (a == "--loop")
+            o.flags |= kFlagLoop;
         else if (a == "--check")
             o.check = true;
         else if (a.rfind("--", 0) == 0 && i + 1 < argc)
@@ -168,6 +177,12 @@ int main(int argc, char **argv)
     }
     if (!r.error.empty())
         std::printf(" error=\"%s\" code=%u", r.error.c_str(), r.playerError);
+    if (o.mode == ModeView || o.mode == ModeWatch || o.mode == ModeExport)
+        std::printf(" ready=%ux%u flags=%u buffer=%ux%u", r.readyWidth, r.readyHeight, r.readyFlags, r.bufferWidth,
+                    r.bufferHeight);
+    if (o.mode == ModeWatch)
+        std::printf(" positions=%ld states=%s last_s=%.3f audio_bytes=%ld audio_rate=%.0f", r.positions,
+                    r.states.c_str(), double(r.positionUs) / 1e6, r.audioBytes, r.audioRate);
     std::printf(" log=%d/%ldB%s\n", r.logLines, r.logBytes, r.logClosed ? "/closed" : "");
     return ok ? 0 : 1;
 }

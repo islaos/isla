@@ -39,8 +39,10 @@ Singleton {
     property int color: 0
     property bool frozen: true
     // An image to annotate (the screenshot notification's Edit) instead of
-    // the screen; "" for the screen.
+    // the screen; "" for the screen. `target` is where Done writes over
+    // (`replace`): the image itself, or the file it was exported from.
     property string file: ""
+    property string target: ""
     property bool replace: false
     // The island on `screen` hides for the frame the screen is copied in.
     property bool islandHidden: false
@@ -63,8 +65,12 @@ Singleton {
     property real scale: 1
     // Copy just copied: its button says so for a moment.
     property bool copied: false
-    // The last PNG saved, for Capture's Options.
+    // The last PNG saved, for Capture's Options, and every one saved this
+    // session as {path, identity} (InkExport.identityOf: device, inode,
+    // size, mtime): the viewer's Edit saves over those only, and Done
+    // writes over one only while it is still that same file.
     property string lastSaved: ""
+    property var saved: []
     // The drawing surface while a session runs, for the dev latency hook
     // (dev/annotate); `measure` turns its stamps on.
     property var probe: null
@@ -91,9 +97,9 @@ Singleton {
     // `stage` ("draw" unless given); false when another screen tool runs
     // or the session is locked. From the launcher the start comes later
     // (ToolRun): a lock in between wins. `replace` (the notification's
-    // Edit) makes Done write over the image, as satty's Edit did;
-    // otherwise Done saves a new shot.
-    function open(screenName, path, stage, replace) {
+    // Edit) makes Done write over `target`, or over the image without
+    // one, as satty's Edit did; otherwise Done saves a new shot.
+    function open(screenName, path, stage, replace, target) {
         if (active || !screenName || IslaSystem.locked)
             return false;
         return ToolRun.start("annotate", () => {
@@ -102,7 +108,8 @@ Singleton {
                 return;
             }
             file = path || "";
-            root.replace = !!replace && file !== "";
+            root.target = replace && file !== "" ? (target || file) : "";
+            root.replace = root.target !== "";
             root.stage = stage || "draw";
             frozen = true;
             copied = false;
@@ -232,13 +239,30 @@ Singleton {
     }
 
     // A saved PNG: to the clipboard, announced with Open, Edit and Folder,
-    // and the session ends.
-    function savedTo(path, kind) {
+    // and the session ends. `identity` is the file's as written.
+    function savedTo(path, kind, identity) {
         const dir = path.substring(0, path.lastIndexOf("/"));
         const where = dir === folder ? Folders.label("shot", IslaState.saved.captureFolder) : dir.replace(Quickshell.env("HOME") + "/", "");
         lastSaved = path;
+        saved = saved.filter(s => s.path !== path).concat([
+            {
+                "path": path,
+                "identity": identity
+            }
+        ]).slice(-32);
         Clipboard.copyFile(path, ["--type", "image/png"], () => ShotNotice.show(path, dir, kind === "shot" ? "Screenshot captured" : "Annotated screenshot", where));
         finish();
+    }
+
+    // `path` is a PNG Annotate saved this session (exactly that path).
+    function savedHere(path) {
+        return saved.some(s => s.path === path);
+    }
+
+    // The identity `path` had when Annotate saved it; "" when it is not
+    // among the last 32 saved (Done then writes over it unchecked).
+    function identityOf(path) {
+        return saved.find(s => s.path === path)?.identity ?? "";
     }
 
     // Text from a region: the crop is read once the session has ended.
@@ -263,6 +287,7 @@ Singleton {
         phase = "";
         screen = "";
         file = "";
+        target = "";
         replace = false;
         stage = "draw";
         probe = null;
@@ -272,9 +297,9 @@ Singleton {
 
     // "Screenshot from 2026-10-24 14-07-31.png", as the old isla-screenshot named
     // its shots.
-    // Done's file: the image itself when it is replaced, else a new name.
+    // Done's file: `target` when it is replaced, else a new name.
     function donePath() {
-        return replace ? file : savePath();
+        return replace ? target : savePath();
     }
 
     function savePath() {

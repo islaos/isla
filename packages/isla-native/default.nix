@@ -17,7 +17,13 @@
 # to .qsb by qtshadertools' qsb at build time, and the video wallpaper's
 # items, which run the sandboxed isla-wallpaper-player and import its
 # frames (EGL dmabufs); they compile the player's protocol from
-# ../isla-wallpaper-player/proto).
+# ../isla-wallpaper-player/proto); viewer/: Isla.Viewer, Isla Viewer's
+# pictures and videos through the same player's View and Watch modes
+# (sharing the wallpaper's video client and Isla.Wave's WindowClock as
+# static libraries with hidden symbols), its sound as raw PCM played by
+# QtMultimedia's QAudioSink (nothing else of QtMultimedia is used), zoom
+# and pan, the minimap and the seek bar's position (its tests: the flake
+# check isla-native-viewer).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -55,6 +61,7 @@ stdenv.mkDerivation {
     qt6.qtbase
     qt6.qtdeclarative
     qt6.qtshadertools
+    qt6.qtmultimedia
     libGL
   ];
   dontWrapQtApps = true;

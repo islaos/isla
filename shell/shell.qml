@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview, Features map), a recording found again and its region's corners, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, CaptureIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc, GuideIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview, Features map), a recording found again and its region's corners, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, CaptureIpc, ViewerIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc, GuideIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -47,6 +47,7 @@ import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
 import qs.apps.settings
+import qs.apps.viewer
 import qs.notifications
 import qs.dev
 import qs.glances.system
@@ -239,6 +240,10 @@ ShellRoot {
 
     // `isla-capture`: Print's bar and the direct shots.
     CaptureIpc {}
+
+    // `isla-viewer`: Isla Viewer, for isla-open viewer and the pictures'
+    // and videos' desktop entry.
+    ViewerIpc {}
 
     // The Wallhaven page, with words to search.
     WallhavenIpc {}

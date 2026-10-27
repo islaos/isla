@@ -1,4 +1,4 @@
-// The three modes Open names, each run to the end of the conversation (they exit, never return).
+// The six modes Open names, each run to the end of the conversation (they exit, never return).
 #pragma once
 
 namespace player {
@@ -12,5 +12,12 @@ class Channel;
 [[noreturn]] void runPreview(Channel &channel, int videoFd);
 // Still: the first frame into a one-slot memfd, then exit.
 [[noreturn]] void runStill(Channel &channel, int videoFd);
+// View: a picture on the processor, fitted into a one-slot memfd, then exit.
+[[noreturn]] void runView(Channel &channel, int videoFd);
+// Export: a picture on the processor at its own size, with its alpha,
+// into a one-slot memfd, then exit.
+[[noreturn]] void runExport(Channel &channel, int videoFd);
+// Watch: Play's pool fitted inside a box, with controls, positions and sound.
+[[noreturn]] void runWatch(Channel &channel, int videoFd);
 
 } // namespace player

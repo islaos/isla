@@ -37,6 +37,20 @@ let
   # Quickshell with QtWebEngine, the island's runtime.
   quickshellWebEngine = islaPackages.quickshell-webengine;
 
+  # The types Isla Viewer opens (its isla-viewer entry, ahead of any other
+  # default): the pictures and videos its sandboxed player decodes.
+  viewerTypes = [
+    "image/png"
+    "image/jpeg"
+    "image/webp"
+    "image/gif"
+    "image/avif"
+    "video/mp4"
+    "video/webm"
+    "video/x-matroska"
+    "video/quicktime"
+  ];
+
   # Links for the apps the island replaces (Spotify, Slack, WhatsApp,
   # Discord, Telegram). Their isla-* desktop entries run `isla-open <app>
   # [link]`: a scheme link (spotify:, slack://, whatsapp://, discord://,
@@ -46,14 +60,21 @@ let
   # workspace links, wa.me and WhatsApp Web, Discord channels and invites,
   # t.me) go to the island the same way; everything else, and whatever the
   # island turns down or cannot take (Quickshell is not running, Spotify
-  # is signed out), goes to Chrome. ISLA_QS points the IPC
-  # at another Quickshell, e.g. isla-sandbox's.
+  # is signed out), goes to Chrome. `isla-open viewer <path>` opens a
+  # picture or a video in Isla Viewer (the `isla-viewer` IPC target); when
+  # the island does not answer `opened` (Quickshell not running, a type
+  # it does not take by the name, Isla.Viewer or its player and
+  # bubblewrap missing, the session locked) the file goes to Chrome, as
+  # the browser's fallback does. A file the player refuses (Landlock
+  # missing, damaged, too large) still opens the viewer, which says why.
+  # ISLA_QS points the IPC at another Quickshell, e.g. isla-sandbox's.
   islaOpen = pkgs.writeShellApplication {
     name = "isla-open";
     text = ''
       read -ra qs <<<"''${ISLA_QS:-${quickshellWebEngine}/bin/qs -c isla}"
       # The island's answer to an IPC call, empty when it is not there.
       ipc() { "''${qs[@]}" ipc call isla "$@" 2>/dev/null || true; }
+      viewer() { "''${qs[@]}" ipc call isla-viewer "$@" 2>/dev/null || true; }
       opened() { case "$1" in playing | opened) return 0 ;; esac; return 1; }
 
       app=''${1:-browser}
@@ -90,8 +111,27 @@ let
             exec google-chrome-stable "''${rest[@]}"
           fi
           ;;
+        viewer)
+          path=''${1:-}
+          if [ -z "$path" ]; then
+            echo "usage: isla-open viewer <path>" >&2
+            exit 2
+          fi
+          # %f hands a path; a file:// URI is decoded.
+          if [[ $path == file://* ]]; then
+            path=''${path#file://}
+            printf -v path '%b' "''${path//%/\\x}"
+          fi
+          case "$path" in
+            /*) ;;
+            *) path="$PWD/$path" ;;
+          esac
+          if ! opened "$(viewer open "$path")"; then
+            exec google-chrome-stable "$path"
+          fi
+          ;;
         *)
-          echo "usage: isla-open spotify|slack|whatsapp|discord|telegram [link] | isla-open browser [url]..." >&2
+          echo "usage: isla-open spotify|slack|whatsapp|discord|telegram [link] | isla-open browser [url]... | isla-open viewer <path>" >&2
           exit 2
           ;;
       esac
@@ -321,7 +361,8 @@ in
       # The island's Spotify, Slack, WhatsApp, Discord and Telegram for the
       # rest of the desktop: other launchers list them, and their links open in the
       # island (isla-open). The island's own launcher skips isla-* entries,
-      # it lists these apps already.
+      # it lists these apps already. isla-viewer (hidden) opens pictures and
+      # videos in Isla Viewer, from Isla Files and any app's xdg-open.
       desktopEntries = {
         isla-spotify = {
           name = "Spotify";
@@ -391,12 +432,21 @@ in
             "x-scheme-handler/https"
           ];
         };
+        isla-viewer = {
+          name = "Isla Viewer";
+          exec = "${lib.getExe islaOpen} viewer %f";
+          icon = "image-x-generic";
+          noDisplay = true;
+          mimeType = viewerTypes;
+        };
       };
 
       # Ahead of the apps the island replaces, and of Chrome for web links,
       # which isla-browser falls back to. Folders (xdg-open, Chrome's
       # Downloads) open in Isla Files, whose entry comes with its package
-      # (xdg.portal below).
+      # (xdg.portal below). Pictures and videos open in Isla Viewer, before
+      # a host's own default for the same type (mkBefore and lists, as for
+      # http, so the two merge instead of clashing).
       mimeApps.defaultApplications = {
         "x-scheme-handler/spotify" = "isla-spotify.desktop";
         "x-scheme-handler/slack" = "isla-slack.desktop";
@@ -407,7 +457,8 @@ in
         "x-scheme-handler/https" = lib.mkBefore [ "isla-browser.desktop" ];
         "inode/directory" = "isla-files.desktop";
         "x-directory/normal" = "isla-files.desktop";
-      };
+      }
+      // lib.genAttrs viewerTypes (_: lib.mkBefore [ "isla-viewer.desktop" ]);
 
       # Isla Files is the file manager and every app's file dialog. Its core
       # owns org.freedesktop.FileManager1 ("Show in folder") and the portal
@@ -552,14 +603,15 @@ in
       # stalled a 240 Hz island (4.2 ms frames) while Files read a
       # 10,000-entry folder; 2 keeps a step inside one.
       "QV4_GC_TIMELIMIT=2"
-    ]
-    ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
-    ++ lib.optionals cfg.wallpaper.enable [
-      "ISLA_WALLPAPER=1"
-      # Video wallpapers: the player and the bubblewrap it runs in.
+      # The sandboxed player and the bubblewrap it runs in: Isla Viewer
+      # needs them on every install, video wallpapers too when Isla draws
+      # the wallpaper. Neither turns wallpaper behaviour on by itself:
+      # that waits for ISLA_WALLPAPER=1 below.
       "ISLA_WALLPAPER_PLAYER=${lib.getExe islaWallpaperPlayer}"
       "ISLA_BWRAP=${lib.getExe pkgs.bubblewrap}"
     ]
+    ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
+    ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
     ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
     # Clipboard and privacy shows whether the Nix option keeps copies.
     ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"

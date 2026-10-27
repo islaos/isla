@@ -1,4 +1,4 @@
-// isla-wallpaper-player: decodes one video for Isla's wallpaper out of process; Landlock and seccomp first, then Open on fd 3 picks the mode.
+// isla-wallpaper-player: decodes one video or picture for Isla out of process; Landlock and seccomp first, then Open on fd 3 picks the mode.
 #include "core/log.h"
 #include "modes/modes.h"
 #include "sys/channel.h"
@@ -35,6 +35,12 @@ int main()
         runPlay(channel, videoFd);
     case wallproto::ModePreview:
         runPreview(channel, videoFd);
+    case wallproto::ModeView:
+        runView(channel, videoFd);
+    case wallproto::ModeWatch:
+        runWatch(channel, videoFd);
+    case wallproto::ModeExport:
+        runExport(channel, videoFd);
     default:
         runStill(channel, videoFd);
     }

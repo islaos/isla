@@ -19,15 +19,16 @@ int makeWakeFd(Channel &channel)
     return fd;
 }
 
-Packet readyPacket(const Probe &probe, Decoder decoder)
+Packet readyPacket(const Probe &probe, Decoder decoder, Accept accept)
 {
     Packet r = make(Ready);
     r.width = probe.width;
     r.height = probe.height;
-    r.code = codecOf(probe.codecName);
+    r.code = codecOf(probe.codecName, accept);
     r.decoder = decoder;
     r.fpsMilli = probe.fpsMilli;
     r.timeUs = probe.durationUs;
+    r.flags = readyFlags(probe, accept);
     return r;
 }
 

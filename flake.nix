@@ -225,6 +225,14 @@
             doCheck = true;
             cmakeFlags = old.cmakeFlags ++ [ (lib.cmakeBool "ISLA_WALLPAPER_TESTS" true) ];
           });
+          # Isla.Viewer's tests (packages/isla-native/viewer/tests): the
+          # picture magic bytes and the viewer's file caps (sparse files),
+          # and ViewPort's fit, zoom step, zoom at a point and pan clamp.
+          isla-native-viewer = self.packages.${system}.isla-native.overrideAttrs (old: {
+            pname = "isla-native-viewer-check";
+            doCheck = true;
+            cmakeFlags = old.cmakeFlags ++ [ (lib.cmakeBool "ISLA_VIEWER_TESTS" true) ];
+          });
           # isla-wallpaper-player's libFuzzer harness over the packet checks,
           # its Session state machine, real fd passing through receive() and
           # Isla's intake machines, fixed seed and run count (about a

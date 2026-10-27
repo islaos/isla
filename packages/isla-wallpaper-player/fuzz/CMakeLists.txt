@@ -2,8 +2,8 @@
 set(FUZZ_FLAGS -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=undefined -g -O1)
 
 # The code under test, rebuilt with the sanitizers and coverage.
-add_executable(player-fuzz fuzz.cpp fdpass.cpp intakes.cpp ../proto/wallproto.cpp ../proto/intake.cpp
-    ../src/core/session.cpp ../src/core/policy.cpp)
+add_executable(player-fuzz fuzz.cpp fdpass.cpp intakes.cpp headers.cpp memfds.cpp ../proto/wallproto.cpp
+    ../proto/intake.cpp ../proto/mediamagic.cpp ../src/core/session.cpp ../src/core/policy.cpp ../src/media/header.cpp)
 target_include_directories(player-fuzz PRIVATE ../proto)
 target_compile_options(player-fuzz PRIVATE ${FUZZ_FLAGS})
 target_link_options(player-fuzz PRIVATE ${FUZZ_FLAGS})
@@ -11,7 +11,7 @@ target_link_options(player-fuzz PRIVATE ${FUZZ_FLAGS})
 add_executable(player-fuzz-seeds seeds.cpp)
 target_link_libraries(player-fuzz-seeds PRIVATE wallproto)
 
-set(ISLA_FUZZ_RUNS 1500000 CACHE STRING "inputs the fuzz test runs (about 55 s: the fd passing target makes syscalls)")
+set(ISLA_FUZZ_RUNS 1500000 CACHE STRING "inputs the fuzz test runs (about 70 s: the fd passing and memfd targets make syscalls)")
 set(corpus ${CMAKE_CURRENT_BINARY_DIR}/corpus)
 add_test(NAME player-fuzz
     COMMAND sh -c "rm -rf '${corpus}' && mkdir -p '${corpus}' && \

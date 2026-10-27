@@ -14,13 +14,6 @@ using namespace wallproto;
 
 namespace {
 
-double now()
-{
-    timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return double(t.tv_sec) + double(t.tv_nsec) / 1e9;
-}
-
 void closeAll(int *fds, int count)
 {
     for (int i = 0; i < count; i++)
@@ -30,12 +23,32 @@ void closeAll(int *fds, int count)
 // Packets handled per wakeup, as Isla bounds its GUI thread's work.
 constexpr int kPacketsPerWakeup = 16;
 
+// Ready, Buffers or Frame through one intake.
+template<typename Intake>
+Verdict route(Intake &in, const Packet &p, bool fenced, int64_t nowNs)
+{
+    if (p.kind == Ready)
+        return in.ready(p);
+    if (p.kind == Buffers)
+        return in.buffers(p);
+    return in.frame(p, fenced, nowNs);
+}
+
 } // namespace
+
+double now()
+{
+    timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return double(t.tv_sec) + double(t.tv_nsec) / 1e9;
+}
 
 Client::Client(const Options &options)
     : m_o(options), m_play(options.width, options.height),
-      m_soft(options.width, options.height, options.mode == ModeStill ? 1 : kMaxSlots, options.mode == ModeStill)
+      m_soft(options.width, options.height, options.mode == ModeStill ? 1 : kMaxSlots, options.mode == ModeStill),
+      m_view(options.width, options.height), m_watch(options.width, options.height)
 {
+    parseScript();
 }
 
 Result Client::run()
@@ -50,19 +63,21 @@ Result Client::run()
     Packet o = make(Open);
     o.mode = m_o.mode;
     o.decoder = m_o.decoder;
-    o.width = m_o.width;
-    o.height = m_o.height;
+    // Export has no box: the source's own size.
+    o.width = m_o.mode == ModeExport ? 0 : m_o.width;
+    o.height = m_o.mode == ModeExport ? 0 : m_o.height;
     o.flags = m_o.flags;
-    o.device = m_o.mode == ModePlay ? m_o.device : 0;
-    send(m_sock, o, &video, 1);
-    close(video);
+    o.device = pooled() ? m_o.device : 0;
+    int fds[2] = {video, (m_o.flags & kFlagAudio) != 0 ? openAudio() : -1};
+    send(m_sock, o, fds, fds[1] >= 0 ? 2 : 1);
+    closeAll(fds, fds[1] >= 0 ? 2 : 1);
     converse(r);
     finish(r);
     return r;
 }
 
 // Packets until the time is up, a hang, an Error, a broken rule or the
-// player's exit.
+// player's exit; Watch's script runs on the way, its sound is read.
 bool Client::converse(Result &r)
 {
     const double start = now();
@@ -75,11 +90,16 @@ bool Client::converse(Result &r)
                 r.error = "no frame";
             break;
         }
-        pollfd p[2] = {{m_sock, POLLIN, 0}, {m_log.fd(), POLLIN, 0}};
-        if (poll(p, m_log.fd() >= 0 ? 2 : 1, int((deadline - t) * 1000) + 1) <= 0)
+        if (r.frames > 0)
+            runScript(t - first);
+        const double wake = r.frames > 0 && first + nextScript() < deadline ? first + nextScript() : deadline;
+        pollfd p[3] = {{m_sock, POLLIN, 0}, {m_log.fd(), POLLIN, 0}, {m_audio, POLLIN, 0}};
+        if (poll(p, 3, int((wake - t) * 1000) + 1) <= 0)
             continue;
         if (p[1].revents != 0)
             m_log.read();
+        if (p[2].revents != 0)
+            readAudio(r);
         for (int k = 0; going && p[0].revents != 0 && k < kPacketsPerWakeup; k++) {
             Packet packet;
             int fds[kMaxFds], count = 0;
@@ -87,7 +107,8 @@ bool Client::converse(Result &r)
             if (got == Received::Again)
                 break;
             if (got != Received::Packet) {
-                if (got == Received::Malformed || !(m_o.mode == ModeStill && r.frames == 1))
+                const bool once = m_o.mode == ModeStill || m_o.mode == ModeView || m_o.mode == ModeExport;
+                if (got == Received::Malformed || !(once && r.frames == 1))
                     r.error = got == Received::Malformed ? "malformed datagram" : "player closed the socket";
                 going = false;
                 break;
@@ -96,10 +117,8 @@ bool Client::converse(Result &r)
             going = onPacket(packet, fds, count, r);
             if (r.frames > before) {
                 last = now();
-                if (before == 0) {
-                    first = last;
-                    r.firstFrameMs = (first - start) * 1000;
-                }
+                first = before == 0 ? last : first;
+                r.firstFrameMs = before == 0 ? (first - start) * 1000 : r.firstFrameMs;
             }
         }
     }
@@ -107,20 +126,27 @@ bool Client::converse(Result &r)
     return r.error.empty();
 }
 
-// The mode's intake verdict for a checked packet (Error is always taken).
+// The mode's intake verdict for a checked packet (Error is always taken;
+// Position only in Watch).
 Verdict Client::intake(const Packet &p, int count)
 {
-    const bool play = m_o.mode == ModePlay;
     const auto nowNs = int64_t(now() * 1e9);
-    switch (p.kind) {
-    case Ready:
-        return play ? m_play.ready(p) : m_soft.ready(p);
-    case Buffers:
-        return play ? m_play.buffers(p) : m_soft.buffers(p);
-    case Frame:
-        return play ? m_play.frame(p, count == 1, nowNs) : m_soft.frame(p, count == 1, nowNs);
-    default:
+    const bool fenced = count == 1;
+    if (p.kind == Error)
         return Verdict::Accept;
+    if (p.kind == Position)
+        return m_o.mode == ModeWatch ? m_watch.position(p, nowNs) : Verdict::Malformed;
+    switch (m_o.mode) {
+    case ModePlay:
+        return route(m_play, p, fenced, nowNs);
+    case ModeWatch:
+        return route(m_watch, p, fenced, nowNs);
+    case ModeView:
+        return route(m_view, p, fenced, nowNs);
+    case ModeExport:
+        return route(m_export, p, fenced, nowNs);
+    default:
+        return route(m_soft, p, fenced, nowNs);
     }
 }
 
@@ -141,11 +167,15 @@ bool Client::onPacket(const Packet &p, int *fds, int count, Result &r)
     switch (p.kind) {
     case Ready:
         r.readyDecoder = p.decoder;
+        r.readyWidth = p.width, r.readyHeight = p.height, r.readyFlags = p.flags;
         return true;
     case Buffers:
         return onBuffers(p, fds, count, r);
     case Frame:
         return onFrame(p, fds, count, r);
+    case Position:
+        onPosition(p, r);
+        return true;
     default: // Error
         r.playerError = p.code;
         r.error = "player sent Error";
@@ -156,9 +186,14 @@ bool Client::onPacket(const Packet &p, int *fds, int count, Result &r)
 bool Client::onBuffers(const Packet &p, int *fds, int count, Result &r)
 {
     r.transport = p.mode;
+    r.bufferWidth = p.width, r.bufferHeight = p.height;
     if (p.mode == TransportMemfd) {
         const uint64_t bytes = uint64_t(p.index) * p.stride * p.height;
-        void *map = isSealedMemfd(fds[0], bytes) ? mmap(nullptr, bytes, PROT_READ, MAP_SHARED, fds[0], 0) : MAP_FAILED;
+        // View's and Export's frame is drawn before it is sent: sealed
+        // against writes.
+        const bool drawn = m_o.mode == ModeView || m_o.mode == ModeExport;
+        const bool sealed = drawn ? isFrozenMemfd(fds[0], bytes) : isSealedMemfd(fds[0], bytes);
+        void *map = sealed ? mmap(nullptr, bytes, PROT_READ, MAP_SHARED, fds[0], 0) : MAP_FAILED;
         close(fds[0]);
         if (map == MAP_FAILED) {
             r.error = "memfd not sealed, too small or not mappable";
@@ -184,6 +219,7 @@ bool Client::onBuffers(const Packet &p, int *fds, int count, Result &r)
             // As Isla does: no import, the same frames through a memfd.
             send(m_sock, make(Fallback), nullptr, 0);
             m_play.fallbackSent();
+            m_watch.fallbackSent();
             m_held = -1;
             return true;
         }
@@ -219,8 +255,10 @@ bool Client::onFrame(const Packet &p, int *fds, int count, Result &r)
                            : m_map + (size_t(p.index) * m_buffers.height + rows[k]) * m_buffers.stride;
         m_check.add(rp, m_buffers.width);
     }
+    if (m_o.mode == ModeView || m_o.mode == ModeExport)
+        dump(p);
     // Hold this one until the next, like a compositor; release the last.
-    if (m_o.mode == ModePlay && m_held >= 0) {
+    if (pooled() && m_held >= 0) {
         Packet rel = make(Release);
         rel.index = uint32_t(m_held);
         const int fence = dmabuf ? m_importer.fence() : -1;

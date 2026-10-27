@@ -14,7 +14,10 @@
 // same second is never replaced; without it the file is replaced (the
 // clipboard's copy). `written` comes back on the GUI thread with the
 // paths really written, or ok false and the error. One write at a time:
-// `busy`.
+// `busy`. A non-empty `expect` (an identityOf() taken when the file was
+// saved) is checked against paths[0] right before its rename: a mismatch
+// leaves the target untouched and fails with "the file changed since it
+// was saved".
 class InkExport : public QObject
 {
     Q_OBJECT
@@ -27,7 +30,10 @@ public:
 
     bool busy() const { return m_busy; }
     // `image` is ItemGrabResult.image; an empty `crop` keeps all of it.
-    Q_INVOKABLE bool write(const QVariant &image, const QRect &crop, const QStringList &paths, bool keep);
+    Q_INVOKABLE bool write(const QVariant &image, const QRect &crop, const QStringList &paths, bool keep,
+                           const QString &expect = QString());
+    // "dev:ino:size:mtime_ns" of a regular file (symlinks not followed), else "".
+    Q_INVOKABLE QString identityOf(const QString &path);
 
 signals:
     void busyChanged();

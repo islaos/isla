@@ -1,4 +1,4 @@
-# isla-wallpaper-player: the video wallpaper's sandboxed decoder, its headless test client and its fuzz harness.
+# isla-wallpaper-player: Isla's sandboxed decoder for video wallpapers and the viewer's pictures and videos, its headless test client and its fuzz harness.
 cmake_minimum_required(VERSION 3.21)
 project(isla-wallpaper-player LANGUAGES CXX)
 
@@ -33,11 +33,16 @@ if(ISLA_PLAYER_BUILD)
         src/sys/landlock.cpp
         src/sys/seccomp.cpp
         src/media/media.cpp
+        src/media/options.cpp
         src/media/probe.cpp
+        src/media/header.cpp
         src/gl/gpu.cpp
         src/modes/common.cpp
+        src/modes/pool.cpp
         src/modes/play.cpp
-        src/modes/soft.cpp)
+        src/modes/soft.cpp
+        src/modes/view.cpp
+        src/modes/watch.cpp)
     target_include_directories(isla-wallpaper-player PRIVATE ${MPV_INCLUDE_DIR})
     target_link_libraries(isla-wallpaper-player PRIVATE player-core PkgConfig::PLAYER ${MPV_LIBRARY})
     install(TARGETS isla-wallpaper-player RUNTIME DESTINATION bin)
@@ -48,6 +53,7 @@ if(ISLA_PLAYER_TOOLS)
     add_executable(isla-wallpaper-headless
         tools/headless/main.cpp
         tools/headless/client.cpp
+        tools/headless/viewer.cpp
         tools/headless/importer.cpp
         tools/headless/logpipe.cpp
         tools/headless/check.cpp)

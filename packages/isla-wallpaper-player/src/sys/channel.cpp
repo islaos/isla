@@ -4,6 +4,7 @@
 #include "../core/log.h"
 
 #include <cstdio>
+#include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -43,20 +44,39 @@ Step Channel::next(bool wait, Packet *p, int *fd)
     return step;
 }
 
+namespace {
+
+bool regularFile(int fd)
+{
+    struct stat st;
+    return fstat(fd, &st) == 0 && S_ISREG(st.st_mode);
+}
+
+// Watch's sound: a pipe (or FIFO) opened for writing only.
+bool writablePipe(int fd)
+{
+    struct stat st;
+    return fstat(fd, &st) == 0 && S_ISFIFO(st.st_mode) && (fcntl(fd, F_GETFL) & O_ACCMODE) == O_WRONLY;
+}
+
+} // namespace
+
 // The step, with the fd kind checks the Session cannot do (it never sees
 // an fd). Every fd not handed to the caller is closed.
 Step Channel::take(const Packet &p, int *fds, int count, int *fd)
 {
     Step step = m_session.handle(p, count);
-    if (step == Step::Open || (step == Step::Release && count == 1)) {
-        struct stat st;
-        const bool kindOk = step == Step::Open ? fstat(fds[0], &st) == 0 && S_ISREG(st.st_mode) : isSyncFile(fds[0]);
-        if (kindOk) {
-            *fd = fds[0];
-            return step;
-        }
-        step = Step::Fail;
+    if (step == Step::Open && regularFile(fds[0]) && (count == 1 || writablePipe(fds[1]))) {
+        *fd = fds[0];
+        m_audioFd = count == 2 ? fds[1] : -1;
+        return step;
     }
+    if (step == Step::Release && count == 1 && isSyncFile(fds[0])) {
+        *fd = fds[0];
+        return step;
+    }
+    if (step == Step::Open || (step == Step::Release && count == 1))
+        step = Step::Fail;
     for (int i = 0; i < count; i++)
         close(fds[i]);
     return step;

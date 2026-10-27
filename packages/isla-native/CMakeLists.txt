@@ -25,3 +25,5 @@ add_subdirectory(text)
 add_subdirectory(probe)
 add_subdirectory(wave)
 add_subdirectory(wallpaper)
+# After wave and wallpaper: it links their WindowClock and video client.
+add_subdirectory(viewer)

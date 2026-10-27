@@ -1,14 +1,26 @@
 # Isla.Wave: waves, looping keyframes, springs and tweens written straight into QML properties, stepped by one window's frames (Oscillator, Cycle, ShaderClock, FrameSpring, FrameTween), with Cycle's easing test.
+# WindowClock, one window's frames as a clock, also steps Isla.Viewer's
+# motion: a static library with hidden symbols linked into both plugins,
+# so neither binds to the other's copy (each keeps its own clock per window).
+qt_add_library(islawindowclock STATIC src/windowclock.h src/windowclock.cpp)
+set_target_properties(islawindowclock PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+)
+target_include_directories(islawindowclock PUBLIC src)
+target_link_libraries(islawindowclock PUBLIC Qt6::Core Qt6::Gui Qt6::Quick)
+
 qt_add_qml_module(islawave
     URI Isla.Wave
     VERSION 1.0
     PLUGIN_TARGET islawave
     OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Isla/Wave"
-    SOURCES src/oscillator.h src/oscillator.cpp src/cycle.h src/cycle.cpp src/windowclock.h src/windowclock.cpp src/shaderclock.h src/shaderclock.cpp
+    SOURCES src/oscillator.h src/oscillator.cpp src/cycle.h src/cycle.cpp src/shaderclock.h src/shaderclock.cpp
         src/glide/framespring.h src/glide/framespring.cpp src/glide/frametween.h src/glide/frametween.cpp
 )
 target_include_directories(islawave PRIVATE src src/glide)
-target_link_libraries(islawave PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)
+target_link_libraries(islawave PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick islawindowclock)
 
 install(TARGETS islawave LIBRARY DESTINATION "${QML_INSTALL_DIR}/Isla/Wave")
 install(FILES

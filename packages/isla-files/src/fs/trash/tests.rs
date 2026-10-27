@@ -1,13 +1,14 @@
 //! Tests of the trash: info file encoding, trash and restore round trips,
-//! and the topdir trash selection rules.
+//! the info file's Path kept inside its trash's reach, and the topdir
+//! trash selection rules.
 
 use std::os::unix::fs::PermissionsExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::dirs::{topdir_of, topdir_trash, trash_of};
 use super::info::{info_text, parse_info};
 use super::put::trash_into;
-use super::restore::{forget, origin, restore_target};
+use super::restore::{checked_origin, forget, origin, restore_target};
 use crate::fs::sys;
 
 #[test]
@@ -75,6 +76,54 @@ fn topdir_trash_restores_relative() {
     assert_eq!(restore_target(&item).unwrap(), dir.join("x (2).tar.gz"));
     forget(&item);
     assert!(!trash.join("info/x.tar.gz.trashinfo").exists());
+}
+
+#[test]
+fn restore_refuses_dot_dot() {
+    let home = Path::new("/home/u/.local/share/Trash");
+    assert!(checked_origin(Path::new("/home/u/../root/.ssh/x"), home).is_err());
+    assert!(checked_origin(Path::new("docs/../../x"), home).is_err());
+    assert_eq!(checked_origin(Path::new("/home/u/./a.png"), home).unwrap(), Path::new("/home/u/a.png"));
+
+    // A topdir trash's info file rewritten to climb out: the job fails.
+    let top = tempfile::tempdir().unwrap();
+    let file = top.path().join("x.png");
+    std::fs::write(&file, "x").unwrap();
+    let trash = topdir_trash(top.path(), sys::uid(), true).unwrap();
+    let item = trash_into(&file, &trash, Some(top.path())).unwrap();
+    let info = trash.join("info/x.png.trashinfo");
+    std::fs::write(&info, info_text("../../etc/x.png", "2024-05-06T07:08:09")).unwrap();
+    assert!(origin(&item).is_err());
+    assert!(restore_target(&item).is_err());
+}
+
+#[test]
+fn topdir_restore_stays_under_topdir() {
+    let top = tempfile::tempdir().unwrap();
+    let trash = topdir_trash(top.path(), sys::uid(), true).unwrap();
+    let inside = top.path().join("docs/x.png");
+    assert_eq!(checked_origin(Path::new("./docs/x.png"), &trash).unwrap(), inside);
+    assert_eq!(checked_origin(&inside, &trash).unwrap(), inside);
+    assert!(checked_origin(Path::new("/etc/passwd"), &trash).is_err());
+    assert!(checked_origin(Path::new("."), &trash).is_err());
+    assert!(checked_origin(top.path(), &trash).is_err());
+}
+
+#[test]
+fn topdir_restore_refuses_a_planted_link() {
+    // A folder in the drive replaced by a link out of it: the restore
+    // under it fails instead of following the link.
+    let top = tempfile::tempdir().unwrap();
+    let away = tempfile::tempdir().unwrap();
+    let trash = topdir_trash(top.path(), sys::uid(), true).unwrap();
+    std::os::unix::fs::symlink(away.path(), top.path().join("docs")).unwrap();
+    assert!(checked_origin(Path::new("docs/x.png"), &trash).is_err());
+    assert!(checked_origin(Path::new("docs/deeper/x.png"), &trash).is_err());
+
+    // A real folder, and one not made yet, still restore.
+    std::fs::create_dir(top.path().join("real")).unwrap();
+    assert!(checked_origin(Path::new("real/x.png"), &trash).is_ok());
+    assert!(checked_origin(Path::new("new/sub/x.png"), &trash).is_ok());
 }
 
 #[test]

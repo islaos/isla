@@ -465,8 +465,8 @@ in
       # grimblast instead (isla-shot-fallback), and the island takes them
       # back once its QML is up (Capture.start, ISLA_SHOT_FALLBACK below),
       # not when the process forks. `-`: a session ending under it is no
-      # failure.
-      Service.ExecStopPost = "-${lib.getExe shotFallback} arm";
+      # failure. A list, so it merges with the lock's own stop hook.
+      Service.ExecStopPost = [ "-${lib.getExe shotFallback} arm" ];
     };
     # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla

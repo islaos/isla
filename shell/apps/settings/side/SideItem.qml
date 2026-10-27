@@ -1,4 +1,4 @@
-// One section in the Settings app's sidebar: an 18 px glyph and its name, dim at rest, the fill under a moving pointer, the fill and bold ink while it is the section on screen.
+// One section in the Settings app's sidebar: an 18 px glyph and its name, dim at rest, the fill under a moving pointer, the fill and bold ink while it is the section on screen, and an accent dot when it has something new.
 import QtQuick
 import qs.control.parts
 import qs.services.state
@@ -16,6 +16,8 @@ Item {
     property string title
     property bool current: false
     property bool focused: false
+    // Features' dot: something landed since the last look (Guide.hasNew).
+    property bool marked: false
 
     signal clicked
 
@@ -50,7 +52,7 @@ Item {
 
     Text {
         x: 44
-        width: item.width - x - 12
+        width: item.width - x - (dot.visible ? 30 : 12)
         anchors.verticalCenter: parent.verticalCenter
         elide: Text.ElideRight
         text: item.title
@@ -60,6 +62,18 @@ Item {
         font.weight: item.current ? Font.Bold : Font.Normal
         color: item.current ? Theme.ink : Theme.inkDim
         renderType: Theme.textRendering
+    }
+
+    Rectangle {
+        id: dot
+
+        x: item.width - 12 - width
+        anchors.verticalCenter: parent.verticalCenter
+        visible: item.marked
+        width: 6
+        height: 6
+        radius: 3
+        color: Theme.accent
     }
 
     Ring {

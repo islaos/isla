@@ -233,4 +233,25 @@ QtObject {
     readonly property string noteText: String.fromCodePoint(0xF11D7)
     // A list's sort control (Spotify: Recently added, Your order, A to Z).
     readonly property string sort: String.fromCodePoint(0xF04BA)
+    // Features (guide/, services/guide): the guide itself, and the
+    // features whose own views name them with no Glyphs.qml key yet: the
+    // calendar (CalGlyph's calToday), joining a meeting, the window
+    // switcher, Lock and idle, the panel, the Timer and Agents glances,
+    // the glance keys, a bubble, quick actions, edit mode's reordering,
+    // Pin expanded pill, the interface size and demo mode (its OSD's).
+    readonly property string compassOutline: String.fromCodePoint(0xF018C)
+    readonly property string calendarToday: String.fromCodePoint(0xF00F6)
+    readonly property string video: String.fromCodePoint(0xF0567)
+    readonly property string windowSwitch: String.fromCodePoint(0xF08C1)
+    readonly property string lockClock: String.fromCodePoint(0xF097F)
+    readonly property string dashboard: String.fromCodePoint(0xF0A1D)
+    readonly property string timerGlance: String.fromCodePoint(0xF13AB)
+    readonly property string robot: String.fromCodePoint(0xF06A9)
+    readonly property string carousel: String.fromCodePoint(0xF1486)
+    readonly property string popOut: String.fromCodePoint(0xF0E59)
+    readonly property string dotsCircle: String.fromCodePoint(0xF0B8D)
+    readonly property string reorder: String.fromCodePoint(0xF12F0)
+    readonly property string dockTop: String.fromCodePoint(0xF1513)
+    readonly property string magnifyPlus: String.fromCodePoint(0xF06ED)
+    readonly property string incognito: String.fromCodePoint(0xF05F9)
 }

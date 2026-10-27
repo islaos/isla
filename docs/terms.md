@@ -54,7 +54,11 @@ not "Pin Expanded Pill"), except the product names.
 |Term|Use|
 |---|---|
 |Island settings|the Settings app's section for the island itself (glyph `island`); Home's quick action and the launcher's result open the app there. Not a place of its own|
-|Search apps, Settings, Power|the panel's tools at the end of the tray row, their tooltips with the keybind ("Super, Super twice: panel", Super+Shift+,); Settings opens the app at its last section and its Close goes back to the panel|
+|Search apps, Features, Settings, Power|the panel's tools at the end of the tray row, their tooltips with the keybind ("Super, Super twice: panel", Super+/, Super+Shift+,); Settings opens the app at its last section and its Close goes back to the panel; Features carries the accent dot while something is new|
+|Features|every Isla feature with its one line and keys, opened from there: the Features map (Super+/, the panel's tool, the launcher's `?`, "features", "help" or "shortcuts", `isla-guide`), a card over the dimmed desktop with every feature in four columns of areas (Apps, Launcher, Session, Screen, Desktop, System, Island), and the Settings app's Features section (glyph `compassOutline`), the same list by area. Both read one registry (`shell/services/guide/features.js`)|
+|Type to search, Search features, {n} features, {n} of {m} features match, Nothing matches "{q}"., Nothing to open, Try other words.|the Features map's and section's field and head lines|
+|New, New since you last looked, {n} new since your last look|a feature that landed after the last look at Features (state.json's `guideSeen`): the accent dot on the map and on the panel's tool and the Settings sidebar, the New mark and the first group in the Settings section|
+|Enter opens, Esc closes; Shows by itself, Beside an open app, Their own keys|the map's foot, and the words a row shows in place of keys: a feature no list opens (Administrator prompts, Keep open) or one with keys of its own (Volume and media keys)|
 |Edit glances|enter edit mode; "Done" leaves it|
 |Show in pill / Home only|edit mode's eye: a glance in the carousel, or only on the panel (the default; live and temporary glances always show)|
 |Pin expanded pill|the expanded pill as the rest form: Home's quick action and a switch in Island settings; no keybind|
@@ -188,7 +192,7 @@ not "Pin Expanded Pill"), except the product names.
 |clipboard history (Super+V)|the launcher opened straight in clipboard mode, with no `>` typed; Super+V again closes it|
 |Search the clipboard, Backspace for apps|the field's placeholder in clipboard mode opened by Super+V; Backspace on the empty field (or a chip) goes back to the field's own modes|
 |paste, copy|a clipboard item picked with Enter or a click is pasted into the window that had the keyboard when the launcher opened (copied, the launcher closes, the paste follows); opened from one of Isla's own views (an app, the panel) it is only copied; Shift+Enter only copies it|
-|Isla|a system result's tag: a Control center page, a quick toggle, Island settings, a screen tool or a session action|
+|Isla|a system result's tag: a feature of Features' registry (a Control center page, a screen tool, a glance's card, a session action, Features itself), or a quick toggle with its switch|
 |Lock, Locks the screen; Restart, Shut down, Asks first, 10 s countdown|the session actions among the system results: Lock locks at once, the others open the Power page's countdown card|
 |Nothing matches "{q}". Start with = to calculate, : for emoji or > for the clipboard.|no app or system result|
 |{expression} = {result}; Enter copies the result|the calculator's block|

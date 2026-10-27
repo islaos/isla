@@ -4,6 +4,7 @@ import qs.dev.annotate
 import qs.dev.bluetooth
 import qs.dev.calendar
 import qs.dev.display
+import qs.dev.guide
 import qs.dev.input
 import qs.dev.paseo
 import qs.dev.perf
@@ -37,4 +38,5 @@ Scope {
     WallpaperDev {}
     WorkshopDev {}
     ModesDev {}
+    GuideDev {}
 }

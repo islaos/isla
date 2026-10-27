@@ -1,18 +1,20 @@
-// Dev IPC (target isladevframes): when a monitor's island window (or the switcher's, the overview's, polkit's or Annotate's and Capture's overlay, or its wallpaper) swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
+// Dev IPC (target isladevframes): when a monitor's island window (or the switcher's, the overview's, the Features map's, polkit's or Annotate's and Capture's overlay, or its wallpaper) swaps its frames, for frame rate measurements (tools/perf/frame-rate.sh).
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.overview
 import qs.services.annotate
 import qs.services.island
+import qs.services.guide
 import qs.services.polkit
 import qs.services.wallpaper
 import qs.switcher
 
 // `qs ipc call isladevframes start DP-2` starts recording the time of
 // every frame DP-2's island swaps (`switcher@DP-2`, `overview@DP-2`,
-// `polkit@DP-2`: the window switcher's, the overview's or the polkit
-// dialog's overlay there, while it is mapped; `annotate@DP-2`: Annotate's
+// `polkit@DP-2`, `guide@DP-2`: the window switcher's, the overview's, the
+// polkit dialog's or the Features map's overlay there, while it is
+// mapped; `annotate@DP-2`: Annotate's
 // and Capture's layer there, while a session runs; `wallpaper@DP-2`:
 // Isla's wallpaper layer there); `stop` stops and answers
 // the gaps between consecutive frames in ms, space separated ("" when
@@ -29,7 +31,7 @@ Scope {
     // `overview@<monitor>` or `polkit@<monitor>`, whose window exists only while the overlay is
     // mapped, so it is followed.
     property string recorded: ""
-    readonly property var overlay: recorded.startsWith("switcher@") ? Switcher.overlays : recorded.startsWith("overview@") ? Overview.overlays : recorded.startsWith("polkit@") ? Polkit.overlays : null
+    readonly property var overlay: recorded.startsWith("switcher@") ? Switcher.overlays : recorded.startsWith("overview@") ? Overview.overlays : recorded.startsWith("polkit@") ? Polkit.overlays : recorded.startsWith("guide@") ? Guide.overlays : null
     readonly property string at: recorded.substring(recorded.indexOf("@") + 1)
     readonly property QtObject window: recorded === "" ? null : recorded.startsWith("wallpaper@") ? (Wallpaper.layers[at]?.frames ?? null) : recorded.startsWith("annotate@") ? (Annotate.screen === at ? (Annotate.probe?.Window.window ?? null) : null) : overlay ? (overlay[at] ?? null) : (Decks.deck(recorded)?.pos.window ?? null)
     property var times: []

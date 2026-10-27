@@ -43,6 +43,9 @@ Singleton {
     // Each output's wallpaper window, by output name (WallpaperLayer
     // registers itself), for the dev hooks' frame counts.
     property var layers: ({})
+    // The source the Wallpaper page opens on next ("shaders", "videos"),
+    // set by Features' rows and taken by the page as it opens; not saved.
+    property string startKind: ""
     // Posters written this turn, by output ({source, path}), for flushPosters.
     property var pendingPosters: ({})
     // The first output's image, the palette's image until a pick sets one.

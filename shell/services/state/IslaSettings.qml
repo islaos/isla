@@ -126,4 +126,7 @@ JsonAdapter {
     property bool recordPointer: true
     property string captureFolder: "screenshots"
     property string recordFolder: "isla"
+    // The day of the last look at Features (services/guide/Guide,
+    // "YYYY-MM-DD"): what landed after it is new. "" before the first.
+    property string guideSeen: ""
 }

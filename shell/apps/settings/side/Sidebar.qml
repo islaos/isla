@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Settings app's sidebar: Close and "Settings", then the sections under their group labels (System, Look, Session, Isla).
 import QtQuick
 import qs.control.parts
+import qs.services.guide
 import qs.services.state
 
 // HANDOFF "Slice 15": 240 wide (the app sets it), padding 8, radius 16,
@@ -97,6 +98,7 @@ Rectangle {
                             glyph: Theme.glyph[modelData.glyph] ?? ""
                             title: modelData.title
                             current: modelData.id === side.current
+                            marked: modelData.id === "features" && Guide.hasNew
                             focused: side.focusIndex > 0 && side.flat[side.focusIndex - 1]?.id === modelData.id
                             onClicked: side.picked(modelData.id)
                         }

@@ -181,6 +181,20 @@
                 node tools/monitors/layout-test.mjs >$out
                 cat $out
               '';
+          # Features' registry (shell/services/guide/features.js) names
+          # every bind and public IPC call, and only binds that exist; the
+          # test plants each kind of drift and expects it caught.
+          features-guide =
+            pkgs.runCommand "isla-features-guide-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+              ''
+                cp -r ${./shell} shell
+                cp -r ${./modules} modules
+                mkdir tools
+                cp -r ${./tools/guide} tools/guide
+                node tools/guide/drift-check.mjs . >$out
+                node tools/guide/drift-test.mjs >>$out
+                cat $out
+              '';
           # Isla.Emoji's parity and model tests (packages/isla-native/emoji/
           # tests) on the emoji list the shell reads; CI builds it by name.
           # The parity test's one function compares about 8500 full result

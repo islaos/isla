@@ -46,8 +46,8 @@ Scope {
         })
 
     // Settings setPref also takes but reset leaves alone, so a scene run
-    // keeps the theme it was started in.
-    readonly property var kept: ["appearance", "lightTheme", "darkTheme"]
+    // keeps the theme it was started in (and Features its last look).
+    readonly property var kept: ["appearance", "lightTheme", "darkTheme", "guideSeen"]
 
     // JSON, else (the qs CLI splits arguments at commas) a bare string, or
     // for list keys space separated names.

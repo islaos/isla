@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.appearance
 import qs.apps.settings.pages.about
+import qs.apps.settings.pages.features
 import qs.apps.settings.pages.island
 import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
@@ -41,6 +42,7 @@ QtObject {
             keyboard: keyboard,
             privacy: privacy,
             island: island,
+            features: features,
             about: about
         })
 
@@ -118,6 +120,11 @@ QtObject {
     }
     readonly property Component island: Component {
         IslandPage {
+            view: pages.host
+        }
+    }
+    readonly property Component features: Component {
+        FeaturesPage {
             view: pages.host
         }
     }

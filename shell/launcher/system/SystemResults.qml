@@ -1,105 +1,33 @@
-// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Capture, Pick a color, Text from a region, Annotate the screen), the Scratchpad, the screen recorder and the session actions, ranked against the query.
+// The launcher's system results: every feature of Isla's registry (services/guide/features.js) the launcher does not list some other way, the Control center's quick toggles with their switch, and the screen recorder's live results, ranked against the query.
 import QtQuick
 import qs.control
-import qs.glances.notes
-import qs.services.annotate
-import qs.services.capture
 import qs.services.desktop
-import qs.services.island
+import qs.services.guide
 import qs.services.recorder
 import qs.services.state
-import qs.services.tools
-import qs.services.power
+import "../../services/guide/features.js" as Registry
 
 // Created with the open launcher only (its Loader), so the toggles'
 // bindings to Wi-Fi, Bluetooth and the VPN exist only while it is on
 // screen. A result is { system: def, name, score }; a def has its title,
 // line, glyph, the words it also answers to, and either `tile` (a quick
-// toggle: its switch flips in place) or `act(screen)`.
+// toggle: its switch flips in place) or `act(screen)`. A feature runs
+// through FeatureActions, as the Features map's rows do; one with a tile
+// shown here is that tile's switch, and the apps, the recorder and the
+// launcher itself are results of their own (`launcher: false`).
 QtObject {
     id: results
 
     readonly property ControlTiles tiles: ControlTiles {}
+    readonly property var tileKeys: tiles.shown.map(t => t.key)
 
-    readonly property var pages: [
-        page("Control center", "Quick toggles, sound and network", Theme.glyph.tune, "settings quick toggles super+c", "front"),
-        page("Sound", "Output, input and app volumes", Theme.glyph.volumeHigh, "audio volume speakers microphone output input", "sound"),
-        page("Network", "Wi-Fi and wired", Theme.glyph.wifi, "internet ethernet wired wifi connection", "network"),
-        page("Bluetooth", "Devices and pairing", Theme.glyph.bluetooth, "devices pair headphones mouse keyboard", "bluetooth"),
-        page("Power", "Power mode, Keep awake and session", Theme.glyph.power, "power mode performance balanced saver keep awake", "power"),
-        page("Display", "Brightness, night light and monitors", Theme.glyph.brightness, "brightness screen monitors night light warmth", "display"),
-        page("Wallhaven", "Search and download wallpapers", Theme.glyph.imageSearch, "wallpaper wallpapers background browse download", "wallhaven"),
-        page("Steam Workshop", "Wallpaper Engine videos to get in Steam", Theme.glyph.steam, "wallpaper engine workshop steam video live animated", "workshop"),
-        {
-            title: "Island settings",
-            sub: "Appearance, size and glances",
-            glyph: Theme.glyph.island,
-            words: "preferences appearance theme size glances",
-            act: screen => SettingsApp.open(screen, "island")
-        }
-    ]
-    // The screen tools close the launcher and start once it has left the
-    // screen (ToolRun), so the frozen screen they show never has it.
-    readonly property var tools: [
-        {
-            title: "Capture",
-            sub: "Screenshot, record, or a screen tool (Print)",
-            glyph: Theme.glyph.capture,
-            words: "capture screenshot screen shot snip print record recording grab",
-            act: screen => Capture.open(screen, "screenshot")
-        },
-        {
-            title: "Pick a color",
-            sub: "Copies its hex, also rgb and hsl (Super+Shift+C)",
-            glyph: Theme.glyph.eyedropper,
-            words: "color colour picker eyedropper pipette hex rgb hsl",
-            act: () => ScreenColor.pick()
-        },
-        {
-            title: "Text from a region",
-            sub: "Copies the text it reads (Super+Shift+X)",
-            glyph: Theme.glyph.textRecognition,
-            words: "ocr text recognition read extract copy scan",
-            act: () => ScreenText.grab()
-        },
-        {
-            title: "Annotate the screen",
-            sub: "Draw over the frozen screen, then copy (Super+Shift+D)",
-            glyph: Theme.glyph.pen,
-            words: "annotate draw pen highlighter screenshot markup",
-            act: screen => Annotate.open(screen, "")
-        }
-    ]
-    // Lock locks at once, as the Power page's Lock does; Restart and Shut
-    // down ask first through the Power page's countdown card (Session).
-    readonly property var session: [
-        {
-            title: "Lock",
-            sub: "Locks the screen",
-            glyph: Theme.glyph.lock,
-            words: "lock screen",
-            act: () => {
-                IslaState.closeLauncher();
-                Session.lock();
-            }
-        },
-        action("Restart", Theme.glyph.restart, "reboot", "reboot"),
-        action("Shut down", Theme.glyph.power, "power off shutdown poweroff", "poweroff")
-    ]
-    // The Scratchpad opens its card; the recorder's results start a
-    // recording (after the launcher has left the screen, Recorder), or
-    // are one Stop recording while one runs: per kind, one with the
-    // remembered audio (the keys'), then one per other audio, which the
-    // keys then keep.
-    readonly property var notes: [
-        {
-            title: "Scratchpad",
-            sub: "Your note (Super+N)",
-            glyph: Theme.glyph.noteText,
-            words: "notes note scratchpad jot write text",
-            act: screen => NotesActions.open(Decks.deck(screen))
-        }
-    ]
+    readonly property var features: Registry.all().filter(e => e.opens !== false && e.launcher !== false && !(e.tile && tileKeys.includes(e.tile))).map(e => ({
+                title: e.name,
+                sub: results.line(e),
+                glyph: Theme.glyph[e.glyph] ?? "",
+                words: e.words,
+                act: screen => FeatureActions.run(e.id, screen, "launcher")
+            }))
     // An audio choice in a result's title, and the words it answers to.
     readonly property var audioTitles: ({
             none: " without sound",
@@ -113,6 +41,9 @@ QtObject {
             system: " system audio sound desktop speakers",
             both: " system audio sound desktop speakers microphone mic voice"
         })
+    // One Stop recording while one runs; else per kind, one with the
+    // remembered audio (the keys'), then one per other audio, which the
+    // keys then keep. Their names and lines are the registry's.
     readonly property var recorder: Recorder.recording ? [
         {
             title: "Stop recording",
@@ -124,7 +55,7 @@ QtObject {
                 Recorder.stop();
             }
         }
-    ] : records("monitor", "Record the screen", "The focused monitor", "Super+Alt+R").concat(records("region", "Record a region", "Drag a region or click a window", "Super+Shift+R"))
+    ] : records("record-monitor", "monitor").concat(records("record-region", "region"))
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
     // tiles (Night light, Wi-Fi, ...): Power mode steps through three
@@ -135,57 +66,42 @@ QtObject {
                 tile: t
             }))
 
-    function page(title, sub, glyph, words, name) {
-        return {
-            title: title,
-            sub: sub,
-            glyph: glyph,
-            words: words,
-            act: screen => ControlCenter.open(Decks.deck(screen), name)
-        };
+    // A feature's line, with its keys: "Copies the text it reads
+    // (Super+Shift+X)".
+    function line(e) {
+        const keys = Registry.keyText(e);
+        return keys !== "" ? e.line + " (" + keys + ")" : e.line;
     }
 
-    // The countdown card shows over the island the launcher was on.
-    function action(title, glyph, words, name) {
-        return {
-            title: title,
-            sub: "Asks first, 10 s countdown",
-            glyph: glyph,
-            words: words,
-            act: screen => {
-                IslaState.closeLauncher();
-                Session.ask(name, screen);
-            }
-        };
-    }
-
-    function records(kind, title, place, key) {
+    function records(id, kind) {
+        const e = Registry.byId(id);
         const kept = Recorder.audio;
-        const others = Recorder.audios.filter(a => a !== kept).map(a => record(title + audioTitles[a], place + "; the record keys keep this audio", kind, a, () => Recorder.choose(kind, a)));
-        return [record(title, place + Recorder.audioWords[kept] + " (" + key + ")", kind, kept, () => Recorder.start(kind, "last"))].concat(others);
+        const others = Recorder.audios.filter(a => a !== kept).map(a => record(e, e.name + audioTitles[a], e.line + "; the record keys keep this audio", a, () => Recorder.choose(kind, a)));
+        return [record(e, e.name, e.line + Recorder.audioWords[kept] + " (" + Registry.keyText(e) + ")", kept, () => Recorder.start(kind, "last"))].concat(others);
     }
 
-    function record(title, sub, kind, audio, act) {
+    function record(e, title, sub, audio, act) {
         return {
             title: title,
             sub: sub,
-            glyph: Theme.glyph.recordCircle,
-            words: "record recording screen video capture screencast" + audioWords[audio] + (kind === "region" ? " region area window" : " monitor"),
+            glyph: Theme.glyph[e.glyph],
+            words: e.words + audioWords[audio],
             act: act
         };
     }
 
     // The title ranks like an app's name (AppIndex.rank); the extra words
-    // only when one starts with the query ("audio" finds Sound, "wi" does
-    // not find every "switch"). A step behind an app of the same name:
-    // what the user named is more often the app.
+    // only when the query starts one of them, phrases too ("audio" finds
+    // Sound, "record the screen" the monitor's recording, "wi" does not
+    // find every "switch"). A step behind an app of the same name: what
+    // the user named is more often the app.
     function search(query) {
         const q = query.trim().toLowerCase();
         if (q === "")
             return [];
         const found = [];
-        for (const def of pages.concat(toggles, tools, notes, recorder, session)) {
-            const word = def.words.split(" ").some(w => w.startsWith(q)) ? 440 : 0;
+        for (const def of features.concat(toggles, recorder)) {
+            const word = (" " + def.words).includes(" " + q) ? 440 : 0;
             const score = Math.max(AppIndex.rank(def.title, q), word);
             if (score > 0)
                 found.push({

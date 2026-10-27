@@ -7,26 +7,9 @@ import qs.services.island
 IpcHandler {
     target: "isla-notifications"
 
-    // Every notification on screen off every island: its temporary glance
-    // flies up as with a flick (the history keeps it), its ear goes back
-    // (Pending keeps it) and an open banner closes as with Esc.
+    // Every notification on screen off every island (Decks).
     function clearActive(): string {
-        let cleared = 0;
-        for (const d of Decks.all) {
-            for (const e of d.temps.list.filter(x => x.id === "notification")) {
-                d.temps.dismiss(e.key);
-                cleared++;
-            }
-            for (const ear of d.bubbles.ears.filter(x => x.key.startsWith("notif:"))) {
-                d.bubbles.dropEar(ear.key);
-                cleared++;
-            }
-            if (d.openView === "notification") {
-                d.close("esc");
-                cleared++;
-            }
-        }
-        return "cleared " + cleared;
+        return "cleared " + Decks.clearNotifications();
     }
 
     // The newest notification in the history, as a click on it: its banner

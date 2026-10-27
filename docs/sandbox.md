@@ -668,6 +668,31 @@ The polkit dialog's open and close the same way:
 org.example.perf:isla-polkit.cancel"` (an action may be an `isla-sandbox
 fake` command).
 
+## Features
+
+The sandbox's compositor carries the Super+/ bind (by keycode, `code:61`),
+so `$S key super+slash` toggles the Features map on the focused monitor,
+as does `$S qs ipc call isla-guide toggle` (`open WORDS`, close, status).
+Typing searches, the arrows walk the lit rows, Enter opens one. The
+Settings app's section is `$S qs ipc call isla-settings open features`.
+
+`tools/guide/rows.py` clicks every row in both views through
+`isladevguide` and checks each opened its feature. The screen tools need
+their binaries on the sandbox's PATH (the `T` of "Screen tools" below,
+`--env "PATH=$T:$PATH"`), and the window switcher a window
+(`FOOT=.../bin/foot`, which it starts). Join the meeting, with no
+joinable meeting in the sandbox, passes when the view closed and nothing
+opened, as Super+Alt+J does there:
+
+```bash
+ISLA_SANDBOX=$DIR ISLA_SANDBOX_BIN=$(command -v isla-sandbox) FOOT=$T/foot \
+  python3 tools/guide/rows.py map settings
+# ok   map files ... 156 of 156 rows opened their feature
+```
+
+The drift check runs with no sandbox: `node tools/guide/drift-check.mjs`
+(and `drift-test.mjs`, which plants each kind of drift).
+
 ## Workspace overview and alerts
 
 The sandbox's compositor carries the Super+grave bind, so `$S key

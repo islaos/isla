@@ -54,6 +54,13 @@ Reveal {
             return WorkshopSource.owns(motion.source) ? "workshop" : "videos";
         return "images";
     }
+    // A Features row asked for a source (Wallpaper.startKind): taken once.
+    Component.onCompleted: {
+        const asked = Wallpaper.startKind;
+        Wallpaper.startKind = "";
+        if (asked === "shaders" && canShade || asked === "videos" && canPlay)
+            kind = asked;
+    }
     readonly property bool shading: canShade && kind === "shaders"
     readonly property bool playingVideos: canPlay && kind === "videos"
     readonly property bool workshop: canPlay && kind === "workshop"

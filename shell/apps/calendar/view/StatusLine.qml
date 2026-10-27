@@ -63,8 +63,11 @@ Item {
             size: 14
             color: status.line.warn ? Theme.danger : Theme.inkDim
 
+            // Only while the line is on screen: on Qt's animation timer a
+            // loop makes every window draw each frame (docs/qt.md), and
+            // the calendar stays loaded, hidden, while it syncs.
             RotationAnimation on rotation {
-                running: !!status.line.spin && !Theme.reducedMotion
+                running: !!status.line.spin && icon.visible && !Theme.reducedMotion
                 loops: Animation.Infinite
                 from: 0
                 to: 360

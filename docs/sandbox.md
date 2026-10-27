@@ -1109,13 +1109,22 @@ during either reads the same as without.
 
 `isla-settings` opens the app at a section (`sections.js`'s ids;
 `open ""` keeps the last one). Every write stays in the sandbox:
-Displays' scale and refresh rate go to the sandbox's Hyprland through
+Displays' resolution, scale and refresh rate go to the sandbox's Hyprland through
 `hyprctl keyword monitor` and come back after 15 s unless kept; Keyboard
 reorders the sandbox Hyprland's `input:kb_layout` (give it two layouts
 first); Location writes the sandbox's `$XDG_CONFIG_HOME/isla/weather.json`;
 Clipboard and privacy writes its state.json and wipes its own cliphist.
 Pass `ISLA_XKB_RULES` for the layouts' names, as the Home Manager module
-does.
+does. The headless outputs report one mode and no make or model, so
+Displays' Resolution shows only the one in use: `isladevmodes` (dev
+hooks) fakes a monitor's `availableModes` (preferred first), make and
+model, and Hyprland still takes any mode on a headless output, so a pick
+applies and reverts for real. `$S qs ipc call isladevmodes set DP-4
+"640x480@59.94Hz,800x600@60.32Hz,1024x768@60.00Hz" ""` is a monitor whose
+EDID was lost (the hint), `set DP-2 "2560x1440@59.95Hz,1920x1080@60.00Hz"
+"AOC Q27G2SG4"` a whole one; `set DP-4 "" ""` drops the fake; `state`
+prints each monitor's mode, scale, position, resolutions (the native one
+with `*`), rates and countdown.
 
 ```bash
 eval "$(isla-sandbox start <checkout>/shell --with-system-fakes \

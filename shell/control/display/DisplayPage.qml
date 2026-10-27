@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Control center's Display page: brightness per monitor over DDC/CI, night light with its warmth and schedule, then Wallpaper and theme and Turn off monitors; in the Settings app (Displays) the arrangement, refresh rates and scales first.
+// The Control center's Display page: brightness per monitor over DDC/CI (with a hint for a monitor whose EDID was lost), night light with its warmth and schedule, then Wallpaper and theme and Turn off monitors; in the Settings app (Displays) the arrangement, resolutions, scales and refresh rates first.
 import QtQuick
 import qs.control
 import qs.control.parts
@@ -14,7 +14,8 @@ import qs.services.state
 // chip. Opening reads the monitors' modes and DDC levels again, after its
 // motion (the first time, Ddc detects them in the background). Hosted by
 // the Settings app (`view.embedded`) the page opens with the arrangement
-// preview and each monitor's scale and refresh rate (runtime only).
+// preview and each monitor's resolution, scale and refresh rate (runtime
+// only).
 ControlPage {
     id: page
 
@@ -65,12 +66,24 @@ ControlPage {
         }
     }
 
+    // A keyboard pick in the extras closed a list: the keys go back to its
+    // row (DisplayExtras.refocus, the "scale" group's stop).
+    Connections {
+        target: extras.item
+        ignoreUnknownSignals: true
+
+        function onRefocus(i: int): void {
+            page.view.keys.index = i;
+        }
+    }
+
     BrightnessGroup {
         id: bright
 
         shown: page.shown
         delay: 80
         focusIndex: page.view.keys.indexIn("bright")
+        lostHint: !page.embedded
     }
 
     NightGroup {

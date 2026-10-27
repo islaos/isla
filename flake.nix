@@ -170,6 +170,17 @@
           };
           # Proves the landing page still bundles.
           inherit (self.packages.${system}) site;
+          # monitors.js (Displays): no overlap after a resolution change in
+          # common layouts, exact reverts, Native and the lost EDID rule.
+          monitors-layout =
+            pkgs.runCommand "isla-monitors-layout-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+              ''
+                mkdir -p shell/services/monitors tools/monitors
+                cp ${./shell/services/monitors/monitors.js} shell/services/monitors/monitors.js
+                cp ${./tools/monitors/layout-test.mjs} tools/monitors/layout-test.mjs
+                node tools/monitors/layout-test.mjs >$out
+                cat $out
+              '';
           # Isla.Emoji's parity and model tests (packages/isla-native/emoji/
           # tests) on the emoji list the shell reads; CI builds it by name.
           # The parity test's one function compares about 8500 full result

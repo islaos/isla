@@ -1,18 +1,20 @@
 pragma Singleton
 
-// The monitors' scale and refresh rate for this session only (Hyprland's `keyword monitor`): each change is read back, its neighbours placed from the size Hyprland really gave, and the old rules come back after 15 s unless kept, even across an island restart.
+// The monitors' resolution, scale and refresh rate for this session only (Hyprland's `keyword monitor`): each change is read back, its neighbours placed from the size Hyprland really gave, and the old rules come back after 15 s unless kept, even across an island restart.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import qs.services.core
+import qs.services.display
 import "monitors.js" as Rules
 
 // Decision 8, runtime only: nothing is written to a config file, and a
 // Hyprland reload brings Nix's rules back. apply() reads the monitors
-// fresh, writes the one monitor's rule, reads them again 300 ms later and
-// compares (hyprctl --batch exits 0 whatever happened: its replies and
-// the read-back are what count), then moves the monitors right of or
-// below it by the size Hyprland reports. Before any write, the rules to
+// fresh, writes the monitor's rule with its neighbours' (those right of or
+// below it, moved by the size asked, in an order that never overlaps),
+// reads them again 300 ms later and compares (hyprctl --batch exits 0
+// whatever happened: its replies and the read-back are what count), then
+// moves the neighbours again if Hyprland gave another size. Before any write, the rules to
 // put back and the deadline go to $XDG_RUNTIME_DIR/isla/monitor-revert.json:
 // start() applies and deletes a file left by an island that stopped
 // mid-countdown; Keep and the revert delete it. Keep and the revert wait
@@ -43,7 +45,7 @@ Singleton {
     // positions, scale, refresh rate), so Displays lays out whole on its
     // first open and the read only corrects it, never pushes it down.
     property var readBack: []
-    readonly property var seeded: Hyprland.monitors.values.map(m => m.lastIpcObject).filter(o => o && typeof o.name === "string" && typeof o.width === "number" && !o.disabled)
+    readonly property var seeded: Hyprland.monitors.values.map(m => m.lastIpcObject).filter(o => o && typeof o.name === "string" && typeof o.width === "number" && !o.disabled).map(o => Screens.withModes(o))
     readonly property var monitors: readBack.length > 0 ? readBack : seeded
 
     function refresh() {
@@ -68,6 +70,17 @@ Singleton {
         return m ? Rules.scales(m) : [];
     }
 
+    // [{ key: "2560x1440", w, h, native }], largest first.
+    function resolutions(name) {
+        const m = find(name);
+        return m ? Rules.resolutions(m) : [];
+    }
+
+    // The resolution `key` ("1920x1080"), its rate and scale made to fit.
+    function setResolution(name, key) {
+        apply(name, old => Rules.modeChange(old, key));
+    }
+
     // A file a stopped island left: its rules go back now.
     function start() {
         cmd.run("[ -r \"$1\" ] && cat \"$1\" && rm -f \"$1\"", [revertFile], (code, out) => {
@@ -81,7 +94,8 @@ Singleton {
         });
     }
 
-    // `change` is { scale } or { refreshRate }.
+    // `change` is { scale }, { refreshRate }, or a function of the monitor
+    // as read now giving the change (null for none).
     function apply(name, change) {
         if (busy)
             return;
@@ -94,21 +108,35 @@ Singleton {
                 busy = false;
                 return;
             }
-            const asked = Object.assign({}, old, change);
-            remember([old], all);
-            write([Rules.line(asked, all)], ok => settle(() => root.placed(all, old, asked, ok)));
+            const wanted = typeof change === "function" ? change(old) : change;
+            if (!wanted) {
+                busy = false;
+                return;
+            }
+            const asked = Object.assign({}, old, wanted);
+            // The neighbours move in the same batch, by the size asked;
+            // when they step away (it grows) they go first, so Hyprland
+            // never lays out an overlap and never warns about one.
+            const ahead = Rules.neighbours(all, old, asked);
+            const before = ahead.map(m => all.find(a => a.name === m.name));
+            const grows = ahead.some((m, i) => m.x > before[i].x || m.y > before[i].y);
+            // The way back runs the other way round: undoing a shrink
+            // grows it, so then its neighbours step back out first.
+            remember(grows ? [old].concat(before) : before.concat([old]), all);
+            const mine = [Rules.line(asked, all)], theirs = ahead.map(m => Rules.line(m, all));
+            write(grows ? theirs.concat(mine) : mine.concat(theirs), ok => settle(() => root.placed(all, asked, ok)));
         });
     }
 
-    // After the monitor's own change: what Hyprland made of it, then its
-    // neighbours moved by the size it really has.
-    function placed(all, old, asked, ok) {
+    // After the change: what Hyprland made of it, then its neighbours
+    // moved again when the size it really has is not the one asked.
+    function placed(all, asked, ok) {
         read(now => {
             if (now.length > 0)
                 root.readBack = now;
-            const got = now.find(m => m.name === old.name);
+            const got = now.find(m => m.name === asked.name);
             root.error = !ok ? "Hyprland did not take the change." : Rules.mismatch(asked, got);
-            const moved = got ? Rules.neighbours(now, old, got) : [];
+            const moved = got ? Rules.neighbours(now, asked, got) : [];
             if (moved.length === 0) {
                 root.done();
                 return;
@@ -172,7 +200,7 @@ Singleton {
         cmd.run("hyprctl -j monitors", [], (code, out) => {
             let all = [];
             try {
-                all = JSON.parse(out).filter(m => !m.disabled);
+                all = JSON.parse(out).filter(m => !m.disabled).map(m => Screens.withModes(m));
             } catch (e) {}
             then(all);
         });

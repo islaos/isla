@@ -11,8 +11,8 @@ import qs.services.wallpaper
 // center's Wallpaper page (back returns here); its line names the
 // wallpaper, and says the accent follows it when the palette comes from
 // it. Turn off monitors closes the island and blanks every monitor; any
-// key or pointer motion wakes them. More settings ("Scale, refresh rate,
-// arrangement") opens the Settings app's Displays, which hosts this page
+// key or pointer motion wakes them. More settings ("Resolution, scale,
+// refresh rate, arrangement") opens the Settings app's Displays, which hosts this page
 // with the arrangement and scale above it. Keyboard stops: the rows.
 Group {
     id: group
@@ -80,7 +80,7 @@ Group {
 
         view: group.view
         section: "displays"
-        sub: "Scale, refresh rate, arrangement"
+        sub: "Resolution, scale, refresh rate, arrangement"
         focused: group.focusIndex === 2
     }
 }

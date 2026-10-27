@@ -1,4 +1,4 @@
-// What the Settings app's Displays shows above the Display page: the arrangement preview, then each monitor's scale and refresh rate with Keep; it reads the monitors once the open has settled.
+// What the Settings app's Displays shows above the Display page: the arrangement preview, then each monitor's resolution, scale and refresh rate with Keep; it reads the monitors once the open has settled.
 import QtQuick
 import qs.services.monitors
 
@@ -7,12 +7,15 @@ import qs.services.monitors
 // types nor touches
 // MonitorConfig. The hyprctl read waits 500 ms after `shown`, past the
 // app's open motion. `stops`, activate(i) and adjust(i, dir) are the
-// page's "scale" keys group.
+// page's "scale" keys group; `refocus(i)` asks the page to put its keys
+// on stop `i`.
 Column {
     id: extras
 
     property bool shown: false
     property int focusIndex: -1
+
+    signal refocus(int i)
 
     readonly property int stops: scale.stops
 
@@ -43,5 +46,6 @@ Column {
         shown: extras.shown
         delay: 70
         focusIndex: extras.focusIndex
+        onRefocus: i => extras.refocus(i)
     }
 }

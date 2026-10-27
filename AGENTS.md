@@ -65,6 +65,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/tray/`|`fake_tray.py`, fake tray apps on the sandbox's bus, to fill the panel's tray row (`docs/sandbox.md`)|
 |`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, `frame-rate.sh`, the frame rate an island achieves while the hub opens and a glance pages, and `ink-latency.sh`, Annotate's pointer to pixel latency while drawing at 240 Hz, and `binding-rate.sh`, the QML bindings, JavaScript functions and signal handlers run per second through qmlprofiler (`isla-sandbox start --qml-debug PORT`), and `files-stall.sh`, the GUI thread's longest stall while Isla Files goes to a big folder, in the sandbox, normal or `--slow-cpu` (`docs/sandbox.md`)|
 |`tools/polkit/`|`real-polkitd-check.sh`, isla-system's polkit agent against the real polkitd binary on a throwaway system bus (signatures, registration, unregistering; nothing authenticates)|
+|`tools/monitors/`|`layout-test.mjs`, node tests of `shell/services/monitors/monitors.js` (no overlap after a resolution change in common layouts, exact reverts, Native, the lost EDID rule), run by the flake check `monitors-layout`|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
 |`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|
@@ -113,6 +114,7 @@ import; anything else needs one.
   packet checks and packet handling. `checks.x86_64-linux.isla-files-sandbox`
   is `isla-files` with its ignored tests on: the thumbnail tools' sandbox
   against a hostile stub, and video and PDF thumbnails through it.
+  `checks.x86_64-linux.monitors-layout` runs `tools/monitors/layout-test.mjs`.
 
 ## Testing
 

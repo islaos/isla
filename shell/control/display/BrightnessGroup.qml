@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Display page's brightness group: per monitor its name and mode, then its DDC/CI slider, disabled where the monitor does not answer.
+// The Display page's brightness group: per monitor its name and mode (and the safe mode hint when its EDID was lost), then its DDC/CI slider, disabled where the monitor does not answer.
 import QtQuick
 import qs.control.states
 import qs.control.parts
@@ -20,6 +20,9 @@ Group {
 
     // The hub keys' focused stop, -1 for none.
     property int focusIndex: -1
+    // A lost monitor's hint under its row; off in the Settings app, whose
+    // Displays says it with its resolution.
+    property bool lostHint: true
 
     readonly property var monitors: Screens.list.map(s => ({
                 screen: s,
@@ -38,6 +41,30 @@ Group {
 
     Caption {
         text: "Brightness, per monitor over DDC/CI"
+    }
+
+    // A lost monitor's row and hint while the monitors' rows are not up
+    // (the first detect, or no ddcutil): the hint never waits on DDC/CI.
+    Repeater {
+        model: group.lostHint && !(Ddc.ready && !Ddc.missing) ? Screens.list.filter(s => s.lost !== "") : []
+
+        delegate: Column {
+            id: alone
+
+            required property var modelData
+
+            width: parent.width
+
+            InfoRow {
+                glyph: Theme.glyph.monitor
+                title: alone.modelData.label
+                sub: alone.modelData.sub
+            }
+
+            ModeHint {
+                mode: alone.modelData.lost
+            }
+        }
     }
 
     LoadingBar {
@@ -84,6 +111,11 @@ Group {
                 glyph: Theme.glyph.monitor
                 title: entry.modelData.screen.label
                 sub: entry.available ? entry.modelData.screen.sub : "This monitor does not answer DDC/CI"
+            }
+
+            ModeHint {
+                visible: group.lostHint && entry.modelData.screen.lost !== ""
+                mode: entry.modelData.screen.lost
             }
 
             SliderRow {

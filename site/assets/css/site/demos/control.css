@@ -1,0 +1,60 @@
+/* The Control center stage: room for the card, a light desk under Light, and Night light's warm tint. */
+.stage-control {
+  min-height: calc(500px * var(--s) + 96px);
+}
+.stage-control .desk {
+  transition: background-color 360ms var(--ease);
+}
+.stage-control[data-mode='light'] .desk {
+  background-color: #dde1e8;
+}
+.stage-control .win {
+  transition:
+    background-color 360ms var(--ease),
+    border-color 360ms var(--ease);
+}
+.stage-control[data-mode='light'] .win {
+  border-color: rgba(16, 24, 40, 0.08);
+  background: #f6f7f9;
+}
+.stage-control[data-mode='light'] .win::before {
+  background: rgba(16, 24, 40, 0.08);
+}
+/* Under Light the caption sits on a light desk: dark text, a light button. */
+.stage-control[data-mode='light'] .note {
+  color: #4b4d5d;
+}
+.stage-control[data-mode='light'] .btn-quiet {
+  background: #f6f7f9;
+  color: #333547;
+}
+.stage-control[data-mode='light'] .btn-quiet:hover {
+  background: #e5e7ed;
+}
+.stage-control[data-mode='light'] .btn-quiet kbd {
+  border-color: rgba(16, 24, 40, 0.16);
+  background: #eff1f5;
+  box-shadow: inset 0 -2px 0 rgba(16, 24, 40, 0.12);
+  color: #333547;
+}
+/* Night light warms the whole screen, island included, over 2 s. */
+.night-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #ff9d3c;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s var(--ease);
+}
+.stage-control.is-night .night-tint {
+  opacity: 0.32;
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-tint,
+  .stage-control .desk,
+  .stage-control .win {
+    transition: none;
+  }
+}

@@ -149,7 +149,8 @@
 .tour-states,
 .music-steps,
 .hz,
-.weigh-view {
+.weigh-view,
+.wall-picks {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -162,7 +163,8 @@
 .tour-states button,
 .music-steps button,
 .hz button,
-.weigh-view button {
+.weigh-view button,
+.wall-picks button {
   padding: 4px 12px;
   border: 0;
   border-radius: 9999px;
@@ -177,14 +179,16 @@
 .tour-states button:hover,
 .music-steps button:hover,
 .hz button:hover,
-.weigh-view button:hover {
+.weigh-view button:hover,
+.wall-picks button:hover {
   color: var(--text);
   background: #262626;
 }
 .tour-states button[aria-pressed='true'],
 .music-steps button[aria-pressed='true'],
 .hz button[aria-checked='true'],
-.weigh-view button[aria-checked='true'] {
+.weigh-view button[aria-checked='true'],
+.wall-picks button[aria-checked='true'] {
   background: #000;
   color: var(--text);
 }

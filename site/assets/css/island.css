@@ -18,5 +18,7 @@
 @import url("island/notify/notify.css");
 @import url("island/calendar/calendar.css");
 @import url("island/slack/slack.css");
+@import url("island/control/control.css");
+@import url("island/capture/capture.css");
 @import url("island/themes/themes.css");
 @import url("island/motion.css");

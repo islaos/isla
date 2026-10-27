@@ -1,0 +1,142 @@
+/* Capture's bar (52 high, radius 26, items 4 apart), the recording row and the picked color row. */
+.i-cap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  height: 52px;
+  padding: 0 8px 0 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.i-cap [hidden] {
+  display: none;
+}
+.i-cap-set {
+  display: inline-flex;
+  gap: 4px;
+}
+.i-cap-seg {
+  display: inline-flex;
+  gap: 0;
+  padding: 2px;
+  border-radius: 18px;
+  background: var(--fill);
+}
+.i-cap-tool,
+.i-cap-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+}
+.i-cap-tool {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  font-size: 18px;
+}
+.i-cap-pill {
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+}
+.i-cap-pill .ig {
+  font-size: 16px;
+}
+.i-cap-seg .i-cap-pill .ig {
+  display: none;
+}
+/* Hover and the selected state are overlays whose opacity moves. */
+.i-cap-tool::before,
+.i-cap-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fill-hover);
+  opacity: 0;
+  transition: opacity 160ms var(--out-cubic);
+}
+.i-cap-tool:hover::before,
+.i-cap-pill:hover::before,
+.i-cap-tool.is-on::before,
+.i-cap-pill.is-on::before,
+.i-cap-audio::before {
+  opacity: 1;
+}
+.i-cap-tool.is-on {
+  color: var(--accent);
+}
+.i-cap-seg .i-cap-pill {
+  height: 28px;
+  border-radius: 14px;
+  color: var(--ink-dim);
+}
+.i-cap-seg .i-cap-pill.is-on {
+  color: var(--ink);
+}
+.i-cap-seg .i-cap-pill.is-on::before {
+  background: var(--raised);
+}
+.i-cap-record {
+  margin-left: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.i-cap-tool:focus-visible,
+.i-cap-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.i-cap-sep {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 8px;
+  background: var(--fill-hover);
+}
+
+.i-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.i-rec-time {
+  display: inline-block;
+  width: 4.6ch;
+}
+.i-rec-stop {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--ink);
+  cursor: pointer;
+}
+.i-rec-stop .ig {
+  font-size: 14px;
+}
+.i-rec-stop:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.i-pick-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}

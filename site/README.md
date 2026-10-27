@@ -13,7 +13,8 @@ All paths below are relative to `site/`.
   pill and its states: the shared views in `views/`, and one folder per
   part of the shell (`glances/` the glance rows and cards, `deck/` the
   carousel with its bubbles, quick actions and edit mode, `notify/`,
-  `calendar/`, `music/`, `slack/`, `whatsapp/`), each glance registered in
+  `calendar/`, `music/`, `slack/`, `whatsapp/`, `control/` the Control
+  center, `capture/` Capture's bar and the recording row), each glance registered in
   `Isla.Glances`; `themes/` (css only) holds the scoped Light, Palette
   and custom themes. `assets/js/files/` (with `assets/css/files.css` and
   its partials in `assets/css/files/`) recreates Isla Files and the
@@ -21,8 +22,10 @@ All paths below are relative to `site/`.
   `assets/js/site/` wires the page (helpers and sample data, the hero
   island, one script per feature stage in `stages/` and `demos/`, the
   spring graph), styled by `assets/css/site.css` and its partials in
-  `assets/css/site/`. All people, events, songs and lyrics in the sample
-  data are invented.
+  `assets/css/site/`. The wallpaper stage draws its shader as CSS color
+  fields that pause off screen, behind a maximized window, for a game and
+  under reduced motion, as Isla's own do. All people, events, songs and
+  lyrics in the sample data are invented.
 - The film slot (`#film`): the poster is `art/cover-1600x900.png`. To show
   a screen recording of the real shell, put the video under `assets/` and
   set its path in the figure's `data-video` (and `data-video-type` if it

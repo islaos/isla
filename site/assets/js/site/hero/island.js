@@ -17,10 +17,13 @@
     { id: 'files', label: 'Isla Files' },
     { id: 'calendar', label: 'Calendar' },
     { id: 'panel', label: 'The panel' },
+    { id: 'control', label: 'Control center' },
     { id: 'launcher', label: 'Launcher' },
-    { id: 'screenshots', label: 'Screenshots' },
+    { id: 'capture', label: 'Capture' },
     { id: 'screens', label: 'Every screen' },
+    { id: 'wallpaper', label: 'Wallpapers' },
     { id: 'themes', label: 'Themes and sizes' },
+    { id: 'shell', label: 'The rest of the shell' },
     { id: 'smooth', label: 'Smoothness' },
     { id: 'lighter', label: 'Lighter' },
     { id: 'built', label: 'How it is built' },
@@ -109,7 +112,24 @@
       onDismiss: () => hero.rest(),
     });
     top.define('spotify', { track: TRACKS.happen });
+    top.define('control', {});
+    const bar = top.define('capture', { on: (kind, value) => onCaptureBar(bar, kind, value) });
     defineGlances();
+  }
+
+  // The hero's Capture bar: Screenshot, Record and the targets move the bar
+  // in place; a tool, Options or Record goes to the Capture section, where
+  // they work; Close rests the pill.
+  function onCaptureBar(bar, kind, value) {
+    hero.stopTour();
+    if (kind === 'close') return hero.rest();
+    if (kind === 'mode') {
+      bar.setMode(value);
+      return bar.setTarget(value === 'record' ? 'monitor' : 'area');
+    }
+    if (kind === 'target') return bar.setTarget(value);
+    hero.rest();
+    goTo('capture');
   }
 
   hero.rest = () => {

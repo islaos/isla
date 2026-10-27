@@ -68,5 +68,13 @@
     select_all: '\u{F0486}', selection_drag: '\u{F0A6D}', pound: '\u{F0423}', at: '\u{F0065}', lock: '\u{F033E}',
     video_off: '\u{F0568}', check_bold: '\u{F0E1E}', format_text: '\u{F0284}', forum: '\u{F028C}',
     bookmark_outline: '\u{F00C3}', square_edit: '\u{F090C}',
+    // The Control center, Capture, wallpapers and the rest of the shell.
+    record_circle: '\u{F0EC3}', pen: '\u{F03EA}', eyedropper: '\u{F020A}', text_recognition: '\u{F113D}',
+    gamepad: '\u{F0297}', coffee: '\u{F0176}', wifi_off: '\u{F05AA}', bluetooth_off: '\u{F00B2}',
+    vpn_on: '\u{F0565}', vpn_off: '\u{F099C}', tune: '\u{F062E}', translate: '\u{F05CA}',
+    brightness: '\u{F00DF}', sun_thermometer: '\u{F18D7}', motion_play: '\u{F158F}',
+    window_maximize: '\u{F05AF}', filmstrip: '\u{F0230}', steam: '\u{F04D3}', shield_lock: '\u{F099D}',
+    clipboard: '\u{F014D}', calculator: '\u{F00EC}', cpu: '\u{F0EE0}', pixelate: '\u{F00B5}', crop: '\u{F019E}',
+    balanced: '\u{F05D1}',
   };
 })();

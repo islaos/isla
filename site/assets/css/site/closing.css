@@ -1,4 +1,68 @@
-/* The end of the page: how it is built, the outro and the footer. */
+/* The end of the page: the rest of the shell, how it is built, the outro and the footer. */
+
+/* ------------------------------------------------------------------ shell */
+
+.shell-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+  color: var(--text-dim);
+}
+.shell-head h2 {
+  font-size: 36px;
+  line-height: 40px;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.shell-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--page-line);
+  border-radius: 16px;
+  background: #181818;
+}
+.tool-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 24px;
+}
+.tool-glyph {
+  font-size: 24px;
+  color: var(--accent);
+}
+.tool-icon {
+  border-radius: 6px;
+}
+.tool-keys {
+  display: flex;
+  gap: 4px;
+}
+.tool h3 {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 28px;
+}
+.tool p {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
 
 /* ------------------------------------------------------------------ built */
 

@@ -45,6 +45,8 @@
     { name: 'notification', run: () => (top.show('notification'), 3800) },
     { name: 'meeting', run: () => (top.show('meeting'), 3000) },
     { name: 'launcher', run: launcherStep },
+    { name: 'control', run: () => (top.show('control'), 3400) },
+    { name: 'capture', run: () => (top.show('capture'), 3000) },
     { name: 'spotify', run: () => (top.show('spotify'), 3600) },
   ];
 

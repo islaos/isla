@@ -44,7 +44,7 @@ Activity {
         keys.group("live", strip.shown, strip.shown, i => strip.activate(i)),
         keys.group("media", hasMedia ? 1 : 0, 1, () => deck.hub.open(grid.entryFor("media"))),
         keys.group("glances", grid.count, grid.cols, i => grid.activate(i)),
-        keys.group("apps", IslaState.apps.length, apps.cols, i => apps.activate(i)),
+        keys.group("apps", apps.count, apps.cols, i => apps.activate(i)),
         keys.group("tray", tray.stops + tools.count, tray.stops + tools.count, i => i < tray.stops ? tray.activate(i) : tools.activate(i - tray.stops)),
         keys.group("notifications", menuItem === null ? history.count : 0, 1, i => history.activate(i))
     ]

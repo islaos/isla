@@ -16,7 +16,7 @@ JsonAdapter {
     // reduced motion.
     property int idleDelay: 8000
     property string hover: "none"
-    property var expandWith: ["clock", "event", "weather"]
+    property var expandWith: ["date", "clock", "weather"]
     property bool pinned: false
     property bool workspaces: false
     property bool wsNumber: false

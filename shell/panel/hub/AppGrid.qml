@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The hub's apps (IslaState.apps) on a raised pill: round icon buttons with a count badge and a running dot, wrapping to a new row when full.
+// The hub's apps (IslaState.apps in the hub) on a raised pill: round icon buttons with a count badge and a running dot, wrapping to a new row when full.
 import QtQuick
 import QtQuick.Effects
 import Quickshell
@@ -28,16 +28,19 @@ Item {
     // for the panel's menu to open under.
     signal menuRequested(QtObject app, Item button)
 
+    // The apps with a button here (IslaApp.inHub).
+    readonly property var shown: IslaState.apps.filter(a => a.inHub)
+    readonly property int count: shown.length
     readonly property int inset: 4
     readonly property int diameter: 32
     readonly property int spacing: 8
     readonly property int cols: Math.max(1, Math.floor((width - 2 * inset + spacing) / (diameter + spacing)))
-    readonly property int rows: Math.max(1, Math.ceil(IslaState.apps.length / cols))
+    readonly property int rows: Math.max(1, Math.ceil(count / cols))
 
     implicitHeight: rows * diameter + (rows - 1) * spacing + 2 * inset
 
     function activate(i) {
-        const app = IslaState.apps[i];
+        const app = shown[i];
         if (app)
             app.openRequested(screenName);
     }
@@ -55,7 +58,7 @@ Item {
         spacing: dock.spacing
 
         Repeater {
-            model: IslaState.apps
+            model: dock.shown
 
             delegate: Item {
                 id: button

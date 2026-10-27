@@ -14,6 +14,11 @@ Flow {
 
     readonly property var modules: [
         {
+            id: "date",
+            label: "Date",
+            glyph: String.fromCodePoint(0xF00ED)
+        },
+        {
             id: "clock",
             label: "Clock",
             glyph: String.fromCodePoint(0xF0150)

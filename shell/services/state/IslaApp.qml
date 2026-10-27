@@ -25,6 +25,9 @@ QtObject {
     // Running in the background (a web app's page, a music player): a dot
     // under the dock button.
     property bool running: false
+    // A button in the hub's app row; Settings is not, the panel's tools
+    // have it.
+    property bool inHub: true
 
     // Emitted to open the app's view on `screen` (an output name).
     signal openRequested(string screen)

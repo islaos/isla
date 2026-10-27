@@ -98,6 +98,7 @@ QtObject {
             shortcut: "Super+Shift+,"
             description: "Network, sound, displays, appearance and more"
             keywords: ["settings", "preferences", "system", "control", "displays", "keyboard", "location", "privacy", "about"]
+            inHub: false
             onOpenRequested: screen => SettingsApp.open(screen, "")
         }
     ]

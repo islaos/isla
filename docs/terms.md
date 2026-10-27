@@ -338,7 +338,7 @@ not "Pin Expanded Pill"), except the product names.
 |Open themes folder|Your own themes: JSON files, see docs/themes.md; its button is "Open"|
 |On hover|Nothing, Expand|
 |Pin expanded pill|Rest as the expanded pill, not the minimal one|
-|Expanded pill shows|Clock, Media, Next event, Weather, Workspaces, Network and sound|
+|Expanded pill shows|Date, Clock, Media, Next event, Weather, Workspaces, Network and sound; Date is today, short, in Qt's locale format ("Tue, Oct 27")|
 |Show workspaces on the island|Off: they only show for 1.2 s when switching|
 |Only the number on the minimal pill|Instead of the full strip|
 |Return to rest after|With no input and the pointer off the island|

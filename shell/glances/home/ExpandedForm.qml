@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Home expanded: the user's modules (clock, media, next event, weather, workspaces, status) in their order, dot separated.
+// Home expanded: the user's modules (date, clock, media, next event, weather, workspaces, status) in their order, dot separated.
 import QtQuick
 import qs.services.calendar
 import qs.services.state
@@ -29,6 +29,7 @@ Item {
 
     function has(name) {
         switch (name) {
+        case "date":
         case "clock":
         case "workspaces":
         case "status":
@@ -75,6 +76,7 @@ Item {
                 Loader {
                     anchors.verticalCenter: parent.verticalCenter
                     sourceComponent: ({
+                            date: dateModule,
                             clock: clockModule,
                             media: mediaModule,
                             event: eventModule,
@@ -84,6 +86,14 @@ Item {
                         })[slot.modelData] ?? null
                 }
             }
+        }
+    }
+
+    Component {
+        id: dateModule
+
+        Label {
+            text: Clock.shortDate
         }
     }
 

@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Text from a region: grimblast's frozen-screen selection into a private file, tesseract (Portuguese, then English) on it at low priority; the text on stdout.
+# Text from a region: grimblast's frozen-screen selection into a private file (or a region already cut, inside DIR), tesseract (Portuguese, then English) on it at low priority; the text on stdout.
 #
-# Usage: ocr.sh DIR (a directory under $XDG_RUNTIME_DIR; made 0700).
-# Exit: 0 read (the text may be empty), 10 cancelled (Escape in the
-# selection), 11 failed, 143 terminated. The capture is deleted however
-# it ends but SIGKILL; a run killed that way leaves its file, which the
-# next run sweeps once it is a minute old.
+# Usage: ocr.sh DIR [FILE] (DIR a directory under $XDG_RUNTIME_DIR; made
+# 0700. FILE, Capture's region of its frozen copy, must be a region.* file
+# in DIR: then there is no selection). Exit: 0 read (the text may be
+# empty), 10 cancelled (Escape in the selection), 11 failed, 143
+# terminated. The capture is deleted however it ends but SIGKILL; a run
+# killed that way leaves its file, which the next run sweeps once it is a
+# minute old.
 #
 # grimblast and tesseract run in their own session (setsid) and the
 # script waits for them in the background, so a SIGTERM here ends them at
@@ -29,7 +31,15 @@ if [ -n "$(find "$lock" -maxdepth 0 -mmin +1 2>/dev/null)" ] && command -v pgrep
   rm -f "$lock"
 fi
 
-f=$(mktemp --suffix=.png "$dir/region.XXXXXX") || exit 11
+given=${2:-}
+if [ -n "$given" ]; then
+  case $given in
+  "$dir"/region.*) f=$given ;;
+  *) exit 11 ;;
+  esac
+else
+  f=$(mktemp --suffix=.png "$dir/region.XXXXXX") || exit 11
+fi
 stop() {
   [ -n "$child" ] && kill -TERM -- "-$child" 2>/dev/null
   [ "$grabbing" = 1 ] && rm -f "$lock"
@@ -48,15 +58,18 @@ run() {
   return "$s"
 }
 
-grabbing=1
-run grimblast --freeze save area "$f" >/dev/null 2>&1
-s=$?
-grabbing=0
-case $s in
-  0) ;;
-  1) exit 10 ;;
-  *) exit 11 ;;
-esac
+if [ -z "$given" ]; then
+  grabbing=1
+  run grimblast --freeze save area "$f" >/dev/null 2>&1
+  s=$?
+  grabbing=0
+  case $s in
+    0) ;;
+    1) exit 10 ;;
+    *) exit 11 ;;
+  esac
+fi
+[ -s "$f" ] || exit 11
 # Tesseract's automatic page segmentation (--psm 3): it reads a window or
 # a single column the same as --psm 4, and keeps two columns apart (a
 # region over two windows), which --psm 4 merges line by line.

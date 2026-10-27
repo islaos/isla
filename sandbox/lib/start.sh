@@ -88,7 +88,7 @@ write_env() {
   # xdg-open (tools/open/fake-xdg-open.sh), which only logs its arguments to
   # $DIR/fakes/xdg-open.log: nothing opens Steam or a browser.
   printf '%s\0' "ISLA_XDG_OPEN=$fakes_dir/fake-xdg-open.sh"
-  # Shots and recordings (Annotate's Done, isla-screenshot, the recorder)
+  # Shots and recordings (Capture, Annotate's Done, the recorder)
   # land in the sandbox's own folders, never the shared $HOME's; --env
   # comes after and may point them elsewhere.
   printf '%s\0' "XDG_PICTURES_DIR=$dir/pictures" "XDG_VIDEOS_DIR=$dir/videos"

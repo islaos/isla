@@ -1,16 +1,18 @@
 pragma ComponentBehavior: Bound
 
-// A segmented control: a few labelled values on a fill track, the chosen one raised on the overlay in bold ink.
+// A segmented control: a few labelled values (each with an optional glyph) on a fill track, the chosen one raised on the overlay in bold ink.
 import QtQuick
 import qs.panel.hub
 import qs.services.state
+import qs.ui
 import qs.ui.motion
 
 // HANDOFF "Segmented": padding 4, radius 18; items 28 high, padding 0 12,
 // radius 14, 12 px; track `fill`; the chosen one on `overlay` in `ink`,
 // bold, with a 1 px `shadow` under it in the light theme; the others
 // `inkDim`, `fillHover` faded in on a real hover (HoverFill). `options` is
-// [[value, label], ...]; `picked(value)` asks the owner to store it. With
+// [[value, label], ...], or [value, label, glyph] for a 16 px glyph 8
+// before the label (accent on the chosen one); `picked(value)` asks the owner to store it. With
 // keyboard focus (Tab, or `focused` from a HubKeys owner) Left and Right
 // move the choice (move()), and the accent ring shows. Off `available`
 // it fades to 0.34 and takes no pointer, keys or focus.
@@ -67,9 +69,10 @@ Rectangle {
                 required property var modelData
                 required property int index
                 readonly property bool on: index === seg.at
+                readonly property string glyph: option.modelData[2] ?? ""
 
                 // Sized for the bold label, so choosing never moves the others.
-                width: Math.ceil(bold.advanceWidth) + 24
+                width: Math.ceil(bold.advanceWidth) + 24 + (option.glyph !== "" ? 24 : 0)
                 height: 28
 
                 Accessible.role: Accessible.PageTab
@@ -98,16 +101,28 @@ Rectangle {
                     on: !option.on && mouse.hot
                 }
 
-                Text {
-                    id: text
-
+                Row {
                     anchors.centerIn: parent
-                    text: option.modelData[1]
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    font.weight: option.on ? Font.Bold : Font.Normal
-                    color: option.on ? Theme.ink : Theme.inkDim
-                    renderType: Theme.textRendering
+                    spacing: 8
+
+                    Glyph {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: option.glyph !== ""
+                        size: 16
+                        color: option.on ? Theme.accent : Theme.inkDim
+                        text: option.glyph
+                    }
+                    Text {
+                        id: text
+
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: option.modelData[1]
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fs(12)
+                        font.weight: option.on ? Font.Bold : Font.Normal
+                        color: option.on ? Theme.ink : Theme.inkDim
+                        renderType: Theme.textRendering
+                    }
                 }
 
                 TextMetrics {

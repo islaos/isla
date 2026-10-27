@@ -34,43 +34,6 @@ let
     name = "isla";
   };
 
-  # GNOME-style screenshots: the screen freezes, a drag picks a region or a
-  # click picks a window (`area`), the shot is copied and saved to
-  # ~/Pictures/Screenshots, and the island shows it with Annotate (Isla's
-  # own toolbar over the shot), Edit (satty, to crop) and Folder buttons;
-  # a click on it opens the image.
-  # Mode: area (default), output (the monitor under the cursor), active.
-  screenshot = pkgs.writeShellApplication {
-    name = "isla-screenshot";
-    runtimeInputs = [
-      pkgs.grimblast
-      pkgs.satty
-      pkgs.libnotify
-      pkgs.wl-clipboard
-      pkgs.xdg-utils
-      pkgs.coreutils
-    ];
-    text = ''
-      mode=''${1:-area}
-      dir="''${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
-      mkdir -p "$dir"
-      file="$dir/Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"
-      freeze=()
-      [ "$mode" = area ] && freeze=(--freeze)
-      grimblast "''${freeze[@]}" copysave "$mode" "$file" >/dev/null || exit 0
-      action=$(notify-send --app-name=Screenshot --icon="$file" \
-        --hint="string:image-path:$file" \
-        --action=default=Open --action=annotate=Annotate --action=edit=Edit --action=folder=Folder \
-        --wait "Screenshot captured" "Copied, and saved to Pictures/Screenshots") || exit 0
-      case "$action" in
-        default) xdg-open "$file" ;;
-        annotate) ${quickshellWebEngine}/bin/qs -c isla ipc call isla-annotate file "$file" ;;
-        edit) satty --filename "$file" --output-filename "$file" --copy-command wl-copy --early-exit ;;
-        folder) xdg-open "$dir" ;;
-      esac
-    '';
-  };
-
   # Quickshell with QtWebEngine, the island's runtime.
   quickshellWebEngine = islaPackages.quickshell-webengine;
 
@@ -182,6 +145,18 @@ let
     ];
     runtimeEnv.ISLA_QS_DEFAULT = "${quickshellWebEngine}/bin/qs -c isla";
     text = builtins.readFile ./share-picker.sh;
+  };
+
+  # The screenshot keys while the island is down (./shot-fallback.sh):
+  # grimblast's area, monitor or window, copied and saved, bound by the
+  # service's stop and given back to the island by its start.
+  shotFallback = pkgs.writeShellApplication {
+    name = "isla-shot-fallback";
+    runtimeInputs = [
+      pkgs.grimblast
+      pkgs.coreutils
+    ];
+    text = builtins.readFile ./shot-fallback.sh;
   };
 
   # Isla's app icons, the GTK icon theme under Hyprland, so the island and
@@ -322,7 +297,6 @@ in
     );
 
     home.packages = [
-      screenshot
       islaSandbox
       islaOpen
       islaDemo
@@ -480,10 +454,19 @@ in
       activeConfig = "isla";
       systemd.enable = true;
     };
-    systemd.user.services.quickshell.Unit = {
-      PartOf = [ config.wayland.systemd.target ];
-      # Restart on switch when the QML changes.
-      X-Restart-Triggers = [ "${shell}" ];
+    systemd.user.services.quickshell = {
+      Unit = {
+        PartOf = [ config.wayland.systemd.target ];
+        # Restart on switch when the QML changes.
+        X-Restart-Triggers = [ "${shell}" ];
+      };
+      # Print and the other screenshot keys are Hyprland events only the
+      # island hears: while it is down they take the shot through
+      # grimblast instead (isla-shot-fallback), and the island takes them
+      # back once its QML is up (Capture.start, ISLA_SHOT_FALLBACK below),
+      # not when the process forks. `-`: a session ending under it is no
+      # failure.
+      Service.ExecStopPost = "-${lib.getExe shotFallback} arm";
     };
     # The Spotify view runs shell/apps/spotify/setup/spotify_auth.py (OAuth
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
@@ -500,8 +483,10 @@ in
     # bubblewrap (calc.js) and read the emoji names from ISLA_EMOJI_TEST; the palette
     # writer (palette.enable) runs matugen and dconf.
     # The screen tools (services/tools) pick a color with hyprpicker and
-    # read a region's text with grimblast (the screenshot's selection)
-    # and tesseract, its English and Portuguese data only. The Wallhaven
+    # read a region's text with grimblast (Super+Shift+X's own selection)
+    # and tesseract, its English and Portuguese data only. Capture
+    # (services/capture) takes its shots itself and opens them, and their
+    # folder, with xdg-open. The Wallhaven
     # page's searches and downloads run curl from isla-system, and its API
     # key goes to the keyring through libsecret's secret-tool.
     # The screen recorder (services/recorder/record.sh) runs
@@ -544,6 +529,7 @@ in
             pkgs.slurp
             pkgs.jq
             pkgs.iproute2
+            pkgs.xdg-utils
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen
@@ -552,6 +538,8 @@ in
         )
       }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
+      # The screenshot keys' fallback, which Capture.start disarms.
+      "ISLA_SHOT_FALLBACK=${lib.getExe shotFallback}"
       "QTWEBENGINE_DICTIONARIES_PATH=${webDictionaries}/share/qtwebengine_dictionaries"
       "QML_IMPORT_PATH=${islaNative}/${pkgs.qt6.qtbase.qtQmlPrefix}"
       "QT_PLUGIN_PATH=${islaImageFormats}/${pkgs.qt6.qtbase.qtPluginPrefix}"

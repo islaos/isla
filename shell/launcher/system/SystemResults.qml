@@ -1,8 +1,9 @@
-// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Pick a color, Text from a region, Annotate the screen), the Scratchpad, the screen recorder and the session actions, ranked against the query.
+// The launcher's system results: Control center pages, its quick toggles with their switch, Island settings, the screen tools (Capture, Pick a color, Text from a region, Annotate the screen), the Scratchpad, the screen recorder and the session actions, ranked against the query.
 import QtQuick
 import qs.control
 import qs.glances.notes
 import qs.services.annotate
+import qs.services.capture
 import qs.services.desktop
 import qs.services.island
 import qs.services.recorder
@@ -40,6 +41,13 @@ QtObject {
     // The screen tools close the launcher and start once it has left the
     // screen (ToolRun), so the frozen screen they show never has it.
     readonly property var tools: [
+        {
+            title: "Capture",
+            sub: "Screenshot, record, or a screen tool (Print)",
+            glyph: Theme.glyph.capture,
+            words: "capture screenshot screen shot snip print record recording grab",
+            act: screen => Capture.open(screen, "screenshot")
+        },
         {
             title: "Pick a color",
             sub: "Copies its hex, also rgb and hsl (Super+Shift+C)",

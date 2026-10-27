@@ -111,5 +111,9 @@ void InkNodes::update(InkStrokeNode *node, const InkStroke &stroke, QQuickWindow
         put(child(node, 0, 1), mesh);
         return;
     }
+    // The layer draws a pixelated area (InkCanvas::pixels); its node stays
+    // empty, in step with the strokes.
+    case InkKind::Pixel:
+        return;
     }
 }

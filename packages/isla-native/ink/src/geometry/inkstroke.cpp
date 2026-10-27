@@ -40,7 +40,7 @@ InkStroke::InkStroke(InkKind kind, const QColor &color, float width, QPointF at)
     , m_width(width)
     , m_input{at}
 {
-    if (kind == InkKind::Arrow || kind == InkKind::Box)
+    if (kind == InkKind::Arrow || kind == InkKind::Box || kind == InkKind::Pixel)
         m_input.push_back(at);
     else
         m_smooth.push_back(at);
@@ -61,7 +61,7 @@ bool InkStroke::append(QPointF p)
 {
     if (m_finished || m_kind == InkKind::Text)
         return false;
-    if (m_kind == InkKind::Arrow || m_kind == InkKind::Box) {
+    if (m_kind == InkKind::Arrow || m_kind == InkKind::Box || m_kind == InkKind::Pixel) {
         if (m_input.back() == p)
             return false;
         m_input.back() = p;
@@ -133,8 +133,8 @@ bool InkStroke::empty() const
 {
     if (m_kind == InkKind::Arrow)
         return distance(m_input[0], m_input[1]) < 4;
-    if (m_kind == InkKind::Box) {
-        const QRectF r = QRectF(m_input[0], m_input[1]).normalized();
+    if (m_kind == InkKind::Box || m_kind == InkKind::Pixel) {
+        const QRectF r = area();
         return r.width() < 2 || r.height() < 2;
     }
     return m_kind == InkKind::Text && m_text.isEmpty();
@@ -161,9 +161,10 @@ std::vector<std::vector<QPointF>> InkStroke::lines() const
         return {{s, e}, {e - left * wing, e, e - right * wing}};
     }
     case InkKind::Box: {
-        const QRectF r = QRectF(m_input[0], m_input[1]).normalized();
+        const QRectF r = area();
         return {{r.topLeft(), r.topRight(), r.bottomRight(), r.bottomLeft()}};
     }
+    case InkKind::Pixel:
     case InkKind::Text:
         break;
     }
@@ -176,10 +177,17 @@ QRectF InkStroke::textBounds() const
     return QRectF(at(), QSizeF(metrics.horizontalAdvance(m_text), metrics.height()));
 }
 
+QRectF InkStroke::area() const
+{
+    return m_input.size() < 2 ? QRectF() : QRectF(m_input[0], m_input[1]).normalized();
+}
+
 bool InkStroke::hits(QPointF p, float tolerance) const
 {
     if (m_kind == InkKind::Text)
         return textBounds().adjusted(-tolerance, -tolerance, tolerance, tolerance).contains(p);
+    if (m_kind == InkKind::Pixel)
+        return area().adjusted(-tolerance, -tolerance, tolerance, tolerance).contains(p);
     const qreal reach = m_width / 2 + tolerance;
     for (const std::vector<QPointF> &line : lines()) {
         if (line.empty())

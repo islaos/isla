@@ -15,3 +15,16 @@ back in a few seconds.
 - It never calls `qs`, which may be frozen too, and never touches
   `isla-lock.service`: under the lock screen the key does nothing, and a
   restart never unlocks the session.
+
+## Screenshots while the island is down
+
+Print, Super+Shift+S, Shift+Print and Alt+Print are Hyprland events the
+island hears (Capture). When `quickshell.service` stops, for any reason
+(a crash, `isla-restart`, a stop), its stop runs `isla-shot-fallback
+arm`: the four keys then take the shot through grimblast (an area,
+the monitor, the focused window), copied and saved to
+Pictures/Screenshots with no notification, since the island shows those.
+Once the next island's QML is up (not when the service starts, while it
+still loads), it runs `disarm` and takes the keys back. A frozen island that is still running keeps them, so the keys do
+nothing until Ctrl+Alt+Backspace restarts it, which arms the fallback on
+the way.

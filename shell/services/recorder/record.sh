@@ -4,12 +4,14 @@
 # Usage:
 #   record.sh pick                 a region, "WxH+X+Y MONITOR" (10: cancelled)
 #   record.sh focused              the focused monitor's name
-#   record.sh start TARGET MONITOR AUDIO
+#   record.sh start TARGET MONITOR AUDIO [CURSOR] [FOLDER]
 #                                  TARGET is a monitor name or WxH+X+Y, AUDIO
 #                                  none, mic, system or both (1 and 0, the
-#                                  old MIC flag, read as mic and none);
-#                                  prints the state once it records
-#                                  (11: failed to start, 12: one runs)
+#                                  old MIC flag, read as mic and none),
+#                                  CURSOR yes (default) or no, FOLDER where
+#                                  the file goes (default below); prints
+#                                  the state once it records (11: failed
+#                                  to start, 12: one runs)
 #   record.sh stop                 SIGINT to the recording, then waits for it
 #                                  to save; prints the final state
 #   record.sh status               the state while a recording runs, else ""
@@ -21,7 +23,7 @@
 # (held by the runner and the recorder as long as either lives), `log`
 # (the recorder's output) and `state.json`: { state: "recording", "saved",
 # "ended" (stopped by itself, a file kept) or "failed", file, monitor,
-# region, audio, started, ended, error }.
+# region, target, audio, started, ended, error }.
 #
 # Audio is one track: the default input (mic), the default output (system:
 # what the speakers play), or both mixed (gpu-screen-recorder's
@@ -29,8 +31,8 @@
 #
 # The runner lives outside the island: a transient user unit when a user
 # manager runs (systemd-run, so restarting quickshell.service leaves it),
-# else its own session (setsid). Files go to $XDG_VIDEOS_DIR/Isla, or
-# ~/Videos/Isla. ISLA_GSR replaces gpu-screen-recorder only inside an
+# else its own session (setsid). Files go to FOLDER, else $XDG_VIDEOS_DIR/Isla
+# or ~/Videos/Isla. ISLA_GSR replaces gpu-screen-recorder only inside an
 # isla-sandbox (ISLA_SANDBOX_OWNED): tools/recorder/fake-gsr.sh.
 set -u
 self=$(readlink -f "$0")
@@ -47,9 +49,9 @@ state() {
 # write STATE [ERROR]: the state file, atomically, from the run's fields.
 write() {
   jq -n --arg state "$1" --arg error "${2:-}" --arg file "$file" --arg monitor "$monitor" \
-    --argjson region "$region" --arg audio "$audio" --argjson started "$started" \
+    --argjson region "$region" --arg target "$target" --arg audio "$audio" --argjson started "$started" \
     --argjson ended "$(date +%s%3N)" \
-    '{state: $state, file: $file, monitor: $monitor, region: ($region == 1),
+    '{state: $state, file: $file, monitor: $monitor, region: ($region == 1), target: $target,
       audio: $audio, started: $started, ended: $ended, error: $error}' \
     >"$dir/state.json.tmp" && mv -f "$dir/state.json.tmp" "$dir/state.json"
 }
@@ -89,11 +91,12 @@ audio_choice() {
 }
 
 start() {
-  local target=$1 monitor=$2 audio out file unit env=()
+  local target=$1 monitor=$2 audio cursor=yes out file unit env=()
   audio=$(audio_choice "$3")
+  [ "${4:-yes}" = no ] && cursor=no
   mkdir -p "$dir" || exit 11
   locked && exit 12
-  out="${XDG_VIDEOS_DIR:-$HOME/Videos}/Isla"
+  out="${5:-${XDG_VIDEOS_DIR:-$HOME/Videos}/Isla}"
   mkdir -p "$out" || exit 11
   file="$out/Recording $(date '+%Y-%m-%d at %H.%M.%S').mp4"
   rm -f "$dir/state.json"
@@ -104,9 +107,9 @@ start() {
     done
     unit="isla-recorder-$(date +%s)"
     systemd-run --user --quiet --collect --unit="$unit" -p KillSignal=SIGINT -p TimeoutStopSec=20 \
-      "${env[@]}" bash "$self" run "$target" "$monitor" "$audio" "$file" >/dev/null 2>&1 || exit 11
+      "${env[@]}" bash "$self" run "$target" "$monitor" "$audio" "$file" "$cursor" >/dev/null 2>&1 || exit 11
   else
-    setsid -f bash "$self" run "$target" "$monitor" "$audio" "$file" </dev/null >/dev/null 2>&1 || exit 11
+    setsid -f bash "$self" run "$target" "$monitor" "$audio" "$file" "$cursor" </dev/null >/dev/null 2>&1 || exit 11
   fi
   # The runner writes its state once the recorder is started.
   for _ in $(seq 50); do
@@ -125,8 +128,8 @@ start() {
 # leaves `stopping` for the runner to read. A unit's stop (KillSignal
 # SIGINT to the whole unit) reaches both.
 run() {
-  local target=$1 gsr=gpu-screen-recorder child="" args
-  monitor=$2 audio=$3 file=$4 region=0 started=$(date +%s%3N)
+  local gsr=gpu-screen-recorder child="" args
+  target=$1 monitor=$2 audio=$3 file=$4 region=0 started=$(date +%s%3N)
   exec 9>"$dir/lock"
   flock -n 9 || exit 12
   rm -f "$dir/stopping"
@@ -137,7 +140,7 @@ run() {
   else
     args=(-w "$target")
   fi
-  args+=(-f 60 -c mp4 -cursor yes -o "$file")
+  args+=(-f 60 -c mp4 -cursor "${5:-yes}" -o "$file")
   case $audio in
   mic) args+=(-a default_input) ;;
   system) args+=(-a default_output) ;;
@@ -195,7 +198,7 @@ wait_end() {
 case "${1:-}" in
 pick) pick ;;
 focused) focused ;;
-start) start "$2" "$3" "$4" ;;
+start) start "$2" "$3" "$4" "${5:-yes}" "${6:-}" ;;
 stop) stop ;;
 status) status ;;
 wait) wait_end ;;

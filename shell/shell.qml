@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview), a recording found again, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview), a recording found again and its region's corners, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, CaptureIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -55,7 +55,9 @@ import qs.glances.notes
 import qs.pill
 import qs.polkit
 import qs.scrim
+import qs.capture
 import qs.services.annotate
+import qs.services.capture
 import qs.services.bluetooth
 import qs.services.display
 import qs.services.island
@@ -85,7 +87,8 @@ ShellRoot {
     // Night light keeps its schedule from the start (hyprsunset runs
     // only while the screen is warm). The palette writer, when Isla owns
     // the palette, writes from the start. A recording that outlived the
-    // last island (record.sh runs it apart) shows again.
+    // last island (record.sh runs it apart) shows again. The screenshot
+    // keys come back to Capture from their fallback.
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
@@ -99,6 +102,7 @@ ShellRoot {
         Layouts.start();
         MonitorConfig.start();
         Recorder.attach();
+        Capture.start();
     }
 
     // Dev only: test hooks for the sandbox (shell/dev).
@@ -218,8 +222,11 @@ ShellRoot {
     // `isla-picker` and `isla-ocr`: the color picker and text from a region.
     ToolsIpc {}
 
-    // `isla-annotate`: Super+Shift+D, the screenshot's Annotate.
+    // `isla-annotate`: Super+Shift+D, the screenshot's Edit.
     AnnotateIpc {}
+
+    // `isla-capture`: Print's bar and the direct shots.
+    CaptureIpc {}
 
     // The Wallhaven page, with words to search.
     WallhavenIpc {}
@@ -229,6 +236,9 @@ ShellRoot {
 
     // `isla-recorder`: the screen recorder.
     RecorderIpc {}
+
+    // The corners around a region being recorded.
+    RecordMarks {}
 
     // `isla-notes`: the Scratchpad card.
     NotesIpc {}

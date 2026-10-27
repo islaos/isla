@@ -1,4 +1,4 @@
-# Isla.Ink: Annotate's strokes as scene graph geometry (InkCanvas), the flattened PNG's encoding off the GUI thread (InkExport), and a wait for a window's next frames (FrameGate).
+# Isla.Ink: Annotate's strokes as scene graph geometry (InkCanvas), the selection over the frozen screen (InkSelect: Capture's area and region, Annotate's crop), the flattened PNG's encoding off the GUI thread (InkExport), and a wait for a window's next frames (FrameGate).
 qt_add_qml_module(islaink
     URI Isla.Ink
     VERSION 1.0
@@ -11,6 +11,8 @@ qt_add_qml_module(islaink
         src/geometry/inknodes.h src/geometry/inknodes.cpp
         src/inklatency.h src/inklatency.cpp
         src/inkexport.h src/inkexport.cpp
+        src/inkselect.h src/inkselect.cpp
+        src/geometry/selectpaint.h src/geometry/selectpaint.cpp
         src/framegate.h src/framegate.cpp
 )
 target_include_directories(islaink PRIVATE src src/geometry)

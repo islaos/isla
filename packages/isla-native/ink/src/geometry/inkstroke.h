@@ -1,4 +1,4 @@
-// InkStroke: one annotation (a pen or highlighter stroke, an arrow, a box or a text), its smoothed path, the polylines it draws and its hit test.
+// InkStroke: one annotation (a pen or highlighter stroke, an arrow, a box, a pixelated area or a text), its smoothed path, the polylines it draws and its hit test.
 #pragma once
 
 #include <QtCore/qpoint.h>
@@ -9,14 +9,16 @@
 
 #include <vector>
 
-enum class InkKind { Pen, Marker, Arrow, Box, Text };
+// Pixel is a pixelated area: the canvas draws nothing for it, the layer
+// draws the backdrop under it in coarse blocks (InkCanvas::pixels).
+enum class InkKind { Pen, Marker, Arrow, Box, Pixel, Text };
 
 // Pen and highlighter strokes keep the pointer's points and a centripetal
 // Catmull-Rom spline through them, subdivided about every 2.5 px. A
 // segment's spline needs the points on both sides of it, so all but the
 // last segments are final and cached (`m_smooth`); only the tail is
-// computed again as a point arrives. Arrows and boxes keep their two
-// corners, a text its first line's top left.
+// computed again as a point arrives. Arrows, boxes and pixelated areas
+// keep their two corners, a text its first line's top left.
 class InkStroke
 {
 public:
@@ -51,6 +53,8 @@ public:
     bool closed() const { return m_kind == InkKind::Box; }
     bool hits(QPointF p, float tolerance) const;
     QRectF textBounds() const;
+    // A box or a pixelated area, from its two corners.
+    QRectF area() const;
 
 private:
     void smoothSegment(size_t j, std::vector<QPointF> &out) const;

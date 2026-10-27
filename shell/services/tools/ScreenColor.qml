@@ -11,8 +11,8 @@ import "color.js" as Color
 // the launcher has left the screen); nothing runs before or after it.
 // Every monitor freezes (--render-inactive) under its zoom lens and a
 // click picks. No result when it ends without a color and without an
-// error: Escape (exit 2), or terminated (grimblast's cleanup, from
-// isla-screenshot or Print, kills every hyprpicker; hyprpicker catches
+// error: Escape (exit 2), or terminated (grimblast's cleanup, from text
+// from a region, kills every hyprpicker; hyprpicker catches
 // SIGTERM and exits 1, silent). A real failure logs "[ERR]" or
 // "[CRITICAL]" on stdout, the binary is missing (127), or it died of
 // another signal (over 128 but 143: a crash, a SIGKILL). Not --quiet:

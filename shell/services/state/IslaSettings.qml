@@ -118,4 +118,12 @@ JsonAdapter {
     // The audio the record keys record with (services/recorder/Recorder):
     // "none", "mic", "system" or "both"; a choice in the launcher keeps it.
     property string recordAudio: "system"
+    // Capture (services/capture): the seconds it waits before a shot or a
+    // recording (0, 3 or 10), the pointer in screenshots and in
+    // recordings, and where each goes (services/capture/folders.js keys).
+    property int captureDelay: 0
+    property bool capturePointer: false
+    property bool recordPointer: true
+    property string captureFolder: "screenshots"
+    property string recordFolder: "isla"
 }

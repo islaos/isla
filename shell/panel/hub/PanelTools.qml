@@ -1,16 +1,19 @@
-// The panel's tools at the end of the tray row: search apps, Settings and the Power page.
+// The panel's tools at the end of the tray row: Capture, search apps, Settings and the Power page.
 import QtQuick
+import qs.services.capture
 import qs.services.island
 import qs.services.state
 import qs.ui
 
 // 32 px quiet buttons, 4 apart, with the hub's tooltip (name and
-// keybind): three actions, each a destination. Settings opens the
-// Settings app on this monitor at its last section (the panel closes
-// under it, as under any app), and its Close reopens the panel. Power
-// opens the Control center's Power page, whose back returns to the
-// panel. Pin expanded pill is a preference, in Island settings and
-// Home's quick actions, so it has no tool here.
+// keybind): four actions, each a destination. Capture closes the panel
+// and turns the island into its bar over the frozen screen (the copy
+// never holds the island). Settings opens the Settings app on this
+// monitor at its last section (the panel closes under it, as under any
+// app), and its Close reopens the panel. Power opens the Control
+// center's Power page, whose back returns to the panel. Pin expanded
+// pill is a preference, in Island settings and Home's quick actions, so
+// it has no tool here.
 Item {
     id: tools
 
@@ -22,15 +25,22 @@ Item {
     // edge (the tray row's width), so a long one never leaves the panel.
     property real tipSpan: width
 
-    readonly property int count: 3
+    readonly property int count: 4
 
     function activate(i) {
         if (i === 0)
-            IslaState.openLauncher(screenName);
+            openCapture();
         else if (i === 1)
-            openSettings();
+            IslaState.openLauncher(screenName);
         else if (i === 2)
+            openSettings();
+        else if (i === 3)
             openPower();
+    }
+
+    function openCapture() {
+        Decks.deck(screenName)?.close("click");
+        Capture.open(screenName, "screenshot");
     }
 
     function openSettings() {
@@ -53,6 +63,16 @@ Item {
         spacing: 4
 
         Tool {
+            id: capture
+
+            tipTitle: "Capture"
+            tipHint: "Print"
+            glyph: Theme.glyph.capture
+            focused: tools.focusIndex === 0
+            onHoveredChanged: tips.track(capture, hovered)
+            onClicked: tools.activate(0)
+        }
+        Tool {
             id: search
 
             tipTitle: "Search apps"
@@ -60,9 +80,9 @@ Item {
             tipHint: "Super, Super twice: panel"
             label: "Search apps (Super; Super twice opens the panel)"
             glyph: Theme.glyph.search
-            focused: tools.focusIndex === 0
+            focused: tools.focusIndex === 1
             onHoveredChanged: tips.track(search, hovered)
-            onClicked: tools.activate(0)
+            onClicked: tools.activate(1)
         }
         Tool {
             id: settings
@@ -70,18 +90,18 @@ Item {
             tipTitle: "Settings"
             tipHint: "Super+Shift+,"
             glyph: Theme.glyph.settings
-            focused: tools.focusIndex === 1
+            focused: tools.focusIndex === 2
             onHoveredChanged: tips.track(settings, hovered)
-            onClicked: tools.activate(1)
+            onClicked: tools.activate(2)
         }
         Tool {
             id: power
 
             tipTitle: "Power"
             glyph: Theme.glyph.power
-            focused: tools.focusIndex === 2
+            focused: tools.focusIndex === 3
             onHoveredChanged: tips.track(power, hovered)
-            onClicked: tools.activate(2)
+            onClicked: tools.activate(3)
         }
     }
 

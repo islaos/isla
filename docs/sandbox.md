@@ -1254,7 +1254,7 @@ it the island says "Annotate is unavailable". `drag` draws: a left drag
 along the points, timed by the input helper at a mouse's report rate.
 The clipboard is the sandbox's own (`$S run`), and so are Pictures and
 Videos: `XDG_PICTURES_DIR` and `XDG_VIDEOS_DIR` point at `$DIR/pictures`
-and `$DIR/videos`, so Done and `isla-screenshot` never write into the
+and `$DIR/videos`, so Done and Capture never write into the
 shared `$HOME` (`--env` may point them elsewhere). The sandbox draws its
 pointer in software, into every screen copy: Annotate blanks it for the
 frames it copies in.
@@ -1272,7 +1272,7 @@ $S hyprctl keyword monitor DP-4,1920x1080@60,2560x0,1,transform,1   # DP-4 turne
 ```
 
 `isla-annotate file PATH` opens an image under the toolbar, as the
-screenshot notification's Annotate does. Annotate is a screen tool
+screenshot notification's Edit does. Annotate is a screen tool
 (`ToolRun`): while text from a region or the color picker runs, `open`
 does nothing, and the other way round. Locking (the lock screen's
 sandbox setup above, `isladevpower lock`) ends a session: `status`
@@ -1282,6 +1282,35 @@ strokes at 240 Hz and prints the time from each pointer event to the
 swap of the frame that drew it (`isladevannotate`); run it at the desk's
 rate (`hyprctl keyword monitor DP-2,2560x1440@240,...`), normal and
 `--slow-cpu`, and `ink-latency.sh 1 240 2400` for a 10 s scribble.
+Pixelate (`tool pixelate`) and Crop (`crop`, then `applyCrop` or
+`cancelCrop`, or Enter and Esc on the layer) work on the screen and on a
+file; `status` reports `pixels`, `crop` and `crops`.
+
+## Capture
+
+Capture (Print, Super+Shift+S) is an Annotate session in its "capture"
+stage, so it needs `Isla.Ink` the same way, and the screen tools' PATH
+for what the bar hands on (hyprpicker, grimblast and tesseract for
+Super+Shift+X's own selection, foot for windows to click). The binds
+send Hyprland's custom event (`hyprctl dispatch event 'isla-capture open
+screenshot'`); the IPC takes the same words. Open, Edit and Folder on
+the shot's notification go to `ISLA_XDG_OPEN` and to Annotate; the
+notification's answer comes back to the island (`isla-notifications
+invokeLatest` is its Open). Recording from the bar goes through the
+recorder above, the fake gsr included.
+
+```bash
+$S hyprctl dispatch exec foot                          # a window to click
+$S qs ipc call isla-capture open screenshot            # Area armed: $S drag, or $S click on a window
+$S qs ipc call isla-capture status                     # {"active":true,"mode":"screenshot","target":"area",...}
+$S qs ipc call isla-capture shot monitor               # Shift+Print; `shot window` is Alt+Print
+$S run wl-paste -t image/png | sha256sum               # the same bytes as the newest file in $DIR/pictures/Screenshots
+$S qs ipc call isla-capture open record                # drag a region, then Enter (or Record)
+$S qs ipc call isladevframes start annotate@DP-2       # the layer's own frames
+```
+
+Esc steps back: a pick list, then a recording's region, then the bar; a
+countdown (Options, Delay) ends with Esc too and saves nothing.
 
 ## Spotify's playback and lyrics
 

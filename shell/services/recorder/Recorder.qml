@@ -8,6 +8,7 @@ import qs.services.core
 import qs.services.island
 import qs.services.state
 import qs.services.tools
+import "../capture/folders.js" as Folders
 import "../text/names.js" as Names
 
 // record.sh runs the recorder in a unit of its own (or its own session),
@@ -28,8 +29,11 @@ Singleton {
     // "stopping" (saving).
     property string phase: "idle"
     readonly property bool recording: phase === "recording" || phase === "stopping"
-    // While recording: { file, monitor, region, audio, started (ms) }.
+    // While recording: { file, monitor, region, target (the monitor's name
+    // or WxH+X+Y), audio, started (ms) }.
     property var info: null
+    // The last recording saved, for Capture's Options.
+    property string lastFile: ""
     // The audio a recording takes: "none", "mic" (the default input),
     // "system" (the default output) or "both" mixed. `audio` is the
     // remembered one (state.json's recordAudio, "system" by default),
@@ -60,7 +64,7 @@ Singleton {
     function start(kind, audio) {
         if (phase !== "idle")
             return false;
-        const sound = audio === "last" ? root.audio : audios.includes(audio) ? audio : "none";
+        const sound = soundOf(audio);
         phase = "starting";
         if (ToolRun.start("record", () => begin(kind, sound)))
             return true;
@@ -68,12 +72,36 @@ Singleton {
         return false;
     }
 
+    // A region or monitor Capture already chose: `target` a monitor's name
+    // or WxH+X+Y in layout coordinates, on `monitor`.
+    function startAt(target, monitor, audio) {
+        if (phase !== "idle")
+            return false;
+        const sound = soundOf(audio);
+        phase = "starting";
+        if (ToolRun.start("record", () => {
+            ToolRun.finish();
+            launch(target, monitor, sound);
+        }))
+            return true;
+        phase = "idle";
+        return false;
+    }
+
+    function soundOf(audio) {
+        return audio === "last" ? root.audio : audios.includes(audio) ? audio : "none";
+    }
+
     // A start the user chose the audio for: that audio is remembered for
     // the keys once it starts.
     function choose(kind, audio) {
-        if (!start(kind, audio) || !audios.includes(audio) || audio === root.audio)
-            return;
-        IslaState.file.batch(() => IslaState.setIslandPref("recordAudio", audio));
+        if (start(kind, audio))
+            remember(audio);
+    }
+
+    function remember(audio) {
+        if (audios.includes(audio) && audio !== root.audio)
+            IslaState.file.batch(() => IslaState.setIslandPref("recordAudio", audio));
     }
 
     function stop() {
@@ -114,9 +142,11 @@ Singleton {
         });
     }
 
+    // The pointer and the folder are Capture's Options (state.json).
     function launch(target, monitor, audio) {
         phase = "starting";
-        cmd.run("bash \"$1\" start \"$2\" \"$3\" \"$4\"", [script, target, monitor, audio], (code, out) => {
+        const folder = Folders.path("record", IslaState.saved.recordFolder, n => Quickshell.env(n));
+        cmd.run("bash \"$1\" start \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", [script, target, monitor, audio, IslaState.saved.recordPointer ? "yes" : "no", folder], (code, out) => {
             const s = parse(out);
             if (code === 0 && s && s.state === "recording") {
                 follow(s);
@@ -140,6 +170,7 @@ Singleton {
             file: s.file,
             monitor: s.monitor,
             region: s.region,
+            target: s.target ?? "",
             audio: audios.includes(s.audio) ? s.audio : s.mic ? "mic" : "none",
             started: s.started
         };
@@ -156,17 +187,19 @@ Singleton {
         const s = parse(text);
         info = null;
         phase = "idle";
-        if (s && (s.state === "saved" || s.state === "ended"))
+        if (s && (s.state === "saved" || s.state === "ended")) {
+            lastFile = s.file;
             RecordNotes.show({
                 saved: true,
                 early: s.state === "ended",
                 file: s.file
             });
-        else
+        } else {
             RecordNotes.show({
                 saved: false,
                 error: s && s.error ? Names.safe(s.error, "The recording ended") : "The recording ended"
             });
+        }
     }
 
     // A start that never recorded; "" for a cancelled selection.

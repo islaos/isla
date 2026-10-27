@@ -1,12 +1,11 @@
-// The `isla-annotate` IPC handler: Super+Shift+D's toggle on the focused monitor, an image to annotate (the screenshot notification's Annotate), and the toolbar's actions for scripts.
+// The `isla-annotate` IPC handler: Super+Shift+D's toggle on the focused monitor, an image to annotate (the screenshot notification's Edit), and the toolbar's actions (Crop's too) for scripts.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
 // `qs -c isla ipc call isla-annotate toggle` (modules/hyprland.conf binds
-// Super+Shift+D to it); `file PATH` opens isla-screenshot's shot.
-// shell.qml creates it.
+// Super+Shift+D to it); `file PATH` opens a shot. shell.qml creates it.
 Scope {
     IpcHandler {
         target: "isla-annotate"
@@ -54,14 +53,31 @@ Scope {
             Annotate.setTool(name);
         }
 
+        // Crop's frame, then Apply (its frame as it is) or Cancel.
+        function crop(): void {
+            Annotate.beginCrop();
+        }
+
+        function applyCrop(): void {
+            Annotate.applyCrop();
+        }
+
+        function cancelCrop(): void {
+            Annotate.cancelCrop();
+        }
+
         function status(): string {
             return JSON.stringify({
                 screen: Annotate.screen,
                 phase: Annotate.phase,
+                stage: Annotate.stage,
                 tool: Annotate.tool,
                 color: Annotate.colorNames[Annotate.color],
                 frozen: Annotate.frozen,
                 strokes: Annotate.strokes,
+                pixels: Annotate.pixels,
+                crop: [Annotate.crop.x, Annotate.crop.y, Annotate.crop.width, Annotate.crop.height],
+                crops: Annotate.crops.length,
                 file: Annotate.file
             });
         }

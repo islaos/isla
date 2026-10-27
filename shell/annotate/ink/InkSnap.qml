@@ -17,6 +17,8 @@ Item {
     property var screen
     property Item island
     property bool busy: false
+    // The pointer in the copy (Capture's Show the pointer).
+    property bool pointer: false
     readonly property bool captured: !busy && ((copy.item as ScreencopyView)?.hasContent ?? false)
     // The copy's size in pixels, for the PNG's resolution; on a rotated
     // monitor its width may be the layer's height, so callers use its area.
@@ -87,7 +89,7 @@ Item {
         sourceComponent: ScreencopyView {
             captureSource: snap.screen
             live: false
-            paintCursor: false
+            paintCursor: snap.pointer
             onHasContentChanged: if (hasContent && snap.busy)
                 snap.copied(true)
         }

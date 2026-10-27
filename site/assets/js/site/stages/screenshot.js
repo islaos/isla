@@ -60,7 +60,7 @@
     island.show('compact');
     status.textContent =
       label === 'Edit'
-        ? 'Edit opens the shot in Satty, to annotate and crop it.'
+        ? 'Edit opens the shot in Isla, to draw on it, crop and pixelate it.'
         : 'Folder opens Pictures/Screenshots in the file manager.';
     take.focus({ preventScroll: true });
   };

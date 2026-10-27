@@ -1,14 +1,17 @@
-// Annotate's drawing layer, loaded by URL (the only way into Isla.Ink, so a missing module costs Annotate alone): the frozen screen or the image under the strokes, the Text field, the 3 px accent frame, the keys, Freeze, Undo and the output.
+// Annotate's layer, loaded by URL (the only way into Isla.Ink, so a missing module costs Annotate alone): the frozen screen or the image under the pixelated areas and strokes, Capture's and Crop's selection, the crop's shade, the Text field, the 3 px accent frame, the keys, Freeze, Undo and the output.
 import QtQuick
 import Isla.Ink
 import qs.services.annotate
+import qs.services.capture
 import qs.services.state
 
-// `sheet` is what the PNG holds: the backdrop and the strokes. The frame
-// sits outside it. It opens on the image, or on the screen copied for
-// Freeze (always on at first); Freeze off lets the live screen show
-// through. Keys: Esc cancels (in the Text field, drops the text), Ctrl+Z
-// undoes, Ctrl+C copies.
+// `sheet` is what the PNG holds: the backdrop, the pixelated areas and
+// the strokes. The selection, the shade and the frame sit outside it. It
+// opens on the image, or on the screen copied for Freeze (always on at
+// first); Freeze off lets the live screen show through. Keys: Esc
+// cancels (in the Text field, drops the text; in Crop, the crop; in
+// Capture, its pick list or region first), Enter applies a crop or
+// starts a recording, Ctrl+Z undoes, Ctrl+C copies.
 FocusScope {
     id: layer
 
@@ -17,14 +20,23 @@ FocusScope {
     // AnnotateOverlay: a press here takes its focus grab back.
     required property var overlay
     readonly property bool fileMode: Annotate.file !== ""
+    readonly property bool capturing: Annotate.stage === "capture" || Annotate.stage === "shot"
+    readonly property rect whole: fileMode ? Qt.rect(picture.x, picture.y, picture.width, picture.height) : Qt.rect(0, 0, width, height)
+    readonly property rect framed: Annotate.crop.width > 0 ? Annotate.crop : whole
 
     function keyPressed(event) {
         const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
+        const enter = event.key === Qt.Key_Return || event.key === Qt.Key_Enter;
+        const stage = Annotate.stage;
         if (event.key === Qt.Key_Escape)
-            Qt.callLater(Annotate.cancel);
-        else if (ctrl && event.key === Qt.Key_Z)
+            Qt.callLater(stage === "crop" ? Annotate.cancelCrop : stage === "capture" ? Capture.back : Annotate.cancel);
+        else if (enter && stage === "crop")
+            Annotate.applyCrop();
+        else if (enter && stage === "capture")
+            Capture.record();
+        else if (stage === "draw" && ctrl && event.key === Qt.Key_Z)
             Annotate.undo();
-        else if (ctrl && event.key === Qt.Key_C)
+        else if (stage === "draw" && ctrl && event.key === Qt.Key_C)
             Annotate.copy();
         else
             return;
@@ -36,6 +48,11 @@ FocusScope {
         return "file://" + path.split("/").map(encodeURIComponent).join("/");
     }
 
+    function ready() {
+        Annotate.scale = output.pixelScale();
+        Annotate.ready();
+    }
+
     focus: true
     Keys.onPressed: event => keyPressed(event)
     Component.onCompleted: {
@@ -44,7 +61,7 @@ FocusScope {
             snap.take(ok => {
                 if (!ok)
                     Annotate.frozen = false;
-                Annotate.ready();
+                ready();
             });
     }
     Component.onDestruction: {
@@ -78,9 +95,9 @@ FocusScope {
                 canvas.undo();
         }
 
-        function onOutputAsked(done) {
+        function onOutputAsked(kind, area) {
             entry.commit();
-            output.run(done);
+            output.run(kind, area);
         }
     }
 
@@ -112,7 +129,7 @@ FocusScope {
             cache: false
             onStatusChanged: {
                 if (status === Image.Ready) {
-                    Annotate.ready();
+                    layer.ready();
                 } else if (status === Image.Error) {
                     console.warn("isla: annotate could not open " + Annotate.file);
                     Qt.callLater(Annotate.cancel);
@@ -126,6 +143,13 @@ FocusScope {
             anchors.fill: parent
             screen: layer.screen
             island: layer.island
+            pointer: layer.capturing && Capture.pointer
+        }
+
+        Pixels {
+            anchors.fill: parent
+            backdrop: layer.fileMode ? picture : snap
+            ink: canvas
         }
 
         InkCanvas {
@@ -134,17 +158,20 @@ FocusScope {
             anchors.fill: parent
             tool: Annotate.tool
             color: Annotate.colors[Annotate.color]
-            interactive: Annotate.phase === "drawing" && !snap.busy
+            interactive: Annotate.phase === "drawing" && Annotate.stage === "draw" && !snap.busy
             measure: Annotate.measure
             // The pointer stays out of the screen copy (a software
-            // cursor would be in it).
-            cursorHidden: snap.busy
+            // cursor would be in it), unless Capture asks for it.
+            cursorHidden: snap.busy && !snap.pointer
+            cursorShown: snap.busy && snap.pointer
             onPressed: {
                 entry.commit();
                 layer.overlay.grabbed = true;
             }
             onTextRequested: (x, y) => entry.begin(x, y)
             onCountChanged: Annotate.strokes = count
+            onPixelsChanged: Annotate.pixels = pixels.length
+            onLastIdChanged: Annotate.lastStroke = lastId
         }
 
         TextEntry {
@@ -156,17 +183,31 @@ FocusScope {
         }
     }
 
+    // What a crop leaves out, dimmed (the PNG holds only what is inside).
+    CropShade {
+        anchors.fill: parent
+        crop: Annotate.stage === "draw" ? Annotate.crop : Qt.rect(0, 0, 0, 0)
+    }
+
     // HANDOFF: a frozen screen gets a 3 px accent frame, inside the
-    // monitor's edge; the image annotated, just outside its own.
+    // monitor's edge; the image annotated or a crop, just outside its own.
     Rectangle {
-        x: layer.fileMode ? picture.x - 3 : 0
-        y: layer.fileMode ? picture.y - 3 : 0
-        width: layer.fileMode ? picture.width + 6 : layer.width
-        height: layer.fileMode ? picture.height + 6 : layer.height
-        visible: layer.fileMode ? picture.status === Image.Ready : Annotate.frozen && snap.captured
+        readonly property bool outside: layer.fileMode || Annotate.crop.width > 0
+
+        x: outside ? layer.framed.x - 3 : 0
+        y: outside ? layer.framed.y - 3 : 0
+        width: outside ? layer.framed.width + 6 : layer.width
+        height: outside ? layer.framed.height + 6 : layer.height
+        visible: Annotate.stage !== "crop" && !snap.busy && (layer.fileMode ? picture.status === Image.Ready : Annotate.frozen && snap.captured)
         color: "transparent"
         border.width: 3
         border.color: Theme.accent
+    }
+
+    Selection {
+        anchors.fill: parent
+        whole: layer.whole
+        hidden: snap.busy
     }
 
     InkOutput {

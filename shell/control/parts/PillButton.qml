@@ -1,4 +1,4 @@
-// A Control center button: a capsule with a bold verb (and a glyph before it), quiet on the fill, primary on the accent or destructive on danger, 36 px tall or 32 small.
+// A Control center button: a capsule with a bold verb (and a glyph before it, or a chevron after it), quiet on the fill, primary on the accent or destructive on danger, 36 px tall or 32 small.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -15,6 +15,8 @@ Rectangle {
 
     property string text
     property string glyph
+    // After the label (a pick list's chevron); same size and colour.
+    property string trailing
     property bool small: false
     property bool primary: false
     property bool danger: false
@@ -87,6 +89,13 @@ Rectangle {
             font.weight: Font.Bold
             color: button.danger ? Theme.inkOnDanger : button.primary ? Theme.inkOnAccent : Theme.ink
             renderType: Theme.textRendering
+        }
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: button.trailing !== ""
+            size: 16
+            color: label.color
+            text: button.trailing
         }
     }
 

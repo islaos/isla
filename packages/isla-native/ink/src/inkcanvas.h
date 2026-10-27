@@ -1,4 +1,4 @@
-// InkCanvas: Annotate's drawing surface, the pointer drawing strokes as scene graph geometry (a node per stroke, in pieces), texts as text nodes, the eraser and Undo.
+// InkCanvas: Annotate's drawing surface, the pointer drawing strokes as scene graph geometry (a node per stroke, in pieces), texts as text nodes, pixelated areas for the layer to draw, the eraser and Undo.
 #pragma once
 
 #include "inklatency.h"
@@ -15,15 +15,19 @@
 class QSGNode;
 
 // The pointer is handled here, in C++: a press starts a stroke with the
-// current `tool` ("pen", "marker", "arrow", "box"; "text" asks QML for a
-// text field through `textRequested`; "eraser" removes every stroke it
-// touches), each move extends it and asks for one frame, and the scene
-// graph sync brings only the strokes that changed up to date (InkNodes:
-// only their unsettled pieces). Nothing runs per frame and nothing runs
-// at all while the pointer rests. The root's children stay in step with
-// the strokes, each knowing its stroke's id: Undo and the eraser only
-// drop the children whose strokes went. `cursorHidden` blanks the
-// pointer, so a screen copy never holds it.
+// current `tool` ("pen", "marker", "arrow", "box", "pixelate"; "text"
+// asks QML for a text field through `textRequested`; "eraser" removes
+// every stroke it touches), each move extends it and asks for one frame,
+// and the scene graph sync brings only the strokes that changed up to
+// date (InkNodes: only their unsettled pieces). Nothing runs per frame
+// and nothing runs at all while the pointer rests. The root's children
+// stay in step with the strokes, each knowing its stroke's id: Undo and
+// the eraser only drop the children whose strokes went. A pixelated area
+// draws nothing here: the layer draws the backdrop under each of
+// `pixels` (changed only as one is added or goes) and under `pixelDraft`
+// (the one being dragged, empty otherwise) in coarse blocks.
+// `cursorHidden` blanks the pointer, so a screen copy never holds it;
+// `cursorShown` shows the plain arrow instead, for a copy that should.
 class InkCanvas : public QQuickItem
 {
     Q_OBJECT
@@ -39,6 +43,12 @@ class InkCanvas : public QQuickItem
     Q_PROPERTY(bool drawing READ drawing NOTIFY drawingChanged)
     Q_PROPERTY(bool measure READ measure WRITE setMeasure NOTIFY measureChanged)
     Q_PROPERTY(bool cursorHidden READ cursorHidden WRITE setCursorHidden NOTIFY cursorHiddenChanged)
+    Q_PROPERTY(bool cursorShown READ cursorShown WRITE setCursorShown NOTIFY cursorShownChanged)
+    Q_PROPERTY(QVariantList pixels READ pixels NOTIFY pixelsChanged)
+    Q_PROPERTY(QRectF pixelDraft READ pixelDraft NOTIFY pixelDraftChanged)
+    // The newest stroke's id (0: none); ids only grow, so a stroke newer
+    // than a moment is one whose id is above the lastId read then.
+    Q_PROPERTY(qreal lastId READ lastId NOTIFY lastIdChanged)
 
 public:
     explicit InkCanvas(QQuickItem *parent = nullptr);
@@ -55,6 +65,11 @@ public:
     void setMeasure(bool measure);
     bool cursorHidden() const { return m_cursorHidden; }
     void setCursorHidden(bool hidden);
+    bool cursorShown() const { return m_cursorShown; }
+    void setCursorShown(bool shown);
+    QVariantList pixels() const;
+    QRectF pixelDraft() const;
+    qreal lastId() const { return m_strokes.empty() ? 0 : qreal(m_strokes.back()->id()); }
 
     // A text's first line with its top left at x, y.
     Q_INVOKABLE void addText(qreal x, qreal y, const QString &text, const QFont &font, const QColor &color);
@@ -72,6 +87,11 @@ signals:
     void drawingChanged();
     void measureChanged();
     void cursorHiddenChanged();
+    void cursorShownChanged();
+    void pixelsChanged();
+    void pixelDraftChanged();
+    // With countChanged: the newest stroke can only change with the count.
+    void lastIdChanged();
     void pressed();
     void textRequested(qreal x, qreal y);
 
@@ -88,7 +108,8 @@ private:
     void finish();
     void erase(QPointF at);
     void changed(const InkStroke &stroke);
-    void removed();
+    // Strokes went; `pixel` when a pixelated area was among them.
+    void removed(bool pixel);
     void applyCursor();
 
     QString m_tool = QStringLiteral("pen");
@@ -106,6 +127,7 @@ private:
     bool m_removed = false;
     quint64 m_nextId = 1;
     bool m_cursorHidden = false;
+    bool m_cursorShown = false;
     InkLatency m_latency;
     bool m_wantMeasure = false;
 };

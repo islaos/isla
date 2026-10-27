@@ -209,6 +209,19 @@ QtObject {
     readonly property string formatText: String.fromCodePoint(0xF0284)
     readonly property string eraser: String.fromCodePoint(0xF01FE)
     readonly property string snowflake: String.fromCodePoint(0xF0717)
+    // Annotate's Pixelate and Crop.
+    readonly property string pixelate: String.fromCodePoint(0xF00B5)
+    readonly property string crop: String.fromCodePoint(0xF019E)
+    // Capture (capture/): the bar's name, a window to shoot, Delay and
+    // Show the pointer. Its other targets are `selectionDrag` (an area or
+    // region) and `monitor`.
+    readonly property string capture: String.fromCodePoint(0xF0E51)
+    readonly property string window: String.fromCodePoint(0xF0614)
+    readonly property string timer: String.fromCodePoint(0xF051B)
+    readonly property string pointer: String.fromCodePoint(0xF01BF)
+    // Capture's "System audio and mic": the speaker and the microphone
+    // side by side (MDI has no single glyph for both).
+    readonly property string speakerMic: String.fromCodePoint(0xF057E, 0xF036C)
     // The workspace overview (overview/).
     readonly property string grid: String.fromCodePoint(0xF0570)
     // The screen recorder (glances/recorder): `recordCircle` names it,

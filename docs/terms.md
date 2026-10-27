@@ -205,14 +205,32 @@ not "Pin Expanded Pill"), except the product names.
 |Term|Use|
 |---|---|
 |Annotate the screen|the toolbar the pill becomes (Super+Shift+D), its name for screen readers|
-|Pen, Highlighter, Arrow, Box, Text, Eraser|the tools; the Eraser takes whole strokes|
+|Pen, Highlighter, Arrow, Box, Text, Pixelate, Eraser|the tools; the Eraser takes whole strokes and pixelated areas; Pixelate turns a dragged box into 16 px blocks (never a blur), and choosing it freezes the screen|
 |Coral, Blue, Green, White|the ink colors' names for screen readers|
-|Freeze the screen|the snowflake: the screen copied once and drawn under the strokes, inside a 3 px accent frame; off, the strokes go over the live screen|
-|Undo, Copy, Copied, Done|Undo takes the last stroke away; Copy copies the image and says Copied for a moment; Done copies it, saves it to Pictures/Screenshots and closes|
-|Annotate|the screenshot notification's button: the shot opens under the toolbar|
-|Annotated screenshot; Copied, and saved to Pictures/Screenshots|Done's notification, with Open and Folder like a screenshot's|
-|The annotated screenshot was not saved|the notification when the image could not be written, with the reason|
+|Freeze the screen|the snowflake: the screen copied once and drawn under the strokes, inside a 3 px accent frame; off, the strokes go over the live screen. It stays on while a pixelated area or a crop needs the copy|
+|Crop; Free, 16:9, 4:3, 1:1; {w} × {h}; Cancel, Apply|Crop's button on the toolbar and the bar it opens: the ratio, the size in the PNG's pixels, Cancel and Apply (Enter and Esc too); eight handles, thirds while one is held; Undo takes a crop back once the strokes after it are gone|
+|Undo, Copy, Copied, Done|Undo takes the last stroke (or crop) away; Copy copies the image and says Copied for a moment; Done copies it, saves it to the screenshots folder (over the shot, from the notification's Edit) and closes|
+|Edit|the screenshot notification's button: the shot opens under Annotate's toolbar, and Done saves it over that shot (Copy still copies only)|
+|Annotated screenshot; Copied, and saved to {folder}|Done's notification, with Open, Edit and Folder like a screenshot's|
+|The screenshot was not saved|the notification when the image could not be written, with the reason|
 |Annotate is unavailable|the island's note for a moment when Isla.Ink did not load|
+
+## Capture
+
+|Term|Use|
+|---|---|
+|Capture|the bar the island becomes over the frozen screen (Print, Super+Shift+S), its name for screen readers, the panel's tool (tooltip "Print") and the launcher's result, line "Screenshot, record, or a screen tool (Print)"|
+|Screenshot, Record|the bar's two modes|
+|Area (Super+Shift+S), Window (Alt+Print), Monitor (Shift+Print)|a screenshot's targets, their keys in the accessible names; Area takes a drag or a click on a window, Window a click on one, Monitor shoots at once|
+|Region (Super+Shift+R), Monitor (Super+Alt+R)|a recording's targets; a region stays with handles and its size until Record (or Enter)|
+|Annotate the screen, Pick a color, Text from a region|the bar's tools, with their keys|
+|No sound, Microphone, System audio, System audio and mic|the audio button; its pick list says "System audio and microphone", with the footer "System audio is what the speakers play." and "The record keys use this too."|
+|Record; Stop recording|the bar's primary button, and the same button while a recording runs|
+|Options; Delay: Off, 3 seconds, 10 seconds; Show the pointer; Save to {folder}; Last: {file}|the Options pick list: the wait before the shot (or recording), the pointer in it (screenshots and recordings each keep their own), the folder (Pictures/Screenshots, Pictures, Desktop, Downloads; Videos/Isla, Videos, Desktop, Downloads), and the last capture (a shot opens in Annotate, a recording in Isla Files)|
+|Screenshot in {n}; Recording in {n}; Text in {n}; Cancel|the countdown in the pill while the screen is live|
+|Screenshot captured; Copied, and saved to {folder}; Open, Edit, Folder|a shot's notification|
+|Close|the bar's last button (Esc steps back first: a pick list, then a recording's region)|
+|Drag a region or click a window; Click a window; Esc|the hint under the bar while it waits for a selection, gone once a drag starts|
 
 ## Appearance and palette
 

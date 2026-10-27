@@ -21,7 +21,14 @@ InkKind kindOf(const QString &tool)
         return InkKind::Arrow;
     if (tool == QLatin1String("box"))
         return InkKind::Box;
+    if (tool == QLatin1String("pixelate"))
+        return InkKind::Pixel;
     return InkKind::Pen;
+}
+
+bool isPixel(const std::unique_ptr<InkStroke> &s)
+{
+    return s->kind() == InkKind::Pixel;
 }
 } // namespace
 
@@ -29,6 +36,7 @@ InkCanvas::InkCanvas(QQuickItem *parent) : QQuickItem(parent)
 {
     setFlag(ItemHasContents, true);
     setAcceptedMouseButtons(Qt::LeftButton);
+    connect(this, &InkCanvas::countChanged, this, &InkCanvas::lastIdChanged);
     applyCursor();
 }
 
@@ -43,11 +51,35 @@ InkCanvas::InkCanvas(QQuickItem *parent) : QQuickItem(parent)
 void InkCanvas::applyCursor()
 {
     const Qt::CursorShape shape = m_cursorHidden                    ? Qt::BlankCursor
+                                  : m_cursorShown                   ? Qt::ArrowCursor
                                   : m_tool == QLatin1String("text") ? Qt::IBeamCursor
                                                                     : Qt::CrossCursor;
     setCursor(shape);
     if (QQuickWindow *w = window())
         w->setCursor(shape);
+}
+
+void InkCanvas::setCursorShown(bool shown)
+{
+    if (shown == m_cursorShown)
+        return;
+    m_cursorShown = shown;
+    applyCursor();
+    emit cursorShownChanged();
+}
+
+QVariantList InkCanvas::pixels() const
+{
+    QVariantList out;
+    for (const std::unique_ptr<InkStroke> &s : m_strokes)
+        if (isPixel(s) && s->finished())
+            out.append(s->area());
+    return out;
+}
+
+QRectF InkCanvas::pixelDraft() const
+{
+    return m_active && isPixel(m_strokes.back()) ? m_strokes.back()->area() : QRectF();
 }
 
 void InkCanvas::setTool(const QString &tool)
@@ -141,6 +173,8 @@ void InkCanvas::mouseMoveEvent(QMouseEvent *event)
         return;
     m_latency.input(event->timestamp());
     changed(*m_strokes.back());
+    if (isPixel(m_strokes.back()))
+        emit pixelDraftChanged();
 }
 
 void InkCanvas::mouseReleaseEvent(QMouseEvent *)
@@ -170,32 +204,38 @@ void InkCanvas::begin(QPointF at)
     emit countChanged();
 }
 
-// The whole path settles; an arrow or box let go where it began leaves
-// nothing behind.
+// The whole path settles; an arrow, box or pixelated area let go where it
+// began leaves nothing behind.
 void InkCanvas::finish()
 {
     if (!m_active)
         return;
     m_active = false;
+    const bool pixel = isPixel(m_strokes.back());
     m_strokes.back()->finish();
     if (m_strokes.back()->empty()) {
         m_strokes.pop_back();
-        removed();
+        removed(false);
         emit countChanged();
     } else {
         changed(*m_strokes.back());
+        if (pixel)
+            emit pixelsChanged();
     }
+    if (pixel)
+        emit pixelDraftChanged();
     emit drawingChanged();
 }
 
 void InkCanvas::erase(QPointF at)
 {
-    const auto gone = std::remove_if(m_strokes.begin(), m_strokes.end(),
-                                     [at](const std::unique_ptr<InkStroke> &s) { return s->hits(at, eraserReach); });
+    const auto gone = std::stable_partition(m_strokes.begin(), m_strokes.end(),
+                                            [at](const std::unique_ptr<InkStroke> &s) { return !s->hits(at, eraserReach); });
     if (gone == m_strokes.end())
         return;
+    const bool pixel = std::any_of(gone, m_strokes.end(), isPixel);
     m_strokes.erase(gone, m_strokes.end());
-    removed();
+    removed(pixel);
     emit countChanged();
 }
 
@@ -213,8 +253,9 @@ bool InkCanvas::undo()
 {
     if (m_active || m_strokes.empty())
         return false;
+    const bool pixel = isPixel(m_strokes.back());
     m_strokes.pop_back();
-    removed();
+    removed(pixel);
     emit countChanged();
     return true;
 }
@@ -222,10 +263,11 @@ bool InkCanvas::undo()
 void InkCanvas::clear()
 {
     const bool wasActive = m_active;
+    const bool pixel = std::any_of(m_strokes.begin(), m_strokes.end(), isPixel);
     m_active = false;
     m_erasing = false;
     m_strokes.clear();
-    removed();
+    removed(pixel);
     emit countChanged();
     if (wasActive)
         emit drawingChanged();
@@ -245,10 +287,12 @@ void InkCanvas::changed(const InkStroke &stroke)
     update();
 }
 
-void InkCanvas::removed()
+void InkCanvas::removed(bool pixel)
 {
     m_removed = true;
     update();
+    if (pixel)
+        emit pixelsChanged();
 }
 
 // Strokes only go (anywhere) or come (at the end), so the children are

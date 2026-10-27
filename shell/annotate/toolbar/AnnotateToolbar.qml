@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Annotate's toolbar in the pill: Pen, Highlighter, Arrow, Box, Text and Eraser, the four ink colors, Freeze the screen, Undo, Copy and Done.
+// Annotate's toolbar in the pill: Pen, Highlighter, Arrow, Box, Text, Pixelate and Eraser, the four ink colors, Freeze the screen, Crop, Undo, Copy and Done.
 import QtQuick
 import qs.control.parts
 import qs.services.annotate
@@ -18,7 +18,7 @@ Row {
     id: bar
 
     readonly property bool busy: Annotate.phase !== "drawing"
-    readonly property var tools: [["pen", Theme.glyph.pen, "Pen"], ["marker", Theme.glyph.marker, "Highlighter"], ["arrow", Theme.glyph.arrowTopRight, "Arrow"], ["box", Theme.glyph.rectangleOutline, "Box"], ["text", Theme.glyph.formatText, "Text"], ["eraser", Theme.glyph.eraser, "Eraser"]]
+    readonly property var tools: [["pen", Theme.glyph.pen, "Pen"], ["marker", Theme.glyph.marker, "Highlighter"], ["arrow", Theme.glyph.arrowTopRight, "Arrow"], ["box", Theme.glyph.rectangleOutline, "Box"], ["text", Theme.glyph.formatText, "Text"], ["pixelate", Theme.glyph.pixelate, "Pixelate"], ["eraser", Theme.glyph.eraser, "Eraser"]]
 
     function use(action) {
         action();
@@ -75,16 +75,25 @@ Row {
         glyph: Theme.glyph.snowflake
         label: "Freeze the screen"
         on: Annotate.frozen
-        available: Annotate.file === ""
+        available: Annotate.file === "" && (!Annotate.frozen || Annotate.canThaw)
         onClicked: bar.use(Annotate.toggleFreeze)
     }
 
+    ToolButton {
+        anchors.verticalCenter: parent.verticalCenter
+        glyph: Theme.glyph.crop
+        label: "Crop"
+        onClicked: bar.use(Annotate.beginCrop)
+    }
+
     RoundButton {
+        readonly property bool any: Annotate.strokes > 0 || Annotate.crops.length > 0
+
         anchors.verticalCenter: parent.verticalCenter
         glyph: Theme.glyph.undo
         label: "Undo"
-        enabled: Annotate.strokes > 0
-        opacity: Annotate.strokes > 0 ? 1 : 0.34
+        enabled: any
+        opacity: any ? 1 : 0.34
         onClicked: bar.use(Annotate.undo)
     }
 

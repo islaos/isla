@@ -7,7 +7,7 @@ import qs.services.state
 import qs.ui.motion
 
 // One column of a ContextMenu. Items are plain objects:
-//   { text, glyph, shortcut, danger, enabled, checked, action, sub }
+//   { text, glyph, glyphSize, shortcut, danger, enabled, checked, action, sub }
 //   { separator: true }   { header: "PDF documents" }
 // `sub` (a function returning items) marks a submenu row.
 Rectangle {
@@ -138,7 +138,7 @@ Rectangle {
                         width: panel.px(20)
                         anchors.verticalCenter: parent.verticalCenter
                         text: row.modelData.checked === true ? Theme.glyph.check : (row.modelData.glyph || "")
-                        size: panel.px(16)
+                        size: panel.px(row.modelData.checked === true ? 16 : row.modelData.glyphSize || 16)
                         color: row.inkColor
                     }
                     Text {

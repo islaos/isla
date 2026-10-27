@@ -49,7 +49,7 @@
       track: TRACKS.happen,
       history: HISTORY,
     });
-  const NOTE = { notification: { app: message.app, summary: message.from, body: message.text, when: 'now', actions: ['Reply', 'Mark as read'] } };
+  const NOTE = { notification: { app: message.app, summary: message.from, body: message.text, when: 'now', actions: ['Reply'] } };
 
   // (Re)builds a state at the text size.
   function define(name, data) {

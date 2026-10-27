@@ -3,7 +3,7 @@
   'use strict';
 
   const { reduced } = window.Isla;
-  const { $, $$, stages, islands, drawGraph, hero } = window.IslaSite;
+  const { $, $$, stages, islands, drawGraph } = window.IslaSite;
 
   // The memory comparison: one toggle between open and in the background.
   const chart = $('#weigh-chart');
@@ -51,14 +51,6 @@
   let resizeFrame = 0;
   window.addEventListener('resize', () => {
     cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(() => {
-      stages.forEach((fit) => fit());
-      hero.top.refitScale();
-    });
-  });
-
-  // Turning on reduced motion mid visit stops the tour; springs snap anyway.
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-    if (e.matches) hero.setPlaying(false);
+    resizeFrame = requestAnimationFrame(() => stages.forEach((fit) => fit()));
   });
 })();

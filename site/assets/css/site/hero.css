@@ -1,13 +1,23 @@
-/* The top of the page: the bezel with its island and the hero below it. */
+/* The top of the page: the bezel, the navigation island past the hero, the hero's headline and waitlist, and the shared segmented buttons. */
 
 /* ------------------------------------------------------------------ bezel */
 
+/* Hidden over the hero (the desk has its own pill), it slides down as the
+   chapters' navigation once the hero leaves. */
 .topisla {
   position: fixed;
   top: 0;
   left: 50%;
   z-index: 50;
   translate: -50% 0;
+  transition:
+    transform 500ms var(--ease),
+    opacity 300ms var(--ease);
+}
+.topisla.is-away {
+  opacity: 0;
+  transform: translateY(-120%);
+  pointer-events: none;
 }
 
 .bezel {
@@ -22,8 +32,7 @@
   font-size: 14px;
   line-height: 20px;
 }
-/* The horizontal dark lockup, 28 px tall (77 wide, over the 72 px minimum);
-   the bezel's 10 px above and below clear the notch height (6.7 px). */
+/* The islaOS lockup, 28 px tall; the bezel's 10 px above and below clear the notch height. */
 .bezel-mark {
   display: block;
   text-decoration: none;
@@ -44,47 +53,19 @@
 
 /* ------------------------------------------------------------------- hero */
 
-/* Isolated so the contours (z-index -1) sit under the hero and over the page. */
 .hero {
   position: relative;
-  isolation: isolate;
-  min-height: max(100svh, 860px);
-  display: flex;
-  align-items: flex-end;
-  padding: var(--isla-hero-room) 0 64px;
-}
-/* Batimetria, drawn by hero/bathymetry.js: Laguna contours around the pill. */
-.hero-bathy {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
-  fill: none;
-  stroke: var(--lagoon);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  padding: 128px 0 64px;
 }
 .hero-sentinel {
   position: absolute;
-  top: 62%;
+  top: 70%;
   left: 0;
   width: 1px;
   height: 1px;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 48px;
-}
-.hero-copy {
-  max-width: 680px;
-}
 .hero h1 {
+  max-width: 900px;
   font-size: 72px;
   line-height: 1;
   font-weight: 600;
@@ -93,60 +74,28 @@
   color: var(--text);
   padding-bottom: 4px;
 }
-/* The typographic pill: the headline's key noun in a black chip hanging
-   from the line like the pill from the screen's edge (brand kit .tpill). */
-.hero .nw {
-  white-space: nowrap;
-}
-.tpill {
-  display: inline-block;
-  padding: 0.02em 0.24em 0.09em;
-  border-radius: 0 0 0.62em 0.62em;
-  background: #000;
-  color: #fff;
-  line-height: 1;
-  vertical-align: 0.04em;
+.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 24px 48px;
+  margin-top: 32px;
 }
 .lede {
   max-width: 600px;
-  margin-top: 24px;
   font-size: 20px;
   line-height: 28px;
   color: var(--text-dim);
 }
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  margin-top: 32px;
-}
-.proof {
-  max-width: 300px;
+.hero-promise {
+  margin-top: 12px;
   font-size: 14px;
   line-height: 20px;
   color: var(--text-faint);
 }
 
-.tour {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  max-width: 360px;
-}
-.tour-hint {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-dim);
-  text-align: right;
-}
-.tour-hint kbd {
-  height: 20px;
-  min-width: 20px;
-  padding: 0 4px;
-}
-.tour-states,
+/* ------------------------------------------------- segmented button rows */
+
 .music-steps,
 .hz,
 .weigh-view,
@@ -158,9 +107,8 @@
   padding: 4px;
   border: 1px solid var(--page-line);
   border-radius: 9999px;
-  background: #181818;
+  background: var(--sunken);
 }
-.tour-states button,
 .music-steps button,
 .hz button,
 .weigh-view button,
@@ -176,35 +124,17 @@
     background-color 300ms var(--ease),
     color 300ms var(--ease);
 }
-.tour-states button:hover,
 .music-steps button:hover,
 .hz button:hover,
 .weigh-view button:hover,
 .wall-picks button:hover {
   color: var(--text);
-  background: #262626;
+  background: var(--chip);
 }
-.tour-states button[aria-pressed='true'],
 .music-steps button[aria-pressed='true'],
 .hz button[aria-checked='true'],
 .weigh-view button[aria-checked='true'],
 .wall-picks button[aria-checked='true'] {
-  background: #000;
-  color: var(--text);
-}
-.tour-states {
-  border-radius: 20px;
-}
-.tour-toggle {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-faint);
-  font: 500 14px/20px 'Instrument Sans', sans-serif;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.tour-toggle:hover {
-  color: var(--text);
+  background: var(--text);
+  color: var(--page);
 }

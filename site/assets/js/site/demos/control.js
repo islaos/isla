@@ -15,7 +15,7 @@
     wifi: ['Wi-Fi is on, joined to Casa Alta.', 'Wi-Fi is off. The arrow opens the Network page.'],
     bluetooth: ['Bluetooth is on, with earbuds and a keyboard.', 'Bluetooth is off.'],
     dnd: ['Do not disturb: messages wait in Pending, without a sound.', 'Notifications arrive as glances again.'],
-    night: ['Night light warms the screen over two seconds, until sunrise.', 'Night light is off.'],
+    night: ['Night light warms the screen over two seconds.', 'Night light is off.'],
     power: ['Performance: full clocks for games and builds.', 'Balanced: the default for daily work.'],
     awake: ['Keep awake: no dimming or locking for an hour.', 'Keep awake is off.'],
     vpn: ['NordVPN is connected through Portugal.', 'The VPN is off.'],

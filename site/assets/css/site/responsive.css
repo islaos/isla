@@ -13,30 +13,16 @@
   :root {
     --gutter: 32px;
   }
-  .hero-grid {
+  .hero-row,
+  .feature-grid,
+  .image-cols {
     grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .tour {
-    align-items: flex-start;
-    max-width: none;
-  }
-  .tour-hint {
-    text-align: left;
-  }
-  .tour-states {
-    justify-content: flex-start;
   }
   .feature-grid {
-    grid-template-columns: 1fr;
     gap: 40px;
   }
   .feature-copy {
     max-width: 640px;
-  }
-  .built-grid,
-  .shell-grid {
-    grid-template-columns: 1fr 1fr;
   }
   .feature-wide .feature-copy,
   .icon-row {
@@ -50,6 +36,18 @@
   }
   .icon-grid {
     max-width: 640px;
+  }
+  .made-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .made-op {
+    display: none;
+  }
+  .ex-cap {
+    grid-template-columns: 1fr;
+  }
+  .ex-end {
+    justify-content: space-between;
   }
 }
 
@@ -66,16 +64,19 @@
   }
   :root {
     --gutter: 16px;
-    --isla-hero-room: 280px;
   }
-  /* The pill takes the whole top edge of a phone; the wordmark would sit
-     under it once music slots open. */
   .bezel {
+    padding-inline: 16px;
+  }
+  .bezel-link {
     display: none;
   }
+  .bezel-cta {
+    font-size: 14px;
+    line-height: 20px;
+  }
   .hero {
-    min-height: 100svh;
-    padding-bottom: 48px;
+    padding: 88px 0 48px;
   }
   .hero h1 {
     font-size: 48px;
@@ -87,10 +88,12 @@
   .lede {
     font-size: 18px;
     line-height: 28px;
-    margin-top: 16px;
   }
-  .tour-hint {
-    display: none;
+  .ex {
+    margin-top: 32px;
+  }
+  .made-row {
+    grid-template-columns: 1fr;
   }
   .tagline {
     padding: 64px 0;
@@ -100,7 +103,6 @@
     line-height: 36px;
   }
   .feature,
-  .built,
   .outro {
     padding: 64px 0;
   }
@@ -135,17 +137,13 @@
     gap: 12px;
   }
   .feature-copy h2,
-  .built h2 {
+  .image-head h2 {
     font-size: 30px;
     line-height: 36px;
   }
   .outro h2 {
     font-size: 36px;
     line-height: 40px;
-  }
-  .built-grid,
-  .shell-grid {
-    grid-template-columns: 1fr;
   }
   .stage figcaption {
     left: 12px;
@@ -171,8 +169,9 @@
     animation: none;
   }
   .btn,
+  .ex-btn,
+  .topisla,
   .tagline-text .w,
-  .tour-states button,
   .music-steps button,
   .hz button {
     transition: none;

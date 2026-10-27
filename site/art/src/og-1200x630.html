@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Isla, Open Graph 1200x630</title>
+    <title>islaOS, Open Graph 1200x630</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="kit/tokens.css" />
     <link rel="stylesheet" href="kit/pill.css" />
@@ -11,12 +11,12 @@
     <style>
       /* Campo: the field is the tile, the resting pill with music is the
          notch; tight contours fan out from it and stop above the name. */
-      .og .wm-big {
+      .og .wm-os {
         position: absolute;
-        left: 70px;
+        left: 76px;
         bottom: 132px;
-        font-size: 236px;
-        line-height: 0.74;
+        height: 156px;
+        width: auto;
       }
       .og .tag {
         position: absolute;
@@ -39,9 +39,9 @@
     <main class="art campo og" style="--w: 1200px; --h: 630px">
       <svg class="bathy" aria-hidden="true"></svg>
       <div class="hang" data-pill="music" data-k="2"></div>
-      <div class="wm-big" data-wm></div>
-      <p class="tag body dim">A Dynamic Island for Hyprland on NixOS</p>
-      <p class="url body faint">isla.aly.engineer</p>
+      <img class="wm-os" src="wordmark-islaos-abyss.svg" alt="islaOS" />
+      <p class="tag body dim">The Isla desktop on NixOS and Hyprland</p>
+      <p class="url body faint">islaos.org</p>
     </main>
     <script src="kit/geometry.js"></script>
     <script src="kit/marks.js"></script>
@@ -57,7 +57,7 @@
           count: 14,
           gap: 13,
           growth: 1.3,
-          until: Art.top('.wm-big') - 16,
+          until: Art.top('.wm-os') - 16,
           color: Isla.L[600],
           opacity: 0.75,
           width: 1.75,

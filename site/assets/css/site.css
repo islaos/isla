@@ -2,10 +2,15 @@
 @import url("site/tokens.css");
 @import url("site/base.css");
 @import url("site/hero.css");
+@import url("site/desk/desk.css");
+@import url("site/desk/caption.css");
+@import url("site/desk/phone.css");
 @import url("site/features.css");
 @import url("site/chapters.css");
 @import url("site/screens.css");
 @import url("site/lighter.css");
+@import url("site/os/made.css");
+@import url("site/os/image.css");
 @import url("site/closing.css");
 @import url("site/waitlist.css");
 @import url("site/demos/film.css");

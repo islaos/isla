@@ -1,0 +1,97 @@
+/* The phone's list of features: search, area chips and one row a feature with its glyph, line and tier tag. */
+
+.ex-phone {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--page-line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.ex-phone[hidden],
+.ex[data-view='list'] .ex-screen,
+.ex[data-view='list'] .ex-cap,
+.ex[data-view='list'] .ex-list-btn {
+  display: none;
+}
+.ex-psearch {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--page-line);
+  border-radius: 22px;
+  background: var(--page);
+  color: var(--text);
+  font: 400 16px/24px 'Instrument Sans', sans-serif;
+}
+.ex-psearch::placeholder {
+  color: var(--text-faint);
+}
+.ex-chips {
+  display: flex;
+  gap: 8px;
+  margin: 16px -16px 8px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ex-chip {
+  flex: none;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--chip);
+  color: var(--text-dim);
+  font: 600 14px/20px 'Instrument Sans', sans-serif;
+}
+.ex-chip[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--page);
+}
+.ex-prow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--page-line);
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.ex-prow:first-child {
+  border-top: 0;
+}
+.ex-prow[hidden] {
+  display: none;
+}
+.ex-prow .ig.ex-glyph {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+.ex-prow b {
+  display: block;
+  font-weight: 600;
+}
+.ex-prow small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-dim);
+}
+.ex-prow .ex-tag {
+  font-size: 12px;
+  line-height: 16px;
+  padding: 2px 8px;
+}
+.ex-prow .ex-tag-watch {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text-dim);
+}
+.ex[data-phone] .ex-ctl {
+  flex-wrap: wrap;
+}

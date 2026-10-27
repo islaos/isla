@@ -1,0 +1,139 @@
+/* The Switch stage's drawn NixOS card and live pill, and the first image's two columns, Runs today and Coming. */
+
+/* ----------------------------------------------------------------- switch */
+
+.switch-figure {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin: 0;
+  font-family: var(--heros);
+  color: #fff;
+}
+.switch-pill span {
+  color: #bfbfbf;
+  font-weight: 400;
+}
+.switch-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background: #000;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.switch-head .ig {
+  color: var(--accent);
+  font-size: 18px;
+}
+.switch-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  border-radius: 28px;
+  background: #000;
+}
+.switch-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.switch-head .ig {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1f1f1f;
+}
+.switch-head span {
+  display: block;
+  font-size: 12px;
+  color: #bfbfbf;
+}
+.switch-card p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #bfbfbf;
+}
+.switch-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------ first image */
+
+.image-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+  color: var(--text-dim);
+}
+.image-head h2 {
+  font-size: 36px;
+  line-height: 40px;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.image-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+.image-col {
+  padding: 24px;
+  border: 1px solid var(--page-line);
+  border-radius: 24px;
+  background: var(--surface);
+}
+.image-later {
+  border: 2px dashed var(--line-strong);
+  background: none;
+}
+.image-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font: 700 14px/20px var(--heros);
+}
+.image-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.image-col li {
+  padding: 12px 0;
+  border-top: 1px solid var(--page-line);
+}
+.image-col li:first-child {
+  border-top: 0;
+}
+.image-col li b {
+  display: block;
+  font-weight: 600;
+}
+.image-col li span {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-dim);
+}
+.image-promise {
+  margin-top: 24px;
+  color: var(--text-dim);
+}
+

@@ -16,7 +16,7 @@ Scope {
     property string mockMode: "ok"
 
     readonly property string base: "https://lrclib.net"
-    readonly property string userAgent: "Isla (https://isla.aly.engineer)"
+    readonly property string userAgent: "Isla (https://islaos.org)"
 
     property var _jobs: []
     property var _current: null

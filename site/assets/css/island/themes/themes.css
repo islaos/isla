@@ -6,8 +6,10 @@
 /* Light (builtins.js): everything light, the resting pill included, set off
    the wallpaper by a soft shadow; ink #474962 darkened to 9:1 and Laguna to
    4.5:1 on every light surface. Dark is the island's own :root. Theme files
-   (Dusk) are derived live by the themes demo as inline properties. */
-.isla-theme-light {
+   (Dusk) are derived live by the themes demo as inline properties. The
+   explorer's desk turns light the same way when its Dark mode is off. */
+.isla-theme-light,
+.ex-desk[data-mode='light'] {
   --pill: #eff1f5;
   --raised: #e5e7ed;
   --overlay: #f9fafc;

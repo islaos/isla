@@ -1,4 +1,4 @@
-// Sample data for the demos: tracks, apps, notifications and chats.
+// Sample data for the demos: tracks, apps and chats.
 // Plain literals at the top level, data rather than code; appList() and
 // waChats() hand out fresh copies, since the demos change what they get.
 'use strict';
@@ -21,30 +21,6 @@ Object.assign(window.IslaSite, {
     { name: 'GTK Settings', comment: 'Adjust Look and Feel', icon: 'palette', tone: '#c061cb', open: false },
     { name: 'Sunshine', comment: 'Self hosted game stream host', icon: 'monitor', tone: '#f6a33a', open: false },
     { name: 'Terminal', comment: 'Use the command line', icon: 'console', tone: '#d0d0d0', open: false },
-  ],
-
-  NOTES: [
-    {
-      summary: 'Release channel',
-      body: 'The 2.4 build passed on staging. Can someone promote it to production before 18:00?',
-      actions: ['Reply', 'Mark as read'],
-      icon: 'slack',
-      tone: '#36c5f0',
-    },
-    {
-      summary: 'Design review in 10 minutes',
-      body: 'Room 3, or join the call from the invite.',
-      actions: ['Join call', 'Snooze'],
-      icon: 'calendar',
-      tone: '#62a0ea',
-    },
-    {
-      summary: 'Rebuild finished',
-      body: 'nixos-rebuild switched to generation 412 in 48 seconds.',
-      actions: ['Show log', 'Dismiss'],
-      icon: 'snowflake',
-      tone: '#7eb6ff',
-    },
   ],
 
   // Sample chats. Nobody here is real.

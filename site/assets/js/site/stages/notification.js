@@ -10,7 +10,7 @@
   const CARDS = ['notification', 'card_pending'];
   // Read before the demo starts: the Earlier section. Invented.
   const EARLIER = [
-    { icon: 'package', from: 'Updates ready', text: '12 packages, restart when you can', where: 'System', when: '5 min ago' },
+    { icon: 'screenshots', from: 'Screenshot captured', text: 'Copied, and saved to Pictures/Screenshots', where: 'Screenshot', when: '5 min ago' },
     { icon: 'calendar', from: 'Design review moved', text: 'Now at 14:00, Google Meet', where: 'Calendar', when: '20 min ago' },
   ];
 
@@ -109,25 +109,23 @@
     else asGlance(m);
   }
 
-  // The notification card with Reply; replying or reading marks it read.
+  // The notification card: Reply alone, as Slack's and WhatsApp's carry no
+  // other button; a sent reply dismisses the notification off the history.
   function open(m) {
     S.temp = null;
     const at = S.pending.indexOf(m);
     if (at >= 0) S.pending.splice(at, 1);
     definePending();
-    const done = (text) => {
-      S.earlier.unshift(m);
-      show(restName());
-      say(text);
-    };
     island.define('notification', {
-      notification: { app: m.app, summary: m.where === 'WhatsApp' ? m.from : `${m.from}, ${m.where}`, body: m.text, when: m.when, actions: ['Reply', 'Mark as read'] },
+      notification: { app: m.app, summary: m.where === 'WhatsApp' ? m.from : `${m.from}, ${m.where}`, body: m.text, when: m.when, actions: ['Reply'] },
       interactive: true,
-      onAction: () => done(`Marked as read. ${S.pending.length} pending.`),
       reply: {
-        placeholder: `Reply to ${m.from}`,
+        placeholder: 'Reply',
         onSend: () => (say('Sending'), wait(reduced() ? 300 : 900).then(() => true)),
-        onSent: () => done(`Sent. The reply went out through ${m.app === 'slack' ? 'Slack' : 'WhatsApp'}, and the card tucked back in.`),
+        onSent: () => {
+          show(restName());
+          say(`Sent. The reply went out through ${m.app === 'slack' ? 'Slack' : 'WhatsApp'}, and the card tucked back in.`);
+        },
       },
     });
     show('notification');

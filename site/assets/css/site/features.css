@@ -15,7 +15,7 @@
   text-wrap: balance;
 }
 .tagline-text .w {
-  color: rgba(255, 255, 255, 0.28);
+  color: var(--dim-word);
   transition: color 800ms var(--ease);
 }
 .tagline-text .w.on {
@@ -57,7 +57,7 @@
   padding: 16px;
   border: 1px solid var(--page-line);
   border-radius: 16px;
-  background: #181818;
+  background: var(--sunken);
   font-size: 14px;
   line-height: 20px;
 }
@@ -147,9 +147,6 @@
   height: 46%;
 }
 
-.stage-launcher {
-  min-height: calc(380px * var(--s) + 72px);
-}
 .stage-notification {
   min-height: calc(150px * var(--s) + 180px);
 }

@@ -8,16 +8,23 @@
 #   order and copies the fonts they point to, rebasing their url()s.
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
-# - index.html, with each area's script tags folded into one tag in place.
+# - index.html, with each area's script tags folded into one tag in place
+#   (the explorer's tags too, inside the template it loads them from).
 # - the fonts with their licenses, images, favicons (also favicon.ico at the
 #   root) and the exported artwork the page and its meta tags use.
+#
+# First it writes the explorer's feature registry from the shell's own
+# files (registry.sh), loads it with node (registry-check.js), and fails when
+# it does not load or lacks a name the explorer reads, when a demo names a
+# feature the registry no longer has, or when a feature's glyph is missing
+# from isla-glyphs.woff2. It also writes dist/_headers (security headers).
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 
-# esbuild from the flake's pinned nixpkgs, when it is not on PATH already.
-if ! command -v esbuild >/dev/null; then
-  exec nix shell --inputs-from "$here/.." nixpkgs#esbuild -c "$0" "$@"
+# esbuild and node from the flake's pinned nixpkgs, when they are not on PATH already.
+if ! command -v esbuild >/dev/null || ! command -v node >/dev/null; then
+  exec nix shell --inputs-from "$here/.." nixpkgs#esbuild nixpkgs#nodejs-slim -c "$0" "$@"
 fi
 
 out=$(realpath -m "${1:-$here/dist}")
@@ -30,6 +37,34 @@ esac
 die() {
   echo "build.sh: $*" >&2
   exit 1
+}
+
+# The registry's feature ids, one a line.
+feature_ids() {
+  sed -n 's/^ *f("\([a-z0-9-]*\)",.*/\1/p' "$here/../shell/services/guide/features.js"
+}
+
+# Every id in explorer/demos.js's `try` and `watch` lists, and every
+# `data-play` button of the page, must be a feature.
+check_demos() {
+  local id ids
+  ids=$(feature_ids)
+  {
+    sed -n '/^ *\(try\|watch\): \[/,/\]/p' "$here/assets/js/explorer/demos.js" | grep -o "'[a-z0-9-]*'" | tr -d "'"
+    grep -o 'data-play="[a-z0-9-]*"' "$here/index.html" | sed 's/data-play="\(.*\)"/\1/'
+  } |
+    while read -r id; do
+      grep -qx "$id" <<<"$ids" || die "'$id' (explorer/demos.js or a data-play button) is no longer in features.js"
+    done
+}
+
+# Every glyph the registry names must be in the subset font, as listed in
+# isla-glyphs.codes beside it (assets/fonts/subset.sh writes both).
+check_glyphs() {
+  local missing
+  missing=$(grep -o '\\u{[0-9A-Fa-f]*}' "$here/assets/js/explorer/registry.js" | sed 's/\\u{\(.*\)}/U+\1/' | sort -u |
+    comm -23 - <(sort -u "$here/assets/fonts/isla-glyphs.codes"))
+  [ -z "$missing" ] || die "isla-glyphs.woff2 lacks feature glyphs $(tr '\n' ' ' <<<"$missing"); run assets/fonts/subset.sh"
 }
 
 # The page's split scripts in tag order: assets/js/<area>/....js, one a line.
@@ -110,9 +145,28 @@ copy_assets() {
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
 }
 
+# Cloudflare's static assets read dist/_headers: a strict CSP (Turnstile's
+# script and frame are the only other origin; the memory chart's inline
+# `--open` widths need style attributes), HSTS, no sniffing, no framing.
+write_headers() {
+  cat >"$out/_headers" <<'EOF'
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+EOF
+}
+
 rm -rf -- "$out"
 mkdir -p "$out"
+"$here/registry.sh" >/dev/null
+node "$here/registry-check.js" "$here/assets/js/explorer/registry.js" >/dev/null || die "the feature registry does not load"
+check_demos
+check_glyphs
 copy_assets
+write_headers
 bundle_css
 while read -r area; do
   bundle_js "$area"

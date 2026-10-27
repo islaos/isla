@@ -1,0 +1,8 @@
+/* The explorer's lazy stylesheet: the map, the phone's list, and the demos' own parts, imported in cascade order. */
+@import url("explorer/map.css");
+@import url("explorer/phone.css");
+@import url("explorer/overlays.css");
+@import url("explorer/island-apps.css");
+@import url("explorer/tools-desktop.css");
+@import url("explorer/previews-screen.css");
+@import url("explorer/previews-system.css");

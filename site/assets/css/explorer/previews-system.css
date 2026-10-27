@@ -1,0 +1,250 @@
+/* Explorer demos: the drawn cards of the system and session previews (scripts/system.js ex_page), on control.css's head, group, slider and chip. */
+.xs-label,
+.xs-row,
+.xs-btns,
+.xs-field,
+.xs-th,
+.xs-osd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.i-cc .i-cc-heading span,
+.xs-label,
+.xs-end,
+.xs-p,
+.xs-cap,
+.xs-osd span {
+  color: var(--ink-dim);
+  font-size: 12px;
+}
+.xs-label {
+  justify-content: space-between;
+}
+.xs-row {
+  gap: 12px;
+  min-height: 48px;
+}
+.xs-row > :first-child {
+  width: 24px;
+  font-size: 20px;
+}
+.xs-row.on > .ig,
+.xs-row.on span,
+.xs-link {
+  color: var(--accent);
+}
+.xs-sw {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--fill-hover) radial-gradient(circle at 10px, var(--ink) 6px, #0000 7px);
+}
+.xs-sw.on {
+  background: var(--accent) radial-gradient(circle at 26px, var(--on-accent) 6px, #0000 7px);
+}
+.xs-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ink) var(--v), var(--fill-hover) 0);
+}
+.xs-p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+.xs-p .ig {
+  margin-right: 8px;
+}
+.i-cc .ok {
+  color: var(--success);
+}
+.xs-btns {
+  justify-content: flex-end;
+}
+.i-cc .pri,
+.xs-go,
+.xs-bb.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.i-cc .bad {
+  background: var(--danger);
+}
+.xs-field {
+  height: 40px;
+  padding: 0 6px 0 16px;
+  border-radius: 26px;
+  background: var(--fill);
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+.xs-field.on {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.xs-go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border-radius: 50%;
+}
+.xs-toast {
+  align-self: center;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: var(--overlay);
+  font-size: 13px;
+}
+.xs-big,
+.xs-tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.xs-bb {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 12px;
+}
+.xs-tiles {
+  grid: auto auto / 1fr 1fr;
+}
+.xs-tile {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--raised);
+  font-size: 13px;
+}
+.xs-th b {
+  margin-left: auto;
+  font-size: 15px;
+}
+.xs-pill .i-cc {
+  flex-direction: row;
+  height: 100%;
+  padding: 0;
+}
+.xs-osd {
+  gap: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.xs-osd .ig {
+  color: var(--danger);
+  font-size: 18px;
+}
+.xs-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #f5a524;
+}
+.xs-use {
+  box-shadow: inset 0 0 0 1px #f5a52466;
+}
+.xs-use .ig {
+  color: #f5a524;
+}
+.xs-scrim {
+  background: #0006;
+  backdrop-filter: blur(26px);
+}
+.xs-clock,
+.xs-c,
+.xs-cd .i-cc {
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px 20px;
+}
+.xs-clock {
+  color: var(--ink-dim);
+  font-size: 15px;
+}
+.xs-clock b {
+  display: block;
+  color: var(--ink);
+  font-size: 96px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.xs-foot {
+  flex-direction: row;
+  align-items: center;
+  padding: 12px 0 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+.xs-foot .xs-p {
+  flex: 1;
+}
+.xs-foot .xs-bb {
+  width: 64px;
+  height: 52px;
+  background: none;
+}
+.xs-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 460px;
+  translate: -50% -50%;
+  border-radius: 28px;
+  background: var(--pill);
+  color: var(--ink);
+  font-family: 'Isla Heros', sans-serif;
+  box-shadow: 0 16px 48px #0008;
+}
+.xs-pk .i-cc-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+.xs-ring {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--v, 100%), var(--fill-hover) 0);
+  font-size: 28px;
+}
+.xs-ring .ig,
+.xs-ring::before {
+  grid-area: 1/1;
+}
+.xs-ring::before {
+  content: '';
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pill);
+}
+.xs-cdt {
+  font-size: 18px;
+  font-weight: 700;
+}
+.xs-cdt b {
+  display: inline-block;
+  width: 2ch;
+}
+.xs-cd .xs-btns {
+  align-self: stretch;
+}
+.xs-cd .i-cc-chip {
+  flex: 1;
+  justify-content: center;
+}

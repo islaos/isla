@@ -47,7 +47,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/clipboard.nix`, `modules/clip-store.sh`|the clipboard history's watchers (`wl-paste --watch isla-clip-store`: cliphist, 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, copy times) and `modules.isla.clipboardPersist` (wl-clip-persist, on by default)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, and i2c access for DDC/CI brightness (`modules.isla.ddc`)|
-|`site/`|the landing page at isla.aly.engineer: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy, deployed by hand (see `site/README.md`)|
+|`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with the explorer's feature registry generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
@@ -126,12 +126,20 @@ To try uncommitted changes in the real session, the user runs
 
 ## Landing page
 
-`site/` is the promotional page, a Cloudflare static-assets Worker
-(`site/wrangler.jsonc`). The repo keeps its sources split into small files;
-`site/build.sh` bundles them into `site/dist/` (gitignored), one css and one
-js file per area, and wrangler uploads only `dist/`. It is deployed manually
-with `wrangler deploy` from `site/`, which runs the build first, never from
-CI. The repo is private, so the page never links to code or GitHub.
+`site/` is the islaOS promotional page at islaos.org, a Cloudflare
+static-assets Worker (`site/wrangler.jsonc`), with a second Worker
+(`site/redirect/`) sending www.islaos.org and the old isla.aly.engineer
+there. The repo keeps its sources split into small files; `site/build.sh`
+bundles them into `site/dist/` (gitignored), one css and one js file per
+area, and wrangler uploads only `dist/`. Its explorer (a fake Isla desktop
+in the hero) reads the shell's own `shell/services/guide/features.js`,
+wrapped by `site/registry.sh`: a feature added to Isla shows on the page's
+map by itself, and the build fails when a demo names a feature that is
+gone or a feature's glyph is missing from the page's icon font. Both
+Workers are deployed manually with `wrangler deploy` from `site/`, never
+from CI. The repo is private, so the page never links to code or GitHub.
+islaOS's installable image does not exist yet: the page marks everything
+that needs it as Coming.
 
 ## Code quality
 

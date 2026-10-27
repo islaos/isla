@@ -79,7 +79,7 @@
     color 300ms var(--ease);
 }
 .chapter:hover {
-  border-top-color: rgba(255, 255, 255, 0.4);
+  border-top-color: var(--text-faint);
   color: var(--text);
 }
 .chapter[aria-pressed='true'] {

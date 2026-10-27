@@ -1,0 +1,247 @@
+/* Explorer demos: Isla Viewer in the island (ViewerFrame.qml): the head, the well with Previous and Next, and Info. */
+
+.x-vw {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 16px 12px 12px;
+  outline: 0;
+}
+.x-vw-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  height: 40px;
+}
+.x-vw-who,
+.x-vw-zoom,
+.x-vw-acts,
+.x-vw-pair {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.x-vw-who {
+  gap: 12px;
+  padding-left: 4px;
+}
+.x-vw-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+  font-size: 20px;
+}
+.x-vw-name {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.x-vw-name b,
+.x-vw-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.x-vw-name small,
+.x-vw-fact small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+.x-vw-fact small {
+  font-size: 11px;
+}
+.x-vw-pct {
+  width: 48px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.x-vw-acts {
+  justify-content: flex-end;
+}
+.x-vw-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+}
+button.x-vw-btn:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.x-vw-btn.is-on {
+  color: var(--accent);
+}
+.x-vw-pair {
+  margin-left: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.x-vw-btn.x-vw-seg {
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.x-vw-seg.is-on {
+  background: var(--overlay);
+  color: var(--ink);
+}
+.x-vw-sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--fill-hover);
+}
+.x-vw-body {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+}
+.x-vw-well,
+.x-vw-info {
+  position: relative;
+  border-radius: 22px;
+  background: var(--raised);
+  overflow: hidden;
+}
+.x-vw-well {
+  flex: 1;
+  touch-action: none;
+}
+.x-vw-pic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.x-vw-nav {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--overlay);
+  color: var(--ink);
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.x-vw-nav.is-next {
+  left: auto;
+  right: 12px;
+}
+.x-vw-well:hover .x-vw-nav {
+  opacity: 1;
+}
+.x-vw-well .x-vw-nav:disabled {
+  opacity: 0.4;
+}
+.x-vw-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--overlay);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.x-vw-toast[hidden] {
+  display: none;
+}
+.x-vw-toast:has(.x-vw-undo) {
+  padding-right: 4px;
+}
+.x-vw-toast > .ig {
+  color: var(--ink-dim);
+  font-size: 16px;
+}
+.x-vw-btn.x-vw-undo {
+  gap: 6px;
+  display: flex;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 13px;
+}
+.x-vw-undo small {
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.x-vw-info {
+  display: none;
+  flex: none;
+  width: 320px;
+  padding: 16px;
+}
+.has-info .x-vw-info {
+  display: block;
+}
+.x-vw-ihead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.x-vw-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.x-vw-fact {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.x-vw-fact:first-child,
+.x-vw-fact:last-child {
+  grid-column: 1 / -1;
+}
+.is-video .x-vw-zoom {
+  visibility: hidden;
+}
+.is-video .x-vw-quiet:nth-child(2),
+.ex[data-phone] .x-vw-quiet {
+  display: none;
+}
+@media (hover: none) {
+  .x-vw-nav {
+    opacity: 1;
+  }
+}

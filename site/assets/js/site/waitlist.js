@@ -10,13 +10,13 @@
   const status = $('#waitlist-status');
   const submit = $('button[type="submit"]', form);
 
-  // The real site key works only on isla.aly.engineer; local runs use
+  // The real site key works only on islaos.org; local runs use
   // Cloudflare's always-passing test key (README, Waitlist).
   const local = ['localhost', '127.0.0.1'].includes(location.hostname);
   const sitekey = local ? '1x00000000000000000000AA' : form.dataset.sitekey;
 
   const MESSAGES = {
-    ok: "You're on the list. I'll write when Isla is ready to try.",
+    ok: "You're on the list. I'll write once, when the first islaOS image is out.",
     email: "That email doesn't look right. Check it and try again.",
     rate: 'Too many tries. Wait a minute and try again.',
     challenge: "The bot check didn't pass. Try again.",

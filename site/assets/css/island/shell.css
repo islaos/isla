@@ -92,6 +92,11 @@
 .isla-view:not(.is-shown) {
   pointer-events: none;
 }
+/* A state off screen runs no loops: its waves and pulses hold until it shows. */
+.isla-view:not(.is-shown),
+.isla-view:not(.is-shown) * {
+  animation-play-state: paused;
+}
 
 /* Reveal.qml: in 300 ms OutCubic after a stagger, out 130 ms InQuad. */
 .rv {

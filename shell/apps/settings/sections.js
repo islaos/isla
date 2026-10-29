@@ -24,6 +24,7 @@ const groups = [
     ] },
     { title: "Isla", items: [
         { id: "island", title: "Island settings", glyph: "island" },
+        { id: "mail", title: "Mail", glyph: "mail" },
         { id: "features", title: "Features", glyph: "compassOutline" },
         { id: "about", title: "About", glyph: "information" }
     ] }

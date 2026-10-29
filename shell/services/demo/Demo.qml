@@ -14,6 +14,8 @@ import qs.services.state
 //   their app's name and "New message" wherever they are listed; only the
 //   fakes DemoNotices sends present, and their replies are never sent;
 // - the calendar shows invented titles, people and places (CalendarModel);
+// - Mail shows invented accounts, people, subjects and bodies, and sends
+//   nothing (MailStore, apps/mail/store/disguise.js);
 // - Files blurs names outside `folder` (~/Demo);
 // - music stays readable unless `hidesMusic` (Island settings).
 // Turning it on or off logs "isla: demo mode on|off" and shows the demo

@@ -6,6 +6,7 @@ import qs.dev.calendar
 import qs.dev.display
 import qs.dev.guide
 import qs.dev.input
+import qs.dev.mail
 import qs.dev.paseo
 import qs.dev.perf
 import qs.dev.power
@@ -41,4 +42,5 @@ Scope {
     ModesDev {}
     GuideDev {}
     ViewerDev {}
+    MailDev {}
 }

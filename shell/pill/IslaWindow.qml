@@ -7,6 +7,7 @@ import qs.annotate
 import qs.apps.calendar
 import qs.apps.discord
 import qs.apps.files
+import qs.apps.mail
 import qs.apps.slack
 import qs.apps.settings
 import qs.apps.spotify
@@ -333,9 +334,11 @@ PanelWindow {
 
                 // Isla's calendar, opened from IPC (openCalendar, Super+Shift+C)
                 // and the Calendar glance.
-                CalendarView {
-                    output: win.modelData
-                }
+                CalendarView { output: win.modelData }
+
+                // Mail, opened from IPC (toggleMail, Super+Shift+M), Home's
+                // Mail button and a mail banner's Open.
+                MailView { output: win.modelData }
 
                 // The Settings app (SettingsApp: the launcher,
                 // Super+Shift+comma, isla-settings, More settings).

@@ -93,6 +93,16 @@ QtObject {
             onOpenRequested: screen => list.state.openCalendar(screen)
         },
         IslaApp {
+            name: "Mail"
+            glyph: Theme.glyph.mail
+            shortcut: "Super+Shift+M"
+            description: "Gmail: read, triage and reply"
+            keywords: ["mail", "email", "gmail", "inbox", "messages"]
+            // The watched unread (docs/mail/README.md): what banners would show.
+            unread: list.state.mailUnread
+            onOpenRequested: screen => list.state.openMail(screen, null)
+        },
+        IslaApp {
             name: "Settings"
             glyph: Theme.glyph.appCog
             shortcut: "Super+Shift+,"

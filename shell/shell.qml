@@ -46,6 +46,8 @@ import qs.apps.calendar
 import qs.apps.calendar.live
 import qs.apps.calendar.notify
 import qs.apps.files
+import qs.apps.mail
+import qs.apps.mail.notify
 import qs.apps.settings
 import qs.apps.viewer
 import qs.notifications
@@ -82,7 +84,8 @@ import qs.workshop
 ShellRoot {
     // The Files core runs all session: it answers the file manager and
     // file chooser D-Bus names even while no Files view is open. So does
-    // the calendar: its helper, the live meeting and its banners. And the
+    // the calendar: its helper, the live meeting and its banners, and Mail:
+    // its helper (the Home badge, the banners) and its banners. And the
     // Bluetooth pairing agent (isla-system), registered before any pairing.
     // Game mode puts back what a previous run left changed, then follows
     // GameMode's games (through the same helper). The window switcher's
@@ -97,6 +100,8 @@ ShellRoot {
         CalendarStore.start();
         LiveCalendar.start();
         CalendarNotices.start();
+        MailStore.start();
+        MailNotices.start();
         Pairing.start();
         GameMode.start();
         Switcher.start();

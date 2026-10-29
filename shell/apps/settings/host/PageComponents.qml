@@ -9,6 +9,7 @@ import qs.apps.settings.pages.island
 import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
 import qs.apps.settings.pages.lockidle
+import qs.apps.settings.pages.mail
 import qs.apps.settings.pages.privacy
 import qs.control.bluetooth
 import qs.control.bluetooth.more
@@ -42,6 +43,7 @@ QtObject {
             keyboard: keyboard,
             privacy: privacy,
             island: island,
+            mail: mail,
             features: features,
             about: about
         })
@@ -120,6 +122,11 @@ QtObject {
     }
     readonly property Component island: Component {
         IslandPage {
+            view: pages.host
+        }
+    }
+    readonly property Component mail: Component {
+        MailPage {
             view: pages.host
         }
     }

@@ -293,7 +293,7 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Settings|the app (Super+Shift+comma, the launcher, the hub's app row, the panel's Settings, `isla-settings`), the only settings place; its Close (and Esc) goes back to the view that opened it (the panel, the Control center page of a More settings row), a click outside or an app opening closes it outright|
 |System, Look, Session, Isla|the sidebar's groups|
-|Network, Bluetooth, Sound, Displays, Power, Location, Appearance, Wallpaper, Lock and idle, Keyboard, Clipboard and privacy, Island settings, About|the sections, in the sidebar's order; Displays hosts the Display page|
+|Network, Bluetooth, Sound, Displays, Power, Location, Appearance, Wallpaper, Lock and idle, Keyboard, Clipboard and privacy, Island settings, Mail, About|the sections, in the sidebar's order; Displays hosts the Display page|
 |Arrangement|the Displays preview, for screen readers: each monitor's name and mode|
 |Resolution, {w}x{h}, Native; {w}x{h}, the only one it reports; Scale, 100%, 125%, 150%; Refresh rate, {n} Hz|a monitor's choices under its row: Resolution a pick list of its modes' sizes, largest first, Native on its preferred mode's size (the first one it lists); a monitor with one mode gets the line instead; the scale and refresh rates follow the resolution chosen|
 |This monitor reports only {mode}. Its connection lost its details: turn the monitor off and on, or reconnect its cable.|a monitor whose EDID was not read ({mode} the one in use): modes but no make or model, and none above the kernel's no-EDID modes (up to 1024x768), so no resolution can be picked until the connection is probed again; in Displays instead of the resolution, and on the Control center's Display page under its row, whether or not DDC/CI answers|
@@ -369,6 +369,46 @@ not "Pin Expanded Pill"), except the product names.
 |Peek at the track on song change|The new song shows in the pill for 3 s|
 |Reduced motion|No springs, slides or blur|
 |Interface size, Text size, Notifications|the size rows (Normal, Large, Larger)|
+
+## Mail
+
+|Term|Use|
+|---|---|
+|Mail|the app (Super+Shift+M, Home's Mail button): the island grown into a Gmail client with boxes, the conversation list and the reader|
+|conversation|a Gmail thread, one row of the list; its messages open in the reader, older ones folded to one line|
+|Inbox; Primary, Promotions, Social, Updates, Forums; Starred, Important, Sent, Drafts, Spam, Trash, All mail; Labels|the box pane: Inbox with Gmail's categories under it, the system boxes, then the user's labels under "Labels"; counts are unread (Drafts: its total); while a conversation is open the pane folds to a rail of glyphs with an unread dot|
+|{account address}|the account switcher at the pane's head with two or more accounts; as a rail, its avatar steps to the next account|
+|Notifications|the pane's foot: opens the Settings app at Mail|
+|Sign in again; Mail is off; Offline; Gmail isn't answering; Open Online Accounts, Try again|an account's problem at the pane's foot and its fix ("{address} needs you to sign in again in Online Accounts.", "Mail is turned off for {address} in Online Accounts.", "Showing saved mail. Isla reconnects by itself.")|
+|Search mail|the list's search field (/), Gmail's own search words (from:, is:unread, has:attachment); Enter searches all mail, Clear search goes back to the box before it; the head then reads "Search results"|
+|{box or category}, {n} unread; Updating; Refresh|the list's head: what is listed, its unread count, "Updating" while saved rows wait for fresh ones|
+|No messages match; Nothing in {box}; Couldn't load this list, Try again; Mail isn't running; No Google account yet, Open Online Accounts|the list's empty and error states ("Try other words, or Gmail's search words such as from: or has:attachment.", "New mail shows here as it arrives.", "Add one in Online Accounts, with Mail turned on.", "Isla couldn't start its mail helper (isla-mail).")|
+|(no subject); Add star, Remove star|a row with no subject; a row's star|
+|Back to the list (U), Archive (E), Delete (#), Report spam (!), Mark as unread (Shift+U), Add star (S), Remove star (S), Reply (R), Reply all (A), Forward (F)|the reader's action bar (spoken names with their keys); Reply, Reply all and Forward also as buttons at the conversation's end|
+|Important; {n} messages|the reader's head: Important first among the label chips, then the message count|
+|to {people}, to undisclosed recipients; Show details, Hide details; From, To, Cc, Date|a message's head and its full addresses|
+|Remote images are hidden; Show images|the bar over an HTML message whose remote images the helper removed; Show images loads them for that conversation|
+|Open {file}; Save {file} to Downloads; Saved {file} to Downloads, Couldn't save {file}: {why}|an attachment chip (a click opens it), its download button and their toasts|
+|Couldn't open this conversation; It may have moved, or Gmail didn't answer.; Try again|the reader when the conversation did not load|
+|Reply, Reply all, Forward; To, Cc, Bcc; Cc and Bcc; Subject; Write your message; Send, Sending, Discard; Not sent. {why}; Add someone to send it to.; Message sent|the reply composer under the conversation (Re: and Fwd: prefilled once); an unsent draft stays with its conversation when the reader closes|
+|Move, Open, Archive, Star, Reply, Search, Close; Next, previous, Delete, Reply all, Forward, Back; Send, Leave the draft; Go to: I Inbox, S Starred, T Sent, D Drafts, A All mail|the foot's key hints for the list, the reader and the composer, and the line after G|
+
+## Mail notifications
+
+|Term|Use|
+|---|---|
+|Mail|the Settings app's section (the Isla group) and the banners' app name|
+|Notifications; Banners for new mail; Off, Matching rules, All new mail|the section's first row: which new Inbox messages show a banner (default Matching rules)|
+|No banners for new mail, and no count on Home's Mail button.; A banner for every new message in the Inbox. Home's Mail button counts every unread one.; A banner only for new messages in the Inbox that match a rule below. Home's Mail button counts the unread ones that match.; No rules yet: add one, or nothing shows a banner.|the hint under it, by mode|
+|Rules; Rule {n}: {what it matches}; Remove; Add rule|the rules group, shown in Matching rules; {what it matches} is its parts joined ("Primary, from ana@example.com, matching has:attachment") or "Every new message"|
+|Category; Any, Primary, Social, Promotions, Updates, Forums|a rule's category, Gmail's Inbox tabs|
+|From: a name or an address; Gmail search, optional (has:attachment, subject:invoice)|a rule's two fields' placeholders (spoken as From and Gmail search)|
+|A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. ...|the caption under the rules|
+|Accounts; Online Accounts; Connected, Sign in again in Online Accounts, Mail is off for this account in Online Accounts, Offline, Not working: {reason}|the accounts group: each Google account with its state, and the button opening GNOME Online Accounts|
+|Mail isn't running yet.; No Google account yet. Add one in Online Accounts, with Mail turned on.|the accounts group's hint when the helper is down or no account reads mail|
+|{sender}; {subject} · {snippet}; Open, Archive, Mark as read|a new mail banner: the sender's name (else the address) as its title, "(no subject)" when it has none; Open shows the thread in Mail|
+|Archived, Moved to Inbox, Moved to Trash, Moved out of Trash, Marked as spam, Marked as not spam, Marked as read, Marked as unread, Starred, Star removed, Marked as important, Marked as not important, Label added, Label removed; {n} conversations: archived ...; Undo|Mail's toasts after an act (MailStore); "Couldn't archive: {why}" and the like when it failed, the rows put back|
+|Sign in again in Online Accounts; Mail is off for this account in Online Accounts; You're offline; It's no longer there; Gmail didn't accept it; Gmail didn't answer; Gmail didn't take the message; Online Accounts didn't answer; Not sent: demo mode is on|the reasons Mail's store gives (error codes reauth, mailOff, offline, notFound, invalid, imap, smtp, goa)|
 
 ## Relative time
 

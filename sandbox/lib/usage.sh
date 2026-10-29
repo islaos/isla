@@ -17,7 +17,7 @@ Hyprland, PipeWire) and the X11 sockets lead to the sandbox's own or to
 nothing, no other daemon's socket or device is there, the live session's
 processes are out of sight, and no_new_privs keeps setuid programs such
 as pkexec and file capabilities from raising anything. The VPN, the
-monitors' brightness and Paseo run against fakes.
+monitors' brightness, Paseo and Mail run against fakes.
 
 Commands:
   start CONFIG_DIR [OPTIONS]
@@ -46,6 +46,9 @@ Commands:
       --with-real-paseo  the Paseo glance talks to the real daemon on
                          loopback (and can answer real agents) instead of
                          its fake (ISLA_PASEO_FAKE=1)
+      --with-real-mail   Mail's helper reads the real accounts (through
+                         the sandbox's session bus) instead of its fixture
+                         (ISLA_MAIL_FAKE=1)
       --env KEY=VALUE    extra environment for Quickshell (repeatable;
                          ISLA_* variables of the caller pass on their own)
   stop                   stop the sandbox, kill what it started, remove DIR

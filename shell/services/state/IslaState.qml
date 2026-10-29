@@ -46,6 +46,11 @@ Singleton {
     // it consumes on open (openCalendar), or null.
     property string calendarScreen: ""
     property var calendarRequest: null
+    // Output the Mail app is open on; empty when closed. The request it
+    // consumes on open (openMail), or null; MailStore's watched unread.
+    property string mailScreen: ""
+    property var mailRequest: null
+    property int mailUnread: 0
 
     // Persisted in $XDG_STATE_HOME/isla/state.json.
     // Off: the island floats over windows like Apple's. On: Hyprland keeps
@@ -170,13 +175,14 @@ Singleton {
     }
 
     // Closes the launcher and every app view but `keep` ("spotify",
-    // "files", "calendar", "settings" or one of webApps): one view at a
-    // time. Apps kept outside this file (SettingsApp) follow appsClosing.
+    // "files", "calendar", "mail", "settings" or one of webApps): one view
+    // at a time. Apps kept outside this file (SettingsApp) follow
+    // appsClosing.
     signal appsClosing(string keep)
     function closeApps(keep) {
         launcherOpen = false;
         appsClosing(keep);
-        for (const app of ["spotify", "files", "calendar"].concat(webApps))
+        for (const app of ["spotify", "files", "calendar", "mail"].concat(webApps))
             if (app !== keep)
                 root[app + "Screen"] = "";
     }
@@ -213,10 +219,7 @@ Singleton {
     }
 
     function toggleSpotify() {
-        if (spotifyScreen !== "")
-            closeSpotify();
-        else
-            openSpotify();
+        spotifyScreen !== "" ? closeSpotify() : openSpotify();
     }
 
     // WhatsApp keeps running in the background from its first open on, so
@@ -254,15 +257,11 @@ Singleton {
     }
 
     function toggleFiles() {
-        if (filesScreen !== "")
-            closeFiles();
-        else
-            openFiles();
+        filesScreen !== "" ? closeFiles() : openFiles();
     }
 
     function setFilesPref(key, value) {
-        if (saved[key] !== value)
-            saved[key] = value;
+        setIslandPref(key, value);
     }
 
     // The calendar app on `screen` (or the focused monitor). `request`
@@ -280,10 +279,24 @@ Singleton {
     }
 
     function toggleCalendar(screen) {
-        if (calendarScreen !== "")
-            closeCalendar();
-        else
-            openCalendar(screen, null);
+        calendarScreen !== "" ? closeCalendar() : openCalendar(screen, null);
+    }
+
+    // Mail on `screen` (or the focused monitor). `request` (null for
+    // none) is what MailView shows on open, consumed by it: { account,
+    // box, category, query, thread }, all optional.
+    function openMail(screen, request) {
+        closeApps("mail");
+        mailRequest = request ?? null;
+        mailScreen = targetScreen(screen);
+    }
+
+    function closeMail() {
+        mailScreen = "";
+    }
+
+    function toggleMail(screen) {
+        mailScreen !== "" ? closeMail() : openMail(screen, null);
     }
 
     // Slack runs in the background like WhatsApp: from its first open on,
@@ -311,8 +324,7 @@ Singleton {
 
     // slackFolded, slackPillCount or slackChannelBanners.
     function setSlackPref(key, value) {
-        if (saved[key] !== value)
-            saved[key] = value;
+        setIslandPref(key, value);
     }
 
     // The web apps (WebApp): each runs in the background from its first
@@ -340,10 +352,7 @@ Singleton {
     }
 
     function toggleWebApp(appId) {
-        if (root[appId + "Screen"] !== "")
-            closeWebApp(appId);
-        else
-            openWebApp(appId);
+        root[appId + "Screen"] !== "" ? closeWebApp(appId) : openWebApp(appId);
     }
 
     // Stops the background page until the next open.

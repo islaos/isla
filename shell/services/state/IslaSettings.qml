@@ -67,6 +67,20 @@ JsonAdapter {
     property var calendarShown: ({})
     property var calendarColors: ({})
     property var calendarLabels: ({})
+    // Mail: which new messages show a banner ({mode: "off" | "rules" |
+    // "all", rules: [{category, from, query}]}, docs/mail/README.md; only Primary
+    // by default) and the account the app shows (a GOA id, "" the first).
+    property var mailNotify: ({
+            mode: "rules",
+            rules: [
+                {
+                    category: "primary",
+                    from: "",
+                    query: ""
+                }
+            ]
+        })
+    property string mailAccount: ""
     // The VPN (NordVPN): the country "Turn on" connects to ("" the
     // fastest server) and the last countries chosen, newest first.
     property string vpnCountry: ""

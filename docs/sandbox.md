@@ -42,7 +42,8 @@ shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves
 QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
 `ISLA_*` variables of the caller pass through. `--with-real-paseo` lets
-the Paseo glance reach the real daemon ("The namespace").
+the Paseo glance reach the real daemon ("The namespace"), and
+`--with-real-mail` lets Mail's helper read real accounts ("Mail").
 `--with-system-fakes`, `--with-audio` and `--slow-cpu` have their own
 sections below.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
@@ -123,6 +124,9 @@ Limits:
   `docs/paseo.md`) unless the sandbox starts with `--with-real-paseo`:
   the daemon listens on loopback, which the namespace shares, and the
   island could answer real agents' prompts.
+- Mail's helper runs in its fake mode (`ISLA_MAIL_FAKE=1`, `docs/mail/README.md`)
+  unless the sandbox starts with `--with-real-mail`, so no test archives,
+  marks or sends anything in a real mailbox.
 - Night light runs `hyprsunset` against the sandbox's own compositor, so
   it never tints the desk; the service's PATH may lack it, so pass
   `ISLA_HYPRSUNSET=$(nix build --no-link --print-out-paths --inputs-from .
@@ -1424,3 +1428,33 @@ sort and progress.
 429 with Retry-After `retryAfter` (`{"rateLimited":true}` does it for every
 request), and the store's `calls` counts the library requests per path
 (`{"calls":{}}` clears it), to see what a like or an A to Z sort costs.
+
+## Mail
+
+Mail's helper runs from its fixture in the sandbox (`ISLA_MAIL_FAKE=1`,
+set by `start` unless `--with-real-mail`), so archives, marks and sends
+change only its memory (`docs/mail/README.md`). Point it at this checkout's
+build, with the dev IPC on:
+
+```bash
+(cd packages/isla-mail && nice cargo build -j4)
+isla-sandbox start <checkout>/shell --env ISLA_DEV=1 --env ISLA_PASEO_BIN=false \
+  --env ISLA_MAIL_BIN=<checkout>/packages/isla-mail/target/debug/isla-mail \
+  --env ISLA_MAIL_FIXTURE=<checkout>/packages/isla-mail/fixtures/mock.json
+$S qs ipc call isla toggleMail                  # or Super+Shift+M once bound:
+$S hyprctl keyword bind "SUPER SHIFT, M, exec, qs -p <checkout>/shell ipc call isla toggleMail"
+$S key super+shift+m
+$S qs ipc call isladevmail dump                 # accounts, view, rows, watched unread, settings
+$S qs ipc call isladevmail fakeArrive '{"account":"<id>","from":{"name":"Ana Souza","email":"ana@example.com"},"subject":"Lunch?","text":"Friday at noon","category":"primary"}'
+$S qs ipc call isladevmail fakeState <id> reauth     # reauth, mailOff, offline, ok
+$S qs ipc call isla-settings open mail           # the Mail settings page
+```
+
+`ISLA_PASEO_BIN=false` keeps the fake Paseo's "agents finished" peeks
+from covering the pill while you watch for banners.
+
+A `fakeArrive` shows a banner only when the notification settings let it
+through (the default rule is Primary: a `promotions` arrival stays
+silent); `dump`'s `watchedUnread` is Home's count on the Mail button.
+Banner actions come back from notify-send: `$S qs ipc call
+isla-notifications invokeLatest` presses the banner (Open).

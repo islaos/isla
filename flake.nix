@@ -55,6 +55,9 @@
           isla-files = pkgs.callPackage ./packages/isla-files { };
           # Google Calendar through GNOME Online Accounts, for shell/apps/calendar.
           isla-calendar = pkgs.callPackage ./packages/isla-calendar { };
+          # Gmail over IMAP and SMTP through GNOME Online Accounts, for
+          # shell/apps/mail.
+          isla-mail = pkgs.callPackage ./packages/isla-mail { };
           # The Paseo daemon's agents and prompts, for shell/services/paseo.
           isla-paseo = pkgs.callPackage ./packages/isla-paseo { };
           # The BlueZ pairing agent and the System glance's sampler, for
@@ -117,6 +120,7 @@
                 [
                   "isla-files"
                   "isla-calendar"
+                  "isla-mail"
                   "isla-paseo"
                   "isla-system"
                 ]

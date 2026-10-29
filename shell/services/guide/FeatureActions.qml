@@ -38,6 +38,8 @@ Singleton {
             files: s => IslaState.openFiles(s),
             spotify: s => IslaState.openSpotify(s),
             calendar: s => IslaState.openCalendar(s, null),
+            mail: s => IslaState.openMail(s, null),
+            "mail-notifications": s => SettingsApp.open(s, "mail"),
             meeting: () => LiveCalendar.joinNow(),
             whatsapp: s => IslaState.openWhatsApp(s),
             slack: s => IslaState.openSlack(s),

@@ -357,6 +357,22 @@ Scope {
             IslaState.toggleCalendar("");
         }
 
+        // Mail on `screen` ("" = the focused monitor) with an optional
+        // request, JSON {"account", "box", "category", "query", "thread"}
+        // or "".
+        function openMail(screen: string, request: string): void {
+            IslaState.openMail(screen, request ? JSON.parse(request) : null);
+        }
+
+        function closeMail(): void {
+            IslaState.closeMail();
+        }
+
+        // Super+Shift+M.
+        function toggleMail(): void {
+            IslaState.toggleMail("");
+        }
+
         // Super+Alt+J: joins the live meeting (or the switch target in a
         // call, or the next meeting within 10 min) in the browser.
         function joinMeeting(): void {
@@ -369,9 +385,7 @@ Scope {
         function toggleKeepOpen(): string {
             const d = Decks.focused();
             const w = d ? ipc.windows.instances.find(i => i.screenName === d.screenName) : null;
-            if (!w || !w.toggleKeepOpen())
-                return "no app";
-            return w.keptOpen ? "on" : "off";
+            return w && w.toggleKeepOpen() ? (w.keptOpen ? "on" : "off") : "no app";
         }
 
         // The screen share picker on the focused monitor, for

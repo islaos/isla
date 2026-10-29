@@ -1,0 +1,1144 @@
+{
+ "accounts": [
+  {
+   "id": "account_1",
+   "email": "alex.isla.demo@gmail.com",
+   "kind": "google",
+   "mailEnabled": true,
+   "attention": false
+  },
+  {
+   "id": "account_2",
+   "email": "alex@lumen-studio.example",
+   "kind": "workspace",
+   "mailEnabled": true,
+   "attention": false
+  }
+ ],
+ "labels": {
+  "account_1": [
+   "Books",
+   "Family",
+   "Receipts",
+   "Travel"
+  ],
+  "account_2": [
+   "Clients/Harbor",
+   "Hiring",
+   "Projects"
+  ]
+ },
+ "threads": [
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Family"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Rosa Morgan",
+      "email": "rosa.morgan@mailbox.example"
+     },
+     "ago": 4320,
+     "text": "Hi sweetheart, are you coming for dinner on Sunday? Your aunt will bring her famous lemon cake.",
+     "subject": "Sunday dinner"
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 4230,
+     "text": "Of course! I can bring a salad. What time should I be there?",
+     "to": [
+      {
+       "name": "Rosa Morgan",
+       "email": "rosa.morgan@mailbox.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Rosa Morgan",
+      "email": "rosa.morgan@mailbox.example"
+     },
+     "ago": 2880,
+     "text": "Around six is perfect. Bring the board game too, your cousins keep asking about it."
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 2850,
+     "text": "Deal. See you Sunday.",
+     "to": [
+      {
+       "name": "Rosa Morgan",
+       "email": "rosa.morgan@mailbox.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Jun Takeda",
+      "email": "jun@takeda-family.example"
+     },
+     "ago": 1200,
+     "text": "Count me in as well, I'll pick up Alex on the way.",
+     "cc": [
+      {
+       "name": "Rosa Morgan",
+       "email": "rosa.morgan@mailbox.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Rosa Morgan",
+      "email": "rosa.morgan@mailbox.example"
+     },
+     "ago": 35,
+     "text": "Lovely, the table is set for six. Drive safe!",
+     "unread": true
+    }
+   ],
+   "important": true
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Travel"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Theo Lindqvist",
+      "email": "theo.l@fastmail.example"
+     },
+     "ago": 300,
+     "text": "Here is the plan for the lake weekend. I attached the itinerary and a photo of the trail we talked about.\n\nCan you book the cabin before Friday?",
+     "unread": true,
+     "attachments": [
+      {
+       "name": "itinerary.pdf",
+       "mime": "application/pdf",
+       "size": 48213
+      },
+      {
+       "name": "trail.png",
+       "mime": "image/png",
+       "size": 182340
+      }
+     ],
+     "to": [
+      {
+       "name": "Alex Morgan",
+       "email": "alex.isla.demo@gmail.com"
+      }
+     ],
+     "subject": "Lake weekend plan"
+    }
+   ],
+   "important": true
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Mira Okafor",
+      "email": "mira.okafor@mailbox.example"
+     },
+     "ago": 1560,
+     "text": "Are we still on for coffee Thursday? I found a new place near the river with great pastries.",
+     "to": [
+      {
+       "name": "Alex Morgan",
+       "email": "alex.isla.demo@gmail.com"
+      }
+     ],
+     "subject": "Coffee Thursday?"
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 1500,
+     "text": "Yes! Thursday at ten works for me.",
+     "to": [
+      {
+       "name": "Mira Okafor",
+       "email": "mira.okafor@mailbox.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Mira Okafor",
+      "email": "mira.okafor@mailbox.example"
+     },
+     "ago": 70,
+     "text": "Perfect. I'll grab a table by the window.",
+     "unread": true,
+     "starred": true
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Travel"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Northline Rail",
+      "email": "tickets@northline-rail.example"
+     },
+     "ago": 3120,
+     "text": "Your ticket for Northline Rail is confirmed.\n\nDeparture: Friday 08:12, platform 4\nSeat: coach 6, seat 42\n\nShow this email or the attached ticket on board.",
+     "attachments": [
+      {
+       "name": "ticket.pdf",
+       "mime": "application/pdf",
+       "size": 30122
+      }
+     ],
+     "subject": "Your Northline Rail ticket",
+     "starred": true
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Jun Takeda",
+      "email": "jun@takeda-family.example"
+     },
+     "ago": 5760,
+     "text": "Quick question: do you still have my camera charger? No rush.",
+     "subject": "Camera charger"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Receipts"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Bean Lab",
+      "email": "orders@beanlab.example"
+     },
+     "ago": 540,
+     "text": "Thanks for your order! Order #BL-20417, total $26.50. It ships within two days.",
+     "html": "<table width=\"100%\" cellpadding=\"8\"><tr><td><img src=\"cid:logo@beanlab\" alt=\"Bean Lab\" width=\"48\"></td><td><h2>Thanks for your order!</h2></td></tr></table><p>Order <b>#BL-20417</b></p><table border=\"1\" cellspacing=\"0\" cellpadding=\"6\"><tr><td>Ethiopia Guji, 250 g</td><td>$14.00</td></tr><tr><td>Colombia Huila, 250 g</td><td>$12.50</td></tr><tr><td><b>Total</b></td><td><b>$26.50</b></td></tr></table><p>It ships within two days.</p>",
+     "attachments": [
+      {
+       "name": "logo.png",
+       "mime": "image/png",
+       "size": 70,
+       "inline": true,
+       "cid": "logo@beanlab",
+       "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+      }
+     ],
+     "unread": true,
+     "subject": "Your Bean Lab order #BL-20417"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Theo Lindqvist",
+      "email": "theo.l@fastmail.example"
+     },
+     "ago": 8640,
+     "text": "Did you see the photos from the climbing trip? I uploaded them to the shared album.",
+     "subject": "Climbing trip photos"
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 8440,
+     "text": "They look great, especially the one at the summit!",
+     "to": [
+      {
+       "name": "Theo Lindqvist",
+       "email": "theo.l@fastmail.example"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Books"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Paper Lantern Books",
+      "email": "store@paperlantern.example"
+     },
+     "ago": 1800,
+     "text": "Good news: the book you reserved, \"The Quiet Harbor\", is ready for pickup. We'll hold it for seven days.",
+     "subject": "Your reservation is ready"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "social",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Circlet",
+      "email": "notify@circlet.example"
+     },
+     "ago": 50,
+     "text": "Mira Okafor mentioned you in a comment: \"Alex, this is the place I told you about!\"",
+     "unread": true,
+     "subject": "Mira mentioned you"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "social",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Snapgrid",
+      "email": "updates@snapgrid.example"
+     },
+     "ago": 420,
+     "text": "Theo Lindqvist shared 24 new photos with you in \"Lake weekend\".",
+     "unread": true,
+     "subject": "24 new photos in \"Lake weekend\""
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "social",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Circlet",
+      "email": "notify@circlet.example"
+     },
+     "ago": 4320,
+     "text": "You have 3 new followers this week.",
+     "subject": "Your week on Circlet"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "social",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Snapgrid",
+      "email": "updates@snapgrid.example"
+     },
+     "ago": 7200,
+     "text": "Your memories from one year ago are ready to view.",
+     "subject": "Memories from one year ago"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Pebble & Pine",
+      "email": "hello@pebbleandpine.example"
+     },
+     "ago": 240,
+     "text": "Autumn sale: 30% off planters this week only.",
+     "html": "<div style=\"text-align:center\"><img src=\"https://img.pebbleandpine.example/sale.jpg\" alt=\"Autumn sale\"><h1 style=\"color:#2f5d50\">Autumn sale: 30% off planters</h1><p><a href=\"https://pebbleandpine.example/sale\">Shop the sale</a></p></div>",
+     "unread": true,
+     "unsubscribe": "https://pebbleandpine.example/unsubscribe?u=demo",
+     "subject": "Autumn sale: 30% off planters"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "The Weekly Byte",
+      "email": "digest@weeklybyte.example"
+     },
+     "ago": 1320,
+     "text": "Five things worth reading this week: why small tools win, a gentle guide to IMAP, typography on tiny screens.",
+     "html": "<div style=\"font-family:Georgia,serif;max-width:600px;margin:auto\"><img src=\"https://cdn.weeklybyte.example/banner.png\" width=\"600\" alt=\"The Weekly Byte\"><h1>Five things worth reading this week</h1><p>Hello reader, here is what caught our eye.</p><ol><li><a href=\"https://weeklybyte.example/a/1\">Why small tools win</a></li><li><a href=\"https://weeklybyte.example/a/2\">A gentle guide to IMAP</a></li><li><a href=\"https://weeklybyte.example/a/3\">Typography on tiny screens</a></li></ol><img src=\"https://track.weeklybyte.example/open.gif\" width=\"1\" height=\"1\"><p style=\"background:url(https://cdn.weeklybyte.example/bg.png)\">See you next week.</p></div>",
+     "unread": true,
+     "unsubscribe": "https://weeklybyte.example/unsubscribe?u=demo",
+     "subject": "The Weekly Byte: five things worth reading"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Bean Lab",
+      "email": "orders@beanlab.example"
+     },
+     "ago": 2880,
+     "text": "New harvest just landed: try our Kenyan single origin with free shipping.",
+     "unread": true,
+     "subject": "New harvest just landed"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Paper Lantern Books",
+      "email": "store@paperlantern.example"
+     },
+     "ago": 5760,
+     "text": "Members get double points on all poetry this month.",
+     "subject": "Double points on poetry"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Pebble & Pine",
+      "email": "hello@pebbleandpine.example"
+     },
+     "ago": 11520,
+     "text": "Your cart misses you: the ceramic watering can is back in stock.",
+     "subject": "Still thinking about it?"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Kestrel Bank",
+      "email": "alerts@kestrel-bank.example"
+     },
+     "ago": 80,
+     "text": "A payment of $26.50 to Bean Lab was approved on your card ending 4417.",
+     "unread": true,
+     "subject": "Payment approved"
+    }
+   ],
+   "important": true
+  },
+  {
+   "account": "account_1",
+   "category": "updates",
+   "labels": [
+    "inbox",
+    "Travel"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Skyway Air",
+      "email": "no-reply@skyway-air.example"
+     },
+     "ago": 720,
+     "text": "Check-in is open for flight SK 214 to Lisbon. Boarding starts at 07:35.",
+     "unread": true,
+     "subject": "Check-in is open: SK 214 to Lisbon"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Nimbus Drive",
+      "email": "no-reply@nimbusdrive.example"
+     },
+     "ago": 2880,
+     "text": "You are using 82% of your Nimbus Drive storage.",
+     "subject": "Storage almost full"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Planwise",
+      "email": "reminders@planwise.example"
+     },
+     "ago": 4320,
+     "text": "Reminder: dentist appointment tomorrow at 14:30.",
+     "subject": "Reminder: dentist tomorrow"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "forums",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Rust Users Forum",
+      "email": "forum@rustusers.example"
+     },
+     "ago": 600,
+     "text": "New reply in \"Parsing IMAP literals without tears\": have you tried reading the length first?",
+     "unread": true,
+     "subject": "Parsing IMAP literals without tears"
+    },
+    {
+     "from": {
+      "name": "Rust Users Forum",
+      "email": "forum@rustusers.example"
+     },
+     "ago": 360,
+     "text": "Another reply: a small state machine handled it well for me.",
+     "unread": true
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "forums",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "City Garden Club",
+      "email": "list@citygarden.example"
+     },
+     "ago": 2880,
+     "text": "Saturday work day: we are planting bulbs in the north beds. Gloves provided.",
+     "subject": "Saturday work day"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "",
+   "labels": [
+    "sent"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 540,
+     "text": "Hi Jun, here is the recipe you asked for. Let me know how it turns out!",
+     "to": [
+      {
+       "name": "Jun Takeda",
+       "email": "jun@takeda-family.example"
+      }
+     ],
+     "subject": "That recipe"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "",
+   "labels": [
+    "drafts"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex.isla.demo@gmail.com"
+     },
+     "ago": 840,
+     "text": "Dear landlord, I wanted to ask about the heating in the",
+     "to": [
+      {
+       "name": "",
+       "email": "office@riverside-homes.example"
+      }
+     ],
+     "subject": "Heating in the apartment"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "Receipts"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Bean Lab",
+      "email": "orders@beanlab.example"
+     },
+     "ago": 28800,
+     "text": "Order #BL-19980 delivered. Enjoy your coffee!",
+     "subject": "Order #BL-19980 delivered"
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "primary",
+   "labels": [
+    "Travel"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Skyway Air",
+      "email": "no-reply@skyway-air.example"
+     },
+     "ago": 57600,
+     "text": "Your trip to Lisbon is booked. Confirmation code QX7RT2.",
+     "subject": "Trip confirmation QX7RT2",
+     "starred": true
+    }
+   ]
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [],
+   "messages": [
+    {
+     "from": {
+      "name": "Prize Center",
+      "email": "winner@prize-center.example"
+     },
+     "ago": 660,
+     "text": "Congratulations!!! You have been selected to receive a free cruise. Click now.",
+     "unread": true,
+     "subject": "You WON a free cruise!!!"
+    }
+   ],
+   "spam": true
+  },
+  {
+   "account": "account_1",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Pebble & Pine",
+      "email": "hello@pebbleandpine.example"
+     },
+     "ago": 12960,
+     "text": "Last chance: spring bulbs at half price.",
+     "subject": "Spring bulbs at half price"
+    }
+   ],
+   "trash": true
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Projects"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Pia Brandt",
+      "email": "pia.brandt@lumen-studio.example"
+     },
+     "ago": 2880,
+     "text": "Kicking off the Harbor rebrand. Draft moodboard attached, feedback by Wednesday please.",
+     "attachments": [
+      {
+       "name": "moodboard.png",
+       "mime": "image/png",
+       "size": 924011
+      }
+     ],
+     "to": [
+      {
+       "name": "Alex Morgan",
+       "email": "alex@lumen-studio.example"
+      },
+      {
+       "name": "Omar Haddad",
+       "email": "omar@lumen-studio.example"
+      }
+     ],
+     "subject": "Harbor rebrand kickoff"
+    },
+    {
+     "from": {
+      "name": "Omar Haddad",
+      "email": "omar@lumen-studio.example"
+     },
+     "ago": 2760,
+     "text": "Love the palette. The serif feels a bit heavy in the headings though.",
+     "to": [
+      {
+       "name": "Pia Brandt",
+       "email": "pia.brandt@lumen-studio.example"
+      },
+      {
+       "name": "Alex Morgan",
+       "email": "alex@lumen-studio.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex@lumen-studio.example"
+     },
+     "ago": 2400,
+     "text": "Agreed with Omar. Could we try the lighter cut at 600?",
+     "to": [
+      {
+       "name": "Pia Brandt",
+       "email": "pia.brandt@lumen-studio.example"
+      },
+      {
+       "name": "Omar Haddad",
+       "email": "omar@lumen-studio.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Pia Brandt",
+      "email": "pia.brandt@lumen-studio.example"
+     },
+     "ago": 1800,
+     "text": "Updated version in the shared folder.",
+     "to": [
+      {
+       "name": "Alex Morgan",
+       "email": "alex@lumen-studio.example"
+      },
+      {
+       "name": "Omar Haddad",
+       "email": "omar@lumen-studio.example"
+      }
+     ]
+    },
+    {
+     "from": {
+      "name": "Kofi Mensah",
+      "email": "kofi@lumen-studio.example"
+     },
+     "ago": 300,
+     "text": "Client call moved to 15:00 tomorrow, I'll share the new deck before that.",
+     "to": [
+      {
+       "name": "Pia Brandt",
+       "email": "pia.brandt@lumen-studio.example"
+      },
+      {
+       "name": "Alex Morgan",
+       "email": "alex@lumen-studio.example"
+      },
+      {
+       "name": "Omar Haddad",
+       "email": "omar@lumen-studio.example"
+      }
+     ],
+     "unread": true
+    }
+   ],
+   "important": true
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Clients/Harbor"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Lena Varga",
+      "email": "lena.varga@harbor-goods.example"
+     },
+     "ago": 180,
+     "text": "Hi Alex, the board approved the budget. Could you send the revised timeline by Friday?",
+     "unread": true,
+     "starred": true,
+     "to": [
+      {
+       "name": "Alex Morgan",
+       "email": "alex@lumen-studio.example"
+      }
+     ],
+     "subject": "Budget approved"
+    }
+   ],
+   "important": true
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Hiring"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Ivy Chen",
+      "email": "ivy.chen@recruit-mail.example"
+     },
+     "ago": 1680,
+     "text": "Three candidates for the designer role are ready for interviews. CVs attached.",
+     "attachments": [
+      {
+       "name": "candidates.pdf",
+       "mime": "application/pdf",
+       "size": 210554
+      }
+     ],
+     "subject": "Designer candidates"
+    },
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex@lumen-studio.example"
+     },
+     "ago": 1560,
+     "text": "Thanks Ivy, let's schedule them for next Tuesday.",
+     "to": [
+      {
+       "name": "Ivy Chen",
+       "email": "ivy.chen@recruit-mail.example"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Omar Haddad",
+      "email": "omar@lumen-studio.example"
+     },
+     "ago": 55,
+     "text": "Lunch at the noodle place?",
+     "unread": true,
+     "subject": "Lunch?"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "inbox",
+    "Clients/Harbor"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Nils Berg",
+      "email": "nils.berg@harbor-goods.example"
+     },
+     "ago": 5760,
+     "text": "Attaching the signed contract for our files.",
+     "attachments": [
+      {
+       "name": "contract-signed.pdf",
+       "mime": "application/pdf",
+       "size": 120400
+      }
+     ],
+     "subject": "Signed contract"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Codehaven",
+      "email": "notifications@codehaven.example"
+     },
+     "ago": 120,
+     "text": "[lumen/site] Pull request #128 \"Fix header spacing\" was merged by Kofi Mensah.",
+     "unread": true,
+     "subject": "[lumen/site] PR #128 merged"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Codehaven",
+      "email": "notifications@codehaven.example"
+     },
+     "ago": 540,
+     "text": "[lumen/site] Build failed on main: 2 tests failed in layout.spec.",
+     "subject": "[lumen/site] Build failed on main"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "updates",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Planwise",
+      "email": "reminders@planwise.example"
+     },
+     "ago": 1200,
+     "text": "Planwise: weekly review at 10:00 on Monday.",
+     "subject": "Weekly review"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "forums",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Rust Users Forum",
+      "email": "forum@rustusers.example"
+     },
+     "ago": 4320,
+     "text": "Weekly digest: 14 new topics in Design Systems.",
+     "subject": "Design Systems weekly digest"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "social",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Circlet",
+      "email": "notify@circlet.example"
+     },
+     "ago": 360,
+     "text": "Pia Brandt endorsed you for Typography.",
+     "unread": true,
+     "subject": "New endorsement"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "promotions",
+   "labels": [
+    "inbox"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "The Weekly Byte",
+      "email": "digest@weeklybyte.example"
+     },
+     "ago": 2880,
+     "text": "The Weekly Byte, team edition: tooling picks for studios.",
+     "html": "<div style=\"font-family:Georgia,serif;max-width:600px;margin:auto\"><img src=\"https://cdn.weeklybyte.example/banner.png\" width=\"600\" alt=\"The Weekly Byte\"><h1>Five things worth reading this week</h1><p>Hello reader, here is what caught our eye.</p><ol><li><a href=\"https://weeklybyte.example/a/1\">Why small tools win</a></li><li><a href=\"https://weeklybyte.example/a/2\">A gentle guide to IMAP</a></li><li><a href=\"https://weeklybyte.example/a/3\">Typography on tiny screens</a></li></ol><img src=\"https://track.weeklybyte.example/open.gif\" width=\"1\" height=\"1\"><p style=\"background:url(https://cdn.weeklybyte.example/bg.png)\">See you next week.</p></div>",
+     "subject": "The Weekly Byte: team edition"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "",
+   "labels": [
+    "sent",
+    "Projects"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Alex Morgan",
+      "email": "alex@lumen-studio.example"
+     },
+     "ago": 4320,
+     "text": "Sharing the final assets for the Harbor launch.",
+     "to": [
+      {
+       "name": "Lena Varga",
+       "email": "lena.varga@harbor-goods.example"
+      },
+      {
+       "name": "Nils Berg",
+       "email": "nils.berg@harbor-goods.example"
+      }
+     ],
+     "subject": "Harbor launch assets"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "primary",
+   "labels": [
+    "Projects"
+   ],
+   "messages": [
+    {
+     "from": {
+      "name": "Pia Brandt",
+      "email": "pia.brandt@lumen-studio.example"
+     },
+     "ago": 43200,
+     "text": "Archive of the old brand guidelines, for reference.",
+     "subject": "Old brand guidelines"
+    }
+   ]
+  },
+  {
+   "account": "account_2",
+   "category": "promotions",
+   "labels": [],
+   "messages": [
+    {
+     "from": {
+      "name": "Crypto Boost",
+      "email": "vip@cryptoboost.example"
+     },
+     "ago": 120,
+     "text": "Guaranteed 900% returns. Reply with your wallet phrase.",
+     "unread": true,
+     "subject": "Exclusive investment opportunity"
+    }
+   ],
+   "spam": true
+  }
+ ]
+}

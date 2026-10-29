@@ -8,7 +8,7 @@
 # entries).
 parse_start_args() {
   start_config="" start_logins=0 start_spotify=0 start_extra=()
-  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0 start_qml_debug=""
+  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0 start_real_mail=0 start_qml_debug=""
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
@@ -17,6 +17,7 @@ parse_start_args() {
     --with-audio) start_with_audio=1 start_with_fakes=1 ;;
     --slow-cpu) start_with_slow_cpu=1 ;;
     --with-real-paseo) start_real_paseo=1 ;;
+    --with-real-mail) start_real_mail=1 ;;
     --with-spotify-login)
       start_spotify=1
       start_extra+=("ISLA_SPOTIFY_NO_REFRESH=1")
@@ -45,7 +46,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--devtools PORT] [--qml-debug PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--with-real-mail] [--devtools PORT] [--qml-debug PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }
@@ -120,6 +121,9 @@ write_env() {
   # The Paseo daemon listens on loopback, which the sandbox shares: only
   # --with-real-paseo lets the glance reach it (and answer real agents).
   [ "$start_real_paseo" = 1 ] || printf '%s\0' "ISLA_PASEO_FAKE=1"
+  # Mail never reaches a real mailbox from the sandbox: the helper answers
+  # from its fixture (ISLA_MAIL_FAKE=1) unless --with-real-mail.
+  [ "$start_real_mail" = 1 ] || printf '%s\0' "ISLA_MAIL_FAKE=1"
   # libdbus, sd-bus, GDBus, Qt D-Bus and zbus take the system bus from
   # this variable: the fakes' bus, or without them a dead socket, so
   # nothing the sandbox runs (Quickshell's PowerProfiles, UPower and BlueZ,

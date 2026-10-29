@@ -260,4 +260,7 @@ QtObject {
     readonly property string zoomOut: String.fromCodePoint(0xF0A62)
     readonly property string repeat: String.fromCodePoint(0xF0456)
     readonly property string trashCanOutline: String.fromCodePoint(0xF0A7A)
+    // Mail (apps/mail): the app, its Home button, banners and settings
+    // section (nf-md-email).
+    readonly property string mail: String.fromCodePoint(0xF01EE)
 }

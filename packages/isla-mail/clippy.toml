@@ -1,0 +1,2 @@
+# Clippy settings for isla-mail, part of the quality gates (AGENTS.md).
+too-many-lines-threshold = 60

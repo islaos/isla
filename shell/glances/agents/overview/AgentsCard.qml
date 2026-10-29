@@ -8,6 +8,7 @@ import qs.glances.parts
 import qs.services.paseo
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // 520 wide, at most 540 tall (the list scrolls), padding 14 12 12. The
 // head ("Agents" and the summary), then the sections of
@@ -113,6 +114,8 @@ GlanceCard {
                     }
                 }
             }
+
+            EdgeScroll {}
         }
 
         Rectangle {

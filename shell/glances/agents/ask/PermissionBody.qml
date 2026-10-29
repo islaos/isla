@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.glances.parts
 import qs.services.state
+import qs.ui.scroll
 
 // The subject in a raised block (radius 16, mono 12 for a command, a
 // path or a URL; a plan's text scrolls past 220 px), the reason (12.5
@@ -54,6 +55,8 @@ Column {
                 color: Theme.ink
                 text: body.prompt.kind === "plan" ? body.prompt.plan : body.prompt.kind === "command" ? "$ " + body.prompt.detail : body.prompt.detail
             }
+
+            EdgeScroll {}
         }
     }
 

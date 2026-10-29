@@ -29,8 +29,6 @@ html.isla-client .c-texty_autocomplete__body {
   max-height: 232px !important;
   border: 0 !important;
   background: transparent !important;
-  scrollbar-width: thin;
-  scrollbar-color: var(--isla-fill-hover) transparent;
 }
 
 html.isla-client .c-texty_autocomplete__results {

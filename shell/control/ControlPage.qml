@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // HANDOFF "Card on the island": padding 16 top, 12 sides and bottom,
 // sections 12 apart. The head stays put; the groups under it scroll once
@@ -85,5 +86,7 @@ Item {
             width: flick.width
             spacing: 12
         }
+
+        EdgeScroll {}
     }
 }

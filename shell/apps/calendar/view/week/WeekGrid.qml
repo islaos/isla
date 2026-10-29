@@ -5,6 +5,7 @@ import QtQuick
 import qs.apps.calendar
 import qs.services.state
 import qs.services.system
+import qs.ui.scroll
 import "week-layout.js" as Layout
 import "../calendar-days.js" as Days
 
@@ -167,6 +168,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Connections {

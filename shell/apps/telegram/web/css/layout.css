@@ -48,8 +48,3 @@ html {
 #MiddleColumn .Composer .Button.send {
   border-radius: 20px !important;
 }
-
-/* Thin scroll bars in the island's fill. */
-* {
-  scrollbar-color: var(--isla-fill-hover) transparent;
-}

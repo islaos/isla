@@ -5,6 +5,7 @@ import QtQuick
 import qs.control.parts
 import qs.services.guide
 import qs.services.state
+import qs.ui.scroll
 
 // HANDOFF "Slice 15": 240 wide (the app sets it), padding 8, radius 16,
 // `raised`; the title row is the Close round button and "Settings" 15
@@ -106,5 +107,7 @@ Rectangle {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 }

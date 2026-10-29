@@ -128,12 +128,6 @@ body {
   --card-border-default: var(--isla-line) !important;
   --user-profile-border: var(--isla-line) !important;
   --user-profile-toolbar-border: transparent !important;
-  --scrollbar-auto-thumb: var(--isla-fill-hover) !important;
-  --scrollbar-auto-track: transparent !important;
-  --scrollbar-auto-scrollbar-color-thumb: var(--isla-fill-hover) !important;
-  --scrollbar-auto-scrollbar-color-track: transparent !important;
-  --scrollbar-thin-thumb: var(--isla-fill-hover) !important;
-  --scrollbar-thin-track: transparent !important;
 
   /* Accent: the theme's accent replaces Discord's blurple, as text and
    * glyphs (links, mentions, the brand icon) and as fills (the primary

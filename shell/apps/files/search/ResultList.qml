@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services.state
 import qs.ui.motion
+import qs.ui.scroll
 
 ListView {
     id: list
@@ -35,4 +36,6 @@ ListView {
         color: Theme.inkFaint
         renderType: Theme.textRendering
     }
+
+    EdgeScroll {}
 }

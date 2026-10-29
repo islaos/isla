@@ -31,7 +31,7 @@ list order is the cascade:
 |`client/`|the client's frame: top bar, tab rail, sidebar card, Activity, the switcher, the thread sheet, the island's own parts, the status menu|
 |`conversation/`|the conversation pane: header, messages, composer|
 |`calls/`|huddles inside the page|
-|`system/focus.css`, `system/motion.css`|last: one focus ring and thin scrollbars, then every transition and the overlay enter and exit motion|
+|`system/focus.css`, `system/motion.css`|last: one focus ring and Slack's own scroll bars hidden until hovered (the native ones are the shared `/apps/web/js/scrollbars.js`), then every transition and the overlay enter and exit motion|
 
 Rules use only the custom properties of `system/tokens.css`, never raw
 colors: the theme's tokens (`--isla-sheet`, `--isla-raised`,

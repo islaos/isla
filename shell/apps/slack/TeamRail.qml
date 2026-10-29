@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Slack view's workspace rail: one button per signed-in workspace (Slack.teams), a click switches.
 import QtQuick
 import qs.ui
+import qs.ui.scroll
 
 Reveal {
     id: rail
@@ -48,5 +49,7 @@ Reveal {
                     Slack.view.forceActiveFocus();
             }
         }
+
+        EdgeScroll {}
     }
 }

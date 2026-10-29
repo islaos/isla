@@ -6,6 +6,7 @@ import qs.control.parts
 import qs.control.states
 import qs.services.state
 import qs.services.wallhaven
+import qs.ui.scroll
 
 // The concept's `wallhaven` scene: 4 columns 8 apart, tiles 16:9, two rows
 // in view; the grid scrolls past them and asks for the next page when its
@@ -94,6 +95,10 @@ Item {
                 onPicked: results.picked(cell.wallpaper)
                 onApplied: results.applied(cell.index)
             }
+        }
+
+        EdgeScroll {
+            edge: results
         }
     }
 

@@ -1,17 +1,11 @@
 /* The profile's edit modals (Edit About me, Edit contact info): the form pane's insets and the date field. */
 
-/* Slack's form pane runs edge to edge between two hairlines with its own
- * scrollbar arrows; here it takes the modal's 24px sides, 20 above and 4
- * under (the footer brings its own 16), no hairlines, a thin scrollbar. */
+/* Slack's form pane runs edge to edge between two hairlines; here it takes
+ * the modal's 24px sides, 20 above and 4 under (the footer brings its own
+ * 16) and no hairlines. Its scroll bar is the shared hover one. */
 html.isla-client .p-edit_profile_section_form_pane__modal-content {
   padding: 20px 24px 4px !important;
   border: 0 !important;
-  scrollbar-width: thin;
-  scrollbar-color: var(--isla-fill-hover) transparent;
-}
-
-html.isla-client .p-edit_profile_section_form_pane__modal-content::-webkit-scrollbar-button {
-  display: none;
 }
 
 html.isla-client .p-edit_profile_section_form_pane__modal-content .c-sk-modal_content_section {

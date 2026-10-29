@@ -3,6 +3,7 @@ import QtQuick
 import qs.glances.notes.spacing
 import qs.services.notes
 import qs.services.state
+import qs.ui.scroll
 
 // HANDOFF "Beyond Noctalia", Scratchpad. A plain TextEdit, so what is
 // typed or pasted is what the file holds, byte for byte (tabs, leading
@@ -136,6 +137,8 @@ Rectangle {
                 text: " "
             }
         }
+
+        EdgeScroll {}
     }
 
     MouseArea {

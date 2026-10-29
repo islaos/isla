@@ -6,6 +6,7 @@ import qs.apps.mail
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.ui.scroll
 import "box-items.js" as Items
 import "../kit/glyphs.js" as G
 
@@ -89,6 +90,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Column {

@@ -4,6 +4,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.picker
 import qs.services.state
+import qs.ui.scroll
 
 Item {
     id: textBody
@@ -69,6 +70,8 @@ Item {
             color: Theme.inkFaint
             renderType: Theme.textRendering
         }
+
+        EdgeScroll {}
     }
 
     PickSpinner {

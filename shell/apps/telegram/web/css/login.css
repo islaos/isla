@@ -12,7 +12,10 @@
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  scrollbar-width: none;
+}
+
+[id^="auth-"][id$="-form"]::-webkit-scrollbar {
+  display: none;
 }
 
 /* The card is taller than the pill: scaled down to fit, as WhatsApp's. */

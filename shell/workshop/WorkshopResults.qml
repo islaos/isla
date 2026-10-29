@@ -6,6 +6,7 @@ import qs.control.parts
 import qs.control.states
 import qs.services.state
 import qs.services.workshop
+import qs.ui.scroll
 
 // Wallhaven's results (4 columns 8 apart, tiles 16:9, two rows in view,
 // the next page asked for as the last row comes into view; GridView: only
@@ -81,6 +82,10 @@ Item {
                 onPicked: results.picked(cell.item)
                 onApplied: results.applied(cell.index)
             }
+        }
+
+        EdgeScroll {
+            edge: results
         }
     }
 

@@ -7,6 +7,7 @@ import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // The shelf (concept 6) as the Desk's right panel: files collected from
 // anywhere, kept by the core until cleared. Move or copy them all into the
@@ -198,6 +199,8 @@ Rectangle {
                 onClicked: Files.shelfRemove([row.item.path])
             }
         }
+
+        EdgeScroll {}
     }
 
     Column {

@@ -7,6 +7,7 @@ import qs.apps.calendar.compose.form
 import qs.apps.calendar.compose.kit
 import qs.services.state
 import qs.services.system
+import qs.ui.scroll
 import "draft.js" as Draft
 import "targets.js" as Targets
 import "glyphs.js" as G
@@ -180,6 +181,8 @@ FocusScope {
             width: flick.width - 12
             form: form
         }
+
+        EdgeScroll {}
     }
     Column {
         id: foot

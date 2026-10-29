@@ -30,7 +30,7 @@ WebApp {
     pageState: `window.__islaFolded = ${IslaState.whatsappFolded};`
     // Demo mode's blur (html.isla-demo) last, so it wins the cascade.
     styles: ["css/palette.css", "css/layout.css", "css/header.css", "css/recents.css", "css/switcher.css", "css/login.css", "css/demo.css"]
-    scripts: ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "js/reply.js", "/apps/web/js/zoom.js", "js/start.js"]
+    scripts: ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "js/reply.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/start.js"]
     zoom: IslaState.whatsappZoom
     // Calls and voice notes need the microphone and camera.
     permissions: [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite]

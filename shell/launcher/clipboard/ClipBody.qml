@@ -7,6 +7,7 @@ import qs.launcher.parts
 import qs.services.clipboard
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // HANDOFF slice 11: rows 56 high, 4 apart, radius 16, the selected one on
 // `fill`; six show, the rest scroll. Footer, 12 below: "Clear history"
@@ -172,6 +173,8 @@ LauncherBody {
                 body.activate();
             }
         }
+
+        EdgeScroll {}
     }
 
     Note {

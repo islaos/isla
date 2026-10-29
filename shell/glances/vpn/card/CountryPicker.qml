@@ -5,6 +5,7 @@ import QtQuick
 import qs.glances.parts
 import qs.services.state
 import qs.services.vpn
+import qs.ui.scroll
 
 // The field, 8 apart, then the list box: fill, radius 22, padding 6, six
 // 36 px rows tall whatever the matches (the card keeps its height while
@@ -127,6 +128,8 @@ Column {
                 current: index === picker.cursor
                 onPicked: picker.pick(index)
             }
+
+            EdgeScroll {}
         }
 
         Label {

@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // The reply to `notification` (one with a NotificationCenter.replyTarget),
 // sent through NotificationCenter.reply. One line that grows to
@@ -136,6 +137,8 @@ Item {
                 renderType: Theme.textRendering
             }
         }
+
+        EdgeScroll {}
     }
 
     Text {

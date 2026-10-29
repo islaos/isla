@@ -1,9 +1,21 @@
-/* Focus and scrollbars: one accent ring for keyboard focus, thin ink scrollbars. */
+/* Focus and scrollbars: one accent ring for keyboard focus, scrollbars hidden until the pointer is on their edge. */
 
-/* Scrollbars: thin ink. */
+/* Scrollbars: Slack draws its own (a track beside each scroller, the bar
+ * inside it). Like every bar in the island (shell/ui/scroll), it stays
+ * hidden until the pointer is on its track or drags it; the native bars
+ * are /apps/web/js/scrollbars.js's. */
 html.isla-client .c-scrollbar__bar {
-  background: var(--isla-fill-hover) !important;
+  background: var(--isla-ink-faint) !important;
   border-radius: 4px !important;
+  opacity: 0 !important;
+  transition: opacity 300ms var(--isla-out-cubic) !important;
+}
+
+html.isla-client .c-scrollbar__track:hover .c-scrollbar__bar,
+html.isla-client .c-scrollbar__bar:active,
+html.isla-client .c-scrollbar__bar--dragging {
+  opacity: 1 !important;
+  transition-duration: 120ms !important;
 }
 
 /* --- Focus -----------------------------------------------------------------

@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import qs.pill
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // The island as the screen share picker (SharePicker has the request).
 // Screens as live thumbnails, the open windows in two columns, a region,
@@ -229,6 +230,8 @@ Activity {
                     onShared: view.share()
                 }
             }
+
+            EdgeScroll {}
         }
     }
 

@@ -10,6 +10,7 @@ import qs.services.desktop
 import qs.services.launcher
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // Before anything is typed only apps with a window are listed (the
 // launcher doubles as a switcher). Results are 52 high, 4 apart, radius
@@ -189,6 +190,8 @@ LauncherBody {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Note {

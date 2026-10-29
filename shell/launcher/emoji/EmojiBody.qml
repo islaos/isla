@@ -7,6 +7,7 @@ import qs.services.clipboard
 import qs.services.launcher
 import qs.services.state
 import qs.ui.motion
+import qs.ui.scroll
 
 // HANDOFF slice 12: 8 columns, gap 8, cells 60 high, radius 16, `raised`,
 // the emoji 28; the selected cell has a 2 px accent ring inside. Footer:
@@ -112,6 +113,10 @@ LauncherBody {
                     body.activate(false);
                 }
             }
+        }
+
+        EdgeScroll {
+            edge: body
         }
     }
 

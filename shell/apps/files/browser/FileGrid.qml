@@ -5,6 +5,7 @@ import QtQuick
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
+import qs.ui.scroll
 
 // The Desk's grid: thumbnail tiles (FileThumb asks the core for thumbnails
 // of images, videos and PDFs as tiles scroll into view) with the name under
@@ -177,6 +178,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Connections {

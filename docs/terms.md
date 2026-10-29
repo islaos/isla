@@ -106,7 +106,7 @@ not "Pin Expanded Pill"), except the product names.
 |Lyrics are unavailable|Spotify's lyrics view when Isla.Playback did not load: "Isla's playback module didn't load."|
 |Home, Playlists, Albums, Artists, Liked, Recent, Queue|Spotify's library tabs; their lists are headed "Your playlists", "Your albums", "Artists you follow"|
 |Recently added, Your order, A to Z|a Spotify list's sort control (Liked Songs and Your albums: Recently added or A to Z; Your playlists: Your order or A to Z; Artists you follow: A to Z only); "Sorting, 1,250 of 5,000" while A to Z loads the whole list|
-|fast-scroll bar, index bubble|a long list's draggable bar and the bubble beside it while dragging: the letter (A to Z, digits and symbols under "#"), the month added ("Mar 2024"), or the position ("1,240")|
+|scroll bar, fast-scroll bar, index bubble|every scrolling pane's bar on its right edge, hidden until the pointer is on that edge (EdgeScroll in the island, `/apps/web/js/scrollbars.js` in the web apps); on Spotify's long lists it is the fast-scroll bar, with the bubble beside it while dragging: the letter (A to Z, digits and symbols under "#"), the month added ("Mar 2024"), or the position ("1,240")|
 
 ## Control center
 

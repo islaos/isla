@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files.print.lists
 import qs.apps.files.print.options
+import qs.ui.scroll
 
 Flickable {
     id: body
@@ -67,4 +68,6 @@ Flickable {
             height: 4
         }
     }
+
+    EdgeScroll {}
 }

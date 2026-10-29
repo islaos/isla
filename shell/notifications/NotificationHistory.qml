@@ -5,6 +5,7 @@ import QtQuick
 import qs.services.island
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // The last notifications, newest first, inside the panel. The header row
 // opens the notifications screen (Pending and today's history, on this
@@ -258,5 +259,7 @@ Item {
                 onClicked: NotificationCenter.dismiss(row.n)
             }
         }
+
+        EdgeScroll {}
     }
 }

@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.wallpaper.shader
 import qs.wallpaper.video
+import qs.ui.scroll
 import "find.js" as Find
 
 // HANDOFF "Slice 9": 3 columns 8 apart, two rows tall (GridView: only the
@@ -156,4 +157,6 @@ GridView {
             }
         }
     }
+
+    EdgeScroll {}
 }

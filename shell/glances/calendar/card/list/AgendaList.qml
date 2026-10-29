@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Agenda card's list box: the rounded fill holding today and tomorrow; only it scrolls, with edge fades while it does.
 import QtQuick
 import qs.services.state
+import qs.ui.scroll
 import "../../widgets/fmt.js" as Fmt
 
 // Fill, radius 22, padding 6. `items` is the card model's flat list
@@ -107,6 +108,8 @@ Rectangle {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Rectangle {

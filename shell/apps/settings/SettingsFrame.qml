@@ -6,6 +6,7 @@ import qs.control.parts
 import qs.panel.hub
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // HANDOFF "Slice 15": the sidebar 240 wide at 12 in; main padding 24 32,
 // the heading 24 bold on a 32 line, 20 above the page, pages at most 640
@@ -148,6 +149,10 @@ FocusScope {
                 pages: frame.pages.map
                 section: frame.app.section
                 shown: frame.app.shown
+            }
+
+            EdgeScroll {
+                edge: main
             }
         }
 

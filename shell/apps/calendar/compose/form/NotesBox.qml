@@ -1,6 +1,7 @@
 // The form's description box: 70 px, radius 14, 13 px text, scrolls when longer.
 import QtQuick
 import qs.services.state
+import qs.ui.scroll
 
 Rectangle {
     id: box
@@ -63,6 +64,8 @@ Rectangle {
                 renderType: Theme.textRendering
             }
         }
+
+        EdgeScroll {}
     }
     MouseArea {
         anchors.fill: parent

@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Widgets
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // A tray app's menu drawn by the island instead of the toolkit, so every
 // app's menu looks the same: an inset card of rows in the pill's black,
@@ -129,6 +130,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     component MenuRow: Item {

@@ -8,7 +8,10 @@
   zoom: 0.8;
   height: 125% !important; /* 1 / zoom: fill the pill again */
   padding-top: 24px !important;
-  scrollbar-width: none;
+}
+
+#app div:has(> div > div > div > span[data-testid="wa-wordmark"])::-webkit-scrollbar {
+  display: none;
 }
 
 /* WhatsApp branding row above the card: the island already says where we

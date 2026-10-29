@@ -142,6 +142,7 @@ WebApp {
         "js/sync.js",
         "js/keys.js",
         "/apps/web/js/zoom.js",
+        "/apps/web/js/scrollbars.js",
         "js/start.js"
     ]
     zoom: IslaState.slackZoom

@@ -5,6 +5,7 @@ import qs.apps.files.picker
 import qs.apps.files.scan
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 Item {
     id: settings
@@ -78,6 +79,8 @@ Item {
                 onNameEscaped: settings.nameEscaped()
             }
         }
+
+        EdgeScroll {}
     }
 
     Row {

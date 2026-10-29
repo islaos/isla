@@ -4,6 +4,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.ui.scroll
 
 // Rows are plain objects:
 //   { text, dot, glyph, tag, checked, hint, enabled, danger, action }
@@ -138,5 +139,7 @@ Rectangle {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 }

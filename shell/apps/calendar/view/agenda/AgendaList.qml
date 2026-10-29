@@ -8,6 +8,7 @@ import qs.apps.calendar.view.rows
 import qs.services.state
 import qs.services.system
 import qs.ui.motion
+import qs.ui.scroll
 import "agenda-items.js" as Items
 import "../calendar-days.js" as Days
 
@@ -252,4 +253,6 @@ ListView {
     }
 
     Component.onCompleted: rebuild(false)
+
+    EdgeScroll {}
 }

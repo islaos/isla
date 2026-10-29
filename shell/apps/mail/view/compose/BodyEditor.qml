@@ -1,6 +1,7 @@
 // The composer's plain text body: a growing text area (96 to 240 px, then it scrolls) with a placeholder; Ctrl+Enter sends.
 import QtQuick
 import qs.services.state
+import qs.ui.scroll
 
 Flickable {
     id: editor
@@ -62,4 +63,6 @@ Flickable {
             renderType: Theme.textRendering
         }
     }
+
+    EdgeScroll {}
 }

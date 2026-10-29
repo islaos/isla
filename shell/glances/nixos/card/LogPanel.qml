@@ -3,6 +3,7 @@ import QtQuick
 import qs.control.parts as Control
 import qs.services.nixos
 import qs.services.state
+import qs.ui.scroll
 
 // 208 tall (12 lines of 11 px monospace), radius 14, `input`, padding 8
 // 12. The text is SwitchLog's, plain and cleaned, set only when the file
@@ -101,6 +102,8 @@ Rectangle {
                     panel.apply();
             }
         }
+
+        EdgeScroll {}
     }
 
     Rectangle {

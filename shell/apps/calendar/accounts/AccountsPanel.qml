@@ -8,6 +8,7 @@ import qs.ui
 import qs.apps.calendar
 import qs.apps.calendar.accounts.panel
 import qs.apps.calendar.accounts.sheet
+import qs.ui.scroll
 import "accounts.js" as Rules
 
 // Two homes: the app's "calendars" popover (`view` set, 360 wide, its own
@@ -235,6 +236,8 @@ FocusScope {
                     onSetDefault: id => panel.setDefault(id)
                 }
             }
+
+            EdgeScroll {}
         }
     }
 

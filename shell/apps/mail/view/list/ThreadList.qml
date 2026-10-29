@@ -6,6 +6,7 @@ import qs.apps.mail
 import qs.apps.mail.view.kit
 import qs.services.state
 import qs.services.system
+import qs.ui.scroll
 import "list-sync.js" as Sync
 
 ListView {
@@ -44,6 +45,8 @@ ListView {
     onCurrentIndexChanged: if (currentIndex >= 0)
         positionViewAtIndex(currentIndex, ListView.Contain)
     Component.onCompleted: syncRows()
+
+    EdgeScroll {}
 
     Connections {
         target: MailStore

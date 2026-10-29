@@ -8,6 +8,7 @@ import qs.apps.mail.view.compose
 import qs.apps.mail.view.kit
 import qs.services.state
 import qs.services.system
+import qs.ui.scroll
 import "../kit/glyphs.js" as G
 import "../list/list-sync.js" as Sync
 
@@ -180,6 +181,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Loader {

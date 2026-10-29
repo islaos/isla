@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Pdf
 import qs.apps.files
 import qs.services.state
+import qs.ui.scroll
 
 Item {
     id: pdfBody
@@ -77,6 +78,8 @@ Item {
                 sourceSize.width: Math.round(width * 1.5)
             }
         }
+
+        EdgeScroll {}
     }
 
     Loader {

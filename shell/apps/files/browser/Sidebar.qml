@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.services.state
+import qs.ui.scroll
 
 // The Desk's places column: Home and Recent, the user folders and the
 // bookmarks (GTK's; right click one to remove it), drives and mounts
@@ -152,6 +153,8 @@ Rectangle {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Column {

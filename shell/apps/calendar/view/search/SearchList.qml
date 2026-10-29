@@ -7,6 +7,7 @@ import qs.apps.calendar.view.rows
 import qs.services.state
 import qs.services.system
 import qs.ui.motion
+import qs.ui.scroll
 import "search-marks.js" as Marks
 import "../kit/glyphs.js" as G
 
@@ -113,5 +114,7 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 }

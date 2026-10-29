@@ -51,11 +51,6 @@ html.isla-client .c-submenu__container > .c-menu {
   margin-top: 6px !important;
 }
 
-html.isla-client :is(.c-popover__content, .c-menu__items_scroller) {
-  scrollbar-width: thin;
-  scrollbar-color: var(--isla-fill-hover) transparent;
-}
-
 /* --- Rows ------------------------------------------------------------- */
 
 html.isla-client .c-menu .c-menu_item__li {

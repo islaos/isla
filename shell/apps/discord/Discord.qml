@@ -29,7 +29,7 @@ WebApp {
     screen: IslaState.discordScreen
     // Demo mode's blur (html.isla-demo) last, so it wins the cascade.
     styles: ["css/palette.css", "css/layout.css", "css/login.css", "css/demo.css"]
-    scripts: ["js/core.js", "/apps/web/js/zoom.js", "js/start.js"]
+    scripts: ["js/core.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/start.js"]
     zoom: IslaState.discordZoom
     permissions: [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.DesktopVideoCapture, WebEnginePermission.PermissionType.DesktopAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite]
     capturesScreen: true

@@ -7,6 +7,7 @@ import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui
+import qs.ui.scroll
 
 // The Desk's list: a header that sorts on click (Name, Size, Modified) over
 // one row per entry. Rows carry the kind glyph only (no thumbnail requests,
@@ -298,6 +299,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Connections {

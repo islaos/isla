@@ -288,8 +288,7 @@ Item {
         contentHeight: pane.total
         viewport: pane.height
         key: pane.window ? pane.window.key : ""
-        moving: pane.window ? pane.window.moving : false
-        onSeek: offset => pane.scrollTo(offset, true)
+        onSeekOffset: offset => pane.scrollTo(offset, true)
     }
 
     SkeletonRows {

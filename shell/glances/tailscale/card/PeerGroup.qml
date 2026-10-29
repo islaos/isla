@@ -5,6 +5,7 @@ import QtQuick
 import qs.control.parts
 import qs.services.state
 import qs.services.tailscale
+import qs.ui.scroll
 
 // The label reads how many are online ("Peers, 4 of 10 online"). The list
 // keeps its height while peers come and go within six rows, so the card
@@ -48,5 +49,7 @@ GroupFrame {
             width: ListView.view.width
             peer: modelData
         }
+
+        EdgeScroll {}
     }
 }

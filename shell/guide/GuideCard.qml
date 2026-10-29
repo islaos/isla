@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.services.guide
 import qs.services.state
+import qs.ui.scroll
 import "map.js" as Map
 
 // 1280 wide (Map), its height every column whole, or `room` with the
@@ -133,6 +134,8 @@ Rectangle {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     GuideFoot {

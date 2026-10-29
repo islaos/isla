@@ -6,6 +6,7 @@ import qs.apps.calendar.compose.kit
 import qs.apps.calendar.detail.hero
 import qs.apps.calendar.detail.rsvp
 import qs.services.state
+import qs.ui.scroll
 import "detail-text.js" as Copy
 import "../compose/glyphs.js" as G
 
@@ -143,6 +144,8 @@ Item {
                 }
             }
         }
+
+        EdgeScroll {}
     }
 
     Rise {

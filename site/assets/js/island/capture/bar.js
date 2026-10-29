@@ -19,7 +19,7 @@
   };
   const TOOLS = [
     ['annotate', 'pen', 'Annotate the screen (Super+Shift+D)'],
-    ['color', 'eyedropper', 'Pick a color (Super+Shift+C)'],
+    ['color', 'eyedropper', 'Pick a color (Super+Shift+P)'],
     ['text', 'text_recognition', 'Text from a region (Super+Shift+X)'],
   ];
 

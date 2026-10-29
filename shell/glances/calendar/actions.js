@@ -47,6 +47,6 @@ function rows(cal, g, now) {
     const nx = next(cal, now);
     const list = nx && nx.start.getTime() - now < 12 * 3600000 ? eventRows(cal, g, nx, now) : [];
     list.push({ label: "New event", glyph: g.calPlus, hint: "N", run: () => cal.newEvent() });
-    list.push({ label: "Open calendar", glyph: g.calMonth, hint: "Super+Alt+C", run: () => cal.openApp() });
+    list.push({ label: "Open calendar", glyph: g.calMonth, hint: "Super+Shift+C", run: () => cal.openApp() });
     return list;
 }

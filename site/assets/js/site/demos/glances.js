@@ -21,7 +21,7 @@
     timer: Object.assign({ running: true }, SAMPLE.timer),
     weather: Object.assign({ low: '14°', high: '22°', chance: '80%', updated: '12 min ago' }, SAMPLE.weather),
     onJoin: (e) => say('Joining ' + e.title + ' in Google Meet'),
-    onOpenApp: () => say('Open the calendar: Super+Alt+C opens the full calendar'),
+    onOpenApp: () => say('Open the calendar: Super+Shift+C opens the full calendar'),
   });
 
   // The Home panel: the island's own panel with sample history.

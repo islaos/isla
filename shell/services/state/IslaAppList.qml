@@ -87,7 +87,7 @@ QtObject {
             name: "Calendar"
             // nf-md-calendar: the icon theme has no calendar tile.
             glyph: String.fromCodePoint(0xF00ED)
-            shortcut: "Super+Alt+C"
+            shortcut: "Super+Shift+C"
             description: "Agenda, week and month"
             keywords: ["calendar", "events", "meetings", "agenda"]
             onOpenRequested: screen => list.state.openCalendar(screen)

@@ -8,7 +8,7 @@ import qs.services.state
 import qs.services.system
 import "view/calendar-days.js" as Days
 
-// Opened through IslaState.openCalendar (IPC openCalendar, Super+Alt+C,
+// Opened through IslaState.openCalendar (IPC openCalendar, Super+Shift+C,
 // the glance's "Open calendar"); the request it carries (day, mode, event,
 // compose, search) is read on open. One ViewState holds what is on screen;
 // every part reads it and calls its functions (calendar contract).

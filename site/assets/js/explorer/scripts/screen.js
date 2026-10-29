@@ -104,7 +104,7 @@
   ]);
 
   X.script('color', [
-    step('**Super+Shift+C** freezes the screens under a zoom lens: click a color.', (ctx) => {
+    step('**Super+Shift+P** freezes the screens under a zoom lens: click a color.', (ctx) => {
       screen(ctx, '');
       const lens = ctx.f.appendChild(h('span', 'x-lens'));
       lens.style.cssText = `left:${ctx.W * 0.12}px;top:44px;background:${HEX}`;

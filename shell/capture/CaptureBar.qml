@@ -96,7 +96,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.eyedropper
-        label: "Pick a color (Super+Shift+C)"
+        label: "Pick a color (Super+Shift+P)"
         onClicked: Capture.pickColor()
     }
     ToolButton {

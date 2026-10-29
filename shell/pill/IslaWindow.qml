@@ -331,7 +331,7 @@ PanelWindow {
                     output: win.modelData
                 }
 
-                // Isla's calendar, opened from IPC (openCalendar, Super+Alt+C)
+                // Isla's calendar, opened from IPC (openCalendar, Super+Shift+C)
                 // and the Calendar glance.
                 CalendarView {
                     output: win.modelData

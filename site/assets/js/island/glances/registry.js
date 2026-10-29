@@ -53,7 +53,7 @@
         act('calendar_month', 'Open calendar', (deck) => {
           deck.open('calendar');
           return 'Calendar open';
-        }, { hint: 'Super+Alt+C' }),
+        }, { hint: 'Super+Shift+C' }),
       ];
     },
   };

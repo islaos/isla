@@ -60,7 +60,7 @@
       timer: Object.assign({ running: true }, SAMPLE.timer),
       weather: Object.assign({ low: '14\u00b0', high: '22\u00b0', chance: '80%', updated: '12 min ago' }, SAMPLE.weather),
       onJoin: (e) => ctx.say('Joining ' + e.title + ' in Google Meet'),
-      onOpenApp: () => ctx.say('Super+Alt+C opens the full calendar.'),
+      onOpenApp: () => ctx.say('Super+Shift+C opens the full calendar.'),
       changed: (kind, said) => {
         const v = ctx.island.views[ctx.island.current];
         if (v && v.update) v.update(d);

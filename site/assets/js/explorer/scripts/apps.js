@@ -21,7 +21,7 @@
   X.script('calendar', [
     step('The **Calendar** glance: the next event, and how soon.', show('x-calendar-row', { view: 'glance_calendar' })),
     step('Click it: today and tomorrow, **Join** on meetings.', show('x-calendar-card', { view: 'card_calendar' }), 2600),
-    step('**Super+Alt+C** opens the app: agenda, week, month.', (ctx) => ctx.island.views['x-calendar-card'].el.querySelector('.g-foot').classList.add('x-hit'), 2400),
+    step('**Super+Shift+C** opens the app: agenda, week, month.', (ctx) => ctx.island.views['x-calendar-card'].el.querySelector('.g-foot').classList.add('x-hit'), 2400),
   ]);
 
   X.script('meeting', [

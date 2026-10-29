@@ -352,7 +352,7 @@ Scope {
             IslaState.closeCalendar();
         }
 
-        // Super+Alt+C.
+        // Super+Shift+C.
         function toggleCalendar(): void {
             IslaState.toggleCalendar("");
         }

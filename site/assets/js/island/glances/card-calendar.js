@@ -76,7 +76,7 @@
     const accounts = P.pick(d, 'accounts');
     const foot = P.button(
       'g-foot',
-      [glyph('calendar_month', 'i-dim'), h('span', 'g-foot-label', 'Open the calendar'), h('span', 'g-hint', 'Super+Alt+C'), glyph('chevron_right', 'i-faint')],
+      [glyph('calendar_month', 'i-dim'), h('span', 'g-foot-label', 'Open the calendar'), h('span', 'g-hint', 'Super+Shift+C'), glyph('chevron_right', 'i-faint')],
       null,
       () => d && d.onOpenApp && d.onOpenApp()
     );

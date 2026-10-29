@@ -315,7 +315,7 @@ not "Pin Expanded Pill"), except the product names.
 |Term|Use|
 |---|---|
 |Screen tool|the color picker or text from a region, as one kind: the head of its result's quick actions when it has no color to name|
-|Pick a color; Copies its hex, also rgb and hsl (Super+Shift+C)|the color picker's launcher result (HANDOFF's "Color picker"); hyprpicker's zoom lens picks|
+|Pick a color; Copies its hex, also rgb and hsl (Super+Shift+P)|the color picker's launcher result (HANDOFF's "Color picker"); hyprpicker's zoom lens picks|
 |{hex}, copied, also rgb and hsl|the color picker's result on the island; its quick actions are Copy {rgb} and Copy {hsl}|
 |Text from a region; Copies the text it reads (Super+Shift+X)|the text recognition's launcher result; the region is chosen as for a screenshot|
 |{n} lines copied, por, eng; No text found|text from a region's result on the island: the lines with text copied, and the languages read, Portuguese first. The text is copied as sensitive, so it can be pasted but stays out of the clipboard history: screen text can hold tokens and codes|

@@ -1,5 +1,5 @@
 # Calendar mock group App (parts/app/scenes.js): agenda, week, month, jump, search and event details.
-# The app opens over IPC (isla openCalendar, as Super+Alt+C would); the mock's app.select/setMode/... are the ViewState's (view steps).
+# The app opens over IPC (isla openCalendar, as Super+Shift+C would); the mock's app.select/setMode/... are the ViewState's (view steps).
 
 scene app-agenda
 wait 400

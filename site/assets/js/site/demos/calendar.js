@@ -122,7 +122,7 @@
     go(clock.join, 'Joined. In Isla, Join (or Super+Alt+J) opens the call in the browser.');
   }
   function onOpenApp() {
-    say('Super+Alt+C opens the whole calendar: agenda, week and month.');
+    say('Super+Shift+C opens the whole calendar: agenda, week and month.');
   }
   function snooze() {
     clock.snooze();

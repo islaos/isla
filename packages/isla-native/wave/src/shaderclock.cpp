@@ -76,6 +76,15 @@ void ShaderClock::setRate(qreal rate)
     }
 }
 
+void ShaderClock::setSpeed(qreal speed)
+{
+    speed = std::max<qreal>(0, speed);
+    if (m_speed == speed)
+        return;
+    m_speed = speed;
+    emit speedChanged();
+}
+
 void ShaderClock::reset()
 {
     m_time = 0;
@@ -222,7 +231,7 @@ void ShaderClock::frame(qint64 t)
     const qreal elapsed = qreal(t - m_lastNs) / 1e9;
     const qreal step = m_snapped ? std::max<qreal>(1, std::round(elapsed * m_hz)) / m_hz : elapsed;
     m_lastNs = t;
-    m_time += std::min(step, maxStep);
+    m_time += std::min(step, maxStep) * m_speed;
     write();
     if (m_display)
         return;

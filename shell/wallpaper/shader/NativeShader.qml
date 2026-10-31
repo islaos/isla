@@ -6,7 +6,8 @@ import qs.services.wallpaper
 
 // A built-in shader (`name`, Shaders) in light or dark colors, its time
 // stepped by ShaderClock through its window's WindowClock while
-// `playing`, never on Qt's animation timer.
+// `playing`, never on Qt's animation timer, at Wallpaper.shaderSpeed
+// times its own pace (the wallpaper and the picker's tiles alike).
 // Opaque: no blending, the slot's opacity reaches it as qt_Opacity.
 // `smoothColors` fades a light and dark switch with the theme (360 ms; a
 // poster grabs at once and keeps it off). poster() writes this item, as it
@@ -86,6 +87,7 @@ ShaderEffect {
         target: fx
         running: fx.playing
         rate: fx.rate
+        speed: Wallpaper.shaderSpeed
     }
 
     PosterWriter {

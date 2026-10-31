@@ -12,12 +12,12 @@ import "../services/wallpaper/words.js" as Words
 // target's first output with a moving wallpaper (every output for Both
 // monitors): "Playing" with each output's rate (and, for a video, what
 // decodes it), or the reason with when it plays again; its button holds
-// or lets go by hand. Shaders: Frame rate (24, 30, 60, Display). Videos:
-// Decoder (Automatic, Graphics card, Processor) and Limit to 30 fps. Pause
-// behind windows (tiled windows filling the monitor, a maximized or a
-// fullscreen window) is one setting for both. Keys: `focusIndex` 0 to 2
-// (shaders) or 3 (videos), press(i) is Enter on it, adjust(i, dir) Left
-// and Right on the frame rate or the decoder.
+// or lets go by hand. Shaders: Frame rate (24, 30, 60, Display) and Speed
+// (1x, 2x, 4x, 8x). Videos: Decoder (Automatic, Graphics card, Processor)
+// and Limit to 30 fps. Pause behind windows (tiled windows filling the
+// monitor, a maximized or a fullscreen window) is one setting for both.
+// Keys: `focusIndex` 0 to 3, press(i) is Enter on it, adjust(i, dir) Left
+// and Right on the frame rate, the speed or the decoder.
 Group {
     id: group
 
@@ -40,7 +40,7 @@ Group {
     // Why the target's video cannot play ({error, limit}), null when it can.
     readonly property var broken: names.map(o => Videos.broken[Wallpaper.motionFor(o)?.source ?? ""]).find(b => !!b) ?? null
     readonly property var failure: broken ? Words.failure(broken.error, broken.limit) : null
-    readonly property int behindIndex: videos ? 3 : 2
+    readonly property int behindIndex: 3
 
     function press(i) {
         if (i === 0) {
@@ -49,7 +49,7 @@ Group {
         } else if (i === behindIndex) {
             behind.flip();
         } else if (!videos) {
-            rate.move(1);
+            (i === 1 ? rate : speed).move(1);
         } else if (i === 1) {
             decoder.move(1);
         } else {
@@ -58,9 +58,9 @@ Group {
     }
 
     function adjust(i, dir) {
-        if (i !== 1)
+        if (i !== 1 && (videos || i !== 2))
             return false;
-        (videos ? decoder : rate).move(dir);
+        (videos ? decoder : i === 1 ? rate : speed).move(dir);
         return true;
     }
 
@@ -93,6 +93,23 @@ Group {
             options: [[24, "24"], [30, "30"], [60, "60"], ["display", "Display"]]
             current: Wallpaper.shaderRate
             onPicked: value => Wallpaper.setShaderRate(value)
+        }
+    }
+
+    ChoiceRow {
+        visible: !group.videos
+        glyph: Theme.glyph.motionPlay
+        title: "Speed"
+        sub: "How fast the shaders move"
+
+        Segmented {
+            id: speed
+
+            label: "Speed"
+            focused: group.focusIndex === 2 && !group.videos
+            options: [[1, "1x"], [2, "2x"], [4, "4x"], [8, "8x"]]
+            current: Wallpaper.shaderSpeed
+            onPicked: value => Wallpaper.setShaderSpeed(value)
         }
     }
 

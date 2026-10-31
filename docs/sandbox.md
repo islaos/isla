@@ -1077,6 +1077,7 @@ $S qs ipc call isladevwallpaper state              # per output: reason, playing
 $S qs ipc call isladevwallpaper reason DP-2        # "", "windows", "power-saver", ...
 $S qs ipc call isladevwallpaper monitorsOff        # as Turn off monitors (no DPMS here); monitorsOn clears
 $S qs ipc call isladevwallpaper rate 60             # the shaders' frame rate: 24, 30, 60 or display
+$S qs ipc call isladevwallpaper speed 4             # the shaders' speed: 1, 2, 4 or 8
 $S qs ipc call isladevframes start wallpaper@DP-2  # the wallpaper window's frames, then stop
 ```
 
@@ -1088,7 +1089,8 @@ does not map it there) makes the reason `windows`, `hyprctl dispatch
 fullscreen 1` `maximized` and `fullscreenstate 2 0` (Super+Shift+F)
 `fullscreen`; Pause behind windows off (`isladevwallpaper behind 0`) plays through all
 three.
-`isladevwallpaper rate 24|30|60|display` sets the frame rate.
+`isladevwallpaper rate 24|30|60|display` sets the frame rate, `speed
+1|2|4|8` the speed (the time a step adds, not the steps a second).
 
 #### Videos
 

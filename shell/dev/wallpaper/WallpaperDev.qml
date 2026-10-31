@@ -14,6 +14,7 @@ import qs.services.wallpaper
 //                 sandbox's outputs have none); input a second later, or
 //                 monitorsOn(), clears it
 //   rate(r)       the shaders' frame rate: "24", "30", "60" or "display"
+//   speed(s)      the shaders' speed: "1", "2", "4" or "8"
 //   behind(on)    Pause behind windows "1" or "0"
 //   decoder(d)    the videos' decoder: "auto", "gpu" or "cpu"
 //   cap(on)       Limit to 30 fps "1" or "0"
@@ -88,6 +89,12 @@ IpcHandler {
     // The shaders' frame rate: "24", "30", "60" or "display".
     function rate(r: string): string {
         Wallpaper.setShaderRate(r === "display" ? r : Number(r));
+        return "ok";
+    }
+
+    // The shaders' speed: "1", "2", "4" or "8".
+    function speed(s: string): string {
+        Wallpaper.setShaderSpeed(Number(s));
         return "ok";
     }
 

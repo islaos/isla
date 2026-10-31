@@ -37,6 +37,10 @@ Singleton {
     // refresh); anything else saved reads as 30.
     readonly property var rates: [24, 30, 60, "display"]
     readonly property var shaderRate: rates.includes(saved.wallpaperShaderRate) ? saved.wallpaperShaderRate : 30
+    // How many times their own pace the shaders move: 1, 2, 4 or 8;
+    // anything else saved reads as 1.
+    readonly property var speeds: [1, 2, 4, 8]
+    readonly property real shaderSpeed: speeds.includes(saved.wallpaperShaderSpeed) ? saved.wallpaperShaderSpeed : 1
     // The output whose poster becomes the palette's image once it is
     // written (the one a moving pick aimed at, or the first); not saved.
     property string paletteOutput: ""
@@ -139,6 +143,14 @@ Singleton {
         if (rates.includes(rate))
             write({
                 wallpaperShaderRate: rate
+            });
+    }
+
+    // The shaders' speed, one of `speeds`.
+    function setShaderSpeed(speed) {
+        if (speeds.includes(speed))
+            write({
+                wallpaperShaderSpeed: speed
             });
     }
 

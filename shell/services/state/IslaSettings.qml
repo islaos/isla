@@ -109,13 +109,14 @@ JsonAdapter {
     // each output ({name: {kind: "shader" or "video", source:
     // "shader:<name>" or a video's path, poster}}, docs/wallpaper/README.md),
     // whether windows in front of it pause it, the shaders' frame rate (24,
-    // 30, 60 or "display"), and the videos' decoder ("auto", "gpu", "cpu")
-    // and their cap at 30 fps.
+    // 30, 60 or "display") and speed (1, 2, 4 or 8 times their own pace),
+    // and the videos' decoder ("auto", "gpu", "cpu") and their cap at 30 fps.
     property string wallpaperDir: ""
     property var wallpapers: ({})
     property var wallpaperMotion: ({})
     property bool wallpaperPauseBehindWindows: true
     property var wallpaperShaderRate: 30
+    property real wallpaperShaderSpeed: 1
     property string wallpaperVideoDecoder: "auto"
     property bool wallpaperVideoCap: false
     // The Settings app: the keyboard layouts' order over Nix's

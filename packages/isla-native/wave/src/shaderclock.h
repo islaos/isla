@@ -34,7 +34,9 @@ class QScreen;
 // A Wayland window that gets no frame callbacks for 100 ms (a monitor
 // off, a fullscreen game scanned out) is unexposed by Qt; the clock stops
 // until it is exposed again (`exposed`). `fps` is the rate it steps at
-// now, 0 while it does not.
+// now, 0 while it does not. `speed` (default 1) scales each step, never
+// the time already passed, so a change keeps the picture where it is and
+// only its pace moves.
 class ShaderClock : public QObject, public QQmlParserStatus, public FrameClient
 {
     Q_OBJECT
@@ -45,6 +47,7 @@ class ShaderClock : public QObject, public QQmlParserStatus, public FrameClient
     Q_PROPERTY(QString property READ property WRITE setProperty NOTIFY propertyChanged)
     Q_PROPERTY(bool running READ running WRITE setRunning NOTIFY runningChanged)
     Q_PROPERTY(qreal rate READ rate WRITE setRate NOTIFY rateChanged)
+    Q_PROPERTY(qreal speed READ speed WRITE setSpeed NOTIFY speedChanged)
     Q_PROPERTY(qreal fps READ fps NOTIFY fpsChanged)
     Q_PROPERTY(bool exposed READ exposed NOTIFY exposedChanged)
 
@@ -60,6 +63,8 @@ public:
     void setRunning(bool running);
     qreal rate() const { return m_rate; }
     void setRate(qreal rate);
+    qreal speed() const { return m_speed; }
+    void setSpeed(qreal speed);
     qreal fps() const { return m_fps; }
     bool exposed() const { return m_exposed; }
 
@@ -75,6 +80,7 @@ signals:
     void propertyChanged();
     void runningChanged();
     void rateChanged();
+    void speedChanged();
     void fpsChanged();
     void exposedChanged();
 
@@ -108,6 +114,7 @@ private:
     qint64 m_periodNs = 0;
     bool m_running = false;
     qreal m_rate = 30;
+    qreal m_speed = 1;
     bool m_display = false;
     bool m_snapped = true;
     bool m_exposed = false;

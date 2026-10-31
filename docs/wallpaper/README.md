@@ -46,6 +46,9 @@ Workshop videos ("Workshop"); scenes are a later phase.
 - `wallpaperShaderRate`: `24`, `30` (default), `60` or `"display"`, one for
   every shader. An older per-wallpaper `fullRate: true` becomes
   `"display"` (`services/state/migrate.js`).
+- `wallpaperShaderSpeed`: `1` (default), `2`, `4` or `8`, how many times
+  its own pace every shader moves; ShaderClock's `speed` scales each step,
+  so a change keeps the picture and moves only its pace.
 - `wallpaperVideoDecoder`: `"auto"` (default), `"gpu"` or `"cpu"`, one for
   every video ("Videos", the decode policy).
 - `wallpaperVideoCap`: Limit to 30 fps (default false: each video plays at

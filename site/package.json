@@ -1,0 +1,8 @@
+{
+  "name": "isla-site",
+  "private": true,
+  "description": "The islaOS landing page; build.sh bundles it. Its one dependency, framebudget, is inlined and bundled at build time.",
+  "dependencies": {
+    "framebudget": "^0.9.0"
+  }
+}

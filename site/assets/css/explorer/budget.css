@@ -1,0 +1,8 @@
+/* The explorer's budget gates (assets/js/budget/budget.js): the desk's shader holds still without shimmer, the scrim is a plain dark one without blur. */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .ex-desk[data-shader] > .ex-wall {
+  animation-play-state: paused;
+}
+html[data-framebudget]:not([data-framebudget-effects~='blur']) .xs-scrim {
+  background: #000b;
+  backdrop-filter: none;
+}

@@ -191,3 +191,8 @@
     animation: none;
   }
 }
+
+/* A still dot without the shimmer budget (assets/js/budget/budget.js). */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .i-mrec {
+  animation: none;
+}

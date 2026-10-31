@@ -85,6 +85,19 @@ html {
   scroll-padding-top: 64px;
 }
 
+/* A device without the entrances budget (assets/js/budget/budget.js) gets a
+   still page: nothing animates or transitions, and anchors jump. Its scripts
+   move as under reduced motion (Isla.reduced()). */
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) {
+  scroll-behavior: auto;
+}
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *,
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *::before,
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 body {
   margin: 0;
   background: var(--page);

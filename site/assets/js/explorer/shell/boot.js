@@ -44,7 +44,7 @@
     if (X.current) X.rest();
   }).observe(desk.screen);
 
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => X.tour.stop(true));
+  window.Isla.onMotionChange(() => X.tour.stop(true));
 
   // A phone and a computer get different desks: whatever played ends.
   X.reflow = () => {

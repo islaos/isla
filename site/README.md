@@ -5,10 +5,13 @@ Quickshell desktop, as one system. The installable image does not exist
 yet: everything the page shows working is the Isla desktop, which runs
 today, and anything that needs the image (an installer, first boot,
 islaOS updates, hardware support) carries a "Coming" mark. The waitlist is
-for the first image. Static files: the repo keeps them split into small
+for news about islaOS, starting with the first image. Static files: the
+repo keeps them split into small
 sources, and `build.sh` bundles them for deploy. The page is promotional:
-it links to nothing outside itself. The Isla repo is private, so the page
-must never link to code, the repo or GitHub.
+it links to nothing outside itself. The one exception is the privacy
+policy, `privacy.html`, which links to the policies of the services the
+site uses (Cloudflare Turnstile and framebudget) and nothing else. The Isla
+repo is private, so no page may ever link to code, the repo or GitHub.
 
 Names: islaOS is the system (the image, the waitlist, the title), Isla the
 desktop (every feature, in the present tense), and Isla Files and Isla
@@ -16,6 +19,9 @@ Viewer keep their names.
 
 All paths below are relative to `site/`.
 
+- `privacy.html`: the privacy policy at `/privacy` (see Privacy), styled
+  by `assets/css/site/pages/privacy.css`, linked from the footer and from
+  the line under the waitlist form.
 - `index.html`, `assets/`: the page. `assets/js/island/` (with
   `assets/css/island.css` and its partials in `assets/css/island/`) recreates the
   pill and its states: the shared views in `views/`, and one folder per
@@ -70,6 +76,9 @@ All paths below are relative to `site/`.
 - `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
 - `build.sh`: bundles the page into `dist/` (see below); `registry.sh`
   writes the explorer's feature registry (see below).
+- `package.json`, `package-lock.json`: framebudget, the page's one npm
+  dependency, inlined and bundled by the build (see Device budget).
+- `assets/js/budget/budget.js`: the device budget (see Device budget).
 - `worker/waitlist.js`: the site's only server code (see Waitlist).
 - `redirect/`: the second Worker, which sends `www.islaos.org` and the old
   `isla.aly.engineer` to `https://islaos.org` (see Deploy).
@@ -125,12 +134,15 @@ python3 -m http.server 8765    # then open http://127.0.0.1:8765/
 ```
 
 The page also opens straight from `file://`. This serves the split
-sources, one request per partial and script.
+sources, one request per partial and script, without the device budget:
+its boot script is inlined only by the build, so every effect runs.
 
 ## Build
 
 `./build.sh` writes `dist/` (ignored by git), what the deploy uploads. It
-first writes the explorer's registry (`registry.sh`) and loads it with node
+first installs `package-lock.json` with `npm ci` when `node_modules/` is
+missing or older than the lockfile, then writes the explorer's registry
+(`registry.sh`) and loads it with node
 (`registry-check.js`): a registry that no longer loads, or that lacks a
 name the explorer reads (`all`, `keycaps`, `keyText`, `matches` and the
 rest), fails the build. Then it checks the demos and glyphs (see The
@@ -142,21 +154,78 @@ explorer), and writes:
   tags in `index.html`, under one `'use strict'` (every part is strict
   already; the build fails on one that is not).
 - `index.html`, with each area's run of script tags replaced in place by
-  one tag for its bundle (the explorer's inside its template).
+  one tag for its bundle (the explorer's inside its template), and
+  framebudget's boot script inlined at the `<!-- framebudget: ... -->`
+  marker, first in `<head>` (see Device budget); `privacy.html` likewise.
+- `assets/js/budget/`: `budget.js` bundled by esbuild as an ES module
+  with framebudget's core, and its diagnostics panel as a chunk the core
+  loads only on `?framebudget`.
 - the fonts with their licenses, `assets/img/`, `assets/favicon/`,
   `favicon.ico` and the exported artwork in `art/`.
 - `_headers`, the security headers (see Deploy).
 
-It takes esbuild and node from `PATH`, or else from the flake's pinned nixpkgs
-through `nix shell`. `nix build .#site` (from the repo root) runs the same
-script in a clean build, over a source rooted at the repo so the shell's
-`features.js` and `Glyphs.qml` are in it, and `nix flake check` builds it
-too: a registry that stops parsing, a demo for a removed feature or a
-missing glyph fails both. To preview the deployed page:
+It takes esbuild and node (and npm, when it has to install) from `PATH`,
+or else from the flake's pinned nixpkgs through `nix shell`. `nix build
+.#site` (from the repo root) runs the same script in a clean build, over a
+source rooted at the repo so the shell's `features.js` and `Glyphs.qml`
+are in it, with `node_modules/` built from `package-lock.json` by nixpkgs'
+`importNpmLock`; `nix flake check` builds it too: a registry that stops
+parsing, a demo for a removed feature or a missing glyph fails both. To
+preview the deployed page:
 
 ```sh
 ./build.sh && python3 -m http.server 8765 -d dist
 ```
+
+## Device budget
+
+[framebudget](https://framebudget.dev) (`framebudget` on npm, pinned by
+`package-lock.json`) decides per device which effects the page can afford;
+`assets/js/budget/budget.js` lists them in its header. All three are from
+the library's default registry:
+
+| Effect | Here |
+|---|---|
+| `entrances` | the page's motion: the island's springs, the tagline's reveal, the demos' played steps, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still |
+| `shimmer` | the loops that run on their own: the wallpaper stage and the explorer desk's shader, the music wave, the meeting, call and recording pulses, the speaking ring; without it each holds its reduced-motion frame |
+| `blur` | the island's content revealing out of a blur, the glance pager's blur, the explorer's frosted scrim; without it they only fade, the scrim darker |
+
+The boot script, inlined first in `<head>` by `build.sh` (its hash is in
+the CSP), runs a ~2 ms benchmark and writes `data-framebudget` (the tier)
+and `data-framebudget-effects` on `<html>` before the first paint. CSS
+gates on them next to the reduced-motion rules
+(`html[data-framebudget]:not([data-framebudget-effects~='blur']) ...`),
+and the classic scripts through `Isla.allows(effect)` and
+`Isla.reduced()` (`island/motion.js`), which is also true without
+`entrances`. At load the core refines the decision with a warm benchmark,
+then its governor steps effects down when frames stutter and remembers
+per device what stuttered. `?framebudget-tier=Full|High|Medium|Lite`
+forces a tier for the session (`=auto` clears it),
+`?framebudget-score=40` simulates a device and `?framebudget` opens the
+diagnostics panel.
+
+Sharing is on (`share: true`): a sampled page view (10%, at most once a
+week per browser) sends an anonymous report to framebudget.dev, and the
+core fetches its calibration from there at most once a day; both are in
+the CSP's `connect-src`. Never under Global Privacy Control or Save-Data.
+`assets/js/budget/share.js` keeps a visitor's refusal (`islaos-share` in
+localStorage, set by the switch on `/privacy`) and passes `share: null`
+then. Disclosed on `/privacy`.
+
+## Privacy
+
+`privacy.html` says what the site really does, and must change with it:
+the requests a page makes (its own origin, Turnstile's script on every
+visit, framebudget.dev), what `worker/` receives and stores (the email and
+its join date in KV, the IP sent to Turnstile's siteverify, the rate
+limit's counters), the browser storage keys (`islaos-coach-seen`,
+`framebudget`, `islaos-share`), Cloudflare's NEL failure reports, and that
+nothing else runs: no cookies, analytics or Worker logs. A change to any of
+those updates the policy and its date in the same commit. Requests go to
+privacy@islaos.org (Cloudflare Email Routing on islaos.org). The waitlist
+promise: news about islaOS (the first image, then releases and updates),
+every email saying how to stop, and a stop request deleting the address's
+`email:<address>` entry from KV.
 
 ## Waitlist
 
@@ -221,8 +290,9 @@ Two Workers, both configured in `site/`, both deployed by hand:
 
 `build.sh` writes `dist/_headers`, which Cloudflare's static assets send on
 every page and asset: a Content Security Policy (the page's own origin,
-plus `challenges.cloudflare.com` for Turnstile's script and frame, and
-inline style attributes for the memory chart's widths), HSTS for a year
+plus `challenges.cloudflare.com` for Turnstile's script and frame, the
+hash of the inline framebudget boot script, and inline style attributes
+for the memory chart's widths and framebudget's panel), HSTS for a year
 with subdomains, `nosniff`, a `strict-origin-when-cross-origin` referrer
 and no framing.
 

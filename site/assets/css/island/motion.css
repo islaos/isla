@@ -1,4 +1,4 @@
-/* Reduced motion: drops the island's transitions and freezes the music wave. */
+/* The island's motion gates: reduced motion drops its transitions and freezes the music wave; the device's budget (assets/js/budget/budget.js) freezes the wave without shimmer and reveals without the blur budget's blur. */
 @media (prefers-reduced-motion: reduce) {
   .rv,
   .is-shown .rv,
@@ -23,4 +23,19 @@
   .i-wave i:nth-child(2n) {
     transform: scaleY(0.35);
   }
+}
+
+/* The same still wave without the shimmer budget, or without entrances, which stops every animation. */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer'][data-framebudget-effects~='entrances']) .i-wave i {
+  animation: none;
+  transform: scaleY(0.6);
+}
+html[data-framebudget]:not([data-framebudget-effects~='shimmer'][data-framebudget-effects~='entrances']) .i-wave i:nth-child(2n) {
+  transform: scaleY(0.35);
+}
+
+/* Without the blur budget content reveals with its fade and scale only (shell.css, tray-menu.css, deck/bubbles.css). */
+html[data-framebudget]:not([data-framebudget-effects~='blur']) .rv,
+html[data-framebudget]:not([data-framebudget-effects~='blur']) .dk-bub-mini {
+  filter: none;
 }

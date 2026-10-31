@@ -6,3 +6,4 @@ site/.wrangler/
 site/dist/
 packages/*/target/
 site/assets/js/explorer/registry.js
+site/node_modules/

@@ -235,3 +235,9 @@
     animation: none;
   }
 }
+
+/* Still without the shimmer budget (assets/js/budget/budget.js). */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .i-ring-btn.is-answer,
+html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .i-call-dot.is-danger {
+  animation: none;
+}

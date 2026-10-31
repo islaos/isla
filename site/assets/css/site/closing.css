@@ -62,3 +62,7 @@
 .foot a {
   color: var(--text-dim);
 }
+.foot-links {
+  display: flex;
+  gap: 16px;
+}

@@ -9,22 +9,35 @@
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
 # - index.html, with each area's script tags folded into one tag in place
-#   (the explorer's tags too, inside the template it loads them from).
+#   (the explorer's tags too, inside the template it loads them from), and
+#   privacy.html, the privacy policy, which has no area scripts.
+# - assets/js/budget/: the device budget (assets/js/budget/budget.js) as
+#   an ES module with framebudget's core, its diagnostics panel a chunk
+#   loaded only on `?framebudget`.
 # - the fonts with their licenses, images, favicons (also favicon.ico at the
 #   root) and the exported artwork the page and its meta tags use.
 #
-# First it writes the explorer's feature registry from the shell's own
+# First it installs framebudget from package-lock.json (npm ci) when
+# node_modules/ is missing or older than the lockfile. Then it writes the
+# explorer's feature registry from the shell's own
 # files (registry.sh), loads it with node (registry-check.js), and fails when
 # it does not load or lacks a name the explorer reads, when a demo names a
 # feature the registry no longer has, or when a feature's glyph is missing
-# from isla-glyphs.woff2. It also writes dist/_headers (security headers).
+# from isla-glyphs.woff2. It also writes dist/_headers (security headers),
+# and inlines framebudget's boot script at the marker in index.html's
+# <head>, its hash in the CSP's script-src.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 
-# esbuild and node from the flake's pinned nixpkgs, when they are not on PATH already.
-if ! command -v esbuild >/dev/null || ! command -v node >/dev/null; then
-  exec nix shell --inputs-from "$here/.." nixpkgs#esbuild nixpkgs#nodejs-slim -c "$0" "$@"
+# node_modules/ holds what package-lock.json pins.
+deps_current() {
+  [ -f "$here/node_modules/.package-lock.json" ] && [ ! "$here/package-lock.json" -nt "$here/node_modules/.package-lock.json" ]
+}
+
+# esbuild and node (npm too, to install) from the flake's pinned nixpkgs, when they are not on PATH already.
+if ! command -v esbuild >/dev/null || ! command -v node >/dev/null || { ! deps_current && ! command -v npm >/dev/null; }; then
+  exec nix shell --inputs-from "$here/.." nixpkgs#esbuild nixpkgs#nodejs -c "$0" "$@"
 fi
 
 out=$(realpath -m "${1:-$here/dist}")
@@ -109,18 +122,18 @@ bundle_js() {
   } >"$out/assets/js/$area.js"
 }
 
-# The page's stylesheets, bundled with their imports, fonts beside them. Run
+# The pages' stylesheets, bundled with their imports, fonts beside them. Run
 # from here, so the path comments esbuild writes do not depend on the caller.
 bundle_css() {
   local entries
-  mapfile -t entries < <(grep -o 'href="assets/css/[^"]*\.css"' "$here/index.html" | sed 's/^href="//; s/"$//')
+  mapfile -t entries < <(grep -oh 'href="assets/css/[^"]*\.css"' "$here/index.html" "$here/privacy.html" | sed 's/^href="//; s/"$//' | sort -u)
   (cd "$here" && esbuild "${entries[@]}" --bundle --outbase=. --outdir="$out" \
     --loader:.woff2=file --loader:.svg=file --loader:.png=file \
     '--asset-names=[dir]/[name]' --log-level=warning)
 }
 
 # index.html with each area's contiguous run of script tags replaced by one
-# tag for its bundle, at the same place and indentation.
+# tag for its bundle, at the same place and indentation; privacy.html as it is.
 rewrite_html() {
   awk '
     match($0, /<script src="assets\/js\/[a-z-]+\//) {
@@ -135,6 +148,40 @@ rewrite_html() {
     }
     { last = ""; print }
   ' "$here/index.html" >"$out/index.html"
+  cp --no-preserve=mode "$here/privacy.html" "$out/privacy.html"
+}
+
+# The device budget as an ES module; esbuild splits the diagnostics panel,
+# which the core imports only on `?framebudget`, into its own chunk.
+bundle_budget() {
+  (cd "$here" && esbuild assets/js/budget/budget.js --bundle --format=esm --splitting --minify \
+    --outdir="$out/assets/js/budget" '--chunk-names=[name]-[hash]' --log-level=warning)
+}
+
+# framebudget's boot script, inline at the marker comment in each page's
+# <head> (it must run before the first paint), then the module that keeps its
+# decision current; the script's hash joins the CSP's script-src in _headers.
+inline_boot() {
+  (cd "$here" && node --input-type=module - "$out/_headers" "$out/index.html" "$out/privacy.html") <<'EOF'
+import { bootScript } from "framebudget/boot";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [headers, ...pages] = process.argv.slice(process.argv.indexOf("-") + 1);
+const marker = /^( *)<!-- framebudget: .* -->$/m;
+if (/<\/script/i.test(bootScript)) throw new Error("the boot script closes its own tag");
+const tags = (_, indent) =>
+  `${indent}<script>${bootScript}</script>\n${indent}<script type="module" src="assets/js/budget/budget.js"></script>`;
+for (const html of pages) {
+  const page = readFileSync(html, "utf8");
+  if (!marker.test(page)) throw new Error(`${html} lacks the framebudget marker`);
+  writeFileSync(html, page.replace(marker, tags));
+}
+const hash = createHash("sha256").update(bootScript).digest("base64");
+const csp = readFileSync(headers, "utf8");
+if (!csp.includes("script-src 'self'")) throw new Error("_headers lacks script-src 'self'");
+writeFileSync(headers, csp.replace("script-src 'self'", `script-src 'self' 'sha256-${hash}'`));
+EOF
 }
 
 copy_assets() {
@@ -146,12 +193,13 @@ copy_assets() {
 }
 
 # Cloudflare's static assets read dist/_headers: a strict CSP (Turnstile's
-# script and frame are the only other origin; the memory chart's inline
+# script and frame, and framebudget.dev for the performance report and its
+# calibration, are the only other origins; the memory chart's inline
 # `--open` widths need style attributes), HSTS, no sniffing, no framing.
 write_headers() {
   cat >"$out/_headers" <<'EOF'
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://framebudget.dev; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -161,6 +209,7 @@ EOF
 
 rm -rf -- "$out"
 mkdir -p "$out"
+deps_current || (cd "$here" && npm ci --ignore-scripts --no-audit --no-fund >/dev/null)
 "$here/registry.sh" >/dev/null
 node "$here/registry-check.js" "$here/assets/js/explorer/registry.js" >/dev/null || die "the feature registry does not load"
 check_demos
@@ -172,4 +221,6 @@ while read -r area; do
   bundle_js "$area"
 done < <(areas)
 rewrite_html
+bundle_budget
+inline_boot
 echo "build.sh: wrote $out ($(find "$out" -type f | wc -l) files)"

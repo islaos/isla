@@ -1,9 +1,35 @@
-// The closed-form damped spring and the one frame loop every island animates with.
+// The closed-form damped spring, the one frame loop every island animates with, and the page's motion gates.
 (function () {
   'use strict';
 
+  const root = document.documentElement;
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const reduced = () => reducedQuery.matches;
+
+  // framebudget's decision (assets/js/budget/budget.js lists the effects):
+  // the boot script writes it on <html> before the first paint and the core
+  // keeps it current. Without a decision (the split sources) every effect runs.
+  function allows(effect) {
+    if (!root.hasAttribute('data-framebudget')) return true;
+    return (root.getAttribute('data-framebudget-effects') || '').split(' ').includes(effect);
+  }
+  // Without `entrances` the page moves as under reduced motion.
+  const reduced = () => reducedQuery.matches || !allows('entrances');
+
+  // Calls `fn` on every change of the decision.
+  function onBudgetChange(fn) {
+    new MutationObserver(fn).observe(root, { attributes: true, attributeFilter: ['data-framebudget-effects'] });
+  }
+  // Calls `fn` when reduced() flips, by the preference or by the budget.
+  function onMotionChange(fn) {
+    let was = reduced();
+    const check = () => {
+      if (reduced() === was) return;
+      was = reduced();
+      fn();
+    };
+    reducedQuery.addEventListener('change', check);
+    onBudgetChange(check);
+  }
 
   // SwiftUI's spring(response:dampingFraction:), solved in closed form so the
   // curve is identical at any refresh rate. Mirrors components/Spring.qml.
@@ -89,5 +115,5 @@
     },
   };
 
-  Object.assign(window.Isla, { Spring, Ticker, reduced });
+  Object.assign(window.Isla, { Spring, Ticker, reduced, allows, onBudgetChange, onMotionChange });
 })();

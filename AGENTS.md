@@ -160,7 +160,9 @@ wrapped by `site/registry.sh`: a feature added to Isla shows on the page's
 map by itself, and the build fails when a demo names a feature that is
 gone or a feature's glyph is missing from the page's icon font. Both
 Workers are deployed manually with `wrangler deploy` from `site/`, never
-from CI. The repo is private, so the page never links to code or GitHub.
+from CI. The repo is private, so the page never links to code or GitHub;
+only the privacy policy (`site/privacy.html`) links outside the site, to
+the policies of the services it uses.
 islaOS's installable image does not exist yet: the page marks everything
 that needs it as Coming.
 

@@ -16,7 +16,7 @@
   const sitekey = local ? '1x00000000000000000000AA' : form.dataset.sitekey;
 
   const MESSAGES = {
-    ok: "You're on the list. I'll write once, when the first islaOS image is out.",
+    ok: "You're on the list. I'll write when the first islaOS image is out, and with news after it.",
     email: "That email doesn't look right. Check it and try again.",
     rate: 'Too many tries. Wait a minute and try again.',
     challenge: "The bot check didn't pass. Try again.",

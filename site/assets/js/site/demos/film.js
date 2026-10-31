@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { reduced } = window.Isla;
+  const { reduced, onMotionChange } = window.Isla;
   const { $ } = window.IslaSite;
   const frame = $('#film-frame');
   const src = frame && frame.dataset.video;
@@ -67,8 +67,8 @@
     },
     { threshold: 0.25 }
   ).observe(frame);
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-    if (video && e.matches) video.pause();
+  onMotionChange(() => {
+    if (video && reduced()) video.pause();
     sync();
   });
 })();

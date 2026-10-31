@@ -2,17 +2,31 @@
 # One css and one js file per area, plus the page, fonts, images and art.
 # Rooted at the repo, not site/: build.sh writes the explorer's feature
 # registry from the shell's own features.js and Glyphs.qml, so the build (and
-# the `site` flake check) fails when the registry stops parsing.
+# the `site` flake check) fails when the registry stops parsing. framebudget
+# comes from site/package-lock.json through importNpmLock, each tarball
+# fetched by the integrity hash the lockfile pins.
 {
   lib,
   stdenvNoCC,
   esbuild,
+  nodejs,
   nodejs-slim,
+  importNpmLock,
 }:
 
 let
   root = ../..;
   site = root + "/site";
+  nodeModules = importNpmLock.buildNodeModules {
+    npmRoot = lib.fileset.toSource {
+      root = site;
+      fileset = lib.fileset.unions [
+        (site + "/package.json")
+        (site + "/package-lock.json")
+      ];
+    };
+    inherit nodejs;
+  };
 in
 stdenvNoCC.mkDerivation {
   pname = "isla-site";
@@ -24,7 +38,10 @@ stdenvNoCC.mkDerivation {
       (site + "/build.sh")
       (site + "/registry.sh")
       (site + "/registry-check.js")
+      (site + "/package.json")
+      (site + "/package-lock.json")
       (site + "/index.html")
+      (site + "/privacy.html")
       (site + "/favicon.ico")
       (site + "/assets")
       (site + "/art")
@@ -44,6 +61,7 @@ stdenvNoCC.mkDerivation {
   buildPhase = ''
     runHook preBuild
     patchShebangs site/build.sh site/registry.sh
+    ln -s ${nodeModules}/node_modules site/node_modules
     site/build.sh "$out"
     runHook postBuild
   '';

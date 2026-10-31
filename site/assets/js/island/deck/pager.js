@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const { Spring, Ticker, Views, h, rv, reduced } = window.Isla;
+  const { Spring, Ticker, Views, h, rv, reduced, allows } = window.Isla;
 
   // The gesture numbers of the shell (pill-gesture.js) and the mock.
   const T = {
@@ -30,11 +30,12 @@
   const banded = (raw, n) => (raw < 0 ? rubber(raw) : raw > n - 1 ? n - 1 + rubber(raw - (n - 1)) : raw);
 
   // A page at signed distance d from the settled glance: slides, shrinks a
-  // little, blurs and fades. Reduced motion: a fade in place only.
+  // little, blurs (with the blur budget) and fades. Reduced motion: a fade in place only.
   function layout(d, travel) {
     const ad = Math.abs(d);
     if (reduced()) return { x: 0, opacity: clamp(1 - 2 * ad, 0, 1), blur: 0, scale: 1 };
-    return { x: d * travel, opacity: clamp(1 - ad, 0, 1), blur: clamp((ad - 0.2) * 7, 0, 6), scale: 1 - Math.min(ad, 1) * 0.1 };
+    const blur = allows('blur') ? clamp((ad - 0.2) * 7, 0, 6) : 0;
+    return { x: d * travel, opacity: clamp(1 - ad, 0, 1), blur, scale: 1 - Math.min(ad, 1) * 0.1 };
   }
 
   // A row's size: a number, 'fit' (its first child plus `pad`), or its

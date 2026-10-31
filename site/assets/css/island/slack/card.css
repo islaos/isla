@@ -180,3 +180,9 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 45%, transparent);
   }
 }
+
+/* The same still ring without the shimmer budget (assets/js/budget/budget.js), or without entrances. */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer'][data-framebudget-effects~='entrances']) .is-speaking .i-cp-ring::before {
+  animation: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 45%, transparent);
+}

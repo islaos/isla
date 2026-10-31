@@ -1,8 +1,8 @@
-// The wallpaper stage: a shader moving behind the pill, paused by a maximized window, a game, reduced motion or leaving the screen.
+// The wallpaper stage: a shader moving behind the pill, paused by a maximized window, a game, reduced motion, the device's budget or leaving the screen.
 (function () {
   'use strict';
 
-  const { reduced } = window.Isla;
+  const { reduced, allows, onBudgetChange } = window.Isla;
   const { $, $$, now, stageIsland } = window.IslaSite;
   const { island, stage, fit } = stageIsland('isla-wall', 300);
   const status = $('#wall-status');
@@ -14,18 +14,23 @@
   island.show('compact');
   fit();
 
-  // WallpaperActivity's reasons, first one wins; the lines are its words.
+  // WallpaperActivity's reasons, first one wins; the lines are its words,
+  // but for the page's own: this device's budget (assets/js/budget/budget.js)
+  // has no `shimmer` or `entrances` for it.
   const REASONS = {
     game: 'Paused: a game is running. Plays again when it closes.',
     reduced: 'Paused: Reduced motion is on.',
     maximized: 'Paused: a maximized window. Plays again when it is restored.',
+    budget: 'Paused here to keep this page smooth on this device.',
   };
   const state = { wall: 'aurora', game: false, maximized: false, seen: false };
+  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function reason() {
     if (state.game) return 'game';
-    if (reduced()) return 'reduced';
+    if (reducedQuery.matches) return 'reduced';
     if (state.maximized) return 'maximized';
+    if (reduced() || !allows('shimmer')) return 'budget';
     return '';
   }
   function paint() {
@@ -56,7 +61,8 @@
     state.game = !state.game;
     paint();
   });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', paint);
+  reducedQuery.addEventListener('change', paint);
+  onBudgetChange(paint);
   new IntersectionObserver(([entry]) => {
     state.seen = entry.isIntersecting;
     paint();

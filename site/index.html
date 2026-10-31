@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- framebudget: build.sh inlines the boot script here, before any stylesheet (assets/js/budget/budget.js) -->
     <title>islaOS: the Isla desktop on NixOS and Hyprland</title>
     <meta
       name="description"
@@ -202,7 +203,10 @@
               </form>
               <div class="waitlist-check" id="waitlist-check"></div>
               <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
-              <p class="hero-promise">Join the waitlist for the first islaOS image. It is not out yet.</p>
+              <p class="hero-promise">
+                News about islaOS, starting with the first image. Stop any time.
+                <a href="/privacy">Privacy</a>
+              </p>
             </div>
           </div>
 
@@ -1088,7 +1092,7 @@
               </ul>
             </div>
           </div>
-          <p class="image-promise">The waitlist gets one email, when the first image is out. Nothing else.</p>
+          <p class="image-promise">The waitlist gets news about islaOS, starting with the first image. Stop any time.</p>
         </div>
       </section>
 
@@ -1223,7 +1227,7 @@
     <footer class="foot">
       <div class="wrap foot-row">
         <p>islaOS, by alysnnix. Isla is Spanish for island.</p>
-        <a href="#top">Back to top</a>
+        <span class="foot-links"><a href="/privacy">Privacy</a><a href="#top">Back to top</a></span>
       </div>
     </footer>
   </body>

@@ -63,3 +63,15 @@
     box-shadow: 0 0 0 2px var(--accent);
   }
 }
+
+/* The same still rings without the shimmer budget (assets/js/budget/budget.js), or without entrances. */
+html[data-framebudget]:not([data-framebudget-effects~='shimmer'][data-framebudget-effects~='entrances']) .i-mmini.is-alert .i-mdot {
+  animation: none;
+  box-shadow:
+    0 0 0 2px var(--pill),
+    0 0 0 4px var(--accent);
+}
+html[data-framebudget]:not([data-framebudget-effects~='shimmer'][data-framebudget-effects~='entrances']) .isla.is-meet-breath .isla-body {
+  animation: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}

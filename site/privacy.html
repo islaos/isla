@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- framebudget: build.sh inlines the boot script here, before any stylesheet (assets/js/budget/budget.js) -->
+    <title>Privacy, islaOS</title>
+    <meta name="description" content="What islaos.org does with your data: no cookies, no analytics, and a waitlist email used only for news about islaOS." />
+    <link rel="canonical" href="https://islaos.org/privacy" />
+    <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+    <link rel="stylesheet" href="assets/css/island.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- The privacy policy: what the site, its Worker and the services it
+         loads really do with a visitor's data (site/README.md, Privacy).
+         The only page allowed to link outside the site. -->
+    <header class="bezel">
+      <a class="bezel-mark" href="/" aria-label="islaOS, home"
+        ><picture
+          ><source srcset="assets/img/logo/islaos/lockup-light.svg" media="(prefers-color-scheme: light)" /><img
+            src="assets/img/logo/islaos/lockup-dark.svg"
+            width="121"
+            height="28"
+            alt="" /></picture
+      ></a>
+      <div class="bezel-end">
+        <a class="btn btn-primary bezel-cta" href="/#waitlist">Join the waitlist</a>
+      </div>
+    </header>
+
+    <main id="main" class="policy">
+      <div class="wrap">
+        <h1>Privacy</h1>
+        <p class="policy-lede">
+          What islaos.org does with your data. In short: no cookies, no analytics, no ads. The waitlist keeps your
+          email for news about islaOS until you ask to stop.
+        </p>
+        <p class="policy-date">Last updated October 30, 2026.</p>
+
+        <h2>Who runs this site</h2>
+        <p>
+          islaOS is a project by alysnnix. For a copy of what we hold about you, or to have it deleted, write to
+          <a href="mailto:privacy@islaos.org">privacy@islaos.org</a>.
+        </p>
+
+        <h2>Visiting the site</h2>
+        <p>
+          Cloudflare hosts the site. Like any server, it receives your IP address and your browser's request headers
+          with each request. The site keeps no record of them: it runs no analytics, its server code writes no logs,
+          and its fonts, images and scripts all come from islaos.org itself.
+        </p>
+        <p>
+          Cloudflare asks your browser to report requests to islaos.org that fail to load (Network Error Logging).
+          Your browser sends those reports to Cloudflare at a.nel.cloudflare.com; requests that succeed are never
+          reported.
+        </p>
+
+        <h2>The waitlist</h2>
+        <p>
+          When you join, the form sends your email address to islaos.org, with a bot check token (below) and a
+          hidden field that only bots fill in. We store two things in Cloudflare Workers KV: your address, trimmed and
+          lowercased, and the date and time you joined. Joining twice keeps the first date. Nothing else is stored.
+        </p>
+        <p>
+          We use your address only to send news about islaOS: the first image, then later releases and updates. We
+          keep it until you ask to stop, and stopping deletes it. You can stop at any time by writing to
+          <a href="mailto:privacy@islaos.org">privacy@islaos.org</a>, and every email we send says how to stop.
+        </p>
+
+        <h2>The bot check</h2>
+        <p>
+          The waitlist uses Cloudflare Turnstile to keep bots out. Its script loads from challenges.cloudflare.com on
+          every visit, so Cloudflare receives that request from your browser. When you join, Turnstile runs its check
+          in Cloudflare's frame on the page and gives the form a token; our server then sends that token and your IP
+          address to Cloudflare to verify it. See Cloudflare's
+          <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy addendum</a>.
+        </p>
+        <p>
+          To slow down floods, the server also counts attempts to join per IPv4 address, or per IPv6 /64 network,
+          at most 5 a minute. Cloudflare keeps those counters only for that minute; we store no address.
+        </p>
+
+        <h2>Your browser's storage</h2>
+        <p>The site sets no cookies. It keeps these entries in your browser, and reads them only there:</p>
+        <ul>
+          <li>
+            <code>islaos-coach-seen</code>, in session storage: that you dismissed the demo's hints. It is gone when
+            you close the tab.
+          </li>
+          <li>
+            <code>framebudget</code>, in local storage: how fast this device ran the page and which effects stuttered
+            on it, so the next visit starts with the right ones.
+          </li>
+          <li>
+            <code>islaos-share</code>, in local storage, only if you choose not to share the performance report below.
+          </li>
+        </ul>
+
+        <h2>The performance report</h2>
+        <p>
+          The site picks which visual effects your device can afford with
+          <a href="https://framebudget.dev/privacy">framebudget</a>. To calibrate it on real devices, a sample of page
+          views (one in ten, at most once a week per browser) sends an anonymous performance report to
+          framebudget.dev: benchmark scores, hardware hints such as processor cores and memory, the reduced motion
+          setting, the effects used and the frame rates. It carries no cookies, no identifiers and no address of the
+          page; framebudget.dev does not store your IP address. The site also fetches framebudget's calibration
+          from framebudget.dev, at most once a day.
+        </p>
+        <p>
+          Nothing is sent, and nothing is fetched, while your browser sends Global Privacy Control or asks to save
+          data. You can also turn it off here; your choice is kept in this browser.
+        </p>
+        <p class="policy-share" data-share hidden>
+          <button type="button" class="btn policy-share-btn" data-share-toggle></button>
+          <span data-share-status role="status" aria-live="polite"></span>
+        </p>
+        <p>
+          See <a href="https://framebudget.dev/privacy">framebudget's privacy page</a> for what it keeps from each
+          report.
+        </p>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p>islaOS, by alysnnix. Isla is Spanish for island.</p>
+        <a href="/">Home</a>
+      </div>
+    </footer>
+  </body>
+</html>

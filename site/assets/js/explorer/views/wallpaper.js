@@ -1,4 +1,4 @@
-// Explorer demos: the Wallpaper and theme page: images, and the four shaders as moving color fields with their pauses.
+// Explorer demos: the Wallpaper and theme page: images, and four of the shaders as moving color fields with their pauses.
 (function () {
   'use strict';
 
@@ -87,7 +87,7 @@
   };
   const TRY = {
     wallpaper: 'Pick an image, or switch to **Shaders** for moving ones. Maximize Ghostty to see a shader pause.',
-    shaders: 'Pick one of the four shaders. **Pause** holds it; a maximized window or reduced motion pauses it too.',
+    shaders: 'Pick a shader. **Pause** holds it; a maximized window or reduced motion pauses it too.',
   };
   const WATCH = {
     wallpaper: [step({}, 1000), step({ wall: 'dunes' }, 1400), step({ src: 'shaders' }, 1000), step({ wall: 'aurora' }, 2000)],

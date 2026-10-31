@@ -58,11 +58,34 @@ aimed at that output or the palette read the still it replaces.
 
 ## Shaders
 
-Drift (domain-warped noise), Aurora (three swaying curtains), Mesh (four
-wandering pools of color) and Tide (contour layers). Each is a `ShaderEffect`
-over four colors, preset for light and for dark to sit with the ADW palette.
-They never take the live palette: the poster becomes matugen's image, so
-palette colors would feed back into the palette.
+Sixteen, in three families, each a source under
+`packages/isla-native/wallpaper/shaders/<family>/`:
+
+- maps: Tide (contour layers), Isobar (pressure lines around drifting
+  highs and lows), Gale (streamlines of a wind chart, a glint gliding
+  along each), Relief (stepped elevation tints, contours and a circling
+  hillshade) and Papercut (stacked cut paper, each sheet shading the
+  next);
+- fields: Agate (warped stone bands and veins), Halftone (two dot screens
+  swelling and fading), Reeded (fluted glass over drifting lights), Drift
+  (domain-warped noise), Aurora (three swaying curtains) and Mesh (four
+  wandering pools of color);
+- scenes: Range (mountain ridges in parallax), Dune (crests and wind
+  ripples), Swell (woodblock waves rolling in), Dusk (a stepped sunset,
+  its reflection shimmering) and Orbit (an orrery of slow planets).
+
+Each is a `ShaderEffect` over four colors, preset for light and for dark
+to sit with the ADW palette. They never take the live palette: the poster
+becomes matugen's image, so palette colors would feed back into the
+palette. The families are folders only: the resources stay flat
+(`qrc:/isla/wallpaper/shaders/<name>.frag.qsb`, OUTPUTS in the
+CMakeLists), so a shader is found by its name.
+
+A shader is a pure function of its pixel and `time` (seconds, growing
+without bound): no textures, no feedback, one pass, so the hidden copy
+drawn at time 0 is the poster exactly. Their pace is set against Tide's: a
+few percent of the screen changing each second, lines one pixel wide at
+any size (`fwidth`), the same 8-bit dither against banding.
 
 The clock (`ShaderClock`, in Isla.Wave) steps through its window's
 `WindowClock`, never Qt's animation timer: with the simple animation

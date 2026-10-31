@@ -49,16 +49,27 @@ target_link_libraries(islawallpaper PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Qui
 
 # Compiled by the pinned Qt's qsb at build time, into the plugin's own
 # resources: qrc:/isla/wallpaper/shaders/<name>.frag.qsb, there once the
-# plugin is loaded. Linux only, so no HLSL or Metal.
+# plugin is loaded. Linux only, so no HLSL or Metal. The sources sit in
+# family folders (fields, maps, scenes); OUTPUTS keeps every resource
+# path flat, so Shaders.qml finds a shader by its name alone.
+set(ISLA_WALLPAPER_SHADERS
+    fields/agate fields/aurora fields/drift fields/halftone fields/mesh fields/reeded
+    maps/gale maps/isobar maps/papercut maps/relief maps/tide
+    scenes/dune scenes/dusk scenes/orbit scenes/range scenes/swell
+)
+set(ISLA_WALLPAPER_SHADER_FILES "")
+set(ISLA_WALLPAPER_SHADER_OUTPUTS "")
+foreach(shader IN LISTS ISLA_WALLPAPER_SHADERS)
+    get_filename_component(shader_name "${shader}" NAME)
+    list(APPEND ISLA_WALLPAPER_SHADER_FILES "shaders/${shader}.frag")
+    list(APPEND ISLA_WALLPAPER_SHADER_OUTPUTS "shaders/${shader_name}.frag.qsb")
+endforeach()
 qt_add_shaders(islawallpaper "islawallpaper_shaders"
     PREFIX "/isla/wallpaper"
     NOHLSL
     NOMSL
-    FILES
-        shaders/aurora.frag
-        shaders/drift.frag
-        shaders/mesh.frag
-        shaders/tide.frag
+    FILES ${ISLA_WALLPAPER_SHADER_FILES}
+    OUTPUTS ${ISLA_WALLPAPER_SHADER_OUTPUTS}
 )
 
 install(TARGETS islawallpaper LIBRARY DESTINATION "${QML_INSTALL_DIR}/Isla/Wallpaper")

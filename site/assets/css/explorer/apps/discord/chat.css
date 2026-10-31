@@ -1,0 +1,227 @@
+/* The Discord panel's chat: the channel header, the messages with mentions, the rounded composer and the member list card. */
+.dc-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.dc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 48px;
+  padding: 0 8px 0 16px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.dc-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.dc-head-hash {
+  color: var(--ink-faint);
+  font-size: 22px;
+}
+.dc-head-sep {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--line);
+}
+.dc-topic {
+  overflow: hidden;
+  color: var(--ink-dim);
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.dc-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-dim);
+  font-size: 21px;
+}
+.dc-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 140px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+.dc-search .ig {
+  font-size: 15px;
+}
+
+.dc-msgs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 0 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill-hover) transparent;
+}
+.dc-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 0 16px 16px;
+  color: var(--ink-dim);
+}
+.dc-welcome b {
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.dc-welcome-hash {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--fill-hover);
+  color: var(--ink);
+  font-size: 40px;
+}
+.dc-msg {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 2px 48px 2px 16px;
+}
+.dc-msg.is-follow {
+  margin-top: 0;
+  padding-left: 72px;
+}
+.dc-msg:hover {
+  background: var(--fill);
+}
+.dc-msg.is-mention {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.dc-msg-main {
+  min-width: 0;
+}
+.dc-msg-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.dc-name,
+.dc-member-name {
+  font-weight: 700;
+  color: color-mix(in srgb, var(--role, var(--ink)) 70%, var(--ink));
+}
+.dc-member-name {
+  font-weight: 400;
+}
+.dc-msg-head time {
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+.dc-text {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.dc-hover-time {
+  position: absolute;
+  left: 0;
+  width: 64px;
+  top: 5px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  text-align: right;
+  visibility: hidden;
+}
+.dc-msg:hover .dc-hover-time {
+  visibility: visible;
+}
+.dc-at {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* The composer: rounded like the island's fields (radius 18). */
+.dc-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 52px;
+  margin: 0 16px 16px;
+  padding: 0 8px 0 6px;
+  border-radius: 18px;
+  background: var(--fill);
+  font-size: 16px;
+}
+.dc-composer:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.dc-attach {
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+}
+.dc-gif {
+  padding: 1px 4px;
+  border: 2px solid var(--ink-dim);
+  border-radius: 5px;
+  color: var(--ink-dim);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.dc-composer .dc-icon {
+  font-size: 22px;
+}
+
+/* The member list: a raised card beside the chat. */
+.dc-members {
+  flex: 0 0 240px;
+  margin: var(--dc-gap) 0 var(--dc-gap) var(--dc-gap);
+  padding: 8px;
+  border-radius: var(--dc-card);
+  overflow: hidden;
+  background: var(--raised);
+  box-sizing: border-box;
+}
+.dc-members.is-hidden {
+  display: none;
+}
+.dc-member-cat {
+  padding: 16px 8px 4px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dc-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+.dc-member.is-offline {
+  opacity: 0.5;
+}

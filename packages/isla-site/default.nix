@@ -45,6 +45,7 @@ stdenvNoCC.mkDerivation {
       (site + "/favicon.ico")
       (site + "/assets")
       (site + "/art")
+      (site + "/llms")
       (root + "/shell/services/guide/features.js")
       (root + "/shell/services/state/Glyphs.qml")
     ];

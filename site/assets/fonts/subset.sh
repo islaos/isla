@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rebuilds isla-glyphs.woff2 from the Nerd Font glyphs the island and the explorer's feature registry use.
-# The glyphs are the G table in assets/js/island/glyphs.js and every glyph the
+# The glyphs are the G tables in assets/js/island/glyphs.js and
+# assets/js/explorer/glyphs.js, and every glyph the
 # shell's feature registry names (registry.sh writes their code points into
 # assets/js/explorer/registry.js), cut out of the shell's own icon font
 # (JetBrainsMono Nerd Font Propo, Theme.iconFont in the QML). It also writes
@@ -17,7 +18,7 @@ src=${1:-$(fc-list : file family style | grep 'JetBrainsMono Nerd Font Propo' | 
 registry="$here/../js/explorer/registry.js"
 "$here/../../registry.sh" "$registry" >/dev/null
 
-codes=$(cat "$here/../js/island/glyphs.js" "$registry" | grep -o '\\u{[0-9A-Fa-f]*}' | sed 's/\\u{\(.*\)}/U+\1/' | sort -u | paste -sd, -)
+codes=$(cat "$here/../js/island/glyphs.js" "$here/../js/explorer/glyphs.js" "$registry" | grep -o '\\u{[0-9A-Fa-f]*}' | sed 's/\\u{\(.*\)}/U+\1/' | sort -u | paste -sd, -)
 
 # The Python with fonttools and brotli that pyftsubset needs, from nixpkgs.
 python=$(

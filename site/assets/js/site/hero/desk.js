@@ -77,7 +77,7 @@
     });
     return loading;
   };
-  // Asks the explorer for `action` ('map', 'tour', 'list', or a feature id), loading it first.
+  // Asks the explorer for `action` ('map', 'simulate', 'list', 'panel', or a feature id), loading it first.
   desk.go = (action, detail) => {
     desk.dismissCoach();
     return desk.load().then((X) => X.start(action, detail));
@@ -92,7 +92,7 @@
   });
 
   $('#ex-map').addEventListener('click', () => desk.go('map'));
-  $('#ex-tour').addEventListener('click', () => desk.go('tour'));
+  $('#ex-sim').addEventListener('click', () => desk.go('simulate'));
   $('#ex-list').addEventListener('click', () => desk.go('list'));
   island.body.addEventListener('click', () => !desk.ready && desk.go('panel'));
   island.body.addEventListener(

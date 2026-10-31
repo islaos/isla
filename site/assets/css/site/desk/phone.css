@@ -48,14 +48,6 @@
   justify-content: center;
   padding: 8px 16px;
 }
-/* Before a feature is picked the phone shows only the desk and the button. */
-.ex[data-phone][data-view='idle'] .ex-cap {
-  display: none;
-}
-/* While a feature plays, the list button gives way to Back to the list. */
-.ex[data-phone]:not([data-view='idle']) .ex-list-btn {
-  display: none;
-}
 .ex[data-phone] .ig.ex-glyph {
   font-size: 18px;
 }

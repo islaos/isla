@@ -30,6 +30,7 @@
     <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/favicon/site.webmanifest" />
+    <link rel="alternate" type="text/plain" title="islaOS for AI agents" href="/llms.txt" />
     <link rel="stylesheet" href="assets/css/island.css" />
     <link rel="stylesheet" href="assets/css/files.css" />
     <link rel="stylesheet" href="assets/css/site.css" />
@@ -220,7 +221,7 @@
               <span class="demo-chip"><span class="ig" aria-hidden="true">&#xF0379;</span>Demo in your browser</span>
               <p class="ex-note">The windows and data are invented. Nothing here runs Isla or touches your computer.</p>
               <div class="ex-acts">
-                <button type="button" class="ex-btn ex-btn-plain" id="ex-tour" aria-pressed="false">Play the tour</button>
+                <button type="button" class="ex-btn ex-btn-plain" id="ex-sim" aria-haspopup="menu" aria-expanded="false">Simulate</button>
                 <button type="button" class="ex-btn" id="ex-map" aria-keyshortcuts="/" aria-expanded="false">
                   Features <kbd>/</kbd>
                 </button>
@@ -248,41 +249,133 @@
                 <div><b id="ex-name">Isla at rest</b><span id="ex-line">A clock where a notch would be</span></div>
               </div>
               <p class="ex-try" id="ex-try" aria-live="polite">
-                Scroll the pill or click it. Press <b>/</b> or open <b>Features</b> for the map of every feature, and
-                pick one to play it here.
+                It is yours to drive: click the pill for the panel, scroll it for glances, drag the windows. Open
+                <b>Features</b> (or press <b>/</b>) to jump to any feature, or <b>Simulate</b> to receive a message.
               </p>
               <div class="ex-end">
-                <div class="ex-keys" id="ex-keys"><span>Map in Isla</span><kbd>Super</kbd><kbd>/</kbd></div>
+                <div class="ex-keys" id="ex-keys"><span>In Isla</span><kbd>Super</kbd><span class="ex-here">Here Alt</span></div>
                 <div class="ex-ctl" id="ex-ctl"></div>
               </div>
             </div>
             <template data-lazy="explorer">
               <link rel="stylesheet" href="assets/css/explorer.css" />
+              <script src="assets/js/explorer/glyphs.js" defer></script>
+              <script src="assets/js/explorer/apps/registry.js" defer></script>
+              <script src="assets/js/explorer/wall/list.js" defer></script>
+              <script src="assets/js/explorer/wall/maps/tide.js" defer></script>
+              <script src="assets/js/explorer/wall/maps/isobar.js" defer></script>
+              <script src="assets/js/explorer/wall/maps/gale.js" defer></script>
+              <script src="assets/js/explorer/wall/maps/relief.js" defer></script>
+              <script src="assets/js/explorer/wall/maps/papercut.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/agate.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/halftone.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/reeded.js" defer></script>
+              <script src="assets/js/explorer/wall/scenes/range.js" defer></script>
+              <script src="assets/js/explorer/wall/scenes/dune.js" defer></script>
+              <script src="assets/js/explorer/wall/scenes/swell.js" defer></script>
+              <script src="assets/js/explorer/wall/scenes/dusk.js" defer></script>
+              <script src="assets/js/explorer/wall/scenes/orbit.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/drift.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/aurora.js" defer></script>
+              <script src="assets/js/explorer/wall/fields/mesh.js" defer></script>
+              <script src="assets/js/explorer/wall/gl.js" defer></script>
+              <script src="assets/js/explorer/wall/mount.js" defer></script>
+              <script src="assets/js/explorer/wall/poster.js" defer></script>
+              <script src="assets/js/explorer/apps/web-page.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/people.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/threads.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/data.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/sidebar.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/chat.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/view.js" defer></script>
+              <script src="assets/js/explorer/apps/discord/app.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/chats.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/data.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/list.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/chat.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/view.js" defer></script>
+              <script src="assets/js/explorer/apps/telegram/app.js" defer></script>
+              <script src="assets/js/explorer/apps/kit/kit.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/threads.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/store.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/format.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/boxes.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/list.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/reader.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/compose.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/actions.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/view.js" defer></script>
+              <script src="assets/js/explorer/apps/mail/app.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/data/dates.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/data/events.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/data/store.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/state.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/views/toolbar.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/views/agenda.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/views/week.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/views/month.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/pane/detail.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/pane/quick-parse.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/pane/quick.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/pane/form.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/writes.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/view.js" defer></script>
+              <script src="assets/js/explorer/apps/calendar/app.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/kit/controls.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/kit/rows.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/frame.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/network.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/bluetooth.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/sound.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/location.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/displays.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/system/power.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/look/appearance.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/look/wallpaper.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/session/lockidle.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/session/keyboard.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/session/privacy.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/isla/island.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/isla/mail.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/isla/features.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/pages/isla/about.js" defer></script>
+              <script src="assets/js/explorer/apps/settings/view.js" defer></script>
+              <script src="assets/js/explorer/apps/core/spotify.js" defer></script>
+              <script src="assets/js/explorer/apps/core/slack.js" defer></script>
+              <script src="assets/js/explorer/apps/core/whatsapp.js" defer></script>
+              <script src="assets/js/explorer/apps/core/files.js" defer></script>
               <script src="assets/js/explorer/registry.js" defer></script>
               <script src="assets/js/explorer/shell/core.js" defer></script>
-              <script src="assets/js/explorer/shell/runner.js" defer></script>
               <script src="assets/js/explorer/shell/caption.js" defer></script>
+              <script src="assets/js/explorer/shell/keys.js" defer></script>
               <script src="assets/js/explorer/shell/map.js" defer></script>
               <script src="assets/js/explorer/shell/phone.js" defer></script>
-              <script src="assets/js/explorer/shell/tour.js" defer></script>
-              <script src="assets/js/explorer/views/island.js" defer></script>
-              <script src="assets/js/explorer/views/apps.js" defer></script>
-              <script src="assets/js/explorer/views/files.js" defer></script>
+              <script src="assets/js/explorer/shell/simulate.js" defer></script>
+              <script src="assets/js/explorer/desk/pill.js" defer></script>
+              <script src="assets/js/explorer/desk/music.js" defer></script>
+              <script src="assets/js/explorer/desk/notify.js" defer></script>
+              <script src="assets/js/explorer/desk/apps.js" defer></script>
+              <script src="assets/js/explorer/desk/window-apps.js" defer></script>
+              <script src="assets/js/explorer/desk/windows.js" defer></script>
+              <script src="assets/js/explorer/desk/wall.js" defer></script>
+              <script src="assets/js/explorer/desk/meeting.js" defer></script>
+              <script src="assets/js/explorer/desk/reach.js" defer></script>
+              <script src="assets/js/explorer/system/kit.js" defer></script>
+              <script src="assets/js/explorer/system/control.js" defer></script>
+              <script src="assets/js/explorer/system/pages.js" defer></script>
+              <script src="assets/js/explorer/system/pages-more.js" defer></script>
+              <script src="assets/js/explorer/system/session.js" defer></script>
+              <script src="assets/js/explorer/system/polkit.js" defer></script>
+              <script src="assets/js/explorer/system/status.js" defer></script>
+              <script src="assets/js/explorer/system/island.js" defer></script>
               <script src="assets/js/explorer/views/viewer.js" defer></script>
               <script src="assets/js/explorer/views/launcher-samples.js" defer></script>
               <script src="assets/js/explorer/views/launcher.js" defer></script>
               <script src="assets/js/explorer/views/capture.js" defer></script>
-              <script src="assets/js/explorer/views/control.js" defer></script>
+              <script src="assets/js/explorer/views/capture-tools.js" defer></script>
               <script src="assets/js/explorer/views/wallpaper.js" defer></script>
               <script src="assets/js/explorer/views/overview.js" defer></script>
-              <script src="assets/js/explorer/scripts/apps.js" defer></script>
-              <script src="assets/js/explorer/scripts/screen.js" defer></script>
-              <script src="assets/js/explorer/scripts/desktop.js" defer></script>
-              <script src="assets/js/explorer/scripts/session.js" defer></script>
-              <script src="assets/js/explorer/scripts/system.js" defer></script>
-              <script src="assets/js/explorer/scripts/status.js" defer></script>
-              <script src="assets/js/explorer/scripts/island.js" defer></script>
-              <script src="assets/js/explorer/demos.js" defer></script>
+              <script src="assets/js/explorer/views/switcher.js" defer></script>
               <script src="assets/js/explorer/shell/boot.js" defer></script>
             </template>
           </div>
@@ -1227,7 +1320,10 @@
     <footer class="foot">
       <div class="wrap foot-row">
         <p>islaOS, by alysnnix. Isla is Spanish for island.</p>
-        <span class="foot-links"><a href="/privacy">Privacy</a><a href="#top">Back to top</a></span>
+        <span class="foot-links"
+          ><a href="/privacy">Privacy</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a
+          ><a href="#top">Back to top</a></span
+        >
       </div>
     </footer>
   </body>

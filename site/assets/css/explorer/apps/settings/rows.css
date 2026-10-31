@@ -1,0 +1,182 @@
+/* The Settings app's rows and groups (control/parts): the raised group, captions, hints, list and switch rows, what opens under a row, and pick lists. */
+
+/* control/parts/Group.qml: padding 8, radius 22, `raised`. */
+.st-group {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--raised);
+}
+.st-group.is-warm {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st-warning) 45%, transparent);
+}
+.st-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 16px;
+  padding: 16px 12px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-dim);
+}
+.st-caption:first-child {
+  padding-top: 8px;
+}
+.st-hint {
+  margin: 0;
+  padding: 0 12px 12px;
+  font-size: 12px;
+  line-height: 1.33;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+.st-hint.is-danger {
+  color: var(--danger);
+}
+.st-hint:empty {
+  display: none;
+}
+.st-pad {
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px 12px;
+}
+
+/* control/parts/ListRow.qml: min height 52 (compact 48), padding 8 12,
+   gap 12, radius 14 (10); the 20 px glyph in a 24 slot; title 14 bold
+   over a 12 px line, 4 apart. */
+.st-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  text-align: left;
+}
+.st-row.is-compact {
+  min-height: 48px;
+  border-radius: 10px;
+}
+.st-row.is-button {
+  transition: background-color 160ms var(--out-cubic);
+}
+.st-row.is-button:hover,
+.st-row.is-selected,
+.st-row[aria-expanded='true'] {
+  background: var(--fill);
+}
+.st-row.is-button:active {
+  background: var(--st-press);
+}
+.st-row.is-off {
+  opacity: 0.34;
+}
+.st-row-glyph {
+  flex: none;
+  width: 24px;
+  font-size: 20px;
+  text-align: center;
+}
+.st-row-glyph .i-appicon {
+  display: block;
+  margin: auto;
+}
+.st .ig.is-accent {
+  color: var(--accent);
+}
+.st .ig.is-dim {
+  color: var(--ink-dim);
+}
+.st .ig.is-danger {
+  color: var(--danger);
+}
+.st .ig.is-warning {
+  color: var(--st-warning);
+}
+.st-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.st-row-title,
+.st-row-sub {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.st-row-title {
+  font-size: 14px;
+  line-height: 18px;
+}
+.st-row-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-dim);
+}
+.st-row-sub.is-accent {
+  color: var(--accent);
+}
+.st-row-sub.is-danger {
+  color: var(--danger);
+}
+.st-row-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+.st-row-end:empty {
+  display: none;
+}
+.st-row-trailtext {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.st-row-trail {
+  font-size: 16px;
+  color: var(--ink-dim);
+}
+
+/* What opens under a row: its details, form or buttons. */
+.st-open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 12px 12px 48px;
+}
+.st-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.st-buttons.is-left {
+  justify-content: flex-start;
+  padding: 12px;
+}
+.st-form-line {
+  display: flex;
+  gap: 8px;
+}
+.st-open .st-hint {
+  padding: 0;
+}
+
+/* The pick list: padding 4, radius 14, on the fill. */
+.st-pick {
+  margin: 4px 0 8px 36px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--fill);
+}
+.st-pick .st-row.is-button:hover {
+  background: var(--fill-hover);
+}

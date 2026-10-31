@@ -91,8 +91,9 @@ build picks both up from there.
 
 ## The explorer
 
-The hero's desk is a fake Isla desktop the visitor drives, labelled
-"Demo in your browser". Its index is Isla's own Features map:
+The hero's desk is a live, fake Isla desktop the visitor drives, labelled
+"Demo in your browser". Nothing on it moves on the visitor's behalf: every
+state comes from a click, a key, a Features pick or a Simulate row.
 
 - **No hand-kept feature list.** `registry.sh` wraps the shell's
   `shell/services/guide/features.js` (the registry the Features map, the
@@ -100,29 +101,49 @@ The hero's desk is a fake Isla desktop the visitor drives, labelled
   (`window.IslaFeatures`), with the code points of the glyphs it names from
   `shell/services/state/Glyphs.qml`. That file is ignored by git and
   written again by every `build.sh` run; run `./registry.sh` once before
-  serving the split sources. A feature added to Isla shows on the page's
-  map by itself, with its line, keys and glyph, and "No demo for this one
-  yet" until it gets one.
-- **Tiers.** `assets/js/explorer/demos.js` lists the features that play
-  for real (`try`, a view in `views/`) and the ones with a short scripted
-  preview (`watch`, steps in `scripts/`); every other feature is its map
-  row. `build.sh` fails when an id there, or a chapter's `data-play`
-  button, is no longer a feature, and when a feature's glyph is missing
-  from `isla-glyphs.woff2`.
-- **The shell** (`explorer/shell/`): `core.js` registers demos and runs a
-  play with a context whose timers, listeners, layers and desk attributes
-  end with it; `runner.js` plays tier B steps (Replay at the end; under
-  reduced motion the last frame with Back and Next); `caption.js`,
-  `map.js` (search, arrows, Enter, Esc), `phone.js` (the map as a list at
-  phone widths, each feature then full width), `tour.js` (Play the tour:
-  every tier A feature's reel, stopped by any input) and `boot.js`.
+  serving the split sources. The Features map is an index: a pick puts the
+  desk in that feature's live state (`desk/reach.js`) and the caption says
+  how Isla reaches it. `build.sh` fails when an id in `desk/reach.js`, or a
+  chapter's `data-play` button, is no longer a feature, and when a
+  feature's glyph is missing from `isla-glyphs.woff2`.
+- **The desk** (`explorer/desk/`): the resting pill is the real deck
+  (glances, cards, quick actions, bubbles, edit mode) and a click on Home
+  opens the panel with its dock, tray, history and tools (`pill.js`); one
+  song clock (`music.js`); notifications as a temporary glance, an ear
+  while the island is busy, the banner with Reply, Pending and Do not
+  disturb (`notify.js`); invented windows on four workspaces to focus,
+  drag, maximize, close and reopen (`windows.js`, `window-apps.js`); the
+  wallpaper, drawn images or `IslaWall`'s shaders with the shell's pause
+  reasons (`wall.js`); the meeting and Join (`meeting.js`).
+- **Apps** (`explorer/apps/`): every app registers a manifest in
+  `IslaApps` (`apps/registry.js` holds the contract; `view` names the view
+  when it differs from the id, `act` handles a banner chip, `dock: false`
+  keeps it out of the dock). `apps/core/` wraps Spotify, Slack, WhatsApp
+  and Files; `desk/apps.js` opens any registered app by growing the pill
+  into its view, from the dock, the launcher, its notification or its keys.
+- **Surfaces** (`explorer/views/`, `explorer/system/`): what grows over the
+  desk, one at a time: the launcher with its `=`, `:` and `>` modes,
+  Capture and its tools, the Wallpaper and theme page, the switcher, the
+  overview, the Control center and its pages, the session, polkit, the
+  System card, NixOS switch, Scratchpad and Agents.
+- **The shell** (`explorer/shell/`): `core.js` (the desk's state and
+  events, and opening and closing a surface with a context whose timers,
+  listeners and layers end with it), `caption.js`, `keys.js`, `map.js`,
+  `phone.js` (the map as a list at phone widths over the portrait desk),
+  `simulate.js` (the menu of every app's sample notifications and a few
+  system events) and `boot.js`.
+- **Keys.** While the pointer or the keyboard is on the explorer, Isla's
+  binds from `modules/hyprland.conf` work, with Alt standing in for Super
+  (browsers keep Super), Ctrl+Alt for Super+Alt, Alt+Q for Alt+Tab and a
+  tap of Alt for the launcher; the real Super, Print and media keys work
+  when the browser lets them through. The caption shows the real keys and
+  the stand-in. Everything is also reachable by clicking.
 - **Loading.** The idle desk is plain markup with its pill
   (`site/hero/desk.js`). The explorer's tags wait in
   `<template data-lazy="explorer">` and load on first intent (the pointer
   or focus on the desk, `/`, a button, a chapter's "Play in the demo") or
   when the browser is idle after load, unless Save-Data is on. Off screen
-  the play and the tour stop. Keys: `/` opens the map, Esc steps back;
-  Super combinations only show as keycaps.
+  what is open closes and the wallpaper holds still.
 
 ## Run locally
 
@@ -145,7 +166,7 @@ missing or older than the lockfile, then writes the explorer's registry
 (`registry.sh`) and loads it with node
 (`registry-check.js`): a registry that no longer loads, or that lacks a
 name the explorer reads (`all`, `keycaps`, `keyText`, `matches` and the
-rest), fails the build. Then it checks the demos and glyphs (see The
+rest), fails the build. Then it checks the explorer's feature ids and glyphs (see The
 explorer), and writes:
 
 - `assets/css/<area>.css`: the entry with its `@import`s inlined in order
@@ -163,6 +184,14 @@ explorer), and writes:
 - the fonts with their licenses, `assets/img/`, `assets/favicon/`,
   `favicon.ico` and the exported artwork in `art/`.
 - `_headers`, the security headers (see Deploy).
+- `llms.txt`, for AI agents asked about Isla: `llms/llms.md` (the prose:
+  what Isla and islaOS are, what runs today and what is coming, how to
+  answer, the page's sections) with every feature of the registry written
+  in at its `<!-- features -->` marker by `llms/llms.js`, so a feature
+  added to Isla reaches it with no edit. Change the prose when the page's
+  claims change. The page links it from the footer and a `rel="alternate"`
+  link in `<head>`; the split sources served locally have no `llms.txt`,
+  only `dist/` does.
 
 It takes esbuild and node (and npm, when it has to install) from `PATH`,
 or else from the flake's pinned nixpkgs through `nix shell`. `nix build

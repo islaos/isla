@@ -5,9 +5,19 @@
   const { Views, h, glyph, rv } = window.Isla;
   const { TRAY, trayMenu, mediaCard, dock, history } = window.IslaParts;
 
+  // A status button; with `opts.run` a real button (StatusButtons.qml opens
+  // the Control center page it names).
   function circleButton(icon, opts) {
-    const b = h('span', 'i-circle' + (opts && opts.accent ? ' is-accent' : ''), glyph(icon));
-    if (opts && opts.ring !== undefined) {
+    const b = h(opts.run ? 'button' : 'span', 'i-circle' + (opts.accent ? ' is-accent' : ''), glyph(icon));
+    if (opts.run) {
+      b.type = 'button';
+      b.setAttribute('aria-label', opts.label);
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        opts.run();
+      });
+    }
+    if (opts.ring !== undefined) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('viewBox', '0 0 40 40');
       svg.setAttribute('class', 'i-ring');
@@ -29,9 +39,9 @@
           h('span', 'i-x-date', d.date || 'Sunday, October 4'),
         ]),
         h('div', 'i-x-buttons', [
-          circleButton('wifi', { accent: true }),
-          circleButton('volume_medium', { ring: 0.64 }),
-          circleButton('bluetooth', { accent: true }),
+          circleButton(d.wifi === false ? 'wifi_off' : 'wifi', { accent: d.wifi !== false, label: 'Network', run: d.onStatus && (() => d.onStatus('network')) }),
+          circleButton('volume_medium', { ring: d.volume === undefined ? 0.64 : d.volume / 100, label: 'Sound', run: d.onStatus && (() => d.onStatus('sound')) }),
+          circleButton(d.bluetooth === false ? 'bluetooth_off' : 'bluetooth', { accent: d.bluetooth !== false, label: 'Bluetooth', run: d.onStatus && (() => d.onStatus('bluetooth')) }),
         ]),
       ]),
       60

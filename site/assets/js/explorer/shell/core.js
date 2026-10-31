@@ -1,43 +1,40 @@
-// The explorer's core: where demos register, the context each one plays with, and playing, stopping and resting the desk.
+// The explorer's core: the live desk's state and events, and the surfaces (launcher, Capture, an app...) the visitor opens on it, one at a time.
 (function () {
   'use strict';
 
   const { h, reduced } = window.Isla;
-  const S = window.IslaSite;
-  const desk = S.desk;
+  const desk = window.IslaSite.desk;
   const F = window.IslaFeatures;
 
-  // `views` are tier A (really interactive), `scripts` tier B (a scripted
-  // preview). A view may carry `watch` steps: its reel in the tour, and what
-  // a phone plays when `phone` is 'watch' (the view needs a mouse).
+  // A surface is what grows over the resting desk: `make(ctx)` builds it and
+  // may return { escape(), stop() }. `info` captions a surface that is not a
+  // feature of its own (an app): { name, line, keys }.
   const X = {
-    views: {},
-    scripts: {},
-    view(id, make, opts) {
-      this.views[id] = Object.assign({ make, phone: 'tap', watch: null }, opts || {});
-    },
-    script(id, steps) {
-      this.scripts[id] = steps;
-    },
     desk,
-    feature: (id) => F.byId(id),
+    root: desk.root,
+    island: desk.island,
+    surfaces: {},
     current: null,
+    view(id, make, info) {
+      this.surfaces[id] = { make, info: info || null };
+    },
   };
 
-  // What a feature is here: 'try', 'watch', or null (its map row only). The
-  // tiers come from demos.js; an entry with nothing registered drops to null.
-  X.tierOf = (id) => {
-    if (X.TIERS.try.includes(id) && X.views[id]) return 'try';
-    if (X.TIERS.watch.includes(id) && X.scripts[id]) return 'watch';
-    return null;
+  // The desk's state: what the Control center, Appearance and the session
+  // change, read by every part of the desk. `X.on('state', fn)` hears it.
+  X.state = { dark: true, warm: false, dnd: false, game: false, profile: 'balanced', awake: false, vpn: false, wifi: true, bluetooth: true, held: false, locked: false, inuse: false, demo: false, ws: 1, volume: 62, brightness: 74 };
+  const handlers = {};
+  // `X.on` returns the function that stops listening.
+  X.emit = (type, detail) => (handlers[type] || []).slice().forEach((fn) => fn(detail));
+  X.on = (type, fn) => {
+    const list = (handlers[type] = handlers[type] || []);
+    list.push(fn);
+    return () => list.splice(list.indexOf(fn), 1);
   };
-
-  // The steps a phone or the tour plays for `id`, or null when it plays live.
-  X.stepsFor = (id, forTour) => {
-    const tier = X.tierOf(id);
-    if (tier === 'watch') return X.scripts[id];
-    if (tier === 'try' && (forTour || (desk.phone && X.views[id].phone === 'watch'))) return X.views[id].watch;
-    return null;
+  X.set = (key, value) => {
+    if (X.state[key] === value) return;
+    X.state[key] = value;
+    X.emit('state', { key, value });
   };
 
   // Desk geometry: pointer and element positions in the desk's own pixels.
@@ -51,15 +48,14 @@
       const b = el.getBoundingClientRect();
       return { x: (b.left - r.left) / desk.k, y: (b.top - r.top) / desk.k, w: b.width / desk.k, h: b.height / desk.k };
     },
-    windows: () => Array.from(desk.el.querySelectorAll('.ex-win')),
+    windows: () => Array.from(desk.el.querySelectorAll('.ex-win:not([hidden])')),
   };
 
-  // What a play starts and its end undoes: timers, listeners, overlay
-  // layers, desk attributes and `onEnd` hooks.
+  // What a surface starts and its end undoes: timers, listeners, overlay
+  // layers and `onEnd` hooks.
   function lifetime(ctx) {
     const timers = new Set();
     const ends = [];
-    const attrs = new Set();
     return {
       later(fn, ms) {
         const t = setTimeout(() => {
@@ -76,6 +72,7 @@
       },
       cancel(t) {
         clearTimeout(t);
+        clearInterval(t);
         timers.delete(t);
       },
       on(target, type, fn, opts) {
@@ -90,25 +87,17 @@
         ends.push(() => el.remove());
         return el;
       },
-      // A desk attribute (`mode`, `warm`, `wall`, ...) that the play's end clears.
-      set(name, value) {
-        attrs.add(name);
-        if (value === null || value === undefined || value === false) delete desk.el.dataset[name];
-        else desk.el.dataset[name] = value;
-      },
       end() {
         ctx.live = false;
-        timers.forEach((t) => clearTimeout(t));
+        timers.forEach((t) => clearTimeout(t) || clearInterval(t));
         ends.forEach((fn) => fn());
-        attrs.forEach((name) => delete desk.el.dataset[name]);
       },
     };
   }
 
-  // The context one play gets.
-  function makeCtx(feature, detail) {
+  function makeCtx(id, detail) {
     const ctx = {
-      feature,
+      id,
       detail: detail || {},
       desk: desk.el,
       island: desk.island,
@@ -119,47 +108,62 @@
       reduced,
       say: (text) => X.caption.say(text),
       rest: () => X.rest(),
-      play: (id, more) => X.play(id, more),
+      open: (more, d) => X.open(more, d),
     };
     return Object.assign(ctx, geometry, lifetime(ctx));
   }
 
-  // Stops what plays: its context ends, the island goes back to the clock.
+  // Defines `name` (or reuses it when `data` is null), shows it, and shrinks
+  // the island when the state is larger than the desk; the end restores it.
+  // The interface size (Super+Alt+= and -) scales the island; a state
+  // larger than the desk shrinks to fit it.
+  X.uiScale = 1;
+  X.grow = (ctx, name, data) => {
+    const isl = ctx.island;
+    const v = data ? isl.define(name, data) : isl.views[name];
+    isl.show(name);
+    const k = Math.min(X.uiScale, (ctx.W - 16) / v.width, (ctx.H - 12) / (v.height || 1));
+    if (!ctx.scaled) ctx.onEnd(() => isl.setScale(X.uiScale));
+    isl.setScale((ctx.scaled = k));
+    return v;
+  };
+
+  // Ends the surface on screen; the island goes back to the resting deck.
   X.stop = () => {
     const cur = X.current;
     if (!cur) return;
     X.current = null;
     if (cur.handle && cur.handle.stop) cur.handle.stop();
     cur.ctx.end();
-    if (desk.el.contains(document.activeElement)) document.activeElement.blur();
-    desk.island.show('compact');
+    if (desk.el.contains(document.activeElement) && document.activeElement !== desk.screen) desk.screen.focus({ preventScroll: true });
+    X.pill.rest();
+    X.emit('surface', null);
   };
 
   X.rest = () => {
     X.stop();
     X.caption.rest();
-    X.root.dataset.view = 'idle';
   };
 
-  // Plays a feature: a tier A view live, or its steps (tier B, a phone's
-  // stand-in, the tour's reel); a feature with neither only shows its caption.
-  X.play = (id, detail) => {
-    const feature = F.byId(id);
-    if (!feature) return;
+  // Opens surface `id` live. Its caption is the feature's own (or the
+  // surface's info); `detail.keep` keeps the caption a feature pick wrote.
+  X.open = (id, detail) => {
+    const s = X.surfaces[id];
+    if (!s) return false;
     X.stop();
-    X.phone.hide();
     desk.dismissCoach();
-    const ctx = makeCtx(feature, detail);
-    const steps = X.stepsFor(id, detail && detail.tour);
-    const tier = X.tierOf(id);
-    X.current = { id, ctx, handle: null, tier: steps ? 'watch' : tier };
-    X.root.dataset.view = X.current.tier || 'row';
-    X.caption.show(feature, X.current.tier, detail);
-    if (steps) X.current.handle = X.runner.run(ctx, steps, detail);
-    else if (tier === 'try') X.current.handle = X.views[id].make(ctx) || null;
+    X.pill.closeAll();
+    const ctx = makeCtx(id, detail);
+    X.current = { id, ctx, handle: null };
+    if (!(detail && detail.keep)) X.caption.show(F.byId(id) || s.info || { name: id });
+    X.current.handle = s.make(ctx) || null;
+    X.emit('surface', id);
+    return true;
   };
+  X.isOpen = (id) => !!X.current && X.current.id === id;
+  X.toggle = (id, detail) => (X.isOpen(id) ? X.rest() : X.open(id, detail));
 
-  // Esc: a view that handled it calls preventDefault; otherwise the play ends.
+  // Esc: a surface that handled it returns true; otherwise it closes.
   X.escape = () => {
     if (!X.current) return false;
     if (X.current.handle && X.current.handle.escape && X.current.handle.escape()) return true;
@@ -167,6 +171,5 @@
     return true;
   };
 
-  X.root = desk.root;
   window.IslaExplorer = X;
 })();

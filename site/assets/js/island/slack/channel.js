@@ -96,5 +96,6 @@
     return { el: h('section', 'sk-channel', [header(), list, compose.el]), list, compose };
   }
 
-  window.IslaParts.slack.channel = channel;
+  // `message(m)` also draws a message the explorer adds (a sample, a reply).
+  Object.assign(window.IslaParts.slack, { channel, message });
 })();

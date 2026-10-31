@@ -1,4 +1,4 @@
-// The explorer on a phone: the map as a list with area chips and search, each feature then played full width with Back to the list.
+// The explorer on a phone: the live desk in portrait, and the map as a list with area chips and search; a row opens its feature on the desk, with Back to the list.
 (function () {
   'use strict';
 
@@ -9,19 +9,17 @@
   let built = null;
   let area = 'all';
 
+  let fromList = false;
+
   function row(f) {
-    const tier = X.tierOf(f.id);
-    const el = h('button', 'ex-prow', [
-      h('span', 'ex-glyph ig', F.glyphs[f.glyph] || ''),
-      h('span', 'ex-prow-text', [h('b', null, f.name), h('small', null, f.line)]),
-      tier ? h('i', 'ex-tag ex-tag-' + tier, tier === 'try' ? 'Try' : 'Watch') : null,
-    ]);
+    const el = h('button', 'ex-prow', [h('span', 'ex-glyph ig', F.glyphs[f.glyph] || ''), h('span', 'ex-prow-text', [h('b', null, f.name), h('small', null, f.line)])]);
     el.type = 'button';
     el.dataset.id = f.id;
     el.dataset.area = f.area;
     el.addEventListener('click', () => {
       X.phone.hide();
-      X.play(f.id, { from: 'list' });
+      fromList = true;
+      X.reach(f.id);
       X.desk.screen.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
     return el;
@@ -81,10 +79,11 @@
     },
     hide() {
       if (built) built.el.hidden = true;
+      root.dataset.view = 'live';
     },
-    // On a phone every play gets Back to the list before its own buttons.
+    // After a pick from the list, Back to the list comes first.
     controls(ctl) {
-      if (!X.desk.phone || root.dataset.view === 'idle' || ctl.querySelector('.ex-back')) return;
+      if (!X.desk.phone || !fromList || ctl.querySelector('.ex-back')) return;
       const back = h('button', 'ex-btn ex-btn-plain ex-back', 'Back to the list');
       back.type = 'button';
       back.addEventListener('click', () => X.phone.show());

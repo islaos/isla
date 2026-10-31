@@ -3,7 +3,6 @@
   'use strict';
 
   const { h, glyph, G, rv } = window.Isla;
-  const S = window.IslaSite;
   const X = window.IslaExplorer;
 
   // LauncherField.qml's placeholders and chips (modes.js).
@@ -40,7 +39,7 @@
         },
         act(L) {
           const a = answer(L.st.query);
-          if (a) close(L, `**${a[1]}** is on the clipboard, and the launcher closed.`);
+          if (a) close(L, `**${a[1]}** is on the clipboard, and the launcher closed.`, a[1]);
         },
       },
       emoji: {
@@ -55,8 +54,8 @@
         act(L, copy) {
           const e = this.list(L)[L.st.sel];
           if (!e) return;
-          if (!copy) paste(L, e[0]);
-          close(L, copy ? `Copied ${e[0]} only: nothing was pasted.` : `Pasted ${e[0]} into Ghostty, the window that had the keyboard.`);
+          if (copy) return close(L, `Copied ${e[0]} only: nothing was pasted.`, e[0]);
+          close(L, `Pasted ${e[0]} into ${paste(e[0])}, the window that had the keyboard.`, e[0]);
         },
       },
       clip: {
@@ -76,8 +75,8 @@
         act(L, copy) {
           const c = this.list(L)[L.st.sel];
           if (!c) return;
-          if (!copy && c.kind !== 'image') paste(L, c.title);
-          close(L, copy ? `Copied **${c.title}** only: nothing was pasted.` : `Pasted **${c.title}** into Ghostty, the window that had the keyboard.`);
+          if (copy || c.kind === 'image') return close(L, `Copied **${c.title}** only: nothing was pasted.`);
+          close(L, `Pasted **${c.title}** into ${paste(c.title)}, the window that had the keyboard.`);
         },
         del(L) {
           const c = this.list(L)[L.st.sel];
@@ -112,14 +111,18 @@
     MODES[L.st.mode].act(L);
   };
 
-  // A paste lands in Ghostty, the window under the launcher.
-  function paste(L, text) {
-    L.term = L.term || L.ctx.windows()[0].appendChild(h('div', 'xd-term'));
-    L.term.textContent = '~ $ ' + text;
+  // A paste lands in the focused window: Ghostty's prompt takes the text.
+  function paste(text) {
+    const w = X.win.focused();
+    if (!w) return 'no window (the workspace is empty)';
+    if (w.body.paste) w.body.paste(text);
+    return w.app;
   }
-  function close(L, text) {
-    L.ctx.island.show('compact');
-    L.ctx.say(text + (L.live ? ' Tap **Super** to open it again.' : ''));
+  // The launcher closes; what was copied joins the clipboard history.
+  function close(L, text, copied) {
+    if (copied) shared.clips.unshift({ kind: 'text', title: copied, at: 0 });
+    X.rest();
+    X.say(text + ' Tap **Super** to open the launcher again.');
   }
 
   // modes.js parse(): Super+V's pinned mode takes the whole text.
@@ -182,20 +185,33 @@
     L.view.input.focus({ preventScroll: true });
   }
 
-  function build(ctx, start, live) {
+  // The launcher's apps: the desk's windows (open ones first, as a
+  // switcher) and the island's apps.
+  function apps() {
+    const wins = X.win.list.map((w) => ({ name: w.app, comment: w.open ? 'Workspace ' + w.ws : 'Closed', icon: w.glyph, tone: '#3a4250', open: w.open, win: w.id }));
+    const isl = window.IslaApps.list.map((a) => ({ name: a.name, comment: 'In the island, ' + (X.keys.text(a.keys) || 'from the dock'), icon: X.keys.glyphOf(a.id), tone: '#2b5f9e', open: false, app: a.id }));
+    return wins.concat(isl);
+  }
+
+  function pickApp(app) {
+    if (app.app) return X.apps.open(app.app);
+    const was = X.win.byId(app.win).open;
+    X.rest();
+    X.win.open(app.win);
+    X.say(was ? `Switched to **${app.name}**: it was open, so no second window.` : `Opened **${app.name}** on workspace ${X.state.ws}.`);
+  }
+
+  function build(ctx, start) {
     const view = ctx.island.define('x-launcher', {
       view: 'launcher',
-      apps: S.appList(),
+      apps: apps(),
       interactive: true,
       label: 'Search apps and settings',
       placeholder: PLACE,
-      onPick: (app) => {
-        close(L, app.open ? `Switched to **${app.name}**: it was open, so no second window.` : `Opened **${app.name}**. Search it again and Enter switches to it.`);
-        app.open = true;
-      },
+      onPick: pickApp,
       onDismiss: () => ctx.rest(),
     });
-    const L = { ctx, view, start, live, st: { clips: CLIPS(), sel: 0 }, body: rv(h('div', 'xd-lb'), 90, '0.98') };
+    const L = { ctx, view, start, st: shared, body: rv(h('div', 'xd-lb'), 90, '0.98') };
     L.icon = view.el.querySelector('.i-l-search .ig');
     L.empty = view.el.querySelector('.i-l-empty');
     L.chips = CHIPS.map(([p, , label]) => button('xd-ib', label, p, () => chip(L, p)));
@@ -204,47 +220,29 @@
     view.el.append(L.body);
     ctx.on(view.input, 'input', () => update(L));
     ctx.on(view.el, 'keydown', (e) => onKey(L, e), true);
-    ctx.onEnd(() => L.term && L.term.remove());
     return L;
   }
   function open(L) {
     L.st.pinned = L.start === 'pin' ? 'clip' : '';
     setText(L, L.st.pinned ? '' : L.start);
     L.ctx.island.show('x-launcher');
-    if (L.live && !L.ctx.phone) L.view.input.focus({ preventScroll: true });
+    if (!L.ctx.phone) L.view.input.focus({ preventScroll: true });
   }
 
+  // The launcher's state across opens: the clipboard history its > mode and
+  // Super+V share.
+  const shared = { clips: CLIPS(), sel: 0 };
   const START = { launcher: '', calculator: '=', emoji: ':', clipboard: 'pin' };
   const TRY = {
-    launcher: 'Type to search the sample apps, or start with **=**, **:** or **>** (or a chip). Enter opens, Esc closes.',
-    calculator: 'Type after the =. This demo knows a few: **12*7**, **2^10**, **15% of 80**, **42 km in mi**. Enter copies.',
-    emoji: 'Type a word after the :, like **fire** or **rocket**. Enter pastes into Ghostty; Shift+Enter copies only.',
-    clipboard: 'Super+V opens it straight away. Enter pastes into Ghostty; Pin keeps a copy, Delete removes one.',
-  };
-  const get = (ctx, live) => ctx.l || (ctx.l = build(ctx, START[ctx.feature.id], live));
-  const type = (text, hold) => (ctx) => {
-    const L = get(ctx);
-    if (ctx.island.current !== 'x-launcher') open(L);
-    setText(L, text);
-    return hold;
-  };
-  const enter = (ctx) => MODES[get(ctx).st.mode].act(get(ctx)) || 2400;
-  const WATCH = {
-    launcher: [type('', 1000), type('sp', 1400), type('=2^10', 1600), type(':fire', 1800)],
-    calculator: [type('=', 1200), type('=42 km in mi', 1800), enter],
-    emoji: [type(':', 1200), type(':rocket', 1600), enter],
-    clipboard: [type('', 1600), type('lunch', 1400), enter],
+    launcher: 'Type to search apps, or start with **=**, **:** or **>** (or a chip). Enter opens or switches, Esc closes.',
+    calculator: 'Type after the =. It knows a few sums: **12*7**, **2^10**, **15% of 80**, **42 km in mi**. Enter copies.',
+    emoji: 'Type a word after the :, like **fire** or **rocket**. Enter pastes into the focused window; Shift+Enter copies only.',
+    clipboard: 'Super+V opens it straight away. Enter pastes into the focused window; Pin keeps a copy, Delete removes one.',
   };
   Object.keys(START).forEach((id) =>
-    X.view(
-      id,
-      (ctx) => {
-        const L = get(ctx, true);
-        open(L);
-        ctx.on(ctx.island.body, 'click', (e) => ctx.island.current === 'compact' && !L.view.el.contains(e.target) && open(L));
-        ctx.say(TRY[id]);
-      },
-      { watch: WATCH[id] }
-    )
+    X.view(id, (ctx) => {
+      open(build(ctx, START[id]));
+      ctx.say(TRY[id]);
+    })
   );
 })();

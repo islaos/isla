@@ -16,6 +16,8 @@
 #   loaded only on `?framebudget`.
 # - the fonts with their licenses, images, favicons (also favicon.ico at the
 #   root) and the exported artwork the page and its meta tags use.
+# - llms.txt, for AI agents: llms/llms.md with every feature of the
+#   registry below written in at its marker (llms/llms.js).
 #
 # First it installs framebudget from package-lock.json (npm ci) when
 # node_modules/ is missing or older than the lockfile. Then it writes the
@@ -57,17 +59,20 @@ feature_ids() {
   sed -n 's/^ *f("\([a-z0-9-]*\)",.*/\1/p' "$here/../shell/services/guide/features.js"
 }
 
-# Every id in explorer/demos.js's `try` and `watch` lists, and every
-# `data-play` button of the page, must be a feature.
+# Every feature the desk reaches by name (explorer/desk/reach.js's REACH
+# table and its list of Settings pages), and every `data-play` button of the
+# page, must be a feature.
 check_demos() {
-  local id ids
+  local id ids reach
   ids=$(feature_ids)
+  reach="$here/assets/js/explorer/desk/reach.js"
   {
-    sed -n '/^ *\(try\|watch\): \[/,/\]/p' "$here/assets/js/explorer/demos.js" | grep -o "'[a-z0-9-]*'" | tr -d "'"
+    sed -n '/const REACH = {/,/^  };/p' "$reach" | sed -n "s/^    '\{0,1\}\([a-z0-9-]*\)'\{0,1\}: .*/\1/p"
+    grep "REACH\[id\] = setting" "$reach" | grep -o "'[a-z0-9-]*'" | tr -d "'"
     grep -o 'data-play="[a-z0-9-]*"' "$here/index.html" | sed 's/data-play="\(.*\)"/\1/'
   } |
     while read -r id; do
-      grep -qx "$id" <<<"$ids" || die "'$id' (explorer/demos.js or a data-play button) is no longer in features.js"
+      grep -qx "$id" <<<"$ids" || die "'$id' (explorer/desk/reach.js or a data-play button) is no longer in features.js"
     done
 }
 
@@ -216,6 +221,7 @@ check_demos
 check_glyphs
 copy_assets
 write_headers
+node "$here/llms/llms.js" "$here/assets/js/explorer/registry.js" "$here/llms/llms.md" "$out/llms.txt" || die "llms.txt was not written"
 bundle_css
 while read -r area; do
   bundle_js "$area"

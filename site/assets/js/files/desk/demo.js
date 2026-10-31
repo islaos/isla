@@ -75,6 +75,11 @@
         look.close(false);
         desk.openScan();
       },
+      // Opens a folder (a screenshot's Folder, a recording's Show in Files).
+      go(path) {
+        this.browse();
+        desk.navigate(path, { quiet: true });
+      },
     };
   };
 })();

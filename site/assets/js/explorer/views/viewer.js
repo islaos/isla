@@ -242,25 +242,27 @@
     return api;
   };
 
-  // On the desk: the monitor less 232 a side (at least 480) and 48 below.
-  function open(ctx, index) {
-    const w = ctx.phone ? ctx.W - 16 : Math.max(480, ctx.W - 464);
-    const d = { view: 'ex_viewer', w, h: ctx.H - 48, index, later: ctx.later, cancel: ctx.cancel, onPlay: ctx.play, onClose: ctx.rest };
-    return (ctx.vw = X.grow(ctx, 'x-viewer', Object.assign(d, { say: (t) => ctx.live && ctx.say(t) })));
-  }
+  // Isla Viewer as a desk app: the monitor less 232 a side (at least 480)
+  // and 48 below; Edit opens Annotate, Show in Isla Files opens Files.
+  Views.app_viewer = (d) => {
+    const desk = X.desk;
+    const w = desk.phone ? desk.W - 16 : Math.max(480, desk.W - 464);
+    const timer = (fn, ms) => setTimeout(fn, ms);
+    const onPlay = (id) => (id === 'files' ? X.apps.open('files', { path: FOLDER }) : X.open(id));
+    const v = Views.ex_viewer({ w, h: desk.H - 48, index: (d.open && d.open.index) || 2, later: timer, cancel: clearTimeout, onPlay, onClose: () => d.onEvent({ type: 'close' }), say: (t) => X.say(t) });
+    v.reveal = (target) => v.go(target.index || 0);
+    v.refresh = () => {};
+    v.focus = () => v.el.focus({ preventScroll: true });
+    return v;
+  };
 
-  X.view(
-    'viewer',
-    (ctx) => {
-      open(ctx, 2).el.focus({ preventScroll: true });
-    },
-    {
-      watch: [
-        (ctx) => (open(ctx, 1), ctx.say('Isla Viewer: the island grown into a viewer.'), 2000),
-        (ctx) => (ctx.vw.go(2), ctx.say('**Previous** and **Next** walk the folder.'), 1600),
-        (ctx) => ([0, 1, 2].forEach(() => ctx.vw.step(true)), ctx.say('**Zoom in**, or **100%** for every pixel.'), 1800),
-        (ctx) => (ctx.vw.info(true), ctx.say('**Info**: its name, type, size and dimensions.'), 1900),
-      ],
-    }
-  );
+  window.IslaApps.register({
+    id: 'viewer',
+    view: 'app_viewer',
+    name: 'Isla Viewer',
+    icon: 'assets/img/icons/files.svg',
+    keys: [],
+    dock: false,
+    hint: 'Sample pictures. **Previous** and **Next**, zoom with the wheel or **+** and **-**, **0** fits, **I** for Info, Esc closes.',
+  });
 })();

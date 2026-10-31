@@ -1,0 +1,262 @@
+/* The Settings app's page parts: network details, the battery, the input meter, app volumes, the monitor arrangement, wallpaper tiles, swatches, sun times, mail rules and the features list. */
+
+/* network/DetailsGrid.qml: two columns, label 11 faint over the value 13. */
+.st-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+.st-details dt {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.st-details dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* bluetooth/BatteryMark.qml: a 24 x 12 outline filled in the success color. */
+.st-battery-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.st-battery {
+  position: relative;
+  width: 24px;
+  height: 12px;
+  border: 1.5px solid var(--ink-dim);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.st-battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: var(--ink-dim);
+}
+.st-battery i {
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(var(--success), var(--success)) 0 / var(--level) 100% no-repeat;
+}
+.st-num {
+  font-variant-numeric: tabular-nums;
+}
+.st-scanning {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* The loading bar: a short accent run sliding along the fill. */
+.st-loading {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.st-loading.is-wide {
+  flex: 1;
+}
+.st-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: st-load 1.1s var(--st-ease) infinite;
+}
+@keyframes st-load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+.st-loadrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* sound/InputMeter.qml: a 4 px bar, the level in the success color. */
+.st-meter {
+  position: relative;
+  display: block;
+  flex: 1;
+  height: 4px;
+  margin-left: 36px;
+  border-radius: 2px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.st-meter i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--success);
+  transform-origin: 0 50%;
+  animation: st-level 1.6s steps(12) infinite alternate;
+}
+.st-meter.is-muted i {
+  animation: none;
+  transform: scaleX(0);
+}
+@keyframes st-level {
+  0% { transform: scaleX(0.08); }
+  30% { transform: scaleX(0.42); }
+  55% { transform: scaleX(0.21); }
+  80% { transform: scaleX(0.58); }
+  100% { transform: scaleX(0.3); }
+}
+
+/* sound/AppStream.qml and RouteChip.qml: the icon 24, the name 64 wide,
+   the slider and the value; the chip under it from x 48. */
+.st-app {
+  padding: 0 0 4px;
+}
+.st-app-name {
+  flex: none;
+  width: 64px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.st-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  margin-left: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  font-size: 12px;
+  color: var(--ink-dim);
+  transition: background-color 160ms var(--out-cubic);
+}
+.st-route .ig {
+  font-size: 14px;
+}
+.st-route:hover {
+  background: var(--fill-hover);
+}
+.st-route.is-moved {
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+}
+
+/* display/Arrangement.qml: padding 24; outlined boxes, the main one in the
+   accent; 144 px tall at most. */
+.st-group.is-arrange {
+  padding: 24px;
+}
+.st-arrange {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-height: 72px;
+}
+.st-mon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--ink-dim);
+  transition:
+    width 320ms var(--st-ease),
+    height 320ms var(--st-ease);
+}
+.st-mon b {
+  font-size: 12px;
+  color: var(--ink);
+}
+.st-mon.is-main {
+  border: 2px solid var(--accent);
+}
+.st-mon.is-main b {
+  color: var(--accent);
+}
+.st-countdown {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.st-countdown b {
+  display: inline-block;
+  width: 2ch;
+  text-align: right;
+  color: var(--ink);
+}
+.st-link {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.st-link:hover {
+  text-decoration: underline;
+}
+.st-times {
+  display: flex;
+  gap: 16px;
+  padding: 0 12px 12px;
+}
+.st-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.st-time .st-field {
+  flex: none;
+  width: 88px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.st-time .st-field-input {
+  font-variant-numeric: tabular-nums;
+}
+.st-sun {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.st-sun span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.st-sun b {
+  color: var(--ink);
+}

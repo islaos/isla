@@ -1,4 +1,4 @@
-// The Features map over the dimmed desk, built from the shell's registry: its areas in four columns, search, arrows, Enter to play and Esc to close.
+// The Features map over the dimmed desk, built from the shell's registry: its areas in four columns, search, arrows, Enter to open the feature live and Esc to close.
 (function () {
   'use strict';
 
@@ -15,16 +15,10 @@
   let built = null;
   let cursor = -1;
 
-  function tag(id) {
-    const tier = X.tierOf(id);
-    if (!tier) return null;
-    return h('i', 'ex-tag ex-tag-' + tier, tier === 'try' ? 'Try' : 'Watch');
-  }
-
   function row(f) {
     const caps = F.keycaps(f);
     const keys = caps.length ? caps.map((c) => h('kbd', null, c)) : f.hint ? [h('span', 'ex-hint', f.hint)] : [];
-    const name = h('span', 'ex-row-name', [h('span', 'ex-row-text', f.name), isNew(f) ? h('i', 'ex-dot', '') : null, tag(f.id)]);
+    const name = h('span', 'ex-row-name', [h('span', 'ex-row-text', f.name), isNew(f) ? h('i', 'ex-dot', '') : null]);
     const el = h('div', 'ex-row', [name, h('span', 'ex-row-keys', keys)]);
     el.id = 'ex-row-' + f.id;
     el.setAttribute('role', 'option');
@@ -47,9 +41,7 @@
 
   function build() {
     const all = F.all();
-    const counts = { try: 0, watch: 0 };
-    all.forEach((f) => X.tierOf(f.id) && counts[X.tierOf(f.id)]++);
-    const total = `${all.length} features from Isla's own map: ${counts.try} to try, ${counts.watch} to watch`;
+    const total = `${all.length} features from Isla's own map. Pick one: the desk opens it, live.`;
     const count = h('span', 'ex-map-count', total);
     const input = h('input', 'ex-map-search');
     Object.assign(input, { type: 'search', placeholder: 'Type to search', autocomplete: 'off', spellcheck: false });
@@ -64,10 +56,8 @@
     empty.hidden = true;
     const head = h('div', 'ex-map-head', [h('span', 'ex-glyph ig', F.glyphs.compassOutline || ''), h('div', null, [h('b', null, 'Features'), count]), input]);
     const legend = h('div', 'ex-map-foot', [
-      h('span', null, [h('i', 'ex-tag ex-tag-try', 'Try'), 'plays for real']),
-      h('span', null, [h('i', 'ex-tag ex-tag-watch', 'Watch'), 'a short preview']),
-      h('span', null, 'No tag: its line and keys'),
-      h('span', 'ex-map-keys', 'Enter plays, Esc closes'),
+      h('span', null, 'The keys are Isla\u2019s own; here Alt stands in for Super.'),
+      h('span', 'ex-map-keys', 'Enter opens, Esc closes'),
     ]);
     const panel = h('div', 'ex-map', [head, list, empty, legend]);
     panel.setAttribute('role', 'dialog');
@@ -124,7 +114,7 @@
 
   function pick(id) {
     X.map.close();
-    X.play(id, { from: 'map' });
+    X.reach(id);
   }
 
   X.map = {
@@ -134,6 +124,8 @@
     show(focusFirst) {
       if (!built) built = build();
       if (this.open) return built.input.focus({ preventScroll: true });
+      X.simulate.close(false);
+      X.pill.closeAll();
       X.desk.over.append(built.scrim, built.panel);
       button.setAttribute('aria-expanded', 'true');
       built.input.value = '';
@@ -150,21 +142,5 @@
     toggle() {
       return this.open ? this.close(true) : this.show();
     },
-    // Types `q` into the search, as the tour's reel does.
-    search(q) {
-      this.show(false);
-      built.input.value = q;
-      filter(q);
-    },
   };
-
-  // Features itself is tier A: the map (the list on a phone). Its reel opens
-  // it, searches the way a visitor would, and closes it again.
-  X.view('features', (ctx) => (ctx.onEnd(() => X.map.close()), X.desk.phone ? X.phone.show() : X.map.show()), {
-    watch: [
-      (ctx) => (ctx.onEnd(() => X.map.close()), X.map.show(false), ctx.say('Every feature Isla has, in its seven areas, each with its keys.'), 2200),
-      (ctx) => (X.map.search('screen'), ctx.say('Type to search: names, lines and the words Isla knows them by.'), 2400),
-      () => (X.map.close(), 300),
-    ],
-  });
 })();

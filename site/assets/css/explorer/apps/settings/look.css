@@ -1,0 +1,114 @@
+/* The Settings app's Look sections: the palette swatches, the recolor switches in two columns, and the wallpaper picker's source row, search and tiles. */
+
+/* appearance/Swatches.qml: five 28 px squares, radius 8, 8 apart, under
+   the row's text at x 48. */
+.st-swatches {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 12px 48px;
+}
+.st-swatches i {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.st-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* wallpaper/WallpaperPicker.qml: the source switch and the monitors, the
+   label with the search at its right, the grid two rows tall. */
+.st-wall-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 0;
+}
+.st-wall-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 12px 4px 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-dim);
+}
+.st-wall-label .st-field {
+  flex: 0 1 240px;
+  height: 36px;
+  font-weight: 400;
+}
+.st-wall-label .st-field-input {
+  font-size: 12px;
+}
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: calc((624px - 16px) / 3 * 9 / 16 * 2 + 8px);
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill-hover) transparent;
+}
+.st-grid .st-hint {
+  grid-column: 1 / -1;
+  padding: 12px 8px;
+}
+
+/* wallpaper/picker/WallpaperTile.qml: 16:9, radius 14, the name 12 bold in
+   white over a soft dark fade; set, a 3 px accent ring; hover, a 2 px
+   fill ring. */
+.st-tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 160ms var(--st-ease);
+}
+.st-tile-face {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fill);
+}
+.st-tile::before {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  z-index: 1;
+}
+.st-tile b {
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  z-index: 2;
+  font-size: 12px;
+  color: #fff;
+}
+.st-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--fill-hover);
+  opacity: 0;
+  transition: opacity 160ms var(--out-cubic);
+}
+.st-tile:hover::after {
+  opacity: 1;
+}
+.st-tile.is-current::after {
+  box-shadow: inset 0 0 0 3px var(--accent);
+  opacity: 1;
+}
+.st-tile:active {
+  transform: scale(0.97);
+}

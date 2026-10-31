@@ -1,0 +1,162 @@
+/* Calendar's detail pane (EventDetail.qml): the hero on the calendar colour, its live pill, Google Meet and the info lines. */
+.cd-detail {
+  display: flex;
+  flex-direction: column;
+}
+.cd-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  padding: 0 2px 10px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  user-select: text;
+}
+.cd-hero {
+  flex: none;
+  padding: 9px 8px 12px 14px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tone) 30%, var(--pill)), color-mix(in srgb, var(--tone) 9%, var(--pill)) 62%, var(--raised));
+}
+.cd-hero.is-invite {
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.42);
+}
+.cd-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+.cd-cal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tone) 12%, var(--pill));
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.cd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.cd-acts {
+  display: flex;
+}
+.cd-title {
+  margin: 0;
+  padding: 8px 6px 4px 0;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.cd-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+
+/* StatusPill.qml: "in 8 min" in the accent, "now" in green, "ended" quiet. */
+.cd-live {
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 20px;
+}
+.cd-live.is-soon {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent);
+}
+.cd-live.is-now {
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  color: var(--success);
+}
+.cd-live.is-off {
+  background: var(--fill);
+  color: var(--ink-faint);
+}
+.cd-hline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+.cd-hline.is-accent {
+  color: var(--accent);
+}
+
+/* MeetBlock.qml: radius 16 on the fill, a 40 px green tile, Join. */
+.cd-meet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.cd-meet-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+  font-size: 21px;
+}
+.cd-meet-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+}
+.cd-meet-link {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+.cd-info {
+  display: flex;
+  gap: 10px;
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.cd-info > .ig {
+  width: 18px;
+  flex: none;
+  padding-top: 1px;
+  font-size: 16px;
+  color: var(--ink-dim);
+}
+.cd-info-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.cd-info .is-link {
+  margin-left: -12px;
+  color: var(--accent);
+}

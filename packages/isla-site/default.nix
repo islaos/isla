@@ -4,7 +4,9 @@
 # registry from the shell's own features.js and Glyphs.qml, so the build (and
 # the `site` flake check) fails when the registry stops parsing. framebudget
 # comes from site/package-lock.json through importNpmLock, each tarball
-# fetched by the integrity hash the lockfile pins.
+# fetched by the integrity hash the lockfile pins. Both JSON files are read
+# from the repo, not a store path, so evaluating needs no build
+# (`nix flake check --no-build`).
 {
   lib,
   stdenvNoCC,
@@ -18,13 +20,8 @@ let
   root = ../..;
   site = root + "/site";
   nodeModules = importNpmLock.buildNodeModules {
-    npmRoot = lib.fileset.toSource {
-      root = site;
-      fileset = lib.fileset.unions [
-        (site + "/package.json")
-        (site + "/package-lock.json")
-      ];
-    };
+    package = lib.importJSON (site + "/package.json");
+    packageLock = lib.importJSON (site + "/package-lock.json");
     inherit nodejs;
   };
 in

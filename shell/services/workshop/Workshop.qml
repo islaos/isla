@@ -224,7 +224,7 @@ Singleton {
 
     // A Steam or web link, to the Steam client or the browser.
     function openUrl(url) {
-        Quickshell.execDetached([opener, url]);
+        AppLaunch.run([opener, url]);
     }
 
     // Row `index` in the Steam client, where the user subscribes.

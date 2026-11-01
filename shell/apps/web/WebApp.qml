@@ -6,6 +6,7 @@ import QtWebEngine
 import Quickshell
 import qs.apps.files
 import qs.apps.web.notify
+import qs.services.core
 import qs.services.demo
 import qs.services.privacy.grants
 
@@ -205,10 +206,6 @@ Singleton {
             view.runJavaScript(behaviorSource());
     }
 
-    function openExternally(url) {
-        Quickshell.execDetached(["xdg-open", String(url)]);
-    }
-
     // window.open from the page. The app's own windows (a call, a huddle)
     // must stay in this profile and keep their opener: the page renders into
     // them through that reference, so they get a window here (AppPopup).
@@ -216,7 +213,7 @@ Singleton {
     function openWindow(request) {
         const url = String(request.requestedUrl);
         if (!keepsWindow(url)) {
-            openExternally(url);
+            AppLaunch.openLink(url);
             return;
         }
         const geometry = request.requestedGeometry;
@@ -239,7 +236,7 @@ Singleton {
         }
         if (request.navigationType === WebEngineNavigationRequest.LinkClickedNavigation && leavesOnClick(url)) {
             request.reject();
-            openExternally(url);
+            AppLaunch.openLink(url);
         }
     }
 

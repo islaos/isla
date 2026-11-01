@@ -1,6 +1,7 @@
 // Mail's outward requests: sending a reply or forward, saving and opening attachments, and the To field's address suggestions.
 import QtQuick
 import Quickshell
+import qs.services.core
 import qs.services.demo
 import "disguise.js" as Disguise
 import "texts.js" as Texts
@@ -50,7 +51,7 @@ QtObject {
     function openAttachment(messageId, index) {
         attachment(messageId, index, cacheDir, (ok, result) => {
             if (ok)
-                Quickshell.execDetached([out.opener, result]);
+                AppLaunch.run([out.opener, result]);
             else
                 store.toast("Couldn't open the attachment: " + result, null);
         });

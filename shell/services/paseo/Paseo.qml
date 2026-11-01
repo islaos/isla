@@ -58,12 +58,12 @@ Singleton {
     function open(agentId) {
         Windows.focusApp(["paseo-desktop"]);
         if (serverId !== "")
-            Quickshell.execDetached([desktop, "paseo://h/" + serverId + "/agent/" + agentId]);
+            AppLaunch.run([desktop, "paseo://h/" + serverId + "/agent/" + agentId]);
     }
 
     function openApp() {
         if (!Windows.focusApp(["paseo-desktop"]))
-            Quickshell.execDetached([desktop]);
+            AppLaunch.run([desktop]);
     }
 
     // Dev only (fake helper): a raw request, cb(ok, result or error).

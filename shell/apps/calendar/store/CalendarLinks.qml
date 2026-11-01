@@ -1,6 +1,7 @@
 // The store's way out to the browser and the clipboard: Meet with the right account, Maps, the event page, copying the link.
 import QtQuick
 import Quickshell
+import qs.services.core
 
 // Links open through xdg-open, as the web apps' do, so the session's link
 // policy (the Chrome profile per account) applies. `authuser` makes Meet
@@ -14,7 +15,7 @@ QtObject {
     required property var store
 
     function open(url) {
-        Quickshell.execDetached(["xdg-open", url]);
+        AppLaunch.openLink(url);
     }
 
     function meetUrl(e) {

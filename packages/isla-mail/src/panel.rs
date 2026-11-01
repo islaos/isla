@@ -15,6 +15,8 @@ pub fn handle(req: Req) -> Handled {
     let mut command = Command::new("setsid");
     command.args(["env", "XDG_CURRENT_DESKTOP=GNOME", "gnome-control-center", "online-accounts"]);
     command.args(account);
+    // The panel is an app: not the island's GPU pins (shell/services/core/AppLaunch.qml).
+    command.env_remove("__EGL_VENDOR_LIBRARY_FILENAMES").env_remove("VK_DRIVER_FILES");
     // stdout is the protocol: the panel never writes there.
     command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     match command.spawn() {

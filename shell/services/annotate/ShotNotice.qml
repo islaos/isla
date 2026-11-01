@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.apps.viewer
+import qs.services.core
 
 // One `notify-send --wait` per shot, as the old isla-screenshot had: it blocks
 // (no CPU) until the notification is answered or closed, and its answer
@@ -35,11 +36,11 @@ Singleton {
     function act(action, path, folder) {
         if (action === "default") {
             if (Viewer.open(path, Hyprland.focusedMonitor?.name ?? "") !== "opened")
-                Quickshell.execDetached([opener, path]);
+                AppLaunch.run([opener, path]);
         } else if (action === "edit")
             Annotate.open(Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "", path, "", true);
         else if (action === "folder")
-            Quickshell.execDetached([opener, folder]);
+            AppLaunch.run([opener, folder]);
     }
 
     Component {

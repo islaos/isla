@@ -6,6 +6,7 @@ import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
+import qs.services.core
 import "builtins.js" as Builtins
 import "color.js" as Color
 import "resolve.js" as Resolve
@@ -124,7 +125,7 @@ Singleton {
 
     // Opens the themes folder in the file manager, creating it first.
     function openFolder() {
-        Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && exec xdg-open "$1"', "sh", themesDir]);
+        AppLaunch.run(["sh", "-c", 'mkdir -p "$1" && exec xdg-open "$1"', "sh", themesDir]);
     }
 
     FileView {

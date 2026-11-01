@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Mpris
+import qs.services.core
 import "steps.js" as Steps
 import "migrate.js" as Migrate
 
@@ -403,7 +404,7 @@ Singleton {
     }
 
     function focusOrLaunch(entry) {
-        Quickshell.execDetached(["hypr-focus-or-launch", ...entry.command]);
+        AppLaunch.run(["hypr-focus-or-launch", ...entry.command]);
     }
 
     // The persisted settings; read them through the properties above and

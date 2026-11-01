@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import qs.apps.mail
+import qs.services.core
 import "compose/draft.js" as Draft
 
 QtObject {
@@ -186,7 +187,7 @@ QtObject {
     // A link from a message, to the default browser or mail app (ISLA_XDG_OPEN in the sandbox).
     function openLink(url) {
         if (/^(https?|mailto):/i.test(url))
-            Quickshell.execDetached([Quickshell.env("ISLA_XDG_OPEN") || "xdg-open", url]);
+            AppLaunch.run([Quickshell.env("ISLA_XDG_OPEN") || "xdg-open", url]);
     }
 
     function discard() {

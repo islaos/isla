@@ -1,6 +1,7 @@
 // The frame a web app's page sits in on one monitor: reveals with the view, sets the page zoom, covers a failed load, draws the page's menu.
 import QtQuick
 import qs.apps.web.menu
+import qs.services.core
 import qs.services.state
 import qs.ui
 
@@ -46,6 +47,6 @@ Reveal {
         z: 2
         view: frame.app.view
         zoom: frame.pageZoom
-        onOpenExternally: url => frame.app.openExternally(url)
+        onOpenExternally: url => AppLaunch.openLink(url)
     }
 }

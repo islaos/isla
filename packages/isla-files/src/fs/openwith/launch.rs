@@ -1,5 +1,6 @@
 //! Launching apps detached from the island, each in its own transient
-//! systemd scope when a user manager runs, so they outlive the island.
+//! systemd scope when a user manager runs, so they outlive the island, and
+//! without the island's GPU pins (shell/services/core/AppLaunch.qml says why).
 
 use std::os::unix::process::CommandExt;
 use std::path::Path;
@@ -19,6 +20,7 @@ fn user_manager() -> bool {
 fn detached(program: &str) -> Command {
     let mut cmd = Command::new(program);
     cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).current_dir(crate::entry::home());
+    cmd.env_remove("__EGL_VENDOR_LIBRARY_FILENAMES").env_remove("VK_DRIVER_FILES");
     // SAFETY: setsid is async-signal-safe; it only detaches the child from
     // our session so the island's signals never reach it.
     unsafe {

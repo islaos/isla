@@ -1,7 +1,7 @@
 // The Network page's last group: the VPN row into the VPN card, and More settings into nm-connection-editor.
 import QtQuick
-import Quickshell
 import qs.control.parts
+import qs.services.core
 import qs.services.state
 import qs.services.vpn
 
@@ -29,7 +29,7 @@ Group {
     }
 
     function openEditor() {
-        Quickshell.execDetached(["nm-connection-editor"]);
+        AppLaunch.run(["nm-connection-editor"]);
         view.leave();
     }
 

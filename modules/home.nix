@@ -634,7 +634,9 @@ in
     # takes the first device the loader lists, which can be the iGPU. Only
     # NVIDIA's EGL vendor and Vulkan ICD are visible, so a broken NVIDIA
     # stack shows as an island that fails to draw instead of a silent
-    # fallback. isla-sandbox drops both: it renders on the iGPU.
+    # fallback. isla-sandbox drops both: it renders on the iGPU. They are
+    # the island's alone: what it opens for the user (apps, links, folders,
+    # panels) starts without them (shell/services/core/AppLaunch.qml).
     ++ lib.optionals nvidia [
       "__EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json"
       "VK_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.json"

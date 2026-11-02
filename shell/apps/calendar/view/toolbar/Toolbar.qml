@@ -134,6 +134,9 @@ Item {
             CalendarsButton {
                 view: toolbar.view
             }
+            RefreshButton {
+                view: toolbar.view
+            }
             PillButton {
                 accent: true
                 glyph: G.plus

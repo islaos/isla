@@ -16,7 +16,7 @@ Item {
 
     readonly property var accounts: CalendarStore.connected
     readonly property var bad: accounts.filter(a => a.state !== "ok")
-    readonly property int ago: CalendarStore.syncedAt ? Math.max(1, Math.round((Clock.now - CalendarStore.syncedAt) / 60000)) : 1
+    readonly property int ago: CalendarStore.syncedAt ? Math.max(0, Math.round((Clock.now - CalendarStore.syncedAt) / 60000)) : 1
     readonly property string plural: accounts.length === 1 ? " account" : " accounts"
     // { glyph, text, warn, fix, after }
     readonly property var line: {
@@ -25,11 +25,12 @@ Item {
             return { glyph: G.calAccount, text: "No account connected" };
         if (s === "offline")
             return { glyph: G.wifiOff, text: "Offline · data from " + (CalendarStore.offlineSince ? Dates.hm(CalendarStore.offlineSince) : "--:--"), warn: true };
-        if (s === "loading")
+        if (s === "loading" || CalendarStore.refreshing)
             return { glyph: G.sync, text: "Syncing " + accounts.length + (accounts.length === 1 ? " account…" : " accounts…"), spin: true };
         if (bad.length)
             return problem(bad[0]);
-        return { glyph: G.checkCircleOutline, text: "Synced " + ago + " min ago · " + accounts.length + plural };
+        const syncText = ago === 0 ? "Synced now" : "Synced " + ago + " min ago";
+        return { glyph: G.checkCircleOutline, text: syncText + " · " + accounts.length + plural };
     }
 
     function problem(a) {

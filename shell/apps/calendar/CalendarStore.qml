@@ -52,6 +52,8 @@ Singleton {
 
     property int devDelay: 0
     property var devHeld: []
+    property bool refreshing: false
+    property bool refreshPending: false
 
     signal inviteArrived(var event)
     // Toast copy after a write ("Saved to Work · Meet link created").
@@ -65,43 +67,17 @@ Singleton {
         helper.wanted = true;
     }
 
-    function eventsOn(date) {
-        return db.derived.on(date);
-    }
-    function eventsBetween(from, to) {
-        return db.derived.between(from, to);
-    }
-    function find(id) {
-        return events.find(e => e.id === id) ?? null;
-    }
-    // The shaped event of a helper key, or null.
-    function byKey(key) {
-        return db.derived.byKey[key] ?? null;
-    }
-    // One op on the live meeting's activity (PROTOCOL.md, `live`).
-    function liveOp(op, args) {
-        helper.request("live", Object.assign({
-            op: op
-        }, args || {}), null);
-    }
-    function conflicts(event) {
-        return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : [];
-    }
-    function freeAfter(date) {
-        return Queries.freeAfter(eventsOn(date));
-    }
-    function search(query) {
-        return Queries.search(events, query, Clock.ms());
-    }
-    function guests(accountId) {
-        return db.guests(accountId);
-    }
-    function account(id) {
-        return accounts.find(a => a.id === id) ?? null;
-    }
-    function calendar(id) {
-        return calendars.find(c => c.id === id) ?? null;
-    }
+    function eventsOn(date) { return db.derived.on(date); }
+    function eventsBetween(from, to) { return db.derived.between(from, to); }
+    function find(id) { return events.find(e => e.id === id) ?? null; }
+    function byKey(key) { return db.derived.byKey[key] ?? null; }
+    function liveOp(op, args) { helper.request("live", Object.assign({ op: op }, args || {}), null); }
+    function conflicts(event) { return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : []; }
+    function freeAfter(date) { return Queries.freeAfter(eventsOn(date)); }
+    function search(query) { return Queries.search(events, query, Clock.ms()); }
+    function guests(accountId) { return db.guests(accountId); }
+    function account(id) { return accounts.find(a => a.id === id) ?? null; }
+    function calendar(id) { return calendars.find(c => c.id === id) ?? null; }
     // New events go to the default account's primary calendar.
     function defaultCalendar() {
         const acc = connected.find(a => a.isDefault);
@@ -151,39 +127,58 @@ Singleton {
         links.openInBrowser(eventId);
     }
     function refresh() {
-        helper.request("refresh", {}, null);
+        if (refreshing)
+            return;
+        refreshing = true;
+        refreshPending = true;
+        refreshMinTimer.restart();
+        refreshMaxTimer.restart();
+        helper.request("refresh", {}, ok => {
+            if (!ok) {
+                refreshing = false;
+                refreshPending = false;
+                refreshMinTimer.stop();
+                refreshMaxTimer.stop();
+            }
+        });
     }
 
-    function openPanel(accountId) {
-        accountsCtl.openPanel(accountId);
+    function onAccountSynced() {
+        refreshPending = false;
+        if (!refreshMinTimer.running)
+            refreshing = false;
     }
-    function scan(cb) {
-        accountsCtl.scan(cb);
+
+    Timer {
+        id: refreshMinTimer
+
+        interval: 650
+        onTriggered: {
+            if (!root.refreshPending)
+                root.refreshing = false;
+        }
     }
-    function setConnected(accountId, on) {
-        accountsCtl.setConnected(accountId, on);
+
+    Timer {
+        id: refreshMaxTimer
+
+        interval: 10000
+        onTriggered: {
+            root.refreshPending = false;
+            root.refreshing = false;
+        }
     }
-    function setDefault(accountId) {
-        accountsCtl.setDefault(accountId);
-    }
-    function setHidden(accountId, hidden) {
-        accountsCtl.setHidden(accountId, hidden);
-    }
-    function setCalendarVisible(calendarId, visible) {
-        accountsCtl.setCalendarVisible(calendarId, visible);
-    }
-    function setCalendarColor(calendarId, color) {
-        accountsCtl.setCalendarColor(calendarId, color);
-    }
-    function setLabel(accountId, label, glyphName) {
-        accountsCtl.setLabel(accountId, label, glyphName);
-    }
-    function setIcs(accountId, url, cb) {
-        accountsCtl.setIcs(accountId, url, cb);
-    }
-    function clearIcs(accountId) {
-        accountsCtl.clearIcs(accountId);
-    }
+
+    function openPanel(accountId) { accountsCtl.openPanel(accountId); }
+    function scan(cb) { accountsCtl.scan(cb); }
+    function setConnected(accountId, on) { accountsCtl.setConnected(accountId, on); }
+    function setDefault(accountId) { accountsCtl.setDefault(accountId); }
+    function setHidden(accountId, hidden) { accountsCtl.setHidden(accountId, hidden); }
+    function setCalendarVisible(calendarId, visible) { accountsCtl.setCalendarVisible(calendarId, visible); }
+    function setCalendarColor(calendarId, color) { accountsCtl.setCalendarColor(calendarId, color); }
+    function setLabel(accountId, label, glyphName) { accountsCtl.setLabel(accountId, label, glyphName); }
+    function setIcs(accountId, url, cb) { accountsCtl.setIcs(accountId, url, cb); }
+    function clearIcs(accountId) { accountsCtl.clearIcs(accountId); }
 
     // Dev only (fake helper): a raw request, cb(ok, result | { error }).
     // Held while the first sync runs (after a start or devReset), so a
@@ -254,6 +249,7 @@ Singleton {
 
         prefs: IslaState.calendarPrefs
         onInvited: e => root.inviteArrived(e)
+        onSynced: root.onAccountSynced()
     }
 
     CalendarWrites {

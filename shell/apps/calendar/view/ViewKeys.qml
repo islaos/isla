@@ -1,5 +1,6 @@
-// The app's keyboard: Esc layering, 1/2/3 modes, arrows, T, G, / or Ctrl+F, N, E, Del, J, then the mode's own keys.
+// The app's keyboard: Esc layering, 1/2/3 modes, arrows, T, G, / or Ctrl+F, Ctrl+R, N, E, Del, J, then the mode's own keys.
 import QtQuick
+import qs.apps.calendar
 
 QtObject {
     id: keys
@@ -35,20 +36,47 @@ QtObject {
     }
 
     function shortcut(event) {
-        const k = event.key;
+        if (event.modifiers & Qt.MetaModifier)
+            return false;
         const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
         const alt = (event.modifiers & Qt.AltModifier) !== 0;
-        if ((ctrl && k === Qt.Key_F) || (!ctrl && !alt && k === Qt.Key_Slash)) {
+        if (ctrl)
+            return ctrlShortcut(event.key);
+        if (alt)
+            return altShortcut(event.key);
+        return plainShortcut(event.key);
+    }
+
+    function ctrlShortcut(key) {
+        if (key === Qt.Key_F) {
             view.openSearch("");
             return true;
         }
-        if (alt && (k === Qt.Key_Left || k === Qt.Key_Right)) {
-            view.step(k === Qt.Key_Right ? 1 : -1);
+        if (key === Qt.Key_R) {
+            CalendarStore.refresh();
             return true;
         }
-        if (ctrl || alt || (event.modifiers & Qt.MetaModifier))
-            return false;
-        const action = plainActions()[k];
+        return false;
+    }
+
+    function altShortcut(key) {
+        if (key === Qt.Key_Left || key === Qt.Key_Right) {
+            view.step(key === Qt.Key_Right ? 1 : -1);
+            return true;
+        }
+        return false;
+    }
+
+    function plainShortcut(key) {
+        if (key === Qt.Key_Slash) {
+            view.openSearch("");
+            return true;
+        }
+        if (key === Qt.Key_F5) {
+            CalendarStore.refresh();
+            return true;
+        }
+        const action = plainActions()[key];
         if (!action)
             return false;
         action();

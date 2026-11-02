@@ -2,8 +2,8 @@
 .pragma library
 .import "../calendar-days.js" as Days
 
-const H0 = 7;
-const H1 = 23;
+const H0 = 0;
+const H1 = 24;
 const HH = 40;
 
 // Map id -> { lane, lanes } for one day's timed events.
@@ -37,7 +37,7 @@ function lanes(evs) {
     return out;
 }
 
-// One day's timed blocks: [{ event, top, height, lane, lanes }] clipped to 07:00..23:00.
+// One day's timed blocks: [{ event, top, height, lane, lanes }] clipped to 00:00..24:00.
 function blocks(day, evs) {
     const pos = lanes(evs);
     const out = [];

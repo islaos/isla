@@ -46,6 +46,7 @@ QtObject {
 
     // A new invite (shaped), not on an account's first sync.
     signal invited(var event)
+    signal synced(string accountId)
 
     readonly property var connected: accounts.filter(a => a.connected)
     // Connected accounts that sync and so owe a first snapshot.
@@ -151,6 +152,7 @@ QtObject {
             rawAccounts = rawAccounts.map(a => a.id === m.account ? Object.assign({}, a, {
                         syncedAt: m.at
                     }) : a);
+            synced(m.account);
             return changed();
         case "offline":
             offline = true;

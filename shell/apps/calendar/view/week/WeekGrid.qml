@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Week mode: Sunday-first days from 07:00 to 23:00 at 40 px an hour, the all-day band, overlap lanes across accounts, arrow-key cursor.
+// Week mode: Sunday-first days from 00:00 to 24:00 at 40 px an hour, the all-day band, overlap lanes across accounts, arrow-key cursor.
 import QtQuick
 import qs.apps.calendar
 import qs.services.state

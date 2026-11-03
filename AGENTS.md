@@ -45,7 +45,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate and to free a moved view's texture on its own render thread, and Qt Quick patched so empty texts stop costing every island move (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
-|`modules/home.nix`|Home Manager module: service, links, portal, icons, binds; imports `clipboard.nix` and `lock/` (the lock screen and hypridle behind `modules.isla.lock.enable`: `isla-lock.service` running `isla-lock-session.sh`, the lock's restarting supervisor, `isla-lock.sh`, which starts that unit, `lock-bake.sh`, the backdrops' one-time blur, and `isla-idle.sh`, hypridle's config from `idle.json`)|
+|`modules/home.nix`|Home Manager module: service, links, portal, icons, binds; imports `clipboard.nix`, `drive.nix` (the `isla-drive-backups` timer: `isla-files drive due` every 15 minutes, `docs/drive/`) and `lock/` (the lock screen and hypridle behind `modules.isla.lock.enable`: `isla-lock.service` running `isla-lock-session.sh`, the lock's restarting supervisor, `isla-lock.sh`, which starts that unit, `lock-bake.sh`, the backdrops' one-time blur, and `isla-idle.sh`, hypridle's config from `idle.json`)|
 |`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/shot-fallback.sh`|`isla-shot-fallback`: the screenshot keys while the island is down (grimblast), armed by `quickshell.service`'s stop and given back by the island once it is up (`Capture.start`)|
@@ -59,6 +59,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/mail/`|Mail (`README.md`): its pieces, why IMAP and not the Gmail API, the notification rules, the store's contract, fake mode, trying it in the sandbox|
 |`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`docs/wallpaper/`|Isla's wallpaper (`README.md`): moving wallpapers (shaders now; video and Wallpaper Engine later), the state contract, the pause signals and the security model|
+|`docs/drive/`|Google Drive in Isla Files (`README.md`): accounts as places, folder backups (Copy or Mirror) through rclone, the nightly timer, the decisions and the backup states|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/unicode/`|`name_table.py`, the generator of the Unicode ranges `shell/services/text/names.js` drops and caps (QML has no `\p{...}`)|
 |`tools/audio/`|`fake-pw-cards.sh`, a stand-in for pw-dump and pw-cli's profile change, so the Settings app's sound cards show in the sandbox over a real host's graph (isla-system's scrubbed fixture) (`docs/sandbox.md`)|
@@ -67,6 +68,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/recorder/`|`fake-gsr.sh`, a stand-in for `gpu-screen-recorder` (an ffmpeg test pattern) for the sandbox, which has no KMS capture (`docs/sandbox.md`)|
 |`tools/wallhaven/`|`fake-secret-tool.sh`, a stand-in for libsecret's `secret-tool` so sandbox tests never touch the real keyring (`docs/sandbox.md`)|
 |`tools/open/`|`fake-xdg-open.sh`, a stand-in for `xdg-open` (`ISLA_XDG_OPEN`) that logs the link, so sandbox tests never open the host's Steam or browser (`docs/sandbox.md`)|
+|`tools/drive/`|`fake_rclone.py` (modules in `lib/`), a stand-in for `rclone` (`ISLA_RCLONE`) with two fake Google accounts and switches for signed out, offline and the upload limit, so sandbox tests never reach Google (`docs/sandbox.md`)|
 |`tools/tray/`|`fake_tray.py`, fake tray apps on the sandbox's bus, to fill the panel's tray row (`docs/sandbox.md`)|
 |`tools/perf/`|`open-budget.sh`, the GUI thread's load while apps open and at idle, `frame-rate.sh`, the frame rate an island achieves while the hub opens and a glance pages, and `ink-latency.sh`, Annotate's pointer to pixel latency while drawing at 240 Hz, and `binding-rate.sh`, the QML bindings, JavaScript functions and signal handlers run per second through qmlprofiler (`isla-sandbox start --qml-debug PORT`), and `files-stall.sh`, the GUI thread's longest stall while Isla Files goes to a big folder, in the sandbox, normal or `--slow-cpu` (`docs/sandbox.md`)|
 |`tools/polkit/`|`real-polkitd-check.sh`, isla-system's polkit agent against the real polkitd binary on a throwaway system bus (signatures, registration, unregistering; nothing authenticates)|

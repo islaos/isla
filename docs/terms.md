@@ -410,6 +410,25 @@ not "Pin Expanded Pill"), except the product names.
 |Archived, Moved to Inbox, Moved to Trash, Moved out of Trash, Marked as spam, Marked as not spam, Marked as read, Marked as unread, Starred, Star removed, Marked as important, Marked as not important, Label added, Label removed; {n} conversations: archived ...; Undo|Mail's toasts after an act (MailStore); "Couldn't archive: {why}" and the like when it failed, the rows put back|
 |Sign in again in Online Accounts; Mail is off for this account in Online Accounts; You're offline; It's no longer there; Gmail didn't accept it; Gmail didn't answer; Gmail didn't take the message; Online Accounts didn't answer; Not sent: demo mode is on|the reasons Mail's store gives (error codes reauth, mailOff, offline, notFound, invalid, imap, smtp, goa)|
 
+## Google Drive
+
+Isla Files' Google Drive (`docs/drive/README.md`).
+
+|Term|Use|
+|---|---|
+|Google Drive|the sidebar section that lists the accounts, and the product's name; "Drive" alone where the account is already clear ("Show in Drive", "Folder in Drive")|
+|Google account|one connected account, a place under Google Drive, named by its label (Pessoal, Trabalho), never by its address|
+|Connect, Connect Google account|adding an account: sign in happens in the browser ("Continue in your browser"); never "Log in" or "Sign in" for the button. The sidebar row under Google Drive says just "Connect account" (the section already names Google), with the full name in its tip|
+|Reconnect|signing in again to an account that is signed out; on the account place and on each folder strip it holds back|
+|signed out|an account whose access Google ended (a password change, access removed): "{label} is signed out", "Not backed up since {date}: {label} is signed out"; the files in Drive are safe|
+|Back up, Back up now|the verb, two words: setting a folder up to go to Drive ("Back up {folder}"), and running it now|
+|Backup|the noun, one word: a folder's setup (account, folder in Drive, Copy or Mirror, when) and the `Backup` folder in Drive where this computer's backups land|
+|Copy|the backup mode that only adds and updates: nothing in Drive is ever removed. Also "Copy to Google Drive", the one time copy of a selection|
+|Mirror|the backup mode that makes the folder in Drive match the folder, removing what the folder no longer has (after showing the dry run); never "sync"|
+|Older versions|the Drive folder beside the backups where replaced and removed files are kept, one dated folder per run ("Keep removed files in Older versions/{date}")|
+|Backed up to {label}|the folder's green strip and badge after a run that ended well; "Backing up to {label}" while one runs|
+|waits for the internet, continues {time}|a backup that waits: offline, or Google's daily upload limit (750 GB a day per account)|
+
 ## Relative time
 
 "now", "5 min ago", "in 18 min", "at 14:00", "until 14:15"; past a day,

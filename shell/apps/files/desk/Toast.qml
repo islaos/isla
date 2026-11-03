@@ -1,4 +1,4 @@
-// A short message over the Desk's foot that fades out after a few seconds.
+// A short message over the Desk's foot that fades out after a few seconds, with an optional action button.
 import QtQuick
 import qs.apps.files.widgets
 import qs.services.demo
@@ -10,14 +10,19 @@ Rectangle {
     // The folder the message is about. Demo mode blurs the message outside
     // ~/Demo: it may name a file there.
     property string about: ""
+    // {text, run} for the button, or null.
+    property var action: null
 
-    function show(text, folder) {
+    // `action` ({text, run}) adds a button and keeps the toast up longer.
+    function show(text, folder, newAction) {
         label.text = text;
         about = folder || "";
+        action = newAction || null;
+        timer.interval = action ? 6000 : 2600;
         timer.restart();
     }
 
-    width: Math.min(label.implicitWidth + 32, parent.width - 80)
+    width: Math.min(label.implicitWidth + 32 + (button.visible ? button.width + 4 : 0), parent.width - 80)
     height: 36
     radius: 18
     color: Theme.overlay
@@ -29,8 +34,9 @@ Rectangle {
     Text {
         id: label
 
-        anchors.centerIn: parent
-        width: Math.min(implicitWidth, parent.width - 32)
+        x: 16
+        anchors.verticalCenter: parent.verticalCenter
+        width: Math.min(implicitWidth, parent.width - 32 - (button.visible ? button.width + 4 : 0))
         elide: Text.ElideRight
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
@@ -38,6 +44,23 @@ Rectangle {
         renderType: Theme.textRendering
         layer.enabled: !Demo.reveals(toast.about)
         layer.effect: DemoBlur {}
+    }
+
+    DeskButton {
+        id: button
+
+        anchors.right: parent.right
+        anchors.rightMargin: 4
+        anchors.verticalCenter: parent.verticalCenter
+        implicitHeight: 28
+        fontSize: 12
+        visible: toast.action !== null
+        text: toast.action ? toast.action.text : ""
+        onClicked: {
+            const run = toast.action.run;
+            timer.stop();
+            run();
+        }
     }
 
     Behavior on opacity {

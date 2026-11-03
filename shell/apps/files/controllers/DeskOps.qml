@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
 import qs.apps.files.sheets
+import "../cloud/drive-paths.js" as DrivePaths
 
 QtObject {
     id: root
@@ -84,10 +85,16 @@ QtObject {
             history.reloadSelecting(job.results, renaming);
     }
 
+    // Local paths only: copy, move, trash, delete and the shelf refuse
+    // Drive entries (Drive has its own commands).
+    function local(paths) {
+        return paths.filter(p => !DrivePaths.isDrive(p));
+    }
+
     // Copies or moves `paths` into `dir`; when `dir` is on screen the
     // results get selected once they show up.
     function transfer(paths, dir, copy, then) {
-        const sources = paths.filter(p => p !== dir && (copy || Files.parentOf(p) !== dir));
+        const sources = local(paths).filter(p => p !== dir && (copy || Files.parentOf(p) !== dir));
         if (sources.length === 0 || !dir.startsWith("/"))
             return;
         follow(copy ? "copy" : "move", {
@@ -100,7 +107,8 @@ QtObject {
         });
     }
 
-    function trash(paths) {
+    function trash(given) {
+        const paths = local(given);
         if (picking || paths.length === 0)
             return;
         if (folder.isTrash) {
@@ -112,7 +120,8 @@ QtObject {
         });
     }
 
-    function deleteForever(paths) {
+    function deleteForever(given) {
+        const paths = local(given);
         if (picking || paths.length === 0)
             return;
         const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : paths.length + " items";
@@ -136,7 +145,7 @@ QtObject {
     }
 
     function copySelection(cut) {
-        const paths = selection.selectedPaths();
+        const paths = local(selection.selectedPaths());
         if (paths.length === 0)
             return;
         Files.setClip(paths, cut);
@@ -172,17 +181,28 @@ QtObject {
         return !folder.isVirtual && folder.path.startsWith("/");
     }
 
+    // New folder works here: a local folder that takes writes, or a Drive
+    // folder that listed.
+    function canMakeFolder() {
+        return folder.isDrive ? folder.error === "" && !folder.loading : canWrite();
+    }
+
     function newFolder() {
-        create("mkdir", "New folder");
+        if (folder.isDrive)
+            create("driveMkdir", "New folder");
+        else
+            create("mkdir", "New folder");
     }
 
     function newFile() {
         create("newFile", "Untitled");
     }
 
-    // Makes `name` here with `cmd`, then selects it and starts renaming.
+    // Makes `name` here with `cmd`, then selects it and starts renaming
+    // (Drive folders are only selected: they take no rename).
     function create(cmd, name) {
-        if (!canWrite())
+        const drive = cmd === "driveMkdir";
+        if (drive ? !canMakeFolder() : !canWrite())
             return;
         Files.request(cmd, {
             "dir": folder.path,
@@ -192,7 +212,7 @@ QtObject {
                 root.toast(String(result));
                 return;
             }
-            root.history.reloadSelecting([result.path], true);
+            root.history.reloadSelecting([result.path], !drive);
         });
     }
 
@@ -223,7 +243,8 @@ QtObject {
         }, job => root.selectResults(job, dir, true));
     }
 
-    function addToShelf(paths) {
+    function addToShelf(given) {
+        const paths = local(given);
         if (paths.length === 0)
             return;
         Files.shelfAdd(paths);

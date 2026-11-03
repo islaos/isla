@@ -2,6 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
+import "../cloud/drive-paths.js" as DrivePaths
 
 QtObject {
     id: root
@@ -56,6 +57,18 @@ QtObject {
         }
     }
 
+    // A Drive folder that failed (signed out, offline) reads again once
+    // its account answers (after Reconnect, or back online).
+    readonly property Connections driveWatch: Connections {
+        target: Files
+
+        function onPlacesChanged() {
+            const place = root.folder.drivePlace;
+            if (root.folder.driveError !== "" && place && place.state === "ok")
+                root.refresh();
+        }
+    }
+
     function navigate(path) {
         if (!path)
             return;
@@ -72,7 +85,8 @@ QtObject {
         enter(path);
     }
 
-    // Shows `path` without touching history.
+    // Shows `path` without touching history. Only local folders are
+    // watched; Recent, Trash and Drive folders reload when asked.
     function enter(path) {
         selection.reset();
         savedScroll = 0;
@@ -107,10 +121,11 @@ QtObject {
 
     function goUp() {
         const path = folder.path;
-        if (!path.startsWith("/") || path === "/")
+        const up = folder.isDrive ? DrivePaths.parentOf(path) : (path.startsWith("/") && path !== "/" ? Files.parentOf(path) : "");
+        if (up === "")
             return;
         pendingPaths = [path];
-        navigate(Files.parentOf(path));
+        navigate(up);
     }
 
     function refresh() {

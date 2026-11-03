@@ -1,4 +1,4 @@
-// The Desk's right-click menu on selected files: open, Open with, archives, clipboard, shelf, rename, trash.
+// The Desk's right-click menu on selected files: open, Open with, archives, clipboard, shelf, Google Drive, rename, trash.
 import QtQuick
 import qs.apps.files
 import qs.ui
@@ -106,6 +106,7 @@ QtObject {
         items.push(...openItems(one, files, items));
         items.push(...archiveItems(entries, files, paths));
         items.push(...clipItems(one, files, paths));
+        items.push(...desk.menus.driveMenu.items(entries));
         items.push(...editItems(one, paths));
         return items;
     }

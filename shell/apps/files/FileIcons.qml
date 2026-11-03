@@ -76,7 +76,8 @@ Singleton {
             "drive": g(0xF02CA),
             "network": g(0xF0870),
             "scanner": g(0xF06AB),
-            "shelf": g(0xF1296)
+            "shelf": g(0xF1296),
+            "cloud": g(0xF02B6)
         })
 
     readonly property string back: g(0xF004D)
@@ -123,6 +124,21 @@ Singleton {
     readonly property string folderOpen: g(0xF0770)
     readonly property string bookmarkAdd: g(0xF00C5)
     readonly property string bookmarkRemove: g(0xF00C6)
+    readonly property string gdrive: g(0xF02B6)
+    readonly property string cloudCheck: g(0xF0160)
+    readonly property string cloudUp: g(0xF0167)
+    readonly property string cloudOff: g(0xF0164)
+    readonly property string wifiOff: g(0xF05AA)
+    readonly property string timerSand: g(0xF051F)
+    readonly property string alertCircle: g(0xF0028)
+    readonly property string key: g(0xF030B)
+    readonly property string login: g(0xF0342)
+    readonly property string folderSync: g(0xF0D0B)
+    readonly property string backup: g(0xF006F)
+    readonly property string calendarClock: g(0xF00F0)
+    readonly property string stop: g(0xF04DB)
+    readonly property string web: g(0xF059F)
+    readonly property string google: g(0xF02AD)
 
     function kind(entry) {
         return kinds[entry && entry.kind] || kinds.other;

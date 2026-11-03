@@ -3,17 +3,14 @@ pragma ComponentBehavior: Bound
 // The Desk's list view: a sortable header (name, size, modified) over one row per entry.
 import QtQuick
 import qs.apps.files
-import qs.apps.files.widgets
-import qs.services.demo
 import qs.services.state
 import qs.ui
 import qs.ui.scroll
 
 // The Desk's list: a header that sorts on click (Name, Size, Modified) over
-// one row per entry. Rows carry the kind glyph only (no thumbnail requests,
-// so huge folders stay light). In Recent and Trash the parent or original
-// folder follows the name and the date column is when it was used or
-// trashed. Folder rows take drops.
+// one FileRow per entry. Rows carry the kind glyph only (no thumbnail
+// requests, so huge folders stay light). In Recent and Trash the date
+// column is when it was used or trashed.
 Item {
     id: root
 
@@ -149,155 +146,9 @@ Item {
             }
         }
 
-        delegate: Item {
-            id: row
-
-            required property int index
-            readonly property var entry: root.desk.folder.at(index)
-            readonly property bool selected: root.desk.selection.paths[entry.path] === true
-            readonly property bool current: root.desk.selection.current === index
-            readonly property bool renaming: root.desk.rename.path === entry.path
-
-            width: list.width
-            height: 40
-
-            Rectangle {
-                anchors.fill: parent
-                anchors.topMargin: 1
-                anchors.bottomMargin: 1
-                radius: 10
-                color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Theme.selected : (mouse.containsMouse ? Theme.hover : "transparent"))
-                border.width: row.current && root.desk.contentFocused ? 1 : 0
-                border.color: Qt.alpha(Theme.accent, 0.7)
-                opacity: root.desk.ops.isCut(row.entry.path) ? 0.5 : 1
-
-                FileThumb {
-                    id: icon
-
-                    x: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 20
-                    height: 20
-                    entry: row.entry
-                    glyphOnly: true
-                    tile: false
-                }
-
-                Text {
-                    id: name
-
-                    anchors.left: icon.right
-                    anchors.leftMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, parent.width - icon.width - 36 - root.sizeWidth - root.dateWidth - (where.visible ? 60 : 0))
-                    visible: !row.renaming
-                    text: row.entry.name
-                    elide: Text.ElideMiddle
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(14)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden && !row.selected ? Theme.inkDim : Theme.ink)
-                    renderType: Theme.textRendering
-                    // Demo mode: a trashed item counts where it came from.
-                    layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
-                    layer.effect: DemoBlur {}
-                }
-
-                // The glyph and the name: a left press beside them goes to
-                // the rubber band.
-                Item {
-                    id: nameArea
-
-                    x: 6
-                    width: name.x + name.width + 8 - x
-                    height: parent.height
-                }
-
-                // Where a recent file lives, or where a trashed one came from.
-                Text {
-                    id: where
-
-                    anchors.left: name.right
-                    anchors.leftMargin: 10
-                    anchors.right: size.left
-                    anchors.rightMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !row.renaming && root.desk.folder.isVirtual
-                    text: Files.tilde(root.desk.folder.isTrash ? Files.parentOf(row.entry.origin || "") : row.entry.parent)
-                    elide: Text.ElideLeft
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    color: row.selected ? Theme.inkDim : Theme.inkFaint
-                    renderType: Theme.textRendering
-                    layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
-                    layer.effect: DemoBlur {}
-                }
-
-                Loader {
-                    active: row.renaming && root.visible
-                    anchors.left: icon.right
-                    anchors.leftMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - icon.width - 40 - root.sizeWidth - root.dateWidth
-                    height: 28
-
-                    sourceComponent: RenameField {
-                        name: row.entry.name
-                        onCommit: text => root.desk.rename.commit(row.entry.path, text)
-                        onCancel: root.desk.rename.cancel()
-                    }
-                }
-
-                Text {
-                    id: size
-
-                    anchors.right: parent.right
-                    anchors.rightMargin: root.dateWidth + 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: root.sizeWidth
-                    horizontalAlignment: Text.AlignRight
-                    text: row.entry.dir ? (row.entry.items >= 0 ? row.entry.items + (row.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(row.entry.size)
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
-                    renderType: Theme.textRendering
-                }
-
-                Text {
-                    anchors.right: parent.right
-                    anchors.rightMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: root.dateWidth
-                    horizontalAlignment: Text.AlignRight
-                    text: Files.formatDate(root.desk.folder.timeOf(row.entry))
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
-                    renderType: Theme.textRendering
-                }
-            }
-
-            ItemMouse {
-                id: mouse
-
-                anchors.fill: parent
-                enabled: !row.renaming
-                desk: root.desk
-                index: row.index
-                band: rubberBand
-                body: nameArea
-            }
-
-            DropArea {
-                id: folderDrop
-
-                anchors.fill: parent
-                keys: ["isla-files"]
-                enabled: row.entry.dir && !root.desk.folder.isTrash && root.desk.dnd.paths.indexOf(row.entry.path) < 0
-                onDropped: drag => {
-                    root.desk.dnd.dropOn(row.entry.path);
-                    drag.accept();
-                }
-            }
+        delegate: FileRow {
+            view: root
+            band: rubberBand
         }
 
         EdgeScroll {}

@@ -1,9 +1,13 @@
-// The Desk's overlays, innermost last: Quick Look, print, properties, confirm and conflict sheets, menus, drag proxy, toasts.
+// The Desk's overlays, innermost last: Quick Look, print, properties, confirm, conflict and Google Drive sheets, menus, drag proxy, toasts.
 import QtQuick
+import qs.apps.files
+import qs.apps.files.drive
+import qs.apps.files.drive.setup
 import qs.apps.files.print
 import qs.apps.files.quicklook
 import qs.apps.files.sheets
 import qs.ui
+import "../core/drive-words.js" as Words
 
 // Fills the Desk, so positions in it are positions in the Desk.
 Item {
@@ -18,19 +22,86 @@ Item {
     readonly property alias menu: menu
     readonly property alias dragProxy: proxy
 
-    function toast(text) {
-        toastBox.show(text, overlays.desk.folder.path);
+    // `action` ({text, run}) adds a button to the toast.
+    function toast(text, action) {
+        toastBox.show(text, overlays.desk.folder.path, action);
     }
 
     // An overlay that has the keyboard is up.
     function holdsKeys() {
-        return menu.open || quickLook.open || printSheet.open || properties.open || confirm.open;
+        return menu.open || quickLook.open || printSheet.open || properties.open || confirm.open || connectSheet.open || setupSheet.open || mirrorSheet.open || folderPicker.open;
     }
 
     // Names of the overlays that are up (for the dev harness).
     function openNames() {
-        const up = [[quickLook.open, "quickLook"], [printSheet.open, "print"], [properties.open, "properties"], [confirm.open, "confirm"], [conflict.open, "conflict"], [menu.open, "menu"]];
+        const up = [[quickLook.open, "quickLook"], [printSheet.open, "print"], [properties.open, "properties"], [confirm.open, "confirm"], [conflict.open, "conflict"], [connectSheet.open, "driveConnect"], [setupSheet.open, "driveSetup"], [mirrorSheet.open, "driveMirror"], [folderPicker.open, "driveFolder"], [menu.open, "menu"]];
         return up.filter(u => u[0]).map(u => u[1]);
+    }
+
+    function openDriveConnect() {
+        connectSheet.connect();
+    }
+
+    function openDriveReconnect(remote) {
+        connectSheet.reconnect(remote);
+    }
+
+    // A local folder's path sets up a new backup; a backup opens its
+    // settings.
+    function openBackupSetup(target) {
+        if (typeof target === "string")
+            setupSheet.start(target);
+        else
+            setupSheet.edit(target);
+    }
+
+    // Runs `backup` now; a Mirror shows its dry run first when it would
+    // remove files (always after it stopped for too many).
+    function backUpNow(backup) {
+        const run = () => Files.drive.run(backup.id);
+        if (backup.mode !== "mirror")
+            run();
+        else
+            mirrorSheet.check(backup, (backup.status || {}).reason === "tooManyDeletes", run);
+    }
+
+    function stopBackingUp(backup) {
+        const name = Files.baseName(backup.source);
+        confirm.ask("Stop backing up " + name + "?", "Nothing in Drive changes: " + backup.dest + " stays in " + Files.drive.labelOf(backup.remote) + ".", "Stop backing up", () => Files.drive.remove(backup.id), backup.source);
+    }
+
+    // Copies `paths` once to the Drive folder `dest`, or to one picked
+    // first when `dest` is "".
+    function copyToDrive(paths, dest) {
+        if (dest === "") {
+            const first = Files.drive.accounts[0];
+            folderPicker.pick(first ? first.device : "", "", "Copy here", (remote, dir) => overlays.copyToDrive(paths, Words.drivePath(remote, dir)));
+            return;
+        }
+        const label = Files.drive.labelOf(Words.remoteOf(dest));
+        Files.drive.copy(paths, dest, job => {
+            if (job.state === "failed")
+                overlays.toast("Could not copy to " + label + ": " + Words.error(job.error, label));
+        });
+    }
+
+    Connections {
+        target: Files.drive
+
+        function onFinished(backup) {
+            if (!overlays.desk.shown)
+                return;
+            const label = Files.drive.labelOf(backup.remote);
+            overlays.toast(Files.baseName(backup.source) + " backed up to " + label, {
+                "text": "Show in Drive",
+                "run": () => overlays.desk.navigate(Words.drivePath(backup.remote, backup.dest))
+            });
+        }
+
+        function onCopied(job, label) {
+            if (overlays.desk.shown)
+                overlays.toast("Copied " + Words.count(job.totalFiles || job.files, "file", "files") + " to " + label);
+        }
     }
 
     QuickLook {
@@ -76,6 +147,37 @@ Item {
 
         job: overlays.desk.ops.conflictJob
         open: overlays.desk.shown && overlays.desk.ops.conflictJob !== null
+        onOpenChanged: if (!open)
+            overlays.desk.refocus()
+    }
+
+    ConnectSheet {
+        id: connectSheet
+
+        onOpenChanged: if (!open)
+            overlays.desk.refocus()
+    }
+
+    SetupSheet {
+        id: setupSheet
+
+        mirror: mirrorSheet
+        picker: folderPicker
+        onOpenChanged: if (!open)
+            overlays.desk.refocus()
+    }
+
+    MirrorSheet {
+        id: mirrorSheet
+
+        onToast: text => overlays.toast(text)
+        onOpenChanged: if (!open)
+            overlays.desk.refocus()
+    }
+
+    FolderPicker {
+        id: folderPicker
+
         onOpenChanged: if (!open)
             overlays.desk.refocus()
     }

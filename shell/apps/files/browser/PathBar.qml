@@ -5,10 +5,12 @@ import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui
+import "../cloud/drive-paths.js" as DrivePaths
 
-// Where the Desk is: breadcrumb buttons from Home (or /) down to the
-// current folder, the last one lit. A click navigates, a drop on a crumb
-// moves the dragged files there. Double-click or Ctrl+L turns it into a
+// Where the Desk is: breadcrumb buttons from Home (or /, or a Google
+// account and its My Drive) down to the current folder, the last one lit.
+// A click navigates, a drop on a crumb moves the dragged files there (a
+// Drive crumb copies them). Double-click or Ctrl+L turns it into a
 // path field: Tab completes through the core, Enter goes, Esc gives up.
 // In demo mode the crumbs past Home (or /) and the typed path blur outside
 // ~/Demo.
@@ -20,22 +22,18 @@ Item {
 
     readonly property var crumbs: {
         const path = desk.folder.path;
-        if (path === "recent:")
+        const named = path === "recent:" ? "Recent" : (path === "trash:" ? "Trash" : "");
+        if (named !== "")
             return [
                 {
-                    "name": "Recent",
-                    "path": path
-                }
-            ];
-        if (path === "trash:")
-            return [
-                {
-                    "name": "Trash",
+                    "name": named,
                     "path": path
                 }
             ];
         if (path === "")
             return [];
+        if (desk.folder.isDrive)
+            return DrivePaths.crumbs(path, desk.folder.driveLabel, FileIcons.gdrive);
         const home = Files.home;
         let base, rest;
         if (path === home || path.startsWith(home + "/")) {
@@ -162,23 +160,37 @@ Item {
 
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
-                        width: label.implicitWidth + 24
+                        width: crumbContent.implicitWidth + 24
                         height: 30
                         radius: 15
                         color: drop.containsDrag ? Theme.accent : (crumb.last ? Theme.fillHover : (crumbMouse.containsMouse ? Theme.fill : "transparent"))
 
-                        Text {
-                            id: label
+                        Row {
+                            id: crumbContent
 
                             anchors.centerIn: parent
-                            text: crumb.modelData.name
-                            font.family: Theme.font
-                            font.pixelSize: Theme.fs(14)
-                            font.weight: crumb.last ? Font.Bold : Font.Normal
-                            color: drop.containsDrag ? Theme.inkOnAccent : (crumb.last ? Theme.ink : Theme.inkDim)
-                            renderType: Theme.textRendering
-                            layer.enabled: crumb.index > 0 && !Demo.reveals(crumb.modelData.path)
-                            layer.effect: DemoBlur {}
+                            spacing: 6
+
+                            Glyph {
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: !!crumb.modelData.glyph
+                                text: crumb.modelData.glyph || ""
+                                size: 14
+                                color: label.color
+                            }
+                            Text {
+                                id: label
+
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: crumb.modelData.name
+                                font.family: Theme.font
+                                font.pixelSize: Theme.fs(14)
+                                font.weight: crumb.last ? Font.Bold : Font.Normal
+                                color: drop.containsDrag ? Theme.inkOnAccent : (crumb.last ? Theme.ink : Theme.inkDim)
+                                renderType: Theme.textRendering
+                                layer.enabled: crumb.index > 0 && !Demo.reveals(crumb.modelData.path)
+                                layer.effect: DemoBlur {}
+                            }
                         }
 
                         MouseArea {
@@ -196,7 +208,7 @@ Item {
 
                             anchors.fill: parent
                             keys: ["isla-files"]
-                            enabled: !bar.desk.folder.isVirtual || crumb.modelData.path.startsWith("/")
+                            enabled: !bar.desk.folder.isVirtual || crumb.modelData.path.startsWith("/") || DrivePaths.isDrive(crumb.modelData.path)
                             onDropped: drag => {
                                 bar.desk.dnd.dropOn(crumb.modelData.path);
                                 drag.accept();

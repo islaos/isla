@@ -47,6 +47,9 @@ Activity {
 
     readonly property bool contentFocused: frame.content.activeFocus
     readonly property Item dragProxy: overlays.dragProxy
+    // The sheets and menus over the Desk (the Google Drive sheets open
+    // through it).
+    readonly property alias overlays: overlays
 
     readonly property FolderModel folder: FolderModel {
         hidden: IslaState.filesHidden

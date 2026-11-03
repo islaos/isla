@@ -91,7 +91,10 @@ impl From<anyhow::Error> for Failure {
 pub fn handle(req: Req) -> Handled {
     match req.cmd.as_str() {
         "thumbs" => {
-            let paths = match req.strs("paths") {
+            let paths = match req.strs("paths").and_then(|paths| {
+                paths.iter().try_for_each(|path| crate::drive::refuse(path))?;
+                Ok(paths)
+            }) {
                 Ok(paths) => paths,
                 Err(error) => {
                     req.err(error);

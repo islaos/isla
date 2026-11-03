@@ -1,12 +1,13 @@
 pragma ComponentBehavior: Bound
 
-// Running file jobs (copy, move, trash, extract...) with progress and cancel, at the Desk's foot.
+// Running file jobs (copy, move, trash, extract, copy to Google Drive...) with progress and cancel, at the Desk's foot.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui
+import "../core/drive-words.js" as Words
 
 // Copy, move, trash, delete, extract and compress jobs from `Files.jobs`:
 // one line each with what is happening, a progress bar and a cancel
@@ -43,6 +44,15 @@ Column {
         return job.current || null;
     }
 
+    // " to Pessoal" for a copy to Google Drive, else "".
+    function destination(job) {
+        return job.kind === "driveCopy" ? " to " + (Files.drive.copyLabel(job.job) || "Google Drive") : "";
+    }
+
+    function failure(job) {
+        return job.kind === "driveCopy" ? Words.error(job.error, Files.drive.copyLabel(job.job) || "Google Drive") : job.error;
+    }
+
     function verb(job) {
         const running = {
             "copy": "Copying",
@@ -52,7 +62,8 @@ Column {
             "restore": "Restoring",
             "emptyTrash": "Emptying Trash",
             "extract": "Extracting",
-            "compress": "Compressing"
+            "compress": "Compressing",
+            "driveCopy": "Copying"
         };
         const finished = {
             "copy": "Copied",
@@ -62,20 +73,22 @@ Column {
             "restore": "Restored",
             "emptyTrash": "Emptied Trash",
             "extract": "Extracted",
-            "compress": "Compressed"
+            "compress": "Compressed",
+            "driveCopy": "Copied"
         };
         const files = strip.fileCount(job);
+        const to = strip.destination(job);
         switch (job.state) {
         case "done":
-            return (finished[job.kind] || "Done") + (files && job.kind !== "emptyTrash" ? " " + files : "");
+            return (finished[job.kind] || "Done") + (files && job.kind !== "emptyTrash" ? " " + files : "") + to;
         case "failed":
-            return (running[job.kind] || "Job") + " failed: " + job.error;
+            return (running[job.kind] || "Job") + to + " failed: " + strip.failure(job);
         case "cancelled":
-            return (running[job.kind] || "Job") + " cancelled";
+            return (running[job.kind] || "Job") + to + " cancelled";
         case "conflict":
             return (running[job.kind] || "Working") + ": waiting for an answer";
         default:
-            return (running[job.kind] || "Working") + strip.position(job, files);
+            return (running[job.kind] || "Working") + strip.position(job, files) + to;
         }
     }
 
@@ -111,7 +124,7 @@ Column {
 
                 x: 14
                 anchors.verticalCenter: parent.verticalCenter
-                text: line.job.state === "done" ? FileIcons.check : (line.job.state === "failed" ? FileIcons.close : (line.job.kind === "trash" ? FileIcons.trash : (line.job.kind === "extract" || line.job.kind === "compress" ? FileIcons.kinds.archive : FileIcons.copy)))
+                text: line.job.state === "done" ? FileIcons.check : (line.job.state === "failed" ? FileIcons.close : (line.job.kind === "trash" ? FileIcons.trash : (line.job.kind === "extract" || line.job.kind === "compress" ? FileIcons.kinds.archive : (line.job.kind === "driveCopy" ? FileIcons.cloudUp : FileIcons.copy))))
                 size: 15
                 color: line.job.state === "failed" ? Theme.danger : (line.job.state === "done" ? Theme.accent : Theme.inkDim)
             }

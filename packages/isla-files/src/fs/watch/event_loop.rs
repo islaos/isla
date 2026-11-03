@@ -1,5 +1,6 @@
 //! The watcher thread: waits on inotify, the wake eventfd and mountinfo,
-//! then reports `dirChanged` and `placesChanged` once changes settle.
+//! then reports `dirChanged`, `placesChanged` and `driveBackupsChanged`
+//! once changes settle.
 
 use std::fs::File;
 use std::os::fd::AsRawFd;
@@ -7,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::json;
 
-use super::{Pending, TRASH, WATCHER, Watcher, inotify, refresh_bookmarks, refresh_trash};
+use super::{Pending, TRASH, WATCHER, Watcher, inotify, refresh_bookmarks, refresh_drive, refresh_trash};
 use crate::fs::sys::lock;
 
 /// Quiet time before a burst of changes is reported.
@@ -15,6 +16,7 @@ const DEBOUNCE: Duration = Duration::from_millis(150);
 /// A directory that never goes quiet (a long copy) still reports this often.
 const MAX_DELAY: Duration = Duration::from_millis(1000);
 const PLACES_DEBOUNCE: Duration = Duration::from_millis(300);
+const DRIVE_DEBOUNCE: Duration = Duration::from_millis(200);
 
 pub(super) fn run() {
     let watcher = WATCHER.get().expect("started");
@@ -39,17 +41,22 @@ pub(super) fn run() {
         let now = Instant::now();
         report_dirs(watcher, &mut pending, now);
         report_places(watcher, now);
+        report_drive(watcher, now);
     }
 }
 
 /// Milliseconds the loop may sleep before a report is due, -1 for none.
 fn timeout(watcher: &Watcher, pending: &Pending) -> i32 {
     let now = Instant::now();
-    let places_at = lock(&watcher.state).places_dirty.map(|t| t + PLACES_DEBOUNCE);
+    let (places_at, drive_at) = {
+        let state = lock(&watcher.state);
+        (state.places_dirty.map(|t| t + PLACES_DEBOUNCE), state.drive_dirty.map(|t| t + DRIVE_DEBOUNCE))
+    };
     let next = pending
         .values()
         .map(|(first, last)| (*last + DEBOUNCE).min(*first + MAX_DELAY))
         .chain(places_at)
+        .chain(drive_at)
         .min();
     next.map_or(-1, |at| at.saturating_duration_since(now).as_millis().min(60_000) as i32)
 }
@@ -119,5 +126,24 @@ fn report_places(watcher: &Watcher, now: Instant) {
         refresh_trash();
         refresh_bookmarks();
         crate::proto::event("placesChanged", json!({}));
+    }
+}
+
+/// Sends `driveBackupsChanged` once Drive's backups were quiet for
+/// `DRIVE_DEBOUNCE`.
+fn report_drive(watcher: &Watcher, now: Instant) {
+    let due = {
+        let mut state = lock(&watcher.state);
+        match state.drive_dirty {
+            Some(at) if now >= at + DRIVE_DEBOUNCE => {
+                state.drive_dirty = None;
+                true
+            }
+            _ => false,
+        }
+    };
+    if due {
+        refresh_drive();
+        crate::drive::backups_changed();
     }
 }

@@ -1,10 +1,13 @@
 // One folder's listing from the core, in the core's sort order with folders first, reloaded in place on change.
 import QtQuick
 import qs.apps.files
+import qs.services.state
+import "../cloud/drive-paths.js" as DrivePaths
 
 // One folder's listing for the Desk: asks the core for `path` (an absolute
-// directory, `recent:` or `trash:`) sorted by `sortKey` with folders
-// first, and reloads in place when the core says the folder changed. A
+// directory, `recent:`, `trash:` or a Google Drive folder,
+// `drive:<remote>/...`) sorted by `sortKey` with folders first, and
+// reloads in place when the core says the folder changed. A
 // sort change asks the core to reorder the listing it keeps (`sort`), so
 // the GUI thread never compares names. A big folder comes in parts
 // (`page` entries per line), each parsed on its own, so no single parse
@@ -33,7 +36,34 @@ QtObject {
 
     readonly property bool isTrash: path === "trash:"
     readonly property bool isRecent: path === "recent:"
-    readonly property bool isVirtual: isTrash || isRecent
+    // A Google Drive folder: listed on demand (no watch), read only for
+    // the local operations.
+    readonly property bool isDrive: DrivePaths.isDrive(path)
+    readonly property bool isVirtual: isTrash || isRecent || isDrive
+    // The account a Drive folder is in: its remote, its place (label,
+    // space, state) and its label.
+    readonly property string driveRemote: DrivePaths.remoteOf(path)
+    readonly property var drivePlace: isDrive ? Files.places.find(p => p.kind === "cloud" && p.device === driveRemote) || null : null
+    readonly property string driveLabel: drivePlace ? drivePlace.name : driveRemote
+    // Why a Drive folder could not be listed: "signedOut", "offline", or
+    // "" (listed, or rclone's own message in `error`).
+    readonly property string driveError: isDrive && error.startsWith("drive:") ? error.slice(6) : ""
+
+    // The backup badge an entry wears (Files.drive.badgeFor), or null: a
+    // local folder that is backed up; in Drive, a backup's folder (its
+    // source's state, the green cloud before any is known).
+    function backupBadge(entry) {
+        if (!entry.dir)
+            return null;
+        if (isDrive)
+            return entry.backup ? Files.drive.badgeFor(entry.backup.source) || {
+                "state": "done",
+                "glyph": "cloudCheck",
+                "color": Theme.success,
+                "tip": ""
+            } : null;
+        return isVirtual ? null : Files.drive.badgeFor(entry.path);
+    }
 
     // A reply for this request id is the one that counts; older ones are
     // dropped so fast navigation never shows a stale folder.

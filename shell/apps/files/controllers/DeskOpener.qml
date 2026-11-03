@@ -26,8 +26,11 @@ QtObject {
         }
         if (!e)
             return;
+        // Drive files do not open yet (no download): only folders do.
         if (e.dir && !folder.isTrash)
             history.navigate(e.path);
+        else if (folder.isDrive)
+            return;
         else if (folder.isTrash)
             propertiesWanted(e);
         else if (isArchive(e))
@@ -54,6 +57,12 @@ QtObject {
             return;
         if (folder.isTrash) {
             propertiesWanted(entries[0]);
+            return;
+        }
+        if (folder.isDrive) {
+            const dir = entries.find(e => e.dir);
+            if (dir)
+                history.navigate(dir.path);
             return;
         }
         const dirs = entries.filter(e => e.dir);
@@ -95,7 +104,8 @@ QtObject {
     }
 
     function preview(entries, index) {
-        const files = entries.filter(e => e && !e.dir);
+        // Quick Look reads local files only, not Drive ones.
+        const files = entries.filter(e => e && !e.dir && !e.path.startsWith("drive:"));
         if (files.length === 0)
             return;
         previewWanted(files, Math.max(0, Math.min(index, files.length - 1)));

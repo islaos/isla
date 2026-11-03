@@ -2,15 +2,18 @@ pragma ComponentBehavior: Bound
 
 // The Desk's grid view: thumbnail tiles with names, stretched to fill each row, folders taking drops.
 import QtQuick
+import qs.apps.files.cloud
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui.scroll
 
 // The Desk's grid: thumbnail tiles (FileThumb asks the core for thumbnails
-// of images, videos and PDFs as tiles scroll into view) with the name under
-// them on up to two lines. Cells stretch to fill the row so the grid never
-// leaves a ragged gap on the right. Folder tiles take drops.
+// of images, videos and PDFs as tiles scroll into view; Drive files show
+// their kind glyph) with the name under them on up to two lines, and a
+// backed up folder's badge in its corner. Cells stretch to fill the row
+// so the grid never leaves a ragged gap on the right. Folder tiles take
+// drops.
 Item {
     id: root
 
@@ -102,6 +105,16 @@ Item {
                     anchors.margins: 5
                     entry: cell.entry
                     radius: 10
+                    glyphOnly: root.desk.folder.isDrive
+                }
+
+                BackupMark {
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.margins: 10
+                    desk: root.desk
+                    badge: root.desk.folder.backupBadge(cell.entry)
+                    size: 16
                 }
             }
 

@@ -7,7 +7,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::time::Instant;
 
-use super::{BOOKMARKS, Pending, State, Watcher};
+use super::{BOOKMARKS, DRIVE_CONFIG, DRIVE_STATE, Pending, State, Watcher};
 use crate::fs::sys::lock;
 
 const MASK: u32 = libc::IN_CREATE
@@ -33,49 +33,74 @@ fn touch(pending: &mut Pending, label: &str, now: Instant) {
     pending.entry(label.to_owned()).or_insert((now, now)).1 = now;
 }
 
-/// Notes a change of `label`; true for the bookmarks', which the places
-/// report instead.
-fn note(pending: &mut Pending, label: &str, now: Instant) -> bool {
-    if label == BOOKMARKS {
-        return true;
+/// What one event means beyond directory changes.
+#[derive(Default)]
+struct Marks {
+    places: bool,
+    drive: bool,
+}
+
+/// Whether a change to `name` in a directory labelled `label` concerns
+/// the Drive backups: `drive.json` in the config directory, a state file
+/// (never a temporary `.name` file or a lock) in the state directory.
+fn drive_name(label: &str, name: &[u8]) -> bool {
+    match label {
+        DRIVE_CONFIG => name == b"drive.json",
+        _ => !name.starts_with(b".") && name.ends_with(b".json"),
     }
-    touch(pending, label, now);
-    false
+}
+
+/// Notes a change of `label` about `name`; `all` when anything in it may
+/// have changed (lost events, the directory itself moved or gone).
+fn note(
+    marks: &mut Marks,
+    pending: &mut Pending,
+    label: &str,
+    change: (&[u8], bool),
+    ours: bool,
+    now: Instant,
+) {
+    let (name, all) = change;
+    match label {
+        BOOKMARKS => marks.places |= all || ours,
+        DRIVE_CONFIG | DRIVE_STATE => marks.drive |= all || drive_name(label, name),
+        _ => touch(pending, label, now),
+    }
 }
 
 /// Applies one event about `name` (empty for the directory itself).
 fn apply(state: &mut State, pending: &mut Pending, event: &libc::inotify_event, name: &[u8], now: Instant) {
-    let mut places = false;
+    let mut marks = Marks::default();
     if event.mask & libc::IN_Q_OVERFLOW != 0 {
         // Events were lost: everything may have changed.
         for label in state.labels.values().flatten() {
-            places |= note(pending, label, now);
+            note(&mut marks, pending, label, (name, true), true, now);
         }
     } else if event.mask & libc::IN_IGNORED != 0 {
         // The directory is gone; its watch went with it.
         if let Some(labels) = state.labels.remove(&event.wd) {
             for label in labels {
-                places |= note(pending, &label, now);
+                note(&mut marks, pending, &label, (name, true), true, now);
             }
             state.user.retain(|_, wd| *wd != event.wd);
             state.trash.retain(|_, wd| *wd != event.wd);
             state.bookmarks.retain(|wd| *wd != event.wd);
+            state.drive.retain(|wd| *wd != event.wd);
         }
     } else {
         // For the bookmarks: their file or directory, or a watched
         // directory moved or deleted (gtk-3.0 swapped for another).
         let moved = event.mask & (libc::IN_MOVE_SELF | libc::IN_DELETE_SELF) != 0;
-        let ours = moved || state.bookmark_names.iter().any(|n| n == name);
+        let ours = state.bookmark_names.iter().any(|n| n == name);
         for label in state.labels.get(&event.wd).into_iter().flatten() {
-            if label != BOOKMARKS {
-                touch(pending, label, now);
-            } else if ours {
-                places = true;
-            }
+            note(&mut marks, pending, label, (name, moved), ours, now);
         }
     }
-    if places {
+    if marks.places {
         state.places_dirty.get_or_insert(now);
+    }
+    if marks.drive {
+        state.drive_dirty = Some(now);
     }
 }
 

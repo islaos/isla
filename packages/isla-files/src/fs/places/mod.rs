@@ -1,6 +1,7 @@
 //! The sidebar: home, recent, XDG user directories, GTK bookmarks,
-//! removable drives (udisks2 over D-Bus), other user mounts (mountinfo)
-//! and the trash. Also mount, unmount and eject.
+//! removable drives (udisks2 over D-Bus), other user mounts (mountinfo),
+//! Google Drive accounts (drive/) and the trash. Also mount, unmount and
+//! eject.
 
 mod bookmarks;
 mod drives;
@@ -56,6 +57,7 @@ pub fn places() -> Value {
     list.extend(bookmarks::places(seen));
     list.extend(drives);
     list.extend(mounts);
+    list.extend(crate::drive::places());
     let count = super::trash::count();
     let mut trash = place("Trash", "trash:", "trash", "trash");
     let (free, total) = sys::space(&super::trash::home_trash());

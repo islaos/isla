@@ -63,6 +63,13 @@ make_sandbox_dir() {
   # the fake switch, with the python that has dbus for its polkit request.
   printf '#!/bin/sh\nexec %s %s "$@"\n' "$(resolve python3)" "$fakes_dir/switch_run.py" >"$sandbox/fake-switch"
   chmod 700 "$sandbox/fake-switch"
+  # Isla Files' Google Drive runs this (ISLA_RCLONE, write_env): the fake
+  # rclone on its state in $DIR/drive, which also answers `ctl` from the
+  # host (docs/sandbox.md, "Google Drive"). Seeded with two accounts.
+  printf '#!/bin/sh\nISLA_FAKE_DRIVE=%s\nexport ISLA_FAKE_DRIVE\nexec %s %s "$@"\n' \
+    "$sandbox/drive" "$(resolve python3)" "$fakes_dir/drive/fake_rclone.py" >"$sandbox/fake-rclone"
+  chmod 700 "$sandbox/fake-rclone"
+  "$sandbox/fake-rclone" ctl reset
 }
 
 # The sandbox environment, NUL separated, on stdout.
@@ -112,6 +119,10 @@ write_env() {
   [ "$start_with_fakes" = 0 ] ||
     printf '%s\0' "ISLA_TAILSCALE_SOCKET=$dir/r/tailscaled.sock" "ISLA_WALLHAVEN_SOCKET=$dir/r/wallhaven.sock" \
       "ISLA_STEAM_SOCKET=$dir/r/steam.sock" "ISLA_STEAM_ROOT=$dir/steam"
+  # Isla Files' Google Drive runs the fake rclone (tools/drive/, through
+  # $DIR/fake-rclone): two fake accounts in $DIR/drive, seeded at start,
+  # never the host's rclone.conf or Google. Before the caller's ISLA_*.
+  printf '%s\0' "ISLA_RCLONE=$dir/fake-rclone" "ISLA_FAKE_DRIVE=$dir/drive"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

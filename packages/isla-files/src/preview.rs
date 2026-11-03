@@ -18,6 +18,7 @@ pub fn handle(req: Req) -> Handled {
     match req.cmd.as_str() {
         "readText" => req.spawn(|req| {
             let path = req.str("path")?;
+            crate::drive::refuse(&path)?;
             read_text(Path::new(&path), req.u64("max", DEFAULT_MAX))
         }),
         _ => return Err(req),

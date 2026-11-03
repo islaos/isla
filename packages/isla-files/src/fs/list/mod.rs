@@ -14,7 +14,7 @@ use serde_json::{Value, json};
 use super::{recents, sys, trash};
 use crate::entry::{entry, home};
 
-/// The `list` reply for a directory, `recent:` or `trash:`.
+/// The `list` reply for a directory, `recent:`, `trash:` or a Drive path.
 pub fn list(path: &str, hidden: bool) -> Result<Value> {
     let keep = |e: &Value| hidden || !e["hidden"].as_bool().unwrap_or(false);
     match path {
@@ -27,6 +27,7 @@ pub fn list(path: &str, hidden: bool) -> Result<Value> {
             let (free, total) = sys::space(&trash::home_trash());
             Ok(json!({ "path": path, "entries": entries, "free": free, "total": total, "writable": false }))
         }
+        p if crate::drive::is_drive(p) => crate::drive::list(p, hidden),
         _ => list_dir(Path::new(path), hidden),
     }
 }

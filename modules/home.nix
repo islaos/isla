@@ -261,6 +261,7 @@ in
   # lock screen and idle behind modules.isla.lock.enable.
   imports = [
     ./clipboard.nix
+    ./drive.nix
     (lib.modules.importApply ./lock { inherit self shell; })
   ];
 

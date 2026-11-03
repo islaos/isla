@@ -97,7 +97,7 @@ QtObject {
         actions[Qt.Key_L] = () => root.pathBar.edit();
         actions[Qt.Key_F] = () => root.desk.openSearch("");
         actions[Qt.Key_H] = () => IslaState.setFilesPref("filesHidden", !IslaState.filesHidden);
-        actions[Qt.Key_P] = () => root.desk.printPaths(selection.entries().filter(e => !e.dir).map(e => e.path));
+        actions[Qt.Key_P] = () => root.desk.printPaths(ops.local(selection.entries().filter(e => !e.dir).map(e => e.path)));
         actions[Qt.Key_R] = () => root.desk.history.refresh();
         actions[Qt.Key_1] = () => IslaState.setFilesPref("filesView", "list");
         actions[Qt.Key_2] = () => IslaState.setFilesPref("filesView", "grid");

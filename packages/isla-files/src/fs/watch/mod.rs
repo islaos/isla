@@ -1,7 +1,8 @@
 //! Change events: `dirChanged` for the watched directories and the trash
 //! (inotify, straight through libc so no `notify` backend feature is
 //! needed), `placesChanged` when mounts, udisks2 drives or the GTK
-//! bookmarks change.
+//! bookmarks change, `driveBackupsChanged` when Drive's backups config or
+//! a run's state file changes.
 
 mod event_loop;
 mod inotify;
@@ -23,6 +24,10 @@ const TRASH: &str = "trash:";
 /// The label of the directories the GTK bookmarks file lives in, which
 /// report through the places rather than `dirChanged`.
 const BOOKMARKS: &str = "bookmarks:";
+/// The labels of Drive's config directory and its run state directory,
+/// which report as `driveBackupsChanged`.
+const DRIVE_CONFIG: &str = "driveConfig:";
+const DRIVE_STATE: &str = "driveState:";
 
 /// Labels with changes not reported yet: when the first and the last came.
 type Pending = HashMap<String, (Instant, Instant)>;
@@ -47,7 +52,11 @@ struct State {
     bookmarks: Vec<i32>,
     /// The names in those directories that concern the bookmarks.
     bookmark_names: Vec<Vec<u8>>,
+    /// Descriptors of Drive's config and state directories.
+    drive: Vec<i32>,
     places_dirty: Option<Instant>,
+    /// The last change to Drive's backups not reported yet.
+    drive_dirty: Option<Instant>,
 }
 
 static WATCHER: OnceLock<Watcher> = OnceLock::new();
@@ -84,7 +93,7 @@ impl Watcher {
     }
 }
 
-/// Replaces the set of watched directories.
+/// Replaces the set of watched directories; Drive paths are ignored.
 pub fn set(paths: &[String]) {
     let Some(watcher) = WATCHER.get() else { return };
     let mut state = lock(&watcher.state);
@@ -97,7 +106,7 @@ pub fn set(paths: &[String]) {
         }
     }
     for path in paths {
-        if state.user.contains_key(path) {
+        if state.user.contains_key(path) || crate::drive::is_drive(path) {
             continue;
         }
         if let Some(wd) = watcher.attach(&mut state, Path::new(path), path) {
@@ -181,6 +190,27 @@ fn refresh_bookmarks() {
     state.bookmark_names = names;
 }
 
+/// Watches Drive's config directory and its run state directory, made
+/// first so their first files are seen; again after each report, as for
+/// the bookmarks.
+fn refresh_drive() {
+    let Some(watcher) = WATCHER.get() else { return };
+    let (config, state_dir) = crate::drive::watch_dirs();
+    let mut state = lock(&watcher.state);
+    let mut fresh = Vec::new();
+    for (dir, label) in [(config, DRIVE_CONFIG), (state_dir, DRIVE_STATE)] {
+        let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&dir);
+        fresh.extend(watcher.attach(&mut state, &dir, label));
+    }
+    for wd in std::mem::take(&mut state.drive) {
+        if !fresh.contains(&wd) {
+            watcher.detach(&mut state, wd, DRIVE_CONFIG);
+            watcher.detach(&mut state, wd, DRIVE_STATE);
+        }
+    }
+    state.drive = fresh;
+}
+
 /// Marks the places as changed; the loop reports it once things settle.
 pub fn places_changed() {
     let Some(watcher) = WATCHER.get() else { return };
@@ -208,6 +238,7 @@ pub fn start() {
     let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(trash::home_trash().join("files"));
     refresh_trash();
     refresh_bookmarks();
+    refresh_drive();
     std::thread::spawn(event_loop::run);
     std::thread::spawn(super::places::watch_udisks);
 }

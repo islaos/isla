@@ -4,8 +4,9 @@
 #
 # It shells out for what a native decoder would not earn its keep for:
 # video thumbnails (ffmpeg), PDF thumbnails (pdftoppm), the Wayland
-# clipboard (wl-copy) and scanner discovery (avahi-browse). Those come with
-# the package; systemd-run (launching apps in their own scope) is the
+# clipboard (wl-copy), scanner discovery (avahi-browse) and Google Drive
+# (rclone; ISLA_RCLONE replaces it). Those come with the package;
+# systemd-run (launching apps in their own scope, and backup runs) is the
 # system's. The thumbnail tools parse untrusted files, so they run in
 # bubblewrap (also on its PATH), jailed by isla-files itself
 # (src/thumbs/sandbox/).
@@ -25,6 +26,7 @@
   bubblewrap,
   wl-clipboard,
   avahi,
+  rclone,
 }:
 
 rustPlatform.buildRustPackage {
@@ -38,6 +40,7 @@ rustPlatform.buildRustPackage {
       ./Cargo.lock
       ./build.rs
       ./src
+      ./tests
     ];
   };
   cargoLock.lockFile = ./Cargo.lock;
@@ -58,6 +61,7 @@ rustPlatform.buildRustPackage {
           bubblewrap
           wl-clipboard
           avahi
+          rclone
         ]
       }
 

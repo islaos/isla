@@ -90,8 +90,8 @@ let
 
   # The entrypoint and the lib/, namespace/ and fakes/ it sources, side by
   # side in the store; the entrypoint finds them from its own path. The VPN,
-  # brightness, keyring, screen recorder and xdg-open fakes from tools/ join
-  # fakes/ (start.sh, write_env).
+  # brightness, keyring, screen recorder, xdg-open and rclone (Google
+  # Drive) fakes from tools/ join fakes/ (start.sh, write_env).
   # Checked like writeShellApplication checks its text, following the sources.
   scripts = runCommand "isla-sandbox-scripts" { nativeBuildInputs = [ shellcheck ]; } ''
     share=$out/share/isla-sandbox
@@ -106,6 +106,7 @@ let
     cp ${../tools/wallhaven/fake-secret-tool.sh} "$share/fakes/fake-secret-tool.sh"
     cp ${../tools/recorder/fake-gsr.sh} "$share/fakes/fake-gsr.sh"
     cp ${../tools/open/fake-xdg-open.sh} "$share/fakes/fake-xdg-open.sh"
+    cp -r ${../tools/drive} "$share/fakes/drive"
     shellcheck -x "$share/isla-sandbox.sh" "$share"/lib/*.sh "$share"/namespace/*.sh "$share"/fakes/*.sh
   '';
 in

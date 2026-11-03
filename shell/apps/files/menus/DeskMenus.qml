@@ -1,6 +1,7 @@
-// The Desk's menus: the item menu (ItemMenu), the folder's right-click menu, a bookmark's, Sort, and a pick's filter list.
+// The Desk's menus: the item menu (ItemMenu), the folder's right-click menu, a bookmark's, a backup's, Sort, and a pick's filter list.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.drive
 import qs.services.state
 import qs.ui
 
@@ -16,8 +17,27 @@ QtObject {
         menu: root.menu
     }
 
+    // The Google Drive rows (ItemMenu's and a backup strip's).
+    readonly property DriveMenu driveMenu: DriveMenu {
+        desk: root.desk
+    }
+
+    // In a Drive folder only folders open: the rest needs a local file.
     function openItemMenu(x, y) {
-        itemMenu.open(x, y);
+        if (!desk.folder.isDrive) {
+            itemMenu.open(x, y);
+            return;
+        }
+        const entries = desk.selection.entries();
+        if (entries.length === 1 && entries[0].dir)
+            menu.popup(x, y, [
+                {
+                    "text": "Open",
+                    "glyph": FileIcons.open,
+                    "shortcut": "Enter",
+                    "action": () => root.desk.opener.openSelection()
+                }
+            ]);
     }
 
     function hiddenItem() {
@@ -65,6 +85,11 @@ QtObject {
         ]);
     }
 
+    // A backup strip's menu, at (x, y) in the Desk.
+    function openBackupMenu(x, y, backup) {
+        menu.popup(x, y, driveMenu.backupItems(backup, true));
+    }
+
     // The item menu's "Add to sidebar" for the folder at `path`, or null
     // when the sidebar already shows it.
     function addToSidebarItem(path) {
@@ -91,7 +116,7 @@ QtObject {
     }
 
     function folderItems() {
-        const items = desk.folder.isTrash ? trashItems() : (desk.ops.canWrite() ? editItems() : []);
+        const items = desk.folder.isTrash ? trashItems() : (desk.ops.canWrite() ? editItems() : (desk.folder.isDrive && desk.ops.canMakeFolder() ? [newFolderItem()] : []));
         if (items.length)
             items.push({
                 "separator": true

@@ -19,9 +19,10 @@ QtObject {
     // The edit is over; the keyboard goes back to the listing.
     signal finished
 
-    // Renames the only selected entry, else the one under the cursor.
+    // Renames the only selected entry, else the one under the cursor; not
+    // in the Trash or in Drive.
     function start() {
-        if (folder.isTrash)
+        if (folder.isTrash || folder.isDrive)
             return;
         const entries = selection.entries();
         const e = entries.length === 1 ? entries[0] : folder.entries[selection.current];

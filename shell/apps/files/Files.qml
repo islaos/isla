@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Isla Files client: runs the isla-files core over stdio and shares its state (shelf, places, jobs, picks).
+// Isla Files client: runs the isla-files core over stdio and shares its state (shelf, places, jobs, picks, Drive).
 
 import QtQuick
 import Quickshell
@@ -38,6 +38,8 @@ Singleton {
         })
     // Running and recently finished jobs by id, for the progress strip.
     property alias jobs: jobList.jobs
+    // Google Drive: accounts, folder backups, sign in (core/DriveBackups.qml).
+    property alias drive: driveBackups
 
     // Bumped (batched) when thumbnails arrive; bindings that show one read
     // it so they re-evaluate.
@@ -72,7 +74,9 @@ Singleton {
             "scanJob": message => root.scanJob(message),
             "show": message => root.show(message.how, message.paths),
             "pick": message => root.handlePick(message),
-            "pickClosed": message => picks.dropPick(message.pick)
+            "pickClosed": message => picks.dropPick(message.pick),
+            "driveBackupsChanged": () => driveBackups.refresh(),
+            "driveConnect": message => driveBackups.connectUpdate(message)
         })
 
     // Starts the core if it is not running yet. Cheap to call often.
@@ -246,11 +250,16 @@ Singleton {
         coreProcess.markReady();
         refreshPlaces();
         refreshShelf();
+        driveBackups.refresh();
         ready();
     }
 
     function handleJob(message) {
         jobList.update(message);
+        driveBackups.jobUpdate(message);
+        // A copy to Drive changes the account's free space.
+        if (message.kind === "driveCopy" && message.state !== "running")
+            refreshPlaces();
         jobEvent(message);
     }
 
@@ -287,5 +296,12 @@ Singleton {
 
     JobList {
         id: jobList
+    }
+
+    DriveBackups {
+        id: driveBackups
+
+        core: coreProcess
+        places: root.places
     }
 }

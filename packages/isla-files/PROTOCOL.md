@@ -58,9 +58,10 @@ first, adds `used`), or `trash:` (adds `origin`, the original path, and
 
 Place: `{"name", "path", "icon", "kind", "device", "removable", "mounted",
 "canEject", "free", "total"}`; `kind` is `home recent user bookmark trash
-drive mount`; `icon` is one of `home recent desktop documents downloads
-music pictures screenshots videos public templates folder trash usb drive
-network`. Unmounted drives have `path` "" and `mounted` false.
+drive mount cloud`; `icon` is one of `home recent desktop documents
+downloads music pictures screenshots videos public templates folder trash
+usb drive network cloud`. Unmounted drives have `path` "" and `mounted`
+false. `cloud` is a Google Drive account (see Google Drive).
 
 Bookmarks are the GTK ones, `$XDG_CONFIG_HOME/gtk-3.0/bookmarks` (shared
 with Nautilus and GTK file dialogs), one `file://URI [label]` per line.
@@ -367,3 +368,123 @@ Scan events: `{"event": "scanJob", "job", "session", "state", "page", "image", "
 with `state` `scanning`, `done` (`image` is the page JPEG in the cache),
 `failed`. A preview scan is a 75 dpi page in its own session that is not
 kept.
+
+## Google Drive
+
+Design and states: `docs/drive/README.md`. Accounts are the rclone remotes
+of type `drive` (`rclone listremotes --long`, listed again only after a
+connect, a rename or a cancel, or when the file `rclone config file`
+names changes); `ISLA_RCLONE` replaces the `rclone` binary. A Drive path
+is `drive:<remote>` (the account's root) or `drive:<remote>/<path>`, with
+`/` separators and no trailing slash.
+
+**Places.** Each account adds a Place with `kind` `cloud`, `icon` `cloud`,
+`path` `drive:<remote>`, `name` its label, `device` the remote,
+`mounted` true, `removable` and `canEject` false, plus `used` (bytes in
+Drive), `other` (Gmail and Photos), `free`, `total` and `state`: `ok`,
+`signedOut`, `offline` or `unknown` (not asked yet). `places` answers
+from a cache and never waits for the network: an account's numbers are
+asked (`rclone about --json`) at start, when they are older than 10
+minutes, and after a run, a copy or a connect, each answer emitting
+`placesChanged`.
+
+**Listing.** `list` on a Drive path runs `rclone lsjson` (one level) and
+answers `{"path", "entries", "free", "total", "writable": true, "drive":
+{"remote", "label"}}`. Entries keep the Entry shape with Drive paths in
+`path` and `parent`, `mtime` from `ModTime`, `size` 0 for Google's own
+documents (lsjson's -1), `kind` and `mime` from the MIME type and name,
+`items` -1 and `thumb` "". A folder that is a backup's destination adds
+`"backup": {"id", "source", "mode"}`; the `Older versions` folder beside
+destinations adds `"olderVersions": true`. Sorting, `keep` and `page` work
+as for local folders. Failures answer `ok: false` with `error`
+`"drive:signedOut"`, `"drive:offline"` or rclone's message. `watch`
+ignores Drive paths; `stat`, `du`, `readText`, `thumbs`, `open`, `copy`,
+`move`, `trash`, `rename` refuse them.
+
+| cmd | args | result |
+|---|---|---|
+| `driveMkdir` | `dir` (Drive path), `name` | `{"path"}` |
+| `driveCopy` | `sources` (local paths), `dest` (Drive path) | `{"job"}`; `rclone copy`, kind `driveCopy` |
+| `driveConnect` | `label` | `{"remote"}`; sign in starts in the browser |
+| `driveReconnect` | `remote` | `{}`; sign in starts in the browser |
+| `driveConnectCancel` | `remote` | `{}` once that sign in ended and its last `driveConnect` event went out (at most 5 s) |
+| `driveRename` | `remote`, `label` | `{}`; emits `placesChanged` |
+| `driveBackups` | | `{"backups": [Backup]}` |
+| `driveBackupSave` | `backup` (Backup without `status`; no `id` creates one; `dest` "" or left out picks the default) | `{"backup"}` as saved |
+| `driveBackupRemove` | `backup` (its id) | `{}` once its run ended (at most 5 s); nothing in Drive changes |
+| `driveBackupPlan` | `backup` (an `id`, or a draft Backup) | `{"dest", "copy", "copyBytes", "delete", "unchanged", "deletes": [paths, first 20]}`; `dest` as it would be saved |
+| `driveBackupRun` | `backup` (its id), `scheduled` (bool, default false) | `{}`; starts `isla-files drive run <id> --manual`, or without `--manual` (a scheduled run's guards) when `scheduled` |
+| `driveBackupStop` | `backup` (its id) | `{}`; the run ends `idle` with reason `stopped` |
+
+`driveCopy` job events are the usual `job` events (`bytes`,
+`totalBytes`, `files`, `totalFiles`, `current`) from rclone's stats; a
+`failed` one carries `error` `"drive:signedOut"`, `"drive:offline"`,
+`"drive:uploadLimit"` or rclone's message.
+
+`driveConnect` names a new remote `gdrive-<label in lower case, spaces as
+->` (made unique with `-2`, `-3`), appends its section (`type = drive`,
+`scope = drive`, and the `client_id` and `client_secret` of an existing
+drive remote when one has them) to the file `rclone config file` names
+(atomically, mode 0600, never on a command line), then signs in like
+`driveReconnect`, which runs `rclone config reconnect <remote>:
+--auto-confirm`; both open the browser and emit `{"event":
+"driveConnect", "remote", "state": "waiting" | "done" | "failed" |
+"cancelled", "error"}`, then `placesChanged` when done. A new account's
+label is saved before sign in starts, and a cancelled one's section and
+label are removed. A sign in that ends `done` sets every backup of the
+account that `failed` with `signedOut` to `waiting` with reason "",
+`message` "" and `retryAt` now, so the next `drive due` runs it as a
+scheduled run; the island starts nothing itself.
+
+**Backups.** Kept in `$XDG_CONFIG_HOME/isla/drive.json` (`{"accounts":
+{remote: {"label"}}, "backups": [Backup]}`, written atomically):
+
+```
+{"id": "k3f9", "source": "/home/u/Documents", "remote": "gdrive-pessoal",
+ "dest": "Backup/desk/Documents", "mode": "copy" | "mirror",
+ "daily": "03:00" | "", "created": 1700000000,
+ "status": Status}
+```
+
+`daily` "" means only when asked. `dest` is a folder in `remote` (no `.`
+or `..`), and `remote` one of the accounts. A saved `dest` never equals,
+holds or sits inside another backup's `dest` on the same account or its
+`Older versions` folder, nor sits inside its own `Older versions` (error
+"Drive folder overlaps the backup of <source>"); the default,
+`Backup/<hostname>/<folder name>`, takes " 2", " 3" to stay clear.
+`status` comes from the run's state file,
+`$XDG_STATE_HOME/isla/drive/<id>.json`:
+
+```
+{"state": "idle" | "running" | "waiting" | "done" | "failed",
+ "reason": "" | "stopped" | "offline" | "uploadLimit" | "signedOut" |
+           "tooManyDeletes" | "error",
+ "message": "", "manual": false, "started": 0, "finished": 0,
+ "lastSuccess": 0, "retryAt": 0, "nextRun": 0, "wouldDelete": 0,
+ "stats": {"bytes", "totalBytes", "files", "totalFiles", "speed", "eta",
+           "transferring": [{"name", "size", "bytes", "speed"}]},
+ "result": {"copied", "deleted", "bytes"}}
+```
+
+`nextRun` is the next scheduled time (0 when only when asked). `waiting`
+with reason "" is a backup due to run again (after a sign in), with
+`retryAt` the time it became due. Any change
+to `drive.json` or a state file emits `{"event": "driveBackupsChanged"}`
+(debounced 200 ms); the island asks `driveBackups` again.
+
+Command lines: `isla-files drive run <id> [--manual]` runs one backup in
+the foreground (one at a time per backup: a second run of the same id
+exits at once; a backup removed while it runs writes no state at its
+end); `isla-files drive due` runs, one after another, every backup whose
+daily time passed since its last start, whose `retryAt` passed, or that
+waits for the internet. Runs pass `--use-json-log --stats 1s
+--stats-log-level NOTICE -v --drive-stop-on-upload-limit --backup-dir`,
+and scheduled Mirror runs `--max-delete 50`. Every Mirror run, manual
+too, first refuses a source that is not a folder with something in it
+(`failed` `error`, "<source> is empty or missing, so nothing in Drive
+was changed"), then does the dry run of `driveBackupPlan`: removals with
+nothing copied and nothing unchanged end it `failed` `tooManyDeletes`,
+as do over 50 removals in a scheduled run, with the count in
+`wouldDelete` before anything in Drive changes; a failed dry run ends it
+as that failure would. A stop (SIGTERM, SIGINT, also to the whole
+process group) ends it `idle` `stopped`.

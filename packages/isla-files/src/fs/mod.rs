@@ -2,17 +2,17 @@
 //! "Opening", "Shelf", and `recents` from "Search, recents".
 
 mod clip;
-mod jobs;
+pub mod jobs;
 mod list;
 pub mod names;
 mod openwith;
 mod order;
 mod places;
-mod recents;
+pub mod recents;
 mod shelf;
 pub mod sys;
 mod trash;
-mod watch;
+pub mod watch;
 
 use std::fs::OpenOptions;
 use std::os::unix::fs::MetadataExt;
@@ -178,6 +178,7 @@ fn job(id: u64) -> Value {
 }
 
 fn absolute(path: String) -> Result<PathBuf> {
+    crate::drive::refuse(&path)?;
     let path = PathBuf::from(path);
     if !path.is_absolute() {
         bail!("not an absolute path: {}", path.display());

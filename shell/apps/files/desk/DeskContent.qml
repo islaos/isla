@@ -1,9 +1,11 @@
 pragma ComponentBehavior: Bound
 
-// The Desk's content: the folder as a list or grid (or why it is empty), the search panel or the scanner; takes the keys.
+// The Desk's content: the folder's backup strip over the folder as a list or grid (or why it is empty), the search panel or the scanner; takes the keys.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
+import qs.apps.files.cloud
+import qs.apps.files.drive
 import qs.apps.files.scan
 import qs.apps.files.search
 import qs.services.state
@@ -35,11 +37,26 @@ Item {
             event.accepted = true;
     }
 
+    readonly property bool listing: !desk.searching && !desk.scanning
+
+    // The folder's backup, or the backup a Drive folder holds; no height
+    // when there is none.
+    BackupStrip {
+        id: strip
+
+        width: parent.width
+        height: visible ? implicitHeight : 0
+        visible: content.listing && implicitHeight > 0
+        folderPath: content.desk.folder.path
+        desk: content.desk
+    }
+
     FileList {
         id: list
 
         anchors.fill: parent
-        visible: !content.desk.searching && !content.desk.scanning && active
+        anchors.topMargin: strip.height
+        visible: content.listing && active
         active: IslaState.filesView !== "grid"
         desk: content.desk
         bandEnabled: !content.desk.pick.picking || content.desk.pick.many
@@ -49,10 +66,18 @@ Item {
         id: grid
 
         anchors.fill: parent
-        visible: !content.desk.searching && !content.desk.scanning && active
+        anchors.topMargin: strip.height
+        visible: content.listing && active
         active: IslaState.filesView === "grid"
         desk: content.desk
         bandEnabled: !content.desk.pick.picking || content.desk.pick.many
+    }
+
+    // A Drive folder that could not be listed: signed out, or offline.
+    DrivePanel {
+        anchors.centerIn: parent
+        visible: content.listing && (content.desk.folder.driveError === "signedOut" || content.desk.folder.driveError === "offline")
+        desk: content.desk
     }
 
     // Empty folder, error, or the core missing.
@@ -64,7 +89,7 @@ Item {
         anchors.centerIn: parent
         width: Math.min(parent.width - 40, 360)
         spacing: 8
-        visible: !content.desk.searching && !content.desk.scanning && folder.entries.length === 0 && (!folder.loading || Files.failed)
+        visible: content.listing && folder.entries.length === 0 && (!folder.loading || Files.failed) && folder.driveError !== "signedOut" && folder.driveError !== "offline"
 
         Glyph {
             anchors.horizontalCenter: parent.horizontalCenter

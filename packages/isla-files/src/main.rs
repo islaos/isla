@@ -5,9 +5,12 @@
 //!
 //! `isla-files open [PATH|URI...]` and `isla-files wake NAME` are the
 //! command lines of the desktop entry and the D-Bus activation files;
-//! `isla-files jail TOOL ARGS...` is the thumbnail sandbox's (thumbs/).
+//! `isla-files jail TOOL ARGS...` is the thumbnail sandbox's (thumbs/);
+//! `isla-files drive run ID [--manual]` and `isla-files drive due` run
+//! Google Drive backups (drive/).
 
 mod bus;
+mod drive;
 mod entry;
 mod fs;
 mod preview;
@@ -22,8 +25,16 @@ use std::io::BufRead;
 use proto::{Handled, Req};
 
 /// Every module's request handler, tried in order until one takes it.
-const HANDLERS: &[fn(Req) -> Handled] =
-    &[fs::handle, thumbs::handle, search::handle, preview::handle, print::handle, scan::handle, bus::handle];
+const HANDLERS: &[fn(Req) -> Handled] = &[
+    fs::handle,
+    drive::handle,
+    thumbs::handle,
+    search::handle,
+    preview::handle,
+    print::handle,
+    scan::handle,
+    bus::handle,
+];
 
 fn main() {
     // Before anything else: inside bubblewrap, the thumbnail tools' jail.
@@ -36,9 +47,10 @@ fn main() {
         let run = match command.as_str() {
             "open" => bus::open_cli(&args[1..]),
             "wake" => bus::wake(&args[1..]),
-            other => {
-                Err(anyhow::anyhow!("unknown command `{other}`; usage: isla-files [open PATH...|wake NAME]"))
-            }
+            "drive" => drive::cli(&args[1..]),
+            other => Err(anyhow::anyhow!(
+                "unknown command `{other}`; usage: isla-files [open PATH...|wake NAME|drive ...]"
+            )),
         };
         if let Err(error) = run {
             eprintln!("isla-files: {error:#}");
@@ -47,6 +59,7 @@ fn main() {
         return;
     }
     fs::start();
+    drive::start();
     proto::event(
         "ready",
         serde_json::json!({

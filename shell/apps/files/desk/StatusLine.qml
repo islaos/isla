@@ -10,13 +10,14 @@ Item {
     // The Desk (FilesView): its controllers and panels.
     required property var desk
 
-    // "5 items", or "2 selected, 4 kB" (folders add no size).
+    // "5 items", or "2 selected, 4 kB" (folders add no size); in Drive
+    // "15 folders in Pessoal", or why it is not listed.
     function summary() {
         const entries = desk.folder.entries;
         const selection = desk.selection;
         const n = entries.length;
         if (selection.count === 0)
-            return desk.folder.loading && n === 0 ? "" : n + (n === 1 ? " item" : " items");
+            return desk.folder.loading && n === 0 ? "" : (desk.folder.isDrive ? driveSummary() : n + (n === 1 ? " item" : " items"));
         let bytes = 0;
         let dirs = 0;
         for (const e of entries)
@@ -27,6 +28,17 @@ Item {
                     bytes += e.size;
             }
         return selection.count + " selected" + (selection.count > dirs ? ", " + Files.formatSize(bytes) : "");
+    }
+
+    function driveSummary() {
+        const folder = desk.folder;
+        if (folder.driveError === "signedOut")
+            return "Signed out";
+        if (folder.driveError === "offline")
+            return "Offline";
+        const n = folder.entries.length;
+        const dirs = folder.entries.every(e => e.dir);
+        return n + (dirs ? (n === 1 ? " folder" : " folders") : (n === 1 ? " item" : " items")) + " in " + folder.driveLabel;
     }
 
     height: 30
@@ -50,14 +62,23 @@ Item {
         visible: status.width > 560 && !status.desk.pick.picking
 
         KeyHint {
+            visible: !status.desk.folder.isDrive
             keys: ["Space"]
             text: "Quick Look"
         }
+        // Drive folders only open (files need a download, not there yet).
         KeyHint {
+            visible: status.desk.folder.isDrive
+            keys: ["Enter"]
+            text: "Open"
+        }
+        KeyHint {
+            visible: !status.desk.folder.isDrive
             keys: status.desk.shelfOpen ? ["Ctrl", "Shift", "V"] : ["Ctrl", "A"]
             text: status.desk.shelfOpen ? "Drop the shelf here" : "Select all"
         }
         KeyHint {
+            visible: !status.desk.folder.isDrive
             keys: status.desk.shelfOpen ? ["Ctrl", "D"] : ["Ctrl", "L"]
             text: status.desk.shelfOpen ? "Add to shelf" : "Type a path"
         }

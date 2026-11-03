@@ -1460,3 +1460,51 @@ through (the default rule is Primary: a `promotions` arrival stays
 silent); `dump`'s `watchedUnread` is Home's count on the Mail button.
 Banner actions come back from notify-send: `$S qs ipc call
 isla-notifications invokeLatest` presses the banner (Open).
+
+## Google Drive
+
+`start` points Isla Files' Google Drive at the fake rclone
+(`tools/drive/fake_rclone.py`): `ISLA_RCLONE=$DIR/fake-rclone`, with its
+state in `$DIR/drive` (`ISLA_FAKE_DRIVE`), seeded with two accounts,
+`gdrive-pessoal` (Pessoal: 5 TiB, 29.7 GiB in Drive, 405 GiB in Gmail and
+Photos, the mock's 14 root folders) and `gdrive-trabalho` (Trabalho). The
+host's `rclone.conf` and Google are never touched. Every call the core
+makes is appended to `$DIR/drive/calls.log`; sign in links go to the fake
+xdg-open (`$DIR/fakes/xdg-open.log`), never a browser. Try this
+checkout's core with `--env ISLA_FILES_BIN=<checkout>/packages/isla-files/target/debug/isla-files`.
+
+```bash
+# $HOME is shared: back up a folder made for the test, never the real ones.
+mkdir -p "$DIR/Documents" && for i in $(seq 40); do head -c $((i * 50000)) /dev/urandom >"$DIR/Documents/file-$i.bin"; done
+$S qs ipc call isla openFilesAt "$DIR/Documents"    # then Back up, Copy to Google Drive
+$DIR/fake-rclone ctl status                         # the switches below, and the run length
+$DIR/fake-rclone lsjson gdrive-pessoal:Backup -R    # what landed in the fake Drive
+```
+
+Each state of `docs/drive/README.md` from the host (`REMOTE` may be `*`,
+every account; `off` undoes it):
+
+|State|How|
+|---|---|
+|running|any backup or copy: it takes about 30 s whatever its size, with stats every second; `ctl seconds 120` slows it, `ctl seconds 0` makes it instant|
+|failed, `signedOut`|`ctl signedOut gdrive-pessoal on`: every call fails with `invalid_grant`; Reconnect (3 s of pretend sign in) clears it|
+|sign in refused|`ctl denied gdrive-pessoal on` (or `'*'` for a new account): Connect and Reconnect fail after their 3 s|
+|waiting, `offline`|`ctl offline '*' on`: `dial tcp: lookup www.googleapis.com: no such host`, at start or in the middle of a run|
+|waiting, `uploadLimit`|`ctl uploadLimit gdrive-pessoal on`: a run stops at 40% with `userRateLimitExceeded`|
+|the Mirror's dry run|`ctl plant gdrive-pessoal:Backup/<hostname>/Documents 37`, then turn on Mirror for Documents: 37 files to remove|
+|failed, `tooManyDeletes`|plant 60 files in a Mirror's destination, then a scheduled run (below): `--max-delete 50` stops it|
+|start over|`ctl reset` (the fake's state only; `$DIR/config/isla/drive.json` keeps the backups)|
+
+The `isla-drive-backups` timer is the Home Manager module's and does not
+run in the sandbox: run what it runs by hand, inside the sandbox. A run
+without `--manual` is a scheduled one (the backup's id is in
+`$DIR/config/isla/drive.json`):
+
+```bash
+$S run <checkout>/packages/isla-files/target/debug/isla-files drive due
+$S run <checkout>/packages/isla-files/target/debug/isla-files drive run <id>
+```
+
+The fake Drive's big files (the movies, the ISO) are sparse: never `cp`
+`$DIR/drive` without `--sparse=always`, or it writes gigabytes of zeros to
+the shared `/tmp`.

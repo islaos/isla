@@ -150,7 +150,7 @@ Item {
         }
         IconButton {
             visible: !toolbar.desk.folder.isTrash && !toolbar.desk.pick.picking
-            available: toolbar.desk.ops.canWrite()
+            available: toolbar.desk.ops.canMakeFolder()
             glyph: FileIcons.newFolder
             label: "New folder"
             onClicked: toolbar.desk.ops.newFolder()

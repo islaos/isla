@@ -1508,3 +1508,36 @@ $S run <checkout>/packages/isla-files/target/debug/isla-files drive run <id>
 The fake Drive's big files (the movies, the ISO) are sparse: never `cp`
 `$DIR/drive` without `--sparse=always`, or it writes gigabytes of zeros to
 the shared `/tmp`.
+
+Quick Look on Drive files: the fake answers `serve http` (a real local
+server with byte ranges, 404 outside the token it reads from
+`RCLONE_BASEURL`), `cat --count`, `lsjson --stat` and `copyto` into a local
+folder (instant, and stopped with rclone's error and exit 8 past
+`--max-transfer`), from the same fake Drive. The seeded
+files are zeros (or their name repeated), so plant real media first; a
+`copy` from the host keeps the real bytes (`ctl seconds 0` first, or it
+takes the run length):
+
+```bash
+$DIR/fake-rclone ctl seconds 0
+$DIR/fake-rclone copy ~/Pictures/photo.jpg gdrive-pessoal:Preview
+$DIR/fake-rclone copy ~/Videos/clip.mp4 gdrive-pessoal:Preview
+$DIR/fake-rclone copy ~/Documents/paper.pdf gdrive-pessoal:Preview
+$DIR/fake-rclone copy ~/notes.md gdrive-pessoal:Preview
+```
+
+Then in Files open the Pessoal place, then `Preview`, select a file and
+press Space: the picture and the video stream from the fake's server (its
+`serve http` line is in `$DIR/drive/calls.log`), the text comes from `cat`,
+and the PDF is copied into the core's `$XDG_RUNTIME_DIR/isla/drive-preview/`.
+`RPG/Tormenta20 Livro Basico.pdf` (96 MiB) shows the too big state (from
+the kept listing, or `lsjson --stat` when its folder was not listed);
+`ctl signedOut gdrive-pessoal on` or `ctl offline '*' on` before the first
+preview of a session makes the server's start fail, and turned on later the
+running server answers 500. Try the fake's server by hand:
+
+```bash
+RCLONE_BASEURL=/t0ken $DIR/fake-rclone serve http gdrive-pessoal: --addr 127.0.0.1:0 --read-only &
+# NOTICE: Google drive root '': HTTP Server started on [http://127.0.0.1:PORT/t0ken/]
+curl -r 0-99 -D - -o /dev/null "http://127.0.0.1:PORT/t0ken/Preview/clip.mp4"   # 206, Content-Range
+```

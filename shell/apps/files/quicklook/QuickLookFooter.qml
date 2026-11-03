@@ -1,4 +1,4 @@
-// Quick Look's key hints; Scroll and Pause show only when the loaded body supports them.
+// Quick Look's key hints; Scroll and Pause show only when the loaded body supports them, Open when an app opens the file.
 import QtQuick
 import qs.apps.files.picker
 
@@ -9,6 +9,8 @@ Row {
     required property int count
     // The arrows the host's layout moves with.
     required property var navKeys
+    // Enter opens the file in its app (not a Drive file).
+    required property bool opens
     // The loaded body (null while none): `scrollable`, `toggle` and `ready`.
     required property var bodyItem
 
@@ -40,6 +42,7 @@ Row {
     }
     PickHint {
         anchors.verticalCenter: parent.verticalCenter
+        visible: footer.opens
         keys: ["Enter"]
         label: "Open"
     }

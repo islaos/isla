@@ -1,4 +1,4 @@
-// What opening does on the Desk: enter folders, unpack archives, hand files to apps, preview, answer a pick.
+// What opening does on the Desk: enter folders, unpack archives, hand files to apps, preview (Drive files only preview), answer a pick.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
@@ -26,11 +26,11 @@ QtObject {
         }
         if (!e)
             return;
-        // Drive files do not open yet (no download): only folders do.
+        // No app opens a Drive file: Enter previews it.
         if (e.dir && !folder.isTrash)
             history.navigate(e.path);
         else if (folder.isDrive)
-            return;
+            previewAt(i);
         else if (folder.isTrash)
             propertiesWanted(e);
         else if (isArchive(e))
@@ -63,6 +63,8 @@ QtObject {
             const dir = entries.find(e => e.dir);
             if (dir)
                 history.navigate(dir.path);
+            else
+                previewSelection();
             return;
         }
         const dirs = entries.filter(e => e.dir);
@@ -104,8 +106,7 @@ QtObject {
     }
 
     function preview(entries, index) {
-        // Quick Look reads local files only, not Drive ones.
-        const files = entries.filter(e => e && !e.dir && !e.path.startsWith("drive:"));
+        const files = entries.filter(e => e && !e.dir);
         if (files.length === 0)
             return;
         previewWanted(files, Math.max(0, Math.min(index, files.length - 1)));
@@ -123,6 +124,14 @@ QtObject {
         const files = folder.entries.filter(e => !e.dir);
         const path = picked.length === 1 ? picked[0].path : selection.currentPath;
         const at = files.findIndex(e => e.path === path);
+        if (at >= 0)
+            preview(files, at);
+    }
+
+    // Quick Look on every file in the folder, starting at entry `i`.
+    function previewAt(i) {
+        const files = folder.entries.filter(e => !e.dir);
+        const at = files.indexOf(folder.entries[i]);
         if (at >= 0)
             preview(files, at);
     }

@@ -45,14 +45,31 @@ pub fn output<S: AsRef<OsStr>>(args: &[S]) -> Result<String, Failure> {
 }
 
 fn output_in<S: AsRef<OsStr>>(bin: &OsStr, args: &[S]) -> Result<String, Failure> {
+    output_bytes_in(bin, args).map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+}
+
+/// Runs a short command and returns its stdout as bytes (`cat`).
+pub fn output_bytes<S: AsRef<OsStr>>(args: &[S]) -> Result<Vec<u8>, Failure> {
+    output_bytes_in(&binary(), args)
+}
+
+fn output_bytes_in<S: AsRef<OsStr>>(bin: &OsStr, args: &[S]) -> Result<Vec<u8>, Failure> {
     let out =
         command_in(bin, args).output().map_err(|e| Failure::Error(format!("cannot run rclone: {e}")))?;
     if out.status.success() {
-        return Ok(String::from_utf8_lossy(&out.stdout).into_owned());
+        return Ok(out.stdout);
     }
+    Err(failure_of(
+        String::from_utf8_lossy(&out.stderr).lines(),
+        &format!("rclone exited with {}", out.status),
+    ))
+}
+
+/// The failure that stderr `lines` report; `otherwise` when none says why.
+pub fn failure_of<'a>(lines: impl IntoIterator<Item = &'a str>, otherwise: &str) -> Failure {
     let mut errors = Errors::default();
-    String::from_utf8_lossy(&out.stderr).lines().for_each(|line| errors.note(&LogLine::parse(line)));
-    Err(errors.failure(&format!("rclone exited with {}", out.status)))
+    lines.into_iter().for_each(|line| errors.note(&LogLine::parse(line)));
+    errors.failure(otherwise)
 }
 
 /// How a long command ended.

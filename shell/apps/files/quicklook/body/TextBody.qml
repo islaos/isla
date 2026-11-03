@@ -64,7 +64,8 @@ Item {
             y: edit.y + edit.implicitHeight + 12
             visible: textBody.answer.truncated === true
             height: visible ? implicitHeight : 0
-            text: "Showing the first " + Files.formatSize(textBody.answer.text.length) + ". Open the file to see the rest."
+            // No app opens a Drive file, so it only says how much shows.
+            text: "Showing the first " + Files.formatSize(textBody.answer.text.length) + (String(textBody.file.path).startsWith("drive:") ? "." : ". Open the file to see the rest.")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkFaint

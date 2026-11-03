@@ -71,6 +71,12 @@ source of truth for every state below.
   existing drive remote when there is one, so every account uses the
   user's own OAuth client; without one, rclone's default client.
 - Account e-mail addresses are not shown: rclone does not report them.
+- Quick Look (Space, and Enter on a Drive file) previews Drive files
+  without downloading them: pictures, videos and audio stream from a local
+  `rclone serve http` (a random token in every URL, byte ranges for
+  seeking), text reads its first bytes, and a PDF is copied into memory
+  (`$XDG_RUNTIME_DIR`) for Qt's viewer. Opening a Drive file in an app and
+  thumbnails in the grid are not offered.
 - No pill or glance for backups, and no separate Backup page (not in
   direction 5).
 

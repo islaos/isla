@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 // Quick Look's body for video and audio: loads QuickLookMedia.qml by URL so QtMultimedia stays optional.
 import QtQuick
-import qs.apps.files
 
 // QuickLookMedia.qml is never imported statically: a Quickshell without
 // QtMultimedia fails only that load, and the card says so.
@@ -10,6 +9,8 @@ Item {
 
     required property var file
     required property string meta
+    // Where the player reads: a file:// or the core's http URL.
+    required property string source
 
     readonly property bool ready: media.status === Loader.Ready
 
@@ -29,7 +30,7 @@ Item {
 
         anchors.fill: parent
         Component.onCompleted: setSource(Qt.resolvedUrl("QuickLookMedia.qml"), {
-            "source": Files.fileUrl(mediaBody.file.path),
+            "source": mediaBody.source,
             "audioOnly": mediaBody.file.kind === "audio",
             "entry": mediaBody.file
         })

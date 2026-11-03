@@ -122,15 +122,18 @@ pub fn places() -> Vec<Value> {
 }
 
 /// After the backups changed: asks again for the accounts of the backups
-/// whose run just ended.
+/// whose run just ended, and drops the listings those runs wrote to (the
+/// run is another process; its state file is the sign).
 pub fn after_runs() {
     let config = config::load();
     let mut seen = lock(&FINISHED);
     for backup in &config.backups {
         let finished = super::super::backup::finished(&backup.id);
-        if let Some(before) = seen.insert(backup.id.clone(), finished)
-            && before != finished
-        {
+        let before = seen.insert(backup.id.clone(), finished);
+        if before != Some(finished) {
+            super::cache::run_ended(backup, finished);
+        }
+        if before.is_some_and(|before| before != finished) {
             refresh(&backup.remote);
         }
     }

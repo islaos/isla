@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.quicklook.body
+import qs.apps.files.picker
 import qs.apps.files.widgets
 import qs.services.state
 
@@ -12,7 +13,9 @@ import qs.services.state
 // walk through them. Images and animations draw directly, PDFs through
 // QtQuick.Pdf, text and code through the core's readText, video and audio
 // through body/QuickLookMedia.qml, loaded only when needed so a Quickshell
-// without QtMultimedia still previews everything else.
+// without QtMultimedia still previews everything else. Drive files stream
+// from the core's server or are copied into memory first
+// (QuickLookController), a spinner showing until their source is known.
 Item {
     id: look
 
@@ -113,14 +116,20 @@ Item {
             body.shown.scroll(direction);
     }
 
+    // A Drive file shows a spinner while its source is asked, and the
+    // glyph card with the reason when it could not be had.
     function viewFor(e) {
+        if (lookController.failure !== "")
+            return cardView;
+        if (lookController.waiting)
+            return loadingView;
         const views = {
-            "folder": folderView,
+            "folder": cardView,
             "image": imageView,
             "pdf": pdfView,
             "media": mediaView,
             "text": textView,
-            "other": otherView
+            "other": cardView
         };
         return views[lookController.viewKind(e)] || null;
     }
@@ -160,6 +169,8 @@ Item {
 
     QuickLookController {
         id: lookController
+
+        onResolved: body.sourceComponent = look.viewFor(lookController.current)
     }
 
     // The host dims under the card; a click on it closes.
@@ -237,26 +248,29 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             count: look.entries.length
             navKeys: look.navKeys
+            opens: !lookController.onDrive
             bodyItem: body.shown
         }
     }
 
     Component {
-        id: folderView
+        id: cardView
 
         GlyphCard {
             file: lookController.current
             meta: lookController.meta(lookController.current)
+            note: lookController.cardNote()
         }
     }
 
     Component {
-        id: otherView
+        id: loadingView
 
-        GlyphCard {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            note: "No preview for this kind of file"
+        Item {
+            PickSpinner {
+                anchors.centerIn: parent
+                size: 22
+            }
         }
     }
 
@@ -266,6 +280,7 @@ Item {
         ImageBody {
             file: lookController.current
             meta: lookController.meta(lookController.current)
+            source: lookController.source
             playing: look.active
         }
     }
@@ -276,6 +291,7 @@ Item {
         PdfBody {
             file: lookController.current
             meta: lookController.meta(lookController.current)
+            source: lookController.source
             onDetailLearned: detail => lookController.detail = detail
         }
     }
@@ -296,6 +312,7 @@ Item {
         MediaBody {
             file: lookController.current
             meta: lookController.meta(lookController.current)
+            source: lookController.source
             onDurationLearned: ms => lookController.showDuration(ms)
         }
     }

@@ -3,6 +3,7 @@
 
 mod about;
 mod accounts;
+mod cache;
 mod connect;
 mod copy;
 mod list;
@@ -20,7 +21,8 @@ use crate::proto::{Handled, Req};
 
 pub use about::{after_runs, places, refresh_all};
 pub use accounts::accounts;
-pub use list::list;
+pub use cache::known;
+pub use list::{list, stat};
 
 /// Serves the account commands; `Err(req)` for any other.
 pub fn handle(req: Req) -> Handled {

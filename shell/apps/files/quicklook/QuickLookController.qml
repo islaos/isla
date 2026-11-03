@@ -1,8 +1,9 @@
-// Quick Look's state for the shown entry: its default app, its text and its meta line.
+// Quick Look's state for the shown entry: where its body reads it, its default app, its text and its meta line.
 import QtQuick
 import qs.apps.files
 import qs.services.demo
 import "preview-labels.js" as Labels
+import "../cloud/drive-paths.js" as DrivePaths
 
 QtObject {
     id: controller
@@ -16,21 +17,67 @@ QtObject {
     property string appName: ""
     // readText's answer for `current`.
     property var text: Labels.textAnswer("", "")
+    // Where the body reads `current`: its file:// URL; in Drive the core's
+    // http URL (pictures, video, audio) or the file:// URL of its copy in
+    // memory (PDFs). "" while asked, or for a Drive file read otherwise.
+    property string source: ""
+    // Asking the core for a Drive file's `source`.
+    property bool waiting: false
+    // Why a Drive file's `source` could not be had, in words.
+    property string failure: ""
+    // A Drive file: it streams or is copied, and no app opens it.
+    readonly property bool onDrive: current !== null && DrivePaths.isDrive(current.path)
     // Demo mode: `current` lives outside ~/Demo, so its name and preview blur.
     readonly property bool veiled: current !== null && !Demo.reveals(current.origin || current.path)
 
-    // Starts over for `entry`: fresh meta, its default app and, for text,
-    // its contents.
+    // `source` arrived for a Drive file, or `failure` did.
+    signal resolved
+
+    // Starts over for `entry`: fresh meta, its source, its default app and,
+    // for text, its contents.
     function reload(entry) {
         current = entry;
         detail = "";
         appName = "";
+        source = "";
+        failure = "";
+        waiting = false;
         if (current === null)
             return;
-        if (!current.dir)
+        const kind = Labels.viewKind(current);
+        if (onDrive)
+            fetchSource(current.path, kind);
+        else
+            source = Files.fileUrl(current.path);
+        if (!current.dir && !onDrive)
             fetchApp(current.path);
-        if (Labels.viewKind(current) === "text")
+        if (kind === "text")
             fetchText(current.path);
+    }
+
+    // A Drive picture, video or audio streams from the core's server
+    // (driveUrl); a PDF is copied into memory first (driveFetch).
+    function fetchSource(path, kind) {
+        const cmd = kind === "pdf" ? "driveFetch" : (kind === "image" || kind === "media" ? "driveUrl" : "");
+        if (cmd === "")
+            return;
+        waiting = true;
+        Files.request(cmd, {
+            "path": path
+        }, (ok, result) => {
+            if (!controller.current || controller.current.path !== path)
+                return;
+            controller.waiting = false;
+            if (!ok)
+                controller.failure = controller.driveWords(result);
+            else
+                controller.source = cmd === "driveFetch" ? Files.fileUrl(result.path) : result.url;
+            controller.resolved();
+        });
+    }
+
+    function driveWords(error) {
+        return Labels.driveFailure(String(error), Files.drive.labelOf(DrivePaths.remoteOf(current.path)));
     }
 
     function fetchApp(path) {
@@ -55,12 +102,13 @@ QtObject {
             controller.text = ok ? Object.assign({
                 "path": path,
                 "error": ""
-            }, result) : Labels.textAnswer(path, String(result));
+            }, result) : Labels.textAnswer(path, controller.onDrive ? controller.driveWords(result) : String(result));
         });
     }
 
+    // No app opens a Drive file.
     function openDefault() {
-        if (current)
+        if (current && !onDrive)
             Files.request("open", {
                 "paths": [current.path]
             });
@@ -71,8 +119,17 @@ QtObject {
         return Labels.viewKind(e);
     }
 
+    // The glyph card's note: why a Drive file has no source, else that its
+    // kind has no preview (folders say nothing).
+    function cardNote() {
+        if (failure !== "")
+            return failure;
+        return current && !current.dir ? "No preview for this kind of file" : "";
+    }
+
+    // Google's own documents have no size to show.
     function meta(e) {
-        return e ? Labels.meta(e, detail, e.dir ? "" : Files.formatSize(e.size), Files.formatDate(e.mtime)) : "";
+        return e ? Labels.meta(e, detail, e.dir || Labels.isGoogleDocument(e) ? "" : Files.formatSize(e.size), Files.formatDate(e.mtime)) : "";
     }
 
     function showDuration(ms) {

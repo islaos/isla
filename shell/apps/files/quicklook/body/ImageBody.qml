@@ -1,13 +1,14 @@
 pragma ComponentBehavior: Bound
 // Quick Look's body for images: stills decoded to fit, GIF and WebP animated.
 import QtQuick
-import qs.apps.files
 
 Item {
     id: imageBody
 
     required property var file
     required property string meta
+    // Where the picture is read: a file:// or the core's http URL.
+    required property string source
     // Whether an animation plays (Quick Look is open).
     required property bool playing
 
@@ -22,7 +23,7 @@ Item {
         width: implicitWidth * imageBody.fit
         height: implicitHeight * imageBody.fit
         visible: !imageBody.animated
-        source: imageBody.animated ? "" : Files.fileUrl(imageBody.file.path)
+        source: imageBody.animated ? "" : imageBody.source
         // Decoded at most twice the box, so a camera photo never
         // sits in memory at full size.
         sourceSize: Qt.size(Math.max(1, Math.round(imageBody.width * 2)), Math.max(1, Math.round(imageBody.height * 2)))
@@ -40,7 +41,7 @@ Item {
         width: implicitWidth * imageBody.fit
         height: implicitHeight * imageBody.fit
         visible: imageBody.animated
-        source: imageBody.animated ? Files.fileUrl(imageBody.file.path) : ""
+        source: imageBody.animated ? imageBody.source : ""
         fillMode: Image.PreserveAspectFit
         asynchronous: true
         smooth: true

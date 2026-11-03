@@ -1,4 +1,4 @@
-// Quick Look's title bar: the file's glyph, name and meta, and the Open and Close buttons.
+// Quick Look's title bar: the file's glyph, name and meta, and the Open (not on a Drive file) and Close buttons.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.picker
@@ -70,7 +70,7 @@ Item {
 
         PickButton {
             anchors.verticalCenter: parent.verticalCenter
-            visible: header.controller.current !== null
+            visible: header.controller.current !== null && !header.controller.onDrive
             accent: true
             text: header.controller.appName !== "" ? "Open in " + header.controller.appName : "Open"
             onClicked: header.openClicked()

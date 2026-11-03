@@ -35,16 +35,24 @@ fn conf_mtime() -> Option<SystemTime> {
 }
 
 /// Every remote rclone has, of any type: the cached list while
-/// rclone.conf is unchanged.
+/// rclone.conf is unchanged. A fresh list drops the listing cache of
+/// remotes that are no longer accounts.
 pub fn remotes() -> Vec<(String, String)> {
     let mtime = conf_mtime();
     let mut listed = lock(&LISTED);
     if let Some(cached) = listed.as_ref().filter(|cached| cached.mtime == mtime) {
         return cached.remotes.clone();
     }
-    let remotes = rclone::output(&["listremotes", "--long"])
-        .map(|text| super::parse_remotes(&text))
-        .unwrap_or_default();
+    let remotes = match rclone::output(&["listremotes", "--long"]) {
+        Ok(text) => {
+            let remotes = super::parse_remotes(&text);
+            let drives: Vec<String> =
+                remotes.iter().filter(|(_, kind)| kind == "drive").map(|(name, _)| name.clone()).collect();
+            super::cache::keep_accounts(&drives);
+            remotes
+        }
+        Err(_) => Vec::new(),
+    };
     *listed = Some(Listed { mtime, remotes: remotes.clone() });
     remotes
 }

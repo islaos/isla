@@ -1,6 +1,7 @@
-# The fake rclone's copy, copyto and sync: dry runs, timed transfers with rclone's stats lines, --backup-dir, --max-delete and the failure switches.
+# The fake rclone's copy, copyto and sync: dry runs, timed transfers with rclone's stats lines, --backup-dir, --max-delete, --max-transfer and the failure switches.
 import os
 import pathlib
+import re
 import shutil
 import signal
 import time
@@ -11,6 +12,8 @@ from log import FILES_URL, UPLOAD_LIMIT, UPLOAD_URL, Log, blocked, byte_unit, su
 
 TICK = 0.1
 LIMIT_AT = 0.4  # share of the bytes sent before the upload limit hits
+CUT = "max transfer limit reached as set by --max-transfer"
+UNITS = {"b": 0, "k": 1, "m": 2, "g": 3, "t": 4, "p": 5}
 
 
 class Stopped(Exception):
@@ -25,6 +28,14 @@ def duration(text: str) -> float:
     return float(text) if text.replace(".", "", 1).isdigit() else 60
 
 
+def size_flag(text) -> int | None:
+    """Bytes of an rclone size (64Mi, 100k, 1G, 512 in KiB as rclone reads it), None for off or -1."""
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)([bkmgtp]?)i?b?", str(text).strip().lower())
+    if text in (None, "off", "-1") or not match:
+        return None
+    return int(float(match[1]) * 1024 ** UNITS[match[2] or "k"])
+
+
 class Transfer:
     def __init__(self, log: Log, cmd: str, args: list, flags: dict):
         self.log, self.cmd, self.flags = log, cmd, flags
@@ -35,6 +46,9 @@ class Transfer:
         self.backup = self.endpoint(backup, FILES_URL) if backup else None
         self.remote = state.split(args[1])[0]
         self.max_delete = int(flags.get("--max-delete", -1))
+        self.max_transfer = size_flag(flags.get("--max-transfer"))
+        if str(flags.get("--cutoff-mode", "hard")).lower() != "hard":
+            log.fatal(cmd, "the fake knows only --cutoff-mode hard")
         self.stats_every = duration(str(flags.get("--stats", "1m")))
         self.stats_level = str(flags.get("--stats-log-level", "info")).lower()
         self.bytes = self.done = self.transfers = self.deletes = self.checks = 0
@@ -93,7 +107,8 @@ class Transfer:
     def copy_all(self) -> None:
         queue = list(self.plan.copies)
         active, last = [], time.monotonic()
-        seconds = float(state.settings().get("seconds", 30))
+        # Downloads (a preview's copyto into a local folder) are instant; uploads take the set run length.
+        seconds = float(state.settings().get("seconds", 30)) if self.remote else 0
         speed = self.total / seconds if seconds > 0 else float("inf")
         transfers = int(self.flags.get("--transfers", 4))
         while queue or active:
@@ -101,11 +116,7 @@ class Transfer:
                 active.append([queue.pop(0), 0, 0.0])
             if seconds > 0:
                 time.sleep(TICK)
-            share = speed * TICK / len(active)
-            for item in active:
-                item[2] = min(share, item[0].size - item[1]) / TICK
-                item[1] = min(item[0].size, item[1] + share)
-            self.bytes = self.done + sum(i[1] for i in active)
+            self.advance(active, speed * TICK / len(active))
             for item in [i for i in active if i[1] >= i[0].size]:
                 active.remove(item)
                 self.finish(item[0])
@@ -123,6 +134,25 @@ class Transfer:
             self.log.error(f"Failed to copy: {UPLOAD_LIMIT}", obj=obj)
             self.stats(active)
             self.log.fatal(self.cmd, UPLOAD_LIMIT, 7)
+
+    def advance(self, active: list, share: float) -> None:
+        """One tick: `share` more bytes of each file in flight, cut past --max-transfer."""
+        for item in active:
+            item[2] = min(share, item[0].size - item[1]) / TICK
+            item[1] = min(item[0].size, item[1] + share)
+        self.bytes = self.done + sum(i[1] for i in active)
+        if self.max_transfer is not None and self.bytes > self.max_transfer:
+            self.cut(active)
+
+    def cut(self, active: list) -> None:
+        """rclone's hard cutoff: the files in flight are dropped, and it exits 8."""
+        for item in active:
+            rel = item[0].rel
+            self.log.notice(f"Removing partially written file on error: {CUT}", obj=f"{rel}.{os.getpid():08x}.partial")
+            self.log.error(f"Failed to copy: {CUT}", obj=rel)
+        self.log.error("Fatal error received - not attempting retries", source="cmd/cmd.go:1")
+        self.log.notice(f"Failed to {self.cmd}: {CUT}", source="cmd/cmd.go:1")
+        raise SystemExit(8)
 
     def finish(self, c: plan.Copy) -> None:
         dst = self.plan.dst / c.rel

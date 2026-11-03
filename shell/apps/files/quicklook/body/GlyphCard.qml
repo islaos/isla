@@ -21,6 +21,8 @@ Item {
             height: 150
             radius: 22
             entry: glyphCard.file
+            // Drive files get no thumbnails.
+            glyphOnly: glyphCard.file !== null && String(glyphCard.file.path).startsWith("drive:")
             size: "x-large"
         }
 

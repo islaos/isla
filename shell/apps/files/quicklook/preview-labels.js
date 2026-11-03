@@ -18,6 +18,15 @@ const KIND_LABELS = {
     "executable": [null, "Program"]
 };
 const OTHER_LABEL = [" file", "File"];
+// The names rclone gives Google's own documents (exported as office files,
+// drawings as SVG) or that an export format may give them.
+const GOOGLE_EXPORT = /\.(docx|xlsx|pptx|odt|ods|odp|odg|rtf|epub|svg|pdf|csv|tsv|json|html)$/i;
+
+// A Google Docs, Sheets, Slides or Drawings file in Drive: size 0 (rclone
+// cannot tell its size) and an export name. Nothing reads it as a file.
+function isGoogleDocument(e) {
+    return String(e.path || "").startsWith("drive:") && e.size === 0 && GOOGLE_EXPORT.test(e.name);
+}
 
 function isText(e) {
     const mime = e.mime || "";
@@ -30,6 +39,8 @@ function viewKind(e) {
         return "";
     if (e.dir)
         return "folder";
+    if (isGoogleDocument(e))
+        return "other";
     if (e.kind === "image")
         return "image";
     if (e.kind === "pdf")
@@ -81,4 +92,14 @@ function textAnswer(path, error) {
         "binary": false,
         "error": error
     };
+}
+
+// A failed driveUrl, driveFetch or readText on a Drive file in words;
+// `label` names the account.
+function driveFailure(error, label) {
+    return ({
+            "drive:signedOut": label + " is signed out",
+            "drive:offline": "You are offline",
+            "drive:tooBig": "Too big to preview from Drive (over 64 MB)"
+        })[error] || String(error);
 }

@@ -10,7 +10,7 @@ use super::super::rclone::Failure;
 use super::about::{Usage, place, usage_from};
 use super::accounts::{parse_conf_file, with_section};
 use super::connect::{client_of, remote_name};
-use super::list::{annotate, entries};
+use super::list::{annotate, entries, items};
 use super::parse_remotes;
 
 #[test]
@@ -100,9 +100,9 @@ fn backup(dest: &str) -> Backup {
 #[test]
 fn lists_drive_entries() {
     let dir = DrivePath::parse("drive:gdrive-pessoal/Backup/desk").unwrap();
-    let all = entries(&dir, &lsjson(), true);
+    let all = entries(&dir, &items(&lsjson()), true);
     assert_eq!(all.len(), 5);
-    let shown = entries(&dir, &lsjson(), false);
+    let shown = entries(&dir, &items(&lsjson()), false);
     assert_eq!(shown.len(), 4);
     let folder = &shown[0];
     assert_eq!(folder["path"], "drive:gdrive-pessoal/Backup/desk/Documents");
@@ -123,13 +123,13 @@ fn lists_drive_entries() {
 #[test]
 fn marks_backup_destinations_and_older_versions() {
     let dir = DrivePath::parse("drive:gdrive-pessoal/Backup/desk").unwrap();
-    let mut listed = entries(&dir, &lsjson(), false);
+    let mut listed = entries(&dir, &items(&lsjson()), false);
     annotate(&mut listed, &dir, &[backup("Backup/desk/Documents")]);
     assert_eq!(listed[0]["backup"], json!({"id": "k3f9", "source": "/home/u/Documents", "mode": "copy"}));
     assert_eq!(listed[1]["olderVersions"], true);
     assert!(listed[3].get("backup").is_none() && listed[3].get("olderVersions").is_none());
     // Another account's backup, or a folder elsewhere, marks nothing.
-    let mut other = entries(&dir, &lsjson(), false);
+    let mut other = entries(&dir, &items(&lsjson()), false);
     annotate(
         &mut other,
         &dir,
@@ -137,7 +137,7 @@ fn marks_backup_destinations_and_older_versions() {
     );
     assert!(other[0].get("backup").is_none() && other[1].get("olderVersions").is_none());
     let root = DrivePath::parse("drive:gdrive-pessoal").unwrap();
-    let mut top = entries(&root, &lsjson(), false);
+    let mut top = entries(&root, &items(&lsjson()), false);
     annotate(&mut top, &root, &[backup("Backup/desk/Documents")]);
     assert!(top[0].get("backup").is_none() && top[1].get("olderVersions").is_none());
 }

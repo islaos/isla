@@ -1,4 +1,4 @@
-//! Text for Quick Look (`readText`).
+//! Text for Quick Look (`readText`), of local files and Drive files.
 
 use std::io::Read;
 use std::path::Path;
@@ -18,8 +18,11 @@ pub fn handle(req: Req) -> Handled {
     match req.cmd.as_str() {
         "readText" => req.spawn(|req| {
             let path = req.str("path")?;
-            crate::drive::refuse(&path)?;
-            read_text(Path::new(&path), req.u64("max", DEFAULT_MAX))
+            let max = req.u64("max", DEFAULT_MAX);
+            if crate::drive::is_drive(&path) {
+                return crate::drive::read_text(&path, max);
+            }
+            read_text(Path::new(&path), max)
         }),
         _ => return Err(req),
     }
@@ -38,10 +41,16 @@ pub fn read_text(path: &Path, max: u64) -> Result<Value> {
     // reported size is wrong (/proc, pipes).
     let mut buf = Vec::new();
     file.take(max.saturating_add(1)).read_to_end(&mut buf)?;
+    Ok(text_reply(buf, max))
+}
+
+/// The `readText` reply for a file's first bytes, read up to `max` + 1 so
+/// the extra byte tells whether there is more.
+pub fn text_reply(mut buf: Vec<u8>, max: u64) -> Value {
     let truncated = buf.len() as u64 > max;
     buf.truncate(max as usize);
     if buf[..buf.len().min(SNIFF)].contains(&0) {
-        return Ok(json!({ "text": "", "truncated": truncated, "binary": true }));
+        return json!({ "text": "", "truncated": truncated, "binary": true });
     }
     let text = match String::from_utf8(buf) {
         Ok(text) => text,
@@ -53,9 +62,9 @@ pub fn read_text(path: &Path, max: u64) -> Result<Value> {
             bytes.truncate(valid);
             String::from_utf8(bytes).expect("prefix up to valid_up_to is UTF-8")
         }
-        Err(_) => return Ok(json!({ "text": "", "truncated": truncated, "binary": true })),
+        Err(_) => return json!({ "text": "", "truncated": truncated, "binary": true }),
     };
-    Ok(json!({ "text": text, "truncated": truncated, "binary": false }))
+    json!({ "text": text, "truncated": truncated, "binary": false })
 }
 
 #[cfg(test)]

@@ -2,8 +2,12 @@
 # A stand-in for rclone with two fake Google Drive accounts, so Isla Files' Drive can be tried in the sandbox without Google.
 """Usage: ISLA_RCLONE=tools/drive/fake_rclone.py (isla-sandbox sets it), then rclone's own commands:
   version, listremotes [--long], config dump|file|create NAME drive k=v...|reconnect REMOTE: [--auto-confirm]|delete NAME,
-  about REMOTE: [--json], lsjson REMOTE:PATH [-R] [--dirs-only|--files-only], mkdir REMOTE:PATH,
-  copy|copyto|sync SRC DST [--dry-run] [--use-json-log] [--stats 1s] [-v] [--backup-dir REMOTE:PATH] [--max-delete N].
+  about REMOTE: [--json], lsjson REMOTE:PATH [-R] [--dirs-only|--files-only|--stat], mkdir REMOTE:PATH,
+  copy|copyto|sync SRC DST [--dry-run] [--use-json-log] [--stats 1s] [-v] [--backup-dir REMOTE:PATH] [--max-delete N]
+  [--max-transfer SIZE [--cutoff-mode hard]] (a local SRC's real bytes land in the fake Drive; a copy into a local DST
+  is instant; past SIZE it stops with rclone's error and exit 8), cat [--count N] REMOTE:PATH,
+  RCLONE_BASEURL=/TOKEN serve http REMOTE: --addr 127.0.0.1:0 [--read-only] (or --baseurl /TOKEN; byte ranges; 404
+  outside /TOKEN/).
 State lives in $ISLA_FAKE_DRIVE (default $XDG_RUNTIME_DIR/isla-fake-drive), seeded on first use with gdrive-pessoal
 and gdrive-trabalho. Each call is appended to calls.log there. Switches (REMOTE may be * for every remote):
   ctl signedOut|offline|uploadLimit|denied REMOTE on|off   calls fail with rclone's text (invalid_grant; no such host;
@@ -25,6 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "lib"))
 import auth  # noqa: E402
 import listing  # noqa: E402
 import run  # noqa: E402
+import serve  # noqa: E402
 import state  # noqa: E402
 from log import Log  # noqa: E402
 
@@ -43,6 +48,7 @@ VALUE_FLAGS = {
     "--log-level", "--log-file", "--files-from", "--include", "--exclude", "--filter", "--max-depth",
     "--drive-chunk-size", "--bwlimit", "--retries", "--low-level-retries", "--contimeout", "--timeout",
     "--suffix", "--user-agent", "--tpslimit", "--max-age", "--min-age", "--max-size", "--min-size", "--order-by",
+    "--addr", "--baseurl", "--vfs-cache-mode", "--count", "--offset", "--max-transfer", "--cutoff-mode",
 }
 
 
@@ -103,6 +109,8 @@ COMMANDS = {
     "about": listing.about,
     "lsjson": listing.lsjson,
     "mkdir": listing.mkdir,
+    "cat": serve.cat,
+    "serve": serve.serve,
 }
 
 

@@ -63,6 +63,11 @@ def walk(base: pathlib.Path, recursive: bool):
 
 def lsjson(log: Log, args: list, flags: dict) -> None:
     remote, rel, path = open_remote(log, "lsjson", args[0] if args else ".", FILES_URL)
+    if "--stat" in flags:
+        if not path.exists():
+            log.fatal("lsjson", "error in StatJSON: object not found", 3)
+        print(json.dumps(entry(remote, rel, path, rel), indent="\t", ensure_ascii=False))
+        return
     if path.is_file():
         items = [entry(remote, rel, path, path.name)]
     elif not path.is_dir():

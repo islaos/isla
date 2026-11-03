@@ -22,7 +22,7 @@ QtObject {
         desk: root.desk
     }
 
-    // In a Drive folder only folders open: the rest needs a local file.
+    // In a Drive folder folders open and files preview: no app opens them.
     function openItemMenu(x, y) {
         if (!desk.folder.isDrive) {
             itemMenu.open(x, y);
@@ -38,6 +38,8 @@ QtObject {
                     "action": () => root.desk.opener.openSelection()
                 }
             ]);
+        else if (entries.some(e => !e.dir))
+            menu.popup(x, y, [itemMenu.quickLookItem()]);
     }
 
     function hiddenItem() {

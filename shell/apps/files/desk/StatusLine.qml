@@ -10,6 +10,12 @@ Item {
     // The Desk (FilesView): its controllers and panels.
     required property var desk
 
+    // In Drive the entry under the cursor is a file: Enter previews it.
+    readonly property bool driveFile: {
+        const e = desk.folder.isDrive ? desk.folder.entries[desk.selection.current] : null;
+        return e !== null && e !== undefined && !e.dir;
+    }
+
     // "5 items", or "2 selected, 4 kB" (folders add no size); in Drive
     // "15 folders in Pessoal", or why it is not listed.
     function summary() {
@@ -62,15 +68,15 @@ Item {
         visible: status.width > 560 && !status.desk.pick.picking
 
         KeyHint {
-            visible: !status.desk.folder.isDrive
+            visible: !status.desk.folder.isDrive || status.driveFile
             keys: ["Space"]
             text: "Quick Look"
         }
-        // Drive folders only open (files need a download, not there yet).
+        // In Drive folders open and files preview (no app opens them).
         KeyHint {
             visible: status.desk.folder.isDrive
             keys: ["Enter"]
-            text: "Open"
+            text: status.driveFile ? "Preview" : "Open"
         }
         KeyHint {
             visible: !status.desk.folder.isDrive

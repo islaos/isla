@@ -1,6 +1,6 @@
 //! Why an rclone command failed: its error text classified into the
 //! reasons the island shows (signed out, offline, upload limit, too many
-//! deletes) or else rclone's own message.
+//! deletes, a copy past `--max-transfer`) or else rclone's own message.
 
 use std::fmt;
 
@@ -10,6 +10,7 @@ pub enum Failure {
     Offline,
     UploadLimit,
     TooManyDeletes,
+    TooBig,
     Error(String),
 }
 
@@ -21,6 +22,7 @@ impl Failure {
             Failure::Offline => "offline",
             Failure::UploadLimit => "uploadLimit",
             Failure::TooManyDeletes => "tooManyDeletes",
+            Failure::TooBig => "tooBig",
             Failure::Error(_) => "error",
         }
     }
@@ -65,6 +67,7 @@ const OFFLINE: &[&str] = &[
 ];
 const UPLOAD_LIMIT: &[&str] = &["uploadlimitexceeded", "upload limit"];
 const TOO_MANY_DELETES: &[&str] = &["max-delete", "max delete"];
+const TOO_BIG: &[&str] = &["max transfer limit reached"];
 
 /// Classifies everything rclone said about a failure (`texts`); `message`
 /// is the line to show when no reason matches. A token error that comes
@@ -78,6 +81,8 @@ pub fn classify(texts: &[String], message: &str) -> Failure {
         Failure::UploadLimit
     } else if has(TOO_MANY_DELETES) {
         Failure::TooManyDeletes
+    } else if has(TOO_BIG) {
+        Failure::TooBig
     } else if has(OFFLINE) {
         Failure::Offline
     } else if all.contains("couldn't fetch token") || all.contains("empty token") {

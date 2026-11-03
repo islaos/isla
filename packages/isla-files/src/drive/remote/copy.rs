@@ -16,13 +16,21 @@ pub fn mkdir(dir: &DrivePath, name: &str) -> Result<Value> {
     check_name(name)?;
     let target = dir.join(name);
     rclone::output(&["mkdir", &target.target()])?;
+    super::cache::made_in(dir);
     Ok(json!({ "path": target.to_string() }))
 }
 
-/// Starts the `driveCopy` job; returns its id.
+/// Starts the `driveCopy` job; returns its id. However it ends, the
+/// copies of the folders it wrote to are dropped before `done`.
 pub fn start(sources: Vec<PathBuf>, dest: DrivePath) -> u64 {
     jobs::spawn("driveCopy", Policy::Replace, move |run| {
         let result = copy(run, &sources, &dest);
+        let trees: Vec<DrivePath> = sources
+            .iter()
+            .filter(|source| source.is_dir())
+            .filter_map(|source| source.file_name()?.to_str().map(|name| dest.join(name)))
+            .collect();
+        super::cache::copied(&dest, &trees);
         super::about::refresh(&dest.remote);
         result
     })

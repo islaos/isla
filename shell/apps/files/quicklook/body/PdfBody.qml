@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 // Quick Look's body for PDFs: the pages through QtQuick.Pdf, two side by side when there is room.
 import QtQuick
 import QtQuick.Pdf
-import qs.apps.files
 import qs.services.state
 import qs.ui.scroll
 
@@ -11,6 +10,8 @@ Item {
 
     required property var file
     required property string meta
+    // The PDF's file:// URL (in Drive, its copy in memory).
+    required property string source
 
     readonly property bool scrollable: pages.contentHeight > pages.height
     readonly property size pageSize: doc.pageCount > 0 ? doc.pagePointSize(0) : Qt.size(595, 842)
@@ -29,7 +30,7 @@ Item {
     PdfDocument {
         id: doc
 
-        source: Files.fileUrl(pdfBody.file.path)
+        source: pdfBody.source
         onPageCountChanged: pdfBody.detailLearned(doc.pageCount === 1 ? "1 page" : doc.pageCount + " pages")
     }
 

@@ -114,10 +114,11 @@ def tree_bytes(path: pathlib.Path) -> int:
 
 
 def put_file(dst: pathlib.Path, size: int, mtime: float, src: pathlib.Path | None = None) -> None:
-    """Writes a file of `size` bytes: `src`'s bytes when small, else a sparse file."""
+    """Writes a file of `size` bytes: `src`'s bytes when it has them (small, or real media planted with copy),
+    else a sparse file, so the seeded big files never fill /tmp."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(f".{dst.name}.partial")
-    if src is not None and size <= REAL_BYTES:
+    if src is not None and (size <= REAL_BYTES or src.stat().st_blocks * 512 >= size):
         shutil.copyfile(src, tmp)
     else:
         with open(tmp, "wb") as f:

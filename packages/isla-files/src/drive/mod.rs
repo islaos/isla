@@ -1,10 +1,12 @@
 //! Google Drive through rclone (PROTOCOL.md, "Google Drive"; design in
 //! docs/drive/README.md): accounts as places, browsing, copies, sign in,
-//! folder backups and the `isla-files drive` command lines.
+//! folder backups, Quick Look previews and the `isla-files drive` command
+//! lines.
 
 mod backup;
 mod config;
 mod path;
+mod preview;
 mod rclone;
 mod remote;
 #[cfg(test)]
@@ -18,15 +20,18 @@ use serde_json::json;
 use crate::proto::{Handled, Req};
 
 pub use path::{is_drive, refuse};
+pub use preview::read_text;
 pub use remote::{list, places};
 
 /// Serves the Drive commands; `Err(req)` for any other.
 pub fn handle(req: Req) -> Handled {
-    remote::handle(req).or_else(backup::handle)
+    remote::handle(req).or_else(backup::handle).or_else(preview::handle)
 }
 
-/// Asks every account's storage, at the core's start.
+/// Asks every account's storage and empties the previews' copies, at the
+/// core's start.
 pub fn start() {
+    preview::start();
     remote::refresh_all();
 }
 

@@ -398,11 +398,59 @@ documents (lsjson's -1), `kind` and `mime` from the MIME type and name,
 destinations adds `"olderVersions": true`. Sorting, `keep` and `page` work
 as for local folders. Failures answer `ok: false` with `error`
 `"drive:signedOut"`, `"drive:offline"` or rclone's message. `watch`
-ignores Drive paths; `stat`, `du`, `readText`, `thumbs`, `open`, `copy`,
-`move`, `trash`, `rename` refuse them.
+ignores Drive paths; `stat`, `du`, `thumbs`, `open`, `copy`, `move`,
+`trash`, `rename` refuse them. `readText` on a Drive file reads its first
+`max` bytes with `rclone cat --count` and answers as for a local file.
+
+**Listing cache.** A Drive listing costs about 1.4 s (an rclone start and
+a Drive API call), so the core keeps the listings it has read, in memory
+and in `$XDG_CACHE_HOME/isla/drive/lists-<remote>.json` (mode 0600, the
+2000 folders used last, written at most every 5 s), across restarts.
+`list` on a Drive folder it has answers at once from that copy, with
+`"cached": <unix time it was read>`, and reads it again in the
+background; when the new listing differs it emits `{"event":
+"dirChanged", "path"}` for that folder (the island lists it again and
+gets the fresh copy, with `"cached"` of now). Without a copy `list` waits
+for rclone as before. These background reads run two at a time: a
+folder's refresh goes before the reads ahead and runs once however often
+the folder is listed meanwhile. After every Drive listing the core reads
+ahead the subfolders it lists that it has no copy of younger than 10
+minutes, so opening one is instant; a refresh that ends after the user
+listed another folder reads nothing ahead. A refresh that
+fails leaves the copy in place and emits nothing. `driveMkdir`, a
+`driveCopy` that ends and a backup run that ends drop the copies of the
+folders they wrote to (and their parents), and listings of a remote that
+is signed out are kept; a remote that is no longer an account loses its
+file.
+
+**Previews.** Quick Look reads Drive files without saving them:
+`driveUrl` answers a URL of the file on a local read only HTTP server,
+`rclone serve http <remote>: --addr 127.0.0.1:0 --read-only
+--vfs-cache-mode off` with `RCLONE_BASEURL=/<token>` in its environment,
+one per account, started on the first `driveUrl` for it and stopped after
+10 minutes without one and without a client connected (an ESTABLISHED
+connection on its port in `/proc/net/tcp`, such as a video playing or
+paused), or with the core (it dies with its parent). `<token>` is 32
+random hex digits, new for each server; it is never on a command line
+(`ps` shows every user's) nor in a log, only in the environment, which
+only the same user can read, so other users on the machine cannot find
+a URL, and anything outside `/<token>/` answers 404. The port is read from
+rclone's "HTTP Server started on [...]" line. The server answers byte
+ranges, so images load and videos and audio seek as they stream. PDFs,
+which Qt's viewer opens only from a file, go through `driveFetch`: the
+file is copied into `$XDG_RUNTIME_DIR/isla/drive-preview/` (memory, gone
+at logout) with `rclone copyto --max-transfer 64Mi --cutoff-mode hard`,
+so no copy passes 64 MiB even when Drive does not say a size (Google's
+documents), at most 256 MiB in all (the oldest go first), and emptied
+when the core starts. A file whose folder listing is not kept is first
+read with `rclone lsjson --stat`, which refuses a folder or a size past
+64 MiB before copying. Copies of different files run at once; a second
+`driveFetch` of a file being copied waits for that copy.
 
 | cmd | args | result |
 |---|---|---|
+| `driveUrl` | `path` (Drive file) | `{"url"}`; `http://127.0.0.1:<port>/<token>/<path, percent-encoded per segment>` |
+| `driveFetch` | `path` (Drive file) | `{"path"}`: the local copy; `error` `"drive:tooBig"` past 64 MiB (known before, or rclone stopped at it with exit 8) |
 | `driveMkdir` | `dir` (Drive path), `name` | `{"path"}` |
 | `driveCopy` | `sources` (local paths), `dest` (Drive path) | `{"job"}`; `rclone copy`, kind `driveCopy` |
 | `driveConnect` | `label` | `{"remote"}`; sign in starts in the browser |

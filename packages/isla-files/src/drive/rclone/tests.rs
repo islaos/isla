@@ -79,6 +79,10 @@ fn classifies_errors() {
     assert_eq!(failure(limit), Failure::UploadLimit);
     assert_eq!(failure("googleapi: Error 403: uploadLimitExceeded"), Failure::UploadLimit);
     assert_eq!(failure("--max-delete threshold reached"), Failure::TooManyDeletes);
+    // `copyto --max-transfer 64Mi --cutoff-mode hard` past the limit (exit 8).
+    let cut = "big.pdf: Failed to copy: max transfer limit reached as set by --max-transfer";
+    assert_eq!(failure(cut), Failure::TooBig);
+    assert_eq!(Failure::TooBig.to_string(), "drive:tooBig");
     let other = failure("Failed to lsjson: error in ListJSON: directory not found");
     assert_eq!(other, Failure::Error("Failed to lsjson: error in ListJSON: directory not found".into()));
     assert_eq!(Failure::SignedOut.to_string(), "drive:signedOut");

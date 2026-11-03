@@ -36,7 +36,8 @@ QtObject {
 
     readonly property bool isTrash: path === "trash:"
     readonly property bool isRecent: path === "recent:"
-    // A Google Drive folder: listed on demand (no watch), read only for
+    // A Google Drive folder: no watch (the core may answer from its cache
+    // and send `dirChanged` once it read the folder again), read only for
     // the local operations.
     readonly property bool isDrive: DrivePaths.isDrive(path)
     readonly property bool isVirtual: isTrash || isRecent || isDrive

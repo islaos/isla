@@ -42,11 +42,14 @@ QtObject {
         }
     }
 
+    // Local folders change through `watch`; a Drive folder's change comes
+    // unasked, when the core's background read of a listing it answered
+    // from its cache finds it different. Both reload in place.
     readonly property Connections dirWatch: Connections {
         target: Files
 
         function onDirChanged(path) {
-            if (path !== root.folder.path || !root.watching)
+            if (path !== root.corePath() || !root.watching)
                 return;
             // A reload with changes resets the views and would drop the
             // rename field; it waits for the edit to end.
@@ -86,7 +89,8 @@ QtObject {
     }
 
     // Shows `path` without touching history. Only local folders are
-    // watched; Recent, Trash and Drive folders reload when asked.
+    // watched; Recent and Trash reload when asked, and Drive folders also
+    // when the core says they changed (dirWatch).
     function enter(path) {
         selection.reset();
         savedScroll = 0;
@@ -97,6 +101,13 @@ QtObject {
                 "paths": [path]
             });
         }
+    }
+
+    // The folder on screen as the core names it: a Drive path typed with
+    // doubled or trailing slashes has none there.
+    function corePath() {
+        const path = folder.path;
+        return folder.isDrive ? path.replace(/\/+/g, "/").replace(/\/$/, "") : path;
     }
 
     function goBack() {

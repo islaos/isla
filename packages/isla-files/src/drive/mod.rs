@@ -1,7 +1,7 @@
 //! Google Drive through rclone (PROTOCOL.md, "Google Drive"; design in
 //! docs/drive/README.md): accounts as places, browsing, copies, sign in,
-//! folder backups, Quick Look previews and the `isla-files drive` command
-//! lines.
+//! folder backups (packed ones through restic), Quick Look previews,
+//! packed backups' mounts and the `isla-files drive` command lines.
 
 mod backup;
 mod config;
@@ -9,6 +9,7 @@ mod path;
 mod preview;
 mod rclone;
 mod remote;
+mod restic;
 #[cfg(test)]
 mod tests;
 
@@ -25,14 +26,36 @@ pub use remote::{list, places};
 
 /// Serves the Drive commands; `Err(req)` for any other.
 pub fn handle(req: Req) -> Handled {
-    remote::handle(req).or_else(backup::handle).or_else(preview::handle)
+    remote::handle(req).or_else(backup::handle).or_else(preview::handle).or_else(restic::handle)
 }
 
-/// Asks every account's storage and empties the previews' copies, at the
-/// core's start.
+/// Asks every account's storage, empties the previews' copies and
+/// unmounts the packed backups an earlier core left, at the core's start.
 pub fn start() {
     preview::start();
+    restic::mount::start();
     remote::refresh_all();
+}
+
+/// Where the packed backups mount (`copy` reads their version links
+/// there as folders).
+pub fn packed_root() -> PathBuf {
+    restic::mount::root()
+}
+
+/// Keeps the packed backups' mounts that `sources` are in from stopping
+/// while the returned holds live (a copy restoring from them).
+pub fn hold_packed(sources: &[PathBuf]) -> Vec<restic::mount::Hold> {
+    restic::mount::hold(sources)
+}
+
+/// Fails for a path inside a packed backup's mount, in commands that
+/// would read whole files over the network (`thumbs`).
+pub fn refuse_packed(path: &str) -> Result<()> {
+    if restic::mount::is_packed(path) {
+        bail!("not available in a packed backup: {path}");
+    }
+    Ok(())
 }
 
 /// The directories whose changes are `driveBackupsChanged`: the config's

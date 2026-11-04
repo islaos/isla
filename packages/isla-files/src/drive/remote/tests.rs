@@ -1,6 +1,7 @@
 //! Tests of the accounts: remote names, listremotes, config dump and
-//! config file output, new rclone.conf sections, `about` answers, and
-//! Drive listings with their annotations.
+//! config file output, new rclone.conf sections, `about` answers, Drive
+//! listings with their annotations, and no writes into the packed
+//! repository.
 
 use serde_json::{Value, json};
 
@@ -10,7 +11,8 @@ use super::super::rclone::Failure;
 use super::about::{Usage, place, usage_from};
 use super::accounts::{parse_conf_file, with_section};
 use super::connect::{client_of, remote_name};
-use super::list::{annotate, entries, items};
+use super::copy::{mkdir, refuse_repository};
+use super::list::{annotate, entries, items, mark_packed};
 use super::parse_remotes;
 
 #[test]
@@ -140,4 +142,49 @@ fn marks_backup_destinations_and_older_versions() {
     let mut top = entries(&root, &items(&lsjson()), false);
     annotate(&mut top, &root, &[backup("Backup/desk/Documents")]);
     assert!(top[0].get("backup").is_none() && top[1].get("olderVersions").is_none());
+}
+
+#[test]
+fn marks_the_packed_repository() {
+    let folders = json!([
+        {"Name": "Packed", "IsDir": true, "Size": -1, "ModTime": "2026-11-01T12:00:00Z"},
+        {"Name": "desk", "IsDir": true, "Size": -1, "ModTime": "2026-11-01T12:00:00Z"},
+    ]);
+    let listed = |path: &str| {
+        let dir = DrivePath::parse(path).unwrap();
+        (entries(&dir, &items(folders.as_array().unwrap()), false), dir)
+    };
+    let (mut backup_dir, dir) = listed("drive:gdrive-pessoal/Backup");
+    let packed = Backup { mode: Mode::Packed, ..backup("Backup/Packed") };
+    annotate(&mut backup_dir, &dir, &[packed]);
+    let asked = std::cell::RefCell::new(Vec::new());
+    mark_packed(&mut backup_dir, &dir, &|repo| {
+        asked.borrow_mut().push(repo.to_string());
+        true
+    });
+    assert_eq!(asked.borrow().as_slice(), ["drive:gdrive-pessoal/Backup/Packed"]);
+    // Packed backups mark no destination: the repository is everyone's.
+    assert_eq!(backup_dir[0].get("backup"), None);
+    assert_eq!((&backup_dir[0]["packed"], backup_dir[1].get("packed")), (&json!(true), None));
+    // Without restic's config inside, or elsewhere, nothing.
+    let (mut empty, dir) = listed("drive:gdrive-pessoal/Backup");
+    mark_packed(&mut empty, &dir, &|_| false);
+    assert_eq!(empty[0].get("packed"), None);
+    let (mut deeper, dir) = listed("drive:gdrive-pessoal/Backup/desk");
+    mark_packed(&mut deeper, &dir, &|_| panic!("only Backup holds the repository"));
+    assert_eq!(deeper[0].get("packed"), None);
+}
+
+#[test]
+fn refuses_writes_into_the_packed_repository() {
+    let at = |path: &str| DrivePath::new("gdrive-pessoal", path);
+    for inside in ["Backup/Packed", "Backup/Packed/data", "Backup/Packed/keys/x"] {
+        let refused = refuse_repository(&at(inside)).unwrap_err();
+        assert_eq!(refused.to_string(), "Drive folder Backup/Packed holds the packed backups");
+    }
+    for outside in ["", "Backup", "Backup/Packed backups", "Backup/desk/Packed"] {
+        assert!(refuse_repository(&at(outside)).is_ok(), "{outside}");
+    }
+    // Refused before rclone runs.
+    assert!(mkdir(&at("Backup/Packed"), "config").is_err());
 }

@@ -1,4 +1,4 @@
-// The Google Drive rows of the Desk's menus: back up a folder or change its backup, copy once to an account, connect one.
+// The Google Drive rows of the Desk's menus: back up a folder or change its backup, browse a packed one's versions, copy once, connect.
 import QtQuick
 import qs.apps.files
 
@@ -11,7 +11,7 @@ QtObject {
     // The rows for the selected local `entries`, a separator first; only
     // "Connect Google account" while there is no account.
     function items(entries) {
-        if (entries.some(e => !e.path.startsWith("/")))
+        if (entries.some(e => !e.path.startsWith("/") || Files.drive.isReadOnly(e.path)))
             return [];
         const list = [
             {
@@ -38,7 +38,8 @@ QtObject {
         return list;
     }
 
-    // A backup's rows; `inDrive` adds Show in Drive (the strip's menu).
+    // A backup's rows; `inDrive` adds Show in Drive (the strip's menu). A
+    // packed backup has Browse versions in both instead.
     function backupItems(backup, inDrive) {
         const list = [
             {
@@ -53,7 +54,13 @@ QtObject {
                 "action": () => root.desk.overlays.openBackupSetup(backup)
             }
         ];
-        if (inDrive)
+        if (backup.mode === "packed")
+            list.push({
+                "text": "Browse versions",
+                "glyph": FileIcons.restore,
+                "action": () => root.browse(backup)
+            });
+        else if (inDrive)
             list.push({
                 "text": "Show in Drive",
                 "glyph": FileIcons.gdrive,
@@ -65,6 +72,11 @@ QtObject {
             "action": () => root.desk.overlays.stopBackingUp(backup)
         });
         return list;
+    }
+
+    // A packed backup's latest version, once its account's mount is up.
+    function browse(backup) {
+        desk.history.navigatePacked(backup.remote, () => Files.drive.packedPathFor(backup));
     }
 
     function copyItem(entries) {

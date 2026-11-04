@@ -36,6 +36,8 @@
   python3,
   pipewire,
   wireplumber,
+  # Packed backups' restic, on local repositories (lib/start.sh, write_env).
+  restic,
   tini,
   # The in-use fakes' video (fakes/inuse.sh): a test pattern into the
   # sandbox's PipeWire and an app reading it.
@@ -129,6 +131,7 @@ writeShellApplication {
     util-linux
     iproute2
     python
+    restic
     pipewire
     wireplumber
     tini

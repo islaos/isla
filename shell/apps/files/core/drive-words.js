@@ -81,16 +81,20 @@ function escape(text) {
     return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// "Copy, every day at 03:00" or "Mirror, only when you ask".
+// "Copy, every day at 03:00", "Mirror, only when you ask" or "Packed, ...".
 function plan(backup) {
-    const mode = backup.mode === "mirror" ? "Mirror" : "Copy";
+    const mode = ({
+            "mirror": "Mirror",
+            "packed": "Packed"
+        })[backup.mode] || "Copy";
     return mode + (backup.daily ? ", every day at " + backup.daily : ", only when you ask");
 }
 
-// What the last run did: "214 uploaded, 37 kept in Older versions".
+// What the last run did: "214 uploaded, 37 kept in Older versions", or
+// for a packed backup "214 new or changed".
 function result(backup) {
     const r = (backup.status && backup.status.result) || {};
-    const parts = [(r.copied || 0) + " uploaded"];
+    const parts = [(r.copied || 0) + (backup.mode === "packed" ? " new or changed" : " uploaded")];
     if (r.deleted)
         parts.push(r.deleted + " kept in Older versions");
     return parts.join(", ");
@@ -100,6 +104,11 @@ function result(backup) {
 // alone for a run that is due, after a Reconnect).
 function why(s) {
     return s.state === "failed" || s.state === "waiting" ? s.reason || s.state : s.state;
+}
+
+// What stopped with an error when the core gave no message.
+function failure(backup) {
+    return (backup.mode === "packed" ? "restic" : "rclone") + " stopped with an error.";
 }
 
 // The badge's tip for a backup whose folder is `name`: a bold first line,
@@ -113,6 +122,8 @@ function tip(backup, name, label, sizeText) {
         return name + ": waiting to run\nThe backup to " + label + " starts in a moment, by itself.";
     case "offline":
         return name + ": waiting for the internet\nThe backup to " + label + " continues by itself when you are back online.";
+    case "locked":
+        return name + ": waiting for another backup to finish\nThe backup to " + label + " starts by itself once the other one is done.";
     case "uploadLimit":
         return name + ": daily upload limit reached\nGoogle accepts up to 750 GB of uploads a day per account. " + sizeText(s.stats ? s.stats.bytes : 0) + " of " + sizeText(s.stats ? s.stats.totalBytes : 0) + " went up; the rest continues " + when(s.retryAt) + ", by itself.";
     case "signedOut":
@@ -120,27 +131,33 @@ function tip(backup, name, label, sizeText) {
     case "tooManyDeletes":
         return name + ": would remove " + count(s.wouldDelete, "file", "files") + "\nOpen the folder to review them before it runs.";
     case "error":
-        return name + ": backup failed\n" + (s.message || "rclone stopped with an error.");
+        return name + ": backup failed\n" + (s.message || failure(backup));
     default:
         return name + ": backed up to " + label + "\n" + plan(backup) + ". Last backup " + ago(s.lastSuccess) + ".";
     }
+}
+
+// The strip of a backup that waits to start by itself, or null.
+function waitStrip(reason, label) {
+    return ({
+            "waiting": { tone: "wait", glyph: "timerSand", title: "Waiting to back up to " + label, sub: "It starts in a moment, by itself." },
+            "offline": { tone: "wait", glyph: "wifiOff", title: "Waiting for the internet to back up to " + label, sub: "It continues by itself when you are back online." },
+            "locked": { tone: "wait", glyph: "timerSand", title: "Waiting for another backup to finish", sub: "The backup to " + label + " starts by itself once the other one is done." }
+        })[reason] || null;
 }
 
 // The folder strip's look and words for a backup, or null for none:
 // {tone: "run" | "ok" | "bad" | "wait", glyph name, title, sub}.
 function strip(backup, label, sizeText) {
     const s = backup.status || {};
-    const to = label + ", " + backup.dest;
+    const to = label + ", " + (backup.mode === "packed" ? "packed" : backup.dest);
     const since = s.lastSuccess ? "Not backed up since " + day(s.lastSuccess) : "Not backed up yet";
     switch (why(s)) {
     case "running":
         return { tone: "run", glyph: "cloudUp", title: "Backing up to " + to, sub: plan(backup) + ". Started at " + time(s.started) + (s.manual ? " because you asked." : " on schedule.") };
-    case "waiting":
-        return { tone: "wait", glyph: "timerSand", title: "Waiting to back up to " + label, sub: "It starts in a moment, by itself." };
     case "done":
-        return { tone: "ok", glyph: "cloudCheck", title: "Backed up to " + to, sub: plan(backup) + ". Just now: " + result(backup) + "." };
-    case "offline":
-        return { tone: "wait", glyph: "wifiOff", title: "Waiting for the internet to back up to " + label, sub: "It continues by itself when you are back online." };
+        // A packed backup's `message` says why its old versions stayed.
+        return { tone: "ok", glyph: "cloudCheck", title: "Backed up to " + to, sub: plan(backup) + ". Just now: " + result(backup) + "." + (s.message ? " " + s.message : "") };
     case "uploadLimit":
         return { tone: "wait", glyph: "timerSand", title: "Daily upload limit reached on " + label, sub: sizeText(s.stats ? s.stats.bytes : 0) + " went up today. The rest continues " + when(s.retryAt) + ", by itself." };
     case "signedOut":
@@ -148,9 +165,9 @@ function strip(backup, label, sizeText) {
     case "tooManyDeletes":
         return { tone: "bad", glyph: "alertCircle", title: since + ": it would remove " + count(s.wouldDelete, "file", "files") + " from " + label, sub: "Scheduled backups stop when more than 50 files would go. Review them, then it runs." };
     case "error":
-        return { tone: "bad", glyph: "alertCircle", title: since + ": the backup to " + label + " failed", sub: s.message || "rclone stopped with an error." };
+        return { tone: "bad", glyph: "alertCircle", title: since + ": the backup to " + label + " failed", sub: s.message || failure(backup) };
     default:
-        return null;
+        return waitStrip(why(s), label);
     }
 }
 

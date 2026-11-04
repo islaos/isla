@@ -25,6 +25,8 @@ pub enum Mode {
     Copy,
     /// `rclone sync`: Drive matches the folder.
     Mirror,
+    /// `restic backup` into the account's repository, `Backup/Packed`.
+    Packed,
 }
 
 /// A folder backed up to Drive (PROTOCOL.md, "Backups", less `status`).

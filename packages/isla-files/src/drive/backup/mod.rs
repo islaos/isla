@@ -1,11 +1,12 @@
 //! Folders backed up to Drive: the backup commands, each backup's status
-//! from its run's state file, the retry after a sign in, and `isla-files
-//! drive due`.
+//! from its run's state file, whether packed backups can be made, the
+//! retry after a sign in, and `isla-files drive due`.
 
 mod edit;
 #[cfg(test)]
 mod edit_tests;
 mod launch;
+mod packed;
 mod plan;
 mod run;
 mod schedule;
@@ -35,7 +36,7 @@ pub fn handle(req: Req) -> Handled {
     match req.cmd.as_str() {
         "driveBackups" => req.spawn(|_| {
             let backups: Vec<Value> = config::load().backups.iter().map(with_status).collect();
-            Ok(json!({ "backups": backups }))
+            Ok(json!({ "backups": backups, "packed": super::restic::available() }))
         }),
         "driveBackupSave" => req.spawn(|r| save(r.get("backup").ok_or_else(|| anyhow!("missing `backup`"))?)),
         "driveBackupRemove" => req.spawn(|r| remove(&saved_id(r)?)),
@@ -93,7 +94,8 @@ fn save(value: &Value) -> Result<Value> {
     let host = edit::hostname();
     let accounts = super::remote::accounts();
     let now = Local::now().timestamp();
-    let backup = config::update(|config| edit::save(config, draft, &host, &accounts, now))?;
+    let packed = super::restic::available();
+    let backup = config::update(|config| edit::save(config, draft, &host, &accounts, packed, now))?;
     Ok(json!({ "backup": with_status(&backup) }))
 }
 
@@ -141,7 +143,13 @@ fn draft_or_id(value: &Value) -> Result<Backup> {
     let config = config::load();
     let old = draft.id().map(|id| config.backup(id)).transpose()?;
     let accounts = super::remote::accounts();
-    draft.apply(old, &Scope { host: &edit::hostname(), accounts: &accounts, backups: &config.backups })
+    let scope = Scope {
+        host: &edit::hostname(),
+        accounts: &accounts,
+        backups: &config.backups,
+        packed: super::restic::available(),
+    };
+    draft.apply(old, &scope)
 }
 
 /// `isla-files drive due`: runs every due backup, one after another.

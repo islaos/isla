@@ -1,18 +1,33 @@
 //! Changing an account: `driveMkdir`, and `driveCopy`, a job that runs
-//! `rclone copy` once per source with its stats as the job's progress.
+//! `rclone copy` once per source with its stats as the job's progress;
+//! neither writes into the packed backups' repository.
 
 use std::path::{Path, PathBuf};
 
-use anyhow::{Result, anyhow};
+use anyhow::{Result, anyhow, bail};
 use serde_json::{Value, json};
 
 use super::super::path::DrivePath;
 use super::super::rclone::{self, Ended, LogLine, PROGRESS_FLAGS};
+use super::super::restic::REPOSITORY_DIR;
 use crate::fs::jobs::{self, Policy, Report, Run};
 use crate::fs::names::check_name;
 
+/// Fails for `dir` when it is, or is inside, the account's packed
+/// repository: a file named like restic's own (`config`, `keys`) would
+/// break every packed backup of the account.
+pub fn refuse_repository(dir: &DrivePath) -> Result<()> {
+    let inside =
+        dir.path.strip_prefix(REPOSITORY_DIR).is_some_and(|rest| rest.is_empty() || rest.starts_with('/'));
+    if inside {
+        bail!("Drive folder {REPOSITORY_DIR} holds the packed backups");
+    }
+    Ok(())
+}
+
 /// `driveMkdir`: a folder `name` in `dir`.
 pub fn mkdir(dir: &DrivePath, name: &str) -> Result<Value> {
+    refuse_repository(dir)?;
     check_name(name)?;
     let target = dir.join(name);
     rclone::output(&["mkdir", &target.target()])?;

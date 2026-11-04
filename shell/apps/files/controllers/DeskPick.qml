@@ -86,7 +86,7 @@ QtObject {
     }
 
     function canWrite() {
-        return !folder.isVirtual && folder.path.startsWith("/");
+        return !folder.isVirtual && folder.path.startsWith("/") && !folder.isPacked;
     }
 
     // Starts the pick on screen, unless it is the one already set up.

@@ -105,7 +105,7 @@ Item {
                     anchors.margins: 5
                     entry: cell.entry
                     radius: 10
-                    glyphOnly: root.desk.folder.isDrive
+                    glyphOnly: root.desk.folder.isDrive || root.desk.folder.isPacked
                 }
 
                 BackupMark {
@@ -126,7 +126,7 @@ Item {
                 x: 6
                 width: parent.width - 12
                 visible: !cell.renaming
-                text: cell.entry.name
+                text: root.desk.folder.displayName(cell.entry)
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 maximumLineCount: 2
@@ -184,7 +184,7 @@ Item {
 
                 anchors.fill: parent
                 keys: ["isla-files"]
-                enabled: cell.entry.dir && !root.desk.folder.isTrash && root.desk.dnd.paths.indexOf(cell.entry.path) < 0
+                enabled: cell.entry.dir && !cell.entry.packed && !root.desk.folder.isTrash && !root.desk.folder.isPacked && root.desk.dnd.paths.indexOf(cell.entry.path) < 0
                 onDropped: drag => {
                     root.desk.dnd.dropOn(cell.entry.path);
                     drag.accept();

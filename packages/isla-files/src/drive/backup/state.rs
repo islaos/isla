@@ -29,7 +29,7 @@ pub struct Status {
     /// `idle`, `running`, `waiting`, `done` or `failed`.
     pub state: String,
     /// "", `stopped`, `offline`, `uploadLimit`, `signedOut`,
-    /// `tooManyDeletes` or `error`.
+    /// `tooManyDeletes`, `locked` or `error`.
     pub reason: String,
     pub message: String,
     pub manual: bool,
@@ -39,6 +39,8 @@ pub struct Status {
     pub retry_at: i64,
     pub next_run: i64,
     pub would_delete: u64,
+    /// A packed backup's last prune, 0 for none.
+    pub last_prune: i64,
     pub stats: Stats,
     pub result: RunResult,
 }
@@ -56,6 +58,7 @@ impl Default for Status {
             retry_at: 0,
             next_run: 0,
             would_delete: 0,
+            last_prune: 0,
             stats: Stats::default(),
             result: RunResult::default(),
         }

@@ -12,7 +12,17 @@ use anyhow::{Context, Result};
 use super::state;
 
 /// The environment a run needs from ours: the user manager has its own.
-const PASSED_ENV: &[&str] = &["PATH", "ISLA_RCLONE", "RCLONE_CONFIG", "XDG_CONFIG_HOME", "XDG_STATE_HOME"];
+const PASSED_ENV: &[&str] = &[
+    "PATH",
+    "ISLA_RCLONE",
+    "RCLONE_CONFIG",
+    "XDG_CONFIG_HOME",
+    "XDG_STATE_HOME",
+    "XDG_CACHE_HOME",
+    "ISLA_RESTIC",
+    "ISLA_RESTIC_LOCAL",
+    "ISLA_RESTIC_PASSWORD_FILE",
+];
 
 fn user_manager() -> bool {
     std::env::var_os("XDG_RUNTIME_DIR").is_some_and(|dir| Path::new(&dir).join("systemd/private").exists())

@@ -25,11 +25,20 @@ QtObject {
     property var pendingPaths: []
     property bool pendingRename: false
     property real savedScroll: 0
+    // The packed path `enter` waits to list until its mount answers.
+    property string mounting: ""
+    // The folder on screen, "" while the Desk is not: a packed one keeps
+    // its mount up (Files.drive.packed.visit).
+    readonly property string shownPath: watching ? folder.path : ""
 
     // The folder is about to change: panels over the listing close.
     signal leaving
     // A `show` request asked for the properties of `entry`.
     signal propertiesWanted(var entry)
+    signal toast(string text)
+
+    onShownPathChanged: Files.drive.packed.visit(root, shownPath)
+    Component.onDestruction: Files.drive.packed.visit(root, "")
 
     // A new listing starts at the top, as the views did when their model
     // was the entries; a reload puts the scroll back after (folderLoaded).
@@ -90,17 +99,42 @@ QtObject {
 
     // Shows `path` without touching history. Only local folders are
     // watched; Recent and Trash reload when asked, and Drive folders also
-    // when the core says they changed (dirWatch).
-    function enter(path) {
+    // when the core says they changed (dirWatch). A packed backup's folder
+    // is listed once its account's mount is up (a version opens at the
+    // backed up folder inside it).
+    function enter(given) {
+        const path = Files.drive.packed.entered(given);
         selection.reset();
         savedScroll = 0;
-        folder.load(path);
+        mounting = "";
+        if (Files.drive.packed.isPacked(path)) {
+            mounting = path;
+            Files.drive.mountPacked(Files.drive.packed.remoteOf(path), () => {
+                if (root.mounting === path)
+                    root.folder.load(path);
+            });
+        } else {
+            folder.load(path);
+        }
         if (path.startsWith("/")) {
             lastPath = path;
             Files.request("watch", {
                 "paths": [path]
             });
         }
+    }
+
+    // Mounts `remote`'s packed backups (the first time takes a while),
+    // then goes to `pathIn(mountPath)`.
+    function navigatePacked(remote, pathIn) {
+        if (!Files.drive.packed.mounted[remote])
+            toast("Opening the packed backups\u2026");
+        Files.drive.mountPacked(remote, (ok, result) => {
+            if (ok)
+                root.navigate(pathIn(result));
+            else
+                root.toast("Could not open the packed backups: " + result);
+        });
     }
 
     // The folder on screen as the core names it: a Drive path typed with
@@ -132,16 +166,26 @@ QtObject {
 
     function goUp() {
         const path = folder.path;
-        const up = folder.isDrive ? DrivePaths.parentOf(path) : (path.startsWith("/") && path !== "/" ? Files.parentOf(path) : "");
+        const up = folder.isDrive ? DrivePaths.parentOf(path) : (folder.isPacked ? Files.drive.packed.parentOf(path) : (path.startsWith("/") && path !== "/" ? Files.parentOf(path) : ""));
         if (up === "")
             return;
         pendingPaths = [path];
         navigate(up);
     }
 
+    // Reloads the folder; a packed one once its mount is up again (it
+    // stops 10 minutes after the Desk last showed it).
     function refresh() {
         savedScroll = scroller ? scroller.contentY : 0;
-        folder.reload();
+        const path = folder.path;
+        if (!folder.isPacked) {
+            folder.reload();
+            return;
+        }
+        Files.drive.mountPacked(Files.drive.packed.remoteOf(path), () => {
+            if (root.folder.path === path)
+                root.folder.reload();
+        });
     }
 
     // Applies a `show` request (Files.showing): "folders" opens the first

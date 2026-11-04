@@ -3,7 +3,9 @@
 //! once a second, and stopping (SIGTERM, SIGINT) as `idle` `stopped`. A
 //! Mirror run needs a folder with something in it and does a dry run
 //! first: it removes nothing when the folder has nothing left or, when
-//! scheduled, when it would remove more than 50 files.
+//! scheduled, when it would remove more than 50 files. A Packed run
+//! needs a folder with something in it too, runs restic (packed/) and
+//! prunes after it when due.
 
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -15,6 +17,9 @@ use chrono::{Local, TimeZone};
 use super::super::config::{self, Backup, Mode};
 use super::super::path::DrivePath;
 use super::super::rclone::{self, Ended, Failure, PROGRESS_FLAGS};
+use super::super::restic::Restic;
+use super::edit::hostname;
+use super::packed;
 use super::plan::{Plan, plan, verb};
 use super::schedule::next_local;
 use super::state::{self, RunResult, Status};
@@ -75,12 +80,14 @@ pub fn run(id: &str, manual: bool) -> Result<()> {
         manual,
         started: now.timestamp(),
         last_success: old.last_success,
+        last_prune: old.last_prune,
         next_run: old.next_run,
         ..Status::default()
     };
     state::save(id, &status)?;
     let ended = match guard(&backup, manual, &mut status, plan) {
         Some(ended) => ended,
+        None if backup.mode == Mode::Packed => packed_transfer(id, &backup, &mut status),
         None => transfer(id, &backup, manual, &mut status),
     };
     end(&mut status, ended, &backup);
@@ -89,28 +96,64 @@ pub fn run(id: &str, manual: bool) -> Result<()> {
         // Removed while running: its state file goes with it.
         return Ok(());
     }
-    state::save(id, &status)
+    state::save(id, &status)?;
+    if backup.mode == Mode::Packed && status.state == "done" {
+        prune(id, &backup, &mut status)?;
+    }
+    Ok(())
 }
 
-/// For a Mirror run: its end when the source is missing or empty, when
-/// the dry run would leave Drive empty, when a scheduled run would
-/// remove more than `MAX_DELETE` files (both with `wouldDelete` set), or
-/// when the dry run failed, so the sync never starts; `None` to go on.
-/// A manual run skips the threshold (the user saw the dry run), and
-/// `--max-delete` stays as a second guard for files that show up
-/// between the dry run and a scheduled sync.
+/// A packed backup's restic run, its stats in the state file.
+fn packed_transfer(id: &str, backup: &Backup, status: &mut Status) -> Ended {
+    let restic = match Restic::for_remote(&backup.remote) {
+        Ok(restic) => restic,
+        Err(failure) => return Ended::Failed(failure),
+    };
+    let mut written = Instant::now();
+    let mut save = |status: &Status| {
+        if written.elapsed() >= WRITE_EVERY {
+            written = Instant::now();
+            let _ = state::save(id, status);
+        }
+    };
+    packed::transfer(&restic, backup, &hostname(), status, &mut save, &stop_asked)
+}
+
+/// The prune after a packed run that ended `done`, still under the lock,
+/// with `lastPrune`, or why it failed, saved when it ran.
+fn prune(id: &str, backup: &Backup, status: &mut Status) -> Result<()> {
+    let Ok(restic) = Restic::for_remote(&backup.remote) else { return Ok(()) };
+    let before = (status.last_prune, status.message.clone());
+    packed::prune_if_due(&restic, backup, &hostname(), status, Local::now().timestamp(), &stop_asked);
+    if (status.last_prune, &status.message) != (before.0, &before.1) && config::load().backup(id).is_ok() {
+        state::save(id, status)?;
+    }
+    Ok(())
+}
+
+/// For a Mirror or a Packed run: its end when the source is missing or
+/// empty. For a Mirror run also when the dry run would leave Drive
+/// empty, when a scheduled run would remove more than `MAX_DELETE`
+/// files (both with `wouldDelete` set), or when the dry run failed, so
+/// the sync never starts; `None` to go on. A manual run skips the
+/// threshold (the user saw the dry run), and `--max-delete` stays as a
+/// second guard for files that show up between the dry run and a
+/// scheduled sync.
 pub(super) fn guard(
     backup: &Backup,
     manual: bool,
     status: &mut Status,
     dry_run: impl FnOnce(&Backup) -> Result<Plan, Failure>,
 ) -> Option<Ended> {
-    if backup.mode != Mode::Mirror {
+    if backup.mode == Mode::Copy {
         return None;
     }
     if !has_entries(Path::new(&backup.source)) {
         let message = format!("{} is empty or missing, so nothing in Drive was changed", backup.source);
         return Some(Ended::Failed(Failure::Error(message)));
+    }
+    if backup.mode == Mode::Packed {
+        return None;
     }
     match dry_run(backup) {
         Ok(plan) if wipes(&plan) || (!manual && plan.delete > MAX_DELETE) => {
@@ -152,12 +195,18 @@ fn transfer(id: &str, backup: &Backup, manual: bool, status: &mut Status) -> End
     )
 }
 
-/// The state a run leaves.
+/// The state a run leaves (a packed run's `result` is its summary's,
+/// set as it ran).
 pub(super) fn end(status: &mut Status, ended: Ended, backup: &Backup) {
     let now = Local::now().timestamp();
     status.finished = now;
-    status.result =
-        RunResult { copied: status.stats.files, deleted: status.stats.deletes, bytes: status.stats.bytes };
+    if backup.mode != Mode::Packed {
+        status.result = RunResult {
+            copied: status.stats.files,
+            deleted: status.stats.deletes,
+            bytes: status.stats.bytes,
+        };
+    }
     let (state, failure) = match ended {
         Ended::Done => {
             status.last_success = now;
@@ -167,7 +216,7 @@ pub(super) fn end(status: &mut Status, ended: Ended, backup: &Backup) {
             status.reason = "stopped".into();
             ("idle", None)
         }
-        Ended::Failed(Failure::Offline) => ("waiting", Some(Failure::Offline)),
+        Ended::Failed(failure @ (Failure::Offline | Failure::Locked)) => ("waiting", Some(failure)),
         Ended::Failed(Failure::UploadLimit) => {
             status.retry_at = status.started + UPLOAD_LIMIT_WAIT;
             ("waiting", Some(Failure::UploadLimit))

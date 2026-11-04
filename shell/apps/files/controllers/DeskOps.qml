@@ -91,14 +91,22 @@ QtObject {
         return paths.filter(p => !DrivePaths.isDrive(p));
     }
 
+    // Local paths that may change: not in a packed backup (Files.drive.isReadOnly).
+    function editable(paths) {
+        return local(paths).filter(p => !Files.drive.isReadOnly(p));
+    }
+
     // Copies or moves `paths` into `dir`; when `dir` is on screen the
-    // results get selected once they show up.
+    // results get selected once they show up. Read only sources (a packed
+    // backup's files, which is how one is restored) are always copied.
     function transfer(paths, dir, copy, then) {
-        const sources = local(paths).filter(p => p !== dir && (copy || Files.parentOf(p) !== dir));
-        if (sources.length === 0 || !dir.startsWith("/"))
+        const sources = local(paths).filter(p => p !== dir);
+        const copies = copy || sources.some(p => Files.drive.isReadOnly(p));
+        const sent = copies ? sources : sources.filter(p => Files.parentOf(p) !== dir);
+        if (sent.length === 0 || !dir.startsWith("/") || Files.drive.isReadOnly(dir))
             return;
-        follow(copy ? "copy" : "move", {
-            "sources": sources,
+        follow(copies ? "copy" : "move", {
+            "sources": sent,
             "dest": dir
         }, job => {
             root.selectResults(job, dir, false);
@@ -108,7 +116,7 @@ QtObject {
     }
 
     function trash(given) {
-        const paths = local(given);
+        const paths = editable(given);
         if (picking || paths.length === 0)
             return;
         if (folder.isTrash) {
@@ -121,7 +129,7 @@ QtObject {
     }
 
     function deleteForever(given) {
-        const paths = local(given);
+        const paths = editable(given);
         if (picking || paths.length === 0)
             return;
         const what = paths.length === 1 ? "\u201c" + Files.baseName(paths[0]) + "\u201d" : paths.length + " items";
@@ -145,7 +153,7 @@ QtObject {
     }
 
     function copySelection(cut) {
-        const paths = local(selection.selectedPaths());
+        const paths = cut ? editable(selection.selectedPaths()) : local(selection.selectedPaths());
         if (paths.length === 0)
             return;
         Files.setClip(paths, cut);
@@ -178,7 +186,7 @@ QtObject {
     }
 
     function canWrite() {
-        return !folder.isVirtual && folder.path.startsWith("/");
+        return !folder.isVirtual && folder.path.startsWith("/") && !folder.isPacked;
     }
 
     // New folder works here: a local folder that takes writes, or a Drive

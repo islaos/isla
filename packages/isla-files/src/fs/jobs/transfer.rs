@@ -1,6 +1,8 @@
 //! Copy and move jobs: planning the sources, settling conflicts at each
 //! target (skip, keep both, replace, merge folders), and moving by rename
-//! or by copy and delete across file systems.
+//! or by copy and delete across file systems. A packed backup's version
+//! link (`latest`, a symlink in `restic mount`) copies as the folder it
+//! names.
 
 use std::fs::Metadata;
 use std::os::unix::fs::MetadataExt;
@@ -22,13 +24,26 @@ fn resolved(path: &Path) -> Result<PathBuf> {
     Ok(parent.join(name_of(path)?))
 }
 
-/// Copies (`mv` false) or moves `sources` into the directory `dest`.
+/// Copies (`mv` false) or moves `sources` into the directory `dest`. The
+/// packed backups' mounts it reads from stay up until it ends.
 pub fn transfer(run: &mut Run, sources: &[PathBuf], dest: &Path, mv: bool) -> Result<()> {
+    let _held = crate::drive::hold_packed(sources);
+    transfer_in(run, sources, dest, mv, &crate::drive::packed_root())
+}
+
+/// `transfer` with the packed backups mounted under `packed`.
+pub(super) fn transfer_in(
+    run: &mut Run,
+    sources: &[PathBuf],
+    dest: &Path,
+    mv: bool,
+    packed: &Path,
+) -> Result<()> {
     let dest = std::fs::canonicalize(dest).map_err(|e| sys::io_err(e, dest))?;
     if !dest.is_dir() {
         bail!("{} is not a folder", dest.display());
     }
-    let plan = plan(run, sources, &dest, mv)?;
+    let plan = plan(run, sources, &dest, mv, packed)?;
     run.event("running", Value::Null);
     for (source, meta) in plan {
         run.check()?;
@@ -49,21 +64,46 @@ pub fn transfer(run: &mut Run, sources: &[PathBuf], dest: &Path, mv: bool) -> Re
 
 /// Resolves every source, refuses a folder into itself, and adds the
 /// sizes to the job's totals.
-fn plan(run: &mut Run, sources: &[PathBuf], dest: &Path, mv: bool) -> Result<Vec<(PathBuf, Metadata)>> {
+fn plan(
+    run: &mut Run,
+    sources: &[PathBuf],
+    dest: &Path,
+    mv: bool,
+    packed: &Path,
+) -> Result<Vec<(PathBuf, Metadata)>> {
     let mut plan = Vec::new();
     for source in sources {
         let source = resolved(source)?;
-        let meta = std::fs::symlink_metadata(&source).map_err(|e| sys::io_err(e, &source))?;
+        let (meta, tree) = source_meta(&source, packed)?;
         if meta.is_dir() && dest.starts_with(&source) {
             let verb = if mv { "move" } else { "copy" };
             bail!("Cannot {verb} “{}” into itself", name_of(&source)?);
         }
-        let (bytes, files) = measure(&source);
+        let (bytes, files) = measure(&tree);
         run.total_bytes += bytes;
         run.total_files += files;
         plan.push((source, meta));
     }
     Ok(plan)
+}
+
+/// What `source` is, and the tree to measure. In a packed backup's mount
+/// under `packed`, a symlink in the listings above the versions' contents
+/// (`<remote>/tags/<tag>/latest`, at most four levels down) points to a
+/// version folder: it counts as that folder, still copied under its own
+/// name. Links inside a version are the backed up files' own and stay
+/// links.
+fn source_meta(source: &Path, packed: &Path) -> Result<(Metadata, PathBuf)> {
+    let meta = std::fs::symlink_metadata(source).map_err(|e| sys::io_err(e, source))?;
+    let listing = source.strip_prefix(packed).is_ok_and(|rest| rest.components().count() <= 4);
+    if meta.is_symlink() && listing {
+        let real = std::fs::canonicalize(source).map_err(|e| sys::io_err(e, source))?;
+        let real_meta = std::fs::metadata(&real).map_err(|e| sys::io_err(e, &real))?;
+        if real_meta.is_dir() {
+            return Ok((real_meta, real));
+        }
+    }
+    Ok((meta, source.to_owned()))
 }
 
 /// Puts `source` at `target`, settling a conflict first. Returns the path

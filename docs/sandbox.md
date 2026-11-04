@@ -1505,6 +1505,42 @@ $S run <checkout>/packages/isla-files/target/debug/isla-files drive due
 $S run <checkout>/packages/isla-files/target/debug/isla-files drive run <id>
 ```
 
+Packed backups run the real restic (from the sandbox's package,
+`ISLA_RESTIC`) on local repositories instead of the account's Drive:
+`ISLA_RESTIC_LOCAL=$DIR/restic` makes each account's repository
+`$DIR/restic/<account>`, and `start` writes a random test password to
+`$DIR/restic-password` (`ISLA_RESTIC_PASSWORD_FILE`), so Packed is offered.
+`--env ISLA_RESTIC_PASSWORD_FILE=` hides it (no password). A run, its
+prune and its dry run work as on the desk; look inside with restic itself:
+
+```bash
+mkdir -p "$DIR/Frames" && for i in $(seq 300); do head -c 2000 /dev/urandom >"$DIR/Frames/$i.png"; done
+$S qs ipc call isla openFilesAt "$DIR/Frames"    # then Back up, Packed
+RESTIC_REPOSITORY=$DIR/restic/gdrive-pessoal RESTIC_PASSWORD_FILE=$DIR/restic-password restic snapshots
+```
+
+FUSE does not mount inside the sandbox: its namespace maps only the
+user's uid, so the mount() fusermount3 makes is refused (EPERM) even with
+`/dev/fuse` and the setuid wrapper there, and the sandbox has neither
+(its `/dev` and `/run` are private) and runs with no_new_privs. `start`
+sets `ISLA_RESTIC_MOUNT_FAKE=1`: `drivePackedMount` then restores each
+tag's latest snapshot once into `$XDG_RUNTIME_DIR/isla/packed/<account>/tags/<tag>/latest`
+(beside empty `hosts`, `ids` and `snapshots`), the same paths a real
+mount shows, without the dated versions; the idle stop empties it. The
+repositories live outside the fake Drive, so the `Backup/Packed` folder
+(`"packed": true`) only shows once linked into it:
+
+```bash
+mkdir -p "$DIR/drive/remotes/gdrive-pessoal/Backup"
+ln -s "$DIR/restic/gdrive-pessoal" "$DIR/drive/remotes/gdrive-pessoal/Backup/Packed"
+```
+
+`waiting`, `locked`: start the sandbox with `--env ISLA_RESTIC=<script>`,
+a script that exits 0 for `cat config` and otherwise prints restic's
+`exit_error` line with code 11 ("repository is already locked") and exits
+11 (`packages/isla-files/tests/drive_packed.rs` has one); each `drive due`
+then tries again.
+
 The fake Drive's big files (the movies, the ISO) are sparse: never `cp`
 `$DIR/drive` without `--sparse=always`, or it writes gigabytes of zeros to
 the shared `/tmp`.

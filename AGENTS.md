@@ -59,7 +59,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/mail/`|Mail (`README.md`): its pieces, why IMAP and not the Gmail API, the notification rules, the store's contract, fake mode, trying it in the sandbox|
 |`docs/paseo.md`|Paseo's agents in the pill: the pieces, what shows where, the duplicate notifications, trying it in the sandbox|
 |`docs/wallpaper/`|Isla's wallpaper (`README.md`): moving wallpapers (shaders now; video and Wallpaper Engine later), the state contract, the pause signals and the security model|
-|`docs/drive/`|Google Drive in Isla Files (`README.md`): accounts as places, folder backups (Copy or Mirror) through rclone, the nightly timer, the decisions and the backup states|
+|`docs/drive/`|Google Drive in Isla Files (`README.md`): accounts as places, folder backups (Copy or Mirror through rclone, Packed through restic into one repository per account), the nightly timer, the decisions and the backup states|
 |`tools/calendar/`|the calendar scene driver, mock comparison report and motion traces|
 |`tools/unicode/`|`name_table.py`, the generator of the Unicode ranges `shell/services/text/names.js` drops and caps (QML has no `\p{...}`)|
 |`tools/audio/`|`fake-pw-cards.sh`, a stand-in for pw-dump and pw-cli's profile change, so the Settings app's sound cards show in the sandbox over a real host's graph (isla-system's scrubbed fixture) (`docs/sandbox.md`)|

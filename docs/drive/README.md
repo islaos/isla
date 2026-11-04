@@ -56,6 +56,27 @@ source of truth for every state below.
   "{source} is empty or missing, so nothing in Drive was changed", and a
   dry run that would remove files while copying and keeping none stops
   with `tooManyDeletes`.
+- **Packed** is a third mode, for folders of many small files (frames,
+  projects, code): restic packs them into one encrypted repository per
+  account (`Backup/Packed`), because Google accepts only about two new
+  files a second and a folder of 8000 frames would take hours as files.
+  In Drive the repository is opaque; Isla browses it through `restic
+  mount` (versions by date), previews from it with Quick Look, and
+  restores by copying out. Kept: 7 daily, 4 weekly, 12 monthly versions.
+  The repository password comes from a file the Home Manager option
+  `modules.isla.drive.resticPasswordFile` names (a SOPS secret); without
+  it Packed is not offered. Losing that password loses the backup.
+- A packed run that finds the repository locked runs `restic unlock`
+  once (stale locks only: a run killed, or cut off while it removed its
+  lock, would otherwise block every later one) and tries again; a lock a
+  live restic holds stays, and the run waits as `locked`. A prune that
+  fails leaves the run done, says why on its strip and is tried after the
+  next run. Nothing writes into `Backup/Packed` but restic: no drop, new
+  folder or Drive copy there, and no Mirror holding it.
+- A packed mount stops 10 minutes after its last use, never while a
+  restore copy runs from it or a file in it is open (the unmount answers
+  busy); Files starts it again as it shows a packed folder. Copying a
+  version's "Latest" restores the version it names, not restic's link.
 - Every run passes `--drive-stop-on-upload-limit`: Google's 750 GB a day
   per account ends the run with `uploadLimit`, retried 24 hours after it
   started.

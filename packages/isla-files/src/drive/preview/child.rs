@@ -70,20 +70,7 @@ pub fn start(bin: &OsStr, remote: &str) -> Result<Server, Failure> {
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
-    let parent = std::process::id() as libc::pid_t;
-    // SAFETY: prctl and getppid are async-signal-safe. The check catches a
-    // core that died before prctl took effect.
-    unsafe {
-        cmd.pre_exec(move || {
-            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM) != 0 {
-                return Err(io::Error::last_os_error());
-            }
-            if libc::getppid() != parent {
-                return Err(io::Error::from_raw_os_error(libc::ESRCH));
-            }
-            Ok(())
-        });
-    }
+    die_with_core(&mut cmd, libc::SIGTERM);
     let mut process = spawn_lasting(cmd).map_err(|e| Failure::Error(format!("cannot run rclone: {e}")))?;
     let lines = read_lines(process.stderr.take().expect("piped"));
     let mut server = Server { process, port: 0, token };
@@ -132,9 +119,27 @@ fn read_lines(stderr: impl Read + Send + 'static) -> mpsc::Receiver<String> {
 
 type Spawn = (Command, Sender<io::Result<Child>>);
 
+/// Makes `cmd`'s process get `signal` when the core dies.
+pub(in crate::drive) fn die_with_core(cmd: &mut Command, signal: libc::c_int) {
+    let parent = std::process::id() as libc::pid_t;
+    // SAFETY: prctl and getppid are async-signal-safe. The check catches a
+    // core that died before prctl took effect.
+    unsafe {
+        cmd.pre_exec(move || {
+            if libc::prctl(libc::PR_SET_PDEATHSIG, signal) != 0 {
+                return Err(io::Error::last_os_error());
+            }
+            if libc::getppid() != parent {
+                return Err(io::Error::from_raw_os_error(libc::ESRCH));
+            }
+            Ok(())
+        });
+    }
+}
+
 /// Spawns `cmd` from a thread that never ends: PR_SET_PDEATHSIG fires when
 /// the forking thread exits, and request threads exit right after replying.
-fn spawn_lasting(cmd: Command) -> io::Result<Child> {
+pub(in crate::drive) fn spawn_lasting(cmd: Command) -> io::Result<Child> {
     static KEEPER: LazyLock<Mutex<Sender<Spawn>>> = LazyLock::new(|| {
         let (tx, rx) = mpsc::channel::<Spawn>();
         std::thread::spawn(move || {

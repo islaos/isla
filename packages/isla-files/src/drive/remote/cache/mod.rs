@@ -99,6 +99,11 @@ pub fn known(path: &DrivePath) -> Option<(bool, i64, i64)> {
     Some((item.dir, item.size, item.mtime))
 }
 
+/// The kept copy of folder `dir`'s items, reading nothing.
+pub fn kept(dir: &DrivePath) -> Option<Vec<Item>> {
+    GLOBAL.store(&dir.remote).get(dir).map(|kept| kept.items)
+}
+
 fn cache_dir() -> PathBuf {
     std::env::var_os("XDG_CACHE_HOME")
         .map(PathBuf::from)

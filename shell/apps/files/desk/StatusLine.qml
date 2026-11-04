@@ -78,10 +78,11 @@ Item {
             keys: ["Enter"]
             text: status.driveFile ? "Preview" : "Open"
         }
+        // A packed backup is read only: copying out is how it is restored.
         KeyHint {
             visible: !status.desk.folder.isDrive
-            keys: status.desk.shelfOpen ? ["Ctrl", "Shift", "V"] : ["Ctrl", "A"]
-            text: status.desk.shelfOpen ? "Drop the shelf here" : "Select all"
+            keys: status.desk.folder.isPacked ? ["Ctrl", "C"] : (status.desk.shelfOpen ? ["Ctrl", "Shift", "V"] : ["Ctrl", "A"])
+            text: status.desk.folder.isPacked ? "Copy" : (status.desk.shelfOpen ? "Drop the shelf here" : "Select all")
         }
         KeyHint {
             visible: !status.desk.folder.isDrive

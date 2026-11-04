@@ -49,6 +49,18 @@ QtObject {
     // Why a Drive folder could not be listed: "signedOut", "offline", or
     // "" (listed, or rclone's own message in `error`).
     readonly property string driveError: isDrive && error.startsWith("drive:") ? error.slice(6) : ""
+    // A folder of an account's packed backups (its restic mount): local
+    // paths, read only; the account it belongs to.
+    readonly property bool isPacked: Files.drive.packed.isPacked(path)
+    readonly property string packedRemote: Files.drive.packed.remoteOf(path)
+
+    // The name a listing shows for an entry: an account's packed backups
+    // in Drive, Isla's backups and their versions under the mount.
+    function displayName(entry) {
+        if (entry.packed && isDrive)
+            return "Packed backups";
+        return isPacked ? Files.drive.packed.entryName(path, entry.name) : entry.name;
+    }
 
     // The backup badge an entry wears (Files.drive.badgeFor), or null: a
     // local folder that is backed up; in Drive, a backup's folder (its
@@ -243,7 +255,9 @@ QtObject {
 
     function refilter() {
         const keep = filter;
-        const next = keep ? ordered.filter(keep) : ordered;
+        let next = keep ? ordered.filter(keep) : ordered;
+        if (isPacked)
+            next = next.filter(e => Files.drive.packed.shows(path, e.name));
         // A new array resets the views (delegates, an open rename field),
         // so a reload that changed nothing keeps the old one.
         if (!same(entries, next))

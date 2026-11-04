@@ -93,15 +93,19 @@ Singleton {
 
     // The thumbnail to show for `entry` ("" while there is none), asking
     // the core for it the first time. Bind with `Files.thumbRevision` in
-    // the expression so it updates when it arrives.
+    // the expression so it updates when it arrives. Drive files and packed
+    // backups' get none: the core refuses them, and a refused path would
+    // fail the whole batch it went in.
     function thumbFor(entry, size) {
+        if (entry && driveBackups.isReadOnly(entry.path))
+            return "";
         return thumbnails.thumbFor(entry, size);
     }
 
     // Whether thumbFor's answer for `entry` is final ("" then means none
     // can be made).
     function thumbSettled(entry) {
-        return thumbnails.settled(entry);
+        return (!!entry && driveBackups.isReadOnly(entry.path)) || thumbnails.settled(entry);
     }
 
     function fileUrl(path) {

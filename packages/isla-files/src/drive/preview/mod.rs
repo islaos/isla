@@ -17,6 +17,8 @@ use serde_json::{Value, json};
 
 use fetch::Known;
 
+pub(super) use child::{die_with_core, spawn_lasting};
+
 use super::path::DrivePath;
 use super::rclone;
 use crate::proto::{Handled, Req};

@@ -1,5 +1,6 @@
 //! Tests for the copy, move and delete jobs: conflict policies, `resolve`
-//! from another thread, cancel, and what a copy preserves.
+//! from another thread, cancel, what a copy preserves, and a packed
+//! backup's `latest` link restored as its folder.
 
 use std::fs::File;
 use std::os::unix::fs::{MetadataExt, PermissionsExt};
@@ -11,7 +12,7 @@ use anyhow::Result;
 use serde_json::Value;
 
 use super::runner::{Outcome, run};
-use super::{Policy, Run, Sink, cancel, delete_paths, register, resolve, transfer};
+use super::{Policy, Run, Sink, cancel, delete_paths, register, resolve, transfer, transfer_in};
 
 fn quiet() -> Sink {
     Arc::new(|_| {})
@@ -175,4 +176,36 @@ fn delete_counts_files() {
     let out = sync(Policy::Ask, |run| delete_paths(run, &[r.join("src")]));
     assert_eq!(out.state, "done");
     assert!(!r.join("src").exists());
+}
+
+#[test]
+fn copies_a_packed_latest_link_as_its_folder() {
+    let root = tempfile::tempdir().unwrap();
+    let r = std::fs::canonicalize(root.path()).unwrap();
+    // A mount as `restic mount` lays it out, under `packed`.
+    let packed = r.join("packed");
+    let versions = packed.join("gdrive-pessoal/tags/isla-k3f9");
+    let version = versions.join("2026-11-03T14:05:22+01:00");
+    std::fs::create_dir_all(version.join("home/u/Videos")).unwrap();
+    std::fs::write(version.join("home/u/Videos/cut.txt"), "the cut").unwrap();
+    std::os::unix::fs::symlink("cut.txt", version.join("home/u/Videos/link")).unwrap();
+    std::os::unix::fs::symlink("2026-11-03T14:05:22+01:00", versions.join("latest")).unwrap();
+    std::fs::create_dir(r.join("dest")).unwrap();
+    let out = sync(Policy::Ask, |run| {
+        transfer_in(run, &[versions.join("latest")], &r.join("dest"), false, &packed)
+    });
+    assert_eq!(out.state, "done", "{}", out.error);
+    assert_eq!(out.results, vec![r.join("dest/latest").to_string_lossy()]);
+    let copied = r.join("dest/latest");
+    assert!(std::fs::symlink_metadata(&copied).unwrap().is_dir());
+    assert_eq!(std::fs::read_to_string(copied.join("home/u/Videos/cut.txt")).unwrap(), "the cut");
+    // The backed up files' own links stay links.
+    assert_eq!(std::fs::read_link(copied.join("home/u/Videos/link")).unwrap(), PathBuf::from("cut.txt"));
+    // Outside the mounts a link stays a link.
+    std::os::unix::fs::symlink("dest", r.join("elsewhere")).unwrap();
+    std::fs::create_dir(r.join("other")).unwrap();
+    let out =
+        sync(Policy::Ask, |run| transfer_in(run, &[r.join("elsewhere")], &r.join("other"), false, &packed));
+    assert_eq!(out.state, "done", "{}", out.error);
+    assert_eq!(std::fs::read_link(r.join("other/elsewhere")).unwrap(), PathBuf::from("dest"));
 }

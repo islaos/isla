@@ -92,7 +92,10 @@ pub fn handle(req: Req) -> Handled {
     match req.cmd.as_str() {
         "thumbs" => {
             let paths = match req.strs("paths").and_then(|paths| {
-                paths.iter().try_for_each(|path| crate::drive::refuse(path))?;
+                paths.iter().try_for_each(|path| {
+                    crate::drive::refuse(path)?;
+                    crate::drive::refuse_packed(path)
+                })?;
                 Ok(paths)
             }) {
                 Ok(paths) => paths,

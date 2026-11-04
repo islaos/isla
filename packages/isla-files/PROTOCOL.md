@@ -451,8 +451,8 @@ read with `rclone lsjson --stat`, which refuses a folder or a size past
 |---|---|---|
 | `driveUrl` | `path` (Drive file) | `{"url"}`; `http://127.0.0.1:<port>/<token>/<path, percent-encoded per segment>` |
 | `driveFetch` | `path` (Drive file) | `{"path"}`: the local copy; `error` `"drive:tooBig"` past 64 MiB (known before, or rclone stopped at it with exit 8) |
-| `driveMkdir` | `dir` (Drive path), `name` | `{"path"}` |
-| `driveCopy` | `sources` (local paths), `dest` (Drive path) | `{"job"}`; `rclone copy`, kind `driveCopy` |
+| `driveMkdir` | `dir` (Drive path), `name` | `{"path"}`; refuses a `dir` that is or sits inside `Backup/Packed` |
+| `driveCopy` | `sources` (local paths), `dest` (Drive path) | `{"job"}`; `rclone copy`, kind `driveCopy`; refuses a `dest` that is or sits inside `Backup/Packed` |
 | `driveConnect` | `label` | `{"remote"}`; sign in starts in the browser |
 | `driveReconnect` | `remote` | `{}`; sign in starts in the browser |
 | `driveConnectCancel` | `remote` | `{}` once that sign in ended and its last `driveConnect` event went out (at most 5 s) |
@@ -489,7 +489,7 @@ scheduled run; the island starts nothing itself.
 
 ```
 {"id": "k3f9", "source": "/home/u/Documents", "remote": "gdrive-pessoal",
- "dest": "Backup/desk/Documents", "mode": "copy" | "mirror",
+ "dest": "Backup/desk/Documents", "mode": "copy" | "mirror" | "packed",
  "daily": "03:00" | "", "created": 1700000000,
  "status": Status}
 ```
@@ -506,9 +506,10 @@ holds or sits inside another backup's `dest` on the same account or its
 ```
 {"state": "idle" | "running" | "waiting" | "done" | "failed",
  "reason": "" | "stopped" | "offline" | "uploadLimit" | "signedOut" |
-           "tooManyDeletes" | "error",
+           "tooManyDeletes" | "locked" | "error",
  "message": "", "manual": false, "started": 0, "finished": 0,
  "lastSuccess": 0, "retryAt": 0, "nextRun": 0, "wouldDelete": 0,
+ "lastPrune": 0,
  "stats": {"bytes", "totalBytes", "files", "totalFiles", "speed", "eta",
            "transferring": [{"name", "size", "bytes", "speed"}]},
  "result": {"copied", "deleted", "bytes"}}
@@ -536,3 +537,84 @@ as do over 50 removals in a scheduled run, with the count in
 `wouldDelete` before anything in Drive changes; a failed dry run ends it
 as that failure would. A stop (SIGTERM, SIGINT, also to the whole
 process group) ends it `idle` `stopped`.
+
+**Packed backups.** A third `mode`, `packed`, backs a folder up with
+restic into one repository per account, `rclone:<remote>:Backup/Packed`
+(shared by every packed backup and every machine of that account, so
+identical data is stored once): many files go up as a few packs of about
+16 MiB, so Google's limit of about two new files a second stops mattering.
+In Drive the repository holds restic's own files, not the folder's. Every
+restic call gets `RESTIC_REPOSITORY`, `RESTIC_PASSWORD_FILE` from
+`ISLA_RESTIC_PASSWORD_FILE`, `-o rclone.program=<rclone>` and `-o
+rclone.args="serve restic --stdio --drive-stop-on-upload-limit"`, and
+`/run/wrappers/bin` ahead on `PATH` (fusermount3). `ISLA_RESTIC` replaces
+the `restic` binary; `ISLA_RESTIC_LOCAL=<dir>` makes the repository the
+local folder `<dir>/<remote>` instead (tests and the sandbox). Without
+`ISLA_RESTIC_PASSWORD_FILE`, or with that file missing or empty,
+`driveBackups` answers `"packed": false` beside `backups` and
+`driveBackupSave` refuses `packed` ("Packed backups need a repository
+password"). A packed Backup's `dest` is always `Backup/Packed`; it never
+counts as overlapping another packed backup, while a copy or mirror
+`dest` may not be or sit inside `Backup/Packed`, and a mirror's may not
+hold it either (its sync would move the repository into `Older
+versions`), whether or not this machine has a packed backup ("Drive
+folder Backup/Packed holds the packed backups"; `driveMkdir` and
+`driveCopy` refuse it with the same error). Its snapshots carry the tag
+`isla-<id>` and `--host <hostname>`.
+
+A packed run (`isla-files drive run`, same lock, state file and stop as
+the others) refuses an empty or missing source like a Mirror, runs
+`restic init` when `restic cat config` says the repository does not
+exist (holding `$XDG_STATE_HOME/isla/drive/.packed-<remote>.lock` and
+asking again under it, so two first runs on one account make one), then
+`restic backup <source> --tag isla-<id> --host <hostname>
+--json --exclude-caches`. Its `status` lines become `stats` (`bytes_done`,
+`total_bytes`, `files_done`, `total_files`, `seconds_remaining` as `eta`,
+`speed` from bytes over time, `current_files` as `transferring` with
+`size` and `bytes` 0), its `summary` the `result` (`copied` =
+`files_new` + `files_changed`, `deleted` 0, `bytes` = `data_added`).
+After a run that ends `done`, when the state's `lastPrune` is over 7 days
+old, it runs `restic forget --tag isla-<id> --host <hostname>
+--keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune` and sets
+`lastPrune`; a failed prune leaves the run `done`, `lastPrune` as it was
+(tried again after the next run) and `message` "Old versions were not
+removed (<why>); this is tried again after the next backup.". When
+`backup` or `forget` finds the repository locked, the run runs `restic
+unlock` once (it removes only stale locks: over 30 minutes old, or of a
+process gone from this machine; never `--remove-all`) and tries once
+more. Failures classify as for rclone, plus: a wrong password `failed`
+`error` "The packed backup's password does not open its repository";
+"repository is already locked" after that retry `waiting` reason
+`locked`, retried by `due`.
+`driveBackupPlan` on a packed backup runs `restic backup --dry-run --json`
+and answers `copy` (`files_new` + `files_changed`), `copyBytes`
+(`data_added`), `delete` 0, `unchanged` (`files_unmodified`), `deletes`
+[], `dest`.
+
+Packed backups are browsed through `restic mount`:
+
+| cmd | args | result |
+|---|---|---|
+| `drivePackedMount` | `remote` | `{"path"}`: the mount point, `$XDG_RUNTIME_DIR/isla/packed/<remote>` |
+
+The first call for an account starts `restic mount <path>` (its
+`snapshots`, `tags`, `hosts`, `ids` folders; under `tags/isla-<id>/` one
+folder per snapshot, named by its time, and `latest`) and waits up to 20 s
+for "Now serving the repository"; later calls answer at once. The island
+calls it as a Desk starts showing a path under the mount (and before
+reloading one), then every 60 s while it shows it. A `copy` or `move`
+with sources under a mount holds it while it runs, and its end counts as
+a call. 10 minutes after the last call the core unmounts it with
+`fusermount3 -u` and stops restic (SIGINT); when that unmount answers
+busy (a file in it is open, in a player say) the mount stays and counts
+as called then. At start it unmounts what an earlier core left there
+(`fusermount3 -u -z`). Files under a mount point are local paths for
+every other command: `list`, `stat`, `readText`, Quick Look and `copy` to
+a local folder (that is how a packed backup is restored) work as on any
+read only folder, except that `copy` takes a symlink in the listings
+above the versions' contents (`<remote>/tags/isla-<id>/latest`, at most
+four levels under the mounts) as the version folder it names, copied
+under its own name; `thumbs` refuses them (a thumbnail would read the
+file over the network), and the island asks for none there. In a Drive listing, the folder that is an account's
+repository (`Backup/Packed` with restic's `config` inside) adds
+`"packed": true`.

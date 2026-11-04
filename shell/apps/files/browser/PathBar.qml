@@ -32,8 +32,8 @@ Item {
             ];
         if (path === "")
             return [];
-        if (desk.folder.isDrive)
-            return DrivePaths.crumbs(path, desk.folder.driveLabel, FileIcons.gdrive);
+        if (desk.folder.isDrive || desk.folder.isPacked)
+            return desk.folder.isPacked ? Files.drive.packed.crumbs(path, Files.drive.labelOf(desk.folder.packedRemote), FileIcons.gdrive) : DrivePaths.crumbs(path, desk.folder.driveLabel, FileIcons.gdrive);
         const home = Files.home;
         let base, rest;
         if (path === home || path.startsWith(home + "/")) {
@@ -208,7 +208,7 @@ Item {
 
                             anchors.fill: parent
                             keys: ["isla-files"]
-                            enabled: !bar.desk.folder.isVirtual || crumb.modelData.path.startsWith("/") || DrivePaths.isDrive(crumb.modelData.path)
+                            enabled: (!bar.desk.folder.isVirtual || crumb.modelData.path.startsWith("/") || DrivePaths.isDrive(crumb.modelData.path)) && !Files.drive.packed.isPacked(crumb.modelData.path)
                             onDropped: drag => {
                                 bar.desk.dnd.dropOn(crumb.modelData.path);
                                 drag.accept();

@@ -31,3 +31,5 @@ use tree::{name_of, remove_tree};
 use registry::register;
 #[cfg(test)]
 use runner::{Outcome, Sink, run};
+#[cfg(test)]
+use transfer::transfer_in;

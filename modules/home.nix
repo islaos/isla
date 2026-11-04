@@ -622,6 +622,10 @@ in
     # Clipboard and privacy shows whether the Nix option keeps copies.
     ++ lib.optional cfg.clipboardPersist "ISLA_CLIP_PERSIST=1"
     ++ lib.optional cfg.polkit.enable "ISLA_POLKIT=1"
+    # Isla Files' Packed backups and their browsing (modules/drive.nix).
+    ++ lib.optional (
+      cfg.drive.resticPasswordFile != null
+    ) "ISLA_RESTIC_PASSWORD_FILE=${cfg.drive.resticPasswordFile}"
     # The NixOS card's Switch (nixos.switchCommand), quoted for systemd so
     # a command with arguments stays one variable; % is a specifier there.
     ++

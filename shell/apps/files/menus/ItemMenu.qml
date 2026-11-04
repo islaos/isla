@@ -51,15 +51,13 @@ QtObject {
     }
 
     function propertiesItem(one, shortcut) {
-        const item = {
+        return {
             "text": "Properties",
             "glyph": FileIcons.info,
             "enabled": one !== null,
+            "shortcut": shortcut,
             "action": () => root.desk.showProperties(one)
         };
-        if (shortcut)
-            item.shortcut = shortcut;
-        return item;
     }
 
     function pickItems(entries) {
@@ -98,16 +96,16 @@ QtObject {
         ];
     }
 
+    // A packed backup's files only copy out (Files.drive.isReadOnly).
     function fileItems(entries) {
         const paths = entries.map(e => e.path);
         const files = entries.filter(e => !e.dir);
         const one = entries.length === 1 ? entries[0] : null;
+        const edits = !paths.some(p => Files.drive.isReadOnly(p));
         const items = [];
         items.push(...openItems(one, files, items));
-        items.push(...archiveItems(entries, files, paths));
-        items.push(...clipItems(one, files, paths));
-        items.push(...desk.menus.driveMenu.items(entries));
-        items.push(...editItems(one, paths));
+        items.push(...archiveItems(entries, files, paths), ...clipItems(one, files, paths, edits));
+        items.push(...desk.menus.driveMenu.items(entries), ...editItems(one, paths, edits));
         return items;
     }
 
@@ -177,7 +175,7 @@ QtObject {
 
     // Archives: unpack (all selected are archives) and pack anything.
     function archiveItems(entries, files, paths) {
-        const unpack = files.length === entries.length && files.every(e => e.kind === "archive");
+        const unpack = files.length === entries.length && files.every(e => e.kind === "archive" && !Files.drive.isReadOnly(e.path));
         const write = desk.ops.canWrite();
         const list = unpack || write ? [separator()] : [];
         if (unpack)
@@ -212,7 +210,7 @@ QtObject {
         return list;
     }
 
-    function clipItems(one, files, paths) {
+    function clipItems(one, files, paths, edits) {
         const list = [separator(),
             {
                 "text": "Copy",
@@ -224,10 +222,11 @@ QtObject {
                 "text": "Cut",
                 "glyph": FileIcons.cut,
                 "shortcut": "Ctrl X",
+                "enabled": edits,
                 "action": () => root.desk.ops.copySelection(true)
             }
         ];
-        if (one && one.dir && Files.clip.paths.length)
+        if (one && one.dir && Files.clip.paths.length && edits)
             list.push({
                 "text": "Paste into folder",
                 "glyph": FileIcons.paste,
@@ -252,22 +251,24 @@ QtObject {
         return list;
     }
 
-    function editItems(one, paths) {
+    function editItems(one, paths, edits) {
         const list = [separator()];
-        if (one)
+        if (one && edits)
             list.push({
                 "text": "Rename",
                 "glyph": FileIcons.rename,
                 "shortcut": "F2",
                 "action": () => root.desk.rename.start()
             });
-        list.push({
-            "text": "Move to Trash",
-            "glyph": FileIcons.trash,
-            "shortcut": "Del",
-            "danger": true,
-            "action": () => root.desk.ops.trash(paths)
-        }, separator(), propertiesItem(one, "Alt Enter"));
+        if (edits)
+            list.push({
+                "text": "Move to Trash",
+                "glyph": FileIcons.trash,
+                "shortcut": "Del",
+                "danger": true,
+                "action": () => root.desk.ops.trash(paths)
+            }, separator());
+        list.push(propertiesItem(one, "Alt Enter"));
         return list;
     }
 }

@@ -20,9 +20,9 @@ QtObject {
     signal finished
 
     // Renames the only selected entry, else the one under the cursor; not
-    // in the Trash or in Drive.
+    // in the Trash, in Drive or in a packed backup.
     function start() {
-        if (folder.isTrash || folder.isDrive)
+        if (folder.isTrash || Files.drive.isReadOnly(folder.path))
             return;
         const entries = selection.entries();
         const e = entries.length === 1 ? entries[0] : folder.entries[selection.current];

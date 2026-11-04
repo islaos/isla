@@ -422,12 +422,18 @@ Isla Files' Google Drive (`docs/drive/README.md`).
 |Reconnect|signing in again to an account that is signed out; on the account place and on each folder strip it holds back|
 |signed out|an account whose access Google ended (a password change, access removed): "{label} is signed out", "Not backed up since {date}: {label} is signed out"; the files in Drive are safe|
 |Back up, Back up now|the verb, two words: setting a folder up to go to Drive ("Back up {folder}"), and running it now|
-|Backup|the noun, one word: a folder's setup (account, folder in Drive, Copy or Mirror, when) and the `Backup` folder in Drive where this computer's backups land|
+|Backup|the noun, one word: a folder's setup (account, folder in Drive, Copy, Mirror or Packed, when) and the `Backup` folder in Drive where this computer's backups land|
 |Copy|the backup mode that only adds and updates: nothing in Drive is ever removed. Also "Copy to Google Drive", the one time copy of a selection|
 |Mirror|the backup mode that makes the folder in Drive match the folder, removing what the folder no longer has (after showing the dry run); never "sync"|
 |Older versions|the Drive folder beside the backups where replaced and removed files are kept, one dated folder per run ("Keep removed files in Older versions/{date}")|
+|Packed|the third backup mode, for folders of many small files: restic packs the folder into one encrypted repository per account. Its card says "Best for folders with many small files. Fast to back up; in Drive it is one encrypted archive, so browse and restore it here in Isla."; off without a password, "Needs a repository password (modules.isla.drive.resticPasswordFile)"; what it keeps, "Kept: last 7 days, 4 weeks, 12 months". Its strip shows "{label}, packed" where the others show their folder in Drive, and its last result "N new or changed"|
+|Packed backups|the Drive folder `Backup/Packed` as listed (its dim line: its backups' folder names), and the path bar's crumb "Packed" ({label} > Packed > {folder} > {version})|
+|version|one snapshot of a packed backup: "Latest", or its time ("Nov 3 2026, 14:05"); never "snapshot"|
+|Browse versions|on a packed backup's strip, menu and done toast, where the others say "Show in Drive"; "Opening the packed backups…", "Could not open the packed backups: {why}"|
+|Restore|getting files back from a packed backup: Copy (Ctrl C) out of a version and paste them into a folder; never "extract" or "download"|
 |Backed up to {label}|the folder's green strip and badge after a run that ended well; "Backing up to {label}" while one runs|
 |waits for the internet, continues {time}|a backup that waits: offline, or Google's daily upload limit (750 GB a day per account)|
+|Waiting for another backup to finish|a packed backup whose repository another backup (another machine's, or a prune) holds; tip "{folder}: waiting for another backup to finish"|
 
 ## Relative time
 

@@ -28,7 +28,7 @@ QtObject {
             return;
         // No app opens a Drive file: Enter previews it.
         if (e.dir && !folder.isTrash)
-            history.navigate(e.path);
+            enterDir(e);
         else if (folder.isDrive)
             previewAt(i);
         else if (folder.isTrash)
@@ -37,6 +37,15 @@ QtObject {
             ops.extract([e.path], "smart");
         else
             openPaths([e.path]);
+    }
+
+    // An account's packed backups (`packed` in a Drive listing) open
+    // through their mount, at the backups.
+    function enterDir(e) {
+        if (e.packed && folder.isDrive)
+            history.navigatePacked(folder.driveRemote, mount => mount + "/tags");
+        else
+            history.navigate(e.path);
     }
 
     // The selection, or the entry under the cursor when none.
@@ -62,7 +71,7 @@ QtObject {
         if (folder.isDrive) {
             const dir = entries.find(e => e.dir);
             if (dir)
-                history.navigate(dir.path);
+                enterDir(dir);
             else
                 previewSelection();
             return;
@@ -79,9 +88,10 @@ QtObject {
     }
 
     // Archives Enter and double-click unpack instead of handing them to
-    // another app (Open with still does that).
+    // another app (Open with still does that); in a packed backup, which
+    // takes no writes, an app opens them.
     function isArchive(e) {
-        return !e.dir && /\.(zip|7z|rar|tar|tgz|tbz2?|txz|tzst|gz|bz2|xz|zst)$/i.test(e.name);
+        return !e.dir && !folder.isPacked && /\.(zip|7z|rar|tar|tgz|tbz2?|txz|tzst|gz|bz2|xz|zst)$/i.test(e.name);
     }
 
     function openPaths(paths, app) {

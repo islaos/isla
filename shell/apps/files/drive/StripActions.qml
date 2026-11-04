@@ -1,4 +1,4 @@
-// The buttons on a backup strip: Stop, Back up now, Show in Drive, Reconnect, Review, the way back, and the backup's menu.
+// The buttons on a backup strip: Stop, Back up now, Show in Drive or Browse versions, Reconnect, Review, the way back, and the menu.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
@@ -41,11 +41,16 @@ Row {
         glyph: FileIcons.cloudUp
         onClicked: actions.strip.desk.overlays.backUpNow(actions.backup)
     }
+    // A packed backup has no folder in Drive: its versions open here.
     DeskButton {
+        id: whereButton
+
+        readonly property bool packed: actions.backup !== null && actions.backup.mode === "packed"
+
         visible: actions.local && actions.status.state === "done"
-        text: "Show in Drive"
-        glyph: FileIcons.gdrive
-        onClicked: actions.strip.desk.navigate(Words.drivePath(actions.backup.remote, actions.backup.dest))
+        text: whereButton.packed ? "Browse versions" : "Show in Drive"
+        glyph: whereButton.packed ? FileIcons.restore : FileIcons.gdrive
+        onClicked: whereButton.packed ? actions.strip.desk.menus.driveMenu.browse(actions.backup) : actions.strip.desk.navigate(Words.drivePath(actions.backup.remote, actions.backup.dest))
     }
     DeskButton {
         visible: !actions.local

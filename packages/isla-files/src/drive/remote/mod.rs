@@ -33,6 +33,7 @@ pub fn handle(req: Req) -> Handled {
         }),
         "driveCopy" => req.spawn(|r| {
             let dest = DrivePath::parse(&r.str("dest")?)?;
+            copy::refuse_repository(&dest)?;
             Ok(json!({ "job": copy::start(sources(r)?, dest) }))
         }),
         "driveConnect" => req.spawn(|r| connect::connect(&r.str("label")?)),

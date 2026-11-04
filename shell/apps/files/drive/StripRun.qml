@@ -85,6 +85,8 @@ Column {
             id: file
 
             required property var modelData
+            // restic names the files it reads without their sizes: no bar.
+            readonly property bool sized: modelData.size > 0
 
             width: run.width
             height: 20
@@ -100,10 +102,10 @@ Column {
             Small {
                 anchors.left: mark.right
                 anchors.leftMargin: 10
-                anchors.right: track.left
-                anchors.rightMargin: 16
+                anchors.right: file.sized ? track.left : parent.right
+                anchors.rightMargin: file.sized ? 16 : 0
                 anchors.verticalCenter: parent.verticalCenter
-                text: file.modelData.name
+                text: Files.tilde(file.modelData.name)
                 elide: Text.ElideMiddle
                 color: Theme.ink
             }
@@ -113,6 +115,7 @@ Column {
                 anchors.right: size.left
                 anchors.rightMargin: 12
                 anchors.verticalCenter: parent.verticalCenter
+                visible: file.sized
                 width: 140
                 height: 5
                 radius: 2.5
@@ -130,6 +133,7 @@ Column {
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
+                visible: file.sized
                 width: 64
                 horizontalAlignment: Text.AlignRight
                 text: Files.formatSize(file.modelData.size || 0)

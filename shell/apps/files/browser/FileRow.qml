@@ -27,11 +27,13 @@ Item {
     readonly property bool current: desk.selection.current === index
     readonly property bool renaming: desk.rename.path === entry.path
     readonly property var badge: folder.backupBadge(entry)
-    readonly property string note: folder.isDrive ? driveNote() : (folder.isVirtual ? Files.tilde(folder.isTrash ? Files.parentOf(entry.origin || "") : entry.parent) : "")
+    readonly property string note: folder.isDrive ? driveNote() : (folder.isPacked ? Files.tilde(Files.drive.packed.sourceNote(folder.path, entry.name)) : (folder.isVirtual ? Files.tilde(folder.isTrash ? Files.parentOf(entry.origin || "") : entry.parent) : ""))
 
     function driveNote() {
         if (entry.olderVersions)
             return "Removed and replaced files, by date";
+        if (entry.packed)
+            return Files.drive.backups.filter(b => b.mode === "packed" && b.remote === folder.driveRemote).map(b => Files.baseName(b.source)).join(", ");
         const backup = entry.backup;
         if (!backup)
             return "";
@@ -72,7 +74,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, parent.width - icon.width - 36 - row.view.sizeWidth - row.view.dateWidth - (where.visible ? 60 : 0) - (mark.visible ? mark.width + 8 : 0))
             visible: !row.renaming
-            text: row.entry.name
+            text: row.folder.displayName(row.entry)
             elide: Text.ElideMiddle
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
@@ -183,7 +185,7 @@ Item {
 
         anchors.fill: parent
         keys: ["isla-files"]
-        enabled: row.entry.dir && !row.folder.isTrash && row.desk.dnd.paths.indexOf(row.entry.path) < 0
+        enabled: row.entry.dir && !row.entry.packed && !row.folder.isTrash && !row.folder.isPacked && row.desk.dnd.paths.indexOf(row.entry.path) < 0
         onDropped: drag => {
             row.desk.dnd.dropOn(row.entry.path);
             drag.accept();

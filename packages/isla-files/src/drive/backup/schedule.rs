@@ -40,15 +40,16 @@ pub fn next_run<Tz: TimeZone>(daily: &str, now: &DateTime<Tz>) -> i64 {
     if point > now.timestamp() { point } else { at(&now.timezone(), today + Duration::days(1), time) }
 }
 
-/// Whether `drive due` runs the backup now: it waits for the internet,
-/// its `retryAt` passed, or its daily time passed since its last start
-/// (or since it was made, for one never run). A failure only the user
-/// fixes (signed out, too many deletes) waits for them; a run waiting
-/// for Google's limit waits for its `retryAt`.
+/// Whether `drive due` runs the backup now: it waits for the internet or
+/// for a packed repository another restic locked, its `retryAt` passed,
+/// or its daily time passed since its last start (or since it was made,
+/// for one never run). A failure only the user fixes (signed out, too
+/// many deletes) waits for them; a run waiting for Google's limit waits
+/// for its `retryAt`.
 pub fn is_due<Tz: TimeZone>(backup: &Backup, status: &Status, now: &DateTime<Tz>) -> bool {
     match (status.state.as_str(), status.reason.as_str()) {
         ("running", _) => return false,
-        ("waiting", "offline") => return true,
+        ("waiting", "offline" | "locked") => return true,
         ("failed", "signedOut" | "tooManyDeletes") => return false,
         _ => {}
     }

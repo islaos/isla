@@ -4,12 +4,13 @@
 #
 # It shells out for what a native decoder would not earn its keep for:
 # video thumbnails (ffmpeg), PDF thumbnails (pdftoppm), the Wayland
-# clipboard (wl-copy), scanner discovery (avahi-browse) and Google Drive
-# (rclone; ISLA_RCLONE replaces it). Those come with the package;
-# systemd-run (launching apps in their own scope, and backup runs) is the
-# system's. The thumbnail tools parse untrusted files, so they run in
-# bubblewrap (also on its PATH), jailed by isla-files itself
-# (src/thumbs/sandbox/).
+# clipboard (wl-copy), scanner discovery (avahi-browse), Google Drive
+# (rclone; ISLA_RCLONE replaces it) and its Packed backups (restic;
+# ISLA_RESTIC replaces it). Those come with the package; systemd-run
+# (launching apps in their own scope, and backup runs) and fusermount3
+# (restic's mounts, /run/wrappers/bin) are the system's. The thumbnail
+# tools parse untrusted files, so they run in bubblewrap (also on its
+# PATH), jailed by isla-files itself (src/thumbs/sandbox/).
 #
 # It also ships the desktop integration (bus/): the xdg-desktop-portal
 # FileChooser backend `isla.portal`, D-Bus activation files for it and for
@@ -27,6 +28,7 @@
   wl-clipboard,
   avahi,
   rclone,
+  restic,
 }:
 
 rustPlatform.buildRustPackage {
@@ -51,6 +53,8 @@ rustPlatform.buildRustPackage {
   ];
   # Extract and compress (src/fs/jobs/archive/) link libarchive.
   buildInputs = [ libarchive ];
+  # The packed backups' tests run the real restic on local repositories.
+  nativeCheckInputs = [ restic ];
 
   postInstall = ''
     wrapProgram $out/bin/isla-files \
@@ -62,6 +66,7 @@ rustPlatform.buildRustPackage {
           wl-clipboard
           avahi
           rclone
+          restic
         ]
       }
 

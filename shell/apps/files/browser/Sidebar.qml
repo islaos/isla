@@ -116,14 +116,14 @@ Rectangle {
         }
     }
 
-    // An account stays lit in any of its folders.
+    // An account stays lit in any of its folders and its packed backups.
     function isCurrent(place) {
         if (place.kind === "scanner")
             return desk.scanning;
         if (place.kind === "connect" || desk.scanning || desk.searching)
             return false;
         if (place.kind === "cloud")
-            return desk.folder.isDrive && desk.folder.driveRemote === place.device;
+            return (desk.folder.isDrive && desk.folder.driveRemote === place.device) || desk.folder.packedRemote === place.device;
         return pathOf(place) === desk.folder.path;
     }
 

@@ -70,6 +70,10 @@ make_sandbox_dir() {
     "$sandbox/drive" "$(resolve python3)" "$fakes_dir/drive/fake_rclone.py" >"$sandbox/fake-rclone"
   chmod 700 "$sandbox/fake-rclone"
   "$sandbox/fake-rclone" ctl reset
+  # Packed backups (write_env): restic's repositories are local folders,
+  # $DIR/restic/<account>, with a random test password of their own.
+  mkdir -m 700 "$sandbox/restic"
+  (umask 077 && head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n' >"$sandbox/restic-password")
 }
 
 # The sandbox environment, NUL separated, on stdout.
@@ -123,6 +127,13 @@ write_env() {
   # $DIR/fake-rclone): two fake accounts in $DIR/drive, seeded at start,
   # never the host's rclone.conf or Google. Before the caller's ISLA_*.
   printf '%s\0' "ISLA_RCLONE=$dir/fake-rclone" "ISLA_FAKE_DRIVE=$dir/drive"
+  # Packed backups run the real restic on local repositories in
+  # $DIR/restic (never the account's Drive), with the test password in
+  # $DIR/restic-password; FUSE cannot mount in the namespace, so the
+  # core restores the latest snapshots where it would mount
+  # (ISLA_RESTIC_MOUNT_FAKE; docs/sandbox.md, "Google Drive").
+  printf '%s\0' "ISLA_RESTIC=$(resolve restic)" "ISLA_RESTIC_LOCAL=$dir/restic" \
+    "ISLA_RESTIC_PASSWORD_FILE=$dir/restic-password" "ISLA_RESTIC_MOUNT_FAKE=1"
   while IFS= read -r -d '' k; do
     if [[ $k == ISLA_* && $k != ISLA_SANDBOX* && $k != ISLA_QS=* ]]; then
       printf '%s\0' "$k"

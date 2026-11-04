@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// Setting up or changing a folder's backup: the account, the folder in Drive, Copy or Mirror, and when.
+// Setting up or changing a folder's backup: the account, the folder in Drive, Copy, Mirror or Packed, and when.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.drive
@@ -13,8 +13,10 @@ import "../../core/drive-words.js" as Words
 // then run once); edit(backup) changes one. Turning Mirror on shows the
 // dry run first (`mirror`); Change picks the folder in Drive (`picker`).
 // A new backup left on the default folder sends no `dest`, so the core
-// picks one no other backup uses. Saving stays in the sheet until the
-// core answers, and its error shows here.
+// picks one no other backup uses; Packed has no folder to pick (its
+// `dest` is always the account's repository) and never shows the dry run.
+// Saving stays in the sheet until the core answers, and its error shows
+// here.
 Sheet {
     id: sheet
 
@@ -32,6 +34,7 @@ Sheet {
     property string mode: "copy"
     property string daily: "03:00"
     property string wasMode: ""
+    readonly property string packedDest: "Backup/Packed"
     // `du` of the folder: {size, files}, or null while measuring.
     property var size: null
     // Whether `dest` already exists in the account: true, false, or null.
@@ -109,13 +112,24 @@ Sheet {
         });
     }
 
+    // A backup leaving Packed gets a folder of its own again (Packed's
+    // `dest` is the account's repository).
+    function choose(next) {
+        if (next !== "packed" && dest === packedDest) {
+            dest = Files.drive.defaultDest(source);
+            picked = true;
+            look();
+        }
+        mode = next;
+    }
+
     function submit() {
         if (remote === "" || saving)
             return;
         const draft = {
             "source": source,
             "remote": remote,
-            "dest": backupId || picked ? dest : "",
+            "dest": mode === "packed" ? packedDest : (backupId || picked ? dest : ""),
             "mode": mode,
             "daily": daily
         };
@@ -150,7 +164,9 @@ Sheet {
         open = true;
     }
 
-    cardWidth: 560
+    // Wide enough for the three Keep cards side by side on the smallest
+    // Desk (884 wide): each about 250, its words in three or four lines.
+    cardWidth: 800
     onDismissed: open = false
     onAccepted: submit()
 
@@ -189,10 +205,12 @@ Sheet {
     }
 
     FieldLabel {
+        visible: sheet.mode !== "packed"
         text: "Folder in Drive"
     }
     DestBox {
         width: parent.width
+        visible: sheet.mode !== "packed"
         dest: sheet.dest
         note: sheet.exists === null ? "" : (sheet.exists ? "Already in " : "New in ") + sheet.label
         changeable: sheet.remote !== ""
@@ -202,24 +220,11 @@ Sheet {
     FieldLabel {
         text: "Keep"
     }
-    Row {
+    ModeRow {
         width: parent.width
-        spacing: 10
-
-        ModeCard {
-            width: (parent.width - 10) / 2
-            title: "Copy"
-            body: "Adds new and changed files. Nothing in Drive is ever removed, even after you delete it here."
-            selected: sheet.mode === "copy"
-            onClicked: sheet.mode = "copy"
-        }
-        ModeCard {
-            width: (parent.width - 10) / 2
-            title: "Mirror"
-            body: "Drive keeps exactly what is in " + sheet.name + ". Files you delete here are removed from Drive too."
-            selected: sheet.mode === "mirror"
-            onClicked: sheet.mode = "mirror"
-        }
+        mode: sheet.mode
+        name: sheet.name
+        onChosen: next => sheet.choose(next)
     }
 
     FieldLabel {

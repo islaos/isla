@@ -1,14 +1,16 @@
 //! `list` on a Drive path: one level of `rclone lsjson`, kept by the
-//! listing cache, as Entries with the backups' destinations and their
-//! `Older versions` folders marked when answering (never kept).
+//! listing cache, as Entries with the backups' destinations, their
+//! `Older versions` folders and the account's packed repository marked
+//! when answering (never kept).
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use super::super::config::{self, Backup};
+use super::super::config::{self, Backup, Mode};
 use super::super::path::DrivePath;
 use super::super::rclone::Failure;
+use super::super::restic::REPOSITORY_DIR;
 use super::cache;
 use crate::entry::{kind_of, mime_of};
 
@@ -34,6 +36,7 @@ pub fn list(path: &str, hidden: bool) -> Result<Value> {
     let config = config::load();
     let mut entries = entries(&dir, &listed.items, hidden);
     annotate(&mut entries, &dir, &config.backups);
+    mark_packed(&mut entries, &dir, &has_config);
     let (free, total) = super::about::space(&dir.remote);
     let mut reply = json!({
         "path": dir.to_string(), "entries": entries, "free": free, "total": total, "writable": true,
@@ -108,12 +111,12 @@ fn entry(dir: &DrivePath, item: &Item) -> Value {
     })
 }
 
-/// Marks the folders in `dir` that are a backup's destination, and the
-/// `Older versions` folder beside destinations.
+/// Marks the folders in `dir` that are a Copy or Mirror's destination,
+/// and the `Older versions` folder beside destinations.
 pub(super) fn annotate(entries: &mut [Value], dir: &DrivePath, backups: &[Backup]) {
     let ours: Vec<(DrivePath, &Backup)> = backups
         .iter()
-        .filter(|b| b.remote == dir.remote)
+        .filter(|b| b.remote == dir.remote && b.mode != Mode::Packed)
         .map(|b| (DrivePath::new(&b.remote, &b.dest), b))
         .collect();
     for entry in entries.iter_mut().filter(|e| e["dir"] == true) {
@@ -126,4 +129,27 @@ pub(super) fn annotate(entries: &mut [Value], dir: &DrivePath, backups: &[Backup
             entry["olderVersions"] = true.into();
         }
     }
+}
+
+/// Marks `Backup/Packed` in `dir` as the account's packed repository
+/// (`"packed": true`) when `holds_config` finds restic's `config` in it.
+pub(super) fn mark_packed(entries: &mut [Value], dir: &DrivePath, holds_config: &dyn Fn(&DrivePath) -> bool) {
+    let repository = DrivePath::new(&dir.remote, REPOSITORY_DIR);
+    if repository.parent() != *dir {
+        return;
+    }
+    let name = repository.name();
+    let found = entries.iter_mut().find(|e| e["dir"] == true && e["name"] == name);
+    if let Some(entry) = found
+        && holds_config(&repository)
+    {
+        entry["packed"] = true.into();
+    }
+}
+
+/// Whether the repository folder holds restic's `config`: from its kept
+/// listing, else one `lsjson` (only ever while listing its parent).
+fn has_config(repository: &DrivePath) -> bool {
+    let items = cache::kept(repository).or_else(|| read(repository).ok());
+    items.is_some_and(|items| items.iter().any(|item| item.name == "config" && !item.dir))
 }

@@ -1,6 +1,7 @@
 //! Why an rclone command failed: its error text classified into the
 //! reasons the island shows (signed out, offline, upload limit, too many
-//! deletes, a copy past `--max-transfer`) or else rclone's own message.
+//! deletes, a copy past `--max-transfer`, a restic repository another
+//! restic holds) or else rclone's own message.
 
 use std::fmt;
 
@@ -11,6 +12,8 @@ pub enum Failure {
     UploadLimit,
     TooManyDeletes,
     TooBig,
+    /// restic: "repository is already locked".
+    Locked,
     Error(String),
 }
 
@@ -23,6 +26,7 @@ impl Failure {
             Failure::UploadLimit => "uploadLimit",
             Failure::TooManyDeletes => "tooManyDeletes",
             Failure::TooBig => "tooBig",
+            Failure::Locked => "locked",
             Failure::Error(_) => "error",
         }
     }

@@ -14,7 +14,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
 
 pub use failure::{Failure, classify};
-pub use log::{LogLine, Stats};
+pub use log::{LogLine, Stats, Transfer};
 
 /// The flags every copy or sync passes so its progress can be read.
 pub const PROGRESS_FLAGS: &[&str] =

@@ -21,6 +21,10 @@ Scope {
     readonly property var accounts: places.filter(p => p.kind === "cloud")
     // The remote whose sign in is waiting on the browser, or "".
     property string connecting: ""
+    // Whether Packed can be chosen: the core has the repository password.
+    property bool packedAvailable: false
+    // Packed backups' mounts and their paths (core/DrivePacked.qml).
+    readonly property alias packed: drivePacked
     // This computer's name, for the default folder in Drive.
     property string hostname: ""
     // driveCopy jobs started here: id -> {dest, after}.
@@ -32,8 +36,10 @@ Scope {
 
     function refresh() {
         core.request("driveBackups", {}, (ok, result) => {
-            if (ok)
+            if (ok) {
+                drive.packedAvailable = result.packed === true;
                 drive.take(result.backups || []);
+            }
         });
     }
 
@@ -58,8 +64,30 @@ Scope {
         return backups.find(b => b.source === localPath) || null;
     }
 
+    // The copy or mirror backup filling the Drive folder `drivePath` (a
+    // packed one fills no folder of its own).
     function backupForDest(drivePath) {
-        return backups.find(b => Words.drivePath(b.remote, b.dest) === drivePath) || null;
+        return backups.find(b => b.mode !== "packed" && Words.drivePath(b.remote, b.dest) === drivePath) || null;
+    }
+
+    // `callback(ok, mountPathOrError)`, once `remote`'s packed backups
+    // are mounted.
+    function mountPacked(remote, callback) {
+        drivePacked.mount(remote, callback);
+    }
+
+    function packedPathFor(backup) {
+        return drivePacked.pathFor(backup);
+    }
+
+    function backupForTag(name) {
+        return drivePacked.backupForTag(name);
+    }
+
+    // Drive folders and packed backups take no local edits (rename,
+    // trash, delete, paste, new folder).
+    function isReadOnly(path) {
+        return String(path).startsWith("drive:") || drivePacked.isPacked(path);
     }
 
     // null, or {state, reason, glyph, color, tip, progress} for the folder
@@ -232,5 +260,12 @@ Scope {
         path: "/proc/sys/kernel/hostname"
         printErrors: false
         onLoaded: drive.hostname = text().trim()
+    }
+
+    DrivePacked {
+        id: drivePacked
+
+        core: drive.core
+        backups: drive.backups
     }
 }

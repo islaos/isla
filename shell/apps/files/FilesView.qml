@@ -73,6 +73,7 @@ Activity {
             view.scanning = false;
         }
         onPropertiesWanted: entry => view.showProperties(entry)
+        onToast: text => view.toast(text)
     }
     readonly property DeskRename rename: DeskRename {
         folder: view.folder

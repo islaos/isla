@@ -67,7 +67,9 @@ Item {
 
     function stopBackingUp(backup) {
         const name = Files.baseName(backup.source);
-        confirm.ask("Stop backing up " + name + "?", "Nothing in Drive changes: " + backup.dest + " stays in " + Files.drive.labelOf(backup.remote) + ".", "Stop backing up", () => Files.drive.remove(backup.id), backup.source);
+        const label = Files.drive.labelOf(backup.remote);
+        const kept = backup.mode === "packed" ? "its versions stay in " + label + "'s packed backups." : backup.dest + " stays in " + label + ".";
+        confirm.ask("Stop backing up " + name + "?", "Nothing in Drive changes: " + kept, "Stop backing up", () => Files.drive.remove(backup.id), backup.source);
     }
 
     // Copies `paths` once to the Drive folder `dest`, or to one picked
@@ -92,9 +94,10 @@ Item {
             if (!overlays.desk.shown)
                 return;
             const label = Files.drive.labelOf(backup.remote);
+            const packed = backup.mode === "packed";
             overlays.toast(Files.baseName(backup.source) + " backed up to " + label, {
-                "text": "Show in Drive",
-                "run": () => overlays.desk.navigate(Words.drivePath(backup.remote, backup.dest))
+                "text": packed ? "Browse versions" : "Show in Drive",
+                "run": () => packed ? overlays.desk.menus.driveMenu.browse(backup) : overlays.desk.navigate(Words.drivePath(backup.remote, backup.dest))
             });
         }
 

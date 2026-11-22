@@ -135,7 +135,7 @@ cmd_fake() {
   steam)
     shift
     case ${1:-} in
-    we | empty | fill | fresh | items | add | clips)
+    we | empty | fill | fresh | items | add | clips | running)
       [ -d "$sandbox/steam" ] || die "no fake Steam library: start the sandbox with --with-system-fakes"
       in_sandbox python3 "$fakes_dir/steam/library.py" "$sandbox" "$@"
       ;;

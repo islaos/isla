@@ -93,6 +93,11 @@ fn tool(owned: Option<&str>, over: Option<&str>) -> String {
     }
 }
 
+/// Whether the helper runs inside an isla-sandbox.
+pub fn owned() -> bool {
+    owned_dir(std::env::var("ISLA_SANDBOX_OWNED").ok().as_deref()).is_some()
+}
+
 /// The sandbox's directory, without a trailing slash; None outside one.
 fn owned_dir(owned: Option<&str>) -> Option<&str> {
     owned.map(|d| d.trim_end_matches('/')).filter(|d| !d.is_empty())

@@ -6,9 +6,9 @@
 mod fd;
 mod item;
 mod project;
-mod roots;
+pub(crate) mod roots;
 pub mod targets;
-mod vdf;
+pub(crate) mod vdf;
 
 #[cfg(test)]
 mod fuzz;
@@ -97,7 +97,7 @@ fn stamp(items: &[Value]) -> String {
 
 /// `ok`, `unmounted` (the path does not exist) or `unreadable` (it cannot
 /// be read, or lies outside the sandbox when in one).
-fn state(path: &Path) -> &'static str {
+pub(crate) fn state(path: &Path) -> &'static str {
     if !sandbox::path_allowed(path) {
         return "unreadable";
     }

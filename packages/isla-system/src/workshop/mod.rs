@@ -3,14 +3,14 @@
 //! items Steam already downloaded. PROTOCOL.md, "Workshop".
 
 mod image;
-mod library;
+pub(crate) mod library;
 mod net;
 mod params;
 mod search;
 mod text;
 mod thumbs;
 mod url;
-mod watch;
+pub(crate) mod watch;
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicU64;

@@ -5,6 +5,7 @@ import QtQuick
 import qs.appearance
 import qs.apps.settings.pages.about
 import qs.apps.settings.pages.features
+import qs.apps.settings.pages.games
 import qs.apps.settings.pages.island
 import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
@@ -36,6 +37,7 @@ QtObject {
             sound: sound,
             displays: displays,
             power: power,
+            games: games,
             location: location,
             appearance: appearance,
             wallpaper: wallpaper,
@@ -87,6 +89,11 @@ QtObject {
 
     readonly property Component power: Component {
         PowerPage {
+            view: pages.host
+        }
+    }
+    readonly property Component games: Component {
+        GamesPage {
             view: pages.host
         }
     }

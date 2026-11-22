@@ -24,6 +24,10 @@ library.py DIR clips DEST     the three clean clips (mp4, webm, mkv) copied
                               into DEST, a folder under DIR: the safe way
                               to get test videos (the items' tree is
                               hostile, see library_cases.py)
+library.py DIR running default|one|none
+                              the running games Settings > Games shows
+                              (games.py: the fake games, built with the
+                              library)
 """
 
 import json
@@ -34,6 +38,7 @@ import subprocess
 import stat
 import sys
 
+import games
 from art import draw
 from library_cases import DEFAULT, encode, project
 
@@ -191,6 +196,7 @@ def build(p, ffmpeg):
     vdf(p, True)
     clips(p, ffmpeg)
     fill(p)
+    games.build(p, write)
 
 
 def clip_source(p):
@@ -233,6 +239,7 @@ VERBS = {
     "items": (r"\d+", True, lambda p, a: items(p, int(a[0]))),
     "add": ("", True, lambda p, a: print(json.dumps({"added": add(p)}))),
     "clips": (r"/\S+", False, lambda p, a: copy_clips(p, a[0])),
+    "running": ("default|one|none", False, lambda p, a: games.running(p, a[0], write)),
 }
 
 

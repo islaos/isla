@@ -460,6 +460,19 @@ project.json a symlink or a FIFO, a missing file, a sparse 1.1 GiB
 `.mp4`, an `.exe`, a FIFO and a folder named `.mp4`; plus `notanid`, a 21
 digit dir and `readme.txt`, which listing skips.
 
+For Settings > Games, `$DIR/steam/steamapps` also holds the appmanifests
+and folders of four fake games (`sandbox/fakes/steam/games.py`): Cities:
+Skylines II (a Unity exe through Proton, its crash handler and redist
+beside it), Baldur's Gate 3 (several exes), Factorio (a native ELF at
+`bin/x64/factorio`) and Hades, plus Proton 9.0 and Steam Linux Runtime 3.0,
+which the library skips. Inside a sandbox isla-system never scans the
+host's processes: the running games come from
+`$DIR/games-running.json` (`ISLA_GAMES_RUNNING`), read every 2 s while the
+page watches. `$S fake steam running default` (Cities: Skylines II with the
+overlay loaded, Baldur's Gate 3 without it, "restart the game to apply"),
+`one` or `none` rewrites it. Settings > Games writes MangoHud's files
+under the sandbox's own `$DIR/config/MangoHud`, never the host's.
+
 > **Warning: the fake library is hostile on purpose.** It holds a symlink
 > to a device, two FIFOs (a read blocks forever), a 1.1 GiB sparse file
 > and links out of their items. Never `cp`, `cat`, hash or read

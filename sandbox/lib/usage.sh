@@ -99,6 +99,8 @@ Commands:
                          mode NAME|stats (NAME: ok, error, redirect, html,
                          lie, huge, giant), fake steam filter off|on, fake
                          steam delay trend 3, fake steam throttle 2|off,
+                         fake steam running default|one|none (Settings >
+                         Games' running games),
                          fake switch fail, fake switch next units (how
                          the card's Switch ends), fake capture add Discord, fake
                          camera open Zoom; docs/sandbox.md

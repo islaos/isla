@@ -29,13 +29,14 @@ Workshop codes (Wallhaven and Workshop below) and the pairing results below.
 The helper is organised by area (`src/bluez/`, `src/polkit/`,
 `src/login.rs`, `src/locked.rs`, `src/sleep.rs`, `src/power.rs`,
 `src/gamemode.rs`, `src/camera/`, `src/sampler/`, `src/tailscale/`,
-`src/wallhaven/`, `src/workshop/`, `src/switch/`, `src/audio/`; `src/web/`
-holds what Wallhaven and the Workshop share: the curl runner, the id map,
-the keyring calls and the thumbnail queue). Each area handles its own
+`src/wallhaven/`, `src/workshop/`, `src/games/`, `src/switch/`, `src/audio/`;
+`src/web/` holds what Wallhaven and the Workshop share: the curl runner,
+the id map, the keyring calls and the thumbnail queue). Each area handles its own
 commands. Every call to a service runs on its own thread, so stdin is
 never blocked; the sampler (System sampler below), Tailscale, Wallhaven
-and the Workshop (each behind its own fence), the switch listener and the
-sound cards need no system bus and run inside a sandbox too.
+and the Workshop (each behind its own fence), Games (fenced like the
+Workshop), the switch listener and the sound cards need no system bus and
+run inside a sandbox too.
 
 ## Bluetooth
 
@@ -1009,6 +1010,188 @@ sent, so a change while the shell lists again is never missed. Stopping
 writes to the pipe and returns at once, never waiting for the thread
 (which may be walking a slow drive): the thread ends at its next poll or
 between two folders, and sends nothing after it.
+
+## Games
+
+Settings > Games: one frame rate limit for every Steam game, per game
+exceptions, and MangoHud's in-game overlay. MangoHud (0.8.4) does the
+work: the host sets `MANGOHUD=1` in Steam's environment, so every game
+loads its Vulkan layer; the helper only writes MangoHud's config files.
+MangoHud reads only the most specific file it finds, no merging
+(`wine-<exe>.conf` for a Wine game, `<exe>.conf` for a native one, beats
+`MangoHud.conf`), so every file carries the whole overlay plus its own
+limit; it watches the file it uses with inotify, so a change reaches a
+running game live. Nothing runs until a request; at rest no thread is
+left.
+
+**Sandbox fence:** the config home is `$XDG_CONFIG_HOME`, else
+`$HOME/.config`; inside an isla-sandbox only one under the sandbox's
+directory (the sandbox sets its own), else `gamesSettings` and `gamesSet`
+answer `failed`. The Steam root is the Workshop's (`ISLA_STEAM_ROOT`
+only inside a sandbox, under it; else `gamesLibrary` answers `steam:
+false`). Running games: outside a sandbox `/proc`; inside one never the
+machine's processes, only the JSON file `ISLA_GAMES_RUNNING` names under
+the sandbox's directory (a list of R below, re-read every 2 s while
+watched; `sandbox/fakes/steam/games.py`), else `gamesWatch` answers
+`watching: false` and sends no event.
+
+### Requests
+
+```
+{"id": 1, "cmd": "gamesSettings"}            reply {"settings": S}
+{"id": 2, "cmd": "gamesSet", "settings": S}
+    reply {"settings": S, "files": ["MangoHud.conf", "wine-Cities2.conf"],
+           "removed": ["wine-Old.conf"], "backedUp": ["MangoHud.conf.bak"]}
+    error invalid (the message names the field) | failed
+{"id": 3, "cmd": "gamesLibrary"}             reply {"steam": true, "games": [G], "truncated": false}
+{"id": 4, "cmd": "gamesWatch", "on": true}   reply {"watching": true}
+    then at once and after every change: {"event": "gamesRunning", "games": [R]}
+{"id": 5, "cmd": "gamesWatch", "on": false}  reply {"watching": false}
+```
+
+Each request runs on its own thread; `gamesSet`s are applied one at a
+time, in the order they came.
+
+### Settings
+
+`$XDG_CONFIG_HOME/isla/games.json` (else `~/.config/isla/games.json`),
+the helper's own:
+
+```
+S = {"limit": 60, "method": "early",
+     "overlay": {"shown": true, "preset": "detailed", "position": "top-left"},
+     "exceptions": [{"appid": "949230", "name": "Cities: Skylines II",
+                     "exe": "Cities2", "wine": true, "limit": 0}]}
+```
+
+- `limit`: an integer 0 to 1000, 0 = no limit. `method`: `early`
+  (smoother frametimes) or `late` (lower latency).
+- `overlay.shown`: false writes `no_display` (the limiter still works;
+  Right Shift+F12 shows it). `overlay.preset`: `fps`, `compact` or
+  `detailed`. `overlay.position`: `top-left`, `top-right`, `bottom-left`
+  or `bottom-right`.
+- `exceptions`: at most 64. `appid`: 1 to 20 digits, or "" (not a Steam
+  game). `name`: 1 to 120 characters, no control or bidirectional
+  characters. `exe`: 1 to 64 characters, no `/`, `\` or control
+  character, not starting with `.`; for `wine: true` without `.exe`
+  (MangoHud's `Cities2.exe` is `wine-Cities2.conf`). `limit`: 0 to 1000,
+  0 = no limit. No two exceptions may write the same file (so unique by
+  `exe` and `wine`), and none `MangoHud.conf` (a native exe `MangoHud`).
+- `gamesSet` takes every field (an integer `limit`, not `60.0`); the first
+  bad one answers `invalid`, its message starting with the field's path
+  (`limit:`, `overlay.preset:`, `exceptions[2].exe:`).
+- `gamesSettings` answers the defaults when the file is missing, and also
+  when it does not hold valid settings (logged): limit 0, method early,
+  shown, detailed, top-left, no exceptions.
+
+### MangoHud's files
+
+`gamesSet` writes games.json, then in `<config home>/MangoHud/`
+`MangoHud.conf` (the global limit) and one file per exception
+(`wine-<exe>.conf` when `wine`, else `<exe>.conf`, with its own limit),
+each atomically: a fresh `.<name>.isla-tmp` (O_EXCL, O_NOFOLLOW) synced,
+then renamed over the file (MangoHud's watch follows the rename). Each
+file:
+
+```
+# Written by Isla (Settings > Games); replaced on every change.
+horizontal=0
+hud_compact=0
+fps=1
+frametime=1
+frame_timing=1
+cpu_stats=1
+...                  (all 18 overlay keys, below, each 0 or 1)
+throttling_status=1
+position=top-left
+fps_limit=60,0       (fps_limit=0 for no limit)
+fps_limit_method=early
+toggle_hud=Shift_R+F12
+toggle_fps_limit=Shift_L+F1
+no_display           (only when not shown)
+```
+
+- The overlay keys, in this order: `horizontal`, `hud_compact`, `fps`,
+  `frametime`, `frame_timing`, `cpu_stats`, `cpu_temp`, `cpu_power`,
+  `cpu_mhz`, `core_load`, `gpu_stats`, `gpu_temp`, `gpu_core_clock`,
+  `gpu_mem_clock`, `gpu_power`, `vram`, `ram`, `throttling_status`. Every
+  preset writes all of them, so the ones MangoHud shows unasked (`fps`,
+  `frametime`, `frame_timing`, `cpu_stats`, `gpu_stats`; overlay_params.cpp)
+  are always explicit. On: `fps` fps and frametime; `compact` horizontal,
+  hud_compact, fps, frametime, cpu_stats, cpu_temp, gpu_stats, gpu_temp,
+  ram, vram; `detailed` (the bottleneck view) fps, frametime, frame_timing
+  (the graph), cpu_stats, cpu_temp, cpu_power, cpu_mhz, core_load,
+  gpu_stats, gpu_temp, gpu_core_clock, gpu_mem_clock, gpu_power, vram,
+  ram, throttling_status.
+- `fps_limit=L,0`: Left Shift+F1 toggles the cap off and on in game.
+- A file whose first line is exactly the header is Isla's: one no longer
+  wanted is deleted (`removed`). Nothing else in the folder is touched.
+- A target that is a regular file without the header (hand-written) is
+  renamed to `<name>.bak` first (`backedUp`), unless a `.bak` exists:
+  then the old `.bak` is kept and the file replaced. A symlink (Home
+  Manager's old store link) is replaced by the rename, never followed.
+- `failed` (with the error) when a write fails; files already written
+  stay.
+
+### Library
+
+```
+G = {"appid": "949230", "name": "Cities: Skylines II",
+     "dir": "/srv/games-ssd/SteamLibrary/steamapps/common/Cities Skylines II",
+     "exes": [{"exe": "Cities2", "wine": true}]}
+```
+
+- The libraries are the Workshop's (`libraryfolders.vdf`, see Library
+  above); each `ok` one's `steamapps/appmanifest_*.acf` gives `appid`
+  (digits), `name` (else the folder) and `installdir` (one plain name) ->
+  `<library>/steamapps/common/<installdir>`. One entry per appid, the
+  first library's. Steam's tools are left out: names starting `Proton`,
+  `Steam Linux Runtime`, `Steamworks Common Redistributables`,
+  `Steamworks Shared`, and appid 228980.
+- `exes`: at most 8 files under `dir` to depth 2 (a file in `dir` is
+  depth 0), symlinks never followed, at most 4000 entries looked at:
+  `*.exe` in any case (`wine: true`, `exe` without `.exe`) and native ELF
+  executables (an exec bit and ELF's magic, not `*.so`/`*.so.*`;
+  `wine: false`, `exe` the file name). Left out: crash handlers (names
+  containing `crashhandler` or `crashreport`), `UnityCrashHandler*`,
+  `crashpad*`, `unins*`, `*redist*`, `dxsetup*`, `vc_redist*`, the folders
+  `_CommonRedist` and `Redist`, and names an exception could not use.
+  Order: a depth 0 exe beside a `<stem>_Data` folder (Unity) first, then
+  depth 0, then by size (largest first), then by name; one per (`exe`,
+  `wine`).
+- Sorted by name (case folded, then as is), at most 2000 (`truncated`).
+
+### Running games
+
+```
+R = {"appid": "949230", "name": "Cities: Skylines II", "exe": "Cities2",
+     "wine": true, "pid": 246526, "mangohud": true}
+```
+
+- While on, `/proc` every 2 s; off, no thread. Steam starts each game
+  under a `reaper` (comm) whose arguments hold `SteamLaunch` and
+  `AppId=<digits>`. Among its descendants (the ppid map of
+  `/proc/*/stat`) the game is the Wine process (exe ending in
+  `wine-preloader`/`wine64-preloader`, or comm ending in `.exe`) with the
+  largest RSS whose name is not a helper (Wine's and Steam's own:
+  steam.exe, explorer.exe, services.exe, winedevice.exe, plugplay.exe,
+  svchost.exe, rpcss.exe, tabtip.exe, xalia.exe, conhost.exe,
+  wineboot.exe, start.exe, crashpad*, UnityCrashHandler*,
+  CrashReportClient.exe, and MangoHud's blacklist, launchers included);
+  without one, the native descendant with the largest RSS whose
+  `/proc/<pid>/exe` lies in the game's folder.
+- `exe`: a Wine process's name as MangoHud derives it: comm when it ends
+  in `.exe` (any case), else the first cmdline argument with a `/` or `\`
+  before its last character (its basename) or ending in `.exe`; without
+  the extension. A long name (comm keeps 15 bytes) comes from the
+  cmdline whole. Native: the exe's file name.
+- `name`: the appmanifest's (the manifests are read again only when an
+  unknown appid starts), else `exe`. `mangohud`: the process maps a
+  `libMangoHud*` library; false means "restart the game to apply".
+- Sorted by pid. The event comes once after the reply, then only when
+  the list changed. `gamesWatch` again restarts the watch (and its first
+  event); `on: false` stops it at once, never waiting for the thread,
+  which sends nothing after.
 
 ## NixOS switch
 

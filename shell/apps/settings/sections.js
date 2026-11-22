@@ -11,6 +11,7 @@ const groups = [
         { id: "sound", title: "Sound", glyph: "volumeHigh", control: "sound" },
         { id: "displays", title: "Displays", glyph: "monitor", control: "display" },
         { id: "power", title: "Power", glyph: "power", control: "power" },
+        { id: "games", title: "Games", glyph: "gamepad" },
         { id: "location", title: "Location", glyph: "mapMarker" }
     ] },
     { title: "Look", items: [

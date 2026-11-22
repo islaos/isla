@@ -115,14 +115,16 @@ write_env() {
   printf '%s\0' "ISLA_GSR=$fakes_dir/fake-gsr.sh" "ISLA_FAKE_GSR_FFMPEG=$(command -v ffmpeg)" \
     "ISLA_FAKE_GSR_LIBVA=${ISLA_SANDBOX_LIBVA:-}"
   # Tailscale reads the fake tailscaled (fakes/tailscaled.py), Wallhaven
-  # the fake site (fakes/wallhaven.py) and the Workshop the fake Steam
-  # (fakes/steam/: its Web API and previews, its library tree under $DIR)
-  # with the fakes; without them isla-system finds no socket or Steam root
-  # inside the sandbox and never falls back to the host's tailscaled,
-  # wallhaven.cc, Steam or Steam folder.
+  # the fake site (fakes/wallhaven.py), the Workshop and Settings > Games
+  # the fake Steam (fakes/steam/: its Web API and previews, its library
+  # tree under $DIR, the running games fixture) with the fakes; without
+  # them isla-system finds no socket, Steam root or fixture inside the
+  # sandbox and never falls back to the host's tailscaled, wallhaven.cc,
+  # Steam, Steam folder or processes.
   [ "$start_with_fakes" = 0 ] ||
     printf '%s\0' "ISLA_TAILSCALE_SOCKET=$dir/r/tailscaled.sock" "ISLA_WALLHAVEN_SOCKET=$dir/r/wallhaven.sock" \
-      "ISLA_STEAM_SOCKET=$dir/r/steam.sock" "ISLA_STEAM_ROOT=$dir/steam"
+      "ISLA_STEAM_SOCKET=$dir/r/steam.sock" "ISLA_STEAM_ROOT=$dir/steam" \
+      "ISLA_GAMES_RUNNING=$dir/games-running.json"
   # Isla Files' Google Drive runs the fake rclone (tools/drive/, through
   # $DIR/fake-rclone): two fake accounts in $DIR/drive, seeded at start,
   # never the host's rclone.conf or Google. Before the caller's ISLA_*.

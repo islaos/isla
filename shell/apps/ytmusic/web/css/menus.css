@@ -1,0 +1,108 @@
+/*
+ * Menus, dialogs, suggestions, tooltips and toasts: the island's overlay surface, rounded, with soft rows.
+ *
+ * Every popup YouTube Music opens (a row's "more" menu, the account
+ * menu, the search suggestions, the share and add-to-playlist dialogs)
+ * sits on the overlay color with the island's large radius and shadow,
+ * its rows lighting up like the guide's. Tooltips are the island's
+ * inverse tip; toasts a raised pill above the player bar.
+ */
+
+tp-yt-iron-dropdown #contentWrapper > *,
+ytmusic-menu-popup-renderer,
+ytmusic-multi-page-menu-renderer,
+tp-yt-paper-listbox,
+ytmusic-popup-container tp-yt-paper-dialog,
+tp-yt-paper-dialog {
+  background: var(--isla-overlay) !important;
+  color: var(--isla-ink) !important;
+  border: 0 !important;
+  border-radius: var(--isla-radius-card) !important;
+  box-shadow: 0 16px 40px var(--isla-shadow) !important;
+}
+
+ytmusic-menu-popup-renderer,
+ytmusic-multi-page-menu-renderer {
+  padding: 6px !important;
+  box-sizing: border-box;
+}
+
+:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer, ytmusic-menu-service-item-download-renderer, ytd-compact-link-renderer, ytmusic-compact-link-renderer) :is(tp-yt-paper-item, a, #endpoint) {
+  border-radius: 10px !important;
+  min-height: 36px !important;
+  color: var(--isla-ink) !important;
+}
+
+:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer, ytmusic-menu-service-item-download-renderer, ytd-compact-link-renderer, ytmusic-compact-link-renderer):hover :is(tp-yt-paper-item, a, #endpoint) {
+  background: var(--isla-fill) !important;
+}
+
+:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer) :is(.text, yt-formatted-string) {
+  font-size: 14px !important;
+  color: var(--isla-ink) !important;
+}
+
+:is(ytmusic-menu-navigation-item-renderer, ytmusic-menu-service-item-renderer, ytmusic-toggle-menu-service-item-renderer) yt-icon {
+  color: var(--isla-ink-dim) !important;
+}
+
+ytmusic-menu-popup-renderer tp-yt-paper-item:focus-visible,
+ytmusic-multi-page-menu-renderer :focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+/* The account menu's header and its sections' lines. */
+ytmusic-multi-page-menu-renderer #header,
+ytmusic-multi-page-menu-renderer yt-multi-page-menu-section-renderer {
+  border-color: var(--isla-line) !important;
+}
+
+/* The search suggestions under the field. */
+ytmusic-search-suggestions-section {
+  background: transparent !important;
+  border-color: var(--isla-line) !important;
+}
+
+ytmusic-search-suggestion:hover,
+ytmusic-search-suggestion[selected] {
+  background: var(--isla-fill) !important;
+}
+
+/* Dialogs over the scrim. */
+iron-overlay-backdrop {
+  --iron-overlay-backdrop-background-color: var(--isla-scrim) !important;
+  --iron-overlay-backdrop-opacity: 1 !important;
+}
+
+tp-yt-paper-dialog :is(h2, .title, yt-formatted-string.title) {
+  color: var(--isla-ink) !important;
+}
+
+tp-yt-paper-dialog :is(input, textarea, tp-yt-paper-input) {
+  color: var(--isla-ink) !important;
+  caret-color: var(--isla-accent);
+}
+
+/* Tooltips: the island's inverse tip. */
+tp-yt-paper-tooltip #tooltip,
+tp-yt-paper-tooltip .tp-yt-paper-tooltip[id="tooltip"] {
+  background: var(--isla-tip) !important;
+  color: var(--isla-tip-ink) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+
+/* Toasts: a raised pill above the player bar. */
+tp-yt-paper-toast,
+ytmusic-notification-action-renderer,
+ytmusic-notification-text-renderer {
+  background: var(--isla-raised-high) !important;
+  color: var(--isla-ink) !important;
+  border-radius: 14px !important;
+}
+
+tp-yt-paper-toast {
+  bottom: calc(var(--isla-bar-space) + var(--isla-gap)) !important;
+  box-shadow: 0 12px 32px var(--isla-shadow) !important;
+}

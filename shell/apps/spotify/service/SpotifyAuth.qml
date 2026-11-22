@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.state
 
 // Sign-in is Authorization Code with PKCE through setup/spotify_auth.py,
 // which also refreshes tokens and is the only writer of the token file
@@ -46,7 +47,10 @@ Scope {
         : clientId === "" ? "unconfigured"
         : authorizing ? "authorizing"
         : token && token.refresh_token ? "ready" : "signedOut"
-    readonly property bool ready: authState === "ready"
+    // Island settings' Spotify switch: off, Isla's Spotify is not ready,
+    // so nothing polls or plays, and SpotifyApi sends nothing.
+    readonly property bool enabled: IslaState.spotifyEnabled
+    readonly property bool ready: enabled && authState === "ready"
 
     onAuthStateChanged: {
         if (authState === "ready" && _lastState === "authorizing")

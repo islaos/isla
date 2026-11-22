@@ -211,15 +211,15 @@ Scope {
         // WhatsApp Web on the focused monitor. Loaded on first open and
         // kept alive afterwards, so chats stay loaded between toggles.
         function toggleWhatsApp(): void {
-            IslaState.toggleWhatsApp();
+            IslaState.toggleWebApp("whatsapp");
         }
 
         function openWhatsApp(): void {
-            IslaState.openWhatsApp();
+            IslaState.openWebApp("whatsapp");
         }
 
         function closeWhatsApp(): void {
-            IslaState.closeWhatsApp();
+            IslaState.closeWebApp("whatsapp");
         }
 
         // Opens a WhatsApp link (whatsapp://send?phone=, wa.me, a group
@@ -231,17 +231,17 @@ Scope {
 
         // Stops the background WhatsApp page until the next open.
         function quitWhatsApp(): void {
-            IslaState.quitWhatsApp();
+            IslaState.quitWebApp("whatsapp");
         }
 
         // Slack (the web client) on the focused monitor. Bound to Super+A.
         // Loaded on first open and kept running afterwards, like WhatsApp.
         function toggleSlack(): void {
-            IslaState.toggleSlack();
+            IslaState.toggleWebApp("slack");
         }
 
         function openSlack(): void {
-            IslaState.openSlack();
+            IslaState.openWebApp("slack");
         }
 
         // Opens a Slack link (slack://channel?team=&id=, a workspace's
@@ -252,12 +252,12 @@ Scope {
         }
 
         function closeSlack(): void {
-            IslaState.closeSlack();
+            IslaState.closeWebApp("slack");
         }
 
         // Stops the background Slack page until the next open.
         function quitSlack(): void {
-            IslaState.quitSlack();
+            IslaState.quitWebApp("slack");
         }
 
         // Discord (its web app) on the focused monitor. Bound to Super+G.

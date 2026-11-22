@@ -166,10 +166,11 @@ Scope {
     // Plays what a link names (see links.js): a track or an episode alone,
     // an album, playlist, artist or show as the context. Returns "playing"
     // (the next open shows the player, not the saved place), "signed-out"
-    // (nothing played) or "unsupported".
+    // (nothing played) or "unsupported" (also while Spotify is off in
+    // Island settings, so isla-open sends the link to the browser).
     function openUri(link) {
         const uri = Links.uriOf(link);
-        if (uri === "")
+        if (uri === "" || !auth.enabled)
             return "unsupported";
         if (!ready)
             return "signed-out";

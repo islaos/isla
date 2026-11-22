@@ -15,6 +15,7 @@ import qs.apps.telegram
 import qs.apps.viewer
 import qs.apps.web.pick
 import qs.apps.whatsapp
+import qs.apps.ytmusic
 import qs.control
 import qs.glances.meeting
 import qs.launcher
@@ -88,9 +89,7 @@ PanelWindow {
     }
 
     // A log line on whether this island animates at its monitor's rate.
-    FrameRateCheck {
-        screenName: win.screenName
-    }
+    FrameRateCheck { screenName: win.screenName }
 
     // The panel takes the keys itself (its hub navigation).
     onCurrentChanged: {
@@ -232,7 +231,7 @@ PanelWindow {
                 // wanted), volume, microphone and brightness OSDs 40, the
                 // panel, glance cards and the screens (notifications,
                 // settings, Control center) 50, notification banner 90, Spotify, the web apps,
-                // Files, Calendar, Settings and Isla Viewer 95 (never open together), launcher and
+                // Files, Calendar, Mail, Settings and Isla Viewer 95 (never open together), launcher and
                 // screen share picker 100 (the picker closes the launcher),
                 // the Annotate toolbar 104, the session countdown 105 and
                 // the Bluetooth pairing card 110 (over anything open).
@@ -265,9 +264,7 @@ PanelWindow {
                 }
 
                 // Edit mode's chips row (48) while the deck edits.
-                GlanceEditor {
-                    deck: deck
-                }
+                GlanceEditor { deck: deck }
 
                 NotificationsView {
                     deck: deck
@@ -324,6 +321,9 @@ PanelWindow {
                     output: win.modelData
                     picker: pick.tray
                 }
+
+                // YouTube Music, opened from IPC (isla-ytmusic toggle, Super+Y).
+                YouTubeMusicView { output: win.modelData }
 
                 // Isla Files, opened from IPC (toggleFiles, Super+E).
                 FilesView {

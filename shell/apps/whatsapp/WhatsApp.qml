@@ -45,7 +45,7 @@ WebApp {
         if (m)
             IslaState.setWhatsappFolded(m[1] === "1");
         else if (message === "isla:quit")
-            IslaState.quitWhatsApp();
+            IslaState.quitWebApp("whatsapp");
     }
     // WhatsApp keeps the total of unread chats in the title, "(3)
     // WhatsApp"; the island's WhatsApp button badges it.
@@ -54,8 +54,8 @@ WebApp {
         IslaState.whatsappUnread = m ? Number(m[1]) : 0;
     }
     onStopped: IslaState.whatsappUnread = 0
-    onOpenRequested: IslaState.openWhatsApp()
-    onCloseRequested: IslaState.closeWhatsApp()
+    onOpenRequested: IslaState.openWebApp("whatsapp")
+    onCloseRequested: IslaState.closeWebApp("whatsapp")
 
     // Opens a link (see WhatsAppLinks.webUrlOf) in the view, shown on the
     // focused monitor. False, with nothing opened, for a link it has no
@@ -70,7 +70,7 @@ WebApp {
             else
                 startUrl = target;
         }
-        IslaState.openWhatsApp();
+        IslaState.openWebApp("whatsapp");
         return true;
     }
 }

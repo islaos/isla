@@ -52,7 +52,7 @@ GlanceDef {
                 glyph: LiveStyle.reply,
                 run: (deck, e) => {
                     SlackCalls.action("decline");
-                    IslaState.openSlack(deck.screenName);
+                    IslaState.openWebApp("slack", deck.screenName);
                 }
             }
         ];

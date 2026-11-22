@@ -31,6 +31,7 @@ copy_logins() {
   copy_in "$user_data/isla/slack" "$sandbox/data/isla/slack"
   copy_in "$user_data/isla/discord" "$sandbox/data/isla/discord"
   copy_in "$user_data/isla/telegram" "$sandbox/data/isla/telegram"
+  copy_in "$user_data/isla/ytmusic" "$sandbox/data/isla/ytmusic"
   copy_in "$user_config/isla/spotify.json" "$sandbox/config/isla/spotify.json"
   # Chromium's profile locks belong to the live copy.
   find "$sandbox/data/isla" \( -name 'Singleton*' -o -name lockfile \) -delete 2>/dev/null || true

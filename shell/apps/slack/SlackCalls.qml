@@ -174,7 +174,7 @@ Singleton {
             stdout: StdioCollector {
                 onStreamFinished: {
                     if (text.trim() === "default")
-                        IslaState.openSlack();
+                        IslaState.openWebApp("slack");
                     sender.destroy();
                 }
             }

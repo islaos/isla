@@ -110,6 +110,10 @@ Scope {
             };
         }
 
+        if (!auth.enabled) {
+            cb(401, null, "Spotify is off in Island settings.");
+            return;
+        }
         if (mock) {
             _mockQueue.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });
             mockTimer.start();

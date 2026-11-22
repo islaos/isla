@@ -21,6 +21,8 @@ JsonAdapter {
     property bool workspaces: false
     property bool wsNumber: false
     property bool trackPeek: true
+    // Isla's own Spotify app (Island settings): off, it neither polls nor shows.
+    property bool spotifyEnabled: true
     property string sync: "monitor"
     property var glanceOrder: []
     property var glancePill: []
@@ -51,6 +53,8 @@ JsonAdapter {
     property real discordZoom: 1
     property bool telegramRunning: false
     property real telegramZoom: 1
+    property bool ytmusicRunning: false
+    property real ytmusicZoom: 1
     property string filesView: "list"
     property string filesSort: "name"
     property bool filesSortDesc: false

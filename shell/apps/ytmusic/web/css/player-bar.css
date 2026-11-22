@@ -1,0 +1,204 @@
+/*
+ * The player bar: a floating raised card like Spotify's, cover, song, transport, a thin scrubber, actions.
+ *
+ * YouTube's bar spans the window's bottom edge with a red line on top;
+ * here it is a rounded card inset by the island's gap: the cover as a
+ * rounded square, the song in bold over the artist, the transport in the
+ * middle with the play button as an ink disc, and the progress as a thin
+ * ink scrubber under the transport (Spotify's Scrubber: ink on a faint
+ * track, thicker with a knob under the pointer), the times beside it.
+ */
+
+ytmusic-miniplayer.ytMusicMiniPlayerHost {
+  left: var(--isla-gap) !important;
+  right: var(--isla-gap) !important;
+  bottom: var(--isla-gap) !important;
+  width: auto !important;
+  height: 72px !important;
+  border-radius: var(--isla-radius-card) !important;
+  background: var(--isla-raised) !important;
+  color: var(--isla-ink-dim) !important;
+  column-gap: 24px !important;
+}
+
+/* The cover and the song. */
+.ytMusicMiniPlayerHost .ytmusicTrackInfoThumbnailWrapper {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  aspect-ratio: 1 !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoContentInfoWrapper {
+  margin-inline-start: 12px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoThumbnail {
+  border-radius: var(--isla-radius-art) !important;
+  object-fit: cover !important;
+}
+
+.ytMusicMiniPlayerHost .ytMusicMiniPlayerTrackInfo {
+  margin-inline: 12px 0 !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoTitle {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoByline {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoByline a:hover {
+  color: var(--isla-ink) !important;
+}
+
+/* The transport: lifted to make room for the scrubber under it. */
+.ytMusicMiniPlayerMiddleSection {
+  align-self: start !important;
+  padding-top: 4px;
+}
+
+.ytmusicPlayerControlsMainControls {
+  gap: 8px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsControlButton,
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsControlButton > button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 0 !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost {
+  background: transparent !important;
+  color: var(--isla-ink-dim) !important;
+  border-radius: 50% !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:active {
+  background: var(--isla-fill-press) !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+/* Shuffle and repeat on: the accent, like Spotify's. */
+.ytMusicMiniPlayerHost :is(.ytmusicPlayerControlsShuffleButton, .ytmusicPlayerControlsRepeatButton) button[aria-pressed="true"] {
+  color: var(--isla-accent) !important;
+}
+
+/* Play and pause: the ink disc. */
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsPlayPauseButton > button.ytSpecButtonShapeNextHost {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsPlayPauseButton > button.ytSpecButtonShapeNextHost:hover {
+  background: var(--isla-ink-dim) !important;
+  color: var(--isla-sheet) !important;
+}
+
+.ytMusicMiniPlayerHost yt-touch-feedback-shape {
+  display: none !important;
+}
+
+/* The scrubber: under the transport, 4 px, 6 px under the pointer. */
+.ytMusicMiniPlayerProgressBarWrapper {
+  top: auto !important;
+  bottom: 12px !important;
+  left: 50% !important;
+  width: min(40%, 420px) !important;
+  transform: translateX(-50%) !important;
+}
+
+.ytMusicMiniPlayerProgressBar {
+  height: 4px !important;
+  border-radius: 3px !important;
+}
+
+.ytMusicMiniPlayerProgressBar:is(:hover, :active, :focus-visible) {
+  height: 6px !important;
+}
+
+.ytMusicMiniPlayerProgressBar:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+.ytMusicMiniPlayerProgressBar::-webkit-slider-thumb {
+  width: 12px !important;
+  height: 12px !important;
+  margin-top: -4px !important;
+  background: var(--isla-ink) !important;
+  box-shadow: 0 0 0 4px rgba(var(--isla-ink-rgb), 0.16) !important;
+}
+
+.ytMusicMiniPlayerProgressBar:is(:hover, :active, :focus-visible)::-webkit-slider-thumb {
+  margin-top: -3px !important;
+}
+
+.ytMusicMiniPlayerHoverTimeInfo {
+  background: var(--isla-tip) !important;
+  color: var(--isla-tip-ink) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+
+/* The time ("1:02 / 3:34") after the scrubber's end, on its line. The
+ * right section is not its frame (static), so it places against the bar. */
+.ytMusicMiniPlayerHost .ytMusicMiniPlayerTimeInfo {
+  display: block !important;
+  position: absolute;
+  bottom: 6px;
+  left: calc(50% + min(20%, 210px) + 12px);
+  margin: 0 !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+  color: var(--isla-ink-faint) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Like, dislike, the menu and the volume. */
+.ytMusicMiniPlayerHost .ytMusicMiniPlayerActionBar {
+  display: flex !important;
+}
+
+.ytMusicMiniPlayerRightSection {
+  position: static !important;
+  gap: 4px !important;
+  padding-inline-end: 12px !important;
+}
+
+.ytMusicMiniPlayerHost :is(like-button-view-model, dislike-button-view-model) button {
+  background: transparent !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+.ytMusicMiniPlayerHost :is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"] {
+  color: var(--isla-accent) !important;
+}
+
+.ytMusicMiniPlayerHost .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
+  background: var(--isla-fill) !important;
+  border-radius: 16px !important;
+}
+
+.ytMusicMiniPlayerVolumePopup {
+  background: var(--isla-overlay) !important;
+  box-shadow: 0 8px 24px var(--isla-shadow) !important;
+}

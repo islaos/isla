@@ -29,10 +29,11 @@ Singleton {
 
     // ---- Polling holders (island area). Every surface that shows Spotify
     // data holds polling while on screen (kit/ActiveHold); `active` is true
-    // while at least one holder is in. A count, not Bindings on `active`:
-    // stacked Bindings restore stale values and drop each other.
+    // while at least one holder is in and Spotify is on (Island settings).
+    // A count, not Bindings on `active`: stacked Bindings restore stale
+    // values and drop each other.
     property var _holders: []
-    readonly property bool active: _holders.length > 0
+    readonly property bool active: _holders.length > 0 && auth.enabled
 
     // `owner`: any object or string; holding twice counts once.
     function hold(owner) {

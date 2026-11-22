@@ -99,7 +99,7 @@ def shot_saved(s, b):
 
 EXPECT = {
     "files": app("files"), "spotify": app("spotify"), "calendar": app("calendar"), "meeting": quiet,
-    "whatsapp": app("whatsapp"), "slack": app("slack"), "discord": app("discord"), "telegram": app("telegram"),
+    "whatsapp": app("whatsapp"), "slack": app("slack"), "discord": app("discord"), "telegram": app("telegram"), "ytmusic": app("ytmusic"),
     "settings": lambda s, b: s["settings"] != "",
     "launcher": lambda s, b: s["launcher"] == "apps", "calculator": lambda s, b: s["launcher"] == "calc",
     "emoji": lambda s, b: s["launcher"] == "emoji", "clipboard": lambda s, b: s["launcher"] == "clip",

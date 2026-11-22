@@ -1,0 +1,36 @@
+/* Demo mode: your avatar, name, e-mail and own playlists blurred; the music, layout and motion kept. */
+
+/*
+ * The same look as the other web apps' Demo mode (Demo.qml): pictures of
+ * people as flat discs, their names and what they made as a soft blur.
+ * Everything stays clickable. The account parts are signed-in only:
+ * the top bar's avatar, the account menu's header, and the guide's
+ * second section (your playlists), plus your uploads and history in
+ * the library.
+ */
+html.isla-demo {
+  --isla-demo-text: blur(6px);
+  --isla-demo-text-opacity: 0.85;
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+}
+
+/* The avatar: in the top bar and at the head of the account menu. */
+html.isla-demo :is(ytmusic-settings-button, ytmusic-nav-bar #right-content, ytd-active-account-header-renderer, ytmusic-active-account-header-renderer, yt-multi-page-menu-section-renderer) :is(img, yt-img-shadow img),
+html.isla-demo ytmusic-guide-entry-renderer:not([is-primary]) img {
+  content: var(--isla-demo-disc) !important;
+  border-radius: 50%;
+}
+
+/* The account's name, handle and e-mail. */
+html.isla-demo :is(ytd-active-account-header-renderer, ytmusic-active-account-header-renderer) :is(#account-name, #channel-handle, #email, yt-formatted-string),
+html.isla-demo ytmusic-multi-page-menu-renderer #header :is(yt-formatted-string, span) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* Your playlists in the guide (the first section is Home, Explore and
+ * Library), and the guide's sign-in line when signed out. */
+html.isla-demo ytmusic-guide-section-renderer:not(:first-child) ytmusic-guide-entry-renderer :is(.title, .subtitle, yt-formatted-string) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}

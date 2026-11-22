@@ -72,7 +72,7 @@ IpcHandler {
     function state(): string {
         return JSON.stringify(Object.assign(island(Decks.focused()), {
             launcher: IslaState.launcherOpen ? IslaState.launcherMode || "apps" : "",
-            apps: ["spotify", "whatsapp", "files", "slack", "discord", "telegram", "calendar"].filter(a => IslaState[a + "Screen"] !== ""),
+            apps: ["spotify", "whatsapp", "files", "slack", "discord", "telegram", "ytmusic", "calendar"].filter(a => IslaState[a + "Screen"] !== ""),
             settings: SettingsApp.screen !== "" ? SettingsApp.page : "",
             overview: Overview.shown,
             switcher: Switcher.armed,

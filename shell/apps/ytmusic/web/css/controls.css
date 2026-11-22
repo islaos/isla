@@ -1,0 +1,146 @@
+/*
+ * Buttons, icon buttons and toggles everywhere: the island's pills and round buttons, focus rings in the accent.
+ *
+ * YouTube's shared button shape comes in variants named in its class:
+ * Filled (the main action: Play, Sign in), Tonal (a tinted well), Outline
+ * and Text, each Mono or in the brand color, and Overlay when it sits on
+ * artwork. Off artwork they become Isla's: the main action an ink pill
+ * with the sheet's color on it (Spotify's play disc), the rest a
+ * translucent fill or bare ink. Overlay buttons keep YouTube's light ink
+ * on a dark wash, since the picture under them sets the contrast. The
+ * player bar (player-bar.css) restyles its own.
+ */
+
+yt-button-shape :is(button, a).ytSpecButtonShapeNextHost {
+  border-radius: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextFilled:not(.ytSpecButtonShapeNextOverlay) {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextFilled:not(.ytSpecButtonShapeNextOverlay):hover {
+  background: var(--isla-ink-dim) !important;
+}
+
+:is(button, a):is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextOutline):not(.ytSpecButtonShapeNextOverlay) {
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+:is(button, a):is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextOutline):not(.ytSpecButtonShapeNextOverlay):hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextText:not(.ytSpecButtonShapeNextOverlay) {
+  color: var(--isla-ink) !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextText:not(.ytSpecButtonShapeNextOverlay):hover {
+  background: var(--isla-fill) !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextHost:active {
+  transform: scale(0.97);
+}
+
+:is(button, a).ytSpecButtonShapeNextHost[disabled],
+:is(button, a).ytSpecButtonShapeNextHost[aria-disabled="true"] {
+  background: transparent !important;
+  color: var(--isla-ink-disabled) !important;
+}
+
+/* YouTube's ripple and stroke layers: the fills above say it already. */
+yt-touch-feedback-shape .ytSpecTouchFeedbackShapeStroke {
+  border-color: transparent !important;
+}
+
+:is(button, a).ytSpecButtonShapeNextHost:focus-visible,
+yt-icon-button button:focus-visible,
+tp-yt-paper-icon-button:focus-visible,
+a.yt-simple-endpoint:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+  border-radius: 12px;
+}
+
+/* Round icon buttons: ink-dim, lit under the pointer. */
+yt-icon-button,
+tp-yt-paper-icon-button {
+  color: var(--isla-ink-dim);
+}
+
+yt-icon-button:hover,
+tp-yt-paper-icon-button:hover {
+  color: var(--isla-ink);
+}
+
+yt-interaction .fill {
+  background: var(--isla-ink) !important;
+}
+
+/* The carousels' previous and next arrows. */
+ytmusic-carousel-shelf-renderer :is(#previous-items-button, #next-items-button) {
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+  border-radius: 50% !important;
+}
+
+ytmusic-carousel-shelf-renderer :is(#previous-items-button, #next-items-button)[disabled] {
+  background: transparent !important;
+  color: var(--isla-ink-disabled) !important;
+}
+
+/* Like and dislike outside the bar (rows, the now playing page). */
+:is(like-button-view-model, dislike-button-view-model) button[aria-pressed="true"],
+ytmusic-like-button-renderer[like-status="LIKE"] #button-shape-like button,
+ytmusic-like-button-renderer[like-status="DISLIKE"] #button-shape-dislike button {
+  color: var(--isla-accent) !important;
+}
+
+/* Switches (Autoplay, settings): the island's, a knob inside the track,
+ * the track in the accent when on. Only the knob's transform moves. */
+tp-yt-paper-toggle-button .toggle-container {
+  width: 36px !important;
+  height: 20px !important;
+}
+
+tp-yt-paper-toggle-button .toggle-bar {
+  width: 36px !important;
+  height: 20px !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  background: var(--isla-fill-press) !important;
+}
+
+tp-yt-paper-toggle-button[checked] .toggle-bar {
+  background: var(--isla-accent) !important;
+}
+
+tp-yt-paper-toggle-button .toggle-button {
+  top: 2px !important;
+  left: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+  background: var(--isla-knob) !important;
+  box-shadow: none !important;
+  transform: translateX(0) !important;
+  transition: transform 0.25s var(--isla-ease) !important;
+}
+
+tp-yt-paper-toggle-button[checked] .toggle-button {
+  transform: translateX(16px) !important;
+}
+
+tp-yt-paper-toggle-button .toggle-ink {
+  display: none !important;
+}
+
+tp-yt-paper-toggle-button:focus-visible .toggle-bar {
+  box-shadow: var(--isla-focus-ring) !important;
+}

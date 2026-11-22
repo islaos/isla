@@ -31,6 +31,7 @@ Scope {
             workspaces: false,
             wsNumber: false,
             trackPeek: true,
+            spotifyEnabled: true,
             sync: "monitor",
             // The mock's carousel (no VPN glance there): every glance it
             // shows is in the pill, so its scenes match wherever NordVPN is

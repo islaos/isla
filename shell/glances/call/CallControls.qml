@@ -79,9 +79,9 @@ Item {
     function press(id: string) {
         if (id === "message") {
             SlackCalls.action("decline");
-            IslaState.openSlack();
+            IslaState.openWebApp("slack");
         } else if (id === "open") {
-            IslaState.openSlack();
+            IslaState.openWebApp("slack");
         } else {
             SlackCalls.action(id);
         }

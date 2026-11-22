@@ -1,0 +1,262 @@
+/*
+ * Browsing: shelves, cards, rows and chips in Spotify's browse look (rounded art, compact rows, pill chips).
+ *
+ * The home, explore, search, library, album, artist and playlist pages
+ * are all built from the same parts: carousel shelves with a header,
+ * cards (two-row items: a cover over a title and a line), list rows
+ * (responsive list items: art, title, secondary columns, duration, menu)
+ * and chip clouds. Each takes the island's shape: covers rounded (the
+ * card's 12 px, a row's 8 px, artists round), section titles in bold at
+ * Spotify's size, rows that light up under the pointer, chips as pills
+ * with the selected one in ink.
+ */
+
+/* Section headers. */
+ytmusic-carousel-shelf-basic-header-renderer .title,
+ytmusic-shelf-renderer h2,
+ytmusic-shelf-renderer .title.ytmusic-shelf-renderer,
+ytmusic-card-shelf-renderer .header .title {
+  color: var(--isla-ink) !important;
+  font-size: 20px !important;
+  line-height: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+ytmusic-carousel-shelf-basic-header-renderer .strapline,
+ytmusic-carousel-shelf-basic-header-renderer .strapline-text {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Cards: the cover rounded, the title bold, the line dim. */
+ytmusic-two-row-item-renderer .image-wrapper,
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer,
+ytmusic-two-row-item-renderer ytmusic-item-thumbnail-overlay-renderer,
+ytmusic-two-row-item-renderer img {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"][item-is-artist] :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-two-row-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: 50% !important;
+}
+
+ytmusic-two-row-item-renderer .details .title {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-two-row-item-renderer .details :is(.subtitle, .subtitle-badges) {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+/* The play button over a cover: an ink disc. */
+ytmusic-play-button-renderer {
+  --ytmusic-play-button-background-color: rgba(var(--isla-sheet-rgb), 0.72) !important;
+  --ytmusic-play-button-active-background-color: rgba(var(--isla-sheet-rgb), 0.86) !important;
+  --ytmusic-play-button-icon-color: var(--isla-ink) !important;
+  --ytmusic-play-button-active-icon-color: var(--isla-ink) !important;
+}
+
+/* Rows: compact, the art rounded, lit under the pointer. */
+ytmusic-responsive-list-item-renderer {
+  border-radius: 12px !important;
+  border-bottom: 0 !important;
+}
+
+/* Album and playlist tracks: Spotify's compact rows, not YouTube's tall
+ * ones (68 to 80 px). */
+ytmusic-responsive-list-item-renderer:is([is-album-detail-page], [is-playlist-detail-page], [height-style="MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"]) {
+  --ytmusic-list-item-height: 56px !important;
+  --ytmusic-responsive-list-item-thumbnail-size: 40px !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover {
+  background: var(--isla-fill) !important;
+}
+
+ytmusic-responsive-list-item-renderer[play-button-state="playing"],
+ytmusic-responsive-list-item-renderer[play-button-state="paused"] {
+  background: var(--isla-accent-tint) !important;
+}
+
+ytmusic-responsive-list-item-renderer :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: var(--isla-radius-art) !important;
+  overflow: hidden;
+}
+
+ytmusic-responsive-list-item-renderer[is-artist] :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-responsive-list-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: 50% !important;
+}
+
+ytmusic-responsive-list-item-renderer .title {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-responsive-list-item-renderer[play-button-state="playing"] .title,
+ytmusic-responsive-list-item-renderer[play-button-state="paused"] .title {
+  color: var(--isla-accent) !important;
+}
+
+ytmusic-responsive-list-item-renderer :is(.secondary-flex-columns, .fixed-columns, .flex-column) yt-formatted-string,
+ytmusic-responsive-list-item-renderer .index {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+/* Queue rows on the now playing page. */
+ytmusic-player-queue-item {
+  border-radius: 12px !important;
+  border-bottom: 0 !important;
+}
+
+ytmusic-player-queue-item:hover {
+  background: var(--isla-fill) !important;
+}
+
+ytmusic-player-queue-item[selected] {
+  background: var(--isla-fill-hover) !important;
+}
+
+ytmusic-player-queue-item :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img, .thumbnail) {
+  border-radius: var(--isla-radius-art) !important;
+  overflow: hidden;
+}
+
+ytmusic-player-queue-item .song-title {
+  color: var(--isla-ink) !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-player-queue-item[selected] .song-title {
+  color: var(--isla-accent) !important;
+}
+
+ytmusic-player-queue-item :is(.byline, .duration) {
+  color: var(--isla-ink-dim) !important;
+}
+
+/* Chips: Spotify's ChipBar pills, the selected one in ink. */
+ytmusic-chip-cloud-chip-renderer a,
+ytmusic-chip-cloud-chip-renderer .gradient-box {
+  border-radius: 14px !important;
+}
+
+ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint {
+  height: 28px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:hover {
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer[is-selected] a.yt-simple-endpoint,
+ytmusic-chip-cloud-chip-renderer[chip-style="STYLE_PRIMARY"] a.yt-simple-endpoint {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+}
+
+ytmusic-chip-cloud-chip-renderer .text {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+}
+
+ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+/* The top result on search (an artist or album with its tracks): a
+ * raised card with the picture's wash kept inside its corners. */
+ytmusic-card-shelf-renderer .card-container {
+  border-radius: var(--isla-radius-card) !important;
+  overflow: hidden !important;
+  background: var(--isla-raised) !important;
+}
+
+ytmusic-card-shelf-renderer .main-card-container :is(ytmusic-thumbnail-renderer, img) {
+  border-radius: 12px !important;
+}
+
+ytmusic-card-shelf-renderer .main-card-container ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"] :is(img, yt-img-shadow) {
+  border-radius: 50% !important;
+}
+
+/* An album's or playlist's header: the cover rounded with a soft shadow,
+ * the title bold, the play button the island's ink disc (Spotify's
+ * DrillHero). */
+ytmusic-responsive-header-renderer > ytmusic-thumbnail-renderer.thumbnail img {
+  border-radius: 16px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+ytmusic-responsive-header-renderer > ytmusic-thumbnail-renderer.thumbnail[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"] img {
+  border-radius: 50% !important;
+}
+
+ytmusic-responsive-header-renderer h1 .title {
+  color: var(--isla-ink) !important;
+  font-weight: 700 !important;
+}
+
+ytmusic-responsive-header-renderer :is(.subtitle, .second-subtitle, .strapline-text) {
+  color: var(--isla-ink-dim) !important;
+}
+
+ytmusic-responsive-header-renderer ytmusic-description-shelf-renderer .description {
+  color: var(--isla-ink-faint) !important;
+}
+
+ytmusic-responsive-header-renderer #action-buttons ytmusic-play-button-renderer {
+  --ytmusic-play-button-background-color: var(--isla-ink) !important;
+  --ytmusic-play-button-active-background-color: var(--isla-ink) !important;
+  --ytmusic-play-button-icon-color: var(--isla-sheet) !important;
+  --ytmusic-play-button-active-icon-color: var(--isla-sheet) !important;
+}
+
+ytmusic-responsive-header-renderer #action-buttons ytmusic-play-button-renderer .content-wrapper {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+  transition: transform 0.2s var(--isla-ease);
+}
+
+ytmusic-responsive-header-renderer #action-buttons ytmusic-play-button-renderer:hover .content-wrapper {
+  transform: scale(1.04);
+}
+
+ytmusic-responsive-header-renderer #action-buttons ytmusic-play-button-renderer:active .content-wrapper {
+  transform: scale(0.97);
+}
+
+ytmusic-responsive-header-renderer #action-buttons :is(ytmusic-toggle-button-renderer yt-icon-button, ytmusic-menu-renderer button) {
+  background: var(--isla-fill) !important;
+  border-radius: 50% !important;
+}
+
+/* Video stills in square art boxes (queue, rows): cropped, not
+ * letterboxed. */
+:is(ytmusic-player-queue-item, ytmusic-responsive-list-item-renderer) ytmusic-thumbnail-renderer img {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Its picture wash (dark in both modes) would bury Light's ink. */
+ytmusic-card-shelf-renderer #background.immersive-background {
+  display: none !important;
+}

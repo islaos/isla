@@ -1,0 +1,72 @@
+/*
+ * YouTube's shared design system colors (--yt-sys-color-baseline--*) mapped to the island's.
+ *
+ * The newer parts of the page (the player bar, its buttons, the like
+ * buttons, sliders, sheets and the account menu) are YouTube's shared
+ * components, which read these instead of the --ytmusic-* set in
+ * palette.css. YouTube defines them on <html> and on any element marked
+ * [dark] or [light], so they are redefined on the same, with !important.
+ */
+
+html,
+[dark],
+[light] {
+  --yt-sys-color-baseline--base-background: var(--isla-sheet) !important;
+  --yt-sys-color-baseline--raised-background: var(--isla-raised) !important;
+  --yt-sys-color-baseline--surface-container: var(--isla-raised) !important;
+  --yt-sys-color-baseline--menu-background: var(--isla-overlay) !important;
+  --yt-sys-color-baseline--inverted-background: var(--isla-ink) !important;
+  --yt-sys-color-baseline--inverted-background-hover: var(--isla-ink-dim) !important;
+  --yt-sys-color-baseline--solid-background: var(--isla-ink) !important;
+  --yt-sys-color-baseline--solid-background-inverse: var(--isla-sheet) !important;
+  --yt-sys-color-baseline--additive-background: var(--isla-fill) !important;
+  --yt-sys-color-baseline--tonal-background: var(--isla-fill) !important;
+  --yt-sys-color-baseline--tonal-rim: transparent !important;
+  --yt-sys-color-baseline--tonal-wash: transparent !important;
+  --yt-sys-color-baseline--solid-rim: transparent !important;
+  --yt-sys-color-baseline--solid-wash: transparent !important;
+  --yt-sys-color-baseline--outline-rim: transparent !important;
+  --yt-sys-color-baseline--outline-wash: transparent !important;
+  --yt-sys-color-baseline--mono-tonal-hover: var(--isla-fill-hover) !important;
+  --yt-sys-color-baseline--mono-filled-hover: var(--isla-ink-dim) !important;
+  --yt-sys-color-baseline--button-chip-background-hover: var(--isla-fill-hover) !important;
+  --yt-sys-color-baseline--state-mono-standard-hovered: var(--isla-fill) !important;
+  --yt-sys-color-baseline--state-mono-standard-pressed: var(--isla-fill-press) !important;
+  --yt-sys-color-baseline--state-overlay-standard-hovered: var(--isla-fill) !important;
+  --yt-sys-color-baseline--state-overlay-standard-pressed: var(--isla-fill-press) !important;
+  --yt-sys-color-baseline--outline: var(--isla-line) !important;
+  --yt-sys-color-baseline--outline-opaque: var(--isla-border) !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: var(--isla-overlay) !important;
+  --yt-sys-color-baseline--frosted-glass-mobile: var(--isla-overlay) !important;
+  --yt-sys-color-baseline--shadow-medium: var(--isla-shadow) !important;
+  --yt-sys-color-baseline--themed-overlay-background: var(--isla-scrim) !important;
+
+  --yt-sys-color-baseline--text-primary: var(--isla-ink) !important;
+  --yt-sys-color-baseline--text-secondary: var(--isla-ink-dim) !important;
+  --yt-sys-color-baseline--text-disabled: var(--isla-ink-disabled) !important;
+  --yt-sys-color-baseline--text-primary-inverse: var(--isla-sheet) !important;
+  --yt-sys-color-baseline--touch-response: var(--isla-ink) !important;
+  --yt-sys-color-baseline--wordmark-text: var(--isla-ink) !important;
+  --yt-sys-color-baseline--call-to-action: var(--isla-accent) !important;
+  --yt-sys-color-baseline--call-to-action-hover: var(--isla-accent) !important;
+  --yt-sys-color-baseline--suggested-action: var(--isla-accent-tint) !important;
+  --yt-sys-color-baseline--suggested-action-hover: var(--isla-accent-tint2) !important;
+
+  /* The progress bar's played part (YouTube's red to magenta) in ink,
+   * its rest on the faint track, as Spotify's Scrubber. */
+  --yt-sys-color-baseline--static-brand-red: var(--isla-ink) !important;
+  --yt-sys-color-baseline--static-magenta: var(--isla-ink) !important;
+  --yt-sys-color-baseline--red-indicator: var(--isla-accent) !important;
+  --yt-sys-color-baseline--ten-percent-layer: rgba(var(--isla-ink-rgb), 0.18) !important;
+  --yt-sys-color-baseline--overlay-background-brand: var(--isla-accent) !important;
+
+  --yt-sys-color-baseline--error-indicator: var(--isla-danger) !important;
+  --yt-sys-color-baseline--brand-red-contrast: var(--isla-danger) !important;
+  --yt-sys-color-baseline--themed-green: var(--isla-success) !important;
+  --yt-sys-color-baseline--static-ad-yellow: var(--isla-warning) !important;
+  --yt-sys-color-baseline--icon-warning: var(--isla-warning) !important;
+
+  /* Overlays over pictures (play buttons on covers) keep light ink over a
+   * dark wash in both modes: they sit on artwork, not on the sheet. */
+  --yt-sys-color-baseline--overlay-text-primary: #ffffff !important;
+}

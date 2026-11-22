@@ -1,4 +1,4 @@
-// The island's own apps (IslaState.apps): their dock buttons and launcher results, each opening through IslaState.
+// The island's own apps (IslaState.apps): their dock buttons and launcher results, each opening through IslaState or its app's singleton.
 
 import QtQuick
 
@@ -22,8 +22,8 @@ QtObject {
             unread: list.state.whatsappUnread
             running: list.state.whatsappRunning
             webApp: "whatsapp"
-            onOpenRequested: screen => list.state.openWhatsApp(screen)
-            onQuitRequested: list.state.quitWhatsApp()
+            onOpenRequested: screen => list.state.openWebApp("whatsapp", screen)
+            onQuitRequested: list.state.quitWebApp("whatsapp")
         },
         IslaApp {
             name: "Slack"
@@ -35,8 +35,8 @@ QtObject {
             unread: list.state.slackUnread
             running: list.state.slackRunning
             webApp: "slack"
-            onOpenRequested: screen => list.state.openSlack(screen)
-            onQuitRequested: list.state.quitSlack()
+            onOpenRequested: screen => list.state.openWebApp("slack", screen)
+            onQuitRequested: list.state.quitWebApp("slack")
         },
         IslaApp {
             name: "Discord"
@@ -72,7 +72,20 @@ QtObject {
             description: "Music in the island"
             keywords: ["music", "player"]
             running: list.state.spotifyRunning
+            available: list.state.spotifyEnabled
             onOpenRequested: screen => list.state.openSpotify(screen)
+        },
+        IslaApp {
+            name: "YouTube Music"
+            glyph: Theme.glyph.ytmusic
+            icon: "youtube-music"
+            shortcut: "Super+Y"
+            description: "Music in the island, without the videos"
+            keywords: ["music", "player", "youtube", "songs"]
+            running: list.state.ytmusicRunning
+            webApp: "ytmusic"
+            onOpenRequested: screen => list.state.openWebApp("ytmusic", screen)
+            onQuitRequested: list.state.quitWebApp("ytmusic")
         },
         IslaApp {
             name: "Files"

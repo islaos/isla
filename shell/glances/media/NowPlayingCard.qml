@@ -22,7 +22,7 @@ CardBody {
     }
 
     function source() {
-        const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.player ? Media.player.identity : "";
+        const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName;
         return where + (Media.playing ? "" : ", paused");
     }
 
@@ -96,7 +96,7 @@ CardBody {
                 anchors.verticalCenter: parent.verticalCenter
                 size: 13
                 color: Theme.inkDim
-                text: Media.isMusic ? "" : (Media.player ? Media.player.identity : "")
+                text: Media.isMusic ? "" : Media.playerName
                 visible: !Media.fromSpotify && text !== ""
             }
         }

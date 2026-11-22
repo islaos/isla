@@ -1,11 +1,12 @@
 pragma Singleton
 
-// What plays, for the island: Spotify's own state when Spotify plays (here or over Connect), else the MPRIS player.
+// What plays, for the island: Spotify's own state when Spotify plays (here or over Connect), else the MPRIS player (YouTube Music's page among them).
 
 import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
 import qs.apps.spotify
+import qs.apps.ytmusic
 import qs.services.demo
 
 // The one source of "what plays" for the pill, the track peek and the panel
@@ -30,6 +31,10 @@ Singleton {
         ?? (lastPlayer !== null && players.includes(lastPlayer) && lastPlayer.playbackState !== MprisPlaybackState.Stopped ? lastPlayer : null)
     // The MPRIS player is spotifyd or the Spotify app.
     readonly property bool playerIsSpotify: player !== null && /(^|[^a-z])spotifyd?([^a-z]|$)/i.test([player.identity, player.desktopEntry, player.dbusName].join(" "))
+    // The MPRIS player is the island's own engine playing YouTube Music's
+    // page, and the name it goes by ("quickshell" would say nothing).
+    readonly property bool fromYouTubeMusic: player !== null && YouTubeMusic.owns(player)
+    readonly property string playerName: fromYouTubeMusic ? YouTubeMusic.appName : player !== null ? player.identity : ""
 
     // Spotify's state came from a poll made since polling (re)started.
     property bool spotifyFresh: false
@@ -41,8 +46,8 @@ Singleton {
     readonly property bool active: player !== null || fromSpotify
     readonly property bool playing: fromSpotify ? Spotify.isPlaying : active && player.isPlaying
 
-    readonly property string title: Demo.hidesMusic && active ? "Now playing" : fromSpotify ? Spotify.track.title : active ? (player.trackTitle || player.identity) : ""
-    readonly property string artist: Demo.hidesMusic && active ? "Music" : fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || player.identity) : ""
+    readonly property string title: Demo.hidesMusic && active ? "Now playing" : fromSpotify ? Spotify.track.title : active ? (player.trackTitle || playerName) : ""
+    readonly property string artist: Demo.hidesMusic && active ? "Music" : fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || playerName) : ""
     readonly property string art: Demo.hidesMusic ? "" : fromSpotify ? Spotify.track.image : active ? (player.trackArtUrl || "") : ""
     // Seconds.
     readonly property real length: fromSpotify ? Spotify.track.durationMs / 1000 : active && player.lengthSupported ? player.length : 0
@@ -53,9 +58,10 @@ Singleton {
     readonly property bool canSeek: length > 0 && (fromSpotify || player.canSeek)
     readonly property bool canGoNext: fromSpotify || (active && player.canGoNext)
     readonly property bool canGoPrevious: fromSpotify || (active && player.canGoPrevious)
-    // A music app (spotifyd, Spotify, Spotifast), as opposed to a browser
-    // or video player; only these get the track announcement.
-    readonly property bool isMusic: fromSpotify || (active && /spotif/i.test([player.identity, player.desktopEntry, player.dbusName].join(" ")))
+    // A music app (spotifyd, Spotify, Spotifast, YouTube Music), as
+    // opposed to a browser or video player; only these get the track
+    // announcement.
+    readonly property bool isMusic: fromSpotify || fromYouTubeMusic || (player !== null && /spotif/i.test([player.identity, player.desktopEntry, player.dbusName].join(" ")))
 
     // Spotify only (false or empty for MPRIS).
     readonly property bool liked: fromSpotify && Spotify.liked
@@ -83,7 +89,7 @@ Singleton {
     // MPRIS: a new title on a playing music player.
     readonly property string _mprisTitle: player !== null ? player.trackTitle : ""
     on_MprisTitleChanged: {
-        if (player !== null && player.isPlaying && _mprisTitle !== "" && /spotif/i.test([player.identity, player.desktopEntry, player.dbusName].join(" ")))
+        if (player !== null && player.isPlaying && _mprisTitle !== "" && (fromYouTubeMusic || /spotif/i.test([player.identity, player.desktopEntry, player.dbusName].join(" "))))
             announce();
     }
 

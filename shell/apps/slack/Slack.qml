@@ -206,7 +206,7 @@ WebApp {
             return;
         }
         if (message === "isla:quit")
-            IslaState.quitSlack();
+            IslaState.quitWebApp("slack");
     }
     onPageTitle: title => {
         titleCount = SlackPage.titleCount(title);
@@ -220,8 +220,8 @@ WebApp {
         SlackCalls.reset();
         IslaState.slackUnread = 0;
     }
-    onOpenRequested: IslaState.openSlack()
-    onCloseRequested: IslaState.closeSlack()
+    onOpenRequested: IslaState.openWebApp("slack")
+    onCloseRequested: IslaState.closeWebApp("slack")
 
     function switchTeam(id) {
         if (view !== null && /^[TE][A-Z0-9]+$/.test(id))
@@ -276,7 +276,7 @@ WebApp {
             view.url = target;
         else
             startUrl = target;
-        IslaState.openSlack();
+        IslaState.openWebApp("slack");
         return true;
     }
 }

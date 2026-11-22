@@ -43,7 +43,7 @@ GlanceDef {
         const open = {
             label: "Open in " + Calls.appName,
             glyph: LiveStyle.openInNew,
-            run: (deck, e) => IslaState.openSlack(deck.screenName)
+            run: (deck, e) => IslaState.openWebApp("slack", deck.screenName)
         };
         if (Calls.state !== "live")
             return [open];

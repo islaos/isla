@@ -35,6 +35,7 @@ Singleton {
             "telegram-desktop": "telegram",
             "thunderbird": "thunderbird",
             "whatsapp": "whatsapp",
+            "youtube music": "youtube-music",
             "zed": "zed",
             "zed-editor": "zed"
         })

@@ -145,6 +145,18 @@ Column {
                 onToggled: value => body.set("trackPeek", value)
             }
         }
+        // Off, Isla's own Spotify neither polls nor shows: media keys and
+        // the media card go to the MPRIS player (YouTube Music's page).
+        SettingRow {
+            title: "Spotify"
+            sub: "Isla's Spotify app: the dock, the launcher, Super+S and Spotify Connect"
+
+            Toggle {
+                label: "Spotify"
+                checked: IslaState.spotifyEnabled
+                onToggled: value => body.set("spotifyEnabled", value)
+            }
+        }
         SettingRow {
             title: "Reduced motion"
             sub: "No springs, slides or blur"

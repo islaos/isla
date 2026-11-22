@@ -34,6 +34,7 @@ export const IPC_EXCLUSIONS = {
     "isla quitSlack": "the web app's status menu Quit",
     "isla quitDiscord": "the web app's status menu Quit",
     "isla quitTelegram": "the web app's status menu Quit",
+    "isla-ytmusic quit": "the web app's status menu Quit",
     "isla-annotate focusedScreen": "drives an Annotate session from scripts",
     "isla-annotate file": "the screenshot notification's Edit",
     "isla-annotate cancel": "drives an Annotate session from scripts",

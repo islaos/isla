@@ -28,6 +28,9 @@ QtObject {
     // A button in the hub's app row; Settings is not, the panel's tools
     // have it.
     property bool inHub: true
+    // Turned on (Spotify: Island settings); off, IslaState.apps leaves it
+    // out of the dock and the launcher.
+    property bool available: true
 
     // Emitted to open the app's view on `screen` (an output name).
     signal openRequested(string screen)

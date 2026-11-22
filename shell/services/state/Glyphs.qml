@@ -37,6 +37,9 @@ QtObject {
     // Font Awesome's paper plane in a circle (Material has no Telegram).
     readonly property string telegram: String.fromCodePoint(0xF2C6)
     readonly property string spotify: String.fromCodePoint(0xF04C7)
+    // Material's play in a circle, YouTube Music's mark (Material has no
+    // YouTube Music).
+    readonly property string ytmusic: String.fromCodePoint(0xF040C)
 
     // A banner's reply (notifications/ReplyField).
     readonly property string reply: String.fromCodePoint(0xF045A)

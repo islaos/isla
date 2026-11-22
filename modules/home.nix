@@ -52,13 +52,13 @@ let
   ];
 
   # Links for the apps the island replaces (Spotify, Slack, WhatsApp,
-  # Discord, Telegram). Their isla-* desktop entries run `isla-open <app>
+  # Discord, Telegram, YouTube Music). Their isla-* desktop entries run `isla-open <app>
   # [link]`: a scheme link (spotify:, slack://, whatsapp://, discord://,
   # tg://) opens in the island's view, which opens on its own when the link names nothing it
   # can show, as the desktop app would. `isla-open browser [url]...` is the
   # default web browser: links those apps own (open.spotify.com, Slack
   # workspace links, wa.me and WhatsApp Web, Discord channels and invites,
-  # t.me) go to the island the same way; everything else, and whatever the
+  # t.me, music.youtube.com) go to the island the same way; everything else, and whatever the
   # island turns down or cannot take (Quickshell is not running, Spotify
   # is signed out), goes to Chrome. `isla-open viewer <path>` opens a
   # picture or a video in Isla Viewer (the `isla-viewer` IPC target); when
@@ -72,9 +72,12 @@ let
     name = "isla-open";
     text = ''
       read -ra qs <<<"''${ISLA_QS:-${quickshellWebEngine}/bin/qs -c isla}"
-      # The island's answer to an IPC call, empty when it is not there.
-      ipc() { "''${qs[@]}" ipc call isla "$@" 2>/dev/null || true; }
-      viewer() { "''${qs[@]}" ipc call isla-viewer "$@" 2>/dev/null || true; }
+      # The island's answer to an IPC call on a target, empty when it is
+      # not there.
+      on() { "''${qs[@]}" ipc call "$@" 2>/dev/null || true; }
+      ipc() { on isla "$@"; }
+      viewer() { on isla-viewer "$@"; }
+      ytmusic() { on isla-ytmusic "$@"; }
       opened() { case "$1" in playing | opened) return 0 ;; esac; return 1; }
 
       app=''${1:-browser}
@@ -92,18 +95,24 @@ let
             ipc "$show" >/dev/null
           fi
           ;;
+        ytmusic)
+          if [ -z "''${1:-}" ] || ! opened "$(ytmusic openUrl "$1")"; then
+            ytmusic open >/dev/null
+          fi
+          ;;
         browser)
           rest=()
           for url in "$@"; do
-            call=""
+            target=isla call=""
             case "$url" in
               http://open.spotify.com/* | https://open.spotify.com/*) call=openSpotifyUri ;;
               https://slack.com/* | https://*.slack.com/*) call=openSlackUrl ;;
               http://wa.me/* | https://wa.me/* | https://www.wa.me/* | https://api.whatsapp.com/send* | https://web.whatsapp.com | https://web.whatsapp.com/* | https://chat.whatsapp.com/*) call=openWhatsAppUrl ;;
               https://discord.com/channels/* | https://discord.gg/* | https://discord.com/invite/*) call=openDiscordUrl ;;
               https://t.me/* | https://telegram.me/*) call=openTelegramUrl ;;
+              http://music.youtube.com/* | https://music.youtube.com/* | https://m.music.youtube.com/*) target=isla-ytmusic call=openUrl ;;
             esac
-            if [ -z "$call" ] || ! opened "$(ipc "$call" "$url")"; then
+            if [ -z "$call" ] || ! opened "$(on "$target" "$call" "$url")"; then
               rest+=("$url")
             fi
           done
@@ -131,7 +140,7 @@ let
           fi
           ;;
         *)
-          echo "usage: isla-open spotify|slack|whatsapp|discord|telegram [link] | isla-open browser [url]... | isla-open viewer <path>" >&2
+          echo "usage: isla-open spotify|slack|whatsapp|discord|telegram|ytmusic [link] | isla-open browser [url]... | isla-open viewer <path>" >&2
           exit 2
           ;;
       esac
@@ -362,7 +371,7 @@ in
     ++ lib.optional (!hasGnome) pkgs.gnome-control-center;
 
     xdg = {
-      # The island's Spotify, Slack, WhatsApp, Discord and Telegram for the
+      # The island's Spotify, Slack, WhatsApp, Discord, Telegram and YouTube Music for the
       # rest of the desktop: other launchers list them, and their links open in the
       # island (isla-open). The island's own launcher skips isla-* entries,
       # it lists these apps already. isla-viewer (hidden) opens pictures and
@@ -380,6 +389,18 @@ in
             "AudioVideo"
           ];
           mimeType = [ "x-scheme-handler/spotify" ];
+        };
+        isla-ytmusic = {
+          name = "YouTube Music";
+          genericName = "Music Player";
+          exec = "${lib.getExe islaOpen} ytmusic %u";
+          icon = "youtube-music";
+          categories = [
+            "Audio"
+            "Music"
+            "Player"
+            "AudioVideo"
+          ];
         };
         isla-slack = {
           name = "Slack";

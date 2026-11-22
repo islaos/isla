@@ -4,6 +4,7 @@ import qs.apps.discord
 import qs.apps.slack
 import qs.apps.telegram
 import qs.apps.whatsapp
+import qs.apps.ytmusic
 import qs.services.state
 import qs.ui
 
@@ -16,7 +17,7 @@ ContextMenu {
     // A dock app's right-click menu: a web app running in the background
     // reloads its page or quits (its page is dropped until the next open).
     function showApp(app, button) {
-        const page = ({ whatsapp: WhatsApp, slack: Slack, discord: Discord, telegram: Telegram })[app.webApp] ?? null;
+        const page = ({ whatsapp: WhatsApp, slack: Slack, discord: Discord, telegram: Telegram, ytmusic: YouTubeMusic })[app.webApp] ?? null;
         if (page === null || !app.running)
             return;
         at(button, [

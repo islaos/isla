@@ -2,7 +2,7 @@
 
 Isla's own UI is English: labels, tooltips, placeholders, spoken
 (screen reader) text, toasts and the notifications the shell posts. Pages
-of the web apps (Slack, WhatsApp, Discord, Telegram) follow their account's language and are
+of the web apps (Slack, WhatsApp, Discord, Telegram, YouTube Music) follow their account's language and are
 not translated. Dates and times use Qt's formatting (`Qt.formatTime`,
 `Qt.locale().toString`), never hand-written month or weekday names.
 
@@ -372,6 +372,7 @@ not "Pin Expanded Pill"), except the product names.
 |Return to rest after|With no input and the pointer off the island|
 |Glances on monitors|Each its own, Synced|
 |Peek at the track on song change|The new song shows in the pill for 3 s|
+|Spotify|Isla's Spotify app: the dock, the launcher, Super+S and Spotify Connect; off, it is inert and hidden and the media keys go to the MPRIS player|
 |Reduced motion|No springs, slides or blur|
 |Interface size, Text size, Notifications|the size rows (Normal, Large, Larger)|
 

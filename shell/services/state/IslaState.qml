@@ -43,6 +43,8 @@ Singleton {
     property string discordScreen: ""
     // Output the Telegram view is open on; empty when closed.
     property string telegramScreen: ""
+    // Output the YouTube Music view is open on; empty when closed.
+    property string ytmusicScreen: ""
     // Output the calendar app is open on; empty when closed. The request
     // it consumes on open (openCalendar), or null.
     property string calendarScreen: ""
@@ -70,6 +72,10 @@ Singleton {
     readonly property bool workspaces: saved.workspaces
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
+    // Isla's Spotify app (Spotify.qml, IslaAppList): off, it is inert and
+    // hidden, and Media reads MPRIS alone.
+    readonly property bool spotifyEnabled: saved.spotifyEnabled
+    onSpotifyEnabledChanged: if (!spotifyEnabled) closeSpotify()
     readonly property string sync: saved.sync
     // Keep awake's last duration in minutes (0: until turned off), and
     // what Game mode changed, to put back (GameMode).
@@ -121,13 +127,15 @@ Singleton {
     readonly property bool slackFolded: saved.slackFolded
     readonly property bool slackPillCount: saved.slackPillCount
     readonly property bool slackChannelBanners: saved.slackChannelBanners
-    // Text size in a web app's view (Slack, WhatsApp, Discord, Telegram) on
-    // top of the monitor scale, changed with Ctrl+= / Ctrl+- / Ctrl+0 there. The
-    // view grows with it (WebAppView). Saved as "<appId>Zoom".
+    // Text size in a web app's view (Slack, WhatsApp, Discord, Telegram,
+    // YouTube Music) on top of the monitor scale, changed with Ctrl+= /
+    // Ctrl+- / Ctrl+0 there. The view grows with it (WebAppView). Saved as
+    // "<appId>Zoom".
     readonly property real slackZoom: saved.slackZoom
     readonly property real whatsappZoom: saved.whatsappZoom
     readonly property real discordZoom: saved.discordZoom
     readonly property real telegramZoom: saved.telegramZoom
+    readonly property real ytmusicZoom: saved.ytmusicZoom
 
     // `step` is "in", "out" or "reset" (back to the app's default).
     function zoomApp(appId, step) {
@@ -211,6 +219,8 @@ Singleton {
     readonly property bool spotifyRunning: Mpris.players.values.some(p => /spotif/i.test([p.identity, p.desktopEntry, p.dbusName].join(" ")))
 
     function openSpotify(screen) {
+        if (!spotifyEnabled)
+            return;
         closeApps("spotify");
         spotifyScreen = targetScreen(screen);
     }
@@ -225,27 +235,11 @@ Singleton {
 
     // WhatsApp keeps running in the background from its first open on, so
     // its notifications arrive, and starts with the island again after a
-    // restart; quitWhatsApp (its menu's Quit item) stops it until the next
+    // restart; its menu's Quit item (quitWebApp) stops it until the next
     // open.
     readonly property bool whatsappRunning: saved.whatsappRunning
     // Unread chats, from the page title; 0 while WhatsApp is not running.
     property int whatsappUnread: 0
-
-    function openWhatsApp(screen) {
-        openWebApp("whatsapp", screen);
-    }
-
-    function closeWhatsApp() {
-        closeWebApp("whatsapp");
-    }
-
-    function toggleWhatsApp() {
-        toggleWebApp("whatsapp");
-    }
-
-    function quitWhatsApp() {
-        quitWebApp("whatsapp");
-    }
 
     // Files on `screen` (an output name), or on the focused monitor.
     function openFiles(screen) {
@@ -301,27 +295,11 @@ Singleton {
     }
 
     // Slack runs in the background like WhatsApp: from its first open on,
-    // until quitSlack (its status menu's Quit item).
+    // until its status menu's Quit item (quitWebApp).
     readonly property bool slackRunning: saved.slackRunning
     // Mentions and direct messages waiting, read off the page; 0 while
     // Slack is not running.
     property int slackUnread: 0
-
-    function openSlack(screen) {
-        openWebApp("slack", screen);
-    }
-
-    function closeSlack() {
-        closeWebApp("slack");
-    }
-
-    function toggleSlack() {
-        toggleWebApp("slack");
-    }
-
-    function quitSlack() {
-        quitWebApp("slack");
-    }
 
     // slackFolded, slackPillCount or slackChannelBanners.
     function setSlackPref(key, value) {
@@ -332,14 +310,16 @@ Singleton {
     // open on, so its notifications arrive, and starts with the island
     // again after a restart, until its Quit. Saved as "<appId>Running";
     // its view's monitor is "<appId>Screen".
-    readonly property var webApps: ["whatsapp", "slack", "discord", "telegram"]
+    readonly property var webApps: ["whatsapp", "slack", "discord", "telegram", "ytmusic"]
 
-    // Discord and Telegram run in the background like WhatsApp. Their
+    // Discord, Telegram and YouTube Music run in the background like
+    // WhatsApp (YouTube Music keeps playing). Discord's and Telegram's
     // unread counts are read off the page; 0 while it is not running.
     readonly property bool discordRunning: saved.discordRunning
     property int discordUnread: 0
     readonly property bool telegramRunning: saved.telegramRunning
     property int telegramUnread: 0
+    readonly property bool ytmusicRunning: saved.ytmusicRunning
 
     // A web app (one of webApps) on `screen`, or the focused monitor.
     function openWebApp(appId, screen) {
@@ -363,8 +343,8 @@ Singleton {
     }
 
     // The island's own apps (IslaApp): buttons in the hover panel and
-    // launcher results, listed in IslaAppList.
-    readonly property list<QtObject> apps: appList.apps
+    // launcher results, listed in IslaAppList; one turned off is left out.
+    readonly property var apps: appList.apps.filter(a => a.available)
     readonly property IslaAppList appList: IslaAppList {
         state: root
     }

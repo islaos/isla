@@ -37,6 +37,9 @@ WebApp {
     zoom: IslaState.ytmusicZoom
     popupTitle: "YouTube Music window"
     popupSize: Qt.size(520, 680)
+    // The Google account's sign-in never touches the disk: its cookies
+    // live in memory while Quickshell runs, so a restart signs out.
+    keepsCookies: false
 
     // The song the page is on, from its title ("<song> | YouTube Music"
     // while one is loaded, "YouTube Music" otherwise); "" when none.

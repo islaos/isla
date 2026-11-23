@@ -36,7 +36,8 @@ through the dev IPC (`ISLA_DEV=1`): `$S qs ipc call isladevinput wheel
 DP-2 "30 30 30 30"` feeds those deltas to the pill's wheel, which settles
 150 ms later as after a real stream.
 
-Start options: `--with-logins` copies the WhatsApp, Slack, Discord, Telegram and YouTube Music web profiles and
+Start options: `--with-logins` copies the WhatsApp, Slack, Discord and Telegram web profiles (never
+YouTube Music's, whose Google sign-in lives in memory only) and
 the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
 shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves

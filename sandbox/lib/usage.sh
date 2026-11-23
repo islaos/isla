@@ -23,7 +23,7 @@ Commands:
   start CONFIG_DIR [OPTIONS]
                          start a sandbox; prints export lines to eval
       --with-logins      copy the web apps' profiles (WhatsApp, Slack,
-                         Discord, Telegram, YouTube Music) and the Spotify client id
+                         Discord, Telegram) and the Spotify client id
                          (Spotify stays signed out)
       --with-spotify-login
                          copy the Spotify token too; the sandbox never

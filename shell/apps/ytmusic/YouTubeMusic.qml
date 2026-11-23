@@ -37,9 +37,8 @@ WebApp {
     zoom: IslaState.ytmusicZoom
     popupTitle: "YouTube Music window"
     popupSize: Qt.size(520, 680)
-    // The Google account's sign-in never touches the disk: its cookies
-    // live in memory while Quickshell runs, so a restart signs out.
-    keepsCookies: false
+    // Its windows follow the same links, Google's sign-in blocked too.
+    popupGuardsLinks: true
 
     // The song the page is on, from its title ("<song> | YouTube Music"
     // while one is loaded, "YouTube Music" otherwise); "" when none.
@@ -50,11 +49,17 @@ WebApp {
     onOpenRequested: IslaState.openWebApp("ytmusic")
     onCloseRequested: IslaState.closeWebApp("ytmusic")
 
-    // Google's sign-in (accounts.google.com, YouTube's own sign-in and
-    // consent pages) stays in the view; every other host leaves for the
-    // browser.
+    // YouTube's own sign-in and consent pages stay in the view; every
+    // other host leaves for the browser.
     function leavesOnClick(url) {
         return /^https?:/i.test(url) && WebPage.hostOf(url) !== homeHost && !YouTubeMusicLinks.isSignIn(url);
+    }
+
+    // Google's account sign-in never loads here, so the saved profile only
+    // ever holds youtube.com's session, never the whole Google account's.
+    // The sign-in is YouTube's cookies brought in from a browser.
+    function blocksNavigation(url) {
+        return YouTubeMusicLinks.isGoogleAccount(url);
     }
 
     // Whether `player` (an MPRIS player) is this page: the island's own

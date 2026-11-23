@@ -26,8 +26,8 @@ copy_look() {
   done
 }
 
-# YouTube Music's profile is never copied: its Google sign-in is never on
-# disk anyway (keepsCookies false), and no test needs that account.
+# YouTube Music's profile is never copied: it holds the account's YouTube
+# session, and no test needs that account.
 copy_logins() {
   copy_in "$user_data/isla/whatsapp" "$sandbox/data/isla/whatsapp"
   copy_in "$user_data/isla/slack" "$sandbox/data/isla/slack"

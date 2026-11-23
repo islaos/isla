@@ -1,6 +1,6 @@
 pragma Singleton
 
-// YouTube Music links: the music.youtube.com page for a link, Google's sign-in hosts, and the song in a page title.
+// YouTube Music links: the music.youtube.com page for a link, YouTube's sign-in pages, Google's account hosts, and the song in a page title.
 
 import QtQuick
 import Quickshell
@@ -22,13 +22,19 @@ Singleton {
         return path === "" || path === "/" ? "" : "https://music.youtube.com" + path;
     }
 
-    // Google's sign-in on its own hosts, and YouTube's sign-in, consent
-    // and sign-out redirects, which the page walks through to sign in.
+    // YouTube's own sign-in, consent and sign-out pages, which the page
+    // walks through; Google's account hosts are not among them.
     function isSignIn(url) {
         const host = WebPage.hostOf(url);
-        if (["accounts.google.com", "accounts.youtube.com", "consent.youtube.com", "consent.google.com"].includes(host) || /^accounts\.google\.[a-z.]+$/.test(host))
+        if (["accounts.youtube.com", "consent.youtube.com", "consent.google.com"].includes(host))
             return true;
         return host === "www.youtube.com" && /^https?:\/\/[^/]+\/(?:signin|logout|ServiceLogin)\b/i.test(url);
+    }
+
+    // Google's account sign-in (accounts.google.com and its country
+    // hosts), where a whole Google account session is made.
+    function isGoogleAccount(url) {
+        return /^accounts\.google\.[a-z.]+$/.test(WebPage.hostOf(url));
     }
 
     // The song a page title names: "<song> | YouTube Music" (or with a

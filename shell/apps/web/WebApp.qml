@@ -56,11 +56,6 @@ Singleton {
     // Text size on top of the monitor scale (IslaState's saved zoom for
     // this app); the view grows with it (WebAppView).
     property real zoom: 1
-    // Cookies (the sign-in) saved in the profile across restarts. Off,
-    // they live in memory only, for as long as Quickshell runs: the
-    // account is signed in again after each restart, and the Cookies file
-    // a saving profile left is removed (Chromium no longer opens it).
-    property bool keepsCookies: true
 
     readonly property string homeHost: WebPage.hostOf(home)
     readonly property string dataDir: (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/isla/" + appId
@@ -137,8 +132,6 @@ Singleton {
         // ready by the first attachment.
         Files.start();
         if (profile === null) {
-            if (!keepsCookies)
-                Quickshell.execDetached(["rm", "-f", "--", dataDir + "/Cookies", dataDir + "/Cookies-journal"]);
             profile = (prototype.createObject(root) as WebEngineProfilePrototype).instance();
             profile.httpUserAgent = adjustUserAgent(WebPage.chromeUserAgent(profile.httpUserAgent));
             WebPage.checkSpelling(profile);
@@ -353,7 +346,7 @@ Singleton {
             persistentStoragePath: root.dataDir
             cachePath: root.cacheDir
             httpCacheType: WebEngineProfile.DiskHttpCache
-            persistentCookiesPolicy: root.keepsCookies ? WebEngineProfile.ForcePersistentCookies : WebEngineProfile.NoPersistentCookies
+            persistentCookiesPolicy: WebEngineProfile.ForcePersistentCookies
             persistentPermissionsPolicy: WebEngineProfile.StoreOnDisk
         }
     }

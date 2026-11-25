@@ -42,7 +42,7 @@ function borders(r) {
 
 function hyprland(r) {
     const b = borders(r);
-    return ["# Rendered by Isla's palette writer on every palette or mode change.\n", "general {\n", "    col.active_border = " + b.active + "\n", "    col.inactive_border = " + b.inactive + "\n", "}\n"].join("");
+    return ["-- Rendered by Isla's palette writer on every palette or mode change.\n", "hl.config({\n", "  general = {\n", "    col = {\n", "      active_border = \"" + b.active + "\",\n", "      inactive_border = \"" + b.inactive + "\",\n", "    },\n", "  },\n", "})\n"].join("");
 }
 
 function ghostty(r) {
@@ -90,7 +90,7 @@ function helix(r) {
 const targets = [
     {
         id: "hyprland",
-        paths: ["hypr/isla-colors.conf"],
+        paths: ["hypr/isla-colors.lua"],
         render: r => [hyprland(r)]
     },
     {

@@ -1,4 +1,4 @@
-// The screen tools' IPC targets: `isla-picker` (pick a color) and `isla-ocr` (text from a region), for the binds in modules/hyprland.conf.
+// The screen tools' IPC targets: `isla-picker` (pick a color) and `isla-ocr` (text from a region), for the binds in modules/hyprland.lua.
 import QtQuick
 import Quickshell
 import Quickshell.Io

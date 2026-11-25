@@ -8,7 +8,7 @@ import qs.services.modal
 import qs.services.state
 import "features.js" as Registry
 
-// Super+/ (modules/hyprland.conf, the custom event "isla-guide toggle" on
+// Super+/ (modules/hyprland.lua, the custom event "isla-guide toggle" on
 // Hyprland's socket, so no process starts per press), the panel's tool,
 // the launcher's Features result or `isla-guide` open it. Every way out
 // drops the overlay's keyboard, as the workspace overview's (Overview):

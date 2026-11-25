@@ -2,7 +2,7 @@
 import QtQuick
 
 // Hyprland's binds take Alt+Tab, Shift+Tab and Alt's release first
-// (modules/hyprland.conf; Alt's release still reaches the overlay too);
+// (modules/hyprland.lua; Alt's release still reaches the overlay too);
 // Esc, the arrows and Enter are the overlay's own. Any other key pressed
 // without Alt means Alt went up unseen, which switches as its release
 // would; a modifier pressed alone (Shift before Shift+Tab, Ctrl, Super)

@@ -15,7 +15,7 @@
   const CUSTOM = { dark: ['#3584e4', '#1b467c', '#ffffff', '#c01c28', '#242424'], light: ['#3584e4', '#2e3436', '#2ec27e', '#e01b24', '#fafafa'] };
   // RecolorGroup.qml's targets (templates.js).
   const TARGETS = [
-    ['hyprland', 'Hyprland borders', 'isla-colors.conf, applied live'],
+    ['hyprland', 'Hyprland borders', 'isla-colors.lua, applied live'],
     ['isla', 'Isla', 'colors.json, the island itself'],
     ['gtk', 'GTK and libadwaita', 'adw-gtk3 and the GNOME color scheme'],
     ['ghostty', 'Ghostty', 'terminal colors'],

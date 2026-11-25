@@ -9,7 +9,7 @@ import qs.services.state
 import qs.services.system
 import "overview.js" as Plan
 
-// Super+grave (modules/hyprland.conf, the custom event "isla-overview
+// Super+grave (modules/hyprland.lua, the custom event "isla-overview
 // toggle" on Hyprland's socket, so no process starts per press) or the
 // isla-overview IPC target toggles it. It shows on the focused monitor:
 // one section per monitor, each a grid of that monitor's workspaces.
@@ -120,7 +120,7 @@ Singleton {
 
     function go(workspace) {
         const id = workspace.id;
-        later(() => Hyprland.dispatch("workspace " + id));
+        later(() => Hyprland.dispatch('hl.dsp.focus({ workspace = "' + id + '" })'));
     }
 
     // A click on a window: it takes focus, on its workspace.
@@ -138,7 +138,7 @@ Singleton {
     function move(toplevel, workspace) {
         if (!shown || !toplevel || !workspace || toplevel.workspace === workspace)
             return;
-        Hyprland.dispatch("movetoworkspacesilent " + workspace.id + ",address:0x" + WindowPlaces.bare(toplevel.address));
+        Hyprland.dispatch('hl.dsp.window.move({ workspace = "' + workspace.id + '", follow = false, window = "address:0x' + WindowPlaces.bare(toplevel.address) + '" })');
         refresh.restart();
     }
 

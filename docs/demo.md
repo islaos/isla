@@ -7,7 +7,7 @@ saved: every start of the shell is off.
 
 ## Switching it
 
-- Super+Alt+P (`modules/hyprland.conf`).
+- Super+Alt+P (`modules/hyprland.lua`).
 - Island settings, "Demo mode", with "Hide music too" under it (that one
   is saved, it is only a preference).
 - `isla-demo on|off|toggle|status`, or the IPC behind it:

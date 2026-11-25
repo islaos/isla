@@ -12,7 +12,7 @@ import qs.services.annotate
 import qs.services.capture
 
 // In the top layer as `isla-annotate`, ordered below the island by
-// modules/hyprland.conf (the toolbar stays on top and clickable: the
+// modules/hyprland.lua (the toolbar stays on top and clickable: the
 // island's input mask is the pill). A finished shot or Done hides it at
 // once while its PNG is written. A focus grab over it and the island
 // hands it the keyboard (Exclusive focus would send every click on the

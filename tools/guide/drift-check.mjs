@@ -2,14 +2,14 @@
 //
 // Usage: node tools/guide/drift-check.mjs [ROOT] (the flake check
 // features-guide runs it, and drift-test.mjs plants each kind of drift).
-// It reads the files as text: the binds of modules/hyprland.conf and the
+// It reads the files as text: the binds of modules/hyprland.lua and the
 // `''` blocks of modules/home.nix and modules/lock/default.nix, and every
 // IpcHandler under shell/ (dev targets aside).
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const BIND_FILES = ["modules/hyprland.conf", "modules/home.nix", "modules/lock/default.nix"];
+const BIND_FILES = ["modules/hyprland.lua", "modules/home.nix", "modules/lock/default.nix"];
 const REGISTRY = "shell/services/guide/features.js";
 const ACTIONS = "shell/services/guide/FeatureActions.qml";
 const GLYPHS = "shell/services/state/Glyphs.qml";
@@ -73,14 +73,19 @@ export function loadRegistry(source) {
     return new Function(source.replace(".pragma library", "") + "\nreturn all();")();
 }
 
-// Every bind line: { combo, where }.
+// Every Lua `hl.bind(...)` line: { combo, where }.
 export function binds(read) {
     const out = [];
     for (const file of BIND_FILES) {
         read(file).split("\n").forEach((line, i) => {
-            const m = line.match(/^\s*bind[a-z]*\s*=\s*([^,]*),\s*([^,]+?)\s*,/);
-            if (m)
-                out.push({ combo: combo(m[1], m[2]), where: file + ":" + (i + 1) });
+            const m = line.match(/hl\.bind\(\s*(mainMod\s*\.\.\s*)?["']([^"']+)["']\s*,/);
+            if (!m)
+                return;
+            const raw = (m[1] ? "SUPER" : "") + m[2];
+            const parts = raw.split("+").map(s => s.trim()).filter(s => s !== "");
+            const key = parts.pop() ?? "";
+            const mods = parts.length === 0 && key === "Super_L" ? "SUPER" : parts.join(" ");
+            out.push({ combo: combo(mods, key), where: file + ":" + (i + 1) });
         });
     }
     return out;

@@ -2,7 +2,7 @@
 import Quickshell.Io
 
 // `qs -c isla ipc call isla-overview toggle` (Super+grave in
-// modules/hyprland.conf), or open, close; status answers {shown, screen,
+// modules/hyprland.lua), or open, close; status answers {shown, screen,
 // monitors, selected} as JSON.
 IpcHandler {
     target: "isla-overview"

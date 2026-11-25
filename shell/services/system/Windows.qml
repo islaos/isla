@@ -121,11 +121,11 @@ Singleton {
         if (ws && ws.name === "special:minimized") {
             const monitor = Hyprland.focusedMonitor;
             const target = monitor && monitor.activeWorkspace ? monitor.activeWorkspace.id : 1;
-            Hyprland.dispatch("movetoworkspacesilent " + target + "," + address);
+            Hyprland.dispatch('hl.dsp.window.move({ workspace = "' + target + '", follow = false, window = "' + address + '" })');
             if (monitor && specialOn(monitor) === "special:minimized")
-                Hyprland.dispatch("togglespecialworkspace minimized");
+                Hyprland.dispatch('hl.dsp.workspace.toggle_special("minimized")');
         }
-        Hyprland.dispatch("focuswindow " + address);
+        Hyprland.dispatch('hl.dsp.focus({ window = "' + address + '" })');
     }
 
     function focusApp(labels) {

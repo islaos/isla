@@ -8,8 +8,8 @@
 # (Capture.start, through ISLA_SHOT_FALLBACK),
 # so a key press costs no process while the island runs: Hyprland's custom
 # event goes straight to it. Neither touches anything but these four
-# binds, through the running Hyprland's `keyword`; a config reload puts
-# back modules/hyprland.conf's own (the events), which the binds below
+# binds, through the running Hyprland's `eval`; a config reload puts
+# back modules/hyprland.lua's own (the events), which the binds below
 # must match. A frozen island still holds them: Ctrl+Alt+Backspace
 # (docs/freeze.md).
 set -u
@@ -18,24 +18,24 @@ self=$(readlink -f "$0")
 
 # The keys, Capture's event words, and the fallback's mode.
 keys=(
-  'SUPER SHIFT, S|isla-capture open screenshot|area'
-  ', Print|isla-capture open screenshot|area'
-  'SHIFT, Print|isla-capture shot monitor|output'
-  'ALT, Print|isla-capture shot window|active'
+  'SUPER + SHIFT + S|isla-capture open screenshot|area'
+  'Print|isla-capture open screenshot|area'
+  'SHIFT + Print|isla-capture shot monitor|output'
+  'ALT + Print|isla-capture shot window|active'
 )
 
 rebind() {
-  local batch="" entry key words mode
+  local lua="" entry key words mode
   for entry in "${keys[@]}"; do
     IFS='|' read -r key words mode <<<"$entry"
-    batch+="keyword unbind $key;"
+    lua+="hl.unbind('$key'); "
     if [ "$1" = arm ]; then
-      batch+="keyword bind $key, exec, $self $mode;"
+      lua+="hl.bind('$key', hl.dsp.exec_cmd('$self $mode')); "
     else
-      batch+="keyword bind $key, event, $words;"
+      lua+="hl.bind('$key', hl.dsp.event('$words')); "
     fi
   done
-  hyprctl --batch "$batch" >/dev/null
+  hyprctl eval "$lua" >/dev/null
 }
 
 shot() {

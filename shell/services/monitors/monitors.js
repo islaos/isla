@@ -48,31 +48,36 @@ function scales(m) {
     return out.sort((a, b) => a[0] - b[0]);
 }
 
-// The monitor's whole rule: Hyprland's `keyword monitor` replaces every
-// field, so mirroring, VRR, 10 bit colour and colour management are kept.
+// The monitor's whole rule: Hyprland's `hl.monitor` replaces every field,
+// so mirroring, VRR, 10 bit colour and colour management are kept.
 // `mirrorOf` is the mirrored monitor's id; the rule wants its name, from
 // `all` (the same `hyprctl -j monitors` answer).
 function line(m, all) {
-    const parts = [m.name, m.width + "x" + m.height + "@" + rate(m.refreshRate), m.x + "x" + m.y, scaleText(m.scale)];
+    const fields = [
+        "output = " + JSON.stringify(m.name),
+        "mode = " + JSON.stringify(m.width + "x" + m.height + "@" + rate(m.refreshRate)),
+        "position = " + JSON.stringify(m.x + "x" + m.y),
+        "scale = " + scaleText(m.scale)
+    ];
     if (m.transform)
-        parts.push("transform", String(m.transform));
+        fields.push("transform = " + String(m.transform));
     const mirrored = mirrorName(m, all);
     if (mirrored !== "")
-        parts.push("mirror", mirrored);
+        fields.push("mirror = " + JSON.stringify(mirrored));
     if (/2101010/.test(m.currentFormat ?? ""))
-        parts.push("bitdepth", "10");
+        fields.push("bitdepth = 10");
     if (m.vrr)
-        parts.push("vrr", "1");
+        fields.push("vrr = 1");
     if (m.colorManagementPreset && m.colorManagementPreset !== "srgb") {
-        parts.push("cm", m.colorManagementPreset);
+        fields.push("cm = " + JSON.stringify(m.colorManagementPreset));
         if (/hdr/.test(m.colorManagementPreset)) {
             if (typeof m.sdrBrightness === "number")
-                parts.push("sdrbrightness", String(m.sdrBrightness));
+                fields.push("sdrbrightness = " + String(m.sdrBrightness));
             if (typeof m.sdrSaturation === "number")
-                parts.push("sdrsaturation", String(m.sdrSaturation));
+                fields.push("sdrsaturation = " + String(m.sdrSaturation));
         }
     }
-    return parts.join(",");
+    return "hl.monitor({ " + fields.join(", ") + " })";
 }
 
 function mirrorName(m, all) {

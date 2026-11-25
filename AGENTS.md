@@ -46,7 +46,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds; imports `clipboard.nix`, `drive.nix` (the `isla-drive-backups` timer: `isla-files drive due` every 15 minutes, `docs/drive/`) and `lock/` (the lock screen and hypridle behind `modules.isla.lock.enable`: `isla-lock.service` running `isla-lock-session.sh`, the lock's restarting supervisor, `isla-lock.sh`, which starts that unit, `lock-bake.sh`, the backdrops' one-time blur, and `isla-idle.sh`, hypridle's config from `idle.json`)|
-|`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
+|`modules/hyprland.lua`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/shot-fallback.sh`|`isla-shot-fallback`: the screenshot keys while the island is down (grimblast), armed by `quickshell.service`'s stop and given back by the island once it is up (`Capture.start`)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, DDC/CI's i2c, the `isla-lock` PAM service (`modules.isla.lock.enable`), and the recorder's capture (`modules.isla.recorder.enable`)|

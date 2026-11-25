@@ -19,7 +19,7 @@ import qs.wallpaper.video
 // starts one player (a stop in between would start a second, then a
 // third as the fade ends). Decoded at the output's pixel size and
 // cropped to fill it. Namespace `isla-wallpaper`: no blur, no layer
-// animation (modules/hyprland.conf).
+// animation (modules/hyprland.lua).
 PanelWindow {
     id: wall
 

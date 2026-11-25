@@ -3,7 +3,7 @@ import Quickshell.Io
 
 // `qs -c isla ipc call isla-switcher next` (or prev, commit, cancel;
 // status answers {armed, shown, screen, windows, selected} as JSON). The
-// binds in modules/hyprland.conf use Hyprland's `event` dispatcher
+// binds in modules/hyprland.lua use Hyprland's `event` dispatcher
 // instead, which keeps a quick tap's events in order (Switcher.qml).
 IpcHandler {
     target: "isla-switcher"

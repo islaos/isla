@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.services.island
 
-// `qs -c isla ipc call isla-system toggle` (modules/hyprland.conf binds
+// `qs -c isla ipc call isla-system toggle` (modules/hyprland.lua binds
 // Super+M to it). shell.qml creates it.
 Scope {
     IpcHandler {

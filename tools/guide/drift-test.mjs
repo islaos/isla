@@ -10,7 +10,7 @@ import { binds, check, combo } from "./drift-check.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const read = rel => readFileSync(root + rel, "utf8");
-const conf = "modules/hyprland.conf";
+const conf = "modules/hyprland.lua";
 const registry = "shell/services/guide/features.js";
 const actions = "shell/services/guide/FeatureActions.qml";
 
@@ -22,11 +22,11 @@ function fails(overrides, pattern, what) {
 assert.deepEqual(check(root), [], "the shell as it is has no drift");
 
 const bound = binds(read).map(b => b.combo);
-assert.ok(bound.includes("SUPER SHIFT, D") && bound.includes(", Print") && bound.includes("SUPER, L"), "binds from hyprland.conf and the lock module are read");
+assert.ok(bound.includes("SUPER SHIFT, D") && bound.includes(", Print") && bound.includes("SUPER, L"), "binds from hyprland.lua and the lock module are read");
 assert.equal(combo("$mainMod SHIFT", " comma"), "SUPER SHIFT, comma");
 assert.equal(combo("SHIFT ALT", "R"), "ALT SHIFT, R");
 
-fails({ [conf]: read(conf) + "\nbind = $mainMod SHIFT, F12, exec, qs -c isla ipc call isla toggleFiles\n" }, /^SUPER SHIFT, F12 \(modules\/hyprland\.conf:\d+\) has no feature/, "a planted bind");
+fails({ [conf]: read(conf) + '\nhl.bind(mainMod .. " + SHIFT + F12", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleFiles"))\n' }, /^SUPER SHIFT, F12 \(modules\/hyprland\.lua:\d+\) has no feature/, "a planted bind");
 
 fails({ [registry]: read(registry).replace("[\"SUPER SHIFT, D\"]", "[\"SUPER SHIFT, F11\"]") }, /^feature "annotate" names SUPER SHIFT, F11, which no bind/, "a key no bind defines");
 

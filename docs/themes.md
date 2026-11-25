@@ -65,7 +65,7 @@ nothing writes it and that section shows `colors.json` read only.
 
   |Id|Writes|Applied|
   |---|---|---|
-  |`hyprland`|`hypr/isla-colors.conf`|live through `hyprctl keyword` (never `hyprctl reload`); the host sources the file for the next start|
+  |`hyprland`|`hypr/isla-colors.lua`|live through `hyprctl eval` (never `hyprctl reload`); the host loads the file with `dofile` for the next start|
   |`isla`|`isla/colors.json`|the island watches it|
   |`gtk`|dconf `gtk-theme` (`adw-gtk3`, `adw-gtk3-dark`) and `color-scheme`|live (GTK 3 apps, libadwaita, the portal)|
   |`ghostty`|`ghostty/themes/isla`|`theme = isla`, on Ghostty's next config reload|

@@ -9,8 +9,8 @@ cal_quiet() { sbx qs ipc call "$@" >/dev/null 2>&1 || true; }
 # Once per run: the pointer never lands in a shot (hidden in the sandbox's
 # own compositor) and DP-2 is focused.
 cal_world_init() {
-  sbx hyprctl keyword cursor:invisible true >/dev/null
-  sbx hyprctl dispatch focusmonitor DP-2 >/dev/null
+  sbx hyprctl eval 'hl.config({ cursor = { invisible = true } })' >/dev/null
+  sbx hyprctl dispatch 'hl.dsp.focus({ monitor = "DP-2" })' >/dev/null
 }
 
 # Buttons let go; the app, views, bubbles and the sandbox's windows closed; the clock at the
@@ -28,7 +28,7 @@ cal_world_reset() {
   for mon in DP-4 DP-2; do
     cal_quiet isladevbubble close "$mon"
     cal_quiet isladevbubble merge "$mon" calendar
-    sbx hyprctl dispatch focusmonitor "$mon" >/dev/null
+    sbx hyprctl dispatch "hl.dsp.focus({ monitor = \"$mon\" })" >/dev/null
     cal_quiet isla glanceClose
     cal_quiet isla glanceHome
   done

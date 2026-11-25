@@ -71,7 +71,7 @@ Singleton {
         if (!focused || !top)
             return;
         const mods = terminal(top) ? "CTRL SHIFT" : "CTRL";
-        Hyprland.dispatch("sendshortcut " + mods + ", V, address:0x" + wanted);
+        Hyprland.dispatch('hl.dsp.send_shortcut({ mods = "' + mods + '", key = "V", window = "address:0x' + wanted + '" })');
     }
 
     function terminal(top) {

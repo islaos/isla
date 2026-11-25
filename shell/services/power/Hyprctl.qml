@@ -1,15 +1,15 @@
-// Hyprland options through hyprctl, one command at a time and in order: read options as numbers and zero them in one call, set them with `keyword`, each reporting back.
+// Hyprland options through hyprctl, one command at a time and in order: read options as numbers and zero them in one call, set them with `eval hl.config`, each reporting back.
 import QtQuick
 import Quickshell.Io
 
 // Game mode's runner. swap() reads every option and sets each to 0 in one
-// `hyprctl -j --batch "getoption a ; getoption b ; keyword a 0 ; keyword
-// b 0"`, so nothing can land between the read and the write (a config
-// reload); done(values) gets each as an int (a bool on newer Hyprland
-// counts 0 or 1), null when it could not be read. set() writes values in
-// one `--batch`, skipping nulls, and calls done(ok), ok only on a zero
-// exit (a process that never started is not ok). Jobs queue and each is
-// one process, started only once the one before has stopped.
+// `hyprctl -j --batch "getoption a ; getoption b ; eval hl.config(...)"`,
+// so nothing can land between the read and the write (a config reload);
+// done(values) gets each as an int (a bool on newer Hyprland counts 0 or
+// 1), null when it could not be read. set() writes values in one `eval`,
+// skipping nulls, and calls done(ok), ok only on a zero exit (a process
+// that never started is not ok). Jobs queue and each is one process,
+// started only once the one before has stopped.
 Process {
     id: hyprctl
 
@@ -17,8 +17,37 @@ Process {
     property var job: null
     property bool exited: false
 
+    function luaValue(v) {
+        if (typeof v === "string")
+            return JSON.stringify(v);
+        if (typeof v === "boolean" || typeof v === "number")
+            return String(v);
+        const entries = Object.keys(v).map(k => k + " = " + luaValue(v[k]));
+        return "{ " + entries.join(", ") + " }";
+    }
+
+    function configExpr(options, values) {
+        const tree = {};
+        let count = 0;
+        options.forEach((o, i) => {
+            if (values[i] === null || values[i] === undefined)
+                return;
+            const parts = o.split(/[:.]/);
+            let cur = tree;
+            for (let j = 0; j < parts.length - 1; j++) {
+                if (!cur[parts[j]])
+                    cur[parts[j]] = {};
+                cur = cur[parts[j]];
+            }
+            cur[parts[parts.length - 1]] = values[i];
+            count++;
+        });
+        return count > 0 ? "hl.config(" + luaValue(tree) + ")" : "";
+    }
+
     function swap(options, done) {
-        const words = options.map(o => "getoption " + o).concat(options.map(o => "keyword " + o + " 0"));
+        const expr = configExpr(options, options.map(() => 0));
+        const words = options.map(o => "getoption " + o).concat(expr ? ["eval " + expr] : []);
         push({
             command: ["hyprctl", "-j", "--batch", words.join(" ; ")],
             options: options,
@@ -27,18 +56,14 @@ Process {
     }
 
     function set(options, values, done) {
-        const words = [];
-        options.forEach((o, i) => {
-            if (values[i] !== null && values[i] !== undefined)
-                words.push("keyword " + o + " " + values[i]);
-        });
-        if (words.length === 0) {
+        const expr = configExpr(options, values);
+        if (expr === "") {
             if (done)
                 done(true);
             return;
         }
         push({
-            command: ["hyprctl", "--batch", words.join(" ; ")],
+            command: ["hyprctl", "eval", expr],
             written: done ?? null
         });
     }

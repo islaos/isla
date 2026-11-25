@@ -100,7 +100,7 @@ measure() {
     END { printf "%d %d %d %d %d\n", n, span, worst, late, ticks * 100000 / (clk * wall_ms) }' <<<"$gaps"
 }
 
-sb hyprctl dispatch focusmonitor "$monitor" >/dev/null
+sb hyprctl dispatch "hl.dsp.focus({ monitor = \"$monitor\" })" >/dev/null
 if [[ " ${actions[*]} " == *glance* ]]; then
   sb qs ipc call isladevtimer start 3600 Perf >/dev/null
   sleep 1

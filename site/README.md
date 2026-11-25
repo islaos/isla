@@ -133,7 +133,7 @@ state comes from a click, a key, a Features pick or a Simulate row.
   `simulate.js` (the menu of every app's sample notifications and a few
   system events) and `boot.js`.
 - **Keys.** While the pointer or the keyboard is on the explorer, Isla's
-  binds from `modules/hyprland.conf` work, with Alt standing in for Super
+  binds from `modules/hyprland.lua` work, with Alt standing in for Super
   (browsers keep Super), Ctrl+Alt for Super+Alt, Alt+Q for Alt+Tab and a
   tap of Alt for the launcher; the real Super, Print and media keys work
   when the browser lets them through. The caption shows the real keys and

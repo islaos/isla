@@ -296,7 +296,7 @@ Singleton {
             Quickshell.execDetached([fallback, "disarm"]);
     }
 
-    // Print and Super+Shift+S's custom event (modules/hyprland.conf): no
+    // Print and Super+Shift+S's custom event (modules/hyprland.lua): no
     // process starts per press. "open WHAT" toggles the bar on the
     // focused monitor; "shot WHAT" saves at once.
     function command(words) {

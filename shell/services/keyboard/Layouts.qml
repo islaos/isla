@@ -9,7 +9,7 @@ import qs.services.power
 import qs.services.state
 import "layouts.js" as Words
 
-// Hyprland takes `keyword input:kb_layout` at runtime (its keyboards get
+// Hyprland takes `hl.config({ input = { kb_layout = ... } })` at runtime (its keyboards get
 // the new keymap, the first layout active), so the order is runtime plus
 // state.json's `kbLayouts` and `kbVariants`: restore() applies them when
 // the island starts and after each `configreloaded`, as long as Nix still

@@ -10,7 +10,7 @@ import qs.ui.wave
 // HANDOFF "Motion", Scrim: opacity over 260 ms OutCubic, the same under
 // reduced motion, stepped by the scrim's own frames (WaveTween). A layer
 // surface of its own under the island (namespace isla-scrim, ordered
-// below it by modules/hyprland.conf), one per monitor; it is mapped only
+// below it by modules/hyprland.lua), one per monitor; it is mapped only
 // while a ScrimHold (Scrims) is on for its monitor or the shade still
 // fades, so it costs nothing otherwise. Each show maps it afresh, never
 // raising a kept surface from the background layer: Hyprland (0.56)

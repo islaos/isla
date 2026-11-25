@@ -5,7 +5,7 @@ import Quickshell
 import qs.services.state
 
 // A window the page opened with window.open, as a normal floating window
-// (Hyprland centers it by its title, see modules/hyprland.conf). It stays
+// (Hyprland centers it by its title, see modules/hyprland.lua). It stays
 // in the app's profile and keeps its opener, which renders into it. Gone
 // when the page closes it or the user does.
 //

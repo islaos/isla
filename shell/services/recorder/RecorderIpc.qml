@@ -7,7 +7,7 @@ import Quickshell.Io
 // or "monitor"; audio: "none", "mic", "system" (what the speakers play),
 // "both", or "last", the remembered one; anything else is none) returns
 // before the selection ends; `stop` saves; `toggle` stops a recording,
-// else starts one (modules/hyprland.conf: Super+Shift+R a region,
+// else starts one (modules/hyprland.lua: Super+Shift+R a region,
 // Super+Alt+R the monitor, both with "last"); `status` is "idle",
 // "picking", "starting", or "recording" (and "stopping") followed by the
 // elapsed seconds, the monitor, region or monitor, the audio and the

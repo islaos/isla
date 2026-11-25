@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
-// `qs -c isla ipc call isla-annotate toggle` (modules/hyprland.conf binds
+// `qs -c isla ipc call isla-annotate toggle` (modules/hyprland.lua binds
 // Super+Shift+D to it); `file PATH` opens a shot. shell.qml creates it.
 Scope {
     IpcHandler {

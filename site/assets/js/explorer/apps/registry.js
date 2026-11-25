@@ -6,7 +6,7 @@
 //     view: 'discord',                    // its Isla.Views key; defaults to id
 //     name: 'Discord',
 //     icon: 'assets/img/icons/discord.svg',
-//     keys: ['Super', 'G'],               // the bind in modules/hyprland.conf
+//     keys: ['Super', 'G'],               // the bind in modules/hyprland.lua
 //     samples: [{                         // the "Send a notification" menu
 //       id: 'discord-dm',                 // unique across every app
 //       label: 'A Discord DM',            // the menu row

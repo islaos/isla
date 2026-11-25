@@ -26,7 +26,7 @@ Group {
         {
             id: "hyprland",
             title: "Hyprland borders",
-            sub: "isla-colors.conf, applied live"
+            sub: "isla-colors.lua, applied live"
         },
         {
             id: "isla",

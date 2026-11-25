@@ -198,7 +198,7 @@ Scope {
             return result;
         }
 
-        // Media keys (XF86AudioPlay, Pause, Next, Prev in hyprland.conf):
+        // Media keys (XF86AudioPlay, Pause, Next, Prev in hyprland.lua):
         // `action` is playPause, play, pause, next or previous. Spotify
         // Connect plays them when Spotify is the player or no other app
         // plays, so they reach Spotify on a phone too; else the MPRIS

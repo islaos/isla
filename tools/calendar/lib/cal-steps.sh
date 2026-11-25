@@ -49,7 +49,7 @@ cal_status() { sbx qs ipc call isladevcalendar status 2>/dev/null; }
 cal_close_windows() {
   local addr
   while read -r addr; do
-    sbx hyprctl dispatch closewindow "address:$addr" >/dev/null
+    sbx hyprctl dispatch "hl.dsp.window.close({ window = \"address:$addr\" })" >/dev/null
   done < <(sbx hyprctl clients -j | python3 -c 'import json,sys; [print(c["address"]) for c in json.load(sys.stdin) if c.get("mapped")]')
 }
 

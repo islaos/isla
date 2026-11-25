@@ -26,9 +26,9 @@ while [ $# -ge 2 ]; do
   shift 2
 done
 
-# Live, without `hyprctl reload`, which would reset every runtime keyword.
+# Live, without `hyprctl reload`, which would reset every runtime option.
 if [ -n "$active" ] && command -v hyprctl >/dev/null; then
-  hyprctl --batch "keyword general:col.active_border $active ; keyword general:col.inactive_border $inactive" >/dev/null
+  hyprctl eval "hl.config({ general = { col = { active_border = '$active', inactive_border = '$inactive' } } })" >/dev/null
 fi
 
 # GTK 3 apps take the theme by name; libadwaita and the portal follow the

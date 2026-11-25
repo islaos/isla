@@ -94,7 +94,7 @@ work() {
   rm -f "$out"
 }
 
-sb hyprctl dispatch focusmonitor DP-2 >/dev/null
+sb hyprctl dispatch 'hl.dsp.focus({ monitor = "DP-2" })' >/dev/null
 declare -A busy=() ins=()
 for _ in $(seq "$rounds"); do
   for app in "${apps[@]}"; do

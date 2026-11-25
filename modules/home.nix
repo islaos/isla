@@ -1,7 +1,7 @@
 # Isla under Home Manager: the island shell (Quickshell QML in ../shell) as a
 # user service, the apps it replaces (Spotify, Slack, WhatsApp) and their
 # links, Isla Files as the file manager and file picker, the Isla icon
-# theme, and its Hyprland binds (./hyprland.conf).
+# theme, and its Hyprland binds (./hyprland.lua).
 #
 # Isla is the whole shell of a Hyprland session: the bar, notifications,
 # OSDs, the palette (light and dark and the app templates), the wallpaper,
@@ -166,7 +166,7 @@ let
     '';
   };
 
-  # Ctrl+Alt+Backspace (./hyprland.conf): kills the island's whole unit
+  # Ctrl+Alt+Backspace (./hyprland.lua): kills the island's whole unit
   # with SIGKILL, which also aborts a core dump still being written, and
   # starts it again. Never asks Quickshell, which may be frozen, and never
   # touches isla-lock.service, so a locked session stays locked.
@@ -291,9 +291,9 @@ in
     palette.enable =
       lib.mkEnableOption ''
         Isla's palette writer: Isla owns light and dark (Super+Shift+T) and the
-        palette, and writes colors.json, ~/.config/hypr/isla-colors.conf, GTK's
-        dconf keys and the app templates. The host's hyprland.conf must
-        `source = ~/.config/hypr/isla-colors.conf`, so the borders survive a
+        palette, and writes colors.json, ~/.config/hypr/isla-colors.lua, GTK's
+        dconf keys and the app templates. The host's hyprland.lua must load
+        `~/.config/hypr/isla-colors.lua` with `dofile`, so the borders survive a
         Hyprland restart. Off, nothing writes them: the island keeps its brand
         colors and the Appearance rows only show colors.json''
       // {
@@ -549,8 +549,8 @@ in
     # Files starts isla-files, the calendar isla-calendar and Mail
     # isla-mail (both open the Online Accounts panel from the user's
     # profile, on PATH below) and the agents isla-paseo (which reaches
-    # paseo-desktop, there too);
-    # the Bluetooth page pairs through isla-system; the Sound page moves
+    # paseo-desktop, there too); the Bluetooth page pairs through
+    # isla-system; the Sound page moves
     # an app to another output with pw-metadata; night light runs
     # hyprsunset while the screen is warm, under util-linux's setpriv so it
     # dies with the island, and brightness runs ddcutil (the system side's
@@ -700,20 +700,26 @@ in
     };
 
     # The island's binds and window rules, after the host's own config so
-    # they land in the same submap as the rest of its binds.
+    # its unbinds override host binds in the default submap.
     # With the palette writer, Super+Shift+T is Isla's light and dark toggle;
     # with the wallpaper, Super+Shift+W its page.
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter (
-      builtins.readFile ./hyprland.conf
+      builtins.readFile ./hyprland.lua
       + lib.optionalString cfg.palette.enable ''
-        # Light and dark through Isla's palette writer (isla-theme IPC).
-        unbind = $mainMod SHIFT, T
-        bind = $mainMod SHIFT, T, exec, qs -c isla ipc call isla-theme toggle
+        do
+          local mainMod = "SUPER"
+          -- Light and dark through Isla's palette writer (isla-theme IPC).
+          hl.unbind(mainMod .. " + SHIFT + T")
+          hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c isla ipc call isla-theme toggle"))
+        end
       ''
       + lib.optionalString cfg.wallpaper.enable ''
-        # The Wallpaper page.
-        unbind = $mainMod SHIFT, W
-        bind = $mainMod SHIFT, W, exec, qs -c isla ipc call isla-wallpaper open
+        do
+          local mainMod = "SUPER"
+          -- The Wallpaper page.
+          hl.unbind(mainMod .. " + SHIFT + W")
+          hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c isla ipc call isla-wallpaper open"))
+        end
       ''
     );
   };

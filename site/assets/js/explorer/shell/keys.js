@@ -1,4 +1,4 @@
-// Isla's real keys on the desk: the binds of modules/hyprland.conf, with Alt standing in for Super (browsers keep Super), Alt+Q for Alt+Tab, and a tap of Super or Alt for the launcher.
+// Isla's real keys on the desk: the binds of modules/hyprland.lua, with Alt standing in for Super (browsers keep Super), Alt+Q for Alt+Tab, and a tap of Super or Alt for the launcher.
 (function () {
   'use strict';
 

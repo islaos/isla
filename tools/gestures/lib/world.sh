@@ -17,11 +17,11 @@ quiet() { sbx qs ipc call "$@" >/dev/null 2>&1 || true; }
 # focused, its workspace remembered.
 world_init() {
   local n
-  sbx hyprctl keyword cursor:invisible true >/dev/null
-  for n in 1 2 3 4 5; do sbx hyprctl keyword workspace "$n,monitor:DP-2,persistent:true" >/dev/null; done
-  sbx hyprctl dispatch focusmonitor DP-2 >/dev/null
+  sbx hyprctl eval 'hl.config({ cursor = { invisible = true } })' >/dev/null
+  for n in 1 2 3 4 5; do sbx hyprctl eval "hl.workspace_rule({ workspace = \"$n\", monitor = \"DP-2\", persistent = true })" >/dev/null; done
+  sbx hyprctl dispatch 'hl.dsp.focus({ monitor = "DP-2" })' >/dev/null
   if [ "$(dp2_workspace)" != 2 ]; then
-    sbx hyprctl dispatch workspace 2 >/dev/null
+    sbx hyprctl dispatch 'hl.dsp.focus({ workspace = "2" })' >/dev/null
     sleep 1.5
   fi
   home_ws=$(dp2_workspace)
@@ -43,12 +43,12 @@ world_reset() {
   # Close and go home on each island (the keys act on the focused monitor),
   # ahead of isladevstate reset, which does the same and more.
   for fn in DP-4 DP-2; do
-    sbx hyprctl dispatch focusmonitor "$fn" >/dev/null
+    sbx hyprctl dispatch "hl.dsp.focus({ monitor = \"$fn\" })" >/dev/null
     quiet isla glanceClose
     quiet isla glanceHome
   done
   if [ "$(dp2_workspace)" != "$home_ws" ]; then
-    sbx hyprctl dispatch workspace "$home_ws" >/dev/null
+    sbx hyprctl dispatch "hl.dsp.focus({ workspace = \"$home_ws\" })" >/dev/null
     sleep 1.5
   fi
   quiet isladevstate reset

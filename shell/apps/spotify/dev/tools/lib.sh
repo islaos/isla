@@ -108,7 +108,7 @@ run_step() {
   key) sbx key "${args[@]}" ;;
   type) sbx type "${args[@]}" ;;
   hold) sbx hold "${args[@]}" && HELD=${args[0]:-} ;;
-  focus) sbx hyprctl dispatch focusmonitor "${args[@]}" >/dev/null ;;
+  focus) sbx hyprctl dispatch "hl.dsp.focus({ monitor = \"${args[0]}\" })" >/dev/null ;;
   *)
     echo "unknown step: $1" >&2
     return 1

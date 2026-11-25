@@ -1,6 +1,6 @@
 pragma Singleton
 
-// The monitors' resolution, scale and refresh rate for this session only (Hyprland's `keyword monitor`): each change is read back, its neighbours placed from the size Hyprland really gave, and the old rules come back after 15 s unless kept, even across an island restart.
+// The monitors' resolution, scale and refresh rate for this session only (Hyprland's `hl.monitor` via `hyprctl eval`): each change is read back, its neighbours placed from the size Hyprland really gave, and the old rules come back after 15 s unless kept, even across an island restart.
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -165,7 +165,7 @@ Singleton {
     // before anything is written.
     function remember(before, all) {
         const kept = restore ?? [];
-        const fresh = before.filter(m => !kept.some(l => l.startsWith(m.name + ",")));
+        const fresh = before.filter(m => !kept.some(l => l.includes("output = " + JSON.stringify(m.name))));
         restore = kept.concat(fresh.map(m => Rules.line(m, all)));
         deadline = Date.now() + revertAfter * 1000;
         tick();
@@ -206,9 +206,9 @@ Singleton {
         });
     }
 
-    // `done(ok)`, ok only when every reply was "ok".
+    // `done(ok)`, ok only when hyprctl eval answered "ok".
     function write(lines, done) {
-        cmd.run("words=''; for l in \"$@\"; do words=\"$words${words:+ ; }keyword monitor $l\"; done; hyprctl --batch \"$words\"", lines, (code, out) => {
+        cmd.run("hyprctl eval \"$1\"", [lines.join("\n")], (code, out) => {
             if (done)
                 done(code === 0 && Rules.allOk(out));
         });

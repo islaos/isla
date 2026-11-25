@@ -34,7 +34,7 @@ isla() { if [[ $1 == *=* ]]; then sb qs ipc call isla "${1%%=*}" "${1#*=}"; else
 # Runs a view's call (field 2 opens, 3 closes) with its monitor focused.
 view() {
   local monitor=${1%%:*} calls=${1#*:}
-  sb hyprctl dispatch focusmonitor "$monitor" >/dev/null
+  sb hyprctl dispatch "hl.dsp.focus({ monitor = \"$monitor\" })" >/dev/null
   if [ "$2" = open ]; then isla "${calls%%:*}"; else isla "${calls#*:}"; fi >/dev/null
   sleep 1
 }

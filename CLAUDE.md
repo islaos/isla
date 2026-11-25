@@ -43,7 +43,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds|
-|`modules/hyprland.conf`|Isla's Hyprland binds and rules, appended by the module|
+|`modules/hyprland.lua`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/clipboard.nix`, `modules/clip-store.sh`|the clipboard history's watchers (`wl-paste --watch isla-clip-store`: cliphist, 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, copy times) and `modules.isla.clipboardPersist` (wl-clip-persist, on by default)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, and i2c access for DDC/CI brightness (`modules.isla.ddc`)|

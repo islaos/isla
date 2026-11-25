@@ -140,7 +140,7 @@ def prepare(fid):
         sb("notify", "Guide", "A notification to clear")
         time.sleep(0.8)
     if fid in ("switcher", "shot-window") and os.environ.get("FOOT") and "guide" not in sb("hyprctl", "clients"):
-        sb("hyprctl", "dispatch", "exec", os.environ["FOOT"] + " -T guide")
+        sb("hyprctl", "dispatch", f'hl.dsp.exec_cmd("{os.environ["FOOT"]} -T guide")')
         time.sleep(1.5)
     if fid in ("bubbles", "quick-actions"):
         # Onto the Scratchpad, a glance that can bubble and has quick
@@ -177,7 +177,7 @@ def run(view, fid):
     sb("run", "pkill", "-x", "slurp")
     sb("run", "pkill", "-x", "hyprpicker")
     ipc("isladevguide", "reset", SCREEN)
-    sb("hyprctl", "dispatch", "dpms", "on")
+    sb("hyprctl", "dispatch", 'hl.dsp.dpms({ action = "enable" })')
     time.sleep(0.5)
     prepare(fid)
     open_view(view)

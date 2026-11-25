@@ -212,19 +212,22 @@ in
     };
 
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
-      # Super+L locks with Isla's lock.
-      unbind = $mainMod, L
-      bind = $mainMod, L, exec, ${lib.getExe islaLock}
+      do
+        local mainMod = "SUPER"
+        -- Super+L locks with Isla's lock.
+        hl.unbind(mainMod .. " + L")
+        hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("${lib.getExe islaLock}"))
 
-      # A lock screen that dies leaves the session locked (ext-session-lock);
-      # a new one may then take the lock over, as isla-lock's supervisor
-      # does when it starts the lock screen again. The trade-off: any process
-      # of the user's can kill the lock screen and take the lock over to
-      # unlock it. Someone at the locked machine cannot run one, and malware
-      # already running as the user is outside what a screen lock guards;
-      # without it, a crashed lock screen leaves Hyprland's red screen until
-      # a console fixes it. Only with Isla's lock on.
-      misc:allow_session_lock_restore = true
+        -- A lock screen that dies leaves the session locked (ext-session-lock);
+        -- a new one may then take the lock over, as isla-lock's supervisor
+        -- does when it starts the lock screen again. The trade-off: any process
+        -- of the user's can kill the lock screen and take the lock over to
+        -- unlock it. Someone at the locked machine cannot run one, and malware
+        -- already running as the user is outside what a screen lock guards;
+        -- without it, a crashed lock screen leaves Hyprland's red screen until
+        -- a console fixes it. Only with Isla's lock on.
+        hl.config({ misc = { allow_session_lock_restore = true } })
+      end
     '';
   };
 }

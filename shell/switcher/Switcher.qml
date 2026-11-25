@@ -9,7 +9,7 @@ import qs.services.state
 import qs.services.system
 import "switcher.js" as Order
 
-// Hyprland drives it (modules/hyprland.conf): Alt+Tab emits the custom
+// Hyprland drives it (modules/hyprland.lua): Alt+Tab emits the custom
 // event "isla-switcher next" (Shift+Tab "prev"), and a release bind on
 // Alt_L emits "commit". Events on Hyprland's socket arrive in order and
 // need no process per key, so a quick Alt+Tab tap cannot commit before it

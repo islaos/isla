@@ -31,9 +31,17 @@
 // performance report to framebudget.dev, and the calibration comes back from there (both allowed in
 // the CSP's connect-src). Never under Global Privacy Control or Save-Data, nor once the visitor
 // turns it off on /privacy (share.js). Disclosed on /privacy.
+//
+// Google Analytics rides along in this module, the one both pages load (analytics.js).
 import { budget } from 'framebudget';
+import { mountAnalytics, track, wireAnalyticsToggle } from './analytics.js';
 import { shareOption, wireShareToggle } from './share.js';
 
 // The effects are gated in CSS and read from the attributes, so declare them for the governor.
 budget.configure({ uses: ['entrances', 'shimmer', 'blur'], share: shareOption() });
 wireShareToggle(budget);
+
+// The classic scripts (the waitlist funnel) send their events through this.
+window.IslaAnalytics = { track };
+mountAnalytics();
+wireAnalyticsToggle();

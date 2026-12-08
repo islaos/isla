@@ -10,8 +10,9 @@ repo keeps them split into small
 sources, and `build.sh` bundles them for deploy. The page is promotional:
 it links to nothing outside itself. The one exception is the privacy
 policy, `privacy.html`, which links to the policies of the services the
-site uses (Cloudflare Turnstile and framebudget) and nothing else. The Isla
-repo is private, so no page may ever link to code, the repo or GitHub.
+site uses (Cloudflare Turnstile, framebudget and Google Analytics) and
+nothing else. The Isla repo is private, so no page may ever link to code,
+the repo or GitHub.
 
 Names: islaOS is the system (the image, the waitlist, the title), Isla the
 desktop (every feature, in the present tense), and Isla Files and Isla
@@ -245,16 +246,35 @@ then. Disclosed on `/privacy`.
 
 `privacy.html` says what the site really does, and must change with it:
 the requests a page makes (its own origin, Turnstile's script on every
-visit, framebudget.dev), what `worker/` receives and stores (the email and
-its join date in KV, the IP sent to Turnstile's siteverify, the rate
-limit's counters), the browser storage keys (`islaos-coach-seen`,
-`framebudget`, `islaos-share`), Cloudflare's NEL failure reports, and that
-nothing else runs: no cookies, analytics or Worker logs. A change to any of
+visit, framebudget.dev, Google Analytics), what `worker/` receives and
+stores (the email and its join date in KV, the IP sent to Turnstile's
+siteverify, the rate limit's counters), the browser storage keys
+(`islaos-coach-seen`, `framebudget`, `islaos-share`, `analytics`), Google
+Analytics' `_ga` / `_ga_*` cookies, Cloudflare's NEL failure reports, and
+that nothing else runs: no other cookies, no Worker logs. A change to any of
 those updates the policy and its date in the same commit. Requests go to
 privacy@islaos.org (Cloudflare Email Routing on islaos.org). The waitlist
 promise: news about islaOS (the first image, then releases and updates),
 every email saying how to stop, and a stop request deleting the address's
 `email:<address>` entry from KV.
+
+## Analytics
+
+`assets/js/budget/analytics.js`, imported by `budget.js` so both pages run
+it, is Google Analytics 4. Its measurement ID is the `GA_MEASUREMENT_ID`
+constant at its top. gtag.js loads on idle after the load event; then come
+page views, one event per click on a link or button
+(`internal_link_click`, `outbound_link_click`, `button_click`, or the
+element's `data-track`, like the waitlist buttons' `waitlist_cta`) with
+`link_text`, `link_url`, `link_domain`, `location` (the landmark or
+feature section clicked in) and `page_path`, and the waitlist funnel from
+`site/waitlist.js` through `window.IslaAnalytics.track`:
+`waitlist_submit`, `waitlist_signup` and `waitlist_error` with its
+`reason` (`email`, `rate`, `challenge`, `unloaded`, `failed`). Never the
+email or any other personal data. Off under Global Privacy Control or
+with localStorage `analytics` = `off`, set by the switch on `/privacy`
+(which also sets GA's `ga-disable-<ID>` kill switch). Its origins are in
+the CSP (see Deploy).
 
 ## Waitlist
 
@@ -319,9 +339,12 @@ Two Workers, both configured in `site/`, both deployed by hand:
 
 `build.sh` writes `dist/_headers`, which Cloudflare's static assets send on
 every page and asset: a Content Security Policy (the page's own origin,
-plus `challenges.cloudflare.com` for Turnstile's script and frame, the
-hash of the inline framebudget boot script, and inline style attributes
-for the memory chart's widths and framebudget's panel), HSTS for a year
+plus `challenges.cloudflare.com` for Turnstile's script and frame,
+Google Analytics' origins as Google documents them for GA4
+(`*.googletagmanager.com`, `*.google-analytics.com`,
+`*.analytics.google.com`), the hash of the inline framebudget boot
+script, and inline style attributes for the memory chart's widths and
+framebudget's panel), HSTS for a year
 with subdomains, `nosniff`, a `strict-origin-when-cross-origin` referrer
 and no framing.
 

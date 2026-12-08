@@ -24,6 +24,9 @@
     failed: 'Something went wrong. Try again in a moment.',
   };
 
+  // The waitlist funnel in Google Analytics (budget/analytics.js): never the email or anything else personal.
+  const track = (name, params) => window.IslaAnalytics?.track(name, params);
+
   // The header and outro buttons bring the hero's form into view, ready to type in.
   $$('a[href="#waitlist"]').forEach((link) =>
     link.addEventListener('click', (event) => {
@@ -98,11 +101,17 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     submit.disabled = true;
+    track('waitlist_submit');
     say('Checking you are not a bot...', 'busy');
     const result = await join(new FormData(form));
     if (widget !== null) window.turnstile.reset(widget);
     submit.disabled = false;
-    if (result === 'ok') form.reset();
+    if (result === 'ok') {
+      form.reset();
+      track('waitlist_signup');
+    } else {
+      track('waitlist_error', { reason: result });
+    }
     say(result, result === 'ok' ? 'ok' : 'error');
   });
 })();

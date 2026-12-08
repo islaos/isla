@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- framebudget: build.sh inlines the boot script here, before any stylesheet (assets/js/budget/budget.js) -->
     <title>Privacy, islaOS</title>
-    <meta name="description" content="What islaos.org does with your data: no cookies, no analytics, and a waitlist email used only for news about islaOS." />
+    <meta name="description" content="What islaos.org does with your data: Google Analytics you can turn off, no ads, and a waitlist email used only for news about islaOS." />
     <link rel="canonical" href="https://islaos.org/privacy" />
     <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
@@ -32,7 +32,7 @@
             alt="" /></picture
       ></a>
       <div class="bezel-end">
-        <a class="btn btn-primary bezel-cta" href="/#waitlist">Join the waitlist</a>
+        <a class="btn btn-primary bezel-cta" href="/#waitlist" data-track="waitlist_cta">Join the waitlist</a>
       </div>
     </header>
 
@@ -40,10 +40,10 @@
       <div class="wrap">
         <h1>Privacy</h1>
         <p class="policy-lede">
-          What islaos.org does with your data. In short: no cookies, no analytics, no ads. The waitlist keeps your
-          email for news about islaOS until you ask to stop.
+          What islaos.org does with your data. In short: Google Analytics counts visits and clicks, and you can turn
+          it off below; no ads. The waitlist keeps your email for news about islaOS until you ask to stop.
         </p>
-        <p class="policy-date">Last updated October 30, 2026.</p>
+        <p class="policy-date">Last updated December 7, 2026.</p>
 
         <h2>Who runs this site</h2>
         <p>
@@ -54,8 +54,9 @@
         <h2>Visiting the site</h2>
         <p>
           Cloudflare hosts the site. Like any server, it receives your IP address and your browser's request headers
-          with each request. The site keeps no record of them: it runs no analytics, its server code writes no logs,
-          and its fonts, images and scripts all come from islaos.org itself.
+          with each request. The site keeps no record of them: its server code writes no logs, and its fonts, images
+          and its own scripts all come from islaos.org itself. The other services it loads, Google Analytics and the
+          bot check, are described below.
         </p>
         <p>
           Cloudflare asks your browser to report requests to islaos.org that fail to load (Network Error Logging).
@@ -88,8 +89,35 @@
           at most 5 a minute. Cloudflare keeps those counters only for that minute; we store no address.
         </p>
 
+        <h2>Analytics</h2>
+        <p>
+          The site uses Google Analytics to learn how visitors use it. Once the page has loaded, your browser loads
+          Google's script from googletagmanager.com and sends Google the pages you view, the links and buttons you
+          click (their text, where they sit on the page and where they lead), and the steps of joining the waitlist:
+          that you sent the form, that you joined, or which kind of error stopped you. It never sends your email
+          address or anything else you type. Google also receives your IP address and your browser's details with
+          each request.
+        </p>
+        <p>
+          Google Analytics sets two cookies, <code>_ga</code> and <code>_ga_*</code>, that tell your visits apart;
+          they last up to 2 years. See
+          <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use
+          its services</a>.
+        </p>
+        <p>
+          Nothing is loaded or sent while your browser sends Global Privacy Control. You can also turn it off here;
+          your choice is kept in this browser.
+        </p>
+        <p class="policy-share" data-analytics hidden>
+          <button type="button" class="btn policy-share-btn" data-analytics-toggle></button>
+          <span data-analytics-status role="status" aria-live="polite"></span>
+        </p>
+
         <h2>Your browser's storage</h2>
-        <p>The site sets no cookies. It keeps these entries in your browser, and reads them only there:</p>
+        <p>
+          The only cookies are Google Analytics' <code>_ga</code> and <code>_ga_*</code> (see Analytics). The site
+          keeps these entries in your browser, and reads them only there:
+        </p>
         <ul>
           <li>
             <code>islaos-coach-seen</code>, in session storage: that you dismissed the demo's hints. It is gone when
@@ -101,6 +129,9 @@
           </li>
           <li>
             <code>islaos-share</code>, in local storage, only if you choose not to share the performance report below.
+          </li>
+          <li>
+            <code>analytics</code>, in local storage, only if you turn Google Analytics off above.
           </li>
         </ul>
 

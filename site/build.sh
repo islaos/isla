@@ -198,13 +198,14 @@ copy_assets() {
 }
 
 # Cloudflare's static assets read dist/_headers: a strict CSP (Turnstile's
-# script and frame, and framebudget.dev for the performance report and its
-# calibration, are the only other origins; the memory chart's inline
-# `--open` widths need style attributes), HSTS, no sniffing, no framing.
+# script and frame, framebudget.dev for the performance report and its
+# calibration, and Google Analytics' tag and hits, as Google documents them
+# for GA4, are the only other origins; the memory chart's inline `--open`
+# widths need style attributes), HSTS, no sniffing, no framing.
 write_headers() {
   cat >"$out/_headers" <<'EOF'
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://framebudget.dev; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://framebudget.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

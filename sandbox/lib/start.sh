@@ -95,6 +95,7 @@ write_env() {
   # the GPU (with ISLA_SYSTEM_FAKE=1, the fake one). The camera watch looks
   # at the sandbox's stand-in devices (fakes/inuse.sh), never the host's.
   printf '%s\0' "ISLA_SYSTEM_GPU=0" "ISLA_NORDVPN=$fakes_dir/fake-nordvpn.sh" "ISLA_NORDVPN_IP=$fakes_dir/fake-nordvpn.sh" \
+    "ISLA_PRITUNL=$fakes_dir/fake-pritunl.sh" \
     "ISLA_DDCUTIL=$fakes_dir/fake-ddcutil.sh" "ISLA_SYSTEM_VIDEO_DIR=$dir/cameras" "ISLA_SECRET_TOOL=$fakes_dir/fake-secret-tool.sh"
   # The Workshop's Get and "Open the Workshop in Steam" run the fake
   # xdg-open (tools/open/fake-xdg-open.sh), which only logs its arguments to

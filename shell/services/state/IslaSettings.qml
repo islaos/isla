@@ -85,10 +85,13 @@ JsonAdapter {
             ]
         })
     property string mailAccount: ""
-    // The VPN (NordVPN): the country "Turn on" connects to ("" the
-    // fastest server) and the last countries chosen, newest first.
+    // The VPN (NordVPN and Pritunl): active provider ("nordvpn" or
+    // "pritunl"), NordVPN country for "Turn on" and recent countries, and
+    // preferred Pritunl profile id.
+    property string vpnProvider: ""
     property string vpnCountry: ""
     property var vpnRecent: []
+    property string vpnPritunlProfile: ""
     // Keep awake's last duration in minutes (0: until turned off), and
     // what Game mode changed ({dnd, values: the Hyprland options}), null
     // while it is off; a start that finds it puts it back.

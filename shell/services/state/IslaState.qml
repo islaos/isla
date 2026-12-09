@@ -151,10 +151,12 @@ Singleton {
     // The calendar's choices (IslaSettings' calendar keys, without the
     // prefix), for CalendarStore; changed through setIslandPref.
     readonly property var calendarPrefs: ({ accounts: saved.calendarAccounts, setUp: saved.calendarSetUp, defaultId: saved.calendarDefault, hidden: saved.calendarHidden, shown: saved.calendarShown, colors: saved.calendarColors, labels: saved.calendarLabels })
-    // The VPN's country for "Turn on" and the recent ones (Vpn); changed
-    // through setIslandPref.
+    // The VPN's provider, NordVPN country/recents and Pritunl profile (Vpn);
+    // changed through setIslandPref.
+    readonly property string vpnProvider: saved.vpnProvider
     readonly property string vpnCountry: saved.vpnCountry
     readonly property var vpnRecent: saved.vpnRecent
+    readonly property string vpnPritunlProfile: saved.vpnPritunlProfile
 
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/isla"
 

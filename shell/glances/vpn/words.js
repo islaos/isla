@@ -12,7 +12,8 @@ const G = {
     earth: String.fromCodePoint(0xF01E7),
     login: String.fromCodePoint(0xF0342),
     search: String.fromCodePoint(0xF0349),
-    clock: String.fromCodePoint(0xF051B)
+    clock: String.fromCodePoint(0xF051B),
+    key: String.fromCodePoint(0xF0306)
 };
 
 // By key ("on", "power", "earth", ...): QML reads functions, not consts.
@@ -30,8 +31,10 @@ function needsLogin(v) {
     return v.accountKnown && !v.loggedIn;
 }
 
-// The country a connect goes to, as a phrase: "Brazil", "the fastest server".
+// The target a connect goes to, as a phrase: "Brazil", "the fastest server", or a Pritunl profile name.
 function goal(v, id) {
+    if (v.isPritunl)
+        return v.name(id) || "Pritunl";
     return id === "" ? "the fastest server" : v.name(id);
 }
 
@@ -62,12 +65,16 @@ function title(v) {
 function sub(v) {
     if (needsLogin(v))
         return v.loginPending ? "Finish the login in your browser" : "Log in to connect";
+    if (v.authProfile)
+        return v.authPrompt || "Enter PIN and OTP";
     if (v.state === "connecting")
         return "To " + goal(v, v.target);
     if (v.state === "disconnecting")
         return v.country;
     if (v.on)
         return [v.city, v.ip].filter(s => s !== "").join(", ");
+    if (v.isPritunl && !v.preferred)
+        return "No Pritunl profiles";
     return "Turn on connects to " + goal(v, v.preferred);
 }
 

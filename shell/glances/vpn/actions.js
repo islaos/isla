@@ -33,7 +33,23 @@ function recentRows(v) {
     }));
 }
 
+// Up to three other Pritunl profiles, not the one on (or the one Turn on picks).
+function profileRows(v) {
+    const skip = v.on || v.busy ? v.countryId : v.preferred;
+    return v.profiles.filter(p => p.id !== skip).slice(0, 3).map(p => ({
+        label: p.name,
+        glyph: Words.glyph("key"),
+        run: () => v.connect(p.id, "")
+    }));
+}
+
 function rows(v) {
+    if (v.isPritunl) {
+        const pick = { label: "Choose a profile", glyph: Words.glyph("key"), run: openCard };
+        if (!v.profiles.length)
+            return [pick];
+        return [powerRow(v)].concat(profileRows(v), [pick]);
+    }
     const pick = { label: "Choose a country", glyph: Words.glyph("search"), run: openCard };
     if (Words.needsLogin(v))
         return [{ label: "Log in", glyph: Words.glyph("login"), hint: "NordVPN", run: () => v.login() }, pick];

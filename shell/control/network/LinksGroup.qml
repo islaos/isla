@@ -37,7 +37,7 @@ Group {
         visible: Vpn.installed
         glyph: Vpn.on || Vpn.busy ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
         title: "VPN"
-        sub: "NordVPN, " + (Vpn.state === "connecting" ? "connecting" : Vpn.state === "disconnecting" ? "turning off" : Vpn.on ? (Vpn.country ? "connected to " + Vpn.country : "connected") : "off")
+        sub: Vpn.providerName + ", " + (Vpn.state === "connecting" ? "connecting" : Vpn.state === "disconnecting" ? "turning off" : Vpn.on ? (Vpn.country ? "connected to " + Vpn.country : "connected") : "off")
         trailText: "Open VPN"
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0

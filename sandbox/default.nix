@@ -104,6 +104,7 @@ let
     cp -r ${./fakes} "$share/fakes"
     chmod -R u+w "$share"
     cp ${../tools/vpn/fake-nordvpn.sh} "$share/fakes/fake-nordvpn.sh"
+    cp ${../tools/vpn/fake-pritunl.sh} "$share/fakes/fake-pritunl.sh"
     cp ${../tools/display/fake-ddcutil.sh} "$share/fakes/fake-ddcutil.sh"
     cp ${../tools/wallhaven/fake-secret-tool.sh} "$share/fakes/fake-secret-tool.sh"
     cp ${../tools/recorder/fake-gsr.sh} "$share/fakes/fake-gsr.sh"

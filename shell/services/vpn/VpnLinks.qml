@@ -1,4 +1,4 @@
-// NordVPN's tunnel coming and going (the nordlynx or nordtun link, and the routes through it), from `ip -o monitor link route`: one blocked process, no polling, `changed` on each burst.
+// VPN tunnels coming and going (nordlynx, nordtun, tun*, wg* and their routes), from `ip -o monitor link route`: one blocked process, no polling, `changed` on each burst.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -31,8 +31,8 @@ Scope {
         command: ["setpriv", "--pdeathsig", "TERM", Quickshell.env("ISLA_NORDVPN_IP") || "ip", "-o", "monitor", "link", "route"]
         stdout: SplitParser {
             onRead: line => {
-                // A link line ("7: nordlynx: <...") or a route line ("default dev nordlynx table 205").
-                if (/^(Deleted\s+)?\d+:\s+nord(lynx|tun)[:@]|\sdev\s+nord(lynx|tun)(\s|$)/.test(line)) {
+                // A link line ("7: nordlynx: <...", "8: tun0: <...") or a route line ("default dev tun0").
+                if (/^(Deleted\s+)?\d+:\s+(nord(lynx|tun)|tun\d+|wg\d+)[:@]|\sdev\s+(nord(lynx|tun)|tun\d+|wg\d+)(\s|$)/.test(line)) {
                     settle.restart();
                     if (!confirm.running)
                         confirm.start();

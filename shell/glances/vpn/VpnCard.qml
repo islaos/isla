@@ -1,23 +1,21 @@
 pragma ComponentBehavior: Bound
 
-// The VPN card: the state, the power button, the country list with its search, how long it has been on, and the last error; Log in while NordVPN is logged out.
+// The VPN card: state, optional provider switcher (NordVPN / Pritunl), power button, country or profile picker, uptime and error.
 import QtQuick
 import qs.glances.parts
 import qs.glances.vpn.card
 import qs.services.state
 import qs.services.system
 import qs.services.vpn
+import qs.settings
 import qs.ui
 import "words.js" as Words
 
-// 420 wide, radius 34 (CardBody). The head says where it is on or what
-// Turn on picks; the power button spans the card (accent while off); the
-// picker connects to a country on a click or Enter, and takes the keys when
-// the card opens. Logged out, the button is Log in and the picker goes.
 CardBody {
     id: card
 
     readonly property bool login: Words.needsLogin(Vpn)
+    readonly property bool showPower: !Vpn.isPritunl || (Vpn.profiles.length > 0 && Vpn.authProfile === "")
 
     function power() {
         if (login)
@@ -27,7 +25,11 @@ CardBody {
     }
 
     function takeKeys() {
-        if (shown && !login)
+        if (!shown)
+            return;
+        if (Vpn.isPritunl)
+            profilePicker.takeKeys();
+        else if (!login)
             picker.takeKeys();
     }
 
@@ -57,7 +59,22 @@ CardBody {
 
     Section {
         shown: card.shown
+        delay: 80
+        visible: Vpn.hasMultiple
+
+        Segmented {
+            anchors.horizontalCenter: parent.horizontalCenter
+            options: [["nordvpn", "NordVPN"], ["pritunl", "Pritunl"]]
+            current: Vpn.provider
+            label: "VPN provider"
+            onPicked: value => Vpn.selectProvider(value)
+        }
+    }
+
+    Section {
+        shown: card.shown
         delay: 100
+        visible: card.showPower
 
         PillButton {
             width: parent.width
@@ -72,10 +89,22 @@ CardBody {
     Section {
         shown: card.shown
         delay: 140
-        visible: !card.login
+        visible: !card.login && !Vpn.isPritunl
 
         CountryPicker {
             id: picker
+
+            deck: card.deck
+        }
+    }
+
+    Section {
+        shown: card.shown
+        delay: 140
+        visible: Vpn.isPritunl
+
+        ProfilePicker {
+            id: profilePicker
 
             deck: card.deck
         }

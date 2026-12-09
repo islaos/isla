@@ -1,267 +1,129 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
-// NordVPN through its CLI: the connection's state and details, the countries, the account, and connect, disconnect and login.
-
+// VPN service facade over NordVPN and Pritunl: unified state, provider switching, link monitoring and polling.
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.services.core
 import qs.services.state
-import "nordvpn.js" as Nord
 
-// Status is read when the tunnel's link comes or goes (VpnLinks), on a
-// resume, after each command, and polled only every second while the state
-// is busy and every 10 s while a view holds a VpnWatch (the card) or the
-// link monitor is down. Never while a connect or disconnect runs: a poll
-// that overlaps one is discarded, so a stale "Disconnected" never undoes
-// the optimistic state.
-// One connect runs at a time; a newer one waits for it and wins.
-// disconnect() runs at once and cancels a connect in flight.
+// Exposes whichever provider is selected ("nordvpn" or "pritunl"), falling
+// back to the only installed one. When the other provider connects while
+// the current one is off, `vpnProvider` follows it once so the pill, tile
+// and card immediately reflect the active tunnel while still letting the
+// user switch tabs freely in the card.
 Singleton {
     id: root
 
-    // ISLA_NORDVPN points the sandbox at tools/vpn/fake-nordvpn.sh.
-    readonly property string cli: Quickshell.env("ISLA_NORDVPN") || "nordvpn"
+    readonly property bool nordInstalled: nord.installed
+    readonly property bool pritunlInstalled: pritunl.installed
+    readonly property bool installed: nord.installed || pritunl.installed
+    readonly property bool hasMultiple: nord.installed && pritunl.installed
 
-    property bool installed: false
-    readonly property bool accountKnown: account.known
-    readonly property bool loggedIn: account.loggedIn
-    readonly property bool loginPending: account.pending
-    // "off", "connecting", "on" or "disconnecting".
-    property string state: "off"
+    readonly property string provider: {
+        if (!nord.installed && pritunl.installed)
+            return "pritunl";
+        if (nord.installed && !pritunl.installed)
+            return "nordvpn";
+        return IslaState.vpnProvider === "pritunl" ? "pritunl" : "nordvpn";
+    }
+    readonly property bool isPritunl: provider === "pritunl"
+    readonly property string providerName: isPritunl ? "Pritunl" : "NordVPN"
+
+    readonly property bool accountKnown: isPritunl ? true : nord.accountKnown
+    readonly property bool loggedIn: isPritunl ? true : nord.loggedIn
+    readonly property bool loginPending: isPritunl ? false : nord.loginPending
+    readonly property string state: isPritunl ? pritunl.state : nord.state
     readonly property bool on: state === "on"
     readonly property bool busy: state === "connecting" || state === "disconnecting"
-    property string country: ""
-    property string city: ""
-    property string server: ""
-    property string hostname: ""
-    property string ip: ""
-    // The connected country's id ("United_States"); while connecting, the target.
-    property string countryId: ""
-    // The id being connected to ("" = fastest server).
-    property string target: ""
-    // When the connection started (ms since the epoch), 0 unless on.
-    property real since: 0
-    property string received: ""
-    property string sent: ""
-    // [{ id: "United_States", name: "United States" }], sorted by name.
-    property var countries: []
-    property string error: ""
-    readonly property string preferred: IslaState.vpnCountry
-    readonly property var recent: IslaState.vpnRecent
+    readonly property string country: isPritunl ? pritunl.shortName : nord.country
+    readonly property string city: isPritunl ? (pritunl.profileName !== pritunl.shortName ? pritunl.profileName : "") : nord.city
+    readonly property string server: isPritunl ? pritunl.server : nord.server
+    readonly property string hostname: isPritunl ? pritunl.server : nord.hostname
+    readonly property string ip: isPritunl ? pritunl.ip : nord.ip
+    readonly property string countryId: isPritunl ? pritunl.activeId : nord.countryId
+    readonly property string target: isPritunl ? pritunl.target : nord.target
+    readonly property real since: isPritunl ? pritunl.since : nord.since
+    readonly property string received: isPritunl ? "" : nord.received
+    readonly property string sent: isPritunl ? "" : nord.sent
+    readonly property var countries: nord.countries
+    readonly property var profiles: pritunl.profiles
+    readonly property string preferred: isPritunl ? pritunl.preferred : nord.preferred
+    readonly property var recent: nord.recent
+    readonly property string error: isPritunl ? pritunl.error : nord.error
+    readonly property string authProfile: isPritunl ? pritunl.authProfile : ""
+    readonly property string authPrompt: isPritunl ? pritunl.authPrompt : ""
 
-    // Private: the connect waiting for the running one (null: none),
-    // whether a disconnect cancelled the running one, a poll to run when
-    // the current one ends, and a counter bumped as commands start and end
-    // (a poll that saw it change is stale).
-    property var queued: null
-    property bool cancelled: false
-    property bool pollAgain: false
-    property int commands: 0
-    property int pollFrom: 0
     // Views showing the card (VpnWatch): they keep the 10 s poll on.
     property int watchers: 0
 
-    // "United_States" -> "United States"; "" -> "Fastest server".
-    function name(id) {
-        return id ? Nord.displayName(id) : "Fastest server";
+    function selectProvider(p) {
+        if (p !== "nordvpn" && p !== "pritunl")
+            return;
+        IslaState.setIslandPref("vpnProvider", p);
+        refresh();
     }
 
-    function connect(id) {
-        const wanted = id || "";
-        IslaState.setIslandPref("vpnCountry", wanted);
-        if (wanted)
-            IslaState.setIslandPref("vpnRecent", [wanted].concat(recent.filter(r => r !== wanted)).slice(0, 4));
-        error = "";
-        apply(Nord.status(""));
-        state = "connecting";
-        target = wanted;
-        countryId = wanted;
-        if (working())
-            queued = wanted;
+    function name(id) {
+        return isPritunl ? pritunl.name(id) : nord.name(id);
+    }
+
+    function connect(id, password) {
+        if (isPritunl)
+            pritunl.connect(id, password || "");
         else
-            startConnect(wanted);
+            nord.connect(id);
     }
 
     function disconnect() {
-        error = "";
-        queued = null;
-        state = "disconnecting";
-        target = "";
-        countryId = "";
-        if (disconnectProc.running)
-            return;
-        cancelled = connectProc.running;
-        commands++;
-        disconnectProc.start(["disconnect"]);
+        if (isPritunl)
+            pritunl.disconnect();
+        else
+            nord.disconnect();
     }
 
     function toggle() {
-        if (on || busy)
-            disconnect();
+        if (isPritunl)
+            pritunl.toggle();
         else
-            connect(preferred);
+            nord.toggle();
     }
 
     function login() {
-        error = "";
-        account.login();
+        nord.login();
+    }
+
+    function submitAuth(password) {
+        pritunl.submitAuth(password);
+    }
+
+    function cancelAuth() {
+        pritunl.cancelAuth();
     }
 
     function refresh() {
-        if (!installed)
-            return;
-        if (statusProc.running) {
-            pollAgain = true;
-            return;
-        }
-        pollFrom = commands;
-        statusProc.start(["status"]);
+        if (nord.installed)
+            nord.refresh();
+        if (pritunl.installed)
+            pritunl.refresh();
     }
 
-    // Whether a connect or disconnect runs. Read through the getters, not
-    // a binding: in a stream's end handler the Process is already done but
-    // has not announced runningChanged yet.
-    function working() {
-        return connectProc.running || disconnectProc.running;
-    }
+    NordVpn {
+        id: nord
 
-    function startConnect(id) {
-        queued = null;
-        cancelled = false;
-        commands++;
-        connectProc.start(id ? ["connect", id] : ["connect"]);
-    }
-
-    // After a connect or disconnect: the queued connect, else a fresh status.
-    function next() {
-        commands++;
-        if (queued !== null && !working())
-            startConnect(queued);
-        else
-            refresh();
-    }
-
-    function connectDone(out, code) {
-        if (code !== 0 && !cancelled && queued === null)
-            fail(out);
-        next();
-    }
-
-    function disconnectDone(out, code) {
-        if (code !== 0 && !/not connected/i.test(out))
-            fail(out);
-        next();
-    }
-
-    // A logged-out account is no error line: the card asks to log in.
-    function fail(out) {
-        if (Nord.notLoggedIn(out))
-            account.loggedOut();
-        else
-            error = Nord.errorLine(out) || "The VPN command failed";
-    }
-
-    function statusDone(out) {
-        if (pollFrom === commands && !working())
-            apply(Nord.status(out));
-        if (pollAgain) {
-            pollAgain = false;
-            refresh();
+        onOnChanged: {
+            if (nord.on && !pritunl.on && !pritunl.busy && root.provider !== "nordvpn")
+                IslaState.setIslandPref("vpnProvider", "nordvpn");
         }
     }
 
-    function apply(s) {
-        state = s.state;
-        country = s.country;
-        city = s.city;
-        server = s.server;
-        hostname = s.hostname;
-        ip = s.ip;
-        received = s.received;
-        sent = s.sent;
-        countryId = s.state === "on" ? idOf(s.country) : s.state === "connecting" ? target : "";
-        if (s.state !== "connecting")
-            target = "";
-        const start = s.state === "on" ? Date.now() - s.uptime * 1000 : 0;
-        // Keeps the start steady across polls (each one rounds the uptime).
-        since = start && since && Math.abs(start - since) < 5000 ? since : start;
-    }
+    Pritunl {
+        id: pritunl
 
-    // A display name from status ("Bosnia and Herzegovina") as its id in
-    // the countries list, matched without case.
-    function idOf(display) {
-        const id = String(display).replace(/ /g, "_");
-        const hit = countries.find(c => c.id.toLowerCase() === id.toLowerCase());
-        return hit ? hit.id : id;
-    }
-
-    function loadCountries() {
-        if (!countriesProc.running)
-            countriesProc.start(["countries"]);
-    }
-
-    function countriesDone(out, code) {
-        if (code !== 0)
-            return;
-        countries = Nord.countries(out);
-        if (on)
-            countryId = idOf(country);
-    }
-
-    VpnAccount {
-        id: account
-
-        cli: root.cli
-        onFailed: message => root.error = message
-        // A list that failed while logged out loads once the login lands.
-        onLoggedInChanged: {
-            if (account.loggedIn && !root.countries.length)
-                root.loadCountries();
+        onOnChanged: {
+            if (pritunl.on && !nord.on && !nord.busy && root.provider !== "pritunl")
+                IslaState.setIslandPref("vpnProvider", "pritunl");
         }
-    }
-
-    // Whether the CLI exists, once; a missing one only leaves `installed` false.
-    Process {
-        running: true
-        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli]
-        onExited: code => {
-            root.installed = code === 0;
-            if (!root.installed)
-                return;
-            account.check();
-            root.loadCountries();
-            root.refresh();
-        }
-    }
-
-    CliProcess {
-        id: statusProc
-
-        cli: root.cli
-        onDone: out => root.statusDone(out)
-    }
-
-    CliProcess {
-        id: connectProc
-
-        cli: root.cli
-        onDone: (out, code) => root.connectDone(out, code)
-    }
-
-    CliProcess {
-        id: disconnectProc
-
-        cli: root.cli
-        onDone: (out, code) => root.disconnectDone(out, code)
-    }
-
-    CliProcess {
-        id: countriesProc
-
-        cli: root.cli
-        onDone: (out, code) => root.countriesDone(out, code)
     }
 
     VpnLinks {
@@ -269,8 +131,10 @@ Singleton {
 
         enabled: root.installed
         onChanged: {
-            if (!root.working())
-                root.refresh();
+            if (nord.installed && !nord.working())
+                nord.refresh();
+            if (pritunl.installed && !pritunl.working())
+                pritunl.refresh();
         }
     }
 
@@ -283,12 +147,14 @@ Singleton {
     }
 
     Timer {
-        interval: root.busy ? 1000 : 10000
-        running: root.installed && (root.busy || root.watchers > 0 || !links.alive)
+        interval: (nord.busy || pritunl.busy) ? 1000 : 10000
+        running: root.installed && (nord.busy || pritunl.busy || root.watchers > 0 || !links.alive)
         repeat: true
         onTriggered: {
-            if (!root.working())
-                root.refresh();
+            if (nord.installed && !nord.working())
+                nord.refresh();
+            if (pritunl.installed && !pritunl.working())
+                pritunl.refresh();
         }
     }
 }

@@ -1150,6 +1150,35 @@ or `bin/isla-wallpaper-flood-log` (legit frames, stderr flooded: 20 lines
 logged, then the pipe closes and the video plays on). `frame-rate.sh`
 during either reads the same as without.
 
+## Focus
+
+Focus reads and writes its folder (`/var/lib/focus`) through
+`ISLA_FOCUS_DIR`, which `modules/focus/focus-apply.sh` honours too, with
+`ISLA_FOCUS_HOSTS` for the hosts file and `ISLA_FOCUS_NOW` (an epoch) for
+its clock. Run the apply script by hand, as yourself, on a scratch folder:
+it stands in for root's timer and path unit, and never touches
+`/etc/hosts`. A schedule around the current time keeps the block up.
+
+```bash
+F=$(mktemp -d); printf '127.0.0.1 localhost\n' >"$F/hosts"
+cat >"$F/config.json" <<'JSON'
+{"version":1,"schedule":{"days":[1,2,3,4,5,6,7],"start":"00:00","end":"23:45"},
+ "sites":["x.com","reddit.com"],"apps":[{"name":"Foot","class":"foot"}]}
+JSON
+# root's loop: once a second here (nix shell nixpkgs#jq for jq)
+while sleep 1; do ISLA_FOCUS_DIR=$F ISLA_FOCUS_HOSTS=$F/hosts bash modules/focus/focus-apply.sh >/dev/null; done &
+eval "$(isla-sandbox start <checkout>/shell --env ISLA_FOCUS_DIR=$F)"
+$S qs ipc call isla-settings open focus     # the Settings page
+$S run foot                                 # closed at once, "Foot is blocked"
+echo $(( $(date +%s) + 600 )) >"$F/pause-until"   # a pause, as Unlock writes
+echo 0 >"$F/pause-until"                    # Block now; open foot windows close
+```
+
+The Focus glance is on Home's hub (put it in the pill from edit mode); a
+pause brings it to the front of the carousel. `locked.json` appears while
+the window is open: edit `config.json` by hand to check that a removed
+site stays in `status.json` until the window ends.
+
 ## The Settings app
 
 `isla-settings` opens the app at a section (`sections.js`'s ids;

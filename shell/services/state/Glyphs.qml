@@ -203,6 +203,11 @@ QtObject {
     readonly property string textRecognition: String.fromCodePoint(0xF113D)
     // The polkit dialog (polkit/): an app asks for administrator rights.
     readonly property string shieldLock: String.fromCodePoint(0xF099D)
+    // Focus (services/focus): the block of sites and apps, and its
+    // Settings page's Add and the Unlock wait's timer.
+    readonly property string focus: String.fromCodePoint(0xF04FE)
+    readonly property string plus: String.fromCodePoint(0xF0415)
+    readonly property string timerSand: String.fromCodePoint(0xF051F)
     // Annotate's toolbar (annotate/toolbar): its tools and Freeze the
     // screen.
     readonly property string pen: String.fromCodePoint(0xF03EA)

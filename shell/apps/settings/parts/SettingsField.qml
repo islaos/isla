@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// A Games page text field (Add game's search, a Custom limit): its glyph or unit, the text and its placeholder; Enter submits, Esc, Tab, Up and Down hand the keys back.
+// A Settings app text field (Add game's search, a Custom limit, a Focus site): its glyph or unit, the text and its placeholder; Enter submits, Esc, Tab, Up and Down hand the keys back.
 import QtQuick
 import qs.control.parts
 import qs.services.state

@@ -5,6 +5,7 @@ import QtQuick
 import qs.appearance
 import qs.apps.settings.pages.about
 import qs.apps.settings.pages.features
+import qs.apps.settings.pages.focus
 import qs.apps.settings.pages.games
 import qs.apps.settings.pages.island
 import qs.apps.settings.pages.keyboard
@@ -42,6 +43,7 @@ QtObject {
             appearance: appearance,
             wallpaper: wallpaper,
             lockidle: lockidle,
+            focus: focus,
             keyboard: keyboard,
             privacy: privacy,
             island: island,
@@ -114,6 +116,11 @@ QtObject {
     }
     readonly property Component lockidle: Component {
         LockIdlePage {
+            view: pages.host
+        }
+    }
+    readonly property Component focus: Component {
+        FocusPage {
             view: pages.host
         }
     }

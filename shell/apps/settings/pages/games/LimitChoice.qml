@@ -1,5 +1,6 @@
 // A frame rate limit choice on the Games page: Off (or No limit), 30, 60, 90, 120, 144 and Custom, which shows a field for any rate from 1 to 1000 fps.
 import QtQuick
+import qs.apps.settings.parts
 import qs.control.parts
 import qs.control.states
 import qs.settings
@@ -67,7 +68,7 @@ Column {
         visible: choice.customShown
         spacing: 8
 
-        GamesField {
+        SettingsField {
             id: field
 
             width: 132

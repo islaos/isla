@@ -96,7 +96,7 @@ Column {
     spacing: 4
     bottomPadding: 8
 
-    GamesField {
+    SettingsField {
         id: search
 
         x: 4

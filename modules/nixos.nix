@@ -1,4 +1,4 @@
-# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, the lock screen's PAM service, and the screen recorder's capture.
+# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, the lock screen's PAM service, the screen recorder's capture, and Focus (modules/focus).
 {
   config,
   lib,
@@ -8,6 +8,8 @@ let
   cfg = config.modules.isla;
 in
 {
+  imports = [ ./focus/focus.nix ];
+
   options.modules.isla = {
     enable = lib.mkEnableOption "the system side of Isla (Chrome link policy)";
     # The Display page's brightness sliders and the brightness keys run

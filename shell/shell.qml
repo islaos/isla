@@ -65,6 +65,7 @@ import qs.services.annotate
 import qs.services.capture
 import qs.services.bluetooth
 import qs.services.display
+import qs.services.focus
 import qs.services.island
 import qs.services.keyboard
 import qs.services.monitors
@@ -95,7 +96,8 @@ ShellRoot {
     // only while the screen is warm). The palette writer, when Isla owns
     // the palette, writes from the start. A recording that outlived the
     // last island (record.sh runs it apart) shows again. The screenshot
-    // keys come back to Capture from their fallback.
+    // keys come back to Capture from their fallback. Focus closes a
+    // blocked app's windows from the start.
     Component.onCompleted: {
         Files.start();
         CalendarStore.start();
@@ -107,6 +109,7 @@ ShellRoot {
         GameMode.start();
         Switcher.start();
         NightLight.start();
+        FocusGuard.start();
         ThemePalette.start();
         Layouts.start();
         MonitorConfig.start();

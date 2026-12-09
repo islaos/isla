@@ -48,6 +48,7 @@ not "Pin Expanded Pill"), except the product names.
 |NixOS|new: the NixOS switch: a static glance whose card starts one (Switch) when the island has a switch command, and a live glance while one runs|
 |Screen recorder|new: a recording while it runs (a live glance, no card)|
 |Scratchpad|new: the note card, one plain text note|
+|Focus|new: the block of distracting sites and apps on a schedule (the glance, its card, the Settings section)|
 
 ## Actions and states
 
@@ -107,6 +108,20 @@ not "Pin Expanded Pill"), except the product names.
 |Home, Playlists, Albums, Artists, Liked, Recent, Queue|Spotify's library tabs; their lists are headed "Your playlists", "Your albums", "Artists you follow"|
 |Recently added, Your order, A to Z|a Spotify list's sort control (Liked Songs and Your albums: Recently added or A to Z; Your playlists: Your order or A to Z; Artists you follow: A to Z only); "Sorting, 1,250 of 5,000" while A to Z loads the whole list|
 |scroll bar, fast-scroll bar, index bubble|every scrolling pane's bar on its right edge, hidden until the pointer is on that edge (EdgeScroll in the island, `/apps/web/js/scrollbars.js` in the web apps); on Spotify's long lists it is the fast-scroll bar, with the bubble beside it while dragging: the letter (A to Z, digits and symbols under "#"), the month added ("Mar 2024"), or the position ("1,240")|
+
+## Focus
+
+|Term|Use|
+|---|---|
+|Focus until {time}|the card's title while the block is up; "until {time}" after "Focus" in the pill|
+|Unlock, Unlock for 15 minutes|starts the 60 s wait that pauses the block; never "disable" or "turn off"|
+|Unlocking in {m:ss}|the card's title during the wait|
+|Keep focusing|cancels the wait|
+|Paused, {m:ss} left; Blocked again at {time}|the card during a pause|
+|Block now|ends a pause|
+|Focus is off; Starts {day} at {time}|outside the schedule|
+|{App} is blocked|the temporary glance when a blocked app's window was closed|
+|Window class|how an app is matched (Hyprland's class)|
 
 ## Control center
 

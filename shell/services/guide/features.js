@@ -79,6 +79,8 @@ const FEATURES = [
     f("system", "system", "System", "CPU, GPU, memory, disks and network", "chip", ["SUPER, M"], ["isla-system toggle", "isla-system open", "isla-system close"], "cpu gpu memory ram disk processes btop monitor", "2026-10-24"),
     f("vpn", "system", "VPN", "NordVPN and its countries", "vpnOn", [], [], "vpn nordvpn country", "2026-10-10", { tile: "vpn" }),
     f("tailscale", "system", "Tailscale", "Your tailnet, its peers and the exit node", "vpn", [], [], "tailscale tailnet exit node peers", "2026-10-24"),
+    f("focus", "system", "Focus", "Blocks distracting sites and apps in work hours", "focus", [], [], "focus block distraction sites apps social x twitter reddit work hours unlock pause", "2026-12-09"),
+    f("focus-settings", "system", "Focus sites and apps", "What Focus blocks, and on which days and hours", "focus", [], [], "focus block list sites apps schedule work hours", "2026-12-09"),
     f("nixos", "system", "NixOS switch", "Builds this computer's configuration and switches", "nix", [], [], "nixos switch rebuild update generation", "2026-10-24"),
     f("location", "system", "Location", "For the weather and the sunset of night light", "mapMarker", [], [], "location city place weather sunset", "2026-10-24"),
     f("privacy", "system", "Clipboard and privacy", "Clipboard history and the in-use dots", "clipboard", [], [], "privacy clipboard history dots", "2026-10-24"),

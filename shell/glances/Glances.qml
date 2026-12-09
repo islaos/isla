@@ -11,6 +11,7 @@ import qs.glances.notification
 import qs.glances.peek
 import qs.glances.pending
 import qs.glances.calendar
+import qs.glances.focus
 import qs.glances.timer
 import qs.glances.media
 import qs.glances.lyrics
@@ -46,6 +47,8 @@ Singleton {
         WeatherGlance {},
         VpnGlance {},
         TailscaleGlance {},
+        FocusGlance {},
+        FocusBlockGlance {},
         SystemGlance {},
         NixosGlance {},
         RecorderGlance {},

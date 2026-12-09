@@ -20,6 +20,7 @@ const groups = [
     ] },
     { title: "Session", items: [
         { id: "lockidle", title: "Lock and idle", glyph: "lock", needs: "lock" },
+        { id: "focus", title: "Focus", glyph: "focus" },
         { id: "keyboard", title: "Keyboard", glyph: "translate" },
         { id: "privacy", title: "Clipboard and privacy", glyph: "clipboard" }
     ] },

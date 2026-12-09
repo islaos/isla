@@ -87,6 +87,8 @@ Singleton {
             system: s => SystemActions.toggle(Decks.deck(s)),
             vpn: s => root.glance(s, "vpn"),
             tailscale: s => root.glance(s, "tailscale"),
+            focus: s => root.glance(s, "focus"),
+            "focus-settings": s => SettingsApp.open(s, "focus"),
             nixos: s => root.glance(s, "nixos"),
             location: s => SettingsApp.open(s, "location"),
             privacy: s => SettingsApp.open(s, "privacy"),

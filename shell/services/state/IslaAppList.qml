@@ -116,6 +116,17 @@ QtObject {
             onOpenRequested: screen => list.state.openMail(screen, null)
         },
         IslaApp {
+            name: "Keychron Launcher"
+            glyph: Theme.glyph.keyboard
+            icon: "keychron"
+            description: "Keychron keyboard settings, in Chrome for WebHID"
+            keywords: ["keyboard", "keychron", "keymap", "macros", "lighting", "teclado"]
+            // The host's Chrome web app: Isla's own pages cannot reach the
+            // keyboard, QtWebEngine has no WebHID device chooser.
+            desktopEntry: "webapp-keychron"
+            onOpenRequested: list.state.focusOrLaunch(entry)
+        },
+        IslaApp {
             name: "Settings"
             glyph: Theme.glyph.appCog
             shortcut: "Super+Shift+,"

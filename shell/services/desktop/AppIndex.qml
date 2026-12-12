@@ -19,6 +19,9 @@ Singleton {
     readonly property var entries: DesktopEntries.applications.values
         .filter(e => !e.noDisplay && !e.id.startsWith("isla-"))
         .sort((a, b) => a.name.localeCompare(b.name))
+    // The entries an island app stands for (IslaApp's desktopEntry): a
+    // search finds the app instead, an open window still lists the entry.
+    readonly property var claimed: IslaState.apps.map(a => a.desktopEntry).filter(id => id !== "")
 
     readonly property var openAppIds: {
         const ids = {};
@@ -78,7 +81,7 @@ Singleton {
         const scored = [];
         for (const entry of entries) {
             const open = isOpen(entry);
-            if (q === "" && !open)
+            if (q === "" ? !open : claimed.includes(entry.id))
                 continue;
             let score = 1;
             if (q !== "") {

@@ -111,7 +111,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: row.modelData.app !== null ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
+            text: row.modelData.app !== null && row.modelData.app.desktopEntry === "" ? "Open in the island" : row.modelData.open ? "Switch to window" : "Open"
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

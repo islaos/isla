@@ -14,6 +14,12 @@ QtObject {
     // dock's right-click menu reloads it by ("whatsapp", "discord"), "" for
     // the rest.
     property string webApp
+    // An app that is a desktop entry's window (a Chrome web app the host
+    // installs): that entry's id, which the launcher then lists as this app
+    // instead of on its own; "" for the rest. Without the entry on this
+    // host the app is left out (`available`).
+    property string desktopEntry
+    readonly property var entry: desktopEntry !== "" ? DesktopEntries.applications.values.find(e => e.id === desktopEntry) ?? null : null
     readonly property string iconSource: icon !== "" ? Quickshell.iconPath(icon, true) : ""
     // Keybind hint shown on hover, e.g. "Super+W".
     property string shortcut
@@ -28,9 +34,10 @@ QtObject {
     // A button in the hub's app row; Settings is not, the panel's tools
     // have it.
     property bool inHub: true
-    // Turned on (Spotify: Island settings); off, IslaState.apps leaves it
-    // out of the dock and the launcher.
-    property bool available: true
+    // Turned on (Spotify: Island settings; a `desktopEntry` app: its entry
+    // installed); off, IslaState.apps leaves it out of the dock and the
+    // launcher.
+    property bool available: desktopEntry === "" || entry !== null
 
     // Emitted to open the app's view on `screen` (an output name).
     signal openRequested(string screen)

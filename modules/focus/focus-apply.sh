@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies Focus as root, every minute and on each change: reads config.json, locked.json and pause-until, rewrites the marked block of /etc/hosts, and writes status.json.
+# Applies Focus as root, every minute and on each change: reads config.json (time off included), locked.json and pause-until, rewrites the marked block of /etc/hosts, and writes status.json.
 #
 # The rules are focus-state.jq's. Inside the window the block is up unless
 # a pause runs, and the config is kept widened in locked.json (root's), so
@@ -93,6 +93,7 @@ state=$(jq -n -c \
   --argjson hm "$((10#$(date -d "@$now" +%H) * 60 + 10#$(date -d "@$now" +%M)))" \
   --argjson now "$now" \
   --argjson pause "$(read_pause)" \
+  --arg today "$(date -d "@$now" +%F)" \
   -f "$filter")
 
 if [ ! -e "$dir/config.json" ]; then

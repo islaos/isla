@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Settings app's Focus: whether the block is on now, its schedule, and the sites and apps it blocks; inside the window only edits that block more go through.
+// The Settings app's Focus: whether the block is on now, time off, its schedule, and the sites and apps it blocks; inside the window only edits that block more go through.
 import QtQuick
 import qs.apps.settings.parts
 import qs.control
@@ -13,12 +13,13 @@ import qs.services.state
 // config.json is the user's (FocusConfig); root applies it within a
 // second and reports in status.json (Focus). Without the system half
 // (modules.isla.focus) the page says so and edits nothing. Keyboard
-// stops: From and To, each site's Remove and the site field, each app's
+// stops: time off's day and button, From and To, each site's Remove and the site field, each app's
 // Remove, Add app and the picker.
 ControlPage {
     id: page
 
     sections: [
+        view.keys.group("off", timeOff.stops, timeOff.stops, i => timeOff.press(i), (i, dir) => timeOff.step(i, dir)),
         view.keys.group("times", 2, 2, i => schedule.edit(i), (i, dir) => {
             schedule.step(i, dir);
             return true;
@@ -33,6 +34,8 @@ ControlPage {
     }
 
     function stateLine() {
+        if (Focus.offUntil !== "")
+            return "Time off through " + timeOff.label(Focus.offUntil);
         if (Focus.active)
             return "Blocking now, until " + Focus.windowEnd;
         if (Focus.paused)
@@ -64,6 +67,15 @@ ControlPage {
         Hint {
             text: Focus.locked ? "To get in now, use Unlock on the Focus glance: a 60 second wait, then 15 minutes open." : ""
         }
+    }
+
+    TimeOffGroup {
+        id: timeOff
+
+        shown: page.shown
+        delay: 60
+        visible: Focus.installed
+        focusAt: page.view.keys.indexIn("off")
     }
 
     ScheduleGroup {

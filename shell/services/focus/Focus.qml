@@ -10,7 +10,7 @@ import "focus.js" as Rules
 // The system half is modules/focus (modules.isla.focus): focus-apply runs
 // as root every minute and on each change of config.json or pause-until,
 // rewrites /etc/hosts and writes status.json, { active, inWindow,
-// pausedUntil, windowEnd, sites, apps }, where sites and apps are what is
+// pausedUntil, windowEnd, offUntil, sites, apps }, where sites and apps are what is
 // blocked (the locked union during the window). Every view reads that;
 // only the Settings page reads config.json (FocusConfig), to edit it. ISLA_FOCUS_DIR moves
 // the folder (the sandbox, tests). With no status.json there is no
@@ -26,6 +26,8 @@ Singleton {
     property bool inWindow: false
     property real pausedUntil: 0
     property string windowEnd: ""
+    // The last day of the time off running now ("YYYY-MM-DD"), else "".
+    property string offUntil: ""
     property var sites: []
     property var apps: []
     // Seconds since the epoch: every second while a pause runs, else on
@@ -65,6 +67,7 @@ Singleton {
         inWindow = installed && s.inWindow === true;
         pausedUntil = installed && Number.isFinite(s.pausedUntil) ? s.pausedUntil : 0;
         windowEnd = installed && typeof s.windowEnd === "string" ? s.windowEnd : "";
+        offUntil = installed && typeof s.offUntil === "string" ? s.offUntil : "";
         sites = installed && Array.isArray(s.sites) ? s.sites.filter(x => typeof x === "string") : [];
         apps = installed && Array.isArray(s.apps) ? s.apps.filter(a => a && typeof a.class === "string") : [];
     }

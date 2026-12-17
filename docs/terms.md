@@ -120,6 +120,7 @@ not "Pin Expanded Pill"), except the product names.
 |Paused, {m:ss} left; Blocked again at {time}|the card during a pause|
 |Block now|ends a pause|
 |Focus is off; Starts {day} at {time}|outside the schedule|
+|Time off, Take time off, End time off; Time off through {day}|the Settings page's holiday switch: no block at all through a last day picked, back on its own the day after (config.json's `offUntil`)|
 |{App} is blocked|the temporary glance when a blocked app's window was closed|
 |Window class|how an app is matched (Hyprland's class)|
 

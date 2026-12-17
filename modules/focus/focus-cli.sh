@@ -17,6 +17,8 @@ field() {
 show() {
   if [ ! -f "$status" ]; then
     echo "Focus is not running on this computer."
+  elif [ -n "$(field '.offUntil // ""')" ]; then
+    echo "Time off: nothing blocked through $(field .offUntil)."
   elif [ "$(field .active)" = true ]; then
     echo "Blocking $(field '.sites | length') sites and $(field '.apps | length') apps until $(field .windowEnd)."
   elif [ "$(field '.pausedUntil > 0')" = true ]; then

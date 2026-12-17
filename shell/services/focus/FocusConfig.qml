@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Focus's config.json, the user's half: the schedule, sites and apps the Settings page edits, saved at once; inside the window only edits that block more go through.
+// Focus's config.json, the user's half: the schedule, sites, apps and time off the Settings page edits, saved at once; inside the window only edits that block more go through, and time off.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -19,6 +19,7 @@ Singleton {
     readonly property var schedule: config.schedule
     readonly property var sites: config.sites
     readonly property var apps: config.apps
+    readonly property string offUntil: config.offUntil
     readonly property bool canNarrow: !Focus.locked
 
     function save(next) {
@@ -65,6 +66,29 @@ Singleton {
     // `key` is "start" or "end", `hm` "HH:mm".
     function setTime(key, hm) {
         return save(Rules.withTime(config, key, hm));
+    }
+
+    // Time off through `iso` ("YYYY-MM-DD", the last day off); "" ends it.
+    // Goes through inside the window too: root lifts the block for it.
+    function setOffUntil(iso) {
+        return save(Rules.withOffUntil(config, iso));
+    }
+
+    // Day helpers for the time off field ("YYYY-MM-DD" strings).
+    function today() {
+        return Rules.today();
+    }
+
+    function shiftDate(iso, days) {
+        return Rules.shiftDate(iso, days);
+    }
+
+    function parseDate(iso) {
+        return Rules.parseDate(iso);
+    }
+
+    function typedDate(text) {
+        return Rules.typedDate(text);
     }
 
     // Would this edit be refused now? For the controls' disabled state.

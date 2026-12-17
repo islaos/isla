@@ -1172,6 +1172,8 @@ $S qs ipc call isla-settings open focus     # the Settings page
 $S run foot                                 # closed at once, "Foot is blocked"
 echo $(( $(date +%s) + 600 )) >"$F/pause-until"   # a pause, as Unlock writes
 echo 0 >"$F/pause-until"                    # Block now; open foot windows close
+# Time off: Take time off on the page writes "offUntil" to config.json;
+# status.json says "offUntil" and nothing is blocked through that day
 ```
 
 The Focus glance is on Home's hub (put it in the pill from edit mode); a

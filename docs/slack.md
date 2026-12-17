@@ -7,10 +7,20 @@ over the page Slack ships, which restyle it into the island's look and add
 the island's parts (the folding sidebar card, recents in the top bar, the
 status menu behind the avatar, the thread sheet, huddles in the pill).
 
+## Slack as it ships
+
+The settings' "Slack in Isla's look" (`slackRestyle`, on by default) turns
+the restyle off: the page reloads with only the partials the island itself
+needs (`plainScripts` in `SlackSources.qml`: the counts and workspaces for
+the pill, the mouse's side buttons, the workspace keys, huddles, zoom, the
+column fix and Demo mode's blur). Slack keeps its own look, its own
+workspace rail and its own user menu, so the island's status menu toggles
+(pill count, channel banners) keep their last saved value.
+
 ## How the restyle is organized
 
 Both halves are partial files under `shell/apps/slack/web/`, listed in order
-in the `styles:` and `scripts:` lists of `Slack.qml` (one entry per line,
+in the `islaStyles` and `islaScripts` lists of `SlackSources.qml` (one entry per line,
 grouped under `// folder` comments). `WebSources` reads them, joins them in
 that order and watches them: an edited partial applies live, without a
 reload.

@@ -1,6 +1,9 @@
 /*
- * Slack's signed-in workspaces: read off its workspace rail and switched.
+ * Slack's signed-in workspaces: read off its workspace rail, reported and switched.
  */
+let lastOthers = -1;
+let lastTeams = "";
+
 // Slack's rail item: the icon (an image, or initials), the mentions
 // badge or the unread dot, and a warning when signed out. Null off the
 // client (a workspace's sign-in page has no rail): the shell keeps the
@@ -19,6 +22,21 @@ const teams = () => !client() ? null : teamItems().map(item => {
         signedOut: !!item.querySelector(".p-team_sidebar__signed_out_badge, .p-team_sidebar__locked_badge")
     };
 }).filter(team => team.id !== "");
+
+// The other workspaces' mentions and the workspace list, when they change.
+function reportCounts() {
+    const others = otherCount();
+    if (others !== lastOthers) {
+        lastOthers = others;
+        console.info(`isla:others:${others}`);
+    }
+
+    const teamList = JSON.stringify(teams());
+    if (teamList !== lastTeams) {
+        lastTeams = teamList;
+        console.info(`isla:teams:${teamList}`);
+    }
+}
 
 // A click on Slack's own item, which switches as Slack does; off the
 // client (a sign-in page) there is no rail, so the workspace's client

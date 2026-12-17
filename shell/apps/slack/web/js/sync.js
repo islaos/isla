@@ -3,8 +3,6 @@
  */
 let scheduled = 0;
 let recentsTimer = 0;
-let lastOthers = -1;
-let lastTeams = "";
 
 // The client, sidebar and open tab classes on <html>.
 function syncRoot() {
@@ -40,21 +38,6 @@ function syncScheme() {
     const other = want === "light" ? "dark" : "light";
     for (const el of document.querySelectorAll(`.sk-client-theme--${other}`))
         el.classList.replace(`sk-client-theme--${other}`, `sk-client-theme--${want}`);
-}
-
-// The other workspaces' mentions and the workspace list, when they change.
-function reportCounts() {
-    const others = otherCount();
-    if (others !== lastOthers) {
-        lastOthers = others;
-        console.info(`isla:others:${others}`);
-    }
-
-    const teamList = JSON.stringify(teams());
-    if (teamList !== lastTeams) {
-        lastTeams = teamList;
-        console.info(`isla:teams:${teamList}`);
-    }
 }
 
 // The drawer button at the start of the top bar, with its label and badge.

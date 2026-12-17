@@ -2,7 +2,7 @@
  * Slack's look for the island: sign-in pages, type, and Slack's own tokens mapped to Isla's.
  *
  * Slack's web client, redrawn for the island. tokens.css comes first;
- * Slack.qml lists the partials' order and joins them into one stylesheet,
+ * SlackSources.qml lists the partials' order and joins them into one stylesheet,
  * so a later partial wins over an earlier one.
  *
  * Injected by Slack.qml into every load of the page, as a <style> on

@@ -1,15 +1,6 @@
 /*
- * Input: Ctrl+B folds the sidebar, workspace switching keys, the user menu's arrow walk, the mouse's Back and Forward (zoom: web/js/zoom.js).
+ * Input: Ctrl+B folds the sidebar, the user menu's arrow walk, and nav.js's workspace keys (zoom: web/js/zoom.js).
  */
-// Back and Forward for the mouse's side buttons, which AppWebView passes
-// on: they press Slack's own history arrows in the top bar, so its
-// history stays the one it shows. Alt+Left and Alt+Right are Slack's.
-const walk = direction => {
-    const arrow = document.querySelector(`[data-qa='history_${direction}_button']`);
-    if (arrow && arrow.getAttribute("aria-disabled") !== "true")
-        arrow.click();
-};
-
 const plainCtrl = event => event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
 
 // Ctrl+B folds the sidebar away or brings it back.
@@ -19,26 +10,6 @@ const foldKey = event => {
         event.stopImmediatePropagation();
         toggleFolded();
         return true;
-    }
-    return false;
-};
-
-// Ctrl+1..9 and Ctrl+Shift+[ / ] (the two keys after P) switch
-// workspaces while there are several.
-const teamKey = event => {
-    if (event.ctrlKey && !event.altKey && !event.metaKey && teamItems().length > 1) {
-        const digit = /^Digit([1-9])$/.exec(event.code);
-        const step = !event.shiftKey ? 0 : event.code === "BracketLeft" ? -1 : event.code === "BracketRight" ? 1 : 0;
-        const target = digit && !event.shiftKey ? teamItems()[Number(digit[1]) - 1] : null;
-        if (target || step) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            if (target)
-                target.click();
-            else
-                switchTeamBy(step);
-            return true;
-        }
     }
     return false;
 };

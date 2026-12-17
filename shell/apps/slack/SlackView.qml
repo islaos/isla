@@ -1,6 +1,7 @@
 // Slack activity: the island grows into a zoomable window hosting the shared Slack page, with its workspace rail.
 import QtQuick
 import qs.apps.web
+import qs.services.state
 
 // Slack inside the island, opened from IPC (toggleSlack, Super+A). Larger
 // than the WhatsApp view, since it is a work tool read for long stretches:
@@ -16,8 +17,9 @@ import qs.apps.web
 WebAppView {
     id: view
 
-    // The workspace rail, while there are several (Slack.teams).
-    readonly property bool hasRail: Slack.teams.length > 1
+    // The workspace rail, while there are several (Slack.teams); Slack as
+    // it ships draws its own.
+    readonly property bool hasRail: IslaState.slackRestyle && Slack.teams.length > 1
     readonly property int iconSize: Math.round(34 * factor)
 
     app: Slack

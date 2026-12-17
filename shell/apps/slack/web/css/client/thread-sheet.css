@@ -4,10 +4,15 @@
  * The thread (and profiles, channel details, canvases): a card over the
  * right edge of the conversation. With the sidebar folded the messages
  * make room for it; with the sidebar open it covers their end. It enters
- * with isla-sheet-in (system/motion.css), 180ms from 24px to the right. */
+ * with isla-sheet-in (system/motion.css), 180ms from 24px to the right.
+ * Slack nests the side view in its workspace's grid (".nested", the
+ * client's --nested-secondary-view) and keeps its named grid-area: on an
+ * absolute box that area becomes the containing block, a row the island's
+ * layout leaves 0 tall, so the sheet drops its grid area. */
 
 html.isla-client .p-ia4_client .p-view_contents--secondary {
   position: absolute !important;
+  grid-area: auto !important;
   top: 0;
   right: 0;
   bottom: 0;

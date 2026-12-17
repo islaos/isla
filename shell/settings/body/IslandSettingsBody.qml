@@ -157,6 +157,18 @@ Column {
                 onToggled: value => body.set("spotifyEnabled", value)
             }
         }
+        // Off, Slack keeps its own look; the pill count, banner replies and
+        // huddles stay (SlackSources).
+        SettingRow {
+            title: "Slack in Isla's look"
+            sub: "Off, Slack looks as it ships; counts, banners and huddles stay"
+
+            Toggle {
+                label: "Slack in Isla's look"
+                checked: IslaState.slackRestyle
+                onToggled: value => body.set("slackRestyle", value)
+            }
+        }
         SettingRow {
             title: "Reduced motion"
             sub: "No springs, slides or blur"

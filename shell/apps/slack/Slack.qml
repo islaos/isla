@@ -13,11 +13,8 @@ import qs.services.state
 // are SlackLinks'.
 //
 // The injected style restyles it into the island's black and the script
-// reshapes it (the folding sidebar card, the Home / DMs / Activity tabs and
-// the workspace switcher on it, recent conversations in the header while
-// folded, the thread as a sheet, the status menu behind the avatar, the
-// mouse's side buttons on Slack's history arrows, the shared zoom keys);
-// their partials are under web/, in the order below. Slack's own windows
+// reshapes it, unless the settings keep Slack as it ships; SlackSources
+// lists both sets of partials (under web/). Slack's own windows
 // (huddles) stay in this profile, with the microphone, the camera and
 // screen sharing. Every signed-in workspace lives in the one page, Slack's
 // client keeps them all connected: SlackView draws their rail from `teams`.
@@ -41,110 +38,9 @@ WebApp {
     })};`
     // The client marker, and the socket watch behind banner replies.
     earlyScript: SlackPage.clientMarker + SlackReply.capture
-    // In cascade order: tokens, Slack's own look reset, the components, the
-    // pages, the client's surfaces, the conversation, calls, then the
-    // island's own parts, focus and motion, then Demo mode's blur last.
-    styles: [
-        // system
-        "css/system/tokens.css",
-        "css/system/base.css",
-        "css/system/reset.css",
-        // components
-        "css/components/buttons.css",
-        "css/components/fields.css",
-        "css/components/tabs.css",
-        "css/components/menus.css",
-        "css/components/select-lists.css",
-        "css/components/overlays.css",
-        "css/components/groups.css",
-        "css/components/lists.css",
-        "css/components/feedback.css",
-        "css/components/tooltips.css",
-        // pages
-        "css/pages/headers.css",
-        "css/pages/unreads.css",
-        "css/pages/threads.css",
-        "css/pages/explorer.css",
-        "css/pages/search.css",
-        "css/pages/details/channel-details.css",
-        "css/pages/details/channel-members.css",
-        "css/pages/dialogs.css",
-        "css/pages/confirm.css",
-        "css/pages/details/profile.css",
-        "css/pages/details/profile-edit.css",
-        "css/pages/details/hover-card.css",
-        "css/pages/boot.css",
-        // client
-        "css/client/frame.css",
-        "css/client/tab-rail.css",
-        "css/client/sidebar.css",
-        "css/client/activity.css",
-        "css/client/later.css",
-        "css/client/card/files.css",
-        "css/client/card/filters.css",
-        // conversation
-        "css/conversation/conversation.css",
-        "css/conversation/messages.css",
-        "css/conversation/reactions.css",
-        "css/conversation/attachments.css",
-        "css/conversation/message-actions.css",
-        "css/conversation/composer.css",
-        "css/conversation/uploads.css",
-        "css/conversation/autocomplete.css",
-        "css/conversation/emoji-picker.css",
-        "css/conversation/emoji-tabs.css",
-        // sheets
-        "css/client/thread-sheet.css",
-        "css/client/switcher.css",
-        // calls
-        "css/calls/huddle.css",
-        "css/calls/huddle-controls.css",
-        "css/calls/invite.css",
-        "css/calls/window.css",
-        // island
-        "css/client/island.css",
-        "css/client/recents.css",
-        "css/client/status-menu.css",
-        // last
-        "css/system/focus.css",
-        "css/system/motion.css",
-        // demo mode, after everything so its blur wins (html.isla-demo)
-        "css/demo/base.css",
-        "css/demo/sidebar.css",
-        "css/demo/conversation.css",
-        "css/demo/pages.css",
-        "css/demo/overlays.css"
-    ]
-    scripts: [
-        "js/core.js",
-        "js/teams.js",
-        "js/drawer.js",
-        "js/recents.js",
-        "js/status-menu.js",
-        "js/avatar.js",
-        "js/conversation.js",
-        // layout
-        "js/layout/columns.js",
-        // perf
-        "js/perf/sheets.js",
-        "js/perf/selectors.js",
-        // motion
-        "js/motion/anchor.js",
-        "js/motion/overlays.js",
-        // calls
-        "js/calls/huddle-read.js",
-        "js/calls/huddle.js",
-        "js/calls/fake-dom.js",
-        "js/calls/fake.js",
-        // health
-        "js/health/hooks.js",
-        "js/health/check.js",
-        "js/sync.js",
-        "js/keys.js",
-        "/apps/web/js/zoom.js",
-        "/apps/web/js/scrollbars.js",
-        "js/start.js"
-    ]
+    // The island's look or Slack as it ships (IslaState.slackRestyle).
+    styles: SlackSources.styles
+    scripts: SlackSources.scripts
     zoom: IslaState.slackZoom
     // Huddles need the microphone, the camera and, to share a screen, the
     // desktop (asked after the source is chosen, see chooseDesktopMedia).
@@ -168,6 +64,9 @@ WebApp {
     // and notifications arrive while another is open; SlackView draws its
     // rail from this when there are several.
     property var teams: []
+
+    // The look was toggled while the page exists (see onBehaviorChanged).
+    property bool restylePending: false
 
     // The script reports through console messages: "isla:others:N" for the
     // other workspaces' mentions, "isla:teams:<json>" for the workspaces,
@@ -221,6 +120,14 @@ WebApp {
         IslaState.slackUnread = 0;
     }
     onOpenRequested: IslaState.openWebApp("slack")
+    // The look toggled: the page loads again once the other set of
+    // partials is read, since a reshaped page cannot be undone in place.
+    onBehaviorChanged: {
+        if (restylePending && behavior !== "") {
+            restylePending = false;
+            reload();
+        }
+    }
     onCloseRequested: IslaState.closeWebApp("slack")
 
     function switchTeam(id) {
@@ -278,5 +185,13 @@ WebApp {
             startUrl = target;
         IslaState.openWebApp("slack");
         return true;
+    }
+
+    Connections {
+        target: IslaState
+
+        function onSlackRestyleChanged() {
+            root.restylePending = root.view !== null;
+        }
     }
 }

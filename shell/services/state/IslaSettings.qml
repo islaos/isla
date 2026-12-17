@@ -47,6 +47,7 @@ JsonAdapter {
     property bool slackFolded: false
     property bool slackPillCount: true
     property bool slackChannelBanners: true
+    property bool slackRestyle: true
     property real slackZoom: 1.4
     property real whatsappZoom: 1
     property bool discordRunning: false

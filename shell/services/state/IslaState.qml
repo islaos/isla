@@ -127,6 +127,8 @@ Singleton {
     readonly property bool slackFolded: saved.slackFolded
     readonly property bool slackPillCount: saved.slackPillCount
     readonly property bool slackChannelBanners: saved.slackChannelBanners
+    // Slack in the island's look (off: Slack as it ships, see SlackSources).
+    readonly property bool slackRestyle: saved.slackRestyle
     // Text size in a web app's view (Slack, WhatsApp, Discord, Telegram,
     // YouTube Music) on top of the monitor scale, changed with Ctrl+= /
     // Ctrl+- / Ctrl+0 there. The view grows with it (WebAppView). Saved as

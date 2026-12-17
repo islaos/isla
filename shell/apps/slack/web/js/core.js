@@ -2,7 +2,7 @@
  * Slack's page script setup: previous run, shared state, icons, Slack's parts.
  *
  * Slack's web client, reshaped for the island: the behavior half of the
- * css/ partials. This is the first of the js/ partials; Slack.qml lists
+ * css/ partials. This is the first of the js/ partials; SlackSources.qml lists
  * their order and runs them together in one function scope, so they share
  * every declaration.
  *

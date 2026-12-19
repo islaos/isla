@@ -1,0 +1,211 @@
+{
+  "island": {
+    "app": {
+      "width": 1040,
+      "height": 680,
+      "radius": 28
+    },
+    "card": {
+      "width": 420,
+      "radius": 34,
+      "pad": [
+        16,
+        12,
+        12
+      ],
+      "header": 50
+    },
+    "waiting": {
+      "width": 420,
+      "height": 274,
+      "pad": 16,
+      "gap": 14,
+      "rows": [
+        46,
+        28,
+        40,
+        36,
+        36
+      ],
+      "face": 28,
+      "faceGap": 4
+    },
+    "call": {
+      "width": 420,
+      "height": 184,
+      "pad": 16,
+      "head": 40,
+      "face": 36,
+      "control": 44,
+      "leave": 104,
+      "gap": 16
+    },
+    "reminder": {
+      "width": 404,
+      "height": 56,
+      "radius": 26
+    },
+    "glance": {
+      "height": 32,
+      "padLeft": 14,
+      "padRight": 16,
+      "gap": 8,
+      "dot": 8,
+      "titleMax": 220,
+      "text": 13
+    }
+  },
+  "app": {
+    "pad": 16,
+    "toolbar": {
+      "y": 12,
+      "height": 40,
+      "search": 200
+    },
+    "body": {
+      "y": 58,
+      "height": 592
+    },
+    "status": {
+      "y": 650,
+      "height": 30
+    },
+    "pane": {
+      "width": 340,
+      "radius": 20,
+      "gap": 12,
+      "spring": {
+        "response": 0.36,
+        "dampingFraction": 0.8
+      }
+    },
+    "mode": {
+      "inDuration": 220,
+      "outDuration": 120,
+      "rise": 6
+    },
+    "sectionDelays": {
+      "toolbar": 120,
+      "body": 170,
+      "status": 220
+    }
+  },
+  "week": {
+    "from": 8,
+    "to": 21,
+    "hour": 40,
+    "gutter": 44,
+    "header": 38,
+    "allDay": 28,
+    "block": {
+      "radius": 8,
+      "bar": 3,
+      "title": 12,
+      "line": 15,
+      "time": 11,
+      "timeFrom": 36,
+      "oneLine": 26,
+      "pastOpacity": 0.5,
+      "minHeight": 18
+    },
+    "nowLine": {
+      "stroke": 2,
+      "dot": 8
+    }
+  },
+  "month": {
+    "weeks": 6,
+    "head": 28,
+    "item": 18,
+    "max": 3,
+    "radius": 5,
+    "text": 11,
+    "dot": 6
+  },
+  "agenda": {
+    "row": 46,
+    "head": 32,
+    "time": 64,
+    "bar": [
+      4,
+      28
+    ],
+    "face": 20,
+    "radius": 12
+  },
+  "cardRow": {
+    "height": 40,
+    "radius": 14,
+    "time": 40,
+    "bar": [
+      4,
+      20
+    ],
+    "pastOpacity": 0.42,
+    "join": 28,
+    "joinFromMinutes": 10
+  },
+  "compose": {
+    "overlay": {
+      "fromScale": 0.96,
+      "spring": {
+        "response": 0.3,
+        "dampingFraction": 0.86
+      },
+      "quickTop": 72,
+      "formTop": 36,
+      "scopeTop": 200
+    },
+    "quickAdd": {
+      "width": 520,
+      "radius": 24,
+      "pad": 12,
+      "gap": 10,
+      "field": 48,
+      "conflict": 32,
+      "conflictRadius": 12
+    },
+    "form": {
+      "width": 560,
+      "radius": 24,
+      "pad": 16,
+      "label": 92,
+      "row": 36,
+      "gap": 10
+    },
+    "scope": {
+      "width": 380,
+      "radius": 24,
+      "pad": 16,
+      "row": 40,
+      "rowRadius": 12,
+      "dot": 18
+    }
+  },
+  "chip": {
+    "height": 26,
+    "radius": 13,
+    "padX": 10,
+    "text": 12,
+    "glyph": 14,
+    "gap": 6
+  },
+  "keyHint": {
+    "height": 18,
+    "radius": 5,
+    "padX": 5,
+    "key": 10,
+    "text": 11,
+    "gap": 6,
+    "groupGap": 14
+  },
+  "toast": {
+    "dwell": 2.6,
+    "undoDwell": 5.6
+  },
+  "pulse": {
+    "period": 1.6,
+    "grow": 0.6,
+    "from": 0.5
+  }
+}

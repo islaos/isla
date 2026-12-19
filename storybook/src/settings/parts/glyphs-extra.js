@@ -1,0 +1,63 @@
+// The kit's glyphs plus the Nerd Font codepoints only the settings screens use, by Glyphs.qml's names (shell/services/state/Glyphs.qml).
+import { glyphs as kit } from '../../kit/core/glyphs.js';
+
+export const g = {
+  ...kit,
+  lan: 0xf0317,
+  bluetoothConnected: 0xf00b1,
+  tune: 0xf062e,
+  translate: 0xf05ca,
+  palette: 0xf03d8,
+  island: 0xf104f,
+  mapMarker: 0xf034e,
+  appCog: 0xf0675,
+  key: 0xf0306,
+  eye: 0xf0208,
+  eyeOff: 0xf0209,
+  powerSaver: 0xf032a,
+  balanced: 0xf05d1,
+  performance: 0xf04c5,
+  logout: 0xf0343,
+  restart: 0xf0709,
+  powerSleep: 0xf0904,
+  night: 0xf0594,
+  sunny: 0xf0599,
+  themeLightDark: 0xf050e,
+  vpnOn: 0xf0565,
+  vpnOff: 0xf099c,
+  speaker: 0xf04c3,
+  earbuds: 0xf184f,
+  swapHorizontal: 0xf04e1,
+  wifi1: 0xf091f,
+  wifi2: 0xf0922,
+  wifi3: 0xf0925,
+  wifi4: 0xf0928,
+  wifi1Lock: 0xf0921,
+  wifi2Lock: 0xf0924,
+  wifi3Lock: 0xf0927,
+  wifi4Lock: 0xf092a,
+  mouse: 0xf037d,
+  controller: 0xf0b83,
+  cellphone: 0xf011c,
+  laptop: 0xf0322,
+  weatherSunset: 0xf059a,
+  monitorOff: 0xf0d90,
+  imageSearch: 0xf0977,
+  steam: 0xf04d3,
+  chip: 0xf061a,
+  nix: 0xf1105,
+  undo: 0xf054c,
+  deleteOutline: 0xf09e7,
+  bellOutline: 0xf009c,
+  bell: 0xf009a,
+  chevronUp: 0xf0143,
+  shuffle: 0xf049d,
+  next: 0xf04ad,
+  previous: 0xf04ae,
+};
+
+// The Wi-Fi glyph for a signal of 0..1, locked when the network asks for a key.
+export function wifiGlyph(signal, locked) {
+  const bars = Math.max(1, Math.min(4, Math.ceil(signal * 4)));
+  return g[`wifi${bars}${locked ? 'Lock' : ''}`];
+}

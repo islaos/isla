@@ -1,0 +1,27 @@
+{
+  "island": {
+    "app": { "width": 1000, "height": 660, "radius": 28 },
+    "card": { "width": 420, "wide": 640, "radius": 34, "pad": 16, "padX": 12, "head": 40, "gap": 12 },
+    "pairing": { "width": 420, "radius": 34, "padTop": 24, "padX": 20, "gap": 16, "head": 44, "code": 48, "field": 40, "buttons": 36 },
+    "desk": { "width": 1120, "height": 730 }
+  },
+  "app": {
+    "sidebar": { "x": 12, "y": 12, "width": 240, "radius": 16, "pad": 8, "title": 40, "label": 28, "item": 32, "gap": 2, "slideMs": 240, "keepInViewTop": 56 },
+    "main": { "padX": 28, "headY": 24, "contentY": 80, "contentTopPad": 12, "content": 640 },
+    "group": { "radius": 22, "pad": 8, "caption": { "size": 12, "x": 12, "top": 8, "below": 8 } },
+    "line": { "minHeight": 48, "padX": 12, "glyphSlot": 24, "textX": 48, "gap": 12, "indent": 24 },
+    "slider": { "minHeight": 48, "padX": 12, "gap": 12, "button": 32, "value": 48, "link": 136 }
+  },
+  "control": {
+    "tile": { "height": 88, "radius": 22, "glyph": 20, "pad": 16, "titleY": 36, "title": 13, "state": 12, "chevron": 28, "chevronGlyph": 16, "faceMs": 160 },
+    "bigButton": { "height": 80, "radius": 16, "glyph": 20, "gapMode": 8, "gapSession": 4 },
+    "front": { "tiles": 280, "sliders": 112, "useRow": 52 }
+  },
+  "timing": {
+    "surface": { "delayMs": 120, "inMs": 200, "outMs": 110 },
+    "wifiJoinS": 1.6,
+    "bluetoothScanS": 4,
+    "pairingArmS": 0.6,
+    "pairingTimeoutS": 30
+  }
+}

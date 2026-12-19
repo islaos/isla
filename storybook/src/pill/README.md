@@ -37,7 +37,7 @@ The pill is the island hanging from the top edge, mocked here as a fidelity refe
 | states.media.body | + 28 + 28 (124 at "09:41") | RestForm.qml:71-79, 160-168 |
 | media artwork | 20, r round(0.24 x 20) = 5, glyph 0.46 | RestForm.qml:76, Artwork.qml:24, 26-31 |
 | media waveform | 4 bars, 3 wide, gap 2, h 14, two sines | shell/ui/Waveform.qml:23-28, 49 |
-| states.notification.body | h 56, r 26 (361.53 with the default strings) | NotificationRow.qml:32-34 |
+| states.notification.body | h 56, r 26 (width follows the default strings) | NotificationRow.qml:32-34 |
 | notification layout | x 10, gap 12, face 36, text max 300, right 16 | NotificationRow.qml:20-21, 34-41 |
 | notification text | 14 bold, app 11 faint 6 apart, body 12 dim, column spacing 1 | NotificationRow.qml:68-110 |
 | notification "now" | 12 faint, left pad 4 | NotificationRow.qml:117-121 |

@@ -1,0 +1,24 @@
+{
+  "island": {
+    "app": { "width": 1040, "height": 680, "radius": 28 },
+    "glance": { "height": 32, "radius": 16, "thumb": 20, "thumbRadius": 6, "padX": 6, "gap": 8, "text": 13 },
+    "viewer": { "pad": 12, "headY": 16, "head": 40, "wellY": 68, "wellMaxW": 880, "wellMaxH": 440, "minW": 680, "maxW": 1040, "gap": 12, "transport": 52, "strip": 80, "panel": 320, "radius": 28, "wellRadius": 18 }
+  },
+  "frame": {
+    "inset": 12, "sidebar": 200, "mainX": 224, "mainW": 800, "toolbarY": 12, "toolbar": 40, "bodyY": 62, "bodyH": 572, "statusY": 640, "status": 30,
+    "sectionDelays": { "sidebar": 60, "toolbar": 120, "body": 170, "status": 220 }
+  },
+  "sidebar": { "radius": 20, "head": 30, "headText": 11, "row": 34, "rowTall": 44, "inset": 8, "rowRadius": 10, "glyph": 16, "glyphX": 10, "label": 14 },
+  "toolbar": { "height": 40, "button": 36, "search": 196, "gap": 8, "path": { "height": 30, "radius": 15, "padX": 12, "text": 14 } },
+  "list": { "header": 28, "row": 40, "radius": 10, "icon": 20, "iconX": 12, "size": 96, "date": 116, "name": 14, "meta": 12, "inset": 4 },
+  "grid": { "minCell": 138, "cell": 156, "ringX": 8, "ringY": 4, "ringRatio": 0.78, "ringRadius": 14, "thumbInset": 5, "thumbRadius": 10, "label": 12, "labelGap": 6, "selectedBorder": 3 },
+  "rename": { "radius": 7, "border": 1, "text": 14, "padX": 6, "height": 26 },
+  "drag": { "bandRadius": 6, "bandIn": 90, "bandOut": 220, "proxy": 48, "radius": 12, "count": 18, "fan": 6 },
+  "sheets": { "info": { "width": 420, "radius": 24, "pad": 16, "thumb": 64, "label": 96 }, "dialog": { "width": 360, "radius": 24, "pad": 16, "disc": 36 }, "drive": { "top": 0.22, "note": 12, "noteH": 32, "noteR": 16, "notePadX": 12 } },
+  "viewer": {
+    "head": { "disc": 40, "glyph": 20, "name": 15, "meta": 12, "action": 36, "gap": 4 },
+    "transport": { "radius": 22, "play": 36, "time": 44, "text": 13, "track": 6, "knob": 14, "padX": 8, "gap": 10, "step": 5 },
+    "strip": { "height": 80, "radius": 22, "thumbW": 96, "thumbH": 64, "thumbR": 14, "gap": 8, "ring": 2, "ringOut": 4, "ringR": 18, "pad": 12 },
+    "panel": { "width": 320, "radius": 22, "pad": 16, "label": 88, "text": 13, "small": 12, "row": 26 }
+  }
+}

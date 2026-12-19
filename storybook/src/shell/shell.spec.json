@@ -1,0 +1,63 @@
+{
+  "closed": {
+    "body": { "height": 32, "radius": 16, "padLeft": 16, "padLeftChip": 10, "padRight": 16, "gap": 8 },
+    "chip": { "size": 16, "radius": 8, "font": 11 },
+    "strip": { "cell": 20, "gap": 1, "font": 13, "lens": { "response": 0.36, "dampingFraction": 0.72 } },
+    "slot": 28,
+    "art": 20,
+    "status": { "glyph": 13, "spacing": 7 },
+    "dots": { "lead": 4, "dot": 6, "gap": 4 },
+    "widthMs": 320,
+    "restRow": { "delay": 160, "inDuration": 180, "outDuration": 110, "proposed": true }
+  },
+  "hub": {
+    "width": 420,
+    "radius": 34,
+    "pad": 16,
+    "gap": 12,
+    "inset": 12,
+    "header": 50,
+    "status": { "height": 40, "button": 40, "spacing": 8 },
+    "media": { "height": 106, "transport": [34, 40, 34], "transportGap": 2 },
+    "tile": { "height": 48, "gap": 8, "cols": 3, "radius": 16, "maxRows": 2 },
+    "apps": { "inset": 4, "diameter": 32, "spacing": 8, "radiusMax": 20, "badge": { "height": 16, "font": 10, "top": -6, "right": -8, "proposed": true } },
+    "tools": { "button": 32, "spacing": 4, "tray": { "inset": 8, "spacing": 2, "button": 30, "icon": 18 } },
+    "notification": { "header": 40, "row": 52, "foot": 6, "avatar": 32, "dismiss": 22, "headButton": 30 },
+    "reveal": {
+      "delays": { "header": 70, "status": 110, "live": 120, "media": 140, "glances": 150, "apps": 160, "tools": 170, "notifications": 200 },
+      "inDuration": 300,
+      "outDuration": 130,
+      "fromScale": 0.97
+    }
+  },
+  "island": {
+    "growing": { "width": { "response": 0.44, "dampingFraction": 0.74 }, "height": { "response": 0.5, "dampingFraction": 0.72 } },
+    "shrinking": { "width": { "response": 0.38, "dampingFraction": 0.86 }, "height": { "response": 0.4, "dampingFraction": 0.88 } },
+    "radius": { "response": 0.42, "dampingFraction": 0.9 }
+  },
+  "app": {
+    "width": 560,
+    "height": 420,
+    "radius": 28,
+    "icon": { "x": 20, "y": 20, "size": 40 },
+    "headerButton": 34,
+    "delays": { "header": 120, "list": 170 },
+    "flight": { "response": 0.52, "dampingFraction": 0.82, "proposed": true }
+  },
+  "launcher": {
+    "width": 580,
+    "radius": 28,
+    "top": 64,
+    "bottom": 8,
+    "field": { "x": 8, "y": 8, "height": 48, "radius": 20, "glyph": 18, "text": 15, "placeholder": 13, "chip": 32, "chipGap": 4, "chipMargin": 8 },
+    "rows": { "height": 52, "pitch": 56, "max": 7, "x": 8 },
+    "calc": { "height": 60 },
+    "emoji": { "cols": 8, "pitch": 68, "cell": 60, "rows": 4, "footer": 24 },
+    "clip": { "height": 56, "pitch": 60, "max": 6, "footer": 32 },
+    "highlight": { "response": 0.3, "dampingFraction": 0.82 },
+    "delays": { "field": 40, "body": 90 },
+    "modes": { "calc": "=", "emoji": ":", "clip": ">" }
+  },
+  "toast": { "height": 36, "radius": 18, "rise": 8, "dwell": 2.6, "actionDwell": 5.6 },
+  "desk": { "width": 760, "radius": 18 }
+}

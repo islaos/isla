@@ -95,6 +95,9 @@ are in `files.spec.json`.
 
 ## Changes from today's Isla
 
+- **Toolbar shows only what can act.** Empty Trash is hidden on an empty
+  Trash, New folder while Drive is signed out or offline, and Grid or List
+  with View options when there is nothing to arrange.
 - **One View options menu.** Sort and Hidden files fold into a single menu
   with the sort as checked rows; the Shelf leaves the toolbar (it is in the
   item menu), so the path bar gets the room.

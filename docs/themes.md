@@ -144,7 +144,7 @@ ones a theme gives (`shell/services/theme/derive.js`), so overriding
 |`hover`|A row under the pointer|`sheet`, one step|
 |`selected`|The selected row; text on it moves up one level|the accent tinted into `sheet`, as far as faint text keeps AA on it|
 |`input`|Fields|dark `raised`, light `overlay`|
-|`ink`, `inkDim`, `inkFaint`|Primary, secondary, tertiary text|`ink` held to 12:1 (dark) or 9:1 (light) on every surface; the others the same hue toward the sheet, held to 7 / 6.2 and 4.6:1|
+|`ink`, `inkDim`, `inkFaint`|Primary, secondary, tertiary text|`ink` held to 12:1 (dark) or 9:1 (light) on every surface; the others the same hue toward the sheet, held to 7 and 4.6:1 (dark) or 7 and 5.5:1 (light)|
 |`inkDisabled`|Disabled text|3:1 (WCAG exempts disabled controls)|
 |`line`|Hairlines between areas|`ink` at 14% (dark), 13% (light)|
 |`border`|1 px boundaries of fields and controls|3:1 on `sheet`, `raised`, `input`, `overlay`|

@@ -21,12 +21,20 @@ const modes = [
 ];
 
 // `state`, `count` the items listed, `act` ({back, forward, go, search,
-// mode, viewMenu, newFolder, emptyTrash}). Empty Trash rests disabled
-// while the Trash is empty.
+// mode, viewMenu, newFolder, emptyTrash}). Empty Trash is hidden while
+// the Trash is empty, New folder while Drive is down, and the path bar
+// takes their slot. Grid or List and the view options hide while there is
+// nothing to arrange (an empty folder, a read error, Drive signed out or
+// offline); a search with no results and a folder being read keep them.
 export function Toolbar({ state: st, count = 0, act = {} }) {
   const s = toolbarSpec;
   const trash = st.path === 'trash';
-  const fixed = s.button * 4 + 4 + s.search + 110 + s.gap * 5;
+  const driveDown = st.path === 'drive' && st.drive && st.drive !== 'ready';
+  const hideLast = (trash && !count) || driveDown;
+  const hideView = driveDown || (!count && st.load !== 'loading' && !st.search);
+  const fixed = s.button * 4 + 4 + s.search + 110 + s.gap * 5
+    - (hideLast ? s.button + s.gap : 0)
+    - (hideView ? 110 + s.button + s.gap * 2 : 0);
   return (
     <div role="toolbar" aria-label="Files" style={{ display: 'flex', alignItems: 'center', gap: s.gap, height: s.height }}>
       <span style={{ display: 'flex', gap: 4 }}>
@@ -37,13 +45,13 @@ export function Toolbar({ state: st, count = 0, act = {} }) {
       <div style={{ width: s.search, flex: 'none' }}>
         <SearchField value={st.search} onChange={act.search} placeholder="Search" label={`Search in ${nameOfPath(st.path)}`} />
       </div>
-      <SegmentedControl options={modes} value={st.mode} onChange={act.mode} label="View" style={{ flex: 'none' }} />
-      <CircleButton glyph={0xf04ba} label="View options" size={s.button} variant="quiet" onPress={act.viewMenu} aria-haspopup="menu" />
-      {trash ? (
-        <Button variant="destructive" size="sm" disabled={!count} onPress={act.emptyTrash} style={{ flex: 'none' }}>Empty Trash</Button>
+      {!hideView && <SegmentedControl options={modes} value={st.mode} onChange={act.mode} label="View" style={{ flex: 'none' }} />}
+      {!hideView && <CircleButton glyph={0xf04ba} label="View options" size={s.button} variant="quiet" onPress={act.viewMenu} aria-haspopup="menu" />}
+      {!hideLast && (trash ? (
+        <Button variant="destructive" size="sm" onPress={act.emptyTrash} style={{ flex: 'none' }}>Empty Trash</Button>
       ) : (
         <CircleButton glyph={0xf0257} label="New folder" size={s.button} variant="quiet" onPress={act.newFolder} />
-      )}
+      ))}
     </div>
   );
 }

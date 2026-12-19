@@ -19,8 +19,8 @@ var targets = {
     },
     light: {
         ink: 9,
-        inkDim: 6.2,
-        inkFaint: 4.6,
+        inkDim: 7,
+        inkFaint: 5.5,
         inkDisabled: 3
     }
 };

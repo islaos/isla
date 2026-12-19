@@ -51,7 +51,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/shot-fallback.sh`|`isla-shot-fallback`: the screenshot keys while the island is down (grimblast), armed by `quickshell.service`'s stop and given back by the island once it is up (`Capture.start`)|
 |`modules/focus/`|Focus's root half: `focus.nix` (the NixOS options, units and `/etc/hosts` as a copy), `focus-apply.sh` with its rules in `focus-state.jq` (validation, the window, the locked snapshot, the pause), and `focus-cli.sh` (`focus status`, `focus pause`)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, DDC/CI's i2c, the `isla-lock` PAM service (`modules.isla.lock.enable`), and the recorder's capture (`modules.isla.recorder.enable`)|
-|`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with the explorer's feature registry generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
+|`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with llms.txt's feature list generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
@@ -161,11 +161,10 @@ static-assets Worker (`site/wrangler.jsonc`), with a second Worker
 (`site/redirect/`) sending www.islaos.org and the old isla.aly.engineer
 there. The repo keeps its sources split into small files; `site/build.sh`
 bundles them into `site/dist/` (gitignored), one css and one js file per
-area, and wrangler uploads only `dist/`. Its explorer (a fake Isla desktop
-in the hero) reads the shell's own `shell/services/guide/features.js`,
-wrapped by `site/registry.sh`: a feature added to Isla shows on the page's
-map by itself, and the build fails when a demo names a feature that is
-gone or a feature's glyph is missing from the page's icon font. Both
+area, and wrangler uploads only `dist/`. Its llms.txt lists
+every feature from the shell's own `shell/services/guide/features.js`,
+wrapped by `site/registry.sh`, and the build fails when that registry
+stops loading. Both
 Workers are deployed manually with `wrangler deploy` from `site/`, never
 from CI. The repo is private, so the page never links to code or GitHub;
 only the privacy policy (`site/privacy.html`) links outside the site, to

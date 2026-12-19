@@ -186,10 +186,10 @@ rm -rf -- "$out"
 mkdir -p "$out"
 deps_current || (cd "$here" && npm ci --ignore-scripts --no-audit --no-fund >/dev/null)
 "$here/registry.sh" >/dev/null
-node "$here/registry-check.js" "$here/assets/js/explorer/registry.js" >/dev/null || die "the feature registry does not load"
+node "$here/registry-check.js" "$here/llms/registry.js" >/dev/null || die "the feature registry does not load"
 copy_assets
 write_headers
-node "$here/llms/llms.js" "$here/assets/js/explorer/registry.js" "$here/llms/llms.md" "$out/llms.txt" || die "llms.txt was not written"
+node "$here/llms/llms.js" "$here/llms/registry.js" "$here/llms/llms.md" "$out/llms.txt" || die "llms.txt was not written"
 bundle_css
 while read -r area; do
   bundle_js "$area"

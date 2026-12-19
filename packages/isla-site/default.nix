@@ -1,6 +1,6 @@
 # isla-site: the landing page as deployed, bundled by site/build.sh.
 # One css and one js file per area, plus the page, fonts, images and art.
-# Rooted at the repo, not site/: build.sh writes the explorer's feature
+# Rooted at the repo, not site/: build.sh writes llms.txt's feature
 # registry from the shell's own features.js and Glyphs.qml, so the build (and
 # the `site` flake check) fails when the registry stops parsing. framebudget
 # comes from site/package-lock.json through importNpmLock, each tarball

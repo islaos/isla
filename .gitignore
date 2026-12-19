@@ -5,5 +5,5 @@ __pycache__
 site/.wrangler/
 site/dist/
 packages/*/target/
-site/assets/js/explorer/registry.js
+site/llms/registry.js
 site/node_modules/

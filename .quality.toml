@@ -43,15 +43,6 @@ rules = ["loose-files"]
 reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
 
 [[exempt]]
-path = "site/assets/img/icons"
-rules = ["loose-files"]
-reason = "site assets: one SVG tile per app, copied from the icon theme"
-
-[[exempt]]
-path = "site/preview"
-reason = "generated screenshots of the landing page, not sources and never deployed"
-
-[[exempt]]
 path = "shell/apps/spotify/dev/mock/covers"
 rules = ["loose-files"]
 reason = "mock assets: one generated PNG per cover and size, rendered by dev/mock/render-covers.js"

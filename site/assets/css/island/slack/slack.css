@@ -1,9 +1,0 @@
-/* Slack in Isla: the call glance on the pill, its card, the share picker and the Slack view, in partials. */
-@import url("call.css");
-@import url("card.css");
-@import url("share.css");
-@import url("page.css");
-@import url("sidebar.css");
-@import url("channel.css");
-@import url("composer.css");
-@import url("menu.css");

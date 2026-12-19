@@ -1,4 +1,4 @@
-// Loads the generated registry the way the page does and fails the build when it breaks: a syntax error, a missing export, an empty list, a feature whose glyph has no code point.
+// Loads the generated registry the way llms.js does and fails the build when it breaks: a syntax error, a missing export, an empty list, a feature whose glyph has no code point.
 'use strict';
 
 const fs = require('fs');
@@ -19,7 +19,7 @@ try {
 const F = sandbox.window.IslaFeatures;
 if (!F) fail('defines no window.IslaFeatures');
 
-// Every name the explorer reads (assets/js/explorer, site/hero).
+// Every name the registry exports.
 for (const name of ['all', 'areas', 'columns', 'byId', 'newest', 'keycaps', 'keyText', 'matches']) {
   if (typeof F[name] !== 'function') fail(`${name} is not a function`);
 }

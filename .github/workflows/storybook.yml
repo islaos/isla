@@ -1,0 +1,51 @@
+# The storybook area (Isla's component reference, see docs/areas/README.md): runs
+# only when the stories, their package, or the shell files they read
+# change. Builds the Storybook on the shell's own theme code and runs the
+# fast quality gates.
+name: storybook
+
+on:
+  push:
+    branches: [main, "ci/**"]
+    paths:
+      - "storybook/**"
+      - "packages/isla-storybook/**"
+      - "shell/services/theme/**"
+      - "shell/services/state/Theme.qml"
+      - "flake.nix"
+      - "flake.lock"
+      - ".quality.toml"
+      - ".github/workflows/storybook.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "storybook/**"
+      - "packages/isla-storybook/**"
+      - "shell/services/theme/**"
+      - "shell/services/state/Theme.qml"
+      - "flake.nix"
+      - "flake.lock"
+      - ".quality.toml"
+      - ".github/workflows/storybook.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: storybook-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  storybook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - name: Formatting (nixfmt)
+        run: nix fmt && git diff --exit-code
+      - name: Build the Storybook
+        run: nix build -L .#storybook
+      - name: Quality gates (fast)
+        run: nix run .#quality-fast

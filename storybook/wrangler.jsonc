@@ -1,0 +1,22 @@
+// Cloudflare Workers config for design.islaos.org: the static Storybook in
+// dist/, served as assets with no Worker code. `build.command` runs
+// `npm run build` first, so every wrangler command that uploads builds dist/
+// from the working tree. The custom domain creates and owns its DNS record.
+// public/_headers becomes dist/_headers (HSTS, nosniff, same-origin framing,
+// which Storybook's own preview iframe needs).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "isla-design",
+  "account_id": "c4c6b9a48d0af8cbf5b00546b388b78c",
+  "compatibility_date": "2026-10-05",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "design.islaos.org", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

@@ -1,0 +1,73 @@
+{
+  "shape": {
+    "shoulder": 9,
+    "shoulderOverlap": 1,
+    "compactHeight": 32,
+    "opennessSpan": 40,
+    "restShadow": { "blur": 16, "offsetY": 4 },
+    "openShadow": { "blur": 28, "offsetY": 8 }
+  },
+  "springs": {
+    "growing": {
+      "width": { "response": 0.44, "dampingFraction": 0.74 },
+      "height": { "response": 0.5, "dampingFraction": 0.72 },
+      "radius": { "response": 0.42, "dampingFraction": 0.9 }
+    },
+    "shrinking": {
+      "width": { "response": 0.38, "dampingFraction": 0.86 },
+      "height": { "response": 0.4, "dampingFraction": 0.88 },
+      "radius": { "response": 0.42, "dampingFraction": 0.9 }
+    },
+    "pagerPosition": { "response": 0.36, "dampingFraction": 0.8, "epsilon": 0.0005 },
+    "frameRate": 120
+  },
+  "pager": {
+    "travel": 0.6,
+    "rubberBand": { "perGlance": 60, "max": 28 },
+    "page": { "scaleDrop": 0.1, "blurFrom": 0.2, "blurPerGlance": 7, "blurMax": 6 },
+    "reveal": { "delay": 120, "inDuration": 300, "outDuration": 110, "fromScale": 0.9, "blurMax": 20 }
+  },
+  "card": {
+    "section": { "delays": [60, 100, 140], "inDuration": 300, "outDuration": 130, "fromScale": 0.97, "blurMax": 20 }
+  },
+  "states": {
+    "rest": {
+      "body": { "width": "16 + clock + 16", "height": 32, "radius": 16 },
+      "layout": { "paddingLeft": 16, "paddingRight": 16, "clock": { "size": 14, "weight": 700, "tnum": true } }
+    },
+    "media": {
+      "body": { "width": "16 + 28 + clock + 28 + 16", "height": 32, "radius": 16 },
+      "layout": {
+        "slot": { "width": 28, "widthMs": 320, "opacityMs": 240, "ease": "OutCubic" },
+        "artwork": { "size": 20, "radius": 5, "glyphScale": 0.46 },
+        "waveform": { "bars": 4, "barWidth": 3, "gap": 2, "height": 14, "align": "right of its slot" }
+      }
+    },
+    "notification": {
+      "body": { "width": "10 + 36 + 12 + text + 12 + (4 + now) + 12 + 18 + 16", "height": 56, "radius": 26 },
+      "layout": {
+        "paddingLeft": 10,
+        "paddingRight": 16,
+        "gap": 12,
+        "face": 36,
+        "textMax": 300,
+        "summary": { "size": 14, "weight": 700 },
+        "app": { "size": 11, "gap": 6 },
+        "body": { "size": 12 },
+        "columnSpacing": 1,
+        "now": { "size": 12, "leftPadding": 4 },
+        "lifeRing": { "size": 18, "stroke": 2.5, "dwellMs": 5000 }
+      }
+    },
+    "open": {
+      "body": { "width": 420, "height": 240, "radius": 34 },
+      "layout": {
+        "padding": { "top": 14, "x": 12, "bottom": 12 },
+        "sectionGap": 10,
+        "head": { "height": 48, "badge": 40, "glyph": 19, "textX": 56, "title": 16, "sub": 12.5, "chevron": 28 },
+        "mediaBox": { "height": 106, "radius": 22, "art": 56, "artRadius": 12, "title": 15, "artist": 13, "play": 40, "skip": 30, "rightMargin": 14 },
+        "foot": { "height": 40, "radius": 20, "x": 16, "icon": 16, "note": 13, "rightMargin": 14 }
+      }
+    }
+  }
+}

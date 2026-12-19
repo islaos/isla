@@ -1,0 +1,21 @@
+{
+  "name": "isla-storybook",
+  "private": true,
+  "type": "module",
+  "description": "Isla's component reference: each view and widget as React stories, on the shell's own theme tokens and spring.",
+  "scripts": {
+    "dev": "storybook dev --port 6106 --no-open --disable-telemetry",
+    "build": "storybook build --output-dir dist --disable-telemetry --quiet"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
+    "@vitejs/plugin-react": "6.3.1",
+    "storybook": "11.0.7",
+    "vite": "8.4.4"
+  }
+}

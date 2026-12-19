@@ -87,6 +87,8 @@
           isla-sandbox = pkgs.callPackage ./sandbox { inherit (self.packages.${system}) web-dictionaries; };
           # The landing page as deployed, see site/README.md.
           site = pkgs.callPackage ./packages/isla-site { };
+          # Isla's component reference as static files, see storybook/README.md.
+          storybook = pkgs.callPackage ./packages/isla-storybook { };
 
           # The full checker, see scripts/quality and AGENTS.md, "Code quality".
           quality = import ./scripts/quality {
@@ -130,7 +132,14 @@
       );
 
       apps = forAllSystems (
-        system: _: {
+        system: pkgs:
+        let
+          qualityLite = import ./scripts/quality {
+            inherit pkgs;
+            configFile = ./.quality.toml;
+          };
+        in
+        {
           # `nix run .#isla-sandbox -- start ./shell`, see docs/sandbox.md.
           isla-sandbox = {
             type = "app";
@@ -142,6 +151,15 @@
             type = "app";
             program = lib.getExe self.packages.${system}.quality;
             meta.description = "Run Isla's quality gates against the baseline";
+          };
+          # The gates without qmllint and clippy, which need the shell's Qt
+          # and the crates built: CI's site and storybook areas run this.
+          quality-fast = {
+            type = "app";
+            program = "${pkgs.writeShellScript "quality-fast" ''
+              exec ${lib.getExe qualityLite} --fast "$@"
+            ''}";
+            meta.description = "Run Isla's fast quality gates (no qmllint, no clippy)";
           };
         }
       );
@@ -172,8 +190,9 @@
               };
             };
           };
-          # Proves the landing page still bundles.
-          inherit (self.packages.${system}) site;
+          # Proves the landing page still bundles, and the Storybook still
+          # builds on the shell's theme code.
+          inherit (self.packages.${system}) site storybook;
           # monitors.js (Displays): no overlap after a resolution change in
           # common layouts, exact reverts, Native and the lost EDID rule.
           monitors-layout =

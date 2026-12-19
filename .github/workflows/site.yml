@@ -1,0 +1,51 @@
+# The site area (the landing page at islaos.org, see docs/areas/README.md): runs
+# only when the page, its package, or the shell files its llms.txt reads
+# change. Builds the page as deployed and runs the fast quality gates.
+# Deploys stay manual (site/README.md, "Deploy").
+name: site
+
+on:
+  push:
+    branches: [main, "ci/**"]
+    paths:
+      - "site/**"
+      - "packages/isla-site/**"
+      - "shell/services/guide/features.js"
+      - "shell/services/state/Glyphs.qml"
+      - "flake.nix"
+      - "flake.lock"
+      - ".quality.toml"
+      - ".github/workflows/site.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "packages/isla-site/**"
+      - "shell/services/guide/features.js"
+      - "shell/services/state/Glyphs.qml"
+      - "flake.nix"
+      - "flake.lock"
+      - ".quality.toml"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - name: Formatting (nixfmt)
+        run: nix fmt && git diff --exit-code
+      - name: Build the landing page
+        run: nix build -L .#site
+      - name: Quality gates (fast)
+        run: nix run .#quality-fast

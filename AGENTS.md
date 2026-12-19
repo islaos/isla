@@ -45,6 +45,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`packages/qtwebengine-vsync/`|Isla's Qt 6 scope: QtWebEngine patched to pace web views at the screen's refresh rate and to free a moved view's texture on its own render thread, and Qt Quick patched so empty texts stop costing every island move (see `docs/qt.md`)|
 |`packages/web-dictionaries/`|the web views' spell checking dictionaries (pt-BR, en-US) as Chromium `.bdic`|
 |`packages/isla-site/`|the landing page as deployed: runs `site/build.sh` in a clean build|
+|`packages/isla-storybook/`|the Storybook as static files: builds `storybook/` in a clean build, on the shell's theme files|
 |`modules/home.nix`|Home Manager module: service, links, portal, icons, binds; imports `clipboard.nix`, `drive.nix` (the `isla-drive-backups` timer: `isla-files drive due` every 15 minutes, `docs/drive/`) and `lock/` (the lock screen and hypridle behind `modules.isla.lock.enable`: `isla-lock.service` running `isla-lock-session.sh`, the lock's restarting supervisor, `isla-lock.sh`, which starts that unit, `lock-bake.sh`, the backdrops' one-time blur, and `isla-idle.sh`, hypridle's config from `idle.json`)|
 |`modules/hyprland.lua`|Isla's Hyprland binds and rules, appended by the module|
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
@@ -52,6 +53,8 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/focus/`|Focus's root half: `focus.nix` (the NixOS options, units and `/etc/hosts` as a copy), `focus-apply.sh` with its rules in `focus-state.jq` (validation, the window, the locked snapshot, the pause), and `focus-cli.sh` (`focus status`, `focus pause`)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, DDC/CI's i2c, the `isla-lock` PAM service (`modules.isla.lock.enable`), and the recorder's capture (`modules.isla.recorder.enable`)|
 |`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with llms.txt's feature list generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
+|`storybook/`|Isla's component reference (React stories on the shell's own theme tokens and a port of its spring, with a scrubbable story clock): the target the QML is held to (see `storybook/README.md`)|
+|`docs/areas/README.md`|the repo's areas (core, site, storybook): their paths, packages, CI workflows and what each may read from the core|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
@@ -109,15 +112,17 @@ import; anything else needs one.
 - `packages.x86_64-linux`: `isla-files`, `isla-calendar`, `isla-mail`, `isla-paseo`, `isla-system`,
   `quickshell-webengine`, `qtwebengine`, `isla-motion`, `isla-native`,
   `isla-wallpaper-player`, `web-dictionaries`, `isla-sandbox`, `quality`,
-  `site` (the landing page as deployed). `quickshell-webengine`,
+  `site` (the landing page as deployed), `storybook` (the Storybook as
+  static files). `quickshell-webengine`,
   `qtwebengine`, `isla-motion`, `isla-native` (on the stock Qt of that pin),
   `isla-wallpaper-player` (its libmpv) and `web-dictionaries` build on
   the `nixpkgs-isla` input, Isla's own Qt pin (`docs/qt.md`); the rest on
   `nixpkgs`, which consumers override.
-- `apps.x86_64-linux`: `isla-sandbox`, `quality`.
+- `apps.x86_64-linux`: `isla-sandbox`, `quality`, `quality-fast` (the
+  gates without qmllint and clippy, what the web areas' CI runs).
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`
-  builds the landing page. `checks.x86_64-linux.isla-native-emoji` is
+  builds the landing page, `checks.x86_64-linux.storybook` the Storybook. `checks.x86_64-linux.isla-native-emoji` is
   `isla-native` with its check phase on: Isla.Emoji's parity and model
   tests on `isla-native.emojiTest`, the emoji-test.txt the shell reads.
   `checks.x86_64-linux.isla-native-wave` runs Isla.Wave's `Cycle` easing
@@ -154,6 +159,28 @@ To try uncommitted changes in the real session, the user runs
 `switch --isla-local` in host-config, which builds against the
 `~/Projects/setup/isla/core` checkout.
 
+## Areas and CI
+
+The repo is three areas that build and ship apart: core (the shell and
+everything at the root), site (`site/`) and storybook (`storybook/`).
+Each has one CI workflow that runs only when its paths change:
+`core.yml` (full gates, native tests), `site.yml` and `storybook.yml`
+(their build plus `nix run .#quality-fast`). A web area reads the core
+only through the files its package's fileset names. `docs/areas/README.md` has
+the table, the rules and how to add an area.
+
+## Storybook
+
+`storybook/` is the design reference for the shell's components. When a
+component's look or motion is in question, its story and `*.spec.json`
+are the target: tune the story first (cheap to change, no rebuild of the
+shell), then make the QML match it. Stories read tokens and fonts from
+the shell's own files and move with a port of `NativeSpring`, so they
+never drift from the shell's theme. See `storybook/README.md`.
+It is public at design.islaos.org, a static-assets Worker
+(`storybook/wrangler.jsonc`) deployed by hand with `wrangler deploy` from
+`storybook/`, never from CI; the page never links to code or GitHub.
+
 ## Landing page
 
 `site/` is the islaOS promotional page at islaos.org, a Cloudflare
@@ -174,7 +201,7 @@ that needs it as Coming.
 
 ## Code quality
 
-`nix run .#quality` runs every gate; CI (`.github/workflows/quality.yml`) runs
+`nix run .#quality` runs every gate; CI (`.github/workflows/core.yml`, skipped when only another area changes, see `docs/areas/README.md`) runs
 it, plus a `nix fmt` check and builds of `checks.x86_64-linux.isla-native-emoji`,
 `isla-native-wave`, `isla-native-wallpaper`, `isla-wallpaper-player-fuzz` and `isla-files-sandbox` (which `nix flake check --no-build` skips), on pushes to `main` and `ci/*`
 branches and on pull requests to `main`. The pre-commit hook runs nixfmt and

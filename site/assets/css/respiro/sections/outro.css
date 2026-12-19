@@ -1,0 +1,100 @@
+/* The outro, its art and the footer both pages share. */
+.outro {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 200px 0 0;
+}
+.outro .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+.outro .lede {
+  margin: 0 auto;
+}
+@media (max-width: 719px) {
+  .outro {
+    padding-top: 160px;
+  }
+}
+.contours {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+}
+.contours path {
+  fill: none;
+  stroke: var(--contour);
+  stroke-width: 1;
+}
+
+/* The island again, seen from above: a close crop of the aerial canvas (1600x640 at +730+191 of the
+   3061x1312 frame), feathered into the page on every side. */
+.outro-art {
+  width: 100%;
+  max-width: 1600px;
+  margin: 8px auto 0;
+  -webkit-mask-image:
+    linear-gradient(#0000, #000 26%, #000 80%, #0000),
+    linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(#0000, #000 26%, #000 80%, #0000),
+    linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000);
+  mask-composite: intersect;
+}
+@media (max-width: 719px) {
+  .outro-art {
+    width: 150vw;
+    margin-left: calc(50% - 75vw);
+  }
+}
+
+.foot {
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--line);
+}
+.foot .wrap {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .foot .wrap {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+.foot .brand {
+  display: flex;
+  width: fit-content;
+}
+.foot img {
+  height: 24px;
+  width: auto;
+}
+.foot p {
+  color: var(--faint);
+  font-size: 14px;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+}
+.foot nav a {
+  color: var(--dim);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .foot nav a:hover {
+    color: var(--text);
+  }
+}

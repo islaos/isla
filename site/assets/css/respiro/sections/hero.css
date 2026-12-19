@@ -1,0 +1,83 @@
+/* The hero, and the painted art both ends of the page share.
+   Each .art holds a light and a dark <img> of the same crop and size; the theme shows one
+   (.on-light / .on-dark in base.css), so toggling swaps them in place, pixel for pixel. */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: clamp(132px, 10vw, 150px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero .row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.hero .row > * {
+  min-width: 0;
+}
+.hero h1 {
+  max-width: 13em;
+}
+.hero .lede {
+  margin: 0 auto 24px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+}
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.art {
+  position: relative;
+  pointer-events: none;
+}
+.art img {
+  width: 100%;
+  height: auto;
+}
+
+/* The horizon: the copy sits in the painted sky, the sea opens below the form. The painted pill at
+   the top of the canvas is cropped out (the art starts at y 150 of the 3061x1312 frame), so the live
+   fixed pill is the only pill on screen and the painted reflection runs down the water beneath it. */
+.hero-art {
+  z-index: 0;
+  width: 116vw;
+  margin: -21vw 0 0 calc(50% - 58vw);
+  -webkit-mask-image:
+    linear-gradient(#0000 18%, #000 44%),
+    linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(#0000 18%, #000 44%),
+    linear-gradient(90deg, #0000, #000 8%, #000 92%, #0000);
+  mask-composite: intersect;
+}
+@media (max-width: 719px) {
+  /* Phone crop: wide enough that the island reads, shifted left of centre with the reflection on the right. */
+  .hero-art {
+    width: 260vw;
+    margin: -46vw 0 0 -48vw;
+    -webkit-mask-image: linear-gradient(#0000 22%, #000 46%, #000 86%, #0000);
+    mask-image: linear-gradient(#0000 22%, #000 46%, #000 86%, #0000);
+  }
+}

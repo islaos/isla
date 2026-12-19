@@ -1,0 +1,82 @@
+/* Tokens: Isla's brand kit, then the light theme (the default) and Isla's dark desk.
+   assets/js/theme.js writes data-theme on <html> before the first paint. */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../../../fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --lagoon: #49a2fe;
+  --lagoon-300: #92ccff;
+  --lagoon-600: #2b82d9;
+  --lagoon-700: #1e65aa;
+  --lagoon-800: #17497b;
+  --abyss: #031020;
+  --pill: #000;
+  --coral: #fb9769;
+  --signal: #f45058;
+  --desk: #1e1e1e;
+  --stage: #242424;
+  --window: #2c2c2c;
+  --out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --in-quad: cubic-bezier(0.11, 0, 0.5, 0);
+  --site-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --font: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  --gut: 16px;
+  --max: 1200px;
+
+  --page: #eef0f4;
+  --surf: #ffffff;
+  --surf2: #e3e6ec;
+  --text: #0e1116;
+  --dim: rgba(14, 17, 22, 0.64);
+  --faint: rgba(14, 17, 22, 0.5);
+  --line: rgba(14, 17, 22, 0.1);
+  --line2: rgba(14, 17, 22, 0.16);
+  --contour: rgba(30, 101, 170, 0.16);
+  --kbd: rgba(14, 17, 22, 0.07);
+  --soon: var(--lagoon-700);
+  --soon-ring: var(--lagoon-600);
+  --link: var(--lagoon-700);
+  --err: #c22f37;
+  --plot-o: var(--lagoon-600);
+  --plot-c: #e0703f;
+  --float-sh: 0 0 0 1px var(--line), 0 8px 24px rgba(14, 17, 22, 0.08);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: var(--desk);
+  --surf: var(--stage);
+  --surf2: var(--window);
+  --text: #fff;
+  --dim: rgba(255, 255, 255, 0.66);
+  --faint: rgba(255, 255, 255, 0.5);
+  --line: rgba(255, 255, 255, 0.09);
+  --line2: rgba(255, 255, 255, 0.14);
+  --contour: rgba(73, 162, 254, 0.18);
+  --kbd: rgba(255, 255, 255, 0.08);
+  --soon: var(--lagoon);
+  --soon-ring: var(--lagoon);
+  --link: var(--lagoon-300);
+  --err: var(--signal);
+  --plot-o: var(--lagoon);
+  --plot-c: var(--coral);
+  --float-sh: 0 0 0 1px var(--line2), 0 10px 30px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gut: 32px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --gut: 48px;
+  }
+}

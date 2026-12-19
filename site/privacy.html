@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,14 +7,14 @@
     <title>Privacy, islaOS</title>
     <meta name="description" content="What islaos.org does with your data: Google Analytics you can turn off, no ads, and a waitlist email used only for news about islaOS." />
     <link rel="canonical" href="https://islaos.org/privacy" />
-    <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#eef0f4" />
     <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/favicon/site.webmanifest" />
-    <link rel="stylesheet" href="assets/css/island.css" />
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <!-- Blocking on purpose: sets data-theme before first paint. -->
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/respiro.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -22,18 +22,25 @@
     <!-- The privacy policy: what the site, its Worker and the services it
          loads really do with a visitor's data (site/README.md, Privacy).
          The only page allowed to link outside the site. -->
-    <header class="bezel">
-      <a class="bezel-mark" href="/" aria-label="islaOS, home"
-        ><picture
-          ><source srcset="assets/img/logo/islaos/lockup-light.svg" media="(prefers-color-scheme: light)" /><img
-            src="assets/img/logo/islaos/lockup-dark.svg"
-            width="121"
-            height="28"
-            alt="" /></picture
-      ></a>
-      <div class="bezel-end">
-        <a class="btn btn-primary bezel-cta" href="/#waitlist" data-track="waitlist_cta">Join the waitlist</a>
-      </div>
+    <svg class="icons" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="g-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
+        <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></symbol>
+      </defs>
+    </svg>
+
+    <header class="top plain">
+      <a class="brand" href="/" aria-label="islaOS, home">
+        <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="113" height="26" alt="" />
+        <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
+      </a>
+      <nav aria-label="Page">
+        <button class="theme" type="button" id="theme" aria-label="Use dark theme">
+          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
+          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
+        </button>
+        <a class="btn btn-sm" href="/#waitlist" data-track="waitlist_cta">Join the waitlist</a>
+      </nav>
     </header>
 
     <main id="main" class="policy">
@@ -43,7 +50,7 @@
           What islaos.org does with your data. In short: Google Analytics counts visits and clicks, and you can turn
           it off below; no ads. The waitlist keeps your email for news about islaOS until you ask to stop.
         </p>
-        <p class="policy-date">Last updated December 7, 2026.</p>
+        <p class="policy-date">Last updated December 19, 2026.</p>
 
         <h2>Who runs this site</h2>
         <p>
@@ -120,8 +127,7 @@
         </p>
         <ul>
           <li>
-            <code>islaos-coach-seen</code>, in session storage: that you dismissed the demo's hints. It is gone when
-            you close the tab.
+            <code>isla-theme</code>, in local storage, only if you pick a light or dark theme with the button at the top.
           </li>
           <li>
             <code>framebudget</code>, in local storage: how fast this device ran the page and which effects stuttered
@@ -161,9 +167,13 @@
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-row">
-        <p>islaOS, by alysnnix. Isla is Spanish for island.</p>
-        <a href="/">Home</a>
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="islaOS, home">
+          <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="104" height="24" alt="" />
+          <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="104" height="24" alt="" />
+        </a>
+        <p>islaOS. Isla is Spanish for island.</p>
+        <nav aria-label="Footer"><a href="/">Home</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a></nav>
       </div>
     </footer>
   </body>

@@ -1,0 +1,47 @@
+/* Motion budget. framebudget (assets/js/budget/budget.js) writes data-framebudget-effects on <html>
+   before the first paint:
+   - without `entrances` the page holds still, as under reduced motion: no transitions or animations,
+     and the island's springs jump (assets/js/respiro/island.js reads the same attribute);
+   - without `shimmer` the music wave holds a still frame;
+   - without `blur` the island's content only fades. */
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *,
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *::before,
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) .tagline .w {
+  opacity: 1;
+}
+html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .wave i {
+  animation: none;
+  transform: scaleY(0.6);
+}
+html[data-framebudget]:not([data-framebudget-effects~='blur']) .isl-c {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .isl-c,
+  .isl-c.on {
+    transform: none !important;
+    filter: none !important;
+  }
+  .tagline .w {
+    opacity: 1;
+  }
+  .track i {
+    transition: none;
+  }
+  .theme svg {
+    transition: opacity 0.2s linear;
+    transform: none !important;
+  }
+}

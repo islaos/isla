@@ -1,0 +1,18 @@
+/* The site's one stylesheet, for index.html and privacy.html. build.sh bundles the imports in order. */
+@import './respiro/core/tokens.css';
+@import './respiro/core/base.css';
+@import './respiro/core/controls.css';
+@import './respiro/core/form.css';
+@import './respiro/island/island.css';
+@import './respiro/island/views.css';
+@import './respiro/island/panels.css';
+@import './respiro/sections/header.css';
+@import './respiro/sections/hero.css';
+@import './respiro/sections/made-of.css';
+@import './respiro/sections/day.css';
+@import './respiro/sections/launcher.css';
+@import './respiro/sections/numbers.css';
+@import './respiro/sections/install.css';
+@import './respiro/sections/outro.css';
+@import './respiro/sections/privacy.css';
+@import './respiro/core/motion.css';

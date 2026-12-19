@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,18 +7,17 @@
     <title>islaOS: the Isla desktop on NixOS and Hyprland</title>
     <meta
       name="description"
-      content="Isla is a whole desktop for Hyprland on NixOS: the bar, launcher, notifications, Control center, Settings, lock screen, Capture, Isla Files, Isla Viewer and moving wallpapers. The first islaOS image is coming; join the waitlist."
+      content="islaOS is NixOS and Hyprland with Isla on top: one black pill at the top of every screen that grows into the launcher, your messages, your music and your meetings. Join the waitlist for the first image."
     />
     <link rel="canonical" href="https://islaos.org/" />
-    <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#eef0f4" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://islaos.org/" />
     <meta property="og:site_name" content="islaOS" />
     <meta property="og:title" content="islaOS, the whole desktop grown out of one island" />
     <meta
       property="og:description"
-      content="Hyprland places the windows; Isla draws the rest of the desktop, around one pill at the top of every screen. NixOS, Hyprland and Isla, coming as one image."
+      content="Hyprland places your windows. Isla draws the rest of the desktop, around one pill at the top of every screen. NixOS, Hyprland and Isla, coming as one image."
     />
     <meta property="og:image" content="https://islaos.org/art/og-1200x630.png" />
     <meta property="og:image:width" content="1200" />
@@ -31,1299 +30,301 @@
     <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="assets/favicon/site.webmanifest" />
     <link rel="alternate" type="text/plain" title="islaOS for AI agents" href="/llms.txt" />
-    <link rel="stylesheet" href="assets/css/island.css" />
-    <link rel="stylesheet" href="assets/css/files.css" />
-    <link rel="stylesheet" href="assets/css/site.css" />
-    <script src="assets/js/island/glyphs.js" defer></script>
-    <script src="assets/js/island/motion.js" defer></script>
-    <script src="assets/js/island/dom.js" defer></script>
-    <script src="assets/js/island/views/workspace-strip.js" defer></script>
-    <script src="assets/js/island/views/media.js" defer></script>
-    <script src="assets/js/island/views/compact.js" defer></script>
-    <script src="assets/js/island/views/tray-menu.js" defer></script>
-    <script src="assets/js/island/views/dock.js" defer></script>
-    <script src="assets/js/island/views/expanded.js" defer></script>
-    <script src="assets/js/island/views/osd.js" defer></script>
-    <script src="assets/js/island/views/banners.js" defer></script>
-    <script src="assets/js/island/views/launcher.js" defer></script>
-    <script src="assets/js/island/control/view.js" defer></script>
-    <script src="assets/js/island/capture/bar.js" defer></script>
-    <script src="assets/js/island/music/song.js" defer></script>
-    <script src="assets/js/island/music/player-parts.js" defer></script>
-    <script src="assets/js/island/views/spotify.js" defer></script>
-    <script src="assets/js/island/whatsapp/chat-row.js" defer></script>
-    <script src="assets/js/island/whatsapp/chat-list.js" defer></script>
-    <script src="assets/js/island/whatsapp/conversation.js" defer></script>
-    <script src="assets/js/island/whatsapp/switcher.js" defer></script>
-    <script src="assets/js/island/whatsapp/view.js" defer></script>
-    <script src="assets/js/island/glances/parts.js" defer></script>
-    <script src="assets/js/island/glances/rows.js" defer></script>
-    <script src="assets/js/island/glances/home.js" defer></script>
-    <script src="assets/js/island/glances/card-calendar.js" defer></script>
-    <script src="assets/js/island/glances/card-timer.js" defer></script>
-    <script src="assets/js/island/glances/cards.js" defer></script>
-    <script src="assets/js/island/glances/registry.js" defer></script>
-    <script src="assets/js/island/music/lyrics.js" defer></script>
-    <script src="assets/js/island/music/lyrics-view.js" defer></script>
-    <script src="assets/js/island/notify/views.js" defer></script>
-    <script src="assets/js/island/notify/pending-card.js" defer></script>
-    <script src="assets/js/island/notify/reply.js" defer></script>
-    <script src="assets/js/island/notify/ear.js" defer></script>
-    <script src="assets/js/island/calendar/meet-parts.js" defer></script>
-    <script src="assets/js/island/calendar/views.js" defer></script>
-    <script src="assets/js/island/calendar/room.js" defer></script>
-    <script src="assets/js/island/calendar/glance.js" defer></script>
-    <script src="assets/js/island/slack/call-parts.js" defer></script>
-    <script src="assets/js/island/slack/call-rows.js" defer></script>
-    <script src="assets/js/island/slack/call-card.js" defer></script>
-    <script src="assets/js/island/slack/share-picker.js" defer></script>
-    <script src="assets/js/island/slack/sidebar.js" defer></script>
-    <script src="assets/js/island/slack/channel.js" defer></script>
-    <script src="assets/js/island/slack/page-menu.js" defer></script>
-    <script src="assets/js/island/slack/views.js" defer></script>
-    <script src="assets/js/island/island.js" defer></script>
-    <script src="assets/js/island/deck/pager.js" defer></script>
-    <script src="assets/js/island/deck/input.js" defer></script>
-    <script src="assets/js/island/deck/bubbles.js" defer></script>
-    <script src="assets/js/island/deck/bubble-moves.js" defer></script>
-    <script src="assets/js/island/deck/bubble-card.js" defer></script>
-    <script src="assets/js/island/deck/menu.js" defer></script>
-    <script src="assets/js/island/deck/edit.js" defer></script>
-    <script src="assets/js/island/deck/deck.js" defer></script>
-    <script src="assets/js/files/kinds.js" defer></script>
-    <script src="assets/js/files/pictures.js" defer></script>
-    <script src="assets/js/files/sample-tree.js" defer></script>
-    <script src="assets/js/files/store.js" defer></script>
-    <script src="assets/js/files/helpers.js" defer></script>
-    <script src="assets/js/files/quick-look.js" defer></script>
-    <script src="assets/js/files/desk/frame.js" defer></script>
-    <script src="assets/js/files/desk/listing.js" defer></script>
-    <script src="assets/js/files/desk/selection.js" defer></script>
-    <script src="assets/js/files/desk/render.js" defer></script>
-    <script src="assets/js/files/desk/operations.js" defer></script>
-    <script src="assets/js/files/desk/transfer.js" defer></script>
-    <script src="assets/js/files/desk/path-bar.js" defer></script>
-    <script src="assets/js/files/desk/keys.js" defer></script>
-    <script src="assets/js/files/desk/panels/sheet.js" defer></script>
-    <script src="assets/js/files/desk/panels/menu.js" defer></script>
-    <script src="assets/js/files/desk/panels/shelf.js" defer></script>
-    <script src="assets/js/files/desk/panels/print.js" defer></script>
-    <script src="assets/js/files/desk/panels/scan.js" defer></script>
-    <script src="assets/js/files/desk/panels/search-results.js" defer></script>
-    <script src="assets/js/files/desk/panels/search.js" defer></script>
-    <script src="assets/js/files/desk/demo.js" defer></script>
-    <script src="assets/js/files/desk/desk.js" defer></script>
-    <script src="assets/js/files/picker/picker-keys.js" defer></script>
-    <script src="assets/js/files/picker/picker-tray.js" defer></script>
-    <script src="assets/js/files/picker/picker.js" defer></script>
-    <script src="assets/js/site/shared.js" defer></script>
-    <script src="assets/js/site/data.js" defer></script>
-    <script src="assets/js/site/samples.js" defer></script>
-    <script src="assets/js/site/hero/desk.js" defer></script>
-    <script src="assets/js/site/hero/nav.js" defer></script>
-    <script src="assets/js/site/graph.js" defer></script>
-    <script src="assets/js/site/demos/film.js" defer></script>
-    <script src="assets/js/site/demos/glances.js" defer></script>
-    <script src="assets/js/site/stages/notification.js" defer></script>
-    <script src="assets/js/site/stages/music.js" defer></script>
-    <script src="assets/js/site/demos/slack.js" defer></script>
-    <script src="assets/js/site/stages/whatsapp.js" defer></script>
-    <script src="assets/js/site/stages/attach.js" defer></script>
-    <script src="assets/js/site/stages/files.js" defer></script>
-    <script src="assets/js/site/demos/calendar-live.js" defer></script>
-    <script src="assets/js/site/demos/calendar.js" defer></script>
-    <script src="assets/js/site/stages/tray.js" defer></script>
-    <script src="assets/js/site/demos/control.js" defer></script>
-    <script src="assets/js/site/stages/capture-parts.js" defer></script>
-    <script src="assets/js/site/stages/capture.js" defer></script>
-    <script src="assets/js/site/stages/screens.js" defer></script>
-    <script src="assets/js/site/demos/wallpaper.js" defer></script>
-    <script src="assets/js/site/demos/themes/color.js" defer></script>
-    <script src="assets/js/site/demos/themes/derive.js" defer></script>
-    <script src="assets/js/site/demos/themes/registry.js" defer></script>
-    <script src="assets/js/site/demos/themes/swatch.js" defer></script>
-    <script src="assets/js/site/demos/themes/controls.js" defer></script>
-    <script src="assets/js/site/demos/themes/text-size.js" defer></script>
-    <script src="assets/js/site/demos/themes/file-editor.js" defer></script>
-    <script src="assets/js/site/demos/themes.js" defer></script>
-    <script src="assets/js/site/waitlist.js" defer></script>
-    <script src="assets/js/site/page.js" defer></script>
-    <!-- Cloudflare Turnstile: waitlist.js renders its challenge on each waitlist submission. -->
+    <!-- Blocking on purpose: sets data-theme before first paint and preloads the hero picture for that theme. -->
+    <script
+      src="assets/js/theme.js"
+      data-preload-light="assets/img/respiro/horizon-light-2400.webp 2400w, assets/img/respiro/horizon-light-1200.webp 1200w"
+      data-preload-dark="assets/img/respiro/horizon-dark-2400.webp 2400w, assets/img/respiro/horizon-dark-1200.webp 1200w"
+      data-preload-sizes="(max-width:719px) 260vw, 116vw"
+    ></script>
+    <link rel="stylesheet" href="assets/css/respiro.css" />
+    <script src="assets/js/respiro/views.js" defer></script>
+    <script src="assets/js/respiro/island.js" defer></script>
+    <script src="assets/js/respiro/page.js" defer></script>
+    <script src="assets/js/respiro/sections.js" defer></script>
+    <script src="assets/js/respiro/waitlist.js" defer></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Past the hero an island hangs from the top of the browser like it
-         hangs from the top of the screen: the page navigation, one workspace
-         per chapter (hero/nav.js). -->
-    <div class="topisla is-away" id="topisla" role="navigation" aria-label="Chapters"></div>
+    <svg class="icons" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="g-note" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z" /></symbol>
+        <symbol id="g-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" /><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" /></g></symbol>
+        <symbol id="g-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" /><circle cx="12" cy="19.4" r=".6" fill="currentColor" /></g></symbol>
+        <symbol id="g-bt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10-5 4V3l5 4L7 17" /></symbol>
+        <symbol id="g-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
+        <symbol id="g-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" /></symbol>
+        <symbol id="g-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /></symbol>
+        <symbol id="g-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></g></symbol>
+        <symbol id="g-vol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></g></symbol>
+        <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></symbol>
+        <symbol id="g-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+        <symbol id="g-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></g></symbol>
+        <symbol id="g-glance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4" /><circle cx="9" cy="20.5" r=".5" fill="currentColor" /><circle cx="12" cy="20.5" r=".5" fill="currentColor" /><circle cx="15" cy="20.5" r=".5" fill="currentColor" /></g></symbol>
+        <symbol id="g-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" /></symbol>
+        <symbol id="g-panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="4" /><path d="M3 10h18M12 10v10" /></g></symbol>
+        <symbol id="g-screens" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="12" height="9" rx="2" /><rect x="10" y="9" width="12" height="9" rx="2" /></g></symbol>
+        <symbol id="g-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z" /></symbol>
+        <symbol id="g-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></g></symbol>
+        <symbol id="g-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+        <symbol id="g-shot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><circle cx="12" cy="12" r="3" /></g></symbol>
+        <symbol id="g-wall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 16l5-5 4 4 3-3 6 6" /></g></symbol>
+        <symbol id="g-toggles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="3.5" /><rect x="3" y="13" width="18" height="7" rx="3.5" /><circle cx="16.5" cy="7.5" r="1.5" fill="currentColor" /><circle cx="7.5" cy="16.5" r="1.5" fill="currentColor" /></g></symbol>
+      </defs>
+    </svg>
 
-    <header class="bezel">
-      <a class="bezel-mark" href="#top" aria-label="islaOS, back to top"
-        ><picture
-          ><source srcset="assets/img/logo/islaos/lockup-light.svg" media="(prefers-color-scheme: light)" /><img
-            src="assets/img/logo/islaos/lockup-dark.svg"
-            width="121"
-            height="28"
-            alt="" /></picture
-      ></a>
-      <div class="bezel-end">
-        <a class="bezel-link" href="#made">What islaOS is made of</a>
-        <a class="btn btn-primary bezel-cta" href="#waitlist" data-track="waitlist_cta">Join the waitlist</a>
-      </div>
+    <header class="top">
+      <a class="brand" href="#top" aria-label="islaOS, back to top">
+        <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="113" height="26" alt="" />
+        <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
+      </a>
+      <nav aria-label="Page">
+        <a class="ln" href="#made">What islaOS is made of</a>
+        <a class="ln" href="#install">Install</a>
+        <button class="theme" type="button" id="theme" aria-label="Use dark theme">
+          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
+          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
+        </button>
+        <a class="btn btn-sm" href="#waitlist" data-track="waitlist_cta">Join the waitlist</a>
+      </nav>
     </header>
 
+    <!-- The live pill, fixed at the top edge. It opens with the page and follows the section in view (assets/js/respiro/page.js). -->
+    <div class="fixisl" aria-hidden="true"><div class="isl" id="isl-fixed"></div></div>
+
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <span class="hero-sentinel" aria-hidden="true"></span>
-        <div class="wrap">
-          <h1 id="hero-title">The whole desktop, <br />grown out of one island.</h1>
-          <div class="hero-row">
-            <p class="lede">
-              The coming islaOS image is NixOS and Hyprland with Isla on top, the desktop I built. Isla runs every
-              day on my desk. Try it below, in your browser.
-            </p>
-            <div class="hero-join">
-              <form class="waitlist" id="waitlist" data-sitekey="0x4AAAAAAFQkM-j5twyo_aLZ">
-                <label class="offscreen" for="waitlist-email">Email</label>
-                <input
-                  type="email"
-                  id="waitlist-email"
-                  name="email"
-                  placeholder="you@example.com"
-                  autocomplete="email"
-                  maxlength="254"
-                  required
-                />
-                <div class="offscreen" aria-hidden="true">
-                  <label for="waitlist-website">Website</label>
-                  <input type="text" id="waitlist-website" name="website" tabindex="-1" autocomplete="off" />
+      <section class="hero" id="top" aria-labelledby="h-hero">
+        <div class="wrap hero-copy">
+          <div class="row">
+            <div class="status"><span class="tag live">Isla runs today</span><span>The islaOS image is coming</span></div>
+            <h1 id="h-hero" class="disp d-xl">The whole desktop, grown out of one <span class="tp">island.</span></h1>
+            <div class="side">
+              <p class="lede">The coming islaOS image is NixOS and Hyprland with Isla on top. Isla already runs every day, on real desks.</p>
+              <form class="join" data-waitlist novalidate>
+                <label class="sr" for="hero-email">Email address</label>
+                <input id="hero-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required />
+                <div class="trap" aria-hidden="true">
+                  <label for="hero-website">Website</label>
+                  <input type="text" id="hero-website" name="website" tabindex="-1" autocomplete="off" />
                 </div>
-                <button type="submit" class="btn btn-primary">Join the waitlist</button>
+                <button class="btn" type="submit">Join the waitlist</button>
               </form>
-              <div class="waitlist-check" id="waitlist-check"></div>
-              <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
-              <p class="hero-promise">
-                News about islaOS, starting with the first image. Stop any time.
-                <a href="/privacy">Privacy</a>
-              </p>
+              <div class="ts"></div>
+              <p class="form-msg" role="status" aria-live="polite"></p>
+              <p class="promise">News about islaOS, starting with the first image. Stop any time. <a href="/privacy">Privacy</a></p>
             </div>
           </div>
-
-          <!-- The explorer: a fake Isla desktop the visitor drives. The idle
-               desk is plain markup (hero/desk.js gives it its pill); the
-               explorer's scripts and styles wait in the template below and
-               load on first intent. Its feature list is the shell's own
-               registry, written by registry.sh. -->
-          <div class="ex" id="explorer" role="region" aria-label="Isla, a demo in your browser">
-            <div class="ex-top">
-              <span class="demo-chip"><span class="ig" aria-hidden="true">&#xF0379;</span>Demo in your browser</span>
-              <p class="ex-note">The windows and data are invented. Nothing here runs Isla or touches your computer.</p>
-              <div class="ex-acts">
-                <button type="button" class="ex-btn ex-btn-plain" id="ex-sim" aria-haspopup="menu" aria-expanded="false">Simulate</button>
-                <button type="button" class="ex-btn" id="ex-map" aria-keyshortcuts="/" aria-expanded="false">
-                  Features <kbd>/</kbd>
-                </button>
-              </div>
-            </div>
-            <div class="ex-screen" id="ex-screen">
-              <div class="ex-desk" id="ex-desk">
-                <div class="ex-wall" aria-hidden="true"></div>
-                <span class="ex-win ex-win-a" data-app="Ghostty" aria-hidden="true"></span>
-                <span class="ex-win ex-win-b" data-app="Chrome" aria-hidden="true"></span>
-                <div class="ex-layer ex-under" id="ex-under"></div>
-                <div class="ex-isla" id="ex-isla"></div>
-                <div class="ex-layer ex-over" id="ex-over"></div>
-                <div class="ex-coach" id="ex-coach" aria-hidden="true" hidden>
-                  <span><span class="ig">&#xF0ABF;</span>Scroll the pill for glances</span>
-                  <span><span class="ig">&#xF0CFD;</span>Click it for the panel</span>
-                  <span><kbd>/</kbd>Every feature</span>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="ex-btn ex-list-btn" id="ex-list">Explore every feature</button>
-            <div class="ex-cap" id="ex-cap">
-              <div class="ex-feat">
-                <span class="ex-glyph ig" id="ex-glyph" aria-hidden="true">&#xF104F;</span>
-                <div><b id="ex-name">Isla at rest</b><span id="ex-line">A clock where a notch would be</span></div>
-              </div>
-              <p class="ex-try" id="ex-try" aria-live="polite">
-                It is yours to drive: click the pill for the panel, scroll it for glances, drag the windows. Open
-                <b>Features</b> (or press <b>/</b>) to jump to any feature, or <b>Simulate</b> to receive a message.
-              </p>
-              <div class="ex-end">
-                <div class="ex-keys" id="ex-keys"><span>In Isla</span><kbd>Super</kbd><span class="ex-here">Here Alt</span></div>
-                <div class="ex-ctl" id="ex-ctl"></div>
-              </div>
-            </div>
-            <template data-lazy="explorer">
-              <link rel="stylesheet" href="assets/css/explorer.css" />
-              <script src="assets/js/explorer/glyphs.js" defer></script>
-              <script src="assets/js/explorer/apps/registry.js" defer></script>
-              <script src="assets/js/explorer/wall/list.js" defer></script>
-              <script src="assets/js/explorer/wall/maps/tide.js" defer></script>
-              <script src="assets/js/explorer/wall/maps/isobar.js" defer></script>
-              <script src="assets/js/explorer/wall/maps/gale.js" defer></script>
-              <script src="assets/js/explorer/wall/maps/relief.js" defer></script>
-              <script src="assets/js/explorer/wall/maps/papercut.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/agate.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/halftone.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/reeded.js" defer></script>
-              <script src="assets/js/explorer/wall/scenes/range.js" defer></script>
-              <script src="assets/js/explorer/wall/scenes/dune.js" defer></script>
-              <script src="assets/js/explorer/wall/scenes/swell.js" defer></script>
-              <script src="assets/js/explorer/wall/scenes/dusk.js" defer></script>
-              <script src="assets/js/explorer/wall/scenes/orbit.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/drift.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/aurora.js" defer></script>
-              <script src="assets/js/explorer/wall/fields/mesh.js" defer></script>
-              <script src="assets/js/explorer/wall/gl.js" defer></script>
-              <script src="assets/js/explorer/wall/mount.js" defer></script>
-              <script src="assets/js/explorer/wall/poster.js" defer></script>
-              <script src="assets/js/explorer/apps/web-page.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/people.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/threads.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/data.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/sidebar.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/chat.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/view.js" defer></script>
-              <script src="assets/js/explorer/apps/discord/app.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/chats.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/data.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/list.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/chat.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/view.js" defer></script>
-              <script src="assets/js/explorer/apps/telegram/app.js" defer></script>
-              <script src="assets/js/explorer/apps/kit/kit.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/threads.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/store.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/format.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/boxes.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/list.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/reader.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/compose.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/actions.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/view.js" defer></script>
-              <script src="assets/js/explorer/apps/mail/app.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/data/dates.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/data/events.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/data/store.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/state.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/views/toolbar.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/views/agenda.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/views/week.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/views/month.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/pane/detail.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/pane/quick-parse.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/pane/quick.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/pane/form.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/writes.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/view.js" defer></script>
-              <script src="assets/js/explorer/apps/calendar/app.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/kit/controls.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/kit/rows.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/frame.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/network.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/bluetooth.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/sound.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/location.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/displays.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/system/power.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/look/appearance.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/look/wallpaper.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/session/lockidle.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/session/keyboard.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/session/privacy.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/isla/island.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/isla/mail.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/isla/features.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/pages/isla/about.js" defer></script>
-              <script src="assets/js/explorer/apps/settings/view.js" defer></script>
-              <script src="assets/js/explorer/apps/core/spotify.js" defer></script>
-              <script src="assets/js/explorer/apps/core/slack.js" defer></script>
-              <script src="assets/js/explorer/apps/core/whatsapp.js" defer></script>
-              <script src="assets/js/explorer/apps/core/files.js" defer></script>
-              <script src="assets/js/explorer/registry.js" defer></script>
-              <script src="assets/js/explorer/shell/core.js" defer></script>
-              <script src="assets/js/explorer/shell/caption.js" defer></script>
-              <script src="assets/js/explorer/shell/keys.js" defer></script>
-              <script src="assets/js/explorer/shell/map.js" defer></script>
-              <script src="assets/js/explorer/shell/phone.js" defer></script>
-              <script src="assets/js/explorer/shell/simulate.js" defer></script>
-              <script src="assets/js/explorer/desk/pill.js" defer></script>
-              <script src="assets/js/explorer/desk/music.js" defer></script>
-              <script src="assets/js/explorer/desk/notify.js" defer></script>
-              <script src="assets/js/explorer/desk/apps.js" defer></script>
-              <script src="assets/js/explorer/desk/window-apps.js" defer></script>
-              <script src="assets/js/explorer/desk/windows.js" defer></script>
-              <script src="assets/js/explorer/desk/wall.js" defer></script>
-              <script src="assets/js/explorer/desk/meeting.js" defer></script>
-              <script src="assets/js/explorer/desk/reach.js" defer></script>
-              <script src="assets/js/explorer/system/kit.js" defer></script>
-              <script src="assets/js/explorer/system/control.js" defer></script>
-              <script src="assets/js/explorer/system/pages.js" defer></script>
-              <script src="assets/js/explorer/system/pages-more.js" defer></script>
-              <script src="assets/js/explorer/system/session.js" defer></script>
-              <script src="assets/js/explorer/system/polkit.js" defer></script>
-              <script src="assets/js/explorer/system/status.js" defer></script>
-              <script src="assets/js/explorer/system/island.js" defer></script>
-              <script src="assets/js/explorer/views/viewer.js" defer></script>
-              <script src="assets/js/explorer/views/launcher-samples.js" defer></script>
-              <script src="assets/js/explorer/views/launcher.js" defer></script>
-              <script src="assets/js/explorer/views/capture.js" defer></script>
-              <script src="assets/js/explorer/views/capture-tools.js" defer></script>
-              <script src="assets/js/explorer/views/wallpaper.js" defer></script>
-              <script src="assets/js/explorer/views/overview.js" defer></script>
-              <script src="assets/js/explorer/views/switcher.js" defer></script>
-              <script src="assets/js/explorer/shell/boot.js" defer></script>
-            </template>
-          </div>
+        </div>
+        <!-- The horizon: the 3061x1162 window at +0+150 of the painted canvas. Light and dark are cut from the same window, so they line up exactly. -->
+        <div class="art hero-art">
+          <img
+            class="on-light"
+            src="assets/img/respiro/horizon-light-2400.webp"
+            srcset="assets/img/respiro/horizon-light-2400.webp 2400w, assets/img/respiro/horizon-light-1200.webp 1200w"
+            sizes="(max-width:719px) 260vw, 116vw"
+            width="2400"
+            height="911"
+            loading="lazy"
+            fetchpriority="high"
+            decoding="async"
+            alt="A small black island on a calm blue sea under a pale sky, its dark reflection running down the water."
+          />
+          <img
+            class="on-dark"
+            src="assets/img/respiro/horizon-dark-2400.webp"
+            srcset="assets/img/respiro/horizon-dark-2400.webp 2400w, assets/img/respiro/horizon-dark-1200.webp 1200w"
+            sizes="(max-width:719px) 260vw, 116vw"
+            width="2400"
+            height="911"
+            loading="lazy"
+            fetchpriority="high"
+            decoding="async"
+            alt="A small black island on a dark sea at night, its reflection running down the water."
+          />
         </div>
       </section>
 
-      <section class="made" id="made" aria-labelledby="made-title">
+      <section class="sec made" id="made" aria-labelledby="h-made" data-pill="switch">
         <div class="wrap">
-          <h2 id="made-title" class="made-title">What islaOS is made of</h2>
-          <ol class="made-row">
-            <li class="made-part">
-              <b>NixOS</b><span>The base: one configuration declares the whole machine.</span>
-            </li>
-            <li class="made-op" aria-hidden="true">+</li>
-            <li class="made-part">
-              <b>Hyprland</b><span>The compositor: windows, workspaces and input.</span>
-            </li>
-            <li class="made-op" aria-hidden="true">+</li>
-            <li class="made-part made-isla">
-              <b>Isla</b><span>The desktop: the pill and everything it grows into, from the launcher to the lock screen.</span>
-              <em class="now">Runs today</em>
-            </li>
-            <li class="made-op" aria-hidden="true">=</li>
-            <li class="made-part made-os">
-              <b>islaOS</b><span>All three on one image you install.</span>
-              <em class="soon">Coming</em>
-            </li>
-          </ol>
-          <p class="made-for">
-            islaOS is meant for people who want a finished Hyprland desktop on NixOS without writing the configuration
-            first, new to NixOS or not, and who can still open it and change anything.
-          </p>
+          <div class="sec-head">
+            <h2 id="h-made" class="disp d-l">Three parts you can trust, one image.</h2>
+            <p>islaOS is for people who want a finished Hyprland desktop on NixOS without writing the configuration first, and who can still open it and change anything.</p>
+          </div>
+          <div class="edge">
+            <div class="term"><h3>NixOS</h3><p>The base. One configuration declares the whole machine.</p><span class="tag">Base</span></div>
+            <div class="op" aria-hidden="true">+</div>
+            <div class="term"><h3>Hyprland</h3><p>The compositor. Windows, workspaces and input.</p><span class="tag">Compositor</span></div>
+            <div class="op" aria-hidden="true">+</div>
+            <div class="term isla"><h3>Isla</h3><p>The desktop. The pill and everything it grows into, from the launcher to the lock screen.</p><span class="tag live">Runs today</span></div>
+            <div class="op" aria-hidden="true">=</div>
+            <div class="term os"><h3>islaOS</h3><p>All three on one image you install.</p><span class="tag soon">Coming</span></div>
+          </div>
         </div>
       </section>
 
-      <section class="tagline" aria-label="What islaOS is for">
-        <p class="wrap tagline-text" id="tagline">
-          Hyprland places your windows. Isla draws the rest of the desktop.
-        </p>
+      <section class="tagline" aria-label="What Isla does" data-pill="restmusic">
+        <div class="wrap"><p id="tagline">Hyprland places your windows. Isla draws the rest of the desktop.</p></div>
       </section>
 
-      <!-- A screen recording of the real shell goes here: set data-video to
-           its file (and data-video-type if it is not mp4). Until then the
-           figure shows only the poster. demos/film.js loads it lazily. -->
-      <section class="film" id="film" aria-label="Isla on a real desk">
+      <section class="sec day-sec" id="day" aria-labelledby="h-day">
         <div class="wrap">
-          <figure
-            class="film-frame"
-            id="film-frame"
-            data-video=""
-            data-video-type="video/mp4"
-            data-caption="A screen recording of Isla running on Hyprland, at the monitor's own refresh rate."
-          >
-            <img
-              class="film-poster"
-              src="art/cover-1600x900.png"
-              width="1600"
-              height="900"
-              alt="Isla's artwork: the pill open on Spotify, hanging from the top edge of a blue field, above the Isla wordmark and the line Desktop shell for Hyprland."
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="film-caption" hidden></figcaption>
-          </figure>
+          <div class="sec-head center">
+            <h2 id="h-day" class="disp d-l">A day with the island.</h2>
+            <p>Keep scrolling. The pill at the top of this page is the one at the top of your screen, and it grows into whatever the moment needs.</p>
+          </div>
+          <div class="day" id="daysteps"></div>
         </div>
+        <div class="daynav"><div class="tabs" role="tablist" aria-label="Moments of the day" id="daytabs"></div></div>
       </section>
 
-      <section class="feature feature-wide" id="glances" aria-labelledby="glances-title" data-chapter-nav="Island">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <h2 id="glances-title">It rests as a clock. Swipe it for glances.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                At rest the pill is only the time, with the album and a small wave while music plays. Hovering does
-                nothing unless you ask it to. Workspaces stay off the island and flash for a moment when you switch,
-                or stay on if you turn them on.
-              </p>
-              <p>
-                Drag the pill sideways or scroll on it to page through glances: Home, Calendar, Timer, Media, Lyrics
-                and Weather, then System, VPN, Tailscale and NixOS when they are set up, and your coding agents while
-                they run. Click one to open its card, right-click it for quick actions, hold it to reorder or hide
-                glances.
-              </p>
-              <p>
-                Pull a glance down and it pops out as a live bubble beside the pill: the timer keeps ticking, the
-                lyrics keep moving. Click the bubble and it grows into its card right where it is.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-glances" id="glances-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
-            </div>
-            <div class="stage-isla" id="isla-glances"></div>
-            <figcaption class="glance-caption" data-deck-keep>
-              <div class="glance-hints" role="group" aria-label="Try the glances">
-                <button type="button" data-glances="next">Next glance <small>drag or scroll</small></button>
-                <button type="button" data-glances="open">Open <small>click</small></button>
-                <button type="button" data-glances="actions">Quick actions <small>right-click</small></button>
-                <button type="button" data-glances="edit">Edit <small>hold</small></button>
-                <button type="button" data-glances="bubble">Pop out as bubble <small>pull down</small></button>
-              </div>
-              <span class="note" id="glances-status" aria-live="polite">Drag or scroll the pill. Click, right-click, hold, or pull it down.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature" id="notifications" aria-labelledby="notifications-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <h2 id="notifications-title">Messages arrive as glances. Answer them there.</h2>
-            <p>
-              A notification slides in as a temporary glance and slides back out after a few seconds. Missed it? It
-              waits in Pending, at the end of the carousel, with everything else you have not read.
-            </p>
-            <p>
-              Slack and WhatsApp messages take a reply right in the notification. Type, press Enter, and it goes out
-              through the app without opening it.
-            </p>
-            <p>
-              When you are busy in an open app, nothing jumps in front of you: the message peeks out from behind the
-              pill as a small ear, then tucks back in, and waits in Pending.
-            </p>
-          </div>
-          <figure class="stage stage-notification" id="notify-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-wide"></span>
-            </div>
-            <div class="stage-isla" id="isla-notification"></div>
-            <figcaption>
-              <div class="notify-controls" role="group" aria-label="Notifications demo">
-                <button type="button" class="btn btn-quiet" id="notify-message">Send a message</button>
-                <button type="button" class="btn btn-quiet" id="notify-app" aria-pressed="false">Open an app first</button>
-                <button type="button" class="btn btn-quiet" id="notify-pending">Show Pending</button>
-              </div>
-              <span class="note" id="notification-status" aria-live="polite">Sample messages from invented people.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="feature" id="panel" aria-labelledby="panel-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Super</kbd><kbd>I</kbd></p>
-            <h2 id="panel-title">Click Home: the panel.</h2>
-            <p>
-              On the Home glance, a click opens the panel, and Super+I or a double tap of Super opens it from anywhere. It is Isla's hub: the
-              clock and the weather, network, sound and Bluetooth, whatever is live right now, what is playing, a tile
-              for every glance, Isla's apps, the tray and your latest notifications. The pill keeps only what is live.
-            </p>
-            <p>
-              Right-click an app in the tray and its menu opens inside the panel, drawn by Isla. Every app's menu
-              looks the same: rows on the island's surface, hairline separators, a check next to whatever is on.
-            </p>
-            <p>
-              A submenu takes the menu's place with a back row instead of cascading off to the side. Esc goes back
-              one level, a click outside closes it.
-            </p>
-          </div>
-          <figure class="stage stage-tray">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span>
-            </div>
-            <div class="stage-isla" id="isla-tray"></div>
-            <figcaption>
-              <span id="tray-status" aria-live="polite">Right-click Slack in the tray.</span>
-              <button type="button" class="link-btn" id="tray-reopen" hidden>Open the menu again</button>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-
-      <section class="feature" id="screens" aria-labelledby="screens-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Super</kbd><kbd>Space</kbd></p>
-            <h2 id="screens-title">A pill on every screen.</h2>
-            <p>
-              Each monitor gets its own island with its own glances, or one carousel kept in sync on all of them.
-              Switch workspaces and the strip flashes on the screen you are using, then the clock comes back.
-            </p>
-            <p>
-              Pin expanded pill, in Home's quick actions, keeps the expanded pill at rest: the date, the clock and
-              the weather, or any mix of your next event, media, workspaces, network and sound you pick. Unpin it
-              and it rests as the clock.
-            </p>
-            <p>
-              Super+Space switches the keyboard layout and says so in the pill, as do the volume and microphone
-              keys. When a window asks for attention, the pill of its monitor says which app it is.
-            </p>
-          </div>
-          <figure class="stage stage-screens">
-            <div class="screens" aria-hidden="true">
-              <div class="screen" id="screen-a">
-                <span class="win win-a"></span><span class="win win-b"></span>
-                <div class="stage-isla" id="isla-screen-a"></div>
-              </div>
-              <div class="screen" id="screen-b">
-                <span class="win win-wide"></span>
-                <div class="stage-isla" id="isla-screen-b"></div>
-              </div>
-            </div>
-            <figcaption>
-              <div class="wa-controls" role="group" aria-label="Pill demo">
-                <button type="button" class="btn btn-quiet" id="screens-pin" aria-pressed="false">
-                  <kbd>Super</kbd><kbd>I</kbd><span id="screens-pin-label">Pin expanded pill</span>
-                </button>
-                <button type="button" class="btn btn-quiet" id="screens-workspace">
-                  <kbd>Super</kbd><kbd>2</kbd><span>Switch workspace</span>
-                </button>
-                <button type="button" class="btn btn-quiet" id="screens-layout">
-                  <kbd>Super</kbd><kbd>Space</kbd><span>Switch layout</span>
-                </button>
-              </div>
-              <span class="note" id="screens-status" aria-live="polite">Two monitors, each resting as a clock.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="glances">Glances by key</button>
-          <button type="button" data-play="notifications">Notifications</button>
-          <button type="button" data-play="panel">Panel</button>
-          <button type="button" data-play="bubbles">Bubbles</button>
-          <button type="button" data-play="edit">Edit glances</button>
-        </div>
-      </section>
-
-      <section class="feature" id="music" aria-labelledby="music-title" data-chapter-nav="Apps">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Super</kbd><kbd>S</kbd></p>
-            <h2 id="music-title">Spotify, drawn by Isla, with lyrics that keep time.</h2>
-            <p>
-              Super+S opens a Spotify client the island draws itself: now playing, search, playlists, albums,
-              artists, liked songs, the queue and your devices. Press play in Isla and the music plays here, even if
-              a phone had it a minute ago.
-            </p>
-            <p>
-              It opens where you left it, down to the page, the sort and the row you had selected, even after a
-              restart. Long libraries get a fast scroll bar with an index bubble, and only the rows in view are ever
-              drawn.
-            </p>
-            <p>
-              Synced lyrics come from LRCLIB. They follow the song in the player and in a view of their own, and the
-              Lyrics glance keeps the current line on the pill, or in a bubble beside it while you work.
-            </p>
-            <p class="aside">
-              Sound comes from spotifyd, a Spotify Connect daemon written in Rust that idles at about 95 MB of memory.
-              The official app never has to be installed.
-            </p>
-          </div>
-          <figure class="stage stage-music" id="music-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-c"></span>
-            </div>
-            <div class="stage-isla" id="isla-music"></div>
-            <figcaption>
-              <div class="music-steps" role="group" aria-label="Show a music state">
-                <button type="button" data-music="compact">Playing</button>
-                <button type="button" data-music="peek">Track change</button>
-                <button type="button" data-music="lyrics">Lyrics glance</button>
-                <button type="button" data-music="spotify">Player</button>
-                <button type="button" data-music="lyrics_view">Lyrics</button>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature feature-wide" id="slack" aria-labelledby="slack-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <p class="keys"><kbd>Super</kbd><kbd>A</kbd></p>
-              <h2 id="slack-title">Slack, redrawn in Isla's own design.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                Super+A grows the pill into Slack. It runs inside the shell, and Isla restyles all of it with its own
-                design system: the same surfaces, type, menus and accent as the rest of the island, in light and dark.
-              </p>
-              <p>
-                Huddles live on the pill. An invite rings with Answer and Decline, and a huddle in progress stays at
-                the front of the carousel with its timer. Share your screen and Isla asks which monitor, window or
-                region, in its own picker.
-              </p>
-              <p>
-                Spell check reads Brazilian Portuguese and English at once, and a right-click on the page opens
-                Isla's menu instead of the browser's.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-slack" id="slack-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-wide"></span>
-            </div>
-            <div class="stage-isla" id="isla-slack"></div>
-            <figcaption>
-              <div class="slack-controls" role="group" aria-label="Slack demo">
-                <button type="button" class="btn btn-quiet" id="slack-open" aria-pressed="false">
-                  <kbd>Super</kbd><kbd>A</kbd><span id="slack-open-label">Open Slack</span>
-                </button>
-                <button type="button" class="btn btn-quiet btn-plain" id="slack-ring">Huddle invite</button>
-                <button type="button" class="btn btn-quiet btn-plain" id="slack-share" aria-pressed="false">Share screen</button>
-              </div>
-              <span class="note" id="slack-status" aria-live="polite">Sample workspace and people, not real ones.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature feature-wide" id="whatsapp" aria-labelledby="whatsapp-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <p class="keys"><kbd>Super</kbd><kbd>W</kbd></p>
-              <h2 id="whatsapp-title">WhatsApp, inside the pill.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                Super+W grows the pill into WhatsApp Web. It runs inside the shell, not in a browser window, and Isla
-                repaints it in the active theme: your accent instead of WhatsApp green, and no rail, banners or
-                promos.
-              </p>
-              <p>
-                Ctrl+B folds the chat list away so the open chat gets the whole panel, with your four most recent
-                chats up in its header. Ctrl+K opens a switcher: type a name, press Enter.
-              </p>
-              <p>
-                Voice and video calls work, spell check knows Portuguese and English, and the right-click menu is
-                Isla's. Close the panel and WhatsApp keeps running, so messages still arrive, ready for a reply.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-whatsapp" id="wa-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-wide"></span>
-            </div>
-            <div class="stage-isla" id="isla-whatsapp"></div>
-            <figcaption>
-              <div class="wa-controls" role="group" aria-label="WhatsApp demo">
-                <button type="button" class="btn btn-quiet" id="wa-toggle" aria-pressed="false">
-                  <kbd>Super</kbd><kbd>W</kbd><span id="wa-label">Open WhatsApp</span>
-                </button>
-                <button type="button" class="btn btn-quiet" id="wa-fold" aria-pressed="false" disabled>
-                  <kbd>Ctrl</kbd><kbd>B</kbd><span id="wa-fold-label">Fold the list</span>
-                </button>
-                <button type="button" class="btn btn-quiet" id="wa-switch" aria-pressed="false" disabled>
-                  <kbd>Ctrl</kbd><kbd>K</kbd><span>Switch chat</span>
-                </button>
-              </div>
-              <span class="note" id="wa-status" aria-live="polite">Sample chats, not real conversations.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-            <section class="feature feature-wide" id="attach" aria-labelledby="attach-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <h2 id="attach-title">Attach from the pill, not a dialog.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                Press + in a WhatsApp chat and a second panel docks under the WhatsApp one, joined to it like a
-                drop. It holds only what the chat accepts, here photos and videos, newest first.
-              </p>
-              <p>
-                Picks are numbered in the order you make them, and Attach sends them in that order. WhatsApp never
-                closes, so the conversation stays in view the whole time.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-attach" id="attach-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-wide"></span>
-            </div>
-            <div class="stage-isla" id="isla-attach"></div>
-            <figcaption>
-              <div class="wa-controls" role="group" aria-label="Picker demo">
-                <button type="button" class="btn btn-quiet btn-plain" id="attach-toggle" aria-pressed="false">
-                  <span class="btn-mark" aria-hidden="true">+</span><span id="attach-label">Attach files</span>
-                </button>
-              </div>
-              <span class="note" id="attach-status" aria-live="polite">Sample chat and files.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature" id="calendar" aria-labelledby="calendar-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>C</kbd></p>
-            <h2 id="calendar-title">Your next meeting, counting down on the pill.</h2>
-            <p>
-              The Calendar glance shows what is next, and its card lists today and tomorrow. Super+Shift+C opens the
-              whole calendar: agenda, week and month, event details, quick add and replies to invites.
-            </p>
-            <p>
-              Ten minutes before a call the pill starts counting down. Two minutes before, the waiting room opens with
-              who accepted and a Join button (Super+Alt+J). Running late, it says by how much. Once you join, the
-              meeting stays on the pill with the time until it ends.
-            </p>
-            <p>
-              Google accounts come from GNOME Online Accounts: sign in there once and your work and personal
-              calendars show up together. Isla keeps a copy, so your day is still there offline.
-            </p>
-          </div>
-          <figure class="stage stage-calendar" id="calendar-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span>
-            </div>
-            <div class="stage-isla" id="isla-calendar"></div>
-            <figcaption>
-              <div class="calendar-steps" role="group" aria-label="Show a moment of the meeting">
-                <button type="button" data-meet="next">Next event</button>
-                <button type="button" data-meet="t10">T-10</button>
-                <button type="button" data-meet="wait">Waiting room</button>
-                <button type="button" data-meet="late">Late</button>
-                <button type="button" data-meet="call">In call</button>
-                <button type="button" class="calendar-leave" id="calendar-leave" hidden>Leave call</button>
-              </div>
-              <span class="note calendar-status" id="calendar-status" aria-live="polite">Sample events and people, not real ones.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="spotify">Spotify</button>
-          <button type="button" data-play="whatsapp">WhatsApp</button>
-          <button type="button" data-play="slack">Slack</button>
-          <button type="button" data-play="calendar">Calendar</button>
-          <button type="button" data-play="meeting">Join the meeting</button>
-        </div>
-      </section>
-
-      <section class="feature feature-wide feature-files" id="files" aria-labelledby="files-title" data-chapter-nav="Files">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <p class="keys"><kbd>Super</kbd><kbd>E</kbd></p>
-              <h2 id="files-title">Isla Files and Isla Viewer, grown out of the pill.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                Super+E stretches the pill into a full window: your places down the side, a path bar on top, and
-                the folder as a list or a grid. Right-click for a menu, walk it with the arrow keys, press Ctrl+L to
-                type a path.
-              </p>
-              <p>
-                Space shows any file large without opening an app. Start typing and you are already searching. Files
-                gathered on the shelf move together, and printers and scanners on the network just work.
-              </p>
-              <p>
-                Open a picture or a video and the island grows into Isla Viewer: the file with its folder in Isla
-                Files' order, zoom for pictures, the controls and sound for videos, and Info for both. The player
-                decodes everything in its sandbox, never in the island.
-              </p>
-              <p class="aside">
-                Underneath is isla-files, a core written in Rust for Isla. It lists and watches folders, copies and
-                moves with conflict handling, keeps the freedesktop Trash and thumbnails, searches names and
-                contents, prints over IPP and scans over eSCL. The QML on top only draws what it reports.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-files" id="files-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
-            </div>
-            <div class="stage-isla" id="isla-files"></div>
-            <figcaption>
-              <button type="button" class="btn btn-quiet" id="files-toggle" aria-pressed="false">
-                <kbd>Super</kbd><kbd>E</kbd><span id="files-label">Open Files</span>
-              </button>
-              <span class="note" id="files-status" aria-live="polite">Sample files, not anyone's real home.</span>
-            </figcaption>
-          </figure>
-          <div class="chapters" role="group" aria-label="Try a part of Isla Files">
-            <button type="button" class="chapter" data-chapter="browse" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Browse</b><span class="chapter-keys"><kbd>Super</kbd><kbd>E</kbd></span></span>
-              <span class="chapter-text">Home, Recent, folders, drives, Trash and the scanner. List or grid, a menu on right-click.</span>
-            </button>
-            <button type="button" class="chapter" data-chapter="look" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Quick Look</b><span class="chapter-keys"><kbd>Space</kbd></span></span>
-              <span class="chapter-text">Photos, PDFs, text, and video with its sound. The arrow keys go on to the next file.</span>
-            </button>
-            <button type="button" class="chapter" data-chapter="search" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Search</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></span>
-              <span class="chapter-text">Or just start typing. Matches names as you type, and words inside your files.</span>
-            </button>
-            <button type="button" class="chapter" data-chapter="shelf" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Shelf</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></span>
-              <span class="chapter-text">Collect files from different folders as you go, then move them all at once.</span>
-            </button>
-            <button type="button" class="chapter" data-chapter="print" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Print</b><span class="chapter-keys"><kbd>Ctrl</kbd><kbd>P</kbd></span></span>
-              <span class="chapter-text">Network printers with the options each one has, and every job's progress until it is done.</span>
-            </button>
-            <button type="button" class="chapter" data-chapter="scan" aria-pressed="false" aria-controls="files-stage">
-              <span class="chapter-head"><b>Scan</b></span>
-              <span class="chapter-text">Preview the page, then scan one or many into a PDF or images. No drivers to install.</span>
-            </button>
-          </div>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="files">Isla Files</button>
-          <button type="button" data-play="viewer">Isla Viewer</button>
-        </div>
-      </section>
-
-      <section class="feature" id="capture" aria-labelledby="capture-title" data-chapter-nav="Screen">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Print</kbd></p>
-            <h2 id="capture-title">Press Print. The pill becomes Capture.</h2>
-            <p>
-              The screen freezes and the island turns into Capture's bar with Area armed: drag across the screen
-              for a region, or click a window. The shot is copied and saved to Pictures/Screenshots in one go, and
-              arrives on the pill thumbnail first. Super+Shift+S does the same.
-            </p>
-            <p>
-              Switch the bar to Record for a region or the whole monitor. Recordings take the system's sound by
-              default, or the microphone, or both, and the pill keeps the time until you stop.
-            </p>
-            <p>
-              The same bar draws on the screen with Annotate, picks a color under a zoom lens and reads the text
-              out of any region. Edit opens a shot in Isla's own editor, to crop it and pixelate what should stay
-              private.
-            </p>
-          </div>
-          <figure class="stage stage-shot" id="shot-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
-            </div>
-            <div class="freeze" id="freeze" aria-hidden="true">
-              <span class="freeze-box" id="freeze-box"></span>
-            </div>
-            <span class="flash" id="flash" aria-hidden="true"></span>
-            <div class="stage-isla" id="isla-shot"></div>
-            <figcaption>
-              <button type="button" class="btn btn-quiet" id="shot-take">
-                <kbd>Print</kbd><span>Open Capture</span>
-              </button>
-              <span class="note" id="shot-status" aria-live="polite">Then drag across the screen, or click a window.</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="capture">Capture</button>
-          <button type="button" data-play="record-region">Record a region</button>
-          <button type="button" data-play="annotate">Annotate the screen</button>
-          <button type="button" data-play="color">Pick a color</button>
-          <button type="button" data-play="text">Text from a region</button>
-        </div>
-      </section>
-
-      <section class="feature feature-wide" id="wallpaper" aria-labelledby="wallpaper-title" data-chapter-nav="Desktop">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <div class="feature-head">
-              <p class="keys"><kbd>Super</kbd><kbd>Shift</kbd><kbd>W</kbd></p>
-              <h2 id="wallpaper-title">Wallpapers that move, and stop when nobody is looking.</h2>
-            </div>
-            <div class="feature-body">
-              <p>
-                Isla draws the wallpaper itself, one layer per monitor. Pick an image from your folder, search
-                Wallhaven without leaving the island, or set one of sixteen shaders it draws on the GPU: contour
-                maps, wind charts, cut paper, mountain ranges, dunes, a stepped sunset and more.
-              </p>
-              <p>
-                Videos play too, your own mp4, webm and mkv files or Wallpaper Engine videos from the Steam
-                Workshop, searched inside Isla. Wallpaper Engine itself never runs. Each video is decoded in a
-                sandboxed player that cannot see your files, the network or the screen, and its frames reach the
-                island without a copy.
-              </p>
-              <p>
-                A moving wallpaper pauses behind windows that fill the monitor, maximized or fullscreen. It stops
-                while a game runs, freeing the decoder and its video memory, and pauses while the screen is locked,
-                in Power saver and under reduced motion. Shaders run at 30 fps unless you pick 24, 60 or the
-                display's rate; videos play at their own rate, or capped at 30.
-              </p>
-            </div>
-          </div>
-          <figure class="stage stage-wall" id="wall-stage" data-wall="aurora">
-            <div class="wall" id="wall" aria-hidden="true">
-              <i class="wall-blob wall-blob-a"></i><i class="wall-blob wall-blob-b"></i>
-              <i class="wall-blob wall-blob-c"></i><i class="wall-blob wall-blob-d"></i>
-            </div>
-            <div class="desk" aria-hidden="true">
-              <span class="win win-wall" id="wall-win"></span>
-            </div>
-            <div class="stage-isla" id="isla-wall"></div>
-            <figcaption>
-              <div class="wall-picks" role="radiogroup" aria-label="Wallpaper">
-                <button type="button" role="radio" data-wall="aurora" aria-checked="true">Aurora</button>
-                <button type="button" role="radio" data-wall="drift" aria-checked="false">Drift</button>
-                <button type="button" role="radio" data-wall="tide" aria-checked="false">Tide</button>
-                <button type="button" role="radio" data-wall="image" aria-checked="false">Image</button>
-              </div>
-              <div class="wa-controls" role="group" aria-label="Wallpaper demo">
-                <button type="button" class="btn btn-quiet" id="wall-max" aria-pressed="false">
-                  <kbd>Super</kbd><kbd>F</kbd><span>Maximize a window</span>
-                </button>
-                <button type="button" class="btn btn-quiet btn-plain" id="wall-game" aria-pressed="false">Start a game</button>
-              </div>
-              <span class="note" id="wall-status" aria-live="polite">Playing, 30 fps on DP-2.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature" id="themes" aria-labelledby="themes-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <h2 id="themes-title">Dark, light, or a theme of your own.</h2>
-            <p>
-              Dark is the default: the island on pure black. Light makes everything light, the resting pill
-              included, and Automatic switches along with the system's light and dark toggle. Palette takes the
-              island's colors from Isla's own palette: a built-in one, or one generated from your wallpaper.
-            </p>
-            <p>
-              Isla writes that palette for the rest of the desktop too. Hyprland's borders change at once and GTK
-              apps follow light and dark; Ghostty and btop, and Kitty, Helix and Qt once you turn them on, get an
-              Isla theme they load on their next start.
-            </p>
-            <p>
-              Your own themes are small JSON files. Give a background and a text color and Isla derives the rest,
-              keeping every line of text readable. Save the file and the island changes at once, Slack and WhatsApp
-              included.
-            </p>
-            <p>
-              Interface size, text size and how large notifications open are settings of their own, one step at a
-              time.
-            </p>
-          </div>
-          <figure class="stage stage-themes" id="themes-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span>
-            </div>
-            <div class="stage-isla" id="isla-themes"></div>
-            <figcaption id="themes-controls"></figcaption>
-          </figure>
-        </div>
-        <div class="wrap icon-row">
-          <div class="icon-copy">
-            <h3>App icons, redrawn for the pill.</h3>
-            <p>
-              The Isla icon theme draws 25 apps again as black tiles with each brand's mark in its own color, so the
-              tray, the launcher, notifications and the dock all match the dark island.
-            </p>
-          </div>
-          <ul class="icon-grid" aria-label="The 25 apps in the Isla icon theme">
-            <li><img src="assets/img/icons/files.svg" width="48" height="48" alt="Files" loading="lazy" /></li>
-            <li><img src="assets/img/icons/whatsapp.svg" width="48" height="48" alt="WhatsApp" loading="lazy" /></li>
-            <li><img src="assets/img/icons/spotify.svg" width="48" height="48" alt="Spotify" loading="lazy" /></li>
-            <li><img src="assets/img/icons/slack.svg" width="48" height="48" alt="Slack" loading="lazy" /></li>
-            <li><img src="assets/img/icons/firefox.svg" width="48" height="48" alt="Firefox" loading="lazy" /></li>
-            <li><img src="assets/img/icons/chrome.svg" width="48" height="48" alt="Google Chrome" loading="lazy" /></li>
-            <li><img src="assets/img/icons/ghostty.svg" width="48" height="48" alt="Ghostty" loading="lazy" /></li>
-            <li><img src="assets/img/icons/vscode.svg" width="48" height="48" alt="Visual Studio Code" loading="lazy" /></li>
-            <li><img src="assets/img/icons/zed.svg" width="48" height="48" alt="Zed" loading="lazy" /></li>
-            <li><img src="assets/img/icons/obsidian.svg" width="48" height="48" alt="Obsidian" loading="lazy" /></li>
-            <li><img src="assets/img/icons/discord.svg" width="48" height="48" alt="Discord" loading="lazy" /></li>
-            <li><img src="assets/img/icons/thunderbird.svg" width="48" height="48" alt="Thunderbird" loading="lazy" /></li>
-            <li><img src="assets/img/icons/steam.svg" width="48" height="48" alt="Steam" loading="lazy" /></li>
-            <li><img src="assets/img/icons/soundcloud.svg" width="48" height="48" alt="SoundCloud" loading="lazy" /></li>
-            <li><img src="assets/img/icons/youtube-music.svg" width="48" height="48" alt="YouTube Music" loading="lazy" /></li>
-            <li><img src="assets/img/icons/instagram.svg" width="48" height="48" alt="Instagram" loading="lazy" /></li>
-            <li><img src="assets/img/icons/x.svg" width="48" height="48" alt="X" loading="lazy" /></li>
-            <li><img src="assets/img/icons/chatgpt.svg" width="48" height="48" alt="ChatGPT" loading="lazy" /></li>
-            <li><img src="assets/img/icons/gemini.svg" width="48" height="48" alt="Gemini" loading="lazy" /></li>
-            <li><img src="assets/img/icons/paseo.svg" width="48" height="48" alt="Paseo" loading="lazy" /></li>
-            <li><img src="assets/img/icons/keychron.svg" width="48" height="48" alt="Keychron" loading="lazy" /></li>
-            <li><img src="assets/img/icons/solaar.svg" width="48" height="48" alt="Solaar" loading="lazy" /></li>
-            <li><img src="assets/img/icons/telegram.svg" width="48" height="48" alt="Telegram" loading="lazy" /></li>
-            <li><img src="assets/img/icons/nordvpn.svg" width="48" height="48" alt="NordVPN" loading="lazy" /></li>
-            <li><img src="assets/img/icons/sunshine.svg" width="48" height="48" alt="Sunshine" loading="lazy" /></li>
-          </ul>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="wallpaper">Wallpaper and theme</button>
-          <button type="button" data-play="dark">Dark mode</button>
-          <button type="button" data-play="overview">Workspace overview</button>
-          <button type="button" data-play="switcher">Window switcher</button>
-          <button type="button" data-play="launcher">Launcher</button>
-          <button type="button" data-play="clipboard">Clipboard history</button>
-        </div>
-      </section>
-
-      <section class="feature" id="control" aria-labelledby="control-title" data-chapter-nav="System">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="keys"><kbd>Super</kbd><kbd>C</kbd></p>
-            <h2 id="control-title">The Control center grows out of the pill.</h2>
-            <p>
-              Super+C opens nine quick toggles and the volume and brightness sliders. A tile's arrow opens its page:
-              Wi-Fi networks and their passwords, Bluetooth pairing, every output and app stream of the sound, the
-              power modes, brightness per monitor and Night light from sunset to sunrise.
-            </p>
-            <p>
-              Keep awake holds the screen on for as long as you choose. Game mode turns on Do not disturb and
-              Performance, keeps the pill minimal and drops animations and blur. Restart and Shut down ask first,
-              with a ten second countdown you can cancel.
-            </p>
-            <p>
-              Deeper settings live in one Settings app (Super+Shift+,): resolution, scale and refresh rate per
-              monitor, put back after 15 seconds unless you keep them, the lock and idle times, the keyboard and
-              your location.
-            </p>
-          </div>
-          <figure class="stage stage-control" id="control-stage">
-            <div class="desk" aria-hidden="true">
-              <span class="win win-a"></span><span class="win win-b"></span><span class="win win-c"></span>
-            </div>
-            <div class="stage-isla" id="isla-control"></div>
-            <span class="night-tint" aria-hidden="true"></span>
-            <figcaption>
-              <button type="button" class="btn btn-quiet" id="control-toggle" aria-pressed="false">
-                <kbd>Super</kbd><kbd>C</kbd><span id="control-label">Open the Control center</span>
-              </button>
-              <span class="note" id="control-status" aria-live="polite">Try Dark mode or Night light.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="feature" id="switch" aria-labelledby="switch-title">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <h2 id="switch-title">Change the configuration. Press Switch.</h2>
-            <p>
-              With your switch command set, the NixOS card builds this computer's configuration and switches to it. The
-              pill follows the build while you keep working: evaluating, downloading, building. Before anything changes
-              it asks for your password, in Isla's own prompt, then activates.
-            </p>
-            <p>
-              When it ends the card says what happened: the new generation is active, which services did not start,
-              or that the switch failed, with its log a click away.
-            </p>
-            <p class="soon-line">
-              <em class="soon">Coming</em> islaOS updates arrive with the first image. Today Switch builds your own
-              configuration, and its inputs move when you move them.
-            </p>
-          </div>
-          <figure class="switch-figure" aria-label="The NixOS card and its live row on the pill, drawn after Isla's">
-            <div class="switch-pill"><b>Switching</b><span>building 412 of 1203</span></div>
-            <div class="switch-card">
-              <div class="switch-head">
-                <span class="ig" aria-hidden="true">&#xF1105;</span>
-                <div><b>NixOS</b><span>Switched at 09:12</span></div>
-              </div>
-              <p>Builds this computer's configuration and switches to it. It asks for your password before anything changes.</p>
-              <span class="switch-btn">Switch</span>
-            </div>
-          </figure>
-        </div>
-        <div class="wrap play-row" data-play-row>
-          <span>Play in the demo</span>
-          <button type="button" data-play="control">Control center</button>
-          <button type="button" data-play="settings">Settings</button>
-          <button type="button" data-play="nixos">NixOS switch</button>
-          <button type="button" data-play="lock">Lock</button>
-          <button type="button" data-play="polkit">Administrator prompts</button>
-        </div>
-      </section>
-
-      <section class="feature image" id="image" aria-labelledby="image-title" data-chapter-nav="First image">
+      <section class="sec feats" id="features" aria-labelledby="h-feat" data-pill="rest">
         <div class="wrap">
-          <div class="image-head">
-            <p><em class="soon">Coming</em></p>
-            <h2 id="image-title">The first islaOS image.</h2>
-            <p>
-              One image to install: NixOS, Hyprland and Isla, set up as I use them every day. You will get your own
-              NixOS configuration, open to read and change, and Switch will rebuild it. It is not out yet, and it has
-              no date.
-            </p>
-          </div>
-          <div class="image-cols">
-            <div class="image-col">
-              <h3>Runs today: the Isla desktop</h3>
-              <ul>
-                <li><b>The whole desktop</b><span>Every feature on the map above, from the pill to the lock screen.</span></li>
-                <li><b>NixOS and Home Manager modules</b><span>Turn Isla on in a configuration and it takes over the Hyprland session.</span></li>
-                <li><b>Hyprland, set up</b><span>Isla's binds and window rules come with its module.</span></li>
-                <li><b>Rebuilds from the pill</b><span>The NixOS card's Switch, once you give it your switch command, your password asked first.</span></li>
-                <li><b>Untrusted files in a sandbox</b><span>Videos and the thumbnails of videos and PDFs decode in bubblewrap with seccomp and Landlock.</span></li>
-              </ul>
-            </div>
-            <div class="image-col image-later">
-              <h3><em class="soon">Coming</em> With the first islaOS image</h3>
-              <ul>
-                <li><b>An installable image</b><span>Not out yet: no ISO and no installer.</span></li>
-                <li><b>First boot setup</b><span>Today accounts and the configuration are set up by hand.</span></li>
-                <li><b>Updates for islaOS</b><span>Today the flake's inputs move by hand, then Switch.</span></li>
-                <li><b>Hardware support</b><span>It starts with the machines I test it on. Today the System view's GPU reading is NVIDIA only, and laptops get no battery view.</span></li>
-                <li><b>A login screen</b><span>Today Isla draws the lock screen; signing in is another program's.</span></li>
-              </ul>
-            </div>
-          </div>
-          <p class="image-promise">The waitlist gets news about islaOS, starting with the first image. Stop any time.</p>
-        </div>
-      </section>
-
-      <section class="feature smooth" id="smooth" aria-labelledby="smooth-title" data-chapter-nav="Performance">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <h2 id="smooth-title">As smooth as your screen.</h2>
-            <p>
-              The island and the Slack and WhatsApp pages draw at the monitor's refresh rate: 240 frames a second on
-              a 240 Hz screen, where every view used to stop at 60. Each monitor keeps its own pace.
-            </p>
-            <p>
-              When nothing moves, nothing is drawn, and only the window that animates redraws: a pulse on one
-              monitor never wakes the other, or the wallpaper behind it. Idle, the island's CPU use stays at zero.
-            </p>
-            <p>
-              The springs, the waves, the lyrics' timing, the scroll bars and the wallpaper's clock step in native
-              C++, not in script.
-            </p>
-            <p>
-              Width, height and radius each follow a damped spring solved in closed form against the real frame
-              time, so the motion is the same at 60, 155 or 240 Hz. Opening, the height overshoots a little
-              (response 0.50 s, damping 0.72). Tucking back in, it settles firmly (0.40 s, 0.88).
-            </p>
-          </div>
-          <div class="graph">
-            <canvas id="spring-graph" width="640" height="300" role="img" aria-label="Spring response over one second. The growing curve overshoots its target by about seven percent; the shrinking curve settles without visible overshoot. Frame samples at the chosen refresh rate lie on the same curve."></canvas>
-            <div class="graph-bar">
-              <div class="hz" role="radiogroup" aria-label="Refresh rate">
-                <button type="button" role="radio" data-hz="60" aria-checked="false">60 Hz</button>
-                <button type="button" role="radio" data-hz="155" aria-checked="false">155 Hz</button>
-                <button type="button" role="radio" data-hz="240" aria-checked="true">240 Hz</button>
-              </div>
-              <p class="graph-readout" id="graph-readout" aria-live="polite"></p>
-            </div>
+          <div class="sec-head">
+            <h2 id="h-feat" class="disp d-l">Everything around the windows, one key away.</h2>
+            <p>This is Isla's launcher, with the features as results. Type to filter them; the keys on the right are the real shortcuts.</p>
           </div>
         </div>
-      </section>
-
-            <section class="feature weigh" id="lighter" aria-labelledby="lighter-title">
-        <div class="wrap weigh-grid">
-          <div class="weigh-copy">
-            <h2 id="lighter-title">Slack and Spotify in the pill, at less than half the memory.</h2>
-            <p>
-              With both open, Isla's Slack and Spotify take about 540 MB. Slack's desktop app and Spotify in Chrome take
-              about 1,220 MB, and that is before Spotify in Chrome is even signed in.
-            </p>
-            <p>
-              Spotify gains the most: Isla draws it natively and leaves the sound to a small Rust daemon, where the
-              others load a whole browser for it. Slack is a web page in both, but one engine in the shell weighs
-              less than an Electron app around it.
-            </p>
-          </div>
-
-          <div class="weigh-chart" id="weigh-chart" data-view="open">
-            <div class="weigh-view" role="radiogroup" aria-label="Measure the apps">
-              <button type="button" role="radio" data-view="open" aria-checked="true">Open</button>
-              <button type="button" role="radio" data-view="bg" aria-checked="false">In the background</button>
-            </div>
-
-            <div class="weigh-app" role="group" aria-labelledby="weigh-slack">
-              <div class="weigh-app-head">
-                <img src="assets/img/icons/slack.svg" width="32" height="32" alt="" loading="lazy" />
-                <h3 id="weigh-slack">Slack</h3>
-                <p>Both signed out, on Slack's sign-in screen.</p>
-              </div>
-              <ul class="weigh-bars">
-                <li class="is-isla" style="--open: 61.6%; --bg: 61.3%">
-                  <span class="who">Isla</span>
-                  <span class="num"><b><span class="v-open">~430 MB</span><span class="v-bg">~430 MB</span></b><span class="cpu"><span class="v-open">0.0% CPU</span><span class="v-bg">0.0% CPU</span></span></span>
-                  <span class="track" aria-hidden="true"><span class="bar"></span></span>
-                </li>
-                <li style="--open: 93.6%; --bg: 93%">
-                  <span class="who">Slack desktop app</span>
-                  <span class="num"><b><span class="v-open">~655 MB</span><span class="v-bg">~650 MB</span></b><span class="cpu"><span class="v-open">0.0% CPU</span><span class="v-bg">0.0% CPU</span></span></span>
-                  <span class="track" aria-hidden="true"><span class="bar"></span></span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="weigh-app" role="group" aria-labelledby="weigh-spotify">
-              <div class="weigh-app-head">
-                <img src="assets/img/icons/spotify.svg" width="32" height="32" alt="" loading="lazy" />
-                <h3 id="weigh-spotify">Spotify</h3>
-                <p>Isla signed in with nothing playing. Chrome and the desktop app signed out, so theirs is the least they use.</p>
-              </div>
-              <ul class="weigh-bars">
-                <li class="is-isla" style="--open: 15%; --bg: 15.1%">
-                  <span class="who">Isla, with spotifyd</span>
-                  <span class="num"><b><span class="v-open">~105 MB</span><span class="v-bg">~105 MB</span></b><span class="cpu"><span class="v-open">4.8% CPU</span><span class="v-bg">0.0% CPU</span></span></span>
-                  <span class="track" aria-hidden="true"><span class="bar"></span></span>
-                </li>
-                <li style="--open: 81.5%; --bg: 81.1%">
-                  <span class="who">Spotify in Chrome</span>
-                  <span class="num"><b><span class="v-open">~570 MB</span><span class="v-bg">~570 MB</span></b><span class="cpu"><span class="v-open">0.4% CPU</span><span class="v-bg">0.3% CPU</span></span></span>
-                  <span class="track" aria-hidden="true"><span class="bar"></span></span>
-                </li>
-                <li style="--open: 76.9%; --bg: 76.9%">
-                  <span class="who">Spotify desktop app</span>
-                  <span class="num"><b><span class="v-open">~540 MB</span><span class="v-bg">~540 MB</span></b><span class="cpu"><span class="v-open">0.1% CPU</span><span class="v-bg">0.1% CPU</span></span></span>
-                  <span class="track" aria-hidden="true"><span class="bar"></span></span>
-                </li>
-              </ul>
-            </div>
-
-            <p class="weigh-method">
-              Memory is PSS over every process an app starts (Isla's Slack includes its browser engine), CPU is one
-              core's share over 30 s, idle, on NixOS. Measured before the Slack redesign and the move to the screen's
-              refresh rate: Slack is still one web page in the shell's engine and Spotify still a native view with
-              spotifyd, but the exact numbers may have moved since. WhatsApp is not shown: in the pill it uses more
-              than in Chrome.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="outro" aria-labelledby="outro-title">
+        <div class="launch-edge"></div>
         <div class="wrap">
-          <h2 id="outro-title">One island. <br />The whole desktop.</h2>
-          <p>
-            Isla runs on my desk every day. The first islaOS image will put it on one USB stick with NixOS and
-            Hyprland, and it is not out yet. Leave your email and I'll write when it is.
-          </p>
-          <div class="outro-actions">
-            <a class="btn btn-primary" href="#waitlist" data-track="waitlist_cta">Join the waitlist</a>
-            <a class="link-btn" href="#explorer">Back to the demo</a>
+          <div class="launch">
+            <div class="lf">
+              <svg aria-hidden="true"><use href="#g-search" /></svg>
+              <label class="sr" for="fq">Search features</label>
+              <input id="fq" type="search" placeholder="Search features, like Spotify or Files" autocomplete="off" spellcheck="false" />
+              <span class="count" id="fcount" aria-live="polite"></span>
+            </div>
+            <ul class="ll" id="flist"></ul>
+            <p class="lempty" id="fempty" hidden></p>
+            <div class="lhint" aria-hidden="true"><span>In Isla, <kbd>Super</kbd> opens this</span></div>
           </div>
+        </div>
+      </section>
+
+      <section class="sec numbers" aria-labelledby="h-nums" data-pill="restmusic">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="h-nums" class="disp d-l">Fast where you can feel it, light where you cannot.</h2></div>
+          <div class="nums">
+            <article class="fig">
+              <div class="big num">240<small>Hz</small></div>
+              <h3>It moves at the speed of your screen.</h3>
+              <p>The island runs on springs solved 240 times a second, so it keeps up with the display it lives on. These are the shell's real curves for the pill's height.</p>
+              <svg class="plot" id="plot" viewBox="0 0 520 180" role="img" aria-label="Two spring curves over one second: open settles with a small overshoot, close settles without one."></svg>
+              <div class="legend"><span><i></i>Open: response 0.50 s, damping 0.72</span><span class="cl"><i></i>Close: response 0.40 s, damping 0.88</span></div>
+            </article>
+            <article class="fig">
+              <!-- Instrument Sans has no fraction glyphs, so the half is set from plain digits. -->
+              <div class="big num"><span class="sr">Under half</span><span class="half" aria-hidden="true"><span class="lt">&lt;</span><span class="n">1</span><span class="s">/</span><span class="d">2</span></span></div>
+              <h3>Slack and Spotify in the pill, at under half the memory.</h3>
+              <p>Isla draws Spotify itself and plays through spotifyd, and Slack runs inside the shell instead of its own Electron app.</p>
+              <div class="mem" id="mem">
+                <div class="mem-row"><div class="lb"><span>In the pill</span><b class="num">about 540 MB</b></div><div class="track"><i style="--w: 0.443"></i></div></div>
+                <div class="mem-row them"><div class="lb"><span>Their own apps</span><b class="num">about 1,220 MB</b></div><div class="track"><i style="--w: 1"></i></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec install" id="install" aria-labelledby="h-install" data-pill="switch">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-install" class="disp d-l">Two ways in. One is ready today.</h2>
+            <p>The islaOS image is not out yet. If you already run NixOS with Home Manager, Isla is one module away.</p>
+          </div>
+          <div class="paths">
+            <article class="path">
+              <div class="path-h"><h3>The islaOS image</h3><span class="tag soon">Coming</span></div>
+              <p>A bootable image with NixOS, Hyprland and Isla set up. Write it to a USB stick and install.</p>
+              <ol class="steps">
+                <li>Download the ISO, once it is out</li>
+                <li>Write it to a USB stick and boot from it</li>
+                <li>Install, then finish the first boot setup</li>
+              </ol>
+              <div><button class="btn" type="button" disabled aria-describedby="iso-note">Download the ISO</button></div>
+              <p class="note" id="iso-note">Not available yet. The waitlist hears first when the image ships.</p>
+            </article>
+            <article class="path">
+              <div class="path-h"><h3>Isla on your NixOS</h3><span class="tag live">Runs today</span></div>
+              <p>Isla is a flake with a Home Manager module. Add it next to your Hyprland config and switch.</p>
+              <div class="code">
+                <div class="code-top"><span>flake.nix</span><button class="copy" type="button" id="copy">Copy</button></div>
+<pre id="snippet"><code><span class="c"># Shown for shape. The flake source is not public yet.</span>
+<span class="k">inputs</span>.isla.url = <span class="s">"&lt;isla flake&gt;"</span>;
+
+home-manager.users.you = {
+  <span class="k">imports</span> = [ isla.homeManagerModules.default ];
+  modules.isla.enable = <span class="k">true</span>;
+  modules.isla.iconStyle = <span class="s">"tile"</span>;
+};</code></pre>
+              </div>
+              <ol class="steps">
+                <li>Add the input and import the module</li>
+                <li>Rebuild, and the pill takes the top of every screen</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="outro" id="waitlist" aria-labelledby="h-outro" data-pill="edge">
+        <svg class="contours" id="outro-contours" aria-hidden="true"></svg>
+        <div class="isl" id="isl-outro" aria-hidden="true"></div>
+        <div class="wrap">
+          <h2 id="h-outro" class="disp d-l">One <span class="tp">island.</span> The whole desktop.</h2>
+          <p class="lede">Join the waitlist and hear when the first islaOS image is ready to install.</p>
+          <div class="side">
+            <form class="join" data-waitlist novalidate>
+              <label class="sr" for="outro-email">Email address</label>
+              <input id="outro-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required />
+              <div class="trap" aria-hidden="true">
+                <label for="outro-website">Website</label>
+                <input type="text" id="outro-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <button class="btn" type="submit">Join the waitlist</button>
+            </form>
+            <div class="ts"></div>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+            <p class="promise">News about islaOS, starting with the first image. Stop any time. <a href="/privacy">Privacy</a></p>
+          </div>
+        </div>
+        <!-- The island from above: the 1600x640 window at +730+191 of the aerial canvas. Light and dark are cut from the same window. -->
+        <div class="art outro-art">
+          <img
+            class="on-light"
+            src="assets/img/respiro/aerial-light-isle-1600.webp"
+            srcset="assets/img/respiro/aerial-light-isle-1600.webp 1600w, assets/img/respiro/aerial-light-isle-800.webp 800w"
+            sizes="(max-width:719px) 150vw, min(100vw, 1600px)"
+            width="1600"
+            height="640"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+          <img
+            class="on-dark"
+            src="assets/img/respiro/aerial-dark-isle-1600.webp"
+            srcset="assets/img/respiro/aerial-dark-isle-1600.webp 1600w, assets/img/respiro/aerial-dark-isle-800.webp 800w"
+            sizes="(max-width:719px) 150vw, min(100vw, 1600px)"
+            width="1600"
+            height="640"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
         </div>
       </section>
     </main>
 
     <footer class="foot">
-      <div class="wrap foot-row">
-        <p>islaOS, by alysnnix. Isla is Spanish for island.</p>
-        <span class="foot-links"
-          ><a href="/privacy">Privacy</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a
-          ><a href="#top">Back to top</a></span
-        >
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="islaOS, back to top">
+          <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="104" height="24" alt="" />
+          <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="104" height="24" alt="" />
+        </a>
+        <p>islaOS. Isla is Spanish for island.</p>
+        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a><a href="#top">Back to top</a></nav>
       </div>
     </footer>
   </body>

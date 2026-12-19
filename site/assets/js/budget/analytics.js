@@ -29,11 +29,9 @@ function gtag(command, target, params) {
 
 // Where on the page a click happened, for the `location` parameter: the page's landmarks, or a feature's id.
 function areaOf(el) {
-  if (el.closest('#topisla')) return 'chapters';
-  if (el.closest('header.bezel')) return 'header';
+  if (el.closest('header.top')) return 'header';
   if (el.closest('footer.foot')) return 'footer';
   if (el.closest('#waitlist')) return 'waitlist';
-  if (el.closest('#explorer')) return 'demo';
   if (el.closest('.hero')) return 'hero';
   if (el.closest('.outro')) return 'outro';
   if (el.closest('main.policy')) return 'policy';

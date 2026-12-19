@@ -1,0 +1,90 @@
+/* The island: the black pill at the top of the page (fixed) and in the outro, drawn by
+   assets/js/respiro/island.js. Its body is one clip-path inset driven by springs; the two
+   shoulders are radial cut-outs that scale with its height. */
+.fixisl {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.isl {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+.isl-in {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top center;
+  pointer-events: none;
+}
+.isl-shape {
+  position: absolute;
+  inset: 0;
+}
+.isl-body {
+  position: absolute;
+  top: 0;
+  background: var(--pill);
+  will-change: clip-path;
+}
+/* left is pinned: left as auto, the shoulders would take their static position, which a
+   centered parent (the outro) moves off the pill. */
+.isl-sh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  transform-origin: top left;
+  will-change: transform;
+}
+.isl-sh.l {
+  background: radial-gradient(circle at 0 100%, transparent 9px, var(--pill) 9.5px);
+}
+.isl-sh.r {
+  background: radial-gradient(circle at 100% 100%, transparent 9px, var(--pill) 9.5px);
+  transform-origin: top right;
+}
+/* On the dark desk the pill stays black; a hairline edge keeps its shape readable, shoulders included. */
+:root[data-theme='dark'] .isl-shape {
+  filter: drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.5)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.06));
+}
+.isl-c {
+  position: absolute;
+  top: 0;
+  color: #fff;
+  font-family: var(--font);
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(0.96);
+  transform-origin: top center;
+  transition:
+    opacity 0.13s var(--in-quad),
+    filter 0.13s var(--in-quad),
+    transform 0.13s var(--in-quad);
+}
+.isl-c.on {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.3s var(--out-cubic) 0.11s,
+    filter 0.3s var(--out-cubic) 0.11s,
+    transform 0.3s var(--out-cubic) 0.11s;
+}
+.isl-c > * {
+  pointer-events: none;
+}
+.isl .clk {
+  font: 700 14px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}

@@ -8,9 +8,10 @@
 #   order and copies the fonts they point to, rebasing their url()s.
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
-# - index.html, with each area's script tags folded into one tag in place
-#   (the explorer's tags too, inside the template it loads them from), and
-#   privacy.html, the privacy policy, which has no area scripts.
+# - index.html, with each area's script tags folded into one tag in place,
+#   and privacy.html, the privacy policy, which has no area scripts.
+# - assets/js/theme.js as it is: both pages load it blocking in <head> to set
+#   the theme before the first paint, so it is not an area.
 # - assets/js/budget/: the device budget (assets/js/budget/budget.js) as
 #   an ES module with framebudget's core, its diagnostics panel a chunk
 #   loaded only on `?framebudget`.
@@ -21,11 +22,9 @@
 #
 # First it installs framebudget from package-lock.json (npm ci) when
 # node_modules/ is missing or older than the lockfile. Then it writes the
-# explorer's feature registry from the shell's own
-# files (registry.sh), loads it with node (registry-check.js), and fails when
-# it does not load or lacks a name the explorer reads, when a demo names a
-# feature the registry no longer has, or when a feature's glyph is missing
-# from isla-glyphs.woff2. It also writes dist/_headers (security headers),
+# feature registry from the shell's own files (registry.sh), which llms.txt
+# is built from, loads it with node (registry-check.js), and fails when it
+# does not load. It also writes dist/_headers (security headers),
 # and inlines framebudget's boot script at the marker in index.html's
 # <head>, its hash in the CSP's script-src.
 set -euo pipefail
@@ -52,37 +51,6 @@ esac
 die() {
   echo "build.sh: $*" >&2
   exit 1
-}
-
-# The registry's feature ids, one a line.
-feature_ids() {
-  sed -n 's/^ *f("\([a-z0-9-]*\)",.*/\1/p' "$here/../shell/services/guide/features.js"
-}
-
-# Every feature the desk reaches by name (explorer/desk/reach.js's REACH
-# table and its list of Settings pages), and every `data-play` button of the
-# page, must be a feature.
-check_demos() {
-  local id ids reach
-  ids=$(feature_ids)
-  reach="$here/assets/js/explorer/desk/reach.js"
-  {
-    sed -n '/const REACH = {/,/^  };/p' "$reach" | sed -n "s/^    '\{0,1\}\([a-z0-9-]*\)'\{0,1\}: .*/\1/p"
-    grep "REACH\[id\] = setting" "$reach" | grep -o "'[a-z0-9-]*'" | tr -d "'"
-    grep -o 'data-play="[a-z0-9-]*"' "$here/index.html" | sed 's/data-play="\(.*\)"/\1/'
-  } |
-    while read -r id; do
-      grep -qx "$id" <<<"$ids" || die "'$id' (explorer/desk/reach.js or a data-play button) is no longer in features.js"
-    done
-}
-
-# Every glyph the registry names must be in the subset font, as listed in
-# isla-glyphs.codes beside it (assets/fonts/subset.sh writes both).
-check_glyphs() {
-  local missing
-  missing=$(grep -o '\\u{[0-9A-Fa-f]*}' "$here/assets/js/explorer/registry.js" | sed 's/\\u{\(.*\)}/U+\1/' | sort -u |
-    comm -23 - <(sort -u "$here/assets/fonts/isla-glyphs.codes"))
-  [ -z "$missing" ] || die "isla-glyphs.woff2 lacks feature glyphs $(tr '\n' ' ' <<<"$missing"); run assets/fonts/subset.sh"
 }
 
 # The page's split scripts in tag order: assets/js/<area>/....js, one a line.
@@ -190,17 +158,18 @@ EOF
 }
 
 copy_assets() {
-  mkdir -p "$out/assets/fonts" "$out/art"
-  cp --no-preserve=mode "$here"/assets/fonts/*.woff2 "$here"/assets/fonts/LICENSE-*.txt "$out/assets/fonts/"
+  mkdir -p "$out/assets/fonts" "$out/assets/js" "$out/art"
+  cp --no-preserve=mode "$here"/assets/fonts/instrument-sans.woff2 "$here"/assets/fonts/LICENSE-instrument-sans.txt "$out/assets/fonts/"
   cp -r --no-preserve=mode "$here/assets/img" "$here/assets/favicon" "$out/assets/"
   cp --no-preserve=mode "$here/favicon.ico" "$out/"
+  cp --no-preserve=mode "$here/assets/js/theme.js" "$out/assets/js/"
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
 }
 
 # Cloudflare's static assets read dist/_headers: a strict CSP (Turnstile's
 # script and frame, framebudget.dev for the performance report and its
 # calibration, and Google Analytics' tag and hits, as Google documents them
-# for GA4, are the only other origins; the memory chart's inline `--open`
+# for GA4, are the only other origins; the memory bars' inline `--w`
 # widths need style attributes), HSTS, no sniffing, no framing.
 write_headers() {
   cat >"$out/_headers" <<'EOF'
@@ -218,8 +187,6 @@ mkdir -p "$out"
 deps_current || (cd "$here" && npm ci --ignore-scripts --no-audit --no-fund >/dev/null)
 "$here/registry.sh" >/dev/null
 node "$here/registry-check.js" "$here/assets/js/explorer/registry.js" >/dev/null || die "the feature registry does not load"
-check_demos
-check_glyphs
 copy_assets
 write_headers
 node "$here/llms/llms.js" "$here/assets/js/explorer/registry.js" "$here/llms/llms.md" "$out/llms.txt" || die "llms.txt was not written"

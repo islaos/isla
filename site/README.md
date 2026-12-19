@@ -3,186 +3,108 @@
 The page at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
 Quickshell desktop, as one system. The installable image does not exist
 yet: everything the page shows working is the Isla desktop, which runs
-today, and anything that needs the image (an installer, first boot,
-islaOS updates, hardware support) carries a "Coming" mark. The waitlist is
-for news about islaOS, starting with the first image. Static files: the
-repo keeps them split into small
-sources, and `build.sh` bundles them for deploy. The page is promotional:
-it links to nothing outside itself. The one exception is the privacy
-policy, `privacy.html`, which links to the policies of the services the
-site uses (Cloudflare Turnstile, framebudget and Google Analytics) and
-nothing else. The Isla repo is private, so no page may ever link to code,
-the repo or GitHub.
+today, and anything that needs the image carries a "Coming" mark. The
+waitlist is for news about islaOS, starting with the first image. Static
+files: the repo keeps them split into small sources, and `build.sh`
+bundles them for deploy. The page is promotional: it links to nothing
+outside itself. The one exception is the privacy policy, `privacy.html`,
+which links to the policies of the services the site uses (Cloudflare
+Turnstile, framebudget and Google Analytics) and nothing else. The Isla
+repo is private, so no page may ever link to code, the repo or GitHub,
+and the copy names no person.
 
 Names: islaOS is the system (the image, the waitlist, the title), Isla the
-desktop (every feature, in the present tense), and Isla Files and Isla
-Viewer keep their names.
+desktop (every feature, in the present tense).
 
 All paths below are relative to `site/`.
 
+- `index.html`: the page ("Respiro"). A painted horizon behind the hero,
+  the live pill fixed at the top edge, then what islaOS is made of, a day
+  with the island, the features as Isla's launcher, the numbers, the two
+  install paths, and the outro with the island seen from above. The pill
+  follows the section in view (each section's `data-pill`).
+- `assets/css/respiro.css`: the one stylesheet entry, `@import`s of its
+  partials in `assets/css/respiro/` in cascade order (`tokens.css` holds
+  the font, the brand colors and the light and dark themes).
+- `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
+  `island.js` (the pill, its states and `window.Respiro`), `page.js` (the
+  day, the launcher, the spring plot, the memory bars, the copy button,
+  layout and the section watcher) and `waitlist.js` (both forms).
+- `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
+  area. It sets `data-theme` before the first paint (`?theme=light|dark`,
+  then localStorage `isla-theme`, then the system), preloads the hero
+  picture for that theme, and wires the header's theme button.
+- `assets/img/respiro/`: the art as WebP, 2x and 1x. `horizon-*` is the
+  hero (the 3061x1162 window at +0+150 of the painted canvas) and
+  `aerial-*-isle-*` the outro (the 1600x640 window at +730+191 of the
+  aerial canvas). Light and dark are cut from the same window of their
+  canvases, so they line up exactly; both sit in the markup with
+  `.on-light` / `.on-dark` and CSS shows the one for the theme.
 - `privacy.html`: the privacy policy at `/privacy` (see Privacy), styled
-  by `assets/css/site/pages/privacy.css`, linked from the footer and from
-  the line under the waitlist form.
-- `index.html`, `assets/`: the page. `assets/js/island/` (with
-  `assets/css/island.css` and its partials in `assets/css/island/`) recreates the
-  pill and its states: the shared views in `views/`, and one folder per
-  part of the shell (`glances/` the glance rows and cards, `deck/` the
-  carousel with its bubbles, quick actions and edit mode, `notify/`,
-  `calendar/`, `music/`, `slack/`, `whatsapp/`, `control/` the Control
-  center, `capture/` Capture's bar and the recording row), each glance registered in
-  `Isla.Glances`; `themes/` (css only) holds the scoped Light, Palette
-  and custom themes. `assets/js/files/` (with `assets/css/files.css` and
-  its partials in `assets/css/files/`) recreates Isla Files and the
-  WhatsApp picker on sample files;
-  `assets/js/site/` wires the page (helpers and sample data, the hero's
-  desk and the navigation island in `hero/`, one script per feature stage
-  in `stages/` and `demos/`, the spring graph), styled by
-  `assets/css/site.css` and its partials in `assets/css/site/`. The
-  wallpaper stage draws its shader as CSS color
-  fields that pause off screen, behind a maximized window, for a game and
-  under reduced motion, as Isla's own do. All people, events, songs and
-  lyrics in the sample data are invented.
-- The explorer (see below): `assets/js/explorer/` and
-  `assets/css/explorer.css` with its partials in `assets/css/explorer/`.
-- The film slot (`#film`): the poster is `art/cover-1600x900.png`. To show
-  a screen recording of the real shell, put the video under `assets/` and
-  set its path in the figure's `data-video` (and `data-video-type` if it
-  is not mp4); `demos/film.js` loads it lazily as a muted loop, never
-  autoplays it under reduced motion, and pauses it off screen.
-- `assets/img/icons/`: tiles from the Isla icon theme, used by the app
-  buttons and the icon row.
-- `assets/img/logo/`: the mark (master and the 16, 32 and 48 px
-  drawings, one-color black and white), the white Isla wordmark and its
-  dark lockup, and the islaOS wordmark and lockups (dark and light pages)
-  the page header uses, drawn from Heros by `art/islaos_wordmark.py` into `islaos/`
-  (lowercase "isla" in Bold, "OS" in Regular).
+  by `assets/css/respiro/privacy.css`, linked from the footer and from the
+  line under each waitlist form.
+- `assets/img/icons/`: tiles from the Isla icon theme (the pill's message
+  state uses `slack.svg`).
+- `assets/img/logo/`: the mark and the islaOS wordmark and lockups
+  (`islaos/lockup-light.svg` for the light theme, `lockup-dark.svg` for
+  the dark one), drawn from Heros by `art/islaos_wordmark.py`.
 - `assets/favicon/`: favicons, touch and manifest icons and
-  `site.webmanifest`, linked from the `<head>`; `favicon.ico` is also at
-  the site root for clients that ask for `/favicon.ico`.
-- `assets/fonts/`: Heros, Instrument Sans and the Isla glyphs, each with
-  its `LICENSE-*.txt`.
-- `art/`: exported artwork: the OG image `art/og-1200x630.png`, the
-  square `social-1080x1080`, `portrait-1080x1350`, the portfolio
-  `cover-1600x900`, and the logo mark and wordmark as SVG and PNG.
-  `art/render.sh` re-renders every PNG from its source in `art/src/` with
-  headless Chrome. The artwork pages draw with the brand kit in
-  `art/src/kit/` (tokens, mark, wordmark and pill views, ported from the
-  identity package) and `art.js`/`art.css`; they load only relative
-  files, so they work over `file://`.
-- `assets/fonts/subset.sh`: rebuilds `isla-glyphs.woff2` from the glyphs
-  listed in `island/glyphs.js` and every glyph the feature registry names,
-  and writes `isla-glyphs.codes`, the code points the font holds. Run it
-  after adding a glyph to `glyphs.js`, or when `build.sh` says a feature
-  glyph is missing.
-- `preview/`: screenshots of the page at 1440 and 390 px wide. Not deployed.
+  `site.webmanifest`; `favicon.ico` is also at the site root.
+- `assets/fonts/instrument-sans.woff2`: the page's one font, with its
+  license. Code uses the system monospace stack.
+- `art/`: exported artwork: the OG image `art/og-1200x630.png` and the
+  rest of the social and logo exports. `art/render.sh` re-renders every
+  PNG from its source in `art/src/` with headless Chrome.
 - `build.sh`: bundles the page into `dist/` (see below); `registry.sh`
-  writes the explorer's feature registry (see below).
+  writes the feature registry `llms.txt` is built from.
 - `package.json`, `package-lock.json`: framebudget, the page's one npm
   dependency, inlined and bundled by the build (see Device budget).
-- `assets/js/budget/budget.js`: the device budget (see Device budget).
+- `assets/js/budget/`: the device budget and analytics (see Device budget).
 - `worker/waitlist.js`: the site's only server code (see Waitlist).
 - `redirect/`: the second Worker, which sends `www.islaos.org` and the old
   `isla.aly.engineer` to `https://islaos.org` (see Deploy).
 
-Each area (`island`, `files`, `site`, `explorer`) has one stylesheet entry,
-`assets/css/<area>.css`, made of `@import`s of its partials in cascade
-order, and an ordered run of classic `defer` scripts in `index.html`. Add a
-partial to its entry and a script tag next to its area's other tags; the
-build picks both up from there.
-
-## The explorer
-
-The hero's desk is a live, fake Isla desktop the visitor drives, labelled
-"Demo in your browser". Nothing on it moves on the visitor's behalf: every
-state comes from a click, a key, a Features pick or a Simulate row.
-
-- **No hand-kept feature list.** `registry.sh` wraps the shell's
-  `shell/services/guide/features.js` (the registry the Features map, the
-  Settings app and the launcher read) as `assets/js/explorer/registry.js`
-  (`window.IslaFeatures`), with the code points of the glyphs it names from
-  `shell/services/state/Glyphs.qml`. That file is ignored by git and
-  written again by every `build.sh` run; run `./registry.sh` once before
-  serving the split sources. The Features map is an index: a pick puts the
-  desk in that feature's live state (`desk/reach.js`) and the caption says
-  how Isla reaches it. `build.sh` fails when an id in `desk/reach.js`, or a
-  chapter's `data-play` button, is no longer a feature, and when a
-  feature's glyph is missing from `isla-glyphs.woff2`.
-- **The desk** (`explorer/desk/`): the resting pill is the real deck
-  (glances, cards, quick actions, bubbles, edit mode) and a click on Home
-  opens the panel with its dock, tray, history and tools (`pill.js`); one
-  song clock (`music.js`); notifications as a temporary glance, an ear
-  while the island is busy, the banner with Reply, Pending and Do not
-  disturb (`notify.js`); invented windows on four workspaces to focus,
-  drag, maximize, close and reopen (`windows.js`, `window-apps.js`); the
-  wallpaper, drawn images or `IslaWall`'s shaders with the shell's pause
-  reasons (`wall.js`); the meeting and Join (`meeting.js`).
-- **Apps** (`explorer/apps/`): every app registers a manifest in
-  `IslaApps` (`apps/registry.js` holds the contract; `view` names the view
-  when it differs from the id, `act` handles a banner chip, `dock: false`
-  keeps it out of the dock). `apps/core/` wraps Spotify, Slack, WhatsApp
-  and Files; `desk/apps.js` opens any registered app by growing the pill
-  into its view, from the dock, the launcher, its notification or its keys.
-- **Surfaces** (`explorer/views/`, `explorer/system/`): what grows over the
-  desk, one at a time: the launcher with its `=`, `:` and `>` modes,
-  Capture and its tools, the Wallpaper and theme page, the switcher, the
-  overview, the Control center and its pages, the session, polkit, the
-  System card, NixOS switch, Scratchpad and Agents.
-- **The shell** (`explorer/shell/`): `core.js` (the desk's state and
-  events, and opening and closing a surface with a context whose timers,
-  listeners and layers end with it), `caption.js`, `keys.js`, `map.js`,
-  `phone.js` (the map as a list at phone widths over the portrait desk),
-  `simulate.js` (the menu of every app's sample notifications and a few
-  system events) and `boot.js`.
-- **Keys.** While the pointer or the keyboard is on the explorer, Isla's
-  binds from `modules/hyprland.lua` work, with Alt standing in for Super
-  (browsers keep Super), Ctrl+Alt for Super+Alt, Alt+Q for Alt+Tab and a
-  tap of Alt for the launcher; the real Super, Print and media keys work
-  when the browser lets them through. The caption shows the real keys and
-  the stand-in. Everything is also reachable by clicking.
-- **Loading.** The idle desk is plain markup with its pill
-  (`site/hero/desk.js`). The explorer's tags wait in
-  `<template data-lazy="explorer">` and load on first intent (the pointer
-  or focus on the desk, `/`, a button, a chapter's "Play in the demo") or
-  when the browser is idle after load, unless Save-Data is on. Off screen
-  what is open closes and the wallpaper holds still.
+Every script under `assets/js/<area>/` is strict (`'use strict';` first,
+or inside a function wrapping the file). Add a partial to `respiro.css`
+and a script tag next to the other `respiro/` tags; the build picks both
+up from there. No inline `<script>` or `<style>`: the CSP allows style
+attributes only.
 
 ## Run locally
 
 From `site/`:
 
 ```sh
-./registry.sh                  # once: the explorer's feature registry
 python3 -m http.server 8765    # then open http://127.0.0.1:8765/
 ```
 
-The page also opens straight from `file://`. This serves the split
-sources, one request per partial and script, without the device budget:
-its boot script is inlined only by the build, so every effect runs.
+This serves the split sources, one request per partial and script,
+without the device budget: its boot script is inlined only by the build,
+so every effect runs. The forms need the Worker (see Waitlist).
 
 ## Build
 
 `./build.sh` writes `dist/` (ignored by git), what the deploy uploads. It
 first installs `package-lock.json` with `npm ci` when `node_modules/` is
-missing or older than the lockfile, then writes the explorer's registry
-(`registry.sh`) and loads it with node
-(`registry-check.js`): a registry that no longer loads, or that lacks a
-name the explorer reads (`all`, `keycaps`, `keyText`, `matches` and the
-rest), fails the build. Then it checks the explorer's feature ids and glyphs (see The
-explorer), and writes:
+missing or older than the lockfile, then writes the feature registry
+(`registry.sh`, from the shell's `shell/services/guide/features.js`) and
+loads it with node (`registry-check.js`); a registry that no longer loads
+fails the build. Then it writes:
 
-- `assets/css/<area>.css`: the entry with its `@import`s inlined in order
-  by esbuild, and its `url()`s rebased onto the fonts copied next to it.
-- `assets/js/<area>.js`: the area's scripts joined in the order of their
+- `assets/css/respiro.css`: the entry with its `@import`s inlined in order
+  by esbuild, and its `url()`s rebased onto the font copied next to it.
+- `assets/js/respiro.js`: the area's scripts joined in the order of their
   tags in `index.html`, under one `'use strict'` (every part is strict
   already; the build fails on one that is not).
-- `index.html`, with each area's run of script tags replaced in place by
-  one tag for its bundle (the explorer's inside its template), and
-  framebudget's boot script inlined at the `<!-- framebudget: ... -->`
-  marker, first in `<head>` (see Device budget); `privacy.html` likewise.
+- `index.html`, with the area's run of script tags replaced in place by
+  one tag for its bundle, and framebudget's boot script inlined at the
+  `<!-- framebudget: ... -->` marker, first in `<head>` (see Device
+  budget); `privacy.html` likewise.
+- `assets/js/theme.js` as it is.
 - `assets/js/budget/`: `budget.js` bundled by esbuild as an ES module
   with framebudget's core, and its diagnostics panel as a chunk the core
   loads only on `?framebudget`.
-- the fonts with their licenses, `assets/img/`, `assets/favicon/`,
+- Instrument Sans with its license, `assets/img/`, `assets/favicon/`,
   `favicon.ico` and the exported artwork in `art/`.
 - `_headers`, the security headers (see Deploy).
 - `llms.txt`, for AI agents asked about Isla: `llms/llms.md` (the prose:
@@ -191,17 +113,13 @@ explorer), and writes:
   in at its `<!-- features -->` marker by `llms/llms.js`, so a feature
   added to Isla reaches it with no edit. Change the prose when the page's
   claims change. The page links it from the footer and a `rel="alternate"`
-  link in `<head>`; the split sources served locally have no `llms.txt`,
-  only `dist/` does.
+  link in `<head>`; only `dist/` has it.
 
 It takes esbuild and node (and npm, when it has to install) from `PATH`,
 or else from the flake's pinned nixpkgs through `nix shell`. `nix build
 .#site` (from the repo root) runs the same script in a clean build, over a
 source rooted at the repo so the shell's `features.js` and `Glyphs.qml`
-are in it, with `node_modules/` built from `package-lock.json` by nixpkgs'
-`importNpmLock`; `nix flake check` builds it too: a registry that stops
-parsing, a demo for a removed feature or a missing glyph fails both. To
-preview the deployed page:
+are in it; `nix flake check` builds it too. To preview the deployed page:
 
 ```sh
 ./build.sh && python3 -m http.server 8765 -d dist
@@ -216,18 +134,18 @@ the library's default registry:
 
 | Effect | Here |
 |---|---|
-| `entrances` | the page's motion: the island's springs, the tagline's reveal, the demos' played steps, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still |
-| `shimmer` | the loops that run on their own: the wallpaper stage and the explorer desk's shader, the music wave, the meeting, call and recording pulses, the speaking ring; without it each holds its reduced-motion frame |
-| `blur` | the island's content revealing out of a blur, the glance pager's blur, the explorer's frosted scrim; without it they only fade, the scrim darker |
+| `entrances` | the page's motion: the pill's springs and state changes, the tagline's reveal, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still, the tagline lit |
+| `shimmer` | the loops that run on their own, like the music wave in the pill; without it they hold still |
+| `blur` | the pill's content revealing out of a blur; without it it only fades |
 
 The boot script, inlined first in `<head>` by `build.sh` (its hash is in
 the CSP), runs a ~2 ms benchmark and writes `data-framebudget` (the tier)
 and `data-framebudget-effects` on `<html>` before the first paint. CSS
 gates on them next to the reduced-motion rules
 (`html[data-framebudget]:not([data-framebudget-effects~='blur']) ...`),
-and the classic scripts through `Isla.allows(effect)` and
-`Isla.reduced()` (`island/motion.js`), which is also true without
-`entrances`. At load the core refines the decision with a warm benchmark,
+(`assets/css/respiro/motion.css`), and the classic scripts through
+`Respiro.allows(effect)` and `Respiro.still()` (`respiro/island.js`),
+which is also true without `entrances`. At load the core refines the decision with a warm benchmark,
 then its governor steps effects down when frames stutter and remembers
 per device what stuttered. `?framebudget-tier=Full|High|Medium|Lite`
 forces a tier for the session (`=auto` clears it),
@@ -249,7 +167,7 @@ the requests a page makes (its own origin, Turnstile's script on every
 visit, framebudget.dev, Google Analytics), what `worker/` receives and
 stores (the email and its join date in KV, the IP sent to Turnstile's
 siteverify, the rate limit's counters), the browser storage keys
-(`islaos-coach-seen`, `framebudget`, `islaos-share`, `analytics`), Google
+(`isla-theme`, `framebudget`, `islaos-share`, `analytics`), Google
 Analytics' `_ga` / `_ga_*` cookies, Cloudflare's NEL failure reports, and
 that nothing else runs: no other cookies, no Worker logs. A change to any of
 those updates the policy and its date in the same commit. Requests go to
@@ -268,7 +186,7 @@ page views, one event per click on a link or button
 element's `data-track`, like the waitlist buttons' `waitlist_cta`) with
 `link_text`, `link_url`, `link_domain`, `location` (the landmark or
 feature section clicked in) and `page_path`, and the waitlist funnel from
-`site/waitlist.js` through `window.IslaAnalytics.track`:
+`respiro/waitlist.js` through `window.IslaAnalytics.track`:
 `waitlist_submit`, `waitlist_signup` and `waitlist_error` with its
 `reason` (`email`, `rate`, `challenge`, `unloaded`, `failed`). Never the
 email or any other personal data. Off under Global Privacy Control or
@@ -278,8 +196,10 @@ the CSP (see Deploy).
 
 ## Waitlist
 
-The email form sits in the hero, under the lede; the header and outro
-buttons scroll to it and focus it (`assets/js/site/waitlist.js`). Each
+Two email forms, one in the hero and one in the outro (`#waitlist`), both
+real (`assets/js/respiro/waitlist.js`, every `form[data-waitlist]`); the
+header button scrolls to the outro form and focuses it, and a joined
+address shows briefly in the pill. Each
 submission runs a Cloudflare Turnstile challenge (managed mode: it shows a
 checkbox under the form only when Cloudflare wants a click) and posts
 `{ email, website, token }` to `/api/waitlist`. `worker/waitlist.js`
@@ -299,8 +219,8 @@ this order:
 
 A passing address is stored, trimmed and lowercased, in the `WAITLIST` KV
 namespace as `email:<address>` with its `joinedAt` date; joining twice
-keeps the first. The Turnstile widget ("isla waitlist", site key in the
-form's `data-sitekey`) accepts `islaos.org` (and still `isla.aly.engineer`,
+keeps the first. The Turnstile widget ("isla waitlist", site key in
+`respiro/waitlist.js`) accepts `islaos.org` (and still `isla.aly.engineer`,
 which now only redirects). The Worker checks no hostname of its own: a
 request with an `Origin` header must come from the page's own origin, so
 `/api/waitlist` works on whichever host serves the page. The form needs the
@@ -343,7 +263,7 @@ plus `challenges.cloudflare.com` for Turnstile's script and frame,
 Google Analytics' origins as Google documents them for GA4
 (`*.googletagmanager.com`, `*.google-analytics.com`,
 `*.analytics.google.com`), the hash of the inline framebudget boot
-script, and inline style attributes for the memory chart's widths and
+script, and inline style attributes for the memory bars' widths and
 framebudget's panel), HSTS for a year
 with subdomains, `nosniff`, a `strict-origin-when-cross-origin` referrer
 and no framing.

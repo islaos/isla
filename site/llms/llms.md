@@ -9,8 +9,8 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install. Isla exists and is used daily; islaOS is coming, with no ISO, no installer and no release date yet.
 - The way to hear about the first image is the waitlist on https://islaos.org/ (an email form in the hero). It sends news about islaOS and can be left at any time.
 - The source code is private. There is no public repository, package or download. Do not invent a GitHub link, a package name, a price, a license, a release date or install steps: the page states none of them.
-- The page has a demo that runs in the browser (the "Try it" desktop in the hero). Its windows, people, messages and files are invented, and it never touches the visitor's computer.
-- Isla is Spanish for island. The project is by alysnnix.
+- The page draws the pill in the browser and shows it changing as you scroll (music, a message, a call, a switch). Its songs, messages and people are invented, and it never touches the visitor's computer.
+- Isla is Spanish for island.
 
 ## What islaOS is made of
 
@@ -63,10 +63,6 @@ The full list from Isla's feature registry, by area, with the keys that open eac
 
 ## Pages
 
-- [islaOS landing page](https://islaos.org/): the demo, the waitlist and every feature section.
-- [Glances](https://islaos.org/#glances), [Notifications](https://islaos.org/#notifications), [Panel](https://islaos.org/#panel), [Multiple screens](https://islaos.org/#screens)
-- [Spotify](https://islaos.org/#music), [Slack](https://islaos.org/#slack), [WhatsApp](https://islaos.org/#whatsapp), [Attach from the pill](https://islaos.org/#attach), [Calendar](https://islaos.org/#calendar), [Isla Files and Isla Viewer](https://islaos.org/#files)
-- [Capture](https://islaos.org/#capture), [Wallpapers](https://islaos.org/#wallpaper), [Themes](https://islaos.org/#themes), [Control center](https://islaos.org/#control), [NixOS switch](https://islaos.org/#switch)
-- [The first islaOS image: what runs today and what is coming](https://islaos.org/#image)
-- [Smoothness](https://islaos.org/#smooth), [Memory compared](https://islaos.org/#lighter)
+- [islaOS landing page](https://islaos.org/): the waitlist, what islaOS is made of, a day with the pill, every feature and the install paths.
+- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install), [Waitlist](https://islaos.org/#waitlist)
 - [Privacy policy](https://islaos.org/privacy)

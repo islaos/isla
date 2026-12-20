@@ -6,34 +6,15 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-CONFIG_NAME = ".quality.toml"
+from core.languages import language
 
-EXTENSIONS = {
-    ".nix": "nix",
-    ".sh": "shell",
-    ".bash": "shell",
-    ".py": "python",
-    ".lua": "lua",
-    ".js": "js",
-    ".mjs": "js",
-    ".cjs": "js",
-    ".css": "css",
-    ".qml": "qml",
-    ".rs": "rust",
-    ".ts": "ts",
-    ".tsx": "ts",
-    ".mts": "ts",
-    ".cts": "ts",
-    ".go": "go",
-}
+CONFIG_NAME = ".quality.toml"
 
 # Vendored or generated trees: never checked, even when tracked.
 VENDORED_DIRS = {"node_modules", "dist", "vendor", "target"}
 
-SHEBANGS = {"sh": "shell", "bash": "shell", "python": "python", "python3": "python"}
-
 DEFAULT_LIMITS = {
-    "code_lines": 250,
+    "code_lines": 120,
     "function_lines": 60,
     "complexity": 15,
     "loose_files": 10,
@@ -70,6 +51,11 @@ class Repo:
 
     def text(self, path: str) -> str:
         return (self.root / path).read_text(encoding="utf-8", errors="replace")
+
+    def is_text(self, path: str) -> bool:
+        """Whether the file looks like text: no NUL byte in its first 8 KiB."""
+        with open(self.root / path, "rb") as handle:
+            return b"\0" not in handle.read(8192)
 
     def path_of(self, name: str) -> Path:
         return self.root / self.config.get(name, DEFAULT_PATHS[name])
@@ -110,24 +96,6 @@ def list_files(root: Path) -> list[str]:
         and not (root / p).is_symlink()
         and VENDORED_DIRS.isdisjoint(p.split("/")[:-1])
     ]
-
-
-def shebang_language(root: Path, path: str) -> str | None:
-    with open(root / path, "rb") as handle:
-        first = handle.readline(200).decode("utf-8", errors="replace")
-    if not first.startswith("#!"):
-        return None
-    words = first[2:].split()
-    if words and posixpath.basename(words[0]) == "env":
-        words = [w for w in words[1:] if not w.startswith("-")]
-    return SHEBANGS.get(posixpath.basename(words[0])) if words else None
-
-
-def language(root: Path, path: str) -> str | None:
-    suffix = posixpath.splitext(path)[1]
-    if suffix:
-        return EXTENSIONS.get(suffix)
-    return shebang_language(root, path)
 
 
 def parse_exemptions(entries: list[dict]) -> list[Exemption]:

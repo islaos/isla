@@ -84,7 +84,8 @@ Rectangle {
             width: parent.width
             height: parent.height + 1
             radius: parent.radius + 0.5
-            color: "#33000000"
+            color: Theme.shadow
+            opacity: 0.36
         }
 
         Behavior on color {

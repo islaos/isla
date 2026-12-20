@@ -1,0 +1,55 @@
+// A thin agent-browser session: open a story, read its state, screenshot it, close.
+import { run, until, sleep } from "./run.mjs";
+
+const BIN = process.env.AGENT_BROWSER_BIN || "agent-browser";
+
+export class Browser {
+  constructor(name) {
+    this.name = name;
+  }
+
+  cmd(...args) {
+    return run(BIN, ["--session", this.name, ...args.map(String)], { timeout: 60000 });
+  }
+
+  viewport(width, height) {
+    this.cmd("set", "viewport", width, height);
+  }
+
+  /** Evaluates JS in the page; `expr` must return a JSON-able value. */
+  eval(expr) {
+    const r = this.cmd("eval", `JSON.stringify(${expr})`);
+    try {
+      return JSON.parse(JSON.parse(r.out));
+    } catch {
+      return null;
+    }
+  }
+
+  /** Opens a story's iframe (frozen clock, dark theme) and waits until it rendered or errored. */
+  async openStory(base, id, theme = "dark") {
+    this.cmd("errors", "--clear");
+    const globals = encodeURIComponent(`islaTheme:${theme};islaTime:0.4`);
+    this.cmd("open", `${base}/iframe.html?id=${id}&viewMode=story&globals=${globals}`);
+    const probe = "({n: document.querySelector('#storybook-root')?.children.length ?? 0, c: document.body.className})";
+    const state = await until(() => {
+      const s = this.eval(probe);
+      return s && (s.n > 0 || /sb-show-(errordisplay|nopreview)/.test(s.c)) ? s : null;
+    }, 8000, 150);
+    await sleep(300);
+    return state || { n: 0, c: "timeout" };
+  }
+
+  /** Uncaught page errors since the last open. */
+  errors() {
+    return this.cmd("errors").out.trim();
+  }
+
+  screenshot(file) {
+    return this.cmd("screenshot", file).code === 0;
+  }
+
+  close() {
+    this.cmd("close");
+  }
+}

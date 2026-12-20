@@ -164,6 +164,14 @@ To try uncommitted changes in the real session, the user runs
 `switch --isla-local` in host-config, which builds against the
 `~/Projects/setup/isla/core` checkout.
 
+Beyond the sandbox, two headless gates guard the UI against drifting from
+the mock (details in `tools/ui/README.md`): `nix run .#storybook-check`
+(every story renders, snapshots of key stories) and `nix run .#ui-check`
+(shell states diffed against goldens, geometry from the `spec.json` files,
+and micro-interaction flows such as Esc layers and Super shortcuts). Both are
+slow, run on demand and in CI docs, not in pre-commit; update goldens with
+`-- --update` after an intended visual change.
+
 ## Areas and CI
 
 The repo is three areas that build and ship apart: core (the shell and
@@ -213,10 +221,13 @@ branches and on pull requests to `main`. The pre-commit hook runs nixfmt and
 `quality --fast` (everything but qmllint and clippy). The checker in
 `scripts/quality` is shared with other repos; only `.quality.toml` differs.
 
-- Files: at most 250 code lines (tokei) and 10 loose files per directory
+- Files: at most 120 code lines (tokei) and 10 loose files per directory
   (icon directories exempt, see `.quality.toml`).
 - Functions: at most 60 code lines and complexity 15 (lizard for Rust, JS,
-  Python; QML `function` bodies and `onFoo: { ... }` handlers too).
+  JSX, Python; QML `function` bodies and `onFoo: { ... }` handlers, and
+  shell functions too), at most 6 parameters and nesting depth 6.
+- No hardcoded colours in QML or stories (use theme tokens), no duplicated
+  12-line windows, no em or en dashes anywhere.
 - Names: `PascalCase.qml`, `snake_case` for Rust and Python, `kebab-case`
   for everything else.
 - Every source file starts with a one-line comment saying what it does

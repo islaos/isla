@@ -2,7 +2,7 @@
 # The checker is shared with other repos; only this file differs between them.
 
 # Source languages: file size, naming, header and index rules apply to these.
-languages = ["qml", "rust", "js", "css", "nix", "shell", "python"]
+languages = ["qml", "rust", "js", "jsx", "css", "nix", "shell", "python"]
 
 # Linters run and ratcheted per file. `slow_linters` are skipped by `--fast`
 # (the pre-commit hook) and only run in CI. nixfmt runs as its own hook.
@@ -21,9 +21,12 @@ baseline = "quality-baseline.json"
 index = "INDEX.md"
 
 [limits]
-code_lines = 250
+code_lines = 120
 function_lines = 60
 complexity = 15
+max_params = 6
+max_nesting = 6
+duplicate_window = 12
 loose_files = 10
 
 # Every exemption carries a one-line reason. `rules` defaults to every rule.
@@ -78,3 +81,53 @@ reason = "Quickshell.Bluetooth registers BluetoothAdapter without a qmltypes ent
 [[qmllint_filter]]
 pattern = 'Type PanelWindow is not creatable'
 reason = "Quickshell registers PanelWindow through a proxy qmllint reads as uncreatable"
+
+# Pattern rules: a regex counted per file and ratcheted under its own name.
+[[pattern]]
+name = "no-dash"
+regex = '[\u2013\u2014]'
+reason = "no em-dash or en-dash character in any tracked text: use commas, periods, parentheses or a hyphen"
+
+[[pattern]]
+name = "qml-hardcoded-color"
+regex = '"#[0-9a-fA-F]{3,8}"|\bQt\.(?:rgba?|hsla?|hsva?)\(|\bQt\.color\( *"|\bcolor: *"(?:white|black|red|green|blue|gray|grey|yellow|orange|purple|pink)"'
+paths = ["shell/*.qml"]
+scope = "code"
+reason = "QML colours come from Theme tokens (shell/services/theme), never literals"
+
+[[exempt]]
+path = "shell/services/theme"
+rules = ["qml-hardcoded-color"]
+reason = "the theme registry defines the tokens every other file reads"
+
+[[exempt]]
+path = "shell/services/state/Theme.qml"
+rules = ["qml-hardcoded-color"]
+reason = "the Theme singleton derives the tokens"
+
+[[exempt]]
+path = "shell/dev"
+rules = ["qml-hardcoded-color"]
+reason = "test hooks loaded only with ISLA_DEV, never shown to users"
+
+[[exempt]]
+path = "shell/ui/scroll/FadeMask.qml"
+rules = ["qml-hardcoded-color"]
+reason = "an alpha mask: its stops are opacity values, never shown as colour"
+
+[[pattern]]
+name = "story-hardcoded-color"
+regex = '#[0-9a-fA-F]{3,8}\b|\brgba?\('
+paths = ["storybook/src/*.jsx", "storybook/src/*.js", "storybook/src/*.css"]
+scope = "code"
+reason = "Storybook draws on the --isla-* theme variables, never colour literals"
+
+[[exempt]]
+path = "storybook/src/theme"
+rules = ["story-hardcoded-color"]
+reason = "the theme provider defines the --isla-* variables"
+
+[[exempt]]
+path = "tools/ui/goldens"
+rules = ["loose-files"]
+reason = "golden screenshots: one PNG per state or story"

@@ -12,6 +12,8 @@ import qs.services.island
 // Both return "ok", or "no deck" / "bad view". `clearHistory` dismisses
 // every notification (the history and Pendentes empty), returns "ok":
 // scenes that fill the history with notify-send start from it.
+// `clearUndoable` is the Clear all button (held for the Undo window),
+// `undoClear` its Undo; both return "ok".
 // `pend(summary)` puts the newest history notification with that summary
 // in Pendentes too, returns the Pendentes count or "none".
 // `lyrics(mode)` sets the Spotify mock's lyrics source ("ok", "offline",
@@ -91,6 +93,16 @@ IpcHandler {
 
     function clearHistory(): string {
         NotificationCenter.clearHistory();
+        return "ok";
+    }
+
+    function clearUndoable(): string {
+        NotificationCenter.clearHistory(true);
+        return "ok";
+    }
+
+    function undoClear(): string {
+        NotificationCenter.clearing.undo();
         return "ok";
     }
 

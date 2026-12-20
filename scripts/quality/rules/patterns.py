@@ -10,6 +10,7 @@ from rules.naming import COMMENT_MARKERS
 BLOCK_COMMENTS = {
     "nix": ("/*", "*/"),
     "js": ("/*", "*/"),
+    "jsx": ("/*", "*/"),
     "ts": ("/*", "*/"),
     "go": ("/*", "*/"),
     "css": ("/*", "*/"),
@@ -103,6 +104,8 @@ def split_comments(text: str, lang: str | None) -> list[tuple[str, str]]:
 
 
 def hits(repo: Repo, pattern: Pattern, path: str) -> int:
+    if not repo.is_text(path):
+        return 0
     text = repo.text(path)
     if pattern.scope == "all":
         return sum(1 for line in text.splitlines() if pattern.regex.search(line))

@@ -23,7 +23,14 @@ QML_SPECIAL = {"shell.qml", "qmldir"}
 
 # Languages whose file stem follows its own convention; everything else is kebab-case.
 # Python modules must be importable, so snake_case (`__init__.py` included).
-STEM_RULES = {"qml": PASCAL, "rust": SNAKE, "go": SNAKE, "python": SNAKE}
+# A JSX file is a component (PascalCase) or a plain module (kebab-case).
+STEM_RULES = {
+    "qml": (PASCAL,),
+    "jsx": (PASCAL, KEBAB),
+    "rust": (SNAKE,),
+    "go": (SNAKE,),
+    "python": (SNAKE,),
+}
 
 COMMENT_MARKERS = {
     "nix": ("#",),
@@ -31,6 +38,7 @@ COMMENT_MARKERS = {
     "python": ("#",),
     "lua": ("--",),
     "js": ("//", "/*"),
+    "jsx": ("//", "/*"),
     "ts": ("//", "/*"),
     "go": ("//", "/*"),
     "css": ("/*",),
@@ -54,7 +62,7 @@ def file_name_ok(name: str, lang: str | None) -> bool:
     if rule is None:
         return all(KEBAB.fullmatch(part) for part in parts)
     stem = parts[0].strip("_") if lang == "python" else parts[0]
-    return bool(rule.fullmatch(stem))
+    return any(r.fullmatch(stem) for r in rule)
 
 
 def naming(repo: Repo) -> dict[str, int]:

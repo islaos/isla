@@ -1622,3 +1622,9 @@ RCLONE_BASEURL=/t0ken $DIR/fake-rclone serve http gdrive-pessoal: --addr 127.0.0
 # NOTICE: Google drive root '': HTTP Server started on [http://127.0.0.1:PORT/t0ken/]
 curl -r 0-99 -D - -o /dev/null "http://127.0.0.1:PORT/t0ken/Preview/clip.mp4"   # 206, Content-Range
 ```
+
+## Automated UI checks
+
+`nix run .#ui-check` boots a sandbox, shoots each shell state against goldens
+and the mock specs, and runs the micro-interaction flows. See
+`tools/ui/README.md`.

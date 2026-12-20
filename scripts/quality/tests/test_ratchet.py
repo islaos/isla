@@ -1,0 +1,55 @@
+# Tests of the ratchet: what counts as worse, better, new or stray, and that shrinking never adds.
+import unittest
+
+from core import ratchet
+
+BASE = {"file-size": {"a.qml": 300, "b.qml": 200}}
+
+
+class RegressionTests(unittest.TestCase):
+    def test_growth_of_a_baselined_file_fails(self):
+        found = ratchet.regressions({"file-size": {"a.qml": 301, "b.qml": 200}}, BASE)
+        self.assertEqual(found, ["file-size: a.qml worsened 300 -> 301"])
+
+    def test_new_file_over_the_limit_fails(self):
+        found = ratchet.regressions({"file-size": {"c.qml": 121}}, BASE)
+        self.assertEqual(found, ["file-size: c.qml = 121 (new violation)"])
+
+    def test_equal_or_smaller_passes(self):
+        self.assertEqual(ratchet.regressions({"file-size": {"a.qml": 300, "b.qml": 150}}, BASE), [])
+
+    def test_unknown_rule_fails_every_entry(self):
+        found = ratchet.regressions({"params": {"x.js:f": 9}}, BASE)
+        self.assertEqual(found, ["params: x.js:f = 9 (new violation)"])
+
+
+class ImprovementTests(unittest.TestCase):
+    def test_fixed_entry_asks_for_an_update(self):
+        found = ratchet.improvements({"file-size": {"a.qml": 300}}, BASE)
+        self.assertEqual(len(found), 1)
+        self.assertIn("b.qml improved (fixed)", found[0])
+
+    def test_lowered_entry_asks_for_an_update(self):
+        found = ratchet.improvements({"file-size": {"a.qml": 250, "b.qml": 200}}, BASE)
+        self.assertIn("a.qml improved (300 -> 250)", found[0])
+
+    def test_unchanged_is_quiet(self):
+        self.assertEqual(ratchet.improvements({"file-size": {"a.qml": 300, "b.qml": 200}}, BASE), [])
+
+
+class ShrinkTests(unittest.TestCase):
+    def test_shrink_lowers_and_drops(self):
+        shrunk = ratchet.shrink({"file-size": {"a.qml": 250}}, BASE)
+        self.assertEqual(shrunk, {"file-size": {"a.qml": 250}})
+
+    def test_shrink_never_adds_or_raises(self):
+        shrunk = ratchet.shrink({"file-size": {"a.qml": 999, "new.qml": 500, "b.qml": 200}}, BASE)
+        self.assertEqual(shrunk, BASE)
+
+    def test_stray_rule_is_reported_only_when_it_holds_entries(self):
+        base = {"gone": {"a": 1}, "empty": {}}
+        self.assertEqual(len(ratchet.stray_rules(base, {"file-size"})), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

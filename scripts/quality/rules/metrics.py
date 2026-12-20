@@ -1,20 +1,32 @@
-# Size metrics: code lines per file (tokei), function length and complexity (lizard).
+# Size metrics: code lines per file (tokei); per function lines, complexity, parameters and nesting (lizard).
 import json
-import re
 import subprocess
+from typing import NamedTuple
 
 import lizard
 
 from core.repo import Repo
+from rules.qml_blocks import qml_blocks
+from rules.shell_blocks import shell_blocks
 
-LIZARD_LANGUAGES = {"python", "lua", "js", "ts", "go", "rust"}
+LIZARD_LANGUAGES = {"python", "lua", "js", "jsx", "ts", "go", "rust"}
+ANALYZER = lizard.FileAnalyzer(lizard.get_extensions(["nd"]))
 
-# QML has no lizard parser. Its JavaScript lives in `function name(...) {` bodies
-# and in signal handler blocks (`onFoo: {`, `onFoo: (x) => {`, `onFoo: function(x) {`).
-QML_BLOCK = re.compile(
-    r"\bfunction\s+(\w+)\s*\([^)]*\)\s*(?::\s*[\w.<>]+\s*)?\{"
-    r"|\b(on[A-Z]\w*)\s*:\s*(?:function\s*\([^)]*\)\s*|\([^)]*\)\s*=>\s*|\w+\s*=>\s*)?\{"
-)
+# Rule name -> (limit name in the config, Func field it measures).
+FUNCTION_RULES = {
+    "function-size": ("function_lines", "nloc"),
+    "complexity": ("complexity", "ccn"),
+    "params": ("max_params", "params"),
+    "nesting": ("max_nesting", "depth"),
+}
+
+
+class Func(NamedTuple):
+    name: str
+    nloc: int
+    ccn: int
+    params: int
+    depth: int
 
 
 def code_lines(repo: Repo) -> dict[str, int]:
@@ -38,98 +50,48 @@ def code_lines(repo: Repo) -> dict[str, int]:
     return sizes
 
 
-def skip_string(text: str, start: int) -> int:
-    quote = text[start]
-    i = start + 1
-    while i < len(text) and text[i] != quote:
-        i += 2 if text[i] == "\\" else 1
-    return i + 1
-
-
-def skip_comment(text: str, start: int) -> int | None:
-    """Index after the comment opening at `start`, or None if there is none."""
-    if text.startswith("//", start):
-        end = text.find("\n", start)
-        return len(text) if end < 0 else end
-    if text.startswith("/*", start):
-        end = text.find("*/", start + 2)
-        return len(text) if end < 0 else end + 2
-    return None
-
-
-def blank(text: str) -> str:
-    """Spaces for every character except newlines, so offsets and lines survive."""
-    return "".join(c if c == "\n" else " " for c in text)
-
-
-def mask(text: str) -> str:
-    """`text` with string and comment contents blanked, so braces and names in them vanish."""
-    out = []
-    i = 0
-    while i < len(text):
-        end = skip_comment(text, i)
-        if end is None and text[i] in "\"'`":
-            end = skip_string(text, i)
-        if end is None:
-            out.append(text[i])
-            i += 1
-        else:
-            out.append(blank(text[i:end]))
-            i = end
-    return "".join(out)
-
-
-def match_brace(masked: str, start: int) -> int | None:
-    """Index of the `}` closing the `{` at `start` in masked text."""
-    depth = 0
-    for i in range(start, len(masked)):
-        depth += {"{": 1, "}": -1}.get(masked[i], 0)
-        if depth == 0:
-            return i
-    return None
-
-
-def qml_blocks(text: str):
-    masked = mask(text)
-    for match in QML_BLOCK.finditer(masked):
-        open_brace = match.end() - 1
-        close = match_brace(masked, open_brace)
-        if close is not None:
-            yield match.group(1) or match.group(2), text[open_brace : close + 1]
+def lizard_funcs(filename: str, code: str):
+    for func in ANALYZER.analyze_source_code(filename, code).function_list:
+        depth = getattr(func, "max_nesting_depth", 0)
+        yield Func(func.name, func.nloc, func.cyclomatic_complexity, func.parameter_count, depth)
 
 
 def qml_functions(text: str):
-    """(name, nloc, ccn) for each QML function or handler, measured as JavaScript."""
-    for name, body in qml_blocks(text):
-        info = lizard.analyze_file.analyze_source_code("block.js", f"function {name}() {body}\n")
-        for func in info.function_list:
+    """Each QML function or handler, measured as JavaScript."""
+    for name, params, body in qml_blocks(text):
+        for func in lizard_funcs("block.js", f"function {name}({params}) {body}\n"):
             if func.name == name:
-                yield name, func.nloc, func.cyclomatic_complexity
+                yield func
+
+
+def component(func: Func) -> Func:
+    """A React component takes one props object, however many fields it destructures."""
+    return func._replace(params=min(func.params, 1)) if func.name[:1].isupper() else func
 
 
 def file_functions(repo: Repo, path: str, lang: str):
     if lang == "qml":
         yield from qml_functions(repo.text(path))
+    elif lang == "shell":
+        for name, _, nloc, ccn in shell_blocks(repo.text(path)):
+            yield Func(name, nloc, ccn, 0, 0)
     elif lang in LIZARD_LANGUAGES:
-        info = lizard.analyze_file(str(repo.root / path))
-        for func in info.function_list:
-            yield func.name, func.nloc, func.cyclomatic_complexity
+        for func in lizard_funcs(path, repo.text(path)):
+            yield component(func) if lang == "jsx" else func
 
 
-def functions(repo: Repo) -> tuple[dict[str, int], dict[str, int]]:
-    """Over-limit functions as (size, complexity), keyed `path:name`, worst value per name."""
-    size: dict[str, int] = {}
-    ccn: dict[str, int] = {}
-    max_lines = repo.limits["function_lines"]
-    max_ccn = repo.limits["complexity"]
+def functions(repo: Repo) -> dict[str, dict[str, int]]:
+    """Over-limit functions per rule, keyed `path:name`, worst value per name."""
+    found: dict[str, dict[str, int]] = {rule: {} for rule in FUNCTION_RULES}
+    limits = {rule: repo.limits.get(limit) for rule, (limit, _) in FUNCTION_RULES.items()}
     for path, lang in sorted(repo.sources.items()):
-        for name, nloc, complexity in file_functions(repo, path, lang):
-            key = f"{path}:{name}"
-            if nloc > max_lines and not repo.exempt("function-size", path):
-                size[key] = max(size.get(key, 0), nloc)
-            if complexity > max_ccn and not repo.exempt("complexity", path):
-                ccn[key] = max(ccn.get(key, 0), complexity)
-    return size, ccn
+        for func in file_functions(repo, path, lang):
+            for rule, (_, field) in FUNCTION_RULES.items():
+                value = getattr(func, field)
+                if limits[rule] and value > limits[rule] and not repo.exempt(rule, path):
+                    key = f"{path}:{func.name}"
+                    found[rule][key] = max(found[rule].get(key, 0), value)
+    return found
 
 
 def oversized_files(repo: Repo) -> dict[str, int]:

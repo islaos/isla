@@ -173,6 +173,30 @@
             program = lib.getExe self.packages.${system}.islaos-vm;
             meta.description = "Run islaOS (Hyprland with Isla) as a QEMU VM";
           };
+          # `nix run .#ui-check [-- --update]`: the shell's states and flows in a
+          # sandbox against goldens and the mock, see tools/ui/README.md. Needs
+          # agent-browser on PATH only for storybook-check.
+          ui-check = {
+            type = "app";
+            program = "${pkgs.writeShellScript "ui-check" ''
+              export PATH=${lib.makeBinPath [ pkgs.nodejs-slim self.packages.${system}.isla-sandbox ]}:$PATH
+              root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
+              exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
+            ''}";
+            meta.description = "Drive the shell in a sandbox and diff it against goldens and the mock";
+          };
+          # `nix run .#storybook-check [-- --update]`: renders every story with
+          # agent-browser and diffs the key ones against goldens.
+          storybook-check = {
+            type = "app";
+            program = "${pkgs.writeShellScript "storybook-check" ''
+              export PATH=${lib.makeBinPath [ pkgs.nodejs-slim ]}:$PATH
+              export ISLA_STORYBOOK_DIST=''${ISLA_STORYBOOK_DIST:-${self.packages.${system}.storybook}}
+              root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
+              exec node "$root/tools/ui/storybook-check.mjs" "$@"
+            ''}";
+            meta.description = "Render every Storybook story and diff the key ones against goldens";
+          };
           # The gates without qmllint and clippy, which need the shell's Qt
           # and the crates built: CI's site and storybook areas run this.
           quality-fast = {
@@ -214,6 +238,32 @@
           # Proves the landing page still bundles, and the Storybook still
           # builds on the shell's theme code.
           inherit (self.packages.${system}) site storybook;
+          # The quality checker's own tests (scripts/quality/tests): the
+          # ratchet, the block extractors and the rules, on throwaway repos.
+          quality-tests =
+            pkgs.runCommand "isla-quality-tests"
+              {
+                nativeBuildInputs = [
+                  (pkgs.python3.withPackages (ps: [ ps.lizard ]))
+                  pkgs.tokei
+                  pkgs.git
+                ];
+              }
+              ''
+                cp -r ${./scripts/quality} quality
+                chmod -R u+w quality
+                cd quality
+                HOME=$TMPDIR python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
+                cat $out
+              '';
+          # tools/ui's PNG codec and image diff (the UI checks' own tests).
+          ui-tools =
+            pkgs.runCommand "isla-ui-tools-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+              ''
+                cp -r ${./tools/ui} ui
+                node --test ui/tests/*.test.mjs >$out
+                cat $out
+              '';
           # monitors.js (Displays): no overlap after a resolution change in
           # common layouts, exact reverts, Native and the lost EDID rule.
           monitors-layout =

@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// The shell's UI regression check: drives an isla-sandbox through the named states and flows, compares shots with goldens and the mock.
+//
+// Usage: ui-check.mjs [--update] [--only NAME] [--states | --flows] [--config DIR]
+//   --update   rewrite the shell goldens and the mock distances from this run
+//   --only     one state or flow by name
+//   --config   the shell config (default: ../../shell)
+// With ISLA_SANDBOX set it attaches to that sandbox and leaves it running.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Sandbox } from "./lib/sandbox.mjs";
+import { parseArgs, sleep } from "./lib/run.mjs";
+import { checkGolden, distance, readJson, writeJson } from "./lib/golden.mjs";
+import { STATES, WINDOW, reset, specProblems } from "./states.mjs";
+import { FLOWS, installBinds } from "./flows.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const GOLDENS = join(HERE, "goldens");
+const MOCK_FILE = join(GOLDENS, "shell", "mock.json");
+const MAX_PERCENT = 0.8; // of pixels, against the shell golden
+const MOCK_SLACK = 2; // points the distance to the mock may grow before it fails
+
+async function runState(sb, state, o) {
+  reset(sb);
+  await sleep(1200);
+  await state.setup({ sb });
+  await sleep(state.settle ?? 1800);
+  const shot = join(o.out, `${state.name}.png`);
+  sb.shot(shot, WINDOW);
+  const golden = join(GOLDENS, "shell", `${state.name}.png`);
+  const g = checkGolden({ name: state.name, shot, golden, diffDir: o.out, maxPercent: MAX_PERCENT, update: o.update });
+  const problems = specProblems(sb, state).map((p) => `spec: ${p}`);
+  const mock = state.story ? distance(shot, join(GOLDENS, "storybook", `${state.story}.png`)) : null;
+  if (mock !== null) o.mock[state.name] = Number(mock.toFixed(2));
+  const was = o.baseline[state.name];
+  if (!o.update && mock !== null && was !== undefined && mock > was + MOCK_SLACK) {
+    problems.push(`mock distance grew: ${mock.toFixed(1)}% (was ${was}%)`);
+  }
+  if (!g.ok) problems.push(g.note);
+  const mockNote = mock === null ? "no mock shot" : `mock ${mock.toFixed(1)}%`;
+  return { name: state.name, problems, line: `${g.note}; ${mockNote}` };
+}
+
+async function runFlow(sb, flow) {
+  reset(sb);
+  await sleep(1200);
+  try {
+    await flow.run(sb);
+    return { name: flow.name, problems: [], line: flow.todo ? `ok; todo: ${flow.todo}` : "ok" };
+  } catch (e) {
+    return { name: flow.name, problems: [e.message], line: e.message };
+  }
+}
+
+async function main() {
+  const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--config"]);
+  const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
+  const only = opts.get("--only");
+  const o = { update: flags.has("--update"), out: mkdtempSync(join(tmpdir(), "isla-ui-")), mock: {},
+    baseline: readJson(MOCK_FILE, {}) };
+  const sb = await Sandbox.start(config);
+  const stop = () => sb.stop();
+  process.on("SIGINT", () => (stop(), process.exit(130)));
+  const results = [];
+  try {
+    installBinds(sb, config);
+    const pick = (list) => list.filter((x) => !only || x.name === only);
+    if (!flags.has("--flows")) for (const s of pick(STATES)) results.push(await runState(sb, s, o));
+    if (!flags.has("--states")) for (const f of pick(FLOWS)) results.push(await runFlow(sb, f));
+  } finally {
+    stop();
+  }
+  if (o.update && !only) writeJson(MOCK_FILE, { ...o.mock });
+  for (const r of results) console.log(`${r.problems.length ? "FAIL" : "ok  "} ${r.name}: ${r.line}`);
+  const failed = results.filter((r) => r.problems.length);
+  console.log(`ui-check: ${results.length - failed.length}/${results.length} ok; shots and diffs in ${o.out}`);
+  process.exit(failed.length ? 1 : 0);
+}
+
+main().catch((e) => (console.error(`ui-check: ${e.message}`), process.exit(2)));

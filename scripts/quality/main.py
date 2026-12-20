@@ -6,30 +6,8 @@ import sys
 from core import ratchet
 from core import repo as repo_model
 from linters import adapters as linters
-from rules import index, layout, metrics, naming, patterns
-
-STRUCTURE_RULES = [
-    "file-size",
-    "function-size",
-    "complexity",
-    "loose-files",
-    "subdirs",
-    "naming",
-    "header",
-    "folder-readme",
-]
-
-RULE_HELP = {
-    "file-size": "code lines per source file, limit `code_lines`",
-    "function-size": "code lines per function, limit `function_lines`",
-    "complexity": "cyclomatic complexity per function, limit `complexity`",
-    "loose-files": "non-hidden files directly in one directory, limit `loose_files`",
-    "subdirs": "visible subdirectories directly in one directory, limit `subdirs`",
-    "naming": "kebab-case (QML PascalCase; Rust, Go, Python snake_case)",
-    "header": "source file must open with a one-line comment saying what it does",
-    "folder-readme": "directory must hold a README.md: a `# Title`, then a purpose line",
-}
-
+from rules import duplicates, index, layout, metrics, naming, patterns
+from rules.catalog import RULE_HELP, STRUCTURE_RULES
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="quality", description="Quality gates with a ratchet.")
@@ -49,17 +27,16 @@ def linter_names(repo: repo_model.Repo, fast: bool) -> list[str]:
 def collect(repo: repo_model.Repo, fast: bool) -> tuple[ratchet.Violations, dict, dict]:
     found = naming.headers(repo)
     purposes = layout.readmes(repo)
-    size, ccn = metrics.functions(repo)
     current = {
         "file-size": metrics.oversized_files(repo),
-        "function-size": size,
-        "complexity": ccn,
+        "duplicates": duplicates.duplicated_lines(repo),
         "loose-files": layout.loose_files(repo),
         "subdirs": layout.subdirs(repo),
         "naming": naming.naming(repo),
         "header": naming.missing_headers(found),
         "folder-readme": layout.missing_readmes(purposes),
     }
+    current |= metrics.functions(repo)
     current |= patterns.run(repo, set(STRUCTURE_RULES) | set(repo.config.get("linters", [])))
     current |= linters.run(repo, linter_names(repo, fast))
     return current, found, purposes

@@ -51,7 +51,7 @@ Activity {
 
     function clearAll() {
         NotificationCenter.clearHistory(true);
-        toast.show("History cleared", "Undo", NotificationCenter.clearing.undo);
+        ToastBus.show(screenName, "History cleared", "Undo", NotificationCenter.clearing.undo);
     }
 
     function openRow(n) {
@@ -81,7 +81,7 @@ Activity {
     keyboard: true
     radius: 34
     implicitWidth: 420
-    implicitHeight: 14 + column.implicitHeight + 12 + toast.room
+    implicitHeight: 14 + column.implicitHeight + 12
     onDismissRequested: deck.close("outside")
     onShownChanged: {
         replying = null;
@@ -123,13 +123,5 @@ Activity {
 
             view: view
         }
-    }
-
-    UndoToast {
-        id: toast
-
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12
     }
 }

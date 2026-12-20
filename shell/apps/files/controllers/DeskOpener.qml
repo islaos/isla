@@ -2,6 +2,8 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
+import qs.apps.viewer
+import qs.services.state
 
 QtObject {
     id: root
@@ -70,10 +72,7 @@ QtObject {
         }
         if (folder.isDrive) {
             const dir = entries.find(e => e.dir);
-            if (dir)
-                enterDir(dir);
-            else
-                previewSelection();
+            dir ? enterDir(dir) : previewSelection();
             return;
         }
         const dirs = entries.filter(e => e.dir);
@@ -104,15 +103,11 @@ QtObject {
                 pick.finish(pick.many ? paths : paths.slice(0, 1));
             return;
         }
-        const args = {
-            "paths": paths
-        };
-        if (app)
-            args.app = app;
-        Files.request("open", args, (ok, result) => {
-            if (!ok)
-                root.toast("Could not open: " + result);
-        });
+        // A lone picture or video opens in the island Viewer, not the system app.
+        if (!app && paths.length === 1 && Viewer.open(paths[0], IslaState.filesScreen) === "opened")
+            return;
+        const args = app ? { "paths": paths, "app": app } : { "paths": paths };
+        Files.request("open", args, (ok, result) => ok || root.toast("Could not open: " + result));
     }
 
     function preview(entries, index) {

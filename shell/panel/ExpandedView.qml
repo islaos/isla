@@ -1,6 +1,5 @@
 // The Home panel activity, Isla's hub: clock, weather, status, the live strip, media, every glance, the apps, tray and tools, and the latest notifications.
 import QtQuick
-import qs.notifications.undo
 import qs.notifications
 import qs.panel.hub
 import qs.panel.sections
@@ -119,12 +118,11 @@ Activity {
 
     radius: 34
     implicitWidth: 420
-    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap + toast.room
+    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap
     Component.onCompleted: deck.panel = expanded
 
     property alias keys: keys
     property alias appMenu: appMenu
-    property alias toast: toast
 
     HubLink {
         id: link
@@ -155,15 +153,6 @@ Activity {
         id: lower
 
         panel: expanded
-    }
-
-    // Confirms what the panel just did, at its foot, over everything.
-    UndoToast {
-        id: toast
-
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12
     }
 
     // The apps' and the tray's menu, over the whole panel.

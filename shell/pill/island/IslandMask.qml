@@ -43,6 +43,9 @@ Region {
         item: mask.around.maskItems[5] ?? null
     }
     Region {
+        item: mask.around.toastItem
+    }
+    Region {
         item: mask.keep.maskItem
     }
 }

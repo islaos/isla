@@ -288,7 +288,6 @@
     "shell/apps/files/browser/RubberBand.qml": 148,
     "shell/apps/files/controllers/DeskHistory.qml": 190,
     "shell/apps/files/controllers/DeskKeys.qml": 180,
-    "shell/apps/files/controllers/DeskOpener.qml": 122,
     "shell/apps/files/controllers/DeskOps.qml": 232,
     "shell/apps/files/controllers/DeskPick.qml": 194,
     "shell/apps/files/controllers/DeskSelection.qml": 137,

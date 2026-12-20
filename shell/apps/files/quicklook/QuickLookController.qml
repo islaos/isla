@@ -1,6 +1,8 @@
 // Quick Look's state for the shown entry: where its body reads it, its default app, its text and its meta line.
 import QtQuick
 import qs.apps.files
+import qs.apps.viewer
+import qs.services.state
 import qs.services.demo
 import "preview-labels.js" as Labels
 import "../cloud/drive-paths.js" as DrivePaths
@@ -108,7 +110,7 @@ QtObject {
 
     // No app opens a Drive file.
     function openDefault() {
-        if (current && !onDrive)
+        if (current && !onDrive && Viewer.open(current.path, IslaState.filesScreen) !== "opened")
             Files.request("open", {
                 "paths": [current.path]
             });

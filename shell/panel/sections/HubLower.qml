@@ -2,6 +2,7 @@
 import QtQuick
 import qs.panel
 import qs.notifications
+import qs.notifications.undo
 import qs.panel.hub
 import qs.pill
 import qs.services.system
@@ -65,7 +66,7 @@ Item {
             screenName: part.panel.screenName
             focusIndex: part.panel.keys.indexIn("notifications")
             onMenuRequested: (n, row, x, y) => part.panel.appMenu.showNote(n, row, x, y)
-            onCleared: part.panel.toast.show("History cleared", "Undo", NotificationCenter.clearing.undo)
+            onCleared: ToastBus.show(part.panel.screenName, "History cleared", "Undo", NotificationCenter.clearing.undo)
         }
     }
 

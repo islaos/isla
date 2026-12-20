@@ -13,13 +13,14 @@ import qs.ui
 Rectangle {
     id: toast
 
+    // The island this toast floats under; it shows only what is asked for it.
+    required property string screenName
     property real lift: 0
     property string actionLabel
     property var action: null
     readonly property bool showing: timer.running
     // The strip the island grows by while the toast shows, so it sits
     // under the content like the mock's (it never covers text).
-    readonly property real room: showing ? 48 : 0
 
     function show(text, label, act) {
         words.text = text;
@@ -29,6 +30,15 @@ Rectangle {
         timer.restart();
         if (!Theme.reducedMotion)
             rise.restart();
+    }
+
+    Connections {
+        target: ToastBus
+
+        function onAsked() {
+            if (ToastBus.screenName === toast.screenName)
+                toast.show(ToastBus.text, ToastBus.label, ToastBus.action);
+        }
     }
 
     function hide() {

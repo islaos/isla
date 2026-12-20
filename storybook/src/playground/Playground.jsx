@@ -18,7 +18,7 @@ import { revealAt } from '../pill/motion/tween.js';
 import { restSizeAt } from '../shell/closed/ClosedIsland.jsx';
 import { now } from '../shell/data/fixtures.js';
 import { RestLayer, restProps } from '../shell/flows/Shell.jsx';
-import { shellAct } from '../shell/flows/shell-act.js';
+import { menuSpot, shellAct } from '../shell/flows/shell-act.js';
 import { menuItems, menuPatch, menuTarget, toast } from '../shell/flows/shell-actions.js';
 import { HubSheet, hubSize } from '../shell/hub/Hub.jsx';
 import { Flier, flightAt } from '../shell/launch/Flier.jsx';
@@ -30,6 +30,7 @@ import { DemoHints, Wallpaper, demoKinds, useDemoHost, useSeen } from './Demo.js
 import { DevPanel } from './DevPanel.jsx';
 import { registry, controlApp } from './apps.jsx';
 import { shortcutOf } from './keys.js';
+import { homeItems, homeTrigger } from './pill-menu.js';
 import { arrivalPatch, initialState, masterSend, notifHistory, openPatch, ownerOf, project, projectHistory, schemePatch, subSend, themeOf, timelineOf } from './state.js';
 
 // A view's content stays mounted while it shows and 300 ms after it leaves.
@@ -94,6 +95,11 @@ function Stage({ tl, time, m, send, variant, demo, focused }) {
     openGlance,
     tool: (id) => (searchTools[id] ? searchTools[id]() : say(`${id[0].toUpperCase()}${id.slice(1)} opens in its own window`)),
     launcher: { ...base.launcher, run: launcherRun },
+    // Hovering the resting pill expands it only when Settings > Island > On hover says Expand.
+    hover: (hot) => m.view === 'rest' && m.sub.settings.prefs.hover === 'expand' && msend({ form: hot ? 'full' : 'minimal' }),
+    // PillInput.qml: right click opens the glance on screen's menu at the pointer, middle click jumps to Home.
+    pillMenu: (e) => (e.preventDefault(), msend({ menu: { kind: 'home', id: 'home', ...menuSpot(e, stage.current) } })),
+    pillHome: () => msend({ menu: null }),
     trigger: (item) => {
       const target = menuTarget(m);
       const kind = m.menu?.kind;
@@ -120,6 +126,16 @@ function Stage({ tl, time, m, send, variant, demo, focused }) {
     });
   };
   nAct.glance = { ...nAct.glance, open: goThrough };
+
+  // The pill's own pointer handlers: at rest, restProps (hover, click, right and middle click); over a notification glance, middle click goes Home (the glance leaves); elsewhere only the browser's menu is kept out.
+  const quiet = (e) => {
+    if (!e.target.closest('input, textarea, [contenteditable="true"]')) e.preventDefault();
+  };
+  const glanceUp = m.view === 'notif' && notif.view === 'glance';
+  const pillProps =
+    m.view === 'rest'
+      ? restProps(m, act)
+      : { onContextMenu: quiet, ...(glanceUp ? { onMouseDown: (e) => e.button === 1 && e.preventDefault(), onAuxClick: (e) => e.button === 1 && nSend({ view: 'rest', hold: false, menu: null }) } : {}) };
 
   // The open app.
   const appId = m.app ? ownerOf(m.app) : null;
@@ -148,7 +164,9 @@ function Stage({ tl, time, m, send, variant, demo, focused }) {
 
   // One menu: the master's, then the notification's, then the open app's.
   const appMenu = def && m.view === 'app' ? def.menu(p, aAct) : null;
-  const menu = m.menu
+  const menu = m.menu?.kind === 'home'
+    ? { open: true, spot: m.menu, items: homeItems(m), label: 'Home actions', onTrigger: homeTrigger(m, { msend, openApp }), onClose: act.closeMenu }
+    : m.menu
     ? { open: true, spot: m.menu, items: menuItems(m), label: 'Actions', onTrigger: act.trigger, onClose: act.closeMenu }
     : notif.menu && m.view === 'notif'
       ? { open: true, spot: notif.menu, items: noteMenu(notif), label: 'Notification actions', onTrigger: nAct.trigger, onClose: nAct.closeMenu }
@@ -290,7 +308,7 @@ function Stage({ tl, time, m, send, variant, demo, focused }) {
     <>
       <div ref={stage} tabIndex={-1} onPointerDown={outside} onKeyDown={stageKeys} style={{ position: 'absolute', inset: 0, outline: 'none' }}>
         <StackPeek count={notif.stack?.length ?? 0} body={body} shown={m.view === 'notif' ? peek : 0} />
-        <Island body={body} label={`Isla, ${m.view === 'rest' ? 'at rest' : m.view}`} bodyProps={restProps(m, act)}>
+        <Island body={body} label={`Isla, ${m.view === 'rest' ? 'at rest' : m.view}`} bodyProps={pillProps}>
           <RestLayer history={tl} time={time} state={m} act={act} />
           {on('hub') ? <HubSheet history={tl} time={time} state={{ ...m, flying: fly > 0.002 }} width={w} act={act} /> : null}
           {on('app') && def ? <def.Surface history={projectHistory(tl, appId)} time={time} state={p} act={aAct} body={body} /> : null}

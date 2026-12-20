@@ -79,7 +79,7 @@ export function DemoHints({ view, focused, onNotify, onReset }) {
   const keys = shortcuts.filter((s) => s.action !== 'clipboard');
   return (
     <div role="region" aria-label="What to try" style={{ position: 'absolute', left: '50%', bottom: 18, transform: 'translateX(-50%)', zIndex: 20, display: 'flex', alignItems: 'center', gap: 14, padding: '8px 10px 8px 16px', borderRadius: 24, background: 'var(--isla-sheet)', border: '1px solid var(--isla-line)', boxShadow: '0 8px 24px var(--isla-shadow)', maxWidth: 'calc(100% - 32px)' }}>
-      <span style={{ ...dim, color: 'var(--isla-ink)', fontWeight: 600 }}>{!focused ? 'Click the desktop to use the keys' : rest ? 'Click the island' : 'Esc steps back'}</span>
+      <span style={{ ...dim, color: 'var(--isla-ink)', fontWeight: 600 }}>{!focused ? 'Click the desktop to use the keys' : rest ? 'Click or right click the island' : 'Esc steps back'}</span>
       <span aria-hidden="true" style={{ width: 1, alignSelf: 'stretch', background: 'var(--isla-line)' }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
         {keys.map((s) => (

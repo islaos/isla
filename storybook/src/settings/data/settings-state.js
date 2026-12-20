@@ -26,7 +26,7 @@ export const settingsBase = {
   sound: { output: 'speakers', input: 'mic', pick: null, apps: appStreams, micLevel: 0.4 },
   display: { levels: monitors.map((m) => m.level), warmth: 0.45, schedule: 'sunset', from: '20:00', to: '07:00' },
   prefs: {
-    hover: 'expand', pin: false, workspaces: true, numberOnly: false, rest: '8 s', glanceSync: 'each', peek: true, spotify: true,
+    hover: 'nothing', pin: false, workspaces: true, numberOnly: false, rest: '8 s', glanceSync: 'each', peek: true, spotify: true,
     slack: true, reduced: false, demo: false, demoMusic: false, scheme: 'auto', ui: 1, text: 1, notes: 'normal',
     chips: ['clock', 'media', 'event', 'weather'], fps: '144', pacing: 'smooth', overlay: true, overlayMode: 'compact', corner: 'tl',
     locate: 'auto', city: '', layouts: ['us', 'br'], nextLayout: true, clip: true, keepClips: false, skipPasswords: true, dots: true,

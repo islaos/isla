@@ -79,7 +79,9 @@ export function timelineOf(raw) {
     const m = stateAt(raw, at);
     const n = stateAt(nh, at);
     const showing = m.view === 'rest' && (n.view === 'glance' || n.view === 'banner');
-    return { at, state: { ...m, view: showing ? 'notif' : m.view, sub: { ...m.sub, notif: { ...n, view: showing ? n.view : 'rest' } } } };
+    // A pinned pill keeps the expanded form, whatever the pointer does.
+    const form = m.sub.settings.prefs.pin ? 'full' : m.form;
+    return { at, state: { ...m, form, view: showing ? 'notif' : m.view, sub: { ...m.sub, notif: { ...n, view: showing ? n.view : 'rest' } } } };
   });
 }
 

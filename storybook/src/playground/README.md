@@ -4,7 +4,8 @@ One clickable Isla island, built by composing the existing area components and a
 
 ## What it covers
 
-- Closed island: rest pill, media playing, workspace indicator, hover, click opens the hub.
+- Closed island: rest pill, media playing, workspace indicator, click opens the hub. Hover does nothing by default; Settings > Island > On hover set to Expand makes the resting pill open to its full form under the pointer (the pref is read live from the island's own Settings; Pin expanded pill keeps it open).
+- Right click on the pill opens the Home menu at the pointer, as `PillInput.qml` does: Edit glances, Do not disturb, Pin expanded pill, Notifications, Island settings (`pill-menu.js`, from `glances/home/HomeGlance.qml`). Over a notification glance it opens that glance's menu (Reply, Mark as read, Mute, settings, Dismiss). Middle click jumps to Home: a notification glance leaves, the resting pill is already there. The browser's own menu never shows on the island.
 - Hub: every tile opens with the real launch motion (WhatsApp, Slack, Discord, Telegram, Spotify, YT Music, Calendar, Files, Settings). One back button on the desk returns to the hub.
 - Right click on tiles, glances and rows opens one context menu.
 - Launcher: search, calculator (`=`), emoji (`:`), clipboard (`>`), and running a result.

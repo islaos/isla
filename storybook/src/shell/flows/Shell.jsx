@@ -48,7 +48,12 @@ export function restProps(st, act) {
     onPointerEnter: () => act.hover(true),
     onPointerLeave: () => act.hover(false),
     onClick: () => act.open('hub'),
+    // PillInput.qml: a right click lists the glance's actions at the pointer, a middle click jumps to Home. Without handlers the browser's own menu stays out of the way.
+    onContextMenu: (e) => (act.pillMenu ? act.pillMenu(e) : e.preventDefault()),
+    onMouseDown: (e) => e.button === 1 && e.preventDefault(),
+    onAuxClick: (e) => e.button === 1 && act.pillHome?.(e),
     onKeyDown: (e) => {
+      if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) return act.pillMenu?.(e);
       if (e.key === 'Enter' || e.key === ' ') (e.preventDefault(), act.open('hub'));
       if (e.key === '/') (e.preventDefault(), act.open('launcher'));
     },

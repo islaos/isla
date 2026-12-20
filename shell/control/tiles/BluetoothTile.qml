@@ -15,6 +15,7 @@ TileDef {
     glyph: on ? Theme.glyph.bluetooth : Theme.glyph.bluetoothOff
     state: !on ? "Off" : connected > 0 ? connected + " connected" : "On"
     detailLabel: "Bluetooth settings"
+    settingsSection: "bluetooth"
 
     function toggle() {
         if (adapter)

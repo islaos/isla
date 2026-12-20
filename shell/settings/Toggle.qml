@@ -3,8 +3,8 @@ import QtQuick
 import qs.services.state
 import qs.ui.motion
 
-// Gestures mock `.f-toggle`: off, a fill track with a border; on, the
-// accent with the knob in its ink. Space or Enter flips it with keyboard
+// Kit "Toggle": off, a `well` track with a border; on, the accent with
+// the knob in its ink; the knob widens 4 px while held. Space or Enter flips it with keyboard
 // focus; `available: false` ignores input (its row fades it).
 Rectangle {
     id: toggle
@@ -23,7 +23,7 @@ Rectangle {
     implicitWidth: 36
     implicitHeight: 22
     radius: 11
-    color: Theme.fill
+    color: Theme.well
     border.width: 1
     border.color: checked ? Theme.accent : Theme.border
     activeFocusOnTab: available
@@ -46,28 +46,52 @@ Rectangle {
         duration: Theme.reducedMotion ? 0 : 200
     }
 
+    // 0 off to 1 on, and 0 to 4 px of stretch while held (the knob widens
+    // toward where it is heading, its far edge staying put), each its own
+    // tween as in the kit so a press mid slide never jerks the knob.
+    property real slide: checked ? 1 : 0
+    property real stretch: mouse.pressed && available ? 4 : 0
+
+    Behavior on slide {
+        enabled: !Theme.reducedMotion
+
+        NumberAnimation {
+            duration: 200
+            easing.type: Easing.OutCubic
+        }
+    }
+    Behavior on stretch {
+        enabled: !Theme.reducedMotion
+
+        NumberAnimation {
+            duration: 120
+            easing.type: Easing.OutCubic
+        }
+    }
+
     Rectangle {
-        x: toggle.checked ? 17 : 3
+        x: 3 + toggle.slide * (14 - toggle.stretch)
         y: 3
-        width: 16
+        width: 16 + toggle.stretch
         height: 16
         radius: 8
         color: toggle.checked ? Theme.inkOnAccent : Theme.knob
+
+        // The mock's knob shadow (0 1px 2px): a soft dark edge one px low.
+        Rectangle {
+            z: -1
+            y: 1
+            width: parent.width
+            height: parent.height + 1
+            radius: parent.radius + 0.5
+            color: "#33000000"
+        }
 
         Behavior on color {
             enabled: !Theme.reducedMotion
 
             ColorAnimation {
                 duration: 200
-            }
-        }
-
-        Behavior on x {
-            enabled: !Theme.reducedMotion
-
-            NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutCubic
             }
         }
     }
@@ -83,6 +107,8 @@ Rectangle {
     }
 
     MouseArea {
+        id: mouse
+
         anchors.fill: parent
         enabled: toggle.available
         cursorShape: Qt.PointingHandCursor

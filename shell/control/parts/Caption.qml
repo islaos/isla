@@ -1,4 +1,4 @@
-// A section label inside a Control center group ("Output", "App volumes"): 12 bold dim, 16 above (8 when first), 12 in, 8 below.
+// A section label inside a Control center group ("Output", "Apps"): 12 bold dim, 16 above (8 when first), 12 in, 8 below.
 import QtQuick
 import qs.services.state
 

@@ -9,6 +9,8 @@ TileDef {
     glyph: Power.glyph(Power.mode)
     state: Power.name(Power.mode)
     detailLabel: "Power settings"
+    settingsSection: "power"
+    toggleLabel: "Next mode"
 
     function toggle() {
         Power.cycle();

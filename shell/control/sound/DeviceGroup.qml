@@ -81,9 +81,10 @@ Group {
 
     ListRow {
         glyph: group.current ? group.glyphOf(group.current) : (group.input ? Theme.glyph.microphoneOff : Theme.glyph.volumeOff)
+        glyphColor: group.current ? Theme.accent : Theme.ink
         title: group.current ? Audio.name(group.current) : group.input ? "No input" : "No output"
         sub: group.current ? Audio.detail(group.current, group.input) : ""
-        trail: group.open ? Theme.glyph.chevronDown : Theme.glyph.chevronRight
+        trail: group.nodes.length < 2 ? "" : group.open ? Theme.glyph.chevronUp : Theme.glyph.chevronDown
         focused: group.focusIndex === 0
         onClicked: group.open = !group.open
     }

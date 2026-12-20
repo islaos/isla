@@ -1,9 +1,11 @@
+pragma ComponentBehavior: Bound
 // The Settings app's frame: the sidebar, the section's heading, its page scrolling under it, the toast, and the keys that walk them.
 import QtQuick
 import qs.apps.settings.host
 import qs.apps.settings.side
 import qs.control.parts
 import qs.panel.hub
+import qs.services.island
 import qs.services.state
 import qs.ui
 import qs.ui.scroll
@@ -21,9 +23,10 @@ FocusScope {
     required property var pages
 
     readonly property alias keys: keys
+    readonly property alias fadeMask: fade
 
-    function toast(text) {
-        toastItem.show(text);
+    function toast(text, actionLabel, act) {
+        toastItem.show(text, actionLabel, act);
     }
 
     // A new section starts at its top; picked from the sidebar with the
@@ -41,20 +44,6 @@ FocusScope {
             keys.forceActiveFocus();
     }
 
-    function follow(item) {
-        let up = item;
-        while (up && up !== flick.contentItem)
-            up = up.parent;
-        if (!up)
-            return;
-        const top = item.mapToItem(flick.contentItem, 0, 0).y - 12;
-        const bottom = top + item.height + 24;
-        if (top < flick.contentY)
-            flick.contentY = Math.max(0, top);
-        else if (bottom > flick.contentY + flick.height)
-            flick.contentY = Math.min(flick.contentHeight - flick.height, bottom - flick.height);
-    }
-
     focus: true
     Keys.onEscapePressed: SettingsApp.close()
 
@@ -63,7 +52,7 @@ FocusScope {
         enabled: frame.app.shown
 
         function onActiveFocusItemChanged() {
-            frame.follow(frame.Window.window.activeFocusItem);
+            flick.follow(frame.Window.window.activeFocusItem);
         }
     }
 
@@ -71,7 +60,7 @@ FocusScope {
         id: keys
 
         focus: true
-        sections: [keys.group("side", 1 + frame.app.all.length, 1, i => frame.app.pickSide(i))].concat((stage.pageItem?.allSections ?? []).filter(s => s !== undefined))
+        sections: [keys.group("side", 1 + frame.app.all.length, 1, i => frame.app.pickSide(i))].concat((flick.pageItem?.allSections ?? []).filter(s => s !== undefined))
         onEscapePressed: SettingsApp.close()
     }
 
@@ -93,6 +82,7 @@ FocusScope {
             focusIndex: keys.indexIn("side")
             onPicked: id => frame.app.go(id)
             onCloseRequested: SettingsApp.close()
+            onMenuRequested: (id, item, x, y) => sideMenu.popup(id, item, x, y)
         }
     }
 
@@ -103,57 +93,46 @@ FocusScope {
         width: parent.width - x
         height: parent.height
 
-        Reveal {
-            x: 32
+        SectionHeading {
+            x: 28
             y: 24
             width: flick.width
-            height: 32
             shown: frame.app.shown
-            delay: 80
-            fromScale: 0.97
-            transformOrigin: Item.Left
-
-            Text {
-                anchors.fill: parent
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                text: frame.app.current.title
-                textFormat: Text.PlainText
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(24)
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-                Accessible.role: Accessible.Heading
-                Accessible.name: text
-            }
+            title: frame.app.current.title
+            sub: frame.app.current.sub ?? ""
+            reserved: also.visible ? also.width + 12 : 0
         }
 
-        Flickable {
+        FadeMask {
+            id: fade
+
+            x: 28
+            y: 80
+            width: flick.width
+            height: flick.height
+        }
+
+        AlsoInControl {
+            id: also
+
+            anchors.right: flick.right
+            y: 24
+            section: frame.app.current
+            onOpened: page => ControlCenter.open(frame.app.deck, page)
+        }
+
+        SectionScroll {
             id: flick
 
-            x: 32
-            y: 24 + 32 + 20
-            width: Math.min(640, main.width - 64)
+            x: 28
+            y: 80
+            width: Math.min(640, main.width - 56)
             height: main.height - y
-            contentWidth: width
-            contentHeight: stage.implicitHeight + 24
-            boundsBehavior: Flickable.StopAtBounds
-            interactive: contentHeight > height
-            clip: true
-
-            PageStage {
-                id: stage
-
-                width: flick.width
-                pages: frame.pages.map
-                section: frame.app.section
-                shown: frame.app.shown
-            }
-
-            EdgeScroll {
-                edge: main
-            }
+            pages: frame.pages.map
+            section: frame.app.section
+            shown: frame.app.shown
+            edge: main
+            mask: frame.fadeMask
         }
 
         CardToast {
@@ -163,5 +142,12 @@ FocusScope {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 20
         }
+    }
+
+    SideMenu {
+        id: sideMenu
+
+        app: frame.app
+        frame: frame
     }
 }

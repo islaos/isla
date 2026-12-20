@@ -150,8 +150,8 @@ ones a theme gives (`shell/services/theme/derive.js`), so overriding
 |`border`|1 px boundaries of fields and controls|3:1 on `sheet`, `raised`, `input`, `overlay`|
 |`fill`, `fillHover`, `fillPress`|Translucent wells and buttons over any surface|`ink` at 12/17/22% (dark), 7/11/15% (light)|
 |`accent`, `inkOnAccent`|Accent text, glyphs and fills; ink on an accent fill|`accent` held to 4.5:1 on every surface; black or white|
-|`accentTint`, `accentTint2`|Selection tints, badges, remote devices|`accent` at 20/32% (dark), 14/22% (light)|
-|`danger`, `dangerTint`, `inkOnDanger`|Errors|held to 4.5:1|
+|`accentTint`, `accentTint2`|Selection tints, badges, remote devices|`accent` at 20/32% (dark); light: `accentTint` an opaque 10% wash over `overlay`, `accentTint2` 22% alpha|
+|`danger`, `dangerTint`, `inkOnDanger`|Errors|held to 4.5:1; tint 16% alpha (dark), opaque 9% wash over `overlay` (light, as every status tint: success 10%, warning 10%, attention 13%)|
 |`success`, `successFill`, `inkOnSuccess`, `successTint`|Success text; the green fill (Join, live)|held to 4.5:1; `#2ec27e`|
 |`warning`, `warningTint`|Warnings|held to 4.5:1|
 |`attention`, `attentionTint`|Something waits on the user (an agent asking, Coral)|held to 4.5:1; `#fb9769` (dark), `#b8541f` (light)|
@@ -160,6 +160,9 @@ ones a theme gives (`shell/services/theme/derive.js`), so overriding
 |`shadow`, `restShadow`|The island's shadow open and at rest|black 55% and none (dark); ink-tinted 18% and 16% (light)|
 |`knob`|A switch's knob|`ink` (dark), white (light)|
 |`bubbleOut`|WhatsApp's outgoing bubble, opaque|`accent` 30% (dark) or 20% (light) into `sheet`|
+|`chip`, `chipEdge`|A chip, keycap, field or secondary button face, and its hairline|dark: `fill`, no edge; light: opaque `overlay` with a `line` edge|
+|`well`|The recessed track of a segmented control or switch|dark: `fill`; light: opaque `raised`|
+|`mention`|An @mention highlight|dark: `warningTint`; light: `warning` 8% over `overlay`|
 
 Text targets on mid-tone ladders (a palette's own surfaces) shrink to what
 white or black can reach there, never below AA.

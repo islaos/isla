@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Displays section's monitors group: per monitor its resolution, scale (100%, 125%, 150%) and refresh rate, then "Changes apply for this session" with Keep and the seconds left before they go back.
 import QtQuick
 import qs.control.display
+import qs.control.display.monitor
 import qs.control.parts
 import qs.services.display
 import qs.services.monitors

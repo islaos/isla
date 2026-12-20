@@ -17,6 +17,7 @@ TileDef {
     glyph: Theme.glyph.coffee
     state: on ? Words.awakeState(left.minutes) : "Off"
     detailLabel: "Power settings"
+    settingsSection: "power"
 
     function toggle() {
         KeepAwake.toggle();

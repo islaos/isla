@@ -25,13 +25,48 @@ Rectangle {
 
     signal picked(string id)
     signal closeRequested
+    // A section's right click: its id, the item and the pointer in it.
+    signal menuRequested(string id, Item item, real x, real y)
 
     radius: 16
     color: Theme.raised
 
+    // The title row stays put while the sections scroll under it, so Close
+    // is always one click away on a short monitor.
+    Item {
+        id: titleRow
+
+        x: 8
+        y: 8
+        width: parent.width - 16
+        height: 40
+
+        RoundButton {
+            x: 4
+            anchors.verticalCenter: parent.verticalCenter
+            glyph: Theme.glyph.close
+            label: "Close"
+            focused: side.focusIndex === 0
+            onClicked: side.closeRequested()
+        }
+
+        Text {
+            x: 44
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Settings"
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(15)
+            font.weight: Font.Bold
+            color: Theme.ink
+            renderType: Theme.textRendering
+        }
+    }
+
     Flickable {
-        anchors.fill: parent
-        anchors.margins: 8
+        x: 8
+        y: 48
+        width: parent.width - 16
+        height: parent.height - 56
         contentWidth: width
         contentHeight: column.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
@@ -42,31 +77,6 @@ Rectangle {
             id: column
 
             width: parent.width
-
-            Item {
-                width: parent.width
-                height: 40
-
-                RoundButton {
-                    x: 4
-                    anchors.verticalCenter: parent.verticalCenter
-                    glyph: Theme.glyph.close
-                    label: "Close"
-                    focused: side.focusIndex === 0
-                    onClicked: side.closeRequested()
-                }
-
-                Text {
-                    x: 44
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "Settings"
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(15)
-                    font.weight: Font.Bold
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-            }
 
             Repeater {
                 model: side.groups
@@ -94,6 +104,8 @@ Rectangle {
                         model: group.modelData.items
 
                         delegate: SideItem {
+                            id: row
+
                             required property var modelData
 
                             glyph: Theme.glyph[modelData.glyph] ?? ""
@@ -102,6 +114,7 @@ Rectangle {
                             marked: modelData.id === "features" && Guide.hasNew
                             focused: side.focusIndex > 0 && side.flat[side.focusIndex - 1]?.id === modelData.id
                             onClicked: side.picked(modelData.id)
+                            onContextRequested: (x, y) => side.menuRequested(row.modelData.id, row, x, y)
                         }
                     }
                 }

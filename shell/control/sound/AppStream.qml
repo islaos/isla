@@ -5,12 +5,12 @@ import qs.services.audio
 import qs.services.state
 import qs.ui
 
-// HANDOFF "App volumes": the app icon 24 (Isla icon theme, tile style),
-// the name 64 wide 13, the slider, the value; under it, from x 48, the
-// routing chip, 4 above the next app. Where the app plays is the output
-// its link group leads to (Audio.targetOf; PwNodeLinkTracker only follows
-// links into a playback stream); before it links, the default output.
-// Keyboard stops: the slider (`focusIndex` 0), the chip (1).
+// The concept's Sound page app: the icon and name with the routing chip on
+// the right (6 above, 28 tall), then the volume slider row (the `volumeMedium`
+// glyph, the slider, the value). Where the app plays is the output its link
+// group leads to (Audio.targetOf; PwNodeLinkTracker only follows links into a
+// playback stream); before it links, the default output. Keyboard stops: the
+// slider (`focusIndex` 0), the chip (1).
 Item {
     id: app
 
@@ -29,11 +29,11 @@ Item {
     }
 
     width: parent ? parent.width : 0
-    implicitHeight: 48 + 28 + 4
+    implicitHeight: 34 + slider.implicitHeight
 
     Artwork {
         x: 12
-        y: 12
+        y: 8
         size: 24
         icon: true
         source: Audio.appIcon(app.stream)
@@ -41,56 +41,44 @@ Item {
 
     Text {
         x: 48
-        y: 0
-        width: 64
-        height: 48
+        y: 6
+        width: chip.x - x - 8
+        height: 28
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
         text: Audio.appName(app.stream)
         font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
+        font.pixelSize: Theme.fs(14)
+        font.weight: Font.Bold
         color: Theme.ink
         renderType: Theme.textRendering
     }
 
-    Slider {
-        id: slider
-
-        x: 48 + 64 + 12 - 8
-        y: 12
-        width: percent.x - 12 + 8 - x
-        value: app.level
-        label: Audio.appName(app.stream) + " volume"
-        focused: app.focusIndex === 0
-        onMoved: v => {
-            if (app.stream.audio)
-                app.stream.audio.volume = v;
-        }
-    }
-
-    Text {
-        id: percent
-
-        anchors.right: parent.right
-        anchors.rightMargin: 12
-        width: 48
-        height: 48
-        horizontalAlignment: Text.AlignRight
-        verticalAlignment: Text.AlignVCenter
-        text: Math.round(app.level * 100) + "%"
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(12)
-        font.features: { "tnum": 1 }
-        color: Theme.inkDim
-        renderType: Theme.textRendering
-    }
-
     RouteChip {
-        x: 48
-        y: 48
+        id: chip
+
+        x: app.width - width - 12
+        y: 6
         device: Audio.name(app.target)
         moved: app.target !== null && app.target !== Audio.output
         focused: app.focusIndex === 1
         onClicked: app.cycle()
+    }
+
+    SliderRow {
+        id: slider
+
+        y: 34
+        pressable: false
+        glyph: Theme.glyph.volumeMedium
+        buttonLabel: "Volume"
+        sliderLabel: Audio.appName(app.stream) + " volume"
+        value: app.level
+        valueText: Math.round(app.level * 100) + "%"
+        focusedPart: app.focusIndex === 0 ? "slider" : ""
+        onMoved: v => {
+            if (app.stream.audio)
+                app.stream.audio.volume = v;
+        }
     }
 }

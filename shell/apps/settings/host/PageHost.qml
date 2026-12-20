@@ -58,8 +58,8 @@ QtObject {
         SettingsApp.dismiss();
     }
 
-    function toast(text) {
-        app.toast(text);
+    function toast(text, actionLabel, act) {
+        app.toast(text, actionLabel, act);
     }
 
     // The VPN card on this island, the app closed under it.

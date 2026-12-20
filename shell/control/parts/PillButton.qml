@@ -20,6 +20,8 @@ Rectangle {
     property bool small: false
     property bool primary: false
     property bool danger: false
+    // No face until hover (the concept's quiet variant).
+    property bool quiet: false
     readonly property bool solid: primary || danger
     readonly property color face: danger ? Theme.danger : Theme.accent
     property bool focused: false
@@ -37,7 +39,7 @@ Rectangle {
     implicitHeight: small ? 32 : 36
     radius: height / 2
     opacity: available ? 1 : 0.34
-    color: !solid ? Theme.fill : mouse.hot && !mouse.pressed ? Theme.mix(face, Theme.ink, 0.14) : face
+    color: quiet ? "transparent" : !solid ? Theme.fill : mouse.hot && !mouse.pressed ? Theme.mix(face, Theme.ink, 0.14) : face
 
     Behavior on color {
         enabled: button.solid && !Theme.reducedMotion
@@ -55,13 +57,13 @@ Rectangle {
     HoverFill {
         radius: button.radius
         color: Theme.fillHover
-        under: Theme.fill
+        under: button.quiet ? "transparent" : Theme.fill
         on: !button.solid && mouse.hot && !mouse.pressed
     }
     HoverFill {
         radius: button.radius
         color: Theme.fillPress
-        under: button.solid ? "transparent" : Theme.fill
+        under: button.solid || button.quiet ? "transparent" : Theme.fill
         on: mouse.pressed
         instant: true
     }

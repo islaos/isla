@@ -3,9 +3,10 @@ import QtQuick
 import qs.services.state
 
 // Shared by FastScroll (Spotify's springing lists) and EdgeScroll (any
-// Flickable). Invisible at rest; the pointer on the strip, or a drag,
-// fades in a 6 px `fill` track and the thumb (radius 3, at least 32 tall,
-// `inkFaint`, `inkDim` while dragged), and they fade out once it leaves.
+// Flickable). At rest only the thumb shows, a faint hint at 45%; the
+// pointer on the strip, or a drag, fades in a 6 px `fill` track and brings
+// the thumb to full (radius 3, at least 32 tall, `inkFaint`, `inkDim`
+// while dragged), and they fade back once it leaves (storybook scrollbar.css).
 // The thumb is Isla.Scroll's ScrollThumb (ScrollKit): it follows
 // `source`'s `sourceProperty` over `range` in C++, so scrolling runs no
 // binding here. Pressing the track or dragging the thumb emits
@@ -35,16 +36,6 @@ Item {
     }
 
     width: 16
-    opacity: hot ? 1 : 0
-
-    Behavior on opacity {
-        enabled: !Theme.reducedMotion
-
-        NumberAnimation {
-            duration: rail.hot ? 120 : 300
-            easing.type: Easing.OutCubic
-        }
-    }
 
     Component.onCompleted: {
         _thumb = ScrollKit.thumb(rail, {
@@ -64,6 +55,16 @@ Item {
         height: parent.height
         radius: 3
         color: Theme.fill
+        opacity: rail.hot ? 1 : 0
+
+        Behavior on opacity {
+            enabled: !Theme.reducedMotion
+
+            NumberAnimation {
+                duration: rail.hot ? 120 : 300
+                easing.type: Easing.OutCubic
+            }
+        }
     }
 
     Rectangle {
@@ -72,6 +73,17 @@ Item {
         anchors.fill: parent
         radius: 3
         color: rail.dragging ? Theme.inkDim : Theme.inkFaint
+        // At rest a faint hint of the position (scrollbar.css: 45%).
+        opacity: rail.hot ? 1 : 0.45
+
+        Behavior on opacity {
+            enabled: !Theme.reducedMotion
+
+            NumberAnimation {
+                duration: 140
+                easing.type: Easing.OutCubic
+            }
+        }
 
         Behavior on color {
             ColorAnimation {

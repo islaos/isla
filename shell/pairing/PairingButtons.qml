@@ -2,7 +2,7 @@
 import QtQuick
 import qs.control.parts
 
-// HANDOFF "Slice 3": quiet Decline and primary Accept, equal width, 8
+// HANDOFF "Slice 3": quiet Decline and primary Accept (Pair beside a code), equal width, 8
 // apart; a display card has a single Cancel across. Accept fades while it
 // cannot accept (an entry not full yet). `focusIndex` is the keyboard's stop:
 // 0 the first button, 1 Accept, -1 none. Presses before the card arms
@@ -12,6 +12,7 @@ Row {
 
     property bool display: false
     property bool canAccept: true
+    property string acceptText: "Accept"
     property int focusIndex: -1
 
     signal declined
@@ -22,13 +23,14 @@ Row {
     PillButton {
         width: buttons.display ? buttons.width : (buttons.width - 8) / 2
         text: buttons.display ? "Cancel" : "Decline"
+        quiet: !buttons.display
         focused: buttons.focusIndex === 0
         onClicked: buttons.declined()
     }
     PillButton {
         width: (buttons.width - 8) / 2
         visible: !buttons.display
-        text: "Accept"
+        text: buttons.acceptText
         primary: true
         available: buttons.canAccept
         focused: buttons.focusIndex === 1

@@ -1,5 +1,7 @@
 // A right-click menu drawn inside the island, with one submenu level: the Desk's menus, the web apps' page menu.
 import QtQuick
+import qs.services.state
+import qs.ui.menu
 
 // A menu drawn inside the pill (the Desk's right click, sort and more, a
 // web app's page menu): a native popup would be another surface under the
@@ -18,6 +20,14 @@ Item {
     property real zoom: 1
 
     signal closed
+
+    MenuKeys {
+        id: keys
+
+        menu: menu
+        main: main
+        sub: sub
+    }
 
     // Shows `list` with its top-left corner at (px, py) in the host. One
     // that would overflow the bottom opens upward from the pointer instead
@@ -86,41 +96,6 @@ Item {
             item.action();
     }
 
-    // True while the keyboard is on a submenu row.
-    function inSub() {
-        return subFor >= 0 && sub.current >= 0;
-    }
-
-    // Escape: closes the submenu first, then the menu.
-    function back() {
-        if (subFor >= 0)
-            closeSub();
-        else
-            close();
-    }
-
-    // Right: opens the current main row's submenu on its first row.
-    function enterSub() {
-        if (!inSub() && main.current >= 0 && items[main.current].sub) {
-            openSub(main.current);
-            sub.step(1);
-        }
-    }
-
-    // Left: back from the submenu to the main panel.
-    function leaveSub() {
-        if (inSub()) {
-            sub.current = -1;
-            closeSub();
-        }
-    }
-
-    // Return, Enter or Space: triggers the panel's current row.
-    function activate(panel) {
-        if (panel.current >= 0)
-            trigger(panel, panel.current);
-    }
-
     anchors.fill: parent
     visible: opacity > 0
     opacity: open ? 1 : 0
@@ -128,7 +103,7 @@ Item {
 
     Behavior on opacity {
         NumberAnimation {
-            duration: menu.open ? 120 : 80
+            duration: Theme.reducedMotion ? 0 : menu.open ? 120 : 80
             easing.type: Easing.OutCubic
         }
     }
@@ -146,39 +121,13 @@ Item {
 
         anchors.fill: parent
 
-        Keys.onPressed: event => {
-            const panel = menu.inSub() ? sub : main;
-            switch (event.key) {
-            case Qt.Key_Escape:
-                menu.back();
-                break;
-            case Qt.Key_Up:
-                panel.step(-1);
-                break;
-            case Qt.Key_Down:
-                panel.step(1);
-                break;
-            case Qt.Key_Right:
-                menu.enterSub();
-                break;
-            case Qt.Key_Left:
-                menu.leaveSub();
-                break;
-            case Qt.Key_Return:
-            case Qt.Key_Enter:
-            case Qt.Key_Space:
-                menu.activate(panel);
-                break;
-            default:
-                return;
-            }
-            event.accepted = true;
-        }
+        Keys.onPressed: event => event.accepted = keys.handle(event)
 
-        MenuPanel {
+        PopPanel {
             id: main
 
             zoom: menu.zoom
+            shown: menu.open
             width: main.px(menu.panelWidth)
             items: menu.items
             // Moving along an open submenu's row keeps its rows and selection.
@@ -189,10 +138,11 @@ Item {
             onTriggered: i => menu.trigger(main, i)
         }
 
-        MenuPanel {
+        PopPanel {
             id: sub
 
             zoom: menu.zoom
+            shown: menu.open
             width: sub.px(menu.panelWidth)
             visible: menu.subFor >= 0 && items.length > 0
             onTriggered: i => menu.trigger(sub, i)

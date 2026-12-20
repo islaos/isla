@@ -56,8 +56,8 @@ Activity {
         go(all[(i + dir + all.length) % all.length].id);
     }
 
-    function toast(text) {
-        frame?.toast(text);
+    function toast(text, actionLabel, act) {
+        frame?.toast(text, actionLabel, act);
     }
 
     name: "settingsApp"

@@ -14,6 +14,7 @@ TileDef {
     glyph: Theme.glyph.themeLightDark
     state: on ? "On" : "Off"
     detailLabel: "Wallpaper and theme"
+    settingsSection: "appearance"
 
     function toggle() {
         ThemePalette.pickAppearance(Theme.dark ? "light" : "dark");

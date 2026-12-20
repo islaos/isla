@@ -5,7 +5,7 @@
 // Every token a theme has, in the order docs/themes.md lists them. A theme
 // gives `sheet` and `ink` at least; every other token is derived here from
 // the ones it gives, so overriding `sheet` alone moves the whole ladder.
-var names = ["rest", "sheet", "raised", "raisedHigh", "overlay", "hover", "selected", "input", "ink", "inkDim", "inkFaint", "inkDisabled", "line", "border", "fill", "fillHover", "fillPress", "accent", "inkOnAccent", "accentTint", "accentTint2", "danger", "dangerTint", "inkOnDanger", "success", "successFill", "inkOnSuccess", "successTint", "warning", "warningTint", "attention", "attentionTint", "tip", "tipInk", "scrim", "shadow", "restShadow", "knob", "bubbleOut"];
+var names = ["rest", "sheet", "raised", "raisedHigh", "overlay", "hover", "selected", "input", "ink", "inkDim", "inkFaint", "inkDisabled", "line", "border", "fill", "fillHover", "fillPress", "accent", "inkOnAccent", "accentTint", "accentTint2", "danger", "dangerTint", "inkOnDanger", "success", "successFill", "inkOnSuccess", "successTint", "warning", "warningTint", "attention", "attentionTint", "tip", "tipInk", "scrim", "shadow", "restShadow", "knob", "bubbleOut", "chip", "chipEdge", "well", "mention"];
 
 // Contrast targets per text role (WCAG ratios over every surface text
 // sits on): AA is 4.5 for body text, 3 for UI boundaries. Disabled text is
@@ -139,6 +139,30 @@ function extras(t, s, ink, accent, dark) {
     return o;
 }
 
+// The faces a chip, field or segmented well sit on, and the semantic tint
+// washes. Dark keeps the translucent fills and tints. Light turns them
+// opaque: `fill` (ink at 7 to 12%) reads as a grey smear there, and a 12 to
+// 20% alpha of a status hue turns to mud on `raised` and drops its own ink
+// under 4.5:1, so the chip is `overlay` with a `line` hairline, the well is
+// `raised`, and each tint is a wash of the hue over `overlay`.
+function faces(t, s, out, dark) {
+    const wash = (hue, pct) => C.mix(s.overlay, out[hue], pct);
+    const o = {
+        chip: dark ? out.fill : s.overlay,
+        chipEdge: dark ? C.rgba(0, 0, 0, 0) : out.line,
+        well: dark ? out.fill : s.raised,
+        mention: dark ? out.warningTint : wash("warning", 0.08)
+    };
+    if (!dark)
+        for (const [tint, hue, pct] of [["accentTint", "accent", 0.1], ["dangerTint", "danger", 0.09], ["successTint", "success", 0.1], ["warningTint", "warning", 0.1], ["attentionTint", "attention", 0.13]])
+            if (!t[tint])
+                o[tint] = wash(hue, pct);
+    for (const name of ["chip", "chipEdge", "well", "mention"])
+        if (t[name])
+            o[name] = t[name];
+    return o;
+}
+
 // The full token set (color objects) for `variant` ("dark" or "light")
 // from `given` (color objects by token name, `sheet` and `ink` required).
 // `fix` false keeps every given text and status color exactly as given
@@ -158,5 +182,5 @@ function derive(variant, given, ladder, fix) {
         out[name] = ink[name];
     out.accent = accent;
     out.inkOnAccent = C.inkOn(accent, given.inkOnAccent);
-    return out;
+    return Object.assign(out, faces(given, s, out, dark));
 }

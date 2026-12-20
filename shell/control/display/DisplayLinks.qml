@@ -52,7 +52,7 @@ Group {
     }
 
     ListRow {
-        glyph: Theme.glyph.image
+        glyph: Theme.glyph.palette
         title: "Wallpaper and theme"
         sub: group.wallpaperLine
         trail: Theme.glyph.chevronRight

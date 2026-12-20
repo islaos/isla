@@ -14,6 +14,7 @@ TileDef {
     glyph: Theme.glyph.sunThermometer
     state: NightLight.tileState
     detailLabel: "Display settings"
+    settingsSection: "displays"
 
     function toggle() {
         NightLight.toggle();

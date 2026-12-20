@@ -20,6 +20,8 @@ Item {
     property bool marked: false
 
     signal clicked
+    // A right click, at the pointer in this item's own coordinates.
+    signal contextRequested(real x, real y)
 
     width: parent ? parent.width : 0
     height: 32
@@ -86,6 +88,7 @@ Item {
 
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: item.clicked()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.button === Qt.RightButton ? item.contextRequested(mouse.x, mouse.y) : item.clicked()
     }
 }

@@ -1,0 +1,72 @@
+// The Island page's "Glances" group: monitors, the glances' order (Edit), the track peek, Spotify and Slack.
+import QtQuick
+import qs.services.state
+import qs.settings
+import qs.ui
+
+// Edit closes the app and opens the chips row on the pill
+// (`editRequested`). Off, Isla's Spotify neither polls nor shows (media
+// keys go to the MPRIS player); Slack off keeps its own look while the pill
+// count, banner replies and huddles stay (SlackSources).
+SettingsCard {
+    id: group
+
+    signal editRequested
+
+    function set(key, value) {
+        IslaState.setIslandPref(key, value);
+    }
+
+    label: "Glances"
+
+    SettingRow {
+        title: "Glances on monitors"
+
+        Segmented {
+            label: "Glances on monitors"
+            options: [["monitor", "Each its own"], ["sync", "Synced"]]
+            current: IslaState.sync
+            onPicked: value => group.set("sync", value)
+        }
+    }
+    SettingRow {
+        title: "Which glances show"
+        sub: "Order, and which ones show in the pill; holding the pill also edits"
+
+        Chip {
+            interactive: true
+            glyph: String.fromCodePoint(0xF03EB)
+            text: "Edit"
+            onClicked: group.editRequested()
+        }
+    }
+    SettingRow {
+        title: "Peek at the track on song change"
+
+        Toggle {
+            label: "Peek at the track on song change"
+            checked: IslaState.trackPeek
+            onToggled: value => group.set("trackPeek", value)
+        }
+    }
+    SettingRow {
+        title: "Spotify"
+        sub: "Show what plays, with its controls"
+
+        Toggle {
+            label: "Spotify"
+            checked: IslaState.spotifyEnabled
+            onToggled: value => group.set("spotifyEnabled", value)
+        }
+    }
+    SettingRow {
+        title: "Slack in Isla's look"
+        sub: "Messages arrive as Isla notifications"
+
+        Toggle {
+            label: "Slack in Isla's look"
+            checked: IslaState.slackRestyle
+            onToggled: value => group.set("slackRestyle", value)
+        }
+    }
+}

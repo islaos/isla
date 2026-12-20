@@ -105,6 +105,9 @@ Rectangle {
             visible: input.activeFocus
         }
 
+        Accessible.name: "Pairing code"
+        Accessible.role: Accessible.EditableText
+
         Keys.onPressed: event => field.pressed(event)
 
         Text {

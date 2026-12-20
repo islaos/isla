@@ -5,8 +5,8 @@ import qs.services.state
 import qs.ui
 import qs.ui.motion
 
-// HANDOFF "App volumes": 28 high, padding 0 12, radius 14, `fill`; a 14 px
-// `speaker`, the device's name 12 dim, `swapHorizontal` 14, 8 apart.
+// The concept's RouteChip: 28 high, padding 0 10, radius 14, `fill`; a 14 px
+// `speaker` and the device's name 12 dim, 6 apart.
 // Playing somewhere other than the default output (`moved`) it takes the
 // accent tint with accent text. Hover moves the fill one step.
 Rectangle {
@@ -18,7 +18,7 @@ Rectangle {
 
     signal clicked
 
-    implicitWidth: row.implicitWidth + 24
+    implicitWidth: row.implicitWidth + 20
     implicitHeight: 28
     radius: 14
     // The chip's own fill changes at once; hover and press are overlays
@@ -51,7 +51,7 @@ Rectangle {
         id: row
 
         anchors.centerIn: parent
-        spacing: 8
+        spacing: 6
 
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
@@ -68,12 +68,6 @@ Rectangle {
             font.pixelSize: Theme.fs(12)
             color: chip.moved ? Theme.accent : Theme.inkDim
             renderType: Theme.textRendering
-        }
-        Glyph {
-            anchors.verticalCenter: parent.verticalCenter
-            size: 14
-            color: chip.moved ? Theme.accent : Theme.inkDim
-            text: Theme.glyph.swapHorizontal
         }
     }
 

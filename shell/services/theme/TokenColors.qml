@@ -44,4 +44,8 @@ QtObject {
     property color restShadow
     property color knob
     property color bubbleOut
+    property color chip
+    property color chipEdge
+    property color well
+    property color mention
 }

@@ -26,6 +26,23 @@ ControlPage {
         IslaState.setIslandPref(key, value);
     }
 
+    // Clear history waits out the toast's Undo (5 s), then wipes; leaving the
+    // page or closing the app wipes at once, so a clear is never dropped.
+    function clearLater() {
+        wipe.restart();
+        view.toast("Clipboard history cleared", "Undo", () => wipe.stop());
+    }
+
+    Timer {
+        id: wipe
+
+        interval: 5000
+        onTriggered: Clipboard.clearAll()
+    }
+
+    Component.onDestruction: if (wipe.running)
+        Clipboard.clearAll()
+
     Group {
         shown: page.shown
         delay: 80
@@ -78,10 +95,7 @@ ControlPage {
                 danger: true
                 text: "Clear"
                 focused: page.view.keys.indexIn("clip") === 2
-                onClicked: {
-                    Clipboard.clearAll();
-                    page.view.toast("Clipboard history cleared");
-                }
+                onClicked: page.clearLater()
             }
         }
     }

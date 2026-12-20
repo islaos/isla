@@ -99,11 +99,18 @@ ControlPage {
             label: "Looking up the city"
         }
 
-        ErrorLine {
+        LoadingBar {
             x: 12
             width: parent.width - 24
-            visible: page.mode === "manual" && Places.error !== ""
-            text: Places.error
+            visible: page.mode === "auto" && Weather.place === "" && !Weather.manual
+            label: "Finding your place"
+        }
+
+        RetryLine {
+            x: 12
+            width: parent.width - 24
+            text: page.mode === "manual" ? Places.error : ""
+            onRetried: Places.search(city.text !== "" ? city.text : Weather.place)
         }
 
         Repeater {

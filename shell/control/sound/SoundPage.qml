@@ -77,7 +77,7 @@ ControlPage {
         delay: 160
 
         Caption {
-            text: "App volumes"
+            text: "Apps"
         }
 
         Repeater {

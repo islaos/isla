@@ -8,6 +8,7 @@ import qs.control
 import qs.control.display
 import qs.control.parts
 import qs.control.states
+import qs.services.clipboard
 import qs.services.state
 import "about.js" as About
 
@@ -18,16 +19,32 @@ ControlPage {
     id: page
 
     property var rows: []
+    property bool failed: false
+
+    // The versions as text, one "Title: line" each, for a bug report.
+    function asText() {
+        return rows.map(r => r.title + ": " + r.sub).join("\n");
+    }
+
+    function reload() {
+        failed = false;
+        rows = [];
+        facts.running = true;
+    }
 
     onShownChanged: if (shown)
-        facts.running = true
+        reload()
 
     Process {
         id: facts
 
         command: ["sh", Quickshell.shellPath("apps/settings/pages/about/facts.sh"), Quickshell.shellPath("")]
+        onExited: code => page.failed = code !== 0
         stdout: StdioCollector {
-            onStreamFinished: page.rows = About.rows(About.read(text), Date.now(), d => Qt.formatDate(d, Qt.locale().dateFormat(Locale.ShortFormat)))
+            onStreamFinished: if (text.trim() !== "")
+                page.rows = About.rows(About.read(text), Date.now(), d => Qt.formatDate(d, Qt.locale().dateFormat(Locale.ShortFormat)))
+            else
+                page.failed = true
         }
     }
 
@@ -35,11 +52,45 @@ ControlPage {
         shown: page.shown
         delay: 80
 
+        Item {
+            width: parent.width
+            height: 32
+
+            Text {
+                x: 12
+                height: 32
+                verticalAlignment: Text.AlignVCenter
+                text: "Versions"
+                font.family: Theme.font
+                font.pixelSize: Theme.fs(12)
+                font.weight: Font.Bold
+                color: Theme.inkDim
+                renderType: Theme.textRendering
+            }
+
+            PillButton {
+                anchors.right: parent.right
+                anchors.rightMargin: 4
+                visible: page.rows.length > 0
+                small: true
+                glyph: Theme.glyph.copy
+                text: "Copy all"
+                onClicked: Clipboard.copyText(page.asText(), () => page.view.toast("Versions copied"))
+            }
+        }
+
         LoadingBar {
             x: 12
             width: parent.width - 24
-            visible: page.rows.length === 0
+            visible: page.rows.length === 0 && !page.failed
             label: "Reading the versions"
+        }
+
+        RetryLine {
+            x: 12
+            width: parent.width - 24
+            text: page.failed && page.rows.length === 0 ? "The versions did not load. Check the shell's log, then retry." : ""
+            onRetried: page.reload()
         }
 
         Repeater {

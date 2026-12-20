@@ -130,10 +130,10 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Control center|the screen with the quick toggles and the system pages (Super+C); its head says "Super+C"|
 |Wi-Fi, Bluetooth, Do not disturb, Night light, VPN, Dark mode|the tiles; their state lines are "On", "Off", the network's name, "2 connected", the VPN's country, "Connecting", "Turning off"|
-|Sound, Output, Input, App volumes|the Sound page and its groups|
+|Sound, Output, Input, Apps|the Sound page and its groups|
 |Mute, Unmute, Muted|a volume row's button and value|
 |Sound plays on {device}|the toast after choosing an output|
-|Apps that play sound show here.|App volumes with no app playing|
+|Apps that play sound show here.|Apps with no app playing|
 |Plays on {device}, move to the next output|an app's routing chip, for screen readers|
 |Microphone muted|the microphone OSD while muted, with the device's name|
 |No output, No input, No microphone, Virtual device|missing devices, and a null device's line|
@@ -158,12 +158,12 @@ not "Pin Expanded Pill"), except the product names.
 |Turn on Bluetooth to use {devices}.; Turn on Bluetooth to use your devices.; No Bluetooth adapter was found.; Devices you pair show here.; Scan to find devices in pairing mode.|the Bluetooth page's empty lines: off (naming the paired devices), no adapter, no paired device, not scanning|
 |{device} and {device}; {device}, {device} and {n} more|a list of device names in a sentence: at most two names|
 |A Bluetooth device|a device whose name is empty once made safe to show|
-|Pair with {device}?, Accept, Decline, Declines by itself in 30 s.|the pairing card; Accept pairs, Decline, Esc, a click outside and the timeout refuse|
+|Pair with {device}?, Accept, Pair, Decline, Declines by itself in {n} s.|the pairing card (a live countdown, with a 2 px line draining under it); Pair (beside a code to compare) or Accept pairs, Decline, Esc, a click outside and the timeout refuse|
 |Click the card to answer with the keyboard.|the pairing card's foot when a device started the request: the card takes the keyboard only once clicked|
 |Check that it shows the same code. If you did not start this, decline.|the pairing card comparing a code|
-|It asks to pair without a code.; Allow {device} to connect?; It asks to use {service}. If you did not expect this, decline.|the pairing card for a pairing with no code, and for a device that is not trusted asking for a profile (audio, calls, media controls, keyboard and mouse input, file transfer, your contacts, your messages, network sharing, a Bluetooth service)|
-|Type the PIN {device} shows.; Type the 6 digit code {device} shows.; PIN; Code|the pairing card asking for a PIN or a passkey, and its field|
-|Pair with {device}, Type this code on {device}, then press Enter on it., Type this PIN on {device}, then press Enter on it., Cancel, Cancels by itself in 30 s.|the pairing card showing a code to type on the device|
+|It asks to pair without a code.; Allow {device} to connect?; It asks to use {service}.|the pairing card for a pairing with no code, and for a device that is not trusted asking for a profile (audio, calls, media controls, keyboard and mouse input, file transfer, your contacts, your messages, network sharing, a Bluetooth service)|
+|Type the PIN {device} shows.; Type the 6 digit code {device} shows.; PIN; 6 digits; Pairing code|the pairing card asking for a PIN or a passkey, and its field (placeholder, spoken label)|
+|Pair with {device}, Type this code on {device}, then press Enter on it., Type this PIN on {device}, then press Enter on it., Cancel, Cancels by itself in {n} s.|the pairing card showing a code to type on the device|
 |Power, Power mode, Power saver, Balanced, Performance|the Power page and the Power mode tile; the tile is on while not Balanced|
 |Lower clocks and quieter fans.; The default for daily work.; Full clocks for games and builds. The GPU stays awake.; Held at {mode} by {app}.; Held at {mode} by {app} while {game} runs.|the line under the mode buttons; Isla's own hold reads "Game mode"|
 |Keep awake, For, 30 min, 1 h, 2 h, Until I turn it off|the idle inhibitor (not Caffeine) and its durations|

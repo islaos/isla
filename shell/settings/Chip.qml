@@ -3,7 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 
-// Gestures mock `.f-set-chip` / `.f-mod-chip`: 28 tall, padding 0 10,
+// Storybook Chip (settings and kit): 28 tall, padding 0 10,
 // radius 14, 12 px, 5 between glyph and text. `place` > 0 swaps the
 // glyph for a 16 px accent disc with the number (its place in an ordered
 // choice). `interactive` makes it a focusable button (Space or Enter).
@@ -22,7 +22,7 @@ Rectangle {
     implicitWidth: content.implicitWidth + 20
     implicitHeight: 28
     radius: 14
-    color: on ? Theme.accentTint : mouse.containsMouse ? Theme.fillHover : Theme.fill
+    color: on ? Theme.accentTint : mouse.containsMouse ? Theme.fillHover : Theme.chip
     activeFocusOnTab: interactive
 
     Accessible.role: interactive ? Accessible.CheckBox : Accessible.StaticText
@@ -33,6 +33,15 @@ Rectangle {
     Keys.onSpacePressed: clicked()
     Keys.onReturnPressed: clicked()
     Keys.onEnterPressed: clicked()
+
+    // The light theme's hairline (clear in dark).
+    Rectangle {
+        anchors.fill: parent
+        radius: chip.radius
+        color: "transparent"
+        border.width: 1
+        border.color: Theme.chipEdge
+    }
 
     Rectangle {
         anchors.fill: parent

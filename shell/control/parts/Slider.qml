@@ -54,6 +54,17 @@ Item {
         height: 16
         radius: 8
         color: Theme.ink
+        // The mock grows the thumb to 1.25 while it is held.
+        scale: drag.pressed ? 1.25 : 1
+
+        Behavior on scale {
+            enabled: !Theme.reducedMotion
+
+            NumberAnimation {
+                duration: 120
+                easing.type: Easing.OutCubic
+            }
+        }
     }
 
     Ring {

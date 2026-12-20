@@ -6,24 +6,23 @@
 // kinds show a code to type on the device and only offer Cancel.
 function copy(kind, name, service) {
     const pair = "Pair with " + name + "?";
-    const tail = " If you did not start this, decline.";
     switch (kind) {
     case "confirm":
-        return card(pair, "Check that it shows the same code." + tail, true, 0);
+        return card(pair, "Check that it shows the same code. If you did not start this, decline.", true, 0);
     case "authorize":
-        return card(pair, "It asks to pair without a code." + tail, false, 0);
+        return card(pair, "It asks to pair without a code.", false, 0);
     case "service":
-        return card("Allow " + name + " to connect?", "It asks to use " + service + ". If you did not expect this, decline.", false, 0);
+        return card("Allow " + name + " to connect?", "It asks to use " + service + ".", false, 0);
     case "pinCode":
-        return card(pair, "Type the PIN " + name + " shows." + tail, false, 16);
+        return card(pair, "Type the PIN " + name + " shows.", false, 16);
     case "passkey":
-        return card(pair, "Type the 6 digit code " + name + " shows." + tail, false, 6);
+        return card(pair, "Type the 6 digit code " + name + " shows.", false, 6);
     case "displayPasskey":
         return shown("Pair with " + name, "Type this code on " + name + ", then press Enter on it.");
     case "displayPinCode":
         return shown("Pair with " + name, "Type this PIN on " + name + ", then press Enter on it.");
     }
-    return card(pair, "If you did not start this, decline.", false, 0);
+    return card(pair, "It asks to pair.", false, 0);
 }
 
 function card(title, text, code, entry) {
@@ -33,7 +32,8 @@ function card(title, text, code, entry) {
         code: code,
         entry: entry,
         display: false,
-        foot: "Declines by itself in 30 s."
+        accept: code ? "Pair" : "Accept",
+        verb: "Declines"
     };
 }
 
@@ -44,7 +44,8 @@ function shown(title, text) {
         code: true,
         entry: 0,
         display: true,
-        foot: "Cancels by itself in 30 s."
+        accept: "",
+        verb: "Cancels"
     };
 }
 

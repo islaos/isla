@@ -86,6 +86,13 @@ Singleton {
     // A switch's knob; WhatsApp's outgoing bubble (opaque).
     readonly property alias knob: shown.knob
     readonly property alias bubbleOut: shown.bubbleOut
+    // Faces: a chip, keycap, field or secondary button (dark: `fill`; light:
+    // opaque `overlay`), its hairline (light only), the recessed well of a
+    // segmented control or switch, and an @mention highlight.
+    readonly property alias chip: shown.chip
+    readonly property alias chipEdge: shown.chipEdge
+    readonly property alias well: shown.well
+    readonly property alias mention: shown.mention
 
     // The colors on screen, which the crossfade moves to `tokens` over
     // 360 ms (140 ms under reduced motion): in C++ with Isla.Fade, at once

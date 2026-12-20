@@ -18,7 +18,8 @@ Singleton {
     readonly property bool available: !IslaSystem.failed
     // The first `gamesSettings` answered.
     property bool loaded: false
-    property var settings: ({
+    // What Reset puts back (and what the page shows until the helper answers).
+    readonly property var defaults: ({
             limit: 0,
             method: "early",
             overlay: {
@@ -28,6 +29,7 @@ Singleton {
             },
             exceptions: []
         })
+    property var settings: defaults
     // The last refused or failed change, as a code and the helper's words.
     property string errorCode: ""
     property string errorMessage: ""

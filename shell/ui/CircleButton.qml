@@ -1,8 +1,7 @@
 // Circular toggle button with an optional progress ring.
 import QtQuick
-import QtQuick.Shapes
 import qs.services.state
-import qs.ui.motion
+import qs.ui.circle
 
 // Circular toggle-style button. `on` fills it with the accent; `level`
 // (0..1, or -1 for none) draws a progress ring around the edge.
@@ -82,57 +81,30 @@ Item {
         return dim && !hovered ? Theme.inkDim : Theme.ink;
     }
 
-    Rectangle {
+    CircleFace {
         id: face
 
         anchors.fill: parent
-        radius: width / 2
         color: button.faceColor()
-        scale: mouse.pressed ? 0.92 : 1
+        scale: pressSpring.value
+        on: button.on
+        toggled: button.toggled
+        glyph: button.glyph
+        glyphSize: button.glyphSize
+        glyphOffset: button.glyphOffset
+        glyphScale: button.glyphScale
+        glyphColor: button.glyphColor()
+    }
 
-        Behavior on color {
-            ColorAnimation {
-                duration: 140
-            }
-        }
-        Behavior on scale {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutBack
-            }
-        }
+    // The press: a spring (0.2 / 0.62) so release overshoots a hair.
+    Spring {
+        id: pressSpring
 
-        HoverFill {
-            radius: parent.radius
-            color: Theme.accent
-            on: button.on
-        }
-
-        Glyph {
-            anchors.centerIn: parent
-            anchors.horizontalCenterOffset: button.glyphOffset
-            size: button.glyphSize
-            text: button.glyph
-            color: button.glyphColor()
-            scale: button.glyphScale
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: 140
-                }
-            }
-        }
-
-        // The toggled dot, 3 px over the bottom edge.
-        Rectangle {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: parent.height - 7
-            width: 4
-            height: 4
-            radius: 2
-            color: Theme.accent
-            visible: button.toggled
-        }
+        target: mouse.pressed ? 0.92 : 1
+        response: 0.2
+        dampingFraction: 0.62
+        epsilon: 0.0005
+        value: 1
     }
 
     // The solid disc's hover: colour only, just outside the face.
@@ -154,36 +126,10 @@ Item {
         }
     }
 
-    // The ring chases the level, so a volume step sweeps instead of jumping.
-    Spring {
-        id: levelSpring
-
-        target: Math.min(1, Math.max(0, button.level))
-        response: 0.32
-        dampingFraction: 0.86
-        epsilon: 0.001
-    }
-
-    Shape {
+    CircleLevelRing {
         anchors.fill: parent
-        visible: button.level >= 0
-        preferredRendererType: Shape.CurveRenderer
-
-        ShapePath {
-            fillColor: "transparent"
-            strokeColor: Theme.accent
-            strokeWidth: 2.5
-            capStyle: ShapePath.RoundCap
-
-            PathAngleArc {
-                centerX: button.diameter / 2
-                centerY: button.diameter / 2
-                radiusX: button.diameter / 2 - 1.5
-                radiusY: button.diameter / 2 - 1.5
-                startAngle: -90
-                sweepAngle: 360 * Math.min(1, Math.max(0, levelSpring.value))
-            }
-        }
+        level: button.level
+        diameter: button.diameter
     }
 
     MouseArea {

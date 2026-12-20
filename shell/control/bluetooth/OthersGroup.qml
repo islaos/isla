@@ -24,9 +24,21 @@ Group {
     // The hub keys' focused stop, -1 for none.
     property int focusIndex: -1
 
+    // True once a scan has run on this page: an empty result then says so.
+    property bool scanned: false
+
     readonly property var devices: bt.adapter ? Words.others(bt.adapter.devices.values).filter(d => group.bt.scanning || Pairing.isPairing(d.dbusPath)) : []
     readonly property var stopKeys: (bt.scanning ? [] : ["scan"]).concat(devices.map(d => "pair:" + d.dbusPath))
     readonly property string focusKey: stopKeys[focusIndex] ?? ""
+
+    Connections {
+        target: group.bt
+
+        function onScanningChanged() {
+            if (group.bt.scanning)
+                group.scanned = true;
+        }
+    }
 
     function activate(i) {
         const key = stopKeys[i] ?? "";
@@ -97,7 +109,7 @@ Group {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(20 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: "Scan to find devices in pairing mode."
+        text: group.scanned ? "Nothing found. Put the device in pairing mode, then Scan again." : "Scan to find devices in pairing mode."
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

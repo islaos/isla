@@ -5,12 +5,13 @@ import QtQuick
 import qs.panel.hub
 import qs.services.state
 import qs.ui
-import qs.ui.motion
 
-// HANDOFF "Segmented": padding 4, radius 18; items 28 high, padding 0 12,
-// radius 14, 12 px; track `fill`; the chosen one on `overlay` in `ink`,
-// bold, with a 1 px `shadow` under it in the light theme; the others
-// `inkDim`, `fillHover` faded in on a real hover (HoverFill). `options` is
+// Kit "SegmentedControl": padding 4, radius 18; items 28 high, padding 0
+// 12, radius 14, 12 px; track `well` with a `chipEdge` hairline; the chosen
+// one a thumb on `overlay` in `ink`, bold, with a 1 px `shadow` under it in
+// the light theme, that slides to the new choice on the slide spring
+// (0.36 / 0.8); the others `inkDim`, `fillHover` faded in on a real hover
+// (HoverFill). `options` is
 // [[value, label], ...], or [value, label, glyph] for a 16 px glyph 8
 // before the label (accent on the chosen one); `picked(value)` asks the owner to store it. With
 // keyboard focus (Tab, or `focused` from a HubKeys owner) Left and Right
@@ -29,6 +30,15 @@ Rectangle {
 
     readonly property int at: options.findIndex(o => o[0] === current)
 
+    // Where the chosen option sits in the row (its delegate writes these).
+    property real chosenX: 0
+    property real chosenW: 0
+    // False until the first layout, so the thumb starts under the choice
+    // instead of sliding in from the left.
+    property bool ready: false
+
+    Component.onCompleted: Qt.callLater(() => seg.ready = true)
+
     function move(dir) {
         if (!available)
             return;
@@ -40,7 +50,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 8
     implicitHeight: 36
     radius: 18
-    color: Theme.fill
+    color: Theme.well
     opacity: available ? 1 : 0.34
     activeFocusOnTab: available
 
@@ -49,9 +59,56 @@ Rectangle {
     Keys.onLeftPressed: move(-1)
     Keys.onRightPressed: move(1)
 
+    // The light theme's hairline round the well (clear in dark).
+    Rectangle {
+        anchors.fill: parent
+        radius: seg.radius
+        color: "transparent"
+        border.width: 1
+        border.color: Theme.chipEdge
+    }
+
     HubRing {
         shown: seg.available && (seg.activeFocus || seg.focused)
         cornerRadius: seg.radius
+    }
+
+    // The thumb: one raised pill under the chosen label, sliding on the
+    // slide spring so the choice is seen to move.
+    Spring {
+        id: thumbX
+
+        target: seg.chosenX
+        follow: !seg.ready
+        response: 0.36
+        dampingFraction: 0.8
+    }
+    Spring {
+        id: thumbW
+
+        target: seg.chosenW
+        follow: !seg.ready
+        response: 0.36
+        dampingFraction: 0.8
+    }
+    Rectangle {
+        x: 4 + thumbX.value
+        y: 5
+        width: thumbW.value
+        height: 28
+        radius: 14
+        visible: seg.at >= 0
+        color: Theme.shadow
+        opacity: Theme.dark ? 0 : 1
+    }
+    Rectangle {
+        x: 4 + thumbX.value
+        y: 4
+        width: thumbW.value
+        height: 28
+        radius: 14
+        visible: seg.at >= 0
+        color: Theme.overlay
     }
 
     Row {
@@ -63,84 +120,24 @@ Rectangle {
         Repeater {
             model: seg.options
 
-            delegate: Item {
+            delegate: SegmentedOption {
                 id: option
 
-                required property var modelData
-                required property int index
-                readonly property bool on: index === seg.at
-                readonly property string glyph: option.modelData[2] ?? ""
+                on: option.index === seg.at
+                available: seg.available
+                onPicked: value => seg.picked(value)
 
-                // Sized for the bold label, so choosing never moves the others.
-                width: Math.ceil(bold.advanceWidth) + 24 + (option.glyph !== "" ? 24 : 0)
-                height: 28
-
-                Accessible.role: Accessible.PageTab
-                Accessible.name: option.modelData[1]
-                Accessible.selected: option.on
-                Accessible.onPressAction: seg.picked(option.modelData[0])
-
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.topMargin: 1
-                    anchors.bottomMargin: -1
-                    radius: 14
-                    visible: option.on && !Theme.dark
-                    color: Theme.shadow
+                Binding {
+                    target: seg
+                    property: "chosenX"
+                    value: option.x
+                    when: option.on
                 }
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 14
-                    visible: option.on
-                    color: Theme.overlay
-                }
-                HoverFill {
-                    radius: 14
-                    color: Theme.fillHover
-                    under: Theme.fill
-                    on: !option.on && mouse.hot
-                }
-
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 8
-
-                    Glyph {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: option.glyph !== ""
-                        size: 16
-                        color: option.on ? Theme.accent : Theme.inkDim
-                        text: option.glyph
-                    }
-                    Text {
-                        id: text
-
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: option.modelData[1]
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(12)
-                        font.weight: option.on ? Font.Bold : Font.Normal
-                        color: option.on ? Theme.ink : Theme.inkDim
-                        renderType: Theme.textRendering
-                    }
-                }
-
-                TextMetrics {
-                    id: bold
-
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    font.weight: Font.Bold
-                    text: option.modelData[1]
-                }
-
-                MotionArea {
-                    id: mouse
-
-                    anchors.fill: parent
-                    enabled: seg.available
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: seg.picked(option.modelData[0])
+                Binding {
+                    target: seg
+                    property: "chosenW"
+                    value: option.width
+                    when: option.on
                 }
             }
         }

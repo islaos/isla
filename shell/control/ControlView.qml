@@ -2,20 +2,14 @@ pragma ComponentBehavior: Bound
 
 // The Control center activity (Super+C): a card grown from the island with the quick toggles and the system pages, one page at a time.
 import QtQuick
-import qs.control.bluetooth
-import qs.control.display
-import qs.control.network
+import qs.control.host
 import qs.control.parts
-import qs.control.power
-import qs.control.sound
 import qs.panel.hub
 import qs.pill
 import qs.services.bluetooth
 import qs.services.island
 import qs.services.state
-import qs.wallhaven
-import qs.wallpaper
-import qs.workshop
+import qs.ui
 
 // HANDOFF "Control center screen". `pages` maps a page name to its
 // component; ControlCenter.open(deck, page) brings the screen up at one
@@ -32,17 +26,7 @@ Activity {
     required property var deck
     required property string screenName
 
-    readonly property var pages: ({
-            front: frontPage,
-            sound: soundPage,
-            network: networkPage,
-            bluetooth: bluetoothPage,
-            power: powerPage,
-            display: displayPage,
-            wallpaper: wallpaperPage,
-            wallhaven: wallhavenPage,
-            workshop: workshopPage
-        })
+    readonly property var pages: pagesHost.map
     // The pages' host contract (shared with the Settings app's PageHost):
     // a card page, not one embedded in the app.
     readonly property bool embedded: false
@@ -51,6 +35,8 @@ Activity {
     readonly property bool canGoBack: stack.length > 1 || deck.fromPanel
     readonly property string backLabel: stack.length > 1 ? deck.hub.labelFor("control") : deck.hub.backLabel
     readonly property alias keys: keys
+    // The tiles' right-click menu, drawn over the screen.
+    readonly property alias menu: menu
     // Room for a page's groups under the head: at most 900, and what the
     // island's window leaves (in the island's pixels, under its shadow).
     readonly property real maxBody: Math.min(900, (Window.height > 0 ? Window.height / Theme.ui - 48 : 800) - 16 - 40 - 12 - 12)
@@ -93,40 +79,12 @@ Activity {
         deck.close("action");
     }
 
-    // More settings: the Settings app at `section` on this monitor, the
-    // screen closed under it; the app's Close reopens this page with the
-    // pages walked under it (marked as opened from the panel again when
-    // the panel had opened it). The deck is found again by its monitor
-    // then, so a monitor gone meanwhile reopens nothing.
     function openSettings(section) {
-        const name = screenName;
-        const fromPanel = deck.fromPanel;
-        const at = page;
-        const was = stack.slice();
-        const reopen = () => {
-            const d = Decks.deck(name);
-            if (!d)
-                return;
-            if (fromPanel)
-                d.hub.run(() => ControlCenter.open(d, at));
-            else
-                ControlCenter.open(d, at);
-            if (view.deck === d)
-                view.show(was);
-        };
-        deck.close("action");
-        SettingsApp.open(name, section, reopen);
+        exits.openSettings(section);
     }
 
-    // The VPN card, from the Control center (deck.hub.run), so the card's
-    // back, Esc, push up and key return here.
     function openVpn() {
-        deck.hub.run(() => deck.open({
-                key: "vpn",
-                id: "vpn",
-                kind: "glance",
-                data: null
-            }), "control");
+        exits.openVpn();
     }
 
     // ControlCenter's request for this island.
@@ -179,129 +137,23 @@ Activity {
         onEscapePressed: view.back()
     }
 
-    Component {
-        id: frontPage
+    ControlPages {
+        id: pagesHost
 
-        FrontPage {
-            view: view
-        }
+        view: view
     }
 
-    Component {
-        id: soundPage
+    ControlExits {
+        id: exits
 
-        SoundPage {
-            view: view
-        }
+        view: view
     }
 
-    Component {
-        id: networkPage
+    ContextMenu {
+        id: menu
 
-        NetworkPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: bluetoothPage
-
-        BluetoothPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: displayPage
-
-        DisplayPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: wallpaperPage
-
-        WallpaperPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: wallhavenPage
-
-        WallhavenPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: workshopPage
-
-        WorkshopPage {
-            view: view
-        }
-    }
-
-    Component {
-        id: powerPage
-
-        PowerPage {
-            view: view
-        }
-    }
-
-    Repeater {
-        model: Object.keys(view.pages)
-
-        delegate: Loader {
-            id: slot
-
-            required property string modelData
-            readonly property bool live: view.shown && view.page === modelData
-            property bool lingering: false
-
-            width: view.width
-            height: view.height
-            active: live || lingering
-            sourceComponent: view.pages[modelData]
-            onLiveChanged: {
-                lingering = !live;
-                if (!live)
-                    linger.restart();
-            }
-            onLoaded: item.shown = Qt.binding(() => slot.live)
-
-            Binding {
-                when: slot.live && slot.item !== null
-                target: view
-                property: "pageItem"
-                value: slot.item
-            }
-            Binding {
-                when: slot.live && slot.item !== null
-                target: view
-                property: "pageHeight"
-                value: (slot.item as Item)?.implicitHeight ?? 120
-            }
-            // Left as it is when the page goes: two pages of the same width
-            // would otherwise have the leaving one restore the width it
-            // found (420) over the one the arriving page just wrote.
-            Binding {
-                when: slot.live && slot.item !== null
-                target: view
-                property: "pageWidth"
-                value: (slot.item as ControlPage)?.cardWidth ?? 420
-                restoreMode: Binding.RestoreNone
-            }
-
-            Timer {
-                id: linger
-
-                interval: 160
-                onTriggered: slot.lingering = false
-            }
-        }
+        panelWidth: 200
+        onClosed: keys.forceActiveFocus()
     }
 
     CardToast {

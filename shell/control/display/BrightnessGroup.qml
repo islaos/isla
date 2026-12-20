@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The Display page's brightness group: per monitor its name and mode (and the safe mode hint when its EDID was lost), then its DDC/CI slider, disabled where the monitor does not answer.
 import QtQuick
+import qs.control.display.monitor
 import qs.control.states
 import qs.control.parts
 import qs.services.display
@@ -107,8 +108,7 @@ Group {
 
             width: parent.width
 
-            InfoRow {
-                glyph: Theme.glyph.monitor
+            MonitorName {
                 title: entry.modelData.screen.label
                 sub: entry.available ? entry.modelData.screen.sub : "This monitor does not answer DDC/CI"
             }

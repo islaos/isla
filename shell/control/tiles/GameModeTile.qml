@@ -10,6 +10,7 @@ TileDef {
     glyph: Theme.glyph.gamepad
     state: !on ? "Off" : GameMode.clientName !== "" ? GameMode.clientName + " running" : "On"
     detailLabel: "Power settings"
+    settingsSection: "games"
 
     function toggle() {
         GameMode.toggle();

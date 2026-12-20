@@ -11,6 +11,7 @@ TileDef {
     glyph: on ? Theme.glyph.wifi : Theme.glyph.wifiOff
     state: !on ? "Off" : SystemStatus.wifiNetwork ? SystemStatus.wifiNetwork.name : "On"
     detailLabel: "Network settings"
+    settingsSection: "network"
 
     function toggle() {
         Networking.wifiEnabled = !Networking.wifiEnabled;

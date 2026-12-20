@@ -15,6 +15,7 @@ TileDef {
     glyph: on ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
     state: Vpn.state === "connecting" ? "Connecting" : Vpn.state === "disconnecting" ? "Turning off" : Vpn.on ? (Vpn.country || "On") : "Off"
     detailLabel: "VPN card"
+    settingsSection: "network"
 
     function toggle() {
         Vpn.toggle();

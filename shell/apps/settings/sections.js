@@ -6,29 +6,29 @@
 // the host has what it depends on ("lock": modules.isla.lock).
 const groups = [
     { title: "System", items: [
-        { id: "network", title: "Network", glyph: "wifi", control: "network" },
-        { id: "bluetooth", title: "Bluetooth", glyph: "bluetooth", control: "bluetooth" },
-        { id: "sound", title: "Sound", glyph: "volumeHigh", control: "sound" },
-        { id: "displays", title: "Displays", glyph: "monitor", control: "display" },
-        { id: "power", title: "Power", glyph: "power", control: "power" },
-        { id: "games", title: "Games", glyph: "gamepad" },
-        { id: "location", title: "Location", glyph: "mapMarker" }
+        { id: "network", title: "Network", glyph: "wifi", control: "network", sub: "Wired and Wi-Fi, VPN" },
+        { id: "bluetooth", title: "Bluetooth", glyph: "bluetooth", control: "bluetooth", sub: "Pair and connect devices" },
+        { id: "sound", title: "Sound", glyph: "volumeHigh", control: "sound", sub: "Outputs, inputs and app volumes" },
+        { id: "displays", title: "Displays", glyph: "monitor", control: "display", sub: "Brightness and night light" },
+        { id: "power", title: "Power", glyph: "power", control: "power", sub: "Power mode, keep awake and the session" },
+        { id: "games", title: "Games", glyph: "gamepad", sub: "Frame rate, pacing and the overlay" },
+        { id: "location", title: "Location", glyph: "mapMarker", sub: "For the weather and night light" }
     ] },
     { title: "Look", items: [
-        { id: "appearance", title: "Appearance", glyph: "palette", control: "appearance" },
-        { id: "wallpaper", title: "Wallpaper", glyph: "image", control: "wallpaper" }
+        { id: "appearance", title: "Appearance", glyph: "palette", control: "appearance", sub: "Light and dark, and their themes" },
+        { id: "wallpaper", title: "Wallpaper", glyph: "image", control: "wallpaper", sub: "Images, shaders and videos per monitor" }
     ] },
     { title: "Session", items: [
-        { id: "lockidle", title: "Lock and idle", glyph: "lock", needs: "lock" },
-        { id: "focus", title: "Focus", glyph: "focus" },
-        { id: "keyboard", title: "Keyboard", glyph: "translate" },
-        { id: "privacy", title: "Clipboard and privacy", glyph: "clipboard" }
+        { id: "lockidle", title: "Lock and idle", glyph: "lock", needs: "lock", sub: "When the screen locks and the monitors sleep" },
+        { id: "focus", title: "Focus", glyph: "focus", sub: "Quiet hours for work" },
+        { id: "keyboard", title: "Keyboard", glyph: "translate", sub: "Layouts and the order they cycle in" },
+        { id: "privacy", title: "Clipboard and privacy", glyph: "clipboard", sub: "What is kept, and who is listening" }
     ] },
     { title: "Isla", items: [
-        { id: "island", title: "Island settings", glyph: "island" },
-        { id: "mail", title: "Mail", glyph: "mail" },
-        { id: "features", title: "Features", glyph: "compassOutline" },
-        { id: "about", title: "About", glyph: "information" }
+        { id: "island", title: "Island", glyph: "island", sub: "How the pill looks and behaves" },
+        { id: "mail", title: "Mail", glyph: "mail", sub: "Accounts, notifications and rules" },
+        { id: "features", title: "Features", glyph: "compassOutline", sub: "What Isla can do, and what is new" },
+        { id: "about", title: "About", glyph: "information", sub: "Versions of everything underneath" }
     ] }
 ];
 

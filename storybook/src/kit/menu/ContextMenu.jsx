@@ -38,7 +38,7 @@ function useMenuModel(open, items, onTrigger, onClose) {
   }, [open]);
   const fire = (item) => {
     if (item.sub) return;
-    item.action?.();
+    if (typeof item.action === 'function') item.action();
     onTrigger?.(item);
     onClose?.();
   };

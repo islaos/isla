@@ -39,21 +39,27 @@ function RestLayer({ history, time, state, onOpen }) {
   );
 }
 
+// The page alone, inset in a body `body.w` wide: what a host with its own
+// island and rest pill draws for `app`.
+export function PanelPage({ app, body, children }) {
+  const p = panels[app];
+  const outer = panelBody(app);
+  return (
+    <div style={{ position: 'absolute', top: frameSpec.inset, left: (body.w - outer.w) / 2 + frameSpec.inset, width: outer.w - 2 * frameSpec.inset, height: outer.h - 2 * frameSpec.inset }}>
+      <div style={{ position: 'relative', width: p.w, height: p.h, zoom: p.zoom }}>{children}</div>
+    </div>
+  );
+}
+
 // `app` picks the size, `children` is the page laid out in page px
 // (panels[app].w by .h); `label` names the region; `onOpen` lets a click
 // on the rest pill open the app in the Interactive stories.
 export function Panel({ app, name, history, time, state, onOpen, children }) {
   const body = usePanelBody(app, history, time);
-  const p = panels[app];
-  const outer = panelBody(app);
   return (
     <Island body={body} label={state.open ? `${name}, open in Isla` : 'Isla, at rest'}>
       <RestLayer history={history} time={time} state={state} onOpen={onOpen} />
-      {pageAlive(history, time) ? (
-        <div style={{ position: 'absolute', top: frameSpec.inset, left: (body.w - outer.w) / 2 + frameSpec.inset, width: outer.w - 2 * frameSpec.inset, height: outer.h - 2 * frameSpec.inset }}>
-          <div style={{ position: 'relative', width: p.w, height: p.h, zoom: p.zoom }}>{children}</div>
-        </div>
-      ) : null}
+      {pageAlive(history, time) ? <PanelPage app={app} body={body}>{children}</PanelPage> : null}
     </Island>
   );
 }

@@ -79,29 +79,40 @@ function ToastLayer({ state: st, time, top, act }) {
   );
 }
 
+// What the island holds, without its own island, desk, toast or menu:
+// the glance (unless `glance` is false) and the app window. `body` is the
+// island's current size from islandAt.
+export function YtSurface({ history, time, state: st, act = {}, body, glance: withGlance = true }) {
+  const glance = withGlance ? revealAt(changesOf(history, (s) => s.view === 'glance'), time, { delay: 120, inDuration: 220, outDuration: 120 }) : 0;
+  const app = revealAt(changesOf(history, (s) => s.view === 'app'), time, { delay: 140, inDuration: 240, outDuration: 120 });
+  return (
+    <>
+      {glance > 0 ? (
+        <div style={{ position: 'absolute', inset: 0, opacity: glance }}>
+          <MediaGlance state={{ ...st, glance: 'compact' }} time={time} width={body.w} on={act.glance} />
+        </div>
+      ) : null}
+      {app > 0 ? (
+        <div inert={st.view !== 'app' ? true : undefined} style={{ position: 'absolute', top: 0, left: (body.w - ytSpec.width) / 2, width: ytSpec.width, height: ytSpec.height, opacity: app }}>
+          <Window history={history} time={time} state={st} act={act} />
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 // `history`, `time`, `state`; `act` from ytAct (empty for stills, or
 // {forced} to pin a look); `stage` the menu's box; `height` the desk's.
 export function YtStage({ history, time, state: st, act = {}, stage, height = 680 }) {
   const own = useRef(null);
   const ref = stage ?? own;
   const body = islandAt(history, time, ytSizeOf);
-  const glance = revealAt(changesOf(history, (s) => s.view === 'glance'), time, { delay: 120, inDuration: 220, outDuration: 120 });
-  const app = revealAt(changesOf(history, (s) => s.view === 'app'), time, { delay: 140, inDuration: 240, outDuration: 120 });
   const keys = (e) => e.key === 'Escape' && !st.menu && act.escape && (e.preventDefault(), act.escape());
   return (
     <Desk height={height} style={{ width: ytStageWidth, margin: '0 auto', borderRadius: 18 }}>
       <div ref={ref} onKeyDown={keys} style={{ position: 'absolute', inset: 0 }}>
         <Island body={body} label={`YouTube Music, ${st.view === 'glance' ? 'glance' : st.page}`}>
-          {glance > 0 ? (
-            <div style={{ position: 'absolute', inset: 0, opacity: glance }}>
-              <MediaGlance state={{ ...st, glance: 'compact' }} time={time} width={body.w} on={act.glance} />
-            </div>
-          ) : null}
-          {app > 0 ? (
-            <div inert={st.view !== 'app' ? true : undefined} style={{ position: 'absolute', top: 0, left: (body.w - ytSpec.width) / 2, width: ytSpec.width, height: ytSpec.height, opacity: app }}>
-              <Window history={history} time={time} state={st} act={act} />
-            </div>
-          ) : null}
+          <YtSurface history={history} time={time} state={st} act={act} body={body} />
         </Island>
         <ToastLayer state={st} time={time} top={body.h + 14} act={act} />
         <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuItems(st)} label="Song actions" onTrigger={act.trigger} onClose={act.closeMenu} />

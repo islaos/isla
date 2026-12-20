@@ -48,6 +48,29 @@ function ToastLayer({ state: st, time, top, act }) {
   );
 }
 
+// What the island holds, without its own island, desk, toast or menu: the
+// glance (unless `glance` is false, for a host that shows its own rest
+// pill), the player, browse, lyrics and the flying cover. `body` is the
+// island's current size from islandAt.
+export function SpotifySurface({ history, time, state: st, act = {}, forced, body, glance = true }) {
+  const w = body.w;
+  const alive = (view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
+  const glanceK = glance ? fadeOf(history, time, 'glance') : 0;
+  return (
+    <>
+      {glanceK > 0 ? (
+        <div style={{ position: 'absolute', inset: 0, opacity: glanceK }}>
+          <MediaGlance state={st} time={time} width={w} on={act.glance} />
+        </div>
+      ) : null}
+      <PlayerLayer history={history} time={time} state={st} width={w} act={act} forced={forced} />
+      {alive('browse') ? <Browse history={history} time={time} state={st} width={w} on={act.browse} autoFocus={Boolean(act.browse) && st.view === 'browse'} /> : null}
+      {alive('lyrics') ? <Lyrics history={history} time={time} state={st} width={w} on={act.lyrics} /> : null}
+      <FlyingCover history={history} time={time} state={st} bodyWidth={w} />
+    </>
+  );
+}
+
 // `history`, `time`, `state` from useHistory over spotifyBase; `act` from
 // spotifyAct (empty for still stories); `stage` the menu's box; `forced`
 // looks for still stories; `height` of the desk.
@@ -55,9 +78,6 @@ export function SpotifyStage({ history, time, state: st, act = {}, stage, forced
   const own = useRef(null);
   const ref = stage ?? own;
   const body = islandAt(history, time, sizeOf);
-  const w = body.w;
-  const alive = (view) => revealAt(changesOf(history, (s) => s.view === view), time, { inDuration: 1, outDuration: 300 }) > 0;
-  const glanceK = fadeOf(history, time, 'glance');
   const keys = (e) => {
     if (e.key === 'Escape' && !st.menu && act.escape) (e.preventDefault(), act.escape());
   };
@@ -65,15 +85,7 @@ export function SpotifyStage({ history, time, state: st, act = {}, stage, forced
     <Desk height={height} style={{ width: stageWidth, margin: '0 auto', borderRadius: 18 }}>
       <div ref={ref} onKeyDown={keys} style={{ position: 'absolute', inset: 0 }}>
         <Island body={body} label={`Spotify, ${st.view}`}>
-          {glanceK > 0 ? (
-            <div style={{ position: 'absolute', inset: 0, opacity: glanceK }}>
-              <MediaGlance state={st} time={time} width={w} on={act.glance} />
-            </div>
-          ) : null}
-          <PlayerLayer history={history} time={time} state={st} width={w} act={act} forced={forced} />
-          {alive('browse') ? <Browse history={history} time={time} state={st} width={w} on={act.browse} autoFocus={Boolean(act.browse) && st.view === 'browse'} /> : null}
-          {alive('lyrics') ? <Lyrics history={history} time={time} state={st} width={w} on={act.lyrics} /> : null}
-          <FlyingCover history={history} time={time} state={st} bodyWidth={w} />
+          <SpotifySurface history={history} time={time} state={st} act={act} forced={forced} body={body} />
         </Island>
         <ToastLayer state={st} time={time} top={body.h + 14} act={act} />
         <ContextMenu open={Boolean(st.menu)} x={st.menu?.x} y={st.menu?.y} bounds={st.menu?.bounds} items={menuItems(st)} label="Song actions" onTrigger={act.trigger} onClose={act.closeMenu} />

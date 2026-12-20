@@ -29,7 +29,7 @@ function sizer(history, family) {
 
 // The rest row leaves fast (110 ms) and comes back once the island is
 // nearly closed (proposed: 180 ms in, after a 160 ms delay).
-function RestLayer({ history, time, state, act }) {
+export function RestLayer({ history, time, state, act }) {
   const p = revealAt(changesOf(history, (s) => s.view === 'rest'), time, { delay: 160, inDuration: 180, outDuration: 110 });
   if (p <= 0) return null;
   return (
@@ -39,7 +39,7 @@ function RestLayer({ history, time, state, act }) {
   );
 }
 
-function restProps(st, act) {
+export function restProps(st, act) {
   if (!act.open || st.view !== 'rest') return {};
   return {
     role: 'button',

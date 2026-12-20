@@ -81,7 +81,7 @@ function escapeFrom(st, act) {
 
 // The toast showing at `time`: the last one sent, or "Connected to"
 // once a join lands (a refusal shows in the form, not as a toast).
-function toastAt(st, time) {
+export function toastAt(st, time) {
   const a = st.net.attempt;
   const joined = a && attemptAt(st.net, time) === 'joined' ? { text: `Connected to ${networks.find((n) => n.id === a.id)?.name}`, glyph: g.wifi, tone: 'success', at: a.at + joinTime } : null;
   const t = st.toast;

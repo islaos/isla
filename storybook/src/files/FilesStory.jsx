@@ -36,7 +36,7 @@ function Views({ history, time, state: st, body, act }) {
   );
 }
 
-function menuItems(st) {
+export function menuItems(st) {
   const m = st.menu;
   if (!m) return [];
   if (m.kind === 'view') return viewMenu(st);

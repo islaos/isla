@@ -48,7 +48,7 @@ function keysOf(results, st, act) {
 // in a still story; `autoFocus` puts the caret in the field.
 export function Launcher({ history, time, state: st, width, act = {}, autoFocus = false }) {
   const idBase = useId().replace(/:/g, '');
-  const results = resultsOf(st.query, st.clips);
+  const results = resultsOf(st.query, st.clips, st.catalog);
   const glide = useSpringOf(history, (h) => h.sel, s.highlight);
   const open = changesOf(history, (h) => h.view === 'launcher');
   const Body = bodies[results.mode.id] ?? AppsBody;

@@ -21,6 +21,7 @@ const mix = (a, b, p) => a + (b - a) * p;
 // result row, or, when the app closes straight to rest, the header
 // itself, so it fades in place instead of flying into a closing island.
 function homeOf(state, i) {
+  if (state.launchFrom === 'direct') return appIconSpot;
   if (state.view !== 'app' && state.view !== 'hub') return appIconSpot;
   if (state.launchFrom === 'launcher') return rowIconSpot(state.launchSel ?? 0);
   return i >= 0 ? appSpot(state, i) : { x: -16, y: 0, size: 32 };
@@ -28,14 +29,16 @@ function homeOf(state, i) {
 
 // `state` the shell's ({view, app, apps, launchFrom, launchSel}); `p`
 // from flightAt; `width` the body's current width. Drawn above the
-// sheets, inside the body's clip.
-export function Flier({ state, p, width }) {
+// sheets, inside the body's clip. `settle` fades the icon out as it
+// lands (and back in as it leaves), for hosts whose app brings its own
+// header; `to` replaces the landing spot; a `launchFrom` of 'direct'
+// (a notification's press) fades in place instead of flying.
+export function Flier({ state, p, width, settle = false, to = appIconSpot }) {
   if (p < 0.002) return null;
   const i = state.apps.findIndex((a) => a.id === state.app);
   const app = state.apps[i] ?? { id: state.app, name: 'App', glyph: 0, tone: 0 };
   const from = homeOf(state, i);
-  const to = appIconSpot;
-  const fade = from === to ? Math.min(1, p) : 1;
+  const fade = (from === appIconSpot ? Math.min(1, p) : 1) * (settle && p > 0.6 ? Math.max(0, (1 - p) / 0.4) : 1);
   const size = mix(from.size, to.size, p);
   const tile = Math.max(0, Math.min(1, p * 1.6 - 0.3));
   const box = { position: 'absolute', inset: 0, display: 'flex' };

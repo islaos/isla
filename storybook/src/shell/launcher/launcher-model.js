@@ -90,16 +90,17 @@ export function calculate(text) {
 }
 
 // The results for `query`: {mode, items, value}; `clips` the clipboard
-// history still kept.
-export function resultsOf(query, clips = clipboard) {
+// history still kept, `list` the apps and settings searched (the
+// shell's own catalog by default).
+export function resultsOf(query, clips = clipboard, list = catalog) {
   const mode = modeOf(query);
   const q = rest(query, mode);
   if (mode.id === 'calc') return { mode, items: [], value: calculate(q) };
   if (mode.id === 'emoji') return { mode, items: emojiList.filter((e) => e.name.includes(q)).slice(0, 32) };
   if (mode.id === 'clip') return { mode, items: clips.filter((c) => c.text.toLowerCase().includes(q)) };
-  const hits = catalog.filter((c) => c.name.toLowerCase().includes(q));
+  const hits = list.filter((c) => c.name.toLowerCase().includes(q));
   hits.sort((a, b) => Number(b.name.toLowerCase().startsWith(q)) - Number(a.name.toLowerCase().startsWith(q)));
-  return { mode, items: (q ? hits : catalog.filter((c) => c.running || c.badge)).slice(0, launcherSpec.rows.max) };
+  return { mode, items: (q ? hits : list.filter((c) => c.running || c.badge)).slice(0, launcherSpec.rows.max) };
 }
 
 // The body's height under the field for these results.
@@ -112,7 +113,7 @@ export function bodyHeight({ mode, items, value }) {
 }
 
 export function launcherSize(st) {
-  const h = launcherSpec.top + bodyHeight(resultsOf(st.query, st.clips)) + launcherSpec.bottom;
+  const h = launcherSpec.top + bodyHeight(resultsOf(st.query, st.clips, st.catalog)) + launcherSpec.bottom;
   return { activity: 'launcher', w: launcherSpec.width, h, r: launcherSpec.radius };
 }
 

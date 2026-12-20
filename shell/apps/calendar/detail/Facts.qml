@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.services.state
 import qs.ui
-import "detail-text.js" as Copy
+import "lib/detail-text.js" as Copy
 import "../compose/glyphs.js" as G
 
 Item {

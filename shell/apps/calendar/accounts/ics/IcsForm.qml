@@ -97,35 +97,12 @@ Column {
         onEdited: form.check()
         onAccepted: form.phase === "ok" && form.use()
     }
-    Item {
+    IcsVerdict {
         width: parent.width
-        visible: form.phase !== ""
-        implicitHeight: verdict.implicitHeight
-
-        Glyph {
-            y: 1
-            text: form.phase === "ok" ? Icons.checkCircle : form.phase === "reading" ? Icons.loading : Icons.alertCircle
-            size: 15
-            color: form.phase === "ok" ? Theme.success : form.phase === "reading" ? Theme.inkFaint : Theme.danger
-        }
-        BodyText {
-            id: verdict
-
-            x: 23
-            width: parent.width - x
-            size: 12.5
-            line: 17
-            color: form.phase === "bad" || form.phase === "failed" ? Theme.danger : Theme.inkDim
-            text: {
-                if (form.phase === "ok")
-                    return "<font color=\"" + Theme.ink + "\"><b>Valid secret address.</b></font> Read just now: " + form.count + " events from " + form.account.label + ".";
-                if (form.phase === "reading")
-                    return "Reading the address…";
-                if (form.phase === "failed")
-                    return "Could not read this address" + (form.message !== "" ? ": " + form.message : ".");
-                return form.message;
-            }
-        }
+        phase: form.phase
+        message: form.message
+        count: form.count
+        label: form.account.label
     }
     NoteBox {
         width: parent.width

@@ -17,8 +17,10 @@ Rectangle {
     property bool bold: false
     // The Join pulse: an accent halo every 1.6 s (a steady ring under reduced motion).
     property bool pulse: false
+    // Dimmed and inert (the mock's disabled Today).
+    property bool disabled: false
     property color textColor: accent ? Theme.inkOnAccent : (ghost && !mouse.containsMouse ? Theme.inkDim : Theme.ink)
-    readonly property bool hovered: mouse.containsMouse
+    readonly property bool hovered: mouse.containsMouse && !disabled
     readonly property bool pulsing: pulse && visible && !Theme.reducedMotion
 
     signal clicked
@@ -27,7 +29,8 @@ Rectangle {
     implicitHeight: small ? 28 : 34
     radius: height / 2
     color: accent ? (hovered ? Qt.lighter(Theme.accent, 1.08) : Theme.accent) : hovered ? (ghost ? Theme.fill : Theme.fillHover) : ghost ? "transparent" : Theme.fill
-    scale: mouse.pressed ? 0.96 : 1
+    scale: mouse.pressed && !disabled ? 0.96 : 1
+    opacity: disabled ? 0.45 : 1
 
     Accessible.role: Accessible.Button
     Accessible.name: text
@@ -113,8 +116,9 @@ Rectangle {
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: button.clicked()
+        cursorShape: button.disabled ? Qt.ArrowCursor : Qt.PointingHandCursor
+        onClicked: if (!button.disabled)
+            button.clicked()
     }
 
     Behavior on scale {

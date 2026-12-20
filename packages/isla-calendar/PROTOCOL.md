@@ -92,6 +92,7 @@ Cancelled instances are left out. Declined events are kept
 | `rsvp` | `account`, `calendar`, `event`, `response`, `comment` (optional) | `{"event": Event}`; `events.patch` of the self attendee (`responseStatus`, `comment`), `sendUpdates=all` |
 | `create` | `account`, `calendar`, `draft`, `meet` (bool), `notify` (bool) | `{"event": Event}`; `events.insert`, `conferenceDataVersion=1` and `conferenceData.createRequest {requestId, conferenceSolutionKey.type: "hangoutsMeet"}` when `meet` |
 | `update` | `account`, `calendar`, `event`, `draft`, `scope`, `notify`, `meet` (optional bool: add or remove the Meet link) | `{"event": Event}`; scope `instance` patches the instance, `all` patches the master (`recurringEventId`), `following` ends the series before this instance (`UNTIL` on the master's RRULE) and inserts a new series from it |
+| `move` | `account`, `calendar` (source), `event`, `destination` (calendar id of the same account) | `{"event": Event}`; `events.move` (the id stays; an instance moves its whole series) |
 | `remove` | `account`, `calendar`, `event`, `scope`, `notify` | `{"undo": "token"}`; `events.delete` (`sendUpdates`); `following` sets `UNTIL` like `update`; an invite I did not organize is answered `declined` instead |
 | `restore` | `undo` | `{"event": Event}`; re-inserts a deleted event with `events.import` (same `iCalUID`), confirms a cancelled series instance again (`status: confirmed`), restores the master's old rules (`following`), or gives a declined invite its old answer |
 | `ics` | `account`, `url` | `{"count": n}`; validates the address (`https://calendar.google.com/calendar/ical/<id>/private-<hex>/basic.ics`), fetches it, stores it in the keyring (`secret-tool`, attribute `isla-calendar=<email>`), and puts the account in state `ics` |
@@ -133,7 +134,7 @@ Cancelled instances are left out. Declined events are kept
 The helper derives what the island would otherwise compute on its GUI
 thread, from its own copy of the island's events: every `snapshot` it
 sends replaces an account's, every successful `rsvp`, `create`,
-`update` and `restore` reply patches its `event` in (out of the
+`update`, `move` and `restore` reply patches its `event` in (out of the
 account's list, then appended, like the island), and a successful
 `remove` drops what the island drops (the event, or with scope
 `following` / `all` the shown instances of its series from it on / all),

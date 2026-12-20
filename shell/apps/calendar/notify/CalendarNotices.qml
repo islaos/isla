@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 // The calendar's banners (calendar-final SPEC 6.4): popup reminders for events without a call link, and new invites with Yes / Maybe / No.
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.apps.calendar
 import qs.services.state
 import qs.services.system
@@ -31,25 +30,13 @@ Singleton {
         check();
     }
 
-    function due(e) {
-        return !e.meetUrl && e.response !== "declined" && e.reminders.length > 0;
-    }
-
     // Fires the reminders due in (covered, now]; returns the next time one
     // is due (0 for none).
     function fireDue(now) {
-        const soon = CalendarStore.eventsBetween(new Date(covered), new Date(now + 2 * 86400000)).filter(due);
-        let next = 0;
-        for (const e of soon)
-            for (const f of Notices.fireTimes(e)) {
-                if (f.at > covered && f.at <= now && !fired[f.key]) {
-                    fired[f.key] = true;
-                    remind(e);
-                } else if (f.at > now && (!next || f.at < next)) {
-                    next = f.at;
-                }
-            }
-        return next;
+        const soon = CalendarStore.eventsBetween(new Date(covered), new Date(now + 2 * 86400000)).filter(Notices.due);
+        const scan = Notices.scan(soon, covered, now, fired);
+        scan.due.forEach(remind);
+        return scan.next;
     }
 
     // Fires the snoozed reminders due by `now`; returns the next one's time.
@@ -85,8 +72,7 @@ Singleton {
     }
 
     function remind(e) {
-        const actions = e.location ? [["maps", "Open in Maps"], ["snooze", "Snooze 10 min"]] : [["open", "Open"], ["snooze", "Snooze 10 min"]];
-        post(e, icon(e.location ? "map_marker_outline" : "alarm", e.color), e.title, Notices.reminderBody(e, Clock.ms()), actions);
+        post(e, icon(e.location ? "map_marker_outline" : "alarm", e.color), e.title, Notices.reminderBody(e, Clock.ms()), Notices.reminderActions(e));
     }
 
     function invite(e) {
@@ -94,12 +80,9 @@ Singleton {
     }
 
     function post(e, ic, summary, body, actions) {
-        const args = ["notify-send", "--app-name=Calendar", "--hint=string:desktop-entry:isla-calendar", "--icon=" + ic.path, "--action=default=Open"];
-        for (const [key, label] of actions)
-            args.push("--action=" + key + "=" + label);
         sender.createObject(root, {
             eventId: e.id,
-            command: ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && [ -s \"$1\" ] || printf '%s' \"$2\" > \"$1\"; shift 2; exec \"$@\"", "sh", ic.path, ic.svg].concat(args, ["--", summary, body])
+            command: Notices.command(ic, actions, summary, body)
         });
     }
 
@@ -166,22 +149,8 @@ Singleton {
     Component {
         id: sender
 
-        Process {
-            id: proc
-
-            property string eventId
-
-            Component.onCompleted: proc.running = true
-            stdout: StdioCollector {
-                id: out
-
-                onStreamFinished: {
-                    const key = out.text.trim();
-                    if (key !== "")
-                        root.act(proc.eventId, key);
-                    proc.destroy();
-                }
-            }
+        BannerProcess {
+            onAnswered: (eventId, key) => root.act(eventId, key)
         }
     }
 }

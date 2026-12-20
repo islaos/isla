@@ -12,9 +12,9 @@ Rectangle {
 
     readonly property bool refreshing: CalendarStore.refreshing
 
-    implicitWidth: 34
-    implicitHeight: 34
-    radius: 17
+    implicitWidth: 36
+    implicitHeight: 36
+    radius: 18
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
     scale: mouse.pressed ? 0.94 : 1
 

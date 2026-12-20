@@ -1,13 +1,13 @@
-//! Fake answers to the writes (rsvp, create, update, remove, restore) and
-//! the ICS fallback (ics, icsClear); each write sends a fresh snapshot.
+//! Fake answers to the writes (rsvp, create, update, move, remove, restore);
+//! each sends a fresh snapshot.
 
 use serde_json::{Value, json};
 
 use super::edit::{self, apply, insert_series};
+pub use super::moving::move_event;
 use super::reads::Reply;
 use super::series::{self, Change};
 use super::state::State;
-use crate::ics::valid_url;
 use crate::model::{Draft, Event, Organizer, Reminders};
 use crate::proto::{Failure, Req};
 
@@ -22,7 +22,7 @@ fn draft(req: &Req) -> anyhow::Result<Draft> {
     serde_json::from_value(value).map_err(|e| Failure::new("invalid", format!("bad draft: {e}")).into())
 }
 
-fn saved(s: &State, account: &str, event: Event) -> Reply {
+pub(super) fn saved(s: &State, account: &str, event: Event) -> Reply {
     Ok((json!({ "event": event }), vec![s.snapshot(account)]))
 }
 
@@ -108,39 +108,4 @@ pub fn restore(s: &mut State, req: &Req) -> Reply {
     let event =
         edit::restore(&mut s.events, &undo).ok_or_else(|| Failure::new("notFound", "nothing to restore"))?;
     saved(s, &undo.account, event)
-}
-
-pub fn ics(s: &mut State, req: &Req) -> Reply {
-    let (account, url) = (req.str("account")?, req.str("url")?);
-    if !valid_url(&url) {
-        return Err(Failure::new("invalid", "not a secret iCal address").into());
-    }
-    if s.offline {
-        return Err(Failure::new("offline", "fake mode is offline").into());
-    }
-    set_ics(s, &account, true)?;
-    let count = s.events.iter().filter(|e| e.account == account).count();
-    let mut emits = vec![s.accounts_changed()];
-    emits.extend(s.sync(&account));
-    Ok((json!({ "count": count }), emits))
-}
-
-pub fn ics_clear(s: &mut State, req: &Req) -> Reply {
-    let account = req.str("account")?;
-    set_ics(s, &account, false)?;
-    let mut emits = vec![s.accounts_changed()];
-    emits.extend(s.sync(&account));
-    Ok((json!({}), emits))
-}
-
-fn set_ics(s: &mut State, account: &str, on: bool) -> anyhow::Result<()> {
-    s.account(account).ok_or_else(|| Failure::new("notFound", format!("account {account}")))?;
-    let a = s.accounts.iter_mut().find(|a| a.id == account).expect("checked above");
-    a.ics = on;
-    match (on, a.state.as_str()) {
-        (true, _) => a.state = "ics".into(),
-        (false, "ics") => a.state = "ok".into(),
-        _ => {}
-    }
-    Ok(())
 }

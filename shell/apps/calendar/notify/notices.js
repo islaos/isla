@@ -40,3 +40,40 @@ function fireTimes(e) {
                 at: e.start - m * MIN
             }));
 }
+
+// The notify-send line for one banner: writes the icon svg once, then runs `notify-send` with the actions.
+function command(ic, actions, summary, body) {
+    const args = ["notify-send", "--app-name=Calendar", "--hint=string:desktop-entry:isla-calendar", "--icon=" + ic.path, "--action=default=Open"];
+    for (const [key, label] of actions)
+        args.push("--action=" + key + "=" + label);
+    return ["sh", "-c", "mkdir -p \"$(dirname \"$1\")\" && [ -s \"$1\" ] || printf '%s' \"$2\" > \"$1\"; shift 2; exec \"$@\"", "sh", ic.path, ic.svg].concat(args, ["--", summary, body]);
+}
+
+// The reminder banner's two buttons: Maps (or Open) and Snooze.
+function reminderActions(e) {
+    return [e.location ? ["maps", "Open in Maps"] : ["open", "Open"], ["snooze", "Snooze 10 min"]];
+}
+
+// Marks in `fired` the reminders of `soon` due in (covered, now]; { due: [events], next: the next time one is due or 0 }.
+function scan(soon, covered, now, fired) {
+    const due = [];
+    let next = 0;
+    for (const e of soon)
+        for (const f of fireTimes(e)) {
+            if (f.at > covered && f.at <= now && !fired[f.key]) {
+                fired[f.key] = true;
+                due.push(e);
+            } else if (f.at > now && (!next || f.at < next)) {
+                next = f.at;
+            }
+        }
+    return {
+        due: due,
+        next: next
+    };
+}
+
+// Reminders are for events without a call link that are not declined (meetings get the live activity).
+function due(e) {
+    return !e.meetUrl && e.response !== "declined" && e.reminders.length > 0;
+}

@@ -58,6 +58,7 @@ Reveal {
 
         anchors.bottom: parent.bottom
         width: parent.width
+        selected: !!frame.view.selected
         onFixWanted: account => frame.fixWanted(account)
     }
 }

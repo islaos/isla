@@ -1,6 +1,7 @@
 // The form's when row: the date chip (mini month), the start and end times (typeable, 15 min list), hidden times for all day.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.kit.chip
 import qs.services.state
 import qs.ui
 import "../../core/dates.js" as Dates

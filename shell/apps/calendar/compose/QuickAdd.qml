@@ -8,7 +8,7 @@ import qs.apps.calendar.compose.quick
 import qs.services.state
 import qs.services.system
 import "../core/dates.js" as Dates
-import "quick-parse.js" as Parse
+import "quick/parse/quick-parse.js" as Parse
 import "targets.js" as Targets
 import "quick/quick-draft.js" as Draft
 

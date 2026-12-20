@@ -60,3 +60,22 @@ function ago(then, now) {
     const h = Math.round(min / 60);
     return h + (h === 1 ? " hour ago" : " hours ago");
 }
+
+// The connect changes to make: [{ id, on }] for the accounts whose switch differs from `connected`, or null when none is chosen.
+function toggles(accounts, picks) {
+    const chosen = accounts.filter(a => a.state !== "calendarOff" && picks[a.id] !== false);
+    if (chosen.length === 0)
+        return null;
+    return accounts.map(a => ({
+                id: a.id,
+                on: chosen.indexOf(a) >= 0,
+                was: a.connected
+            })).filter(t => t.on !== t.was);
+}
+
+// The step the card moves to when the accounts changed under `step` ("" to stay).
+function moved(step, changed, count) {
+    if (count > 0 && ((step === "waiting" && changed) || step === "none"))
+        return "found";
+    return "";
+}

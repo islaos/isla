@@ -10,6 +10,7 @@ import qs.apps.calendar.accounts.panel
 import qs.apps.calendar.accounts.sheet
 import qs.ui.scroll
 import "accounts.js" as Rules
+import "panel-actions.js" as Actions
 
 // Two homes: the app's "calendars" popover (`view` set, 360 wide, its own
 // #1c1c1c surface, the disconnect sheet through view.sheet) and an island
@@ -36,25 +37,13 @@ FocusScope {
     readonly property real padX: inApp ? 10 : 18
     readonly property real padTop: inApp ? 10 : 18
     readonly property real padBottom: inApp ? 8 : 14
-    readonly property real reach: blocks.reach
-    readonly property real fullHeight: Math.max(column.implicitHeight, reach) + padTop + padBottom
+    readonly property real reach: body.reach
+    readonly property real fullHeight: Math.max(body.implicitHeight, reach) + padTop + padBottom
 
     signal done
     signal navigate(string target, string accountId)
 
-    function toggleCal(calendarId) {
-        const c = CalendarStore.calendar(calendarId);
-        const a = c ? CalendarStore.account(c.accountId) : null;
-        if (!c || !a)
-            return;
-        if (a.hidden) {
-            CalendarStore.setHidden(a.id, false);
-            if (!c.visible)
-                CalendarStore.setCalendarVisible(c.id, true);
-        } else {
-            CalendarStore.setCalendarVisible(c.id, !c.visible);
-        }
-    }
+    function toggleCal(calendarId) { Actions.toggleCal(CalendarStore, calendarId); }
 
     function openPicker(calendarId) {
         picking = picking === calendarId ? "" : calendarId;
@@ -62,9 +51,7 @@ FocusScope {
         defMenu = false;
     }
 
-    function pick(calendarId, color) {
-        CalendarStore.setCalendarColor(calendarId, color);
-    }
+    function pick(calendarId, color) { CalendarStore.setCalendarColor(calendarId, color); }
 
     function menu(accountId) {
         menuFor = menuFor === accountId ? "" : accountId;
@@ -72,50 +59,13 @@ FocusScope {
         defMenu = false;
     }
 
-    function fix(a) {
-        if (a.state === "reauth") {
-            CalendarStore.openPanel(a.id);
-            if (!inApp)
-                navigate("connect", a.id);
-        } else if (a.state === "blocked" || a.state === "ics") {
-            navigate(a.state, a.id);
-        } else if (a.state === "calendarOff") {
-            CalendarStore.openPanel(a.id);
-        } else {
-            CalendarStore.refresh();
-        }
-    }
+    function fix(a) { Actions.fix(panel, CalendarStore, a); }
 
-    function setDefault(accountId) {
-        menuFor = "";
-        defMenu = false;
-        CalendarStore.setDefault(accountId);
-        const a = CalendarStore.account(accountId);
-        if (inApp && a)
-            view.toast("New events go to " + a.label);
-    }
+    function setDefault(accountId) { Actions.setDefault(panel, CalendarStore, accountId); }
 
-    function menuAction(a, what) {
-        menuFor = "";
-        if (what === "default")
-            setDefault(a.id);
-        else if (what === "reauth" && a.state === "reauth")
-            fix(a);
-        else if (what === "reauth" || what === "goa")
-            CalendarStore.openPanel(a.id);
-        else if (what === "disconnect")
-            confirmDisconnect(a.id);
-    }
+    function menuAction(a, what) { Actions.menuAction(panel, CalendarStore, a, what); }
 
-    function confirmDisconnect(accountId) {
-        menuFor = "";
-        if (inApp) {
-            view.sheetData = accountId;
-            view.sheet = "disconnect";
-        } else {
-            confirming = accountId;
-        }
-    }
+    function confirmDisconnect(accountId) { Actions.confirmDisconnect(panel, accountId); }
 
     function addAnother() {
         seen = accounts.map(a => a.id).join(",");
@@ -128,28 +78,9 @@ FocusScope {
         added = accountId;
     }
 
-    // A new Google account with its Calendar on joins at once while waiting.
-    function accountsMoved() {
-        if (!waiting)
-            return;
-        const known = seen.split(",");
-        const fresh = accounts.find(a => known.indexOf(a.id) < 0 && !a.connected && a.state !== "calendarOff");
-        if (fresh) {
-            waiting = false;
-            show(fresh.id);
-        }
-    }
+    function accountsMoved() { Actions.accountsMoved(panel); }
 
-    function dismiss() {
-        if (confirming !== "")
-            confirming = "";
-        else if (menuFor !== "" || defMenu || picking !== "") {
-            menuFor = "";
-            defMenu = false;
-            picking = "";
-        } else
-            done();
-    }
+    function dismiss() { Actions.dismiss(panel); }
 
     implicitWidth: panelWidth
     implicitHeight: inApp ? Math.min(600, fullHeight) : Math.max(fullHeight, confirming !== "" ? 330 : 0)
@@ -186,56 +117,12 @@ FocusScope {
             contentHeight: panel.fullHeight
             boundsBehavior: Flickable.StopAtBounds
 
-            Column {
-                id: column
+            PanelBody {
+                id: body
 
-                x: panel.padX
-                y: panel.padTop
-                width: panel.width - 2 * panel.padX
-                spacing: 10
-
-                PanelTitle {
-                    width: parent.width
-                    count: panel.connected.length
-                    closable: !panel.inApp
-                    onClose: panel.done()
-                }
-                AccountBlocks {
-                    id: blocks
-
-                    width: parent.width
-                    accounts: panel.connected
-                    picking: panel.picking
-                    menuFor: panel.menuFor
-                    added: panel.added
-                    onFix: a => panel.fix(a)
-                    onOpenMenu: id => panel.menu(id)
-                    onOpenPicker: id => panel.openPicker(id)
-                    onToggleCalendar: id => panel.toggleCal(id)
-                    onAction: (a, what) => panel.menuAction(a, what)
-                }
-                AvailableList {
-                    width: parent.width
-                    accounts: panel.accounts.filter(a => !a.connected)
-                    visible: accounts.length > 0 && !panel.waiting
-                    onShow: id => panel.show(id)
-                    onEnable: id => CalendarStore.openPanel(id)
-                }
-                PanelFooter {
-                    width: parent.width
-                    waiting: panel.waiting
-                    defaultAccount: panel.defaultAccount
-                    choices: panel.connected.filter(a => a.state === "ok")
-                    menuOpen: panel.defMenu
-                    onAdd: panel.addAnother()
-                    onCancel: panel.waiting = false
-                    onToggleMenu: {
-                        panel.defMenu = !panel.defMenu;
-                        panel.menuFor = "";
-                    }
-                    onSetDefault: id => panel.setDefault(id)
-                }
+                host: panel
             }
+
 
             EdgeScroll {}
         }

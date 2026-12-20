@@ -24,7 +24,7 @@ Rectangle {
 
     // Keys while it is open: T goes to today when the field is not focused.
     function handleKey(event) {
-        if (event.key === Qt.Key_T && !input.activeFocus) {
+        if (event.key === Qt.Key_T && !field.input.activeFocus) {
             go(Clock.now);
             return true;
         }
@@ -42,7 +42,7 @@ Rectangle {
         if (target && (target.date.getMonth() !== shown.getMonth() || target.date.getFullYear() !== shown.getFullYear()))
             shown = Days.monthStart(target.date);
     }
-    Component.onCompleted: input.forceActiveFocus()
+    Component.onCompleted: field.input.forceActiveFocus()
 
     Column {
         id: column
@@ -52,37 +52,8 @@ Rectangle {
         width: parent.width - 24
         spacing: 8
 
-        Row {
-            width: parent.width
-            height: 28
-
-            Text {
-                width: parent.width - 56
-                leftPadding: 4
-                anchors.verticalCenter: parent.verticalCenter
-                text: Days.monthTitle(popover.shown)
-                font.family: Theme.font
-                font.pointSize: Theme.pt(13.5)
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-            CircleButton {
-                diameter: 28
-                quiet: true
-                glyph: G.chevronLeft
-                glyphSize: 15
-                label: "Previous month"
-                onClicked: popover.shown = Days.monthStart(popover.shown, -1)
-            }
-            CircleButton {
-                diameter: 28
-                quiet: true
-                glyph: G.chevronRight
-                glyphSize: 15
-                label: "Next month"
-                onClicked: popover.shown = Days.monthStart(popover.shown, 1)
-            }
+        JumpHeader {
+            host: popover
         }
 
         MiniMonth {
@@ -93,51 +64,10 @@ Rectangle {
             onPicked: day => popover.go(day)
         }
 
-        Rectangle {
-            width: parent.width
-            height: 36
-            radius: 18
-            color: Theme.fill
-            border.width: input.activeFocus ? 1.5 : 0
-            border.color: Theme.accent
+        JumpField {
+            id: field
 
-            Glyph {
-                x: 14
-                anchors.verticalCenter: parent.verticalCenter
-                text: G.calArrowRight
-                size: 17
-                color: Theme.inkDim
-            }
-            TextInput {
-                id: input
-
-                x: 41
-                width: parent.width - x - 14
-                anchors.verticalCenter: parent.verticalCenter
-                text: popover.view.jumpQuery
-                font.family: Theme.font
-                font.pointSize: Theme.pt(13.5)
-                color: Theme.ink
-                selectionColor: Theme.accentTint
-                clip: true
-                onTextEdited: popover.view.jumpQuery = text
-                Keys.onPressed: event => {
-                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                        if (popover.target)
-                            popover.go(popover.target.date);
-                        event.accepted = true;
-                    }
-                }
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: input.text === ""
-                    text: "Go to…"
-                    font: input.font
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
-            }
+            host: popover
         }
 
         JumpPreview {
@@ -153,31 +83,8 @@ Rectangle {
             color: Theme.line
         }
 
-        Item {
-            width: parent.width
-            height: 28
-
-            PillButton {
-                small: true
-                glyph: G.calToday
-                text: "Today"
-                key: "T"
-                onClicked: popover.go(Clock.now)
-            }
-            Row {
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 10
-
-                KeyHint {
-                    keys: ["Enter"]
-                    text: "go"
-                }
-                KeyHint {
-                    keys: ["Esc"]
-                    text: "close"
-                }
-            }
+        JumpFooter {
+            host: popover
         }
     }
 }

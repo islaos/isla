@@ -1,6 +1,7 @@
 // The form's reminder and repeat chips, side by side or one under the other when large text does not fit.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.kit.chip
 import qs.apps.calendar.compose.form
 import qs.services.state
 import qs.ui

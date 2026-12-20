@@ -2,10 +2,10 @@
 import QtQuick
 import qs.services.demo
 import qs.services.state
-import "shape.js" as Shape
-import "shape-event.js" as ShapeEvent
-import "disguise.js" as Disguise
-import "queries.js" as Queries
+import "lib/shape.js" as Shape
+import "lib/shape-event.js" as ShapeEvent
+import "lib/disguise.js" as Disguise
+import "lib/queries.js" as Queries
 import "model/messages.js" as Messages
 import "model/rebuild.js" as Rebuild
 

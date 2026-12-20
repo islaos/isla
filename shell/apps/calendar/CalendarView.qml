@@ -6,7 +6,7 @@ import qs.pill
 import qs.services.calendar
 import qs.services.state
 import qs.services.system
-import "view/calendar-days.js" as Days
+import "view/lib/view-request.js" as Request
 
 // Opened through IslaState.openCalendar (IPC openCalendar, Super+Shift+C,
 // the glance's "Open calendar"); the request it carries (day, mode, event,
@@ -67,19 +67,9 @@ Activity {
         refocus();
     }
 
-    // A fresh app on every open: today in the agenda, the next event selected.
+    // A fresh app on every open: this week, nothing selected.
     function reset() {
-        view.closeSheet();
-        view.closePopover();
-        view.closeSearch(true);
-        view.pane = "detail";
-        view.draft = null;
-        view.mode = "agenda";
-        view.cursorShown = false;
-        view.day = Days.dayOf(Clock.now);
-        view.monthCursor = view.day;
-        view.selectedId = view.defaultSelection();
-        view.cursorId = view.selectedId;
+        Request.reset(view, Clock.now);
     }
 
     // IslaState.calendarRequest: { day, mode, eventId, compose, search }, read once.
@@ -88,16 +78,7 @@ Activity {
         if (!shown || !r || IslaState.calendarScreen !== outputName)
             return;
         IslaState.calendarRequest = null;
-        if (r.mode)
-            view.setMode(r.mode);
-        if (r.day)
-            view.setDay(r.day);
-        if (r.eventId)
-            view.open(r.eventId);
-        if (r.search)
-            view.openSearch(r.search);
-        if (r.compose)
-            view.compose(r.compose);
+        Request.apply(view, r);
     }
 
     // Hidden (a save landing after the app closed changes the pane): no-op.
@@ -121,51 +102,8 @@ Activity {
             islandCard("options");
     }
 
-    Connections {
-        target: IslaState
-
-        function onCalendarRequestChanged() {
-            activity.takeRequest();
-        }
-    }
-    Connections {
-        target: CalendarStore
-        enabled: activity.shown
-
-        function onSaved(text) {
-            activity.view.toast(text);
-        }
-        function onRevisionChanged() {
-            const v = activity.view;
-            if (v.selectedId !== "" && !CalendarStore.find(v.selectedId))
-                v.selectedId = "";
-            if (v.selectedId === "" && v.mode === "agenda" && !v.searching && v.pane === "detail")
-                v.selectedId = v.defaultSelection();
-        }
-    }
-    Connections {
-        target: activity.view
-
-        function onSheetChanged() {
-            if (activity.view.sheet === "")
-                activity.refocus();
-        }
-        function onPopoverChanged() {
-            if (activity.view.popover === "")
-                activity.refocus();
-        }
-        function onSearchOpenChanged() {
-            if (!activity.view.searchOpen)
-                activity.refocus();
-        }
-        function onPaneChanged() {
-            if (activity.view.pane === "detail")
-                activity.refocus();
-        }
-        function onDayChanged() {
-            const d = activity.view.day;
-            CalendarStore.widen(Days.addDays(Days.monthStart(d), -7), Days.addDays(Days.monthStart(d, 1), 35));
-        }
+    CalendarWatch {
+        app: activity
     }
 
     // Holds the keyboard for the app; text fields inside pass on what they do not use.

@@ -1,4 +1,4 @@
-// A centred empty state: a 44 px glyph tile, a bold line, a faint paragraph and an optional accent button.
+// A centred empty state: a 44 px glyph tile, a bold line, a faint paragraph and an optional neutral button.
 import QtQuick
 import qs.services.state
 import qs.ui
@@ -72,7 +72,8 @@ Item {
         PillButton {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: empty.action !== ""
-            accent: true
+            small: true
+            bold: true
             text: empty.action
             glyph: empty.actionGlyph
             onClicked: empty.activated()

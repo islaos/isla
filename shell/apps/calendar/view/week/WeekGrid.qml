@@ -7,6 +7,7 @@ import qs.services.state
 import qs.services.system
 import qs.ui.scroll
 import "week-layout.js" as Layout
+import "week-keys.js" as Keys
 import "../calendar-days.js" as Days
 
 Item {
@@ -43,23 +44,7 @@ Item {
     }
 
     function step(per, cur, k) {
-        const di = cur ? days.findIndex(d => Days.sameDay(d, cur.start)) : -1;
-        if (di < 0) {
-            const all = [].concat(...per);
-            return all.find(x => x.end > Clock.now) || all[0] || null;
-        }
-        if (k === Qt.Key_Up || k === Qt.Key_Down) {
-            const list = per[di];
-            const i = list.findIndex(x => x.id === cur.id);
-            return list[Math.max(0, Math.min(list.length - 1, i + (k === Qt.Key_Down ? 1 : -1)))] || cur;
-        }
-        const dir = k === Qt.Key_Right ? 1 : -1;
-        const t = Days.minutesOf(cur.start);
-        for (let j = di + dir; j >= 0 && j < 7; j += dir) {
-            if (per[j].length)
-                return per[j].reduce((a, b) => Math.abs(Days.minutesOf(b.start) - t) < Math.abs(Days.minutesOf(a.start) - t) ? b : a);
-        }
-        return cur;
+        return Keys.step(days, per, cur, k, Clock.now);
     }
 
     // Scrolls an event's block into view with 64 px to spare.
@@ -116,42 +101,7 @@ Item {
             width: scroller.width
             height: (Layout.H1 - Layout.H0) * Layout.HH
 
-            Repeater {
-                model: Layout.H1 - Layout.H0
-
-                Item {
-                    required property int index
-
-                    y: index * Layout.HH
-                    width: parent.width
-                    height: Layout.HH
-
-                    Rectangle {
-                        x: 44
-                        width: parent.width - 44
-                        height: 1
-                        color: Theme.line
-                    }
-                    Text {
-                        visible: parent.index > 0
-                        anchors.right: parent.left
-                        anchors.rightMargin: -36
-                        anchors.verticalCenter: parent.top
-                        text: Days.hourLabel(Layout.H0 + parent.index)
-                        font.family: Theme.font
-                        font.pointSize: Theme.pt(10.5)
-                        color: Theme.inkFaint
-                        renderType: Theme.textRendering
-                    }
-                }
-            }
-            Rectangle {
-                x: 44
-                anchors.bottom: parent.bottom
-                width: parent.width - 44
-                height: 1
-                color: Theme.line
-            }
+            HourLines {}
 
             Repeater {
                 model: week.days

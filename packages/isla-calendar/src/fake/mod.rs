@@ -4,6 +4,8 @@
 mod controls;
 mod edit;
 mod fixture;
+mod ics;
+mod moving;
 mod reads;
 mod series;
 mod state;
@@ -33,10 +35,11 @@ const HANDLERS: &[(&str, Handler)] = &[
     ("rsvp", writes::rsvp),
     ("create", writes::create),
     ("update", writes::update),
+    ("move", writes::move_event),
     ("remove", writes::remove),
     ("restore", writes::restore),
-    ("ics", writes::ics),
-    ("icsClear", writes::ics_clear),
+    ("ics", ics::ics),
+    ("icsClear", ics::ics_clear),
     ("fakeState", controls::fake_state),
     ("fakeOffline", controls::fake_offline),
     ("fakeGoa", controls::fake_goa),

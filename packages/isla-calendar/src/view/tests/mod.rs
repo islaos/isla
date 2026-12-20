@@ -3,7 +3,9 @@
 
 mod clock;
 mod island;
+mod island_ops;
 mod keep;
 mod mirror;
+mod packed;
 mod parity;
 mod wake;

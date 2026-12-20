@@ -2,11 +2,9 @@ pragma ComponentBehavior: Bound
 // The form's guests: 26 px chips and a text input, with "People from <account>" suggestions from that account's cached events.
 import QtQuick
 import qs.apps.calendar
-import qs.apps.calendar.compose.kit
 import qs.services.state
 import qs.ui
 import "../../../core/dates.js" as Dates
-import "../../glyphs.js" as G
 
 Column {
     id: field
@@ -78,46 +76,11 @@ Column {
 
                 model: field.guests
 
-                Rectangle {
-                    id: token
-
+                GuestToken {
                     required property var modelData
 
-                    width: tokenRow.implicitWidth + 4
-                    height: 26
-                    radius: 13
-                    color: Theme.fillHover
-
-                    Row {
-                        id: tokenRow
-
-                        x: 4
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 5
-
-                        Avatar {
-                            anchors.verticalCenter: parent.verticalCenter
-                            name: token.modelData.name
-                            size: 18
-                        }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: token.modelData.name.includes("@") ? token.modelData.name : Dates.first(token.modelData.name)
-                            font.family: Theme.font
-                            font.pointSize: Theme.pt(12.5)
-                            color: Theme.ink
-                            renderType: Theme.textRendering
-                        }
-                        CircleButton {
-                            anchors.verticalCenter: parent.verticalCenter
-                            diameter: 22
-                            dim: true
-                            glyph: G.close
-                            glyphSize: 12
-                            label: "Remove " + token.modelData.name
-                            onClicked: field.drop(token.modelData.email)
-                        }
-                    }
+                    person: modelData
+                    onRemoved: email => field.drop(email)
                 }
             }
             TextInput {

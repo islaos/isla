@@ -5,7 +5,7 @@ import qs.apps.calendar
 import qs.services.state
 import qs.services.system
 import qs.ui
-import "../detail-text.js" as Copy
+import "../lib/detail-text.js" as Copy
 import "../../compose/glyphs.js" as G
 
 Rectangle {

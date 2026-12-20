@@ -4,6 +4,8 @@
 mod api;
 mod bodies;
 mod convert;
+mod convert_roles;
+mod paging;
 
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicUsize, Ordering};

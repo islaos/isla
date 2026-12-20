@@ -1,68 +1,17 @@
-// The calendar app's view state: mode, day, selection, right pane, search, popover and sheet, shared by every part of CalendarView.
+// The calendar app's view state: the fields (ViewFields) and the functions that move them, shared by every part of CalendarView.
 import QtQuick
 import qs.services.system
 import "view/calendar-days.js" as Days
+import "view/lib/view-search.js" as Search
+import "view/lib/view-nav.js" as Nav
+import "view/lib/view-layers.js" as Layers
 import "compose/deleting.js" as Deleting
 
 // One per CalendarView, passed as `view` to every part (the contract in
 // docs/calendar.md). Parts read the properties and call the functions; the
 // view draws what they say.
-QtObject {
+ViewFields {
     id: state
-
-    property string mode: "agenda"
-    property date day: Days.dayOf(Clock.now)
-    property string selectedId: ""
-    // Right pane: "detail" | "quick" | "form" | "accounts" | "".
-    property string pane: "detail"
-    property var draft: null
-    property string search: ""
-    property bool searchOpen: false
-    // "" | "jump" | "calendars" | "picker" (hosted by the view) or a name a pane draws itself.
-    property string popover: ""
-    property Item popoverAnchor: null
-    property string popoverAlign: "left"
-    property string sheet: ""
-    property var sheetData: null
-    // The event the right click menu is for.
-    property var menuEvent: null
-    // The week's keyboard ring (the event under it) and the month's day cursor.
-    property string cursorId: ""
-    property bool cursorShown: false
-    property date monthCursor: day
-    property bool monthKeyed: false
-
-    // The jump popover's "Go to" text; the toolbar's date chip and Calendars button anchor their popovers.
-    property string jumpQuery: ""
-    property Item jumpAnchor: null
-    property Item calendarsAnchor: null
-
-    property string prevMode: "agenda"
-    property string prevSelectedId: ""
-
-    readonly property bool searching: searchOpen
-    readonly property var selected: CalendarStore.revision >= 0 && selectedId !== "" ? CalendarStore.find(selectedId) : null
-    readonly property var results: searchOpen && search.trim() !== "" && CalendarStore.revision >= 0 ? CalendarStore.search(search) : ({
-            upcoming: [],
-            past: []
-        })
-    readonly property var resultEvents: results.upcoming.concat(results.past).map(h => h.event)
-    readonly property bool paneShown: {
-        if (CalendarStore.status === "signedOut" || pane === "" || pane === "quick")
-            return false;
-        if (pane !== "detail")
-            return true;
-        return mode === "agenda" || searching || selectedId !== "";
-    }
-
-    // Toasts go to the view's overlay; `revealed` scrolls an event into the main column.
-    signal toastRequested(string text, string actionLabel, var action)
-    signal revealed(string id)
-    signal searchFocusRequested
-    // A right click on an event: where (in `item`) the menu opens.
-    signal menuRequested(var event, Item item, real x, real y)
-    // The keyboard goes back to the view (a field is done with it).
-    signal keysRequested
 
     function select(id) {
         const ev = id ? CalendarStore.find(id) : null;
@@ -87,33 +36,11 @@ QtObject {
     }
 
     function closePane() {
-        if (pane !== "detail") {
-            pane = "detail";
-            draft = null;
-        } else if (mode !== "agenda") {
-            selectedId = "";
-        }
+        Layers.closePane(state);
     }
 
     function setMode(m) {
-        closeSearch(true);
-        closePopover();
-        mode = m;
-        cursorShown = false;
-        monthKeyed = false;
-        if (m === "month") {
-            const today = Days.dayOf(Clock.now);
-            monthCursor = today.getMonth() === day.getMonth() && today.getFullYear() === day.getFullYear() ? today : Days.monthStart(day);
-        }
-        if (m !== "agenda") {
-            cursorId = selectedId;
-            if (pane === "detail")
-                selectedId = "";
-        } else if (selectedId === "") {
-            selectedId = defaultSelection();
-            cursorId = selectedId;
-        }
-        revealed(selectedId);
+        Nav.setMode(state, m, Clock.now);
     }
 
     function openJump() {
@@ -126,16 +53,7 @@ QtObject {
     }
 
     function setDay(date, keepSelection) {
-        day = Days.dayOf(date);
-        cursorId = "";
-        monthCursor = day;
-        if (mode === "agenda" && !keepSelection) {
-            const first = firstOf(day);
-            if (first)
-                selectedId = first;
-            cursorId = selectedId;
-        }
-        revealed(selectedId);
+        Nav.setDay(state, date, keepSelection);
     }
 
     function step(dir) {
@@ -146,13 +64,7 @@ QtObject {
     }
 
     function goToday() {
-        closePopover();
-        day = Days.dayOf(Clock.now);
-        monthCursor = day;
-        if (mode === "agenda")
-            selectedId = defaultSelection();
-        cursorId = selectedId;
-        revealed(selectedId);
+        Nav.goToday(state, Clock.now);
     }
 
     function jump(date) {
@@ -192,86 +104,25 @@ QtObject {
             CalendarStore.join(ev.id);
     }
 
-    function openSearch(text) {
-        closePopover();
-        if (!searchOpen) {
-            prevMode = mode;
-            prevSelectedId = selectedId;
-            searchOpen = true;
-        }
-        setSearch(text || "");
-        searchFocusRequested();
-    }
-
-    function setSearch(text) {
-        search = text;
-        const first = resultEvents[0];
-        selectedId = first ? first.id : "";
-        cursorId = selectedId;
-        draft = null;
-        pane = "detail";
-    }
-
-    // Leaves search for the previous mode, on the chosen event's day (silent: just leave).
-    function closeSearch(silent) {
-        if (!searchOpen)
-            return false;
-        searchOpen = false;
-        search = "";
-        mode = prevMode;
-        if (silent)
-            return true;
-        const picked = selected;
-        if (picked)
-            day = Days.dayOf(picked.start);
-        else
-            selectedId = prevSelectedId;
-        cursorId = selectedId;
-        revealed(selectedId);
-        return true;
-    }
-
     function openPopover(name, anchor, align) {
-        if (popover === name && popoverAnchor === anchor) {
-            closePopover();
-            return;
-        }
-        popoverAnchor = anchor || null;
-        popoverAlign = align || "left";
-        popover = name;
+        Layers.openPopover(state, name, anchor, align);
     }
 
     function closePopover() {
-        if (popover === "")
-            return false;
-        popover = "";
-        popoverAnchor = null;
-        return true;
+        return Layers.closePopover(state);
     }
 
     function openSheet(name, data) {
-        closePopover();
-        sheetData = data === undefined ? null : data;
-        sheet = name;
+        Layers.openSheet(state, name, data);
     }
 
     function closeSheet() {
-        if (sheet === "")
-            return false;
-        sheet = "";
-        sheetData = null;
-        return true;
+        return Layers.closeSheet(state);
     }
 
     // Esc: sheet, popover, search, pane, else false (the view closes).
     function closeTop() {
-        if (closeSheet() || closePopover() || closeSearch(false))
-            return true;
-        if (pane !== "detail" || (mode !== "agenda" && selectedId !== "")) {
-            closePane();
-            return true;
-        }
-        return false;
+        return Layers.closeTop(state);
     }
 
     function toast(text, actionLabel, action) {
@@ -290,5 +141,18 @@ QtObject {
 
     function inView(ev) {
         return Days.inView(mode, day, ev);
+    }
+
+    function openSearch(text) {
+        Search.open(state, text);
+    }
+
+    function setSearch(text) {
+        Search.change(state, text);
+    }
+
+    // Leaves search for the previous mode, on the chosen event's day (silent: just leave).
+    function closeSearch(silent) {
+        return Search.close(state, silent);
     }
 }

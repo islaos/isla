@@ -7,6 +7,8 @@ import qs.apps.calendar
 import qs.services.calendar
 import qs.services.system
 import "../core/dates.js" as Dates
+import "live-meeting.js" as Meeting
+import "live-replies.js" as Replies
 
 // The helper runs the phases and keeps the activity's state (joined, left
 // or dismissed, folded, declined, resolved choices, the "both" plan),
@@ -28,10 +30,7 @@ Singleton {
     }
 
     function keyOf(m) {
-        if (!m)
-            return "";
-        const ids = list => (list || []).map(e => e.id).join(",");
-        return [CalendarStore.revision, m.event.id, m.phase, m.joinedAt, m.endedAt, m.switchTo ? m.switchTo.event.id : "", ids(m.options)].join("|");
+        return Meeting.keyOf(CalendarStore.revision, m);
     }
 
     function eventOf(key) {
@@ -39,25 +38,12 @@ Singleton {
     }
 
     function meetingOf(w) {
-        const e = w ? eventOf(w.event) : null;
-        if (!e)
-            return null;
-        const options = w.options ? w.options.map(eventOf) : null;
-        const to = w.switchTo ? eventOf(w.switchTo.event) : null;
-        held = {
-            [w.event]: e
-        };
-        return {
-            event: e,
-            phase: w.phase,
-            options: options && options.every(x => x) ? options : null,
-            joinedAt: w.joinedAt,
-            endedAt: w.endedAt,
-            switchTo: to ? {
-                event: to,
-                at: w.switchTo.at
-            } : null
-        };
+        const m = Meeting.meetingOf(w, eventOf);
+        if (m)
+            held = {
+                [w.event]: m.event
+            };
+        return m;
     }
 
     function refresh() {
@@ -106,11 +92,7 @@ Singleton {
     }
 
     function decline(id, note) {
-        const e = event(id);
-        CalendarStore.liveOp("decline", {
-            event: id
-        });
-        CalendarStore.rsvp(id, "declined", note || "", "", null, e ? "Reply sent: No (" + e.accountLabel + ")" + (note ? " · \"" + note + "\"" : "") : "");
+        Replies.decline(CalendarStore, event(id), id, note);
     }
 
     // Dismiss: the island stops showing this meeting; no reply is sent.
@@ -126,9 +108,7 @@ Singleton {
         const e = event(id);
         if (!e)
             return;
-        const org = e.organizer;
-        const who = org && !org.self ? Dates.first(org.name) : "the organizer";
-        CalendarStore.rsvp(id, e.response, "Running " + minutes + " min late", "", null, "Told " + who + ": running " + minutes + " min late");
+        Replies.late(CalendarStore, e, id, minutes);
         fold(id, minutes);
     }
 
@@ -148,25 +128,8 @@ Singleton {
     // with `note`), "both" (the switch plan) or "later" (back to count).
     function choose(id, note) {
         const m = Calendar.meeting;
-        if (!m || !m.options)
-            return;
-        const [a, b] = m.options;
-        CalendarStore.liveOp("choose", {
-            a: a.id,
-            b: b.id,
-            pick: id
-        });
-        if (id === "both")
-            CalendarStore.saved("Switch set: " + Dates.nick(b.title) + " at " + Dates.hm(b.start));
-        else if (id !== "later")
-            resolveOne(id === b.id ? b : a, id === b.id ? a : b, note);
-    }
-
-    function resolveOne(keep, drop, note) {
-        if (keep.invite)
-            CalendarStore.rsvp(keep.id, "accepted", "", "", null, false);
-        const text = keep.start <= drop.start ? "Reply sent: No to " + Dates.nick(drop.title) + " (" + drop.accountLabel + ")" : "Staying in " + Dates.nick(keep.title) + " · No to " + Dates.nick(drop.title);
-        CalendarStore.rsvp(drop.id, "declined", note || "", "", null, text);
+        if (m && m.options)
+            Replies.choose(CalendarStore, m, id, note);
     }
 
     Connections {

@@ -5,10 +5,12 @@ import qs.services.state
 import qs.ui
 import qs.ui.motion
 import qs.ui.scroll
+import qs.apps.calendar.compose.kit.menu
 
 // Rows are plain objects:
 //   { text, dot, glyph, tag, checked, hint, enabled, danger, action }
 //   { title, sub, glyph }   { separator: true }   { foot: "..." }
+// A row with `keep: true` leaves the menu open (a drill-down row).
 // A row's `action` runs, then `done` asks the owner to close the menu. Up,
 // Down and Return move and pick (handleKey, for owners that keep the
 // keyboard elsewhere); the list scrolls past `maxHeight`.
@@ -42,7 +44,8 @@ Rectangle {
         const run = rows[i].action;
         if (run)
             run();
-        done();
+        if (rows[i].keep !== true)
+            done();
     }
     // Up and Down light a row (the first press the checked one), Return picks
     // the lit one; true when the key was used.

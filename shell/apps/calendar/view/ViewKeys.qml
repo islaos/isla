@@ -1,6 +1,7 @@
-// The app's keyboard: Esc layering, 1/2/3 modes, arrows, T, G, / or Ctrl+F, Ctrl+R, N, E, Del, J, then the mode's own keys.
+// The app's keyboard: Esc layering, 1/2/3 modes, arrows, T, G, / or Ctrl+F, Ctrl+R, Ctrl+D, N, E, Del, J, then the mode's own keys.
 import QtQuick
 import qs.apps.calendar
+import "../compose/draft/draft-out.js" as DraftOut
 
 QtObject {
     id: keys
@@ -55,6 +56,12 @@ QtObject {
         if (key === Qt.Key_R) {
             CalendarStore.refresh();
             return true;
+        }
+        if (key === Qt.Key_D) {
+            const ev = view.selected;
+            if (ev && !ev.readOnly)
+                view.compose("form", DraftOut.duplicate(ev));
+            return !!ev;
         }
         return false;
     }

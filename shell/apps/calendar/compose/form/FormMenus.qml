@@ -2,10 +2,9 @@ pragma ComponentBehavior: Bound
 // The event form's popovers: the mini month, the 15 min time list (lengths for the end), the reminder and the repeat menus.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.form.month
 import "../../core/dates.js" as Dates
-import "../draft/draft.js" as Draft
-import "../draft/repeat.js" as Repeat
-import "../glyphs.js" as G
+import "form-rows.js" as Rows
 
 Item {
     id: menus
@@ -27,43 +26,14 @@ Item {
         }
     }
 
-    // 15 min steps: from 06:00 for the start, after the start (with the length) for the end.
     function timeRows(which) {
-        const rows = [];
-        const from = Draft.minOf(f.start);
-        const first = which === "start" ? 6 * 60 : from + 15;
-        const last = which === "start" ? 23 * 60 + 45 : Math.min(from + 8 * 60, 24 * 60 - 15);
-        const value = Draft.minOf(which === "start" ? f.start : f.end);
-        for (let m = first; m <= last; m += 15) {
-            const hm = Draft.hmOf(m);
-            rows.push({
-                text: Draft.fmt(hm),
-                glyph: G.clock,
-                hint: which === "start" ? "" : Dates.dur(m - from),
-                checked: m === value,
-                action: () => which === "start" ? menus.form.setStart(hm) : menus.form.set("end", hm)
-            });
-        }
-        return rows;
+        return Rows.timeRows(form, which);
     }
     function reminderRows() {
-        return [-1, 5, 10, 30, 60, 1440].map(m => ({
-                    text: Repeat.reminderLabel(m),
-                    glyph: m < 0 ? G.bellOff : G.bell,
-                    checked: f.reminder === m,
-                    action: () => menus.form.set("reminder", m)
-                }));
+        return Rows.reminderRows(form);
     }
     function repeatRows() {
-        const kinds = ["none", "weekdays", "weekly"].concat(f.recurRules.length && Repeat.recurKind(f.recurRules) === "custom" ? ["custom"] : []);
-        return kinds.map(k => ({
-                    text: Repeat.recurText(Object.assign({}, f, {
-                        recur: k
-                    })) + (k === "weekdays" ? " (Mon to Fri)" : ""),
-                    glyph: G.repeat,
-                    checked: f.recur === k,
-                    action: () => menus.form.set("recur", k)
-                }));
+        return Rows.repeatRows(form);
     }
     // Keys of the time field while its list is open (the field keeps the
     // keyboard): Up, Down and Return move and pick, Esc closes only the list.

@@ -17,6 +17,7 @@ const arrowRight = String.fromCodePoint(0xF0054);     // arrow-right
 const checkCircleOutline = String.fromCodePoint(0xF05E1); // check-circle-outline
 const wifiOff = String.fromCodePoint(0xF05AA);        // wifi-off
 const sync = String.fromCodePoint(0xF04E6);           // sync
+const alert = String.fromCodePoint(0xF05D6);         // alert-circle-outline
 const accountAlert = String.fromCodePoint(0xF0005);   // account-alert
 const accountPlus = String.fromCodePoint(0xF0014);    // account-plus
 const rss = String.fromCodePoint(0xF046B);            // rss

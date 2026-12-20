@@ -1,0 +1,125 @@
+// One row of a PickMenu: a group header, a separator, a foot note, or a pickable row (dot or glyph, label, tag, check or hint).
+import QtQuick
+import qs.services.state
+import qs.ui
+import qs.ui.motion
+
+Item {
+    id: item
+
+    property var row: ({})
+    property bool lit: false
+    readonly property bool header: row.title !== undefined
+    readonly property bool separator: row.separator === true
+    readonly property bool foot: row.foot !== undefined
+    readonly property bool off: row.enabled === false
+    // Lit is the selected tint in ink, as the island's other menus.
+    readonly property color ink: row.danger ? Theme.danger : Theme.ink
+
+    signal hover
+    signal pick
+
+    height: separator ? 11 : header ? 26 : foot ? footText.implicitHeight + 8 : 32
+
+    Rectangle {
+        visible: item.separator
+        anchors.verticalCenter: parent.verticalCenter
+        x: 8
+        width: parent.width - 16
+        height: 1
+        color: Theme.border
+    }
+
+    MenuHeader {
+        visible: item.header
+        row: item.row
+    }
+
+    Text {
+        id: footText
+
+        visible: item.foot
+        x: 10
+        y: 4
+        width: Math.min(260, parent.width - 20)
+        text: item.row.foot || ""
+        wrapMode: Text.Wrap
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(11)
+        lineHeight: 15
+        lineHeightMode: Text.FixedHeight
+        color: Theme.inkFaint
+        renderType: Theme.textRendering
+    }
+
+    Rectangle {
+        visible: !item.header && !item.separator && !item.foot
+        anchors.fill: parent
+        radius: 10
+        color: item.lit ? Theme.selected : "transparent"
+        opacity: item.off ? 0.4 : 1
+
+        Rectangle {
+            visible: item.row.dot !== undefined
+            x: 14
+            anchors.verticalCenter: parent.verticalCenter
+            width: 10
+            height: 10
+            radius: 5
+            color: item.row.dot || "transparent"
+        }
+        Glyph {
+            visible: item.row.dot === undefined
+            x: 9
+            width: 20
+            anchors.verticalCenter: parent.verticalCenter
+            text: item.row.glyph || ""
+            size: 15
+            color: item.ink
+        }
+        Row {
+            x: 38
+            width: parent.width - x - trail.width - 18
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 8
+
+            Text {
+                width: Math.min(implicitWidth, parent.width - (tag.visible ? tag.width + 8 : 0))
+                anchors.verticalCenter: parent.verticalCenter
+                text: item.row.text || ""
+                elide: Text.ElideRight
+                font.family: Theme.font
+                font.pointSize: Theme.pt(13.5)
+                font.weight: item.row.checked === true ? Font.Bold : Font.Normal
+                color: item.ink
+                renderType: Theme.textRendering
+            }
+            MenuTag {
+                id: tag
+
+                label: item.row.tag || ""
+            }
+        }
+        Text {
+            id: trail
+
+            anchors.right: parent.right
+            anchors.rightMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            text: item.row.checked === true ? Theme.glyph.check : item.row.more === true ? Theme.glyph.chevronRight : (item.row.hint || "")
+            font.family: item.row.checked === true || item.row.more === true ? Theme.iconFont : Theme.font
+            font.pointSize: item.row.checked === true ? 11.25 : Theme.pt(11.5)
+            color: item.ink
+            opacity: item.row.checked === true ? 1 : 0.55
+            renderType: Theme.textRendering
+        }
+    }
+
+    MotionArea {
+        anchors.fill: parent
+        enabled: !item.header && !item.separator && !item.foot && !item.off
+        cursorShape: Qt.PointingHandCursor
+        onMoved: item.hover()
+        onClicked: item.pick()
+    }
+}

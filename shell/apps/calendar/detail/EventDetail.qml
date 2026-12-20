@@ -7,7 +7,7 @@ import qs.apps.calendar.detail.hero
 import qs.apps.calendar.detail.rsvp
 import qs.services.state
 import qs.ui.scroll
-import "detail-text.js" as Copy
+import "lib/detail-text.js" as Copy
 import "../compose/glyphs.js" as G
 
 // Fills the pane (AppFrame gives it the width and height). Reads
@@ -35,115 +35,14 @@ Item {
         boundsBehavior: Flickable.StopAtBounds
         visible: detail.has
 
-        Column {
+        DetailBody {
             id: column
 
             width: flick.width - 2
-            spacing: 8
-
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 0
-
-                DetailHero {
-                    width: parent.width
-                    view: detail.view
-                    event: detail.event
-                    onMore: anchor => more.open(anchor)
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 1
-                shown: detail.event.meetUrl !== ""
-
-                MeetBlock {
-                    width: parent.width
-                    view: detail.view
-                    event: detail.event
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 2
-                shown: detail.event.location !== ""
-
-                InfoLine {
-                    width: parent.width
-                    glyph: G.mapMarker
-                    text: detail.event.location
-
-                    PillButton {
-                        x: -12
-                        small: true
-                        ghost: true
-                        accentText: true
-                        glyph: G.openNew
-                        text: "Open in Maps"
-                        onClicked: CalendarStore.openMaps(detail.eventId)
-                    }
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 3
-                shown: detail.event.room !== ""
-
-                InfoLine {
-                    width: parent.width
-                    glyph: G.door
-                    text: detail.event.room
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 3
-                shown: detail.event.focus
-
-                InfoLine {
-                    width: parent.width
-                    glyph: G.target
-                    text: "Focus time · shows as busy"
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 4
-                shown: (detail.event.attendees || []).length > 0
-
-                People {
-                    width: parent.width
-                    event: detail.event
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 5
-                shown: detail.event.description !== ""
-
-                Notes {
-                    width: parent.width
-                    description: detail.event.description
-                }
-            }
-            Rise {
-                width: parent.width
-                key: detail.eventId
-                order: 6
-
-                Facts {
-                    width: parent.width
-                    event: detail.event
-                }
-            }
+            host: detail
+            onMoreRequested: anchor => more.open(anchor)
         }
+
 
         EdgeScroll {}
     }

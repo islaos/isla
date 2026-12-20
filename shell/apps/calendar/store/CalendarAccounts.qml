@@ -6,22 +6,15 @@ import qs.services.state
 // through setIslandPref); the helper learns the connected accounts with
 // `setAccounts` whenever they change. In fake mode, until the choice is
 // made once, every account the helper knows is connected.
-QtObject {
+CalendarPrefs {
     id: ctl
 
-    // CalendarStore: account(), saved().
-    required property var store
     required property var core
     required property var model
 
-    readonly property var prefs: IslaState.calendarPrefs
     readonly property string wanted: JSON.stringify(prefs.accounts || [])
 
     onWantedChanged: push()
-
-    function pref(key, value) {
-        IslaState.setIslandPref("calendar" + key.charAt(0).toUpperCase() + key.slice(1), value);
-    }
 
     // Tells the helper which accounts to sync, and reads their calendars.
     function push() {
@@ -82,48 +75,6 @@ QtObject {
             store.saved(a.label + " disconnected from Isla");
     }
 
-    function setDefault(accountId) {
-        pref("default", accountId);
-        const a = store.account(accountId);
-        if (a)
-            store.saved("New events go to " + a.label);
-    }
-
-    function setHidden(accountId, hidden) {
-        const ids = (prefs.hidden || []).filter(id => id !== accountId);
-        if (hidden)
-            ids.push(accountId);
-        pref("hidden", ids);
-        const a = store.account(accountId);
-        if (a && hidden)
-            store.saved(a.label + " hidden in Isla");
-    }
-
-    function setCalendarVisible(calendarId, visible) {
-        pref("shown", Object.assign({}, prefs.shown, {
-            [calendarId]: visible
-        }));
-    }
-
-    function setCalendarColor(calendarId, color) {
-        const colors = Object.assign({}, prefs.colors);
-        if (color)
-            colors[calendarId] = String(color);
-        else
-            delete colors[calendarId];
-        pref("colors", colors);
-    }
-
-    // The account's mark: its label and glyph name ("" keeps the default).
-    function setLabel(accountId, label, glyphName) {
-        const labels = Object.assign({}, prefs.labels);
-        labels[accountId] = {
-            label: label || "",
-            glyph: glyphName || ""
-        };
-        pref("labels", labels);
-    }
-
     function setIcs(accountId, url, cb) {
         core.request("ics", {
             account: accountId,
@@ -144,15 +95,5 @@ QtObject {
         core.request("icsClear", {
             account: accountId
         }, null);
-    }
-
-    // Settings back to a first run (dev reset).
-    function reset() {
-        for (const key of ["accounts", "hidden"])
-            pref(key, []);
-        for (const key of ["shown", "colors", "labels"])
-            pref(key, {});
-        pref("default", "");
-        pref("setUp", false);
     }
 }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 // The Yes / Maybe / No chips (28 px) of the RSVP bar; the chosen one is accent, No in danger.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.kit.chip
 import "../../compose/glyphs.js" as G
 
 Row {

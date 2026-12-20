@@ -1,6 +1,7 @@
 // Quick add's parsed chips (26 px): day, time and length, account and calendar, Google Meet; a missing one is dashed and clickable.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.kit.chip
 import qs.services.system
 import "../../core/dates.js" as Dates
 import "../glyphs.js" as G

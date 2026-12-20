@@ -2,6 +2,7 @@
 //! its secret iCal address (`ics`, `icsClear`), kept in the keyring,
 //! fetched every 15 min with `ETag`.
 
+mod fetch;
 mod keyring;
 
 use std::collections::HashSet;
@@ -11,12 +12,12 @@ use std::time::{Duration, Instant};
 use anyhow::Result;
 use serde_json::{Value, json};
 
-use crate::google::http::HttpRequest;
 use crate::ics;
-use crate::model::{Account, Calendar, Event};
+use crate::model::Account;
 use crate::proto::{Failure, Handled, Req};
 use crate::sync::cache::{self, AccountCache};
-use crate::sync::{account, api, engine, status, worker};
+use crate::sync::{engine, status, worker};
+use fetch::{fetch, store};
 
 const PERIOD: Duration = Duration::from_secs(15 * 60);
 
@@ -119,82 +120,4 @@ pub fn sync(account: &str, force: bool) {
         Ok(None) => status::online(),
         Err(failure) => status::failed(account, &failure),
     }
-}
-
-struct Fetched {
-    calendar: Calendar,
-    events: Vec<Event>,
-}
-
-/// GETs the address (`If-None-Match` with the last `ETag`); `None` when
-/// it did not change.
-fn fetch(account: &str, feed: &mut Feed) -> Result<Option<Fetched>, Failure> {
-    let mut headers = Vec::new();
-    if !feed.etag.is_empty() {
-        headers.push(("If-None-Match", feed.etag.clone()));
-    }
-    let request = HttpRequest { method: "GET", url: feed.url.clone(), headers, body: None };
-    let response = api().transport.send(&request).map_err(|error| Failure::new("offline", error.0))?;
-    feed.fetched = Some(Instant::now());
-    match response.status {
-        304 => return Ok(None),
-        200..=299 => {}
-        // Admins can turn secret addresses off for the domain.
-        403 | 404 => {
-            return Err(Failure::new(
-                "blocked",
-                format!("{} the secret address is not readable", response.status),
-            ));
-        }
-        status => return Err(Failure::new("http", format!("{status} fetching the secret address"))),
-    }
-    feed.etag = response.etag;
-    let id = calendar_id(&feed.url);
-    let (from, to) = {
-        let engine = engine();
-        (engine.from, engine.to)
-    };
-    let events =
-        ics::parse(&response.body, account, &id, from, to).map_err(|error| Failure::new("invalid", error))?;
-    let name = engine().email(account).unwrap_or_else(|| id.clone());
-    let calendar = Calendar {
-        id,
-        account: account.to_owned(),
-        name,
-        color: "#4986e7".into(),
-        access_role: "reader".into(),
-        primary: true,
-        selected: true,
-        default_reminders: Vec::new(),
-    };
-    Ok(Some(Fetched { calendar, events }))
-}
-
-/// `.../calendar/ical/<id>/private-<hex>/basic.ics` gives `<id>`, decoded.
-fn calendar_id(url: &str) -> String {
-    let encoded = url.split("/ical/").nth(1).and_then(|rest| rest.split('/').next()).unwrap_or_default();
-    percent_encoding::percent_decode_str(encoded).decode_utf8_lossy().into_owned()
-}
-
-/// The fetched events as the account's cache. `first`: the address was
-/// just set, so nothing in it counts as a new invite.
-fn store(account_id: &str, fetched: Fetched, first: bool) {
-    let before = if first {
-        AccountCache::default()
-    } else {
-        engine().caches.get(account_id).cloned().unwrap_or_default()
-    };
-    let (from, to) = {
-        let engine = engine();
-        (engine.from, engine.to)
-    };
-    let mut cache = AccountCache {
-        calendars: vec![fetched.calendar],
-        events: fetched.events,
-        from,
-        to,
-        ..AccountCache::default()
-    };
-    cache.sort();
-    account::done(account_id, cache, &before);
 }

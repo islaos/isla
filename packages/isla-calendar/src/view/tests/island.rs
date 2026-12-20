@@ -7,19 +7,18 @@ use std::collections::VecDeque;
 use serde_json::{Value, json};
 
 use super::super::engine::{Emits, Engine};
-use super::parity::{key_of, load};
-use crate::proto::Req;
+use super::packed::key_of;
 
-fn id_of(key: &str) -> String {
+pub(super) fn id_of(key: &str) -> String {
     key.rsplit('\n').next().unwrap().to_owned()
 }
 
 pub struct Island<'a> {
-    case: &'a Value,
-    engine: Engine,
-    raws: Vec<Value>,
-    live: Value,
-    out: Vec<Value>,
+    pub(super) case: &'a Value,
+    pub(super) engine: Engine,
+    pub(super) raws: Vec<Value>,
+    pub(super) live: Value,
+    pub(super) out: Vec<Value>,
 }
 
 impl<'a> Island<'a> {
@@ -27,90 +26,13 @@ impl<'a> Island<'a> {
         Island { case, engine, raws, live: Value::Null, out: Vec::new() }
     }
 
-    fn take(&mut self, emits: Emits, now: i64) {
+    pub(super) fn take(&mut self, emits: Emits, now: i64) {
         for (name, fields) in emits {
             if name == "live" {
                 self.live = fields.clone();
                 self.out.push(json!({ "at": now, "state": fields }));
             }
         }
-    }
-
-    fn send(&mut self, op: Value, now: i64) {
-        let mut args = op;
-        args["cmd"] = json!("live");
-        if self.engine.act(&Req::parse(&args.to_string()).unwrap(), now).unwrap() {
-            let emits = self.engine.tick(now);
-            self.take(emits, now);
-        }
-    }
-
-    fn join(&mut self, id: &str, now: i64) {
-        self.send(json!({ "op": "joined", "event": id, "at": now }), now);
-    }
-
-    fn act(&mut self, o: &Value, now: i64) {
-        let id = o["id"].as_str().unwrap_or_default().to_owned();
-        let until = now + o["minutes"].as_i64().unwrap_or(0) * 60_000;
-        match o["op"].as_str().unwrap() {
-            "join" => self.join(&id, now),
-            "snooze" => self.send(json!({ "op": "fold", "event": id, "until": until }), now),
-            "late" if self.engine.items().iter().any(|e| e.id == id) => {
-                self.send(json!({ "op": "fold", "event": id, "until": until }), now)
-            }
-            "late" => {}
-            "decline" | "dismiss" => self.send(json!({ "op": o["op"], "event": id }), now),
-            "leave" => self.send(json!({ "op": "leave", "at": now }), now),
-            "switch" => self.switch(&id, now),
-            "dnd" => {
-                self.engine.dnd = o["on"].as_bool().unwrap();
-                let emits = self.engine.tick(now);
-                self.take(emits, now);
-            }
-            "data" => self.flip(o["flip"].as_u64().unwrap() as usize, now),
-            "joinNow" => self.join_now(now),
-            "choose" => self.choose(o["pick"].as_str().unwrap(), now),
-            other => panic!("unknown op {other}"),
-        }
-    }
-
-    fn switch(&mut self, id: &str, now: i64) {
-        self.send(json!({ "op": "switch" }), now);
-        self.join(id, now);
-    }
-
-    fn flip(&mut self, i: usize, now: i64) {
-        let declined = self.raws[i]["myResponse"] == "declined";
-        self.raws[i]["myResponse"] = json!(if declined { "accepted" } else { "declined" });
-        let raws = self.raws.clone();
-        load(&mut self.engine, &raws);
-        let emits = self.engine.rebuild(now);
-        self.take(emits, now);
-    }
-
-    fn join_now(&mut self, now: i64) {
-        let m = self.live["meeting"].clone();
-        if m["phase"] == "call" {
-            if let Some(to) = m["switchTo"]["event"].as_str() {
-                self.switch(&id_of(to), now);
-            }
-        } else if !m.is_null() && m["phase"] != "ended" {
-            self.join(&id_of(m["event"].as_str().unwrap()), now);
-        } else if let Some(next) = self.live["joinable"].as_str() {
-            self.join(&id_of(next), now);
-        }
-    }
-
-    fn choose(&mut self, pick: &str, now: i64) {
-        let options = &self.live["meeting"]["options"];
-        let (Some(a), Some(b)) = (options[0].as_str(), options[1].as_str()) else { return };
-        let (a, b) = (id_of(a), id_of(b));
-        let pick = match pick {
-            "a" => a.clone(),
-            "b" => b.clone(),
-            other => other.to_owned(),
-        };
-        self.send(json!({ "op": "choose", "a": a, "b": b, "pick": pick }), now);
     }
 
     /// A recorded transition, [at, meeting, joinable] with event indices,

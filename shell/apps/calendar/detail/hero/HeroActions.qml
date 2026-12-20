@@ -1,9 +1,10 @@
 // The hero's top row: the calendar chip (and Read only), then edit, delete, more and close.
 import QtQuick
 import qs.apps.calendar.compose.kit
+import qs.apps.calendar.compose.kit.chip
 import qs.services.state
 import qs.ui
-import "../detail-text.js" as Copy
+import "../lib/detail-text.js" as Copy
 import "../../compose/glyphs.js" as G
 
 Item {

@@ -5,6 +5,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 import qs.apps.calendar.accounts.parts
+import qs.apps.calendar.accounts.panel.calendars
 
 Rectangle {
     id: block
@@ -55,37 +56,16 @@ Rectangle {
         Repeater {
             model: block.account.state === "blocked" ? [] : block.calendars
 
-            Column {
-                id: entry
-
+            AccountCalendar {
                 required property var modelData
 
                 width: column.width
-
-                CalendarRow {
-                    width: parent.width
-                    calendar: entry.modelData
-                    on: entry.modelData.visible && !block.account.hidden
-                    readOnly: entry.modelData.readOnly || block.account.state === "ics"
-                    picking: block.picking === entry.modelData.id
-                    onToggle: block.toggleCalendar(entry.modelData)
-                    onPick: block.pick(entry.modelData.id)
-                }
-                Item {
-                    width: parent.width
-                    visible: block.picking === entry.modelData.id
-                    implicitHeight: visible ? picker.implicitHeight + 8 : 0
-
-                    ColorPicker {
-                        id: picker
-
-                        x: 32
-                        y: 2
-                        width: parent.width - 36
-                        calendar: entry.modelData
-                        onPicked: c => block.recolor(entry.modelData.id, c)
-                    }
-                }
+                account: block.account
+                calendar: modelData
+                picking: block.picking === modelData.id
+                onToggle: block.toggleCalendar(modelData)
+                onPick: block.pick(modelData.id)
+                onRecolor: c => block.recolor(modelData.id, c)
             }
         }
         Rise {

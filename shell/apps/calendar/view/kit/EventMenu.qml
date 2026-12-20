@@ -1,4 +1,4 @@
-// The right click menu of an event: open, join and copy the call, answer as checked rows, edit, duplicate, delete last and in danger.
+// The right click menu of an event: open, join and copy the call, answer as checked rows, edit, duplicate, move to another calendar (a drill-down), delete last and in danger.
 import QtQuick
 import qs.apps.calendar
 import qs.apps.calendar.compose.kit
@@ -13,6 +13,9 @@ PickMenu {
     readonly property bool call: !!event && !!event.meetUrl && !event.allDay
     readonly property bool answers: !!event && !event.readOnly && event.attendees.some(a => a.self)
     readonly property bool editable: !!event && !event.readOnly
+    // The "Move to" list (only the organizer can move) replaces the rows while it is open.
+    property bool moving: false
+    readonly property var targets: !event || (event.organizer && !event.organizer.self) ? [] : CalendarStore.calendars.filter(c => c.accountId === event.accountId && c.writable)
 
     function answer(response) {
         const id = event.id;
@@ -29,7 +32,27 @@ PickMenu {
         };
     }
 
-    rows: !event ? [] : [
+    function moveTo(calendarId) {
+        CalendarStore.move(event.id, calendarId, (ok, r) => ok || view.toast("Could not move: " + ((r && r.message) || "try again")));
+    }
+    readonly property var moveRows: [
+        {
+            "text": "Back",
+            "glyph": G.chevronLeft,
+            "keep": true,
+            "action": () => menu.moving = false
+        },
+        {
+            "separator": true
+        }
+    ].concat(targets.map(c => ({
+                "text": c.name,
+                "dot": c.color,
+                "checked": c.id === event.calendarId,
+                "action": () => c.id === event.calendarId || moveTo(c.id)
+            })))
+
+    rows: !event ? [] : moving ? moveRows : [
         {
             "title": event.title
         },
@@ -71,7 +94,15 @@ PickMenu {
         editable ? {
             "text": "Duplicate",
             "glyph": G.copy,
+            "hint": "Ctrl D",
             "action": () => view.compose("form", DraftOut.duplicate(event))
+        } : null,
+        editable && targets.length > 1 ? {
+            "text": "Move to calendar",
+            "glyph": G.calBlank,
+            "more": true,
+            "keep": true,
+            "action": () => menu.moving = true
         } : null,
         editable ? {
             "text": "Delete",

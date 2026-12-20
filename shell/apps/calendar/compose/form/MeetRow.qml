@@ -4,7 +4,7 @@ import qs.apps.calendar.compose.kit
 import qs.services.state
 import qs.ui
 import "../glyphs.js" as G
-import "../../detail/detail-text.js" as Copy
+import "../../detail/lib/detail-text.js" as Copy
 
 Item {
     id: row

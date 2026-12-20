@@ -18,83 +18,18 @@ mod keep;
 mod machine;
 mod merge;
 mod mirror;
+mod shared;
 mod time;
 
 #[cfg(test)]
 mod tests;
 
-use std::collections::HashMap;
-use std::sync::{LazyLock, Mutex, MutexGuard};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use serde_json::{Value, json};
 
 use crate::proto::{self, Handled, Req};
-use engine::{Emits, Engine};
-
-struct Shared {
-    engine: Engine,
-    /// The island's dev clock offset (Clock.offset), in ms.
-    offset: i64,
-    /// `remove` requests in flight: what the island drops when it succeeds.
-    removes: HashMap<String, Vec<(String, String)>>,
-}
-
-impl Shared {
-    fn now(&self) -> i64 {
-        let ms = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
-        ms + self.offset
-    }
-
-    /// An op's `at` is the island's clock: the helper's never runs behind
-    /// it (the two read the time a millisecond apart, rounded apart), or a
-    /// call left "now" would already look over.
-    fn keep_up(&mut self, req: &Req) {
-        let at = req.get("at").and_then(Value::as_f64).map(|at| at as i64);
-        if let Some(lag) = at.map(|at| at - self.now()).filter(|&lag| lag > 0) {
-            self.offset += lag;
-        }
-    }
-}
-
-static SHARED: LazyLock<Mutex<Shared>> = LazyLock::new(|| {
-    let mut shared =
-        Shared { engine: Engine::new(time::zone::Zone::local()), offset: 0, removes: HashMap::new() };
-    if let Some(path) = keep::path() {
-        let now = shared.now();
-        shared.engine.keep_in(path, now);
-    }
-    Mutex::new(shared)
-});
-
-static WAKER: LazyLock<Option<time::wake::Waker>> = LazyLock::new(|| {
-    time::wake::Waker::new()
-        .inspect_err(|error| eprintln!("isla-calendar: no wall timer, polling each second: {error}"))
-        .ok()
-});
-
-fn lock() -> MutexGuard<'static, Shared> {
-    SHARED.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
-}
-
-fn ring() {
-    if let Some(waker) = WAKER.as_ref() {
-        waker.ring();
-    }
-}
-
-/// Sends while the lock is held, so derived events follow their cause;
-/// the boundary thread looks again (the deadline may have moved).
-fn emit(emits: Emits) {
-    send(emits);
-    ring();
-}
-
-fn send(emits: Emits) {
-    for (name, fields) in emits {
-        proto::event(name, fields);
-    }
-}
+use shared::{Shared, WAKER, emit, lock, ring, send};
 
 /// Starts the boundary thread and the resume watch.
 pub fn start() {
@@ -180,8 +115,8 @@ pub fn relay_snapshot(line: &Value) {
 /// Sends a reply line; a write's (what CalendarWrites patches in or
 /// drops) is taken in too.
 pub fn relay_reply(req: &Req, result: &Value, line: &Value) {
-    let write =
-        matches!(req.cmd.as_str(), "rsvp" | "create" | "update" | "restore") && result["event"].is_object();
+    let write = matches!(req.cmd.as_str(), "rsvp" | "create" | "update" | "move" | "restore")
+        && result["event"].is_object();
     if !write && req.cmd != "remove" {
         return proto::send(line);
     }

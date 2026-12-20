@@ -7,6 +7,7 @@ pub mod calls;
 pub mod convert;
 pub mod errors;
 pub mod http;
+mod people;
 pub mod rrule;
 pub mod tokens;
 

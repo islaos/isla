@@ -1,6 +1,7 @@
 // What the helper derives from the shown events (PROTOCOL.md, "View"): their order and overlaps, each day's events, today, tomorrow, the next one and the live meeting.
 import QtQuick
 import "../core/dates.js" as Dates
+import "lib/derived-range.js" as Range
 
 // CalendarModel hands it the helper's `view`, `agenda` and `live` events
 // and builds its event list through `build`, which shapes the shown raw
@@ -76,40 +77,15 @@ QtObject {
         return (days[Dates.dayStart(date).getTime()] || []).map(i => slots[i]).filter(e => e);
     }
 
-    // The events overlapping [from, to), in the list's order, from the
-    // days the range touches, walked by date (new Date(y, m, d + k) is
-    // each day's own midnight, DST gaps included).
+    // The events overlapping [from, to), in the list's order (see derived-range.js).
     function between(from, to) {
-        const f = +from, t = +to;
-        const first = new Date(f);
-        const mark = new Uint8Array(slots.length);
-        const hit = [];
-        for (let k = 0;; k++) {
-            const d = Dates.dayStart(new Date(first.getFullYear(), first.getMonth(), first.getDate() + k)).getTime();
-            if (d >= t)
-                break;
-            for (const i of days[d] || [])
-                if (!mark[i]) {
-                    mark[i] = 1;
-                    hit.push(i);
-                }
-        }
-        const out = [];
-        for (const i of hit.sort((a, b) => a - b)) {
-            const e = slots[i];
-            if (e && e.start < t && e.end > f)
-                out.push(e);
-        }
-        return out;
+        return Range.between(days, slots, from, to);
     }
 
     // The accounts and calendars the helper should show: the `view`
     // request's `accounts`, in the island's order.
     function shown(accs, cals) {
-        return accs.filter(a => a.connected && !a.hidden && a.state !== "blocked").map(a => ({
-                    id: a.id,
-                    calendars: cals.filter(c => c.accountId === a.id && c.visible).map(c => c.id)
-                }));
+        return Range.shown(accs, cals);
     }
 
     // The event list: each shown raw event of `snapshots` (account id to

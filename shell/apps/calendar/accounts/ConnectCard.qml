@@ -53,28 +53,19 @@ CardFrame {
     }
 
     function pick(id, on) {
-        const next = Object.assign({}, picks);
-        next[id] = on;
-        picks = next;
+        picks = Object.assign({}, picks, { [id]: on });
     }
 
     function finish() {
-        const chosen = accounts.filter(a => a.state !== "calendarOff" && picks[a.id] !== false);
-        if (chosen.length === 0)
+        const changes = Rules.toggles(accounts, picks);
+        if (!changes)
             return;
-        for (const a of accounts) {
-            const on = chosen.indexOf(a) >= 0;
-            if (on !== a.connected)
-                CalendarStore.setConnected(a.id, on);
-        }
+        changes.forEach(t => CalendarStore.setConnected(t.id, t.on));
         done();
     }
 
     function cancel() {
-        if (accountId !== "")
-            done();
-        else
-            go("intro");
+        return accountId !== "" ? done() : go("intro");
     }
 
     function accountsMoved() {
@@ -83,11 +74,9 @@ CardFrame {
                 done();
             return;
         }
-        const changed = Rules.signature(accounts) !== seen;
-        if (step === "waiting" && changed && accounts.length > 0)
-            go("found");
-        else if (step === "none" && accounts.length > 0)
-            go("found");
+        const to = Rules.moved(step, Rules.signature(accounts) !== seen, accounts.length);
+        if (to)
+            go(to);
     }
 
     Keys.onEscapePressed: step === "waiting" ? cancel() : done()

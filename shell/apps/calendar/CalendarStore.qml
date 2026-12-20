@@ -8,7 +8,8 @@ import qs.services.island
 import qs.services.system
 import qs.services.state
 import qs.apps.calendar.store
-import "store/queries.js" as Queries
+import qs.apps.calendar.store.dev
+import "store/lib/queries.js" as Queries
 
 // Every calendar view (the app, the accounts cards) reads and acts through
 // this singleton; the island's provider (qs.services.calendar) is filled
@@ -26,10 +27,7 @@ Singleton {
     readonly property string status: db.status
     readonly property var notice: db.notice
     readonly property var offlineSince: db.offline && db.offlineSince > 0 ? new Date(db.offlineSince) : null
-    readonly property var syncedAt: {
-        const times = db.accounts.filter(a => a.syncedAt).map(a => a.syncedAt.getTime());
-        return times.length ? new Date(Math.max(...times)) : null;
-    }
+    readonly property var syncedAt: Queries.syncedAt(db.accounts)
     readonly property var accounts: db.accounts
     readonly property var connected: db.connected
     readonly property var calendars: db.calendars
@@ -43,17 +41,11 @@ Singleton {
     readonly property var tomorrow: db.derived.tomorrow
     readonly property var nextEvent: db.derived.nextEvent
     readonly property var liveState: db.derived.live
-    readonly property var palette: [["#5fb4f0", "Blue"], ["#4fd1c5", "Turquoise"], ["#5ccf8f", "Green"], ["#e8c547", "Yellow"], ["#f6a04d", "Orange"], ["#ef7d7d", "Tomato"], ["#f08ec0", "Pink"], ["#c08ef0", "Lavender"]].map(([color, name]) => ({
-                color: color,
-                name: name
-            }))
+    readonly property var palette: Queries.palette
     // Any island not at rest (a view, an app, a card open): sync faster.
     readonly property int pollSeconds: Decks.all.some(d => d.busy) ? 120 : 300
 
-    property int devDelay: 0
-    property var devHeld: []
-    property bool refreshing: false
-    property bool refreshPending: false
+    readonly property bool refreshing: refresher.refreshing
 
     signal inviteArrived(var event)
     // Toast copy after a write ("Saved to Work · Meet link created").
@@ -63,9 +55,7 @@ Singleton {
     // devReset(): live state and notices start over.
     signal resetting
 
-    function start() {
-        helper.wanted = true;
-    }
+    function start() { helper.wanted = true; }
 
     function eventsOn(date) { return db.derived.on(date); }
     function eventsBetween(from, to) { return db.derived.between(from, to); }
@@ -79,95 +69,24 @@ Singleton {
     function account(id) { return accounts.find(a => a.id === id) ?? null; }
     function calendar(id) { return calendars.find(c => c.id === id) ?? null; }
     // New events go to the default account's primary calendar.
-    function defaultCalendar() {
-        const acc = connected.find(a => a.isDefault);
-        return calendars.find(c => acc && c.accountId === acc.id && c.primary && c.writable) ?? calendars.find(c => c.writable) ?? null;
-    }
+    function defaultCalendar() { return Queries.defaultCalendar(connected, calendars); }
 
     // Makes sure [from, to) is synced; the snapshot that follows brings it.
-    function widen(from, to) {
-        const f = +from, t = +to;
-        const snaps = Object.values(db.snapshots);
-        if (snaps.length > 0 && snaps.every(s => s.from <= f && s.to >= t))
-            return;
-        helper.request("window", {
-            from: f,
-            to: t
-        }, null);
-    }
+    function widen(from, to) { if (!Queries.covered(db.snapshots, +from, +to)) helper.request("window", { from: +from, to: +to }, null); }
 
     // `text` (optional) replaces the toast; false skips it.
-    function rsvp(eventId, response, comment, accountId, cb, text) {
-        writes.rsvp(eventId, response, comment, accountId, cb, text);
-    }
-    function create(draft, cb) {
-        writes.create(draft, cb);
-    }
-    function update(eventId, draft, scope, cb) {
-        writes.update(eventId, draft, scope, cb);
-    }
-    function remove(eventId, scope, notify, cb) {
-        writes.remove(eventId, scope, notify, cb);
-    }
-    function undo(token, cb) {
-        writes.undo(token, cb);
-    }
+    function rsvp(eventId, response, comment, accountId, cb, text) { writes.rsvp(eventId, response, comment, accountId, cb, text); }
+    function create(draft, cb) { writes.create(draft, cb); }
+    function update(eventId, draft, scope, cb) { writes.update(eventId, draft, scope, cb); }
+    function move(eventId, calendarId, cb) { writes.move(eventId, calendarId, cb); }
+    function remove(eventId, scope, notify, cb) { writes.remove(eventId, scope, notify, cb); }
+    function undo(token, cb) { writes.undo(token, cb); }
 
-    function join(eventId) {
-        if (links.join(eventId))
-            joined(eventId);
-    }
-    function copyLink(eventId) {
-        links.copyLink(eventId);
-    }
-    function openMaps(eventId) {
-        links.openMaps(eventId);
-    }
-    function openInBrowser(eventId) {
-        links.openInBrowser(eventId);
-    }
-    function refresh() {
-        if (refreshing)
-            return;
-        refreshing = true;
-        refreshPending = true;
-        refreshMinTimer.restart();
-        refreshMaxTimer.restart();
-        helper.request("refresh", {}, ok => {
-            if (!ok) {
-                refreshing = false;
-                refreshPending = false;
-                refreshMinTimer.stop();
-                refreshMaxTimer.stop();
-            }
-        });
-    }
-
-    function onAccountSynced() {
-        refreshPending = false;
-        if (!refreshMinTimer.running)
-            refreshing = false;
-    }
-
-    Timer {
-        id: refreshMinTimer
-
-        interval: 650
-        onTriggered: {
-            if (!root.refreshPending)
-                root.refreshing = false;
-        }
-    }
-
-    Timer {
-        id: refreshMaxTimer
-
-        interval: 10000
-        onTriggered: {
-            root.refreshPending = false;
-            root.refreshing = false;
-        }
-    }
+    function join(eventId) { if (links.join(eventId)) joined(eventId); }
+    function copyLink(eventId) { links.copyLink(eventId); }
+    function openMaps(eventId) { links.openMaps(eventId); }
+    function openInBrowser(eventId) { links.openInBrowser(eventId); }
+    function refresh() { refresher.run(); }
 
     function openPanel(accountId) { accountsCtl.openPanel(accountId); }
     function scan(cb) { accountsCtl.scan(cb); }
@@ -180,68 +99,21 @@ Singleton {
     function setIcs(accountId, url, cb) { accountsCtl.setIcs(accountId, url, cb); }
     function clearIcs(accountId) { accountsCtl.clearIcs(accountId); }
 
-    // Dev only (fake helper): a raw request, cb(ok, result | { error }).
-    // Held while the first sync runs (after a start or devReset), so a
-    // scene's fakeInvite or fakeState lands on synced accounts.
-    function devRequest(cmd, args, cb) {
-        if (!fake)
-            return cb && cb(false, {
-                error: "notFake"
-            });
-        if (status === "loading")
-            return devHeld.push([cmd, args, cb]);
-        helper.request(cmd, args || {}, (ok, r, message) => cb && cb(ok, ok ? r : {
-                error: r,
-                message: message
-            }));
-    }
+    // Dev only (fake helper): a raw request, cb(ok, result | { error }); see store/CalendarDev.qml.
+    function devRequest(cmd, args, cb) { return dev.request(cmd, args, cb); }
+    function devReset(delayMs) { dev.restart(delayMs); }
 
-    onStatusChanged: {
-        const held = status === "loading" ? [] : devHeld;
-        devHeld = status === "loading" ? devHeld : [];
-        for (const [cmd, args, cb] of held)
-            devRequest(cmd, args, cb);
-    }
+    onStatusChanged: dev.flush()
 
-    // Dev only: a fresh world (helper restarted, settings back to a first
-    // run, live state and notices cleared); `delayMs` holds the first
-    // sync back that long (the loading skeletons).
-    function devReset(delayMs) {
-        devDelay = delayMs || 0;
-        devHeld = [];
-        db.clear();
-        accountsCtl.reset();
-        resetting();
-        helper.restartNow();
-    }
+    onPollSecondsChanged: helper.request("poll", { seconds: pollSeconds }, null)
 
-    onPollSecondsChanged: helper.request("poll", {
-        seconds: pollSeconds
-    }, null)
-
-    CoreProcess {
+    CalendarHelper {
         id: helper
 
-        binary: Quickshell.env("ISLA_CALENDAR_BIN") || "isla-calendar"
-        name: "isla-calendar"
-        onEvent: m => {
-            if (m.event !== "ready")
-                return db.handle(m);
-            db.fake = !!m.fake;
-            db.helperReady = true;
-            if (root.devDelay > 0)
-                helper.request("fakeDelay", {
-                    ms: root.devDelay
-                }, null);
-            root.devDelay = 0;
-            helper.markReady();
-            helper.request("poll", {
-                seconds: root.pollSeconds
-            }, null);
-            feed.send();
-            accountsCtl.start();
-        }
-        onStopped: db.clear()
+        model: db
+        devHooks: dev
+        pollSeconds: root.pollSeconds
+        onHandshake: { feed.send(); accountsCtl.start(); }
     }
 
     CalendarModel {
@@ -249,7 +121,7 @@ Singleton {
 
         prefs: IslaState.calendarPrefs
         onInvited: e => root.inviteArrived(e)
-        onSynced: root.onAccountSynced()
+        onSynced: refresher.synced()
     }
 
     CalendarWrites {
@@ -279,5 +151,20 @@ Singleton {
         id: links
 
         store: root
+    }
+
+    CalendarRefresh {
+        id: refresher
+
+        core: helper
+    }
+
+    CalendarDev {
+        id: dev
+
+        store: root
+        core: helper
+        model: db
+        onReset: { accountsCtl.reset(); root.resetting(); }
     }
 }

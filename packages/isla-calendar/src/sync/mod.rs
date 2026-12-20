@@ -4,6 +4,8 @@
 
 pub mod account;
 pub mod cache;
+mod goa_watch;
+mod reads;
 pub mod requests;
 pub mod series;
 pub mod status;

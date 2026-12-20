@@ -122,10 +122,10 @@ Item {
         EmptyState {
             big: true
             glyph: G.calAccount
-            title: "No account connected"
-            text: "Isla reads the Google accounts in the system's Online Accounts panel."
-            action: "Connect Google account"
-            actionGlyph: G.accountPlus
+            title: "No calendar accounts"
+            text: "Add a Google account to see your events here and in the island."
+            action: "Add account"
+            actionGlyph: G.plus
             onActivated: main.connectWanted()
         }
     }

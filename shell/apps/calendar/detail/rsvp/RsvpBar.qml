@@ -64,145 +64,16 @@ Column {
         pending = "";
     }
 
-    // Accounts that cannot answer now say why instead of the chips.
-    Row {
-        visible: bar.account !== null && bar.account.state !== "ok"
-        width: parent.width
-        height: 30
-        spacing: 8
-
-        Glyph {
-            anchors.verticalCenter: parent.verticalCenter
-            text: bar.account && bar.account.state === "reauth" ? G.accountKey : G.lock
-            size: 16
-            color: Theme.inkFaint
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - 24 - (fix.visible ? fix.width + 8 : 0)
-            text: !bar.account ? "" : bar.account.state === "reauth" ? "Reconnect " + bar.account.label + " to reply." : "Read only (ICS): replying needs full access to " + bar.account.label + "."
-            wrapMode: Text.Wrap
-            font.family: Theme.font
-            font.pointSize: Theme.pt(12.5)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-        PillButton {
-            id: fix
-
-            anchors.verticalCenter: parent.verticalCenter
-            visible: bar.account !== null && bar.account.state === "reauth"
-            small: true
-            text: "Reconnect"
-            onClicked: CalendarStore.openPanel(bar.account.id)
-        }
+    RsvpBlocked {
+        host: bar
     }
 
-    Item {
-        id: head
-
-        // Too narrow for the label and the chips side by side (large text): chips go under it.
-        readonly property bool stacked: question.implicitWidth + 6 + chips.width + (headMore.visible ? headMore.width + 6 : 0) > width
-
-        visible: bar.account !== null && bar.account.state === "ok"
-        width: parent.width
-        height: stacked ? question.implicitHeight + 6 + chips.height : 34
-
-        Text {
-            id: question
-
-            y: head.stacked ? 0 : (34 - height) / 2
-            width: head.stacked ? parent.width - 34 : chips.x - 6
-            text: bar.ask ? "Going?" : "Your answer"
-            elide: Text.ElideRight
-            font.family: Theme.font
-            font.pointSize: Theme.pt(13.5)
-            font.weight: Font.Bold
-            color: bar.ask ? Theme.accent : Theme.ink
-            renderType: Theme.textRendering
-        }
-        AnswerChips {
-            id: chips
-
-            x: head.stacked ? 0 : (headMore.visible ? headMore.x - 6 : head.width) - width
-            y: head.stacked ? question.implicitHeight + 6 : 3
-            response: bar.event.response
-            pending: bar.pending
-            onAnswer: response => bar.answer(response)
-        }
-        CircleButton {
-            id: headMore
-
-            anchors.right: parent.right
-            y: 3
-            visible: !bar.ask
-            diameter: 28
-            dim: true
-            glyph: G.dots
-            glyphSize: 15
-            label: "More reply options"
-            onClicked: bar.menu(headMore)
-        }
+    RsvpHead {
+        host: bar
     }
 
-    // Who answers: the invited account; a switch when both of mine were invited.
-    Item {
-        visible: bar.account !== null && bar.account.state === "ok" && (bar.ask || bar.invited.length > 1)
-        width: parent.width
-        height: 28
-
-        Glyph {
-            id: mark
-
-            anchors.verticalCenter: parent.verticalCenter
-            text: bar.account ? bar.account.glyph : ""
-            size: 13
-            color: Theme.inkFaint
-        }
-        Text {
-            anchors.left: mark.right
-            anchors.leftMargin: 6
-            anchors.right: trail.left
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            text: (bar.ask ? "Reply as " : "Replied as ") + "<font color=\"" + Theme.inkDim + "\">" + (bar.account ? bar.account.email : "") + "</font>"
-            textFormat: Text.StyledText
-            elide: Text.ElideRight
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: Theme.inkFaint
-            renderType: Theme.textRendering
-        }
-        Row {
-            id: trail
-
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 4
-
-            AccountSwitch {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: bar.invited.length > 1
-                options: bar.invited.map(a => ({
-                            id: a.id,
-                            label: a.label
-                        }))
-                value: bar.account ? bar.account.id : ""
-                onPicked: id => bar.chosenId = id
-            }
-            CircleButton {
-                id: asMore
-
-                anchors.verticalCenter: parent.verticalCenter
-                visible: bar.ask
-                diameter: 28
-                dim: true
-                glyph: G.dots
-                glyphSize: 15
-                label: "More reply options"
-                onClicked: bar.menu(asMore)
-            }
-        }
+    RsvpAs {
+        host: bar
     }
 
     Field {
@@ -225,28 +96,8 @@ Column {
         }
     }
 
-    Row {
-        visible: !bar.noteOpen && bar.sentNote !== ""
-        width: parent.width
-        spacing: 6
-
-        Glyph {
-            anchors.verticalCenter: parent.verticalCenter
-            text: G.text
-            size: 13
-            color: Theme.inkFaint
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            width: parent.width - 20
-            text: "\"" + bar.sentNote + "\""
-            elide: Text.ElideRight
-            font.family: Theme.font
-            font.pointSize: Theme.pt(12.5)
-            font.italic: true
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
+    RsvpSent {
+        host: bar
     }
 
     Loader {

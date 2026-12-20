@@ -16,71 +16,19 @@ Item {
     height: 40
 
     // Each side group collapses to nothing while searching (320 ms OutCubic) and fades in 200 ms.
-    Item {
-        id: left
-
-        width: toolbar.searching ? 0 : leftRow.implicitWidth
-        height: parent.height
-        clip: true
-        opacity: toolbar.searching ? 0 : 1
-        enabled: !toolbar.searching
-
-        Behavior on width {
-            NumberAnimation {
-                duration: toolbar.motion
-                easing.type: Easing.OutCubic
-            }
-        }
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.reducedMotion ? 0 : 200
-            }
-        }
-
-        Row {
-            id: leftRow
-
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 6
-
-            Row {
-                spacing: 2
-                rightPadding: 4
-
-                CircleButton {
-                    diameter: 34
-                    quiet: true
-                    glyph: G.chevronLeft
-                    glyphSize: 17
-                    label: "Previous (Alt+Left)"
-                    onClicked: toolbar.view.step(-1)
-                }
-                CircleButton {
-                    diameter: 34
-                    quiet: true
-                    glyph: G.chevronRight
-                    glyphSize: 17
-                    label: "Next (Alt+Right)"
-                    onClicked: toolbar.view.step(1)
-                }
-            }
-            PillButton {
-                text: "Today"
-                onClicked: toolbar.view.goToday()
-            }
-            DateChip {
-                view: toolbar.view
-            }
-        }
+    ToolbarLeft {
+        view: toolbar.view
+        searching: toolbar.searching
+        motion: toolbar.motion
     }
 
     SearchField {
         id: search
 
-        readonly property real restX: toolbar.width - rightRow.implicitWidth - 10 - 180
+        readonly property real restX: toolbar.width - rightRow.implicitWidth - 10 - 200
 
         x: toolbar.searching ? 0 : restX
-        width: toolbar.searching ? toolbar.width : 180
+        width: toolbar.searching ? toolbar.width : 200
         anchors.verticalCenter: parent.verticalCenter
         view: toolbar.view
         keys: toolbar.keys

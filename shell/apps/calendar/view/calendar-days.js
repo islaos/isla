@@ -73,14 +73,15 @@ function monthTitle(date) {
     return locale().toString(date, "MMMM yyyy");
 }
 
-// "October 4 - 10, 2026", or "Sep 27 - Oct 3, 2026" across months.
+// "5 to 11 Oct 2026", or "28 Sep to 4 Oct 2026" across months.
 function weekRange(date) {
     const wk = weekOf(date);
     const a = wk[0];
     const b = wk[6];
+    const end = locale().toString(b, "d MMM yyyy");
     if (a.getMonth() === b.getMonth())
-        return monthName(a.getMonth()) + " " + a.getDate() + " - " + b.getDate() + ", " + b.getFullYear();
-    return monthName(a.getMonth(), true) + " " + a.getDate() + " - " + monthName(b.getMonth(), true) + " " + b.getDate() + ", " + b.getFullYear();
+        return a.getDate() + " to " + end;
+    return locale().toString(a, "d MMM") + " to " + end;
 }
 
 // "Tuesday, October 6" (the year when it is not this one).
@@ -104,8 +105,10 @@ function dayHead(date, now) {
     return rel ? { bold: rel, rest: "· " + dateLong(date) } : { bold: dateLong(date, now), rest: "" };
 }
 
-// The toolbar's date chip: the month, or the week range.
+// The toolbar's range title: "From 6 Oct" (agenda), the week range or the month.
 function chipTitle(mode, day) {
+    if (mode === "agenda")
+        return "From " + locale().toString(day, "d MMM");
     return mode === "week" ? weekRange(day) : monthTitle(day);
 }
 

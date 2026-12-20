@@ -1,6 +1,6 @@
 // The model's rebuild: the helper's raw accounts, calendars and snapshots into the island's shapes, once per change.
-.import "../shape.js" as Shape
-.import "../disguise.js" as Disguise
+.import "../lib/shape.js" as Shape
+.import "../lib/disguise.js" as Disguise
 
 // `complete`: the accounts known, and each connected one that syncs,
 // or has a disk cache the helper sends on start whatever its state

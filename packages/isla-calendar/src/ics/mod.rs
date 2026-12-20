@@ -1,9 +1,12 @@
 //! ICS (iCalendar) parsing for the view-only fallback (calendar-final SPEC
 //! 8.5): VEVENT, RRULE, EXDATE, RECURRENCE-ID, X-GOOGLE-CONFERENCE.
 
+mod days;
 mod event;
+mod expand;
 mod lines;
 mod meet;
+mod people;
 pub mod rule;
 mod text;
 pub mod time;

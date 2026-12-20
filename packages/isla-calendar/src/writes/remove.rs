@@ -1,36 +1,17 @@
-//! `remove` per scope and its undo (`restore`): a deleted event comes back
-//! through `events.import` under its old `iCalUID`, a cut series gets its
-//! old rules back, a cancelled instance is confirmed again, an invite that
-//! was declined instead gets its old answer.
-
-use std::collections::HashMap;
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{LazyLock, Mutex, PoisonError};
+//! `remove` per scope: delete, cut a series, or decline an invite, each
+//! returning the `Action` that `restore` (see `undo`) replays to undo it.
 
 use anyhow::Result;
 use serde_json::{Value, json};
 
-use super::{answer, noted, portable, target};
+use super::undo::{Action, Undo, keep};
+use super::{noted, portable, target};
 use crate::google::body::rsvp_body;
-use crate::google::calls::{delete_event, get_event, import_event, patch_event, send_updates};
+use crate::google::calls::{delete_event, get_event, patch_event, send_updates};
 use crate::google::convert::{strings, time};
 use crate::google::rrule::end_before;
 use crate::proto::{Failure, Req};
 use crate::sync::api;
-
-/// How to put back what a `remove` took.
-enum Action {
-    Import(Value),
-    Patch { event: String, body: Value, notify: bool },
-}
-
-struct Undo {
-    account: String,
-    calendar: String,
-    action: Action,
-}
-
-static UNDO: LazyLock<Mutex<HashMap<String, Undo>>> = LazyLock::new(Mutex::default);
 
 pub fn remove(req: &Req) -> Result<Value> {
     let (account, calendar, email) = target(req)?;
@@ -124,27 +105,4 @@ fn cut(
     let ended = json!({ "recurrence": end_before(&rules, at, all_day) });
     patch_event(api(), account, calendar, master_id, &ended, &[("sendUpdates", send_updates(notify))])?;
     Ok(Action::Patch { event: master_id.to_owned(), body: json!({ "recurrence": rules }), notify })
-}
-
-fn keep(undo: Undo) -> String {
-    static NEXT: AtomicU64 = AtomicU64::new(1);
-    let token = format!("undo_{}", NEXT.fetch_add(1, Ordering::Relaxed));
-    UNDO.lock().unwrap_or_else(PoisonError::into_inner).insert(token.clone(), undo);
-    token
-}
-
-pub fn restore(req: &Req) -> Result<Value> {
-    let token = req.str("undo")?;
-    let undo = UNDO.lock().unwrap_or_else(PoisonError::into_inner).remove(&token);
-    let Some(Undo { account, calendar, action }) = undo else {
-        return Err(Failure::new("notFound", format!("unknown undo `{token}`")).into());
-    };
-    let api = api();
-    let saved = match &action {
-        Action::Import(body) => import_event(api, &account, &calendar, body),
-        Action::Patch { event, body, notify } => {
-            patch_event(api, &account, &calendar, event, body, &[("sendUpdates", send_updates(*notify))])
-        }
-    };
-    answer(&account, &calendar, &noted(&account, saved)?)
 }

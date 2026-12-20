@@ -18,9 +18,9 @@ Rectangle {
     readonly property bool filtered: visibleCalendars.length < usable.length
     readonly property bool open: view.popover === "calendars"
 
-    implicitWidth: 34
-    implicitHeight: 34
-    radius: 17
+    implicitWidth: 36
+    implicitHeight: 36
+    radius: 18
     color: open || mouse.containsMouse ? Theme.fillHover : Theme.fill
     scale: mouse.pressed ? 0.94 : 1
 

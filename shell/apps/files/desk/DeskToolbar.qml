@@ -26,15 +26,17 @@ Item {
         id: history
 
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
+        spacing: 4
 
         IconButton {
+            diameter: 36
             glyph: FileIcons.back
             label: "Back"
             available: toolbar.desk.history.back.length > 0
             onClicked: toolbar.desk.history.goBack()
         }
         IconButton {
+            diameter: 36
             glyph: FileIcons.forward
             label: "Forward"
             available: toolbar.desk.history.forward.length > 0
@@ -46,9 +48,9 @@ Item {
         id: pathBar
 
         anchors.left: history.right
-        anchors.leftMargin: 10
+        anchors.leftMargin: 8
         anchors.right: tools.left
-        anchors.rightMargin: 10
+        anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
         desk: toolbar.desk
     }
@@ -57,8 +59,10 @@ Item {
         id: tools
 
         anchors.right: parent.right
+        // The mock's toolbar ends 7 px short of the column (its path bar is sized for a wider segmented control).
+        anchors.rightMargin: 7
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
+        spacing: 8
 
         SearchPill {
             anchors.verticalCenter: parent.verticalCenter
@@ -74,6 +78,7 @@ Item {
         IconButton {
             visible: !toolbar.desk.folder.isTrash && !toolbar.driveDown && !toolbar.desk.pick.picking
             available: toolbar.desk.ops.canMakeFolder()
+            diameter: 36
             glyph: FileIcons.newFolder
             label: "New folder"
             onClicked: toolbar.desk.ops.newFolder()
@@ -89,6 +94,7 @@ Item {
         // The shelf shows while it holds something or is open (the item menu adds to it).
         IconButton {
             visible: !toolbar.desk.pick.picking && (Files.shelf.length > 0 || toolbar.desk.shelfOpen)
+            diameter: 36
             glyph: FileIcons.shelf
             label: "Shelf"
             on: toolbar.desk.shelfOpen

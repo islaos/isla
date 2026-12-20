@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Desk list's header: Name, Size and Modified columns that sort on click, with the sort arrow.
+// The Desk list's header: Name, Size and Modified columns that sort on click, with no sort mark (the mock shows the sort in View options).
 import QtQuick
 import qs.apps.files
 import qs.services.state
@@ -65,7 +65,6 @@ Item {
 
             required property var modelData
             required property int index
-            readonly property bool active: IslaState.filesSort === modelData.key
 
             // The mock's columns: 16 from the right edge, 12 between.
             x: index === 0 ? 0 : (index === 1 ? header.width - header.dateWidth - header.sizeWidth - 28 : header.width - header.dateWidth - 16)
@@ -86,15 +85,8 @@ Item {
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(11)
                     font.weight: Font.DemiBold
-                    color: column.active ? Theme.inkDim : Theme.inkFaint
+                    color: Theme.inkFaint
                     renderType: Theme.textRendering
-                }
-                Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: column.active
-                    text: IslaState.filesSortDesc ? FileIcons.sortDown : FileIcons.sortUp
-                    size: 12
-                    color: Theme.inkDim
                 }
             }
 

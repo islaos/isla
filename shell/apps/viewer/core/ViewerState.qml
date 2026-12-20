@@ -14,6 +14,9 @@ Singleton {
     // The output it just left, while that island's pill shrinks back.
     property string leaving: ""
     property string path: ""
+    // Opened from a Files window: closing it by hand (Esc, the close
+    // button) reopens Files on the folder, so Esc undoes one layer.
+    property bool fromFiles: false
     property var entries: []
     property int index: -1
     // The list and the index together, written as one by publish(): what

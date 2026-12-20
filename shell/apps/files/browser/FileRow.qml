@@ -35,7 +35,7 @@ Item {
         anchors.topMargin: 1
         anchors.bottomMargin: 1
         radius: 10
-        color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Theme.selected : (mouse.containsMouse ? Theme.hover : "transparent"))
+        color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Theme.selected : (mouse.pressed ? Theme.fillPress : (mouse.containsMouse ? Theme.hover : "transparent")))
         border.width: row.current && row.desk.contentFocused ? 1 : 0
         border.color: Qt.alpha(Theme.accent, 0.7)
         opacity: row.desk.ops.isCut(row.entry.path) ? 0.5 : 1

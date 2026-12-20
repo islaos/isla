@@ -24,8 +24,9 @@ ViewerActions {
     // "unsupported" for a type the viewer does not open (by its name; the
     // player checks the bytes), "unavailable" when Isla.Viewer did not
     // load or its player cannot run (not installed, no bubblewrap),
-    // "locked" while the session is.
-    function open(file, where) {
+    // "locked" while the session is. `fromFiles` (Files passes true) makes
+    // back() reopen Files on the folder.
+    function open(file, where, fromFiles) {
         let p = String(file ?? "").trim();
         if (p.startsWith("file://"))
             p = decodeURIComponent(p.slice(7));
@@ -41,11 +42,12 @@ ViewerActions {
         if (Annotate.active && Annotate.screen === target) {
             waiting = {
                 "path": p,
-                "screen": target
+                "screen": target,
+                "files": fromFiles === true
             };
             return "opened";
         }
-        show(p, target);
+        show(p, target, fromFiles);
         return "opened";
     }
 
@@ -69,7 +71,7 @@ ViewerActions {
                 return;
             root.waiting = null;
             if (!IslaSystem.locked)
-                Qt.callLater(() => root.show(w.path, w.screen));
+                Qt.callLater(() => root.show(w.path, w.screen, w.files));
         }
     }
 

@@ -110,7 +110,7 @@ QtObject {
 
     // No app opens a Drive file.
     function openDefault() {
-        if (current && !onDrive && Viewer.open(current.path, IslaState.filesScreen) !== "opened")
+        if (current && !onDrive && Viewer.open(current.path, IslaState.filesScreen, true) !== "opened")
             Files.request("open", {
                 "paths": [current.path]
             });

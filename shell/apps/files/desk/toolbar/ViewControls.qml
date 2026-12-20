@@ -10,7 +10,7 @@ Row {
     // The Desk (FilesView).
     required property var desk
 
-    spacing: 4
+    spacing: 8
 
     // The mock's SegmentedControl: Grid, then List, as words.
     Rectangle {
@@ -75,6 +75,7 @@ Row {
         }
     }
     IconButton {
+        diameter: 36
         glyph: FileIcons.sortDown
         label: "View options"
         onClicked: {

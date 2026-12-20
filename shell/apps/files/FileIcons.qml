@@ -12,18 +12,26 @@ import "file-glyphs.js" as Glyphs
 Singleton {
     readonly property var kinds: Glyphs.kinds
 
-    // Each kind's hue, as drawn on black.
-    readonly property var hues: Glyphs.hues
-
-    // The hues as glyph colors on the active theme: each moved toward the
-    // ink, keeping its hue, until it holds 3:1 on every surface a file
-    // sits on (a light sheet darkens them, a dark one keeps them as is).
-    readonly property var tints: {
-        const out = {};
-        for (const name of Object.keys(hues))
-            out[name] = Theme.legibleTint(hues[name], 3);
-        return out;
-    }
+    // Each kind's glyph color: a theme token, as in the mock's KindIcon
+    // (folder accent, picture and archive warning, video and audio
+    // attention, PDF danger, spreadsheet and program success), so both
+    // themes keep their contrast without a second palette.
+    readonly property var tints: ({
+            "folder": Theme.accent,
+            "image": Theme.warning,
+            "video": Theme.attention,
+            "audio": Theme.attention,
+            "pdf": Theme.danger,
+            "text": Theme.inkDim,
+            "code": Theme.success,
+            "archive": Theme.warning,
+            "document": Theme.accent,
+            "spreadsheet": Theme.success,
+            "presentation": Theme.warning,
+            "font": Theme.inkDim,
+            "executable": Theme.success,
+            "other": Theme.inkDim
+        })
 
     readonly property var places: Glyphs.places
 

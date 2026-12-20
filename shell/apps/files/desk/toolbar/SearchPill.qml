@@ -56,6 +56,7 @@ Item {
     }
     IconButton {
         visible: !pill.wide
+        diameter: 36
         glyph: FileIcons.search
         label: "Search"
         on: pill.desk.searching

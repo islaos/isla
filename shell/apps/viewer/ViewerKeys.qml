@@ -86,7 +86,7 @@ QtObject {
         else if (f.stripDocked)
             f.stripPinned = false;
         else
-            Viewer.close();
+            Viewer.back();
     }
 
     readonly property VideoKeys videoKeys: VideoKeys {}

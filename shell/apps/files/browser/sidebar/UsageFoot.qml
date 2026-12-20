@@ -4,6 +4,11 @@ import qs.apps.files
 import qs.services.state
 import qs.ui
 
+// The mock's Usage (Sidebar.jsx): the line in `ink` at 12, a 4 px bar on
+// `fill` with Drive's part in the accent and Gmail and Photos' in
+// `warning`, and a legend of 6 px dots in `inkDim` at 11. A folder on this
+// disk has no split by category, so its bar is one accent run (what is
+// used) and it has no legend.
 Column {
     id: foot
 
@@ -11,18 +16,22 @@ Column {
     property real free: 0
     property real total: 0
 
+    readonly property real usedPart: total > 0 ? (account ? account.used || 0 : total - free) / total : 0
+    readonly property real otherPart: account && total > 0 ? (account.other || 0) / total : 0
+
     spacing: 7
+    Accessible.role: Accessible.StaticText
+    Accessible.name: Files.formatSize(free) + " free of " + Files.formatSize(total) + (account ? ", Drive " + Files.formatSize(account.used || 0) + ", Mail and photos " + Files.formatSize(account.other || 0) : "")
 
     Text {
         width: parent.width
         text: Files.formatSize(foot.free) + " free of " + Files.formatSize(foot.total)
         elide: Text.ElideRight
         font.family: Theme.font
-        font.pixelSize: Theme.fs(11)
-        color: Theme.inkFaint
+        font.pixelSize: Theme.fs(12)
+        color: Theme.ink
         renderType: Theme.textRendering
     }
-    // Used space; on an account Drive's part, then Gmail and Photos'.
     Rectangle {
         width: parent.width
         height: 4
@@ -34,43 +43,45 @@ Column {
             height: parent.height
 
             Rectangle {
-                width: foot.total > 0 ? parent.parent.width * (foot.account ? (foot.account.used || 0) / foot.total : 1 - foot.free / foot.total) : 0
+                width: parent.parent.width * foot.usedPart
                 height: parent.height
-                radius: 2
-                color: foot.account ? Theme.ink : Theme.inkDim
+                color: Theme.accent
             }
             Rectangle {
-                visible: foot.account !== null
-                width: foot.account && foot.total > 0 ? parent.parent.width * (foot.account.other || 0) / foot.total : 0
+                width: parent.parent.width * foot.otherPart
                 height: parent.height
-                radius: 2
-                color: Theme.inkFaint
+                color: Theme.warning
             }
         }
     }
-    Repeater {
-        model: foot.account ? [["Drive ", foot.account.used, Theme.ink], ["Gmail and Photos ", foot.account.other, Theme.inkFaint]] : []
+    Row {
+        visible: foot.account !== null
+        spacing: 12
 
-        Row {
-            id: legend
+        Repeater {
+            model: [["Drive", Theme.accent], ["Mail and photos", Theme.warning]]
 
-            required property var modelData
+            Row {
+                id: legend
 
-            spacing: 6
+                required property var modelData
 
-            Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 8
-                height: 8
-                radius: 2
-                color: legend.modelData[2]
-            }
-            Text {
-                text: legend.modelData[0] + Files.formatSize(legend.modelData[1] || 0)
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(11)
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
+                spacing: 5
+
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 6
+                    height: 6
+                    radius: 3
+                    color: legend.modelData[1]
+                }
+                Text {
+                    text: legend.modelData[0]
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fs(11)
+                    color: Theme.inkDim
+                    renderType: Theme.textRendering
+                }
             }
         }
     }

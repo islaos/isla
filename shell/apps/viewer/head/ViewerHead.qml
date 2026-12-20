@@ -93,7 +93,7 @@ Item {
             tipTitle: "Close"
             tipKey: "Esc"
             tips: head.frame.tips
-            onClicked: Viewer.close()
+            onClicked: Viewer.back()
         }
     }
 }

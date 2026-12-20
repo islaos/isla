@@ -15,8 +15,9 @@ ViewerState {
         copier.cancel();
     }
 
-    function show(p, target) {
+    function show(p, target, files) {
         IslaState.closeApps("viewer");
+        fromFiles = files === true;
         waiting = null;
         trash.forget();
         toastText = "";
@@ -27,7 +28,18 @@ ViewerState {
         folderList.load(p);
     }
 
+    // Close by hand: back to the Files window that opened it, with the
+    // file on screen selected, else just closed.
+    function back() {
+        const again = fromFiles && entry !== null;
+        const shown = path;
+        close();
+        if (again)
+            Files.show("items", [shown]);
+    }
+
     function close() {
+        fromFiles = false;
         folderList.cancel();
         editor.cancel();
         copier.cancel();

@@ -1,4 +1,4 @@
-// Nerd Font (Material Design) codepoints for file kinds, places and actions, and each kind's hue.
+// Nerd Font (Material Design) codepoints for file kinds, places and actions.
 .pragma library
 
 function g(code) {
@@ -42,24 +42,6 @@ const places = {
         "scanner": g(0xF06AB),
         "shelf": g(0xF1296),
         "cloud": g(0xF02B6)
-};
-
-// Each kind's hue, as drawn on black.
-const hues = {
-        "folder": "#9db8e0",
-        "image": "#e8a26b",
-        "video": "#c99cf0",
-        "audio": "#d8a0e8",
-        "pdf": "#ef7a6e",
-        "text": "#cfcfcf",
-        "code": "#8fd0b0",
-        "archive": "#e3c060",
-        "document": "#7fa8f0",
-        "spreadsheet": "#6cc58a",
-        "presentation": "#f0a050",
-        "font": "#cfcfcf",
-        "executable": "#a0d070",
-        "other": "#bdbdbd"
 };
 
 const actions = {

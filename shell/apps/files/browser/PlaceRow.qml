@@ -46,13 +46,21 @@ Item {
         anchors.leftMargin: 8
         anchors.rightMargin: 8
         radius: 10
-        color: row.dropHot ? Theme.accent : (row.current ? Theme.fillHover : (rowMouse.containsMouse ? Theme.fill : "transparent"))
+        // The hover tint fades in 140 ms OutCubic like the shell's HoverFill; the press fill lands at once.
+        Behavior on color {
+            enabled: !rowMouse.pressed
+            ColorAnimation {
+                duration: 140
+                easing.type: Easing.OutCubic
+            }
+        }
+        color: row.dropHot ? Theme.accent : (row.current ? Theme.fillHover : (rowMouse.pressed ? Theme.fillPress : (rowMouse.containsMouse ? Theme.fill : "transparent")))
 
         Glyph {
             id: icon
 
             x: 10
-            width: 20
+            width: 16
             anchors.verticalCenter: parent.verticalCenter
             visible: !row.cloud
             text: row.connect ? FileIcons.plus : FileIcons.place(row.place.icon)

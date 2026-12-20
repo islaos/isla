@@ -27,7 +27,7 @@ function Chip({ r, time, onPress }) {
       aria-label={`${r.e} ${r.n}${r.mine ? ', yours' : ''}`}
       onClick={onPress}
       {...handlers}
-      style={{ ...bare, display: 'inline-flex', alignItems: 'center', gap: 4, height: s.height, padding: '0 8px', borderRadius: s.radius, background: r.mine ? 'var(--isla-accentTint)' : 'var(--isla-fill)', boxShadow: r.mine ? 'inset 0 0 0 1px var(--isla-accent)' : 'none', fontSize: s.font, fontWeight: 700, color: r.mine ? 'var(--isla-accent)' : 'var(--isla-inkDim)', transform: `scale(${look.scale * pop})`, fontVariantNumeric: 'tabular-nums' }}
+      style={{ ...bare, display: 'inline-flex', alignItems: 'center', gap: 4, height: s.height, padding: '0 8px', borderRadius: s.radius, background: r.mine ? 'var(--isla-accentTint)' : 'var(--isla-chip)', boxShadow: r.mine ? 'inset 0 0 0 1px var(--isla-accent)' : 'none', fontSize: s.font, fontWeight: 700, color: r.mine ? 'var(--isla-accent)' : 'var(--isla-inkDim)', transform: `scale(${look.scale * pop})`, fontVariantNumeric: 'tabular-nums' }}
     >
       <StateFills hover={look.hover} press={look.press} radius={s.radius} />
       <FocusRing level={look.focus} radius={s.radius} />
@@ -47,7 +47,7 @@ export function Reactions({ reactions = [], time, onToggle, onAdd, adding = fals
         <Chip key={r.e} r={r} time={time} onPress={onToggle ? () => onToggle(r.e) : undefined} />
       ))}
       {adding ? (
-        <button type="button" aria-label="Add reaction" onClick={onAdd} style={{ ...bare, width: 30, height: s.height, borderRadius: s.radius, background: 'var(--isla-fill)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button type="button" aria-label="Add reaction" onClick={onAdd} style={{ ...bare, width: 30, height: s.height, borderRadius: s.radius, background: 'var(--isla-chip)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <Glyph code={g.smile} size={15} color="var(--isla-inkDim)" />
         </button>
       ) : null}

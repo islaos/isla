@@ -24,7 +24,7 @@ const P = panels.slack;
 function TopBar({ act, workspace }) {
   return (
     <div style={{ height: P.top, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <button type="button" onClick={act.switcher?.open} aria-keyshortcuts="Control+K" style={{ ...bare, display: 'flex', alignItems: 'center', gap: 8, width: 520, height: 30, padding: '0 12px', borderRadius: 15, background: 'var(--isla-fill)', color: 'var(--isla-inkDim)', fontSize: 13, cursor: 'pointer' }}>
+      <button type="button" onClick={act.switcher?.open} aria-keyshortcuts="Control+K" style={{ ...bare, display: 'flex', alignItems: 'center', gap: 8, width: 520, height: 30, padding: '0 12px', borderRadius: 15, background: 'var(--isla-chip)', color: 'var(--isla-inkDim)', fontSize: 13, cursor: 'pointer' }}>
         <Glyph code={g.search} size={16} color="var(--isla-inkDim)" />
         <span style={{ flex: 1, textAlign: 'left' }}>Search {workspace}</span>
         <span style={{ fontSize: 11.5, padding: '1px 6px', borderRadius: 6, boxShadow: 'inset 0 0 0 1px var(--isla-line)' }}>Ctrl K</span>

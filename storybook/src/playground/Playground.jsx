@@ -199,7 +199,7 @@ function Stage({ tl, time, m, send, variant }) {
 
   useEffect(() => {
     let clean = false;
-    let lastTap = 0;
+    let single = 0;
     const down = (e) => {
       if (e.key === 'Meta') {
         clean = !e.repeat || clean;
@@ -215,10 +215,18 @@ function Stage({ tl, time, m, send, variant }) {
     const up = (e) => {
       if (e.key !== 'Meta' || !clean) return;
       clean = false;
-      const t = performance.now();
-      const twice = t - lastTap < 350;
-      lastTap = twice ? 0 : t;
-      live.current.run(twice ? 'hubOpen' : 'launcher');
+      // A single tap waits out the double-tap window, so a double tap opens
+      // the hub without flashing the launcher first.
+      if (single) {
+        clearTimeout(single);
+        single = 0;
+        live.current.run('hubOpen');
+        return;
+      }
+      single = setTimeout(() => {
+        single = 0;
+        live.current.run('launcher');
+      }, 350);
     };
     const esc = (e) => {
       if (e.key === 'Escape' && !e.defaultPrevented) live.current.escape(e);
@@ -227,6 +235,7 @@ function Stage({ tl, time, m, send, variant }) {
     window.addEventListener('keyup', up, true);
     window.addEventListener('keydown', esc);
     return () => {
+      clearTimeout(single);
       window.removeEventListener('keydown', down, true);
       window.removeEventListener('keyup', up, true);
       window.removeEventListener('keydown', esc);

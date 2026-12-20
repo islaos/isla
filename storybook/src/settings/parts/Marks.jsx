@@ -11,7 +11,7 @@ export function Keycap({ keys }) {
   return (
     <span aria-label={keys.join('+')} style={{ display: 'inline-flex', gap: 4 }}>
       {keys.map((k) => (
-        <kbd key={k} aria-hidden="true" style={{ padding: '3px 7px', borderRadius: 8, background: 'var(--isla-fill)', color: 'var(--isla-inkDim)', fontSize: 11, fontWeight: 700, fontFamily: 'inherit', boxShadow: 'inset 0 -1px 0 var(--isla-line)' }}>
+        <kbd key={k} aria-hidden="true" style={{ padding: '3px 7px', borderRadius: 8, background: 'var(--isla-chip)', color: 'var(--isla-inkDim)', fontSize: 11, fontWeight: 700, fontFamily: 'inherit', boxShadow: 'inset 0 -1px 0 var(--isla-line)' }}>
           {k}
         </kbd>
       ))}
@@ -42,7 +42,7 @@ export function Chip({ label, glyph, on, place, faded, onPress }) {
   const { handlers, look } = usePressable({ disabled: !onPress }, 'capsule');
   const lit = useTween(Boolean(on));
   return (
-    <button type="button" aria-pressed={onPress ? Boolean(on) : undefined} onClick={onPress} {...handlers} style={{ ...bare, height: 28, padding: '0 10px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, background: 'var(--isla-fill)', color: on ? 'var(--isla-accent)' : 'var(--isla-ink)', fontWeight: on ? 700 : 400, opacity: faded ? 0.4 : 1, transform: `scale(${look.scale})`, cursor: onPress ? 'pointer' : 'default' }}>
+    <button type="button" aria-pressed={onPress ? Boolean(on) : undefined} onClick={onPress} {...handlers} style={{ ...bare, height: 28, padding: '0 10px', borderRadius: 14, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, background: 'var(--isla-chip)', color: on ? 'var(--isla-accent)' : 'var(--isla-ink)', fontWeight: on ? 700 : 400, opacity: faded ? 0.4 : 1, transform: `scale(${look.scale})`, cursor: onPress ? 'pointer' : 'default' }}>
       <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: 14, background: 'var(--isla-accentTint)', opacity: lit }} />
       <StateFills hover={look.hover} press={look.press} radius={14} />
       {place ? (

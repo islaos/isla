@@ -34,7 +34,7 @@ function Field({ draft, placeholder, onDraft, onSend, onCancel, autoFocus }) {
         if (e.key === 'Enter' && !e.shiftKey) (e.preventDefault(), onSend?.());
         if (e.key === 'Escape' && onCancel) onCancel();
       }}
-      style={{ ...bare, cursor: 'text', flex: 1, minWidth: 0, height: s.height, padding: '0 16px', borderRadius: s.radius, background: 'var(--isla-fill)', color: 'var(--isla-ink)', fontSize: s.text, caretColor: 'var(--isla-accent)', boxShadow: focused ? '0 0 0 2px var(--isla-accent)' : 'none', transition: 'box-shadow 120ms' }}
+      style={{ ...bare, cursor: 'text', flex: 1, minWidth: 0, height: s.height, padding: '0 16px', borderRadius: s.radius, background: 'var(--isla-chip)', color: 'var(--isla-ink)', fontSize: s.text, caretColor: 'var(--isla-accent)', boxShadow: focused ? '0 0 0 2px var(--isla-accent)' : 'none', transition: 'box-shadow 120ms' }}
     />
   );
 }
@@ -50,7 +50,7 @@ export function Composer({ draft = '', placeholder = 'Type a message', quote, ed
     return (
       <div style={{ padding: '0 16px 14px' }}>
         <Strip quote={quote} editing={editing} onCancel={onCancel} />
-        <div style={{ borderRadius: 18, background: 'var(--isla-fill)', padding: 4 }}>
+        <div style={{ borderRadius: 18, background: 'var(--isla-chip)', padding: 4 }}>
           <div style={{ display: 'flex' }}>{field}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '2px 4px 2px' }}>
             <CircleButton glyph={g.plus} label="Attach" size={30} variant="quiet" onPress={onAttach} />

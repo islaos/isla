@@ -8,7 +8,7 @@ export function ReplyQuote({ who, text, onPress, compact = false }) {
   return (
     <div
       onClick={onPress}
-      style={{ display: 'flex', gap: 8, padding: compact ? '4px 10px 4px 8px' : '6px 10px 6px 8px', borderRadius: 12, background: 'var(--isla-fill)', cursor: onPress ? 'pointer' : 'default', minWidth: 0, position: 'relative', overflow: 'hidden' }}
+      style={{ display: 'flex', gap: 8, padding: compact ? '4px 10px 4px 8px' : '6px 10px 6px 8px', borderRadius: 12, background: 'var(--isla-chip)', cursor: onPress ? 'pointer' : 'default', minWidth: 0, position: 'relative', overflow: 'hidden' }}
     >
       <span aria-hidden="true" style={{ width: 3, borderRadius: 2, background: 'var(--isla-accent)', flex: 'none' }} />
       <span style={{ minWidth: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }}>
@@ -41,7 +41,7 @@ export function Picture({ tone = 0, width = 260, height = 180, label = 'Photo', 
 
 export function FileTile({ name, size, kind = 'pdf', onPress }) {
   return (
-    <div onClick={onPress} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, borderRadius: 14, background: 'var(--isla-fill)', minWidth: 220, cursor: onPress ? 'pointer' : 'default' }}>
+    <div onClick={onPress} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, borderRadius: 14, background: 'var(--isla-chip)', minWidth: 220, cursor: onPress ? 'pointer' : 'default' }}>
       <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 10, background: kind === 'pdf' ? 'var(--isla-dangerTint)' : 'var(--isla-accentTint)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Glyph code={kind === 'pdf' ? g.filePdf : g.file} size={22} color={kind === 'pdf' ? 'var(--isla-danger)' : 'var(--isla-accent)'} />
       </span>
@@ -74,7 +74,7 @@ export function VoiceNote({ duration = '0:24', played = 0.35 }) {
 
 export function LinkCard({ title, site, text }) {
   return (
-    <div style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 12, background: 'var(--isla-fill)', borderLeft: '3px solid var(--isla-accent)', maxWidth: 360 }}>
+    <div style={{ display: 'grid', gap: 2, padding: '8px 10px', borderRadius: 12, background: 'var(--isla-chip)', borderLeft: '3px solid var(--isla-accent)', maxWidth: 360 }}>
       <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>{site}</span>
       <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--isla-ink)' }}>{title}</span>
       {text ? <span style={{ fontSize: 12.5, color: 'var(--isla-inkDim)', lineHeight: 1.4 }}>{text}</span> : null}

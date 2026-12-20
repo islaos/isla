@@ -9,7 +9,7 @@ import { layouts } from '../../data/fixtures.js';
 
 function CodeMark({ code, on }) {
   return (
-    <span aria-hidden="true" style={{ width: 28, height: 28, borderRadius: 8, background: on ? 'var(--isla-accentTint)' : 'var(--isla-fill)', color: on ? 'var(--isla-accent)' : 'var(--isla-inkDim)', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{code}</span>
+    <span aria-hidden="true" style={{ width: 28, height: 28, borderRadius: 8, background: on ? 'var(--isla-accentTint)' : 'var(--isla-chip)', color: on ? 'var(--isla-accent)' : 'var(--isla-inkDim)', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{code}</span>
   );
 }
 

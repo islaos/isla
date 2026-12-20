@@ -26,7 +26,7 @@ export function BigButton({ glyph, title, keyHint, selected = false, tint, compa
       onClick={onPress}
       {...rest}
       {...handlers}
-      style={{ ...bare, flex: 1, minWidth: 0, height: s.height, borderRadius: s.radius, background: 'var(--isla-fill)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: compact ? s.gapSession : s.gapMode, opacity: disabled ? 0.34 : 1, transform: `scale(${look.scale})`, cursor: disabled ? 'default' : 'pointer' }}
+      style={{ ...bare, flex: 1, minWidth: 0, height: s.height, borderRadius: s.radius, background: 'var(--isla-chip)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: compact ? s.gapSession : s.gapMode, opacity: disabled ? 0.34 : 1, transform: `scale(${look.scale})`, cursor: disabled ? 'default' : 'pointer' }}
     >
       <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: s.radius, background: 'var(--isla-accent)', opacity: lit }} />
       <StateFills hover={selected ? 0 : look.hover} press={look.press} radius={s.radius} />

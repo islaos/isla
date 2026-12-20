@@ -95,7 +95,7 @@ export function FlatMessage({ m, sender, tag, quote, first = true, round = false
   const size = round ? f.round : f.avatar;
   const label = `${sender} at ${m.time}: ${m.text ?? m.media?.kind ?? ''}`;
   return (
-    <div {...shell(m, { focusable, keys, label })} style={{ position: 'relative', display: 'flex', gap: f.gap, padding: first ? '8px 20px 3px 18px' : '2px 20px 3px 18px', background: mentioned ? 'var(--isla-warningTint)' : hovered ? 'var(--isla-fillHover)' : 'transparent', boxShadow: mentioned ? 'inset 3px 0 0 var(--isla-warning)' : 'none', outline: 'none', ...arrival(m, time) }}>
+    <div {...shell(m, { focusable, keys, label })} style={{ position: 'relative', display: 'flex', gap: f.gap, padding: first ? '8px 20px 3px 18px' : '2px 20px 3px 18px', background: mentioned ? 'var(--isla-mention)' : hovered ? 'var(--isla-fillHover)' : 'transparent', boxShadow: mentioned ? 'inset 3px 0 0 var(--isla-warning)' : 'none', outline: 'none', ...arrival(m, time) }}>
       <span style={{ width: size, flex: 'none', display: 'flex', justifyContent: 'center' }}>
         {first ? <Avatar name={sender} size={size} shape={round ? 'circle' : 'square'} /> : hovered ? <span style={{ fontSize: 11, lineHeight: '22px', color: 'var(--isla-inkFaint)' }}>{m.time}</span> : null}
       </span>

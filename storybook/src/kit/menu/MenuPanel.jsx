@@ -18,10 +18,11 @@ function Lead({ item, ink }) {
 
 // The trailing part: the submenu chevron, or the shortcut in 11 px faint
 // ink that brightens to inkDim on the lit row (MenuPanel.qml).
-function Trail({ item, lit }) {
-  if (item.sub) return <Glyph code={glyphs.chevronRight} size={s.chevron} color={lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)'} />;
+function Trail({ item, lit, disabled }) {
+  const off = 'var(--isla-inkDisabled)';
+  if (item.sub) return <Glyph code={glyphs.chevronRight} size={s.chevron} color={disabled ? off : lit ? 'var(--isla-ink)' : 'var(--isla-inkDim)'} />;
   if (!item.shortcut) return null;
-  return <span style={{ fontSize: s.shortcut, color: lit ? 'var(--isla-inkDim)' : 'var(--isla-inkFaint)', fontVariantNumeric: 'tabular-nums', letterSpacing: 0.2 }}>{item.shortcut}</span>;
+  return <span style={{ fontSize: s.shortcut, color: disabled ? off : lit ? 'var(--isla-inkDim)' : 'var(--isla-inkFaint)', fontVariantNumeric: 'tabular-nums', letterSpacing: 0.2 }}>{item.shortcut}</span>;
 }
 
 function roleOf(item) {
@@ -31,7 +32,10 @@ function roleOf(item) {
 
 function MenuRow({ id, item, lit, lead, onLight, onTrigger }) {
   const enabled = selectable(item);
-  const ink = item.danger ? 'var(--isla-danger)' : 'var(--isla-ink)';
+  // A disabled row takes the theme's disabled ink (3:1 on the sheet) in place
+  // of a faded copy of its own colour, which left a danger row such as Quit
+  // at about 1.9:1 on the light overlay.
+  const ink = !enabled ? 'var(--isla-inkDisabled)' : item.danger ? 'var(--isla-danger)' : 'var(--isla-ink)';
   const face = item.danger ? 'var(--isla-dangerTint)' : 'var(--isla-selected)';
   return (
     <div
@@ -53,13 +57,12 @@ function MenuRow({ id, item, lit, lead, onLight, onTrigger }) {
         paddingRight: s.right,
         background: lit && enabled ? face : 'transparent',
         color: ink,
-        opacity: enabled ? 1 : 0.4,
         cursor: enabled ? 'default' : 'not-allowed',
       }}
     >
-      <Lead item={item} ink={item.danger ? ink : 'var(--isla-inkDim)'} />
+      <Lead item={item} ink={!enabled || item.danger ? ink : 'var(--isla-inkDim)'} />
       <span style={{ flex: 1, minWidth: 0, fontSize: s.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.text}</span>
-      <Trail item={item} lit={lit && enabled} />
+      <Trail item={item} lit={lit && enabled} disabled={!enabled} />
     </div>
   );
 }

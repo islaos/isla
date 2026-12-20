@@ -22,7 +22,7 @@ const P = panels.discord;
 function Member({ m }) {
   const off = m.presence === 'offline';
   return (
-    <li style={{ display: 'flex', alignItems: 'center', gap: 10, height: 44, padding: '0 8px', borderRadius: 10, opacity: off ? 0.5 : 1 }}>
+    <li style={{ display: 'flex', alignItems: 'center', gap: 10, height: 44, padding: '0 8px', borderRadius: 10, opacity: off ? 'var(--isla-offline)' : 1 }}>
       <Avatar name={m.name} size={32} presence={m.presence} ring="var(--isla-raised)" />
       <span style={{ flex: 1, minWidth: 0, display: 'grid' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>

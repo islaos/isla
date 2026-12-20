@@ -16,7 +16,11 @@ export function Scrim({ shown, onPress, label = 'Dismiss', children }) {
   }));
   useEffect(() => {
     if (!shown || !onPress) return undefined;
-    const onKey = (e) => e.key === 'Escape' && onPress();
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      e.preventDefault();
+      onPress();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [shown, onPress]);

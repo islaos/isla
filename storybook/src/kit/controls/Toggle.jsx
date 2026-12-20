@@ -36,7 +36,7 @@ export function Toggle({ checked, onChange, label, disabled = false, forced, sty
         height: s.height,
         flex: 'none',
         borderRadius: s.height / 2,
-        background: 'var(--isla-fill)',
+        background: 'var(--isla-well)',
         boxShadow: `inset 0 0 0 1px ${checked ? 'var(--isla-accent)' : 'var(--isla-border)'}`,
         opacity: disabled ? 0.34 : 1,
         cursor: disabled ? 'default' : 'pointer',

@@ -70,7 +70,7 @@ export function SegmentedControl({ options, value, onChange, label, disabled = f
       }}
       onFocus={(e) => setKeyFocus(e.target.matches(':focus-visible'))}
       onBlur={() => setKeyFocus(false)}
-      style={{ position: 'relative', display: 'inline-flex', padding: s.pad, height: s.height, boxSizing: 'border-box', borderRadius: s.radius, background: 'var(--isla-fill)', opacity: disabled ? 0.34 : 1, pointerEvents: disabled ? 'none' : undefined, ...style }}
+      style={{ position: 'relative', display: 'inline-flex', padding: s.pad, height: s.height, boxSizing: 'border-box', borderRadius: s.radius, background: 'var(--isla-well)', boxShadow: 'inset 0 0 0 1px var(--isla-chipEdge)', opacity: disabled ? 0.34 : 1, pointerEvents: disabled ? 'none' : undefined, ...style }}
     >
       <span
         aria-hidden="true"

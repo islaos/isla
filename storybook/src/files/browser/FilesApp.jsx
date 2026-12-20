@@ -86,7 +86,9 @@ export function FilesApp({ history, time, state: st, width, act = {} }) {
   return (
     <div ref={app} style={{ position: 'absolute', top: 0, left: (width - appBox.width) / 2, width: appBox.width, height: appBox.height }}>
       <Section changes={open} time={time} delay={F.delays.sidebar} x={F.inset} y={F.inset} width={F.sidebar} height={appBox.height - F.inset * 2} origin="left" fromScale={0.97}>
-        <Sidebar state={{ ...st, drag: live ?? st.drag }} act={acts} />
+        <div inert={st.sheet ? true : undefined} style={{ position: 'absolute', inset: 0 }}>
+          <Sidebar state={{ ...st, drag: live ?? st.drag }} act={acts} />
+        </div>
       </Section>
       {main(F.delays.toolbar, F.toolbarY, F.toolbar, undefined, <Toolbar state={{ ...st, drag: live ?? st.drag }} count={items.length} act={acts} />)}
       {main(F.delays.body, F.bodyY, F.bodyH, 'Files', <Body history={history} time={time} state={{ ...st, drag: live ?? st.drag }} act={acts} items={items} />)}

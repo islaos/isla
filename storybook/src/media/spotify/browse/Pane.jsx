@@ -61,7 +61,7 @@ export function Pane({ state, time, height, on = {} }) {
         ) : item.head ? (
           <ListHead key={item.key}>{item.head}</ListHead>
         ) : (
-          <div key={item.key} style={{ opacity: item.faint ? 0.72 : 1 }}>
+          <div key={item.key} style={{ opacity: item.faint ? 'var(--isla-faintRow)' : 1 }}>
             {rowFor(item, ctx)}
           </div>
         ),

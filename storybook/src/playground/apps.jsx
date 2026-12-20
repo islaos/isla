@@ -137,7 +137,7 @@ const calendar = {
   size: () => ({ activity: 'app', w: appBox.width, h: appBox.height, r: appBox.radius }),
   act: (p, send, stage) => calendarAct(p, send, stage),
   keys: (p, act) => calendarKeys(p, act),
-  layered: (p) => Boolean(p.selected || p.compose),
+  layered: (p) => Boolean(p.selected || p.compose || p.search || p.menu),
   menu: (p) => {
     const event = [...eventsOf(p), ...monthExtras].find((e) => e.id === p.menu?.id);
     return { open: Boolean(event), items: event ? eventMenu(event) : [], label: event?.title ?? 'Event' };
@@ -157,7 +157,7 @@ const files = {
   size: (p, family) => filesSizer(family)(p),
   act: (p, send, stage) => filesAct(p, send, stage),
   keys: (p, act) => filesKeys(p, act),
-  layered: (p) => p.view === 'viewer' || Boolean(p.search) || p.selected.length > 0 || Boolean(p.sheet || p.renaming),
+  layered: (p) => p.view === 'viewer' || Boolean(p.search) || p.selected.length > 0 || Boolean(p.sheet || p.renaming || p.menu),
   menu: (p) => {
     const items = filesMenu(p);
     return { open: items.length > 0, items, label: items[0]?.header ?? 'Actions' };

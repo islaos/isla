@@ -81,7 +81,7 @@ shrinking).
 | Conflict line | 32 high, radius 12, `warningTint` | proposed (`compose/quick/ConflictBox.qml`) |
 | Event form | 560 wide, radius 24, pad 16, label column 92, rows 36, gap 10 | proposed (`compose/EventForm.qml:208`) |
 | Scope sheet | 380 wide, radius 24, rows 40 radius 12, radio 18 | proposed (`compose/RecurringScopeSheet.qml`) |
-| Overlay in | scrim plus the dialog from scale 0.96 at its top centre, `motion.overlayIn` (0.3, 0.86) | proposed |
+| Overlay in | focus returns to the view when it closes; scrim plus the dialog from scale 0.96 at its top centre, `motion.overlayIn` (0.3, 0.86) | proposed |
 
 ### Glance card rows
 
@@ -97,12 +97,17 @@ Numbers worth diffing are in `calendar.spec.json`.
 
 - **Week titles wrap.** Blocks show as many title lines as fit and the time
   only when there is room, instead of truncating to one line. A short block
-  reads "09:30 Title" on one line. Long names stay legible on a 7 column grid.
+  reads "09:30 Title" on one line. A block narrower than 110 px (a crowded
+  lane, or the week squeezed by the open detail pane) gives the line to the
+  title and drops the time; the full text is in the tooltip and the label.
+  Long names stay legible on a 7 column grid.
 - **Free time is dashed, past events fade.** Busy state and time now read
   without opening the event.
 - **The detail pane slides on a spring.** The 300 ms tween becomes
   `motion.slide`, interruptible, so selecting another event mid slide never
   jumps.
+- **Quick add clears the day heads.** It opens at y 132 (below the heads and
+  the all day row), so the badge for today stays visible while you type.
 - **Quick add shows what it understood.** Day, time, place and calendar
   appear as chips while you type, and an overlap shows as a warning line
   before you add, not after.
@@ -114,7 +119,7 @@ Numbers worth diffing are in `calendar.spec.json`.
 - **A right click menu on events** (there is none today): open, join, copy
   link, answer as checked rows, edit, duplicate, move to calendar, delete.
 - **Keyboard.** `E` edits and `J` joins the selected event; `Esc` closes one
-  layer at a time; the status line shows the keys for the current state.
+  layer at a time (quick add or dialog, detail pane, search, menu); the status line shows the keys for the current state.
 - **Detail pane fits.** Join and the link no longer clip at the pane's edge;
   the link shortens with an ellipsis instead.
 - **Meeting cards.** The island becomes a waiting card ten minutes before a

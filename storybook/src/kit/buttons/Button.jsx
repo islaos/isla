@@ -1,4 +1,4 @@
-// The capsule button with a bold verb: primary on the accent, secondary on the fill, quiet with no face, destructive on the danger colour.
+// The capsule button with a bold verb: primary on the accent, secondary on the chip (`fill` in dark, `overlay` with a hairline in light), quiet with no face, destructive on the danger colour.
 import { Glyph } from '../../pill/content/bits.jsx';
 import { FocusRing, StateFills, bare } from '../core/Layers.jsx';
 import { mergeHandlers, usePressable } from '../core/use-press.js';
@@ -14,7 +14,7 @@ export const buttonSizes = {
 // (PillButton.qml:43); fill faces fade `fillHover` in over them.
 export const buttonVariants = {
   primary: { face: 'var(--isla-accent)', ink: 'var(--isla-inkOnAccent)', solid: true },
-  secondary: { face: 'var(--isla-fill)', ink: 'var(--isla-ink)' },
+  secondary: { face: 'var(--isla-chip)', ink: 'var(--isla-ink)', edge: true },
   quiet: { face: 'transparent', ink: 'var(--isla-ink)' },
   destructive: { face: 'var(--isla-danger)', ink: 'var(--isla-inkOnDanger)', solid: true },
 };
@@ -47,6 +47,7 @@ export function Button({ variant = 'secondary', size = 'md', glyph, trailing, di
         padding: `0 ${s.padX}px`,
         borderRadius: radius,
         background: faceOf(v, look.hover),
+        boxShadow: v.edge ? 'inset 0 0 0 1px var(--isla-chipEdge)' : undefined,
         color: v.ink,
         fontSize: s.font,
         fontWeight: 700,

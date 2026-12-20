@@ -1,4 +1,5 @@
 // What floats over the calendar app: the scrim, quick add, the event form and the repeating-event scope sheet, each springing in from 0.96, and the toast with its Undo.
+import { useEffect, useRef } from 'react';
 import { motion } from '../../kit/core/use-track.js';
 import { Toast, toastSpec } from '../../kit/feedback/Toast.jsx';
 import { Scrim } from '../../kit/surface/Scrim.jsx';
@@ -11,15 +12,34 @@ import { ScopeSheet } from './ScopeSheet.jsx';
 
 // Proposed: dialogs spring in on OverlayMotion's spring (response 0.3,
 // damping 0.86) from 0.96 at their top edge, and leave on the same spring;
-// quick add sits 72 from the app's top (under the toolbar, where the eye
-// already is), the form and the scope sheet centred.
-export const overlaySpec = { fromScale: 0.96, quickTop: 72, formTop: 36, scopeTop: 200 };
+// quick add sits 132 from the app's top (under the week's day heads and
+// all day row, so the Tue 6 badge stays visible), the form and the scope
+// sheet centred.
+export const overlaySpec = { fromScale: 0.96, quickTop: 132, formTop: 36, scopeTop: 200 };
 
 // The last value of `key` that was set, up to `time`: a dialog keeps its
 // content while it springs away.
 export function lastOf(history, time, key) {
   const seen = history.filter((h) => h.at <= time && h.state[key] != null);
   return seen[seen.length - 1]?.state[key] ?? null;
+}
+
+// Focus goes back where it was when a dialog closes (its fields and
+// buttons leave the page with it), so the keys and Escape keep working on
+// the app behind. `fallback` is a selector for when that element is gone.
+export function useFocusReturn(open, fallback) {
+  const from = useRef(null);
+  useEffect(() => {
+    if (open) {
+      from.current = document.activeElement;
+      return;
+    }
+    const back = from.current;
+    from.current = null;
+    const now = document.activeElement;
+    if (!back || (now && now !== document.body && !now.closest('[role="dialog"], [role="alertdialog"]'))) return;
+    (back.isConnected ? back : fallback && document.querySelector(fallback))?.focus({ preventScroll: true });
+  }, [open, fallback]);
 }
 
 function Pop({ p, top, children }) {
@@ -41,6 +61,7 @@ export function ComposeLayer({ history, time, state: st, act = {} }) {
   const draft = lastOf(history, time, 'form');
   const scoped = [...eventsOf(st), ...monthExtras].find((e) => e.id === lastOf(history, time, 'scope'));
   const live = Boolean(act.cancel);
+  useFocusReturn(Boolean(st.compose), '[role="tab"][aria-selected="true"]');
   return (
     <Scrim shown={Boolean(st.compose)} onPress={act.cancel} label="Close">
       <Pop p={quick} top={overlaySpec.quickTop}>

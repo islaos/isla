@@ -79,6 +79,7 @@ are in `files.spec.json`.
 | What | Value | Source |
 |---|---|---|
 | Properties | 420 wide, radius 24, thumb 64 | proposed |
+| Dialog placement | centred on the content pane (right of the sidebar); the scrim covers the pane only, the sidebar stays lit and `inert`, a click on it closes the dialog | proposed |
 | Confirm dialog | 360 wide, radius 24, Cancel next to the red answer | proposed |
 | Drive states | the kit empty state, one line on the backup under it | `DrivePanel.qml:44-56`, `:135` |
 
@@ -123,7 +124,10 @@ are in `files.spec.json`.
   (the thumbnail grows into the well), with a folder strip to step through,
   an info panel, a playback transport, and Delete with Undo.
 - **Keyboard.** Type to jump, `F2`, `Ctrl Shift N`, `Alt Left`, and `Esc`
-  closing one layer at a time.
+  closing one layer at a time (menu, dialog, search, selection); focus returns
+  to the item when a dialog closes, so the next `Esc` still reaches the list.
+- **Loading list.** The list skeleton has name bars of varied widths, like the
+  grid skeleton.
 
 ## Kit candidates
 

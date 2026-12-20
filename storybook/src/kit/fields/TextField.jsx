@@ -34,7 +34,7 @@ export function TextField({ value, onChange, placeholder, label, glyph, size = '
       <style>{css}</style>
       <div
         onPointerDown={(e) => e.target === e.currentTarget && (e.preventDefault(), input.current?.focus())}
-        style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: s.gap, height: s.height, padding: `0 ${s.padR}px 0 ${s.padL}px`, borderRadius: s.radius, background: 'var(--isla-fill)', cursor: 'text' }}
+        style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: s.gap, height: s.height, padding: `0 ${s.padR}px 0 ${s.padL}px`, borderRadius: s.radius, background: 'var(--isla-chip)', boxShadow: 'inset 0 0 0 1px var(--isla-chipEdge)', cursor: 'text' }}
       >
         {glyph ? <Glyph code={glyph} size={s.glyph} color="var(--isla-inkDim)" /> : null}
         <input

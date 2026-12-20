@@ -47,7 +47,7 @@ function ListSkeleton() {
       {Array.from({ length: 9 }, (_, i) => (
         <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, height: s.row, padding: `0 16px 0 ${s.iconX}px` }}>
           <span style={{ width: s.icon, height: s.icon, borderRadius: 6, background: ghost, flex: 'none' }} />
-          <span style={{ flex: 1 }}>{bar(`${30 + (i % 3) * 10}%`)}</span>
+          <span style={{ flex: 1, display: 'flex' }}>{bar(`${[46, 70, 34, 58, 80, 40, 64, 52, 30][i]}%`)}</span>
           <span style={{ width: s.size, display: 'flex', justifyContent: 'flex-end', flex: 'none' }}>{bar(40 + (i % 2) * 12)}</span>
           <span style={{ width: s.date, display: 'flex', justifyContent: 'flex-end', flex: 'none' }}>{bar(72)}</span>
         </div>

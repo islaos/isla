@@ -18,7 +18,7 @@ function Strip({ quote, editing, onCancel }) {
   );
 }
 
-function Field({ draft, placeholder, onDraft, onSend, onCancel, autoFocus }) {
+function Field({ draft, placeholder, onDraft, onSend, onCancel, layered, autoFocus }) {
   const [focused, setFocused] = useState(false);
   return (
     <input
@@ -32,7 +32,8 @@ function Field({ draft, placeholder, onDraft, onSend, onCancel, autoFocus }) {
       onChange={(e) => onDraft?.(e.target.value)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' && !e.shiftKey) (e.preventDefault(), onSend?.());
-        if (e.key === 'Escape' && onCancel) onCancel();
+        // Esc closes the reply or edit strip only; the app-level Esc must not also fire.
+        if (e.key === 'Escape' && onCancel && layered) (e.preventDefault(), e.stopPropagation(), onCancel());
       }}
       style={{ ...bare, cursor: 'text', flex: 1, minWidth: 0, height: s.height, padding: '0 16px', borderRadius: s.radius, background: 'var(--isla-chip)', color: 'var(--isla-ink)', fontSize: s.text, caretColor: 'var(--isla-accent)', boxShadow: focused ? '0 0 0 2px var(--isla-accent)' : 'none', transition: 'box-shadow 120ms' }}
     />
@@ -44,7 +45,7 @@ function Field({ draft, placeholder, onDraft, onSend, onCancel, autoFocus }) {
 // WhatsApp and Telegram), `boxed` (Slack and Discord's box with tools).
 export function Composer({ draft = '', placeholder = 'Type a message', quote, editing, onDraft, onSend, onCancel, onAttach, onEmoji, voice = true, boxed = false, autoFocus }) {
   const ready = draft.trim().length > 0;
-  const field = <Field draft={draft} placeholder={placeholder} onDraft={onDraft} onSend={onSend} onCancel={onCancel} autoFocus={autoFocus} />;
+  const field = <Field draft={draft} placeholder={placeholder} onDraft={onDraft} onSend={onSend} onCancel={onCancel} layered={Boolean(quote || editing)} autoFocus={autoFocus} />;
   const sendButton = ready || !voice ? <CircleButton glyph={g.send} label="Send" size={s.button} variant={ready ? 'on' : 'dim'} disabled={!ready} onPress={onSend} /> : <CircleButton glyph={g.microphone} label="Record a voice note" size={s.button} variant="quiet" onPress={onAttach} />;
   if (boxed) {
     return (

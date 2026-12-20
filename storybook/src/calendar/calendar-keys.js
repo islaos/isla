@@ -2,11 +2,13 @@
 
 const typing = (e) => ['INPUT', 'TEXTAREA'].includes(e.target.tagName);
 
-// Escape closes the open event first, then the app; the rest pill and a
-// running call ignore it. The form and the menu handle their own Escape.
+// Escape closes the open event first, then clears the search, then the
+// app; the rest pill and a running call ignore it. The dialogs and the
+// menu handle their own Escape.
 function escape(st, act) {
   if (st.compose || st.menu) return;
   if (st.view === 'app' && st.selected) act.close();
+  else if (st.view === 'app' && st.search) act.search('');
   else if (!['rest', 'call'].includes(st.view)) act.dismiss();
 }
 

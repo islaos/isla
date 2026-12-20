@@ -22,7 +22,7 @@ function Words({ title, state, on }) {
   return (
     <span style={{ position: 'absolute', left: tileSpec.pad, right: 4, top: tileSpec.titleY, display: 'grid', gap: 4, textAlign: 'left' }}>
       <span style={{ fontSize: tileSpec.title, fontWeight: 700, color: ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>
-      <span style={{ fontSize: tileSpec.state, color: ink, opacity: on ? 0.72 : 0.6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{state}</span>
+      <span style={{ fontSize: tileSpec.state, color: ink, opacity: on ? 'var(--isla-subOn)' : 'var(--isla-subOff)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{state}</span>
     </span>
   );
 }

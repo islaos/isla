@@ -25,7 +25,7 @@ function AllDayRow({ days, col, events, state, act }) {
       {days.map((d) => (
         <div key={d} style={{ width: col, padding: '3px 2px', boxSizing: 'border-box' }}>
           {eventsOn(events, d).filter((e) => e.allDay).slice(0, 1).map((e) => (
-            <EventBlock key={e.id} event={e} height={s.allDay - 6} selected={state.selected === e.id} onPress={() => act.select?.(e.id)} onMenu={(ev) => act.menu?.(ev, e)} />
+            <EventBlock key={e.id} event={e} height={s.allDay - 6} width={col - 4} selected={state.selected === e.id} onPress={() => act.select?.(e.id)} onMenu={(ev) => act.menu?.(ev, e)} />
           ))}
         </div>
       ))}
@@ -60,7 +60,7 @@ function DayColumn({ offset, col, x, events, state, act }) {
         const w = (col - 4) / lanes;
         return (
           <div key={e.id} role="listitem" style={{ position: 'absolute', top: yOf(e.start) + 1, left: 2 + lane * w, width: w - s.lanePad, zIndex: state.selected === e.id ? 1 : 0 }}>
-            <EventBlock event={e} height={Math.max(s.minBlock, ((Math.min(e.end, s.to * 60) - e.start) / 60) * s.hour - s.blockGap)} selected={state.selected === e.id} past={offset < 0 || (today && e.end <= state.minutes)} onPress={() => act.select?.(e.id)} onMenu={(ev) => act.menu?.(ev, e)} />
+            <EventBlock event={e} width={w - s.lanePad} height={Math.max(s.minBlock, ((Math.min(e.end, s.to * 60) - e.start) / 60) * s.hour - s.blockGap)} selected={state.selected === e.id} past={offset < 0 || (today && e.end <= state.minutes)} onPress={() => act.select?.(e.id)} onMenu={(ev) => act.menu?.(ev, e)} />
           </div>
         );
       })}

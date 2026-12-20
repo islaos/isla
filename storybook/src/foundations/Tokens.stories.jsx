@@ -9,7 +9,7 @@ function Swatches({ variant }) {
         <div key={name} data-token={name} style={{ fontSize: 12 }}>
           <div style={{ height: 40, borderRadius: 8, background: css, border: '1px solid rgba(128,128,128,.35)' }} />
           <div style={{ marginTop: 4 }}>{name}</div>
-          <div style={{ opacity: 0.6, fontFamily: 'var(--isla-mono)' }}>{css}</div>
+          <div style={{ color: 'var(--isla-inkDim)', fontFamily: 'var(--isla-mono)' }}>{css}</div>
         </div>
       ))}
     </div>

@@ -1,0 +1,9 @@
+# The clipboard history's text watcher (modules/clipboard.nix).
+[Unit]
+Description=Isla clipboard history (cliphist)
+PartOf=isla-session.target
+After=isla-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --watch /usr/lib/isla/isla-clip-store text
+Restart=on-failure

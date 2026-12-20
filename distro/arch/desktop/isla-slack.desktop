@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Slack
+GenericName=Team Chat
+Exec=isla-open slack %u
+Icon=slack
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/slack;
+Terminal=false

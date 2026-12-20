@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# isla-open: opens the links and files the island takes (spotify, slack, whatsapp, discord, telegram, ytmusic, browser, viewer), Chrome for the rest; the Arch copy of modules/home.nix islaOpen.
+set -euo pipefail
+read -ra qs <<<"${ISLA_QS:-qs -c isla}"
+# The island's answer to an IPC call on a target, empty when it is
+# not there.
+on() { "${qs[@]}" ipc call "$@" 2>/dev/null || true; }
+ipc() { on isla "$@"; }
+viewer() { on isla-viewer "$@"; }
+ytmusic() { on isla-ytmusic "$@"; }
+opened() { case "$1" in playing | opened) return 0 ;; esac; return 1; }
+
+app=${1:-browser}
+[ "$#" -gt 0 ] && shift
+case "$app" in
+  spotify | slack | whatsapp | discord | telegram)
+    case "$app" in
+      spotify) call=openSpotifyUri show=openSpotify ;;
+      slack) call=openSlackUrl show=openSlack ;;
+      whatsapp) call=openWhatsAppUrl show=openWhatsApp ;;
+      discord) call=openDiscordUrl show=openDiscord ;;
+      telegram) call=openTelegramUrl show=openTelegram ;;
+    esac
+    if [ -z "${1:-}" ] || ! opened "$(ipc "$call" "$1")"; then
+      ipc "$show" >/dev/null
+    fi
+    ;;
+  ytmusic)
+    if [ -z "${1:-}" ] || ! opened "$(ytmusic openUrl "$1")"; then
+      ytmusic open >/dev/null
+    fi
+    ;;
+  browser)
+    rest=()
+    for url in "$@"; do
+      target=isla call=""
+      case "$url" in
+        http://open.spotify.com/* | https://open.spotify.com/*) call=openSpotifyUri ;;
+        https://slack.com/* | https://*.slack.com/*) call=openSlackUrl ;;
+        http://wa.me/* | https://wa.me/* | https://www.wa.me/* | https://api.whatsapp.com/send* | https://web.whatsapp.com | https://web.whatsapp.com/* | https://chat.whatsapp.com/*) call=openWhatsAppUrl ;;
+        https://discord.com/channels/* | https://discord.gg/* | https://discord.com/invite/*) call=openDiscordUrl ;;
+        https://t.me/* | https://telegram.me/*) call=openTelegramUrl ;;
+        http://music.youtube.com/* | https://music.youtube.com/* | https://m.music.youtube.com/*) target=isla-ytmusic call=openUrl ;;
+      esac
+      if [ -z "$call" ] || ! opened "$(on "$target" "$call" "$url")"; then
+        rest+=("$url")
+      fi
+    done
+    if [ "$#" -eq 0 ] || [ "${#rest[@]}" -gt 0 ]; then
+      exec google-chrome-stable "${rest[@]}"
+    fi
+    ;;
+  viewer)
+    path=${1:-}
+    if [ -z "$path" ]; then
+      echo "usage: isla-open viewer <path>" >&2
+      exit 2
+    fi
+    # %f hands a path; a file:// URI is decoded.
+    if [[ $path == file://* ]]; then
+      path=${path#file://}
+      printf -v path '%b' "${path//%/\\x}"
+    fi
+    case "$path" in
+      /*) ;;
+      *) path="$PWD/$path" ;;
+    esac
+    if ! opened "$(viewer open "$path")"; then
+      exec google-chrome-stable "$path"
+    fi
+    ;;
+  *)
+    echo "usage: isla-open spotify|slack|whatsapp|discord|telegram|ytmusic [link] | isla-open browser [url]... | isla-open viewer <path>" >&2
+    exit 2
+    ;;
+esac

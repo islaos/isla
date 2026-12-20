@@ -1,0 +1,6 @@
+# idle.json, which the Settings app writes.
+[Unit]
+Description=Isla idle settings (idle.json)
+
+[Path]
+PathChanged=%S/isla/idle.json

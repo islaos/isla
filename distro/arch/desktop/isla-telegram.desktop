@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Telegram
+GenericName=Messenger
+Exec=isla-open telegram %u
+Icon=telegram
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/tg;
+Terminal=false

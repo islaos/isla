@@ -1,0 +1,12 @@
+# Lock and monitors off after idle: hypridle under Isla's settings (modules/lock/isla-idle.sh).
+[Unit]
+Description=Isla idle: lock and monitors off (hypridle)
+PartOf=isla-session.target
+After=isla-session.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/lib/isla/isla-idle
+Environment=ISLA_LOCKER=/usr/bin/isla-lock
+Restart=always
+RestartSec=1

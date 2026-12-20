@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# isla-start: quickshell.service's ExecStart: the island's Quickshell, told the installed Chrome's major version for the Slack view.
+set -euo pipefail
+if chrome=$(command -v google-chrome-stable); then
+  ISLA_CHROME_MAJOR=$("$chrome" --version | grep -oE '[0-9]+' | head -n1) || ISLA_CHROME_MAJOR=
+  export ISLA_CHROME_MAJOR
+fi
+exec qs -c isla

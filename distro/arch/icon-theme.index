@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=Isla
+Comment=Isla's app icons over Adwaita
+Inherits=Adwaita,hicolor
+Directories=18x18/apps,scalable/apps
+
+[18x18/apps]
+Size=18
+MinSize=8
+MaxSize=23
+Type=Scalable
+Context=Applications
+
+[scalable/apps]
+Size=48
+MinSize=24
+MaxSize=512
+Type=Scalable
+Context=Applications

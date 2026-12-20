@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+GenericName=Chat
+Exec=isla-open discord %u
+Icon=discord
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;
+Terminal=false

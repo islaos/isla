@@ -1,0 +1,9 @@
+# The clipboard history's image watcher (modules/clipboard.nix).
+[Unit]
+Description=Isla clipboard history, images (cliphist)
+PartOf=isla-session.target
+After=isla-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --type image --watch /usr/lib/isla/isla-clip-store image
+Restart=on-failure

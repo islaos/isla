@@ -52,11 +52,13 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/shot-fallback.sh`|`isla-shot-fallback`: the screenshot keys while the island is down (grimblast), armed by `quickshell.service`'s stop and given back by the island once it is up (`Capture.start`)|
 |`modules/focus/`|Focus's root half: `focus.nix` (the NixOS options, units and `/etc/hosts` as a copy), `focus-apply.sh` with its rules in `focus-state.jq` (validation, the window, the locked snapshot, the pause), and `focus-cli.sh` (`focus status`, `focus pause`)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, DDC/CI's i2c, the `isla-lock` PAM service (`modules.isla.lock.enable`), and the recorder's capture (`modules.isla.recorder.enable`)|
+|`distro/arch/`|the Arch Linux install (`docs/distro/arch.md`): `install.sh` builds the two pacman packages of its `PKGBUILD` with makepkg (`isla-quickshell`, Quickshell patched for QtWebEngine, and `isla`) and installs them; `package-files.sh` lays out the scripts, units, desktop files, portal, PAM service, icons and dictionaries; `isla-setup` wires the user's Hyprland (marker block in `hyprland.lua`, `xdph.conf`, portal config, default apps) and undoes it; `hyprland-arch.lua`, `units/`, `bin/` and `desktop/` are the Arch counterparts of `modules/`|
 |`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with llms.txt's feature list generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
 |`storybook/`|Isla's component reference (React stories on the shell's own theme tokens and a port of its spring, with a scrubbable story clock): the target the QML is held to (see `storybook/README.md`)|
 |`docs/areas/README.md`|the repo's areas (core, site, storybook): their paths, packages, CI workflows and what each may read from the core|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
+|`docs/distro/arch.md`|installing, updating and removing Isla on Arch Linux, and what is not covered|
 |`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
 |`docs/calendar.md`|Isla's calendar: its pieces, sign in through GNOME Online Accounts (and what the spike showed), fake data, connecting accounts|

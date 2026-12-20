@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+GenericName=File Manager
+Comment=Browse files in the island
+Icon=isla-files
+Exec=isla-files open %U
+Terminal=false
+Categories=System;FileTools;FileManager;
+Keywords=folder;manager;explore;disk;filesystem;
+MimeType=inode/directory;x-directory/normal;

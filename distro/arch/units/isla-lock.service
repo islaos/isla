@@ -1,0 +1,11 @@
+# The lock screen, in a unit of its own so no restart of the island or hypridle takes a lock down; started on demand (modules/lock/default.nix).
+[Unit]
+Description=Isla lock screen
+X-SwitchMethod=keep-old
+
+[Service]
+ExecStart=/usr/lib/isla/isla-lock-session
+Restart=no
+Environment=ISLA_LOCK_QS=/usr/bin/qs ISLA_LOCK_CONFIG=/usr/share/isla/shell/lock.qml
+Environment=ISLA_LOCK_PAM_DIR=/etc/pam.d ISLA_LOCK_BAKE=/usr/bin/isla-lock-bake ISLA_DEV=0
+Environment=QS_DISABLE_CRASH_HANDLER=1 ISLA_WALLPAPER=1

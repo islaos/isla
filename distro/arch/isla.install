@@ -1,0 +1,11 @@
+# pacman hooks of the isla package: tells the user what is left, per user.
+post_install() {
+  echo ":: Run 'isla-setup enable' as your user to wire Isla into Hyprland (docs/distro/arch.md)."
+}
+post_upgrade() {
+  systemctl --global daemon-reload 2>/dev/null || true
+  echo ":: Restart the island to use the new version: isla-restart"
+}
+pre_remove() {
+  echo ":: Run 'isla-setup disable' as each user first to take Isla out of their Hyprland config."
+}

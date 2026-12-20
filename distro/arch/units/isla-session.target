@@ -1,0 +1,4 @@
+# Everything Isla runs in a Hyprland session; isla-session starts it, `isla-setup` wires that into Hyprland.
+[Unit]
+Description=Isla session
+Wants=quickshell.service isla-idle.service isla-idle-settings.path isla-clip-history.service isla-clip-images.service isla-clip-persist.service

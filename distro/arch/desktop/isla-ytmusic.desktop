@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+GenericName=Music Player
+Exec=isla-open ytmusic %u
+Icon=youtube-music
+Categories=Audio;Music;Player;AudioVideo;
+Terminal=false

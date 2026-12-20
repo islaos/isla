@@ -1,0 +1,8 @@
+# Restarts Isla idle for new settings: hypridle reads its config once.
+[Unit]
+Description=Restart Isla idle for new settings
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/isla/isla-idle-settings

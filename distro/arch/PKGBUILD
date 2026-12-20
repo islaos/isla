@@ -1,0 +1,88 @@
+# Maintainer: Isla
+# Isla for Arch Linux: Quickshell with QtWebEngine (isla-quickshell) and the
+# island itself (isla): the QML shell, Isla.Motion and Isla.* QML modules,
+# the Rust helpers, the wallpaper player, units and Hyprland binds. Built
+# from the source tree distro/arch/install.sh packs into isla-src.tar.gz.
+# Stock Arch Qt and QtWebEngine are used: no vsync patch (docs/distro/arch.md).
+pkgbase=isla
+pkgname=(isla-quickshell isla)
+pkgver=0.1.0
+pkgrel=1
+_qs=0.3.2
+arch=(x86_64)
+url="https://github.com/alysnnix/isla"
+license=(custom)
+makedepends=(cmake ninja rust cli11 pkgconf qt6-shadertools qt6-tools spirv-tools
+  vulkan-headers wayland-protocols libarchive libseccomp mpv hunspell-en_us)
+source=(isla-src.tar.gz
+  "quickshell-$_qs.tar.gz::https://git.outfoxxed.me/quickshell/quickshell/archive/v$_qs.tar.gz")
+sha256sums=(SKIP f14115a73c9fff6aa6399f924b632e88c3ce2cead2657f814a7825341f35baad)
+options=(!lto !debug)
+
+prepare() {
+  patch -d quickshell -p1 <isla/packages/quickshell-webengine/quickshell-webengine.patch
+}
+
+build() {
+  local jobs=${MAKEFLAGS#-j}
+  export CARGO_BUILD_JOBS=${jobs:-4}
+  export CMAKE_BUILD_PARALLEL_LEVEL=$CARGO_BUILD_JOBS
+  export RUSTFLAGS="--remap-path-prefix=$srcdir=src"
+  cmake -G Ninja -S quickshell -B qs-build -W no-dev -D CMAKE_BUILD_TYPE=RelWithDebInfo \
+    -D DISTRIBUTOR='Isla for Arch' -D CRASH_REPORTER=Off -D CMAKE_INSTALL_PREFIX=/usr \
+    -D INSTALL_QML_PREFIX=lib/qt6/qml
+  cmake --build qs-build
+  local mod
+  for mod in isla-motion isla-native isla-wallpaper-player; do
+    cmake -G Ninja -S "isla/packages/$mod" -B "$mod-build" -W no-dev -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_INSTALL_PREFIX=/usr -D QML_INSTALL_DIR=lib/qt6/qml -D BUILD_TESTING=OFF \
+      -D ISLA_WALLPAPER_PROTO="$srcdir/isla/packages/isla-wallpaper-player/proto"
+    cmake --build "$mod-build"
+  done
+  for mod in isla-files isla-calendar isla-mail isla-paseo isla-system; do
+    (cd "isla/packages/$mod" && CARGO_TARGET_DIR="$srcdir/$mod-target" cargo build --release --locked)
+  done
+}
+
+package_isla-quickshell() {
+  pkgdesc='Quickshell built with QtWebEngine, the runtime of the Isla shell'
+  depends=(cpptrace hicolor-icon-theme jemalloc libdrm libglvnd libpipewire libxcb mesa pam
+    polkit qt6-base qt6-declarative qt6-svg qt6-wayland qt6-webengine qt6-multimedia wayland)
+  provides=(quickshell)
+  conflicts=(quickshell)
+  DESTDIR="$pkgdir" cmake --install qs-build
+  install -Dm644 quickshell/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+package_isla() {
+  pkgdesc='A Dynamic Island style shell for Hyprland, written in Quickshell QML'
+  depends=(isla-quickshell hyprland hypridle hyprsunset hyprpicker xdg-desktop-portal-hyprland
+    xdg-desktop-portal-gtk bubblewrap wl-clipboard cliphist jq curl libsecret python libnotify
+    pipewire libqalculate tesseract tesseract-data-eng tesseract-data-por slurp ddcutil iproute2
+    xdg-utils util-linux matugen dconf adw-gtk-theme adwaita-icon-theme gnome-online-accounts
+    imagemagick ffmpeg poppler avahi rclone restic libarchive libseccomp mpv unicode-emoji
+    xkeyboard-config qt6-multimedia qt6-shadertools qt6-imageformats wl-clip-persist ttf-jetbrains-mono-nerd)
+  optdepends=('networkmanager: the Network panel'
+    'bluez: the Bluetooth panel'
+    'upower: battery state'
+    'power-profiles-daemon: the Power panel'
+    'udisks2: removable drives in Files'
+    'grimblast: screenshot keys while the island is down'
+    'gpu-screen-recorder: the screen recorder'
+    'spotifyd: the Spotify view plays on its Connect device'
+    'google-chrome: opens the links the island does not take'
+    'gnome-control-center: the Online Accounts panel the calendar connect card opens'
+    'hunspell-pt-br: pt-BR spell checking in the web views')
+  install=isla.install
+  local f
+  install -d "$pkgdir/usr/share/isla" "$pkgdir/usr/lib/isla" "$pkgdir/etc/xdg/quickshell"
+  cp -r isla/shell "$pkgdir/usr/share/isla/shell"
+  ln -s /usr/share/isla/shell "$pkgdir/etc/xdg/quickshell/isla"
+  for f in isla-motion isla-native isla-wallpaper-player; do
+    DESTDIR="$pkgdir" cmake --install "$f-build"
+  done
+  for f in isla-files isla-calendar isla-mail isla-paseo isla-system; do
+    install -Dm755 "$f-target/release/$f" -t "$pkgdir/usr/bin/"
+  done
+  bash isla/distro/arch/package-files.sh "$srcdir/isla" "$pkgdir"
+}

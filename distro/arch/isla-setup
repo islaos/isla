@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# isla-setup: wires the installed Isla into one user's Hyprland session (enable), takes it out again (disable) or reports it (status); idempotent, touches only what it marks as its own.
+# Usage: isla-setup enable|disable|status [--now]
+set -euo pipefail
+
+conf=${XDG_CONFIG_HOME:-$HOME/.config}
+hypr=$conf/hypr/hyprland.lua
+begin='-- >>> isla (managed by isla-setup) >>>'
+end='-- <<< isla <<<'
+tag='# managed by isla-setup'
+mime_types=(x-scheme-handler/{spotify,slack,whatsapp,discord,tg} inode/directory x-directory/normal
+  image/{png,jpeg,webp,gif,avif} video/{mp4,webm,x-matroska,quicktime})
+
+die() { echo "isla-setup: $*" >&2; exit 1; }
+
+# The managed block removed from a file, whatever it held.
+strip_block() { sed -i "\|^$begin\$|,\|^$end\$|d" "$1"; }
+
+# Whether this Hyprland reads hyprland.lua (0.55 and later do, and ignore hyprland.conf).
+hyprland_reads_lua() {
+  local bin
+  bin=$(command -v Hyprland) || return 0
+  grep -aq 'Config::Lua' "$bin"
+}
+
+# A fresh hyprland.lua: Hyprland's own default config when it can write one, else empty.
+new_hyprland_lua() {
+  local rt=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+  mkdir -p "$conf/hypr"
+  if command -v Hyprland >/dev/null && [ -d "$rt" ]; then
+    XDG_RUNTIME_DIR=$rt Hyprland --verify-config >/dev/null 2>&1 || true
+  fi
+  [ -f "$hypr" ] || touch "$hypr"
+}
+
+hyprland_block() {
+  if [ ! -f "$hypr" ]; then
+    hyprland_reads_lua ||
+      die "this Hyprland reads hyprland.conf only, and Isla's binds are Lua. Update Hyprland to a Lua release."
+    [ ! -e "$conf/hypr/hyprland.conf" ] ||
+      echo "isla-setup: this Hyprland ignores hyprland.conf; starting hyprland.lua from its default config"
+    new_hyprland_lua
+  fi
+  strip_block "$hypr"
+  printf '%s\ndofile("/usr/share/isla/hyprland.lua")\n%s\n' "$begin" "$end" >>"$hypr"
+}
+
+# A file this script owns: written when absent or already ours, left alone otherwise.
+owned_file() {
+  local path=$1 body=$2
+  if [ -e "$path" ] && ! grep -q "$tag" "$path"; then
+    echo "isla-setup: $path exists and is yours, left alone"
+    return
+  fi
+  mkdir -p "$(dirname "$path")"
+  printf '%s\n%s\n' "$tag" "$body" >"$path"
+}
+
+enable() {
+  hyprland_block
+  owned_file "$conf/hypr/xdph.conf" "screencopy {
+  custom_picker_binary = /usr/bin/isla-share-picker
+}"
+  owned_file "$conf/xdg-desktop-portal/hyprland-portals.conf" "[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.FileChooser=isla"
+  for t in "${mime_types[@]}"; do
+    entry=isla-viewer.desktop
+    case $t in
+      x-scheme-handler/http*) continue ;;
+      x-scheme-handler/spotify) entry=isla-spotify.desktop ;;
+      x-scheme-handler/slack) entry=isla-slack.desktop ;;
+      x-scheme-handler/whatsapp) entry=isla-whatsapp.desktop ;;
+      x-scheme-handler/discord) entry=isla-discord.desktop ;;
+      x-scheme-handler/tg) entry=isla-telegram.desktop ;;
+      inode/directory | x-directory/normal) entry=isla-files.desktop ;;
+    esac
+    xdg-mime default "$entry" "$t"
+  done
+  gsettings set org.gnome.desktop.interface icon-theme Isla 2>/dev/null || true
+  systemctl --user daemon-reload
+  [ "${1:-}" != --now ] || [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || isla-session start
+  echo "Isla enabled. Log into Hyprland again, or run: isla-session start"
+}
+
+disable() {
+  if [ -f "$hypr" ]; then
+    strip_block "$hypr"
+    grep -q '[^[:space:]]' "$hypr" || rm -f "$hypr"
+  fi
+  [ -s "$conf/hypr/isla-colors.lua" ] || rm -f "$conf/hypr/isla-colors.lua"
+  for f in "$conf/hypr/xdph.conf" "$conf/xdg-desktop-portal/hyprland-portals.conf"; do
+    if [ -f "$f" ] && grep -q "$tag" "$f"; then rm -f "$f"; fi
+  done
+  if [ -f "$conf/mimeapps.list" ]; then
+    sed -i '/=isla-[a-z]*\.desktop;\?$/d' "$conf/mimeapps.list"
+    grep -q '=' "$conf/mimeapps.list" || rm -f "$conf/mimeapps.list"
+  fi
+  if [ "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "'Isla'" ]; then
+    gsettings reset org.gnome.desktop.interface icon-theme || true
+  fi
+  rmdir "$conf/hypr" "$conf/xdg-desktop-portal" 2>/dev/null || true
+  systemctl --user stop isla-session.target isla-lock.service 2>/dev/null || true
+  echo "Isla disabled for $(id -un)."
+}
+
+status() {
+  if grep -qs "^$begin\$" "$hypr"; then echo "hyprland.lua: wired"; else echo "hyprland.lua: not wired"; fi
+  systemctl --user is-active quickshell.service || true
+}
+
+case "${1:-}" in
+  enable) enable "${2:-}" ;;
+  disable) disable ;;
+  status) status ;;
+  *) die "usage: isla-setup enable|disable|status [--now]" ;;
+esac

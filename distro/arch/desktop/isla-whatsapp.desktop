@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WhatsApp
+GenericName=Messenger
+Exec=isla-open whatsapp %u
+Icon=whatsapp
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/whatsapp;
+Terminal=false

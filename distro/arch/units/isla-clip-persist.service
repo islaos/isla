@@ -1,0 +1,9 @@
+# Keeps the clipboard after the copying app exits (modules.isla.clipboardPersist).
+[Unit]
+Description=Isla clipboard persistence (wl-clip-persist)
+PartOf=isla-session.target
+After=isla-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-clip-persist --clipboard regular
+Restart=on-failure

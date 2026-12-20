@@ -1,0 +1,20 @@
+# The island: Isla's Quickshell (the Arch copy of modules/home.nix's quickshell service).
+[Unit]
+Description=Isla, the island shell
+PartOf=isla-session.target
+After=isla-session.target
+
+[Service]
+ExecStart=/usr/bin/isla-start
+# The screenshot keys fall back to grimblast while the island is down, and
+# its facts for the lock go with it.
+ExecStopPost=-/usr/bin/isla-shot-fallback arm
+ExecStopPost=/usr/bin/rm -f %t/isla-lock.json
+Restart=on-failure
+Environment=ISLA_WALLPAPER_PLAYER=/usr/bin/isla-wallpaper-player ISLA_BWRAP=/usr/bin/bwrap
+Environment=ISLA_EMOJI_TEST=/usr/share/unicode/emoji/emoji-test.txt
+Environment=ISLA_XKB_RULES=/usr/share/X11/xkb/rules/evdev.lst
+Environment=QTWEBENGINE_DICTIONARIES_PATH=/usr/share/isla/qtwebengine_dictionaries
+Environment=QV4_GC_TIMELIMIT=2 ISLA_PALETTE_WRITER=1 ISLA_WALLPAPER=1 ISLA_BT_DEFAULT_AGENT=1
+Environment=ISLA_CLIP_PERSIST=1 ISLA_POLKIT=1 ISLA_SHOT_FALLBACK=/usr/bin/isla-shot-fallback
+Environment=ISLA_LOCKER=/usr/bin/isla-lock ISLA_LOCK_BAKE=/usr/bin/isla-lock-bake

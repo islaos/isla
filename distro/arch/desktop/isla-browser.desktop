@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chrome (Isla links)
+GenericName=
+Exec=isla-open browser %U
+Icon=google-chrome
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+NoDisplay=true
+Terminal=false

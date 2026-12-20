@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# isla-restart: Ctrl+Alt+Backspace's kill and restart of the island's unit (docs/freeze.md); never touches isla-lock.service.
+set -euo pipefail
+systemctl --user kill --signal=SIGKILL quickshell.service || true
+exec systemctl --user restart quickshell.service

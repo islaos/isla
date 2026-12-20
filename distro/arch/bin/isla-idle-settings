@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# isla-idle-settings: the path unit's job when idle.json changes: restarts isla-idle, or resets and starts a failed one (modules/lock/default.nix).
+set -euo pipefail
+if systemctl --user is-failed --quiet isla-idle.service; then
+  systemctl --user reset-failed isla-idle.service
+  exec systemctl --user start isla-idle.service
+fi
+exec systemctl --user try-restart isla-idle.service

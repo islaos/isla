@@ -32,9 +32,10 @@ Item {
 
     // Over everything on the card, seeing every press first: until the card
     // arms a press only restarts the wait; then it passes through.
+    anchors.fill: parent
     z: 1
     MouseArea {
-        anchors.fill: keys.parent
+        anchors.fill: parent
         onPressed: mouse => {
             mouse.accepted = !keys.armed;
             if (!keys.armed)

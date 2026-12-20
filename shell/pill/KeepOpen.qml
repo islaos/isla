@@ -30,6 +30,8 @@ Item {
 
     // The brief keyboard-less reopen when the grab returns (KeepOpenGrab).
     readonly property bool reopening: reopenGrab.reopening
+    // At rest over a kept app; KeyboardPolicy clears it after a whole turn.
+    property alias rested: reopenGrab.rested
 
     KeepOpenGrab {
         id: reopenGrab

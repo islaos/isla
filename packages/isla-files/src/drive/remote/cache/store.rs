@@ -13,40 +13,12 @@ use super::super::list::Item;
 /// The drops remembered for reads in flight; an older read is dropped.
 const DROP_LOG: usize = 64;
 
-/// A folder's listing as kept: when it was read (unix time), when it was
-/// last used (a counter), and its items.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
-pub struct Kept {
-    pub read: i64,
-    pub used: u64,
-    pub items: Vec<Item>,
-}
-
 /// One remote's file: its folders by path inside the remote.
 #[derive(Serialize, Deserialize, Default)]
 struct Remote {
     folders: HashMap<String, Kept>,
     #[serde(skip)]
     dirty: bool,
-}
-
-/// What a drop removes: the copies of `folders`, of every folder in
-/// `trees` (them included), read at or before `before`.
-#[derive(Clone, Debug)]
-pub struct Forget {
-    pub remote: String,
-    pub trees: Vec<String>,
-    pub folders: Vec<String>,
-    pub before: i64,
-}
-
-impl Forget {
-    pub fn hits(&self, remote: &str, path: &str, read: i64) -> bool {
-        remote == self.remote
-            && read <= self.before
-            && (self.folders.iter().any(|f| f == path)
-                || self.trees.iter().any(|t| t.is_empty() || path == t || path.starts_with(&format!("{t}/"))))
-    }
 }
 
 pub struct Store {
@@ -157,31 +129,12 @@ impl Store {
             self.drops.pop_front();
         }
     }
-
-    /// Forgets every remote not in `accounts`, and removes its file.
-    pub fn keep_only(&mut self, accounts: &[String]) {
-        self.remotes.retain(|remote, _| accounts.contains(remote));
-        let Ok(files) = std::fs::read_dir(&self.dir) else { return };
-        for file in files.flatten() {
-            let name = file.file_name().to_string_lossy().into_owned();
-            let remote = name.strip_prefix("lists-").and_then(|rest| rest.strip_suffix(".json"));
-            if remote.is_some_and(|remote| !accounts.iter().any(|a| a == remote)) {
-                let _ = std::fs::remove_file(file.path());
-            }
-        }
-    }
-
-    /// The files of the remotes changed since the last save, with their
-    /// contents; they count as saved.
-    pub fn take_dirty(&mut self) -> Vec<(PathBuf, Vec<u8>)> {
-        let dir = self.dir.clone();
-        self.remotes
-            .iter_mut()
-            .filter(|(_, remote)| remote.dirty)
-            .filter_map(|(name, remote)| {
-                remote.dirty = false;
-                Some((Store::file(&dir, name), serde_json::to_vec(&*remote).ok()?))
-            })
-            .collect()
-    }
 }
+
+mod forget;
+pub use forget::*;
+
+mod kept;
+pub use kept::*;
+
+mod save;

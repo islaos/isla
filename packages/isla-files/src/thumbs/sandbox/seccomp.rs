@@ -9,80 +9,6 @@
 
 use std::io;
 
-/// Denied with `EPERM`, as in the player: debugging, BPF, perf,
-/// userfaultfd, io_uring, the keyring, mounts and namespaces, kexec,
-/// modules, exec, fork, and what kernel exploits spray or probe with.
-/// Beyond the player: System V shared memory, and changing a file's mode,
-/// owner, times or xattrs, which an fd opened read only still allows its
-/// owner.
-#[cfg(target_arch = "x86_64")]
-const DENIED: &[libc::c_long] = &[
-    libc::SYS_ptrace,
-    libc::SYS_process_vm_readv,
-    libc::SYS_process_vm_writev,
-    libc::SYS_bpf,
-    libc::SYS_perf_event_open,
-    libc::SYS_userfaultfd,
-    libc::SYS_io_uring_setup,
-    libc::SYS_io_uring_enter,
-    libc::SYS_io_uring_register,
-    libc::SYS_keyctl,
-    libc::SYS_add_key,
-    libc::SYS_request_key,
-    libc::SYS_mount,
-    libc::SYS_umount2,
-    libc::SYS_pivot_root,
-    libc::SYS_setns,
-    libc::SYS_unshare,
-    libc::SYS_kexec_load,
-    libc::SYS_kexec_file_load,
-    libc::SYS_init_module,
-    libc::SYS_finit_module,
-    libc::SYS_delete_module,
-    libc::SYS_execve,
-    libc::SYS_fork,
-    libc::SYS_vfork,
-    libc::SYS_fsopen,
-    libc::SYS_fsconfig,
-    libc::SYS_fsmount,
-    libc::SYS_move_mount,
-    libc::SYS_open_tree,
-    libc::SYS_mount_setattr,
-    467, // open_tree_attr
-    libc::SYS_msgget,
-    libc::SYS_msgsnd,
-    libc::SYS_msgrcv,
-    libc::SYS_msgctl,
-    libc::SYS_shmget,
-    libc::SYS_shmat,
-    libc::SYS_shmctl,
-    libc::SYS_setxattr,
-    libc::SYS_lsetxattr,
-    libc::SYS_fsetxattr,
-    463, // setxattrat
-    libc::SYS_removexattr,
-    libc::SYS_lremovexattr,
-    libc::SYS_fremovexattr,
-    466, // removexattrat
-    libc::SYS_modify_ldt,
-    libc::SYS_syslog,
-    libc::SYS_vmsplice,
-    libc::SYS_name_to_handle_at,
-    libc::SYS_open_by_handle_at,
-    libc::SYS_chmod,
-    libc::SYS_fchmod,
-    libc::SYS_fchmodat,
-    libc::SYS_fchmodat2,
-    libc::SYS_chown,
-    libc::SYS_fchown,
-    libc::SYS_lchown,
-    libc::SYS_fchownat,
-    libc::SYS_utime,
-    libc::SYS_utimes,
-    libc::SYS_futimesat,
-    libc::SYS_utimensat,
-];
-
 /// ioctls that set inode flags (chattr) and fsxattrs, or seal the file
 /// read only for good (fs-verity, which wants a read only fd), refused
 /// with EPERM.
@@ -231,3 +157,6 @@ pub(super) fn install(tool_fd: i32) -> Result<(), String> {
 pub(super) fn install(_tool_fd: i32) -> Result<(), String> {
     Err("the thumbnail sandbox supports x86_64 only".into())
 }
+
+mod denied;
+use denied::*;

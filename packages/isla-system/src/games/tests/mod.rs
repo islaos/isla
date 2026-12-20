@@ -1,8 +1,10 @@
 //! The Games area's tests, on real trees in temp dirs: settings, MangoHud's
 //! files, the library and the running games.
 
+mod exes;
 mod files;
 mod library;
+mod render;
 mod running;
 mod settings;
 

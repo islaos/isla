@@ -40,28 +40,6 @@ const WRAPPERS: &str = "/run/wrappers/bin";
 /// How often a long command checks whether it should stop.
 const POLL: Duration = Duration::from_millis(200);
 
-/// The password file, when `ISLA_RESTIC_PASSWORD_FILE` names one that is
-/// not empty.
-pub fn password_file() -> Option<PathBuf> {
-    let file = PathBuf::from(std::env::var_os("ISLA_RESTIC_PASSWORD_FILE").filter(|f| !f.is_empty())?);
-    std::fs::metadata(&file).is_ok_and(|meta| meta.is_file() && meta.len() > 0).then_some(file)
-}
-
-/// Whether packed backups can be made (`driveBackups`' `packed`).
-pub fn available() -> bool {
-    password_file().is_some()
-}
-
-/// PATH with the setuid wrappers first.
-pub fn wrapped_path() -> OsString {
-    let mut path = OsString::from(WRAPPERS);
-    if let Some(rest) = std::env::var_os("PATH").filter(|p| !p.is_empty()) {
-        path.push(":");
-        path.push(rest);
-    }
-    path
-}
-
 /// One account's repository and how to reach it.
 #[derive(Clone, Debug)]
 pub struct Restic {
@@ -151,111 +129,13 @@ impl Restic {
             code => Err(exec.said.failure(code, "restic cannot open the repository")),
         }
     }
-
-    /// Makes the repository unless it exists. Two first runs on one
-    /// account would each make one (Drive allows two folders of one name),
-    /// so the maker holds `init_lock` and looks again under it.
-    pub fn ensure(&self) -> Result<(), Failure> {
-        if self.exists()? {
-            return Ok(());
-        }
-        let _held = lock_waiting(&self.init_lock)
-            .map_err(|e| Failure::Error(format!("cannot lock {}: {e}", self.init_lock.display())))?;
-        if !self.exists()? {
-            self.output(&["init", "--json"])?;
-        }
-        Ok(())
-    }
-
-    /// Removes the repository's stale locks (`restic unlock`: those over
-    /// 30 minutes old or of a process gone from this machine), never one
-    /// a live restic holds; a failure changes nothing.
-    pub fn unlock(&self) {
-        let _ = self.exec(&["unlock"]);
-    }
-
-    /// Runs a long command, handing each stdout line to `on_out`; once
-    /// `stop` says so, sends restic SIGINT (it removes its lock and ends).
-    pub fn run_json<S: AsRef<OsStr>>(
-        &self,
-        args: &[S],
-        on_out: &mut dyn FnMut(Out),
-        stop: &dyn Fn() -> bool,
-    ) -> Ended {
-        let spawned = self.command(args).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn();
-        let mut child = match spawned {
-            Ok(child) => child,
-            Err(e) => return Ended::Failed(cannot_run(&e)),
-        };
-        let (tx, rx) = mpsc::channel();
-        forward(child.stdout.take().expect("piped"), tx.clone(), Line::Out);
-        forward(child.stderr.take().expect("piped"), tx, Line::Err);
-        let mut said = Said::default();
-        let mut stopping = false;
-        loop {
-            match rx.recv_timeout(POLL) {
-                Ok(Line::Out(line)) => on_out(Out::parse(&line)),
-                Ok(Line::Err(line)) => said.note(&line),
-                Err(RecvTimeoutError::Timeout) => {}
-                Err(RecvTimeoutError::Disconnected) => break,
-            }
-            if !stopping && stop() {
-                stopping = true;
-                // SAFETY: plain syscall on our own child's pid.
-                unsafe { libc::kill(child.id() as libc::pid_t, libc::SIGINT) };
-            }
-        }
-        match child.wait() {
-            _ if stopping || stop() => Ended::Stopped,
-            Ok(status) if status.success() => Ended::Done,
-            Ok(status) => Ended::Failed(said.failure(status.code(), &format!("restic exited with {status}"))),
-            Err(e) => Ended::Failed(Failure::Error(format!("restic: {e}"))),
-        }
-    }
 }
 
-/// A local repository in `dir` (`repo`, its cache in `cache`) with a
-/// test password: the real restic, never the account's or the user's
-/// cache.
+mod long;
+mod plumbing;
 #[cfg(test)]
-pub fn local(dir: &std::path::Path) -> Restic {
-    let password_file = dir.join("password");
-    std::fs::write(&password_file, "test password").unwrap();
-    Restic {
-        bin: "restic".into(),
-        repository: dir.join("repo").to_string_lossy().into_owned(),
-        password_file,
-        rclone: None,
-        cache: Some(dir.join("cache")),
-        init_lock: dir.join("init.lock"),
-    }
-}
+pub use plumbing::local;
+use plumbing::*;
 
-/// Takes the lock file at `path` (made 0600 with its folder), waiting for
-/// its holder; held until the file drops.
-fn lock_waiting(path: &Path) -> std::io::Result<File> {
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir)?;
-    }
-    let file = std::fs::OpenOptions::new().write(true).create(true).truncate(false).mode(0o600).open(path)?;
-    // SAFETY: plain syscall on a descriptor we own.
-    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX) } != 0 {
-        return Err(std::io::Error::last_os_error());
-    }
-    Ok(file)
-}
-
-fn cannot_run(error: &std::io::Error) -> Failure {
-    Failure::Error(format!("cannot run restic: {error}"))
-}
-
-/// Sends `stream`'s lines, as `wrap` makes them, until it closes.
-fn forward(stream: impl Read + Send + 'static, tx: Sender<Line>, wrap: fn(String) -> Line) {
-    std::thread::spawn(move || {
-        for line in BufReader::new(stream).lines().map_while(Result::ok) {
-            if tx.send(wrap(line)).is_err() {
-                break;
-            }
-        }
-    });
-}
+mod env;
+pub use env::*;

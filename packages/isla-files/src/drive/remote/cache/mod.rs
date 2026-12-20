@@ -86,46 +86,6 @@ static GLOBAL: LazyLock<Arc<Cache>> = LazyLock::new(|| {
     };
     Arc::new(Cache::new(cache_dir(), SAVE_AFTER, hooks))
 });
-
-pub fn global() -> &'static Arc<Cache> {
-    &GLOBAL
-}
-
-/// What the parent folder's kept copy says of `path`, reading nothing:
-/// whether it is a folder, its size (0 when unknown) and mtime.
-pub fn known(path: &DrivePath) -> Option<(bool, i64, i64)> {
-    let parent = path.parent();
-    let item = GLOBAL.store(&path.remote).item(&parent, path.name())?;
-    Some((item.dir, item.size, item.mtime))
-}
-
-/// The kept copy of folder `dir`'s items, reading nothing.
-pub fn kept(dir: &DrivePath) -> Option<Vec<Item>> {
-    GLOBAL.store(&dir.remote).get(dir).map(|kept| kept.items)
-}
-
-fn cache_dir() -> PathBuf {
-    std::env::var_os("XDG_CACHE_HOME")
-        .map(PathBuf::from)
-        .filter(|dir| dir.is_absolute())
-        .unwrap_or_else(|| crate::entry::home().join(".cache"))
-        .join("isla/drive")
-}
-
-pub fn now() -> i64 {
-    chrono::Utc::now().timestamp()
-}
-
-/// Whether two listings differ in names, sizes, mtimes or folders.
-pub fn differs(a: &[Item], b: &[Item]) -> bool {
-    let keys = |items: &[Item]| {
-        let mut keys: Vec<_> = items.iter().map(|i| (i.name.clone(), i.dir, i.size, i.mtime)).collect();
-        keys.sort();
-        keys
-    };
-    keys(a) != keys(b)
-}
-
 impl Cache {
     pub fn new(dir: PathBuf, save_after: Duration, hooks: Hooks) -> Cache {
         Cache {
@@ -192,46 +152,9 @@ impl Cache {
         }
         put
     }
-
-    /// Marks the folder as read in the background; false when it is.
-    fn claim(&self, dir: &DrivePath) -> bool {
-        lock(&self.busy).insert(dir.to_string())
-    }
-
-    fn release(&self, dir: &DrivePath) {
-        lock(&self.busy).remove(&dir.to_string());
-    }
-
-    /// Writes the changed files once `save_after` passed.
-    fn save_soon(self: &Arc<Self>) {
-        if self.saving.swap(true, Ordering::SeqCst) {
-            return;
-        }
-        let cache = Arc::clone(self);
-        std::thread::spawn(move || {
-            std::thread::sleep(cache.save_after);
-            cache.flush();
-        });
-    }
-
-    /// Writes the files of the remotes changed since the last write.
-    pub fn flush(&self) {
-        self.saving.store(false, Ordering::SeqCst);
-        let files = lock(&self.store).take_dirty();
-        for (file, bytes) in files {
-            let _ = crate::fs::recents::write_atomic(&file, &bytes, 0o600);
-        }
-    }
-
-    /// Removes the copies `drop` hits.
-    pub fn drop_copies(self: &Arc<Self>, drop: Forget) {
-        let remote = drop.remote.clone();
-        self.store(&remote).drop_copies(drop);
-        self.save_soon();
-    }
-
-    /// Forgets the remotes not in `accounts`, and their files.
-    pub fn keep_accounts(&self, accounts: &[String]) {
-        lock(&self.store).keep_only(accounts);
-    }
 }
+
+mod upkeep;
+
+mod access;
+pub use access::*;

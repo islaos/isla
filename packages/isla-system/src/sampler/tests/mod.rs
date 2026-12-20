@@ -2,6 +2,7 @@
 //! the delta math, process grouping, the network and disk rules, the EMA,
 //! watch parsing and scheduling, and fake mode.
 
+mod fake;
 mod parsers;
 mod procs;
 mod rules;

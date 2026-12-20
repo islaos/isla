@@ -38,6 +38,7 @@
 //! sampler and the switch listener need no bus and run anywhere. The camera
 //! watch, inside a sandbox, looks only under its directory.
 
+mod areas;
 mod audio;
 mod bluez;
 mod camera;
@@ -59,31 +60,10 @@ mod workshop;
 
 use std::io::BufRead;
 
+use areas::{Areas, dispatch};
 use proto::Req;
 use zbus::blocking::Connection;
 use zeroize::Zeroize;
-
-struct Areas {
-    /// The System glance's sampler: no bus, so present everywhere.
-    sampler: sampler::Sampler,
-    /// Tailscale's LocalAPI: no bus, fenced by its socket's path.
-    tailscale: tailscale::Tailscale,
-    /// The camera holders: no bus, fenced by its directory.
-    camera: camera::Camera,
-    /// Wallhaven through curl: no bus, fenced by its fake socket.
-    wallhaven: wallhaven::Wallhaven,
-    /// The Workshop through curl and the Steam root: fenced like Wallhaven.
-    workshop: workshop::Workshop,
-    /// Settings > Games: MangoHud's files, the Steam games installed and
-    /// running; fenced by the config home, the Steam root and a fixture.
-    games: games::Games,
-    bluez: Option<bluez::Bluez>,
-    polkit: Option<polkit::Polkit>,
-    /// The system connection of the session actions and the power holds,
-    /// kept for the whole process: the holds live as long as it does.
-    system: Option<Connection>,
-    power: Option<power::Power>,
-}
 
 fn main() {
     proto::event("ready", serde_json::json!({ "version": env!("CARGO_PKG_VERSION") }));
@@ -139,47 +119,4 @@ fn main() {
         switch.close();
     }
     std::process::exit(0);
-}
-
-fn dispatch(areas: &Areas, mut req: Req) {
-    let Err(rest) = areas.sampler.handle(req) else { return };
-    req = rest;
-    let Err(rest) = audio::handle(req) else { return };
-    req = rest;
-    let Err(rest) = areas.tailscale.handle(req) else { return };
-    req = rest;
-    let Err(rest) = areas.camera.handle(req) else { return };
-    req = rest;
-    let Err(rest) = areas.wallhaven.handle(req) else { return };
-    req = rest;
-    let Err(rest) = areas.workshop.handle(req) else { return };
-    req = rest;
-    let Err(rest) = areas.games.handle(req) else { return };
-    req = rest;
-    if let Some(bluez) = &areas.bluez {
-        let Err(rest) = bluez.handle(req) else { return };
-        req = rest;
-    }
-    if let Some(polkit) = &areas.polkit {
-        let Err(rest) = polkit.handle(req) else { return };
-        req = rest;
-    }
-    if let Some(conn) = &areas.system {
-        let Err(rest) = login::handle(conn, req) else { return };
-        req = rest;
-    }
-    if let Some(power) = &areas.power {
-        let Err(rest) = power.handle(req) else { return };
-        req = rest;
-    }
-    match req.cmd.as_str() {
-        "answer" | "pair" | "cancelPair" | "agent" | "session" | "hold" | "release" | "polkitAnswer"
-        | "polkitIdentity" | "polkitCancel" | "polkitResolve" => {
-            req.fail("offline", "no system bus or no polkit agent")
-        }
-        _ => {
-            let message = format!("unknown command {}", req.cmd);
-            req.fail("unknown", &message);
-        }
-    }
 }

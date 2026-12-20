@@ -1,0 +1,74 @@
+// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes) and the recording's corner marks, grouped for shell.qml.
+import QtQuick
+import Quickshell
+import qs.appearance
+import qs.apps.settings
+import qs.apps.viewer
+import qs.apps.ytmusic
+import qs.capture
+import qs.glances.notes
+import qs.glances.system
+import qs.notifications
+import qs.services.annotate
+import qs.services.capture
+import qs.services.display
+import qs.services.power
+import qs.services.recorder
+import qs.services.tools
+import qs.wallhaven
+import qs.wallpaper
+import qs.workshop
+
+Scope {
+    // The power mode's own IPC target, `isla-power`.
+    PowerIpc {}
+
+    // `isla-night` and `isla-display`.
+    DisplayIpc {}
+
+    // `isla-system`: Super+M's System card.
+    SystemIpc {}
+
+    // Light and dark, the palette and the Settings app's Appearance.
+    ThemeIpc {}
+
+    // The Wallpaper page and the wallpaper of each output.
+    WallpaperIpc {}
+
+    // `isla-notifications`: Super+Shift+N clears the ones on screen.
+    NotificationsIpc {}
+
+    // `isla-settings`: the Settings app (Super+Shift+comma).
+    SettingsIpc {}
+
+    // `isla-picker` and `isla-ocr`: the color picker and text from a region.
+    ToolsIpc {}
+
+    // `isla-annotate`: Super+Shift+D, the screenshot's Edit.
+    AnnotateIpc {}
+
+    // `isla-capture`: Print's bar and the direct shots.
+    CaptureIpc {}
+
+    // `isla-viewer`: Isla Viewer, for isla-open viewer and the pictures'
+    // and videos' desktop entry.
+    ViewerIpc {}
+
+    // `isla-ytmusic`: YouTube Music (Super+Y).
+    YouTubeMusicIpc {}
+
+    // The Wallhaven page, with words to search.
+    WallhavenIpc {}
+
+    // The Steam Workshop page, with words to search.
+    WorkshopIpc {}
+
+    // `isla-recorder`: the screen recorder.
+    RecorderIpc {}
+
+    // `isla-notes`: the Scratchpad card.
+    NotesIpc {}
+
+    // The corners around a region being recorded.
+    RecordMarks {}
+}

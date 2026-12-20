@@ -58,7 +58,7 @@ Item {
         height: ring.size
         clip: true
 
-        HalfRing {
+        RingHalf {
             id: rightHalf
 
             x: -ring.size / 2
@@ -72,7 +72,7 @@ Item {
         height: ring.size
         clip: true
 
-        HalfRing {
+        RingHalf {
             id: leftHalf
 
             side: 1
@@ -84,14 +84,14 @@ Item {
 
         anchors.fill: parent
 
-        Dot {}
+        RingDot {}
 
         Item {
             id: endCap
 
             anchors.fill: parent
 
-            Dot {}
+            RingDot {}
         }
     }
 
@@ -128,47 +128,6 @@ Item {
                 target: rightHalf
                 property: "rotation"
                 to: 0
-            }
-        }
-    }
-
-    // A round end of the run: a stroke-wide (4 px) dot at the top of the
-    // 72 px ring.
-    component Dot: Rectangle {
-        x: (72 - 4) / 2
-        width: 4
-        height: 4
-        radius: 2
-        color: Theme.accent
-    }
-
-    // A full-size (72 px) item showing one half of the ring (`side` 0 the
-    // left, 1 the right), rendered once into a layer so turning it is only
-    // a transform.
-    component HalfRing: Item {
-        id: half
-
-        property int side: 0
-
-        width: 72
-        height: 72
-        layer.enabled: true
-        layer.smooth: true
-
-        Item {
-            x: half.side * 36
-            width: 36
-            height: 72
-            clip: true
-
-            Rectangle {
-                x: -half.side * 36
-                width: 72
-                height: 72
-                radius: 36
-                color: "transparent"
-                border.width: 4
-                border.color: Theme.accent
             }
         }
     }

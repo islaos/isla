@@ -2,13 +2,13 @@ pragma ComponentBehavior: Bound
 
 // The Control center's Steam Workshop page, 640 wide: the search field with its sort, the API key form when open (by itself with no key), the previews, then the count and Get in Steam.
 import QtQuick
+import qs.workshop.key
 import qs.control
 import qs.control.forms
 import qs.control.parts
 import qs.services.state
 import qs.services.workshop
 import qs.ui
-import "../services/workshop/words.js" as Words
 
 // review/animated-wallpaper/ui-2, direction A: Wallhaven's page for
 // Wallpaper Engine's Workshop. The head (back, "Steam Workshop", what it
@@ -34,9 +34,7 @@ ControlPage {
     sub: Workshop.keyed ? "Wallpaper Engine videos rated for everyone" : "Needs your Steam Web API key"
     glyph: Theme.glyph.steam
     trailing: Component {
-        RoundButton {
-            label: "API key, kept in the keyring"
-            glyph: Theme.glyph.key
+        WorkshopKeyButton {
             onClicked: page.toggleKey()
         }
     }
@@ -47,14 +45,8 @@ ControlPage {
         view.keys.group("retry", results.canRetry ? 1 : 0, 1, () => Workshop.loadMore()),
         view.keys.group("buttons", selectedIndex >= 0 ? 1 : 0, 1, () => page.get())
     ]
-    onShownChanged: {
-        if (shown) {
-            Workshop.show();
-            Qt.callLater(search.focusInput);
-        } else {
-            Workshop.hide();
-        }
-    }
+    onShownChanged: if (shown)
+        Qt.callLater(search.focusInput)
 
     function toggleKey() {
         keyOpen = !keyOpen;
@@ -84,33 +76,9 @@ ControlPage {
         view.keys.forceActiveFocus();
     }
 
-    Binding {
-        target: WorkshopSource
-        property: "pageShown"
-        value: page.shown
-    }
-
-    Connections {
-        target: Workshop
-
-        function onNotice(text) {
-            page.view.toast(text);
-        }
-
-        function onNeedsKey() {
-            if (!page.keyOpen)
-                page.toggleKey();
-        }
-    }
-
-    Connections {
-        target: page.view.keys
-
-        function onIndexChanged() {
-            const i = page.view.keys.indexIn("tiles");
-            if (i >= 0)
-                results.reveal(i);
-        }
+    WorkshopLinks {
+        page: page
+        results: results
     }
 
     Reveal {
@@ -135,16 +103,10 @@ ControlPage {
         active: page.keyOpen
         visible: active
 
-        sourceComponent: KeyForm {
-            service: Workshop
-            hint: Words.keyHint
-            placeholder: "Steam Web API key"
-            linkText: "Get a key"
+        sourceComponent: WorkshopKeyForm {
             shown: page.shown
-            delay: 0
             focusIndex: page.view.keys.indexIn("key")
             onClosed: page.toggleKey()
-            onLinkPressed: Workshop.openUrl("https://steamcommunity.com/dev/apikey")
             onLeave: dir => page.backToKeys("key", dir > 0 ? 1 : 0)
         }
     }
@@ -177,33 +139,11 @@ ControlPage {
         delay: 160
         fromScale: 0.96
 
-        Text {
-            x: 4
-            anchors.verticalCenter: parent.verticalCenter
-            width: getButton.x - 12 - x
-            elide: Text.ElideRight
-            visible: Workshop.total > 0
-            text: Workshop.total === 1 ? "1 wallpaper" : Workshop.total + " wallpapers"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            font.weight: Font.Bold
-            font.features: {
-                "tnum": 1
-            }
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-
-        PillButton {
-            id: getButton
-
-            anchors.right: parent.right
-            text: "Get in Steam"
-            glyph: Theme.glyph.steam
-            primary: true
-            available: page.selectedIndex >= 0
+        WorkshopFoot {
+            anchors.fill: parent
+            canGet: page.selectedIndex >= 0
             focused: page.view.keys.indexIn("buttons") === 0
-            onClicked: page.get()
+            onGetRequested: page.get()
         }
     }
 }

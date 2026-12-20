@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
+import qs.overview.events
 import qs.services.modal
 import qs.services.state
 import qs.services.system
@@ -36,10 +37,8 @@ Singleton {
     // it there (its focus ring shows only then).
     property var selected: null
     property bool keyed: false
-    // The overlay holds the keyboard (OverviewKeys), and what runs once it
-    // lets go.
+    // The overlay holds the keyboard (OverviewKeys); what waits for it to let go is OverviewDefer's.
     property bool holdsKeys: false
-    property var pending: null
 
     // The overlay's QQuickWindow by monitor, and when open() last ran
     // (Date.now()), for the dev frame timing (isladevframes).
@@ -120,12 +119,12 @@ Singleton {
 
     function go(workspace) {
         const id = workspace.id;
-        later(() => Hyprland.dispatch('hl.dsp.focus({ workspace = "' + id + '" })'));
+        defer.later(() => Hyprland.dispatch('hl.dsp.focus({ workspace = "' + id + '" })'));
     }
 
     // A click on a window: it takes focus, on its workspace.
     function focus(toplevel) {
-        later(() => {
+        defer.later(() => {
             if (Hyprland.toplevels.values.includes(toplevel))
                 Windows.focus(toplevel);
         });
@@ -142,70 +141,18 @@ Singleton {
         refresh.restart();
     }
 
-    function later(run) {
-        if (!shown)
-            return;
-        close();
-        pending = run;
-        if (holdsKeys)
-            settle.restart();
-        else
-            flush();
+    OverviewEvents {
+        ov: root
     }
 
-    function flush() {
-        settle.stop();
-        const run = pending;
-        pending = null;
-        if (run)
-            run();
+    OverviewDefer {
+        id: defer
+
+        ov: root
     }
 
-    onHoldsKeysChanged: if (!holdsKeys && pending !== null)
-        flush()
-
-    // A pairing card or the countdown wins, and so does a view a bind
-    // opens on an island (the launcher, the Control center): the overview
-    // closes under it, and that view gets the keyboard.
-    Connections {
-        target: Modal
-
-        function onUpChanged() {
-            if (Modal.up)
-                root.close();
-        }
-
-        function onIslandKeys() {
-            root.close();
-        }
-    }
-
-    // A monitor going away closes it and drops the grid at once,
-    // whatever order its overlay window is torn down in.
-    Connections {
-        target: Quickshell
-        enabled: root.screens.length > 0
-
-        function onScreensChanged() {
-            const now = Quickshell.screens.map(s => s.name);
-            if (root.screens.some(n => !now.includes(n))) {
-                root.close();
-                root.clear();
-            }
-        }
-    }
-
-    // Super+grave's event; and, while it shows, windows opening, closing
-    // or moving: their places are read again (one request, on the event).
-    Connections {
-        target: Hyprland
-
-        function onRawEvent(event) {
-            if (event.name === "custom" && event.data === "isla-overview toggle")
-                root.toggle();
-            else if (root.shown && ["openwindow", "closewindow", "movewindowv2", "changefloatingmode", "fullscreen"].includes(event.name))
-                refresh.restart();
-        }
+    function scheduleRefresh() {
+        refresh.restart();
     }
 
     Timer {
@@ -216,10 +163,4 @@ Singleton {
             WindowPlaces.fetch()
     }
 
-    Timer {
-        id: settle
-
-        interval: 250
-        onTriggered: root.flush()
-    }
 }

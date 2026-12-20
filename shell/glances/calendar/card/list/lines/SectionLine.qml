@@ -1,0 +1,33 @@
+// The Agenda list's section line: its title on the left, its note on the right.
+import QtQuick
+import qs.glances.calendar.widgets
+import qs.services.state
+
+// Padding 6 10 4, 12 px, title bold ink dim, note faint on the right.
+Item {
+    id: root
+
+    property var line: ({})
+
+    // Padding 6 10 4 around a 12 px line box (14, scaled with the text).
+    implicitHeight: 10 + Theme.fs(14)
+
+    CalText {
+        id: title
+
+        x: 10
+        y: 6
+        size: 12
+        bold: true
+        color: Theme.inkDim
+        text: root.line.title
+    }
+    CalText {
+        anchors.right: parent.right
+        anchors.rightMargin: 10
+        anchors.baseline: title.baseline
+        size: 12
+        color: Theme.inkFaint
+        text: root.line.note
+    }
+}

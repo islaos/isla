@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 // A question prompt's body: the question, one row per option with its key, and the reply field; several questions one after another.
 import QtQuick
-import qs.glances.agents.parts
 import qs.glances.parts
 import qs.services.state
 
@@ -91,60 +90,11 @@ Column {
     Repeater {
         model: body.question ? body.question.options : []
 
-        delegate: Rectangle {
-            id: option
-
-            required property var modelData
-            required property int index
-            readonly property bool on: body.picked.includes(index)
-
+        delegate: QuestionOption {
             width: body.width
-            height: Math.max(40, words.implicitHeight + 16)
-            radius: 14
-            color: on ? Theme.accentTint : hover.containsMouse ? Theme.raisedHigh : Theme.raised
-
-            KeyHint {
-                id: hint
-
-                x: 12
-                anchors.verticalCenter: parent.verticalCenter
-                key: String(option.index + 1)
-            }
-
-            Column {
-                id: words
-
-                x: hint.x + hint.width + 10
-                width: option.width - x - 12
-                anchors.verticalCenter: parent.verticalCenter
-
-                Label {
-                    width: parent.width
-                    wrapMode: Text.Wrap
-                    textFormat: Text.PlainText
-                    bold: option.on
-                    text: option.modelData.label
-                }
-                Label {
-                    width: parent.width
-                    visible: text !== ""
-                    wrapMode: Text.Wrap
-                    textFormat: Text.PlainText
-                    size: 12
-                    color: Theme.inkDim
-                    text: option.modelData.description
-                }
-            }
-
-            MouseArea {
-                id: hover
-
-                anchors.fill: parent
-                hoverEnabled: true
-                enabled: !body.busy
-                cursorShape: Qt.PointingHandCursor
-                onClicked: body.pick(option.index)
-            }
+            on: body.picked.includes(index)
+            busy: body.busy
+            onClicked: body.pick(index)
         }
     }
 

@@ -6,6 +6,7 @@ import qs.glances.parts
 import qs.services.state
 import qs.services.vpn
 import qs.ui.scroll
+import "country-rank.js" as Rank
 
 // The field, 8 apart, then the list box: fill, radius 22, padding 6, six
 // 36 px rows tall whatever the matches (the card keeps its height while
@@ -17,33 +18,13 @@ Column {
     id: picker
 
     property var deck: null
-    readonly property var matches: rank(field.text)
+    readonly property var matches: Rank.rank(field.text, Vpn.countries)
     // The keyboard's row in `matches`: -1 until a query or an arrow key.
     property int cursor: -1
 
     onMatchesChanged: {
         cursor = field.text.trim() === "" ? -1 : 0;
         list.positionViewAtBeginning();
-    }
-
-    function rank(text) {
-        const q = text.trim().toLowerCase();
-        const all = [
-            {
-                id: "",
-                name: "Fastest server"
-            }
-        ].concat(Vpn.countries);
-        if (q === "")
-            return all;
-        const score = c => {
-            const n = c.name.toLowerCase();
-            return n.startsWith(q) ? 0 : n.split(" ").some(w => w.startsWith(q)) ? 1 : n.includes(q) ? 2 : 3;
-        };
-        return all.map(c => ({
-                    c: c,
-                    s: score(c)
-                })).filter(x => x.s < 3).sort((a, b) => a.s - b.s).map(x => x.c);
     }
 
     // Focus to the field, and the country in use into view (laid out

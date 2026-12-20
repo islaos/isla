@@ -89,29 +89,10 @@ Item {
         }
     }
 
-    Grid {
-        columns: 4
-        spacing: 8
+    WorkshopSkeleton {
+        tileWidth: results.tileWidth
+        tileHeight: results.tileHeight
         visible: results.first
-
-        Repeater {
-            model: results.first ? 8 : 0
-
-            delegate: Rectangle {
-                width: results.tileWidth
-                height: results.tileHeight
-                radius: 14
-                color: Theme.raised
-
-                LoadingBar {
-                    x: 12
-                    width: parent.width - 24
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: 12
-                    label: "Searching"
-                }
-            }
-        }
     }
 
     LoadingBar {

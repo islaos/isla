@@ -127,23 +127,6 @@ CardBody {
         delay: 180
         visible: Vpn.error !== ""
 
-        Row {
-            x: 4
-            width: parent.width - 8
-            spacing: 8
-
-            Glyph {
-                size: 16
-                color: Theme.danger
-                text: Words.glyph("alert")
-            }
-            Label {
-                width: parent.width - 24
-                size: 12.5
-                color: Theme.danger
-                wrapMode: Text.Wrap
-                text: Vpn.error
-            }
-        }
+        VpnError {}
     }
 }

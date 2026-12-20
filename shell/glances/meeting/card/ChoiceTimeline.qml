@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The choice's mini timeline (mock .cl-tl, 60 tall): half-hour ticks, the hatched overlap band, both bars in their colours, the now line.
 import QtQuick
 import qs.glances.calendar.widgets
+import qs.glances.meeting.card.parts
 import qs.services.state
 import "../../calendar/widgets/fmt.js" as Fmt
 
@@ -71,56 +72,19 @@ Item {
         }
     }
 
-    Item {
-        readonly property real os: tl.a && tl.b ? Math.max(tl.a.start, tl.b.start) : 0
-        readonly property real oe: tl.a && tl.b ? Math.min(tl.a.end, tl.b.end) : 0
-
-        x: tl.px(os)
-        y: -3
-        width: Math.max(0, tl.px(oe) - x)
-        height: 42
-
-        // 135 deg stripes, 3 px every 7 px (7 * sqrt 2 along x). Rotated
-        // rectangles, not a Canvas: a Canvas here stalls the island's render.
-        Item {
-            id: hatch
-
-            anchors.fill: parent
-            anchors.margins: 1
-            clip: true
-
-            Repeater {
-                model: Math.min(80, Math.ceil((hatch.width + 2 * hatch.height) / (7 * Math.SQRT2)) + 1)
-
-                delegate: Rectangle {
-                    required property int index
-
-                    x: -hatch.height + index * 7 * Math.SQRT2
-                    y: (hatch.height - height) / 2
-                    width: 3 * Math.SQRT2
-                    height: hatch.height * 1.5
-                    rotation: 45
-                    antialiasing: true
-                    color: Qt.alpha(Theme.danger, 0.2)
-                }
-            }
-        }
-        Rectangle {
-            anchors.fill: parent
-            radius: 8
-            color: "transparent"
-            border.width: 1
-            border.color: Qt.alpha(Theme.danger, 0.45)
-        }
+    OverlapBand {
+        a: tl.a
+        b: tl.b
+        timeline: tl
     }
 
-    Bar {
+    TimelineBar {
         event: tl.a
         x: tl.a ? tl.px(tl.a.start) : 0
         y: 2
         width: tl.a ? tl.px(tl.a.end) - x : 0
     }
-    Bar {
+    TimelineBar {
         event: tl.b
         x: tl.b ? tl.px(tl.b.start) : 0
         y: 22
@@ -142,33 +106,6 @@ Item {
             height: 6
             radius: 3
             color: Theme.ink
-        }
-    }
-
-    component Bar: Rectangle {
-        id: bar
-
-        property var event: null
-        readonly property bool invite: event !== null && event.invite === true
-        readonly property color tone: event ? event.color : Theme.accent
-
-        height: 16
-        radius: 8
-        color: invite ? Theme.mix(Theme.sheet, tone, 0.18) : tone
-        border.width: invite ? 1.5 : 0
-        border.color: tone
-        clip: true
-
-        CalText {
-            x: 7
-            width: parent.width - 14
-            anchors.verticalCenter: parent.verticalCenter
-            size: 10.5
-            bold: true
-            elide: Text.ElideRight
-            // The island's own surface reads on a calendar-coloured bar in both themes.
-            color: bar.invite ? bar.tone : Theme.sheet
-            text: bar.event ? Fmt.nick(bar.event.title) : ""
         }
     }
 }

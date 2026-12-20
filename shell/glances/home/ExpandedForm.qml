@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // Home expanded: the user's modules (date, clock, media, next event, weather, workspaces, status) in their order, dot separated.
 import QtQuick
+import qs.glances.home.expanded
 import qs.services.calendar
 import qs.services.state
 import qs.services.system
@@ -92,7 +93,7 @@ Item {
     Component {
         id: dateModule
 
-        Label {
+        ModuleLabel {
             text: Clock.shortDate
         }
     }
@@ -106,75 +107,19 @@ Item {
     Component {
         id: mediaModule
 
-        Row {
-            spacing: 6
-
-            Artwork {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 20
-                source: Media.art
-            }
-            Label {
-                text: Media.title
-                bold: true
-            }
-            Item {
-                anchors.verticalCenter: parent.verticalCenter
-                width: wave.implicitWidth + 2
-                height: wave.implicitHeight
-
-                Waveform {
-                    id: wave
-
-                    anchors.right: parent.right
-                    playing: Media.playing
-                }
-            }
-        }
+        MediaModule {}
     }
 
     Component {
         id: eventModule
 
-        Row {
-            id: eventRow
-
-            readonly property var next: Calendar.next
-
-            spacing: 6
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                color: Theme.accent
-                text: String.fromCodePoint(0xF00F6)
-            }
-            Label {
-                text: eventRow.next ? Qt.formatTime(eventRow.next.start, "HH:mm") : ""
-                bold: true
-                color: Theme.accent
-                font.features: { "tnum": 1 }
-            }
-            Label {
-                text: eventRow.next ? eventRow.next.title : ""
-            }
-        }
+        EventModule {}
     }
 
     Component {
         id: weatherModule
 
-        Row {
-            spacing: 6
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                text: Weather.glyph
-            }
-            Label {
-                text: Weather.temperatureLabel
-                bold: true
-            }
-        }
+        WeatherModule {}
     }
 
     Component {
@@ -189,19 +134,5 @@ Item {
         id: statusModule
 
         StatusGlyphs {}
-    }
-
-    // A module's text: 14 px, elided at 150.
-    component Label: Text {
-        property bool bold: false
-
-        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-        width: Math.min(150, implicitWidth)
-        elide: Text.ElideRight
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(14)
-        font.weight: bold ? Font.Bold : Font.Normal
-        color: Theme.ink
-        renderType: Theme.textRendering
     }
 }

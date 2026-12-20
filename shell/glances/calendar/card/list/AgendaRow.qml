@@ -1,6 +1,7 @@
 // One event row of the Agenda card: time, colour bar (outlined for an invite), title, countdown, tags and glyph, account mark, and Join from T-10.
 import QtQuick
 import QtQuick.Layouts
+import qs.glances.calendar.card.list.parts
 import qs.glances.calendar.widgets
 import qs.services.calendar
 import qs.services.state
@@ -97,38 +98,9 @@ Item {
             color: row.item.declined ? Theme.inkDim : Theme.ink
             text: row.event.title
         }
-        Row {
-            visible: row.item.rel !== "" || row.item.invite || row.item.pairHead || row.metaGlyph !== ""
-            spacing: 6
-
-            CalText {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.item.rel !== ""
-                size: 12
-                bold: true
-                tnum: true
-                color: Theme.accent
-                text: row.item.rel
-            }
-            Tag {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.item.invite
-                text: "invite"
-            }
-            Tag {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.item.pairHead
-                text: "overlap"
-                tone: Theme.danger
-                lineAlpha: 0.4
-            }
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.metaGlyph !== ""
-                size: 14
-                color: Theme.inkDim
-                text: row.metaGlyph
-            }
+        RowMeta {
+            item: row.item
+            glyph: row.metaGlyph
         }
         AccountMark {
             Layout.rightMargin: 4

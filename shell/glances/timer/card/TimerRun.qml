@@ -17,59 +17,12 @@ Item {
     width: parent ? parent.width : 0
     implicitHeight: 132
 
-    Item {
+    TimerFace {
         id: face
 
         x: 6
         y: 4
-        width: 112
-        height: 112
-
-        Bell {
-            anchors.fill: parent
-            size: 112
-            tint: false
-            glyphShown: false
-            ringing: body.done
-            visible: body.done
-        }
-        Ring {
-            anchors.fill: parent
-            size: 112
-            stroke: 6
-            fraction: body.done ? 1 : TimerService.duration > 0 ? TimerService.remaining / TimerService.duration : 0
-            color: TimerService.state === "paused" ? Theme.inkFaint : Theme.accent
-            trackColor: Theme.fillPress
-        }
-        Column {
-            anchors.centerIn: parent
-            spacing: 2
-
-            Bell {
-                anchors.horizontalCenter: parent.horizontalCenter
-                size: 32
-                glyphSize: 30
-                disc: false
-                ringing: body.done
-                visible: body.done
-            }
-            Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                size: body.done ? 15 : 28
-                bold: true
-                tnum: true
-                font.letterSpacing: body.done ? 0 : -0.5
-                color: body.done ? Theme.accent : Theme.ink
-                text: body.done ? "00:00" : Fmt.face(TimerService.remaining)
-            }
-            Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                size: 12.5
-                color: Theme.inkDim
-                text: TimerService.label
-                visible: !body.done
-            }
-        }
+        done: body.done
     }
 
     Column {

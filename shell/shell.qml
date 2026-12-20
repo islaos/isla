@@ -220,55 +220,6 @@ ShellRoot {
         windows: islands
     }
 
-    // The power mode's own IPC target, `isla-power`.
-    PowerIpc {}
-
-    // `isla-night` and `isla-display`.
-    DisplayIpc {}
-
-    // `isla-system`: Super+M's System card.
-    SystemIpc {}
-
-    // Light and dark, the palette and the Settings app's Appearance.
-    ThemeIpc {}
-
-    // The Wallpaper page and the wallpaper of each output.
-    WallpaperIpc {}
-
-    // `isla-notifications`: Super+Shift+N clears the ones on screen.
-    NotificationsIpc {}
-
-    // `isla-settings`: the Settings app (Super+Shift+comma).
-    SettingsIpc {}
-
-    // `isla-picker` and `isla-ocr`: the color picker and text from a region.
-    ToolsIpc {}
-
-    // `isla-annotate`: Super+Shift+D, the screenshot's Edit.
-    AnnotateIpc {}
-
-    // `isla-capture`: Print's bar and the direct shots.
-    CaptureIpc {}
-
-    // `isla-viewer`: Isla Viewer, for isla-open viewer and the pictures'
-    // and videos' desktop entry.
-    ViewerIpc {}
-
-    // `isla-ytmusic`: YouTube Music (Super+Y).
-    YouTubeMusicIpc {}
-
-    // The Wallhaven page, with words to search.
-    WallhavenIpc {}
-
-    // The Steam Workshop page, with words to search.
-    WorkshopIpc {}
-
-    // `isla-recorder`: the screen recorder.
-    RecorderIpc {}
-
-    // The corners around a region being recorded.
-    RecordMarks {}
-
-    // `isla-notes`: the Scratchpad card.
-    NotesIpc {}
+    // The other IPC targets (isla-power, isla-night, isla-system, ...).
+    ShellIpcs {}
 }

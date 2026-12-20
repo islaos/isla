@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 // The session countdown card: the island grows over the scrim into a 10 s ring, "{Action} in {n} s", the apps with unsaved work, Cancel and "{Action} now"; at 0 the action runs.
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import qs.control.parts
 import qs.control.states
 import qs.panel.hub
@@ -12,7 +11,6 @@ import qs.services.power
 import qs.services.state
 import qs.ui
 import "../services/power/power.js" as Words
-import "../services/power/unsaved.js" as Unsaved
 
 // HANDOFF "Slice 4", Countdown (concept scene `session-confirm`): card 420,
 // padding 24 20 20, sections 16 apart; the ring 72; the title 18 bold with
@@ -38,14 +36,10 @@ Activity {
     // click while the call was out ended the focus grab (cancel does
     // nothing then), and a failed call leaves the card up to answer.
     property bool regrab: false
-    readonly property var unsaved: shown ? Unsaved.scan(Hyprland.toplevels.values.map(t => ({
-                    title: t.title,
-                    cls: t.wayland && t.wayland.appId ? t.wayland.appId : t.lastIpcObject?.class ?? ""
-                }))) : []
 
     readonly property real titleY: 24 + 72 + 16
-    readonly property real rowsY: titleY + line.y + line.implicitHeight + 16
-    readonly property real rowsHeight: unsaved.length > 0 ? rows.implicitHeight + 16 : 0
+    readonly property real rowsY: titleY + heading.implicitHeight + 16
+    readonly property real rowsHeight: rows.room
     readonly property real errorHeight: Session.error !== "" ? error.implicitHeight + 16 : 0
     // The concept's buttons sit 12 below the section gap, as the pairing
     // card's do.
@@ -84,25 +78,10 @@ Activity {
         value: true
     }
 
-    Connections {
-        target: Session
-
-        function onDeadlineChanged() {
-            if (view.shown)
-                view.start();
-        }
-
-        function onErrorChanged() {
-            if (Session.error === "" || !view.shown)
-                return;
-            ring.stop();
-            view.regrab = true;
-            Qt.callLater(() => {
-                view.regrab = false;
-                keys.reset();
-                keys.forceActiveFocus();
-            });
-        }
+    SessionEvents {
+        view: view
+        ring: ring
+        keys: keys
     }
 
     Timer {
@@ -119,116 +98,36 @@ Activity {
         onEscapePressed: Session.cancel()
     }
 
-    Reveal {
+    CountdownDial {
+        id: ring
+
         x: (view.width - 72) / 2
         y: 24
-        width: 72
-        height: 72
         shown: view.shown
         delay: 80
-        fromScale: 0.96
-
-        CountdownRing {
-            id: ring
-
-            glyph: view.shownAction === "logout" ? Theme.glyph.logout : view.shownAction === "reboot" ? Theme.glyph.restart : Theme.glyph.power
-        }
+        action: view.shownAction
     }
 
-    Reveal {
+    CountdownTitle {
+        id: heading
+
         x: 20
         y: view.titleY
         width: view.width - 40
-        height: line.y + line.implicitHeight
         shown: view.shown
         delay: 120
-        fromScale: 0.96
-
-        Row {
-            id: title
-
-            anchors.horizontalCenter: parent.horizontalCenter
-
-            Text {
-                text: view.words.title + " in "
-                font.family: Theme.font
-                font.pixelSize: 18
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-            Text {
-                width: Math.ceil(digits.advanceWidth * 2)
-                horizontalAlignment: Text.AlignRight
-                text: view.secondsLeft
-                font: digits.font
-                color: Theme.ink
-                renderType: Theme.textRendering
-
-                TextMetrics {
-                    id: digits
-
-                    text: "0"
-                    font.family: Theme.font
-                    font.pixelSize: 18
-                    font.weight: Font.Bold
-                    font.features: {
-                        "tnum": 1
-                    }
-                }
-            }
-            Text {
-                text: " s"
-                font.family: Theme.font
-                font.pixelSize: 18
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-        }
-
-        Text {
-            id: line
-
-            y: title.height + 8
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: view.words.text
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
+        words: view.words
+        secondsLeft: view.secondsLeft
     }
 
-    Reveal {
+    UnsavedList {
+        id: rows
+
         x: 20
         y: view.rowsY
         width: view.width - 40
-        height: rows.implicitHeight
-        shown: view.shown && view.unsaved.length > 0
+        active: view.shown
         delay: 160
-        fromScale: 0.96
-
-        Column {
-            id: rows
-
-            width: parent.width
-            spacing: 8
-
-            Repeater {
-                model: view.unsaved
-
-                delegate: UnsavedRow {
-                    required property var modelData
-
-                    width: rows.width
-                    cls: modelData.cls
-                    file: modelData.file
-                }
-            }
-        }
     }
 
     ErrorLine {
@@ -240,35 +139,14 @@ Activity {
         text: Session.error !== "" ? "Could not " + view.words.title.toLowerCase() + ": " + Session.error : ""
     }
 
-    Reveal {
+    CountdownButtons {
         x: 20
         y: view.buttonsY
         width: view.width - 40
-        height: 36
         shown: view.shown
         delay: 200
-        fromScale: 0.96
-
-        Row {
-            width: parent.width
-            spacing: 8
-
-            PillButton {
-                width: (parent.width - 8) / 2
-                text: "Cancel"
-                focused: keys.indexIn("buttons") === 0
-                available: !Session.running
-                onClicked: Session.cancel()
-            }
-            PillButton {
-                width: (parent.width - 8) / 2
-                text: view.words.title + " now"
-                primary: view.shownAction === "logout"
-                danger: view.shownAction !== "logout"
-                available: !Session.running
-                focused: keys.indexIn("buttons") === 1
-                onClicked: Session.now()
-            }
-        }
+        title: view.words.title
+        logout: view.shownAction === "logout"
+        focusIndex: keys.indexIn("buttons")
     }
 }

@@ -118,44 +118,15 @@ GlanceCard {
             EdgeScroll {}
         }
 
-        Rectangle {
+        OpenPaseoButton {
             id: footer
 
             x: card.pad
             y: list.y + list.height + 12
             width: card.width - 2 * card.pad
-            height: 40
-            radius: 16
-            color: open.containsMouse ? Theme.raisedHigh : Theme.raised
-
-            Row {
-                anchors.centerIn: parent
-                spacing: 8
-
-                Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 16
-                    color: Theme.accent
-                    text: String.fromCodePoint(0xF03CC)
-                }
-                Label {
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 13.5
-                    bold: true
-                    text: "Open Paseo"
-                }
-            }
-
-            MouseArea {
-                id: open
-
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    Paseo.openApp();
-                    card.closeRequested();
-                }
+            onClicked: {
+                Paseo.openApp();
+                card.closeRequested();
             }
         }
     }

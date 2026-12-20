@@ -1,9 +1,8 @@
 // The body of a bubble or an ear in the island's colors: square top with asymmetric shoulders, bottom radius, shadow and the alert ring.
 import QtQuick
 import QtQuick.Effects
-import QtQuick.Shapes
 import qs.services.state
-import qs.ui.wave
+import qs.pill.bubbles.parts
 
 // Fills its parent. The shoulder facing the island is the 4 px fillet, the
 // outer one 9 px, so two fillets meet at the top edge (SPEC 4.3). A body
@@ -52,93 +51,11 @@ Item {
         visible: Theme.restShadow.a > 0.002 && body.open < 0.998
     }
 
-    // The alert's glow and 1.5 to 2 px ring (SPEC 4.3; static under
-    // reduced motion). Both ends are drawn once and never change while it
-    // pulses: the pulse animates only opacities, so no geometry, blur or
-    // shadow is recomputed per frame and no script runs, and it steps on
-    // this window's frames only (WaveLoop). The glow crossfades its low and
-    // high shadows (cached; at mid pulse within 0.06 alpha of the
-    // intermediate shadow at its brightest); the high ring fades in over
-    // the low one, exactly 0.6 + 0.4 p inside the low ring's 1.5 px.
-    RectangularShadow {
-        id: glowLow
-
-        anchors.fill: parent
-        visible: body.alert
+    BubbleAlert {
+        alert: body.alert
+        beating: body.beating
         radius: body.clampedRadius
-        blur: 10
-        spread: 1
-        offset.y: 2
-        color: Qt.alpha(Theme.accent, 0.35)
-        cached: true
-    }
-    RectangularShadow {
-        id: glowHigh
-
-        anchors.fill: parent
-        visible: body.alert
-        radius: body.clampedRadius
-        blur: 22
-        spread: 6
-        offset.y: 3
-        color: Qt.alpha(Theme.accent, 0.6)
-        cached: true
-    }
-    // Filled accent shapes under the body: the band outside it is the ring.
-    Rectangle {
-        anchors.fill: parent
-        anchors.margins: -1.5
-        visible: body.alert
-        color: Qt.alpha(Theme.accent, 0.6)
-        topLeftRadius: body.topRadius
-        topRightRadius: body.topRadius
-        bottomLeftRadius: body.clampedRadius + 1.5
-        bottomRightRadius: body.clampedRadius + 1.5
-        antialiasing: true
-    }
-    Rectangle {
-        id: ringHigh
-
-        anchors.fill: parent
-        anchors.margins: -2
-        visible: body.alert
-        color: Theme.accent
-        topLeftRadius: body.topRadius
-        topRightRadius: body.topRadius
-        bottomLeftRadius: body.clampedRadius + 2
-        bottomRightRadius: body.clampedRadius + 2
-        antialiasing: true
-    }
-
-    // Over 1.1 s the low glow fades out and back while the high glow and
-    // ring fade in and out; at rest the low pose, the high one under
-    // reduced motion.
-    WaveLoop {
-        target: glowLow
-        prop: "opacity"
-        keys: [1, 0, 1]
-        durations: [550, 550]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: Theme.reducedMotion ? 0 : 1
-        running: body.alert && body.beating
-    }
-    WaveLoop {
-        target: glowHigh
-        prop: "opacity"
-        keys: [0, 1, 0]
-        durations: [550, 550]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: Theme.reducedMotion ? 1 : 0
-        running: body.alert && body.beating
-    }
-    WaveLoop {
-        target: ringHigh
-        prop: "opacity"
-        keys: [0, 1, 0]
-        durations: [550, 550]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: Theme.reducedMotion ? 1 : 0
-        running: body.alert && body.beating
+        topRadius: body.topRadius
     }
 
     Rectangle {
@@ -174,47 +91,5 @@ Item {
 
         anchors.fill: parent
         clip: true
-    }
-
-    // A concave shoulder: fills the corner between the top edge and a
-    // body's side, cut by a quarter circle of radius `size`; placed left of
-    // the body, or `mirror`ed on its right.
-    component Fillet: Shape {
-        id: corner
-
-        property real size: 9
-        property bool mirror: false
-        property color tone
-
-        width: size
-        height: size
-        preferredRendererType: Shape.CurveRenderer
-        transform: Scale {
-            origin.x: corner.size / 2
-            xScale: corner.mirror ? -1 : 1
-        }
-
-        ShapePath {
-            fillColor: corner.tone
-            strokeWidth: -1
-            startX: 0
-            startY: 0
-
-            PathLine {
-                x: corner.size
-                y: 0
-            }
-            PathLine {
-                x: corner.size
-                y: corner.size
-            }
-            PathArc {
-                x: 0
-                y: 0
-                radiusX: corner.size
-                radiusY: corner.size
-                direction: PathArc.Counterclockwise
-            }
-        }
     }
 }

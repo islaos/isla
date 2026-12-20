@@ -2,8 +2,8 @@
 import QtQuick
 import qs.notifications.notice
 import qs.services.state
+import qs.notifications.banner
 import qs.ui
-import qs.ui.scroll
 
 // The reply to `notification` (one with a NoticeReplies.replyTarget),
 // sent through NoticeReplies.reply. One line that grows to
@@ -37,7 +37,7 @@ Item {
     implicitHeight: Math.round(Math.min(Math.max(input.contentHeight, metrics.lineSpacing), metrics.lineSpacing * maxLines)) + 2 * padY
 
     function focusInput() {
-        input.forceActiveFocus();
+        input.focusInput();
     }
 
     function clear() {
@@ -70,77 +70,29 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Math.min(Math.round(18 * field.k), height / 2)
-        color: input.activeFocus ? Theme.fillHover : Theme.fill
+        color: input.focused ? Theme.fillHover : Theme.fill
         border.width: field.status === "failed" ? 1 : 0
         border.color: Theme.danger
     }
 
-    Flickable {
-        id: scroller
+    ReplyInput {
+        id: input
 
         x: Math.round(14 * field.k)
         y: field.padY
         width: statusLabel.x - x - Math.round(8 * field.k)
         height: field.height - 2 * field.padY
-        contentWidth: width
-        contentHeight: input.contentHeight
-        boundsBehavior: Flickable.StopAtBounds
-        clip: true
-
-        TextEdit {
-            id: input
-
-            width: scroller.width
-            wrapMode: TextEdit.Wrap
-            textFormat: TextEdit.PlainText
-            readOnly: field.status === "sending" || field.status === "sent"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13 * field.k)
-            color: Theme.ink
-            selectionColor: Theme.accentTint2
-            selectedTextColor: Theme.ink
-            cursorDelegate: Rectangle {
-                width: 2
-                radius: 1
-                color: Theme.accent
-            }
-            Accessible.name: field.placeholder
-
-            onTextChanged: {
-                if (field.status === "failed")
-                    field.status = "editing";
-            }
-            // Keeps the caret in view once the text outgrows maxLines.
-            onCursorRectangleChanged: {
-                const r = cursorRectangle;
-                if (r.y < scroller.contentY)
-                    scroller.contentY = r.y;
-                else if (r.y + r.height > scroller.contentY + scroller.height)
-                    scroller.contentY = r.y + r.height - scroller.height;
-            }
-
-            Keys.onPressed: event => {
-                const enter = event.key === Qt.Key_Return || event.key === Qt.Key_Enter;
-                if (event.key === Qt.Key_Escape)
-                    field.cancelled();
-                else if (enter && !(event.modifiers & Qt.ShiftModifier))
-                    field.send();
-                else
-                    return;
-                event.accepted = true;
-            }
-
-            Text {
-                visible: input.text === ""
-                text: field.placeholder
-                font: input.font
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
-            }
+        k: field.k
+        placeholder: field.placeholder
+        readOnly: field.status === "sending" || field.status === "sent"
+        onEdited: {
+            if (field.status === "failed")
+                field.status = "editing";
         }
-
-        EdgeScroll {}
+        onSubmitted: field.send()
+        onCancelled: field.cancelled()
     }
+
 
     Text {
         id: statusLabel

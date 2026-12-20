@@ -4,35 +4,14 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.annotate
-import qs.apps.calendar
-import qs.apps.discord
-import qs.apps.files
-import qs.apps.mail
-import qs.apps.slack
-import qs.apps.settings
-import qs.apps.spotify
-import qs.apps.telegram
 import qs.apps.viewer
 import qs.apps.web.pick
-import qs.apps.whatsapp
-import qs.apps.ytmusic
-import qs.control
 import qs.glances.meeting
-import qs.launcher
-import qs.notifications
-import qs.notifications.screen
-import qs.osd
-import qs.pairing
-import qs.panel
 import qs.pill.deck
-import qs.pill.edit
-import qs.pill.flight
 import qs.pill.glances
 import qs.pill.island
 import qs.services.nixos
 import qs.services.state
-import qs.session
-import qs.share
 import qs.ui
 
 // One island per monitor. The layer surface is a fixed transparent canvas
@@ -61,11 +40,11 @@ PanelWindow {
     readonly property var monitor: Hyprland.monitorFor(modelData)
     readonly property bool launcherHere: IslaState.launcherOpen && IslaState.launcherScreen === screenName
 
-    readonly property Activity current: body.current as Activity
+    readonly property Activity current: shape.body.current as Activity
     // An app view or the launcher: anything ranked above the panel that is
     // not the notification banner or a card over the scrim (the deck stays
     // as it is under the pairing card or the countdown, and comes back).
-    readonly property bool appOpen: current !== null && current !== banner && !current.covers && current.priority > expanded.priority
+    readonly property bool appOpen: current !== null && current !== shape.body.banner && !current.covers && current.priority > shape.body.expanded.priority
 
     readonly property int compactHeight: 32
 
@@ -78,14 +57,14 @@ PanelWindow {
         shape: shape
         appOpen: win.appOpen
         bubbles.covered: win.current !== null && win.current.covers
-        onJumpStarting: target => motion.prepareJump(pager.shapeAt(target))
+        onJumpStarting: target => motion.prepareJump(shape.body.pager.shapeAt(target))
     }
 
     PillMotion {
         id: motion
 
         current: win.current
-        pager: pager
+        pager: shape.body.pager
         deck: deck
         restHeight: win.compactHeight
     }
@@ -102,9 +81,9 @@ PanelWindow {
     // shadow), only while it is open here or leaving (Viewer.holds), so
     // the rest of the time the canvas stays small.
     // The views lay out in 100% pixels inside `stage`.
-    implicitWidth: Viewer.holds(screenName) ? screenWidth : Math.min(screenWidth, Math.ceil(Theme.ui * Math.max(760, Math.max(files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
+    implicitWidth: Viewer.holds(screenName) ? screenWidth : Math.min(screenWidth, Math.ceil(Theme.ui * Math.max(760, Math.max(shape.body.files.implicitWidth, ...Array.from(pick.views, v => v.implicitWidth)) + 2 * Math.ceil(224 * Theme.notice))))
     // The web apps count their picker tray hanging under them.
-    implicitHeight: Viewer.holds(screenName) ? screenHeight : Math.min(screenHeight, Math.ceil(Theme.ui * Math.max(520, files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
+    implicitHeight: Viewer.holds(screenName) ? screenHeight : Math.min(screenHeight, Math.ceil(Theme.ui * Math.max(520, shape.body.files.implicitHeight + 48, ...Array.from(pick.views, v => v.implicitHeight + pick.gap + pick.trayHeight + 48))))
     color: "transparent"
     // Floats over windows like Apple's island unless the user asked
     // (toggleReserve) for a strip of its own.
@@ -130,8 +109,8 @@ PanelWindow {
         id: kb
 
         current: win.current
-        pager: pager
-        cardView: cardView
+        pager: shape.body.pager
+        cardView: shape.body.cardView
         deck: deck
         keys: keys
         keepOpen: keepOpen
@@ -152,32 +131,21 @@ PanelWindow {
         scale: Theme.ui
         transformOrigin: Item.TopLeft
 
-        IslandShadow {
-            shape: shape
-        }
+        IslandShadow { shape: shape }
 
         // A meeting's start: the island breathes an accent ring and glow.
-        MeetingBreath {
-            deck: deck
-            shape: shape
-        }
+        MeetingBreath { deck: deck; shape: shape }
 
         WebAppPick {
             id: pick
 
             shape: shape
-            views: [whatsapp, slack, discord, telegram]
+            views: shape.body.webViews
         }
 
         // Bubbles, ears and the quick actions card, drawn under the pill so
         // their necks tuck under its edge.
-        IslandAround {
-            id: around
-
-            anchors.fill: parent
-            deck: deck
-            shape: shape
-        }
+        IslandAround { id: around; anchors.fill: parent; deck: deck; shape: shape }
 
         // Keep open, hung left of an open app.
         KeepOpen {
@@ -188,7 +156,7 @@ PanelWindow {
             grabWanted: kb.grabWanted
         }
 
-        IslaShape {
+        IslandCore {
             id: shape
 
             x: Math.round((stage.width - width) / 2)
@@ -196,209 +164,24 @@ PanelWindow {
             bodyHeight: motion.height
             radius: motion.radius
             openness: Math.max(0, Math.min(1, (motion.height - win.compactHeight) / 40))
-
-            // On the shape itself, so it stays hovered over every child,
-            // buttons included. Hover holds the idle timer (and, with the
-            // hover setting on "expand", wakes Home).
-            HoverHandler {
-                id: shapeHover
-
-                onHoveredChanged: deck.pillHovered = hovered
-            }
-
-            ActivityStage {
-                id: body
-
-                x: shape.shoulder
-                width: shape.bodyWidth
-                height: shape.bodyHeight
-                clip: true
-
-                // The states, by priority: the glance pager 0 (always
-                // wanted), volume, microphone and brightness OSDs 40, the
-                // panel, glance cards and the screens (notifications,
-                // settings, Control center) 50, notification banner 90, Spotify, the web apps,
-                // Files, Calendar, Mail, Settings and Isla Viewer 95 (never open together), launcher and
-                // screen share picker 100 (the picker closes the launcher),
-                // the Annotate toolbar 104, the session countdown 105 and
-                // the Bluetooth pairing card 110 (over anything open).
-
-                GlancePager {
-                    id: pager
-
-                    deck: deck
-                    screenName: win.screenName
-                }
-
-                VolumeOsdView { screenName: win.screenName }
-                MicOsdView { screenName: win.screenName }
-                LayoutOsdView { screenName: win.screenName }
-                BrightnessOsdView { screenName: win.screenName }
-                DemoOsdView { screenName: win.screenName }
-
-                ExpandedView {
-                    id: expanded
-
-                    screenName: win.screenName
-                    deck: deck
-                }
-
-                GlanceCardView {
-                    id: cardView
-
-                    deck: deck
-                    screenName: win.screenName
-                }
-
-                // Edit mode's chips row (48) while the deck edits.
-                GlanceEditor { deck: deck }
-
-                NotificationsView {
-                    deck: deck
-                    screenName: win.screenName
-                }
-
-                ControlView {
-                    deck: deck
-                    screenName: win.screenName
-                }
-
-                NotificationView {
-                    id: banner
-
-                    deck: deck
-                    screenName: win.screenName
-                }
-
-                SpotifyActivity {
-                    screenName: win.screenName
-                }
-
-                // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
-                // activity like Spotify; the page stays loaded while hidden.
-                WhatsAppView {
-                    id: whatsapp
-
-                    output: win.modelData
-                    picker: pick.tray
-                }
-
-                // Slack's web client, opened from IPC (toggleSlack, Super+A).
-                // Keyboard activity like WhatsApp; the page stays loaded while
-                // hidden.
-                SlackView {
-                    id: slack
-
-                    output: win.modelData
-                    picker: pick.tray
-                }
-
-                // Discord's web app, opened from IPC (toggleDiscord, Super+G).
-                DiscordView {
-                    id: discord
-
-                    output: win.modelData
-                    picker: pick.tray
-                }
-
-                // Telegram Web A, opened from IPC (toggleTelegram, Super+T).
-                TelegramView {
-                    id: telegram
-
-                    output: win.modelData
-                    picker: pick.tray
-                }
-
-                // YouTube Music, opened from IPC (isla-ytmusic toggle, Super+Y).
-                YouTubeMusicView { output: win.modelData }
-
-                // Isla Files, opened from IPC (toggleFiles, Super+E).
-                FilesView {
-                    id: files
-
-                    output: win.modelData
-                }
-
-                // Isla's calendar, opened from IPC (openCalendar, Super+Shift+C)
-                // and the Calendar glance.
-                CalendarView { output: win.modelData }
-
-                // Mail, opened from IPC (toggleMail, Super+Shift+M), Home's
-                // Mail button and a mail banner's Open.
-                MailView { output: win.modelData }
-
-                // The Settings app (SettingsApp: the launcher,
-                // Super+Shift+comma, isla-settings, More settings).
-                SettingsAppView {
-                    output: win.modelData
-                    deck: deck
-                }
-
-                // Isla Viewer (Viewer: the screenshot notification's Open,
-                // isla-viewer, isla-open viewer for pictures and videos).
-                ViewerView { output: win.modelData }
-
-                LauncherView {
-                    wanted: win.launcherHere
-                }
-
-                // The screen share picker, asked through IPC (pickShare) by
-                // isla-share-picker when an app starts a screen share.
-                SharePickerView {
-                    screenName: win.screenName
-                }
-
-                // The countdown before Log out, Restart and Shut down
-                // (services/power/Session) on the monitor it was asked on.
-                SessionView {}
-
-                // Annotate's toolbar (Super+Shift+D, isla-annotate) and,
-                // while it runs, its drawing layer over this monitor.
-                AnnotateView {
-                    id: annotate
-
-                    screenName: win.screenName
-                }
-
-                // The Bluetooth pairing card, asked by isla-system's agent
-                // (services/bluetooth/Pairing) on the monitor that had the
-                // focus; whatever it covers comes back after the answer.
-                PairingView {
-                    screenName: win.screenName
-                }
-            }
-
-            // The launched app's icon, flying between its tile and the header.
-            AppFlier {
-                shape: shape
-                screenName: win.screenName
-                opened: win.appOpen && !win.launcherHere
-                homeOpen: win.current === expanded
-            }
+            win: win
+            motion: motion
+            deck: deck
+            picker: pick.tray
         }
 
         // Takes Esc while a glance card or a deck layer (menu, bubble card,
         // edit) holds the keyboard, and the resting pill's keys when hovered.
-        RestKeys {
-            id: keys
-
-            deck: deck
-            live: kb.restKeys
-        }
+        RestKeys { id: keys; deck: deck; live: kb.restKeys }
 
         // Screen reader (gestures SPEC 7): a focusable group over the pill
         // with the deck's polite live region.
-        DeckVoice {
-            deck: deck
-            shape: shape
-        }
+        DeckVoice { deck: deck; shape: shape }
     }
 
     // Annotate's blank pointer over the whole window (AnnotateView), a
     // child of the window from the start.
-    IslandBlank {
-        active: annotate.blanking
-    }
+    IslandBlank { active: shape.body.annotate.blanking }
 
     DeckFocus {
         window: win

@@ -3,10 +3,8 @@ pragma ComponentBehavior: Bound
 // The Calendar card: the agenda card, the accounts cards when signed out or an account needs care, the waiting room grown from the bubble.
 import QtQuick
 import Quickshell
-import qs.apps.calendar.accounts
 import qs.glances.calendar.card
 import qs.glances.kit
-import qs.glances.meeting
 import qs.glances.meeting.live
 import qs.services.calendar
 
@@ -75,82 +73,22 @@ GlanceCard {
     onShownChanged: Qt.callLater(focusBody)
     onBodyChanged: Qt.callLater(focusBody)
 
-    Loader {
+    CalendarBody {
         id: loader
 
         width: parent.width
-        sourceComponent: {
-            switch (card.body) {
-            case "signedOut":
-                return connect;
-            case "connect":
-                return connect;
-            case "blocked":
-                return blocked;
-            case "ics":
-                return ics;
-            case "room":
-                return room;
-            }
-            return agenda;
-        }
+        kind: card.body
+        accountId: card.accountId
+        shown: card.shown
+        inBubble: card.inBubble
+        fromPanel: card.fromPanel
+        deck: card.deck
+        entry: card.entry
+        screenName: card.screenName
+        onCloseRequested: card.closeRequested()
+        onAccountCard: (kind, id) => card.showAccount(kind, id)
+        onBack: card.back()
         onLoaded: Qt.callLater(card.focusBody)
-    }
-
-    Component {
-        id: agenda
-
-        AgendaCard {
-            shown: card.shown
-            inBubble: card.inBubble
-            fromPanel: card.fromPanel
-            deck: card.deck
-            onCloseRequested: card.closeRequested()
-            onAccountCard: (kind, id) => card.showAccount(kind, id)
-        }
-    }
-
-    Component {
-        id: connect
-
-        ConnectCard {
-            accountId: card.body === "connect" ? card.accountId : ""
-            shown: card.shown
-            onDone: card.back()
-        }
-    }
-
-    Component {
-        id: blocked
-
-        BlockedCard {
-            accountId: card.accountId
-            shown: card.shown
-            onDone: card.back()
-        }
-    }
-
-    Component {
-        id: ics
-
-        IcsSetup {
-            accountId: card.accountId
-            shown: card.shown
-            onDone: card.back()
-        }
-    }
-
-    Component {
-        id: room
-
-        MeetingCard {
-            deck: card.deck
-            entry: card.entry
-            screenName: card.screenName
-            inBubble: true
-            shown: card.shown
-            onCloseRequested: card.closeRequested()
-        }
     }
 
     // Lets the scene driver reach this card (ISLA_DEV=1 only).

@@ -5,7 +5,7 @@ import qs.glances.calendar.widgets
 import qs.services.calendar
 import qs.services.state
 import qs.ui
-import "agenda-model.js" as Model
+import "session/agenda-events.js" as Events
 import "../widgets/fmt.js" as Fmt
 
 // 46 tall, radius 23, padding 0 8 0 14 (0 14 without a button), gap 10,
@@ -31,7 +31,7 @@ Rectangle {
             return "showing data from " + Fmt.hm(at);
         }
         if (kind === "reauth")
-            return Model.accountEmail(Calendar.today, Calendar.tomorrow, accountId);
+            return Events.accountEmail(Calendar.today, Calendar.tomorrow, accountId);
         if (kind === "blocked")
             return "this account's events are hidden";
         return "no replying to invites or editing";

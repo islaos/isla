@@ -64,9 +64,9 @@ MouseArea {
             dragging = true;
             dragged = true;
             bubble.deck.gesture = true;
-            bubble.beginDrag();
+            bubble.moves.beginDrag();
         }
-        gap = bubble.dragTo(bx + dx, Math.max(0, dy * 0.8));
+        gap = bubble.moves.dragTo(bx + dx, Math.max(0, dy * 0.8));
     }
 
     onReleased: mouse => {
@@ -84,7 +84,7 @@ MouseArea {
         if (gap <= 3)
             b.deck.bubbles.merge(b.key);
         else
-            b.fly();
+            b.moves.fly();
     }
 
     onCanceled: {
@@ -92,7 +92,7 @@ MouseArea {
             return;
         dragging = false;
         bubble.deck.gesture = false;
-        bubble.fly();
+        bubble.moves.fly();
     }
 
     onClicked: mouse => {

@@ -6,6 +6,7 @@ import qs.glances.meeting.live
 import qs.glances.parts
 import qs.services.state
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../calendar/widgets/people/people.js" as People
 import "../live/markup.js" as Markup
 
 // calendar-final SPEC 6.1 and live.css: padding 14, gap 12; the head
@@ -30,7 +31,7 @@ Item {
         const o = event ? event.organizer : null;
         if (!o || !(o.name || o.email || o.self))
             return "no organizer";
-        return o.self ? "you organize" : Fmt.first(o.name || o.email) + " organizes";
+        return o.self ? "you organize" : People.first(o.name || o.email) + " organizes";
     }
     readonly property string sub: {
         const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : ""));

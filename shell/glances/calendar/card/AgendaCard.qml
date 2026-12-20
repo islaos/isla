@@ -3,11 +3,11 @@ pragma ComponentBehavior: Bound
 // The Agenda card's body: status strips, header, all-day chips, today and tomorrow in the list box (or the empty day), the footer, and its keys.
 import QtQuick
 import qs.glances.calendar.card.list
+import qs.glances.calendar.card.session
 import qs.glances.calendar.widgets
 import qs.glances.parts
 import qs.services.calendar
 import qs.ui
-import "agenda-model.js" as Model
 
 // 420 wide, padding 16 12 12, gap 10; the height follows the content up
 // to 700, then only the list box scrolls. The host owns the radius (34).
@@ -30,15 +30,6 @@ FocusScope {
     // All day and long (8 h or more) events: the chips under the header.
     readonly property var allDay: loading ? [] : Calendar.today.filter(e => e.allDay || e.long)
     readonly property bool empty: !loading && Calendar.today.length === 0
-    readonly property var strips: {
-        const n = Calendar.notice;
-        const out = [];
-        if (Calendar.status === "offline" || (n && n.kind === "offline"))
-            out.push("offline");
-        if (n && ["reauth", "blocked", "ics"].indexOf(n.kind) >= 0)
-            out.push(n.kind);
-        return out;
-    }
     // Everything but the list box, gaps and padding included.
     readonly property real fixedHeight: 16 + 12 + headSlot.height + 10 + footSlot.height + (stripSlot.visible ? stripSlot.height + 10 : 0) + (chipSlot.visible ? chipSlot.height + 10 : 0)
 
@@ -73,11 +64,17 @@ FocusScope {
         onRevealRequested: (id, later) => list.reveal(id, later)
     }
 
+    AgendaKeys {
+        id: nav
+
+        target: session
+    }
+
     Item {
         id: keys
 
         focus: true
-        Keys.onPressed: event => event.accepted = session.key(event.key, event.modifiers, card.deck)
+        Keys.onPressed: event => event.accepted = nav.key(event.key, event.modifiers, card.deck)
     }
 
     Column {
@@ -88,51 +85,24 @@ FocusScope {
         width: parent.width - 24
         spacing: 10
 
-        Section {
+        StatusStrips {
             id: stripSlot
 
-            visible: card.strips.length > 0
             shown: card.shown
             delay: 40
-
-            Column {
-                width: parent.width
-                spacing: 6
-
-                Repeater {
-                    model: card.strips
-
-                    delegate: StatusStrip {
-                        required property string modelData
-
-                        kind: modelData
-                        onAccountCard: (kind, accountId) => card.accountCard(kind, accountId)
-                    }
-                }
-            }
+            onAccountCard: (kind, accountId) => card.accountCard(kind, accountId)
         }
 
-        Item {
+        AgendaHead {
             id: headSlot
 
             width: parent.width
-            height: head.implicitHeight
-
-            Reveal {
-                anchors.fill: parent
-                shown: card.shown
-                delay: 60
-
-                AgendaHeader {
-                    id: head
-
-                    width: parent.width
-                    inBubble: card.inBubble
-                    back: card.fromPanel
-                    line: Model.headline(Calendar.today, AgendaClock.now, card.loading, session.answers)
-                    onCloseRequested: card.closeRequested()
-                }
-            }
+            shown: card.shown
+            inBubble: card.inBubble
+            fromPanel: card.fromPanel
+            loading: card.loading
+            answers: session.answers
+            onCloseRequested: card.closeRequested()
         }
 
         Section {

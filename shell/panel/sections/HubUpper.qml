@@ -3,6 +3,7 @@ import QtQuick
 import qs.panel
 import qs.notifications
 import qs.panel.hub
+import qs.panel.hub.live
 import qs.pill
 import qs.services.system
 import qs.ui
@@ -68,7 +69,7 @@ Item {
             screenName: part.panel.screenName
             live: parent.visible
             focusIndex: part.panel.keys.indexIn("glances")
-            onMenuRequested: (def, button, open) => part.panel.appMenu.showGlance(def, button, open)
+            onMenuRequested: (def, button, open) => part.panel.appMenu.showGlance(def, button, open, grid.names.length > 1)
         }
     }
 

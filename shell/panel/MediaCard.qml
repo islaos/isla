@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell.Widgets
 import qs.apps.spotify
 import qs.apps.spotify.kit
+import qs.panel.media
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -72,82 +73,18 @@ Item {
         source: Media.art
     }
 
-    Column {
+    MediaTitles {
         x: art.x + art.width + 12
         anchors.verticalCenter: art.verticalCenter
         width: transport.x - x - 10
-        spacing: 2
-
-        Row {
-            width: parent.width
-            height: 19
-            spacing: 4
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, parent.width - (like.visible ? like.width + parent.spacing : 0))
-                elide: Text.ElideRight
-                text: Media.title
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(15)
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-
-            LikeHeart {
-                id: like
-
-                // The heart's ink sits low in its em box in the mock.
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.verticalCenterOffset: 2
-                visible: Media.canLike
-            }
-        }
-        Text {
-            width: parent.width
-            elide: Text.ElideRight
-            text: Media.artist
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
     }
 
-    Row {
+    MediaTransport {
         id: transport
 
         anchors.right: parent.right
         anchors.rightMargin: 14
         anchors.verticalCenter: art.verticalCenter
-        spacing: 2
-
-        CircleButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 34
-            quiet: true
-            opacity: Media.canGoPrevious ? 1 : 0.4
-            label: "Previous track"
-            glyph: Theme.glyph.previous
-            onClicked: Media.previous()
-        }
-        CircleButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 40
-            label: Media.playing ? "Pause" : "Play"
-            glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
-            onClicked: Media.togglePlaying()
-        }
-        CircleButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 34
-            quiet: true
-            opacity: Media.canGoNext ? 1 : 0.4
-            label: "Next track"
-            glyph: Theme.glyph.next
-            onClicked: Media.next()
-        }
     }
 
     TimeLabel {
@@ -188,53 +125,4 @@ Item {
         }
     }
 
-    component TimeLabel: Text {
-        width: 38
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(11)
-        font.features: { "tnum": 1 }
-        color: Theme.inkDim
-        renderType: Theme.textRendering
-    }
-
-    // The heart after the title: accent when the song is in Liked Songs.
-    component LikeHeart: Item {
-        id: heart
-
-        width: 15
-        height: 19
-
-        Accessible.role: Accessible.Button
-        Accessible.name: Media.liked ? "Remove from Liked Songs" : "Save to Liked Songs"
-
-        Glyph {
-            anchors.centerIn: parent
-            size: 15
-            text: Media.liked ? Icons.heart : Icons.heartOutline
-            color: Media.liked ? Theme.accent : heartMouse.containsMouse ? Theme.ink : Theme.inkDim
-            scale: heartMouse.pressed ? 0.92 : 1
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: 140
-                }
-            }
-            Behavior on scale {
-                NumberAnimation {
-                    duration: 160
-                    easing.type: Easing.OutBack
-                }
-            }
-        }
-
-        MouseArea {
-            id: heartMouse
-
-            anchors.fill: parent
-            anchors.margins: -6
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: Media.toggleLike()
-        }
-    }
 }

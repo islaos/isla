@@ -28,29 +28,14 @@ Item {
     // Whether the window wants its focus grab now (IslaWindow).
     property bool grabWanted: false
 
-    // The grab rested over a kept app, so Hyprland may have given the keys
-    // to a window behind. A grab started then, with the layer on demand all
-    // along, ends at once; so when the grab comes back (the launcher, the
-    // menu card, keep open off) the layer opens the way it does from rest:
-    // no keyboard for a moment (`reopening`), then on demand with the grab.
-    property bool rested: false
-    readonly property bool reopening: reopen.running
-    onOnChanged: if (on && !grabWanted)
-        rested = true
-    onGrabWantedChanged: {
-        if (!grabWanted) {
-            if (on)
-                rested = true;
-        } else if (rested) {
-            rested = false;
-            reopen.restart();
-        }
-    }
+    // The brief keyboard-less reopen when the grab returns (KeepOpenGrab).
+    readonly property bool reopening: reopenGrab.reopening
 
-    Timer {
-        id: reopen
+    KeepOpenGrab {
+        id: reopenGrab
 
-        interval: 50
+        kept: keep.on
+        grabWanted: keep.grabWanted
     }
 
     readonly property real k: Theme.notice

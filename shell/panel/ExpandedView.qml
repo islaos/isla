@@ -2,6 +2,7 @@
 import QtQuick
 import qs.notifications
 import qs.panel.hub
+import qs.panel.hub.menu
 import qs.panel.sections
 import qs.pill
 import qs.services.island
@@ -72,13 +73,6 @@ Activity {
     function showMenu(item) {
         menuItem = item;
         trayMenu.forceActiveFocus();
-    }
-
-    function toggleMenu(item) {
-        if (menuItem === item)
-            closeMenu();
-        else
-            showMenu(item);
     }
 
     function closeMenu() {

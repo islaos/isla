@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.notifications
 import qs.services.island
+import "notify/samples.js" as Samples
 
 // Functions (strings and ints only; each returns "ok" or a short state):
 // - notify(app, summary, body): notify-send on the session bus, so it goes
@@ -31,36 +32,7 @@ Scope {
             whatsapp: "WhatsApp",
             slack: "Slack"
         })
-    readonly property var samples: [
-        {
-            summary: "Ana",
-            body: "o deploy passou? queria subir a release antes da daily",
-            appName: "WhatsApp",
-            desktopEntry: "isla-whatsapp",
-            age: 0
-        },
-        {
-            summary: "#plataforma",
-            body: "Bruno: build verde no main, staging liberado",
-            appName: "Slack",
-            desktopEntry: "isla-slack",
-            age: 0
-        },
-        {
-            summary: "PR #482 aprovado",
-            body: "Diego: pode fazer o merge do retry no webhook",
-            appName: "GitHub",
-            desktopEntry: "",
-            age: 2
-        },
-        {
-            summary: "Atualizações prontas",
-            body: "12 pacotes, reinicie quando puder",
-            appName: "Sistema",
-            desktopEntry: "",
-            age: 5
-        }
-    ]
+    readonly property var samples: Samples.samples
     property int fakeId: -1
     // inboxFill: how many of the mock's notifications go to Pendentes, and
     // the ids already handled.
@@ -92,16 +64,6 @@ Scope {
         }, sample);
         backdate(n.id, sample.age);
         return n;
-    }
-
-    // One notify-send line for sample i, marked with its index.
-    function inboxLine(i) {
-        const s = samples[i];
-        const own = s.desktopEntry !== "";
-        const args = ["notify-send", "--app-name=" + s.appName, "--hint=boolean:x-isla-quiet:true", "--hint=int:x-isla-dev-inbox:" + i];
-        if (own)
-            args.push("--hint=string:desktop-entry:" + s.desktopEntry, "--hint=string:x-isla-reply:dev:" + s.summary);
-        return args.concat(["--", s.summary, s.body]).map(a => "'" + a.replace(/'/g, "'\\''") + "'").join(" ");
     }
 
     // A notification from inboxFill arrived: dated like the mock (after
@@ -164,7 +126,7 @@ Scope {
             dev.inboxPending = n;
             const lines = [];
             for (let i = dev.samples.length - 1; i >= 0; i--)
-                lines.push(dev.inboxLine(i));
+                lines.push(Samples.inboxLine(dev.samples[i], i));
             Quickshell.execDetached(["sh", "-c", lines.join(" && ")]);
             return "ok";
         }

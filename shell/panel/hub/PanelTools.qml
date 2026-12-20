@@ -72,7 +72,7 @@ Item {
 
         spacing: 4
 
-        Tool {
+        PanelTool {
             id: capture
 
             tipTitle: "Capture"
@@ -82,7 +82,7 @@ Item {
             onHoveredChanged: tips.track(capture, hovered)
             onClicked: tools.activate(0)
         }
-        Tool {
+        PanelTool {
             id: search
 
             tipTitle: "Search apps"
@@ -94,7 +94,7 @@ Item {
             onHoveredChanged: tips.track(search, hovered)
             onClicked: tools.activate(1)
         }
-        Tool {
+        PanelTool {
             id: features
 
             tipTitle: "Features"
@@ -114,7 +114,7 @@ Item {
                 color: Theme.accent
             }
         }
-        Tool {
+        PanelTool {
             id: settings
 
             tipTitle: "Settings"
@@ -124,7 +124,7 @@ Item {
             onHoveredChanged: tips.track(settings, hovered)
             onClicked: tools.activate(3)
         }
-        Tool {
+        PanelTool {
             id: power
 
             tipTitle: "Power"
@@ -143,23 +143,5 @@ Item {
         x: tools.width - width
         width: Math.max(tools.width, tools.tipSpan)
         height: tools.height
-    }
-
-    // A quiet 32 px button carrying its tooltip text and the focus ring.
-    component Tool: CircleButton {
-        id: tool
-
-        property string tipTitle
-        property string tipHint: ""
-        property bool focused: false
-
-        diameter: 32
-        quiet: true
-        label: tipTitle
-
-        HubRing {
-            shown: tool.focused
-            cornerRadius: tool.width / 2
-        }
     }
 }

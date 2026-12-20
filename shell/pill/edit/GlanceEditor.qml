@@ -104,49 +104,9 @@ Activity {
                 // chips (the dragged one keeps its grab).
                 model: editor.names
 
-                EditChip {
-                    id: chip
-
-                    required property string modelData
-                    readonly property int slot: editor.edit.order.indexOf(modelData)
-                    // The window x the drag began at, and the chip's x then.
-                    property real grabX: 0
-                    property real x0: 0
-                    property real baseX: 0
-
-                    name: modelData
-                    homeOnly: !editor.edit.inPill(modelData)
-                    focusRing: editor.keyboardFocus && editor.focusName === modelData
-                    jiggling: editor.shown
-                    // Not anchored to the parent: a chip losing it on a rebuild warned.
-                    y: (chips.height - height) / 2
-                    x: lifted ? baseX : editor.slotX(slot)
-                    onImplicitWidthChanged: editor.setWidth(modelData, implicitWidth)
-                    Component.onCompleted: editor.setWidth(modelData, implicitWidth)
-                    onEyeClicked: editor.edit.toggle(modelData)
-                    onGrabbed: px => {
-                        editor.keyboardFocus = false;
-                        editor.focusName = modelData;
-                        grabX = px;
-                        x0 = x;
-                        baseX = x;
-                        lifted = true;
-                    }
-                    onDragged: px => {
-                        if (!lifted)
-                            return;
-                        baseX = x0 + px - grabX;
-                        editor.crossed(chip);
-                    }
-                    onDropped: lifted = false
-
-                    Behavior on x {
-                        enabled: !chip.lifted
-                        NumberAnimation {
-                            duration: Theme.reducedMotion ? 0 : 220
-                            easing.type: Easing.OutCubic
-                        }
-                    }
+                EditSlot {
+                    owner: editor
+                    rowHeight: chips.height
                 }
             }
         }

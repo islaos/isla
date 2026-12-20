@@ -34,7 +34,7 @@ Item {
             menuItem: part.panel.menuItem
             focusIndex: part.panel.keys.indexIn("tray")
             onShowMenuRequested: item => part.panel.showMenu(item)
-            onToggleMenuRequested: item => part.panel.toggleMenu(item)
+            onContextRequested: (item, button) => part.panel.appMenu.showTrayItem(tray, item, button)
             onMoreRequested: button => part.panel.appMenu.showTray(tray, button)
         }
         PanelTools {

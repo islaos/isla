@@ -141,27 +141,10 @@ Item {
         }
     }
 
-    Row {
+    CellLabel {
         x: 4
         y: cell.boxHeight + 8
-        spacing: 8
-
-        Text {
-            text: cell.workspace ? "Workspace " + cell.workspace.name : ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            font.weight: Font.Bold
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 6
-            height: 6
-            radius: 3
-            color: Theme.attention
-            visible: cell.attention
-        }
+        name: cell.workspace ? cell.workspace.name : ""
+        attention: cell.attention
     }
 }

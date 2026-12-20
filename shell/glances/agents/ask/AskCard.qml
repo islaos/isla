@@ -40,8 +40,7 @@ GlanceCard {
         busy = false;
         failure = "";
         done.stop();
-        body.active = false;
-        body.active = Qt.binding(() => card.prompt !== null);
+        body.restart();
         if (!prompt && !receipt && requestId !== "")
             Qt.callLater(card.closeRequested);
     }
@@ -76,13 +75,7 @@ GlanceCard {
         const n = event.key - Qt.Key_1;
         if (n < 0 || n >= 9)
             return;
-        const question = body.item as QuestionBody;
-        const permission = body.item as PermissionBody;
-        if (question)
-            question.pick(n);
-        else if (permission)
-            permission.pick(n);
-        event.accepted = question !== null || permission !== null;
+        event.accepted = body.pick(n);
     }
 
     Connections {
@@ -121,12 +114,14 @@ GlanceCard {
                 onFold: card.closeRequested()
             }
 
-            Loader {
+            AskBody {
                 id: body
 
                 width: parent.width
-                active: card.prompt !== null
-                sourceComponent: card.prompt && card.prompt.kind === "question" ? question : permission
+                prompt: card.prompt
+                agent: card.agent
+                busy: card.busy
+                onAnswer: args => card.send(args)
             }
 
             Label {
@@ -139,47 +134,8 @@ GlanceCard {
         }
     }
 
-    Component {
-        id: permission
-
-        PermissionBody {
-            prompt: card.prompt
-            busy: card.busy
-            onAnswer: args => card.send(args)
-        }
-    }
-
-    Component {
-        id: question
-
-        QuestionBody {
-            prompt: card.prompt
-            provider: card.agent ? card.agent.providerLabel : "the agent"
-            busy: card.busy
-            onAnswer: args => card.send(args)
-        }
-    }
-
-    Reveal {
-        anchors.fill: parent
+    AskReceipt {
         shown: card.shown && card.receipt !== null
-        delay: 80
-
-        Row {
-            anchors.centerIn: parent
-            spacing: 8
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 16
-                color: card.receipt && card.receipt.outcome === "denied" ? Theme.attention : Theme.success
-                text: card.receipt && card.receipt.outcome === "denied" ? Theme.glyph.close : Theme.glyph.check
-            }
-            Label {
-                anchors.verticalCenter: parent.verticalCenter
-                bold: true
-                text: card.receipt ? card.receipt.text : ""
-            }
-        }
+        receipt: card.receipt
     }
 }

@@ -1,6 +1,7 @@
 // Pointer input on the resting pill: drag pages, drag down detaches, flick up dismisses, long press edits, clicks open.
 import QtQuick
 import "pill-gesture.js" as G
+import qs.pill.glances.gesture
 
 // SPEC 4.1. Sits under the pages, so a row's own buttons take their
 // presses first. A press becomes a drag past 6 px and locks its axis:
@@ -47,27 +48,6 @@ MouseArea {
         longPress.restart();
     }
 
-    function grab(down, dx, dy) {
-        down.axis = G.axisOf(dx, dy);
-        longPress.stop();
-        deck.menu.hide();
-        deck.pos.velocity = 0;
-        // Down and up act on the glance the pill is heading to; a wheel
-        // scrub that resolve() settles let go of the gesture flag the
-        // press still holds.
-        if (down.axis === "down" || down.axis === "up") {
-            deck.resolve();
-            deck.gesture = true;
-            down.key = deck.currentKey;
-        }
-        if (down.axis !== "down")
-            return;
-        const b = deck.bubbles;
-        down.bud = typeof b.canBubble === "function" && b.canBubble(down.key);
-        if (!down.bud && typeof b.refuse === "function")
-            b.refuse(down.key);
-    }
-
     function dragTo(mouse) {
         const down = _down;
         const p = scenePoint(mouse);
@@ -76,33 +56,16 @@ MouseArea {
         if (down.axis === "") {
             if (Math.hypot(dx, dy) < G.T.slop)
                 return;
-            grab(down, dx, dy);
+            longPress.stop();
+            act.grab(down, dx, dy);
         }
         if (down.axis === "x") {
             deck.scrub(G.banded(down.p - dx / G.T.dragDistance, deck.count));
             _samples = _samples.concat([[Date.now(), p.x]]).slice(-6);
         } else if (down.axis === "down")
-            pull(down, dx, dy);
+            act.pull(down, dx, dy);
         else if (down.axis === "up")
-            lift(down, dy);
-    }
-
-    function pull(down, dx, dy) {
-        if (!down.bud) {
-            _stretch = Math.min(8, Math.max(0, dy) * 0.15);
-            return;
-        }
-        const b = deck.bubbles;
-        b.pullKey = down.key;
-        b.pullDx = dx;
-        b.pullDy = Math.max(0, dy);
-    }
-
-    function lift(down, dy) {
-        if (deck.current && deck.current.kind === "temp" && "lift" in deck.temps)
-            deck.temps.lift = Math.max(0.6 * dy, -24);
-        else
-            _stretch = Math.max(dy * 0.15, -6);
+            act.lift(down, dy);
     }
 
     // Release (or cancel): settles whatever the press started.
@@ -118,28 +81,11 @@ MouseArea {
             return cancelled ? undefined : click();
         const dy = cancelled ? 0 : scenePoint(mouse).y - down.y;
         if (down.axis === "x")
-            settleDrag(down, cancelled);
+            act.settleDrag(down, cancelled);
         else if (down.axis === "down" && down.bud)
             deck.bubbles.pullEnd(cancelled);
         else if (down.axis === "up")
-            endLift(down, dy);
-    }
-
-    function settleDrag(down, cancelled) {
-        if (cancelled)
-            return deck.go(Math.round(down.p));
-        const r = G.release(deck.pos.value, down.p, G.velocity(_samples, Date.now()));
-        deck.go(r.index, r.velocity);
-    }
-
-    function endLift(down, dy) {
-        const temp = deck.current && deck.current.kind === "temp" && "lift" in deck.temps;
-        if (!temp)
-            return;
-        if (G.flicked(dy, Date.now() - down.t))
-            deck.temps.dismiss(down.key);
-        else
-            deck.temps.lift = 0;
+            act.endLift(down, dy);
     }
 
     // A plain click: closes the menu card if it is out, else opens.
@@ -173,6 +119,12 @@ MouseArea {
     }
     onReleased: mouse => finish(mouse, false)
     onCanceled: finish(null, true)
+
+    GestureActions {
+        id: act
+
+        pointer: input
+    }
 
     Timer {
         id: longPress

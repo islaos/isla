@@ -1,8 +1,5 @@
 // The deck's temporary glances: notifications, the track peek, a ringing call and a finished timer.
 import QtQuick
-import qs.services.island
-import qs.services.state
-import qs.services.system
 import qs.pill.deck.temps
 
 // SPEC 2.4 and 3: temporary entries { key, id, kind: "temp", data, after,
@@ -46,6 +43,15 @@ QtObject {
         temps: temps
     }
 
+    // How temps arrive (announce, arrive, peek, timerDone) and leave
+    // (keep, gone, open, drop, expire).
+    readonly property TempArrivals arrivals: TempArrivals {
+        temps: temps
+    }
+    readonly property TempExit exits: TempExit {
+        temps: temps
+    }
+
     function has(key) {
         return list.some(e => e.key === key);
     }
@@ -58,42 +64,11 @@ QtObject {
         return e.dwell ?? dwells[e.id] ?? 0;
     }
 
-    // An arrival on this deck: a temporary glance while the island is
-    // passive (true), else the `ear` beside it when given (SPEC 2.5).
-    function announce(e, ear) {
-        if (passive) {
-            arrive(e);
-            return true;
-        }
-        if (ear)
-            deck.bubbles.ear(ear);
-        return false;
-    }
-
-    // Inserts `e` after the glance on screen and pages to it. One already
-    // there starts its count again.
-    function arrive(e) {
-        counts.restart(e.key);
-        if (has(e.key))
-            return;
-        const cur = deck.current;
-        e.after = cur ? (cur.kind === "temp" ? cur.after : cur.key) : "home";
-        arriving = e.key;
-        list = list.concat([e]);
-        const i = deck.indexOf(e.key);
-        local();
-        if (Math.abs(i - deck.pos.value) > 1.5)
-            deck.jump(i);
-        else
-            deck.go(i);
-        deck.say(e.spoken || deck.labelOf(e));
-    }
-
     // Flick up, Super+Alt+Up, Mark as read: gone, not kept.
     function dismiss(key) {
         lift = 0;
         if (has(key))
-            leave(key, "dismiss");
+            exits.leave(key, "dismiss");
     }
 
     // Every temp out at once, without motion or Pending (dev reset).
@@ -106,51 +81,6 @@ QtObject {
         paging.away = [];
     }
 
-    // Paged away or run out off screen: a notification is kept in
-    // Pending (a transient one, which asks not to be kept, expires).
-    function keep(key) {
-        const e = entry(key);
-        const n = e && e.data ? e.data.n : null;
-        if (n && n.transient)
-            drop(key, "expired");
-        else if (n) {
-            Pending.add(n);
-            drop(key, "keep");
-            deck.say("Saved to Pending, " + Pending.count);
-        } else
-            drop(key, "away");
-    }
-
-    // The sender closed it, or it was handled elsewhere: off screen it
-    // just leaves; on screen the pager goes back to its origin first.
-    function gone(key) {
-        if (!has(key))
-            return;
-        if (deck.currentKey === key && deck.openView === "")
-            leave(key, "gone");
-        else
-            drop(key, "gone");
-    }
-
-    // A click: opens `view` ("glance" opens `target`'s card, else a screen
-    // with `target` as its entry) and parks the pager on the origin under
-    // it, so closing lands back there.
-    function open(key, view, target) {
-        if (!has(key))
-            return;
-        mark(key, "open");
-        const origin = originOf(key);
-        if (view === "glance")
-            deck.open(target);
-        else
-            deck.openScreen(view, target);
-        if (deck.currentKey === key) {
-            local();
-            deck.jumpTo(origin, 1);
-        } else
-            drop(key, "open");
-    }
-
     // Temps are this monitor's own: their moves are never mirrored to the
     // other islands under sync (Deck.localMove, when the deck has it).
     function local() {
@@ -158,114 +88,14 @@ QtObject {
             deck.localMove = true;
     }
 
-    function originOf(key) {
-        const e = entry(key);
-        if (e && deck.indexOf(e.after) >= 0)
-            return e.after;
-        const rest = deck.home.restTarget();
-        return rest ? rest.key : "home";
-    }
-
-    function mark(key, how) {
-        leaving = Object.assign({}, leaving, {
-            [key]: how
-        });
-    }
-
-    // Back to the origin with the pager spring, then out of the carousel
-    // once the pager settles there (onChanged).
-    function leave(key, how) {
-        if (leaving[key])
-            return;
-        mark(key, how);
-        if (deck.currentKey !== key) {
-            drop(key, how);
-            return;
-        }
-        deck.say(how === "dismiss" ? "Dismissed" : "Gone");
-        local();
-        deck.go(deck.indexOf(originOf(key)));
-    }
-
-    function drop(key, how) {
-        const e = entry(key);
-        if (!e)
-            return;
-        const next = Object.assign({}, leaving);
-        delete next[key];
-        leaving = next;
-        counts.forget(key);
-        list = list.filter(x => x.key !== key);
-        const n = e.data ? e.data.n : null;
-        if (n && n.transient && n.tracked && how !== "keep" && how !== "open")
-            n.expire();
-    }
-
-    function expire(key) {
-        const e = entry(key);
-        if (deck.currentKey === key)
-            leave(key, "timeout");
-        else if (e.id === "notification")
-            keep(key);
-        else
-            drop(key, "timeout");
-    }
-
-    // The track changed: a 3 s peek (unless the setting is off). `data`
-    // ({ title, artist, art }) stands in for Media (dev fakes).
-    function peek(data) {
-        if (!IslaState.trackPeek || !passive || (!data && !Media.active))
-            return;
-        arrive({
-            key: "peek",
-            id: "peek",
-            kind: "temp",
-            data: data ?? null,
-            spoken: "Playing " + (data ? data.title : Media.title)
-        });
-    }
-
-    // The timer reached zero: announced on the focused island unless the
-    // timer glance is on screen there or out in a bubble anywhere.
-    function timerDone() {
-        if (Decks.focused() !== deck || deck.currentKey === "timer")
-            return;
-        if (Decks.all.some(d => d.bubbles.names.includes("timer")))
-            return;
-        announce({
-            key: "timerdone",
-            id: "timerdone",
-            kind: "temp",
-            data: null,
-            spoken: "Timer done"
-        }, {
-            key: "timerdone",
-            glyph: Theme.glyph.bell,
-            icon: "",
-            title: "Timer",
-            open: () => deck.open({
-                    key: "timer",
-                    id: "timer",
-                    kind: "glance",
-                    data: null
-                })
-        });
-    }
-
-    property Connections mediaHook: Connections {
-        target: Media
-
-        function onAnnounce() {
-            if (Osd.armed && Decks.focused() === temps.deck)
-                temps.peek(null);
-        }
-    }
-
-    // TimerService (the timer slice) may be missing from this checkout:
-    // its signals are hooked by name, with no target when it is absent, so
-    // the deck loads either way.
-    Component.onCompleted: {
-        const hook = Qt.createQmlObject("import QtQuick; import qs.services.island; Connections { property var sink; ignoreUnknownSignals: true; target: typeof TimerService === 'undefined' ? null : TimerService; function onFinished() { sink.timerDone(); } function onStateChanged() { if (target.state !== 'done') sink.gone('timerdone'); } }", temps, "TimerHook");
-        hook.sink = temps;
-    }
+    // Flows of the parts, under the names the glances and services call.
+    readonly property var announce: arrivals.announce
+    readonly property var arrive: arrivals.arrive
+    readonly property var peek: arrivals.peek
+    readonly property var timerDone: arrivals.timerDone
+    readonly property var keep: exits.keep
+    readonly property var gone: exits.gone
+    readonly property var open: exits.open
+    readonly property var drop: exits.drop
+    readonly property var expire: exits.expire
 }

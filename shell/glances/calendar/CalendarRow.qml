@@ -17,7 +17,6 @@ GlanceRow {
     id: row
 
     readonly property var m: Glance.glance(Calendar, AgendaClock.now)
-    readonly property bool glyphLead: m.glyph !== undefined
     readonly property var notice: Calendar.notice
     readonly property bool hasInvite: m.invite === true
     readonly property bool hasMark: m.event !== undefined && Calendar.multiAccount
@@ -34,46 +33,9 @@ GlanceRow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
 
-        Item {
+        CalendarLead {
             anchors.verticalCenter: parent.verticalCenter
-            width: 14
-            height: 16
-
-            Glyph {
-                id: lead
-
-                anchors.centerIn: parent
-                visible: row.glyphLead
-                size: 15
-                color: row.m.mode === "allday" ? row.m.glyphColor : Theme.inkDim
-                text: row.m.mode === "signedOut" ? CalGlyph.calAccount : row.m.mode === "loading" ? CalGlyph.calSync : (row.m.glyph || CalGlyph.calBlank)
-
-                RotationAnimation on rotation {
-                    running: row.m.mode === "loading" && lead.visible && !Theme.reducedMotion
-                    loops: Animation.Infinite
-                    from: 0
-                    to: 360
-                    duration: 1200
-                }
-            }
-            Rectangle {
-                anchors.centerIn: parent
-                visible: row.m.mode === "call"
-                width: 14
-                height: 14
-                radius: 7
-                color: Theme.successTint
-            }
-            Rectangle {
-                anchors.centerIn: parent
-                visible: !row.glyphLead
-                width: 8
-                height: 8
-                radius: 4
-                color: row.m.hollow ? "transparent" : row.m.mode === "call" ? Theme.success : (row.m.color || Theme.accent)
-                border.width: row.m.hollow ? 2 : 0
-                border.color: Theme.inkDim
-            }
+            m: row.m
         }
         CalText {
             anchors.verticalCenter: parent.verticalCenter
@@ -100,35 +62,13 @@ GlanceRow {
             color: Theme.inkFaint
             text: row.m.rest || ""
         }
-        Row {
+        CalendarMarks {
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 6
-            visible: row.hasInvite || row.hasMark || row.offline || row.hasAlert
-
-            Tag {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.hasInvite
-                glance: true
-                text: "invite"
-            }
-            AccountMark {
-                anchors.verticalCenter: parent.verticalCenter
-                event: row.m.event || null
-            }
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.offline
-                size: 14
-                color: Theme.inkFaint
-                text: CalGlyph.cloudOff
-            }
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.hasAlert
-                size: 14
-                color: Theme.danger
-                text: CalGlyph.accountAlert
-            }
+            m: row.m
+            hasInvite: row.hasInvite
+            hasMark: row.hasMark
+            offline: row.offline
+            hasAlert: row.hasAlert
         }
     }
 

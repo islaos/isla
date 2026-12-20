@@ -1,5 +1,6 @@
 // The deck's timers: the idle return to rest (with its guards), the optional hover expansion and the workspace flash.
 import QtQuick
+import qs.pill.deck.idle
 import qs.services.attention
 import qs.services.state
 
@@ -18,6 +19,10 @@ Item {
     id: idle
 
     required property var deck
+
+    IdleHover { idle: idle }
+
+    IdleAlerts { idle: idle }
 
     // Every guard of SPEC 3.1.
     readonly property bool wanted: {
@@ -125,92 +130,11 @@ Item {
             timer.stop();
     }
 
-    Connections {
-        target: idle.deck
-
-        // Only the pill wakes Home, not a bubble beside it.
-        function onPillHoveredChanged() {
-            if (IslaState.hover !== "expand")
-                return;
-            if (idle.deck.pillHovered) {
-                leave.stop();
-                enter.restart();
-            } else {
-                enter.stop();
-                leave.restart();
-            }
-        }
-
-        // A view opened from the hover expansion closed with the pointer
-        // away: the expansion rests too.
-        function onClosed() {
-            if (idle.hoverWoke && !idle.deck.pillHovered)
-                leave.restart();
-        }
-    }
-
-    // Hyprland reports the monitor's workspace once at startup; only a
-    // switch after that flashes.
-    Connections {
-        target: idle.deck.monitor
-        enabled: !startup.running
-
-        function onActiveWorkspaceChanged() {
-            idle.flash();
-        }
-    }
-
-    Connections {
-        target: Attention
-
-        function onRaised(toplevel) {
-            const ws = toplevel.workspace;
-            if (ws !== null && ws.monitor === idle.deck.monitor)
-                idle.alert(toplevel);
-        }
-    }
-
-    Timer {
-        id: startup
-
-        interval: 1500
-        running: true
-    }
-
     Timer {
         id: timer
 
         interval: Math.max(1, IslaState.idleDelay)
         onTriggered: idle.fire()
-    }
-
-    Timer {
-        id: enter
-
-        interval: 150
-        onTriggered: {
-            const d = idle.deck;
-            if (d.busy || IslaState.pinned || d.currentKey !== "home" || idle.flashBack !== "")
-                return;
-            idle.endFlash();
-            idle.hoverWoke = true;
-            d.home.set("expanded");
-            d.say("Expanded pill");
-        }
-    }
-
-    Timer {
-        id: leave
-
-        interval: 400
-        onTriggered: {
-            const d = idle.deck;
-            if (!idle.hoverWoke || IslaState.pinned || d.busy || d.currentKey !== "home")
-                return;
-            idle.hoverWoke = false;
-            if (d.upper === "expanded")
-                d.home.set("rest");
-        }
     }
 
     Timer {

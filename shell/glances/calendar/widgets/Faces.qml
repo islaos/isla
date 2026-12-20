@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 // The attendees' initials discs (mock .c-avs): up to `max` others in a 2 px black ring, 6 px over each other, then "+N".
 import QtQuick
 import qs.services.state
-import "fmt.js" as Fmt
+import "people/people.js" as People
 
 // The Calendar API has no pictures, so each disc is the initials on the
 // name's hue (hsl(h, 32%, 30%), text hsl(h, 70%, 88%)), 0.4 of the size,
@@ -15,7 +15,7 @@ Row {
     property int max: 4
     property real size: 22
 
-    readonly property var people: Fmt.others(event)
+    readonly property var people: People.others(event)
     readonly property int more: Math.max(0, people.length - max)
 
     // The 2 px rings overhang; discs overlap by 6 px.
@@ -28,8 +28,8 @@ Row {
         delegate: Disc {
             required property var modelData
 
-            hue: Fmt.hueOf(modelData.name || modelData.email || "")
-            text: Fmt.initials(modelData.name || modelData.email || "")
+            hue: People.hueOf(modelData.name || modelData.email || "")
+            text: People.initials(modelData.name || modelData.email || "")
         }
     }
 

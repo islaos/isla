@@ -5,7 +5,7 @@ import qs.glances.calendar.widgets
 import qs.services.calendar
 import qs.services.state
 import qs.ui
-import "agenda-model.js" as Model
+import "session/agenda-events.js" as Events
 import "../widgets/fmt.js" as Fmt
 
 // Fill, radius 22, padding 26 18 18, centred, gap 6: a 46 px green disc
@@ -14,7 +14,7 @@ import "../widgets/fmt.js" as Fmt
 Rectangle {
     id: free
 
-    readonly property var next: Model.firstLive(Calendar.tomorrow)
+    readonly property var next: Events.firstLive(Calendar.tomorrow)
 
     implicitHeight: body.implicitHeight + 26 + 18
     radius: 22

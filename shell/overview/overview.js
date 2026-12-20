@@ -144,3 +144,8 @@ function rectOf(ipc, own, screens, boxW, boxH) {
         height: Math.max(8, Math.round(ipc.size[1] * ky))
     };
 }
+
+// The clock in milliseconds: performance.now() (sub-millisecond) when the engine has it, else Date.now().
+function now() {
+    return typeof performance !== "undefined" ? performance.now() : Date.now();
+}

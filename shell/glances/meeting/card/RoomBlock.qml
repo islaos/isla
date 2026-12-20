@@ -5,6 +5,7 @@ import qs.services.calendar
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../calendar/widgets/people/people.js" as People
 
 // The fill, radius 22, padding 12 12 11, gap 9. RSVP line (min 26, gap
 // 10, 12.5 dim): five 24 px initials discs and Fmt.rsvpSummary. Code line
@@ -51,7 +52,7 @@ Rectangle {
                 size: 12.5
                 color: Theme.inkDim
                 elide: Text.ElideRight
-                text: Fmt.rsvpSummary(block.event)
+                text: People.rsvpSummary(block.event)
             }
         }
 

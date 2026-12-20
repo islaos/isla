@@ -3,7 +3,6 @@ import QtQuick
 import qs.glances.calendar.widgets
 import qs.services.calendar
 import "agenda-model.js" as Model
-import "../widgets/fmt.js" as Fmt
 
 // The model rebuilds only when its signature changes (a countdown minute,
 // the past/now boundary) or the data or the session state does, so rows keep
@@ -86,59 +85,6 @@ QtObject {
         answers = a;
         Calendar.rsvp(id, response);
         refresh(true);
-    }
-
-    // Up/Down: starts at the first (or last) row, or moves on from the focused one.
-    function move(dir) {
-        const order = view.order;
-        if (!order.length)
-            return;
-        const i = order.indexOf(focusId);
-        const j = i < 0 ? (dir > 0 ? 0 : order.length - 1) : Math.max(0, Math.min(order.length - 1, i + dir));
-        focusShown = true;
-        focusId = order[j];
-        revealRequested(focusId, false);
-    }
-
-    // J: the focused meeting if it has a link and has not ended, else the next one with a link.
-    function join() {
-        const now = AgendaClock.now;
-        const f = focusShown ? Model.find(Calendar.today, Calendar.tomorrow, focusId) : null;
-        const e = f && Fmt.isMeet(f) && f.end.getTime() > now ? f : Model.nextMeet(Calendar.today, Calendar.tomorrow, now, answers);
-        if (e)
-            Calendar.join(e.id);
-    }
-
-    // Returns whether the key was the card's.
-    function key(k, modifiers, deck) {
-        if (modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
-            return false;
-        switch (k) {
-        case Qt.Key_Down:
-        case Qt.Key_Up:
-            move(k === Qt.Key_Down ? 1 : -1);
-            return true;
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            if (focusShown && focusId !== "")
-                toggle(focusId);
-            return true;
-        case Qt.Key_J:
-            join();
-            return true;
-        case Qt.Key_N:
-            Calendar.newEvent();
-            return true;
-        case Qt.Key_A:
-            Calendar.openApp();
-            return true;
-        case Qt.Key_Escape:
-            if (!deck)
-                return false;
-            deck.pressEscape();
-            return true;
-        }
-        return false;
     }
 
     property Connections calendarWatch: Connections {

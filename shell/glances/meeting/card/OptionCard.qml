@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // One meeting in the choice (mock .cl-opt): its time, title, calendar and people or "invite", "Stay in this one"; kept or dropped with its note.
 import QtQuick
 import qs.glances.calendar.widgets
+import qs.glances.meeting.card.parts
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
@@ -97,46 +98,12 @@ Rectangle {
             textFormat: Text.StyledText
             text: opt.event ? Markup.esc(opt.event.calendar || "") + " · " + (opt.invite ? Markup.tint("invite", Theme.accent, false) : (opt.event.attendees || []).length + " people") : ""
         }
-        Row {
-            visible: opt.mode === "drop"
-            spacing: 5
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 14
-                color: Theme.danger
-                text: CalGlyph.closeCircle
-            }
-            CalText {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 12
-                color: Theme.danger
-                text: opt.invite ? "Reply No" : "Can't go"
-            }
-            CalText {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 12
-                color: Theme.inkFaint
-                text: "· note"
-            }
-        }
-        Flow {
+        DropNote {
             width: parent.width
             visible: opt.mode === "drop"
-            spacing: 5
-
-            Repeater {
-                model: ["In another meeting", "I'll watch the recording"]
-
-                delegate: Chip {
-                    required property string modelData
-
-                    small: true
-                    text: modelData
-                    on: opt.note === modelData
-                    onClicked: opt.notePicked(on ? "" : modelData)
-                }
-            }
+            invite: opt.invite
+            note: opt.note
+            onNotePicked: text => opt.notePicked(text)
         }
     }
 

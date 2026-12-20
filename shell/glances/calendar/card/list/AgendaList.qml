@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The Agenda card's list box: the rounded fill holding today and tomorrow; only it scrolls, with edge fades while it does.
 import QtQuick
+import qs.glances.calendar.card.list.parts
 import qs.services.state
 import qs.ui.scroll
 import "../../widgets/fmt.js" as Fmt
@@ -112,39 +113,13 @@ Rectangle {
         EdgeScroll {}
     }
 
-    Rectangle {
+    EdgeFade {
         visible: flick.contentY > 1
-        width: parent.width
-        height: 22
-        topLeftRadius: 22
-        topRightRadius: 22
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: box.tone
-            }
-            GradientStop {
-                position: 1
-                color: Qt.alpha(box.tone, 0)
-            }
-        }
+        tone: box.tone
     }
-    Rectangle {
+    EdgeFade {
         visible: flick.contentY < flick.contentHeight - flick.height - 1
-        y: parent.height - height
-        width: parent.width
-        height: 28
-        bottomLeftRadius: 22
-        bottomRightRadius: 22
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: Qt.alpha(box.tone, 0)
-            }
-            GradientStop {
-                position: 1
-                color: box.tone
-            }
-        }
+        atTop: false
+        tone: box.tone
     }
 }

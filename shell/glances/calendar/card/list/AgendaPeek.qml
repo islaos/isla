@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // An open row's details inline in the Agenda card: time and length, place and room, overlaps, who accepted, the RSVP, and Join, Copy link, Details.
 import QtQuick
 import QtQuick.Layouts
+import qs.glances.calendar.card.list.peek
 import qs.glances.calendar.widgets
 import qs.services.calendar
 import qs.services.state
@@ -24,8 +25,6 @@ Item {
     signal answered(string response)
 
     readonly property var event: item.event
-    readonly property int confirmed: Fmt.count(event, "accepted")
-    readonly property int waiting: Fmt.count(event, "needsAction")
 
     implicitHeight: body.implicitHeight + 2 + 4
 
@@ -74,126 +73,23 @@ Item {
         Repeater {
             model: peek.item.conflicts
 
-            // "Overlaps 2:30 PM <title> <account> <mark>": only the title elides.
-            delegate: Item {
-                id: clash
-
-                required property var modelData
-
+            delegate: PeekConflict {
                 width: body.width
-                implicitHeight: Math.max(18, at.implicitHeight)
-
-                Row {
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 8
-
-                    Glyph {
-                        width: 14
-                        size: 14
-                        color: Theme.danger
-                        text: CalGlyph.calAlert
-                    }
-                    CalText {
-                        id: at
-
-                        size: 12.5
-                        color: Theme.inkDim
-                        text: "Overlaps " + Fmt.hm(clash.modelData.start)
-                    }
-                    CalText {
-                        width: Math.max(0, Math.min(implicitWidth, clash.width - 14 - at.implicitWidth - who.implicitWidth - 14 - 32))
-                        size: 12.5
-                        bold: true
-                        elide: Text.ElideRight
-                        text: Fmt.short(clash.modelData.title)
-                    }
-                    CalText {
-                        id: who
-
-                        size: 12.5
-                        color: Theme.inkDim
-                        text: clash.modelData.accountLabel || ""
-                    }
-                    AccountMark {
-                        width: 14
-                        event: clash.modelData
-                        force: true
-                    }
-                }
             }
         }
-        Item {
-            visible: Fmt.others(peek.event).length > 0
+        PeekPeople {
             width: body.width
-            implicitHeight: Math.max(18, faces.implicitHeight, count.implicitHeight)
-
-            Row {
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 10
-
-                Faces {
-                    id: faces
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    event: peek.event
-                    max: 4
-                    size: 22
-                }
-                CalText {
-                    id: count
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 12.5
-                    color: Theme.inkDim
-                    textFormat: Text.StyledText
-                    text: peek.confirmed + " accepted" + (peek.waiting > 0 ? "<font color=\"" + Theme.inkFaint + "\"> · " + peek.waiting + " no reply</font>" : "")
-                }
-            }
+            event: peek.event
         }
         RsvpBlock {
             visible: peek.item.invite || peek.item.asked
             item: peek.item
             onAnswered: response => peek.answered(response)
         }
-        Item {
+        PeekActions {
             width: body.width
-            implicitHeight: actions.implicitHeight + 2
-
-            RowLayout {
-                id: actions
-
-                y: 2
-                width: parent.width
-                spacing: 6
-
-                CalButton {
-                    visible: Fmt.isMeet(peek.event)
-                    size: "sm"
-                    look: peek.item.soon ? "accent" : ""
-                    glyph: CalGlyph.video
-                    text: "Join"
-                    onClicked: Calendar.join(peek.event.id)
-                }
-                CalButton {
-                    visible: Fmt.isMeet(peek.event)
-                    size: "sm"
-                    glyph: CalGlyph.copy
-                    text: "Copy link"
-                    onClicked: Calendar.copyLink(peek.event.id)
-                }
-                Item {
-                    Layout.fillWidth: true
-                }
-                // Padding 0 8 0 10 in the mock: 9 on each side here.
-                CalButton {
-                    size: "sm"
-                    look: "ghost"
-                    pad: 9
-                    text: "Details"
-                    tail: CalGlyph.chevronRight
-                    onClicked: Calendar.openEvent(peek.event.id)
-                }
-            }
+            event: peek.event
+            soon: peek.item.soon
         }
     }
 

@@ -1,12 +1,11 @@
 // One Workshop result: its preview at 16:9 with the title over its foot, a check when it is already subscribed, the selected and hover rings, and the loading bar while the preview is on its way.
 import QtQuick
-import Quickshell.Widgets
+import qs.workshop.thumb
 import qs.control.parts
 import qs.control.states
 import qs.services.state
 import qs.ui
 import qs.ui.motion
-import "../apps/files/core/format.js" as Format
 
 // Wallhaven's tile (radius 14, 12 bold white over a soft dark fade, a 3
 // px `accent` ring when selected, a 2 px `fillHover` ring faded by opacity
@@ -50,94 +49,12 @@ Item {
             }
         }
 
-        ClippingRectangle {
+        WorkshopThumb {
             anchors.fill: parent
-            radius: 14
-            color: Theme.raised
-
-            Image {
-                id: thumb
-
-                anchors.fill: parent
-                source: tile.thumb !== "" ? Format.fileUrl(tile.thumb) : ""
-                sourceSize: Qt.size(Math.ceil(tile.width * Theme.ui * Screen.devicePixelRatio), Math.ceil(tile.height * Theme.ui * Screen.devicePixelRatio))
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                cache: false
-                smooth: true
-            }
-
-            Glyph {
-                anchors.centerIn: parent
-                anchors.verticalCenterOffset: -8
-                visible: tile.broken || thumb.status === Image.Error
-                size: 20
-                color: Theme.inkFaint
-                text: Theme.glyph.image
-            }
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 40
-                visible: thumb.status === Image.Ready
-                gradient: Gradient {
-                    GradientStop {
-                        position: 0
-                        color: Qt.rgba(0, 0, 0, 0)
-                    }
-                    GradientStop {
-                        position: 1
-                        color: Qt.rgba(0, 0, 0, 0.45)
-                    }
-                }
-            }
-
-            Text {
-                x: 8
-                width: parent.width - 16
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 8
-                visible: thumb.status === Image.Ready || tile.broken || thumb.status === Image.Error
-                elide: Text.ElideRight
-                text: tile.title
-                textFormat: Text.PlainText
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                font.weight: Font.Bold
-                color: thumb.status === Image.Ready ? "white" : Theme.inkDim
-                style: thumb.status === Image.Ready ? Text.Raised : Text.Normal
-                styleColor: Qt.rgba(0, 0, 0, 0.35)
-                renderType: Theme.textRendering
-            }
-
-            Rectangle {
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.margins: 8
-                width: 20
-                height: 20
-                radius: 10
-                visible: tile.subscribed
-                color: thumb.status === Image.Ready ? Qt.rgba(0, 0, 0, 0.42) : Theme.fill
-
-                Glyph {
-                    anchors.centerIn: parent
-                    size: 13
-                    color: thumb.status === Image.Ready ? "white" : Theme.inkDim
-                    text: Theme.glyph.check
-                }
-            }
-
-            LoadingBar {
-                x: 12
-                width: parent.width - 24
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 12
-                label: "Loading"
-                visible: thumb.status !== Image.Ready && thumb.status !== Image.Error && !tile.broken
-            }
+            path: tile.thumb
+            title: tile.title
+            broken: tile.broken
+            subscribed: tile.subscribed
         }
 
         // Hover: a 2 px ring, faded by opacity.

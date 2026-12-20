@@ -1,5 +1,6 @@
 // The deck's bubbles: up to two glances detached beside the pill, the card one has open, and the ears.
 import QtQuick
+import qs.pill.deck.bubble
 import qs.services.island
 
 // SPEC 2.3 and 2.5. `list` holds { key, id, side, from } (right first,
@@ -78,72 +79,16 @@ QtObject {
         return reason(key) === "";
     }
 
+    // Moves between the carousel and the bubbles (bubble/BubbleMoves).
+    readonly property BubbleMoves moves: BubbleMoves { bubbles: state }
+    function detach(key, how) { return moves.detach(key, how); }
+    function pullEnd(cancelled) { return moves.pullEnd(cancelled); }
+    function merge(key, opening) { moves.merge(key, opening); }
+    function openOnIsland(key) { moves.openOnIsland(key); }
+
     // Announces why `key` was refused (the pill's own stretch is the motion).
     function refuse(key) {
         deck.say(reason(key));
-    }
-
-    // Detaches the entry `key` into a bubble, budding from the pill's side
-    // edge (`how` "pull": from the pulled bud); false when refused.
-    function detach(key, how) {
-        const why = reason(key);
-        if (why !== "") {
-            deck.say(why);
-            return false;
-        }
-        const e = deck.entryAt(deck.indexOf(key));
-        const side = list.some(b => b.side === "r") ? "l" : "r";
-        const wasCurrent = deck.currentKey === key;
-        deck.menu.hide();
-        if (wasCurrent)
-            deck.carousel.keepNext = "home";
-        list = list.concat([
-            {
-                key: key,
-                id: e.id,
-                kind: e.kind,
-                data: e.data,
-                side: side,
-                from: how === "pull" ? "pull" : "edge"
-            }
-        ]);
-        deck.say(deck.labelOf(e) + " popped out as a bubble " + (side === "r" ? "on the right" : "on the left"));
-        return true;
-    }
-
-    // The pull was let go: past 36 px it detaches, else the bud retracts.
-    function pullEnd(cancelled) {
-        const key = pullKey;
-        const ok = key !== "" && !cancelled && pullDy >= pinAt && detach(key, "pull");
-        pullKey = "";
-        pullDx = 0;
-        pullDy = 0;
-        return ok;
-    }
-
-    // Puts the bubble `key` back in the carousel at its place; the pager
-    // crossfades to it while the bubble sinks into the pill. A glance that
-    // stopped being live while out (a timer that ran out, agents that
-    // stopped) has no place there any more: a timer that rang is announced
-    // as the timer done glance, any other went to Home only. `opening`: the
-    // caller opens its card next, so nothing is announced.
-    function merge(key, opening) {
-        const b = find(key);
-        if (!b)
-            return;
-        if (cardKey === key)
-            cardKey = "";
-        deck.menu.hide();
-        list = list.filter(x => x.key !== key);
-        if (deck.indexOf(key) >= 0) {
-            jumpHere(key);
-            deck.say(deck.labelOf(b) + " returned to the island");
-        } else if (opening !== true) {
-            if (b.id === "timer" && TimerService.state === "done")
-                deck.temps.timerDone();
-            else
-                deck.say(deck.labelOf(b) + " is on Home only");
-        }
     }
 
     // Grows the bubble `key` into its card, in place (never over an open
@@ -162,21 +107,6 @@ QtObject {
         const key = cardKey;
         cardKey = "";
         deck.say(labelOf(key) + ", bubble");
-    }
-
-    // The card does not fit beside the pill: the bubble merges and the
-    // island opens the card instead (SPEC 2.3.1 fallback).
-    function openOnIsland(key) {
-        const b = find(key);
-        if (!b)
-            return;
-        merge(key, true);
-        deck.open(deck.entryAt(deck.indexOf(key)) ?? {
-            key: b.key,
-            id: b.id,
-            kind: "glance",
-            data: null
-        });
     }
 
     // An arrival while the island is busy: { key, glyph, icon, title, ring

@@ -103,18 +103,14 @@ Rectangle {
     readonly property bool building: monitors.length > 0 && built < total
 
     // Cells until about 1.5 ms have gone (at least one), the clock read
-    // after each: performance.now(), sub-millisecond, else Date.now().
+    // after each: Plan.now(), sub-millisecond.
     function buildMore() {
         if (!building)
             return;
-        const end = now() + 1.5;
+        const end = Plan.now() + 1.5;
         do
             built++;
-        while (built < total && now() < end);
-    }
-
-    function now() {
-        return typeof performance !== "undefined" ? performance.now() : Date.now();
+        while (built < total && Plan.now() < end);
     }
 
     // The open has settled (OverlayMotion.settled): the captures start,
@@ -157,31 +153,15 @@ Rectangle {
             width: parent.width
         }
 
-        Column {
-            spacing: Plan.sectionGap
-
-            // Stable while kept: a monitor coming or going makes or drops
-            // its own section only, and a workspace its own cell
-            // (MonitorSection's ScriptModel).
-            Repeater {
-                model: ScriptModel {
-                    values: card.monitors.length > 0 ? card.layout.monitors : []
-                }
-
-                delegate: MonitorSection {
-                    required property var modelData
-                    required property int index
-
-                    monitor: modelData
-                    first: card.firsts[index] ?? 0
-                    built: card.built
-                    labelled: card.labelled
-                    cell: card.cell
-                    capturing: card.capturing
-                    queue: captures
-                    ghost: ghost
-                }
-            }
+        MonitorSections {
+            monitors: card.monitors.length > 0 ? card.layout.monitors : []
+            firsts: card.firsts
+            built: card.built
+            labelled: card.labelled
+            cell: card.cell
+            capturing: card.capturing
+            queue: captures
+            ghost: ghost
         }
     }
 

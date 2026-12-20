@@ -2,10 +2,6 @@ pragma ComponentBehavior: Bound
 
 // The launcher activity: the field, and below it the mode its first character picks (apps and system results, calculator, emoji, clipboard).
 import QtQuick
-import qs.launcher.apps
-import qs.launcher.calc
-import qs.launcher.clipboard
-import qs.launcher.emoji
 import qs.launcher.parts
 import qs.pill
 import qs.services.launcher
@@ -39,49 +35,12 @@ Activity {
     implicitWidth: 580
     implicitHeight: 64 + (bodyHeight > 0 ? bodyHeight + 8 : 0)
 
-    // The keys that move the selection: [in a list, in the emoji grid].
-    // Up, Down, Tab, Shift+Tab; Ctrl+N/J and Ctrl+P/K too; the grid's
-    // arrows walk it by cell and by row.
-    readonly property var moves: ({
-            [Qt.Key_Down]: [1, 8],
-            [Qt.Key_Up]: [-1, -8],
-            [Qt.Key_Tab]: [1, 1],
-            [Qt.Key_Backtab]: [-1, -1],
-            [Qt.Key_Right]: [0, 1],
-            [Qt.Key_Left]: [0, -1]
-        })
-    readonly property var ctrlMoves: Object.assign({
-        [Qt.Key_N]: [1, 8],
-        [Qt.Key_J]: [1, 8],
-        [Qt.Key_P]: [-1, -8],
-        [Qt.Key_K]: [-1, -8]
-    }, moves)
+    LauncherKeys {
+        id: keys
 
-    // True when the key moved (or would move) the selection.
-    function moveKey(event) {
-        const pair = ((event.modifiers & Qt.ControlModifier) ? ctrlMoves : moves)[event.key];
-        const delta = pair ? pair[launcher.parsed.mode === "emoji" ? 1 : 0] : 0;
-        if (delta !== 0 && current)
-            current.move(delta);
-        return delta !== 0;
-    }
-
-    // Enter (Shift+Enter copies without pasting), Delete (a clipboard
-    // item), Backspace on the empty field (out of a mode Super+V picked),
-    // Escape.
-    function actKey(event) {
-        const k = event.key;
-        if (k === Qt.Key_Escape)
-            IslaState.closeLauncher();
-        else if (k === Qt.Key_Return || k === Qt.Key_Enter)
-            current?.activate((event.modifiers & Qt.ShiftModifier) !== 0);
-        else if (k === Qt.Key_Delete && launcher.parsed.mode === "clip")
-            current?.remove();
-        else if (k === Qt.Key_Backspace && field.text === "" && IslaState.launcherMode !== "")
-            IslaState.launcherMode = "";
-        else
-            return false;
-        return true;
+        current: launcher.current
+        mode: launcher.parsed.mode
+        fieldEmpty: field.text === ""
     }
 
     // A chip: the mode Super+V picked turns into its typed prefix first,
@@ -92,6 +51,12 @@ Activity {
         field.text = Modes.toggled(text, prefix);
         IslaState.launcherMode = "";
         field.focusText();
+    }
+
+    // A result's right-click menu, at the pointer; Esc closes it first.
+    function popupAt(list, row, x, y) {
+        const p = row.mapToItem(menu, x, y);
+        menu.popup(p.x, p.y, list);
     }
 
     // Super+V on an open launcher switches it to clipboard mode, empty.
@@ -134,7 +99,7 @@ Activity {
             anchors.fill: parent
             mode: launcher.parsed.mode
             onKeyPressed: event => {
-                if (launcher.moveKey(event) || launcher.actKey(event))
+                if (keys.moveKey(event) || keys.actKey(event))
                     event.accepted = true;
             }
             onChipClicked: prefix => launcher.pickChip(prefix)
@@ -155,57 +120,24 @@ Activity {
         fromScale: 0.98
         transformOrigin: Item.Top
 
-        Loader {
+        ModeBody {
             id: body
 
             width: parent.width
-            // Kept through the fade out, so the body leaves with its content.
-            active: launcher.shown || reveal.visible
-            sourceComponent: {
-                switch (launcher.parsed.mode) {
-                case "calc":
-                    return calcBody;
-                case "emoji":
-                    return emojiBody;
-                case "clip":
-                    return clipBody;
-                default:
-                    return appsBody;
-                }
-            }
-        }
-    }
-
-    Component {
-        id: appsBody
-
-        AppsBody {
+            mode: launcher.parsed.mode
             query: launcher.parsed.query
             live: launcher.shown
+            // Kept through the fade out, so the body leaves with its content.
+            active: launcher.shown || reveal.visible
+            onMenuRequested: (list, row, x, y) => launcher.popupAt(list, row, x, y)
         }
     }
 
-    Component {
-        id: calcBody
+    ContextMenu {
+        id: menu
 
-        CalcBody {
-            query: launcher.parsed.query
-        }
-    }
-
-    Component {
-        id: emojiBody
-
-        EmojiBody {
-            query: launcher.parsed.query
-        }
-    }
-
-    Component {
-        id: clipBody
-
-        ClipBody {
-            query: launcher.parsed.query
-        }
+        anchors.fill: parent
+        z: 10
+        onClosed: field.focusText()
     }
 }

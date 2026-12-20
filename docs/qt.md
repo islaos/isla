@@ -261,7 +261,7 @@ that depends on it in the scope, QtWebEngine included.
 ## The startup check
 
 Every island logs its rates once, a few seconds after it appears (at
-start and when a monitor is turned on), from `pill/FrameRateCheck.qml`:
+start and when a monitor is turned on), from `pill/island/FrameRateCheck.qml`:
 
 ```
 $ journalctl --user -u quickshell | grep 'isla: DP'

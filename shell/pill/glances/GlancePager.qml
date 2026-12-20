@@ -119,13 +119,15 @@ Activity {
         deck: pager.deck
     }
 
-    // Fades with the island's presentation swaps, like every activity.
+    // The row leaves fast (110 ms) and comes back once the island is nearly
+    // closed: 160 ms late, 180 ms in (the mock's restRow), opacity only.
     Reveal {
         anchors.fill: parent
         shown: pager.shown
-        delay: 120
+        delay: 160
+        inDuration: 180
         outDuration: 110
-        fromScale: 0.9
+        fromScale: 1
         transform: Translate {
             y: pager.stretch
         }

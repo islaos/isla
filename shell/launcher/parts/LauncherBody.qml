@@ -10,6 +10,10 @@ Item {
     property string query
     property real contentHeight: 0
 
+    // A row's right click: its menu `list` (ContextMenu items) wanted at
+    // (`x`, `y`) in `row`; the launcher draws it.
+    signal menuRequested(var list, Item row, real x, real y)
+
     function move(delta) {
     }
 

@@ -5,6 +5,8 @@ import qs.apps.slack
 import qs.apps.telegram
 import qs.apps.whatsapp
 import qs.apps.ytmusic
+import qs.notifications
+import qs.notifications.notice
 import qs.services.state
 import qs.ui
 
@@ -14,26 +16,98 @@ import qs.ui
 ContextMenu {
     id: menu
 
-    // A dock app's right-click menu: a web app running in the background
-    // reloads its page or quits (its page is dropped until the next open).
+    property string screenName
+
+    // A dock app's right-click menu: the app's name as its header, Open, New
+    // window (a desktop entry's app), Unpin from the hub, and for a web app
+    // running in the background Reload; Quit when it runs (its page is
+    // dropped until the next open).
     function showApp(app, button) {
         const page = ({ whatsapp: WhatsApp, slack: Slack, discord: Discord, telegram: Telegram, ytmusic: YouTubeMusic })[app.webApp] ?? null;
-        if (page === null || !app.running)
-            return;
-        at(button, [
+        const list = [
             {
+                header: app.name
+            },
+            {
+                text: "Open",
+                glyph: Theme.glyph.openInNew,
+                action: () => app.openRequested(menu.screenName)
+            }
+        ];
+        if (app.entry !== null)
+            list.push({
+                text: "New window",
+                glyph: Theme.glyph.plus,
+                action: () => app.entry.execute()
+            });
+        if (page !== null && app.running)
+            list.push({
                 text: "Reload",
                 glyph: Theme.glyph.reload,
                 action: () => page.reload()
+            });
+        list.push({
+            text: "Unpin from the hub",
+            glyph: Theme.glyph.pinOff,
+            action: () => IslaState.setHubApp(app.name, false)
+        }, {
+            separator: true
+        }, {
+            text: "Quit " + app.name,
+            glyph: Theme.glyph.power,
+            danger: true,
+            enabled: app.running,
+            action: () => app.quitRequested()
+        });
+        at(button, list);
+    }
+
+    // A glance tile's right-click menu: its name, Open and Hide from the hub.
+    function showGlance(def, button, open) {
+        at(button, [
+            {
+                header: def.label
+            },
+            {
+                text: "Open",
+                glyph: Theme.glyph.openInNew,
+                action: open
+            },
+            {
+                text: "Hide from the hub",
+                glyph: Theme.glyph.eyeOff,
+                action: () => IslaState.setHubGlance(def.name, false)
+            }
+        ]);
+    }
+
+    // A history row's right-click menu at the pointer (`x`, `y` in `row`):
+    // the app as its header, Open, Mute for an hour, then Dismiss.
+    function showNote(n, row, x, y) {
+        const app = n.appName || "Notification";
+        const muted = NoticeMute.isMuted(n);
+        const p = row.mapToItem(menu, x, y);
+        popup(p.x, p.y, [
+            {
+                header: app
+            },
+            {
+                text: "Open",
+                glyph: Theme.glyph.openInNew,
+                action: () => NotificationCenter.open(n)
+            },
+            {
+                text: muted ? "Unmute " + app : "Mute " + app + " for an hour",
+                glyph: Theme.glyph.bellOff,
+                action: () => NoticeMute.mute(n, 3600000)
             },
             {
                 separator: true
             },
             {
-                text: "Quit " + app.name,
-                glyph: Theme.glyph.power,
-                danger: true,
-                action: () => app.quitRequested()
+                text: "Dismiss",
+                glyph: Theme.glyph.close,
+                action: () => NotificationCenter.dismiss(n)
             }
         ]);
     }

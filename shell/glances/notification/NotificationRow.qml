@@ -1,6 +1,7 @@
 // A new notification in the pill: the sender's picture, the summary and app, one line of body, and the ring of its 5 s.
 import QtQuick
 import qs.notifications
+import qs.notifications.notice
 import qs.services.state
 import qs.ui
 
@@ -49,14 +50,14 @@ TempRow {
                 id: picture
 
                 size: row.faceSize
-                icon: !NotificationCenter.hasPicture(row.n)
+                icon: !NoticePicture.hasPicture(row.n)
                 fallback: Theme.glyph.bell
-                source: NotificationCenter.iconFor(row.n)
+                source: NoticePicture.iconFor(row.n)
             }
 
             AppMark {
                 k: row.k
-                source: NotificationCenter.markFor(row.n)
+                source: NoticePicture.markFor(row.n)
                 x: picture.width - width + Math.round(4 * row.k)
                 y: picture.height - height + Math.round(4 * row.k)
                 scale: 0.8

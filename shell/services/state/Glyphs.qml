@@ -207,6 +207,8 @@ QtObject {
     // Settings page's Add and the Unlock wait's timer.
     readonly property string focus: String.fromCodePoint(0xF04FE)
     readonly property string plus: String.fromCodePoint(0xF0415)
+    readonly property string pin: String.fromCodePoint(0xF0403)
+    readonly property string pinOff: String.fromCodePoint(0xF0404)
     readonly property string timerSand: String.fromCodePoint(0xF051F)
     // Annotate's toolbar (annotate/toolbar): its tools and Freeze the
     // screen.

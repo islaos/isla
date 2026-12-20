@@ -98,6 +98,9 @@ Singleton {
     // The static glances the user put in the pill; every other one is on
     // Home only. Home, live, temporary glances and Pending always show.
     readonly property var glancePill: saved.glancePill
+    // The hub's apps (right click: Pin to / Unpin from the hub), by name, and the glances hidden from it.
+    readonly property var hubApps: saved.hubApps
+    readonly property var hubGlancesHidden: saved.hubGlancesHidden
     readonly property bool reducedMotion: saved.reducedMotion
     readonly property bool demoHidesMusic: saved.demoHidesMusic
     // Appearance: "auto", "light" or "dark", and the theme of each mode
@@ -349,6 +352,8 @@ Singleton {
     // The island's own apps (IslaApp): buttons in the hover panel and
     // launcher results, listed in IslaAppList; one turned off is left out.
     readonly property var apps: appList.apps.filter(a => a.available)
+    // The apps with a button in the hub: each one's `inHub` unless pinned or unpinned there.
+    readonly property var hubAppList: apps.filter(a => hubApps[a.name] ?? a.inHub)
     readonly property IslaAppList appList: IslaAppList {
         state: root
     }
@@ -372,6 +377,17 @@ Singleton {
         const next = Array.isArray(value) ? value.slice() : value;
         if (JSON.stringify(saved[key]) !== JSON.stringify(next))
             saved[key] = next;
+    }
+
+    // Pins an app to the hub (`on`) or takes it off, whatever its own `inHub` says.
+    function setHubApp(name, on) {
+        setIslandPref("hubApps", Object.assign({}, hubApps, { [name]: on }));
+    }
+
+    // Shows a glance's tile in the hub again, or hides it.
+    function setHubGlance(name, shown) {
+        const rest = hubGlancesHidden.filter(n => n !== name);
+        setIslandPref("hubGlancesHidden", shown ? rest : rest.concat(name));
     }
 
     function setWhatsappFolded(folded) {

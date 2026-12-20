@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import qs.apps.files.picker
+import qs.pill
 
 // The pill, the picker's neck and body while they are out, what hangs
 // around the island (bubbles, ears, the menu card) and the Keep open

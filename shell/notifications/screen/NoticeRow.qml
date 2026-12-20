@@ -1,6 +1,8 @@
 // One notification on the notifications screen: picture, summary, body, app and time; a click opens it, Reply answers in place.
 import QtQuick
+import qs.notifications.screen.row
 import qs.notifications
+import qs.notifications.notice
 import qs.services.state
 import qs.ui
 
@@ -21,8 +23,8 @@ Item {
     // The screen says which row shows its ReplyField.
     property bool replying: false
 
-    readonly property bool canReply: NotificationCenter.replyTarget(n) !== ""
-    readonly property bool lit: mouse.containsMouse || replyButton.containsMouse || activeFocus
+    readonly property bool canReply: NoticeReplies.replyTarget(n) !== ""
+    readonly property bool lit: mouse.containsMouse || side.buttonHovered || activeFocus
     readonly property int textX: 8 + 36 + 12
     // The sender may close it while the list still holds the row.
     readonly property string summary: NotificationCenter.summaryOf(n)
@@ -92,44 +94,20 @@ Item {
         visible: row.activeFocus
     }
 
-    Artwork {
+    SenderAvatar {
         x: 8
         y: 8
         size: 36
-        icon: !NotificationCenter.hasPicture(row.n)
-        fallback: Theme.glyph.bell
-        source: NotificationCenter.iconFor(row.n)
+        note: row.n
     }
 
-    Text {
-        id: summary
-
+    NoticeText {
         x: row.textX
         y: 10
-        width: side.x - x - 10
-        elide: Text.ElideRight
-        text: row.summary
-        textFormat: Text.PlainText
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        font.weight: Font.Bold
-        color: row.faded && !row.lit && !row.replying ? Theme.inkDim : Theme.ink
-        renderType: Theme.textRendering
-    }
-
-    Text {
-        x: row.textX
-        anchors.top: summary.bottom
-        anchors.topMargin: 2
-        width: side.x - x - 10
-        elide: Text.ElideRight
-        maximumLineCount: 1
-        text: row.body
-        textFormat: Text.PlainText
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(12)
-        color: Theme.inkDim
-        renderType: Theme.textRendering
+        edge: side.edge
+        summary: row.summary
+        body: row.body
+        faded: row.faded && !row.lit && !row.replying
     }
 
     MouseArea {
@@ -149,61 +127,10 @@ Item {
     }
 
     // The app over the time; Reply takes its place while lit.
-    Column {
+    NoticeSide {
         id: side
 
-        readonly property bool replyShown: row.canReply && row.lit && !row.replying
-
-        anchors.right: parent.right
-        anchors.rightMargin: 12
-        y: 10
-        width: Math.max(appName.implicitWidth, time.implicitWidth, replyShown ? replyButton.width : 0)
-        spacing: 2
-        opacity: replyShown ? 0 : 1
-
-        Text {
-            id: appName
-
-            anchors.right: parent.right
-            text: row.app
-            textFormat: Text.PlainText
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-        Text {
-            id: time
-
-            anchors.right: parent.right
-            text: row.when()
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(11)
-            font.features: {
-                "tnum": 1
-            }
-            color: Theme.inkFaint
-            renderType: Theme.textRendering
-        }
-    }
-
-    BannerButton {
-        id: replyButton
-
-        readonly property bool containsMouse: hover.hovered
-
-        anchors.right: parent.right
-        anchors.rightMargin: 11
-        y: 11
-        width: 108
-        visible: side.replyShown
-        text: "Reply"
-        glyph: Theme.glyph.reply
-        onClicked: row.replyRequested()
-
-        HoverHandler {
-            id: hover
-        }
+        row: row
     }
 
     ReplyField {

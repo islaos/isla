@@ -1,11 +1,12 @@
 // A reply composer for one notification: Enter sends, Shift+Enter breaks the line, Esc cancels; shows sending, sent and failed.
 import QtQuick
+import qs.notifications.notice
 import qs.services.state
 import qs.ui
 import qs.ui.scroll
 
-// The reply to `notification` (one with a NotificationCenter.replyTarget),
-// sent through NotificationCenter.reply. One line that grows to
+// The reply to `notification` (one with a NoticeReplies.replyTarget),
+// sent through NoticeReplies.reply. One line that grows to
 // `maxLines` as the text wraps or breaks. The send button turns into a
 // spinner while sending, a check once sent, a retry after a failure (the
 // text stays, so Enter tries again). `sent` fires a moment after the check
@@ -51,7 +52,7 @@ Item {
             return;
         const mine = ++attempt;
         status = "sending";
-        NotificationCenter.reply(notification, input.text, ok => {
+        NoticeReplies.reply(notification, input.text, ok => {
             if (mine !== field.attempt)
                 return;
             field.status = ok ? "sent" : "failed";

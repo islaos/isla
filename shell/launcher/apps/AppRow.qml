@@ -19,6 +19,8 @@ Item {
     // Real pointer motion over the row, and a click on it.
     signal hovered
     signal clicked
+    // A right click, at (`x`, `y`) in the row.
+    signal menuRequested(real x, real y)
 
     // Already has a window: Enter will switch to it.
     Rectangle {
@@ -127,8 +129,9 @@ Item {
 
     MotionArea {
         anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
         onMoved: row.hovered()
-        onClicked: row.clicked()
+        onClicked: mouse => mouse.button === Qt.RightButton ? row.menuRequested(mouse.x, mouse.y) : row.clicked()
     }
 }

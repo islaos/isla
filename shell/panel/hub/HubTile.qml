@@ -20,6 +20,7 @@ Item {
     property bool focused: false
 
     signal activated
+    signal menuRequested
 
     Accessible.role: Accessible.Button
     Accessible.name: def.label + ", open"
@@ -79,8 +80,22 @@ Item {
             }
         }
 
+        // A glance with no mini of its own (def.hub, def.mini): its glyph, 13 px in
+        // a tone picked from its name, leads the value as in the mock.
+        Glyph {
+            id: lead
+
+            readonly property var tone: [Theme.accent, Theme.success, Theme.warning, Theme.attention, Theme.danger][tile.def.name.length % 5]
+
+            anchors.verticalCenter: parent.verticalCenter
+            visible: mini.sourceComponent === null
+            size: 13
+            text: tile.def.glyph
+            color: tone
+        }
+
         Text {
-            x: mini.width + 6
+            x: mini.sourceComponent === null ? lead.width + 5 : mini.width + 6
             anchors.verticalCenter: parent.verticalCenter
             width: area.width - x - 6
             elide: Text.ElideRight
@@ -105,7 +120,8 @@ Item {
 
         anchors.fill: parent
         hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: tile.activated()
+        onClicked: mouse => mouse.button === Qt.RightButton ? tile.menuRequested() : tile.activated()
     }
 }

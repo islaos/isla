@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // Notification banner view: the island opens into one notification with its actions and the reply field.
 import QtQuick
+import qs.notifications.notice
 import qs.pill
 import qs.services.state
 import qs.ui
@@ -27,7 +28,7 @@ Activity {
     // content does not blank under the closing pill.
     property var n: null
     readonly property var buttons: NotificationCenter.buttonsFor(n)
-    readonly property bool canReply: NotificationCenter.replyTarget(n) !== ""
+    readonly property bool canReply: NoticeReplies.replyTarget(n) !== ""
     readonly property bool hasActions: buttons.length > 0 || canReply
     property bool replying: false
     readonly property real k: Theme.notice
@@ -134,16 +135,16 @@ Activity {
                 x: banner.pad
                 y: banner.pad
                 size: Math.round(40 * banner.k)
-                icon: !NotificationCenter.hasPicture(banner.n)
+                icon: !NoticePicture.hasPicture(banner.n)
                 fallback: Theme.glyph.bell
-                source: NotificationCenter.iconFor(banner.n)
+                source: NoticePicture.iconFor(banner.n)
                 // A tile raised off the banner's sheet.
                 color: picture.bare ? "transparent" : Theme.raised
             }
 
             AppMark {
                 k: banner.k
-                source: NotificationCenter.markFor(banner.n)
+                source: NoticePicture.markFor(banner.n)
                 x: picture.x + picture.width - width + Math.round(4 * banner.k)
                 y: picture.y + picture.height - height + Math.round(4 * banner.k)
                 color: Theme.sheet

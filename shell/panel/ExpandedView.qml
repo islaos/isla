@@ -1,7 +1,9 @@
 // The Home panel activity, Isla's hub: clock, weather, status, the live strip, media, every glance, the apps, tray and tools, and the latest notifications.
 import QtQuick
+import qs.notifications.undo
 import qs.notifications
 import qs.panel.hub
+import qs.panel.sections
 import qs.pill
 import qs.services.island
 import qs.services.system
@@ -27,6 +29,17 @@ Activity {
     // Output this island is on: the app buttons open their view here.
     property string screenName
 
+    // The parts' ids the panel's keys and sizes read.
+    property alias buttons: head.buttons
+    property alias strip: upper.strip
+    property alias media: upper.media
+    property alias grid: upper.grid
+    property alias apps: upper.apps
+    property alias tray: lower.tray
+    property alias tools: lower.tools
+    property alias history: lower.history
+    property alias trayMenu: lower.trayMenu
+
     readonly property int pad: 16
     readonly property int gap: 12
     readonly property bool hasMedia: Media.active
@@ -49,18 +62,8 @@ Activity {
         keys.group("notifications", menuItem === null ? history.count : 0, 1, i => history.activate(i))
     ]
 
-    // The hub as the dev hook reports it (isladevpanel hub).
     function hubState() {
-        return {
-            open: wanted,
-            height: implicitHeight,
-            sections: keys.live.map(s => s.name + ":" + s.count),
-            focus: keys.focused(),
-            live: strip.entries.slice(0, strip.shown).map(e => e.key),
-            glances: grid.names,
-            apps: apps.cols,
-            notifications: history.rows
-        };
+        return link.report();
     }
 
     // The tray item whose menu the panel shows in place of the history,
@@ -114,22 +117,20 @@ Activity {
             keys.forceActiveFocus();
     }
 
-    Connections {
-        target: expanded.deck
-
-        function onClosed(view) {
-            keys.reset();
-        }
-        // A deck layer (quick actions, a bubble card) let go of the keys.
-        function onWantsKeyboardChanged() {
-            Qt.callLater(expanded.refocus);
-        }
-    }
-
     radius: 34
     implicitWidth: 420
-    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap
+    implicitHeight: historyY + (menuItem !== null ? trayMenu.implicitHeight : history.implicitHeight) + gap + toast.room
     Component.onCompleted: deck.panel = expanded
+
+    property alias keys: keys
+    property alias appMenu: appMenu
+    property alias toast: toast
+
+    HubLink {
+        id: link
+
+        panel: expanded
+    }
 
     HubKeys {
         id: keys
@@ -138,187 +139,39 @@ Activity {
         onEscapePressed: expanded.deck.close("esc")
     }
 
-    Reveal {
-        shown: expanded.shown
-        delay: 70
-        x: expanded.pad + 4
-        y: expanded.pad
-        width: expanded.width - 2 * expanded.pad - 4
-        height: 50
-        transformOrigin: Item.Left
+    HubHeadRow {
+        id: head
 
-        PanelHeader {
-            anchors.verticalCenter: parent.verticalCenter
-            statusHovered: buttons.hovered
-            statusCaption: buttons.caption
-        }
+        panel: expanded
     }
 
-    Reveal {
-        shown: expanded.shown
-        delay: 110
-        anchors.right: parent.right
-        anchors.rightMargin: expanded.pad
-        y: expanded.pad + 5
-        width: buttons.implicitWidth
-        height: 40
-        transformOrigin: Item.Right
+    HubUpper {
+        id: upper
 
-        StatusButtons {
-            id: buttons
-
-            focusIndex: keys.indexIn("status")
-            onPageRequested: page => expanded.deck.hub.run(() => ControlCenter.open(expanded.deck, page))
-        }
+        panel: expanded
     }
 
-    HubSection {
-        shown: expanded.shown && strip.count > 0
-        delay: 120
-        y: expanded.liveY
-        height: strip.implicitHeight
+    HubLower {
+        id: lower
 
-        HubLive {
-            id: strip
-
-            anchors.fill: parent
-            deck: expanded.deck
-            screenName: expanded.screenName
-            live: parent.visible
-            focusIndex: keys.indexIn("live")
-        }
+        panel: expanded
     }
 
-    HubSection {
-        shown: expanded.shown && expanded.hasMedia
-        delay: 140
-        y: expanded.mediaY
-        height: media.implicitHeight
+    // Confirms what the panel just did, at its foot, over everything.
+    UndoToast {
+        id: toast
 
-        MediaCard {
-            id: media
-
-            anchors.fill: parent
-            live: expanded.shown
-        }
-        HubRing {
-            shown: keys.indexIn("media") === 0
-            cornerRadius: 22
-        }
-    }
-
-    HubSection {
-        shown: expanded.shown && grid.count > 0
-        delay: 150
-        y: expanded.gridY
-        height: grid.implicitHeight
-
-        HubGrid {
-            id: grid
-
-            anchors.fill: parent
-            deck: expanded.deck
-            screenName: expanded.screenName
-            live: parent.visible
-            focusIndex: keys.indexIn("glances")
-        }
-    }
-
-    HubSection {
-        shown: expanded.shown
-        delay: 160
-        y: expanded.appsY
-        height: apps.implicitHeight
-
-        AppGrid {
-            id: apps
-
-            anchors.fill: parent
-            screenName: expanded.screenName
-            focusIndex: keys.indexIn("apps")
-            onMenuRequested: (app, button) => appMenu.showApp(app, button)
-        }
-    }
-
-    HubSection {
-        shown: expanded.shown
-        delay: 170
-        y: expanded.trayY
-        height: 40
-
-        TrayRow {
-            id: tray
-
-            anchors.fill: parent
-            room: width - tools.width - 16
-            menuItem: expanded.menuItem
-            focusIndex: keys.indexIn("tray")
-            onShowMenuRequested: item => expanded.showMenu(item)
-            onToggleMenuRequested: item => expanded.toggleMenu(item)
-            onMoreRequested: button => appMenu.showTray(tray, button)
-        }
-        PanelTools {
-            id: tools
-
-            anchors.right: parent.right
-            anchors.rightMargin: 4
-            anchors.verticalCenter: parent.verticalCenter
-            screenName: expanded.screenName
-            tipSpan: parent.width - 8
-            focusIndex: Math.max(-1, keys.indexIn("tray") - tray.stops)
-        }
-    }
-
-    HubSection {
-        shown: expanded.shown && expanded.menuItem === null
-        delay: 200
-        y: expanded.historyY
-        height: history.implicitHeight
-
-        NotificationHistory {
-            id: history
-
-            anchors.fill: parent
-            hold: expanded.shown
-            // The latest 2; 1 when the apps wrap to a second row (9 or
-            // more), so the busiest panel stays under 640 px.
-            maxRows: apps.rows > 1 ? 1 : 2
-            screenName: expanded.screenName
-            focusIndex: keys.indexIn("notifications")
-        }
-    }
-
-    HubSection {
-        shown: expanded.shown && expanded.menuItem !== null
-        delay: 40
-        y: expanded.historyY
-        height: trayMenu.implicitHeight
-        transformOrigin: Item.Top
-
-        TrayMenu {
-            id: trayMenu
-
-            anchors.fill: parent
-            item: expanded.menuItem
-            focus: true
-            onClosed: expanded.closeMenu()
-            Keys.onEscapePressed: back()
-        }
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 12
     }
 
     // The apps' and the tray's menu, over the whole panel.
     HubMenu {
         id: appMenu
 
-        onClosed: expanded.refocus()
-    }
+        screenName: expanded.screenName
 
-    // An inset section: full width less 12 each side, settling from 0.97.
-    // (An inline component cannot see this file's ids: the width is its
-    // parent's, the panel.)
-    component HubSection: Reveal {
-        x: 12
-        width: parent ? parent.width - 24 : 0
-        fromScale: 0.97
+        onClosed: expanded.refocus()
     }
 }

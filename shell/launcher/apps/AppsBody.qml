@@ -7,6 +7,7 @@ import qs.launcher.calc
 import qs.launcher.system
 import qs.services.clipboard
 import qs.services.desktop
+import qs.services.island
 import qs.services.launcher
 import qs.services.state
 import qs.ui
@@ -34,7 +35,6 @@ LauncherBody {
         const system = systemLoader.item ? (systemLoader.item as SystemResults).search(query) : [];
         return apps.concat(system).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
     }
-    // A sum still computing is not "nothing matches" yet.
     readonly property bool empty: query !== "" && results.length === 0 && !calcShown && !(math && Calculator.asked !== query)
     readonly property int rows: Math.min(results.length, maxRows)
     readonly property real listHeight: rows > 0 ? rows * pitch - 4 : 0
@@ -63,29 +63,20 @@ LauncherBody {
     // A sum still waiting for its first answer is copied once it is back,
     // as the block would be (nothing is copied if qalc cannot read it).
     function activate() {
-        const pending = math && Calculator.asked !== query;
-        if (onCalc && (calcShown || pending)) {
+        if (onCalc && (calcShown || (math && Calculator.asked !== query))) {
             Calculator.copy(query, result => Clipboard.copyText(result, () => IslaState.closeLauncher()));
             return;
         }
         open(selected);
     }
 
+    // The row's right-click menu: its name, and what Enter does.
+    function menuOf(index) {
+        return menus.items(results[index], () => body.open(index));
+    }
+
     function open(index) {
-        const result = results[index];
-        if (!result)
-            return;
-        if (result.system) {
-            if (result.system.tile)
-                result.system.tile.toggle();
-            else
-                result.system.act(IslaState.launcherScreen);
-        } else if (result.app) {
-            result.app.openRequested(IslaState.launcherScreen);
-            IslaState.closeLauncher();
-        } else {
-            IslaState.launch(result.entry);
-        }
+        opener.run(results[index], list.itemAtIndex(index));
     }
 
     onResultsChanged: {
@@ -96,6 +87,14 @@ LauncherBody {
     }
     onQueryChanged: Calculator.ask(math ? query : "")
     Component.onDestruction: Calculator.ask("")
+
+    ResultMenu {
+        id: menus
+    }
+
+    ResultOpener {
+        id: opener
+    }
 
     Loader {
         id: systemLoader
@@ -117,14 +116,6 @@ LauncherBody {
         }
     }
 
-    Spring {
-        id: highlight
-
-        target: body.selected * body.pitch
-        response: 0.3
-        dampingFraction: 0.82
-    }
-
     ListView {
         id: list
 
@@ -139,56 +130,19 @@ LauncherBody {
         // Declared children land in the content item, under the rows, and
         // keep their binding (ListView's own highlight would be moved by
         // the view).
-        Rectangle {
-            y: highlight.value
-            z: -1
+        RowHighlight {
+            id: highlight
+
             width: list.width
-            height: body.rowHeight
-            radius: 16
-            color: Theme.fill
+            index: body.selected
+            pitch: body.pitch
+            rowHeight: body.rowHeight
             visible: !(body.calcShown && body.onCalc)
         }
 
-        delegate: Item {
-            id: cell
-
-            required property var modelData
-            required property int index
-
+        delegate: ResultCell {
             width: list.width
-            height: body.rowHeight
-
-            Loader {
-                anchors.fill: parent
-                sourceComponent: cell.modelData.system ? systemRow : appRow
-            }
-
-            Component {
-                id: appRow
-
-                AppRow {
-                    modelData: cell.modelData
-                    current: cell.index === body.selected && !(body.calcShown && body.onCalc)
-                    onHovered: {
-                        body.onCalc = false;
-                        body.selected = cell.index;
-                    }
-                    onClicked: body.open(cell.index)
-                }
-            }
-
-            Component {
-                id: systemRow
-
-                SystemRow {
-                    modelData: cell.modelData
-                    onHovered: {
-                        body.onCalc = false;
-                        body.selected = cell.index;
-                    }
-                    onClicked: body.open(cell.index)
-                }
-            }
+            body: body
         }
 
         EdgeScroll {}

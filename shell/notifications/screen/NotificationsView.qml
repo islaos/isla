@@ -1,7 +1,8 @@
 pragma ComponentBehavior: Bound
 
-// The notifications screen activity: Pending, then today's history, mark all read and Clear history (asked first), the cleared note, and a back chevron to the panel.
+// The notifications screen activity: Pending, then today's history, mark all read and Clear history (with Undo), the cleared note, and a back chevron to the panel.
 import QtQuick
+import qs.notifications.undo
 import qs.control.parts
 import qs.notifications
 import qs.pill
@@ -15,10 +16,10 @@ import qs.ui
 // back there (DeckPanel's backLabel); from the Pending glance or
 // the quick actions it has none. Up to four Pending (the rest counted
 // on the foot), then up to three of today's others, then Mark all as
-// read and Clear history, which asks first in a bar (HANDOFF "Slice
-// 15"); with nothing left, the cleared note. A click on a row opens it
-// and closes the island; Reply answers in place (the activity always
-// holds the keyboard); Esc puts the question away first.
+// read and Clear history, which clears at once and offers Undo in a toast
+// for 5.6 s; with nothing left, the cleared note. A click on a row opens
+// it and closes the island; Reply answers in place (the activity always
+// holds the keyboard).
 Activity {
     id: view
 
@@ -33,8 +34,6 @@ Activity {
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
-    // Clear history asked, waiting for the bar's answer.
-    property bool confirming: false
 
     readonly property var pending: Pending.items
     readonly property var today: NotificationCenter.history.filter(n => NotificationCenter.arrivedAt(n).toDateString() === now.toDateString())
@@ -51,15 +50,8 @@ Activity {
     }
 
     function clearAll() {
-        confirming = false;
-        NotificationCenter.clearHistory();
-    }
-
-    function pressEscape() {
-        if (confirming)
-            confirming = false;
-        else
-            deck.pressEscape();
+        NotificationCenter.clearHistory(true);
+        toast.show("History cleared", "Undo", NotificationCenter.clearing.undo);
     }
 
     function openRow(n) {
@@ -89,11 +81,10 @@ Activity {
     keyboard: true
     radius: 34
     implicitWidth: 420
-    implicitHeight: 14 + column.implicitHeight + 12
+    implicitHeight: 14 + column.implicitHeight + 12 + toast.room
     onDismissRequested: deck.close("outside")
     onShownChanged: {
         replying = null;
-        confirming = false;
         now = new Date();
         if (shown)
             keys.forceActiveFocus();
@@ -125,146 +116,20 @@ Activity {
         id: keys
 
         anchors.fill: parent
-        Keys.onEscapePressed: view.pressEscape()
+        Keys.onEscapePressed: view.deck.pressEscape()
 
-        Column {
+        NotificationsColumn {
             id: column
 
-            x: 12
-            y: 14
-            width: parent.width - 24
-            spacing: 10
-
-            Reveal {
-                shown: view.shown
-                delay: 60
-                width: parent.width
-                height: head.implicitHeight
-                transformOrigin: Item.Left
-
-                ScreenHead {
-                    id: head
-
-                    width: parent.width
-                    glyph: String.fromCodePoint(0xF1296)
-                    title: "Notifications"
-                    sub: view.subLine()
-                    back: view.fromPanel
-                    backLabel: view.backLabel
-                    onBackRequested: view.goBack()
-                }
-            }
-
-            ScreenSection {
-                shown: view.shown && !view.cleared
-                delay: 90
-                text: "Pending"
-            }
-
-            Reveal {
-                shown: view.shown && view.cleared
-                delay: 100
-                fromScale: 0.97
-                width: parent.width
-                height: clearedNote.implicitHeight
-
-                ClearedNote {
-                    id: clearedNote
-
-                    width: parent.width
-                }
-            }
-
-            Reveal {
-                shown: view.shown && !view.cleared
-                delay: 100
-                fromScale: 0.97
-                width: parent.width
-                height: pendingList.implicitHeight
-
-                NoticeList {
-                    id: pendingList
-
-                    width: parent.width
-                    model: view.pendingShown
-                    now: view.now
-                    replying: view.replying
-                    empty: "All read"
-                    onOpenRequested: n => view.openRow(n)
-                    onReplyRequested: n => view.replying = n
-                    onReplyClosed: n => view.closeReply(n)
-                }
-            }
-
-            ScreenSection {
-                shown: view.shown && view.older.length > 0
-                delay: 130
-                text: "Earlier"
-            }
-
-            Reveal {
-                shown: view.shown && view.older.length > 0
-                delay: 140
-                fromScale: 0.97
-                width: parent.width
-                height: olderList.implicitHeight
-
-                NoticeList {
-                    id: olderList
-
-                    width: parent.width
-                    model: view.older
-                    now: view.now
-                    faded: true
-                    replying: view.replying
-                    onOpenRequested: n => view.openRow(n)
-                    onReplyRequested: n => view.replying = n
-                    onReplyClosed: n => view.closeReply(n)
-                }
-            }
-
-            Reveal {
-                shown: view.shown && !view.cleared
-                delay: 170
-                fromScale: 0.97
-                width: parent.width
-                height: view.confirming ? bar.implicitHeight : 40
-
-                Row {
-                    width: parent.width
-                    height: 40
-                    spacing: 8
-                    visible: !view.confirming
-
-                    MarkAllRead {
-                        width: parent.width - clear.width - 8
-                        height: 40
-                        available: view.pending.length > 0
-                        more: view.more
-                        onClicked: Pending.clear()
-                    }
-
-                    PillButton {
-                        id: clear
-
-                        anchors.verticalCenter: parent.verticalCenter
-                        glyph: Theme.glyph.clearAll
-                        text: "Clear history"
-                        onClicked: view.confirming = true
-                    }
-                }
-
-                ClearBar {
-                    id: bar
-
-                    width: parent.width
-                    visible: view.confirming
-                    count: NotificationCenter.history.length
-                    pending: view.pending.length > 0
-                    onCancelled: view.confirming = false
-                    onConfirmed: view.clearAll()
-                }
-            }
+            view: view
         }
+    }
+
+    UndoToast {
+        id: toast
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 12
     }
 }

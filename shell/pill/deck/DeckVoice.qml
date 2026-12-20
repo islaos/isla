@@ -11,7 +11,12 @@ Item {
     id: voice
 
     required property var deck
-    property real radius: 16
+    // The island's shape: the voice group covers its body.
+    required property var shape
+    property real radius: shape.radius
+    x: shape.x + shape.shoulder
+    width: shape.bodyWidth
+    height: shape.bodyHeight
 
     Accessible.role: Accessible.Grouping
     Accessible.name: "Isla"

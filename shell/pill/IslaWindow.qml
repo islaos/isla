@@ -26,7 +26,9 @@ import qs.pairing
 import qs.panel
 import qs.pill.deck
 import qs.pill.edit
+import qs.pill.flight
 import qs.pill.glances
+import qs.pill.island
 import qs.services.nixos
 import qs.services.state
 import qs.session
@@ -91,12 +93,6 @@ PanelWindow {
     // A log line on whether this island animates at its monitor's rate.
     FrameRateCheck { screenName: win.screenName }
 
-    // The panel takes the keys itself (its hub navigation).
-    onCurrentChanged: {
-        if (current === cardView)
-            keys.forceActiveFocus();
-    }
-
     screen: modelData
     anchors.top: true
     // Room for the largest state (Files or a web app), the shadow under it
@@ -130,29 +126,20 @@ PanelWindow {
     // it.
     // The deck's own layers (the menu card, an open bubble card, edit
     // mode) take the keyboard the same way.
-    readonly property bool wantsKeyboard: (current !== null && current.keyboard) || deck.wantsKeyboard
-    // At rest for a whole turn (not the launcher replacing a kept app): the
-    // next open is a normal one, with no reopen step. A monitor that went
-    // meanwhile has taken this island with it.
-    onWantsKeyboardChanged: if (!wantsKeyboard)
-        Qt.callLater(() => {
-            if (win && !win.wantsKeyboard)
-                keepOpen.rested = false;
-        })
+    KeyboardPolicy {
+        id: kb
+
+        current: win.current
+        pager: pager
+        cardView: cardView
+        deck: deck
+        keys: keys
+        keepOpen: keepOpen
+    }
     // While the dialog asks for the NixOS switch's password, a click on
     // the island never takes the keyboard from its field (PolkitWindow
     // keeps the island in its grab then; NixSwitch.holdsIsland).
-    WlrLayershell.keyboardFocus: keepOpen.reopening || NixSwitch.holdsIsland ? WlrKeyboardFocus.None : wantsKeyboard ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
-
-    // A click anywhere outside the island ends the grab (DeckFocus), which
-    // closes the deck's layer on top, else the keyboard activity; Esc and
-    // launching close it from the inside. An app kept open (KeepOpen) drops
-    // the grab: a click outside reaches the window behind and leaves the app
-    // up, and a click back on the island (focus on demand) gives it the keys
-    // again. A deck layer over a kept app still takes the grab, so an
-    // outside click closes that layer and the app stays.
-    readonly property bool keptOpen: current !== null && current.keptOpen
-    readonly property bool grabWanted: wantsKeyboard && (!keptOpen || deck.wantsKeyboard)
+    WlrLayershell.keyboardFocus: keepOpen.reopening || NixSwitch.holdsIsland ? WlrKeyboardFocus.None : kb.wantsKeyboard || kb.restKeys ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
     // Everything the island draws, at the interface size: laid out in 100%
     // pixels and scaled as one, so the pill's shape, springs and input
@@ -198,7 +185,7 @@ PanelWindow {
 
             activity: win.current
             shape: shape
-            grabWanted: win.grabWanted
+            grabWanted: kb.grabWanted
         }
 
         IslaShape {
@@ -380,25 +367,30 @@ PanelWindow {
                     screenName: win.screenName
                 }
             }
+
+            // The launched app's icon, flying between its tile and the header.
+            AppFlier {
+                shape: shape
+                screenName: win.screenName
+                opened: win.appOpen && !win.launcherHere
+                homeOpen: win.current === expanded
+            }
         }
 
         // Takes Esc while a glance card or a deck layer (menu, bubble card,
-        // edit) holds the keyboard: the top one closes.
-        Item {
+        // edit) holds the keyboard, and the resting pill's keys when hovered.
+        RestKeys {
             id: keys
 
-            focus: true
-            Keys.onEscapePressed: deck.pressEscape()
+            deck: deck
+            live: kb.restKeys
         }
 
         // Screen reader (gestures SPEC 7): a focusable group over the pill
         // with the deck's polite live region.
         DeckVoice {
             deck: deck
-            x: shape.x + shape.shoulder
-            width: shape.bodyWidth
-            height: shape.bodyHeight
-            radius: shape.radius
+            shape: shape
         }
     }
 
@@ -413,7 +405,7 @@ PanelWindow {
         deck: deck
         keys: keys
         current: win.current
-        grabWanted: win.grabWanted
+        grabWanted: kb.grabWanted
         reopening: keepOpen.reopening
     }
 

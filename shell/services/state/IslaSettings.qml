@@ -26,6 +26,10 @@ JsonAdapter {
     property string sync: "monitor"
     property var glanceOrder: []
     property var glancePill: []
+    // The hub's own choices (its right-click menus): an app by name, true pinned to the hub
+    // and false unpinned (the app's own `inHub` otherwise), and the glances hidden from its grid.
+    property var hubApps: ({})
+    property var hubGlancesHidden: []
     property bool reducedMotion: false
     // Demo mode (Demo, never saved itself) hides the playing song too.
     property bool demoHidesMusic: false

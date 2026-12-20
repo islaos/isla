@@ -22,7 +22,7 @@
 // on any monitor. Qt picks basic on NVIDIA under a desktop session
 // (qtwayland blacklists threaded GL there for QTBUG-95817, a resize
 // freeze), so the loop is forced; docs/qt.md has the measurements, and each
-// island logs its rate at start (pill/FrameRateCheck).
+// island logs its rate at start (pill/island/FrameRateCheck).
 //@ pragma Env QSG_RENDER_LOOP = threaded
 // With more than one window exposed (an island per monitor), the threaded
 // loop's default animation driver stops ticking on vsync and falls back to

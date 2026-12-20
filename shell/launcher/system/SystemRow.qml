@@ -19,6 +19,8 @@ Item {
 
     signal hovered
     signal clicked
+    // A right click, at (`x`, `y`) in the row.
+    signal menuRequested(real x, real y)
 
     Glyph {
         x: 12
@@ -60,9 +62,10 @@ Item {
 
     MotionArea {
         anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
         onMoved: row.hovered()
-        onClicked: row.clicked()
+        onClicked: mouse => mouse.button === Qt.RightButton ? row.menuRequested(mouse.x, mouse.y) : row.clicked()
     }
 
     Item {

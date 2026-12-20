@@ -3,6 +3,8 @@ pragma Singleton
 // Notification daemon service: history, Do Not Disturb, and routing new ones to the island's temporary glances, ears and Pending.
 
 import QtQuick
+import qs.notifications.undo
+import qs.notifications.notice
 import Quickshell
 import Quickshell.Services.Notifications
 import qs.services.core
@@ -32,40 +34,22 @@ Singleton {
     id: root
 
     readonly property int historyLimit: 20
-    readonly property bool islaLock: (Quickshell.env("ISLA_LOCKER") ?? "") !== ""
 
     readonly property var history: {
-        const all = server.trackedNotifications.values.slice().reverse();
+        const all = server.trackedNotifications.values.slice().reverse().filter(n => !clearing.held.includes(n));
         const critical = n => n.urgency === NotificationUrgency.Critical;
         return all.filter(critical).concat(all.filter(n => !critical(n)));
     }
 
-    // Muted apps (Mute {app} for 1 h): app key to the time it ends.
-    property var muted: ({})
     // Arrival times by notification id, for the history.
     property var arrived: ({})
-    // Who answers replies, by desktop entry (addReplier).
-    property var repliers: ({})
 
     function keyOf(n) {
         return "notif:" + n.id;
     }
 
-    // Its temporary glance entry; `reply` opens its banner with the reply
-    // field focused.
     function glanceEntry(n, reply) {
-        const who = summaryOf(n);
-        return {
-            key: keyOf(n),
-            id: "notification",
-            kind: "temp",
-            data: {
-                n: n,
-                reply: reply === true
-            },
-            dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
-            spoken: "Notification, " + who + (bodyOf(n) ? ": " + bodyOf(n) : "")
-        };
+        return NoticePresent.glanceEntry(n, reply);
     }
 
     // What the views print: the real words, or in demo mode the app's name
@@ -76,63 +60,6 @@ Singleton {
 
     function bodyOf(n) {
         return n ? DemoNotices.body(n) : "";
-    }
-
-    // A picture sent with it (an avatar, a cover), else Isla's own icon for
-    // the app, else its icon (a theme name, a path or a URL), else the
-    // desktop entry's icon. Empty when nothing resolves, so the view can
-    // draw its own fallback instead of the icon provider's missing-icon
-    // checkerboard. In demo mode a real one gets no file or URL icon (a
-    // screenshot sends itself as its icon).
-    function iconFor(n) {
-        if (!n)
-            return "";
-        if (hasPicture(n))
-            return n.image;
-        const own = AppIcons.lookup([n.desktopEntry, n.appName]);
-        if (own)
-            return own;
-        for (const icon of [themedName(n.image), n.appIcon]) {
-            if (!icon)
-                continue;
-            if (icon.includes("/") && DemoNotices.masks(n))
-                continue;
-            if (icon.startsWith("/"))
-                return "file://" + icon;
-            if (icon.includes("://"))
-                return icon;
-            const themed = Quickshell.iconPath(icon, true);
-            if (themed)
-                return themed;
-        }
-        const entry = entryFor(n);
-        return entry ? Quickshell.iconPath(entry.icon, true) : "";
-    }
-
-    // Isla's own icon for the app behind a picture (a Slack sender's
-    // face): a small mark on the picture's corner. Empty without either.
-    function markFor(n) {
-        return hasPicture(n) ? AppIcons.lookup([n.desktopEntry, n.appName]) || "" : "";
-    }
-
-    // Senders that pass an icon name as the image get a theme icon URL
-    // back; that is an icon, not a picture.
-    function themedName(image) {
-        return image && image.startsWith("image://icon/") ? image.substring(13).split("?")[0] : "";
-    }
-
-    // A real notification's picture (a face) stays hidden in demo mode.
-    function hasPicture(n) {
-        return n !== null && n.image !== "" && themedName(n.image) === "" && !DemoNotices.masks(n);
-    }
-
-    function entryFor(n) {
-        if (n.desktopEntry) {
-            const byId = DesktopEntries.byId(n.desktopEntry);
-            if (byId)
-                return byId;
-        }
-        return n.appName ? DesktopEntries.heuristicLookup(n.appName) : null;
     }
 
     function arrivedAt(n) {
@@ -146,32 +73,9 @@ Singleton {
         return n && !DemoNotices.masks(n) ? n.actions.filter(a => a.identifier !== "default") : [];
     }
 
-    // A click on a notification: its default action when it has one, then
-    // the sending app's window, started if it isn't running. The action
-    // alone is not enough: on Wayland an app cannot raise its own window
-    // (Slack and other Electron apps get the click but stay behind, or
-    // minimized), so focus would stay wherever it was. Isla's own apps
-    // (desktop entry "isla-...", e.g. the Slack view) have no window: their
-    // action opens them in the island. Says what it did: "invoked" (the
-    // default action ran), "focused", "launched" (hypr-focus-or-launch,
-    // once no window matched) or "none".
+    // A click on a notification (see NoticePresent.open).
     function open(n) {
-        const fallback = n.actions.find(a => a.identifier === "default");
-        if (fallback)
-            fallback.invoke();
-        const own = fallback && n.desktopEntry.startsWith("isla-");
-        let did = fallback ? "invoked" : "none";
-        if (!own && Windows.focusApp([n.desktopEntry, n.appName]))
-            did = fallback ? did : "focused";
-        else if (!own && !fallback) {
-            const entry = entryFor(n);
-            if (entry) {
-                IslaState.focusOrLaunch(entry);
-                did = "launched";
-            }
-        }
-        dismiss(n);
-        return did;
+        return NoticePresent.open(n);
     }
 
     function invoke(n, action) {
@@ -182,37 +86,9 @@ Singleton {
             hide(n);
     }
 
-    // Apps that can answer a notification from the island register a
-    // replier for their desktop entry: fn(target, text, done), where
-    // `target` is the notification's x-isla-reply hint and done(ok) is
-    // called once the reply is sent or failed. Isla's web apps do
-    // (PageReplies).
+    // Apps register their repliers here (NoticeReplies).
     function addReplier(desktopEntry, fn) {
-        repliers = Object.assign({}, repliers, {
-            [desktopEntry]: fn
-        });
-    }
-
-    // What a reply to it answers (a conversation, a thread), "" when it
-    // cannot be answered from the island. Demo mode's fakes can.
-    function replyTarget(n) {
-        if (!n || !(repliers[n.desktopEntry] || DemoNotices.isFake(n)))
-            return "";
-        const target = n.hints["x-isla-reply"];
-        return typeof target === "string" ? target : "";
-    }
-
-    // Sends `text` as a reply; done(ok) reports the outcome. What a sent
-    // reply does to the notification is the caller's (the banner dismisses
-    // it, see ReplyField). In demo mode nothing is sent: a fake "Sent".
-    function reply(n, text, done) {
-        const target = replyTarget(n);
-        if (target === "" || text.trim() === "")
-            done(false);
-        else if (Demo.active || DemoNotices.isFake(n))
-            DemoNotices.fakeReply(done);
-        else
-            repliers[n.desktopEntry](target, text, done);
+        NoticeReplies.addReplier(desktopEntry, fn);
     }
 
     // Closes it for good: off the island and out of the history.
@@ -247,81 +123,25 @@ Singleton {
         }
     }
 
-    function clearHistory() {
-        Pending.clear();
-        for (const n of server.trackedNotifications.values.slice())
-            n.dismiss();
+    // Clear all: with `undoable` the history empties at once and clearing
+    // is final only after ClearUndo.window; clearing.undo() brings it back.
+    function clearHistory(undoable) {
+        clearing.run(server.trackedNotifications.values, undoable === true);
     }
 
-    // Opens its banner on `deck` (the "notification" screen), from its
-    // glance, its ear, Pending or the notifications screen; `reply`
-    // focuses the reply field. Seen there, it leaves Pending.
     function show(deck, n, reply) {
-        const e = glanceEntry(n, reply);
-        Pending.remove(n);
-        if (deck.temps.has(e.key))
-            deck.temps.open(e.key, "notification", e);
-        else
-            deck.openScreen("notification", e);
+        NoticePresent.show(deck, n, reply);
     }
 
-    function appKey(n) {
-        return n.desktopEntry || n.appName || "";
-    }
-
-    function isMuted(n) {
-        return (muted[appKey(n)] ?? 0) > Date.now();
-    }
-
-    // Paseo's desktop app notifies of the same prompts and finished turns
-    // the island shows through isla-paseo: while that is connected they
-    // go to the history only.
     function fromPaseo(n) {
-        return Paseo.online && (n.desktopEntry === "paseo-desktop" || n.appName === "Paseo");
+        return NoticePresent.fromPaseo(n);
     }
 
-    // Mute {app} for `ms`: its notifications go to the history only;
-    // again lifts it.
-    function mute(n, ms) {
-        const next = Object.assign({}, muted);
-        if (isMuted(n))
-            delete next[appKey(n)];
-        else
-            next[appKey(n)] = Date.now() + ms;
-        muted = next;
-    }
-
-    // On the focused island: a temporary glance when it is passive, else
-    // an ear and Pending. While Isla's lock holds the session (its option
-    // on, ISLA_LOCKER, and IslaSystem.locked) nothing shows under the lock
-    // screen: it waits in Pending, whose count the lock screen shows
-    // (LockFactsFile), never the content.
     function present(n) {
-        const deck = Decks.focused();
-        if (!deck)
-            return;
-        if (IslaSystem.locked && root.islaLock) {
-            keep(n);
-            return;
-        }
-        const e = glanceEntry(n, false);
-        const took = deck.temps.announce(e, {
-            key: e.key,
-            glyph: Theme.glyph.bell,
-            icon: iconFor(n),
-            title: summaryOf(n),
-            open: () => root.show(deck, n, false)
-        });
-        if (!took)
-            keep(n);
+        NoticePresent.present(n);
     }
 
-    function keep(n) {
-        if (n.transient)
-            n.expire();
-        else
-            Pending.add(n);
-    }
+    property ClearUndo clearing: ClearUndo {}
 
     NotificationServer {
         id: server
@@ -351,7 +171,7 @@ Singleton {
             // asks for the history only, like Do Not Disturb and a muted
             // app. Demo mode holds real ones back and shows its fakes.
             const fake = DemoNotices.isFake(n);
-            const quiet = !fake && (IslaState.dnd || n.hints["x-isla-quiet"] === true || root.isMuted(n) || root.fromPaseo(n));
+            const quiet = !fake && (IslaState.dnd || n.hints["x-isla-quiet"] === true || NoticeMute.isMuted(n) || root.fromPaseo(n));
             if (!(Demo.active && !fake) && (!quiet || n.urgency === NotificationUrgency.Critical))
                 root.present(n);
             else if (n.transient)

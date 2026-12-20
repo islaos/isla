@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 // The latest notifications on the panel, with the notifications screen, Do not disturb and Clear.
 import QtQuick
+import qs.notifications.notice
 import qs.services.island
 import qs.services.state
 import qs.ui
@@ -24,6 +25,11 @@ Item {
     // notifications screen on its deck.
     property string screenName
 
+    // A right click on a row (`x`, `y` in the row's own space), for the
+    // panel's menu; Clear all was pressed (the panel offers Undo).
+    signal menuRequested(var note, Item row, real x, real y)
+    signal cleared
+
     readonly property var items: NotificationCenter.history
     readonly property int rowHeight: 52
     property int maxRows: 3
@@ -31,9 +37,12 @@ Item {
     readonly property int count: 1 + rows
     property int focusIndex: -1
     readonly property int fit: Math.min(items.length, maxRows)
-    readonly property int rows: hold ? heldRows : fit
+    // The empty line's room always fits one row, so a first arrival shows.
+    readonly property int rows: hold ? Math.max(heldRows, Math.min(fit, 1)) : fit
 
-    implicitHeight: 40 + (rows > 0 ? rows * rowHeight + 6 : 0)
+    // An empty history keeps one row's room for its quiet line, so the
+    // panel does not jump when the last notification goes.
+    implicitHeight: 40 + Math.max(rows, 1) * rowHeight + 6
 
     onHoldChanged: heldRows = fit
     onFitChanged: {
@@ -83,14 +92,13 @@ Item {
         x: 16
         height: 40
         verticalAlignment: Text.AlignVCenter
-        text: IslaState.dnd ? (section.items.length > 0 ? "Notifications, silenced" : "Do not disturb is on")
-            : section.rows === 0 && section.items.length > 0 ? (section.items.length === 1 ? "1 new notification" : section.items.length + " new notifications")
-            : section.items.length > 0 ? "Notifications"
+        text: IslaState.dnd ? "Do not disturb is on"
+            : section.items.length > 0 ? section.items.length + (section.items.length === 1 ? " new notification" : " new notifications")
             : "No notifications"
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
-        font.weight: section.items.length > 0 ? Font.Bold : Font.Normal
-        color: section.items.length > 0 ? Theme.inkDim : Theme.inkFaint
+        font.weight: Font.Bold
+        color: IslaState.dnd ? Theme.inkDim : section.items.length > 0 ? Theme.ink : Theme.inkFaint
         renderType: Theme.textRendering
     }
 
@@ -103,7 +111,8 @@ Item {
         CircleButton {
             diameter: 30
             quiet: true
-            label: "Open all notifications"
+            visible: section.items.length > section.rows
+            label: "Show " + (section.items.length - section.rows) + " more"
             // nf-md-arrow_expand
             glyph: String.fromCodePoint(0xF0616)
             onClicked: section.openScreen()
@@ -120,10 +129,39 @@ Item {
         CircleButton {
             diameter: 30
             quiet: true
-            visible: section.items.length > 0
-            label: "Clear all notifications"
+            enabled: section.items.length > 0
+            opacity: enabled ? 1 : 0.4
+            label: "Clear all"
             glyph: Theme.glyph.clearAll
-            onClicked: NotificationCenter.clearHistory()
+            onClicked: {
+                NotificationCenter.clearHistory(true);
+                section.cleared();
+            }
+        }
+    }
+
+    // The quiet line of an empty history, in one row's room.
+    Row {
+        x: 16
+        y: 40
+        height: section.rowHeight
+        spacing: 10
+        visible: section.items.length === 0
+
+        Glyph {
+            anchors.verticalCenter: parent.verticalCenter
+            size: 16
+            color: Theme.inkFaint
+            text: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.check
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: IslaState.dnd ? "New notifications wait here quietly." : "You are all caught up."
+            font.family: Theme.font
+            font.pixelSize: Theme.fs(13)
+            color: Theme.inkFaint
+            renderType: Theme.textRendering
         }
     }
 
@@ -172,17 +210,12 @@ Item {
                 visible: section.focusIndex === row.index + 1
             }
 
-            Artwork {
+            SenderAvatar {
                 id: icon
 
                 x: 10
                 anchors.verticalCenter: parent.verticalCenter
-                size: 32
-                icon: !NotificationCenter.hasPicture(row.n)
-                fallback: Theme.glyph.bell
-                source: NotificationCenter.iconFor(row.n)
-                // One fill step over the raised group.
-                color: icon.bare ? "transparent" : Theme.fillHover
+                note: row.n
             }
 
             Text {
@@ -240,7 +273,7 @@ Item {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: event => {
                     if (event.button === Qt.RightButton)
-                        NotificationCenter.dismiss(row.n);
+                        section.menuRequested(row.n, row, event.x, event.y);
                     else
                         NotificationCenter.open(row.n);
                 }

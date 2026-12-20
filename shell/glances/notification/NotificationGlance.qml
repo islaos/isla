@@ -2,6 +2,7 @@
 import QtQuick
 import qs.glances.kit
 import qs.notifications
+import qs.notifications.notice
 import qs.services.state
 
 // Entries come from NotificationCenter.present ({ key: "notif:<id>", id:
@@ -44,7 +45,7 @@ GlanceDef {
         if (!n)
             return [];
         const rows = [];
-        if (NotificationCenter.replyTarget(n) !== "")
+        if (NoticeReplies.replyTarget(n) !== "")
             rows.push({
                 label: "Reply",
                 glyph: Theme.glyph.reply,
@@ -59,8 +60,8 @@ GlanceDef {
             label: "Mute " + (n.appName || "the app") + " for 1 h",
             glyph: Theme.glyph.bellOff,
             keep: true,
-            on: NotificationCenter.isMuted(n),
-            run: () => NotificationCenter.mute(n, 3600000)
+            on: NoticeMute.isMuted(n),
+            run: () => NoticeMute.mute(n, 3600000)
         });
         return rows;
     }

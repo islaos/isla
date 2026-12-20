@@ -3,8 +3,9 @@ import { BIND_FILES, combo } from "./drift-binds.mjs";
 import { BIND_EXCLUSIONS, IPC_EXCLUSIONS } from "./drift-exclusions.mjs";
 
 export const REGISTRY = "shell/services/guide/features.js";
-export const ACTIONS = "shell/services/guide/FeatureActions.qml";
-export const GLYPHS = "shell/services/state/Glyphs.qml";
+// FeatureActions.qml only exposes the map FeatureMap.qml holds.
+export const ACTIONS = "shell/services/guide/FeatureMap.qml";
+export const GLYPHS = ["Glyphs", "GlyphsBase", "GlyphsPages"].map(n => `shell/services/state/${n}.qml`);
 
 // The ids of FeatureActions' `actions` map (12 spaces in, a bare or
 // quoted key), and Glyphs.qml's keys.
@@ -54,7 +55,7 @@ export function entryProblems(registry, actions, glyphs) {
         if (e.opens !== false && !actions.includes(e.id))
             problems.push(`feature "${e.id}" has no action in ${ACTIONS}`);
         if (!glyphs.includes(e.glyph))
-            problems.push(`feature "${e.id}" has glyph "${e.glyph}", which ${GLYPHS} lacks`);
+            problems.push(`feature "${e.id}" has glyph "${e.glyph}", which none of ${GLYPHS.join(", ")} has`);
     }
     for (const id of actions)
         if (!ids.has(id))

@@ -1,4 +1,4 @@
-// Fails when Features' registry (shell/services/guide/features.js) drifts from the shell: a bind or a public IPC function no feature names, a feature's key no bind defines, a feature with no action in FeatureActions.qml or a glyph Glyphs.qml lacks.
+// Fails when Features' registry (shell/services/guide/features.js) drifts from the shell: a bind or a public IPC function no feature names, a feature's key no bind defines, a feature with no action in FeatureMap.qml or a glyph the Glyphs files lack.
 //
 // Usage: node tools/guide/drift-check.mjs [ROOT] (the flake check
 // features-guide runs it, and drift-test.mjs plants each kind of drift).
@@ -48,7 +48,7 @@ export function check(root, overrides = {}) {
     return [
         ...keyProblems(registry, binds(read)),
         ...ipcProblems(registry, ipcCalls(root, read)),
-        ...entryProblems(registry, actionIds(read(ACTIONS)), glyphKeys(read(GLYPHS)))
+        ...entryProblems(registry, actionIds(read(ACTIONS)), GLYPHS.flatMap(g => glyphKeys(read(g))))
     ];
 }
 

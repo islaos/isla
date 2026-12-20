@@ -60,6 +60,45 @@ export function handlerCalls(rel, source) {
     return out;
 }
 
+// A file's root type name (its first `Name {` line), or "".
+function rootType(source) {
+    const m = source.match(new RegExp("^([A-Z]\\w*) \\" + OPEN, "m"));
+    return m ? m[1] : "";
+}
+
+// The target of the IpcHandler a file's root type inherits from, following
+// local components (IpcWork extends IpcApps extends IpcShell, an IpcHandler).
+function inheritedTarget(type, byName, read) {
+    for (let hops = 0; hops < 8 && byName.has(type); hops++) {
+        const source = read(byName.get(type));
+        const t = source.match(new RegExp(TARGET.source, "m"));
+        if (rootType(source) === "IpcHandler")
+            return t ? t[1] : "";
+        type = rootType(source);
+    }
+    return "";
+}
+
+// The functions a file adds to the handler its blocks inherit: every
+// `Name {` block whose local component descends from an `isla` IpcHandler.
+function derivedCalls(rel, source, byName, read) {
+    const out = [];
+    const lines = source.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(new RegExp("^\\s*([A-Z]\\w*) \\" + OPEN + "$"));
+        const target = m && byName.has(m[1]) ? inheritedTarget(m[1], byName, read) : "";
+        if (!/^isla(-|$)/.test(target))
+            continue;
+        const h = handlerAt(lines, i);
+        out.push(...h.fns.map(fn => ({ call: target + " " + fn.name, where: rel + ":" + fn.line })));
+        i = h.end;
+    }
+    return out;
+}
+
 export function ipcCalls(root, read) {
-    return qmlFiles(root, "shell").flatMap(rel => handlerCalls(rel, read(rel)));
+    const files = qmlFiles(root, "shell");
+    const byName = new Map(files.map(rel => [rel.split("/").pop().replace(/\.qml$/, ""), rel]));
+    const calls = files.flatMap(rel => [...handlerCalls(rel, read(rel)), ...derivedCalls(rel, read(rel), byName, read)]);
+    return calls.filter((c, i) => calls.findIndex(o => o.call === c.call) === i);
 }

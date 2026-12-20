@@ -11,8 +11,8 @@ import { binds, check, combo } from "./drift-check.mjs";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const read = rel => readFileSync(root + rel, "utf8");
 const conf = "modules/hyprland.lua";
-const registry = "shell/services/guide/features.js";
-const actions = "shell/services/guide/FeatureActions.qml";
+const registry = "shell/services/guide/feature-list.js";
+const actions = "shell/services/guide/FeatureMap.qml";
 
 function fails(overrides, pattern, what) {
     const problems = check(root, overrides);

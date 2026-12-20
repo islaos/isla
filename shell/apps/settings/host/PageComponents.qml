@@ -3,16 +3,6 @@ pragma ComponentBehavior: Bound
 // Every Settings app section's page, by section id: the Control center's own pages and the app's, each built with the app's PageHost as its view.
 import QtQuick
 import qs.appearance
-import qs.apps.settings.pages.about
-import qs.apps.settings.pages.features
-import qs.apps.settings.pages.focus
-import qs.apps.settings.pages.games
-import qs.apps.settings.pages.island
-import qs.apps.settings.pages.keyboard
-import qs.apps.settings.pages.location
-import qs.apps.settings.pages.lockidle
-import qs.apps.settings.pages.mail
-import qs.apps.settings.pages.privacy
 import qs.control.bluetooth
 import qs.control.bluetooth.more
 import qs.control.display
@@ -32,24 +22,20 @@ QtObject {
 
     required property var host
 
-    readonly property var map: ({
+    // The pages only the app has.
+    readonly property AppPages app: AppPages {
+        host: pages.host
+    }
+
+    readonly property var map: Object.assign({},
+        app.map, {
             network: network,
             bluetooth: bluetooth,
             sound: sound,
             displays: displays,
             power: power,
-            games: games,
-            location: location,
             appearance: appearance,
-            wallpaper: wallpaper,
-            lockidle: lockidle,
-            focus: focus,
-            keyboard: keyboard,
-            privacy: privacy,
-            island: island,
-            mail: mail,
-            features: features,
-            about: about
+            wallpaper: wallpaper
         })
 
     readonly property Component network: Component {
@@ -94,16 +80,6 @@ QtObject {
             view: pages.host
         }
     }
-    readonly property Component games: Component {
-        GamesPage {
-            view: pages.host
-        }
-    }
-    readonly property Component location: Component {
-        LocationPage {
-            view: pages.host
-        }
-    }
     readonly property Component appearance: Component {
         AppearancePage {
             view: pages.host
@@ -111,46 +87,6 @@ QtObject {
     }
     readonly property Component wallpaper: Component {
         WallpaperPage {
-            view: pages.host
-        }
-    }
-    readonly property Component lockidle: Component {
-        LockIdlePage {
-            view: pages.host
-        }
-    }
-    readonly property Component focus: Component {
-        FocusPage {
-            view: pages.host
-        }
-    }
-    readonly property Component keyboard: Component {
-        KeyboardPage {
-            view: pages.host
-        }
-    }
-    readonly property Component privacy: Component {
-        PrivacyPage {
-            view: pages.host
-        }
-    }
-    readonly property Component island: Component {
-        IslandPage {
-            view: pages.host
-        }
-    }
-    readonly property Component mail: Component {
-        MailPage {
-            view: pages.host
-        }
-    }
-    readonly property Component features: Component {
-        FeaturesPage {
-            view: pages.host
-        }
-    }
-    readonly property Component about: Component {
-        AboutPage {
             view: pages.host
         }
     }

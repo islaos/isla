@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import qs.services.core
 import "history.js" as History
+import "samples.js" as Samples
 
 // Views hold the sampler through a SamplerWatch while they are on screen;
 // this sends isla-system the union of their kinds at the shortest interval
@@ -86,15 +87,9 @@ Singleton {
                 linger.restart();
             return;
         }
-        // Plain loops: QML's engine has no Array.prototype.flatMap.
-        const union = {};
-        let interval = 10000;
-        for (const h of list) {
-            for (const kind of h.kinds)
-                union[kind] = true;
-            interval = Math.min(interval, h.interval);
-        }
-        const kinds = Object.keys(union).sort();
+        const plan = Samples.union(list);
+        const kinds = plan.kinds;
+        const interval = plan.interval;
         const key = kinds.join(",") + "@" + interval;
         if (key === sent)
             return;
@@ -128,27 +123,7 @@ Singleton {
     }
 
     function forget(kind) {
-        switch (kind) {
-        case "cpu":
-            cpu = null;
-            cpuHistory = History.empty();
-            break;
-        case "memory":
-            memory = null;
-            memoryHistory = History.empty();
-            break;
-        case "gpu":
-            gpuNow = null;
-            gpuHistory = History.empty();
-            break;
-        case "network":
-            network = null;
-            rxHistory = History.empty();
-            txHistory = History.empty();
-            break;
-        default:
-            root[kind] = null;
-        }
+        Samples.forget(root, kind);
     }
 
     function take(m) {
@@ -158,27 +133,7 @@ Singleton {
             if (m[kind] !== undefined)
                 next[kind] = now;
         seen = next;
-        if (m.cpu) {
-            cpu = m.cpu;
-            cpuHistory = History.push(cpuHistory, m.cpu.usage);
-        }
-        if (m.memory) {
-            memory = m.memory;
-            memoryHistory = History.push(memoryHistory, m.memory.total > 0 ? 100 * m.memory.used / m.memory.total : 0);
-        }
-        if (m.gpu !== undefined) {
-            gpuNow = m.gpu;
-            if (m.gpu)
-                gpuHistory = History.push(gpuHistory, m.gpu.usage ?? 0);
-        }
-        if (m.network) {
-            network = m.network;
-            rxHistory = History.push(rxHistory, m.network.rx);
-            txHistory = History.push(txHistory, m.network.tx);
-        }
-        for (const kind of ["disks", "sensors", "load", "processes"])
-            if (m[kind] !== undefined)
-                root[kind] = m[kind];
+        Samples.apply(root, m);
     }
 
     // One run per last release, so idle still costs nothing.

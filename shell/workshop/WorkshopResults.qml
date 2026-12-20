@@ -89,7 +89,7 @@ Item {
         }
     }
 
-    WorkshopSkeleton {
+    GridSkeleton {
         tileWidth: results.tileWidth
         tileHeight: results.tileHeight
         visible: results.first

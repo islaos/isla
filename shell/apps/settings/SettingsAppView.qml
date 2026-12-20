@@ -43,12 +43,9 @@ Activity {
             SettingsApp.page = id;
     }
 
-    // The sidebar's keyboard stop `i`: Close, then the sections.
+    // The sidebar's keyboard stop `i`: the sections in order.
     function pickSide(i) {
-        if (i === 0)
-            SettingsApp.close();
-        else
-            go(all[i - 1].id);
+        go(all[i].id);
     }
 
     function step(dir) {

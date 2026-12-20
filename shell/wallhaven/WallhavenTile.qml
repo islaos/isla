@@ -6,6 +6,7 @@ import qs.control.states
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.wallpaper.picker.tile
 import "../apps/files/core/format.js" as Format
 
 // HANDOFF "Slice 9" thumbnails and the concept's `wallhaven` scene: radius
@@ -79,22 +80,8 @@ Item {
                 text: Theme.glyph.image
             }
 
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 40
+            TileFade {
                 visible: thumb.status === Image.Ready
-                gradient: Gradient {
-                    GradientStop {
-                        position: 0
-                        color: Qt.rgba(0, 0, 0, 0)
-                    }
-                    GradientStop {
-                        position: 1
-                        color: Qt.rgba(0, 0, 0, 0.45)
-                    }
-                }
             }
 
             Text {
@@ -126,33 +113,9 @@ Item {
             }
         }
 
-        // Hover: a 2 px ring, faded by opacity.
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.fillHover
-            opacity: mouse.hot && !tile.selected ? 1 : 0
-            visible: opacity > 0.001
-
-            Behavior on opacity {
-                enabled: !Theme.reducedMotion
-
-                NumberAnimation {
-                    duration: 120
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 3
-            border.color: Theme.accent
-            visible: tile.selected
+        TileRings {
+            selected: tile.selected
+            hot: mouse.hot
         }
 
         Ring {

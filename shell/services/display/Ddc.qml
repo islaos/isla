@@ -6,6 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.vpn
+import qs.services.display.ddc
 import "ddc.js" as Parse
 
 // Nothing runs at startup: ensure() (a page or the Control center showing
@@ -137,7 +138,7 @@ Singleton {
             displays = Parse.detect(out);
             missing = false;
             ready = true;
-            cache.setText(JSON.stringify({ displays: displays }));
+            cache.save(displays);
         }
         // A monitor this detect found answering is no longer broken; what
         // waited goes out; one it found reads its level.
@@ -175,28 +176,9 @@ Singleton {
         onDone: (out, code) => root.detectDone(out, code)
     }
 
-    FileView {
+    DdcCache {
         id: cache
 
-        path: root.started ? root.cachePath : ""
-        printErrors: false
-        atomicWrites: true
-        onLoaded: {
-            try {
-                root.displays = JSON.parse(text()).displays ?? {};
-                root.ready = true;
-                root.check(false);
-                if (root.refreshDue)
-                    root.refresh();
-            } catch (e) {
-                root.detect();
-            }
-        }
-        onLoadFailed: root.detect()
-    }
-
-    Process {
-        running: root.started
-        command: ["mkdir", "-p", root.cachePath.slice(0, root.cachePath.lastIndexOf("/"))]
+        session: root
     }
 }

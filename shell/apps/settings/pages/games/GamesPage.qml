@@ -2,14 +2,10 @@ pragma ComponentBehavior: Bound
 
 // The Settings app's Games: the games running now, one frame rate limit for every Steam game, the exceptions with their own limit, and MangoHud's in-game overlay.
 import QtQuick
-import qs.apps.settings.parts
 import qs.control
-import qs.control.display
 import qs.control.parts
 import qs.control.states
 import qs.services.games
-import qs.services.state
-import qs.settings
 import "games.js" as Rules
 
 // packages/isla-system/PROTOCOL.md, "Games": every change goes to
@@ -25,21 +21,14 @@ ControlPage {
 
     readonly property var settings: Games.settings
     readonly property var exceptions: settings.exceptions
-    property bool adding: false
     property bool holding: false
 
     sections: [
         view.keys.group("running", Games.running.length, 1, i => page.exceptionFor(Games.running[i])),
-        view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => {
-            if (i === 0)
-                limit.step(dir);
-            else
-                pacing.move(dir);
-            return true;
-        }),
-        view.keys.group("exceptions", exceptions.length * 2, 2, i => page.card(i)?.press(i % 2), (i, dir) => page.card(i)?.adjust(i % 2, dir) ?? false),
-        view.keys.group("add", 1, 1, () => add.press()),
-        view.keys.group("picker", adding ? picker.stops : 0, 1, i => picker.press(i)),
+        view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => limit.adjust(i, dir)),
+        view.keys.group("exceptions", exceptions.length * 2, 2, i => exceptionsGroup.pressCard(i), (i, dir) => exceptionsGroup.adjustCard(i, dir)),
+        view.keys.group("add", 1, 1, () => exceptionsGroup.pressAdd()),
+        view.keys.group("picker", exceptionsGroup.pickerStops, 1, i => exceptionsGroup.pressPicker(i)),
         view.keys.group("overlay", 3, 1, i => overlay.press(i), (i, dir) => overlay.adjust(i, dir))
     ]
 
@@ -55,15 +44,6 @@ ControlPage {
         }
     }
 
-    function card(i) {
-        return cards.itemAt(Math.floor(i / 2)) as ExceptionCard;
-    }
-
-    function focusIn(index) {
-        const at = view.keys.indexIn("exceptions");
-        return at >= 0 && Math.floor(at / 2) === index ? at % 2 : -1;
-    }
-
     // Shows a running game's exception (its limit lit), adding it first.
     function exceptionFor(game) {
         let i = Rules.exceptionAt(settings, game.exe, game.wine);
@@ -77,14 +57,6 @@ ControlPage {
         view.keys.on = true;
         view.keys.sectionName = "exceptions";
         view.keys.index = i * 2;
-    }
-
-    function toggleAdding() {
-        adding = !adding;
-        if (adding)
-            picker.open();
-        else
-            view.keys.forceActiveFocus();
     }
 
     onShownChanged: watch(shown)
@@ -112,102 +84,26 @@ ControlPage {
         onExceptionWanted: game => page.exceptionFor(game)
     }
 
-    Group {
+    LimitGroup {
+        id: limit
+
         shown: page.shown
         delay: 120
-
-        InfoRow {
-            glyph: Theme.glyph.gamepad
-            title: "Frame rate limit"
-            sub: "Every game launched from Steam, unless it has an exception"
-        }
-
-        LimitChoice {
-            id: limit
-
-            x: 48
-            width: parent.width - 60
-            bottomPadding: 12
-            none: "Off"
-            value: page.settings.limit
-            focused: page.view.keys.indexIn("limit") === 0
-            onPicked: l => Games.set(Rules.withLimit(page.settings, l))
-            onLeave: page.view.keys.forceActiveFocus()
-        }
-
-        InfoRow {
-            indent: true
-            title: "Frame pacing"
-            sub: page.settings.method === "early" ? "Steadier frame times, a little more input delay" : "Less input delay, frame times vary a little more"
-
-            Segmented {
-                id: pacing
-
-                label: "Frame pacing"
-                options: [["early", "Smooth"], ["late", "Low latency"]]
-                current: page.settings.method
-                available: page.settings.limit > 0 || page.exceptions.some(e => e.limit > 0)
-                focused: page.view.keys.indexIn("limit") === 1
-                onPicked: value => Games.set(Rules.withMethod(page.settings, value))
-            }
-        }
+        settings: page.settings
+        focusAt: page.view.keys.indexIn("limit")
+        onLeave: page.view.keys.forceActiveFocus()
     }
 
-    Group {
+    ExceptionsGroup {
+        id: exceptionsGroup
+
         shown: page.shown
         delay: 160
-
-        Caption {
-            text: "Exceptions"
-        }
-
-        Hint {
-            text: page.exceptions.length === 0 ? "A game here keeps its own limit instead of the one above. Add it from your Steam library." : ""
-        }
-
-        Repeater {
-            id: cards
-
-            model: page.exceptions
-
-            delegate: ExceptionCard {
-                focusAt: page.focusIn(index)
-                onLimitPicked: l => Games.set(Rules.withExceptionLimit(page.settings, index, l))
-                onRemoved: Games.set(Rules.withoutException(page.settings, index))
-                onLeave: page.view.keys.forceActiveFocus()
-            }
-        }
-
-        Item {
-            width: parent.width
-            height: add.height + 8
-
-            PillButton {
-                id: add
-
-                x: 4
-                y: 4
-                width: parent.width - 8
-                small: true
-                text: page.adding ? "Close Add game" : "Add game"
-                available: page.adding || Rules.canAdd(page.settings)
-                focused: page.view.keys.indexIn("add") === 0
-                onClicked: page.toggleAdding()
-            }
-        }
-
-        AddGame {
-            id: picker
-
-            visible: page.adding
-            settings: page.settings
-            focusAt: page.view.keys.indexIn("picker")
-            onAdded: (game, program) => {
-                Games.set(Rules.withException(page.settings, game, program));
-                page.toggleAdding();
-            }
-            onLeave: page.view.keys.forceActiveFocus()
-        }
+        settings: page.settings
+        exceptionAt: page.view.keys.indexIn("exceptions")
+        addAt: page.view.keys.indexIn("add")
+        pickerAt: page.view.keys.indexIn("picker")
+        onLeave: page.view.keys.forceActiveFocus()
     }
 
     OverlayGroup {

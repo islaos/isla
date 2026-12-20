@@ -83,30 +83,9 @@ ControlPage {
             Wallhaven.download(selectedIndex, apply);
     }
 
-    // The keys again, at `section`'s stop `at`.
-    function backToKeys(section, at) {
-        view.keys.on = true;
-        view.keys.sectionName = section;
-        view.keys.index = at;
-        view.keys.forceActiveFocus();
-    }
-
-    Connections {
-        target: Wallhaven
-
-        function onNotice(text) {
-            page.view.toast(text);
-        }
-    }
-
-    Connections {
-        target: page.view.keys
-
-        function onIndexChanged() {
-            const i = page.view.keys.indexIn("tiles");
-            if (i >= 0)
-                results.reveal(i);
-        }
+    WallhavenLinks {
+        page: page
+        results: results
     }
 
     Reveal {
@@ -127,39 +106,16 @@ ControlPage {
         }
     }
 
-    // Built only while open: the page opens without their dozens of rows
-    // and controls (a stall on a slow CPU otherwise).
-    Loader {
+    WallhavenKey {
         id: keyForm
 
-        width: parent.width
-        active: page.keyOpen
-        visible: active
-
-        sourceComponent: KeyForm {
-            service: Wallhaven
-            hint: "Your key is under Account settings on wallhaven.cc. It lets NSFW results show, and Isla keeps it in the keyring, never in its files."
-            shown: page.shown
-            delay: 0
-            focusIndex: page.view.keys.indexIn("key")
-            onClosed: page.toggleKey()
-            onLeave: dir => page.backToKeys("key", dir > 0 ? 1 : 0)
-        }
+        page: page
     }
 
-    Loader {
+    WallhavenFilters {
         id: filters
 
-        width: parent.width
-        active: page.filtersOpen
-        visible: active
-
-        sourceComponent: FiltersGroup {
-            shown: page.shown
-            delay: 0
-            focusIndex: page.view.keys.indexIn("filters")
-            onDone: page.backToKeys("filters", 6)
-        }
+        page: page
     }
 
     Reveal {
@@ -183,50 +139,7 @@ ControlPage {
         }
     }
 
-    Reveal {
-        width: parent.width
-        height: 36
-        shown: page.shown
-        delay: 160
-        fromScale: 0.96
-
-        Text {
-            x: 4
-            anchors.verticalCenter: parent.verticalCenter
-            width: buttons.x - 12 - x
-            elide: Text.ElideRight
-            visible: Wallhaven.total > 0
-            text: Wallhaven.total === 1 ? "1 wallpaper" : Wallhaven.total + " wallpapers"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            font.weight: Font.Bold
-            font.features: {
-                "tnum": 1
-            }
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-
-        Row {
-            id: buttons
-
-            anchors.right: parent.right
-            spacing: 8
-
-            PillButton {
-                text: "Download"
-                glyph: Theme.glyph.download
-                available: page.canAct
-                focused: page.view.keys.indexIn("buttons") === 0
-                onClicked: page.act(false)
-            }
-            PillButton {
-                text: "Set as wallpaper"
-                primary: true
-                available: page.canAct
-                focused: page.view.keys.indexIn("buttons") === 1
-                onClicked: page.act(true)
-            }
-        }
+    WallhavenFooter {
+        page: page
     }
 }

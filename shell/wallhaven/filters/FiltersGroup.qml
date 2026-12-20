@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.appearance
 import qs.control.parts
-import qs.services.state
 import qs.services.wallhaven
 import qs.settings
 
@@ -45,9 +44,9 @@ Group {
     function activate(i) {
         const key = stopKeys[i];
         if (key.startsWith("cat:"))
-            flip(categories.options[Number(key.slice(4))][0]);
+            flip(["general", "anime", "people"][Number(key.slice(4))]);
         else if (key.startsWith("rate:"))
-            flip(ratings.options[Number(key.slice(5))][0]);
+            flip(["sfw", "sketchy", "nsfw"][Number(key.slice(5))]);
         else if (key === "sizeField")
             sizeField.focusInput();
         else if (key.startsWith("ratio:"))
@@ -73,43 +72,9 @@ Group {
         Wallhaven.change(name, !f[name]);
     }
 
-    ChoiceRow {
-        title: "Categories"
-        sub: "At least one"
-
-        MultiToggle {
-            id: categories
-
-            label: "Categories"
-            options: [["general", "General"], ["anime", "Anime"], ["people", "People"]]
-            on: ({
-                    general: group.f.general,
-                    anime: group.f.anime,
-                    people: group.f.people
-                })
-            focusIndex: group.focusKey.startsWith("cat:") ? Number(group.focusKey.slice(4)) : -1
-            onToggled: value => group.flip(value)
-        }
-    }
-
-    ChoiceRow {
-        title: "Rating"
-        sub: Wallhaven.keyed ? "NSFW comes with your API key" : "NSFW needs an API key, under the key button"
-
-        MultiToggle {
-            id: ratings
-
-            label: "Rating"
-            options: [["sfw", "Safe"], ["sketchy", "Sketchy"], ["nsfw", "NSFW"]]
-            on: ({
-                    sfw: group.f.sfw,
-                    sketchy: group.f.sketchy,
-                    nsfw: group.f.nsfw && Wallhaven.keyed
-                })
-            off: Wallhaven.keyed ? [] : ["nsfw"]
-            focusIndex: group.focusKey.startsWith("rate:") ? Number(group.focusKey.slice(5)) : -1
-            onToggled: value => group.flip(value)
-        }
+    FlagRows {
+        focusKey: group.focusKey
+        onToggled: name => group.flip(name)
     }
 
     ChoiceRow {

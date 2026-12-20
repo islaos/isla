@@ -57,8 +57,7 @@ Singleton {
     function edit(value) {
         if (!ready || value === (dirty ? draft : text))
             return;
-        draft = value;
-        text = value;
+        draft = text = value;
         dirty = true;
         save.restart();
     }
@@ -86,6 +85,16 @@ Singleton {
             changedOutside = false;
             view.reload();
         }
+    }
+
+    // The file's text (or an empty note) arrived: taken when it changed
+    // the note, announced to an editor already open.
+    function arrive(value, changed) {
+        if (changed)
+            text = value;
+        if (ready && changed)
+            reloaded();
+        ready = true;
     }
 
     // A save that did not land: the draft stays, and says so.
@@ -123,12 +132,7 @@ Singleton {
         onLoaded: {
             root.error = "";
             const t = view.text();
-            const changed = !root.dirty && t !== root.text;
-            if (changed)
-                root.text = t;
-            if (root.ready && changed)
-                root.reloaded();
-            root.ready = true;
+            root.arrive(t, !root.dirty && t !== root.text);
         }
         // Only a missing file is an empty note (a first run, or the file
         // was removed); any other error keeps the editor read only.
@@ -139,20 +143,14 @@ Singleton {
                 return;
             }
             root.error = "";
-            const changed = !root.dirty && !root.writing && root.text !== "";
-            if (changed)
-                root.text = "";
-            if (root.ready && changed)
-                root.reloaded();
-            root.ready = true;
+            root.arrive("", !root.dirty && !root.writing && root.text !== "");
         }
         onSaved: {
             root.writing = false;
-            if (!root.dirty)
-                root.error = "";
             if (root.dirty)
-                root.flush();
-            else if (root.changedOutside && !root.editing) {
+                return root.flush();
+            root.error = "";
+            if (root.changedOutside && !root.editing) {
                 root.changedOutside = false;
                 view.reload();
             }

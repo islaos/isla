@@ -13,7 +13,7 @@ import qs.ui.scroll
 // HANDOFF "Slice 15": the sidebar 240 wide at 12 in; main padding 24 32,
 // the heading 24 bold on a 32 line, 20 above the page, pages at most 640
 // wide. The sidebar and heading reveal like Calendar's frame (AppFrame).
-// Keys (HubKeys): the sidebar's section "side" (Close, then the sections:
+// Keys (HubKeys): the sidebar's section "side" (the sections:
 // Up and Down, Enter), then the page's sections; Esc closes the app. A
 // control Tab reaches (the island settings' own) scrolls into view.
 FocusScope {
@@ -60,7 +60,7 @@ FocusScope {
         id: keys
 
         focus: true
-        sections: [keys.group("side", 1 + frame.app.all.length, 1, i => frame.app.pickSide(i))].concat((flick.pageItem?.allSections ?? []).filter(s => s !== undefined))
+        sections: [keys.group("side", frame.app.all.length, 1, i => frame.app.pickSide(i))].concat((flick.pageItem?.allSections ?? []).filter(s => s !== undefined))
         onEscapePressed: SettingsApp.close()
     }
 
@@ -81,7 +81,6 @@ FocusScope {
             current: frame.app.section
             focusIndex: keys.indexIn("side")
             onPicked: id => frame.app.go(id)
-            onCloseRequested: SettingsApp.close()
             onMenuRequested: (id, item, x, y) => sideMenu.popup(id, item, x, y)
         }
     }

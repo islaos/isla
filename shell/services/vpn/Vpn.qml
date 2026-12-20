@@ -21,10 +21,8 @@ Singleton {
     readonly property bool hasMultiple: nord.installed && pritunl.installed
 
     readonly property string provider: {
-        if (!nord.installed && pritunl.installed)
-            return "pritunl";
-        if (nord.installed && !pritunl.installed)
-            return "nordvpn";
+        if (nord.installed !== pritunl.installed)
+            return nord.installed ? "nordvpn" : "pritunl";
         return IslaState.vpnProvider === "pritunl" ? "pritunl" : "nordvpn";
     }
     readonly property bool isPritunl: provider === "pritunl"
@@ -108,34 +106,33 @@ Singleton {
             pritunl.refresh();
     }
 
+    // The poll's and the links' refresh: a provider already working is left alone.
+    function refreshIdle() {
+        if (nord.installed && !nord.working())
+            nord.refresh();
+        if (pritunl.installed && !pritunl.working())
+            pritunl.refresh();
+    }
+
     NordVpn {
         id: nord
 
-        onOnChanged: {
-            if (nord.on && !pritunl.on && !pritunl.busy && root.provider !== "nordvpn")
-                IslaState.setIslandPref("vpnProvider", "nordvpn");
-        }
+        onOnChanged: if (nord.on && !pritunl.on && !pritunl.busy && root.provider !== "nordvpn")
+            IslaState.setIslandPref("vpnProvider", "nordvpn");
     }
 
     Pritunl {
         id: pritunl
 
-        onOnChanged: {
-            if (pritunl.on && !nord.on && !nord.busy && root.provider !== "pritunl")
-                IslaState.setIslandPref("vpnProvider", "pritunl");
-        }
+        onOnChanged: if (pritunl.on && !nord.on && !nord.busy && root.provider !== "pritunl")
+            IslaState.setIslandPref("vpnProvider", "pritunl");
     }
 
     VpnLinks {
         id: links
 
         enabled: root.installed
-        onChanged: {
-            if (nord.installed && !nord.working())
-                nord.refresh();
-            if (pritunl.installed && !pritunl.working())
-                pritunl.refresh();
-        }
+        onChanged: root.refreshIdle()
     }
 
     Connections {
@@ -150,11 +147,6 @@ Singleton {
         interval: (nord.busy || pritunl.busy) ? 1000 : 10000
         running: root.installed && (nord.busy || pritunl.busy || root.watchers > 0 || !links.alive)
         repeat: true
-        onTriggered: {
-            if (nord.installed && !nord.working())
-                nord.refresh();
-            if (pritunl.installed && !pritunl.working())
-                pritunl.refresh();
-        }
+        onTriggered: root.refreshIdle()
     }
 }

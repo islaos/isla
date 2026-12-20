@@ -11,7 +11,6 @@ import qs.services.core
 import qs.services.recorder
 import qs.services.state
 import qs.services.tools
-import "folders.js" as Folders
 
 // A Capture is an Annotate session in the "capture" stage (or "shot" for
 // a direct shot): Annotate's layer holds the frozen copy and the
@@ -21,69 +20,8 @@ import "folders.js" as Folders
 // (hyprctl), for a click to take one and Alt+Print to find the active one.
 // A delay drops the copy, lets the pointer through to the windows and
 // counts down in the pill once a second, then copies the screen again.
-Singleton {
+CaptureSession {
     id: root
-
-    // "screenshot" or "record".
-    property string mode: "screenshot"
-    // A screenshot's "area", "window", "monitor" or "text" (text from a
-    // region); a recording's "region" or "monitor".
-    property string target: "area"
-    // "" (choosing), "region" (a recording's region, adjustable until
-    // Record) or "countdown".
-    property string phase: ""
-    property rect region: Qt.rect(0, 0, 0, 0)
-    // The countdown's seconds left.
-    property int left: 0
-    // The windows on the session's monitor, topmost first, and the active
-    // one, in layer coordinates.
-    property var windows: []
-    property rect activeWindow: Qt.rect(0, 0, 0, 0)
-    property bool listed: false
-    // The pick list over the screen ("audio", "options", "folder", ""),
-    // under the bar button at `menuX` on the monitor.
-    property string menu: ""
-    property real menuX: 0
-    // A direct shot's target ("monitor", "window") until its copy is in.
-    property string direct: ""
-    property var pending: null
-
-    readonly property bool active: Annotate.active && Annotate.stage === "capture"
-    readonly property int delay: [0, 3, 10].includes(IslaState.saved.captureDelay) ? IslaState.saved.captureDelay : 0
-    readonly property bool pointer: mode === "record" ? IslaState.saved.recordPointer : IslaState.saved.capturePointer
-    readonly property string folderKind: mode === "record" ? "record" : "shot"
-    readonly property string folderKey: mode === "record" ? IslaState.saved.recordFolder : IslaState.saved.captureFolder
-    readonly property string folderLabel: Folders.label(folderKind, folderKey)
-
-    // `what` "screenshot", "record" or "text"; false when a screen tool
-    // runs or the session is locked.
-    function open(screenName, what) {
-        if (Annotate.active)
-            return false;
-        reset();
-        mode = what === "record" ? "record" : "screenshot";
-        target = what === "record" ? "region" : what === "text" ? "text" : "area";
-        if (!Annotate.open(screenName, "", "capture"))
-            return false;
-        list(screenName);
-        return true;
-    }
-
-    // Shift+Print ("monitor") and Alt+Print ("window", the active one):
-    // the copy, then the shot, with no bar.
-    function shoot(screenName, what) {
-        if (Annotate.active)
-            return false;
-        reset();
-        mode = "screenshot";
-        direct = what === "window" ? "window" : "monitor";
-        if (!Annotate.open(screenName, "", "shot")) {
-            direct = "";
-            return false;
-        }
-        list(screenName);
-        return true;
-    }
 
     function setMode(m) {
         menu = "";
@@ -139,13 +77,6 @@ Singleton {
         Annotate.stage = "draw";
     }
 
-    // The picker freezes the screen itself: it starts once this layer has
-    // left it.
-    function pickColor() {
-        Annotate.cancel();
-        later.start();
-    }
-
     // Options' last capture, a shot or a recording, opens in Isla Viewer
     // on the same monitor once Capture's layer has left it. When the
     // viewer does not open it (no player, locked), a shot opens in
@@ -185,108 +116,6 @@ Singleton {
         IslaState.file.batch(() => IslaState.setIslandPref(key, value));
     }
 
-    // The action now, or after the delay with the screen live again.
-    function go(action) {
-        menu = "";
-        if (delay === 0) {
-            action();
-            return;
-        }
-        pending = action;
-        left = delay;
-        phase = "countdown";
-        Annotate.frozen = false;
-        tick.restart();
-    }
-
-    function list(screenName) {
-        cmd.run("printf '{\"monitors\":%s,\"clients\":%s,\"active\":%s}' \"$(hyprctl -j monitors)\" \"$(hyprctl -j clients)\" \"$(hyprctl -j activewindow)\"", [], (code, out) => {
-            let all = null;
-            try {
-                all = JSON.parse(out);
-            } catch (e) {}
-            const m = all ? all.monitors.find(x => x.name === screenName) : null;
-            if (m) {
-                const ws = [m.activeWorkspace?.id, m.specialWorkspace?.id].filter(id => id);
-                const rect = c => Qt.rect(c.at[0] - m.x, c.at[1] - m.y, c.size[0], c.size[1]);
-                const shown = all.clients.filter(c => c.mapped && !c.hidden && ws.includes(c.workspace?.id));
-                shown.sort((a, b) => (b.workspace.id < 0) - (a.workspace.id < 0) || b.fullscreen - a.fullscreen || b.floating - a.floating || a.focusHistoryID - b.focusHistoryID);
-                windows = shown.map(rect);
-                const act = shown.find(c => c.address === all.active?.address);
-                activeWindow = act ? rect(act) : Qt.rect(0, 0, 0, 0);
-            }
-            listed = true;
-            shootDirect();
-        });
-    }
-
-    // A direct shot once both its copy and the windows are in.
-    function shootDirect() {
-        if (direct === "" || !listed || Annotate.stage !== "shot" || !Annotate.idle)
-            return;
-        const what = direct;
-        direct = "";
-        if (what === "window" && activeWindow.width <= 0)
-            Annotate.cancel();
-        else
-            Annotate.output("shot", what === "window" ? activeWindow : Qt.rect(0, 0, 0, 0));
-    }
-
-    function reset() {
-        tick.stop();
-        later.stop();
-        phase = "";
-        menu = "";
-        pending = null;
-        direct = "";
-        listed = false;
-        windows = [];
-        activeWindow = Qt.rect(0, 0, 0, 0);
-        region = Qt.rect(0, 0, 0, 0);
-    }
-
-    CommandQueue {
-        id: cmd
-    }
-
-    Timer {
-        id: tick
-
-        interval: 1000
-        repeat: true
-        onTriggered: {
-            root.left -= 1;
-            if (root.left > 0)
-                return;
-            stop();
-            root.phase = "";
-            const action = root.pending;
-            root.pending = null;
-            if (action)
-                action();
-        }
-    }
-
-    Timer {
-        id: later
-
-        interval: 150
-        onTriggered: ScreenColor.pick()
-    }
-
-    Connections {
-        target: Annotate
-
-        function onActiveChanged() {
-            if (!Annotate.active)
-                root.reset();
-        }
-
-        function onPhaseChanged() {
-            root.shootDirect();
-        }
-    }
-
     // The island is up and hears the keys' events: they leave the
     // fallback quickshell.service's stop bound them to (ISLA_SHOT_FALLBACK,
     // modules/shot-fallback.sh). shell.qml calls it once at start.
@@ -308,14 +137,5 @@ Singleton {
             open(screen, what);
         else if (verb === "shot")
             shoot(screen, what);
-    }
-
-    Connections {
-        target: Hyprland
-
-        function onRawEvent(event) {
-            if (event.name === "custom" && event.data.startsWith("isla-capture "))
-                root.command(event.data.substring(13));
-        }
     }
 }

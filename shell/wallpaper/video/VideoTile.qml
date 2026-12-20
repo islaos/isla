@@ -4,8 +4,8 @@ import Quickshell.Widgets
 import qs.control.parts
 import qs.control.states
 import qs.services.state
-import qs.ui
 import qs.ui.motion
+import qs.wallpaper.picker.tile
 import "../../services/wallpaper/words.js" as Words
 import "../../apps/files/core/format.js" as Format
 
@@ -95,22 +95,8 @@ Item {
                 anchors.fill: parent
             }
 
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 40
+            TileFade {
                 visible: tile.phase === "ready"
-                gradient: Gradient {
-                    GradientStop {
-                        position: 0
-                        color: Qt.rgba(0, 0, 0, 0)
-                    }
-                    GradientStop {
-                        position: 1
-                        color: Qt.rgba(0, 0, 0, 0.45)
-                    }
-                }
             }
 
             LoadingBar {
@@ -122,37 +108,9 @@ Item {
                 label: "Checking"
             }
 
-            Column {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.verticalCenter
-                // Centred in the room above the name at its foot.
-                anchors.verticalCenterOffset: -12
-                width: parent.width - 24
+            FailedNote {
                 visible: tile.phase === "failed"
-                spacing: 2
-
-                Glyph {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    size: 20
-                    color: Theme.inkDim
-                    text: Theme.glyph.fileAlert
-                }
-                TileText {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignHCenter
-                    text: tile.why[0]
-                    color: Theme.ink
-                }
-                TileText {
-                    width: parent.width
-                    horizontalAlignment: Text.AlignHCenter
-                    text: tile.why[1]
-                    wrapMode: Text.WordWrap
-                    maximumLineCount: 2
-                    font.pixelSize: Theme.fs(11)
-                    font.weight: Font.Normal
-                    color: Theme.inkDim
-                }
+                why: tile.why
             }
 
             VideoBadge {
@@ -173,33 +131,9 @@ Item {
             }
         }
 
-        // Hover: a 2 px ring, faded by opacity.
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.fillHover
-            opacity: mouse.hot && tile.pickable && !tile.selected ? 1 : 0
-            visible: opacity > 0.001
-
-            Behavior on opacity {
-                enabled: !Theme.reducedMotion
-
-                NumberAnimation {
-                    duration: 120
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 3
-            border.color: Theme.accent
-            visible: tile.selected
+        TileRings {
+            selected: tile.selected
+            hot: mouse.hot && tile.pickable
         }
 
         Ring {
@@ -216,15 +150,5 @@ Item {
         cursorShape: tile.pickable ? Qt.PointingHandCursor : Qt.ArrowCursor
         onClicked: if (tile.pickable)
             tile.picked()
-    }
-
-    // The tile's text: 12 bold, one line, elided, plain.
-    component TileText: Text {
-        elide: Text.ElideRight
-        textFormat: Text.PlainText
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(12)
-        font.weight: Font.Bold
-        renderType: Theme.textRendering
     }
 }

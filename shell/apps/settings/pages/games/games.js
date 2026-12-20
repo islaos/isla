@@ -100,3 +100,35 @@ function errorLine(code, message) {
         return "Isla's system helper is not running, so the change was not saved.";
     return "The change could not be saved" + (message !== "" ? ": " + message : ".");
 }
+
+// The Add game picker's rows: each matched game (at most 8), with its programs under the opened one when it has several.
+function pickRows(matches, opened) {
+    const out = [];
+    for (const game of matches.slice(0, 8)) {
+        out.push({ game: game, program: null });
+        if (game.appid === opened && game.exes.length > 1)
+            for (const program of game.exes)
+                out.push({ game: game, program: program });
+    }
+    return out;
+}
+
+// The hint under the Add game picker: why no game shows, or how many do.
+function libraryLine(state, library, matches, query) {
+    if (state !== "ready")
+        return "";
+    const empty = emptyLine(library, matches.length, query);
+    if (empty !== "")
+        return empty;
+    if (matches.length > 8)
+        return "Showing 8 of " + matches.length + " games. Type to narrow them down.";
+    return library.truncated ? "Only the first 2000 games are listed." : "";
+}
+
+function emptyLine(library, shown, query) {
+    if (library.steam === false)
+        return "Steam isn't installed";
+    if ((library.games ?? []).length === 0)
+        return "No games installed in Steam yet";
+    return shown === 0 ? "No game matches " + query.trim() : "";
+}

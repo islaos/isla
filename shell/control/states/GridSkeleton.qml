@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The Workshop grid's first page on its way: eight raised boxes with the loading bar.
+// A results grid's first page on its way: eight raised boxes with the loading bar.
 import QtQuick
 import qs.control.states
 import qs.services.state

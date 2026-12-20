@@ -1,7 +1,9 @@
 // The Network page's Wi-Fi actions and their state: the open row, its password form or message, the network being joined, and what each attempt ended in.
 import QtQuick
 import Quickshell.Networking
+import qs.control.network.list
 import qs.services.network
+import "list/wifi-rules.js" as Rules
 
 // HANDOFF "Slice 2". A row opens on a click: a saved or open network
 // connects at once (the loading bar in the open row); a personal secured
@@ -64,14 +66,9 @@ Item {
 
     // False keeps the field: 8 to 63 characters, or the 64 hex digit key.
     function submit(net, psk) {
-        if (psk.length < 8) {
-            error = "Wi-Fi passwords have at least 8 characters.";
+        error = Rules.pskError(psk);
+        if (error !== "")
             return false;
-        }
-        if (psk.length > 63 && !/^[0-9a-fA-F]{64}$/.test(psk)) {
-            error = "Wi-Fi passwords have at most 63 characters, or 64 hex digits.";
-            return false;
-        }
         start(net, psk);
         return true;
     }
@@ -125,12 +122,7 @@ Item {
         pending = null;
         showPassword = false;
         formOpen = Networks.takesPassword(net) && keyTrouble;
-        if (formOpen)
-            error = "That password did not work for " + net.name + ".";
-        else if (failReason === ConnectionFailReason.WifiNetworkLost)
-            error = net.name + " is out of range.";
-        else
-            error = "Could not connect to " + net.name + ".";
+        error = Rules.failLine(net, formOpen, failReason === ConnectionFailReason.WifiNetworkLost);
     }
 
     function forget(net) {
@@ -158,32 +150,7 @@ Item {
             dropFailedProfile();
     }
 
-    Connections {
-        target: wifi.pending
-
-        function onStateChanged() {
-            if (wifi.pending.state === ConnectionState.Connecting)
-                wifi.seen = true;
-            Qt.callLater(wifi.settle);
-        }
-
-        function onConnectedChanged() {
-            Qt.callLater(wifi.settle);
-        }
-
-        function onConnectionFailed(reason) {
-            wifi.failReason = reason;
-            Qt.callLater(wifi.settle);
-        }
-    }
-
-    // NetworkManager gives up on its own long before this.
-    Timer {
-        interval: 45000
-        running: wifi.pending !== null
-        onTriggered: {
-            wifi.failReason = -1;
-            wifi.fail(wifi.pending);
-        }
+    WifiWatch {
+        wifi: wifi
     }
 }

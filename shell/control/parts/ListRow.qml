@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import qs.control.parts.row
 import qs.ui.motion
 
 // HANDOFF "Row": min height 52 (`compact` 48, a pick list's), padding 8 12,
@@ -59,45 +60,15 @@ Item {
         text: row.glyph
     }
 
-    Column {
+    RowText {
         id: text
 
         x: 48
         anchors.verticalCenter: parent.verticalCenter
-        // Without a line, the title alone (a hidden Text still counts in
-        // the Column's height, as in InfoRow).
-        height: row.sub !== "" ? implicitHeight : Theme.fs(18)
         width: (trailRow.width > 0 ? trailRow.x - 8 : row.width - 12) - x
-        spacing: 4
-
-        Text {
-            width: parent.width
-            elide: Text.ElideRight
-            text: row.title
-            textFormat: Text.PlainText
-            maximumLineCount: 1
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            height: Theme.fs(18)
-            verticalAlignment: Text.AlignVCenter
-            font.weight: Font.Bold
-            color: Theme.ink
-            renderType: Theme.textRendering
-        }
-        Text {
-            width: parent.width
-            elide: Text.ElideRight
-            visible: text !== ""
-            text: row.sub
-            textFormat: Text.PlainText
-            maximumLineCount: 1
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: row.subColor
-            height: Theme.fs(16)
-            verticalAlignment: Text.AlignVCenter
-            renderType: Theme.textRendering
-        }
+        title: row.title
+        sub: row.sub
+        subColor: row.subColor
     }
 
     Row {

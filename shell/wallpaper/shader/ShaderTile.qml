@@ -2,9 +2,9 @@
 import QtQuick
 import qs.control.parts
 import qs.services.state
-import qs.services.wallpaper
 import qs.ui
 import qs.ui.motion
+import qs.wallpaper.picker.tile
 
 // The look of WallpaperTile (radius 14, the name 12 bold white over a soft
 // dark fade, a 3 px `accent` ring when selected, a 2 px `fillHover` ring
@@ -77,23 +77,9 @@ Item {
                 }
             }
 
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: 40
+            TileFade {
                 // Its top corners round where the fade is still clear.
                 radius: 14
-                gradient: Gradient {
-                    GradientStop {
-                        position: 0
-                        color: Qt.rgba(0, 0, 0, 0)
-                    }
-                    GradientStop {
-                        position: 1
-                        color: Qt.rgba(0, 0, 0, 0.45)
-                    }
-                }
             }
 
             Rectangle {
@@ -145,33 +131,9 @@ Item {
             }
         }
 
-        // Hover: a 2 px ring, faded by opacity.
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.fillHover
-            opacity: mouse.hot && !tile.selected ? 1 : 0
-            visible: opacity > 0.001
-
-            Behavior on opacity {
-                enabled: !Theme.reducedMotion
-
-                NumberAnimation {
-                    duration: 120
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            color: "transparent"
-            border.width: 3
-            border.color: Theme.accent
-            visible: tile.selected
+        TileRings {
+            selected: tile.selected
+            hot: mouse.hot
         }
 
         Ring {

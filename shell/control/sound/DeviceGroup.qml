@@ -6,7 +6,6 @@ import qs.control.parts
 import qs.services.audio
 import qs.services.state
 import qs.services.system
-import qs.ui
 
 // HANDOFF "Sound page". The device row opens the pick list (padding 4,
 // radius 14, fill; rows radius 10, 48 high, the current one with an
@@ -89,60 +88,13 @@ Group {
         onClicked: group.open = !group.open
     }
 
-    Item {
-        width: parent.width
-        height: drop.value
-        clip: true
-        visible: height > 0.5
-
-        Spring {
-            id: drop
-
-            target: group.open ? pick.height + 8 : 0
-            response: 0.3
-            dampingFraction: 0.82
-            epsilon: 0.5
-            window: group.Window.window
-        }
-
-        Rectangle {
-            id: pick
-
-            width: parent.width
-            height: pickColumn.implicitHeight + 8
-            radius: 14
-            color: Theme.fill
-
-            Accessible.role: Accessible.List
-            Accessible.name: group.input ? "Input" : "Output"
-
-            Column {
-                id: pickColumn
-
-                x: 4
-                y: 4
-                width: parent.width - 8
-
-                Repeater {
-                    model: group.nodes
-
-                    delegate: ListRow {
-                        required property var modelData
-                        required property int index
-
-                        compact: true
-                        glyph: group.glyphOf(modelData)
-                        title: Audio.name(modelData)
-                        sub: Audio.detail(modelData, group.input)
-                        selected: modelData === group.current
-                        trail: selected ? Theme.glyph.check : ""
-                        trailColor: Theme.accent
-                        focused: group.focusIndex === index + 1
-                        onClicked: group.choose(modelData)
-                    }
-                }
-            }
-        }
+    DevicePick {
+        open: group.open
+        input: group.input
+        nodes: group.nodes
+        current: group.current
+        focusIndex: group.focusIndex
+        onChosen: node => group.choose(node)
     }
 
     SliderRow {

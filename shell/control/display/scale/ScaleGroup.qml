@@ -2,13 +2,9 @@ pragma ComponentBehavior: Bound
 
 // The Displays section's monitors group: per monitor its resolution, scale (100%, 125%, 150%) and refresh rate, then "Changes apply for this session" with Keep and the seconds left before they go back.
 import QtQuick
-import qs.control.display
-import qs.control.display.monitor
 import qs.control.parts
 import qs.services.display
 import qs.services.monitors
-import qs.services.state
-import qs.settings
 
 // HANDOFF "Slice 15", Displays, runtime only (decision 8): each choice
 // goes to Hyprland at once through MonitorConfig and comes back after
@@ -117,70 +113,8 @@ Group {
     Repeater {
         model: group.monitors
 
-        delegate: Column {
-            id: monitor
-
-            required property var modelData
-            readonly property var config: MonitorConfig.find(modelData.name)
-
-            width: parent.width
-
-            InfoRow {
-                glyph: Theme.glyph.monitor
-                title: monitor.modelData.label
-                sub: monitor.modelData.sub
-            }
-
-            ModeHint {
-                visible: monitor.modelData.lost !== ""
-                mode: monitor.modelData.lost
-            }
-
-            ResolutionRow {
-                visible: group.picks(monitor.modelData)
-                name: monitor.modelData.name
-                label: monitor.modelData.label
-                open: group.openName === monitor.modelData.name
-                focusIndex: group.resFocus(monitor.modelData.name)
-                onToggled: group.openName = group.openName === monitor.modelData.name ? "" : monitor.modelData.name
-                onPicked: group.openName = ""
-            }
-
-            InfoRow {
-                visible: monitor.modelData.lost === "" && !group.picks(monitor.modelData)
-                indent: true
-                title: "Resolution"
-                sub: group.current(monitor.modelData.name) + ", the only one it reports"
-            }
-
-            InfoRow {
-                indent: true
-                title: "Scale"
-
-                Segmented {
-                    label: monitor.modelData.label + " scale"
-                    options: group.scaleOptions(monitor.modelData.name)
-                    current: monitor.config ? group.nearest(options, monitor.config.scale) : 1
-                    focused: group.focusOf("scale", monitor.modelData.name)
-                    onPicked: value => group.pick("scale", monitor.modelData.name, value)
-                }
-            }
-
-            InfoRow {
-                visible: rates.options.length > 1
-                indent: true
-                title: "Refresh rate"
-
-                Segmented {
-                    id: rates
-
-                    label: monitor.modelData.label + " refresh rate"
-                    options: group.rateOptions(monitor.modelData.name)
-                    current: monitor.config ? Math.round(monitor.config.refreshRate) : 0
-                    focused: group.focusOf("rate", monitor.modelData.name)
-                    onPicked: value => group.pick("rate", monitor.modelData.name, value)
-                }
-            }
+        delegate: MonitorRows {
+            group: group
         }
     }
 

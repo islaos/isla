@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.display.night
 
 // ANALYSIS 3.1: hyprsunset (Hyprland's CTM) is the only gamma path; Isla
 // starts it when the screen first warms and stops it once it is back at
@@ -21,29 +22,8 @@ import Quickshell.Io
 // the schedule's next change): `failed` and `reason` say why ("another",
 // "missing": no binary, "quit": anything else). ISLA_HYPRSUNSET points the
 // sandbox at a build of its own.
-Scope {
+SunsetState {
     id: root
-
-    readonly property int neutral: 6500
-    readonly property string bin: Quickshell.env("ISLA_HYPRSUNSET") || "hyprsunset"
-    readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || ""
-    // What the screen shows (the last step sent), and where the ease goes.
-    property int kelvin: neutral
-    property int target: neutral
-    // hyprsunset failed to start or quit by itself while needed, and why.
-    property bool failed: false
-    property string reason: ""
-
-    // Private: the ease in progress.
-    property int from: neutral
-    property int steps: 0
-    property int done: 0
-    // Private: the step waiting for the one in flight, retries left.
-    property int queued: 0
-    property int retries: 0
-    // Private: the last exit's code, and the one start retry spent.
-    property int exitCode: 0
-    property bool restarted: false
 
     function go(k, ms) {
         target = Math.round(k);
@@ -88,21 +68,7 @@ Scope {
             return;
         }
         kelvin = k;
-        send(k);
-    }
-
-    function send(k) {
-        retries = 6;
-        if (sender.running)
-            queued = k;
-        else
-            post(k);
-    }
-
-    function post(k) {
-        queued = 0;
-        sender.command = ["hyprctl", "hyprsunset", "temperature", String(k)];
-        sender.running = true;
+        sender.send(k);
     }
 
     // Back at neutral and staying there: hyprsunset goes.
@@ -176,32 +142,17 @@ Scope {
             root.start(root.target)
     }
 
-    Process {
-        id: sender
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const ok = text.trim() === "ok";
-                if (root.queued > 0)
-                    root.post(root.queued);
-                else if (!ok && proc.running && root.retries-- > 0)
-                    retry.restart();
-            }
-        }
-    }
-
-    Timer {
-        id: retry
-
-        interval: 250
-        onTriggered: if (!sender.running)
-            root.post(root.kelvin)
-    }
-
     Timer {
         id: ticker
 
         repeat: true
         onTriggered: root.stepEase()
+    }
+
+    SunsetSender {
+        id: sender
+
+        alive: proc.running
+        current: root.kelvin
     }
 }

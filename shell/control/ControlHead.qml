@@ -5,7 +5,7 @@ import qs.services.state
 import qs.ui
 
 // HANDOFF "Head": min height 40, padding 0 4, gap 12; title 15 bold, line
-// 12 dim, 4 apart. `back`: a 40 px `chevronLeft` on the fill (`backLabel`
+// 12 dim, 4 apart. `back`: a 40 px quiet `back` arrow (the fill only on hover) (`backLabel`
 // for screen readers); else `glyph` in a 40 px accent tint circle. The
 // trailing control (a page's `trailing` Component) has `focused` and
 // activate(). Keyboard stops: the back button, then the trailing control.
@@ -45,7 +45,8 @@ Item {
         diameter: 40
         glyphSize: 20
         label: head.backLabel
-        glyph: Theme.glyph.chevronLeft
+        quiet: true
+        glyph: Theme.glyph.back
         onClicked: head.backRequested()
 
         Ring {

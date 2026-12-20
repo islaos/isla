@@ -7,6 +7,7 @@ import qs.services.state
 import qs.services.wallhaven
 import qs.settings
 import qs.ui
+import qs.wallhaven.search
 
 // HANDOFF "Field" (40 high, radius 20, `input`, padding 0 4 0 16, gap 8,
 // the 16 px search glyph dim, 14 px words, a faint placeholder, a 2 px
@@ -72,58 +73,15 @@ Rectangle {
         text: Theme.glyph.search
     }
 
-    TextInput {
+    SearchInput {
         id: input
 
         x: 40
         width: filters.x - 8 - x
         height: 30
         anchors.verticalCenter: parent.verticalCenter
-        verticalAlignment: TextInput.AlignVCenter
-        // Wallhaven's words, again when an IPC open brings new ones.
-        text: Wallhaven.filters.query
-        maximumLength: 200
-        inputMethodHints: Qt.ImhNoPredictiveText
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(14)
-        color: Theme.ink
-        selectionColor: Theme.accentTint2
-        selectedTextColor: Theme.ink
-        clip: true
-        cursorDelegate: Rectangle {
-            width: 2
-            radius: 1
-            color: Theme.accent
-            visible: input.activeFocus
-        }
-
-        Accessible.role: Accessible.EditableText
-        Accessible.name: "Search Wallhaven"
-
-        Keys.onReturnPressed: field.submit()
-        Keys.onEnterPressed: field.submit()
-        Keys.onEscapePressed: field.leave(0)
-        Keys.onTabPressed: field.leave(1)
-        Keys.onBacktabPressed: field.leave(-1)
-        Keys.onDownPressed: field.leave(1)
-        Keys.onUpPressed: field.leave(-1)
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: input.text === ""
-            text: "Search wallpapers"
-            font: input.font
-            color: Theme.inkFaint
-            renderType: Theme.textRendering
-        }
-
-        Connections {
-            target: Wallhaven.filters
-
-            function onQueryChanged() {
-                input.text = Wallhaven.filters.query;
-            }
-        }
+        onSubmitted: field.submit()
+        onLeave: dir => field.leave(dir)
     }
 
     Ring {

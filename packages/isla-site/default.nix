@@ -44,7 +44,10 @@ stdenvNoCC.mkDerivation {
       (site + "/art")
       (site + "/llms")
       (root + "/shell/services/guide/features.js")
+      (root + "/shell/services/guide/feature-list.js")
       (root + "/shell/services/state/Glyphs.qml")
+      (root + "/shell/services/state/GlyphsBase.qml")
+      (root + "/shell/services/state/GlyphsPages.qml")
     ];
   };
 

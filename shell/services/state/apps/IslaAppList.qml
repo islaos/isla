@@ -1,6 +1,7 @@
 // The island's own apps (IslaState.apps): their dock buttons and launcher results, each opening through IslaState or its app's singleton.
 
 import QtQuick
+import qs.services.state
 
 // Adding an app is adding an entry here. Typed QtObject because the linter
 // loses `list<IslaApp>` when it also lints IslaApp.qml.
@@ -11,59 +12,14 @@ QtObject {
     // itself while it is being built).
     required property var state
 
-    readonly property list<QtObject> apps: [
-        IslaApp {
-            name: "WhatsApp"
-            glyph: Theme.glyph.whatsapp
-            icon: "whatsapp"
-            shortcut: "Super+W"
-            description: "Chats in the island"
-            keywords: ["chat", "messages"]
-            unread: list.state.whatsappUnread
-            running: list.state.whatsappRunning
-            webApp: "whatsapp"
-            onOpenRequested: screen => list.state.openWebApp("whatsapp", screen)
-            onQuitRequested: list.state.quitWebApp("whatsapp")
-        },
-        IslaApp {
-            name: "Slack"
-            glyph: Theme.glyph.slack
-            icon: "slack"
-            shortcut: "Super+A"
-            description: "Workspaces in the island"
-            keywords: ["chat", "messages", "work"]
-            unread: list.state.slackUnread
-            running: list.state.slackRunning
-            webApp: "slack"
-            onOpenRequested: screen => list.state.openWebApp("slack", screen)
-            onQuitRequested: list.state.quitWebApp("slack")
-        },
-        IslaApp {
-            name: "Discord"
-            glyph: Theme.glyph.discord
-            icon: "discord"
-            shortcut: "Super+G"
-            description: "Servers and friends in the island"
-            keywords: ["chat", "messages", "voice", "games"]
-            unread: list.state.discordUnread
-            running: list.state.discordRunning
-            webApp: "discord"
-            onOpenRequested: screen => list.state.openWebApp("discord", screen)
-            onQuitRequested: list.state.quitWebApp("discord")
-        },
-        IslaApp {
-            name: "Telegram"
-            glyph: Theme.glyph.telegram
-            icon: "telegram"
-            shortcut: "Super+T"
-            description: "Chats and channels in the island"
-            keywords: ["chat", "messages", "channels"]
-            unread: list.state.telegramUnread
-            running: list.state.telegramRunning
-            webApp: "telegram"
-            onOpenRequested: screen => list.state.openWebApp("telegram", screen)
-            onQuitRequested: list.state.quitWebApp("telegram")
-        },
+    readonly property IslaChatApps chat: IslaChatApps {
+        state: list.state
+    }
+
+    // The chat apps first, then the island's own, in the hub's order.
+    readonly property var apps: Array.from(chat.apps).concat(Array.from(own))
+
+    readonly property list<QtObject> own: [
         IslaApp {
             name: "Spotify"
             glyph: Theme.glyph.spotify

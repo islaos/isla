@@ -3,7 +3,6 @@ import QtQuick
 import qs.control.parts
 import qs.control.states
 import qs.services.state
-import qs.ui
 
 // The head's key button opens it. HANDOFF "Field" with the password
 // field's show or hide button, the error state under it, and the buttons
@@ -41,7 +40,7 @@ Group {
     signal leave(int dir)
 
     function focusField() {
-        input.forceActiveFocus();
+        field.input.forceActiveFocus();
     }
 
     function activate(i) {
@@ -63,7 +62,7 @@ Group {
     // Keeps the typed key; an empty field does nothing (Enter on the form
     // as it opens must never touch the key kept). Only Remove key clears.
     function save() {
-        const key = input.text.trim();
+        const key = field.input.text.trim();
         if (key !== "")
             store(key);
     }
@@ -82,7 +81,7 @@ Group {
             form.saving = false;
             form.error = words;
             if (words === "") {
-                input.text = "";
+                field.input.text = "";
                 form.closed();
             }
         });
@@ -103,85 +102,10 @@ Group {
             width: parent.width - 24
             spacing: 0
 
-            Rectangle {
-                width: parent.width
-                height: 40
-                radius: 20
-                color: Theme.input
+            KeyField {
+                id: field
 
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: -2
-                    radius: 22
-                    color: "transparent"
-                    border.width: 2
-                    border.color: form.shownError !== "" ? Theme.danger : Theme.accent
-                    visible: input.activeFocus || form.shownError !== ""
-                }
-
-                Glyph {
-                    x: 16
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 16
-                    color: Theme.inkDim
-                    text: Theme.glyph.key
-                }
-
-                TextInput {
-                    id: input
-
-                    x: 40
-                    width: eye.x - 8 - x
-                    height: 30
-                    anchors.verticalCenter: parent.verticalCenter
-                    verticalAlignment: TextInput.AlignVCenter
-                    echoMode: form.showKey ? TextInput.Normal : TextInput.Password
-                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
-                    maximumLength: 128
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(14)
-                    color: form.shownError !== "" ? Theme.danger : Theme.ink
-                    selectionColor: Theme.accentTint2
-                    selectedTextColor: Theme.ink
-                    clip: true
-
-                    Accessible.name: "API key"
-                    Accessible.passwordEdit: !form.showKey
-
-                    Keys.onReturnPressed: form.save()
-                    Keys.onEnterPressed: form.save()
-                    Keys.onEscapePressed: form.closed()
-                    Keys.onTabPressed: form.leave(1)
-                    Keys.onBacktabPressed: form.leave(-1)
-                    Keys.onDownPressed: form.leave(1)
-                    Keys.onUpPressed: form.leave(-1)
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: input.text === ""
-                        text: form.service.keyed ? "A key is kept; type another to change it" : form.placeholder
-                        font: input.font
-                        color: Theme.inkFaint
-                        renderType: Theme.textRendering
-                    }
-                }
-
-                RoundButton {
-                    id: eye
-
-                    anchors.right: parent.right
-                    anchors.rightMargin: 4
-                    anchors.verticalCenter: parent.verticalCenter
-                    glyph: form.showKey ? Theme.glyph.eyeOff : Theme.glyph.eye
-                    label: form.showKey ? "Hide key" : "Show key"
-                    focused: form.focusKey === "eye"
-                    onClicked: form.showKey = !form.showKey
-                }
-
-                Ring {
-                    shown: form.focusKey === "field" && !input.activeFocus
-                    cornerRadius: 20
-                }
+                form: form
             }
 
             Item {
@@ -211,45 +135,9 @@ Group {
                 renderType: Theme.textRendering
             }
 
-            Item {
-                width: parent.width
-                height: 12 + 36
-
-                PillButton {
-                    anchors.left: parent.left
-                    anchors.bottom: parent.bottom
-                    visible: form.linkText !== ""
-                    text: form.linkText
-                    glyph: Theme.glyph.openInNew
-                    focused: form.focusKey === "link"
-                    onClicked: form.linkPressed()
-                }
-
-                Row {
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    spacing: 8
-
-                    PillButton {
-                        visible: form.service.keyed
-                        text: "Remove key"
-                        available: form.canSave
-                        focused: form.focusKey === "remove"
-                        onClicked: form.remove()
-                    }
-                    PillButton {
-                        text: "Cancel"
-                        focused: form.focusKey === "cancel"
-                        onClicked: form.closed()
-                    }
-                    PillButton {
-                        text: form.saving ? "Saving" : "Save"
-                        primary: true
-                        available: form.canSave && input.text.trim() !== ""
-                        focused: form.focusKey === "save"
-                        onClicked: form.save()
-                    }
-                }
+            KeyButtons {
+                form: form
+                inputText: field.input.text
             }
         }
     }

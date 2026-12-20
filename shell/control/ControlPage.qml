@@ -34,6 +34,13 @@ Item {
     readonly property real bodyHeight: embedded ? column.implicitHeight : Math.min(column.implicitHeight, view.maxBody)
 
     implicitHeight: embedded ? bodyHeight : 16 + head.implicitHeight + 12 + bodyHeight + 12
+    // The keys again, at `section`'s stop `at` (a field hands them back).
+    function backToKeys(section, at) {
+        view.keys.on = true;
+        view.keys.sectionName = section;
+        view.keys.index = at;
+        view.keys.forceActiveFocus();
+    }
 
     function scrollTop() {
         flick.contentY = 0;

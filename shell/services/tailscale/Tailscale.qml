@@ -12,34 +12,8 @@ import qs.services.core
 // (packages/isla-system/PROTOCOL.md, "Tailscale"). `present` comes from a
 // stat of tailscaled's socket at start and on resume, so the glance costs
 // nothing while nothing shows it.
-Singleton {
+TailscaleState {
     id: root
-
-    // tailscaled's socket exists: the glance is available.
-    property bool present: false
-    // "unknown" before the first event of a watch, then the helper's:
-    // running, stopped, starting, needsLogin, needsMachineAuth, otherUser,
-    // unavailable.
-    property string state: "unknown"
-    readonly property bool on: state === "running"
-    property string tailnet: ""
-    // This device: { name, ip }, or null.
-    property var device: null
-    // [{ id, name, os, ip, online, exitNode, exitNodeOption }], online first.
-    property var peers: []
-    // { id, name } or null.
-    property var exitNode: null
-    readonly property int online: peers.filter(p => p.online).length
-    readonly property var exitNodes: peers.filter(p => p.exitNodeOption)
-    // tailscaled lets this user change it (root or its operator), as the
-    // prefs say; a refused change sets it false too.
-    property bool operator: true
-    // What a change is doing ("running", "exitNode") until it answers.
-    property string busy: ""
-    // The last change's failure, in words ("" for none); "denied" changes
-    // show the operator hint instead.
-    property string error: ""
-    property bool denied: false
 
     // owner -> true; whether `tailscaleWatch` was sent.
     property var holders: ({})
@@ -106,50 +80,6 @@ Singleton {
         watching = false;
         present = false;
         state = "unknown";
-    }
-
-    function take(m) {
-        state = m.state;
-        if (m.state === "unavailable")
-            return;
-        tailnet = m.tailnet ?? "";
-        device = m.self ?? null;
-        peers = m.peers ?? [];
-        exitNode = m.exitNode ?? null;
-        operator = m.operator !== false;
-        if (operator)
-            denied = false;
-    }
-
-    function setRunning(running) {
-        change("running", {
-            running: running
-        });
-    }
-
-    // "" turns the exit node off.
-    function setExitNode(id) {
-        change("exitNode", {
-            exitNode: id
-        });
-    }
-
-    function change(what, args) {
-        if (busy !== "")
-            return;
-        busy = what;
-        error = "";
-        IslaSystem.request("tailscaleSet", args, (ok, code, message) => {
-            root.busy = "";
-            if (ok)
-                return;
-            if (code === "denied") {
-                root.denied = true;
-                root.operator = false;
-            } else {
-                root.error = code === "offline" ? "Tailscale is not running." : message !== "" ? "Tailscale refused: " + message : "Tailscale did not answer. Try again.";
-            }
-        });
     }
 
     Component.onCompleted: probe()

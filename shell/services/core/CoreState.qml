@@ -1,0 +1,30 @@
+// CoreState: the data and signals of a CoreProcess (its binary, restart counters, pending callbacks and queues); CoreProcess adds the process and the protocol.
+import QtQuick
+import Quickshell
+
+Scope {
+    id: core
+
+    required property string binary
+    // The helper's name in log lines.
+    property string name: "isla-files"
+
+    // Starts the process while true (and not failed).
+    property bool wanted: false
+    property bool available: false
+    property bool failed: false
+    property int restarts: 0
+    property int nextId: 1
+    property var pending: ({})
+    // Part handlers by request id, until its reply.
+    property var parts: ({})
+    property var queue: []
+    // Set by restartNow until the next process starts: lines still coming
+    // from the old one are dropped.
+    property bool stale: false
+    // Lines read and not yet handled, oldest first.
+    property var lines: []
+
+    signal event(var message)
+    signal stopped
+}

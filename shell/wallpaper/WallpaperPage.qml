@@ -51,14 +51,6 @@ ControlPage {
     onShownChanged: if (shown)
         Wallpaper.refresh()
 
-    // The keys again, at `section`'s stop `at` (the search hands them back).
-    function backToKeys(section, at) {
-        view.keys.on = true;
-        view.keys.sectionName = section;
-        view.keys.index = at;
-        view.keys.forceActiveFocus();
-    }
-
     WallpaperPicker {
         id: picker
 

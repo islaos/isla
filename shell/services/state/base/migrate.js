@@ -1,7 +1,7 @@
 // One-time rewrites of values older versions saved in state.json: the "noctalia" theme, now "palette", the community palette source, now its built-in, and a moving wallpaper's own Match the display, now the shader frame rate.
 .pragma library
 
-.import "../palette/palettes.js" as Palettes
+.import "../../palette/palettes.js" as Palettes
 
 // `raw` is the file as saved. Returns the rewritten object, or null when
 // nothing changes. The old `paletteCommunity` key goes with its source.

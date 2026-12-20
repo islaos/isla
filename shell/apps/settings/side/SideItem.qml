@@ -34,7 +34,7 @@ Item {
     HoverFill {
         radius: 8
         color: Theme.fill
-        on: item.current || mouse.hot && !mouse.pressed
+        on: !item.current && mouse.hot && !mouse.pressed
     }
     HoverFill {
         radius: 8
@@ -44,11 +44,11 @@ Item {
     }
 
     Glyph {
-        x: 12
+        x: 13
         anchors.verticalCenter: parent.verticalCenter
         width: 20
         size: 18
-        color: item.current ? Theme.ink : Theme.inkDim
+        color: item.current ? Theme.accent : Theme.inkDim
         text: item.glyph
     }
 
@@ -62,7 +62,7 @@ Item {
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: item.current ? Font.Bold : Font.Normal
-        color: item.current ? Theme.ink : Theme.inkDim
+        color: Theme.ink
         renderType: Theme.textRendering
     }
 

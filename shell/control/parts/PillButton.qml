@@ -18,6 +18,8 @@ Rectangle {
     // After the label (a pick list's chevron); same size and colour.
     property string trailing
     property bool small: false
+    // Keycaps after the label ("Super", "C"), each its own cap.
+    property var keys: []
     property bool primary: false
     property bool danger: false
     // No face until hover (the concept's quiet variant).
@@ -91,6 +93,37 @@ Rectangle {
             font.weight: Font.Bold
             color: button.danger ? Theme.inkOnDanger : button.primary ? Theme.inkOnAccent : Theme.ink
             renderType: Theme.textRendering
+        }
+        Row {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            Repeater {
+                model: button.keys
+
+                delegate: Rectangle {
+                    id: cap
+
+                    required property string modelData
+
+                    width: capLabel.implicitWidth + 14
+                    height: capLabel.implicitHeight + 6
+                    radius: 8
+                    color: Theme.chip
+
+                    Text {
+                        id: capLabel
+
+                        anchors.centerIn: parent
+                        text: cap.modelData
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fs(11)
+                        font.weight: Font.Bold
+                        color: Theme.inkDim
+                        renderType: Theme.textRendering
+                    }
+                }
+            }
         }
         Glyph {
             anchors.verticalCenter: parent.verticalCenter

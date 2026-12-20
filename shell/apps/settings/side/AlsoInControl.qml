@@ -16,5 +16,6 @@ PillButton {
     small: true
     glyph: Theme.glyph.tune
     text: "Control center"
+    keys: ["Super", "C"]
     onClicked: link.opened(section.control)
 }

@@ -24,16 +24,7 @@ Column {
     property string opened: ""
 
     readonly property var matches: Rules.matching(Games.library.games ?? [], query)
-    readonly property var rows: {
-        const out = [];
-        for (const game of matches.slice(0, 8)) {
-            out.push({ game: game, program: null });
-            if (game.appid === opened && game.exes.length > 1)
-                for (const program of game.exes)
-                    out.push({ game: game, program: program });
-        }
-        return out;
-    }
+    readonly property var rows: Rules.pickRows(matches, opened)
     readonly property int stops: 1 + rows.length
 
     signal added(var game, var program)
@@ -76,20 +67,6 @@ Column {
         if (game.exes.length === 1)
             return taken(game.exes[0]) ? "Already an exception" : Rules.programLine(game.exes[0].exe, game.exes[0].wine);
         return game.exes.length + " programs, pick one";
-    }
-
-    function emptyLine() {
-        if (Games.libraryState !== "ready")
-            return "";
-        if (Games.library.steam === false)
-            return "Steam isn't installed";
-        if ((Games.library.games ?? []).length === 0)
-            return "No games installed in Steam yet";
-        if (matches.length === 0)
-            return "No game matches " + query.trim();
-        if (matches.length > 8)
-            return "Showing 8 of " + matches.length + " games. Type to narrow them down.";
-        return Games.library.truncated ? "Only the first 2000 games are listed." : "";
     }
 
     width: parent ? parent.width : 0
@@ -147,6 +124,6 @@ Column {
 
     Hint {
         topPadding: 4
-        text: picker.emptyLine()
+        text: Rules.libraryLine(Games.libraryState, Games.library, picker.matches, picker.query)
     }
 }

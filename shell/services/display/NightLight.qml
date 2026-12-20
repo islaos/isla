@@ -3,10 +3,11 @@ pragma Singleton
 // Night light: on or off by hand or on a schedule (sunset to sunrise from Weather's place, or custom times), its warmth, and the screen easing to it through hyprsunset.
 import QtQuick
 import Quickshell
-import qs.services.core
 import qs.services.state
+import qs.services.display.night
 import qs.services.system
 import "schedule.js" as Schedule
+import "night/night-plan.js" as Plan
 
 // HANDOFF "Slice 5". Manual stays as set. A schedule decides by itself,
 // and a toggle against it holds until its next change (forced on in the
@@ -66,9 +67,7 @@ Singleton {
         if (schedule === "manual") {
             saved.manualOn = on;
         } else {
-            const p = plan(Clock.ms());
-            saved.forced = p.on === on ? "" : on ? "on" : "off";
-            saved.forcedUntil = p.on === on || !p.span ? 0 : p.on ? p.span[1] : p.span[0];
+            Plan.force(saved, plan(Clock.ms()), on);
         }
         saved.save();
         evaluate(2000);
@@ -128,6 +127,11 @@ Singleton {
     // Recomputes the state and the deadline, and eases the screen to it:
     // over `ms`, or (-1) over what is left of the 30 min since the
     // schedule's last change (2 s when that is past).
+    function arm(p, now) {
+        deadline = Plan.deadline(p, saved, now);
+        watch.arm(deadline - now);
+    }
+
     function evaluate(ms) {
         const now = Clock.ms();
         if (saved.forced !== "" && saved.forcedUntil > 0 && now >= saved.forcedUntil) {
@@ -135,60 +139,16 @@ Singleton {
             saved.save();
         }
         const p = schedule === "manual" ? null : plan(now);
-        if (p)
-            bound(p);
-        active = !p ? saved.manualOn : saved.forced !== "" ? saved.forced === "on" : p.on;
-        describe(p);
+        if (p && Plan.bound(saved, p))
+            saved.save();
+        active = Plan.isOn(p, saved);
+        const d = Plan.describe(p, schedule, active, saved, now, plan);
+        until = d.until;
+        nextOn = d.nextOn;
+        night = d.night;
         arm(p, now);
         const left = p && p.changed && ms < 0 ? p.changed.at + 1800000 - now : 0;
         backend.go(active ? warmth : coolest, IslaState.reducedMotion ? 0 : ms >= 0 ? ms : Math.max(left, 2000));
-    }
-
-    // A toggle made while the schedule had no span (no place yet, a polar
-    // day or night) was forced with no end: once the plan has a span it
-    // ends at the plan's next change, or drops if the plan agrees.
-    function bound(p) {
-        if (saved.forced === "" || saved.forcedUntil > 0 || !p.span)
-            return;
-        if (p.on === (saved.forced === "on"))
-            saved.forced = "";
-        else
-            saved.forcedUntil = p.on ? p.span[1] : p.span[0];
-        saved.save();
-    }
-
-    // `until`, `nextOn` and `night` for the plan `p` (null: Manual). A
-    // forced state reads the plan from where it ends.
-    function describe(p) {
-        until = 0;
-        nextOn = 0;
-        night = schedule === "sun" && p && p.span ? p.span : null;
-        if (!p)
-            return;
-        const after = saved.forced !== "" && saved.forcedUntil > 0 ? plan(saved.forcedUntil) : p;
-        if (!after.span)
-            return;
-        // A polar night's span runs to the end of the days planned: no
-        // "until" then, just "On".
-        if (active)
-            until = after.on ? (after.span[1] - Clock.ms() < 86400000 ? after.span[1] : 0) : saved.forcedUntil;
-        else
-            nextOn = after.on ? saved.forcedUntil : after.span[0];
-    }
-
-    // The deadline: the forced state's end or the plan's next change; a
-    // schedule with no change in sight (a polar day or night, no place)
-    // looks again at the next midnight.
-    function arm(p, now) {
-        const marks = [saved.forced !== "" ? saved.forcedUntil : 0, p && p.span ? (p.on ? p.span[1] : p.span[0]) : 0].filter(t => t > now);
-        if (p && marks.length === 0) {
-            const d = new Date(now);
-            d.setHours(24, 0, 0, 0);
-            marks.push(d.getTime());
-        }
-        deadline = marks.length > 0 ? Math.min(...marks) : 0;
-        wake.interval = Math.max(1, Math.min(2147483000, deadline - now));
-        wake.running = deadline > 0;
     }
 
     Hyprsunset {
@@ -202,43 +162,9 @@ Singleton {
         onReady: root.evaluate(-1)
     }
 
-    Timer {
-        id: wake
+    NightWatch {
+        id: watch
 
-        onTriggered: root.evaluate(-1)
-    }
-
-    Connections {
-        target: Clock
-
-        function onMinuteChanged() {
-            if (root.deadline > 0 && Clock.ms() >= root.deadline)
-                root.evaluate(-1);
-        }
-        function onOffsetChanged() {
-            root.evaluate(-1);
-        }
-    }
-
-    Connections {
-        target: IslaSystem
-
-        function onResumed() {
-            if (root.deadline > 0 && Clock.ms() >= root.deadline)
-                root.evaluate(-1);
-        }
-    }
-
-    Connections {
-        target: Weather
-
-        // Weather sets the latitude, then the longitude: a half-set place
-        // plans nothing (schedule.js), the second change plans for real.
-        function onLatitudeChanged() {
-            root.placeMoved();
-        }
-        function onLongitudeChanged() {
-            root.placeMoved();
-        }
+        session: root
     }
 }

@@ -3,6 +3,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "core-lines.js" as Lines
 
 // One helper process (packages/isla-files or packages/isla-calendar,
 // their PROTOCOL.md). `request` sends a command and routes its reply to
@@ -17,31 +18,8 @@ import Quickshell.Io
 // stopped"), `stopped` fires and the process restarts, up to five times
 // in a row, after which (or if it never gets ready within 3 s) `failed`
 // is set.
-Scope {
+CoreState {
     id: core
-
-    required property string binary
-    // The helper's name in log lines.
-    property string name: "isla-files"
-
-    // Starts the process while true (and not failed).
-    property bool wanted: false
-    property bool available: false
-    property bool failed: false
-    property int restarts: 0
-    property int nextId: 1
-    property var pending: ({})
-    // Part handlers by request id, until its reply.
-    property var parts: ({})
-    property var queue: []
-    // Set by restartNow until the next process starts: lines still coming
-    // from the old one are dropped.
-    property bool stale: false
-    // Lines read and not yet handled, oldest first.
-    property var lines: []
-
-    signal event(var message)
-    signal stopped
 
     function request(cmd, args, callback, onPart) {
         wanted = true;
@@ -86,58 +64,20 @@ Scope {
     // empties the queue. A handler that throws costs its own line only:
     // the queue and a stop's cleanup go on.
     function handleQueued(all) {
-        const start = Date.now();
-        while (lines.length > 0) {
-            try {
-                handleLine(lines.shift());
-            } catch (e) {
-                console.warn(core.name + ": a reply's handler failed:", e);
-            }
-            if (!all && Date.now() - start >= 1)
-                break;
-        }
+        Lines.drain(core, all);
         if (lines.length > 0)
             handler.start();
     }
 
     function handleLine(line) {
-        let message;
-        try {
-            message = JSON.parse(line);
-        } catch (e) {
-            console.warn(core.name + ": bad line", line);
-            return;
-        }
-        if (message.event !== undefined) {
-            event(message);
-            return;
-        }
-        if (message.part !== undefined) {
-            const take = parts[message.id];
-            if (take)
-                take(message.part);
-            return;
-        }
-        delete parts[message.id];
-        const callback = pending[message.id];
-        if (callback) {
-            delete pending[message.id];
-            callback(message.ok, message.ok ? message.result : message.error, message.message ?? "");
-        } else if (!message.ok) {
-            console.warn(core.name + ":", message.error, message.message ?? "");
-        }
+        Lines.handle(core, line);
     }
 
     function handleStop() {
         // What the process said before it went still counts.
         handleQueued(true);
         available = false;
-        // Every request in flight is lost with the process.
-        const lost = pending;
-        pending = {};
-        parts = {};
-        for (const id in lost)
-            lost[id](false, core.name + " stopped", "");
+        Lines.lose(core);
         stopped();
         if (wanted && !failed) {
             restarts++;

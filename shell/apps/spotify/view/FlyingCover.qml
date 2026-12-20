@@ -94,40 +94,15 @@ Item {
         epsilon: 0.05
     }
 
-    // The art at 72, scaled to the spring's size.
-    Item {
-        id: art
-
-        objectName: "flyingCoverArt"
-
-        x: sx.value
-        y: sy.value
-        width: cover.base
-        height: cover.base
+    FlyingArt {
+        sx: sx.value
+        sy: sy.value
+        size: ss.value
+        radius: sr.value
+        base: cover.base
+        artKey: cover.artKey
         visible: cover.opacity > 0.01
-        transform: Scale {
-            xScale: Math.max(0.01, ss.value) / cover.base
-            yScale: Math.max(0.01, ss.value) / cover.base
-        }
-
-        RectangularShadow {
-            anchors.fill: parent
-            radius: sr.value * cover.base / Math.max(1, ss.value)
-            blur: 18
-            offset.y: 6
-            color: Theme.shadow
-        }
-
-        CoverLayers {
-            anchors.fill: parent
-            key: cover.artKey
-            radius: sr.value * cover.base / Math.max(1, ss.value)
-            opacity: 1 - 0.3 * cover.grey
-            layer.enabled: cover.grey > 0.001
-            layer.effect: MultiEffect {
-                saturation: -cover.grey
-            }
-        }
+        grey: cover.grey
     }
 
     // Unscaled frame for the pointer, the hover hairline and the focus ring.

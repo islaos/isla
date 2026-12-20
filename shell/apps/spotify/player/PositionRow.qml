@@ -6,6 +6,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.apps.spotify.view.hints
 import qs.services.state
+import qs.apps.spotify.player.scrub
 
 // 540 x 20: elapsed (40), the scrubber (452), the time left (40), 4 apart.
 // While dragging, the labels show the release point in ink and

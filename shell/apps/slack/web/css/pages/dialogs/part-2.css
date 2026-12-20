@@ -1,0 +1,134 @@
+/* dialogs: part 2. */
+
+html.isla-client .p-prefs_dialog__panel .c-fieldset .c-fieldset > .c-legend {
+  position: static !important;
+}
+
+html.isla-client .p-prefs_dialog__panel .c-label--inline {
+  min-height: 40px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  font-size: 14px !important;
+}
+
+html.isla-client .p-prefs_dialog__panel :is([class*="text__"], .c-label__text, p) {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-prefs_dialog__panel .c-label--inline .c-label__text {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+/* --- Create channel, invite --------------------------------------------------
+ * Fields span the modal's 24px padding (Slack insets its sections 28 more)
+ * and are the 36px pill even when Slack asks for its large size; the
+ * character count sits inside the pill at the right, 12px faint, without
+ * Slack's black box; the hints 12.5px dim under the fields. */
+
+html.isla-client .c-sk-modal .c-sk-modal_content_section {
+  padding: 0 !important;
+}
+
+/* A field's label 18 tall, 6 above its field (mock: label 68, field 92). */
+html.isla-client .c-sk-modal .c-sk-modal_content_section .c-label {
+  display: block !important;
+  margin-top: -2px !important;
+  line-height: 18px !important;
+}
+
+html.isla-client .c-sk-modal .c-sk-modal_content_section .c-label > .c-label__text {
+  display: block !important;
+  margin-bottom: 6px !important;
+  padding: 0 !important;
+  line-height: 18px !important;
+}
+
+html.isla-client .c-sk-modal :is(.c-input_text--large, .c-select_input--large) {
+  height: 36px !important;
+  min-height: 36px !important;
+  border-radius: 18px !important;
+  font-size: 14px !important;
+}
+
+html.isla-client .c-sk-modal .c-input_character_count__characters-remaining {
+  height: 36px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client .c-sk-modal :is(.c-label__text, .c-input_label) {
+  color: var(--isla-ink) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .c-sk-modal :is(.c-label__hint, .c-input_hint, .c-input_text__hint) {
+  margin-top: 6px !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 12.5px !important;
+}
+
+/* The visibility radios of create channel: an inset group of rows. */
+html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-raised) !important;
+}
+
+html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) .c-label {
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border-radius: var(--isla-r-item) !important;
+}
+
+html.isla-client .p-create_channel_modal .c-fieldset:has(.c-input_radio) .c-label:hover {
+  background: rgba(var(--isla-ink-rgb), 0.07) !important;
+}
+
+/* The invite's To field: a wrapping box of tokens on the field color
+ * (Slack's classes there are hashed: data-qa hooks). */
+html.isla-client .c-sk-modal :is(.c-multi_select_input, [data-qa="multi_select_input"]) {
+  min-height: 36px !important;
+  padding: 4px 32px 4px 12px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-sk-modal :is(.c-multi_select_input, [data-qa="multi_select_input"]):focus-within {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
+}
+
+html.isla-client .c-sk-modal :is(.c-token, [data-qa="multi_select_input"] [data-qa^="token"]) {
+  height: 26px !important;
+  min-height: 26px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
+  font-size: 13px !important;
+}
+
+/* Texty fields in modals (the invite reason, channel search): Slack's
+ * square c-basic_container becomes the field pill on the raised color. */
+html.isla-client .c-sk-modal .c-basic_container:has(.c-texty_input_unstyled) {
+  min-height: 36px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: var(--isla-raised) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .c-sk-modal .c-basic_container:has(.c-texty_input_unstyled):focus-within {
+  box-shadow: inset 0 0 0 1px rgba(var(--isla-accent-rgb), 0.65) !important;
+}

@@ -1,0 +1,135 @@
+/* Dialogs: preferences, create channel, invite people and the confirmations as one raised surface. */
+
+/* --- Preferences -----------------------------------------------------------
+ * 800 wide, the viewport's height minus 112; a 220px nav column of pill
+ * rows (40 tall, radius 12, glyph column dim, active the selected step) beside the
+ * pane, where each fieldset is an inset group with its legend as the
+ * 13/700 title above it. Slack's rules between sections go. */
+
+html.isla-client .p-prefs_dialog__modal {
+  height: calc(100vh - 112px) !important;
+  max-height: none !important;
+}
+
+html.isla-client .p-prefs_dialog__layout {
+  gap: 16px !important;
+  min-height: 0 !important;
+  padding: 0 0 0 12px !important;
+  border: 0 !important;
+}
+
+/* The title bar alone (51) plus 3: the nav's first row lands at 60. */
+html.isla-client .p-prefs_dialog__modal .c-sk-modal_header {
+  height: 54px !important;
+  min-height: 0 !important;
+}
+
+/* The tab container holds both the nav and the pane, side by side. */
+html.isla-client .p-prefs_dialog__tabs {
+  flex: 1 !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-prefs_dialog__menu {
+  flex: none !important;
+  gap: 2px !important;
+  width: 220px !important;
+  margin: 0 !important;
+  padding: 4px 0 16px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab {
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 10px 0 8px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab .c-tabs__tab_icon--left {
+  display: grid !important;
+  place-items: center !important;
+  width: 20px !important;
+  margin: 0 !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab:active {
+  background: var(--isla-fill-press) !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active,
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active:hover {
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-prefs_dialog__menu .c-tabs__tab--active .c-tabs__tab_icon--left {
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-prefs_dialog__panel {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 0 24px 24px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+}
+
+/* The pane repeats the nav's name as a heading; the nav already says it. */
+html.isla-client .p-prefs_dialog__panel [data-qa="prefs_section_container"] > div:first-child:has(> h2:only-child) {
+  display: none !important;
+}
+
+html.isla-client .p-prefs_dialog__panel hr {
+  display: none !important;
+}
+
+html.isla-client .p-prefs_dialog__panel .c-fieldset {
+  position: relative !important;
+  margin: 36px 0 0 !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-raised) !important;
+}
+
+html.isla-client .p-prefs_dialog__panel .c-fieldset .c-fieldset {
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-prefs_dialog__panel .c-fieldset > .c-legend {
+  position: absolute !important;
+  top: -28px !important;
+  left: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--isla-ink) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}

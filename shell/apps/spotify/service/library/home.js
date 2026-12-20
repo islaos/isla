@@ -1,6 +1,8 @@
 // The Home page (recent contexts, top songs, top artists, playlists) and the player's resume rows.
 .pragma library
-.import "../rows.js" as Rows
+.import "../rows/base.js" as Base
+.import "../rows/items.js" as Items
+.import "../rows/layout.js" as Layout
 .import "contexts.js" as Contexts
 .import "join.js" as Join
 
@@ -14,7 +16,7 @@ function likedTotal(answer) {
 // The items of an answer, or none when it failed (a 403 without the
 // user-top-read scope hides its section like any error).
 function itemsOf(answer, n) {
-    return answer.ok ? Rows.itemsOf(answer.body).slice(0, n) : [];
+    return answer.ok ? Base.itemsOf(answer.body).slice(0, n) : [];
 }
 
 function topSongs(answer) {
@@ -22,21 +24,21 @@ function topSongs(answer) {
     const uris = list.map(t => t.uri);
     if (list.length === 0)
         return [];
-    return [Rows.header("Your top songs this month", "only you see this"), ...list.map((t, i) => Rows.trackRow(t, Rows.listPlay(uris, i)))];
+    return [Layout.header("Your top songs this month", "only you see this"), ...list.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i)))];
 }
 
 function homeRows(env, res, contexts) {
     const total = likedTotal(res.liked);
     const rows = [];
     if (contexts.length > 0)
-        rows.push(Rows.header("Jump back in"), Rows.cards("c:jump", contexts.map(info => Contexts.card(info, total, env.me))));
+        rows.push(Layout.header("Jump back in"), Layout.cards("c:jump", contexts.map(info => Contexts.card(info, total, env.me))));
     rows.push(...topSongs(res.top));
     const artists = itemsOf(res.artists, 5);
     if (artists.length > 0)
-        rows.push(Rows.header("Your artists"), Rows.cards("c:artists", artists.map(Rows.artistCard)));
+        rows.push(Layout.header("Your artists"), Layout.cards("c:artists", artists.map(Layout.artistCard)));
     const lists = itemsOf(res.playlists, 4);
     if (lists.length > 0)
-        rows.push(Rows.header("Your playlists"), ...lists.map(p => Rows.playlistRow(p, env.me)));
+        rows.push(Layout.header("Your playlists"), ...lists.map(p => Items.playlistRow(p, env.me)));
     return rows;
 }
 

@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 // The reader: the action bar, the conversation (subject, messages, older ones folded), Reply buttons at its end and the reply composer docked under it.
 import QtQuick
-import QtWebEngine
 import qs.apps.mail
 import qs.apps.mail.view.compose
 import qs.apps.mail.view.kit
+import qs.apps.mail.view.reader.message
 import qs.services.state
 import qs.services.system
 import qs.ui.scroll
@@ -29,49 +29,19 @@ Item {
         return map;
     }
     readonly property string kind: loaded ? "thread" : MailStore.threadLoading ? "loading" : "failed"
-    // Message id: open. Set once per conversation (the last and the unread ones), then by clicks.
-    property var expanded: ({})
-    property string expandedFor: ""
-    // An off-the-record web profile for HTML bodies, made with the first
-    // one; kept in a closure, so the bindings that ask for it never depend
-    // on (and loop through) a property it writes.
-    readonly property var webProfile: {
-        let made = null;
-        return () => {
-            if (made === null)
-                made = (prototype.createObject(reader) as WebEngineProfilePrototype).instance();
-            return made;
-        };
-    }
+    // Which messages are open (ReaderExpansion).
+    readonly property var expanded: opening.open
+    // An off-the-record web profile for HTML bodies (ReaderProfile).
+    readonly property var webProfile: profiles.get
 
     signal noticed(string text)
 
-    function resetExpanded() {
-        if (!loaded || expandedFor === loaded.thread.id)
-            return;
-        const map = {};
-        const list = loaded.messages || [];
-        list.forEach((m, i) => map[m.id] = i === list.length - 1 || !!m.unread);
-        expanded = map;
-        expandedFor = loaded.thread.id;
-        flick.contentY = 0;
-    }
-
-    function toggle(id) {
-        const map = Object.assign({}, expanded);
-        map[id] = !map[id];
-        expanded = map;
-    }
-
     function copySelection() {
-        for (let i = 0; i < messageList.count; i++) {
-            const it = messageList.itemAt(i) as MessageItem;
-            if (it)
-                it.copy();
-        }
+        messageList.copySelection();
     }
 
-    onLoadedChanged: resetExpanded()
+    onLoadedChanged: if (opening.reset(loaded))
+        flick.contentY = 0
     onMessagesChanged: Sync.sync(rows, messages.map(m => m.id))
 
     ListModel {
@@ -87,11 +57,12 @@ Item {
         }
     }
 
-    Component {
-        id: prototype
+    ReaderExpansion {
+        id: opening
+    }
 
-        // No storage name: off the record, nothing written to disk.
-        WebEngineProfilePrototype {}
+    ReaderProfile {
+        id: profiles
     }
 
     ActionBar {
@@ -126,59 +97,22 @@ Item {
                 thread: reader.loaded ? reader.loaded.thread : ({})
                 count: reader.messages.length
             }
-            Column {
+            MessageList {
+                id: messageList
+
                 width: column.width
-
-                Repeater {
-                    id: messageList
-
-                    model: rows
-
-                    MessageItem {
-                        required property string tid
-
-                        width: column.width
-                        message: reader.byId[tid] || ({
-                                id: tid
-                            })
-                        now: Clock.now
-                        expanded: !!reader.expanded[tid]
-                        imagesShown: reader.mail.imagesFor === reader.mail.openId
-                        flick: flick
-                        profile: reader.webProfile
-                        onToggled: reader.toggle(tid)
-                        onImagesWanted: {
-                            reader.mail.imagesFor = reader.mail.openId;
-                            MailStore.showImages();
-                        }
-                        onLinkOpened: url => reader.mail.openLink(url)
-                        onNoticed: text => reader.noticed(text)
-                    }
-                }
+                mail: reader.mail
+                rows: rows
+                byId: reader.byId
+                expanded: reader.expanded
+                flick: flick
+                profile: reader.webProfile
+                onToggled: id => opening.toggle(id)
+                onNoticed: text => reader.noticed(text)
             }
-            Row {
+            ReplyButtons {
                 visible: !reader.mail.draft
-                spacing: 8
-                topPadding: 4
-
-                PillButton {
-                    glyph: G.reply
-                    text: "Reply"
-                    key: "R"
-                    onClicked: reader.mail.reply("reply")
-                }
-                PillButton {
-                    glyph: G.replyAll
-                    text: "Reply all"
-                    key: "A"
-                    onClicked: reader.mail.reply("replyAll")
-                }
-                PillButton {
-                    glyph: G.forward
-                    text: "Forward"
-                    key: "F"
-                    onClicked: reader.mail.reply("forward")
-                }
+                mail: reader.mail
             }
         }
 
@@ -208,20 +142,11 @@ Item {
         rowHeight: 76
     }
 
-    EmptyState {
+    ReaderFailed {
         anchors.top: bar.bottom
         anchors.bottom: parent.bottom
         width: parent.width
         visible: reader.kind === "failed"
-        warn: true
-        glyph: G.alert
-        title: "Couldn't open this conversation"
-        text: "It may have moved, or Gmail didn't answer."
-        action: "Try again"
-        onActivated: {
-            const id = reader.mail.openId;
-            reader.mail.openId = "";
-            reader.mail.open(id);
-        }
+        mail: reader.mail
     }
 }

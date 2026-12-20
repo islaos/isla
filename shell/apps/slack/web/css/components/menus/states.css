@@ -1,0 +1,77 @@
+/* --- States ----------------------------------------------------------- */
+
+html.isla-client .c-menu .c-menu_item__button--danger {
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover) {
+  background: var(--isla-selected) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:active {
+  background: color-mix(in srgb, var(--isla-selected) 88%, var(--isla-ink)) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button--danger:is(.c-menu_item__button--highlighted, :hover, :active) {
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.c-menu_item__shortcut, .c-menu_item__submenu-indicator, .c-menu_item__description, .p-ia4_create_menu__item__label__subtitle) {
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) .p-ia4_create_menu__item__label__title {
+  color: var(--isla-ink) !important;
+}
+
+/* Icon tiles (the switcher's Add a workspace, the More menu's rows) melt
+ * into the lit row: no fill of their own, the glyph in ink, and no ring
+ * Slack draws around the lit row's tile. */
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--highlighted, :hover, :active) :is(.p-add_team_label__icon, .p-more_menu_icon) {
+  background: transparent !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-team_switcher_menu .c-menu_item__li--highlighted :is(.p-add_team_label, .p-account_switcher__row_tile_and_unreads)::before {
+  display: none !important;
+}
+
+html.isla-client .c-menu .c-menu_item__button:is(.c-menu_item__button--disabled, [aria-disabled="true"], :disabled) {
+  background: transparent !important;
+  color: var(--isla-ink) !important;
+  opacity: 0.4;
+}
+
+/* The workspace menu's "Open the Slack app" logo sits on a white disc:
+ * the menu's fill instead, so it is no white spot in Dark. */
+html.isla-client .p-ia__main_menu__open_native_app_icon {
+  background: var(--isla-fill-hover) !important;
+}
+
+/* --- Separators and headers ----------------------------------------- */
+
+html.isla-client .c-menu .c-menu_separator__li {
+  height: 9px;
+  padding: 4px 8px !important;
+  box-sizing: border-box;
+}
+
+html.isla-client .c-menu .c-menu_separator__separator {
+  height: 1px !important;
+  margin: 0 !important;
+  background: var(--isla-line) !important;
+}
+
+html.isla-client .c-menu .c-menu_item__header {
+  display: flex !important;
+  align-items: flex-end;
+  min-height: 24px;
+  height: auto !important;
+  padding: 0 10px 4px !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 14px !important;
+}

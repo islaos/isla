@@ -30,7 +30,7 @@ WebApp {
     // In cascade order: the palette and YouTube's shared colors, the
     // controls, the frame, browsing, the player bar, the now playing
     // page, menus, then Demo mode's blur last.
-    styles: ["css/palette.css", "css/system.css", "css/controls.css", "css/frame.css", "css/browse.css", "css/player-bar.css", "css/now-playing.css", "css/menus.css", "css/demo.css"]
+    styles: ["css/palette/root.css", "css/palette/tokens.css", "css/palette/text.css", "css/system.css", "css/controls.css", "css/frame/bars.css", "css/frame/guide.css", "css/browse/shelves.css", "css/browse/rows.css", "css/browse/chips-and-headers.css", "css/player-bar/track.css", "css/player-bar/transport.css", "css/player-bar/scrubber-and-actions.css", "css/now-playing/stage.css", "css/now-playing/side-panel.css", "css/menus.css", "css/demo.css"]
     // The store first: audio-only, the cover, its media artwork and the
     // tabs read it.
     scripts: ["js/core.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/no-leave-prompt.js", "js/store.js", "js/audio-only.js", "js/cover.js", "js/media-art.js", "js/tabs.js", "js/start.js"]

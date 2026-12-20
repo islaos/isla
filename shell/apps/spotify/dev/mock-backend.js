@@ -1,9 +1,9 @@
 // In-memory stand-in for api.spotify.com, used when ISLA_SPOTIFY_MOCK=1.
 .pragma library
 .import "mock/responses.js" as Responses
-.import "mock/player-state.js" as State
-.import "mock/player-routes.js" as PlayerRoutes
-.import "mock/catalog-routes.js" as CatalogRoutes
+.import "mock/state/player-state.js" as State
+.import "mock/routes/player-routes.js" as PlayerRoutes
+.import "mock/routes/catalog-routes.js" as CatalogRoutes
 
 // An in-memory stand-in for api.spotify.com, used when ISLA_SPOTIFY_MOCK=1
 // or by the dev harness. It answers the same paths with the same JSON shapes
@@ -11,7 +11,7 @@
 // service's normalizers and the views run exactly as they would live. Its
 // catalog is the design mock's (mock/catalog.js), covers in mock/covers/.
 //
-// setScenario(name) picks the account situation (mock/player-state.js lists
+// setScenario(name) picks the account situation (mock/state/player-state.js lists
 // the names and the store fields); setScenario('{"field": value}') merges
 // store fields, which is what the dev IPC's `spotifydev set` does.
 // setLibrary("large") swaps in the generated library of mock/large.js.

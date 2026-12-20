@@ -48,7 +48,7 @@ QtObject {
     function back() {
         const s = mail;
         if (s.draft && !typing && s.draft.text === "") {
-            s.discard();
+            s.replies.discard();
             return;
         }
         if (typing) {
@@ -60,7 +60,7 @@ QtObject {
             return;
         }
         if (s.beforeSearch) {
-            s.search("");
+            s.triage.search("");
             return;
         }
         closeWanted();
@@ -78,7 +78,7 @@ QtObject {
         const box = boxes[key];
         if (!box)
             return false;
-        mail.goBox(box, box === "inbox" ? "primary" : "");
+        mail.triage.goBox(box, box === "inbox" ? "primary" : "");
         return true;
     }
 
@@ -93,15 +93,15 @@ QtObject {
         a[Qt.Key_Return] = () => s.openCursor();
         a[Qt.Key_Enter] = () => s.openCursor();
         a[Qt.Key_O] = () => s.openCursor();
-        a[Qt.Key_U] = shift ? () => s.markUnread() : () => s.closeReader();
-        a[Qt.Key_E] = () => s.remove("archive");
-        a[Qt.Key_NumberSign] = () => s.remove("trash");
-        a[Qt.Key_Delete] = () => s.remove("trash");
-        a[Qt.Key_Exclam] = () => s.remove("spam");
-        a[Qt.Key_S] = () => s.toggleStar();
-        a[Qt.Key_R] = () => s.reply("reply");
-        a[Qt.Key_A] = () => s.reply("replyAll");
-        a[Qt.Key_F] = () => s.reply("forward");
+        a[Qt.Key_U] = shift ? () => s.triage.markUnread() : () => s.closeReader();
+        a[Qt.Key_E] = () => s.triage.remove("archive");
+        a[Qt.Key_NumberSign] = () => s.triage.remove("trash");
+        a[Qt.Key_Delete] = () => s.triage.remove("trash");
+        a[Qt.Key_Exclam] = () => s.triage.remove("spam");
+        a[Qt.Key_S] = () => s.triage.toggleStar();
+        a[Qt.Key_R] = () => s.replies.reply("reply");
+        a[Qt.Key_A] = () => s.replies.reply("replyAll");
+        a[Qt.Key_F] = () => s.replies.reply("forward");
         a[Qt.Key_Slash] = () => s.searchFocusRequested();
         a[Qt.Key_Z] = () => {
             if (keys.undo)

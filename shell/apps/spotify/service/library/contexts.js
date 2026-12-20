@@ -1,6 +1,7 @@
 // Recently played contexts (album, playlist, artist, show, liked) resolved to titles and art, cached by uri.
 .pragma library
-.import "../rows.js" as Rows
+.import "../rows/base.js" as Base
+.import "../rows/items.js" as Items
 .import "join.js" as Join
 
 const PATHS = { album: "/albums/", playlist: "/playlists/", artist: "/artists/", show: "/shows/" };
@@ -26,8 +27,8 @@ function infoOf(kind, body, uri) {
         uri: uri,
         id: body.id || idOf(uri),
         title: body.name || "",
-        image: Rows.bigImage(body.images),
-        artists: Rows.names(body.artists),
+        image: Base.bigImage(body.images),
+        artists: Base.names(body.artists),
         publisher: body.publisher || "",
         owner: body.owner || null,
         collaborative: !!body.collaborative
@@ -84,7 +85,7 @@ function recent(env, answer, n, cb) {
 
 function subtitleOf(info, likedTotal) {
     if (info.kind === "liked")
-        return likedTotal === null ? "Playlist" : Rows.count(likedTotal, "song");
+        return likedTotal === null ? "Playlist" : Base.count(likedTotal, "song");
     return { album: info.artists, playlist: "Playlist", artist: "Artist", show: "Podcast" }[info.kind];
 }
 
@@ -93,7 +94,7 @@ function openOf(info, me) {
         return null;
     const open = { kind: info.kind, id: info.id, uri: info.uri, title: info.title, image: info.image };
     if (info.kind === "playlist") {
-        const readable = Rows.playlistReadable({ owner: info.owner, collaborative: info.collaborative }, me);
+        const readable = Items.playlistReadable({ owner: info.owner, collaborative: info.collaborative }, me);
         if (readable !== null)
             open.readable = readable;
     }

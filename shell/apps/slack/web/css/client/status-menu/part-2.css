@@ -1,0 +1,31 @@
+/* status-menu: part 2. */
+
+.c-menu_item__button .isla-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(var(--isla-ink-rgb), 0.75);
+  transition:
+    transform var(--isla-t-toggle) ease,
+    background var(--isla-t-toggle) ease;
+}
+
+.c-menu_item__button[aria-checked="true"] .isla-switch {
+  background: var(--isla-accent);
+}
+
+.c-menu_item__button[aria-checked="true"] .isla-switch::after {
+  transform: translateX(14px);
+  background: var(--isla-ink-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-menu_item__button .isla-switch,
+  .c-menu_item__button .isla-switch::after {
+    transition: none;
+  }
+}

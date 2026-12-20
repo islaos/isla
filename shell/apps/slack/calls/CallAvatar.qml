@@ -38,84 +38,17 @@ Item {
     implicitWidth: size
     implicitHeight: size
 
-    Repeater {
-        model: avatar.halos
-
-        delegate: Rectangle {
-            id: halo
-
-            required property int index
-            // Each halo half a loop behind the last.
-            readonly property int lead: index % 2 === 1 ? 800 : 0
-
-            anchors.centerIn: parent
-            width: avatar.size + 2 * (avatar.haloInset + 2)
-            height: width
-            radius: width / 2
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.successFill
-
-            WaveLoop {
-                target: halo
-                prop: "scale"
-                keys: [1, 1.45]
-                durations: [1600]
-                easings: [Easing.OutCubic]
-                offset: halo.lead
-                rest: 1
-                running: avatar.visible
-            }
-            WaveLoop {
-                target: halo
-                prop: "opacity"
-                keys: [0.75, 0]
-                durations: [1600]
-                easings: [Easing.OutCubic]
-                offset: halo.lead
-                rest: 0.75
-                running: avatar.visible
-            }
-        }
+    AvatarHalos {
+        count: avatar.halos
+        size: avatar.size
+        inset: avatar.haloInset
+        running: avatar.visible
     }
 
-    Rectangle {
-        id: speakRing
-
-        anchors.fill: parent
+    SpeakRing {
         visible: avatar.ring
-        // Qt clamps a radius to half the smaller side: a circle at any size.
-        radius: 1000
-        color: "transparent"
-        border.color: Theme.successFill
-    }
-
-    // The speaking ring swells a pixel out and to 0.6 alpha, 1.1 s each way.
-    WaveLoop {
-        target: speakRing
-        prop: "anchors.margins"
-        keys: [-(avatar.gap + avatar.ringWidth), -(avatar.gap + avatar.ringWidth + 1), -(avatar.gap + avatar.ringWidth)]
-        durations: [1100, 1100]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: -(avatar.gap + avatar.ringWidth)
-        running: avatar.breathingNow
-    }
-    WaveLoop {
-        target: speakRing
-        prop: "border.width"
-        keys: [avatar.ringWidth, avatar.ringWidth + 1, avatar.ringWidth]
-        durations: [1100, 1100]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: avatar.ringWidth
-        running: avatar.breathingNow
-    }
-    WaveLoop {
-        target: speakRing
-        prop: "opacity"
-        keys: [1, 0.6, 1]
-        durations: [1100, 1100]
-        easings: [Easing.InOutSine, Easing.InOutSine]
-        rest: 1
+        gap: avatar.gap
+        line: avatar.ringWidth
         running: avatar.breathingNow
     }
 
@@ -178,28 +111,10 @@ Item {
         }
     }
 
-    Rectangle {
+    MutedBadge {
         visible: avatar.muted
         x: avatar.size - width + 5
         y: avatar.size - height + 5
-        width: 20
-        height: 20
-        radius: 10
-        color: avatar.cutout
-
-        Rectangle {
-            anchors.centerIn: parent
-            width: 16
-            height: 16
-            radius: 8
-            color: Theme.danger
-
-            Glyph {
-                anchors.centerIn: parent
-                size: 10
-                color: Theme.inkOnDanger
-                text: CallStyle.microphoneOff
-            }
-        }
+        cutout: avatar.cutout
     }
 }

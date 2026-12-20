@@ -6,6 +6,7 @@ import qs.apps.spotify.browse.nav
 import qs.apps.spotify.browse.results
 import qs.ui
 import "nav/pages.js" as Pages
+import qs.apps.spotify.browse.bar
 
 // The field (52), the bar (34) and the 564 x 288 list pane at (8, 92); the
 // Browser owns the state and the pages, this only draws them and hands

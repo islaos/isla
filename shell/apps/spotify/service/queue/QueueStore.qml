@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.apps.spotify.service
+import "queue-entry.js" as Entries
+import qs.apps.spotify.service.playback
 
 // The Web API queue is add-only (POST /me/player/queue: no remove, no
 // reorder), so Isla keeps the songs you queue itself and hands Spotify only
@@ -32,15 +34,7 @@ Scope {
 
     function entry(row) {
         _serial++;
-        return {
-            kind: row.kind || "track",
-            key: "q:" + Date.now() + ":" + _serial,
-            uri: row.uri,
-            title: row.title || "",
-            subtitle: row.subtitle || "",
-            image: row.image || "",
-            meta: row.meta || ""
-        };
+        return Entries.make(row, _serial);
     }
 
     function commit(next, undoable) {
@@ -125,12 +119,7 @@ Scope {
     }
 
     function load() {
-        try {
-            const saved = JSON.parse(file.text());
-            rows = Array.isArray(saved.rows) ? saved.rows.filter(r => r && r.uri) : [];
-        } catch (e) {
-            rows = [];
-        }
+        rows = Entries.parse(file.text());
         schedule();
     }
 

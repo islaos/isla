@@ -1,0 +1,88 @@
+/* The now playing side panel: tabs, queue header, lyrics. */
+
+/* The side panel: Spotify's section tabs over the list. */
+ytmusic-player-page #side-panel {
+  margin-left: 24px !important;
+  min-width: 300px !important;
+}
+
+ytmusic-player-page tp-yt-paper-tabs.tab-header-container {
+  height: 44px !important;
+  border: 0 !important;
+}
+
+ytmusic-player-page tp-yt-paper-tabs #selectionBar,
+ytmusic-player-page tp-yt-paper-tabs tp-yt-paper-icon-button {
+  display: none !important;
+}
+
+ytmusic-player-page tp-yt-paper-tabs #tabsContent {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header {
+  flex: none !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 14px !important;
+  color: var(--isla-ink-dim) !important;
+  text-transform: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header .tab-content {
+  padding: 0 !important;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header:hover {
+  color: var(--isla-ink) !important;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header.iron-selected {
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+ytmusic-player-page tp-yt-paper-tab.tab-header[disabled] {
+  color: var(--isla-ink-disabled) !important;
+}
+
+/* The queue header and the autoplay switch. */
+ytmusic-player-page ytmusic-queue-header-renderer .title {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+ytmusic-player-page ytmusic-queue-header-renderer .subtitle,
+ytmusic-player-page ytmusic-tab-renderer .autoplay .title {
+  color: var(--isla-ink) !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-player-page ytmusic-tab-renderer .autoplay .subtitle {
+  color: var(--isla-ink-faint) !important;
+}
+
+/* Lyrics: large and readable, the source line faint. */
+ytmusic-player-page ytmusic-description-shelf-renderer .description {
+  color: var(--isla-ink) !important;
+  font-size: 16px !important;
+  line-height: 26px !important;
+}
+
+ytmusic-player-page ytmusic-description-shelf-renderer .footer {
+  color: var(--isla-ink-faint) !important;
+}
+
+ytmusic-player-page ytmusic-message-renderer {
+  color: var(--isla-ink-faint) !important;
+}

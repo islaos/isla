@@ -18,67 +18,10 @@ QtObject {
     required property var reader
     required property var accounts
 
-    property var hidden: ({})
+    readonly property var hidden: rows.hidden
 
     function act(op, ids, label) {
         run(store.account, op, ids, label, true);
-    }
-
-    // What the list and the reader showed for `ids`, to put back.
-    function snapshot(ids) {
-        const rows = [];
-        list.threads.forEach((t, i) => {
-            if (ids.includes(t.id))
-                rows.push({
-                    index: i,
-                    row: t
-                });
-        });
-        const open = reader.thread && ids.includes(reader.thread.thread.id) ? reader.thread : null;
-        return {
-            view: list.view,
-            rows: rows,
-            open: open
-        };
-    }
-
-    function hide(ids, on) {
-        const next = Object.assign({}, hidden);
-        for (const id of ids)
-            if (on)
-                next[id] = true;
-            else
-                delete next[id];
-        hidden = next;
-    }
-
-    function applyLocal(op, ids, label) {
-        if (Acts.removes(op, list.view.box, label)) {
-            hide(ids, true);
-            list.threads = list.threads.filter(t => !ids.includes(t.id));
-        } else {
-            list.threads = list.threads.map(t => ids.includes(t.id) ? Acts.applyRow(t, op, label) : t);
-        }
-        if (reader.thread && ids.includes(reader.thread.thread.id))
-            reader.thread = Acts.applyOpen(reader.thread, op, label);
-    }
-
-    // Puts the snapshot's rows back where they were, if the same list
-    // still shows, and the open thread as it was.
-    function restore(before) {
-        if (list.view === before.view) {
-            let rows = list.threads.slice();
-            for (const s of before.rows) {
-                const at = rows.findIndex(t => t.id === s.row.id);
-                if (at >= 0)
-                    rows[at] = s.row;
-                else
-                    rows.splice(Math.min(s.index, rows.length), 0, s.row);
-            }
-            list.threads = rows;
-        }
-        if (before.open && reader.thread && reader.thread.thread.id === before.open.thread.id)
-            reader.thread = before.open;
     }
 
     // done(ok) runs after the helper answered, before the failure toast;
@@ -90,7 +33,7 @@ QtObject {
             op: op,
             label: label
         }, extra || {}), (ok, r, message) => {
-            hide(ids, false);
+            rows.hide(ids, false);
             if (account === store.account)
                 store.sync(false);
             if (done(ok) !== false && !ok)
@@ -107,7 +50,7 @@ QtObject {
         if (!Acts.known(op) || !ids || ids.length === 0)
             return;
         const here = account === store.account;
-        const before = here ? snapshot(ids) : null;
+        const before = here ? rows.snapshot(ids) : null;
         // Undoing a trash or spam from the Inbox puts the threads back
         // there; elsewhere the helper restores what it moved itself.
         const fromInbox = here && list.view.box === "inbox";
@@ -117,12 +60,12 @@ QtObject {
             undone: false
         };
         if (here)
-            applyLocal(op, ids, label);
+            rows.applyLocal(op, ids, label);
         send(account, op, ids, label, ok => {
             job.done = true;
             job.ok = ok;
             if (!ok && here)
-                restore(before);
+                rows.restore(before);
             if (ok && job.undone)
                 reverse(account, op, ids, label, fromInbox);
             return !job.undone;
@@ -136,7 +79,7 @@ QtObject {
             return;
         job.undone = true;
         if (before)
-            restore(before);
+            rows.restore(before);
         if (job.done && job.ok)
             reverse(account, op, ids, label, fromInbox);
     }
@@ -151,5 +94,10 @@ QtObject {
             if (!ok && account === store.account)
                 store.sync(true);
         }, extra);
+    }
+
+    readonly property MailRows rows: MailRows {
+        list: acts.list
+        reader: acts.reader
     }
 }

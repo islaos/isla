@@ -3,7 +3,10 @@ import QtQuick
 import Quickshell
 import "library/home.js" as Home
 import "library/lists.js" as Lists
-import "library/pages.js" as Pages
+import "library/pages/album.js" as Album
+import "library/pages/artist.js" as Artist
+import "library/pages/playlist.js" as Playlist
+import "library/pages/show.js" as Show
 import "library/queue.js" as Queue
 import "library/recent.js" as Recent
 import "library/search.js" as Search
@@ -82,10 +85,10 @@ Scope {
             liked: Lists.loadLiked,
             recent: Recent.loadRecent,
             queue: Queue.loadQueue,
-            album: Pages.loadAlbum,
-            playlist: Pages.loadPlaylist,
-            artist: Pages.loadArtist,
-            show: Pages.loadShow
+            album: Album.loadAlbum,
+            playlist: Playlist.loadPlaylist,
+            artist: Artist.loadArtist,
+            show: Show.loadShow
         }[kind];
         // Drill kinds also take a bare id (the dev IPC's `page <kind> <id>`).
         if (loader)

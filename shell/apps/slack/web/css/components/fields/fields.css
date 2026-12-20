@@ -1,0 +1,140 @@
+/* Fields: Slack's text fields, select buttons, checks, radios and switches as Isla's pills and drawn boxes. */
+
+/*
+ * Text fields are 36px pills on the ink fill (search boxes and text
+ * areas take the group radius 16), lighter on hover, an accent hairline
+ * on focus, a danger hairline with an error; on a raised surface (a
+ * modal, a popover) they sit on --isla-raised. Select buttons are
+ * 34px pills whose caret turns while the list is open. Checks and radios
+ * are drawn: an 18px box radius 6 or a ring, filled with the accent.
+ */
+
+/* --- Text fields ------------------------------------------------------ */
+
+html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input) {
+  height: 36px;
+  padding-right: 14px !important;
+  border-radius: var(--isla-r-field) !important;
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+}
+
+/* Fields with a leading icon keep Slack's left inset for it. */
+html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input):not(.c-input_text--with_icon, .c-select_input--with_icon_left) {
+  padding-left: 14px !important;
+}
+
+html.isla-client :is(.c-input_text--small, .c-filter_input--small, .c-select_input--small) {
+  height: 28px !important;
+  border-radius: var(--isla-r-btn-sm) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client :is(.c-input_text--large, .c-filter_input--large, .c-select_input--large) {
+  height: 42px !important;
+  border-radius: 21px !important;
+  font-size: 15px !important;
+}
+
+html.isla-client :is(.c-search__input_box, .c-input_textarea) {
+  border-radius: var(--isla-r-group) !important;
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .c-input_textarea {
+  padding: 10px 14px !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .c-filter_input__input[type="text"][placeholder] {
+  background-color: transparent !important;
+}
+
+/* Placeholders read dim: they sit on fills, where faint would drop under AA. */
+html.isla-client :is(.c-input_text, .c-input_textarea, .c-filter_input__input)::placeholder {
+  color: var(--isla-ink-dim) !important;
+}
+
+/* On an overlay (a modal, a popover) the field is the raised well. */
+html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
+  background-color: var(--isla-raised) !important;
+}
+
+/* Inside an inset group on an overlay (already the raised well), the
+ * field is the ink fill again, as the mock's .on-raised .k-group fields. */
+html.isla-client :is(.c-sk-modal, .ReactModal__Content, .c-popover__content) .p-field_group :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea, .c-select_button:not(.c-select_button--text-select)) {
+  background-color: var(--isla-fill) !important;
+}
+
+html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):not(:focus, :focus-within, .c-filter_input--active, :disabled):hover {
+  background-color: var(--isla-fill-hover) !important;
+}
+
+html.isla-client :is(.c-input_text, .c-filter_input, .c-select_input, .c-search__input_box, .c-input_textarea):is(:focus, :focus-within),
+html.isla-client .c-filter_input.c-filter_input--active {
+  box-shadow: var(--isla-field-focus) !important;
+}
+
+html.isla-client :is(.c-input_text--with_error, .c-input_textarea--with_error, .c-input_text--with_inline_alert, .c-input_textarea--with_inline_alert, .c-select_input--invalid, .c-select_button--invalid),
+html.isla-client :is(.c-input_text, .c-input_textarea)[aria-invalid="true"] {
+  box-shadow: var(--isla-field-error) !important;
+}
+
+/* The hint under a field in error: 12.5px danger, 6px below it. */
+html.isla-client .c-inline_alert {
+  margin: 6px 0 0 !important;
+  color: var(--isla-danger) !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client :is(.c-input_text, .c-input_textarea, .c-select_input--disabled):is(:disabled, .c-select_input--disabled) {
+  opacity: 0.5;
+}
+
+/* --- Select buttons --------------------------------------------------- */
+
+html.isla-client .c-select_button:not(.c-select_button--text-select) {
+  height: 34px;
+  padding: 0 10px 0 14px !important;
+  border-radius: var(--isla-r-btn) !important;
+  background-color: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .c-select_button.c-select_button--small {
+  height: 28px !important;
+  border-radius: var(--isla-r-btn-sm) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .c-select_button.c-select_button--large {
+  height: 40px !important;
+  border-radius: var(--isla-r-btn-lg) !important;
+  font-size: 14.5px !important;
+}
+
+html.isla-client .c-select_button:not(.c-select_button--text-select, .c-select_button--disabled):is(:hover, [aria-expanded="true"]) {
+  background-color: var(--isla-fill-hover) !important;
+}
+
+html.isla-client .c-select_button .c-select_button__icon {
+  margin-left: 8px !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-select_button[aria-expanded="true"] .c-select_button__icon {
+  transform: rotate(180deg);
+}
+
+html.isla-client .c-select_button:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-select_button:is(.c-select_button--disabled, :disabled) {
+  opacity: 0.4;
+}

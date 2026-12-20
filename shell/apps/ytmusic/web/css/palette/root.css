@@ -1,0 +1,31 @@
+/*
+ * YouTube Music's palette: its theme's custom properties mapped to the island's, and the island font.
+ *
+ * YouTube Music, restyled to live inside the island close to Isla's own
+ * Spotify. This is the first of the stylesheet partials in css/;
+ * YouTubeMusic.qml lists their order, joins them into one <style> and
+ * injects it on <html> on every load of the page, together with the
+ * island palette (the --isla-* properties, PagePalette, docs/themes.md),
+ * pushed again on every theme change.
+ *
+ * YouTube Music ships one dark theme, built from custom properties it
+ * defines on <html> (--ytmusic-*). They are redefined here with
+ * !important, so every surface, text and control that reads them takes
+ * the island's sheet, raised cards, ink and accent instead of YouTube's
+ * black, greys and red, in Light and Dark alike. The few parts that hard
+ * code their colors are covered by the partials after this one.
+ */
+
+:root {
+  --isla-radius-card: 16px;
+  --isla-radius-art: 8px;
+  --isla-focus-ring: 0 0 0 2px var(--isla-accent);
+  --isla-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* YouTube marks <html> with no-focus-outline while the mouse drives and
+ * drops it on the first key: the rings show for the keyboard only, even
+ * where the page focuses a button itself after a click. */
+html.no-focus-outline {
+  --isla-focus-ring: 0 0 0 0 transparent;
+}

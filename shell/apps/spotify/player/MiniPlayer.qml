@@ -116,51 +116,10 @@ Item {
         Accessible.name: "Show the player"
     }
 
-    Row {
+    MiniButtons {
         id: buttons
 
-        anchors.right: parent.right
-        anchors.rightMargin: 11
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
-
-        KeyButton {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: !Spotify.isEpisode
-            diameter: 32
-            dim: true
-            toggled: mini.lyricsMode
-            label: "Lyrics"
-            glyph: Icons.microphone
-            onClicked: mini.toggleLyrics()
-        }
-        KeyButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 34
-            glyphSize: 17
-            dim: true
-            label: "Previous"
-            glyph: Icons.previous
-            onClicked: Spotify.previous()
-        }
-        KeyButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 38
-            glyphSize: 18
-            solid: true
-            glyphOffset: Spotify.isPlaying ? 0 : 2
-            label: Spotify.isPlaying ? "Pause" : "Play"
-            glyph: Spotify.isPlaying ? Icons.pause : Icons.play
-            onClicked: Spotify.togglePlay()
-        }
-        KeyButton {
-            anchors.verticalCenter: parent.verticalCenter
-            diameter: 34
-            glyphSize: 17
-            dim: true
-            label: "Next"
-            glyph: Icons.next
-            onClicked: Spotify.next()
-        }
+        lyricsMode: mini.lyricsMode
+        onToggleLyrics: mini.toggleLyrics()
     }
 }

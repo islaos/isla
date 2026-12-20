@@ -1,6 +1,8 @@
 // Search: every type in sections (Songs, Artists, Albums, Playlists, Podcasts) or one type's rows.
 .pragma library
-.import "../rows.js" as Rows
+.import "../rows/base.js" as Base
+.import "../rows/items.js" as Items
+.import "../rows/layout.js" as Layout
 .import "join.js" as Join
 
 const TYPES = ["track", "artist", "album", "playlist", "show"];
@@ -9,12 +11,12 @@ const SECTIONS = [["tracks", "Songs", 4], ["artists", "Artists", 3], ["albums", 
 
 // The rows of one answer key, at most `n`; songs play on as a list.
 function rowsOf(key, body, n, me) {
-    const items = Rows.itemsOf(body[key]).filter(x => x.uri).slice(0, n);
+    const items = Base.itemsOf(body[key]).filter(x => x.uri).slice(0, n);
     if (key === "tracks") {
         const uris = items.map(t => t.uri);
-        return items.map((t, i) => Rows.trackRow(t, Rows.listPlay(uris, i)));
+        return items.map((t, i) => Items.trackRow(t, Base.listPlay(uris, i)));
     }
-    const build = { artists: Rows.artistRow, albums: Rows.albumRow, playlists: p => Rows.playlistRow(p, me), shows: Rows.showRow }[key];
+    const build = { artists: Items.artistRow, albums: Items.albumRow, playlists: p => Items.playlistRow(p, me), shows: Items.showRow }[key];
     return items.map(x => build(x));
 }
 
@@ -23,7 +25,7 @@ function allRows(body, me) {
     for (const [key, title, n] of SECTIONS) {
         const list = rowsOf(key, body, n, me);
         if (list.length > 0)
-            rows.push(Rows.header(title), ...list);
+            rows.push(Layout.header(title), ...list);
     }
     return rows;
 }

@@ -1,0 +1,128 @@
+/* Slack's huddle invite in the page: a raised card under the channel header, the caller ringing, Decline and Join. */
+
+html.isla-client :is(.p-huddle_invite, .p-huddle_invite_window) {
+  position: fixed !important;
+  z-index: 9000 !important;
+  top: 104px !important;
+  right: 18px !important;
+  left: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  box-sizing: border-box !important;
+  width: 340px !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: var(--isla-shadow-pop) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* Slack draws its own card on the content (ring, shadow, radius 12): the
+ * outer card is ours. */
+html.isla-client .p-huddle_invite :is(.p-huddle_invite__content, .p-huddle_invite__message) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html.isla-client .p-huddle_invite__content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+html.isla-client .p-huddle_invite__message {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+}
+
+/* The caller: 44 round, a green ring and two halos going out. */
+html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar) {
+  position: relative !important;
+  flex: none !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 2px 0 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 2px var(--isla-overlay), 0 0 0 4px var(--isla-success-fill) !important;
+}
+
+html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar) img,
+html.isla-client .p-huddle_invite__avatar_container .c-base_icon__width_only_container {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+}
+
+html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar)::before,
+html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar)::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--isla-success-fill);
+  opacity: 0;
+  pointer-events: none;
+  animation: isla-huddle-halo 1.6s var(--isla-out-cubic) infinite;
+}
+
+html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar)::after {
+  animation-delay: 0.8s;
+}
+
+@keyframes isla-huddle-halo {
+  from {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  to {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* The sentence, under a "Huddle" kicker with the green headphones. */
+html.isla-client :is(.p-huddle_invite__text, .p-huddle_invite_window_text) {
+  position: relative !important;
+  display: block !important;
+  min-width: 0 !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  line-height: 1.38 !important;
+}
+
+html.isla-client :is(.p-huddle_invite__text, .p-huddle_invite_window_text)::before {
+  content: "Huddle";
+  display: block;
+  margin-bottom: 3px;
+  padding-left: 19px;
+  color: var(--isla-ink-faint);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+html.isla-client :is(.p-huddle_invite__text, .p-huddle_invite_window_text)::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--isla-success-fill);
+  -webkit-mask: var(--isla-glyph-headphones) center / 14px no-repeat;
+  mask: var(--isla-glyph-headphones) center / 14px no-repeat;
+}
+
+html.isla-client[lang^="pt"] :is(.p-huddle_invite__text, .p-huddle_invite_window_text)::before {
+  content: "Círculo";
+}

@@ -5,6 +5,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.apps.spotify.setup.parts
 
 // Everything before the player, 460 wide (radius 28, pad 22). One sentence
 // of direction and one primary action per stage; Enter does it, Esc backs
@@ -94,41 +95,9 @@ Item {
             width: parent.width
             spacing: 12
 
-            Row {
-                height: 26
-                spacing: 10
-
-                Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 22
-                    color: Theme.accent
-                    text: Icons.spotify
-                }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: setup.shownStage === "unconfigured" ? "Set up Spotify"
-                        : setup.shownStage === "authorizing" ? "Finish in your browser"
-                        : "Connect Spotify"
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(17)
-                    font.weight: Font.Bold
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-            }
-
-            Text {
+            SetupHead {
                 width: parent.width
-                wrapMode: Text.WordWrap
-                lineHeight: Math.round(18 * Theme.text)
-                lineHeightMode: Text.FixedHeight
-                text: setup.shownStage === "unconfigured" ? "Isla talks to Spotify through an app of your own. Three steps, once."
-                    : setup.shownStage === "authorizing" ? "Approve Isla on the Spotify page that just opened. This card moves on by itself."
-                    : "Sign in once in your browser. Isla stays signed in after that."
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(13)
-                color: Theme.inkDim
-                renderType: Theme.textRendering
+                stage: setup.shownStage
             }
 
             SetupSteps {
@@ -142,65 +111,14 @@ Item {
                 visible: setup.shownStage === "unconfigured"
             }
 
-            Item {
+            SetupWaiting {
                 width: parent.width
-                height: 24
                 visible: setup.shownStage === "authorizing"
-
-                Spinner {
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 18
-                }
-                Text {
-                    x: 28
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "Waiting for Spotify"
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    color: Theme.inkDim
-                    renderType: Theme.textRendering
-                }
-                Text {
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "listening on 127.0.0.1:" + Spotify.redirectPort
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    font.features: { "tnum": 1 }
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
             }
 
-            Repeater {
+            SetupNotes {
+                width: column.width
                 model: setup.lines
-
-                delegate: Row {
-                    id: line
-
-                    required property var modelData
-
-                    width: column.width
-                    spacing: 6
-
-                    Glyph {
-                        height: 18
-                        size: 13
-                        color: line.modelData.danger ? Theme.danger : Theme.ink
-                        text: line.modelData.glyph
-                    }
-                    Text {
-                        width: line.width - 19
-                        wrapMode: Text.WordWrap
-                        lineHeight: Math.round(18 * Theme.text)
-                        lineHeightMode: Text.FixedHeight
-                        text: line.modelData.text
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(13)
-                        color: line.modelData.danger ? Theme.danger : Theme.inkDim
-                        renderType: Theme.textRendering
-                    }
-                }
             }
 
             Row {

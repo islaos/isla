@@ -1,8 +1,9 @@
 // Dev control of Spotify in mock mode: the registered SpotifyView hosts, mock store patches and the state dump.
 .pragma library
 .import "../mock-backend.js" as Mock
-.import "../mock/objects.js" as Objects
-.import "../../service/rows.js" as Rows
+.import "../mock/objects/objects.js" as Objects
+.import "../../service/rows/items.js" as Items
+.import "dev-view-state.js" as ViewState
 
 // One instance per engine (a library script), shared by every
 // SpotifyDevHook: each host registers its SpotifyView with how to open and
@@ -77,12 +78,12 @@ function setIfPresent(target, name, value) {
 // QueueStore), not in the Web API: seed it with track rows.
 function seedQueue(spotify, ids) {
     var rows = ids.map(Objects.item).filter(function (t) { return t; }).map(function (t) {
-        return Rows.trackRow(t, { uris: [t.uri] });
+        return Items.trackRow(t, { uris: [t.uri] });
     });
     call(spotify, "setMockQueue", [rows]);
 }
 
-// Merges store fields into the mock (mock/player-state.js lists them),
+// Merges store fields into the mock (mock/state/player-state.js lists them),
 // mirrors the ones the client keeps itself, then refetches.
 function apply(spotify, patch) {
     if (patch.auth !== undefined)
@@ -126,40 +127,14 @@ function mockState() {
     return Mock.state();
 }
 
-function browserState(b) {
-    if (!b)
-        return null;
-    var page = b.page;
-    var list = b.list;
-    return {
-        section: b.section, filter: b.filter === undefined ? null : b.filter, depth: b.depth, query: b.query, inField: b.inField,
-        selected: b.selected, selectedTitle: b.selectedRow ? b.selectedRow.title : "", rows: b.rows ? b.rows.length : 0,
-        scrollY: list ? Math.round(list.offset()) : 0, first: list ? list.first : 0, last: list ? list.last : 0,
-        key: list && list.window ? list.window.key : "", bones: b.rows ? b.rows.filter(function (r) { return r.kind === "bone"; }).length : 0,
-        page: page ? { kind: page.kind, title: page.title, loading: page.loading, error: page.error, sort: page.sort, total: page.total, progress: page.progress } : null
-    };
-}
-
-function trackState(t) {
-    return t ? { id: t.id, title: t.title, artists: t.artists, album: t.album, image: t.image, durationMs: t.durationMs, kind: t.kind || null } : null;
-}
-
-function viewState(v) {
-    return {
-        mode: v ? v.mode : null, size: v ? [Math.round(v.preferredWidth), Math.round(v.preferredHeight)] : null,
-        radius: v ? v.outerRadius : null, devicesOpen: v && v.devicesOpen !== undefined ? v.devicesOpen : null,
-        browser: browserState(v ? v.browserView : null)
-    };
-}
-
 // The client's state as the views see it, plus the mock store.
 function state(s, theme) {
     var names = Object.keys(hosts);
     var lyrics = s.lyrics || {};
-    return Object.assign(viewState(view()), {
+    return Object.assign(ViewState.viewState(view()), {
         hosts: names, open: names.filter(function (n) { return hosts[n].isOpen(); }), reduced: theme.reducedMotion,
         auth: s.authState, authReason: s.authReason, authError: s.authError, online: s.online, premium: s.premium,
-        rateLimited: s.rateLimited, stateKnown: s.stateKnown, track: trackState(s.track), playing: s.isPlaying,
+        rateLimited: s.rateLimited, stateKnown: s.stateKnown, track: ViewState.trackState(s.track), playing: s.isPlaying,
         progress: Math.round(s.clock ? s.clock.progressMs() : s.elapsedSec * 1000), shuffle: s.shuffle, repeat: s.repeat, volume: s.volume, muted: s.muted, liked: s.liked,
         device: s.device ? s.device.name : null, devices: (s.devices || []).length, context: s.contextUri, notice: s.notice,
         noticeKind: s.noticeKind, lyrics: lyrics.state || null, currentLine: s.currentLine,

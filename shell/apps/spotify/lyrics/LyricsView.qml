@@ -6,6 +6,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
+import qs.apps.spotify.lyrics.lines
 
 // SpotifyView sizes it 580 x 388 (the island is 458 with its mini player),
 // toggles `shown`, routes keys through handleKey() first and listens to

@@ -1,0 +1,82 @@
+/* Rows: compact list items, album and playlist tracks and the now playing queue. */
+
+/* Rows: compact, the art rounded, lit under the pointer. */
+ytmusic-responsive-list-item-renderer {
+  border-radius: 12px !important;
+  border-bottom: 0 !important;
+}
+
+/* Album and playlist tracks: Spotify's compact rows, not YouTube's tall
+ * ones (68 to 80 px). */
+ytmusic-responsive-list-item-renderer:is([is-album-detail-page], [is-playlist-detail-page], [height-style="MUSIC_RESPONSIVE_LIST_ITEM_HEIGHT_TALL"]) {
+  --ytmusic-list-item-height: 56px !important;
+  --ytmusic-responsive-list-item-thumbnail-size: 40px !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover {
+  background: var(--isla-fill) !important;
+}
+
+ytmusic-responsive-list-item-renderer[play-button-state="playing"],
+ytmusic-responsive-list-item-renderer[play-button-state="paused"] {
+  background: var(--isla-accent-tint) !important;
+}
+
+ytmusic-responsive-list-item-renderer :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: var(--isla-radius-art) !important;
+  overflow: hidden;
+}
+
+ytmusic-responsive-list-item-renderer[is-artist] :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-responsive-list-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: 50% !important;
+}
+
+ytmusic-responsive-list-item-renderer .title {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-responsive-list-item-renderer[play-button-state="playing"] .title,
+ytmusic-responsive-list-item-renderer[play-button-state="paused"] .title {
+  color: var(--isla-accent) !important;
+}
+
+ytmusic-responsive-list-item-renderer :is(.secondary-flex-columns, .fixed-columns, .flex-column) yt-formatted-string,
+ytmusic-responsive-list-item-renderer .index {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+/* Queue rows on the now playing page. */
+ytmusic-player-queue-item {
+  border-radius: 12px !important;
+  border-bottom: 0 !important;
+}
+
+ytmusic-player-queue-item:hover {
+  background: var(--isla-fill) !important;
+}
+
+ytmusic-player-queue-item[selected] {
+  background: var(--isla-fill-hover) !important;
+}
+
+ytmusic-player-queue-item :is(.left-items, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img, .thumbnail) {
+  border-radius: var(--isla-radius-art) !important;
+  overflow: hidden;
+}
+
+ytmusic-player-queue-item .song-title {
+  color: var(--isla-ink) !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-player-queue-item[selected] .song-title {
+  color: var(--isla-accent) !important;
+}
+
+ytmusic-player-queue-item :is(.byline, .duration) {
+  color: var(--isla-ink-dim) !important;
+}

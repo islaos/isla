@@ -4,8 +4,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
-import qs.services.state
+import qs.apps.slack.calls
 
 // What the island knows about Slack's huddles, read off the page by
 // web/js/calls/ and reported as console messages that Slack.qml hands to
@@ -44,19 +43,7 @@ Singleton {
 
     onInviteGone: (gone, why) => {
         if (why === "missed")
-            notifyMissed(gone);
-    }
-
-    // Like WebApp.present: Slack's name and desktop entry, so the island
-    // groups it with Slack's banners. No picture: the caller's avatar is
-    // a remote URL and notify-send takes files only.
-    function notifyMissed(gone) {
-        const where = gone.channel !== "" ? `in #${gone.channel}` : "";
-        const body = [gone.from.name, where].filter(part => part !== "").join(" ");
-        const sender = missedNotifier.createObject(root, {
-            command: ["notify-send", "--app-name=Slack", "--hint=string:desktop-entry:isla-slack", "--action=default=Open", "--", "Missed huddle", body]
-        });
-        sender.running = true;
+            missed.notify(gone);
     }
 
     function parse(json) {
@@ -163,21 +150,7 @@ Singleton {
         lastSpeaker = null;
     }
 
-    // notify-send prints the action's name when it is invoked and exits
-    // once the notification is closed either way.
-    Component {
-        id: missedNotifier
-
-        Process {
-            id: sender
-
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    if (text.trim() === "default")
-                        IslaState.openWebApp("slack");
-                    sender.destroy();
-                }
-            }
-        }
+    MissedHuddle {
+        id: missed
     }
 }

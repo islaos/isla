@@ -37,70 +37,9 @@ Item {
         anchors.fill: parent
         active: slot.kind === "header"
 
-        sourceComponent: Item {
-            id: header
-
-            readonly property SortButton control: sort.item as SortButton
-
-            Text {
-                x: 8
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 7
-                width: parent.width - x - (side.visible ? side.implicitWidth + 32 : 20) - (header.control ? header.control.width + 8 : 0)
-                elide: Text.ElideRight
-                text: slot.modelData.title || ""
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                font.weight: Font.Bold
-                height: 16
-                verticalAlignment: Text.AlignVCenter
-                color: Theme.inkDim
-                renderType: Theme.textRendering
-            }
-            Text {
-                id: side
-
-                anchors.right: parent.right
-                anchors.rightMargin: 20
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 7
-                visible: text !== "" && !sort.active
-                text: slot.modelData.side || ""
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                height: 16
-                verticalAlignment: Text.AlignVCenter
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
-            }
-            Loader {
-                id: sort
-
-                anchors.right: parent.right
-                anchors.rightMargin: 12
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 3
-                active: slot.modelData.sortable === true && slot.list.sortComponent !== null
-                sourceComponent: slot.list.sortComponent
-            }
-            // While A to Z fetches the whole list: a 4 px bar over the
-            // first row's top margin, so nothing moves when it leaves.
-            Rectangle {
-                x: 8
-                y: parent.height
-                width: parent.width - 16
-                height: 4
-                radius: 2
-                color: Theme.fill
-                visible: header.control !== null && header.control.sorting
-
-                Rectangle {
-                    width: header.control && header.control.total > 0 ? Math.round(parent.width * header.control.loaded / header.control.total) : 0
-                    height: parent.height
-                    radius: 2
-                    color: Theme.accent
-                }
-            }
+        sourceComponent: SectionHeader {
+            info: slot.modelData
+            list: slot.list
         }
     }
 

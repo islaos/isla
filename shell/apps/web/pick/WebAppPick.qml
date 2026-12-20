@@ -22,13 +22,13 @@ PickBud {
     readonly property WebApp page: host ? host.app : null
     readonly property WebAppView sizer: host ?? views[0]
 
-    open: page !== null && page.pickRequest !== null
+    open: page !== null && page.files.pickRequest !== null
     x: shape.x + shape.shoulder + Math.round((shape.bodyWidth - width) / 2)
     y: shape.bodyHeight
     width: sizer.implicitWidth
     trayHeight: Math.round(232 * sizer.factor)
-    tray.request: page ? page.pickRequest : null
-    tray.multiple: page ? page.pickMultiple : true
+    tray.request: page ? page.files.pickRequest : null
+    tray.multiple: page ? page.files.pickMultiple : true
     tray.factor: sizer.factor
     tray.previewHost: sizer
 

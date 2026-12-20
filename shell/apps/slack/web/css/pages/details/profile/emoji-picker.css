@@ -1,0 +1,37 @@
+/* --- Emoji picker ----------------------------------------------------------
+ * One raised surface (overlays.css): Slack's black bands, sticky headings
+ * and footer fill go; cells 34 radius 10, hover fill-2. */
+
+html.isla-client [data-qa="emoji-picker"],
+html.isla-client [data-qa="emoji-picker"] :is(
+  .p-emoji_picker__input_container,
+  .p-emoji_picker__group_tabs,
+  .p-emoji_picker__list_container,
+  .p-emoji_picker__heading,
+  [data-qa="emoji_picker__footer"]
+) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__heading {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container button {
+  border-radius: 10px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__list_container button:hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs button {
+  border-radius: 50% !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__group_tabs button:is(:hover, [aria-selected="true"]) {
+  background: var(--isla-fill-hover) !important;
+}

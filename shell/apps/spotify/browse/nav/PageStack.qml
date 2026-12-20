@@ -1,7 +1,7 @@
 // Browser page stack: pages with their selection, scroll and sort, filled page by page under placeholders, and a short cache.
 import QtQuick
 import qs.apps.spotify
-import "paging.js" as Paging
+import "page-model.js" as Model
 
 // The browser's pages, root first. Pages are plain JS objects mutated in
 // place; bumping `revision` re-runs the bindings that read them (the page
@@ -46,38 +46,6 @@ QtObject {
     // the stack. `first` says it had none before.
     signal loaded(var p, bool fromCache, bool first)
 
-    // spec: { key, kind, arg, title, kindLabel }.
-    function make(spec) {
-        return {
-            key: spec.key,
-            kind: spec.kind,
-            arg: spec.arg,
-            title: spec.title || "",
-            kindLabel: spec.kindLabel || "",
-            rows: [],
-            empty: false,
-            loading: true,
-            error: "",
-            missing: false,
-            lastSelected: -1,
-            scrollY: 0,
-            sort: sorts[spec.kind] || "order",
-            paged: false,
-            prefix: 0,
-            total: 0,
-            fetched: ({}),
-            pending: ({}),
-            natural: null,
-            progress: -1,
-            gen: 0,
-            run: 0,
-            waiting: false,
-            gap: 0,
-            stale: false,
-            restored: false
-        };
-    }
-
     function touch() {
         revision++;
     }
@@ -85,7 +53,7 @@ QtObject {
     // Makes the page for `spec`, as the new root or on top, and loads it
     // (the queue and recent plays always fresh).
     function open(spec, asRoot) {
-        const p = make(spec);
+        const p = Model.make(spec, sorts);
         stack = asRoot ? [p] : stack.concat([p]);
         load(p, p.kind === "queue" || p.kind === "recent");
         return p;
@@ -95,7 +63,7 @@ QtObject {
     // the top one loads; the others load when you go back to them.
     function restore(specs) {
         // Pages under the top one are not loading until they show (pop()).
-        stack = specs.map((s, i) => Object.assign(make(s), { scrollY: s.scrollY || 0, lastSelected: s.selected === undefined ? -1 : s.selected, loading: i === specs.length - 1, restored: true }));
+        stack = specs.map((s, i) => Object.assign(Model.make(s, sorts), { scrollY: s.scrollY || 0, lastSelected: s.selected === undefined ? -1 : s.selected, loading: i === specs.length - 1, restored: true }));
         if (page)
             load(page, page.kind === "queue" || page.kind === "recent");
     }
@@ -110,26 +78,6 @@ QtObject {
             load(page, false);
     }
 
-    // Isla's own library writes (a like, a save, a playlist change) drop
-    // the cached pages they change at once, so Liked shows a song just
-    // liked. A list sorted A to Z gets the write patched in (one request);
-    // the page on screen reloads; the pages under it reload when they show
-    // again. Changes made elsewhere (the phone) wait out the cache.
-    function forget(write) {
-        for (const key of write.keys)
-            delete cache[key];
-        for (const p of stack) {
-            if (write.keys.indexOf(p.key) < 0)
-                continue;
-            if (p.natural && p.progress < 0)
-                fill.patch(p, write);
-            else if (p === page && !p.loading)
-                load(p, true);
-            else
-                p.stale = true;
-        }
-    }
-
     // Reloads the page on top if a write made it stale while it was hidden.
     function refreshStale() {
         if (!page || !page.stale)
@@ -138,50 +86,25 @@ QtObject {
         load(page, true);
     }
 
-    readonly property Connections _writes: Connections {
-        target: Spotify
-
-        function onLibraryWriteChanged() {
-            pages.forget(Spotify.libraryWrite);
-        }
+    readonly property PageWrites writes: PageWrites {
+        pages: pages
     }
 
     function take(p, res) {
-        p.gen++;
-        p.run++;
-        p.waiting = false;
-        p.rows = res.rows || [];
-        p.empty = res.empty === true;
-        p.error = res.error || "";
-        p.missing = res.missing === true;
-        p.loading = false;
-        p.paged = res.paged === true;
-        p.prefix = res.prefix || 0;
-        p.total = res.total || 0;
-        p.fetched = p.paged ? { 0: true } : {};
-        p.pending = {};
-        p.natural = null;
-        p.progress = -1;
-        if (p.paged)
-            p.rows = Paging.withBones(p.rows, p.prefix, p.total);
+        Model.take(p, res);
         if (p.sort === "name" && (p.paged || res.complete === true))
             fill.arrange(p);
     }
 
     function store(p) {
         if (p.error === "" && cacheable.indexOf(p.kind) >= 0)
-            cache[p.key] = { page: Object.assign({}, p, { fetched: Object.assign({}, p.fetched), pending: {}, pendingPlace: false, stale: false }), at: Date.now() };
-    }
-
-    // Lists fetched whole (A to Z) stay ten minutes, the rest one.
-    function fresh(hit) {
-        return hit && Date.now() - hit.at < (hit.page.natural ? 600000 : 60000);
+            cache[p.key] = Model.entry(p);
     }
 
     function load(p, force) {
         const hit = cache[p.key];
         const first = p.rows.length === 0;
-        if (!force && fresh(hit) && hit.page.sort === p.sort) {
+        if (!force && Model.fresh(hit) && hit.page.sort === p.sort) {
             Object.assign(p, hit.page, { lastSelected: p.lastSelected, scrollY: p.scrollY, pendingPlace: p.pendingPlace === true, fetched: Object.assign({}, hit.page.fetched), pending: {}, gen: p.gen + 1, run: p.run + 1 });
             // An A to Z run left part way carries on from what it had.
             if (p.sort === "name" && p.paged && !p.natural)

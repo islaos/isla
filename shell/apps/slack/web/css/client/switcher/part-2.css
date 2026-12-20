@@ -1,0 +1,116 @@
+/* switcher: part 2. */
+
+html.isla-client .c-search_autocomplete__quick_message_display_name-card,
+html.isla-client .c-search_autocomplete__quick_message_display_name-card *:not(.c-app_badge) {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .c-search_autocomplete__quick_message_item--card :is(.c-search_autocomplete__quick_message_thread_container, .c-search_autocomplete__quick_message_timestamp) * {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item_message_container,
+html.isla-client .c-search_autocomplete__suggestion_item_message_container *:not(.c-mrkdwn__highlight) {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item_message_container .c-truncate {
+  -webkit-line-clamp: 1 !important;
+  --lines: 1 !important;
+}
+
+/* The island's count or dot on an unread row (recents.js), at its end. */
+html.isla-client .c-search_autocomplete__suggestion_item > .isla-switcher-mark {
+  position: static;
+  flex: none;
+  margin-left: 8px;
+  box-shadow: none;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item > .isla-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+html.isla-client .c-search_autocomplete__suggestion_item > .isla-dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--isla-accent);
+}
+
+/* The match inside a suggestion: an accent highlight; Slack's highlight
+ * spans (black weight) take the text's own size and weight. */
+html.isla-client .c-search_modal :is(.c-search_autocomplete__suggestion_item b, .c-mrkdwn__highlight) {
+  margin: 0 -1px !important;
+  padding: 0 1px !important;
+  border-radius: 4px !important;
+  background: rgba(var(--isla-accent-rgb), 0.4) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .c-search_modal .c-mrkdwn__highlight {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* The footer: no line over it, space splits them; key caps. */
+html.isla-client .c-search_autocomplete__footer {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client .c-search_autocomplete__footer kbd {
+  height: 20px !important;
+  padding: 0 6px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 11px !important;
+}
+
+/* Slack's own key caps in a keys group (not its lone "Enter"): the group
+ * flags itself and its caps read the flag from their parent, with no
+ * selector keyed on the class attribute above them. */
+html.isla-client .c-search_autocomplete__footer [class*="keyboardKeys__"] {
+  --isla-key-caps: 1;
+}
+
+@container style(--isla-key-caps: 1) {
+  html.isla-client .c-search_autocomplete__footer [role="img"] {
+    height: 20px !important;
+    padding: 0 6px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: var(--isla-fill) !important;
+    box-shadow: none !important;
+    color: var(--isla-ink-dim) !important;
+    font-size: 11px !important;
+  }
+}
+
+html.isla-client .c-search_modal .c-search_close__container button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-search_modal .c-search_close__container button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}

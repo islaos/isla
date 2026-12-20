@@ -35,28 +35,28 @@ Item {
         Action {
             glyph: G.archive
             label: "Archive (E)"
-            onClicked: bar.mail.remove("archive")
+            onClicked: bar.mail.triage.remove("archive")
         }
         Action {
             glyph: G.trash
             label: "Delete (#)"
-            onClicked: bar.mail.remove("trash")
+            onClicked: bar.mail.triage.remove("trash")
         }
         Action {
             glyph: G.spam
             label: "Report spam (!)"
-            onClicked: bar.mail.remove("spam")
+            onClicked: bar.mail.triage.remove("spam")
         }
         Action {
             glyph: G.markUnread
             label: "Mark as unread (Shift+U)"
-            onClicked: bar.mail.markUnread()
+            onClicked: bar.mail.triage.markUnread()
         }
         Action {
             glyph: bar.starred ? G.star : G.starOutline
             lit: bar.starred
             label: bar.starred ? "Remove star (S)" : "Add star (S)"
-            onClicked: bar.mail.toggleStar()
+            onClicked: bar.mail.triage.toggleStar()
         }
     }
 
@@ -68,17 +68,17 @@ Item {
         Action {
             glyph: G.reply
             label: "Reply (R)"
-            onClicked: bar.mail.reply("reply")
+            onClicked: bar.mail.replies.reply("reply")
         }
         Action {
             glyph: G.replyAll
             label: "Reply all (A)"
-            onClicked: bar.mail.reply("replyAll")
+            onClicked: bar.mail.replies.reply("replyAll")
         }
         Action {
             glyph: G.forward
             label: "Forward (F)"
-            onClicked: bar.mail.reply("forward")
+            onClicked: bar.mail.replies.reply("forward")
         }
     }
 

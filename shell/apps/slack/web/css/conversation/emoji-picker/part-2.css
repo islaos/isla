@@ -1,0 +1,132 @@
+/* emoji-picker: part 2. */
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_img {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_img img {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_text {
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_text > :is([data-qa="emoji_preview_name"], br) {
+  display: none !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__preview_aliases {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* "Where work happens" emoji (a check, 1 to 3, a megaphone) preview a
+ * title and a line of help ("Option 1", "Vote for option 1"): the same
+ * tile and text as the other emoji; Slack's grey box behind the text goes. */
+html.isla-client [data-qa="productivity_emoji_footer"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 60px !important;
+  padding: 0 136px 0 12px !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="emoji_preview_img"] {
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="emoji_preview_img"] img {
+  width: 26px !important;
+  height: 26px !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] .p-emoji_picker__productivity_emoji_text {
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] :is([data-qa="productivity_emoji_title"], [data-qa="productivity_emoji_description"]) {
+  display: block !important;
+  overflow: hidden !important;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="productivity_emoji_title"] {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client [data-qa="productivity_emoji_footer"] [data-qa="productivity_emoji_description"] {
+  color: var(--isla-ink-dim) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__add_custom_emoji {
+  position: absolute !important;
+  top: auto !important;
+  right: 10px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 12.5px !important;
+  opacity: 1 !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker__add_custom_emoji:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn {
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn:hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+html.isla-client [data-qa="emoji-picker"] .p-emoji_picker_skintone__toggle_btn_label {
+  display: none !important;
+}

@@ -1,0 +1,122 @@
+/* messages: count never shrinks. */
+
+html.isla-client .c-message__reply_bar:hover,
+html.isla-client .c-message__reply_bar--focus-within {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-message__reply_bar[data-isla-open-thread],
+html.isla-client .c-message__reply_bar[data-isla-open-thread]:hover {
+  background: var(--isla-accent-tint) !important;
+}
+
+/* The count never shrinks; the bar rings for it on keyboard focus. */
+html.isla-client .c-message__reply_count {
+  flex: none !important;
+  margin: 0 !important;
+  color: var(--isla-accent) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+html.isla-client .c-message__reply_count:focus-visible {
+  outline: none !important;
+}
+
+html.isla-client .c-message__reply_bar:has(> .c-message__reply_count:focus-visible) {
+  outline: 2px solid var(--isla-accent) !important;
+  outline-offset: 1px !important;
+}
+
+html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_count {
+  color: var(--isla-ink) !important;
+}
+
+/* The time and "view thread" share one grid cell, so the cell is as wide
+ * as the longer of them: Slack overlays "view thread" absolutely on the
+ * time's box, which clips it when the time is shorter, and paints it on
+ * its own white (black in Dark) box. */
+html.isla-client .c-message__reply_bar_description {
+  display: grid !important;
+  flex: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client .c-message__reply_bar_last_reply,
+html.isla-client .c-message__reply_bar_view_thread {
+  grid-area: 1 / 1 !important;
+  position: static !important;
+  overflow: visible !important;
+  background: transparent !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12.5px !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .c-message__reply_bar_view_thread {
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_bar_last_reply {
+  display: none !important;
+}
+
+html.isla-client .c-message__reply_bar[data-isla-open-thread] .c-message__reply_bar_view_thread {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+/* The repliers: a stack of 22px avatars, radius 6, 6px over each other,
+ * ringed in the page sheet. */
+html.isla-client .c-message__reply_bar_avatar {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 2px var(--isla-sheet) !important;
+}
+
+html.isla-client .c-message__reply_bar_avatar + .c-message__reply_bar_avatar {
+  margin-left: -6px !important;
+}
+
+html.isla-client .c-message__reply_bar_avatar img {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+}
+
+/* Day dividers: a hairline with a pill; the new-messages line in the
+ * accent. */
+html.isla-client .c-message_list__day_divider__line {
+  border-color: var(--isla-line) !important;
+  background: var(--isla-line) !important;
+}
+
+html.isla-client .c-message_list__day_divider__label__pill {
+  height: 26px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: none !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .c-message_list__unread_divider__separator {
+  border-color: var(--isla-accent) !important;
+  background: var(--isla-accent) !important;
+}
+
+html.isla-client .c-message_list__unread_divider__label {
+  background: var(--isla-sheet) !important;
+  color: var(--isla-accent) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}

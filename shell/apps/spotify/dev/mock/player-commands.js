@@ -1,9 +1,10 @@
 // Mock Spotify player commands: play a context or uris, transfer, and the /me/player/<name> commands on the store.
 .pragma library
 .import "catalog.js" as Catalog
-.import "objects.js" as Objects
+.import "objects/objects.js" as Objects
+.import "objects/playlist-objects.js" as Playlists
 .import "responses.js" as Responses
-.import "player-state.js" as State
+.import "state/player-state.js" as State
 
 // The item ids a context uri plays, in order.
 function contextItems(uri) {
@@ -15,7 +16,7 @@ function contextItems(uri) {
         return def ? def.tracks.map(function (t, i) { return id + "-" + (i + 1); }) : [];
     }
     if (kind === "playlist")
-        return (Objects.playlistDef(id) || { tracks: [] }).tracks.slice();
+        return (Playlists.playlistDef(id) || { tracks: [] }).tracks.slice();
     if (kind === "artist")
         return Objects.allTracks().filter(function (t) { return t.artists[0].id === id; }).map(function (t) { return t.id; });
     if (kind === "collection")

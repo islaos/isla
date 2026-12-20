@@ -2,13 +2,8 @@ pragma ComponentBehavior: Bound
 
 // A recipients line of the composer (To, Cc, Bcc): people as chips and an input suggesting addresses the account has seen; Enter, Tab or a comma adds.
 import QtQuick
-import qs.apps.mail
-import qs.apps.mail.view.kit
+import qs.apps.mail.view.compose.recipient
 import qs.services.state
-import qs.ui
-import qs.ui.motion
-import "../mail-format.js" as F
-import "../kit/glyphs.js" as G
 import "draft.js" as Draft
 
 Item {
@@ -49,9 +44,7 @@ Item {
         return true;
     }
 
-    function drop(email) {
-        changed(people.filter(p => !Draft.same(p.email, email)));
-    }
+    function drop(email) { changed(people.filter(p => !Draft.same(p.email, email))); }
 
     function onKey(event) {
         const k = event.key;
@@ -73,24 +66,10 @@ Item {
 
     implicitHeight: Math.max(32, flow.implicitHeight + 4) + (list.visible ? list.implicitHeight + 4 : 0)
 
-    // The query waits 150 ms of quiet typing.
-    Timer {
+    RecipientSearch {
         id: ask
 
-        interval: 150
-        onTriggered: {
-            const q = field.typed;
-            if (q.length < 2) {
-                field.matches = [];
-                return;
-            }
-            MailStore.contacts(q, people => {
-                if (q === field.typed) {
-                    field.matches = (people || []).filter(p => !field.people.some(x => Draft.same(x.email, p.email))).slice(0, 4);
-                    field.pick = 0;
-                }
-            });
-        }
+        owner: field
     }
 
     Text {
@@ -122,47 +101,10 @@ Item {
 
             model: field.people
 
-            Rectangle {
+            RecipientChip {
                 id: chip
 
-                required property var modelData
-
-                width: chipRow.implicitWidth + 6
-                height: 28
-                radius: 14
-                color: Theme.fillHover
-
-                Row {
-                    id: chipRow
-
-                    x: 3
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 5
-
-                    Avatar {
-                        anchors.verticalCenter: parent.verticalCenter
-                        size: 22
-                        person: chip.modelData
-                    }
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: F.name(chip.modelData)
-                        textFormat: Text.PlainText
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(12.5)
-                        color: Theme.ink
-                        renderType: Theme.textRendering
-                    }
-                    CircleButton {
-                        anchors.verticalCenter: parent.verticalCenter
-                        diameter: 22
-                        dim: true
-                        glyph: G.close
-                        glyphSize: 12
-                        label: "Remove " + F.name(chip.modelData)
-                        onClicked: field.drop(chip.modelData.email)
-                    }
-                }
+                onRemoveWanted: field.drop(chip.modelData.email)
             }
         }
         TextInput {
@@ -190,55 +132,14 @@ Item {
         }
     }
 
-    Column {
+    RecipientSuggestions {
         id: list
 
+        owner: field
         anchors.top: flow.bottom
         anchors.topMargin: 4
         x: 52
         width: parent.width - x
         visible: input.activeFocus && field.matches.length > 0
-
-        Repeater {
-            model: field.matches
-
-            Rectangle {
-                id: hit
-
-                required property var modelData
-                required property int index
-
-                width: list.width
-                height: 34
-                radius: 10
-                color: hit.index === field.pick || hitMouse.hot ? Theme.fillHover : Qt.alpha(Theme.fillHover, 0)
-
-                Avatar {
-                    x: 6
-                    anchors.verticalCenter: parent.verticalCenter
-                    size: 22
-                    person: hit.modelData
-                }
-                Text {
-                    x: 36
-                    width: parent.width - 44
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: F.full(hit.modelData)
-                    textFormat: Text.PlainText
-                    elide: Text.ElideRight
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12.5)
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-                MotionArea {
-                    id: hitMouse
-
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: field.add(hit.modelData)
-                }
-            }
-        }
     }
 }

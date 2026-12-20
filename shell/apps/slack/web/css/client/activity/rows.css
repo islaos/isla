@@ -1,0 +1,150 @@
+/* --- Rows ------------------------------------------------------------------
+ * Activity and Later items: pills radius 12 inset 6, hover fill, the open
+ * one the selected step. Slack marks it only with a hashed "--selected"
+ * modifier, matched by that suffix; its accent bar on the left edge goes. */
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] {
+  margin-left: 6px !important;
+  margin-right: 6px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div {
+  margin-bottom: 2px !important;
+  padding: 8px 10px 8px 8px !important;
+  border-color: transparent !important;
+  border-radius: var(--isla-r-row) !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div[class*="--selected"],
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"]:hover > div[class*="--selected"] {
+  background: var(--isla-selected) !important;
+  /* Text on the selected row moves up one level. */
+  --dt_color-content-sec: var(--isla-ink) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --isla-ink-faint: var(--isla-ink-dim);
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] > div::before {
+  display: none !important;
+}
+
+/* A DM row is the full-width list item around an inset message row;
+ * only the inset one fills, or two bands stack on hover. */
+html.isla-client .p-view_contents--sidebar .p-dms_channel {
+  border: 0 !important;
+  border-radius: var(--isla-r-row) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel:hover {
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item {
+  min-height: 56px !important;
+  padding: 8px 10px 8px 8px !important;
+  border-radius: var(--isla-r-row) !important;
+}
+
+/* Avatar centered on the two lines; text 10 past it, no bleed margins. */
+html.isla-client .p-view_contents--sidebar .p-dms_channel .c-message_kit__gutter {
+  align-items: center !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .c-message_kit__gutter__right {
+  margin: 0 0 0 2px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel [data-qa="activity-item-message"] {
+  display: block !important;
+  margin-top: 2px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel:hover .p-activity_ia4_page__item {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item[class*="--selected"] {
+  background: var(--isla-selected) !important;
+  /* Text on the selected row moves up one level. */
+  --dt_color-content-sec: var(--isla-ink) !important;
+  --dt_color-content-ter: var(--isla-ink-dim) !important;
+  --isla-ink-faint: var(--isla-ink-dim);
+}
+
+/* Hover actions (they replace the time): a small pill of round 28px
+ * buttons 5 inside the row's top right corner (their box is the outer
+ * item, 6 wider than the inset row), no ring or shadow. */
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions {
+  top: 5px !important;
+  right: 11px !important;
+  padding: 2px !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-chip) !important;
+  background: var(--isla-raised-high) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item__actions .c-icon_button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+}
+
+/* Previews: one line, ellipsized (Slack clamps to two), small and dim. */
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"], .p-activity_ia4_page__item) .c-truncate {
+  -webkit-line-clamp: 1 !important;
+  --lines: 1 !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel, [data-qa="activity-item-container"]) :is(.c-timestamp, .p-dms_channel__timestamp, [class*="row_content__timestamp__"]) {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+/* Names: 14 bold in ink; a DM already read is regular and softer, its
+ * preview too stays dim while an unread one rises to ink-2. */
+html.isla-client .p-view_contents--sidebar :is(.p-dms_channel__name, [class*="sender_name__"], [class*="participant_count__"], [class*="participant_name__"], .p-activity_ia4_page__item__senders [data-qa="message_sender_name"]) {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_ia4_page__item--read--dm .p-dms_channel__name {
+  color: var(--isla-ink) !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_channel .p-activity_ia4_page__item:not(.p-activity_ia4_page__item--read--dm) .c-truncate {
+  color: var(--isla-ink) !important;
+}
+
+/* An activity row reads context (what and where, 12.5 dim) over the
+ * author (14/700) over the preview (13 dim), so the context line moves up;
+ * nothing in it may refuse to shrink, or the time spills off the row. */
+html.isla-client .p-view_contents--sidebar [class*="sender_and_destination__"] {
+  min-width: 0 !important;
+  align-items: flex-start !important;
+  column-gap: 10px !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="row_content__avatar_and_icon__"] {
+  margin-top: 1px !important;
+}
+
+/* The time sits at the row's right edge, its hidden actions behind it,
+ * 8 clear of the context line. */
+html.isla-client .p-view_contents--sidebar [class*="sender_and_timestamp__"] {
+  column-gap: 8px !important;
+}

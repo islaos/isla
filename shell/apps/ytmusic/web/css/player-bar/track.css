@@ -1,0 +1,60 @@
+/*
+ * The player bar: a floating raised card like Spotify's, cover, song, transport, a thin scrubber, actions.
+ *
+ * YouTube's bar spans the window's bottom edge with a red line on top;
+ * here it is a rounded card inset by the island's gap: the cover as a
+ * rounded square, the song in bold over the artist, the transport in the
+ * middle with the play button as an ink disc, and the progress as a thin
+ * ink scrubber under the transport (Spotify's Scrubber: ink on a faint
+ * track, thicker with a knob under the pointer), the times beside it.
+ */
+
+ytmusic-miniplayer.ytMusicMiniPlayerHost {
+  left: var(--isla-gap) !important;
+  right: var(--isla-gap) !important;
+  bottom: var(--isla-gap) !important;
+  width: auto !important;
+  height: 72px !important;
+  border-radius: var(--isla-radius-card) !important;
+  background: var(--isla-raised) !important;
+  color: var(--isla-ink-dim) !important;
+  column-gap: 24px !important;
+}
+
+/* The cover and the song. */
+.ytMusicMiniPlayerHost .ytmusicTrackInfoThumbnailWrapper {
+  display: block !important;
+  width: 48px !important;
+  height: 48px !important;
+  aspect-ratio: 1 !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoContentInfoWrapper {
+  margin-inline-start: 12px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoThumbnail {
+  border-radius: var(--isla-radius-art) !important;
+  object-fit: cover !important;
+}
+
+.ytMusicMiniPlayerHost .ytMusicMiniPlayerTrackInfo {
+  margin-inline: 12px 0 !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoTitle {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoByline {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicTrackInfoByline a:hover {
+  color: var(--isla-ink) !important;
+}

@@ -5,6 +5,7 @@ import Quickshell.Io
 import qs.apps.spotify
 import qs.services.state
 import "dev-control.js" as Control
+import "dev-keys.js" as DevKeys
 
 // IslaWindow: Loader.setSource(".../SpotifyDevHook.qml", { view, hostName })
 // only while Spotify.mock: that monitor opens and closes through IslaState,
@@ -17,7 +18,7 @@ import "dev-control.js" as Control
 // call ...`). Functions an area has not landed yet do nothing and return
 // "missing" where they return text.
 //
-//   set '<json>'            merge mock store fields (mock/player-state.js), returns the mock store
+//   set '<json>'            merge mock store fields (mock/state/player-state.js), returns the mock store
 //   scenario <name>         a named situation from a fresh store; reset: every scene's start
 //   auth <state>            unconfigured | signedOut | authorizing | ready
 //   latency <ms>, reduced <bool>, lyricStrip <bool>, lyrics <ok|offline|hang>
@@ -39,6 +40,7 @@ Item {
     // { open(), close(), isOpen() }; null: the monitor `hostName` through IslaState.
     property var controls: null
     property bool serving: false
+    property var tracer: tracerLoader.item
 
     function monitorControls(name) {
         return {
@@ -64,21 +66,15 @@ Item {
             return JSON.stringify(Control.mockState());
         }
 
-        function scenario(name: string): void {
-            Spotify.setMockScenario(name, name === "connecting");
-        }
+        function scenario(name: string): void { Spotify.setMockScenario(name, name === "connecting"); }
 
-        function reset(): void {
-            Control.reset(Spotify, Theme);
-        }
+        function reset(): void { Control.reset(Spotify, Theme); }
 
         function auth(name: string): void {
             Control.apply(Spotify, { auth: name });
         }
 
-        function latency(ms: int): void {
-            Spotify.mockLatency = ms;
-        }
+        function latency(ms: int): void { Spotify.mockLatency = ms; }
 
         function poll(on: bool): void {
             if (on)
@@ -87,17 +83,11 @@ Item {
                 Spotify.release(hook);
         }
 
-        function reduced(on: bool): void {
-            Theme.reducedMotion = on;
-        }
+        function reduced(on: bool): void { Theme.reducedMotion = on; }
 
-        function lyricStrip(on: bool): string {
-            return Control.answer(Control.call(Spotify, "setLyricStrip", [on]));
-        }
+        function lyricStrip(on: bool): string { return Control.answer(Control.call(Spotify, "setLyricStrip", [on])); }
 
-        function lyrics(mode: string): string {
-            return Control.answer(Control.call(Spotify, "setMockLyrics", [mode]));
-        }
+        function lyrics(mode: string): string { return Control.answer(Control.call(Spotify, "setMockLyrics", [mode])); }
 
         function open(): void {
             const h = Control.preferredHost();
@@ -131,17 +121,11 @@ Item {
             return "ok";
         }
 
-        function devices(on: bool): string {
-            return Control.answer(Control.call(Control.view(), "openDevices", [on]));
-        }
+        function devices(on: bool): string { return Control.answer(Control.call(Control.view(), "openDevices", [on])); }
 
-        function browse(section: string): void {
-            Control.view().showSection(section);
-        }
+        function browse(section: string): void { Control.view().showSection(section); }
 
-        function search(text: string): void {
-            Control.view().openSearch(text);
-        }
+        function search(text: string): void { Control.view().openSearch(text); }
 
         // `qs ipc` takes "show" as its own subcommand: spell the show page "podcast".
         function page(kind: string, arg: string): string {
@@ -159,94 +143,38 @@ Item {
             return Control.answer(Control.call(b ? b.list : null, "scrollTo", [y, false]));
         }
 
-        function notice(text: string, kind: string): void {
-            Spotify.say(text, kind === "error");
-        }
+        function notice(text: string, kind: string): void { Spotify.say(text, kind === "error"); }
 
         // The client's own transport, as media keys drive it.
-        function next(): void {
-            Spotify.next();
-        }
+        function next(): void { Spotify.next(); }
 
-        function previous(): void {
-            Spotify.previous();
-        }
+        function previous(): void { Spotify.previous(); }
 
-        function playPause(): void {
-            Spotify.togglePlay();
-        }
+        function playPause(): void { Spotify.togglePlay(); }
 
         // Feeds the view's key handler a synthetic key, as if typed. Prefix with
         // "shift+", "ctrl+" or "alt+"; a single character types it.
-        function key(name: string): string {
-            const mods = { shift: Qt.ShiftModifier, ctrl: Qt.ControlModifier, alt: Qt.AltModifier, meta: Qt.MetaModifier };
-            const parts = name.length > 1 ? name.split("+") : [name];
-            const rest = parts.pop() || "+";
-            let modifiers = 0;
-            parts.forEach(m => modifiers |= mods[m.toLowerCase()] || 0);
-            const single = rest.length === 1;
-            const code = single ? rest.toUpperCase().charCodeAt(0) : Qt["Key_" + rest];
-            const text = single ? rest : rest === "Space" ? " " : "";
-            const event = { key: code, modifiers: modifiers, text: text, accepted: false, isAutoRepeat: false };
-            const v = Control.view();
-            const inField = v.browserView.inField;
-            const handled = v.handleKey(event, inField);
-            // What a focused TextInput would do with keys the view passes on.
-            if (!handled && inField && single && modifiers === 0)
-                v.browserView.focusField(v.browserView.query + rest);
-            return handled ? "handled" : "passed";
-        }
+        function key(name: string): string { return DevKeys.press(Control.view(), name); }
 
-        function state(): string {
-            return JSON.stringify(Control.state(Spotify, Theme));
-        }
+        function state(): string { return JSON.stringify(Control.state(Spotify, Theme)); }
 
         // Records the island body (the first clipping ancestor), the flying
         // cover and the lyrics scroll every frame for `ms`; `traced` returns
         // [t, w, h, coverX, coverY, coverSize, lyricsY].
         function trace(ms: int): void {
-            tracer.samples = [];
-            tracer.until = ms;
-            tracer.t = 0;
-            tracer.running = true;
+            hook.tracer.samples = [];
+            hook.tracer.until = ms;
+            hook.tracer.t = 0;
+            hook.tracer.running = true;
         }
 
-        function traced(): string {
-            return JSON.stringify(tracer.samples);
-        }
+        function traced(): string { return JSON.stringify(hook.tracer.samples); }
     }
 
-    FrameAnimation {
-        id: tracer
+    Loader {
+        id: tracerLoader
 
-        property var samples: []
-        property real until: 0
-        property real t: 0
-
-        function find(item, name) {
-            if (!item)
-                return null;
-            if (item.objectName === name)
-                return item;
-            for (let i = 0; i < item.children.length; i++) {
-                const hit = find(item.children[i], name);
-                if (hit)
-                    return hit;
-            }
-            return null;
-        }
-
-        onTriggered: {
-            t += frameTime * 1000;
-            let body = hook.view;
-            while (body && !body.clip)
-                body = body.parent;
-            const art = find(hook.view, "flyingCoverArt");
-            const lyr = find(hook.view, "lyricsContent");
-            const scale = art && art.transform.length ? art.transform[0].xScale : 1;
-            samples.push([Math.round(t), body ? Math.round(body.width) : 0, body ? Math.round(body.height) : 0, art ? Math.round(art.x) : null, art ? Math.round(art.y) : null, art ? Math.round(72 * scale) : null, lyr ? Math.round(lyr.y) : null]);
-            if (t >= until)
-                running = false;
-        }
+        source: "DevTracer.qml"
+        onLoaded: item.view = hook.view
     }
 }

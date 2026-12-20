@@ -1,0 +1,133 @@
+/* The sidebar card: folding, header, filter field, rows, counts. */
+
+/* --- Sidebar card ---------------------------------------------------------- */
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar {
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  overflow: hidden !important;
+  background: var(--isla-raised) !important;
+  box-shadow: none !important;
+  --dt_color-base-pry: var(--isla-raised) !important;
+  --dt_color-base-sec: var(--isla-raised) !important;
+  --sk_primary_background: var(--isla-raised-rgb) !important;
+  timeline-scope: --isla-card;
+}
+
+/* The bottom edge fades into the card while its list has more below,
+ * on every tab: Home's own cue (Slack's fade under "More unreads"), made
+ * the card's. Each tab's list has one scroller; its scroll timeline fades
+ * the edge out over the last 24px, and with nothing to scroll the timeline
+ * is inactive and the edge stays hidden. */
+html.isla-client .p-view_contents--sidebar .c-scrollbar__hider {
+  scroll-timeline: --isla-card block;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 24px;
+  background: linear-gradient(transparent, var(--isla-raised));
+  opacity: 0;
+  pointer-events: none;
+  animation: isla-card-edge linear both;
+  animation-timeline: --isla-card;
+  animation-range: calc(100% - 24px) 100%;
+}
+
+@keyframes isla-card-edge {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Folded: the card slides out to the left and stays rendered (hidden), so
+ * the js/ partials can still read the conversations for the recents. */
+html.isla-client.isla-folded .p-ia4_client .p-view_contents--sidebar {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--isla-list-width) !important;
+  transform: translateX(calc(-100% - var(--isla-gap)));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-sliding .p-ia4_client .p-view_contents--sidebar {
+    transition:
+      transform var(--isla-t-fold) var(--isla-ease),
+      visibility 0s linear var(--isla-t-fold) !important;
+  }
+}
+
+html.isla-sliding:not(.isla-folded) .p-ia4_client .p-view_contents--sidebar {
+  transition-delay: 0s !important;
+}
+
+/* The card's header: the workspace (or the tab's) name, its buttons. */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header {
+  min-height: 52px !important;
+  padding: 4px 8px 0 14px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:hover,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:hover,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header .c-icon_button:active,
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button:active,
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button:active {
+  background: var(--isla-fill-press) !important;
+}
+
+/* The workspace name opens its menu: a rounded row like the list's, its
+ * text still on the header's edge. It takes whatever the buttons leave
+ * (Slack caps it 80 short of the head, which cut DMs' title). */
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title {
+  min-width: 0 !important;
+  max-width: none !important;
+  margin-left: -8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__controls {
+  flex: none !important;
+  margin-left: auto !important;
+  padding-left: 8px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-ia4_sidebar_header__title button {
+  height: 32px !important;
+  padding: 0 8px !important;
+  border-radius: 10px !important;
+}

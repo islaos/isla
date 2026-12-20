@@ -81,30 +81,8 @@ Item {
             x: 6
             width: parent.width - 12
 
-            Item {
+            DrawerHead {
                 width: parent.width
-                height: 32
-
-                Text {
-                    x: 8
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "Play on"
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    font.weight: Font.Bold
-                    color: Theme.inkDim
-                    renderType: Theme.textRendering
-                }
-                Text {
-                    anchors.right: parent.right
-                    anchors.rightMargin: 8
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "Spotify Connect"
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(11)
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
             }
 
             Repeater {
@@ -134,17 +112,9 @@ Item {
                 visible: drawer.devices.length === 0
             }
 
-            Item {
+            DrawerRule {
                 x: 8
                 width: parent.width - 16
-                height: 9
-
-                Rectangle {
-                    y: 4
-                    width: parent.width
-                    height: 1
-                    color: Theme.line
-                }
             }
 
             PlayHereSwitch {

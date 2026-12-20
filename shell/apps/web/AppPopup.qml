@@ -33,7 +33,7 @@ FloatingWindow {
 })();`
 
     function source() {
-        return popup.app.stylesheet === "" ? "" : marker + popup.app.styleSource();
+        return popup.app.stylesheet === "" ? "" : marker + popup.app.injection.styleSource();
     }
 
     // The styles from the first frame, and again once the document is
@@ -92,12 +92,12 @@ FloatingWindow {
         profile: popup.app.profile
         settings.screenCaptureEnabled: popup.app.capturesScreen
 
-        onPermissionRequested: permission => popup.app.answerPermission(permission)
-        onDesktopMediaRequested: request => popup.app.chooseDesktopMedia(request)
-        onNewWindowRequested: request => popup.app.openWindow(request)
+        onPermissionRequested: permission => popup.app.router.answerPermission(permission)
+        onDesktopMediaRequested: request => popup.app.router.chooseDesktopMedia(request)
+        onNewWindowRequested: request => popup.app.router.openWindow(request)
         onNavigationRequested: request => {
             if (popup.app.popupGuardsLinks)
-                popup.app.navigate(request);
+                popup.app.router.navigate(request);
         }
         onFullScreenRequested: request => request.accept()
         onJavaScriptConsoleMessage: (level, message, line, source) => {}

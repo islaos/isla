@@ -1,0 +1,87 @@
+/*
+ * Activity, DMs and Later in the sidebar card: their rows, filter chips and controls.
+ *
+ * The rest of the sidebar card section that sidebar.css starts.
+ */
+
+/* Their lists live in the same card, at Home's width on every tab; items
+ * are rows on the card, not boxed cards of their own. */
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar :is(.c-select_input, .c-multi_select_input, [data-qa="multi_select_input"]) {
+  height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar {
+  margin: 0 2px 3px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] [class*="placeholder__"] {
+  top: 6px !important;
+}
+
+/* DMs' head at Home's width: the "unread only" switch stands alone (the
+ * button keeps its aria-label), so the title and the round compose button
+ * keep their room. */
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle__label {
+  display: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-unreads_toggle {
+  flex: none !important;
+  padding: 0 4px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header__button {
+  flex: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-dms_page_header_search_bar [data-qa="multi_select_input"] > [class*="icon__"] {
+  left: 12px !important;
+  height: 100% !important;
+}
+
+/* Activity's and Later's headers: the card head (52 tall, title 16/700
+ * at 14 from the edge, 30px round buttons), no rule under it. */
+html.isla-client .p-view_contents--sidebar .p-home_header {
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 4px 8px 0 14px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-home_header .p-ia__view_header__title,
+html.isla-client .p-view_contents--sidebar .activity_layout_header__contents .p-dms_page_header__title {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 23px !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-home_header .c-icon_button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+}
+
+/* Activity's head holds its title and buttons in an inset box of its
+ * own: the box takes the head's whole height and no inset, so the title
+ * and the buttons land where Home's do. */
+html.isla-client .p-view_contents--sidebar .activity_layout_header__contents {
+  flex: none !important;
+  height: 48px !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-view_contents--sidebar .activity_layout_header__buttons_container {
+  margin: 0 0 0 auto !important;
+}

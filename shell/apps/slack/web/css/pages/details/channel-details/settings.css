@@ -1,0 +1,50 @@
+/* --- Settings --------------------------------------------------------------
+ * Groups 12px apart, the danger group set off by 20px; Slack's art tile on
+ * the huddles row goes. */
+
+html.isla-client .p-about_modal .p-field__side_image {
+  display: none !important;
+}
+
+/* Without the art, its field's inner block keeps no inset of its own. */
+html.isla-client .p-about_modal .p-field:has(> .p-field__side_image) > .p-field__inner {
+  padding: 0 !important;
+}
+
+html.isla-client .p-about_modal .p-field_group:has(.p-field--type_danger:first-child) {
+  margin-top: 20px !important;
+}
+
+/* Button rows lead with their glyph in a 32px round tile (dim on the fill,
+ * danger on the danger tint); archiving keeps ink, only deleting is red. */
+html.isla-client .p-about_modal .p-field--button {
+  align-items: center !important;
+}
+
+html.isla-client .p-about_modal .p-field--button > .p-field__title_icon {
+  flex: none !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 12px 0 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 17px !important;
+}
+
+html.isla-client .p-about_modal .p-field--type_danger > .p-field__title_icon {
+  background: var(--isla-danger-tint) !important;
+  color: var(--isla-danger) !important;
+}
+
+html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger,
+html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger .p-field__title {
+  color: var(--isla-ink) !important;
+}
+
+html.isla-client .p-about_modal [data-qa="archive-channel"].p-field--type_danger > .p-field__title_icon {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink-dim) !important;
+}

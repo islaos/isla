@@ -4,6 +4,7 @@ import QtQuick.Effects
 import qs.apps.spotify
 import qs.apps.spotify.browse.results
 import qs.services.state
+import qs.apps.spotify.browse.results.row
 
 // A 128 tall row: the cover (round for artists, a mosaic or a glyph tile
 // for playlists) with a shadow at (8, 12), and at x 120 the kind, the title
@@ -70,40 +71,9 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: -4
 
-        Text {
+        HeroFacts {
             width: parent.width
-            elide: Text.ElideRight
-            text: hero.row.kindLabel || ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            height: 16
-            verticalAlignment: Text.AlignVCenter
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
-        Text {
-            width: parent.width
-            elide: Text.ElideRight
-            text: hero.row.title || ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(20)
-            font.weight: Font.Bold
-            height: 26
-            verticalAlignment: Text.AlignVCenter
-            color: Theme.ink
-            renderType: Theme.textRendering
-        }
-        Text {
-            width: parent.width
-            topPadding: 1
-            elide: Text.ElideRight
-            text: hero.row.facts || ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13)
-            height: 17
-            verticalAlignment: Text.AlignVCenter
-            color: Theme.inkDim
-            renderType: Theme.textRendering
+            row: hero.row
         }
 
         Item {

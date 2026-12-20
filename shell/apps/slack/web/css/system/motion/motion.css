@@ -1,0 +1,23 @@
+/* Motion: hover and press fades, toggles, overlays entering and leaving, the sheet sliding in, the reaction pop. */
+
+/*
+ * Short and only in answer to something you did (SPEC motion): fills ease
+ * in 120 ms on hover and press (never a filter: fills mix colors),
+ * toggles take 160 ms, the thread sheet slides in from its edge, a new
+ * tab's content fades in.
+ * Menu and select rows light at once, as ContextMenu.qml's do.
+ * Overlays carry
+ * data-isla-motion="<kind>" (js/motion/overlays.js): entering they have
+ * .isla-enter, leaving they are a ghost clone with .isla-exit that is
+ * removed when its animation ends.
+ *   menu   fade in 120 ms OutCubic, out 80 ms InQuad (ContextMenu.qml)
+ *   tip    the same fade
+ *   modal  the scrim fades, the dialog rises 10 px from 0.98, 220 ms
+ *   pop    a popover (emoji picker, hover card): like the modal
+ *   toast  rises 16 px from 0.96, 260 ms
+ *   sheet  slides 24 px in from the right, 180 ms
+ * Leaving takes 130 ms InQuad (Reveal's out) except menus and tips (80).
+ * Nothing in the message list moves (its rows are left without
+ * transitions so scrolling under the pointer stays cheap). isla-pop is
+ * the reaction pop (0.6, 1.12, 1). With reduced motion, none of it.
+ */

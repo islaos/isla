@@ -20,9 +20,7 @@ Scope {
 
     property var _jobs: []
     property var _current: null
-    // No request before this time (ms): LRCLIB asked to back off (429, 503).
-    property real _resumeAt: 0
-
+    
     function lookup(track, urgent, cb) {
         const queued = _jobs.find(j => j.id === track.id);
         if (_current && _current.id === track.id) {
@@ -44,7 +42,7 @@ Scope {
     function reset() {
         _jobs = [];
         _current = null;
-        _resumeAt = 0;
+        http.resumeAt = 0;
     }
 
     function setMockMode(next) {
@@ -56,7 +54,7 @@ Scope {
     function pump() {
         if (_current || _jobs.length === 0)
             return;
-        const wait = _resumeAt - Date.now();
+        const wait = http.resumeAt - Date.now();
         if (wait > 0) {
             resume.interval = wait;
             resume.restart();
@@ -89,7 +87,7 @@ Scope {
             album_name: t.album || "",
             duration: Math.round((t.durationMs || 0) / 1000)
         };
-        request(job, "/api/get", query, (status, body) => {
+        http.request(job, "/api/get", query, (status, body) => {
             if (status === 200 && body)
                 client.finish(job, { kind: "hit", record: body });
             else if (status === 404)
@@ -102,7 +100,7 @@ Scope {
     function searchRecord(job) {
         const t = job.track;
         const query = { track_name: t.title, artist_name: firstArtist(t) };
-        request(job, "/api/search", query, (status, body) => {
+        http.request(job, "/api/search", query, (status, body) => {
             if (status !== 200) {
                 client.finish(job, { kind: "offline", record: null });
                 return;
@@ -125,96 +123,18 @@ Scope {
         return best;
     }
 
-    // cb(status, body); a 429 or 503 waits Retry-After and asks again.
-    function request(job, path, query, cb) {
-        if (mock) {
-            mockRequest(job, path, query, cb);
-            return;
-        }
-        const params = Object.keys(query).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(query[k])).join("&");
-        const xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState !== XMLHttpRequest.DONE || client._current !== job)
-                return;
-            if (xhr.status === 429 || xhr.status === 503) {
-                client.backOff(parseInt(xhr.getResponseHeader("Retry-After") || "10"), () => client.request(job, path, query, cb));
-                return;
-            }
-            let body = null;
-            try {
-                body = xhr.responseText ? JSON.parse(xhr.responseText) : null;
-            } catch (e) {
-                body = null;
-            }
-            cb(xhr.status, body);
-        };
-        xhr.open("GET", base + path + "?" + params);
-        xhr.setRequestHeader("User-Agent", userAgent);
-        xhr.send();
-        // A stalled connection reads as offline after 15 s (abort ends as status 0).
-        guard.xhr = xhr;
-        guard.restart();
-    }
-
-    function backOff(seconds, again) {
-        const ms = Math.max(1, isNaN(seconds) ? 10 : seconds) * 1000;
-        _resumeAt = Date.now() + ms;
-        retryLater.again = again;
-        retryLater.interval = ms;
-        retryLater.restart();
-    }
-
-    function mockRequest(job, path, query, cb) {
-        const answer = MockLyrics.handle(path, query);
-        if (answer === null)
-            return;
-        mockReply.pending = { job: job, run: () => cb(answer.status, answer.body) };
-        mockReply.restart();
-    }
-
     Timer {
         id: resume
 
         onTriggered: client.pump()
     }
 
-    Timer {
-        id: guard
+    LrclibHttp {
+        id: http
 
-        property var xhr: null
-
-        interval: 15000
-        onTriggered: {
-            if (xhr && xhr.readyState !== XMLHttpRequest.DONE)
-                xhr.abort();
-            xhr = null;
-        }
-    }
-
-    Timer {
-        id: retryLater
-
-        property var again: null
-
-        onTriggered: {
-            client._resumeAt = 0;
-            if (again)
-                again();
-        }
-    }
-
-    // In mock mode a request takes as long as a mock Spotify GET.
-    Timer {
-        id: mockReply
-
-        property var pending: null
-
-        interval: 160
-        onTriggered: {
-            const p = pending;
-            pending = null;
-            if (p && client._current === p.job)
-                p.run();
-        }
+        mock: client.mock
+        current: client._current
+        userAgent: client.userAgent
+        base: client.base
     }
 }

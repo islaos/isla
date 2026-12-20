@@ -1,0 +1,35 @@
+/* Counts in the list. */
+html.isla-client .p-view_contents--sidebar .c-mention_badge,
+html.isla-client .p-view_contents--sidebar .p-channel_sidebar__badge {
+  min-width: 20px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 10px !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+html.isla-client .p-channel_sidebar__channel--muted .c-mention_badge {
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* "More unreads" floating over the list. */
+html.isla-client .p-channel_sidebar__banner {
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: var(--isla-shadow-float) !important;
+  outline: 0 !important;
+  color: var(--isla-ink) !important;
+  font-size: 12.5px !important;
+}
+
+/* The card draws the fade itself (above), on every tab. */
+html.isla-client .p-channel_sidebar__list__bottom_banner_fade {
+  display: none !important;
+}

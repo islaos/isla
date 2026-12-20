@@ -74,9 +74,9 @@ Activity {
         if (r.account && r.account !== MailStore.account)
             MailStore.account = r.account;
         if (r.query)
-            mail.search(r.query);
+            mail.triage.search(r.query);
         else if (r.box)
-            mail.goBox(r.box, r.category || "");
+            mail.triage.goBox(r.box, r.category || "");
         if (r.thread)
             mail.open(r.thread);
     }
@@ -105,7 +105,7 @@ Activity {
             toast.show("Message sent", "", null);
         }
         function onThreadChanged() {
-            activity.mail.threadLoaded();
+            activity.mail.replies.threadLoaded();
         }
     }
 

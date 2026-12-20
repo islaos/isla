@@ -1,6 +1,8 @@
 // The Recent page: recently played songs under day headers, with how long ago each played.
 .pragma library
-.import "../rows.js" as Rows
+.import "../rows/base.js" as Base
+.import "../rows/items.js" as Items
+.import "../rows/layout.js" as Layout
 .import "join.js" as Join
 
 const DAY_MS = 86400000;
@@ -20,7 +22,7 @@ function dayLabel(at, now) {
         return "Today";
     if (days === 1)
         return "Yesterday";
-    return days < 7 ? Qt.formatDate(at, "dddd") : Rows.shortDate([at.getFullYear(), at.getMonth() + 1, at.getDate()].join("-"));
+    return days < 7 ? Qt.formatDate(at, "dddd") : Base.shortDate([at.getFullYear(), at.getMonth() + 1, at.getDate()].join("-"));
 }
 
 // "4 min ago" under an hour, "2 h ago" under a day, else the local "22:14".
@@ -36,7 +38,7 @@ function agoText(at, now) {
 // Album, playlist and liked contexts start at the song; others, or a
 // rejected context, play the list from it.
 function playOf(item, uris, i) {
-    const list = Rows.listPlay(uris, i);
+    const list = Base.listPlay(uris, i);
     const uri = item.context ? item.context.uri || "" : "";
     if (/^spotify:(album|playlist):/.test(uri) || /:collection(:|$)/.test(uri))
         return { context_uri: uri, offset: { uri: item.track.uri }, fallback: list };
@@ -44,7 +46,7 @@ function playOf(item, uris, i) {
 }
 
 function recentRow(item, uris, i, at, now) {
-    const row = Rows.itemRow(item.track, playOf(item, uris, i));
+    const row = Items.itemRow(item.track, playOf(item, uris, i));
     row.key = item.track.uri + "@" + item.played_at;
     row.meta = agoText(at, now);
     row.context = item.context ? { type: item.context.type, uri: item.context.uri } : null;
@@ -63,7 +65,7 @@ function recentRows(body, now) {
         const at = new Date(it.played_at);
         const label = dayLabel(at, now);
         if (label !== day)
-            rows.push(Rows.header(label));
+            rows.push(Layout.header(label));
         day = label;
         rows.push(recentRow(it, uris, i, at, now));
     });

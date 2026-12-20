@@ -1,0 +1,83 @@
+/* activity: part 3. */
+
+html.isla-client .p-view_contents--sidebar [class*="activity_detailed_row_content__actions__"] {
+  justify-items: end !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender__name_and_destination_"] {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  height: auto !important;
+}
+
+/* The context line marks itself with a flag its children read and its
+ * grandchildren do not (registered as not inherited): its own spans (the
+ * label, Slack's wide and narrow variants) keep their width, 4 apart,
+ * with no selector keyed on the class attribute above them. */
+@property --isla-row-part { syntax: "*"; inherits: false; }
+
+html.isla-client .p-view_contents--sidebar [class*="sender__destination__"] {
+  --isla-row-part: destination;
+  order: -1 !important;
+  display: flex !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 12.5px !important;
+  line-height: 17.5px !important;
+  white-space: nowrap !important;
+}
+
+@container style(--isla-row-part: destination) {
+  html.isla-client .p-view_contents--sidebar [data-qa="activity-item-container"] span {
+    flex: none !important;
+    margin-right: 4px !important;
+  }
+}
+
+html.isla-client .p-view_contents--sidebar [class*="sender_name__"] {
+  margin-top: 2px !important;
+  line-height: 19.6px !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is([class*="sender_name__"], [class*="sender__destination__"]) .c-truncate,
+html.isla-client .p-view_contents--sidebar [class*="sender_name__"] .c-message_kit__sender {
+  color: inherit !important;
+  font: inherit !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_row_content__destination_tag {
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  overflow: hidden !important;
+}
+
+html.isla-client .p-view_contents--sidebar .p-activity_row_content__destination_tag .c-truncate {
+  text-overflow: ellipsis !important;
+}
+
+html.isla-client .p-view_contents--sidebar [class*="activity_detailed_row_content__details__"] {
+  margin-top: 1px !important;
+  padding-left: 46px !important;
+}
+
+/* The channel in an item's context line is plain text, not a chip. */
+html.isla-client .p-view_contents--sidebar .c-inline_channel_entity,
+html.isla-client .p-view_contents--sidebar .c-inline_channel_entity .c-channel_entity__name {
+  max-width: none !important;
+  padding: 0 !important;
+  background: none !important;
+  font: inherit !important;
+  white-space: nowrap !important;
+}
+
+html.isla-client .p-view_contents--sidebar :is(.p-activity_ia4_page__item, .p-dms_channel) :is(.c-avatar, .c-base_icon) {
+  border-radius: var(--isla-r-avatar) !important;
+}

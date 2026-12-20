@@ -71,7 +71,7 @@ Rectangle {
             const k = event.key;
             if (k === Qt.Key_Return || k === Qt.Key_Enter) {
                 event.accepted = true;
-                field.mail.search(input.text);
+                field.mail.triage.search(input.text);
                 field.mail.keysRequested();
             } else if (k === Qt.Key_Escape) {
                 event.accepted = true;
@@ -115,7 +115,7 @@ Rectangle {
             glyph: G.close
             glyphSize: 15
             label: "Clear search"
-            onClicked: field.mail.search("")
+            onClicked: field.mail.triage.search("")
         }
     }
 

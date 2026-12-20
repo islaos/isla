@@ -1,0 +1,88 @@
+/* Explorer pages: Directories, Files, Huddles, Drafts and Highlights as pill rows on the sheet. */
+
+/* --- Search and controls ---------------------------------------------------
+ * The explorer's search band loses its square fill; the field and chips are
+ * fields.css and tabs.css, here only their spacing. */
+
+html.isla-client .p-view_contents--primary .p-explorer_search__container {
+  padding: 0 16px 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--primary .p-explorer_search__extra_content {
+  margin-left: 8px !important;
+}
+
+html.isla-client .p-view_contents--primary .p-explorer_controls {
+  margin: 0 !important;
+  padding: 0 16px 8px !important;
+}
+
+html.isla-client .p-view_contents--primary .p-explorer_controls__selects_col {
+  gap: 6px !important;
+}
+
+html.isla-client .p-view_contents--primary .p-explorer_controls__selects_col > * {
+  margin: 0 !important;
+}
+
+/* --- Files -----------------------------------------------------------------
+ * Rows 56 tall: the type tile 36 radius 10, the name 14/700, "who in
+ * where, when" 13 dim; the row's buttons, 30 round and bare, show on
+ * hover (lists.css). */
+
+html.isla-client .p-explorer_results .c-pillow_file_container {
+  margin: 0 0 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file {
+  min-height: 56px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file .p-file_thumbnail__container {
+  border-radius: 10px !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file [data-qa="file-entity-metadata-title"] {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file [data-qa="file-entity-metadata-description"] {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file .c-file__actions {
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file .c-file__actions button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-explorer_results .c-pillow_file .c-file__actions button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* The onboarding card Slack paints navy. */
+html.isla-client [data-qa="custom_file_sections_nux"] {
+  border: 0 !important;
+  border-radius: var(--isla-r-card) !important;
+  background: var(--isla-raised) !important;
+}

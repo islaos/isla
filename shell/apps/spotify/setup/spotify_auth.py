@@ -20,161 +20,21 @@ SPOTIFY_ACCOUNTS_URL overrides https://accounts.spotify.com (tests).
 """
 
 import argparse
-import base64
-import hashlib
-import html
 import json
 import os
 import secrets
 import sys
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import HTTPServer
 
-ACCOUNTS_URL = os.environ.get("SPOTIFY_ACCOUNTS_URL", "https://accounts.spotify.com").rstrip("/")
+# Run by path (and loaded by path in tests): the sibling modules sit next to this file.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-SCOPES = [
-    "user-read-playback-state",
-    "user-modify-playback-state",
-    "user-read-currently-playing",
-    "user-read-recently-played",
-    "playlist-read-private",
-    "playlist-read-collaborative",
-    "user-library-read",
-    "user-library-modify",
-    "user-top-read",
-]
+from auth_callback import Callback  # noqa: E402
+from auth_pkce import SCOPES, authorize_url, challenge_for, make_verifier, redirect_uri  # noqa: E402,F401
+from auth_store import emit, fail, post_token, store, write_token  # noqa: E402,F401
 
 LOGIN_TIMEOUT = 300
-
-
-def emit(event, **fields):
-    print(json.dumps({"event": event, **fields}), flush=True)
-
-
-def fail(error, message, code=1):
-    emit("error", error=error, message=message)
-    sys.exit(code)
-
-
-def b64url(data):
-    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
-
-
-def make_verifier():
-    # RFC 7636: 43 to 128 characters from [A-Za-z0-9-._~]; 96 random bytes
-    # encode to exactly 128 base64url characters.
-    return b64url(secrets.token_bytes(96))
-
-
-def challenge_for(verifier):
-    return b64url(hashlib.sha256(verifier.encode("ascii")).digest())
-
-
-def redirect_uri(port):
-    # Spotify rejects "localhost"; loopback must be the IP literal.
-    return f"http://127.0.0.1:{port}/callback"
-
-
-def authorize_url(client_id, port, challenge, state, scopes=SCOPES):
-    query = urllib.parse.urlencode({
-        "client_id": client_id,
-        "response_type": "code",
-        "redirect_uri": redirect_uri(port),
-        "code_challenge_method": "S256",
-        "code_challenge": challenge,
-        "state": state,
-        "scope": " ".join(scopes),
-    })
-    return f"{ACCOUNTS_URL}/authorize?{query}"
-
-
-def post_token(form):
-    request = urllib.request.Request(
-        f"{ACCOUNTS_URL}/api/token",
-        data=urllib.parse.urlencode(form).encode("ascii"),
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as err:
-        try:
-            body = json.load(err)
-        except ValueError:
-            body = {}
-        fail(body.get("error", f"http_{err.code}"), body.get("error_description", f"Token request failed ({err.code})"), 2)
-    except (urllib.error.URLError, TimeoutError) as err:
-        fail("network", f"Could not reach Spotify: {getattr(err, 'reason', err)}")
-
-
-def write_token(path, token):
-    directory = os.path.dirname(path) or "."
-    os.makedirs(directory, mode=0o700, exist_ok=True)
-    tmp = f"{path}.{os.getpid()}.tmp"
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    try:
-        with os.fdopen(fd, "w") as out:
-            json.dump(token, out, indent=2)
-            out.write("\n")
-            out.flush()
-            os.fsync(out.fileno())
-        os.chmod(tmp, 0o600)
-        os.replace(tmp, path)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
-
-
-def store(path, response, previous_refresh=None):
-    refresh = response.get("refresh_token") or previous_refresh
-    if not response.get("access_token") or not refresh:
-        fail("bad_response", "Spotify answered without the expected tokens")
-    token = {
-        "access_token": response["access_token"],
-        "refresh_token": refresh,
-        "token_type": response.get("token_type", "Bearer"),
-        "scope": response.get("scope", ""),
-        # Absolute, so readers need no clock of when the file was written.
-        "expires_at": int(time.time()) + int(response.get("expires_in", 3600)),
-    }
-    write_token(path, token)
-    emit("token", expires_at=token["expires_at"], scope=token["scope"])
-
-
-PAGE = """<!doctype html><meta charset="utf-8"><title>{title}</title>
-<style>body{{font:16px system-ui,sans-serif;background:#000;color:#fff;display:grid;place-items:center;height:100vh;margin:0}}
-p{{color:#aaa}}</style><main><h1>{title}</h1><p>{body}</p></main>"""
-
-
-class Callback(BaseHTTPRequestHandler):
-    result = None
-
-    def do_GET(self):
-        url = urllib.parse.urlsplit(self.path)
-        if url.path != "/callback":
-            self.send_error(404)
-            return
-        params = dict(urllib.parse.parse_qsl(url.query))
-        Callback.result = params
-        if "code" in params:
-            title, body = "Spotify is connected", "You can close this tab and go back to Isla."
-        else:
-            reason = params.get("error", "unknown error")
-            title, body = "Spotify sign-in stopped", f"Spotify said: {html.escape(reason)}. Start again from Isla."
-        page = PAGE.format(title=title, body=body).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(page)))
-        self.end_headers()
-        self.wfile.write(page)
-
-    def log_message(self, *args):
-        pass
 
 
 def login(args):

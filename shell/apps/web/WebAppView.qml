@@ -61,7 +61,7 @@ Activity {
     keyboard: true
     canKeepOpen: true
     radius: 28
-    wanted: app.screen === outputName && app.pendingFile === null
+    wanted: app.screen === outputName && app.files.pendingFile === null
     // Still open behind the desktop's file dialog: stays kept open.
     opened: app.screen === outputName
     implicitWidth: fitWidth + railWidth
@@ -77,7 +77,7 @@ Activity {
     // The picker body under the pill (IslaWindow sets it): it has the
     // keyboard while it is up, and the page gets it back after.
     property Item picker: null
-    readonly property bool picking: shown && app.pickRequest !== null
+    readonly property bool picking: shown && app.files.pickRequest !== null
     onPickingChanged: {
         if (picking && picker)
             picker.forceActiveFocus();

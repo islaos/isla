@@ -1,0 +1,124 @@
+/* --- Checks and radios ------------------------------------------------ */
+
+/* Unchecked: a 1.5px ring in the theme's control border (fill-2 read as
+ * nothing on the sheet), which hover lights to ink over a soft fill. The
+ * hover rule repeats the pseudo-classes so it wins over reset.css. */
+html.isla-client :is(.c-input_checkbox, .c-input_radio) {
+  appearance: none !important;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-check) !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px var(--isla-border) !important;
+  cursor: pointer;
+}
+
+html.isla-client :is(.c-input_checkbox, .c-input_radio):hover:not(:checked, :indeterminate, :disabled) {
+  background: var(--isla-fill) !important;
+  box-shadow: inset 0 0 0 1.5px var(--isla-ink-dim) !important;
+}
+
+html.isla-client .c-input_radio {
+  border-radius: 50% !important;
+}
+
+html.isla-client .c-input_checkbox:is(:checked, :indeterminate) {
+  background: var(--isla-accent) !important;
+  box-shadow: none !important;
+}
+
+/* The check (or the dash) in on-accent ink, drawn by a mask. */
+html.isla-client .c-input_checkbox:is(:checked, :indeterminate)::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--isla-ink-on-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.isla-client .c-input_checkbox:indeterminate::before {
+  height: 2px;
+  border-radius: 1px;
+  -webkit-mask: none;
+}
+
+html.isla-client .c-input_radio:checked {
+  box-shadow: inset 0 0 0 5px var(--isla-accent) !important;
+}
+
+html.isla-client .c-input_checkbox:focus-visible,
+html.isla-client .c-input_checkbox.c-input_checkbox--focus-visible:focus {
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px var(--isla-fill-hover), var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-input_checkbox:is(:checked, :indeterminate):focus-visible {
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-input_radio:focus-visible {
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px var(--isla-fill-hover), var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-input_radio:checked:focus-visible {
+  box-shadow: inset 0 0 0 5px var(--isla-accent), var(--isla-focus-ring) !important;
+}
+
+html.isla-client :is(.c-input_checkbox, .c-input_radio):is(:disabled, .c-input_checkbox--disabled) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* --- Switches: 36x22, the track on fill-2, the accent when on, a 16px
+ * knob 3px in (Slack's sizes and check glyph give way) --------------- */
+
+html.isla-client .c-switch__input {
+  width: 36px !important;
+  height: 22px !important;
+  border: 0 !important;
+  background-color: var(--isla-fill-hover) !important;
+}
+
+html.isla-client .c-switch__input:checked {
+  background-color: var(--isla-accent) !important;
+}
+
+html.isla-client .c-switch__visual::before {
+  display: none !important;
+}
+
+html.isla-client .c-switch__visual::after {
+  top: 3px !important;
+  left: 3px !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-color: rgba(var(--isla-ink-rgb), 0.75) !important;
+}
+
+html.isla-client .c-switch__input:checked + .c-switch__visual::after {
+  transform: translate(14px) !important;
+}
+
+html.isla-client .c-switch__input:focus:not(:focus-visible) {
+  box-shadow: none !important;
+}
+
+html.isla-client .c-switch__input:checked + .c-switch__visual::after {
+  background-color: var(--isla-ink-on-accent) !important;
+}
+
+html.isla-client .c-switch__input:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+html.isla-client .c-switch__input:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.4;
+}

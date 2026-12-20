@@ -9,7 +9,9 @@ import qs.services.state
 import qs.ui
 import qs.ui.motion
 import qs.ui.scroll
+import qs.apps.spotify.browse.results.list
 import "../selection.js" as Selection
+import "list/list-api.js" as Api
 
 // One list of typed rows (headers 32, heroes 128, card rows 150, notes 84,
 // items and placeholders 48). Only the rows in view (and 48 px around)
@@ -49,7 +51,7 @@ Item {
     property real fade: 1
     property real dim: stale ? 0.55 : 1
     // The fast-scroll bar is dragged: rows hold their art loads.
-    readonly property bool holdArt: bar.dragging
+    readonly property bool holdArt: bars.dragging
 
     readonly property var tops: Selection.topsOf(rows)
     readonly property real total: tops[tops.length - 1]
@@ -59,9 +61,9 @@ Item {
     readonly property alias queue: drag
     // Slots: enough 32 px rows to cover the view and 48 px on each side.
     readonly property int poolSize: Math.ceil((height + 96) / 32) + 1
-    property var window: null
-    readonly property int first: window ? window.first : 0
-    readonly property int last: window ? window.last : -1
+    readonly property var window: win.window
+    readonly property int first: win.first
+    readonly property int last: win.last
 
     signal hovered(int index)
     signal pointerLeft
@@ -74,54 +76,20 @@ Item {
     // Rows first..last came into view (some may be placeholders).
     signal need(int first, int last)
 
-    // A page swap slides the pane in from the side it came from (22 px,
-    // 260 ms); results of an older query dim to 0.55 until the new ones land.
-    function swap(direction) {
-        swapAnim.stop();
-        slide.from = direction * 22;
-        swapAnim.start();
-    }
-
-    function scrollTo(v, snap) {
-        scroll.target = Math.max(0, Math.min(v, total - height));
-        if (snap)
-            scroll.snap();
-    }
-
-    function ensureVisible(i) {
-        if (i >= 0 && i < rows.length)
-            scrollTo(Selection.scrollFor(rows, tops, i, scroll.target, height));
-    }
-
+    // A page swap slides the pane in from the side it came from; results of
+    // an older query dim to 0.55 until the new ones land.
+    function swap(direction) { swapper.run(direction); }
+    function scrollTo(v, snap) { Api.scrollTo(pane, scroll, v, snap); }
+    function ensureVisible(i) { Api.ensureVisible(pane, scroll, i); }
     // Where Down (or Up) starts with nothing selected: just above the top
-    // row in view (below the bottom one), so the keys pick up where the
-    // list was scrolled to.
-    function edgeRow(down) {
-        if (!window || rows.length === 0)
-            return -1;
-        return down ? window.rowAt(offset() + 1) - 1 : window.rowAt(offset() + height - 1) + 1;
-    }
-
+    // row in view (below the bottom one).
+    function edgeRow(down) { return Api.edgeRow(pane, down); }
     // The scroll offset now: read on demand, never bound (it moves every frame).
-    function offset(): real {
-        return scroll.value;
-    }
-
+    function offset(): real { return scroll.value; }
     // The slot showing row i, if it is in view.
-    function slotAt(i) {
-        const slot = repeater.itemAt(i % poolSize) as ListSlot;
-        return slot && slot.index === i ? slot : null;
-    }
-
-    function flashRow(i) {
-        const slot = slotAt(i);
-        if (slot && slot.itemRow)
-            slot.itemRow.flash();
-    }
-
-    function isPlaying(row) {
-        return row.uri !== undefined && row.uri !== "" && playingUri !== "" && (row.uri === playingUri || row.uri === Spotify.contextUri);
-    }
+    function slotAt(i) { return Api.slotAt(pane, content.repeater, i); }
+    function flashRow(i) { Api.flashRow(slotAt(i)); }
+    function isPlaying(row) { return Api.isPlaying(row, playingUri, Spotify.contextUri); }
 
     clip: true
     opacity: fade * dim
@@ -132,40 +100,20 @@ Item {
         }
     }
 
-    Component.onCompleted: window = ScrollKit.window(pane, {
-        source: scroll,
-        content: content,
-        buffer: 48,
-        tops: Qt.binding(() => pane.tops),
-        keys: Qt.binding(() => pane.keys),
-        viewport: Qt.binding(() => pane.height)
-    })
     onRowsChanged: {
         drag.reset();
         // Only a list that got shorter than the scroll snaps: a page
         // landing under a scroll in flight lets it finish.
         if (scroll.target > Math.max(0, total - height))
             scrollTo(total - height, true);
-        needs.restart();
-    }
-    onFirstChanged: needs.restart()
-    onLastChanged: needs.restart()
-    onSelectedChanged: {
-        if (selected < 0)
-            return;
-        highlight.target = tops[selected];
-        if (highlightShade.opacity < 0.05)
-            highlight.snap();
     }
 
-    // Placeholders ask once the view settles for a moment, so a fast drag
-    // through thousands of rows fetches only where it stops.
-    Timer {
-        id: needs
+    ListWindow {
+        id: win
 
-        interval: 90
-        onTriggered: if (pane.last >= pane.first && pane.rows.length > 0)
-            pane.need(pane.first, pane.last)
+        pane: pane
+        spring: scroll
+        content: content
     }
 
     QueueDrag {
@@ -177,26 +125,10 @@ Item {
         onRemoveQueued: i => pane.removeQueued(i)
     }
 
-    ParallelAnimation {
-        id: swapAnim
+    ListSwap {
+        id: swapper
 
-        NumberAnimation {
-            id: slide
-
-            target: pane
-            property: "x"
-            to: 0
-            duration: 260
-            easing.type: Easing.OutCubic
-        }
-        NumberAnimation {
-            target: pane
-            property: "fade"
-            from: 0
-            to: 1
-            duration: 260
-            easing.type: Easing.OutCubic
-        }
+        pane: pane
     }
 
     Spring {
@@ -206,107 +138,31 @@ Item {
         dampingFraction: 0.9
         epsilon: 0.2
     }
-    Spring {
-        id: highlight
-
-        response: 0.3
-        dampingFraction: 0.82
-        epsilon: 0.1
-    }
-
-    WheelHandler {
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-        onWheel: event => {
-            if (pane.total <= pane.height)
-                return;
-            const d = event.pixelDelta.y !== 0 ? -event.pixelDelta.y * 2 : -event.angleDelta.y / 120 * 96;
-            pane.scrollTo(scroll.target + d);
-        }
-    }
-
     HoverHandler {
-        onHoveredChanged: if (!hovered) pane.pointerLeft()
+        onHoveredChanged: if (!hovered)
+            pane.pointerLeft()
     }
     MotionPane {}
 
     // RowWindow sets its y (-scroll) in C++.
-    Item {
+    ListContent {
         id: content
 
-        width: pane.width
-        height: pane.total
-        visible: !pane.loading && pane.error === ""
-
-        Rectangle {
-            id: highlightShade
-
-            y: highlight.value
-            width: parent.width
-            height: pane.selected >= 0 && pane.selected < pane.rows.length ? Selection.heightOf(pane.rows[pane.selected]) : 48
-            radius: 12
-            color: pane.byKeyboard ? Theme.selected : Theme.hover
-            opacity: pane.selected >= 0 && drag.dragIndex < 0 ? 1 : 0
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 140
-                    easing.type: Easing.OutCubic
-                }
-            }
-            Behavior on color {
-                ColorAnimation {
-                    duration: 140
-                }
-            }
-        }
-
-        Repeater {
-            id: repeater
-
-            model: pane.poolSize
-
-            delegate: ListSlot {
-                list: pane
-            }
-        }
+        pane: pane
+        lifted: drag.dragIndex >= 0
     }
 
-    EdgeFades {
+    ListScroll {
+        id: bars
+
         anchors.fill: parent
+        pane: pane
+        spring: scroll
         shown: content.visible
-        atStart: pane.window ? pane.window.atStart : true
-        atEnd: pane.window ? pane.window.atEnd : true
     }
 
-    FastScroll {
-        id: bar
-
-        anchors.right: parent.right
-        height: parent.height
-        visible: content.visible && range > 1
-        source: scroll
-        contentHeight: pane.total
-        viewport: pane.height
-        key: pane.window ? pane.window.key : ""
-        onSeekOffset: offset => pane.scrollTo(offset, true)
-    }
-
-    SkeletonRows {
-        width: parent.width
-        visible: pane.loading
-        round: pane.roundSkeleton
-    }
-
-    EmptyState {
-        y: pane.heroOnly ? 128 : 0
-        width: parent.width
-        height: parent.height - y
-        visible: !pane.loading && (pane.error !== "" || (pane.emptyCopy !== null && (pane.rows.length === 0 || pane.heroOnly)))
-        tone: pane.error !== "" ? "danger" : ""
-        glyph: pane.error !== "" ? Icons.alert : pane.emptyCopy ? Icons[pane.emptyCopy.glyph] : Icons.info
-        title: pane.error !== "" ? "Couldn\u2019t load this list" : pane.emptyCopy ? pane.emptyCopy.title : ""
-        text: pane.error !== "" ? pane.error : pane.emptyCopy ? pane.emptyCopy.text : ""
-        actionText: pane.error !== "" ? "Try again" : ""
-        onAction: pane.retry()
+    ListStates {
+        anchors.fill: parent
+        pane: pane
     }
 }

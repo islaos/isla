@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.apps.spotify.view.hints
+import qs.apps.spotify.player.scrub
 
 // Mute (32) + 4 + scrubber (88). The glyph follows the level and mutes on
 // click (Spotify.toggleMute remembers the level). The wheel steps 5%. On a

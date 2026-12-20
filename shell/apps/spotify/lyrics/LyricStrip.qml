@@ -7,6 +7,7 @@ import qs.apps.spotify.kit
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.apps.spotify.lyrics.lines
 
 // 556 x 32 at (12, 104) in the player. `available`: synced lyrics and the
 // lyricStrip setting on (the player makes room only then). `previewMs`

@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Effects
 import qs.services.state
 import qs.ui.motion
+import qs.apps.spotify.browse.results.row
 
 // 150 tall; cards 96 wide, 12 apart, from x 8. The pointer lifts a card's
 // cover 2 px with a shadow. A click hands the card to `picked`.

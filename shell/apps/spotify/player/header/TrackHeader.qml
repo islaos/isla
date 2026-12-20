@@ -30,14 +30,7 @@ Item {
     implicitWidth: 452
     implicitHeight: 76
 
-    component Line: Text {
-        elide: Text.ElideRight
-        font.family: Theme.font
-        renderType: Theme.textRendering
-        maximumLineCount: 1
-    }
-
-    Line {
+    HeaderLine {
         id: title
 
         visible: !header.connecting
@@ -69,7 +62,7 @@ Item {
         visible: !header.connecting
         opacity: header.dimmed
 
-        Line {
+        HeaderLine {
             id: artist
 
             width: Math.min(implicitWidth, header.width - (album.visible ? Math.min(album.implicitWidth + 12, header.width * 0.45) : 0))
@@ -90,7 +83,7 @@ Item {
                 onClicked: header.openArtist()
             }
         }
-        Line {
+        HeaderLine {
             visible: album.visible
             height: 18
             verticalAlignment: Text.AlignVCenter
@@ -98,7 +91,7 @@ Item {
             font.pixelSize: Theme.fs(14)
             color: Theme.inkFaint
         }
-        Line {
+        HeaderLine {
             id: album
 
             visible: header.albumText !== ""

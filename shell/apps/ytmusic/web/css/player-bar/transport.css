@@ -1,0 +1,58 @@
+/* The transport: the control buttons, play and pause. */
+
+/* The transport: lifted to make room for the scrubber under it. */
+.ytMusicMiniPlayerMiddleSection {
+  align-self: start !important;
+  padding-top: 4px;
+}
+
+.ytmusicPlayerControlsMainControls {
+  gap: 8px !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsControlButton,
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsControlButton > button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 0 !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost {
+  background: transparent !important;
+  color: var(--isla-ink-dim) !important;
+  border-radius: 50% !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:active {
+  background: var(--isla-fill-press) !important;
+}
+
+.ytMusicMiniPlayerHost button.ytSpecButtonShapeNextHost:focus-visible {
+  outline: none !important;
+  box-shadow: var(--isla-focus-ring) !important;
+}
+
+/* Shuffle and repeat on: the accent, like Spotify's. */
+.ytMusicMiniPlayerHost :is(.ytmusicPlayerControlsShuffleButton, .ytmusicPlayerControlsRepeatButton) button[aria-pressed="true"] {
+  color: var(--isla-accent) !important;
+}
+
+/* Play and pause: the ink disc. */
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsPlayPauseButton > button.ytSpecButtonShapeNextHost {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+}
+
+.ytMusicMiniPlayerHost .ytmusicPlayerControlsPlayPauseButton > button.ytSpecButtonShapeNextHost:hover {
+  background: var(--isla-ink-dim) !important;
+  color: var(--isla-sheet) !important;
+}
+
+.ytMusicMiniPlayerHost yt-touch-feedback-shape {
+  display: none !important;
+}

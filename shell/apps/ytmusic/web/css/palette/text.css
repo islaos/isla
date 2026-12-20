@@ -1,0 +1,18 @@
+/* Text in YouTube's faces and the selection colour. */
+
+html,
+body,
+ytmusic-app {
+  background: var(--isla-sheet) !important;
+  color: var(--isla-ink);
+  font-family: var(--isla-font), "Noto Sans", sans-serif !important;
+}
+
+/* Text set in YouTube's own faces anywhere takes the island font. */
+:is(yt-formatted-string, yt-attributed-string, .ytAttributedStringHost, span, a, button, input, h1, h2, h3, tp-yt-paper-tab, tp-yt-paper-item) {
+  font-family: var(--isla-font), "Noto Sans", sans-serif !important;
+}
+
+::selection {
+  background: var(--isla-accent-tint2);
+}

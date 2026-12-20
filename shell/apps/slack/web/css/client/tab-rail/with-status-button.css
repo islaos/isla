@@ -1,0 +1,18 @@
+/* tab-rail: with status button. */
+
+html.isla-client .p-control_strip__circle_button:hover {
+  background: var(--isla-fill-hover) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* With the status button in the top bar, the rail's avatar only anchors
+ * Slack's menu (the js/ partials move the menu under the top bar's
+ * button), so it takes no room: zoomed in, the rail needs it. */
+html.isla-client.isla-has-avatar .p-control_strip [data-qa="user-button"] {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0;
+  pointer-events: none;
+}

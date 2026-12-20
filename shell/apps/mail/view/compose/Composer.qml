@@ -1,9 +1,7 @@
 // The reply composer docked under the conversation: To, Cc and Bcc, the subject, a plain text body, Send (Ctrl+Enter) and Discard, sending and error lines.
 import QtQuick
-import qs.apps.mail.view.kit
 import qs.services.state
 import qs.ui
-import "../kit/glyphs.js" as G
 
 Rectangle {
     id: composer
@@ -13,11 +11,6 @@ Rectangle {
     readonly property var draft: mail.draft || ({})
     readonly property bool sending: mail.sending
     property bool copies: (draft.cc || []).length > 0 || (draft.bcc || []).length > 0
-    readonly property var titles: ({
-            reply: "Reply",
-            replyAll: "Reply all",
-            forward: "Forward"
-        })
     readonly property bool ready: (draft.to || []).length + (draft.cc || []).length + (draft.bcc || []).length > 0
 
     function set(key, value) {
@@ -36,7 +29,7 @@ Rectangle {
             return;
         }
         set("text", body.text);
-        mail.send();
+        mail.replies.send();
     }
 
     function focusFirst() {
@@ -70,40 +63,11 @@ Rectangle {
         width: parent.width - 28
         spacing: 6
 
-        Item {
+        ComposerTitle {
             width: parent.width
-            height: 26
-
-            Row {
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 6
-
-                Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: composer.draft.mode === "forward" ? G.forward : composer.draft.mode === "replyAll" ? G.replyAll : G.reply
-                    size: 15
-                    color: Theme.inkDim
-                }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: composer.titles[composer.draft.mode] || "Reply"
-                    textFormat: Text.PlainText
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    font.weight: Font.Bold
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-            }
-            PillButton {
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                visible: !composer.copies
-                small: true
-                ghost: true
-                text: "Cc and Bcc"
-                onClicked: composer.copies = true
-            }
+            mode: composer.draft.mode
+            copies: composer.copies
+            onCopiesRequested: composer.copies = true
         }
 
         RecipientField {
@@ -155,7 +119,7 @@ Rectangle {
             sending: composer.sending
             error: composer.mail.sendError
             onSendWanted: composer.send()
-            onDiscardWanted: composer.mail.discard()
+            onDiscardWanted: composer.mail.replies.discard()
         }
     }
 }

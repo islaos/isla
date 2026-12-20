@@ -1,0 +1,124 @@
+/* huddle: part 2. */
+
+html.isla-client .p-huddle_details,
+html.isla-client .p-huddle_details__channel_name {
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--isla-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-huddle_miniplayer_header__right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+}
+
+html.isla-client .isla-huddle-time {
+  color: var(--isla-ink-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+html.isla-client .p-huddle_miniplayer_header__right button.c-icon_button {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--isla-ink-dim) !important;
+  transition: background var(--isla-t-hover) var(--isla-out-cubic), color var(--isla-t-hover);
+}
+
+html.isla-client .p-huddle_miniplayer_header__right button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* Row 2: the people, 30 px squares (radius 9), 6 apart. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-peer_tile_list {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  height: 34px !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-peer_tile_list__item, .p-huddle_peer_tile) {
+  position: relative !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__video_or_avatar_container,
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__video_or_avatar_container > *,
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__avatar {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+}
+
+/* Rings stay normal declarations (no !important) so the speaking pulse,
+ * an animation, can drive them. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__video_or_avatar_container {
+  box-shadow: 0 0 0 2px var(--isla-raised-high);
+  overflow: visible !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__video_or_avatar_container > * {
+  overflow: hidden !important;
+}
+
+/* Speaking: a card-colored gap, then a green ring breathing out. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__video_or_avatar_container.p-huddle_peer_tile__active_speaker {
+  border: 0;
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--isla-raised-high), 0 0 0 4px var(--isla-success-fill);
+  animation: isla-huddle-speak 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes isla-huddle-speak {
+  from {
+    box-shadow: 0 0 0 2px var(--isla-raised-high), 0 0 0 4px var(--isla-success-fill);
+  }
+
+  to {
+    box-shadow: 0 0 0 2px var(--isla-raised-high), 0 0 0 5px rgba(var(--isla-success-fill-rgb), 0.7);
+  }
+}
+
+/* Muted: Slack's mic overlay as a 14 px danger badge at the corner; its
+ * speaking overlay is the ring's job. */
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__mic_overlay {
+  position: absolute !important;
+  inset: auto -4px -4px auto !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--isla-danger) !important;
+  box-shadow: 0 0 0 2px var(--isla-raised-high) !important;
+  color: var(--isla-ink-on-danger) !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__mic_overlay svg {
+  width: 9px !important;
+  height: 9px !important;
+}
+
+html.isla-client [data-qa="huddle_sidebar_footer"] .p-huddle_peer_tile__overlay--active_speaker,
+html.isla-client [data-qa="huddle_sidebar_footer"] :is(.p-huddle_peer_tile__name_overlay, .p-invite_tile__button) {
+  display: none !important;
+}

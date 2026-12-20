@@ -1,9 +1,6 @@
 // What the mail view holds beyond the store: the list cursor, the open thread, the reply draft, the search and the triage actions on them.
 import QtQuick
-import Quickshell
 import qs.apps.mail
-import qs.services.core
-import "compose/draft.js" as Draft
 
 QtObject {
     id: state
@@ -93,7 +90,7 @@ QtObject {
         cursorId = id;
         if (openId === id && loaded)
             return;
-        stash();
+        replies.stash();
         openId = id;
         draft = kept[id] || null;
         delete kept[id];
@@ -111,135 +108,18 @@ QtObject {
     function closeReader() {
         if (!reading)
             return;
-        stash();
+        replies.stash();
         openId = "";
         pendingReply = "";
         MailStore.close();
         keysRequested();
     }
 
-    // Keeps the open thread's unsent draft for when it opens again.
-    function stash() {
-        if (draft && openId !== "")
-            kept[openId] = draft;
-        draft = null;
+    // The triage actions and the reply draft, in their own parts.
+    readonly property MailTriage triage: MailTriage {
+        owner: state
     }
-
-    // The neighbour that takes the cursor when `id` leaves the list.
-    function neighbour(id) {
-        const i = indexOf(id);
-        if (i < 0)
-            return "";
-        const next = threads[i + 1] || threads[i - 1];
-        return next ? next.id : "";
-    }
-
-    // Archive, trash, spam: the thread leaves the list; the reader goes back to it.
-    function remove(op) {
-        const t = target();
-        if (!t)
-            return;
-        const next = neighbour(t.id);
-        MailStore.act(op, [t.id]);
-        if (reading)
-            closeReader();
-        cursorId = next;
-    }
-
-    function toggleStar() {
-        const t = target();
-        if (t)
-            MailStore.act(t.starred ? "unstar" : "star", [t.id]);
-    }
-
-    function markUnread() {
-        const t = target();
-        if (!t)
-            return;
-        MailStore.act("unread", [t.id]);
-        closeReader();
-    }
-
-    // r, a, f: on the open thread's last message; from the list, once it opens.
-    function reply(mode) {
-        if (!loaded) {
-            if (!reading && cursorId === "")
-                return;
-            pendingReply = mode;
-            if (!reading)
-                openCursor();
-            return;
-        }
-        const msgs = loaded.messages || [];
-        if (!msgs.length)
-            return;
-        pendingReply = "";
-        sendError = "";
-        draft = Draft.make(mode, msgs[msgs.length - 1], me);
-        composerFocusRequested();
-    }
-
-    function threadLoaded() {
-        if (pendingReply !== "" && loaded)
-            reply(pendingReply);
-    }
-
-    // A link from a message, to the default browser or mail app (ISLA_XDG_OPEN in the sandbox).
-    function openLink(url) {
-        if (/^(https?|mailto):/i.test(url))
-            AppLaunch.run([Quickshell.env("ISLA_XDG_OPEN") || "xdg-open", url]);
-    }
-
-    function discard() {
-        draft = null;
-        sendError = "";
-        keysRequested();
-    }
-
-    function send() {
-        if (!draft || sending)
-            return;
-        sending = true;
-        sendError = "";
-        MailStore.send(draft, (ok, error) => {
-            state.sending = false;
-            if (ok) {
-                state.draft = null;
-                state.keysRequested();
-            } else {
-                state.sendError = error || "The message was not sent.";
-            }
-        });
-    }
-
-    function goBox(box, category) {
-        beforeSearch = null;
-        closeReader();
-        cursorId = "";
-        MailStore.show(box, category || "", "");
-    }
-
-    // Gmail's own search over all mail; an empty query goes back to the list before it.
-    function search(query) {
-        const q = query.trim();
-        const v = MailStore.view || {};
-        if (q === "") {
-            const back = beforeSearch || {
-                box: "inbox",
-                category: "primary"
-            };
-            beforeSearch = null;
-            if (v.query)
-                MailStore.show(back.box, back.category, "");
-            return;
-        }
-        if (!beforeSearch)
-            beforeSearch = {
-                box: v.box || "inbox",
-                category: v.category || ""
-            };
-        closeReader();
-        cursorId = "";
-        MailStore.show("all", "", q);
+    readonly property MailReplies replies: MailReplies {
+        owner: state
     }
 }

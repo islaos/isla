@@ -1,0 +1,99 @@
+/* --- Header and footer -----------------------------------------------------
+ * The filter and sort controls at the right of the title; the footer's
+ * "mark all read" a filled pill, centered, no border. */
+
+html.isla-client .p-all_unreads_header__header__sort_and_filter {
+  align-items: center !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+}
+
+html.isla-client .p-ia__view_header__title:has(.p-all_unreads_header__header__sort_and_filter) {
+  flex: 1 !important;
+}
+
+html.isla-client .p-unreads_view__list_control_button .p-all_unreads_header_team_icon {
+  display: none !important;
+}
+
+/* Filter a 30px chip, sort the 34px select pill, both on fill with a
+ * leading glyph (filter lines, sort bars) and Slack's caret dim. */
+html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button {
+  gap: 6px !important;
+  height: 30px !important;
+  padding: 0 10px 0 12px !important;
+  border-radius: var(--isla-r-chip) !important;
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+  font-size: 13px !important;
+  transition: background var(--isla-t-hover) var(--isla-out-cubic) !important;
+}
+
+html.isla-client [data-qa="sorting-menu"] .p-unreads_view__list_control_button {
+  height: 34px !important;
+  padding: 0 10px 0 14px !important;
+  border-radius: var(--isla-r-btn) !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button:is(:hover, [aria-expanded="true"]) {
+  background: var(--isla-fill-hover) !important;
+}
+
+html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-client .p-all_unreads_header__header__sort_and_filter .p-unreads_view__list_control_button::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: var(--isla-ink-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h12M4.5 8h7M7 12h2' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.isla-client [data-qa="sorting-menu"] .p-unreads_view__list_control_button::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4h5M2 8h4M2 12h3M11.5 3v10M9 10.5l2.5 2.5 2.5-2.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html.isla-client [data-qa="unreads_view_footer"] {
+  display: flex !important;
+  justify-content: center !important;
+  padding: 10px 0 16px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client [data-qa="unreads_view_footer"] .c-button {
+  gap: 7px !important;
+  border: 0 !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+}
+
+/* The mock's double check before the label (footer and the row's mark
+ * read). */
+html.isla-client :is([data-qa="unreads_view_footer"] .c-button, [data-qa="all_unreads_header_mark_read"])::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8.5 4 11.5 10 4.5M7.5 11 8 11.5 15 4.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.isla-client [data-qa="unreads_view_footer"] .c-button:hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+html.isla-client [data-qa="unreads_view_footer"] .c-button[disabled] {
+  opacity: 0.4 !important;
+}
+
+html.isla-client .p-unreads_view__top_banners:empty {
+  display: none !important;
+}

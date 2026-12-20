@@ -29,14 +29,14 @@ WebEngineView {
     profile: app.profile
     settings.screenCaptureEnabled: app.capturesScreen
 
-    onPermissionRequested: permission => app.answerPermission(permission)
+    onPermissionRequested: permission => app.router.answerPermission(permission)
     onFileDialogRequested: request => app.files.open(request)
     // target=_blank links and window.open.
-    onNewWindowRequested: request => app.openWindow(request)
+    onNewWindowRequested: request => app.router.openWindow(request)
     // Links that would navigate the pill away from the app.
-    onNavigationRequested: request => app.navigate(request)
+    onNavigationRequested: request => app.router.navigate(request)
     onFullScreenRequested: request => request.reject()
-    onDesktopMediaRequested: request => app.chooseDesktopMedia(request)
+    onDesktopMediaRequested: request => app.router.chooseDesktopMedia(request)
     // The engine's own menu (Save page, View page source) never shows: the
     // frame draws the island's (PageMenu). Right clicks the site handles
     // itself never get here.
@@ -65,7 +65,7 @@ WebEngineView {
     }
 
     Component.onCompleted: {
-        userScripts.collection = app.userScripts();
+        userScripts.collection = app.injection.userScripts();
         url = app.startUrl || app.home;
         app.startUrl = "";
     }

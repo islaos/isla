@@ -1,0 +1,109 @@
+/* --- Loading ---------------------------------------------------------------
+ * Spinners in the accent over a fill-2 track; skeleton blocks fill with a
+ * slow shimmer to fill-2, radius 8. */
+
+html.isla-client .c-infinite_spinner__bg {
+  stroke: var(--isla-fill-hover) !important;
+}
+
+html.isla-client .c-infinite_spinner__path {
+  stroke: var(--isla-accent) !important;
+}
+
+html.isla-client :is(
+  .c-channel_loading_state__block,
+  .p-channel_sidebar__loading_spacer_row,
+  [class*="skeletonLine"],
+  [class*="skeletonText__"],
+  [class*="skeletonIcon__"]
+) {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(90deg, var(--isla-fill) 0%, var(--isla-fill-hover) 40%, var(--isla-fill) 80%) 0 0 / 300% 100% !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-client :is(
+    .c-channel_loading_state__block,
+    .p-channel_sidebar__loading_spacer_row,
+    [class*="skeletonLine"],
+    [class*="skeletonText__"],
+    [class*="skeletonIcon__"]
+  ) {
+    animation: isla-shimmer 1.4s ease-in-out infinite !important;
+  }
+}
+
+@keyframes isla-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* --- Empty states ----------------------------------------------------------
+ * Centered column max 360: Slack's illustration gives way to an 88px
+ * tile radius 28 on fill, the title 18/700, the text 14 dim, the action a
+ * filled pill. */
+
+html.isla-client .c-empty_state {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  max-width: 360px !important;
+  margin: auto !important;
+  text-align: center !important;
+}
+
+html.isla-client .c-empty_state__image_wrapper {
+  display: grid !important;
+  place-items: center !important;
+  width: 88px !important;
+  height: 88px !important;
+  margin: 0 0 6px !important;
+  border-radius: 28px !important;
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .c-empty_state__image {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+  opacity: 0.55 !important;
+  filter: grayscale(1) !important;
+}
+
+html.isla-client .c-empty_state__title {
+  margin: 0 !important;
+  color: var(--isla-ink) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .c-empty_state__description {
+  margin: 0 !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+
+html.isla-client .c-empty_state__action .c-button {
+  border: 0 !important;
+  background: var(--isla-accent) !important;
+  color: var(--isla-ink-on-accent) !important;
+}
+
+/* Solid on hover too, here and in Unreads' caught-up state: Slack's
+ * outline hover would drop the fill behind the ink on accent. */
+html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):hover {
+  background: color-mix(in srgb, var(--isla-accent) 88%, var(--isla-ink-on-accent)) !important;
+  color: var(--isla-ink-on-accent) !important;
+}
+
+html.isla-client :is(.c-empty_state__action, .p-unreads_view__empty) .c-button:not(.c-button--disabled, :disabled):active {
+  background: color-mix(in srgb, var(--isla-accent) 82%, var(--isla-ink-on-accent)) !important;
+}

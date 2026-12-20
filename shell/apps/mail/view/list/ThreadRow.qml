@@ -45,40 +45,14 @@ Rectangle {
         visible: row.unread
     }
 
-    // The senders, then the conversation's message count, faint.
-    Row {
+    ThreadSenders {
         id: who
 
         x: 18
         y: row.wide ? (row.height - height) / 2 : 9
         width: row.wide ? 170 : row.width - x - right.width - 16
-        spacing: 5
-
-        Text {
-            id: names
-
-            width: Math.min(implicitWidth, who.width - (count.visible ? count.implicitWidth + who.spacing : 0))
-            text: F.people(row.t.people)
-            textFormat: Text.PlainText
-            elide: Text.ElideRight
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13.5)
-            font.weight: row.unread ? Font.Bold : Font.Normal
-            color: row.unread ? Theme.ink : Theme.inkDim
-            renderType: Theme.textRendering
-        }
-        Text {
-            id: count
-
-            anchors.baseline: names.baseline
-            visible: row.t.count > 1
-            text: String(row.t.count)
-            textFormat: Text.PlainText
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: Theme.inkFaint
-            renderType: Theme.textRendering
-        }
+        t: row.t
+        wide: row.wide
     }
 
     // Subject and snippet: one line after the senders when wide, two lines under them when narrow.
@@ -161,20 +135,5 @@ Rectangle {
         y: 26
         thread: row.t
         visible: !row.wide
-    }
-
-    component StarButton: CircleButton {
-        id: starButton
-
-        property var thread: ({})
-        readonly property bool starred: !!thread.starred
-
-        diameter: 28
-        dim: !starred
-        lit: starred
-        glyph: starred ? G.star : G.starOutline
-        glyphSize: 15
-        label: starred ? "Remove star" : "Add star"
-        onClicked: MailStore.act(starButton.starred ? "unstar" : "star", [starButton.thread.id])
     }
 }

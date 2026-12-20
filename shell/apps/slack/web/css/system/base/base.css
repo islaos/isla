@@ -1,0 +1,127 @@
+/*
+ * Slack's look for the island: sign-in pages, type, and Slack's own tokens mapped to Isla's.
+ *
+ * Slack's web client, redrawn for the island. tokens.css comes first;
+ * SlackSources.qml lists the partials' order and joins them into one stylesheet,
+ * so a later partial wins over an earlier one.
+ *
+ * Injected by Slack.qml into every load of the page, as a <style> on
+ * <html>, together with the island palette (--isla-* properties, the same
+ * ones the WhatsApp view gets).
+ *
+ * The look: the island's sheet, the sidebar and the thread as rounded
+ * raised cards, ink type in the island font, the island accent where
+ * Slack uses its blue or the workspace theme. Slack's tab rail stays (Home,
+ * DMs, Activity and the workspace switcher are one click away) as a column
+ * of round icons.
+ *
+ * Hooks: Slack's BEM-like structural classes (.p-ia4_client, .p-tab_rail,
+ * .p-view_contents--sidebar, .c-message_kit__*, .c-reaction), data-qa
+ * attributes and roles; hashed class names (foo__AbC12) are never used.
+ * Colors go through Slack's design tokens (--dt_color-*, --sk_*), redefined
+ * on Slack's theme root whichever of its themes is on (dark or light), so
+ * the island's theme drives Slack in both modes. A selector that stops
+ * matching leaves Slack's own look there.
+ *
+ * Classes the js/ partials and Slack.qml set on <html>:
+ *   isla-client       the web client itself (app.slack.com/client), not a
+ *                     sign-in page
+ *   isla-has-sidebar  the open tab has a sidebar (Home, DMs, Activity)
+ *   isla-folded       the sidebar card is folded away (Ctrl+B)
+ *   isla-sliding      a fold is animating
+ *   isla-has-avatar   the status button sits in the top bar, so the tab
+ *                     rail's own avatar steps back
+ */
+
+/* --- Sign-in pages ---------------------------------------------------------
+ * Slack's sign-in, workspace picker and redirect pages are drawn dark on a
+ * transparent page, so they keep a white page of their own in both modes
+ * (Slack's light look; in Dark it flashes white between the sheet and the
+ * client). */
+
+html:not(.isla-client),
+html:not(.isla-client) body {
+  background: #ffffff !important;
+  color-scheme: light;
+}
+
+/* --- Type ------------------------------------------------------------------
+ * Slack reads its text faces from these; monospace and the icon font are
+ * left alone. */
+
+html.isla-client {
+  --font-family-lato: var(--isla-font), "Slack-Lato", "Slack-Fractions", "appleLogo", sans-serif !important;
+  --font-family-default: var(--font-family-lato) !important;
+}
+
+html.isla-client body {
+  font-family: var(--font-family-lato) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Palette ---------------------------------------------------------------
+ * Slack's neutral tokens become the island's sheet and ink fills; its blue
+ * and the workspace theme (the sidebar, the rail, selection) become the
+ * island accent or plain ink. On <html> too, for what renders outside
+ * Slack's theme root. */
+
+html.isla-client,
+html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light),
+html.isla-client :is(.sk-client-theme--dark, .sk-client-theme--light) :is(.p-ia4_client, .p-tab_rail, .p-view_contents--sidebar) {
+  --dt_color-base-pry: var(--isla-sheet) !important;
+  --dt_color-base-sec: var(--isla-sheet) !important;
+  --dt_color-base-ter: var(--isla-raised) !important;
+  --dt_color-base-inv-pry: var(--isla-overlay) !important;
+  --dt_color-base-hgl-1: var(--isla-accent-tint) !important;
+  --dt_color-base-inv-hgl-1: var(--isla-accent) !important;
+  --dt_color-surf-pry: rgba(var(--isla-ink-rgb), 0.06) !important;
+  --dt_color-surf-sec: var(--isla-fill-hover) !important;
+  --dt_color-surf-hgl-1: var(--isla-accent-tint) !important;
+  --dt_color-content-pry: var(--isla-ink) !important;
+  --dt_color-content-sec: var(--isla-ink-dim) !important;
+  --dt_color-content-ter: var(--isla-ink-faint) !important;
+  --dt_color-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-content-inv-sec: var(--isla-ink-dim) !important;
+  --dt_color-content-hgl-1: var(--isla-accent) !important;
+  --dt_color-content-inv-hgl-1: var(--isla-accent) !important;
+  --dt_color-otl-pry: var(--isla-fill-hover) !important;
+  --dt_color-otl-sec: var(--isla-line) !important;
+  --dt_color-otl-ter: var(--isla-line) !important;
+  --dt_color-otl-hgl-1: var(--isla-accent) !important;
+
+  --dt_color-theme-base-pry: var(--isla-accent-tint-2) !important;
+  --dt_color-theme-base-sec: var(--isla-fill-hover) !important;
+  --dt_color-theme-base-inv-pry: var(--isla-raised) !important;
+  --dt_color-theme-base-inv-sec: var(--isla-fill-hover) !important;
+  --dt_color-theme-base-hgl-1: var(--isla-accent) !important;
+  --dt_color-theme-base-hgl-2: var(--isla-accent) !important;
+  --dt_color-theme-base-imp: var(--isla-accent) !important;
+  --dt_color-theme-base-inv-imp: var(--isla-accent) !important;
+  --dt_color-theme-base-inv-hgl-1: var(--isla-accent-tint-2) !important;
+  --dt_color-theme-content-pry: var(--isla-ink) !important;
+  --dt_color-theme-content-sec: var(--isla-ink-dim) !important;
+  --dt_color-theme-content-ter: var(--isla-ink) !important;
+  --dt_color-theme-content-hgl-1: var(--isla-ink) !important;
+  --dt_color-theme-content-imp: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-imp: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-imp-sec: var(--isla-ink-on-accent) !important;
+  --dt_color-theme-content-inv-pry: var(--isla-ink) !important;
+  --dt_color-theme-content-inv-sec: var(--isla-ink-dim) !important;
+  --dt_color-theme-content-inv-ter: var(--isla-ink-faint) !important;
+  --dt_color-theme-surf-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-surf-sec: var(--isla-fill) !important;
+  --dt_color-theme-surf-ter: var(--isla-raised) !important;
+  --dt_color-theme-surf-inv-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-surf-inv-sec: var(--isla-raised) !important;
+  --dt_color-theme-surf-inv-ter: var(--isla-fill) !important;
+  --dt_color-theme-otl-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-otl-inv-pry: var(--isla-fill-hover) !important;
+  --dt_color-theme-otl-hgl-1: var(--isla-accent) !important;
+
+  --sk_primary_background: var(--isla-sheet-rgb) !important;
+  --sk_inverted_foreground: var(--isla-sheet-rgb) !important;
+  --sk_foreground_min_solid: var(--isla-raised-rgb) !important;
+  --sk_foreground_soft_solid: var(--isla-raised-rgb) !important;
+  --sk_highlight: var(--isla-accent-rgb) !important;
+  --sk_highlight_accent: var(--isla-accent-rgb) !important;
+}

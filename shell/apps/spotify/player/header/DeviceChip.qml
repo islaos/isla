@@ -98,41 +98,10 @@ Item {
             on: slot.remote
         }
 
-        Row {
+        DeviceLabel {
             id: chipRow
 
-            x: 7
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 6
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 13
-                color: slot.inkColor()
-                text: slot.device === null ? Icons.speakerOff : slot.remote ? Icons.castConnected : slot.deviceGlyph(slot.device.type)
-            }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: slot.device === null ? "No device" : slot.remote ? "Playing on " + slot.device.name : slot.device.name
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: slot.inkColor()
-                renderType: Theme.textRendering
-            }
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 12
-                color: slot.remote ? Theme.accent : Theme.inkFaint
-                text: Icons.chevronDown
-                rotation: slot.open ? 180 : 0
-
-                Behavior on rotation {
-                    NumberAnimation {
-                        duration: 200
-                        easing.type: Easing.OutCubic
-                    }
-                }
-            }
+            owner: slot
         }
 
         MouseArea {
@@ -157,43 +126,7 @@ Item {
     }
 
     // The notice in the chip's slot: info dim, ok with an accent glyph, error in danger.
-    Row {
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 6
-        opacity: slot.noticing ? 1 : 0
-        visible: opacity > 0.01
-        transform: Translate {
-            y: slot.noticing ? 0 : 6
-
-            Behavior on y {
-                NumberAnimation {
-                    duration: 240
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 200
-            }
-        }
-
-        Glyph {
-            anchors.verticalCenter: parent.verticalCenter
-            size: 13
-            visible: text !== ""
-            // Rate limited: the info glyph (the hourglass) in accent.
-            color: Spotify.noticeKind === "error" ? Theme.danger : Spotify.noticeKind === "ok" || Spotify.rateLimited ? Theme.accent : Theme.inkDim
-            text: Spotify.noticeGlyph !== "" ? Spotify.noticeGlyph : Spotify.noticeKind === "error" ? Icons.alert : ""
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: Spotify.notice
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: Spotify.noticeKind === "error" ? Theme.danger : Theme.inkDim
-            renderType: Theme.textRendering
-        }
+    DeviceNotice {
+        shown: slot.noticing
     }
 }

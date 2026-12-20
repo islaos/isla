@@ -5,6 +5,7 @@ pragma Singleton
 import QtQuick
 import QtWebEngine
 import Quickshell
+import qs.apps.slack.page
 import qs.apps.web
 import qs.services.state
 
@@ -75,38 +76,7 @@ WebApp {
     // "isla:huddle:..." for huddles (SlackCalls). With ISLA_SLACK_DEV=1,
     // "isla:health:{"missing":[...]}" names Slack hooks the client lost
     // (web/js/health/), logged for quickshell.log.
-    onPageMessage: message => {
-        if (message.startsWith("isla:huddle:")) {
-            SlackCalls.report(message);
-            return;
-        }
-        if (message.startsWith("isla:health:")) {
-            console.warn(`Slack health: hooks missing ${message.slice(12)}`);
-            return;
-        }
-        let m = /^isla:others:(\d+)$/.exec(message);
-        if (m) {
-            othersCount = Number(m[1]);
-            IslaState.slackUnread = titleCount + othersCount;
-            return;
-        }
-        if (message.startsWith("isla:teams:")) {
-            teams = SlackPage.parseTeams(message.slice(11)) ?? teams;
-            return;
-        }
-        m = /^isla:folded:([01])$/.exec(message);
-        if (m) {
-            IslaState.setSlackPref("slackFolded", m[1] === "1");
-            return;
-        }
-        m = /^isla:pref:(pillCount|channelBanners):([01])$/.exec(message);
-        if (m) {
-            IslaState.setSlackPref(m[1] === "pillCount" ? "slackPillCount" : "slackChannelBanners", m[2] === "1");
-            return;
-        }
-        if (message === "isla:quit")
-            IslaState.quitWebApp("slack");
-    }
+    onPageMessage: message => SlackMessages.handle(root, message)
     onPageTitle: title => {
         titleCount = SlackPage.titleCount(title);
         IslaState.slackUnread = titleCount + othersCount;

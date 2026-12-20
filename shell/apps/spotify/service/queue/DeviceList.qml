@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell
 import qs.apps.spotify.service
+import qs.apps.spotify.service.playback
 
 Scope {
     id: list

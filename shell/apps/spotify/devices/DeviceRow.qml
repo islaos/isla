@@ -52,29 +52,9 @@ Item {
         on: row.lit
     }
 
-    Rectangle {
-        x: 6
-        anchors.verticalCenter: parent.verticalCenter
-        width: 36
-        height: 36
-        radius: 18
-        color: Theme.fill
-
-        // Active: the accent laid over the disc.
-        HoverFill {
-            anchors.fill: parent
-            radius: parent.radius
-            color: Theme.accent
-            on: row.active
-            duration: 160
-        }
-
-        Glyph {
-            anchors.centerIn: parent
-            size: 17
-            color: row.active ? Theme.inkOnAccent : Theme.ink
-            text: row.device.type === "TV" ? Icons.television : Icons.forDevice(row.device.type)
-        }
+    DeviceDisc {
+        active: row.active
+        type: row.device.type
     }
 
     Column {

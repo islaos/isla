@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtWebEngine
 import Quickshell
-import Quickshell.Io
 
 // Each page notification becomes a banner and a history entry through
 // org.freedesktop.Notifications, whose click opens the app and what the
@@ -81,6 +80,7 @@ Scope {
             const reply = String(found.reply || "");
             const icon = String(found.icon || "");
             sender.createObject(root, {
+                cacheDir: cacheDir,
                 notification: notification,
                 base: reply === "" ? command : command.concat(["--hint=string:x-isla-reply:" + reply]),
                 picture: /^https:\/\//.test(icon) ? icon : ""
@@ -96,77 +96,13 @@ Scope {
         notification.show();
     }
 
-    // A stable file name for a picture URL (two 32-bit FNV-1a hashes).
-    function pictureFile(url) {
-        let a = 0x811c9dc5, b = 0x01000193;
-        for (let i = 0; i < url.length; i++) {
-            a = Math.imul(a ^ url.charCodeAt(i), 0x01000193) >>> 0;
-            b = Math.imul(b ^ url.charCodeAt(url.length - 1 - i), 0x811c9dc5) >>> 0;
-        }
-        return `${cacheDir}/notifications/${a.toString(16)}${b.toString(16)}`;
-    }
-
-    // One notification: its picture (kept from before, or fetched and
-    // kept), then notify-send, which prints the action's name when it is
-    // invoked and exits once the notification is closed either way.
+    // One notification (NotifySender): it fetches the picture, runs
+    // notify-send and reports a click through `activated`.
     Component {
         id: sender
 
-        Process {
-            id: process
-
-            property WebEngineNotification notification
-            property list<string> base
-            property string picture
-            property bool sent: false
-            property FileView file: FileView {
-                printErrors: false
-                onLoaded: process.send(true)
-                onLoadFailed: process.fetch()
-                onSaved: process.send(true)
-                onSaveFailed: process.send(false)
-            }
-
-            function fetch() {
-                const request = new XMLHttpRequest();
-                request.responseType = "arraybuffer";
-                request.onreadystatechange = () => {
-                    if (request.readyState !== XMLHttpRequest.DONE)
-                        return;
-                    if (request.status === 200 && request.response)
-                        file.setData(request.response);
-                    else
-                        send(false);
-                };
-                request.open("GET", picture);
-                request.send();
-            }
-
-            function send(withPicture) {
-                if (sent)
-                    return;
-                sent = true;
-                const hint = withPicture ? ["--hint=string:image-path:file://" + file.path] : [];
-                command = base.concat(hint, ["--", notification.title, notification.message]);
-                running = true;
-            }
-
-            Component.onCompleted: {
-                if (picture === "")
-                    send(false);
-                else
-                    file.path = root.pictureFile(picture);
-            }
-
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    if (text.trim() === "default" && process.notification) {
-                        root.activated();
-                        process.notification.click();
-                    }
-                    process.destroy();
-                }
-            }
+        NotifySender {
+            notifier: root
         }
     }
 }

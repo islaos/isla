@@ -1,0 +1,145 @@
+/* Unreads page: the channel rows, the expanded group, header controls, footer and empty state. */
+
+/* --- Rows ------------------------------------------------------------------
+ * Slack's 48px full-width bands (card fill and a hard-coded rule under
+ * each) become 40px pill rows in the 8px gutter (lists.css draws the
+ * states). The sticky wrapper keeps the sheet so messages scroll under it. */
+
+html.isla-client .p-unreads_view .c-virtual_list__item--sticky {
+  background: var(--isla-sheet) !important;
+}
+
+html.isla-client .p-unreads_view [data-qa="unreads_view_header"] {
+  gap: 10px !important;
+  width: auto !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  font-size: 14px !important;
+}
+
+/* 2px between rows: inside the item (the virtual list measures it; a
+ * margin would not move the next row). */
+html.isla-client .p-unreads_view .c-virtual_list__item--sticky:has(> [data-qa="unreads_view_header"]) {
+  box-sizing: border-box !important;
+  height: 42px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 2px !important;
+}
+
+/* The toggle: a 16px faint chevron (Slack's filled caret swapped for the
+ * outline one) that turns when the group opens. The doubled attribute
+ * outweighs buttons.css's open icon button fill (aria-expanded). */
+html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_toggle"][data-qa] {
+  flex: none !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--isla-ink-faint) !important;
+  transition: transform 220ms var(--isla-out-cubic) !important;
+}
+
+html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_toggle"] svg {
+  display: none !important;
+}
+
+html.isla-client [data-qa="unreads_view_header"] [data-qa="all_unreads_header_toggle"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) [data-qa="all_unreads_header_toggle"] {
+  transform: rotate(90deg);
+}
+
+html.isla-client [data-qa="all_unreads_header_channel_name"],
+html.isla-client [data-qa="all_unreads_header_channel_name"] .c-channel_entity__name {
+  min-width: 0 !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+}
+
+/* The lead: the channel mark (20px faint glyph) or the 20px avatar, 10px
+ * before the name, as the mock's mark in a row. */
+html.isla-client [data-qa="all_unreads_header_channel_name"] .c-base_inline_entity__avatar {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 10px 0 0 !important;
+  vertical-align: middle !important;
+  color: var(--isla-ink-faint) !important;
+}
+
+html.isla-client [data-qa="all_unreads_header_channel_name"] .c-inline_channel_icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html.isla-client [data-qa="all_unreads_header_channel_name"] .c-base_inline_entity__avatar :is(img, .c-avatar) {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+}
+
+/* The count at the right: 12px faint, the new messages dot in the accent. */
+html.isla-client [data-qa="all_unreads_header_new_msgs"] {
+  margin-left: auto !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+}
+
+html.isla-client [data-qa="all_unreads_header_new_msgs"] .c-icon {
+  color: var(--isla-accent) !important;
+}
+
+/* Expanded: the group's buttons (mark read, more) stay shown. */
+html.isla-client [data-qa="unreads_view_header"] .c-button {
+  gap: 6px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 11px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-btn-sm) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-client [data-qa="unreads_view_header"] .c-icon_button:not([data-qa="all_unreads_header_toggle"]) {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* --- Expanded group's messages ----------------------------------------------
+ * The messages of an open group indent so their avatar lines up with the
+ * row's mark, and their hover is a pill in the gutter, not a band; Slack's
+ * rule under the last one goes. */
+
+/* 14px + the message's own 20px gutter = 34: the avatar starts under the
+ * row's mark (8 gutter + 8 pad + 16 chevron + 10 gap from the pill). */
+html.isla-client .p-unreads_view .c-message_kit__background {
+  margin: 0 var(--isla-gap) !important;
+  padding-left: 14px !important;
+  border-radius: var(--isla-r-row) !important;
+  box-shadow: none !important;
+}
+
+/* While open, the row shows its actions instead of the count. */
+html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) [data-qa="unreads_view__header__message_count"] {
+  display: none !important;
+}
+
+html.isla-client [data-qa="unreads_view_header"]:not(.p-unreads_view__header--collapsed) .p-unreads_view__header__kb_instructions_container {
+  margin-left: auto !important;
+}
+
+html.isla-client .p-unreads_view .c-virtual_list__item {
+  box-shadow: none !important;
+}

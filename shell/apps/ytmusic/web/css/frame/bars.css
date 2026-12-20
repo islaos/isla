@@ -1,0 +1,105 @@
+/*
+ * The frame: the top bar with the search field, the guide as a raised card, and what the island strips.
+ *
+ * Like Isla's Spotify: no logo row, the search field as a raised pill,
+ * the guide (Home, Explore, Library and, signed in, your playlists) as a
+ * rounded card down the left, everything on the sheet. Promotions, the
+ * app download prompts, the cast button and the bars' own backgrounds
+ * are hidden; the sign-in button and the account avatar stay.
+ */
+
+/* The space the floating player bar (player-bar.css) takes at the bottom,
+ * and the gap every card keeps from the sheet's edges. */
+html {
+  --isla-gap: 8px;
+  --isla-bar-space: calc(72px + 2 * var(--isla-gap));
+}
+
+/* YouTube's own backgrounds behind the bars and the pages' header
+ * pictures and gradients: the sheet shows instead. */
+#nav-bar-background,
+#nav-bar-divider,
+#mini-guide-background,
+#player-bar-background,
+ytmusic-browse-response > #background.immersive-background {
+  display: none !important;
+}
+
+ytmusic-browse-response > .background-gradient {
+  background: transparent !important;
+}
+/* Clutter: the logo and the menu button (the guide stays open), casting,
+ * promotions and download prompts. */
+ytmusic-nav-bar #left-content > *,
+ytmusic-cast-button,
+ytmusic-guide-signin-promo-renderer .descriptive-text,
+ytmusic-mealbar-promo-renderer,
+ytmusic-statement-banner-renderer,
+ytmusic-background-promo-renderer,
+ytmusic-banner-promo-renderer,
+ytmusic-upsell-dialog-renderer,
+ytmusic-content-update-chip,
+ytmusic-network-status-banner,
+tp-yt-paper-dialog:has(ytmusic-mealbar-promo-renderer),
+ytmusic-nav-bar .history-icon-button {
+  display: none !important;
+}
+
+/* The top bar on the sheet, so pages scroll under it; the guide's card
+ * (in the drawer, one layer under the bar) is raised over its left end. */
+ytmusic-nav-bar {
+  background: var(--isla-sheet) !important;
+}
+
+tp-yt-app-drawer#guide {
+  z-index: 6 !important;
+}
+
+/* The search field: a raised pill like Spotify's SearchField. */
+ytmusic-search-box {
+  --ytmusic-search-background: var(--isla-raised) !important;
+  max-width: 560px !important;
+}
+
+ytmusic-search-box #input-box,
+ytmusic-search-box .search-box {
+  border-radius: 20px !important;
+}
+
+ytmusic-search-box:not([opened]) .search-box,
+ytmusic-search-box[opened] .search-box {
+  background: var(--isla-raised) !important;
+  border: 0 !important;
+}
+
+ytmusic-search-box[opened] .search-container {
+  border-radius: 20px !important;
+  background: var(--isla-overlay) !important;
+  box-shadow: 0 12px 32px var(--isla-shadow) !important;
+  border: 0 !important;
+}
+
+ytmusic-search-box input {
+  color: var(--isla-ink) !important;
+  caret-color: var(--isla-accent);
+}
+
+ytmusic-search-box input::placeholder {
+  color: var(--isla-ink-faint) !important;
+}
+
+/* The top bar's sign-in link: the island's primary pill. */
+ytmusic-nav-bar .sign-in-link {
+  background: var(--isla-ink) !important;
+  color: var(--isla-sheet) !important;
+  border-radius: 16px !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-nav-bar .sign-in-link:hover {
+  background: var(--isla-ink-dim) !important;
+}
+
+ytmusic-nav-bar :is(#menu-button, yt-icon-button) {
+  color: var(--isla-ink-dim) !important;
+}

@@ -17,8 +17,6 @@ QtObject {
     // The rows last in view (ensure()), resumed after a backoff.
     property int _from: 0
     property int _to: -1
-    // The lists a like already reloaded in full this session (by page key).
-    property var _reloaded: ({})
 
     // Fetches the pages under rows from..to of the page on top.
     function ensure(from, to) {
@@ -119,29 +117,12 @@ QtObject {
             pages.loaded(p, false, false);
     }
 
-    // A like or a save from Isla on a list sorted A to Z: the newest 50 come
-    // again and the write's songs join or leave. The count must match
-    // Spotify's total less the items it never sends (`gap`); one that still
-    // disagrees reloads the whole list, at most once per list a session,
-    // after which the new gap is taken as it is.
     function patch(p, write) {
-        const gen = p.gen;
-        Spotify.loadAt(p.kind, p.arg, 0, res => {
-            if (p.gen !== gen || !p.natural)
-                return;
-            const next = res.error ? null : Paging.merged(p.natural, p.prefix, res.rows, write);
-            const items = next ? next.length - p.prefix : -1;
-            if (!next || items !== res.total - (p.gap || 0) && !fill._reloaded[p.key]) {
-                fill._reloaded[p.key] = true;
-                return fill.pages.load(p, true);
-            }
-            p.total = res.total;
-            p.gap = res.total - items;
-            p.natural = Paging.recounted(next, p.prefix, res.total);
-            p.rows = Paging.byName(p.natural, p.prefix);
-            fill.pages.store(p);
-            fill.pages.touch(p);
-        });
+        patcher.patch(p, write);
+    }
+
+    readonly property PagePatch patcher: PagePatch {
+        pages: fill.pages
     }
 
     // The backoff ended: every A to Z run waiting on the stack resumes,

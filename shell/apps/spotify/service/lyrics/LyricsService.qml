@@ -1,10 +1,10 @@
 // Spotify's lyrics: resolves the playing track through the cache and LRCLIB, prefetches the next one, keeps the timing offset and the strip setting.
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.apps.spotify.service
 import qs.services.state
-import "../format.js" as Format
+import "lyrics-record.js" as Rec
+import qs.apps.spotify.service.playback
 
 // `lyrics` is { state, lines: [{ t, text, words }], plain, source }, state
 // none (episode, nothing playing) | loading | word | synced | plain |
@@ -24,9 +24,9 @@ Scope {
     // A view is shown: prefetch the queue's next track, retry when offline.
     property bool active: false
 
-    property var lyrics: empty("none")
+    property var lyrics: Rec.empty("none")
     property int offsetMs: 0
-    readonly property bool lyricStrip: settings.lyric_strip
+    readonly property bool lyricStrip: settings.lyricStrip
 
     // Isla.Playback's PlaybackClock, or null when the module did not load.
     readonly property var clock: playback.clock
@@ -37,10 +37,6 @@ Scope {
     property string _trackId: ""
     property var _entry: null
 
-    function empty(state) {
-        return { state: state, lines: [], plain: "", source: "" };
-    }
-
     // Sets `lyrics`; the clock drops its timeline unless they are timed
     // (fromRecord loaded it).
     function show(next) {
@@ -49,20 +45,15 @@ Scope {
         lyrics = next;
     }
 
-    // Spotify ids of tracks (not episodes or local files), else "".
-    function idOf(t) {
-        return t && t.id && String(t.uri).indexOf("spotify:track:") === 0 ? t.id : "";
-    }
-
     function resolve(force) {
         const t = track;
-        const id = idOf(t);
+        const id = Rec.idOf(t);
         if (!force && id === _trackId)
             return;
         _trackId = id;
         _entry = null;
         if (id === "" || !clock) {
-            show(empty(id === "" ? "none" : "unavailable"));
+            show(Rec.empty(id === "" ? "none" : "unavailable"));
             offsetMs = 0;
             return;
         }
@@ -72,14 +63,14 @@ Scope {
             apply(id, entry);
             return;
         }
-        show(empty("loading"));
+        show(Rec.empty("loading"));
         client.lookup(t, true, result => service.received(id, result, entry));
     }
 
     function received(id, result, stale) {
         if (result.kind === "offline") {
             if (id === _trackId)
-                show(stale ? fromEntry(stale) : empty("offline"));
+                show(stale ? fromEntry(stale) : Rec.empty("offline"));
             return;
         }
         const entry = { kind: result.kind, record: result.record, fetchedAt: Date.now(), offsetMs: id === _trackId ? offsetMs : stale ? stale.offsetMs : 0 };
@@ -89,47 +80,13 @@ Scope {
     }
 
     function fromEntry(entry) {
-        return entry.kind === "hit" ? fromRecord(entry.record) : empty("missing");
-    }
-
-    // An LRCLIB record (/api/get or a /api/search item) to Isla's lyrics;
-    // timed ones leave their timeline loaded in the clock.
-    function fromRecord(rec) {
-        if (!rec)
-            return empty("missing");
-        const source = "lrclib:" + (rec.id || "");
-        if (rec.instrumental)
-            return { state: "instrumental", lines: [], plain: "", source: source };
-        if (rec.hasWordSync && rec.lyricsfile && clock.load(rec.lyricsfile, true))
-            return { state: "word", lines: clock.lines(), plain: rec.plainLyrics || "", source: source };
-        if (rec.syncedLyrics && clock.load(rec.syncedLyrics, false))
-            return { state: "synced", lines: clock.lines(), plain: rec.plainLyrics || "", source: source };
-        if (rec.plainLyrics && rec.plainLyrics.trim() !== "")
-            return { state: "plain", lines: [], plain: rec.plainLyrics.replace(/\s+$/, ""), source: source };
-        return empty("missing");
+        return entry.kind === "hit" ? Rec.fromRecord(entry.record, clock) : Rec.empty("missing");
     }
 
     function apply(id, entry) {
         _entry = entry;
         show(fromEntry(entry));
-        prefetch(id);
-    }
-
-    // Looks up the first track of Spotify's queue ahead of time.
-    function prefetch(playingId) {
-        if (!active)
-            return;
-        api.request("GET", "/me/player/queue", {}, (status, body) => {
-            const item = status === 200 && body && body.queue ? body.queue[0] : null;
-            const next = item ? Format.normalizeItem(item) : null;
-            const id = service.idOf(next);
-            if (id === "" || id === playingId || service.cache.read(id))
-                return;
-            service.client.lookup(next, false, result => {
-                if (result.kind !== "offline")
-                    service.cache.write(id, { kind: result.kind, record: result.record, fetchedAt: Date.now(), offsetMs: 0 });
-            });
-        });
+        prefetcher.run(id);
     }
 
     function retry() {
@@ -148,7 +105,7 @@ Scope {
     }
 
     function setLyricStrip(on) {
-        settings.lyric_strip = on;
+        settings.lyricStrip = on;
     }
 
     // Mock mode: ok | offline | hang, then looks the track up again.
@@ -185,17 +142,18 @@ Scope {
         onTriggered: service.retry()
     }
 
-    // { lyric_strip } in $XDG_STATE_HOME/isla/spotify-lyrics.json; in
-    // memory only in mock mode, like the rest of Spotify's settings.
-    JsonAdapter {
-        id: settings
+    LyricsPrefetch {
+        id: prefetcher
 
-        property bool lyric_strip: true
+        active: service.active
+        api: service.api
+        cache: service.cache
+        client: service.client
     }
 
-    SettingsFile {
-        dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/isla"
-        path: service.mock ? "" : dir + "/spotify-lyrics.json"
-        adapter: service.mock ? null : settings
+    LyricsSettings {
+        id: settings
+
+        mock: service.mock
     }
 }

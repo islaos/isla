@@ -4,11 +4,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtWebEngine
 import Quickshell
-import qs.apps.files
 import qs.apps.web.notify
+import qs.apps.web.page
 import qs.services.core
-import qs.services.demo
-import qs.services.privacy.grants
 
 // One web app in the island (WhatsApp.qml, Slack.qml are singletons built
 // on this): the page, shared by every monitor, and the profile under it.
@@ -74,10 +72,9 @@ Singleton {
     readonly property string stylesheet: sources.stylesheet
     readonly property string behavior: sources.behavior
     readonly property bool sourcesLoaded: sources.loaded
+    readonly property alias injection: injection
+    readonly property alias router: router
     readonly property alias files: fileRequests
-    readonly property alias pendingFile: fileRequests.pendingFile
-    readonly property alias pickRequest: fileRequests.pickRequest
-    readonly property alias pickMultiple: fileRequests.pickMultiple
 
     // The injected script's console messages ("isla:...") but the zoom
     // keys' (AppWebView handles those), the page title and each finished
@@ -125,27 +122,9 @@ Singleton {
     }
 
     // Puts the page into `frame` (a WebFrame, which sets the zoom), creating
-    // it on the first call. Nothing of Chromium runs before that: completing
-    // a profile starts its processes, so even the profile is made here.
+    // it on the first call (PageHost).
     function attach(frame) {
-        // The picker needs the core; starting it with the page means it is
-        // ready by the first attachment.
-        Files.start();
-        if (profile === null) {
-            profile = (prototype.createObject(root) as WebEngineProfilePrototype).instance();
-            profile.httpUserAgent = adjustUserAgent(WebPage.chromeUserAgent(profile.httpUserAgent));
-            WebPage.checkSpelling(profile);
-            profile.presentNotification.connect(present);
-            profile.downloadRequested.connect(download => download.accept());
-            grantNotifications();
-        }
-        if (view === null)
-            view = viewComponent.createObject(frame, {
-                app: root
-            });
-        else if (view.parent !== frame)
-            view.parent = frame;
-        return view;
+        return host.attach(frame);
     }
 
     function reload() {
@@ -158,88 +137,6 @@ Singleton {
         fileRequests.answerPick(paths);
     }
 
-    // The injected script with the saved state in front: the page's own
-    // storage is not flushed reliably when the shell stops.
-    function behaviorSource() {
-        return behavior === "" ? "" : `${pageState}\n${behavior}`;
-    }
-
-    // The styles, the palette and Demo mode's class on <html>, which turns
-    // the app's web/css/demo partials on.
-    function styleSource() {
-        return WebPage.styleScript("isla-css", stylesheet) + WebPage.styleScript("isla-colors", PagePalette.css) + WebPage.classScript("isla-demo", Demo.active);
-    }
-
-    // Injected into every load: the styles once as the document is created,
-    // so the splash is black from the first frame, and again when it is
-    // ready in case the page replaced <html>'s children meanwhile; the
-    // behavior once it is ready (it waits for the app itself).
-    function userScripts() {
-        const styles = notifier.recorder + earlyScript + styleSource();
-        const scripts = [];
-        for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
-            const script = WebEngine.script();
-            script.name = point === WebEngineScript.DocumentCreation ? "isla-early" : "isla-ready";
-            script.sourceCode = point === WebEngineScript.DocumentReady ? styles + behaviorSource() : styles;
-            script.injectionPoint = point;
-            script.worldId = WebEngineScript.MainWorld;
-            script.runsOnSubFrames = false;
-            scripts.push(script);
-        }
-        return scripts;
-    }
-
-    function restyle() {
-        if (view === null)
-            return;
-        view.userScripts.collection = userScripts();
-        view.runJavaScript(styleSource());
-    }
-
-    // The script disposes of its previous run, so a changed file applies
-    // live.
-    function rerunBehavior() {
-        if (view === null)
-            return;
-        view.userScripts.collection = userScripts();
-        if (!view.loading && behavior !== "")
-            view.runJavaScript(behaviorSource());
-    }
-
-    // window.open from the page. The app's own windows (a call, a huddle)
-    // must stay in this profile and keep their opener: the page renders into
-    // them through that reference, so they get a window here (AppPopup).
-    // Anything else is a link for the default browser.
-    function openWindow(request) {
-        const url = String(request.requestedUrl);
-        if (!keepsWindow(url)) {
-            AppLaunch.openLink(url);
-            return;
-        }
-        const geometry = request.requestedGeometry;
-        const popup = popupComponent.createObject(root, {
-            app: root,
-            implicitWidth: geometry.width > 0 ? geometry.width : popupSize.width,
-            implicitHeight: geometry.height > 0 ? geometry.height : popupSize.height
-        });
-        request.openIn((popup as AppPopup).page);
-    }
-
-    // Main-frame navigation: link clicks off the app go to the browser.
-    function navigate(request) {
-        if (!request.isMainFrame)
-            return;
-        const url = String(request.url);
-        if (blocksNavigation(url)) {
-            request.reject();
-            return;
-        }
-        if (request.navigationType === WebEngineNavigationRequest.LinkClickedNavigation && leavesOnClick(url)) {
-            request.reject();
-            AppLaunch.openLink(url);
-        }
-    }
-
     // The page's notifications become the island's (PageNotifier): a
     // banner with the sender's picture and a history entry, whose click
     // opens the app on the focused monitor and what it came from.
@@ -247,78 +144,13 @@ Singleton {
         notifier.present(notification, isQuiet(notification));
     }
 
-    // Granted to the app's own hosts only; the profile remembers the answer.
-    // A camera granted is recorded so the in-use rows can name the app.
-    function answerPermission(permission) {
-        if (!permissions.includes(permission.permissionType) || !ownsHost(WebPage.hostOf(permission.origin))) {
-            permission.deny();
-            return;
-        }
-        permission.grant();
-        const type = permission.permissionType;
-        if (type === WebEnginePermission.PermissionType.MediaVideoCapture || type === WebEnginePermission.PermissionType.MediaAudioVideoCapture)
-            WebCamera.grant(appName);
-    }
-
-    // getDisplayMedia, a screen share. On Wayland Chromium captures through
-    // the xdg-desktop-portal ScreenCast and PipeWire: the request lists one
-    // placeholder screen and no real windows, and the portal's own picker
-    // (hyprland-share-picker: a screen, a window or a region) chooses once
-    // capture starts, after the DesktopVideoCapture grant. The island's view
-    // sits on the overlay layer above that picker and holds the keyboard, so
-    // it closes first; the page keeps running and so does the share. No
-    // system audio: QtWebEngine captures desktop audio on Windows only.
-    function chooseDesktopMedia(request) {
-        const screens = request.screensModel;
-        if (screens.rowCount() === 0) {
-            request.cancel();
-            return;
-        }
-        closeRequested();
-        request.selectScreen(screens.index(0, 0));
-    }
-
-    // Sites ask for notifications from banners and dialogs of their own
-    // (which the injected styles hide) and drop every message banner while
-    // Notification.permission is not "granted". So the app's origin is
-    // granted up front, before the page loads.
-    function grantNotifications() {
-        const permission = profile.queryPermission(home, WebEnginePermission.PermissionType.Notifications);
-        if (permission.state !== WebEnginePermission.State.Granted)
-            permission.grant();
-    }
-
     // Quit: the page goes away with its renderer (most of the app's memory).
     // The profile stays, so the next open is signed in.
     onRunningChanged: {
         if (!running && view !== null) {
             answerPick(null);
-            view.destroy();
-            view = null;
-            failed = false;
+            host.quit();
             stopped();
-        }
-    }
-
-    onStylesheetChanged: restyle()
-    onBehaviorChanged: rerunBehavior()
-    // The running page already knows its state; the next load must too.
-    onPageStateChanged: if (view !== null)
-        view.userScripts.collection = userScripts()
-
-    Connections {
-        target: PagePalette
-
-        function onCssChanged() {
-            root.restyle();
-        }
-    }
-
-    Connections {
-        target: Demo
-
-        function onActiveChanged() {
-            root.restyle();
         }
     }
 
@@ -338,29 +170,23 @@ Singleton {
         parentWindow: root.view ? root.view.Window.window : null
     }
 
-    Component {
-        id: prototype
+    PageHost {
+        id: host
 
-        WebEngineProfilePrototype {
-            storageName: root.appId
-            persistentStoragePath: root.dataDir
-            cachePath: root.cacheDir
-            httpCacheType: WebEngineProfile.DiskHttpCache
-            persistentCookiesPolicy: WebEngineProfile.ForcePersistentCookies
-            persistentPermissionsPolicy: WebEngineProfile.StoreOnDisk
-        }
+        app: root
     }
 
-    Component {
-        id: viewComponent
+    PageScripts {
+        id: injection
 
-        AppWebView {}
+        app: root
+        recorder: notifier.recorder
     }
 
-    Component {
-        id: popupComponent
+    PageRouter {
+        id: router
 
-        AppPopup {}
+        app: root
     }
 
     PageNotifier {

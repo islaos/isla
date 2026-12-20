@@ -4,14 +4,12 @@ import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.browse.nav
 import qs.apps.spotify.browse.results
-import qs.apps.spotify.browse.results.kit
+import qs.apps.spotify.browse.control
 import qs.ui
-import "selection.js" as Selection
 import "browse-keys.js" as BrowseKeys
-import "row-actions.js" as RowActions
 import "nav/pages.js" as Pages
 import "nav/index-keys.js" as IndexKeys
-import "place/place.js" as Place
+import qs.apps.spotify.browse.bar
 
 // 580 x 380: the field (52), the bar (34: tabs Home / Playlists / Albums /
 // Artists / Liked / Recent / Queue, type filters while a query is typed,
@@ -34,8 +32,9 @@ Item {
     property bool byKeyboard: true
     // Isla's queue index to select once the rows follow a reorder.
     property int pendingQueued: -1
-    property bool _restoring: false
+    property bool restoring: false
 
+    readonly property alias pageStack: pages
     readonly property var page: pages.page
     readonly property var rows: page && page.kind === "queue" ? Pages.queueRows(pages.rows, Spotify.queuedByYou) : pages.rows
     readonly property int depth: pages.depth
@@ -61,247 +60,71 @@ Item {
 
     implicitHeight: 380
 
-    function root() {
-        pages.open(Pages.rootSpec(section, filter, query, Spotify.contextUri), true);
-        selected = -1;
-        results.scrollTo(0, true);
-        results.swap(0);
-        placeMoved();
-    }
-
-    function reset(sec) {
-        section = sec;
-        if (field.text !== "")
-            field.text = "";
-        root();
-    }
-
-    function setSection(sec) {
-        if (sec !== section || depth !== 1 || query !== "" || sec === "queue")
-            reset(sec);
-    }
-
-    function cycleSection(delta) {
-        reset(Pages.cycle(Pages.TABS, section, delta));
-    }
-
-    function setFilter(id) {
-        filter = id;
-        root();
-    }
-
-    // The next sort of the list on top (Recently added or Your order, A to Z).
-    function cycleSort() {
-        const choices = page ? pages.choices[page.kind] : null;
-        if (!choices)
-            return false;
-        pages.setSort(page.kind, Pages.cycle(choices, page.sort, 1));
-        selected = -1;
-        results.scrollTo(0, true);
-        placeMoved();
-        return true;
-    }
-
-    function refreshLive() {
-        if (depth === 1 && section === "queue" && query === "")
-            pages.load(page, true);
-    }
-
-    function retry() {
-        pages.load(page, true);
-    }
-
-    function select(i, keyboard) {
-        selected = i;
-        byKeyboard = keyboard;
-        if (keyboard)
-            results.ensureVisible(i);
-    }
-
-    function move(delta) {
-        // A selection scrolled out of view is left behind: the keys start
-        // from the rows on screen.
-        const kept = selected >= 0 && selected >= results.first && selected <= results.last;
-        const i = Selection.step(rows, kept ? selected : results.edgeRow(delta > 0), delta);
-        if (i >= 0)
-            select(i, true);
-    }
-
-    // Home and End: the first or the last row of the list.
-    function jump(toEnd) {
-        move(toEnd ? rows.length : -rows.length);
-        if (!toEnd)
-            results.scrollTo(0);
-    }
-
-    function activate(index) {
-        return RowActions.activate(browser, Spotify, index);
-    }
-
-    function pickCard(card) {
-        RowActions.pickCard(browser, Spotify, card);
-    }
-
-    function queueSelected() {
-        RowActions.queueSelected(browser, Spotify);
-    }
-
-    function flashQueueCount() {
-        tabs.flashCount();
-    }
-
-    function open(index) {
-        const row = rows[index];
-        return row && row.open ? openPage(row.open.kind, row.open) : false;
-    }
-
-    // The top page keeps its scroll and keyboard selection (a page still
-    // waiting to land on its saved place keeps that).
-    function keepPlace() {
-        if (!page || page.pendingPlace)
-            return;
-        page.lastSelected = byKeyboard ? selected : -1;
-        page.scrollY = results.offset();
-    }
-
-    // Pushes the page of an album, artist, playlist or show; arg is a
-    // row's `open` ({ id, uri, title, image }).
-    function openPage(kind, arg) {
-        const spec = Pages.drillSpec(kind, arg);
-        if (!spec)
-            return false;
-        keepPlace();
-        pages.open(spec, false);
-        selected = -1;
-        results.scrollTo(0, true);
-        results.swap(1);
-        placeMoved();
-        return true;
-    }
-
-    // Lands where the page was left: at once when its rows are here, else
-    // once they load (a restored page under the top one).
-    function settle() {
-        const p = page;
-        if (p.rows.length === 0 || p.loading || p.progress >= 0) {
-            p.pendingPlace = true;
-            return;
-        }
-        p.pendingPlace = false;
-        results.scrollTo(p.scrollY, true);
-        select(p.lastSelected < rows.length ? p.lastSelected : -1, true);
-    }
-
-    function back() {
-        if (depth <= 1)
-            return false;
-        pages.pop();
-        results.swap(-1);
-        settle();
-        placeMoved();
-        return true;
-    }
-
+    function reset(sec) { nav.reset(sec); }
+    function setSection(sec) { nav.setSection(sec); }
+    function cycleSection(delta) { nav.reset(Pages.cycle(Pages.TABS, section, delta)); }
+    function setFilter(id) { nav.setFilter(id); }
+    function cycleSort() { return nav.cycleSort(); }
+    function refreshLive() { nav.refreshLive(); }
+    function retry() { pages.load(page, true); }
+    function openPage(kind, arg) { return nav.openPage(kind, arg); }
+    function back() { return nav.back(); }
     // The place as data (place/place.js), for SpotifyPlace.
-    function place() {
-        keepPlace();
-        return Place.snapshot(browser, pages.stack, pages.sorts);
-    }
-
+    function place() { return where.snapshot(); }
     // Puts a saved place back; false when it holds no pages.
-    function restorePlace(saved) {
-        const specs = Place.specsOf(saved, Spotify.contextUri);
-        if (!specs)
-            return false;
-        _restoring = true;
-        section = Place.sectionOf(saved);
-        filter = Place.filterOf(saved);
-        field.text = typeof saved.query === "string" ? saved.query.trim() : "";
-        pages.sorts = Place.sortsOf(saved, pages.sorts, pages.choices);
-        pages.restore(specs);
-        _restoring = false;
-        selected = -1;
-        results.scrollTo(0, true);
-        settle();
-        return true;
-    }
+    function restorePlace(saved) { return where.restorePlace(saved); }
 
-    function focusField(text) {
-        field.focusField(text);
-    }
+    function select(i, keyboard) { pick.select(i, keyboard); }
+    function move(delta) { pick.move(delta); }
+    function jump(toEnd) { pick.jump(toEnd); }
+    function open(index) { return pick.open(index); }
+    function activate(index) { return pick.activate(index); }
+    function pickCard(card) { pick.pickCard(card); }
+    function queueSelected() { pick.queueSelected(); }
+    function moveQueued(delta) { return pick.moveQueued(delta); }
+    function removeSelected() { pick.removeSelected(); }
 
-    function clearField() {
-        field.text = "";
-    }
-
-    function moveQueued(delta) {
-        return RowActions.moveQueued(browser, Spotify, delta);
-    }
-
-    function removeSelected() {
-        results.queue.removeAt(selected);
-    }
-
+    function flashQueueCount() { tabs.flashCount(); }
+    function focusField(text) { field.focusField(text); }
+    function clearField() { field.text = ""; }
     // Browse-only keys (browse-keys.js), ahead of the view's key model.
-    function handleKey(event, inField) {
-        return BrowseKeys.handle(browser, event, inField);
-    }
+    function handleKey(event, inField) { return BrowseKeys.handle(browser, event, inField); }
 
     onShownChanged: if (shown)
         pages.refreshStale()
-    onQueryChanged: {
-        if (_restoring)
-            return;
-        if (query === "") {
-            filter = "all";
-            debounce.stop();
-            root();
-        } else {
-            debounce.restart();
-        }
-    }
-    onRowsChanged: {
-        const i = pendingQueued >= 0 ? rows.findIndex(r => r.inQueue === browser.pendingQueued) : -1;
-        pendingQueued = -1;
-        if (i >= 0)
-            select(i, true);
-        else if (selected >= rows.length)
-            selected = -1;
-    }
+    onQueryChanged: nav.queried()
+    onRowsChanged: pick.rowsMoved()
 
     PageStack {
         id: pages
 
-        onLoaded: (p, fromCache, first) => {
-            if (p !== browser.page)
-                return;
-            // Only a page put back from a saved place steps back when it is
-            // gone; one opened by hand keeps its error and Try again.
-            if (p.missing && p.restored && browser.depth > 1)
-                browser.back();
-            else if (p.pendingPlace)
-                browser.settle();
-            else if (first && p.kind === "search")
-                browser.move(1);
-        }
+        onLoaded: (p, fromCache, first) => nav.loaded(p, first)
     }
 
-    Timer {
-        id: debounce
+    BrowserNav {
+        id: nav
 
-        interval: 220
-        onTriggered: browser.root()
+        owner: browser
+    }
+
+    BrowserPlace {
+        id: where
+
+        owner: browser
+        nav: nav
+    }
+
+    BrowserPick {
+        id: pick
+
+        owner: browser
     }
 
     Component {
         id: sortControl
 
-        SortButton {
-            // The page is mutated in place: revision re-reads it.
-            label: browser.page && pages.revision >= 0 ? Pages.sortLabel(browser.page.sort) : ""
-            loaded: browser.page && pages.revision >= 0 && browser.page.progress >= 0 ? browser.page.progress : -1
-            total: browser.page && pages.revision >= 0 ? browser.page.total : 0
-            onClicked: browser.cycleSort()
+        PageSort {
+            owner: browser
         }
     }
 
@@ -311,7 +134,7 @@ Item {
         anchors.fill: parent
         browser: browser
         pages: pages
-        busy: debounce.running
+        busy: nav.busy
         sortComponent: sortControl
     }
 }

@@ -58,11 +58,11 @@ Paths are under `shell/`. A value that has no line cited is proposed.
 | Player | 200 tall; 238 with the lyric strip; 212 with nothing playing; radius 32 | `apps/spotify/SpotifyView.qml:15-16`, `apps/spotify/player/NowPlaying.qml:10-13` |
 | Browse and lyrics | 580 x 458, radius 30 | `apps/spotify/SpotifyView.qml:17-18, 49` |
 | Cover | one cover on one spring, 0.46 / 0.82 | `apps/spotify/view/FlyingCover.qml:14` |
-| Result row | 48 tall, art 40 at x 8, title 14, subtitle 12.5 | `apps/spotify/browse/results/ResultRow.qml:10, 55` |
-| Section chips | 28 tall | `apps/spotify/browse/SectionTabs.qml:97, 143` |
+| Result row | 48 tall, art 40 at x 8, title 14, subtitle 12.5 | `apps/spotify/browse/results/ResultRow.qml`, `browse/results/row/` |
+| Section chips | 28 tall | `apps/spotify/browse/bar/SectionTabs.qml`, `browse/bar/Chip.qml` |
 | Page hero | cover 96 | `apps/spotify/browse/DrillHero.qml:1, 59` |
-| Seek groove | 4 px, 6 px under the pointer, a 12 px knob | `apps/spotify/player/Scrubber.qml:6, 85, 126-127` |
-| Volume | 32 mute button, an 88 px slider | `apps/spotify/player/VolumeControl.qml:7, 19, 44` |
+| Seek groove | 4 px, 6 px under the pointer, a 12 px knob | `apps/spotify/player/scrub/Scrubber.qml`, `ScrubberTrack.qml`, `ScrubberKnob.qml` |
+| Volume | 32 mute button, an 88 px slider | `apps/spotify/player/VolumeControl.qml` |
 | Glance | 224 x 32 on the resting pill; 384 x 56, radius 26, as the page on screen | 32 tall: `glances/media/MediaRow.qml:11, 18`; widths proposed |
 | View crossfade | 360 ms, the new view from scale 1.08 | proposed |
 

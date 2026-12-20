@@ -1,0 +1,134 @@
+/* Channel details modal: header, about groups, members list and settings groups. */
+
+/* --- Modal -----------------------------------------------------------------
+ * A fixed height (top 56) so switching tabs never resizes it; the header
+ * keeps the title, then the controls row, then the tab chips. */
+
+html.isla-client .p-about_modal {
+  height: min(654px, calc(100vh - 112px)) !important;
+  max-height: none !important;
+}
+
+html.isla-client .p-about_modal .c-sk-modal_header {
+  overflow: visible !important;
+}
+
+/* The channel glyph before the title dim, as in the header. */
+html.isla-client .p-about_modal h1 .c-inline_channel_icon {
+  color: var(--isla-ink-dim) !important;
+}
+
+/* The managers field's note is a value: 13 dim. */
+html.isla-client [data-qa="about__channel_manager_field__no_cms_no_permissions"] {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-about_modal__title_controls {
+  gap: 8px !important;
+  margin: 11px 0 12px 24px !important;
+}
+
+html.isla-client .p-about_modal__title_controls > * {
+  margin: 0 !important;
+}
+
+/* The controls as 34px pills on the raised field fill: the notification
+ * picker as a select (regular weight, caret), the rest as buttons. */
+html.isla-client .p-about_modal__title_controls > .c-button {
+  gap: 7px !important;
+  height: 34px !important;
+  min-width: 0 !important;
+  padding: 0 15px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-btn) !important;
+  background: var(--isla-raised) !important;
+  font-size: 13.5px !important;
+}
+
+html.isla-client .p-about_modal__title_controls > .c-button:hover {
+  background: var(--isla-fill-hover) !important;
+}
+
+html.isla-client .p-about_modal__title_controls > [data-qa="control_button"] {
+  gap: 8px !important;
+  padding: 0 10px 0 14px !important;
+  font-weight: 400 !important;
+}
+
+html.isla-client .p-about_modal__title_controls > .c-button .c-icon--chevron-medium-down {
+  color: var(--isla-ink-dim) !important;
+}
+
+/* flex none: a long tab panel would shrink the row and clip its chips. */
+html.isla-client .p-about_modal__tabs > .c-tabs__tab_menu {
+  display: flex !important;
+  flex: none !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  height: auto !important;
+  padding: 0 24px 14px 22px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Slack's clearfix pseudo would be a flex item and add a gap. */
+html.isla-client .p-about_modal__tabs > .c-tabs__tab_menu::before,
+html.isla-client .p-about_modal__tabs > .c-tabs__tab_menu::after {
+  display: none !important;
+}
+
+html.isla-client .p-about_modal__tabs > .c-tabs__tab_menu > .c-tabs__tab {
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+}
+
+html.isla-client .p-about_modal__tab_panel,
+html.isla-client .p-about_modal__contents {
+  background: transparent !important;
+}
+
+/* Leave channel leads with a 32px danger-tint tile and the logout glyph. */
+html.isla-client [data-qa="about__leave_channel_btn"] {
+  position: relative !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+html.isla-client [data-qa="about__leave_channel_btn"]::after,
+html.isla-client [data-qa="about__leave_channel_btn"] > .full_width::before {
+  content: "";
+  flex: none;
+  order: -1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--isla-danger-tint);
+}
+
+html.isla-client [data-qa="about__leave_channel_btn"] > .full_width::before {
+  position: absolute;
+  top: calc(50% - 16px);
+  left: 12px;
+  background: var(--isla-danger);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 21q-.8 0-1.4-.6T3 19V5q0-.8.6-1.4T5 3h7v2H5v14h7v2zm11-4-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6L16 7l5 5z'/%3E%3C/svg%3E") center / 17px no-repeat;
+}
+
+/* The channel id line under the groups: 12px faint. */
+html.isla-client .p-about_modal__debug_data_text {
+  margin: 4px 0 16px 4px !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+}
+
+html.isla-client .p-about_modal__debug_data_text button {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+}
+
+html.isla-client .p-about_modal__debug_data_text button:hover {
+  background: var(--isla-fill) !important;
+}

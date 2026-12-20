@@ -1,0 +1,37 @@
+/* --- Highlights ------------------------------------------------------------
+ * The daily digest on the sheet: Slack's raw page color and the light rules
+ * under the recap headers go. */
+
+html.isla-client .p-daily_digest,
+html.isla-client .p-daily_digest__list,
+html.isla-client .p-daily_digest .p-channel_recap {
+  border: 0 !important;
+  background: var(--isla-sheet) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-daily_digest .p-channel_recap__header {
+  min-height: 40px !important;
+}
+
+html.isla-client .p-daily_digest .p-channel_recap__header:hover {
+  background: var(--isla-fill) !important;
+}
+
+html.isla-client .p-daily_digest .p-recap_header_row {
+  padding: 14px 20px 4px !important;
+  border: 0 !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 12.5px !important;
+}
+
+/* The explorers' search: Slack rings the wrapper square (1px + a 5px halo)
+ * around the pill; only the pill's accent hairline stays. */
+html.isla-client .p-view_contents--primary .c-search__input_and_close {
+  border-radius: var(--isla-r-field) !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-view_contents--primary .c-search__input_and_close .c-search__input_box {
+  border-radius: var(--isla-r-field) !important;
+}

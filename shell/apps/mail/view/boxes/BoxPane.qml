@@ -69,7 +69,7 @@ Item {
                             item: slot.modelData
                             rail: pane.rail
                             selected: pane.isCurrent(slot.modelData)
-                            onClicked: pane.mail.goBox(slot.modelData.box, slot.modelData.category)
+                            onClicked: pane.mail.triage.goBox(slot.modelData.box, slot.modelData.category)
                         }
                     }
                     Component {

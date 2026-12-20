@@ -1,0 +1,77 @@
+/* motion: part 3. */
+
+@keyframes isla-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes isla-scrim-in {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes isla-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@keyframes isla-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes isla-sink {
+  to {
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@keyframes isla-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes isla-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* The reaction pop, for the client's reactions: from 0.6 past 1.12 to 1. */
+@keyframes isla-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.isla-sliding .p-ia4_client .p-view_contents--sidebar,
+  .isla-menu-row .isla-switch,
+  .isla-menu-row .isla-switch::after {
+    transition: none !important;
+  }
+
+  html.isla-client [data-isla-motion],
+  html.isla-client [data-isla-motion] :is(.ReactModal__Content, .c-toast) {
+    animation: none !important;
+  }
+}

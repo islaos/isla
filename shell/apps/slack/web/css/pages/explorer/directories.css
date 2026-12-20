@@ -1,0 +1,114 @@
+/* --- Directories -----------------------------------------------------------
+ * People as pill rows, not photo cards: the grid's rows become one
+ * column, each card a 56px row with a 36px avatar radius 10, the name
+ * 14/700 and the title 13 dim. */
+
+html.isla-client .p-explorer_grid,
+html.isla-client .p-explorer_grid .p-grid__rowgroup {
+  gap: 0 !important;
+}
+
+html.isla-client .p-explorer_grid .p-grid__row {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 2px !important;
+  height: auto !important;
+  margin: 0 0 2px !important;
+}
+
+html.isla-client .p-explorer_grid .p-explorer_grid__cell {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  height: 56px !important;
+  min-height: 56px !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__avatar {
+  flex: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  overflow: hidden !important;
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__avatar .c-avatar,
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__avatar img {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__avatar--hover_overlay {
+  display: none !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__info {
+  flex: 1 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__primary {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-explorer_grid .p-browse_page_member_card_entity__secondary {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+/* --- Huddles ---------------------------------------------------------------
+ * History rows 56 tall with the 36px tile, the live section's cards as the
+ * same pill; Slack's button in the header is a filled pill (buttons.css). */
+
+html.isla-client .p-huddles_page,
+html.isla-client .p-huddles-page-content-hhv {
+  background: var(--isla-sheet) !important;
+}
+
+html.isla-client .p-huddles_page_history_hhv {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-client .p-huddles_history_list_item_v2 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: calc(100% - 2 * var(--isla-gap)) !important;
+  min-height: 56px !important;
+  margin-bottom: 2px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html.isla-client .p-huddles_history_list_item_v2__icon_column > * {
+  border-radius: var(--isla-r-avatar) !important;
+}
+
+/* --- Drafts ----------------------------------------------------------------
+ * The page on the sheet; rows 56 tall (lists.css draws the pill). */
+
+html.isla-client :is(.p-drafts_page, .p-outbox_page__container) {
+  background: var(--isla-sheet) !important;
+}
+
+html.isla-client .p-drafts_page .c-virtual_list__item > [role="listitem"] {
+  min-height: 56px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}

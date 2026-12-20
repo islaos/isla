@@ -1,0 +1,110 @@
+/* Slack's assistant buttons stay, in ink until hovered. Their wrappers
+ * draw rounded-square rings around the round buttons. */
+html.isla-client .p-ia4_top_nav__right_container div {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-ia4_top_nav__right_container button {
+  border-radius: 50% !important;
+  color: var(--isla-ink-dim) !important;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+html.isla-client .p-ia4_top_nav__right_container button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+  filter: none;
+  opacity: 1;
+}
+
+html.isla-client .p-ia4_top_nav__right_container button:active {
+  background: var(--isla-fill-press) !important;
+}
+
+/* The apps button and its menu caret: one 30px pill split in two. */
+html.isla-client [data-qa="ai-apps-menu-container"] {
+  height: 30px !important;
+  margin-right: 6px !important;
+}
+
+html.isla-client [data-qa="ai-apps-menu-container"]:has(> button) .p-autoclog__hook > button {
+  width: 34px !important;
+  height: 30px !important;
+  border-radius: 15px 0 0 15px !important;
+}
+
+html.isla-client [data-qa="ai-apps-menu-container"] > button {
+  width: 26px !important;
+  height: 30px !important;
+  border-radius: 0 15px 15px 0 !important;
+}
+
+html.isla-client [data-qa="ai-apps-menu-container"] > div:not(.p-autoclog__hook) {
+  width: 1px !important;
+  height: 16px !important;
+  background: var(--isla-line) !important;
+}
+
+/* --- Panes -----------------------------------------------------------------
+ * The island owns the workspace grid: the sidebar card and the
+ * conversation, nothing else. Slack's own sizes (and its resizers) do not
+ * apply; the thread and other secondary views become a sheet. */
+
+html.isla-client .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace__layout,
+html.isla-client .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace__tabpanel {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "p-view_contents--primary" !important;
+  column-gap: 0 !important;
+}
+
+html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client:not(.p-ia4_client--with-split-view-feature) .p-client_workspace__layout,
+html.isla-client.isla-has-sidebar:not(.isla-folded) .p-ia4_client.p-ia4_client--with-split-view-feature .p-client_workspace__tabpanel {
+  grid-template-columns: var(--isla-list-width) minmax(0, 1fr) !important;
+  grid-template-areas: "p-view_contents--sidebar p-view_contents--primary" !important;
+  column-gap: var(--isla-gap) !important;
+}
+
+html.isla-client .p-ia4_client .p-client_workspace__layout .p-resizer,
+html.isla-client .p-ia4_client .p-client_workspace__layout [class*="resizer--"] {
+  display: none !important;
+}
+
+html.isla-client .p-ia4_client .p-view_contents--sidebar,
+html.isla-client .p-ia4_client .p-view_contents--primary {
+  max-height: none !important;
+}
+
+/* --- Fold motion -----------------------------------------------------------
+ * The grid changes columns at once; while html.isla-sliding is set (300ms,
+ * drawer.js) the conversation eases from where it was to where it lands,
+ * in step with the card (sidebar.css), and the workspace clips the card so
+ * it slides under the tab rail's edge. */
+
+html.isla-sliding .p-ia4_client .p-client_workspace {
+  overflow: clip !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.isla-sliding.isla-folded .p-ia4_client .p-view_contents--primary {
+    animation: isla-widen var(--isla-t-fold) var(--isla-ease);
+  }
+
+  html.isla-sliding:not(.isla-folded) .p-ia4_client .p-view_contents--primary {
+    animation: isla-narrow var(--isla-t-fold) var(--isla-ease);
+  }
+}
+
+@keyframes isla-widen {
+  from {
+    margin-left: calc(var(--isla-list-width) + var(--isla-gap));
+  }
+}
+
+@keyframes isla-narrow {
+  from {
+    margin-left: calc(-1 * (var(--isla-list-width) + var(--isla-gap)));
+  }
+}

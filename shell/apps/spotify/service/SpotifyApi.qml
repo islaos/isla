@@ -1,8 +1,9 @@
 // Spotify Web API transport: authorized XMLHttpRequest calls with token refresh, network and rate-limit state, and the mock backend.
 import QtQuick
 import Quickshell
-import "../dev/mock-backend.js" as Mock
 import "library/writes.js" as Writes
+import "api-transport.js" as Transport
+import qs.apps.spotify.service.auth
 
 // Calls api.spotify.com with XMLHttpRequest, or dev/mock-backend.js when
 // `mock` is on. Only endpoints still open to Development Mode apps after
@@ -25,7 +26,6 @@ Scope {
 
     signal backoffEnded
 
-    property var _mockQueue: []
     // The last library write Isla made (a like, a save, a playlist change):
     // the browser's page keys it makes stale (library/writes.js), the uris
     // it named and whether it removed them.
@@ -38,41 +38,12 @@ Scope {
 
     readonly property string base: "https://api.spotify.com/v1"
 
-    function splitUrl(url) {
-        let rest = url.indexOf(base) === 0 ? url.substring(base.length) : url;
-        const query = {};
-        const at = rest.indexOf("?");
-        if (at >= 0) {
-            for (const pair of rest.substring(at + 1).split("&")) {
-                if (pair === "")
-                    continue;
-                const eq = pair.indexOf("=");
-                query[decodeURIComponent(pair.substring(0, eq))] = decodeURIComponent(pair.substring(eq + 1).replace(/\+/g, " "));
-            }
-            rest = rest.substring(0, at);
-        }
-        return { path: rest, query: query };
-    }
-
     function errorText(status, body) {
-        const e = body && body.error;
-        if (status === 0)
-            return "Can\u2019t reach Spotify";
-        if (e && e.reason === "PREMIUM_REQUIRED")
-            return "Playing from Isla needs Spotify Premium";
-        if (e && e.reason === "NO_ACTIVE_DEVICE")
-            return "No device online to play on";
-        if (status === 429)
-            return "Spotify asked to slow down. Back in " + Math.max(1, Math.ceil((backoffUntil - Date.now()) / 1000)) + " s.";
-        if (e && e.message)
-            return "Spotify: " + e.message;
-        return "Spotify answered " + status + ".";
+        return Transport.errorText(status, body, (backoffUntil - Date.now()) / 1000);
     }
 
-    // The Icons name that goes with errorText() in a notice.
     function errorGlyph(status, body) {
-        const reason = body && body.error ? body.error.reason : "";
-        return status === 0 ? "wifiOff" : reason === "PREMIUM_REQUIRED" ? "crown" : reason === "NO_ACTIVE_DEVICE" ? "speakerOff" : status === 429 ? "timerSand" : "alert";
+        return Transport.errorGlyph(status, body);
     }
 
     // Network and rate-limit state from every answer. `retryAfter` is the
@@ -98,7 +69,7 @@ Scope {
     function request(method, path, opts, cb) {
         opts = opts || {};
         cb = cb || function () {};
-        const split = splitUrl(path);
+        const split = Transport.splitUrl(base, path);
         const query = Object.assign({}, split.query, opts.query || {});
         const stale = opts.retried ? [] : Writes.staleKeys(method, split.path, query);
         if (stale.length > 0) {
@@ -115,8 +86,7 @@ Scope {
             return;
         }
         if (mock) {
-            _mockQueue.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });
-            mockTimer.start();
+            mockRunner.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });
             return;
         }
         if (!auth.token) {
@@ -131,57 +101,15 @@ Scope {
         send(method, split.path, query, opts, cb, retry);
     }
 
-    // Answers a queued mock request; false keeps it queued: `hang` means
-    // "not yet" (asked again every tick), `delayMs` holds the reply that
-    // long. A 401 is a refused refresh.
-    function runMock(job) {
-        const r = job.reply || Mock.handle(job.method, job.path, job.query, job.body);
-        if (r.hang) {
-            job.due = Date.now() + 20;
-            return false;
-        }
-        if (!job.reply && r.delayMs > 0) {
-            job.reply = r;
-            job.due = Date.now() + r.delayMs;
-            return false;
-        }
-        note(r.status, r.headers ? r.headers["Retry-After"] : "");
-        if (r.status === 401)
-            auth.expire("mock: " + JSON.stringify(r.body));
-        job.cb(r.status, r.body, r.status >= 400 || r.status === 0 ? errorText(r.status, r.body) : "");
-        return true;
-    }
-
     function send(method, path, query, opts, cb, retry) {
-        const params = Object.keys(query).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(query[k])).join("&");
-        const xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState !== XMLHttpRequest.DONE)
-                return;
-            let body = null;
-            if (xhr.responseText) {
-                try {
-                    body = JSON.parse(xhr.responseText);
-                } catch (e) {
-                    body = null;
-                }
-            }
-            const status = xhr.status;
+        Transport.xhrSend(base, { method: method, path: path, query: query, body: opts.body }, auth.token.access_token, (status, body, retryAfter) => {
             if (status === 401 && !opts.retried) {
                 auth.refreshToken(retry, err => cb(401, body, err));
                 return;
             }
-            note(status, status === 429 ? xhr.getResponseHeader("Retry-After") : "");
+            note(status, retryAfter);
             cb(status, body, status >= 200 && status < 300 ? "" : errorText(status, body));
-        };
-        xhr.open(method, base + path + (params ? "?" + params : ""));
-        xhr.setRequestHeader("Authorization", "Bearer " + auth.token.access_token);
-        if (opts.body) {
-            xhr.setRequestHeader("Content-Type", "application/json");
-            xhr.send(JSON.stringify(opts.body));
-        } else {
-            xhr.send();
-        }
+        });
     }
 
     // Harness hook: switch the mock account situation. A new situation starts
@@ -189,7 +117,7 @@ Scope {
     // until a command answers otherwise. Queued requests stay: their callers
     // wait on them, and they answer from the new situation.
     function setMockScenario(name) {
-        Mock.setScenario(name);
+        mockRunner.setScenario(name);
         backoffTimer.stop();
         backoffUntil = 0;
         _offlineStep = 0;
@@ -207,21 +135,9 @@ Scope {
         }
     }
 
-    Timer {
-        id: mockTimer
+    MockRunner {
+        id: mockRunner
 
-        interval: 20
-        repeat: true
-        onTriggered: {
-            const due = [];
-            const later = [];
-            for (const job of api._mockQueue)
-                (job.due <= Date.now() ? due : later).push(job);
-            api._mockQueue = later;
-            const held = due.filter(job => !api.runMock(job));
-            api._mockQueue = api._mockQueue.concat(held);
-            if (api._mockQueue.length === 0)
-                stop();
-        }
+        api: api
     }
 }

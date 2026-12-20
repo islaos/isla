@@ -1,0 +1,133 @@
+/* Slack's huddle window (its own popup, AppPopup.qml, zoom 1): the sheet, a title bar, the people as tiles, round controls. */
+
+html.isla-popup,
+html.isla-popup body {
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: var(--isla-sheet) !important;
+  color: var(--isla-ink) !important;
+  font-family: var(--isla-font, sans-serif) !important;
+}
+
+/* Slack's screen reader notes (each tile's "Audio, Muted"). */
+html.isla-popup .p-huddle_window .offscreen {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+}
+
+html.isla-popup .p-huddle_window {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  background: var(--isla-sheet) !important;
+}
+
+/* Title bar, 56: a green tile, the channel and its count, the clock, the
+ * invite and more buttons. */
+html.isla-popup .p-huddle_window_titlebar {
+  display: flex !important;
+  flex: none !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 56px !important;
+  padding: 0 10px 0 14px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar__title_container {
+  display: grid !important;
+  flex: 1 !important;
+  grid-template: "icon title" auto "icon subtitle" auto / 36px 1fr;
+  column-gap: 10px !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar_title_icon {
+  grid-area: icon;
+  display: grid !important;
+  place-items: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: rgba(var(--isla-success-fill-rgb), 0.18) !important;
+  color: var(--isla-success) !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar__title {
+  grid-area: title;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar__subtitle {
+  grid-area: subtitle;
+  color: var(--isla-ink-dim) !important;
+  font-size: 12.5px !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar__control_container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+html.isla-popup .isla-huddle-time {
+  margin-right: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html.isla-popup .p-huddle_window_titlebar__control_container button {
+  display: grid !important;
+  place-items: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--isla-ink-dim) !important;
+}
+
+html.isla-popup .p-huddle_window_titlebar__control_container button:hover {
+  background: var(--isla-fill) !important;
+  color: var(--isla-ink) !important;
+}
+
+/* The people: two columns of tiles, radius 18, 10 apart inside 12. */
+html.isla-popup .p-huddle_window__content_container {
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding: 0 12px !important;
+  background: transparent !important;
+}
+
+html.isla-popup .p-huddle_grid_component {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  grid-auto-rows: 1fr !important;
+  gap: 10px !important;
+  height: 100% !important;
+}
+
+html.isla-popup .p-huddle_grid_component .p-peer_tile_list__item {
+  position: relative !important;
+  display: flex !important;
+  min-height: 0 !important;
+}
+
+html.isla-popup .p-huddle_window .p-huddle_peer_tile {
+  position: relative !important;
+  display: grid !important;
+  flex: 1 !important;
+  place-items: center !important;
+  border-radius: 18px !important;
+  background: var(--isla-raised-high) !important;
+  overflow: hidden !important;
+}

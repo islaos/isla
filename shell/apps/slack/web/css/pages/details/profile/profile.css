@@ -1,0 +1,131 @@
+/* Profile surfaces: the profile pane in the sheet and the emoji picker. */
+
+/* --- Profile pane ----------------------------------------------------------
+ * The sheet (thread-sheet.css) holds it; its header band goes. The first
+ * section (name, title, status, time, buttons) sits on the sheet with a 20
+ * inset under a 144px photo radius 22; the titled sections put their title
+ * (13/700) over an inset group, contact rows lead a 32 round glyph tile. */
+
+html.isla-client .p-flexpane_header {
+  min-height: 52px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-r_member_profile__avatar_content {
+  align-self: stretch !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2px 20px 0 !important;
+}
+
+html.isla-client .p-r_member_profile__avatar__img_container {
+  width: 144px !important;
+  height: 144px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: var(--isla-r-card) !important;
+}
+
+html.isla-client .p-r_member_profile_section {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.isla-client .p-r_member_profile_section_header {
+  margin: 0 !important;
+  padding: 14px 4px 7px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html.isla-client .p-r_member_profile_section:has(.p-r_member_profile_section_header) > .p-r_member_profile_section_content {
+  padding: 4px !important;
+  border-radius: var(--isla-r-group) !important;
+  background: var(--isla-raised) !important;
+}
+
+/* Identity: name 22/700, title and pronunciation 14 dim, status 14,
+ * local time 13 faint with a 15px clock. */
+html.isla-client .p-r_member_profile__name {
+  margin: 14px 0 0 !important;
+}
+
+html.isla-client .p-r_member_profile__name__text {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+html.isla-client .p-r_member_profile__name ~ :is(.p-r_member_profile__subtitle, .break_word) {
+  margin-top: 2px !important;
+  color: var(--isla-ink-dim) !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+html.isla-client .p-r_member_profile__name ~ .margin_top_75 {
+  margin-top: 10px !important;
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+}
+
+/* Slack leaves empty (zero height) rows with their 6px margins in this
+ * column, so the gaps go and only the local time line keeps one. */
+html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50 {
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50:has([data-qa="member_profile_field__local_time"]) {
+  margin-top: 6px !important;
+}
+
+html.isla-client .p-r_member_profile__name ~ .margin_top_75 .c-presence {
+  height: 19.6px !important;
+  align-items: center !important;
+}
+
+html.isla-client .p-r_member_profile__name ~ .margin_top_75 > .margin_bottom_50:empty {
+  display: none !important;
+}
+
+html.isla-client .p-flexpane [data-qa="member_profile_field__local_time"] {
+  align-items: center !important;
+  gap: 6px !important;
+  color: var(--isla-ink-faint) !important;
+  font-size: 13px !important;
+}
+
+html.isla-client .p-flexpane [data-qa="member_profile_field__local_time"] > :first-child {
+  display: flex !important;
+  margin: 0 !important;
+}
+
+html.isla-client .p-flexpane [data-qa="member_profile_field__local_time"] svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Buttons: 34px fill pills 8 apart, each with its label (Message, Huddle,
+ * Set your status, View as...); only More, which has no label, is a
+ * round glyph. */
+html.isla-client .p-r_member_profile__name ~ .margin_top_75:has(> .p-member_profile_buttons) {
+  margin: 14px 0 2px !important;
+}
+
+html.isla-client .p-r_member_profile__buttons {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 0 !important;
+}

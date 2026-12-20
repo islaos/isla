@@ -1,0 +1,65 @@
+/*
+ * Browsing: shelves, cards, rows and chips in Spotify's browse look (rounded art, compact rows, pill chips).
+ *
+ * The home, explore, search, library, album, artist and playlist pages
+ * are all built from the same parts: carousel shelves with a header,
+ * cards (two-row items: a cover over a title and a line), list rows
+ * (responsive list items: art, title, secondary columns, duration, menu)
+ * and chip clouds. Each takes the island's shape: covers rounded (the
+ * card's 12 px, a row's 8 px, artists round), section titles in bold at
+ * Spotify's size, rows that light up under the pointer, chips as pills
+ * with the selected one in ink.
+ */
+
+/* Section headers. */
+ytmusic-carousel-shelf-basic-header-renderer .title,
+ytmusic-shelf-renderer h2,
+ytmusic-shelf-renderer .title.ytmusic-shelf-renderer,
+ytmusic-card-shelf-renderer .header .title {
+  color: var(--isla-ink) !important;
+  font-size: 20px !important;
+  line-height: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+ytmusic-carousel-shelf-basic-header-renderer .strapline,
+ytmusic-carousel-shelf-basic-header-renderer .strapline-text {
+  color: var(--isla-ink-faint) !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Cards: the cover rounded, the title bold, the line dim. */
+ytmusic-two-row-item-renderer .image-wrapper,
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer,
+ytmusic-two-row-item-renderer ytmusic-item-thumbnail-overlay-renderer,
+ytmusic-two-row-item-renderer img {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"][item-is-artist] :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img),
+ytmusic-two-row-item-renderer:has(ytmusic-thumbnail-renderer[thumbnail-crop="MUSIC_THUMBNAIL_CROP_CIRCLE"]) :is(.image-wrapper, ytmusic-thumbnail-renderer, ytmusic-item-thumbnail-overlay-renderer, img) {
+  border-radius: 50% !important;
+}
+
+ytmusic-two-row-item-renderer .details .title {
+  color: var(--isla-ink) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+ytmusic-two-row-item-renderer .details :is(.subtitle, .subtitle-badges) {
+  color: var(--isla-ink-dim) !important;
+  font-size: 13px !important;
+}
+
+/* The play button over a cover: an ink disc. */
+ytmusic-play-button-renderer {
+  --ytmusic-play-button-background-color: rgba(var(--isla-sheet-rgb), 0.72) !important;
+  --ytmusic-play-button-active-background-color: rgba(var(--isla-sheet-rgb), 0.86) !important;
+  --ytmusic-play-button-icon-color: var(--isla-ink) !important;
+  --ytmusic-play-button-active-icon-color: var(--isla-ink) !important;
+}

@@ -1,0 +1,77 @@
+/* invite: buttons tall sharing. */
+
+html.isla-client .p-huddle_invite__sender_name {
+  color: var(--isla-ink) !important;
+  font-weight: 700 !important;
+}
+
+/* Buttons, 34 tall, sharing the width (side by side whatever direction
+ * Slack's own rules give the row). */
+html.isla-client :is(.p-huddle_invite__buttons, .p-huddle_invite_window_content__buttons) {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.isla-client :is(.p-huddle_invite__button, .p-huddle_invite_window_content__button) {
+  flex: 1 1 0 !important;
+  height: 34px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: var(--isla-r-btn) !important;
+  background: var(--isla-fill) !important;
+  box-shadow: none !important;
+  color: var(--isla-ink) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  transition: background var(--isla-t-hover) var(--isla-out-cubic), filter var(--isla-t-hover) !important;
+}
+
+html.isla-client [data-qa="huddle_invite_declined"],
+html.isla-client .p-huddle_invite_window_content__button_with_label_container:first-child > .p-huddle_invite_window_content__button {
+  background: var(--isla-danger-tint) !important;
+  /* Danger as text on its tint moves toward ink to keep AA. */
+  color: color-mix(in srgb, var(--isla-danger) 65%, var(--isla-ink)) !important;
+}
+
+html.isla-client [data-qa="huddle_invite_declined"]:hover {
+  background: rgba(var(--isla-danger-rgb), 0.26) !important;
+}
+
+/* Scoped past the kit's .c-button.c-button--primary (the accent). */
+html.isla-client :is(.c-button.p-huddle_invite__button--accept, .p-huddle_invite_window_content__button--join) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: var(--isla-success-fill) !important;
+  color: var(--isla-ink-on-success) !important;
+}
+
+html.isla-client :is(.c-button.p-huddle_invite__button--accept, .p-huddle_invite_window_content__button--join):hover {
+  background: color-mix(in srgb, var(--isla-success-fill) 88%, var(--isla-ink-on-success)) !important;
+}
+
+html.isla-client :is(.p-huddle_invite__button--accept, .p-huddle_invite_window_content__button--join)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: var(--isla-glyph-headphones) center / 15px no-repeat;
+  mask: var(--isla-glyph-headphones) center / 15px no-repeat;
+}
+
+html.isla-client .p-huddle_invite__label {
+  color: inherit !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar)::before,
+  html.isla-client :is(.p-huddle_invite__avatar_container, .p-huddle_invite_window_avatar)::after {
+    animation: none;
+  }
+}

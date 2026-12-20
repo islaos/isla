@@ -1,6 +1,6 @@
 // Loads the shell's theme modules (QML .pragma library files) into Node, so tools share the shell's derivation.
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
@@ -9,7 +9,8 @@ const cache = new Map();
 
 // A module's top-level functions and vars as an object; its `.import "x.js"
 // as Name` lines become Name bound to the loaded module.
-export function load(file) {
+export function load(name) {
+    const file = normalize(name);
     if (cache.has(file))
         return cache.get(file);
     const source = readFileSync(join(dir, file), "utf8");
@@ -17,7 +18,7 @@ export function load(file) {
     const body = source.split("\n").map(line => {
         const m = /^\.import "([^"]+)" as (\w+)/.exec(line);
         if (m) {
-            context[m[2]] = load(m[1]);
+            context[m[2]] = load(join(dirname(file), m[1]));
             return "";
         }
         return line.startsWith(".pragma") ? "" : line;

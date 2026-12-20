@@ -37,58 +37,14 @@
 set -u
 self=$(readlink -f "$0")
 dir="${XDG_RUNTIME_DIR:?}/isla/recorder"
+here=$(dirname "$self")
 
-locked() {
-  [ -e "$dir/lock" ] && ! flock -n "$dir/lock" true
-}
-
-state() {
-  [ -s "$dir/state.json" ] && cat "$dir/state.json"
-}
-
-# write STATE [ERROR]: the state file, atomically, from the run's fields.
-write() {
-  jq -n --arg state "$1" --arg error "${2:-}" --arg file "$file" --arg monitor "$monitor" \
-    --argjson region "$region" --arg target "$target" --arg audio "$audio" --argjson started "$started" \
-    --argjson ended "$(date +%s%3N)" \
-    '{state: $state, file: $file, monitor: $monitor, region: ($region == 1), target: $target,
-      audio: $audio, started: $started, ended: $ended, error: $error}' \
-    >"$dir/state.json.tmp" && mv -f "$dir/state.json.tmp" "$dir/state.json"
-}
-
-monitors() {
-  hyprctl monitors -j 2>/dev/null
-}
-
-pick() {
-  local mons ws geom x y
-  mons=$(monitors) || exit 11
-  ws=$(jq -c 'map(.activeWorkspace.id)' <<<"$mons")
-  # The windows on screen as boxes slurp snaps to, as grimblast's area.
-  geom=$(hyprctl clients -j 2>/dev/null |
-    jq -r --argjson ws "$ws" '.[] | select(.workspace.id as $w | $ws | index($w))
-      | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' |
-    slurp -f '%wx%h+%x+%y' 2>/dev/null) || exit 10
-  [ -n "$geom" ] || exit 10
-  IFS='+' read -r _ x y <<<"$geom"
-  printf '%s %s\n' "$geom" "$(jq -r --argjson x "$x" --argjson y "$y" '
-    map(select(.x <= $x and $x < .x + .width / .scale and .y <= $y and $y < .y + .height / .scale))
-    | .[0].name // ""' <<<"$mons")"
-}
-
-focused() {
-  monitors | jq -r '.[] | select(.focused) | .name'
-}
-
-# audio_choice NAME: the audio choice, the old MIC flag read as one;
-# anything else is none.
-audio_choice() {
-  case $1 in
-  mic | 1) echo mic ;;
-  system | both) echo "$1" ;;
-  *) echo none ;;
-  esac
-}
+# shellcheck source=record-state.sh disable=SC1091
+. "$here/record-state.sh"
+# shellcheck source=record-pick.sh disable=SC1091
+. "$here/record-pick.sh"
+# shellcheck source=record-run.sh disable=SC1091
+. "$here/record-run.sh"
 
 start() {
   local target=$1 monitor=$2 audio cursor=yes out file unit env=()
@@ -121,78 +77,6 @@ start() {
     sleep 0.1
   done
   exit 11
-}
-# The runner ignores SIGINT when its parent did (a shell cannot trap a
-# signal ignored on entry, and the island's processes start that way), so
-# stop signals the recorder itself, which installs its own handler, and
-# leaves `stopping` for the runner to read. A unit's stop (KillSignal
-# SIGINT to the whole unit) reaches both.
-run() {
-  local gsr=gpu-screen-recorder child="" args
-  target=$1 monitor=$2 audio=$3 file=$4 region=0 started=$(date +%s%3N)
-  exec 9>"$dir/lock"
-  flock -n 9 || exit 12
-  rm -f "$dir/stopping"
-  echo $$ >"$dir/pid"
-  if [[ $target == *x*+*+* ]]; then
-    region=1
-    args=(-w region -region "$target")
-  else
-    args=(-w "$target")
-  fi
-  args+=(-f 60 -c mp4 -cursor "${5:-yes}" -o "$file")
-  case $audio in
-  mic) args+=(-a default_input) ;;
-  system) args+=(-a default_output) ;;
-  both) args+=(-a "default_output|default_input") ;;
-  esac
-  [ -n "${ISLA_SANDBOX_OWNED:-}" ] && [ -n "${ISLA_GSR:-}" ] && gsr=$ISLA_GSR
-  trap ': >"$dir/stopping"; [ -n "$child" ] && kill -INT "$child" 2>/dev/null' INT TERM HUP
-  "$gsr" "${args[@]}" >"$dir/log" 2>&1 &
-  child=$!
-  echo "$child" >"$dir/child"
-  write recording
-  # wait returns early for a trapped signal; the recorder is gone once
-  # kill -0 fails.
-  while :; do
-    wait "$child"
-    kill -0 "$child" 2>/dev/null || break
-  done
-  rm -f "$dir/pid" "$dir/child"
-  # Saved once stopped, whatever status the recorder ends with. One
-  # that ended by itself (a full disk, a monitor gone, a crash) with
-  # frames on disk "ended": the file is kept and shown.
-  local why
-  why=$(grep -v '^\s*$' "$dir/log" | tail -n 1 | cut -c1-200)
-  if [ -s "$file" ] && [ -e "$dir/stopping" ]; then
-    write saved
-  elif [ -s "$file" ]; then
-    write ended "$why"
-  else
-    write failed "$why"
-  fi
-  rm -f "$dir/stopping"
-}
-
-stop() {
-  locked || {
-    state
-    exit 0
-  }
-  : >"$dir/stopping"
-  [ -s "$dir/child" ] && kill -INT "$(cat "$dir/child")" 2>/dev/null
-  flock -w 30 "$dir/lock" true
-  state
-}
-
-status() {
-  if locked; then state; fi
-  exit 0
-}
-
-wait_end() {
-  [ -e "$dir/lock" ] && flock -s "$dir/lock" true
-  state
 }
 
 case "${1:-}" in

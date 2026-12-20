@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "focus.js" as Rules
+import "focus-dates.js" as Dates
 
 // focus-apply (root) reads it on every change. Adding always goes
 // through; removing a site or app, dropping a day, starting later or
@@ -76,19 +77,19 @@ Singleton {
 
     // Day helpers for the time off field ("YYYY-MM-DD" strings).
     function today() {
-        return Rules.today();
+        return Dates.today();
     }
 
     function shiftDate(iso, days) {
-        return Rules.shiftDate(iso, days);
+        return Dates.shiftDate(iso, days);
     }
 
     function parseDate(iso) {
-        return Rules.parseDate(iso);
+        return Dates.parseDate(iso);
     }
 
     function typedDate(text) {
-        return Rules.typedDate(text);
+        return Dates.typedDate(text);
     }
 
     // Would this edit be refused now? For the controls' disabled state.

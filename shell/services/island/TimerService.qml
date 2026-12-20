@@ -2,6 +2,7 @@ pragma Singleton
 
 // The island's one timer, stopwatch and alarm list, shared by every monitor so their numbers never diverge.
 import QtQuick
+import "timer"
 import Quickshell
 
 // One object for all islands (gestures SPEC 7): the Timer glance, its
@@ -23,17 +24,14 @@ Singleton {
     property real duration: 5 * 60 * 1000
     property real remaining: duration
     property var doneAt: null
-    property real swElapsed: 0
-    property bool swRunning: false
-    property var alarms: []
+    readonly property real swElapsed: sw.elapsed
+    readonly property bool swRunning: sw.running
+    property alias alarms: al.list
 
     readonly property bool active: state === "running" || state === "done"
 
     // Wall clock ends, so a busy event loop never slows the count.
     property real _endsAt: 0
-    property real _swSince: 0
-    property real _swBase: 0
-    property string _lastAlarm: ""
 
     signal finished
 
@@ -118,45 +116,20 @@ Singleton {
     }
 
     function swToggle() {
-        if (swRunning) {
-            _swBase = swElapsed;
-            swRunning = false;
-        } else {
-            _swSince = Date.now();
-            swRunning = true;
-        }
+        sw.toggle();
     }
 
     function swReset() {
-        swRunning = false;
-        swElapsed = 0;
-        _swBase = 0;
+        sw.reset();
     }
 
     function setAlarm(index, on) {
-        const next = alarms.slice();
-        if (index < 0 || index >= next.length)
-            return;
-        next[index] = Object.assign({}, next[index], { on: on });
-        alarms = next;
+        al.set(index, on);
     }
 
     // An enabled alarm whose time is now (once per minute) rings.
     function checkAlarms() {
-        const now = new Date();
-        const hm = Qt.formatTime(now, "hh:mm");
-        const key = Qt.formatDate(now, "yyyy-MM-dd") + " " + hm;
-        if (key === _lastAlarm)
-            return;
-        for (const a of alarms) {
-            if (!a.on || a.time !== hm || (a.weekdays && a.weekdays.indexOf(now.getDay()) < 0))
-                continue;
-            _lastAlarm = key;
-            label = "Alarm";
-            duration = 60000;
-            ring("alarm");
-            return;
-        }
+        al.check();
     }
 
     Timer {
@@ -166,17 +139,17 @@ Singleton {
         onTriggered: root.tick()
     }
 
-    Timer {
-        interval: 200
-        repeat: true
-        running: root.swRunning
-        onTriggered: root.swElapsed = root._swBase + Date.now() - root._swSince
+    Stopwatch {
+        id: sw
     }
 
-    Timer {
-        interval: 15000
-        repeat: true
-        running: root.alarms.some(a => a.on)
-        onTriggered: root.checkAlarms()
+    AlarmList {
+        id: al
+
+        onDue: {
+            root.label = "Alarm";
+            root.duration = 60000;
+            root.ring("alarm");
+        }
     }
 }

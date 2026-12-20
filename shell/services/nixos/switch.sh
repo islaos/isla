@@ -39,36 +39,12 @@ dir="$base/switch"
 log="$base/switch.log"
 unit=isla-switch
 
-locked() {
-  [ -e "$dir/lock" ] && ! flock -n "$dir/lock" true
-}
+here=$(dirname "$self")
 
-state() {
-  [ -s "$dir/state.json" ] || return 0
-  jq -c --argjson seen "$([ -e "$dir/seen" ] && echo true || echo false)" '. + {seen: $seen}' "$dir/state.json"
-}
-
-# write STATE CODE: the state file, atomically, from the run's fields.
-write() {
-  jq -n --arg state "$1" --argjson code "$2" --argjson pid "$pid" --argjson unit "$under_unit" \
-    --argjson started "$started" --argjson ended "$(date +%s%3N)" \
-    --argjson cancelled "$([ -e "$dir/cancel" ] && echo true || echo false)" \
-    '{state: $state, pid: $pid, unit: $unit, started: $started, ended: (if $state == "ended" then $ended else 0 end),
-      code: $code, cancelled: $cancelled}' >"$dir/state.json.tmp" && mv -f "$dir/state.json.tmp" "$dir/state.json"
-}
-
-# A run that died without writing its end (SIGKILL, a crash): ended, as
-# cancelled when stop was asked, else as failed.
-settle() {
-  locked && return
-  [ -s "$dir/state.json" ] || return
-  [ "$(jq -r .state "$dir/state.json")" = running ] || return
-  local code=1
-  [ -e "$dir/cancel" ] && code=143
-  jq -c --argjson code "$code" --argjson ended "$(date +%s%3N)" --argjson cancelled "$([ -e "$dir/cancel" ] && echo true || echo false)" \
-    '. + {state: "ended", code: $code, ended: $ended, cancelled: $cancelled}' "$dir/state.json" >"$dir/state.json.tmp" &&
-    mv -f "$dir/state.json.tmp" "$dir/state.json"
-}
+# shellcheck source=switch-state.sh disable=SC1091
+. "$here/switch-state.sh"
+# shellcheck source=switch-run.sh disable=SC1091
+. "$here/switch-run.sh"
 
 systemd_ok() {
   [ -z "${ISLA_SANDBOX_OWNED:-}" ] && command -v systemd-run >/dev/null && systemctl --user show-environment >/dev/null 2>&1
@@ -111,79 +87,6 @@ start() {
     sleep 0.1
   done
   exit 11
-}
-
-run() {
-  local cmd=$1 child="" code=0
-  pid=$$ started=$(date +%s%3N) under_unit=false
-  [ "${ISLA_SWITCH_UNIT:-}" = 1 ] && under_unit=true
-  unset ISLA_SWITCH_UNIT
-  exec 9>"$dir/lock"
-  flock -n 9 || exit 12
-  export ISLA_SWITCH=1
-  write running 0
-  exec >>"$log" 2>&1 </dev/null
-  # stop's SIGTERM (or the unit's) ends the command; the wait below then
-  # returns its status.
-  trap '[ -n "$child" ] && kill -TERM "$child" 2>/dev/null' TERM INT HUP
-  bash -c "$cmd" 9>&- &
-  child=$!
-  while :; do
-    wait "$child"
-    code=$?
-    kill -0 "$child" 2>/dev/null || break
-  done
-  code=$(own_code "$cmd" "$code")
-  write ended "$code"
-  exit "$code"
-}
-
-# bash's own 126 and 127 (the command not executable, not found) would
-# read as the switch's polkit outcomes: they become 1 when the log's last
-# line is bash's own word for the command's first word (past VAR=value).
-own_code() {
-  local cmd=$1 code=$2 word last
-  [ "$code" = 126 ] || [ "$code" = 127 ] || {
-    echo "$code"
-    return
-  }
-  for word in $cmd; do
-    [[ $word == [A-Za-z_]*=* ]] || break
-  done
-  last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1)
-  if [[ $last == *": $word: command not found" || $last == *": $word: Permission denied" || $last == *": $word: No such file or directory" ]]; then
-    echo 1
-  else
-    echo "$code"
-  fi
-}
-
-stop() {
-  locked || {
-    settle
-    state
-    exit 0
-  }
-  : >"$dir/cancel"
-  if [ "$(jq -r .unit "$dir/state.json" 2>/dev/null)" = true ]; then
-    systemctl --user stop "$unit" 2>/dev/null
-  else
-    kill -TERM -- "-$(jq -r .pid "$dir/state.json")" 2>/dev/null
-  fi
-  flock -w 30 "$dir/lock" true
-  settle
-  state
-}
-
-status() {
-  settle
-  state
-}
-
-wait_end() {
-  [ -e "$dir/lock" ] && flock -s "$dir/lock" true
-  settle
-  state
 }
 
 case "${1:-}" in

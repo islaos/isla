@@ -9,7 +9,7 @@ import qs.services.island
 import qs.services.state
 import qs.services.tools
 import "../capture/folders.js" as Folders
-import "../text/names.js" as Names
+import "record-state.js" as State
 
 // record.sh runs the recorder in a unit of its own (or its own session),
 // so a restarted island finds it again: attach() asks once at start. While
@@ -19,8 +19,8 @@ import "../text/names.js" as Names
 // the region is chosen (or the monitor named): a selection never overlaps
 // the color picker's or text from a region's, and the launcher has left
 // the screen before it starts. A recording that runs holds nothing.
-// The monitor's name and the recorder's last line pass through Names (the
-// shared cleaner) before any view shows them.
+// The monitor's name and the recorder's last line pass through State (record-state.js,
+// whose Names is the shared cleaner) before any view shows them.
 Singleton {
     id: root
 
@@ -47,11 +47,11 @@ Singleton {
             both: ", with system audio and mic"
         })
     // "DP-2, with system audio", "Region on DP-2, with mic".
-    readonly property string line: info ? (info.region ? "Region on " + Names.isolate(info.monitor, "a monitor") : Names.safe(info.monitor, "Monitor")) + (audioWords[info.audio] ?? "") : ""
+    readonly property string line: info ? State.line(info, audioWords) : ""
 
     function attach() {
         cmd.run("bash \"$1\" status", [script], (code, out) => {
-            const s = parse(out);
+            const s = State.parse(out);
             if (s && s.state === "recording" && phase === "idle")
                 follow(s);
         });
@@ -62,27 +62,26 @@ Singleton {
     // else is none); false while a recording runs or starts, or another
     // screen tool runs.
     function start(kind, audio) {
-        if (phase !== "idle")
-            return false;
-        const sound = soundOf(audio);
-        phase = "starting";
-        if (ToolRun.start("record", () => begin(kind, sound)))
-            return true;
-        phase = "idle";
-        return false;
+        return enter(audio, sound => launcher.begin(kind, sound));
     }
 
     // A region or monitor Capture already chose: `target` a monitor's name
     // or WxH+X+Y in layout coordinates, on `monitor`.
     function startAt(target, monitor, audio) {
+        return enter(audio, sound => {
+            ToolRun.finish();
+            launcher.launch(target, monitor, sound);
+        });
+    }
+
+    // Takes the one start allowed at a time and runs `go(audio)` once
+    // ToolRun grants the screen.
+    function enter(audio, go) {
         if (phase !== "idle")
             return false;
         const sound = soundOf(audio);
         phase = "starting";
-        if (ToolRun.start("record", () => {
-            ToolRun.finish();
-            launch(target, monitor, sound);
-        }))
+        if (ToolRun.start("record", () => go(sound)))
             return true;
         phase = "idle";
         return false;
@@ -119,61 +118,13 @@ Singleton {
             start(kind, audio);
     }
 
-    function begin(kind, audio) {
-        if (kind === "region") {
-            phase = "picking";
-            cmd.run("bash \"$1\" pick", [script], (code, out) => {
-                ToolRun.finish();
-                const parts = out.trim().split(" ");
-                if (code === 0 && parts[0])
-                    launch(parts[0], parts[1] || "", audio);
-                else
-                    fail(code === 10 ? "" : "Could not select a region");
-            });
-            return;
-        }
-        cmd.run("bash \"$1\" focused", [script], (code, out) => {
-            ToolRun.finish();
-            const name = out.trim();
-            if (name)
-                launch(name, name, audio);
-            else
-                fail("No monitor to record");
-        });
-    }
-
-    // The pointer and the folder are Capture's Options (state.json).
-    function launch(target, monitor, audio) {
-        phase = "starting";
-        const folder = Folders.path("record", IslaState.saved.recordFolder, n => Quickshell.env(n));
-        cmd.run("bash \"$1\" start \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", [script, target, monitor, audio, IslaState.saved.recordPointer ? "yes" : "no", folder], (code, out) => {
-            const s = parse(out);
-            if (code === 0 && s && s.state === "recording") {
-                follow(s);
-            } else if (code === 12) {
-                phase = "idle";
-                attach();
-            } else {
-                fail(s && s.error ? Names.safe(s.error, "Could not start recording") : "Could not start recording");
-            }
-        });
-    }
-
     // A recording never runs unseen: fresh or found again after the island
     // restarted, every island with nothing open rests on it (a live glance
     // otherwise waits for the idle return, which never fires from Home at
     // rest). The resting pill's danger dot (InUseDots) covers the rest: a
     // swipe back to Home, an island busy now, a monitor plugged in later.
     function follow(s) {
-        // A recording an older record.sh started says `mic` instead.
-        info = {
-            file: s.file,
-            monitor: s.monitor,
-            region: s.region,
-            target: s.target ?? "",
-            audio: audios.includes(s.audio) ? s.audio : s.mic ? "mic" : "none",
-            started: s.started
-        };
+        info = State.infoOf(s, audios);
         phase = "recording";
         waiter.running = true;
         Qt.callLater(() => {
@@ -184,22 +135,12 @@ Singleton {
     }
 
     function finish(text) {
-        const s = parse(text);
+        const s = State.parse(text);
         info = null;
         phase = "idle";
-        if (s && (s.state === "saved" || s.state === "ended")) {
+        if (s && (s.state === "saved" || s.state === "ended"))
             lastFile = s.file;
-            RecordNotes.show({
-                saved: true,
-                early: s.state === "ended",
-                file: s.file
-            });
-        } else {
-            RecordNotes.show({
-                saved: false,
-                error: s && s.error ? Names.safe(s.error, "The recording ended") : "The recording ended"
-            });
-        }
+        RecordNotes.show(State.note(s));
     }
 
     // A start that never recorded; "" for a cancelled selection.
@@ -212,16 +153,15 @@ Singleton {
             });
     }
 
-    function parse(text) {
-        try {
-            return text.trim() === "" ? null : JSON.parse(text);
-        } catch (e) {
-            return null;
-        }
-    }
-
     CommandQueue {
         id: cmd
+    }
+
+    RecordLaunch {
+        id: launcher
+
+        rec: root
+        queue: cmd
     }
 
     // Blocks until the recording ends (record.sh holds a lock while it

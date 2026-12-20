@@ -1,92 +1,10 @@
-// Hyprland monitor rules for the Settings app's Displays: the scales a mode takes (whole logical pixels), a monitor's full rule line, the neighbours a new size moves, its resolutions and refresh rates, a lost EDID's safe mode, and hyprctl's batch replies.
+// Hyprland monitor layout for the Settings app's Displays: the neighbours a new size moves, resolutions and refresh rates, a lost EDID's safe mode and the change a resolution makes.
 .pragma library
+.import "monitor-scale.js" as Scale
 
 // A monitor as `hyprctl -j monitors` reports it: { name, width, height,
 // refreshRate, x, y, scale, transform, vrr, currentFormat, mirrorOf,
 // colorManagementPreset, sdrBrightness, sdrSaturation, availableModes }.
-
-function rate(r) {
-    return Math.round(r * 100) / 100;
-}
-
-function scaleText(s) {
-    return String(Math.round(s * 1e6) / 1e6);
-}
-
-// Hyprland takes a scale only when the mode divides into whole logical
-// pixels; it tries n/120 steps (up first, then down) and uses the first
-// that does (Monitor.cpp, "Invalid scale passed to monitor").
-function fits(w, h, s) {
-    const lw = w / s, lh = h / s;
-    return Math.abs(lw - Math.round(lw)) < 1e-4 && Math.abs(lh - Math.round(lh)) < 1e-4;
-}
-
-function cleanScale(w, h, wanted) {
-    if (fits(w, h, wanted))
-        return wanted;
-    const base = Math.round(wanted * 120);
-    for (let i = 1; i < 90; i++) {
-        if (fits(w, h, (base + i) / 120))
-            return (base + i) / 120;
-        if (base - i > 0 && fits(w, h, (base - i) / 120))
-            return (base - i) / 120;
-    }
-    return 1;
-}
-
-// [[scale, "125%"], ...]: the nearest scales the mode takes to 100, 125
-// and 150%, each once, and the one in use when it is none of them.
-function scales(m) {
-    const out = [];
-    for (const want of [1, 1.25, 1.5]) {
-        const s = cleanScale(m.width, m.height, want);
-        if (!out.some(o => Math.abs(o[0] - s) < 1e-4))
-            out.push([s, Math.round(s * 100) + "%"]);
-    }
-    if (!out.some(o => Math.abs(o[0] - m.scale) < 1e-3))
-        out.push([m.scale, Math.round(m.scale * 100) + "%"]);
-    return out.sort((a, b) => a[0] - b[0]);
-}
-
-// The monitor's whole rule: Hyprland's `hl.monitor` replaces every field,
-// so mirroring, VRR, 10 bit colour and colour management are kept.
-// `mirrorOf` is the mirrored monitor's id; the rule wants its name, from
-// `all` (the same `hyprctl -j monitors` answer).
-function line(m, all) {
-    const fields = [
-        "output = " + JSON.stringify(m.name),
-        "mode = " + JSON.stringify(m.width + "x" + m.height + "@" + rate(m.refreshRate)),
-        "position = " + JSON.stringify(m.x + "x" + m.y),
-        "scale = " + scaleText(m.scale)
-    ];
-    if (m.transform)
-        fields.push("transform = " + String(m.transform));
-    const mirrored = mirrorName(m, all);
-    if (mirrored !== "")
-        fields.push("mirror = " + JSON.stringify(mirrored));
-    if (/2101010/.test(m.currentFormat ?? ""))
-        fields.push("bitdepth = 10");
-    if (m.vrr)
-        fields.push("vrr = 1");
-    if (m.colorManagementPreset && m.colorManagementPreset !== "srgb") {
-        fields.push("cm = " + JSON.stringify(m.colorManagementPreset));
-        if (/hdr/.test(m.colorManagementPreset)) {
-            if (typeof m.sdrBrightness === "number")
-                fields.push("sdrbrightness = " + String(m.sdrBrightness));
-            if (typeof m.sdrSaturation === "number")
-                fields.push("sdrsaturation = " + String(m.sdrSaturation));
-        }
-    }
-    return "hl.monitor({ " + fields.join(", ") + " })";
-}
-
-function mirrorName(m, all) {
-    const id = m.mirrorOf;
-    if (id === undefined || id === null || id === "none" || id === "")
-        return "";
-    const target = (all ?? []).find(o => String(o.id) === String(id));
-    return target ? target.name : "";
-}
 
 // Its size in the layout: the mode over the scale, turned when rotated.
 function logical(m) {
@@ -240,25 +158,7 @@ function modeChange(m, key) {
         width: r.w,
         height: r.h,
         refreshRate: same ?? offered[0] ?? m.refreshRate,
-        scale: cleanScale(r.w, r.h, m.scale)
+        scale: Scale.cleanScale(r.w, r.h, m.scale)
     };
 }
 
-// hyprctl --batch exits 0 whatever happened, its replies run together
-// ("okok"): every one has to be "ok".
-function allOk(out) {
-    return out.trim() !== "" && out.replace(/ok/g, "").trim() === "";
-}
-
-// What the monitor reported differs from what was asked: its words, or "".
-function mismatch(asked, got) {
-    if (!got)
-        return "Hyprland lost the monitor " + asked.name + ".";
-    if (got.width !== asked.width || got.height !== asked.height)
-        return "Hyprland kept " + got.width + "x" + got.height + " on " + asked.name + ".";
-    if (Math.abs(got.scale - asked.scale) > 1e-3)
-        return "Hyprland used " + Math.round(got.scale * 100) + "% on " + asked.name + " instead.";
-    if (Math.round(got.refreshRate) !== Math.round(asked.refreshRate))
-        return "Hyprland kept " + Math.round(got.refreshRate) + " Hz on " + asked.name + ".";
-    return "";
-}

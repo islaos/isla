@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Hyprland
 import qs.services.core
 import qs.services.state
+import "parts"
 import "power.js" as Words
 
 // What it changes is saved first (state.json's `gameRestore`: Do not
@@ -37,9 +38,6 @@ Singleton {
     readonly property bool ready: started && IslaState.file.settled
     readonly property string instance: Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") ?? ""
 
-    // The options Game mode turns off.
-    readonly property var options: ["animations:enabled", "decoration:blur:enabled"]
-
     function start() {
         IslaSystem.start();
         started = true;
@@ -51,7 +49,7 @@ Singleton {
         Qt.callLater(() => {
             const saved = IslaState.gameRestore;
             if (saved)
-                root.restore(saved);
+                store.restore(saved);
             root.follow(root.clients);
         })
 
@@ -75,53 +73,11 @@ Singleton {
         IslaState.gameMode = true;
         const saved = IslaState.gameRestore;
         if (saved && saved.instance === instance) {
-            hyprctl.set(options, options.map(() => 0));
-            apply(Array.from(saved.values ?? []), saved.dnd === true);
+            store.zero();
+            store.engage(Array.from(saved.values ?? []), saved.dnd === true, root.held);
         } else {
-            capture(values => root.apply(values, IslaState.dnd), true);
+            store.capture(values => store.engage(values, IslaState.dnd, root.held), true);
         }
-    }
-
-    // The options as they were (null where unreadable) for `done`, now
-    // zeroed. Off in the meantime: Game mode's first read goes straight
-    // back (`undo`: the disable found no record to restore); a reload's
-    // does not, since the disable's own restore is queued after it.
-    function capture(done, undo) {
-        hyprctl.swap(options, values => {
-            if (root.on)
-                done(values);
-            else if (undo)
-                hyprctl.set(root.options, values);
-        });
-    }
-
-    function apply(values, dnd) {
-        save(values, dnd);
-        IslaState.setIslandPref("dnd", true);
-        IslaSystem.request("hold", {
-            profile: "performance",
-            reason: "Game mode"
-        }, (ok, result, message) => {
-            if (!ok)
-                console.warn("game mode: no Performance hold:", result, message);
-            root.held(ok ? result.cookie : -1);
-        });
-    }
-
-    function save(values, dnd) {
-        IslaState.setIslandPref("gameRestore", {
-            dnd: dnd,
-            instance: instance,
-            values: values
-        });
-    }
-
-    // The values to keep after a reload: what the config says now, except
-    // that a 0 (or nothing) never replaces a saved value other than 0. A 0
-    // read back is Game mode's own write (a second reload, or one that
-    // came before the config was read), not the user's choice.
-    function merge(saved, read) {
-        return read.map((v, i) => (v === null || v === 0) && saved[i] !== null && saved[i] !== undefined && saved[i] !== 0 ? saved[i] : v);
     }
 
     // A hold back after Game mode went off, or a second one, goes at once.
@@ -149,40 +105,8 @@ Singleton {
         auto = false;
         const saved = IslaState.gameRestore;
         if (saved)
-            restore(saved);
+            store.restore(saved);
         IslaState.gameMode = false;
-    }
-
-    // Puts back what `saved` holds, and forgets it once Hyprland took the
-    // values. Its values come back from state.json as a list Array.isArray
-    // does not take. Another Hyprland session's values are dropped.
-    function restore(saved) {
-        IslaState.setIslandPref("dnd", saved.dnd === true);
-        const values = Array.from(saved.values ?? []);
-        if (saved.instance !== instance || values.length !== options.length) {
-            IslaState.setIslandPref("gameRestore", null);
-            return;
-        }
-        hyprctl.set(options, values, ok => {
-            if (!ok)
-                console.warn("game mode: hyprctl could not restore the options; kept for the next start");
-            else if (!root.on)
-                IslaState.setIslandPref("gameRestore", null);
-        });
-    }
-
-    // Hyprland reloaded its config while on: the config's values are the
-    // ones to put back now (merged with the saved ones, see merge), and
-    // they go to 0 again in the same call.
-    function reloaded() {
-        if (!on)
-            return;
-        capture(values => {
-            const saved = IslaState.gameRestore;
-            if (!saved)
-                return;
-            root.save(root.merge(Array.from(saved.values ?? []), values), saved.dnd === true);
-        });
     }
 
     function follow(list) {
@@ -198,8 +122,10 @@ Singleton {
         }
     }
 
-    Hyprctl {
-        id: hyprctl
+    GameRestore {
+        id: store
+
+        game: root
     }
 
     Connections {
@@ -207,7 +133,7 @@ Singleton {
 
         function onRawEvent(event) {
             if (event.name === "configreloaded")
-                root.reloaded();
+                store.reloaded();
         }
     }
 

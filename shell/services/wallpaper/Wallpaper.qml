@@ -50,8 +50,6 @@ Singleton {
     // The source the Wallpaper page opens on next ("shaders", "videos"),
     // set by Features' rows and taken by the page as it opens; not saved.
     property string startKind: ""
-    // Posters written this turn, by output ({source, path}), for flushPosters.
-    property var pendingPosters: ({})
     // The first output's image, the palette's image until a pick sets one.
     readonly property string first: enabled && IslaState.file.settled ? pathFor(outputs[0] ?? "") : ""
 
@@ -83,60 +81,6 @@ Singleton {
         return output ? (outputs.includes(output) ? [output] : []) : outputs;
     }
 
-    // `output` "" is every connected output; one that is not connected
-    // changes nothing (false). The saved map is the start, so an unplugged
-    // monitor keeps its image; each connected one keeps what it shows now
-    // (an output with no image of its own shows another's), so setting one
-    // never moves the rest. A still replaces the moving wallpaper there. A
-    // video is never a still (the lock screen and matugen read stills): it
-    // goes to setMotion.
-    function set(path, output) {
-        if (Videos.isVideo(path))
-            return setMotion(path, output);
-        if (!enabled || !path || targets(output).length === 0)
-            return false;
-        const next = Object.assign({}, saved.wallpapers ?? {});
-        for (const name of outputs)
-            next[name] = output && name !== output ? pathFor(name) : path;
-        const moving = Object.assign({}, motion);
-        for (const name of targets(output))
-            delete moving[name];
-        root.write({
-            wallpapers: next,
-            paletteImage: path,
-            wallpaperMotion: moving
-        });
-        // This pick has the palette now, not a shader's poster still on
-        // its way.
-        paletteOutput = "";
-        return true;
-    }
-
-    // A moving wallpaper (`source` "shader:<name>" or a video's absolute
-    // path) on `output` ("" for every one). The still under it stays until
-    // the layer writes the poster (posterReady), which then takes its
-    // place. Picking a video again tries it again if it failed before.
-    function setMotion(source, output) {
-        const names = targets(output);
-        const kind = Shaders.nameOf(source) !== "" ? "shader" : Videos.isVideo(source) ? "video" : "";
-        if (!enabled || kind === "" || names.length === 0)
-            return false;
-        Videos.forget(source);
-        const next = Object.assign({}, motion);
-        for (const name of names) {
-            const was = motion[name];
-            next[name] = {
-                kind: kind,
-                source: source,
-                poster: was && was.source === source ? was.poster : ""
-            };
-        }
-        write({
-            wallpaperMotion: next
-        });
-        paletteOutput = names[0];
-        return true;
-    }
 
     // The shaders' frame rate, one of `rates`.
     function setShaderRate(rate) {
@@ -161,49 +105,6 @@ Singleton {
         });
     }
 
-    // The layer wrote `path`, the poster of `source` on `output`: it
-    // becomes that output's still, and the palette's image when the pick
-    // aimed there or the palette read the poster it replaces (a light and
-    // dark switch draws a new one). Posters arriving in one turn (both
-    // outputs of one size share one) are written together, in one write
-    // of the file (write()).
-    function posterReady(output, source, path) {
-        if (!enabled || !path)
-            return;
-        pendingPosters = Object.assign({}, pendingPosters, {
-            [output]: {
-                source: source,
-                path: path
-            }
-        });
-        Qt.callLater(flushPosters);
-    }
-
-    function flushPosters() {
-        const ready = Object.entries(pendingPosters).filter(([o, p]) => motion[o]?.source === p.source);
-        pendingPosters = {};
-        if (ready.length === 0)
-            return;
-        const stills = Object.assign({}, saved.wallpapers ?? {});
-        const moving = Object.assign({}, motion);
-        let palette = saved.paletteImage;
-        for (const [output, p] of ready) {
-            const before = stills[output] ?? "";
-            if (paletteOutput === output || (before !== "" && palette === before))
-                palette = p.path;
-            if (paletteOutput === output)
-                paletteOutput = "";
-            stills[output] = p.path;
-            moving[output] = Object.assign({}, moving[output], {
-                poster: p.path
-            });
-        }
-        root.write({
-            wallpapers: stills,
-            paletteImage: palette,
-            wallpaperMotion: moving
-        });
-    }
 
     // Every change to the wallpaper's settings ({key: value}), written
     // together (SettingsFile.batch): key by key, a change landing while
@@ -230,48 +131,31 @@ Singleton {
         layers = next;
     }
 
-    // The image `by` places from the one on `output` (or the first
-    // output's), in name order, wrapping.
-    function step(output, by) {
-        if (images.length === 0)
-            return;
-        const at = images.findIndex(i => i.path === pathFor(output || outputs[0]));
-        set(images[((at < 0 ? 0 : at + by) % images.length + images.length) % images.length].path, output);
-    }
 
-    function next(output) {
-        step(output, 1);
-    }
-
-    function previous(output) {
-        step(output, -1);
-    }
-
-    // Another image than the one on `output`, at random.
-    function random(output) {
-        if (images.length === 0)
-            return;
-        const now = pathFor(output || outputs[0]);
-        const others = images.filter(i => i.path !== now);
-        const pool = others.length > 0 ? others : images;
-        set(pool[Math.floor(Math.random() * pool.length)].path, output);
-    }
-
-    // The source `by` places from the one on `output` (or the first
-    // output's) among `sources`, wrapping; with `by` 0, another at random.
-    // From a still or another kind it starts at the first.
-    function stepAmong(sources, output, by) {
-        if (sources.length === 0)
-            return;
-        const now = sources.indexOf(motionFor(output || outputs[0])?.source ?? "");
-        let at = now < 0 ? 0 : ((now + by) % sources.length + sources.length) % sources.length;
-        if (by === 0 && sources.length > 1)
-            at = (Math.max(now, 0) + 1 + Math.floor(Math.random() * (sources.length - 1))) % sources.length;
-        setMotion(sources[at], output);
-    }
+    readonly property var set: picks.set
+    readonly property var setMotion: picks.setMotion
+    readonly property var step: picks.step
+    readonly property var next: picks.next
+    readonly property var previous: picks.previous
+    readonly property var random: picks.random
+    readonly property var stepAmong: picks.stepAmong
+    readonly property var posterReady: posters.ready
+    readonly property var flushPosters: posters.flush
 
     function refresh() {
         folder.refresh();
+    }
+
+    WallpaperPick {
+        id: picks
+
+        wp: root
+    }
+
+    WallpaperPosters {
+        id: posters
+
+        wp: root
     }
 
     WallpaperFolder {
@@ -280,4 +164,3 @@ Singleton {
         dir: root.dir
     }
 }
-

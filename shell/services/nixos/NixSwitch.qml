@@ -4,7 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.services.core
-import qs.services.polkit
+import "switch-result.js" as Result
 
 // The user's `switch` tees nix's internal-json log and two markers into
 // isla-system's socket (packages/isla-system/PROTOCOL.md, "NixOS switch");
@@ -54,27 +54,11 @@ Singleton {
     readonly property bool shown: running || needsDismiss || lingering
     // A switch can start from the card.
     readonly property bool canSwitch: SwitchRun.available && !running && !SwitchRun.active
-    // polkit asks for a process of the island's switch (its run's pid in
-    // the request's ancestry, which isla-system reads from the kernel).
-    readonly property bool waiting: SwitchRun.pid > 0 && Polkit.current !== null && (Polkit.current.ancestry ?? []).some(a => a.pid === SwitchRun.pid)
-    // The island yields its grab and keyboard to the dialog that asks for
-    // this switch's password: on while it shows, off once its window has
-    // unmapped and 150 ms passed (as Modal.settle), so the keyboard the
-    // compositor hands back on the unmap is not lost. Other requests keep
-    // the island as it is.
-    property bool holdsIsland: false
-    readonly property bool asking: Polkit.shown && waiting
-    onAskingChanged: if (asking) {
-        release.stop();
-        holdsIsland = true;
-    } else {
-        maybeRelease();
-    }
-
-    function maybeRelease() {
-        if (holdsIsland && !asking && Polkit.mapped === 0)
-            release.restart();
-    }
+    // polkit asks for a process of the island's run (SwitchHold), and the
+    // island yields its grab and keyboard to that dialog while it shows.
+    readonly property bool waiting: hold.waiting
+    readonly property bool asking: hold.asking
+    readonly property bool holdsIsland: hold.holdsIsland
 
     // Only before activation: a build or download stops cleanly, an
     // activation stopped halfway would leave the system between
@@ -128,33 +112,6 @@ Singleton {
         state = "running";
     }
 
-    // A leftover "running" of the island's ended run (see `stale`).
-    function leftover(m) {
-        const fresh = m.phase === "evaluating" && m.done === 0 && m.expected === 0;
-        return stale && m.state === "running" && !fresh;
-    }
-
-    function take(m) {
-        if (leftover(m))
-            return;
-        stale = false;
-        if (m.state === "running" && state !== "running")
-            begin(SwitchRun.active, false);
-        // The island's run outlasts nix: only its unit's end ends it.
-        if (m.state !== "running" && SwitchRun.active && running) {
-            error = m.error;
-            return;
-        }
-        phase = m.phase;
-        done = m.done;
-        expected = m.expected;
-        error = m.error;
-        status = m.status;
-        if (m.state !== "running" && running)
-            endMarked(m.state === "failed" ? "failed" : m.status === 4 ? "units" : "done");
-        state = m.state;
-    }
-
     // The helper ended a switch the island did not start: linger after a
     // good one.
     function endMarked(result) {
@@ -170,60 +127,32 @@ Singleton {
         endedAt = at;
     }
 
-    // What an exit status means for the card: 0
-    // switched, 4 with failed services, 126 the password dismissed.
-    function resultOf(r) {
-        if (r.cancelled)
-            return "cancelled";
-        if (r.code === 126)
-            return "dismissed";
-        return r.code === 0 ? "done" : r.code === 4 ? "units" : "failed";
-    }
-
     // The island's run ended (SwitchRun.ended).
     function finish(r) {
         ownRun = true;
         stale = true;
+        note(Result.resultOf(r), r.ended);
         // 126: the password dialog was dismissed, nothing switched; as
         // calm as a cancel.
         if (r.cancelled || r.code === 126) {
-            note(resultOf(r), r.ended);
             state = "idle";
             dismiss();
             return;
         }
         status = r.code < 0 ? 1 : r.code;
-        if (r.error)
-            error = r.error;
-        // update-sys's own words for an activation that never ran
-        //: 127 not authorized or no pkexec, 2 refused.
-        else if (r.code === 127)
-            error = "Not authorized, or pkexec is not available. Nothing was switched.";
-        else if (r.code === 2)
-            error = "The activation refused the new system. Nothing was switched.";
-        const ok = r.code === 0 || r.code === 4;
-        note(resultOf(r), r.ended);
+        error = Result.errorOf(r) || error;
         dismissed = false;
         if (r.code === 0) {
             lingering = true;
             linger.restart();
         }
-        state = ok ? "done" : "failed";
+        state = r.code === 0 || r.code === 4 ? "done" : "failed";
     }
 
-    Timer {
-        id: release
+    SwitchHold {
+        id: hold
 
-        interval: 150
-        onTriggered: root.holdsIsland = root.asking
-    }
-
-    Connections {
-        target: Polkit
-
-        function onMappedChanged() {
-            root.maybeRelease();
-        }
+        pid: SwitchRun.pid
     }
 
     Timer {
@@ -233,40 +162,7 @@ Singleton {
         onTriggered: root.lingering = false
     }
 
-    Connections {
-        target: SwitchRun
-
-        function onBegun(resumed) {
-            root.begin(true, resumed);
-        }
-
-        function onEnded(r) {
-            root.finish(r);
-        }
-
-        // An end already shown, found again after an island restart: the
-        // last result only, nothing shows.
-        function onRecalled(r) {
-            if (root.state === "running")
-                return;
-            root.ownRun = true;
-            root.note(root.resultOf(r), r.ended);
-        }
-    }
-
-    Connections {
-        target: IslaSystem
-
-        function onEvent(m) {
-            if (m.event === "switch")
-                root.take(m);
-        }
-
-        // A restarted helper has lost the run: nothing to show, unless
-        // it is the island's own, which goes on.
-        function onStopped() {
-            if (root.state === "running" && !SwitchRun.active)
-                root.state = "idle";
-        }
+    SwitchFeed {
+        sw: root
     }
 }

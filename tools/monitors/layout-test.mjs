@@ -2,13 +2,13 @@
 //
 // Usage: node tools/monitors/layout-test.mjs (the flake check
 // monitors-layout runs it). It loads monitors.js as QML would, a
-// `.pragma library` file of plain functions.
+// `.pragma library` file of plain functions (its `.import` lines are dropped).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const path = fileURLToPath(new URL("../../shell/services/monitors/monitors.js", import.meta.url));
-const source = readFileSync(path, "utf8").replace(".pragma library", "");
+const source = readFileSync(path, "utf8").replace(".pragma library", "").replace(/^\.import .*$/gm, "");
 const R = new Function(source + "\nreturn { neighbours, logical, resolutions, lost };")();
 
 const mon = (name, x, y, width, height, extra = {}) => Object.assign({ name, x, y, width, height, scale: 1, transform: 0 }, extra);

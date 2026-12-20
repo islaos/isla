@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.state
+import "parts"
 import "pritunl.js" as PritunlParse
 
 // Status comes from `pritunl-client list -j`. A profile that uses PIN/OTP
@@ -17,19 +18,19 @@ Scope {
     // ISLA_PRITUNL points the sandbox at a fake pritunl-client script.
     readonly property string cli: Quickshell.env("ISLA_PRITUNL") || "pritunl-client"
 
-    property bool installed: false
+    readonly property bool installed: status.installed
     // "off", "connecting", "on" or "disconnecting".
-    property string state: "off"
+    property alias state: status.state
     readonly property bool on: state === "on"
     readonly property bool busy: state === "connecting" || state === "disconnecting"
-    property var profiles: []
-    property string activeId: ""
-    property string profileName: ""
-    property string shortName: ""
-    property string server: ""
-    property string ip: ""
-    property string target: ""
-    property real since: 0
+    property alias profiles: status.profiles
+    property alias activeId: status.activeId
+    property alias profileName: status.profileName
+    property alias shortName: status.shortName
+    property alias server: status.server
+    property alias ip: status.ip
+    property alias target: status.target
+    property alias since: status.since
     property string error: ""
     // Non-empty when the last connect needs a PIN/OTP/password.
     property string authProfile: ""
@@ -41,14 +42,10 @@ Scope {
         return profiles.length ? profiles[0].id : "";
     }
 
-    property bool pollAgain: false
-    property int commands: 0
-    property int pollFrom: 0
-    property string pendingAuthCheck: ""
+    property alias pendingAuthCheck: status.pendingAuthCheck
 
     function name(id) {
-        const hit = profiles.find(p => p.id === id);
-        return hit ? hit.name : "";
+        return profiles.find(p => p.id === id)?.name ?? "";
     }
 
     function connect(id, password) {
@@ -56,24 +53,14 @@ Scope {
         if (!wanted)
             return;
         IslaState.setIslandPref("vpnPritunlProfile", wanted);
-        error = "";
-        authProfile = "";
-        authPrompt = "";
-        pendingAuthCheck = wanted;
-        state = "connecting";
-        target = wanted;
-        activeId = wanted;
-        profileName = name(wanted);
-        shortName = PritunlParse.shortName(profileName);
-        commands++;
-        const args = password ? ["start", wanted, "-p", password] : ["start", wanted];
-        startProc.start(args);
+        cancelAuth();
+        status.connecting(wanted, name(wanted));
+        startProc.start(password ? ["start", wanted, "-p", password] : ["start", wanted]);
     }
 
     function submitAuth(password) {
-        if (!authProfile || !password)
-            return;
-        connect(authProfile, password);
+        if (authProfile && password)
+            connect(authProfile, password);
     }
 
     function cancelAuth() {
@@ -84,9 +71,7 @@ Scope {
 
     function disconnect() {
         const id = activeId || target || preferred;
-        error = "";
-        authProfile = "";
-        authPrompt = "";
+        cancelAuth();
         pendingAuthCheck = "";
         if (!id) {
             state = "off";
@@ -96,7 +81,7 @@ Scope {
         target = "";
         if (stopProc.running)
             return;
-        commands++;
+        status.bump();
         stopProc.start(["stop", id]);
     }
 
@@ -112,120 +97,48 @@ Scope {
     }
 
     function refresh() {
-        if (!installed)
-            return;
-        if (listProc.running) {
-            pollAgain = true;
-            return;
-        }
-        pollFrom = commands;
-        listProc.start(["list", "-j"]);
+        status.refresh();
     }
 
-    function startDone(out, code) {
-        commands++;
+    function done(out, code, verb) {
+        status.bump();
         if (code !== 0) {
-            pendingAuthCheck = "";
-            error = PritunlParse.errorLine(out) || "Pritunl failed to start";
-        }
-        refresh();
-    }
-
-    function stopDone(out, code) {
-        commands++;
-        if (code !== 0)
-            error = PritunlParse.errorLine(out) || "Pritunl failed to stop";
-        refresh();
-    }
-
-    function listDone(out, code) {
-        if (code === 0 && pollFrom === commands && !working())
-            applyList(PritunlParse.profiles(out));
-        if (pollAgain) {
-            pollAgain = false;
-            refresh();
-        }
-    }
-
-    function applyList(list) {
-        profiles = list;
-        const cur = PritunlParse.active(list);
-        if (cur) {
-            state = cur.state;
-            activeId = cur.id;
-            profileName = cur.name;
-            shortName = cur.shortName;
-            server = cur.server;
-            ip = cur.ip;
-            if (cur.state === "on") {
-                target = "";
+            if (verb === "start")
                 pendingAuthCheck = "";
-                authProfile = "";
-                authPrompt = "";
-                const start = Date.now() - cur.uptime * 1000;
-                since = start && since && Math.abs(start - since) < 5000 ? since : start;
-            } else {
-                since = 0;
-            }
-            return;
+            error = PritunlParse.errorLine(out) || "Pritunl failed to " + verb;
         }
-        const checkId = pendingAuthCheck;
-        pendingAuthCheck = "";
-        state = "off";
-        activeId = "";
-        profileName = "";
-        shortName = "";
-        server = "";
-        ip = "";
-        target = "";
-        since = 0;
-        if (checkId && !logsProc.running)
-            logsProc.start(["logs", checkId]);
+        refresh();
     }
 
-    function logsDone(out) {
-        const prompt = PritunlParse.authPrompt(out);
-        if (prompt && state === "off") {
-            authProfile = preferred;
-            authPrompt = prompt;
-        }
-    }
-
-    Process {
-        running: true
-        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli]
-        onExited: code => {
-            root.installed = code === 0;
-            if (root.installed)
-                root.refresh();
-        }
-    }
-
-    CliProcess {
-        id: listProc
+    PritunlStatus {
+        id: status
 
         cli: root.cli
-        onDone: (out, code) => root.listDone(out, code)
+        working: root.working()
+        onConnected: {
+            root.authProfile = "";
+            root.authPrompt = "";
+        }
+        onLogs: out => {
+            const prompt = PritunlParse.authPrompt(out);
+            if (prompt && root.state === "off") {
+                root.authProfile = root.preferred;
+                root.authPrompt = prompt;
+            }
+        }
     }
 
     CliProcess {
         id: startProc
 
         cli: root.cli
-        onDone: (out, code) => root.startDone(out, code)
+        onDone: (out, code) => root.done(out, code, "start")
     }
 
     CliProcess {
         id: stopProc
 
         cli: root.cli
-        onDone: (out, code) => root.stopDone(out, code)
-    }
-
-    CliProcess {
-        id: logsProc
-
-        cli: root.cli
-        onDone: out => root.logsDone(out)
+        onDone: (out, code) => root.done(out, code, "stop")
     }
 }

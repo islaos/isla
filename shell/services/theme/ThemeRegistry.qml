@@ -29,20 +29,9 @@ Singleton {
 
     // The palette as a plain object, so the themes rebuild when any role
     // of it changes.
-    readonly property var paletteRoles: ({
-            mode: palette.mode,
-            primary: palette.primary,
-            on_primary: palette.on_primary,
-            secondary: palette.secondary,
-            tertiary: palette.tertiary,
-            surface: palette.surface,
-            surface_container: palette.surface_container,
-            surface_container_high: palette.surface_container_high,
-            on_surface: palette.on_surface,
-            on_surface_variant: palette.on_surface_variant,
-            outline: palette.outline,
-            error: palette.error
-        })
+    readonly property var paletteRoles: ["mode", "primary", "on_primary", "secondary", "tertiary", "surface", "surface_container", "surface_container_high", "on_surface", "on_surface_variant", "outline", "error"].reduce((o, k) => Object.assign(o, {
+            [k]: palette[k]
+        }), {})
 
     // File name to its text, for every theme file that loaded.
     readonly property var texts: {

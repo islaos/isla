@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.state
+import "parts"
 import "nordvpn.js" as Nord
 
 // One connect runs at a time; a newer one waits for it and wins.
@@ -20,29 +21,23 @@ Scope {
     readonly property bool loggedIn: account.loggedIn
     readonly property bool loginPending: account.pending
     // "off", "connecting", "on" or "disconnecting".
-    property string state: "off"
     readonly property bool on: state === "on"
     readonly property bool busy: state === "connecting" || state === "disconnecting"
-    property string country: ""
-    property string city: ""
-    property string server: ""
-    property string hostname: ""
-    property string ip: ""
-    property string countryId: ""
-    property string target: ""
-    property real since: 0
-    property string received: ""
-    property string sent: ""
-    property var countries: []
+    property alias state: status.state
+    property alias country: status.country
+    property alias city: status.city
+    property alias server: status.server
+    property alias hostname: status.hostname
+    property alias ip: status.ip
+    property alias countryId: status.countryId
+    property alias target: status.target
+    property alias since: status.since
+    property alias received: status.received
+    property alias sent: status.sent
+    property alias countries: status.countries
     property string error: ""
     readonly property string preferred: IslaState.vpnCountry
     readonly property var recent: IslaState.vpnRecent
-
-    property var queued: null
-    property bool cancelled: false
-    property bool pollAgain: false
-    property int commands: 0
-    property int pollFrom: 0
 
     function name(id) {
         return id ? Nord.displayName(id) : "Fastest server";
@@ -54,27 +49,14 @@ Scope {
         if (wanted)
             IslaState.setIslandPref("vpnRecent", [wanted].concat(recent.filter(r => r !== wanted)).slice(0, 4));
         error = "";
-        apply(Nord.status(""));
-        state = "connecting";
-        target = wanted;
-        countryId = wanted;
-        if (working())
-            queued = wanted;
-        else
-            startConnect(wanted);
+        status.connecting(wanted);
+        run.connect(wanted);
     }
 
     function disconnect() {
         error = "";
-        queued = null;
-        state = "disconnecting";
-        target = "";
-        countryId = "";
-        if (disconnectProc.running)
-            return;
-        cancelled = connectProc.running;
-        commands++;
-        disconnectProc.start(["disconnect"]);
+        status.disconnecting();
+        run.disconnect();
     }
 
     function toggle() {
@@ -90,45 +72,16 @@ Scope {
     }
 
     function refresh() {
-        if (!installed)
-            return;
-        if (statusProc.running) {
-            pollAgain = true;
-            return;
-        }
-        pollFrom = commands;
-        statusProc.start(["status"]);
+        if (installed)
+            status.refresh();
+    }
+
+    function loadCountries() {
+        status.loadCountries();
     }
 
     function working() {
-        return connectProc.running || disconnectProc.running;
-    }
-
-    function startConnect(id) {
-        queued = null;
-        cancelled = false;
-        commands++;
-        connectProc.start(id ? ["connect", id] : ["connect"]);
-    }
-
-    function next() {
-        commands++;
-        if (queued !== null && !working())
-            startConnect(queued);
-        else
-            refresh();
-    }
-
-    function connectDone(out, code) {
-        if (code !== 0 && !cancelled && queued === null)
-            fail(out);
-        next();
-    }
-
-    function disconnectDone(out, code) {
-        if (code !== 0 && !/not connected/i.test(out))
-            fail(out);
-        next();
+        return run.running;
     }
 
     function fail(out) {
@@ -138,48 +91,20 @@ Scope {
             error = Nord.errorLine(out) || "The VPN command failed";
     }
 
-    function statusDone(out) {
-        if (pollFrom === commands && !working())
-            apply(Nord.status(out));
-        if (pollAgain) {
-            pollAgain = false;
-            refresh();
-        }
+    NordRun {
+        id: run
+
+        cli: root.cli
+        onStarted: status.bump()
+        onSettled: root.refresh()
+        onFailed: out => root.fail(out)
     }
 
-    function apply(s) {
-        state = s.state;
-        country = s.country;
-        city = s.city;
-        server = s.server;
-        hostname = s.hostname;
-        ip = s.ip;
-        received = s.received;
-        sent = s.sent;
-        countryId = s.state === "on" ? idOf(s.country) : s.state === "connecting" ? target : "";
-        if (s.state !== "connecting")
-            target = "";
-        const start = s.state === "on" ? Date.now() - s.uptime * 1000 : 0;
-        since = start && since && Math.abs(start - since) < 5000 ? since : start;
-    }
+    NordStatus {
+        id: status
 
-    function idOf(display) {
-        const id = String(display).replace(/ /g, "_");
-        const hit = countries.find(c => c.id.toLowerCase() === id.toLowerCase());
-        return hit ? hit.id : id;
-    }
-
-    function loadCountries() {
-        if (!countriesProc.running)
-            countriesProc.start(["countries"]);
-    }
-
-    function countriesDone(out, code) {
-        if (code !== 0)
-            return;
-        countries = Nord.countries(out);
-        if (on)
-            countryId = idOf(country);
+        cli: root.cli
+        working: run.running
     }
 
     VpnAccount {
@@ -204,33 +129,5 @@ Scope {
             root.loadCountries();
             root.refresh();
         }
-    }
-
-    CliProcess {
-        id: statusProc
-
-        cli: root.cli
-        onDone: out => root.statusDone(out)
-    }
-
-    CliProcess {
-        id: connectProc
-
-        cli: root.cli
-        onDone: (out, code) => root.connectDone(out, code)
-    }
-
-    CliProcess {
-        id: disconnectProc
-
-        cli: root.cli
-        onDone: (out, code) => root.disconnectDone(out, code)
-    }
-
-    CliProcess {
-        id: countriesProc
-
-        cli: root.cli
-        onDone: (out, code) => root.countriesDone(out, code)
     }
 }

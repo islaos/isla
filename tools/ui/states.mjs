@@ -19,7 +19,7 @@ export const STATES = [
   { name: "launcher", story: "shell-launcher--suggestions", spec: { w: 580, h: 64 }, setup: isla("openLauncher") },
   { name: "control-center", story: "settings-control-center--network", spec: { w: 420, r: 34 },
     setup: panel("control", "DP-2", "network") },
-  { name: "clipboard", story: "shell-launcher--search", spec: { w: 580 }, setup: isla("toggleClipboard") },
+  { name: "clipboard", story: "shell-launcher--clipboard-empty", spec: { w: 580 }, setup: isla("toggleClipboard") },
   { name: "settings", story: "settings-app--network", spec: { w: 1000, h: 660, r: 28 },
     setup: ipc("isla-settings", "open", "network"), settle: 2500 },
   { name: "files", story: "apps-files-browser--home", spec: { w: 1040, h: 680, r: 28 },

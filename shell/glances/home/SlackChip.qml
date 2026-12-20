@@ -19,7 +19,7 @@ Rectangle {
     color: Theme.accent
 
     onCountChanged: {
-        if (count > seen)
+        if (count > seen && !Theme.reducedMotion)
             bump.restart();
         seen = count;
     }

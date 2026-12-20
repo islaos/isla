@@ -105,7 +105,7 @@ Item {
                 targets: [card, neckScale]
                 properties: "scale,yScale,opacity"
                 duration: Theme.reducedMotion ? 140 : 180
-                easing.type: Easing.InQuad
+                easing.type: Easing.OutCubic
             }
         }
     ]

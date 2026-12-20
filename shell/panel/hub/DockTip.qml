@@ -18,7 +18,7 @@ Rectangle {
     radius: height / 2
     color: Theme.tip
     opacity: shown ? 1 : 0
-    scale: shown ? 1 : 0.94
+    scale: shown || Theme.reducedMotion ? 1 : 0.94
     transformOrigin: Item.Bottom
     visible: opacity > 0
 

@@ -22,7 +22,7 @@ const css = '.isla-field::placeholder{color:var(--isla-inkFaint);opacity:1}.isla
 // `glyph`, `size`, `clearable`, `trailing` (chips), `error` (a message
 // under it, the ring in danger), `disabled`, `forced` ({focus}),
 // `onKeyDown`, `autoFocus`. The ring shows on focus from any input, as a
-// field takes typing either way (proposed; the launcher's field has none).
+// field takes typing either way.
 export function TextField({ value, onChange, placeholder, label, glyph, size = 'md', clearable = false, trailing, error, disabled = false, forced = {}, onKeyDown, autoFocus, style }) {
   const s = fieldSizes[size];
   const id = useId();

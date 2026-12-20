@@ -3,9 +3,9 @@
 
 // In the order of the field's chips.
 const CHIPS = [
-    { prefix: "=", mode: "calc", label: "Calculator" },
-    { prefix: ":", mode: "emoji", label: "Emoji" },
-    { prefix: ">", mode: "clip", label: "Clipboard" }
+    { prefix: "=", mode: "calc", glyphName: "calculator", label: "Calculator" },
+    { prefix: ":", mode: "emoji", glyphName: "emoticon", label: "Emoji" },
+    { prefix: ">", mode: "clip", glyphName: "clipboard", label: "Clipboard" }
 ];
 
 // The chips, for the field (a library's top-level const is not visible

@@ -1,17 +1,19 @@
-// One of the launcher field's mode chips (=, :, >): a 32 px circle on the fill, the accent while its mode is on.
+// One of the launcher field's mode chips (=, :, >): a 32 px circle on the fill, toggled (accent glyph and dot) while its mode is on.
 import QtQuick
 import qs.services.state
+import qs.ui
 import qs.ui.motion
 
-// HANDOFF slice 12: 32 x 32, radius 16, `fill`, the prefix 13 bold in
-// ink dim; the active mode `accent` with its ink. The accent fades in by
-// opacity over the fill (HoverFill), never a colour animation between the
-// translucent fill and the opaque accent. Hover tops the fill up to
+// 32 x 32, radius 16, `fill`, the mode's glyph in ink dim. The active
+// mode is the mock's "toggled" chip: a transparent face, the glyph in the
+// accent and a 4 px accent dot under it. Hover tops the fill up to
 // `fillHover`; a click toggles the mode.
 Rectangle {
     id: chip
 
     property string prefix
+    // The mode's glyph (calculator, emoticon, clipboard), as the mock draws the chip.
+    property string glyph
     property string label
     property bool active: false
 
@@ -20,7 +22,7 @@ Rectangle {
     implicitWidth: 32
     implicitHeight: 32
     radius: 16
-    color: Theme.fill
+    color: active ? "transparent" : Theme.fill
 
     Accessible.role: Accessible.Button
     Accessible.name: label
@@ -34,20 +36,29 @@ Rectangle {
         under: Theme.fill
         on: !chip.active && mouse.hot && !mouse.pressed
     }
-    HoverFill {
-        radius: 16
-        color: Theme.accent
-        on: chip.active
+
+    Glyph {
+        anchors.centerIn: parent
+        size: 14
+        text: chip.glyph
+        color: chip.active ? Theme.accent : Theme.inkDim
     }
 
-    Text {
-        anchors.centerIn: parent
-        text: chip.prefix
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        font.weight: Font.Bold
-        color: chip.active ? Theme.inkOnAccent : Theme.inkDim
-        renderType: Theme.textRendering
+    Rectangle {
+        x: (parent.width - width) / 2
+        y: parent.height - 7
+        width: 4
+        height: 4
+        radius: 2
+        color: Theme.accent
+        opacity: chip.active ? 1 : 0
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.reducedMotion ? 0 : 140
+                easing.type: Easing.OutCubic
+            }
+        }
     }
 
     MotionArea {

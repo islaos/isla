@@ -40,8 +40,8 @@ Column {
 
                 NumberAnimation {
                     to: 0
-                    duration: Theme.reducedMotion ? 0 : 220
-                    easing.type: Easing.InCubic
+                    duration: Theme.reducedMotion ? 0 : 160
+                    easing.type: Easing.OutCubic
                 }
                 ScriptAction {
                     script: says.shownLine = FocusUnlock.line

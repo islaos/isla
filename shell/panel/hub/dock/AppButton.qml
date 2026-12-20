@@ -40,18 +40,21 @@ Item {
         // Rest: the hover fill at alpha 0, so its fade keeps the
         // colour (ui/motion/HoverFill).
         color: button.hovered ? Theme.fillHover : Qt.alpha(Theme.fillHover, 0)
-        scale: mouse.pressed ? 0.92 : 1
+        scale: pressSpring.value
 
         Behavior on color {
             ColorAnimation {
                 duration: 140
             }
         }
-        Behavior on scale {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutBack
-            }
+        // The press: the mock's spring (0.2 / 0.62), so release overshoots a hair.
+        Spring {
+            id: pressSpring
+
+            target: mouse.pressed && !Theme.reducedMotion ? 0.92 : 1
+            response: 0.2
+            dampingFraction: 0.62
+            epsilon: 0.0005
         }
 
         // The theme's small master, rendered from the SVG at

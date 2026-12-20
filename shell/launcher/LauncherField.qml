@@ -28,6 +28,25 @@ Rectangle {
     radius: 20
     color: Theme.fill
 
+    // The focus ring (kit TextField): 2 px accent, 3 px out, fading in over 120 ms.
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: field.radius + 3
+        color: "transparent"
+        border.width: 2
+        border.color: Theme.accent
+        opacity: input.activeFocus ? 1 : 0
+        visible: opacity > 0.001
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.reducedMotion ? 0 : 120
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+
     Glyph {
         id: glyph
 
@@ -89,6 +108,7 @@ Rectangle {
                 required property var modelData
 
                 prefix: modelData.prefix
+                glyph: Theme.glyph[modelData.glyphName]
                 label: modelData.label
                 active: field.mode === chip.modelData.mode
                 onClicked: field.chipClicked(chip.prefix)

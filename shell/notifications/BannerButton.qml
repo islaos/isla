@@ -19,7 +19,7 @@ Rectangle {
     height: Math.round(30 * k)
     radius: height / 2
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
-    scale: mouse.pressed ? 0.96 : 1
+    scale: pressSpring.value
 
     Accessible.role: Accessible.Button
     Accessible.name: text
@@ -30,11 +30,15 @@ Rectangle {
             duration: 120
         }
     }
-    Behavior on scale {
-        NumberAnimation {
-            duration: 140
-            easing.type: Easing.OutBack
-        }
+    // The press: the mock's spring (0.2 / 0.62), so release overshoots a hair.
+    Spring {
+        id: pressSpring
+
+        target: mouse.pressed && !Theme.reducedMotion ? 0.96 : 1
+        response: 0.2
+        dampingFraction: 0.62
+        epsilon: 0.0005
+        value: 1
     }
 
     Row {

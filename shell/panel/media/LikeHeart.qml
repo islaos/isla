@@ -20,18 +20,22 @@ Item {
         size: 15
         text: Media.liked ? Icons.heart : Icons.heartOutline
         color: Media.liked ? Theme.accent : heartMouse.containsMouse ? Theme.ink : Theme.inkDim
-        scale: heartMouse.pressed ? 0.92 : 1
+        scale: pressSpring.value
 
         Behavior on color {
             ColorAnimation {
                 duration: 140
             }
         }
-        Behavior on scale {
-            NumberAnimation {
-                duration: 160
-                easing.type: Easing.OutBack
-            }
+        // The press: the mock's spring (0.2 / 0.62), so release overshoots a hair.
+        Spring {
+            id: pressSpring
+
+            target: heartMouse.pressed && !Theme.reducedMotion ? 0.92 : 1
+            response: 0.2
+            dampingFraction: 0.62
+            epsilon: 0.0005
+            value: 1
         }
     }
 

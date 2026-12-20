@@ -7,7 +7,7 @@ today, and anything that needs the image carries a "Coming" mark. The
 waitlist is for news about islaOS, starting with the first image. Static
 files: the repo keeps them split into small sources, and `build.sh`
 bundles them for deploy. The page is promotional: it links to nothing
-outside itself. The one exception is the privacy policy, `privacy.html`,
+outside itself (the "Try it" frame embeds our own design site, with no link to it). The one exception is the privacy policy, `privacy.html`,
 which links to the policies of the services the site uses (Cloudflare
 Turnstile, framebudget and Google Analytics) and nothing else. The Isla
 repo is private, so no page may ever link to code, the repo or GitHub,
@@ -20,7 +20,7 @@ All paths below are relative to `site/`.
 
 - `index.html`: the page ("Respiro"). A painted horizon behind the hero,
   the live pill fixed at the top edge, then what islaOS is made of, a day
-  with the island, the features as Isla's launcher, the numbers, the two
+  with the island, a live demo desktop ("Try it", see below), the features as Isla's launcher, the numbers, the two
   install paths, and the outro with the island seen from above. The pill
   follows the section in view (each section's `data-pill`).
 - `assets/css/respiro.css`: the one stylesheet entry, `@import`s of its
@@ -29,7 +29,7 @@ All paths below are relative to `site/`.
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
   `island.js` (the pill, its states and `window.Respiro`), `page.js` (the
   day, the launcher, the spring plot, the memory bars, the copy button,
-  layout and the section watcher) and `waitlist.js` (both forms).
+  layout and the section watcher), `try.js` (the demo frame, see Try it) and `waitlist.js` (both forms).
 - `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
   area. It sets `data-theme` before the first paint (`?theme=light|dark`,
   then localStorage `isla-theme`, then the system), preloads the hero
@@ -40,6 +40,7 @@ All paths below are relative to `site/`.
   aerial canvas). Light and dark are cut from the same window of their
   canvases, so they line up exactly; both sit in the markup with
   `.on-light` / `.on-dark` and CSS shows the one for the theme.
+- `assets/img/respiro/try-light-1200.webp`, `try-dark-1200.webp`: posters of the demo desktop (screenshots of the Storybook story at 1200x720, taken a couple of seconds after load, before the first message). Retake them when the story's look changes.
 - `privacy.html`: the privacy policy at `/privacy` (see Privacy), styled
   by `assets/css/respiro/privacy.css`, linked from the footer and from the
   line under each waitlist form.
@@ -160,11 +161,24 @@ the CSP's `connect-src`. Never under Global Privacy Control or Save-Data.
 localStorage, set by the switch on `/privacy`) and passes `share: null`
 then. Disclosed on `/privacy`.
 
+## Try it
+
+The `#try` section embeds the Storybook story `Playground/Demo` (id `playground-demo--demo`) from `storybook/`: the real Isla island over a painted wallpaper, with a hint bar instead of the developer panel. A story, not a copy bundled into `site/`: the island code stays in one place, the story is built and tested with the design system, and the page only pays for it when a visitor gets there.
+
+- `assets/js/respiro/try.js` creates the frame only when the stage comes within 600px of the viewport (or on the Try it click when the browser asks to save data), so the design system's bundle loads for nobody who does not scroll there. It scales a 1200x720 desk to the 5:3 stage with a transform, shows a spinner until the story posts `{type:'isla-demo-ready'}` and offers "Try again" after 20 s without it. Posters (light and dark) stand in until then.
+- Messages: the story posts `isla-demo-ready` to its parent; the page answers with `{type:'isla-theme', theme}` (on ready and on every `data-theme` change). The page checks `event.origin` and `event.source` against the frame; the story accepts only its parent, from `https://islaos.org` or `localhost` / `127.0.0.1` on any port. Nothing sensitive crosses.
+- Keyboard: the frame only gets keys after a click in it (a click on Try it focuses it for the visitor). The hint bar says "Click the desktop to use the keys" while the frame is not focused. Fullscreen (`requestFullscreen` on the stage, hidden where unsupported) asks for `navigator.keyboard.lock(['Escape'])` so Esc keeps stepping back inside Isla; the Exit button always leaves.
+- Below 900px wide (phones, small tablets) the stage stays a poster and a note says to open the page on a computer; no frame is created, and the page does not scroll sideways.
+- The frame is `sandbox="allow-scripts allow-same-origin"` with `referrerpolicy="no-referrer"`.
+- The embed origin is `https://design.islaos.org`; on `localhost` / `127.0.0.1` it is `http://<host>:8816`. Test locally: in `storybook/` run `npm run build`, serve `dist/` with `python3 -m http.server 8816 -d dist`, build and serve the site on any other port.
+- CSP: `build.sh` allows `frame-src https://design.islaos.org`. Storybook's `public/_headers` sets `Content-Security-Policy: frame-ancestors 'self' https://islaos.org` in place of `X-Frame-Options: SAMEORIGIN` (the old header would block the embed).
+- Deploy order: deploy `storybook/` (design.islaos.org) first, since the page embeds a story id and a framing policy that only exist after that deploy; then deploy the site. Until then the stage shows its poster and, after 20 s, "Try again".
+
 ## Privacy
 
 `privacy.html` says what the site really does, and must change with it:
 the requests a page makes (its own origin, Turnstile's script on every
-visit, framebudget.dev, Google Analytics), what `worker/` receives and
+visit, framebudget.dev, Google Analytics, the demo frame from design.islaos.org), what `worker/` receives and
 stores (the email and its join date in KV, the IP sent to Turnstile's
 siteverify, the rate limit's counters), the browser storage keys
 (`isla-theme`, `framebudget`, `islaos-share`, `analytics`), Google

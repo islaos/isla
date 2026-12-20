@@ -64,5 +64,5 @@ The full list from Isla's feature registry, by area, with the keys that open eac
 ## Pages
 
 - [islaOS landing page](https://islaos.org/): the waitlist, what islaOS is made of, a day with the pill, every feature and the install paths.
-- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install), [Waitlist](https://islaos.org/#waitlist)
+- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Try it](https://islaos.org/#try) (Isla running in your browser on a sample desktop, with made-up messages and songs), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install), [Waitlist](https://islaos.org/#waitlist)
 - [Privacy policy](https://islaos.org/privacy)

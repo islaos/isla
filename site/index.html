@@ -42,6 +42,7 @@
     <script src="assets/js/respiro/island.js" defer></script>
     <script src="assets/js/respiro/page.js" defer></script>
     <script src="assets/js/respiro/sections.js" defer></script>
+    <script src="assets/js/respiro/try.js" defer></script>
     <script src="assets/js/respiro/waitlist.js" defer></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </head>
@@ -81,6 +82,7 @@
         <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
       </a>
       <nav aria-label="Page">
+        <a class="ln" href="#try">Try it</a>
         <a class="ln" href="#made">What islaOS is made of</a>
         <a class="ln" href="#install">Install</a>
         <button class="theme" type="button" id="theme" aria-label="Use dark theme">
@@ -177,6 +179,34 @@
           <div class="day" id="daysteps"></div>
         </div>
         <div class="daynav"><div class="tabs" role="tablist" aria-label="Moments of the day" id="daytabs"></div></div>
+      </section>
+
+      <section class="sec try" id="try" aria-labelledby="h-try" data-pill="rest">
+        <div class="wrap">
+          <div class="sec-head center">
+            <h2 id="h-try" class="disp d-l">Sit at the desktop for a minute.</h2>
+            <p>This is the real island, running in your browser over a wallpaper. Click the pill, press the shortcuts, and let a message arrive.</p>
+          </div>
+          <div class="try-stage" id="try-stage" data-state="idle">
+            <img class="try-poster on-light" src="assets/img/respiro/try-light-1200.webp" width="1200" height="720" alt="A desktop with the island at the top, resting as a clock over a painted wallpaper." loading="lazy" decoding="async" />
+            <img class="try-poster on-dark" src="assets/img/respiro/try-dark-1200.webp" width="1200" height="720" alt="" loading="lazy" decoding="async" />
+            <div class="try-desk" id="try-desk" hidden></div>
+            <div class="try-over" id="try-over">
+              <button class="btn try-go" type="button" id="try-go" data-track="demo_start">
+                <svg class="try-ic" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" /></svg>
+                Try it
+              </button>
+              <p class="try-busy" id="try-busy" role="status" hidden><span class="try-spin" aria-hidden="true"></span><span id="try-busy-t">Setting up the desk</span></p>
+              <p class="try-fail" id="try-fail" hidden>The desk did not load. <button class="try-retry" type="button" id="try-retry">Try again</button></p>
+            </div>
+            <button class="btn btn-sm try-fs" type="button" id="try-fs" aria-pressed="false" hidden>
+              <svg class="try-ic" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /></g></svg>
+              <span id="try-fs-t">Full screen</span>
+            </button>
+          </div>
+          <p class="try-note">The people, messages and songs here are made up, and nothing you do is sent anywhere.</p>
+          <p class="try-phone">Isla is made for a keyboard and a wide screen. Open this page on a computer to try it.</p>
+        </div>
       </section>
 
       <section class="sec feats" id="features" aria-labelledby="h-feat" data-pill="rest">

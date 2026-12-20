@@ -27,6 +27,16 @@ One clickable Isla island, built by composing the existing area components and a
 
 Use the iframe URL (`iframe.html?id=playground-island--island`) if the Storybook manager captures a shortcut.
 
+## Demo mode (`Playground/Demo`)
+
+The same island for visitors, embedded by the landing page (`site/`, section Try it). Story `Playground/Demo`, id `playground-demo--demo`; embed it with `iframe.html?id=playground-demo--demo&viewMode=story&globals=islaTheme:light` (or `dark`), which has no Storybook chrome. `Playground/Island` and its dev panel are unchanged.
+
+- `Playground` takes `demo`. It paints a wallpaper (`public/demo/wallpaper-light.webp` and `-dark.webp`, copies of the site's `horizon-*-2400.webp`: update both when the art changes) and replaces the dev panel with `DemoHints` (`Demo.jsx`): a status line, the Alt shortcuts (Option on a Mac) for launcher, hub, control center and settings, "Send me a message" (cycles `demoKinds`) and "Start over".
+- A first message arrives by itself 4.5 s after the desk has been on screen (60% visible, tab visible) and the island is resting; it never fires into an open view.
+- The hint bar says "Click the desktop to use the keys" while the frame does not have focus (an embedded frame gets keys only after a click).
+- Host messages (`useDemoHost`): the story posts `{type:'isla-demo-ready'}` to `window.parent` on mount and accepts `{type:'isla-theme', theme:'light'|'dark'}` only from its parent and from `https://islaos.org` or `localhost` / `127.0.0.1`. The theme follows the landing page live.
+- `public/_headers` lets `https://islaos.org` frame the site (`frame-ancestors 'self' https://islaos.org`). Deploy this before the landing page that embeds it.
+
 ## Cross-area fixes (the kit wins)
 
 - One back button (kit CircleButton on the desk) replaces the app view's back, each app's own back and Settings' close X.

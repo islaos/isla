@@ -26,6 +26,7 @@ import { Island, islandAt } from '../shell/launch/Island.jsx';
 import { Launcher } from '../shell/launcher/Launcher.jsx';
 import { launcherSize } from '../shell/launcher/launcher-model.js';
 import { IslaTheme, useIslaTheme } from '../theme/IslaTheme.jsx';
+import { DemoHints, Wallpaper, demoKinds, useDemoHost, useSeen } from './Demo.jsx';
 import { DevPanel } from './DevPanel.jsx';
 import { registry, controlApp } from './apps.jsx';
 import { shortcutOf } from './keys.js';
@@ -68,7 +69,7 @@ function ToastHost({ pick, time, top }) {
   );
 }
 
-function Stage({ tl, time, m, send, variant }) {
+function Stage({ tl, time, m, send, variant, demo, focused }) {
   const { fonts } = useIslaTheme();
   const stage = useRef(null);
   const lastToast = useRef(null);
@@ -197,6 +198,18 @@ function Stage({ tl, time, m, send, variant }) {
 
   live.current = { m, act, nAct, def, p, aAct, run, escape, menuOpen: menu.open };
 
+  // Demo: a sample message from the next kind in turn, on the bar's button and once on its own, a few seconds after the desk is on screen and the island is at rest.
+  const seen = useSeen(stage);
+  const sent = useRef(0);
+  const sample = () => msend((cur) => arrivalPatch(cur, demoKinds[sent.current++ % demoKinds.length]));
+  useEffect(() => {
+    if (!demo || sent.current > 0 || !seen || m.view !== 'rest') return undefined;
+    const t = setTimeout(() => {
+      if (sent.current === 0 && live.current.m.view === 'rest') sample();
+    }, 4500);
+    return () => clearTimeout(t);
+  }, [demo, seen, m.view]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     let clean = false;
     let single = 0;
@@ -298,23 +311,29 @@ function Stage({ tl, time, m, send, variant }) {
         <ToastHost pick={toastPick} time={time} top={body.h + 14} />
         <ContextMenu open={menu.open} x={menu.spot?.x} y={menu.spot?.y} bounds={menu.spot?.bounds} items={menu.items} label={menu.label} onTrigger={menu.onTrigger} onClose={menu.onClose} />
       </div>
-      <DevPanel
-        variant={variant}
-        onNotify={(id) => msend((cur) => arrivalPatch(cur, id))}
-        onReset={() => msend(() => initialState(variant))}
-        onTheme={() => msend((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, variant === 'dark' ? 'light' : 'dark') } } }))}
-      />
+      {demo ? (
+        <DemoHints view={m.view} focused={focused} onNotify={sample} onReset={() => msend(() => initialState(variant))} />
+      ) : (
+        <DevPanel
+          variant={variant}
+          onNotify={(id) => msend((cur) => arrivalPatch(cur, id))}
+          onReset={() => msend(() => initialState(variant))}
+          onTheme={() => msend((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, variant === 'dark' ? 'light' : 'dark') } } }))}
+        />
+      )}
     </>
   );
 }
 
-export function Playground() {
+// `demo` is the visitor's desk (wallpaper, hint bar, a theme the page can set); without it, the story's own developer panel.
+export function Playground({ demo = false }) {
   const outer = useIslaTheme();
   const script = useMemo(() => [{ at: 0, state: initialState(outer.variant) }], []); // eslint-disable-line react-hooks/exhaustive-deps
   const { history, time, send } = useHistory(script);
   const tl = useMemo(() => timelineOf(history), [history]);
   const m = stateAt(tl, time);
   const variant = themeOf(m);
+  const host = useDemoHost({ enabled: demo, onTheme: (v) => send((cur) => ({ sub: { ...cur.sub, settings: { ...cur.sub.settings, ...schemePatch(cur, v) } } })) });
 
   // The Storybook toolbar's theme still works: a change there flips the island's own switch.
   const seen = useRef(outer.variant);
@@ -332,7 +351,8 @@ export function Playground() {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' }}>
       <IslaTheme variant={variant}>
-        <Stage tl={tl} time={time} m={m} send={send} variant={variant} />
+        {demo ? <Wallpaper variant={variant} /> : null}
+        <Stage tl={tl} time={time} m={m} send={send} variant={variant} demo={demo} focused={host.focused} />
       </IslaTheme>
     </div>
   );

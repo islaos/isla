@@ -9,6 +9,11 @@
     # long QtWebEngine rebuild only happens when this pin moves. Bump it on
     # purpose, then rebuild and refill the binary cache (docs/qt.md).
     nixpkgs-isla.url = "github:nixos/nixpkgs/c59305bab2065cfecc4944690d9eedbb56f3a9fa";
+    # The live user's and the installed user's Home Manager (islaOS, docs/islaos/islaos.md).
+    home-manager = {
+      url = "github:nix-community/home-manager/6a13737c0ed27c7c285f59e3be423ed972aa605f";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,6 +25,7 @@
       self,
       nixpkgs,
       nixpkgs-isla,
+      home-manager,
       git-hooks,
     }:
     let
@@ -39,12 +45,18 @@
           quickshell = pkgs.quickshell.override { inherit qt6; };
           isla-motion = pkgs.callPackage ./packages/isla-motion { inherit qt6; };
         };
+
+      islaos = import ./modules/islaos {
+        inherit self nixpkgs home-manager;
+      };
     in
     {
       # `modules.isla.enable` turns everything on; see modules/home.nix.
       homeManagerModules.default = lib.modules.importApply ./modules/home.nix { inherit self; };
       # `modules.isla.enable` again, on the system: the Chrome link policy.
       nixosModules.default = ./modules/nixos.nix;
+      # islaOS: the live system, the VM and the installed template.
+      inherit (islaos) nixosConfigurations;
 
       packages = forAllSystems (
         system: pkgs:
@@ -89,6 +101,9 @@
           site = pkgs.callPackage ./packages/isla-site { };
           # Isla's component reference as static files, see storybook/README.md.
           storybook = pkgs.callPackage ./packages/isla-storybook { };
+          # islaOS, the bootable ISO (docs/islaos/islaos.md).
+          islaos-iso = islaos.islaosIso;
+          islaos-vm = islaos.islaosVm;
 
           # The full checker, see scripts/quality and AGENTS.md, "Code quality".
           quality = import ./scripts/quality {
@@ -151,6 +166,12 @@
             type = "app";
             program = lib.getExe self.packages.${system}.quality;
             meta.description = "Run Isla's quality gates against the baseline";
+          };
+          # `nix run .#islaos-vm`: islaOS in a QEMU VM, docs/islaos/islaos.md.
+          islaos-vm = {
+            type = "app";
+            program = lib.getExe self.packages.${system}.islaos-vm;
+            meta.description = "Run islaOS (Hyprland with Isla) as a QEMU VM";
           };
           # The gates without qmllint and clippy, which need the shell's Qt
           # and the crates built: CI's site and storybook areas run this.

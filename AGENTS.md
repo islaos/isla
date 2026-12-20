@@ -120,7 +120,10 @@ import; anything else needs one.
   `isla-wallpaper-player` (its libmpv) and `web-dictionaries` build on
   the `nixpkgs-isla` input, Isla's own Qt pin (`docs/qt.md`); the rest on
   `nixpkgs`, which consumers override.
-- `apps.x86_64-linux`: `isla-sandbox`, `quality`, `quality-fast` (the
+- `nixosConfigurations.islaos-live`, `islaos-vm`, `islaos` and
+  `packages.x86_64-linux.islaos-iso`: islaOS, the bootable ISO, the QEMU
+  VM (`nix run .#islaos-vm`) and the installed template (`docs/islaos/islaos.md`).
+- `apps.x86_64-linux`: `islaos-vm`, `isla-sandbox`, `quality`, `quality-fast` (the
   gates without qmllint and clippy, what the web areas' CI runs).
 - `checks.x86_64-linux.pre-commit` and `devShells.x86_64-linux.default`: the
   pre-commit hook; `nix develop` installs it. `checks.x86_64-linux.site`

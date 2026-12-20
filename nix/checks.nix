@@ -1,0 +1,82 @@
+# Isla's quick checks for one system: the pre-commit hook and the tests of scripts, tools and shell data.
+{
+  self,
+  lib,
+  git-hooks,
+}:
+system: pkgs: {
+  pre-commit = git-hooks.lib.${system}.run {
+    src = ../.;
+    hooks = {
+      nixfmt.enable = true;
+      # statix, deadnix, shellcheck and rustfmt run inside the
+      # checker, which ratchets their findings against the baseline.
+      quality = {
+        enable = true;
+        name = "quality";
+        entry = "${
+          lib.getExe (
+            import ../scripts/quality {
+              inherit pkgs;
+              configFile = ../.quality.toml;
+            }
+          )
+        } --fast";
+        pass_filenames = false;
+        always_run = true;
+      };
+    };
+  };
+  # Proves the landing page still bundles, and the Storybook still
+  # builds on the shell's theme code.
+  inherit (self.packages.${system}) site storybook;
+  # The quality checker's own tests (scripts/quality/tests): the
+  # ratchet, the block extractors and the rules, on throwaway repos.
+  quality-tests =
+    pkgs.runCommand "isla-quality-tests"
+      {
+        nativeBuildInputs = [
+          (pkgs.python3.withPackages (ps: [ ps.lizard ]))
+          pkgs.tokei
+          pkgs.git
+        ];
+      }
+      ''
+        cp -r ${../scripts/quality} quality
+        chmod -R u+w quality
+        cd quality
+        HOME=$TMPDIR python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
+        cat $out
+      '';
+  # tools/ui's PNG codec and image diff (the UI checks' own tests).
+  ui-tools = pkgs.runCommand "isla-ui-tools-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; } ''
+    cp -r ${../tools/ui} ui
+    node --test ui/tests/*.test.mjs >$out
+    cat $out
+  '';
+  # monitors.js (Displays): no overlap after a resolution change in
+  # common layouts, exact reverts, Native and the lost EDID rule.
+  monitors-layout =
+    pkgs.runCommand "isla-monitors-layout-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+      ''
+        mkdir -p shell/services/monitors tools/monitors
+        cp ${../shell/services/monitors/monitors.js} shell/services/monitors/monitors.js
+        cp ${../tools/monitors/layout-test.mjs} tools/monitors/layout-test.mjs
+        node tools/monitors/layout-test.mjs >$out
+        cat $out
+      '';
+  # Features' registry (shell/services/guide/features.js) names
+  # every bind and public IPC call, and only binds that exist; the
+  # test plants each kind of drift and expects it caught.
+  features-guide =
+    pkgs.runCommand "isla-features-guide-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+      ''
+        cp -r ${../shell} shell
+        cp -r ${../modules} modules
+        mkdir tools
+        cp -r ${../tools/guide} tools/guide
+        node tools/guide/drift-check.mjs . >$out
+        node tools/guide/drift-test.mjs >>$out
+        cat $out
+      '';
+}

@@ -21,18 +21,6 @@ Row {
     id: bar
 
     readonly property bool shots: Capture.mode === "screenshot"
-    readonly property var audioNames: ({
-            none: "No sound",
-            mic: "Microphone",
-            system: "System audio",
-            both: "System audio and mic"
-        })
-    readonly property var audioGlyphs: ({
-            none: Theme.glyph.volumeOff,
-            mic: Theme.glyph.microphone,
-            system: Theme.glyph.volumeHigh,
-            both: Theme.glyph.speakerMic
-        })
 
     function use(action) {
         action();
@@ -108,28 +96,12 @@ Row {
         onClicked: bar.use(() => Capture.setTarget("text"))
     }
 
-    // As wide as its longest choice (two glyphs, the label, the chevron),
-    // so picking one never moves the bar.
-    PillButton {
+    CaptureAudio {
         id: audio
 
         anchors.verticalCenter: parent.verticalCenter
         visible: !bar.shots
-        width: Math.ceil(longest.advanceWidth) + 32 + 8 + 8 + 16 + 24
-        small: true
-        glyph: bar.audioGlyphs[Recorder.audio] ?? Theme.glyph.volumeHigh
-        trailing: Theme.glyph.chevronDown
-        text: bar.audioNames[Recorder.audio] ?? ""
         onClicked: bar.use(() => bar.menu("audio", audio))
-
-        TextMetrics {
-            id: longest
-
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            font.weight: Font.Bold
-            text: bar.audioNames.both
-        }
     }
 
     Divider {
@@ -146,28 +118,10 @@ Row {
         onClicked: bar.use(() => bar.menu("options", options))
     }
 
-    // Record, 4 further out like Annotate's Done; Stop recording while one
-    // runs.
-    Item {
+    CaptureRecord {
         anchors.verticalCenter: parent.verticalCenter
         visible: !bar.shots
-        width: record.width + 4
-        height: record.height
-
-        PillButton {
-            id: record
-
-            readonly property bool running: Recorder.recording
-
-            x: 4
-            small: true
-            primary: !running
-            danger: running
-            glyph: running ? Theme.glyph.stop : Theme.glyph.recordCircle
-            text: running ? "Stop recording" : "Record"
-            available: running || (Recorder.phase === "idle" && (Capture.target === "monitor" || Capture.phase === "region"))
-            onClicked: bar.use(running ? Capture.stopRecording : Capture.record)
-        }
+        onUsed: action => bar.use(action)
     }
 
     ToolButton {

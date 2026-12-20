@@ -1,7 +1,7 @@
 # isla-sandbox system fakes: a private system bus with python-dbusmock
 # services on it, and GameMode on the sandbox's session bus, so system
 # settings tested in the sandbox never reach the real machine, and the
-# `fake` command that drives them.
+# fake-cmd.sh's `fake` command that drives them.
 # sandbox, prog and lib_dir are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
@@ -113,59 +113,4 @@ steam_drive() {
         if "$5" -q "$3"; then "$7" "$3"; fi
         rmdir "$3" 2>/dev/null || true
       fi' _ "$1" "$store" "$point" "${2:-2}" "$(resolve mountpoint)" "$(resolve mount)" "$(resolve umount)"
-}
-
-cmd_fake() {
-  need_sandbox
-  case ${1:-} in
-  stream)
-    shift
-    cmd_stream "$@"
-    ;;
-  tailscale)
-    shift
-    [ -S "$sandbox/r/tailscaled.sock" ] || die "no fake tailscaled: start the sandbox with --with-system-fakes"
-    in_sandbox python3 "$fakes_dir/tailscaled.py" ctl "$sandbox/r/tailscaled.sock" "$@"
-    ;;
-  wallhaven)
-    shift
-    [ -S "$sandbox/r/wallhaven.sock" ] || die "no fake Wallhaven: start the sandbox with --with-system-fakes"
-    in_sandbox python3 "$fakes_dir/wallhaven.py" ctl "$sandbox/r/wallhaven.sock" "$@"
-    ;;
-  steam)
-    shift
-    case ${1:-} in
-    we | empty | fill | fresh | items | add | clips | running)
-      [ -d "$sandbox/steam" ] || die "no fake Steam library: start the sandbox with --with-system-fakes"
-      in_sandbox python3 "$fakes_dir/steam/library.py" "$sandbox" "$@"
-      ;;
-    mount | unmount)
-      steam_drive "$1"
-      ;;
-    *)
-      [ -S "$sandbox/r/steam.sock" ] || die "no fake Steam: start the sandbox with --with-system-fakes"
-      in_sandbox python3 "$fakes_dir/steam/api.py" ctl "$sandbox/r/steam.sock" "$@"
-      ;;
-    esac
-    ;;
-  switch)
-    shift
-    # `next KIND`: how the card's next Switch ends (fakes/switch_run.py).
-    if [ "${1:-}" = next ]; then
-      case ${2:-} in ok | units | fail) echo "$2" >"$sandbox/switch-run.mode" ;; *) die "fake switch next ok|units|fail" ;; esac
-      return
-    fi
-    [ -S "$sandbox/r/isla/switch.sock" ] || die "isla-system is not listening on $sandbox/r/isla/switch.sock"
-    in_sandbox python3 "$fakes_dir/switch.py" "$sandbox/r/isla/switch.sock" "$@"
-    ;;
-  capture | camera | share)
-    local area=$1
-    shift
-    "cmd_$area" "$@"
-    ;;
-  *)
-    [ -S "$sandbox/r/system_bus_socket" ] || die "no system fakes: start the sandbox with --with-system-fakes"
-    in_sandbox python3 "$fakes_dir/fake.py" "$@"
-    ;;
-  esac
 }

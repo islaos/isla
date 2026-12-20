@@ -78,43 +78,12 @@ Column {
         delay: 120
         fromScale: 0.96
 
-        Row {
+        CountdownLine {
             id: title
 
             anchors.horizontalCenter: parent.horizontalCenter
-
-            Text {
-                text: view.words.title + " in "
-                font: digits.font
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-            Text {
-                width: Math.ceil(digits.advanceWidth * 2)
-                horizontalAlignment: Text.AlignRight
-                text: view.secondsLeft
-                font: digits.font
-                color: Theme.ink
-                renderType: Theme.textRendering
-
-                TextMetrics {
-                    id: digits
-
-                    text: "0"
-                    font.family: Theme.font
-                    font.pixelSize: 18
-                    font.weight: Font.Bold
-                    font.features: {
-                        "tnum": 1
-                    }
-                }
-            }
-            Text {
-                text: " s"
-                font: digits.font
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
+            action: view.words.title
+            seconds: view.secondsLeft
         }
 
         Text {

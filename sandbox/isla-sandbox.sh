@@ -19,8 +19,12 @@ source "$lib_dir/copy.sh"
 source "$lib_dir/compositor.sh"
 # shellcheck source=lib/input.sh
 source "$lib_dir/input.sh"
+# shellcheck source=lib/start/start-args.sh
+source "$lib_dir/start/start-args.sh"
 # shellcheck source=lib/start.sh
 source "$lib_dir/start.sh"
+# shellcheck source=lib/start/env.sh
+source "$lib_dir/start/env.sh"
 # shellcheck source=lib/stop.sh
 source "$lib_dir/stop.sh"
 # shellcheck source=lib/shot.sh
@@ -29,6 +33,8 @@ source "$lib_dir/shot.sh"
 source "$lib_dir/cpu.sh"
 # shellcheck source=fakes/system.sh
 source "$lib_dir/../fakes/system.sh"
+# shellcheck source=fakes/cmd/fake-cmd.sh
+source "$lib_dir/../fakes/cmd/fake-cmd.sh"
 # shellcheck source=fakes/audio.sh
 source "$lib_dir/../fakes/audio.sh"
 # shellcheck source=namespace/holder.sh

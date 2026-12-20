@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import qs.services.modal
 import qs.services.state
 import qs.services.system
+import qs.switcher.state
 import "switcher.js" as Order
 
 // Hyprland drives it (modules/hyprland.lua): Alt+Tab emits the custom
@@ -70,7 +71,7 @@ Singleton {
         const n = windows.length;
         if (n > 0)
             selected = (selected + delta + n) % n;
-        idle.restart();
+        clock.idle.restart();
     }
 
     // Never over a pairing card, the session countdown or a polkit
@@ -86,8 +87,8 @@ Singleton {
         selected = Order.firstPick(list, Hyprland.activeToplevel, delta);
         screen = IslaState.targetScreen("");
         armed = true;
-        reveal.restart();
-        idle.restart();
+        clock.reveal.restart();
+        clock.idle.restart();
     }
 
     // Focuses the selected window (Alt released, Enter).
@@ -102,7 +103,7 @@ Singleton {
         end();
         pending = toplevel;
         if (holdsKeys)
-            settle.restart();
+            clock.settle.restart();
         else
             flush();
     }
@@ -116,8 +117,8 @@ Singleton {
         const wasShown = shown;
         armed = false;
         shown = false;
-        reveal.stop();
-        idle.stop();
+        clock.reveal.stop();
+        clock.idle.stop();
         if (!wasShown)
             clear();
     }
@@ -136,7 +137,7 @@ Singleton {
 
     // The switch waiting for the overlay to let go of the keyboard.
     function flush() {
-        settle.stop();
+        clock.settle.stop();
         const t = pending;
         pending = null;
         if (t)
@@ -146,107 +147,13 @@ Singleton {
     onHoldsKeysChanged: if (!holdsKeys && pending !== null)
         flush()
 
-    // A pairing card, the countdown or a polkit request arriving while it
-    // shows, or a view a bind opens on an island: it ends, and the card or
-    // view takes the keyboard once the overlay has let it go.
-    Connections {
-        target: Modal
-
-        function onUpChanged() {
-            if (Modal.up)
-                root.cancel();
-        }
-
-        function onIslandKeys() {
-            root.cancel();
-        }
+    SwitcherLinks {
+        owner: root
     }
 
-    // A window closed while armed: it leaves the list, the selection stays
-    // on the same window when it can.
-    function prune() {
-        const live = Hyprland.toplevels.values;
-        const keep = windows.filter(t => t && live.includes(t));
-        if (keep.length === windows.length)
-            return;
-        const was = current;
-        windows = keep;
-        groups = Order.groups(keep);
-        const i = keep.indexOf(was);
-        selected = i >= 0 ? i : Math.min(selected, keep.length - 1);
-        if (keep.length === 0)
-            cancel();
-    }
+    SwitcherClock {
+        id: clock
 
-    function command(name) {
-        if (name === "next")
-            step(1);
-        else if (name === "prev")
-            step(-1);
-        else if (name === "commit")
-            commit();
-        else if (name === "cancel")
-            cancel();
-    }
-
-    Connections {
-        target: Hyprland
-
-        function onRawEvent(event) {
-            if (event.name === "custom" && event.data.startsWith("isla-switcher "))
-                root.command(event.data.substring(14));
-        }
-    }
-
-    Connections {
-        target: Hyprland.toplevels
-        enabled: root.armed
-
-        function onValuesChanged() {
-            root.prune();
-        }
-    }
-
-    // The monitor the switcher shows on went away: it ends and drops its
-    // list at once, whatever order its overlay window is torn down in, so
-    // no Alt+Tab steps a list nobody can see.
-    Connections {
-        target: Quickshell
-        enabled: root.armed || root.windows.length > 0
-
-        function onScreensChanged() {
-            if (!Quickshell.screens.some(s => s.name === root.screen)) {
-                root.cancel();
-                root.clear();
-            }
-        }
-    }
-
-    Timer {
-        id: reveal
-
-        interval: root.showDelay
-        // A card that arrived during the show delay wins: the switcher
-        // ends instead of taking the keyboard over it.
-        onTriggered: {
-            if (root.armed && !Modal.up)
-                root.shown = true;
-            else
-                root.cancel();
-        }
-    }
-
-    Timer {
-        id: idle
-
-        interval: root.timeout
-        onTriggered: root.cancel()
-    }
-
-    Timer {
-        id: settle
-
-        interval: 250
-        onTriggered: root.flush()
+        owner: root
     }
 }

@@ -1,6 +1,7 @@
 // Annotate's layer, loaded by URL (the only way into Isla.Ink, so a missing module costs Annotate alone): the frozen screen or the image under the pixelated areas and strokes, Capture's and Crop's selection, the crop's shade, the Text field, the 3 px accent frame, the keys, Freeze, Undo and the output.
 import QtQuick
 import Isla.Ink
+import qs.annotate.ink.parts
 import qs.services.annotate
 import qs.services.capture
 import qs.services.state
@@ -26,32 +27,16 @@ FocusScope {
     readonly property rect framed: Annotate.crop.width > 0 ? Annotate.crop : whole
 
     function keyPressed(event) {
-        const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
-        const enter = event.key === Qt.Key_Return || event.key === Qt.Key_Enter;
-        const stage = Annotate.stage;
-        if (event.key === Qt.Key_Escape)
-            Qt.callLater(stage === "crop" ? Annotate.cancelCrop : stage === "capture" ? Capture.back : Annotate.cancel);
-        else if (enter && stage === "crop")
-            Annotate.applyCrop();
-        else if (enter && stage === "capture")
-            Capture.record();
-        else if (stage === "draw" && ctrl && event.key === Qt.Key_Z)
-            Annotate.undo();
-        else if (stage === "draw" && ctrl && event.key === Qt.Key_C)
-            Annotate.copy();
-        else
-            return;
-        event.accepted = true;
-    }
-
-    // A file URL for any path, spaces, '#' and '?' included.
-    function fileUrl(path) {
-        return "file://" + path.split("/").map(encodeURIComponent).join("/");
+        keys.handle(event);
     }
 
     function ready() {
         Annotate.scale = output.pixelScale();
         Annotate.ready();
+    }
+
+    InkKeys {
+        id: keys
     }
 
     focus: true
@@ -70,36 +55,12 @@ FocusScope {
             Annotate.probe = null;
     }
 
-    Connections {
-        target: Annotate
-
-        function onFrozenChanged() {
-            if (layer.fileMode || Annotate.phase !== "drawing")
-                return;
-            if (!Annotate.frozen)
-                snap.drop();
-            else
-                snap.take(ok => {
-                    if (!ok)
-                        Annotate.frozen = false;
-                });
-        }
-
-        function onToolChanged() {
-            entry.commit();
-        }
-
-        function onUndoAsked() {
-            if (entry.active)
-                entry.cancel();
-            else
-                canvas.undo();
-        }
-
-        function onOutputAsked(kind, area) {
-            entry.commit();
-            output.run(kind, area);
-        }
+    InkLinks {
+        fileMode: layer.fileMode
+        snap: snap
+        entry: entry
+        canvas: canvas
+        output: output
     }
 
     // The image annotated, centred and fitted, over the dimmed screen.
@@ -115,27 +76,12 @@ FocusScope {
         anchors.fill: parent
         opacity: snap.busy ? 0 : 1
 
-        Image {
+        InkPicture {
             id: picture
 
-            readonly property real fit: sourceSize.width > 0 ? Math.min(1, layer.width / sourceSize.width, layer.height / sourceSize.height) : 1
-
-            x: Math.round((layer.width - width) / 2)
-            y: Math.round((layer.height - height) / 2)
-            width: Math.round(sourceSize.width * fit)
-            height: Math.round(sourceSize.height * fit)
-            visible: layer.fileMode
-            source: layer.fileMode ? layer.fileUrl(Annotate.file) : ""
-            asynchronous: true
-            cache: false
-            onStatusChanged: {
-                if (status === Image.Ready) {
-                    layer.ready();
-                } else if (status === Image.Error) {
-                    console.warn("isla: annotate could not open " + Annotate.file);
-                    Qt.callLater(Annotate.cancel);
-                }
-            }
+            fileMode: layer.fileMode
+            room: Qt.size(layer.width, layer.height)
+            onOpened: layer.ready()
         }
 
         InkSnap {
@@ -190,19 +136,11 @@ FocusScope {
         crop: Annotate.stage === "draw" ? Annotate.crop : Qt.rect(0, 0, 0, 0)
     }
 
-    // HANDOFF: a frozen screen gets a 3 px accent frame, inside the
-    // monitor's edge; the image annotated or a crop, just outside its own.
-    Rectangle {
-        readonly property bool outside: layer.fileMode || Annotate.crop.width > 0
-
-        x: outside ? layer.framed.x - 3 : 0
-        y: outside ? layer.framed.y - 3 : 0
-        width: outside ? layer.framed.width + 6 : layer.width
-        height: outside ? layer.framed.height + 6 : layer.height
-        visible: Annotate.stage !== "crop" && !snap.busy && (layer.fileMode ? picture.status === Image.Ready : Annotate.frozen && snap.captured)
-        color: "transparent"
-        border.width: 3
-        border.color: Theme.accent
+    InkFrame {
+        fileMode: layer.fileMode
+        framed: layer.framed
+        room: Qt.size(layer.width, layer.height)
+        shown: !snap.busy && (layer.fileMode ? picture.status === Image.Ready : Annotate.frozen && snap.captured)
     }
 
     Selection {

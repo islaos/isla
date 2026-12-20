@@ -89,39 +89,13 @@ Rectangle {
         color: Theme.shadow
     }
 
-    Item {
+    PolkitKeys {
         id: keys
 
-        // A held Esc or Enter repeats: only its first press acts.
-        Keys.onPressed: event => {
-            if (event.isAutoRepeat && [Qt.Key_Escape, Qt.Key_Return, Qt.Key_Enter].includes(event.key))
-                event.accepted = true;
-            else if (event.key === Qt.Key_Escape)
-                Polkit.pressEscape();
-            else if (!card.armed)
-                card.disarm();
-            else if (event.key === Qt.Key_Tab)
-                card.step(1);
-            else if (event.key === Qt.Key_Backtab)
-                card.step(-1);
-            else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
-                card.act();
-            else
-                return;
-            event.accepted = true;
-        }
-    }
-
-    // Over everything on the card, seeing every press first: until the card
-    // arms a press only restarts the wait; then it passes through.
-    MouseArea {
-        anchors.fill: parent
-        z: 1
-        onPressed: mouse => {
-            mouse.accepted = !card.armed;
-            if (!card.armed)
-                card.disarm();
-        }
+        armed: card.armed
+        onStep: dir => card.step(dir)
+        onAct: card.act()
+        onEarly: card.disarm()
     }
 
     Column {

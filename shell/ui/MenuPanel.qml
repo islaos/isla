@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import qs.services.state
+import qs.ui.menu
 import qs.ui.motion
 
 // One column of a ContextMenu. Items are plain objects:
@@ -90,94 +91,19 @@ Rectangle {
         Repeater {
             model: panel.items
 
-            Item {
+            PanelRow {
                 id: row
 
-                required property var modelData
-                required property int index
-                readonly property bool lit: (panel.current === index || panel.held === index) && panel.selectable(index)
-                readonly property bool off: modelData.enabled === false
-                // Lit is the selected tint (the launcher's and the lists'
-                // selected row) in ink; a danger row keeps its color.
-                readonly property color inkColor: off ? Theme.inkDisabled : (modelData.danger ? Theme.danger : Theme.ink)
-
+                zoom: panel.zoom
+                lit: (panel.current === index || panel.held === index) && panel.selectable(index)
+                selectable: panel.selectable(index)
                 width: column.width
                 height: panel.heightOf(modelData)
-
-                Rectangle {
-                    visible: row.modelData.separator === true
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: panel.px(8)
-                    width: parent.width - 2 * x
-                    height: 1
-                    color: Theme.line
+                onMoved: {
+                    panel.current = index;
+                    panel.entered(index);
                 }
-
-                Text {
-                    visible: row.modelData.header !== undefined
-                    x: panel.px(10)
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: panel.px(4)
-                    text: row.modelData.header || ""
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(panel.px(11))
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
-
-                Rectangle {
-                    visible: !row.modelData.separator && row.modelData.header === undefined
-                    anchors.fill: parent
-                    radius: panel.px(9)
-                    color: row.lit ? Theme.selected : "transparent"
-
-                    Glyph {
-                        id: glyph
-
-                        x: panel.px(8)
-                        width: panel.px(20)
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.checked === true ? Theme.glyph.check : (row.modelData.glyph || "")
-                        size: panel.px(row.modelData.checked === true ? 16 : row.modelData.glyphSize || 16)
-                        color: row.inkColor
-                    }
-                    Text {
-                        anchors.left: glyph.right
-                        anchors.leftMargin: panel.px(8)
-                        anchors.right: trailing.left
-                        anchors.rightMargin: panel.px(8)
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.text || ""
-                        elide: Text.ElideRight
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(panel.px(13))
-                        color: row.inkColor
-                        renderType: Theme.textRendering
-                    }
-                    Text {
-                        id: trailing
-
-                        anchors.right: parent.right
-                        anchors.rightMargin: panel.px(10)
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.sub ? Theme.glyph.chevronRight : (row.modelData.shortcut || "")
-                        font.family: row.modelData.sub ? Theme.iconFont : Theme.font
-                        font.pixelSize: Theme.fs(row.modelData.sub ? panel.px(14) : panel.px(11))
-                        color: row.off ? Theme.inkDisabled : row.lit ? Theme.inkDim : Theme.inkFaint
-                        renderType: Theme.textRendering
-                    }
-                }
-
-                MotionArea {
-                    anchors.fill: parent
-                    enabled: panel.selectable(row.index)
-                    cursorShape: Qt.PointingHandCursor
-                    onMoved: {
-                        panel.current = row.index;
-                        panel.entered(row.index);
-                    }
-                    onClicked: panel.triggered(row.index)
-                }
+                onClicked: panel.triggered(index)
             }
         }
     }

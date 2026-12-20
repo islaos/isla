@@ -6,7 +6,6 @@ import qs.launcher.parts
 import qs.services.clipboard
 import qs.services.launcher
 import qs.services.state
-import qs.ui.motion
 import qs.ui.scroll
 
 // HANDOFF slice 12: 8 columns, gap 8, cells 60 high, radius 16, `raised`,
@@ -69,49 +68,13 @@ LauncherBody {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
-        delegate: Rectangle {
-            id: cell
-
-            required property string emoji
-            required property int index
-
-            width: grid.cellWidth - 8
-            height: 60
-            radius: 16
-            color: Theme.raised
-
-            HoverFill {
-                radius: 16
-                color: Theme.fill
-                on: mouse.hot && !mouse.pressed && cell.index !== body.selected
-            }
-
-            Text {
-                anchors.centerIn: parent
-                text: cell.emoji
-                font.pixelSize: 28
-                renderType: Theme.textRendering
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                radius: 16
-                color: "transparent"
-                border.width: 2
-                border.color: Theme.accent
-                visible: cell.index === body.selected
-            }
-
-            MotionArea {
-                id: mouse
-
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                onMoved: body.selected = cell.index
-                onClicked: {
-                    body.selected = cell.index;
-                    body.activate(false);
-                }
+        delegate: EmojiCell {
+            cellWidth: grid.cellWidth
+            current: index === body.selected
+            onMoved: body.selected = index
+            onActivated: {
+                body.selected = index;
+                body.activate(false);
             }
         }
 

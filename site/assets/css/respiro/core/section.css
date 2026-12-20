@@ -1,0 +1,29 @@
+/* Section scaffolding: the padded section, its heading block and the gap under the hero. */
+section.sec {
+  padding: 96px 0;
+}
+@media (max-width: 719px) {
+  section.sec {
+    padding: 72px 0;
+  }
+}
+.sec-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 48px;
+  max-width: 760px;
+}
+.sec-head.center {
+  margin: 0 auto;
+  text-align: center;
+  justify-items: center;
+}
+.sec-head p {
+  color: var(--dim);
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 40em;
+}
+.hero + .sec {
+  padding-top: 48px;
+}

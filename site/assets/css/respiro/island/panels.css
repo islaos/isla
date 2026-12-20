@@ -1,4 +1,4 @@
-/* The pill's wide views: an incoming message and the control center. */
+/* The pill's incoming message view. */
 .v-msg {
   display: flex;
   gap: 14px;
@@ -55,72 +55,4 @@
 .v-msg .acts span:first-child {
   background: var(--lagoon);
   color: var(--abyss);
-}
-.v-cc {
-  padding: 16px;
-}
-.v-cc .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.tile {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  min-width: 0;
-}
-.tile svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-.tile .tt {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.tile b {
-  font-size: 12px;
-  line-height: 15px;
-  font-weight: 700;
-}
-.tile span {
-  font-size: 11px;
-  line-height: 14px;
-  color: rgba(255, 255, 255, 0.55);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tile.on {
-  background: var(--lagoon);
-  color: var(--abyss);
-}
-.tile.on span {
-  color: rgba(3, 16, 32, 0.7);
-}
-.sl {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 0 4px;
-}
-.sl svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  color: rgba(255, 255, 255, 0.7);
-}
-.sl .bar {
-  flex: 1;
-  height: 6px;
-  margin: 0;
-}
-.sl .bar i {
-  background: #fff;
 }

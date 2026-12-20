@@ -1,0 +1,48 @@
+/* Numbers: the spring plot and its legend. */
+.plot {
+  margin-top: 8px;
+  width: 100%;
+  height: auto;
+}
+.plot .ax {
+  stroke: var(--line2);
+}
+.plot .tg {
+  stroke: var(--line2);
+  stroke-dasharray: 3 4;
+}
+.plot .o {
+  stroke: var(--plot-o);
+  fill: none;
+  stroke-width: 2.4;
+}
+.plot .c {
+  stroke: var(--plot-c);
+  fill: none;
+  stroke-width: 2.4;
+}
+.plot text {
+  font: 500 11px var(--font);
+  fill: var(--faint);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--plot-o);
+}
+.legend .cl i {
+  background: var(--plot-c);
+}

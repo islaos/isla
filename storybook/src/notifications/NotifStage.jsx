@@ -2,13 +2,9 @@
 import { useRef } from 'react';
 import { useHistory } from '../clock/history.js';
 import { Button } from '../kit/buttons/Button.jsx';
-import { FocusRing, bare } from '../kit/core/Layers.jsx';
 import { glyphs } from '../kit/core/glyphs.js';
-import { usePressable } from '../kit/core/use-press.js';
 import { Hint } from '../kit/core/Specimen.jsx';
-import { Toast, toastSpec } from '../kit/feedback/Toast.jsx';
 import { ContextMenu } from '../kit/menu/ContextMenu.jsx';
-import { Glyph } from '../pill/content/bits.jsx';
 import { stateAt } from '../pill/motion/frame.js';
 import { changesOf } from '../pill/motion/deck.js';
 import { revealAt } from '../pill/motion/tween.js';
@@ -19,44 +15,9 @@ import { notifBase, notifSizeOf, notifSpec, timelineOf } from './data/notif-mode
 import { HistoryPanel } from './history/HistoryPanel.jsx';
 import { noteMenu } from './history/notes-menu.js';
 import { notifAct } from './notif-act.js';
+import { Layer, Rest, ToastLayer } from './stage/Layers.jsx';
 
 export const notifStageWidth = 760;
-
-// The pill at rest: the clock, Do not disturb's glyph beside it when on;
-// a press opens the panel (proposed here; today the panel opens from Home).
-function Rest({ st, on }) {
-  const { handlers, look } = usePressable({}, 'capsule');
-  return (
-    <button type="button" aria-label={`9:41${st.dnd ? ', Do not disturb on' : ''}. Open notifications`} onClick={on} {...handlers} style={{ ...bare, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer', borderRadius: 16, transform: `scale(${look.scale})` }}>
-      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--isla-ink)', fontVariantNumeric: 'tabular-nums' }}>{notifSpec.rest.clock}</span>
-      {st.dnd ? <Glyph code={glyphs.bellOff} size={14} color="var(--isla-inkDim)" /> : null}
-      <FocusRing level={look.focus} radius={14} offset={-2} />
-    </button>
-  );
-}
-
-function Layer({ k, width, body, children, inert }) {
-  if (k <= 0.001) return null;
-  return (
-    <div inert={inert ? true : undefined} style={{ position: 'absolute', top: 0, left: width ? (body.w - width) / 2 : 0, width: width ?? body.w, height: '100%', opacity: k, transform: `scale(${0.96 + 0.04 * k})`, transformOrigin: 'top center' }}>
-      {children}
-    </div>
-  );
-}
-
-function ToastLayer({ st, time, top, undo }) {
-  const last = useRef(null);
-  if (st.toast) last.current = { ...st.toast, undo: Boolean(st.undo) };
-  const t = last.current;
-  if (!t) return null;
-  const dwell = t.undo ? toastSpec.actionDwell : toastSpec.dwell;
-  const shown = Boolean(st.toast) && time >= t.at && time - t.at < dwell;
-  return (
-    <div style={{ position: 'absolute', top, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 4, pointerEvents: shown ? 'auto' : 'none' }}>
-      <Toast shown={shown} text={t.text} glyph={t.glyph} action={t.undo ? { label: 'Undo', onPress: undo ?? (() => {}) } : undefined} />
-    </div>
-  );
-}
 
 // `history`, `time`; `act` from notifAct (empty for stills); `forced`
 // ({hot}) for the banner's hover look; `stage` the menu's box.

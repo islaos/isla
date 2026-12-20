@@ -1,0 +1,32 @@
+/* Try it: the note under the stage and the narrow layout without a live frame. */
+.try-note,
+.try-phone {
+  margin: 20px auto 0;
+  max-width: 40em;
+  text-align: center;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.try-phone {
+  display: none;
+  color: var(--dim);
+  font-size: 16px;
+}
+
+/* Below the width where the desk stays readable: the poster and a note, no live frame. */
+@media (max-width: 899px) {
+  .try-stage {
+    border-radius: 18px;
+  }
+  .try-over,
+  .try-fs {
+    display: none;
+  }
+  .try-phone {
+    display: block;
+  }
+  .try-note {
+    display: none;
+  }
+}

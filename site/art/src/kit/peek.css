@@ -1,0 +1,87 @@
+/* Brand kit for the artwork: the peek and notification views. */
+/* peek, TrackPeekView.qml: art 38 at x 10, text 12 after it, wave 18 from
+   the right. Wrappers are flex boxes so the art centres on the 56 px axis. */
+.vp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 18px 0 10px;
+}
+.vp > :not(.vp-t) {
+  display: flex;
+  align-items: center;
+}
+.vp-t {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.vp-t b {
+  font-size: 14px;
+}
+.vp-t span {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* notification */
+.vn {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+}
+.vn img {
+  display: block;
+  border-radius: 10px;
+}
+.vn-main {
+  flex: 1;
+  min-width: 0;
+}
+.vn-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+}
+.vn-h b {
+  font-size: 14px;
+  margin-right: auto;
+}
+.vn-badge {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--coral) 22%, #000);
+  color: var(--coral);
+  font: 700 11px/1 var(--heros);
+}
+.vn-time {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.vn p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-dim);
+}
+.vn-act {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.vn-act span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--fill);
+  font: 700 12px/1 var(--heros);
+}
+.vn-act span:first-child {
+  background: var(--acc);
+  color: var(--on-acc);
+}

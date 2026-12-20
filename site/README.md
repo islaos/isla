@@ -27,9 +27,12 @@ All paths below are relative to `site/`.
   partials in `assets/css/respiro/` in cascade order (`tokens.css` holds
   the font, the brand colors and the light and dark themes).
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
-  `island.js` (the pill, its states and `window.Respiro`), `page.js` (the
-  day, the launcher, the spring plot, the memory bars, the copy button,
-  layout and the section watcher), `try.js` (the demo frame, see Try it) and `waitlist.js` (both forms).
+  `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
+  with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
+  section watcher, with `page/day.js` for the day), `sections.js` (the
+  tagline, the memory bars and the copy button, with `sections/launcher.js`
+  and `sections/plot.js`), `try.js` (the demo frame, see Try it) and
+  `waitlist.js` (both forms, with `waitlist/turnstile.js`).
 - `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
   area. It sets `data-theme` before the first paint (`?theme=light|dark`,
   then localStorage `isla-theme`, then the system), preloads the hero

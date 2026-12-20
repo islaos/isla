@@ -33,6 +33,7 @@ stdenvNoCC.mkDerivation {
     inherit root;
     fileset = lib.fileset.unions [
       (site + "/build.sh")
+      (site + "/lib")
       (site + "/registry.sh")
       (site + "/registry-check.js")
       (site + "/package.json")

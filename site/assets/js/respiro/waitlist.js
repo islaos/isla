@@ -1,16 +1,10 @@
 // The waitlist forms, in the hero and the outro: each runs a Turnstile challenge, posts the email and
 // its token to the site's Worker (worker/, POST /api/waitlist), and says how it went. On success the
-// fixed pill shows that you joined. Runs after page.js (window.Respiro.fixed).
+// fixed pill shows that you joined. Runs after page.js (window.Respiro.fixed) and turnstile.js.
 (function () {
   'use strict';
 
   const { $, $$, still } = window.Respiro;
-
-  // The real site key works only on islaos.org; local runs use Cloudflare's always-passing test key
-  // (README, Waitlist).
-  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const SITEKEY = '0x4AAAAAAFQkM-j5twyo_aLZ';
-  const sitekey = local ? '1x00000000000000000000AA' : SITEKEY;
 
   const MESSAGES = {
     busy: 'Checking you are not a bot...',
@@ -54,46 +48,11 @@
     const input = $('input[type="email"]', form);
     const submit = $('button[type="submit"]', form);
     const status = form.parentElement.querySelector('.form-msg');
-    const box = form.parentElement.querySelector('.ts');
+    const challenge = window.Respiro.challenger(form.parentElement.querySelector('.ts'));
 
     function say(key, tone) {
       status.textContent = MESSAGES[key];
       status.dataset.tone = tone;
-    }
-
-    // One widget per form, rendered on its first submission and reset after each one, so every
-    // submission runs its own challenge and sends a fresh token.
-    let widget = null;
-    let pending = null;
-
-    function settle(outcome, value) {
-      const waiting = pending;
-      pending = null;
-      if (waiting) waiting[outcome](value);
-    }
-
-    function challenge() {
-      const turnstile = window.turnstile;
-      if (!turnstile) return Promise.reject(new Error('unloaded'));
-      return new Promise((resolve, reject) => {
-        pending = { resolve, reject };
-        const fail = () => settle('reject', new Error('challenge'));
-        if (widget === null) {
-          widget = turnstile.render(box, {
-            sitekey,
-            action: 'waitlist',
-            execution: 'execute',
-            appearance: 'execute',
-            theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
-            retry: 'never',
-            callback: (token) => settle('resolve', token),
-            'error-callback': fail,
-            'expired-callback': fail,
-            'timeout-callback': fail,
-          });
-        }
-        turnstile.execute(widget);
-      });
     }
 
     async function send(fields) {
@@ -110,7 +69,7 @@
     async function join(data) {
       let token;
       try {
-        token = await challenge();
+        token = await challenge.run();
       } catch (error) {
         return error.message === 'unloaded' ? 'unloaded' : 'challenge';
       }
@@ -132,7 +91,7 @@
       track('waitlist_submit');
       say('busy', 'busy');
       const result = await join(new FormData(form));
-      if (widget !== null) window.turnstile.reset(widget);
+      challenge.reset();
       submit.disabled = false;
       if (result === 'ok') {
         form.reset();

@@ -1,13 +1,13 @@
 // The island: Isla's black pill, drawn in the page. One body clipped by a clip-path inset and two
 // shoulders, moved by the shell's own springs (SwiftUI style response and damping fraction, as in
-// Spring.qml), solved at 240 Hz. Its views live in views.js.
+// Spring.qml), solved at 240 Hz. Its views live in views.js, its springs in spring.js.
 // Adds the engine to window.Respiro for page.js and waitlist.js.
 (function () {
   'use strict';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { STATES, SH, MAXW, MAXH } = window.Respiro;
+  const { STATES, SH, MAXW, MAXH, SPR, kc, integrate, paint } = window.Respiro;
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // framebudget's decision (assets/js/budget/budget.js): an effect is allowed until the boot script says otherwise.
@@ -16,47 +16,6 @@
     return fx === undefined || fx.split(/\s+/).includes(effect);
   }
   const still = () => RM.matches || !allows('entrances');
-
-
-
-  // Spring constants from response (s) and damping fraction: growing opens a touch bouncy, tucking settles flat.
-  const SPR = { grow: { w: [0.44, 0.74], h: [0.5, 0.72] }, tuck: { w: [0.38, 0.86], h: [0.4, 0.88] }, r: [0.42, 0.9] };
-  const kc = ([resp, damp]) => ({ k: ((2 * Math.PI) / resp) ** 2, c: (4 * Math.PI * damp) / resp });
-
-  // One frame of the springs, solved in 1/240 s steps; false once every axis has settled.
-  function integrate(isl, now) {
-    let dt = Math.min(0.064, (now - isl.last) / 1000);
-    isl.last = now;
-    const h = 1 / 240;
-    while (dt > 1e-6) {
-      const st = Math.min(h, dt);
-      dt -= st;
-      for (const a of ['w', 'h', 'r']) {
-        const { k, c } = isl.p[a];
-        const acc = -k * (isl.x[a] - isl.t[a]) - c * isl.v[a];
-        isl.v[a] += acc * st;
-        isl.x[a] += isl.v[a] * st;
-      }
-    }
-    const moving = ['w', 'h', 'r'].some((a) => Math.abs(isl.x[a] - isl.t[a]) > 0.05 || Math.abs(isl.v[a]) > 0.05);
-    if (!moving) {
-      isl.x = { ...isl.t };
-      isl.v = { w: 0, h: 0, r: 0 };
-    }
-    return moving;
-  }
-
-  // The body's clip and the shoulders' positions for the current size.
-  function paint(isl) {
-    const w = Math.max(0, Math.min(MAXW, isl.x.w));
-    const h = Math.max(0, Math.min(MAXH, isl.x.h));
-    const r = Math.max(0, Math.min(isl.x.r, h / 2, w / 2));
-    const side = (MAXW - w) / 2;
-    isl.body.style.clipPath = `inset(0 ${side.toFixed(2)}px ${(MAXH - h).toFixed(2)}px ${side.toFixed(2)}px round 0 0 ${r.toFixed(2)}px ${r.toFixed(2)}px)`;
-    const s = Math.min(SH, h) / SH;
-    isl.shL.style.transform = `translateX(${side.toFixed(2)}px) scale(${s.toFixed(3)})`;
-    isl.shR.style.transform = `translateX(${(SH + MAXW - side).toFixed(2)}px) scale(${s.toFixed(3)})`;
-  }
 
   // The pill's frame and one layer per state, laid out once; set() shows the layer it needs.
   function markup() {
@@ -156,29 +115,5 @@
     }
   }
 
-  // Depth lines around a hanging pill, like a chart's bathymetry.
-  function outline(cx, w, h, r, s) {
-    const x0 = cx - w / 2;
-    const x1 = cx + w / 2;
-    r = Math.min(r, h, w / 2);
-    s = Math.max(0, Math.min(s, h - r));
-    return `M${x0 - s} 0A${s} ${s} 0 0 1 ${x0} ${s}V${h - r}A${r} ${r} 0 0 0 ${x0 + r} ${h}H${x1 - r}A${r} ${r} 0 0 0 ${x1} ${h - r}V${s}A${s} ${s} 0 0 1 ${x1 + s} 0`;
-  }
-  function contours(svg, { w, h, r, ps, n = 14, gap = 22, grow = 1.18 }) {
-    if (!svg) return;
-    const W = Math.min(2400, (w + 2 * n * gap * grow + 400) * ps);
-    const H = (h + n * gap * grow + 40) * ps;
-    const cx = W / 2;
-    svg.setAttribute('width', W);
-    svg.setAttribute('height', H);
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    let out = '';
-    for (let i = 1; i <= n; i++) {
-      const o = (i * gap + i * i * 0.9) * ps;
-      out += `<path d="${outline(cx, w * ps + 2 * o, h * ps + o, r * ps + o * 0.6, SH * ps + o * 0.5)}" style="opacity:${(1 - i / (n + 1)).toFixed(3)}"/>`;
-    }
-    svg.innerHTML = out;
-  }
-
-  Object.assign(window.Respiro, { $, $$, RM, allows, still, kc, Island, contours });
+  Object.assign(window.Respiro, { $, $$, RM, allows, still, Island });
 })();

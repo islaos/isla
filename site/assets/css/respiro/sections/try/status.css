@@ -1,0 +1,59 @@
+/* Try it: the loading spinner, the retry link and the fullscreen toggle. */
+.try-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line2);
+  border-top-color: var(--lagoon);
+  animation: try-spin 0.9s linear infinite;
+}
+@keyframes try-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try-spin {
+    animation: none;
+    border-top-color: var(--line2);
+    border-right-color: var(--lagoon);
+  }
+}
+.try-retry {
+  font: inherit;
+  font-weight: 600;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.try-fs {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  background: var(--surf);
+  color: var(--text);
+  box-shadow: var(--float-sh);
+}
+@media (hover: hover) {
+  .try-fs:hover {
+    background: var(--surf2);
+  }
+}
+.try-stage:fullscreen {
+  aspect-ratio: auto;
+  border-radius: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  box-shadow: none;
+}
+.try-stage:fullscreen .try-fs {
+  top: 16px;
+  right: 16px;
+}

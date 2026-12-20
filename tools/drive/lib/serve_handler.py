@@ -54,9 +54,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if raw != base.rstrip("/") and not raw.startswith(base):
             return None
         parts = [urllib.parse.unquote(p) for p in raw[len(base):].split("/") if p]
-        if any(p in (".", "..") for p in parts):
+        # An encoded slash ("..%2F") must not smuggle a step out of the root.
+        if any(p in (".", "..") or "/" in p or "\\" in p or "\0" in p for p in parts):
             return None
-        return self.server.root.joinpath(*parts)
+        root = self.server.root.resolve()
+        path = root.joinpath(*parts).resolve()
+        return path if path == root or root in path.parents else None
 
     def answer(self, body: bool) -> None:
         path = self.target()

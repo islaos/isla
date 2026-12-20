@@ -1,33 +1,4 @@
 /* Made of: what islaOS is made of, four islands hanging from one edge. */
-section.sec {
-  padding: 96px 0;
-}
-@media (max-width: 719px) {
-  section.sec {
-    padding: 72px 0;
-  }
-}
-.sec-head {
-  display: grid;
-  gap: 16px;
-  margin-bottom: 48px;
-  max-width: 760px;
-}
-.sec-head.center {
-  margin: 0 auto;
-  text-align: center;
-  justify-items: center;
-}
-.sec-head p {
-  color: var(--dim);
-  font-size: 18px;
-  line-height: 1.55;
-  max-width: 40em;
-}
-.hero + .sec {
-  padding-top: 48px;
-}
-
 /* Made of: four islands hanging from one edge. */
 .made .edge {
   position: relative;

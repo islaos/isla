@@ -40,33 +40,10 @@ Rectangle {
     Accessible.role: Accessible.Pane
     Accessible.name: "Info"
 
-    Item {
+    InfoHead {
         id: head
 
-        x: 16
-        y: 16
-        width: parent.width - 32
-        height: 32
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: "Info"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(15)
-            font.weight: Font.Bold
-            color: Theme.ink
-            renderType: Theme.textRendering
-        }
-        ViewerButton {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            glyph: Theme.glyph.close
-            quiet: true
-            tipTitle: "Close Info"
-            tipKey: "I"
-            tips: info.frame.tips
-            onClicked: info.frame.infoOpen = false
-        }
+        frame: info.frame
     }
 
     Column {

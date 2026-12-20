@@ -4,10 +4,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.drive
+import qs.apps.files.drive.setup.fields
 import qs.apps.files.sheets
-import qs.apps.files.widgets
-import qs.services.state
 import "../../core/drive-words.js" as Words
+import "setup-draft.js" as Draft
 
 // start(path) sets up a new backup of the local folder at `path` (saved,
 // then run once); edit(backup) changes one. Turning Mirror on shows the
@@ -35,32 +35,13 @@ Sheet {
     property string daily: "03:00"
     property string wasMode: ""
     readonly property string packedDest: "Backup/Packed"
-    // `du` of the folder: {size, files}, or null while measuring.
-    property var size: null
-    // Whether `dest` already exists in the account: true, false, or null.
-    property var exists: null
     property string error: ""
     property bool saving: false
     readonly property string name: Files.baseName(source)
     readonly property string label: Files.drive.labelOf(remote)
 
-    component FieldLabel: Text {
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(12)
-        color: Theme.inkDim
-        renderType: Theme.textRendering
-    }
-
     function start(path) {
-        const usable = Files.drive.accounts.find(p => p.state !== "signedOut") || Files.drive.accounts[0];
-        fill({
-            "id": "",
-            "source": path,
-            "remote": usable ? usable.device : "",
-            "dest": Files.drive.defaultDest(path),
-            "mode": "copy",
-            "daily": "03:00"
-        });
+        fill(Draft.fresh(path, Files.drive.accounts, Files.drive.defaultDest(path)));
     }
 
     function edit(backup) {
@@ -78,84 +59,9 @@ Sheet {
         mode = backup.mode;
         daily = backup.daily;
         wasMode = backup.id ? backup.mode : "";
-        size = null;
         open = true;
-        Files.request("du", {
-            "path": source
-        }, (ok, result) => {
-            if (ok && sheet.source === backup.source)
-                sheet.size = result;
-        });
-        look();
-    }
-
-    // Asks whether the folder in Drive is there already.
-    function look() {
-        exists = null;
-        const path = "drive:" + remote + "/" + dest;
-        Files.request("list", {
-            "path": path,
-            "hidden": false,
-            "page": 1
-        }, ok => {
-            if (path === "drive:" + sheet.remote + "/" + sheet.dest)
-                sheet.exists = ok;
-        });
-    }
-
-    function change() {
-        picker.pick(remote, Files.parentOf("/" + dest).slice(1), "Put " + name + " here", (pickedRemote, dir) => {
-            sheet.remote = pickedRemote;
-            sheet.dest = (dir ? dir + "/" : "") + sheet.name;
-            sheet.picked = true;
-            sheet.look();
-        });
-    }
-
-    // A backup leaving Packed gets a folder of its own again (Packed's
-    // `dest` is the account's repository).
-    function choose(next) {
-        if (next !== "packed" && dest === packedDest) {
-            dest = Files.drive.defaultDest(source);
-            picked = true;
-            look();
-        }
-        mode = next;
-    }
-
-    function submit() {
-        if (remote === "" || saving)
-            return;
-        const draft = {
-            "source": source,
-            "remote": remote,
-            "dest": mode === "packed" ? packedDest : (backupId || picked ? dest : ""),
-            "mode": mode,
-            "daily": daily
-        };
-        if (backupId)
-            draft.id = backupId;
-        error = "";
-        if (mode === "mirror" && wasMode !== "mirror") {
-            open = false;
-            mirror.check(draft, true, () => sheet.persist(draft), text => sheet.fail(text));
-        } else {
-            persist(draft);
-        }
-    }
-
-    function persist(draft) {
-        saving = true;
-        Files.drive.save(draft, (ok, saved) => {
-            sheet.saving = false;
-            if (!ok) {
-                sheet.fail("Could not save the backup: " + saved);
-                return;
-            }
-            sheet.open = false;
-            if (!draft.id)
-                Files.drive.run(saved.id);
-        });
+        probe.measure();
+        probe.look();
     }
 
     // Opens the sheet again with `text`, as it was when submitted.
@@ -168,40 +74,38 @@ Sheet {
     // Desk (884 wide): each about 250, its words in three or four lines.
     cardWidth: 800
     onDismissed: open = false
-    onAccepted: submit()
+    onAccepted: actions.submit()
+
+    SetupProbe {
+        id: probe
+
+        source: sheet.source
+        remote: sheet.remote
+        dest: sheet.dest
+    }
+
+    SetupActions {
+        id: actions
+
+        sheet: sheet
+        probe: probe
+    }
 
     SheetHead {
         glyph: FileIcons.backup
         title: "Back up " + sheet.name
-        sub: sheet.size ? Words.count(sheet.size.files, "file", "files") + ", " + Files.formatSize(sheet.size.size) : "Measuring\u2026"
+        sub: probe.size ? Words.count(probe.size.files, "file", "files") + ", " + Files.formatSize(probe.size.size) : "Measuring\u2026"
         about: sheet.source
     }
 
     FieldLabel {
         text: "Google account"
     }
-    Flow {
-        id: accountFlow
-
+    AccountFlow {
         width: parent.width
-        spacing: 10
-
-        Repeater {
-            model: Files.drive.accounts
-
-            AccountCard {
-                required property var modelData
-
-                width: (accountFlow.width - 10) / 2
-                place: modelData
-                need: sheet.size ? sheet.size.size : 0
-                selected: sheet.remote === modelData.device
-                onClicked: {
-                    sheet.remote = modelData.device;
-                    sheet.look();
-                }
-            }
-        }
+        remote: sheet.remote
+        need: probe.size ? probe.size.size : 0
+        onChosen: device => actions.account(device)
     }
 
     FieldLabel {
@@ -212,9 +116,9 @@ Sheet {
         width: parent.width
         visible: sheet.mode !== "packed"
         dest: sheet.dest
-        note: sheet.exists === null ? "" : (sheet.exists ? "Already in " : "New in ") + sheet.label
+        note: probe.exists === null ? "" : (probe.exists ? "Already in " : "New in ") + sheet.label
         changeable: sheet.remote !== ""
-        onChange: sheet.change()
+        onChange: actions.change()
     }
 
     FieldLabel {
@@ -224,58 +128,25 @@ Sheet {
         width: parent.width
         mode: sheet.mode
         name: sheet.name
-        onChosen: next => sheet.choose(next)
+        onChosen: next => actions.choose(next)
     }
 
     FieldLabel {
         text: "When"
     }
-    Row {
-        spacing: 8
-
-        WhenChip {
-            glyph: FileIcons.calendarClock
-            text: "Every day at " + (sheet.daily || "03:00")
-            selected: sheet.daily !== ""
-            onClicked: sheet.daily = sheet.daily || "03:00"
-        }
-        WhenChip {
-            text: "Only when I ask"
-            selected: sheet.daily === ""
-            onClicked: sheet.daily = ""
-        }
+    WhenRow {
+        daily: sheet.daily
+        onChosen: value => sheet.daily = value
     }
 
-    Text {
+    SetupError {
         width: parent.width
-        visible: sheet.error !== ""
         text: sheet.error
-        wrapMode: Text.Wrap
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        color: Theme.danger
-        renderType: Theme.textRendering
     }
 
-    Item {
+    SetupButtons {
         width: parent.width
-        height: 42
-
-        Row {
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            spacing: 8
-
-            DeskButton {
-                text: "Cancel"
-                onClicked: sheet.open = false
-            }
-            DeskButton {
-                text: sheet.backupId ? "Save" : "Back up " + sheet.name
-                primary: true
-                available: sheet.remote !== "" && !sheet.saving
-                onClicked: sheet.submit()
-            }
-        }
+        sheet: sheet
+        onSave: actions.submit()
     }
 }

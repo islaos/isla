@@ -80,43 +80,10 @@ Sheet {
     onDismissed: open = false
     onAccepted: open = false
 
-    Row {
+    PropertiesHeader {
         width: parent.width
-        spacing: 14
-
-        FileThumb {
-            width: 56
-            height: 56
-            entry: sheet.info
-        }
-        Column {
-            width: parent.width - 70
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 3
-
-            Text {
-                width: parent.width
-                text: sheet.info ? sheet.info.name : ""
-                wrapMode: Text.WrapAnywhere
-                maximumLineCount: 2
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(16)
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-                layer.enabled: sheet.veiled
-                layer.effect: DemoBlur {}
-            }
-            Text {
-                text: sheet.info && sheet.info.dir && sheet.info.items >= 0 ? sheet.info.items + (sheet.info.items === 1 ? " item" : " items") : ""
-                visible: text !== ""
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: Theme.inkDim
-                renderType: Theme.textRendering
-            }
-        }
+        info: sheet.info
+        veiled: sheet.veiled
     }
 
     Rectangle {
@@ -128,38 +95,13 @@ Sheet {
     Repeater {
         model: sheet.rows
 
-        Row {
-            id: field
-
+        PropertiesField {
             required property var modelData
 
             width: parent.width
-            spacing: 12
-
-            Text {
-                width: 100
-                text: field.modelData.label
-                horizontalAlignment: Text.AlignRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
-            }
-            TextEdit {
-                width: parent.width - 112
-                text: field.modelData.value
-                readOnly: true
-                selectByMouse: true
-                wrapMode: TextEdit.WrapAnywhere
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: Theme.ink
-                selectionColor: Theme.accent
-                selectedTextColor: Theme.inkOnAccent
-                renderType: Theme.textRendering
-                layer.enabled: field.modelData.veiled
-                layer.effect: DemoBlur {}
-            }
+            label: modelData.label
+            value: modelData.value
+            veiled: modelData.veiled
         }
     }
 

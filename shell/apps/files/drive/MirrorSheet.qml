@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // Before Mirror removes anything from Drive: the dry run's counts, the first removals, and where they go.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.drive.mirror
 import qs.apps.files.sheets
 import qs.apps.files.widgets
 import qs.services.state
@@ -68,50 +69,6 @@ Sheet {
     onAccepted: if (plan)
         confirm()
 
-    component Count: Rectangle {
-        id: box
-
-        property string number
-        property string text
-        property bool danger: false
-
-        width: parent ? (parent.width - 20) / 3 : 0
-        height: 58
-        radius: 12
-        color: Theme.fill
-
-        Column {
-            x: 12
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 4
-
-            Text {
-                text: box.number
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(16)
-                font.weight: Font.Bold
-                color: box.danger ? Theme.danger : Theme.ink
-                renderType: Theme.textRendering
-            }
-            Text {
-                text: box.text
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: Theme.inkDim
-                renderType: Theme.textRendering
-            }
-        }
-    }
-
-    component Line: Text {
-        width: parent.width
-        wrapMode: Text.Wrap
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(13)
-        color: Theme.inkDim
-        renderType: Theme.textRendering
-    }
-
     SheetHead {
         glyph: FileIcons.trash
         danger: sheet.removes > 0
@@ -127,92 +84,33 @@ Sheet {
         spacing: 10
         visible: sheet.plan !== null
 
-        Count {
+        MirrorCount {
             number: Words.number(sheet.plan ? sheet.plan.copy : 0)
             text: "to upload, " + Files.formatSize(sheet.plan ? sheet.plan.copyBytes : 0)
         }
-        Count {
+        MirrorCount {
             number: Words.number(sheet.removes)
             text: "to remove from Drive"
             danger: sheet.removes > 0
         }
-        Count {
+        MirrorCount {
             number: Words.number(sheet.plan ? sheet.plan.unchanged : 0)
             text: "unchanged"
         }
     }
 
-    Rectangle {
+    MirrorRemovals {
         width: parent.width
-        height: removals.implicitHeight + 16
-        radius: 12
-        color: Theme.fill
-        visible: sheet.shown.length > 0
-
-        Column {
-            id: removals
-
-            x: 14
-            y: 8
-            width: parent.width - 28
-
-            Repeater {
-                model: sheet.shown
-
-                Text {
-                    required property string modelData
-                    readonly property int cut: modelData.lastIndexOf("/") + 1
-
-                    width: removals.width
-                    height: 29
-                    verticalAlignment: Text.AlignVCenter
-                    text: "<font color=\"" + Theme.inkDim + "\">" + Words.escape(modelData.slice(0, cut)) + "</font>" + Words.escape(modelData.slice(cut))
-                    textFormat: Text.StyledText
-                    elide: Text.ElideMiddle
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-            }
-            Line {
-                height: 26
-                verticalAlignment: Text.AlignVCenter
-                visible: sheet.removes > sheet.shown.length
-                text: "and " + (sheet.removes - sheet.shown.length) + " more"
-            }
-        }
+        shown: sheet.shown
+        removes: sheet.removes
     }
 
-    Row {
+    MirrorKept {
         width: parent.width
-        spacing: 10
         visible: sheet.plan !== null
-
-        Glyph {
-            text: FileIcons.check
-            size: 16
-            color: Theme.accent
-        }
-        Column {
-            width: parent.width - 26
-            spacing: 2
-
-            Text {
-                text: "Removed files go to Older versions/" + Qt.formatDate(new Date(), "yyyy-MM-dd")
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(13)
-                color: Theme.ink
-                renderType: Theme.textRendering
-            }
-            Line {
-                font.pixelSize: Theme.fs(12)
-                text: "Changed files are kept there too."
-            }
-        }
     }
 
-    Line {
+    MirrorLine {
         visible: sheet.plan !== null && sheet.backup.daily !== ""
         text: "Each night after this, if a backup would remove more than 50 files, it stops and asks you in the " + sheet.name + " folder."
     }

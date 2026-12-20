@@ -1,5 +1,6 @@
 // The Desk's keyboard: shortcuts on the listing, the keys a pick turns off, and keys in the save name field.
 import QtQuick
+import qs.apps.files.controllers.keys
 import qs.services.state
 
 QtObject {
@@ -11,14 +12,20 @@ QtObject {
     required property var content
     required property var pathBar
 
-    // Ctrl shortcuts that stay on during a pick (they only look or move).
-    readonly property var pickPassKeys: [Qt.Key_C, Qt.Key_L, Qt.Key_F, Qt.Key_H, Qt.Key_R, Qt.Key_1, Qt.Key_2]
+    readonly property DeskCtrlKeys ctrlKeys: DeskCtrlKeys {
+        desk: root.desk
+        pathBar: root.pathBar
+    }
+    readonly property DeskPickKeys pickKeys: DeskPickKeys {
+        desk: root.desk
+    }
+
     // Ctrl keys the save name field hands to the listing.
     readonly property var nameMoveKeys: [Qt.Key_L, Qt.Key_H, Qt.Key_R, Qt.Key_F, Qt.Key_1, Qt.Key_2]
 
     // True when the key did something (the event is then accepted).
     function handleKey(event) {
-        const decided = desk.pick.picking ? pickKey(event) : undefined;
+        const decided = desk.pick.picking ? pickKeys.decide(event) : undefined;
         if (decided !== undefined)
             return decided;
         const ctrl = (event.modifiers & Qt.ControlModifier) !== 0;
@@ -28,9 +35,9 @@ QtObject {
         if (!listingTakes(ctrl, alt))
             return false;
         if (alt)
-            return altKey(event.key);
+            return ctrlKeys.altKey(event.key);
         if (ctrl)
-            return ctrlKey(event.key, (event.modifiers & Qt.ShiftModifier) !== 0);
+            return ctrlKeys.ctrlKey(event.key, (event.modifiers & Qt.ShiftModifier) !== 0);
         return plainKey(event, (event.modifiers & Qt.ShiftModifier) !== 0);
     }
 
@@ -47,70 +54,13 @@ QtObject {
         return !(desk.searching && !ctrl && !alt);
     }
 
-    function printable(event) {
-        return event.text.length === 1 && event.text.charCodeAt(0) > 32 && !(event.modifiers & Qt.MetaModifier);
-    }
-
-    function altKey(key) {
-        const selection = desk.selection;
-        if (key === Qt.Key_Left)
-            desk.history.goBack();
-        else if (key === Qt.Key_Right)
-            desk.history.goForward();
-        else if (key === Qt.Key_Up)
-            desk.history.goUp();
-        else if (key === Qt.Key_Return || key === Qt.Key_Enter)
-            desk.showProperties(selection.entries()[0] || desk.folder.entries[selection.current]);
-        else
-            return false;
-        return true;
-    }
-
-    function ctrlKey(key, shift) {
-        const action = ctrlActions(shift)[key];
-        if (action === undefined)
-            return false;
-        action();
-        return true;
-    }
-
-    function ctrlActions(shift) {
-        const selection = desk.selection;
-        const ops = desk.ops;
-        const actions = {};
-        actions[Qt.Key_A] = () => selection.selectAll();
-        actions[Qt.Key_C] = () => shift ? ops.copyPaths(selection.selectedPaths().length ? selection.selectedPaths() : [root.desk.folder.path]) : ops.copySelection(false);
-        actions[Qt.Key_X] = () => {
-            if (!root.desk.folder.isTrash)
-                ops.copySelection(true);
-        };
-        actions[Qt.Key_V] = () => shift ? ops.dropShelf(false) : ops.paste();
-        actions[Qt.Key_N] = () => {
-            if (shift)
-                ops.newFolder();
-        };
-        actions[Qt.Key_D] = () => ops.addToShelf(selection.selectedPaths());
-        actions[Qt.Key_S] = () => {
-            if (shift)
-                root.desk.shelfOpen = !root.desk.shelfOpen;
-        };
-        actions[Qt.Key_L] = () => root.pathBar.edit();
-        actions[Qt.Key_F] = () => root.desk.openSearch("");
-        actions[Qt.Key_H] = () => IslaState.setFilesPref("filesHidden", !IslaState.filesHidden);
-        actions[Qt.Key_P] = () => root.desk.printPaths(ops.local(selection.entries().filter(e => !e.dir).map(e => e.path)));
-        actions[Qt.Key_R] = () => root.desk.history.refresh();
-        actions[Qt.Key_1] = () => IslaState.setFilesPref("filesView", "list");
-        actions[Qt.Key_2] = () => IslaState.setFilesPref("filesView", "grid");
-        return actions;
-    }
-
     function plainKey(event, shift) {
         const action = plainActions(shift)[event.key];
         if (action !== undefined)
             return action() !== false;
         // Any printable character starts a search with it ("/" or "~"
         // start a path).
-        if (printable(event)) {
+        if (pickKeys.printable(event)) {
             desk.openSearch(event.text);
             return true;
         }
@@ -162,39 +112,6 @@ QtObject {
             desk.ops.deleteForever(paths);
         else
             desk.ops.trash(paths);
-    }
-
-    // Keys during a pick, before the Desk's: true or false when decided
-    // here, undefined to let handleKey go on. Edits that move, delete or
-    // print are off; typing during a save goes to the name.
-    function pickKey(event) {
-        if (desk.rename.path !== "" || desk.searching)
-            return undefined;
-        if (event.modifiers & Qt.ControlModifier)
-            return pickCtrlKey(event.key);
-        if (event.modifiers & Qt.AltModifier)
-            return undefined;
-        if (event.key === Qt.Key_Delete || event.key === Qt.Key_F2)
-            return true;
-        if (desk.pick.save && printable(event)) {
-            desk.pick.typeName(event.text);
-            return true;
-        }
-        return undefined;
-    }
-
-    function pickCtrlKey(key) {
-        const pick = desk.pick;
-        if (key === Qt.Key_A) {
-            if (!pick.save)
-                return pick.many ? undefined : true;
-            pick.nameField.forceActiveFocus();
-            pick.nameField.selectAll();
-            return true;
-        }
-        if (key === Qt.Key_N)
-            return pick.save || pick.folders ? undefined : true;
-        return pickPassKeys.indexOf(key) >= 0 ? undefined : true;
     }
 
     // Keys in the save name field: Enter saves, Esc gives the pick up,

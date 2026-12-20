@@ -2,7 +2,7 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
-import "../cloud/drive-paths.js" as DrivePaths
+import qs.apps.files.controllers.history
 
 QtObject {
     id: root
@@ -40,45 +40,45 @@ QtObject {
     onShownPathChanged: Files.drive.packed.visit(root, shownPath)
     Component.onDestruction: Files.drive.packed.visit(root, "")
 
-    // A new listing starts at the top, as the views did when their model
-    // was the entries; a reload puts the scroll back after (folderLoaded).
-    readonly property Connections listingWatch: Connections {
-        target: root.folder
-
-        function onEntriesChanged() {
-            if (root.scroller)
-                root.scroller.contentY = root.scroller.originY;
-        }
+    // Reloads on disk and Drive changes, the steps back, forward and up,
+    // and the selection a new listing applies live in their own
+    // controllers; the Desk calls them here.
+    readonly property DeskWatch watch: DeskWatch {
+        history: root
+    }
+    readonly property DeskSteps steps: DeskSteps {
+        history: root
+    }
+    readonly property DeskReveal reveal: DeskReveal {
+        history: root
     }
 
-    // Local folders change through `watch`; a Drive folder's change comes
-    // unasked, when the core's background read of a listing it answered
-    // from its cache finds it different. Both reload in place.
-    readonly property Connections dirWatch: Connections {
-        target: Files
-
-        function onDirChanged(path) {
-            if (path !== root.corePath() || !root.watching)
-                return;
-            // A reload with changes resets the views and would drop the
-            // rename field; it waits for the edit to end.
-            if (root.rename.path !== "")
-                root.rename.stale = true;
-            else
-                root.refresh();
-        }
+    function goBack() {
+        steps.goBack();
     }
 
-    // A Drive folder that failed (signed out, offline) reads again once
-    // its account answers (after Reconnect, or back online).
-    readonly property Connections driveWatch: Connections {
-        target: Files
+    function goForward() {
+        steps.goForward();
+    }
 
-        function onPlacesChanged() {
-            const place = root.folder.drivePlace;
-            if (root.folder.driveError !== "" && place && place.state === "ok")
-                root.refresh();
-        }
+    function goUp() {
+        steps.goUp();
+    }
+
+    function show(request) {
+        reveal.show(request);
+    }
+
+    function showInFolder(path) {
+        reveal.showInFolder(path);
+    }
+
+    function reloadSelecting(paths, renaming) {
+        reveal.reloadSelecting(paths, renaming);
+    }
+
+    function folderLoaded(reload) {
+        reveal.folderLoaded(reload);
     }
 
     function navigate(path) {
@@ -144,35 +144,6 @@ QtObject {
         return folder.isDrive ? path.replace(/\/+/g, "/").replace(/\/$/, "") : path;
     }
 
-    function goBack() {
-        if (back.length === 0)
-            return;
-        const path = back[back.length - 1];
-        back = back.slice(0, -1);
-        forward = forward.concat([folder.path]);
-        leaving();
-        enter(path);
-    }
-
-    function goForward() {
-        if (forward.length === 0)
-            return;
-        const path = forward[forward.length - 1];
-        forward = forward.slice(0, -1);
-        back = back.concat([folder.path]);
-        leaving();
-        enter(path);
-    }
-
-    function goUp() {
-        const path = folder.path;
-        const up = folder.isDrive ? DrivePaths.parentOf(path) : (folder.isPacked ? Files.drive.packed.parentOf(path) : (path.startsWith("/") && path !== "/" ? Files.parentOf(path) : ""));
-        if (up === "")
-            return;
-        pendingPaths = [path];
-        navigate(up);
-    }
-
     // Reloads the folder; a packed one once its mount is up again (it
     // stops 10 minutes after the Desk last showed it).
     function refresh() {
@@ -185,70 +156,6 @@ QtObject {
         Files.drive.mountPacked(Files.drive.packed.remoteOf(path), () => {
             if (root.folder.path === path)
                 root.folder.reload();
-        });
-    }
-
-    // Applies a `show` request (Files.showing): "folders" opens the first
-    // path; "items" opens the folder of the first with those in it
-    // selected; "properties" adds its sheet.
-    function show(request) {
-        leaving();
-        if (request.how === "folders") {
-            navigate(request.paths[0]);
-            return;
-        }
-        const dir = Files.parentOf(request.paths[0]);
-        pendingPaths = request.paths.filter(p => Files.parentOf(p) === dir);
-        navigate(dir);
-        if (request.how === "properties")
-            Files.request("stat", {
-                "path": request.paths[0]
-            }, (ok, result) => {
-                if (ok)
-                    root.propertiesWanted(result);
-            });
-    }
-
-    function showInFolder(path) {
-        pendingPaths = [path];
-        navigate(Files.parentOf(path));
-    }
-
-    // Selects `paths` once a reload lists them (a job's results, a new
-    // name), with a rename of the only one when `renaming`.
-    function reloadSelecting(paths, renaming) {
-        pendingPaths = paths;
-        if (renaming)
-            pendingRename = true;
-        refresh();
-    }
-
-    // A listing arrived: keep (or apply pending) selection and scroll.
-    function folderLoaded(reload) {
-        // A new folder with nothing to select needs no index of its paths.
-        if (!reload && !pendingPaths.length)
-            return;
-        const index = {};
-        const entries = folder.entries;
-        for (let i = 0; i < entries.length; i++)
-            index[entries[i].path] = i;
-        // Pending paths not there yet (the watcher may beat the reply)
-        // keep waiting for the next listing.
-        if (pendingPaths.length && selection.selectListed(pendingPaths, index)) {
-            if (pendingRename && pendingPaths.length === 1)
-                rename.path = pendingPaths[0];
-            pendingPaths = [];
-            pendingRename = false;
-            return;
-        }
-        if (!reload)
-            return;
-        selection.keepListed(index);
-        const target = savedScroll;
-        Qt.callLater(() => {
-            const v = root.scroller;
-            if (v)
-                v.contentY = Math.min(target, Math.max(0, v.contentHeight - v.height));
         });
     }
 }

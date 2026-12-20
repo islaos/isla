@@ -31,9 +31,11 @@ Reveal {
     Item {
         id: main
 
+        // 12 after the sidebar, 4 short of the frame's right edge (the
+        // mock's 800 wide column) and 2 past its bottom (status line at 640..670).
         x: sidebar.width + 12
-        width: frame.width - x - (frame.desk.shelfOpen ? frame.desk.shelfWidth + 10 : 0)
-        height: parent.height
+        width: frame.width - x - 4 - (frame.desk.shelfOpen ? frame.desk.shelfWidth + 10 : 0)
+        height: parent.height + 2
 
         DeskToolbar {
             id: toolbar
@@ -46,7 +48,8 @@ Reveal {
             id: content
 
             anchors.top: toolbar.bottom
-            anchors.topMargin: 8
+            anchors.topMargin: 10
+            anchors.bottomMargin: 6
             anchors.bottom: jobs.top
             width: parent.width
             desk: frame.desk

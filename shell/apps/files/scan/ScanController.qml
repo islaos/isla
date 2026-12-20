@@ -1,6 +1,8 @@
 // Scan state and logic: finds scanners, reads their caps, runs scan jobs, saves or discards the session.
 import QtQuick
 import qs.apps.files
+import "scan-caps.js" as ScanCaps
+import "scan-run.js" as ScanRun
 
 // Non-visual: the scan view and its parts read this and call its functions.
 // The core finds eSCL scanners on the network and drives them directly.
@@ -43,25 +45,7 @@ QtObject {
         target: Files
 
         function onScanJob(event) {
-            if (event.job !== controller.job)
-                return;
-            if (event.state === "scanning")
-                return;
-            controller.job = 0;
-            if (event.state === "failed") {
-                controller.error = event.error || "The scan failed";
-                return;
-            }
-            if (controller.previewing) {
-                controller.previewImage = event.image;
-                controller.shownPage = -1;
-            } else {
-                controller.pages = controller.pages.concat([{
-                        "page": event.page,
-                        "image": event.image
-                    }]);
-                controller.shownPage = controller.pages.length - 1;
-            }
+            ScanRun.finished(controller, event);
         }
     }
 
@@ -106,59 +90,15 @@ QtObject {
 
     // Takes a scanner's caps, keeping the resolution and color if it has them.
     function applyCaps(result) {
-        caps = result;
-        const resolutions = result.resolutions || [];
-        if (!resolutions.includes(resolution) && resolutions.length > 0)
-            resolution = resolutions.reduce((best, r) => Math.abs(r - 300) < Math.abs(best - 300) ? r : best, resolutions[0]);
-        const colors = result.colors || [];
-        if (!colors.includes(color) && colors.length > 0)
-            color = colors[0];
+        ScanCaps.apply(controller, result);
     }
 
     function start(preview) {
-        if (busy || url === "")
-            return;
-        error = "";
-        saved = [];
-        previewing = preview;
-        job = -1;
-        Files.request("scan", {
-            "url": url,
-            "preview": preview,
-            "resolution": preview ? 75 : resolution,
-            "color": preview ? "color" : color,
-            "session": preview ? 0 : session
-        }, (ok, result) => {
-            if (!ok) {
-                controller.job = 0;
-                controller.error = String(result);
-                return;
-            }
-            controller.job = result.job;
-            if (!preview)
-                controller.session = result.session;
-        });
+        ScanRun.start(controller, Files, preview);
     }
 
     function save() {
-        if (busy || pages.length === 0)
-            return;
-        saving = true;
-        error = "";
-        Files.request("scanFinish", {
-            "session": session,
-            "dir": folder,
-            "name": name.trim() || defaultName(),
-            "format": format
-        }, (ok, result) => {
-            controller.saving = false;
-            if (!ok) {
-                controller.error = String(result);
-                return;
-            }
-            controller.saved = result.paths;
-            controller.reset();
-        });
+        ScanRun.save(controller, Files);
     }
 
     function discard() {

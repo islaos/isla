@@ -2,7 +2,6 @@
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
-import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -39,15 +38,12 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            text: "Search in " + (pill.desk.folder.path === Files.home || pill.desk.folder.isVirtual ? "Home" : Files.baseName(pill.desk.folder.path))
+            text: "Search"
             elide: Text.ElideRight
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkFaint
             renderType: Theme.textRendering
-            // Demo mode: the folder's name.
-            layer.enabled: pill.desk.folder.path !== Files.home && !pill.desk.folder.isVirtual && !Demo.reveals(pill.desk.folder.path)
-            layer.effect: DemoBlur {}
         }
         MouseArea {
             id: searchMouse

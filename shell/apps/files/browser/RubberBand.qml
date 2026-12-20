@@ -1,6 +1,7 @@
 // Empty space under the Desk's list and grid: clears the selection and draws the rubber band.
 import QtQuick
-import qs.services.state
+import qs.apps.files.browser.band
+import "band/band-area.js" as BandArea
 
 // Empty space in the Desk's list and grid, and the rubber band drawn from
 // it. Placed inside the view's Flickable (so it lives in the content item,
@@ -118,19 +119,8 @@ MouseArea {
             desk.opener.openIndex(pressIndex);
     }
 
-    // The band in content coordinates, kept inside the content.
-    function area() {
-        const top = view.originY;
-        const bottom = top + Math.max(view.contentHeight, view.height);
-        const clampX = v => Math.max(0, Math.min(view.width, v));
-        const clampY = v => Math.max(top, Math.min(bottom, v));
-        const x1 = clampX(originX), x2 = clampX(pointerX + view.contentX);
-        const y1 = clampY(originY), y2 = clampY(pointerY + view.contentY);
-        return Qt.rect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
-    }
-
     function select() {
-        const r = area();
+        const r = BandArea.area(view, Qt.point(originX, originY), Qt.point(pointerX, pointerY));
         rect.x = r.x;
         rect.y = r.y;
         rect.width = r.width;
@@ -150,45 +140,19 @@ MouseArea {
     }
 
     // Over the rows: this area sits under them.
-    Rectangle {
+    BandRect {
         id: rect
 
-        parent: band.view.contentItem
-        z: 100
-        radius: Math.min(6, width / 2, height / 2)
-        color: Theme.accentTint
-        border.width: 1
-        border.color: Qt.alpha(Theme.accent, 0.75)
-        opacity: band.dragging ? 1 : 0
-        visible: opacity > 0
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: band.dragging ? 90 : 220
-                easing.type: Easing.OutCubic
-            }
-        }
+        content: band.view.contentItem
+        active: band.dragging
     }
 
-    // Autoscroll: the speed grows with how far into (or past) the edge
-    // zone the pointer is, and the band follows the content. It steps on
-    // every frame (60 px per 16 ms at most), only while the pointer is in
-    // the zone, so it moves at the monitor's refresh rate and idles at rest.
-    FrameAnimation {
+    BandScroll {
         running: band.dragging && band.scrollDepth > 0
-        onTriggered: {
-            const view = band.view;
-            const top = view.originY;
-            const bottom = top + view.contentHeight - view.height;
-            if (bottom <= top)
-                return;
-            const ticks = Math.min(frameTime, 1 / 30) / 0.016;
-            const step = Math.min(60, 1 + band.scrollDepth * 0.3) * ticks * (band.pointerY < band.edge ? -1 : 1);
-            const next = Math.max(top, Math.min(bottom, view.contentY + step));
-            if (next === view.contentY)
-                return;
-            view.contentY = next;
-            band.select();
-        }
+        view: band.view
+        depth: band.scrollDepth
+        pointerY: band.pointerY
+        edge: band.edge
+        onScrolled: band.select()
     }
 }

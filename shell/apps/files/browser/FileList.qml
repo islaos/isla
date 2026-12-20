@@ -2,10 +2,8 @@ pragma ComponentBehavior: Bound
 
 // The Desk's list view: a sortable header (name, size, modified) over one row per entry.
 import QtQuick
-import qs.apps.files
-import qs.services.state
-import qs.ui
 import qs.ui.scroll
+import qs.apps.files.browser.list
 
 // The Desk's list: a header that sorts on click (Name, Size, Modified) over
 // one FileRow per entry. Rows carry the kind glyph only (no thumbnail
@@ -25,89 +23,13 @@ Item {
     readonly property int sizeWidth: 96
     readonly property int dateWidth: 116
 
-    function dateLabel() {
-        if (root.desk.folder.isTrash)
-            return "Deleted";
-        if (root.desk.folder.isRecent)
-            return "Used";
-        return "Modified";
-    }
-
-    // A new key and its direction go in one write, so they change once
-    // (SettingsFile.batch).
-    function sortBy(key) {
-        const again = IslaState.filesSort === key;
-        IslaState.file.batch(() => {
-            IslaState.setFilesPref("filesSort", key);
-            IslaState.setFilesPref("filesSortDesc", again ? !IslaState.filesSortDesc : key === "modified" || key === "size");
-        });
-    }
-
-    Item {
+    FileListHeader {
         id: header
 
         width: parent.width
-        height: 28
-
-        Repeater {
-            model: [
-                {
-                    "key": "name",
-                    "text": "Name"
-                },
-                {
-                    "key": "size",
-                    "text": "Size"
-                },
-                {
-                    "key": "modified",
-                    "text": root.dateLabel()
-                }
-            ]
-
-            Item {
-                id: column
-
-                required property var modelData
-                required property int index
-                readonly property bool active: IslaState.filesSort === modelData.key
-
-                x: index === 0 ? 0 : (index === 1 ? header.width - root.dateWidth - root.sizeWidth - 12 : header.width - root.dateWidth - 12)
-                width: index === 0 ? header.width - root.dateWidth - root.sizeWidth - 12 : (index === 1 ? root.sizeWidth : root.dateWidth)
-                height: header.height
-
-                Row {
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: column.index === 0 ? parent.left : undefined
-                    anchors.leftMargin: 14
-                    anchors.right: column.index === 0 ? undefined : parent.right
-                    spacing: 3
-                    layoutDirection: column.index === 0 ? Qt.LeftToRight : Qt.RightToLeft
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: column.modelData.text
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(11)
-                        color: column.active ? Theme.inkDim : Theme.inkFaint
-                        renderType: Theme.textRendering
-                    }
-                    Glyph {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: column.active
-                        text: IslaState.filesSortDesc ? FileIcons.sortDown : FileIcons.sortUp
-                        size: 12
-                        color: Theme.inkDim
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.sortBy(column.modelData.key)
-                }
-            }
-        }
+        desk: root.desk
+        sizeWidth: root.sizeWidth
+        dateWidth: root.dateWidth
     }
 
     ListView {

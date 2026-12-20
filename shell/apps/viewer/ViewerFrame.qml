@@ -1,14 +1,11 @@
 // Isla Viewer's frame inside the island: the head, the media well with the transport or the folder strip under it and Info beside it, the tooltips, the keyboard help and the keys.
 import QtQuick
-import QtQuick.Effects
-import qs.apps.viewer.head
 import qs.apps.viewer.help
 import qs.apps.viewer.info
 import qs.apps.viewer.parts
-import qs.apps.viewer.strip
+import qs.apps.viewer.frame
 import qs.apps.viewer.transport
 import qs.apps.viewer.well
-import qs.services.state
 import qs.ui
 
 // Index.html's sizes: padding 16 top, 12 sides and bottom; the head 40;
@@ -40,8 +37,8 @@ FocusScope {
     readonly property bool stripDocked: Viewer.entries.length > 1 && stripPinned
     readonly property bool stripFloating: Viewer.entries.length > 1 && stripWanted && !stripPinned
     // Docked, or still springing out of it: placed under the well.
-    readonly property bool stripBelow: stripDocked || stripSpring.moving
-    property bool stripWanted: false
+    readonly property bool stripBelow: stripDocked || springs.stripMoving
+    readonly property bool stripWanted: stripIntent.wanted
 
     function shownChanged(shown) {
         if (shown)
@@ -66,52 +63,23 @@ FocusScope {
         id: playbackState
     }
 
-    // The pointer rests on the well's foot 400 ms before the strip opens,
-    // and leaves it and the strip 400 ms before it closes.
-    readonly property bool stripHover: well.footHovered || strip.hovered
-    onStripHoverChanged: stripRest.restart()
-    Timer {
-        id: stripRest
+    StripIntent {
+        id: stripIntent
 
-        interval: 400
-        onTriggered: root.stripWanted = root.stripHover
+        hover: well.footHovered || stripLayer.hovered
     }
 
-    Spring {
-        id: infoSpring
+    FrameSprings {
+        id: springs
 
-        target: root.infoOpen ? 332 : 0
-        response: 0.42
-        dampingFraction: 0.9
-        epsilon: 0.5
-        window: root.Window.window
-    }
-    Spring {
-        id: stripSpring
-
-        target: root.stripDocked ? 92 : 0
-        response: 0.42
-        dampingFraction: 0.9
-        epsilon: 0.5
+        infoOpen: root.infoOpen
+        stripDocked: root.stripDocked
         window: root.Window.window
     }
 
-    Reveal {
-        id: headReveal
-
-        x: 12
-        y: 16
-        width: parent.width - 24
-        height: 40
-        shown: root.app.shown
-        delay: 60
-        fromScale: 0.98
-        transformOrigin: Item.Top
-
-        ViewerHead {
-            anchors.fill: parent
-            frame: root
-        }
+    FrameHead {
+        app: root.app
+        frame: root
     }
 
     Reveal {
@@ -126,8 +94,8 @@ FocusScope {
         inDuration: 340
         fromScale: 0.98
 
-        readonly property real column: width - infoSpring.value
-        readonly property real below: (Viewer.video ? 64 : 0) + stripSpring.value
+        readonly property real column: width - springs.info
+        readonly property real below: (Viewer.video ? 64 : 0) + springs.strip
 
         MediaWell {
             id: well
@@ -146,52 +114,22 @@ FocusScope {
             playback: root.playback
             tips: root.tips
         }
-        // The floating strip's fade; the docked one fades on its spring.
-        Item {
+        StripLayer {
+            id: stripLayer
+
+            frame: root
+            body: body
+            well: well
+            spring: springs.strip
             width: body.width
             height: body.height
-            opacity: root.stripDocked || root.stripFloating ? 1 : 0
-            // Not `opacity > 0`: that binding would run on every frame.
-            visible: root.stripBelow || root.stripFloating || stripFade.running
-
-            Behavior on opacity {
-                NumberAnimation {
-                    id: stripFade
-
-                    duration: Theme.reducedMotion ? 0 : 180
-                    easing.type: Easing.OutCubic
-                }
-            }
-
-            RectangularShadow {
-                x: strip.x
-                y: strip.y
-                width: strip.width
-                height: strip.height
-                visible: !root.stripBelow
-                radius: 22
-                blur: 24
-                offset.y: 8
-                color: Theme.shadow
-            }
-            FolderStrip {
-                id: strip
-
-                x: root.stripBelow ? 0 : 12
-                y: root.stripBelow ? body.height - 80 : well.height - 92
-                width: body.column - (root.stripBelow ? 0 : 24)
-                height: 80
-                ground: root.stripBelow ? Theme.raised : Theme.overlay
-                visible: !root.stripBelow || stripSpring.value > 1
-                opacity: root.stripBelow ? Math.min(1, stripSpring.value / 92) : 1
-            }
         }
         InfoPanel {
             x: body.width - 320
             width: 320
             height: body.height
-            visible: infoSpring.value > 1
-            opacity: Math.min(1, infoSpring.value / 332)
+            visible: springs.info > 1
+            opacity: Math.min(1, springs.info / 332)
             frame: root
         }
     }

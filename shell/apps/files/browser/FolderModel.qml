@@ -3,6 +3,8 @@ import QtQuick
 import qs.apps.files
 import qs.services.state
 import "../cloud/drive-paths.js" as DrivePaths
+import "folder/folder-io.js" as FolderIo
+import "folder/folder-rows.js" as FolderRows
 
 // One folder's listing for the Desk: asks the core for `path` (an absolute
 // directory, `recent:`, `trash:` or a Google Drive folder,
@@ -96,20 +98,7 @@ QtObject {
 
     signal loaded(bool reload)
 
-    readonly property var blank: ({
-            "name": "",
-            "path": "",
-            "parent": "",
-            "dir": false,
-            "size": 0,
-            "mtime": 0,
-            "kind": "other",
-            "mime": "",
-            "hidden": false,
-            "link": false,
-            "items": -1,
-            "thumb": ""
-        })
+    readonly property var blank: FolderRows.blank
 
     // A restarted core keeps no listing: read the folder again.
     readonly property Connections coreWatch: Connections {
@@ -129,67 +118,7 @@ QtObject {
     }
 
     function load(newPath) {
-        // A listing not yet announced is read again as what it was.
-        const reload = newPath === path && (pendingLoaded !== null ? pendingLoaded : revision > 0);
-        if (!reload) {
-            path = newPath;
-            entries = [];
-            raw = [];
-            ordered = [];
-            listing = "";
-            error = "";
-        }
-        loading = true;
-        const asked = sortName();
-        const args = {
-            "path": newPath,
-            "hidden": hidden,
-            "sort": sortArg(),
-            "keep": true,
-            // About half a millisecond of parsing per part.
-            "page": 250
-        };
-        // The entries so far, each part's added in its own turn.
-        const got = [];
-        if (listing !== "")
-            args.replaces = listing;
-        const id = Files.request("list", args, (ok, result) => {
-            if (id !== model.pendingId)
-                return;
-            model.loading = false;
-            model.pendingLoaded = null;
-            if (!ok) {
-                model.error = String(result);
-                model.listing = "";
-                model.raw = [];
-                model.ordered = [];
-                model.entries = [];
-            } else {
-                for (const entry of result.entries)
-                    got.push(entry);
-                model.error = "";
-                model.listing = result.listing;
-                model.sortedAs = asked;
-                model.raw = got;
-                model.ordered = got;
-                model.free = result.free || 0;
-                model.total = result.total || 0;
-                model.writable = result.writable === true;
-                // The sort changed while the folder was read.
-                if (asked !== model.sortName()) {
-                    model.pendingLoaded = reload;
-                    model.resort();
-                    return;
-                }
-                model.refilter();
-            }
-            model.announce(reload);
-        }, part => {
-            if (id === model.pendingId)
-                for (const entry of part)
-                    got.push(entry);
-        });
-        pendingId = id;
+        FolderIo.load(model, Files, newPath);
     }
 
     function announce(reload) {
@@ -225,32 +154,7 @@ QtObject {
     // The listing in the current sort, from the core's kept copy; one it no
     // longer keeps, or that does not match, is read again.
     function resort() {
-        if (listing === "" || sortName() === sortedAs)
-            return;
-        sortedAs = sortName();
-        const kept = listing;
-        const id = Files.request("sort", {
-            "listing": kept,
-            "sort": sortArg()
-        }, (ok, result) => {
-            if (id !== model.sortId || kept !== model.listing)
-                return;
-            const raw = model.raw;
-            if (!ok || result.order.length !== raw.length) {
-                // A read in flight sorts its own listing when it lands.
-                if (!model.loading)
-                    model.reload();
-                return;
-            }
-            model.ordered = result.order.map(i => raw[i]);
-            model.refilter();
-            if (model.pendingLoaded !== null) {
-                const reload = model.pendingLoaded;
-                model.pendingLoaded = null;
-                model.announce(reload);
-            }
-        });
-        sortId = id;
+        FolderIo.resort(model, Files);
     }
 
     function refilter() {
@@ -260,20 +164,8 @@ QtObject {
             next = next.filter(e => Files.drive.packed.shows(path, e.name));
         // A new array resets the views (delegates, an open rename field),
         // so a reload that changed nothing keeps the old one.
-        if (!same(entries, next))
+        if (!FolderRows.same(entries, next))
             entries = next;
-    }
-
-    function same(a, b) {
-        if (a.length !== b.length)
-            return false;
-        for (let i = 0; i < a.length; i++) {
-            const x = a[i];
-            const y = b[i];
-            if (x.path !== y.path || x.mtime !== y.mtime || x.size !== y.size || x.items !== y.items || x.thumb !== y.thumb)
-                return false;
-        }
-        return true;
     }
 
     // A key and a direction changed together ask once.

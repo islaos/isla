@@ -3,7 +3,6 @@ import QtQuick
 import qs.apps.viewer
 import qs.apps.viewer.parts
 import qs.services.state
-import qs.ui
 
 // The mock's `.vhead`: the icon 40 round on `accentTint` with the kind's
 // glyph 20 in the accent, 12 gap, the name 15 bold (elided in the
@@ -18,59 +17,8 @@ Item {
 
     implicitHeight: 40
 
-    Row {
-        id: who
-
-        x: 4
-        height: parent.height
-        spacing: 12
-
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 40
-            height: 40
-            radius: 20
-            color: Theme.accentTint
-
-            Glyph {
-                anchors.centerIn: parent
-                size: 20
-                color: Theme.accent
-                text: Viewer.video ? Theme.glyph.filmstrip : Theme.glyph.image
-            }
-        }
-        Column {
-            anchors.verticalCenter: parent.verticalCenter
-            width: Math.max(0, (zoom.visible ? zoom.x : acts.x) - 12 - who.x - 52)
-            spacing: 4
-
-            Text {
-                width: parent.width
-                text: Viewer.entry?.name ?? ""
-                textFormat: Text.PlainText
-                elide: Text.ElideMiddle
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(15)
-                font.weight: Font.Bold
-                color: Theme.ink
-                renderType: Theme.textRendering
-                Accessible.role: Accessible.Heading
-                Accessible.name: text
-            }
-            Text {
-                width: parent.width
-                text: Viewer.position
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                font.features: {
-                    "tnum": 1
-                }
-                color: Theme.inkDim
-                renderType: Theme.textRendering
-            }
-        }
+    HeadWho {
+        limit: (zoom.visible ? zoom.x : acts.x) - 12 - 4 - 52
     }
 
     ZoomControls {

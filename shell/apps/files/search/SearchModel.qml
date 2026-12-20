@@ -2,6 +2,8 @@
 import QtQuick
 import qs.apps.files
 import qs.services.state
+import "logic/search-actions.js" as SearchActions
+import "logic/search-requests.js" as SearchRequests
 import "search-rows.js" as SearchRows
 import "search-text.js" as SearchText
 
@@ -63,12 +65,7 @@ QtObject {
     }
 
     function stop() {
-        if (search > 0 && !done)
-            Files.request("cancelSearch", {
-                "search": search
-            });
-        search = 0;
-        done = true;
+        SearchRequests.stop(finder, Files);
     }
 
     function run() {
@@ -85,45 +82,15 @@ QtObject {
     }
 
     function complete() {
-        Files.request("complete", {
-            "prefix": query
-        }, (ok, result) => {
-            if (ok && finder.query === finder.fieldText) {
-                finder.completions = result.matches;
-                finder.completionDir = result.dir;
-            }
-        });
+        SearchRequests.complete(finder, Files);
     }
 
     function loadRecents() {
-        Files.request("recents", {
-            "limit": 50
-        }, (ok, result) => {
-            if (ok)
-                finder.recents = result.entries;
-        });
+        SearchRequests.loadRecents(finder, Files);
     }
 
     function startSearch() {
-        hits = [];
-        done = false;
-        const asked = query;
-        Files.request("search", {
-            "query": asked,
-            "root": root,
-            "content": content,
-            "hidden": IslaState.filesHidden,
-            "limit": 200
-        }, (ok, result) => {
-            if (!ok || asked !== finder.query) {
-                if (ok)
-                    Files.request("cancelSearch", {
-                        "search": result.search
-                    });
-                return;
-            }
-            finder.search = result.search;
-        });
+        SearchRequests.startSearch(finder, Files, IslaState.filesHidden);
     }
 
     // The user typed in the field: leave the list and search shortly.
@@ -155,27 +122,12 @@ QtObject {
     }
 
     function activate(hit, reveal) {
-        if (!hit)
-            return;
-        if (reveal)
-            desk.showInFolder(hit.path);
-        else if (hit.dir)
-            desk.navigate(hit.path);
-        else
-            desk.openPaths([hit.path]);
+        SearchActions.activate(finder.desk, hit, reveal);
     }
 
     // Enter: a typed path goes there, otherwise the selected hit opens.
     function accept(reveal) {
-        if (pathMode && !inList) {
-            const path = SearchText.expand(fieldText, Files.home);
-            if (current && current.dir && current.path.startsWith(path))
-                desk.navigate(current.path);
-            else
-                desk.navigate(path);
-            return;
-        }
-        activate(current, reveal);
+        SearchActions.accept(finder, Files, reveal);
     }
 
     function copyPath() {

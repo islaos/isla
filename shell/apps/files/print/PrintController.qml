@@ -2,6 +2,8 @@
 import QtQuick
 import qs.apps.files
 import "print-names.js" as PrintNames
+import "print-options.js" as PrintOptions
+import "print-submit.js" as PrintSubmit
 
 // The core speaks IPP to the local CUPS: printers (the default first),
 // what the chosen one supports, one job per file, then each job's state as
@@ -111,16 +113,7 @@ QtObject {
 
     // The printer's options and, within them, the usual defaults.
     function applyOptions(result) {
-        options = result;
-        copies = Math.min(copies, result.copies ? result.copies[1] : 99);
-        const colors = result.colors || [];
-        color = colors.includes("color") ? "color" : (colors[0] || "");
-        const sideList = result.sides || [];
-        sides = sideList.includes("one-sided") ? "one-sided" : (sideList[0] || "");
-        media = result.mediaDefault || (result.media || [])[0] || "";
-        const qualities = result.qualities || [];
-        const normal = qualities.find(q => PrintNames.qualityName(q) === "Normal");
-        quality = normal !== undefined ? normal : (qualities.length > 0 ? qualities[0] : null);
+        PrintOptions.apply(controller, result);
     }
 
     function updateJob(key, change) {
@@ -129,49 +122,7 @@ QtObject {
 
     // One print job per file; `print` itself is a reserved name in QML.
     function submit() {
-        if (!canPrint)
-            return;
-        error = "";
-        const args = {
-            "printer": printer,
-            "copies": copies,
-            "pages": allPages ? "" : pages.replace(/\s+/g, ""),
-            "color": color,
-            "sides": sides,
-            "media": media,
-            "hold": hold
-        };
-        if (quality !== null)
-            args.quality = quality;
-        const started = [];
-        for (const file of files) {
-            const key = file.path + "|" + Date.now() + "|" + started.length;
-            started.push({
-                "key": key,
-                "job": 0,
-                "name": file.name,
-                "path": file.path,
-                "state": "sending",
-                "reasons": [],
-                "error": ""
-            });
-            Files.request("print", Object.assign({
-                "path": file.path
-            }, args), (ok, result) => {
-                if (ok)
-                    controller.updateJob(key, {
-                        "job": result.job,
-                        "state": controller.jobs.find(j => j.key === key).state === "sending" ? "pending" : controller.jobs.find(j => j.key === key).state
-                    });
-                else
-                    controller.updateJob(key, {
-                        "state": "aborted",
-                        "error": String(result)
-                    });
-            });
-        }
-        jobs = jobs.concat(started);
-        submitted();
+        PrintSubmit.submit(controller, Files);
     }
 
     function cancelJob(job) {

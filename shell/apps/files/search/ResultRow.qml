@@ -1,8 +1,8 @@
 // One row of Find's result list: a group header, or a hit with thumbnail, highlighted name, place and date.
 import QtQuick
 import qs.apps.files
+import qs.apps.files.search.parts
 import qs.apps.files.widgets
-import qs.services.demo
 import qs.services.state
 import qs.ui.motion
 import "search-text.js" as SearchText
@@ -71,57 +71,18 @@ Item {
             entry: row.hit
         }
 
-        Column {
+        ResultRowText {
             anchors.left: thumb.right
             anchors.leftMargin: 12
             anchors.right: date.left
             anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
-            // Demo mode: the name, the place and a content hit's line.
-            layer.enabled: row.hit !== null && !Demo.reveals(row.hit.path)
-            layer.effect: DemoBlur {}
-
-            Row {
-                width: parent.width
-                spacing: 10
-
-                Text {
-                    id: name
-
-                    width: Math.min(implicitWidth, parent.width * (row.hit && row.hit.lineNo !== undefined ? 0.45 : 0.62))
-                    text: row.nameText()
-                    textFormat: Text.StyledText
-                    elide: Text.ElideRight
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(14)
-                    font.weight: Font.Bold
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-                Text {
-                    width: parent.width - name.width - 10
-                    anchors.baseline: name.baseline
-                    visible: !row.best
-                    text: row.detailText()
-                    textFormat: Text.StyledText
-                    elide: Text.ElideRight
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(12)
-                    color: row.lit ? Theme.ink : Theme.inkDim
-                    renderType: Theme.textRendering
-                }
-            }
-            Text {
-                visible: row.best
-                width: parent.width
-                text: row.hit ? row.finder.place(row.hit) + ", edited " + Files.formatDate(row.hit.mtime) : ""
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                color: row.lit ? Theme.ink : Theme.inkDim
-                renderType: Theme.textRendering
-            }
+            hit: row.hit
+            best: row.best
+            lit: row.lit
+            nameHtml: row.nameText()
+            detailHtml: row.detailText()
+            placeText: row.hit ? row.finder.place(row.hit) + ", edited " + Files.formatDate(row.hit.mtime) : ""
         }
 
         Text {

@@ -1,6 +1,8 @@
 // Isla Viewer's file facts: which files it opens (by type or name), their kind and type label, times as clock text, and the words for each error its native items and its exports report.
 .pragma library
 
+.import "media-words.js" as Words
+
 const pictures = {
     "png": "image/png",
     "jpg": "image/jpeg",
@@ -87,65 +89,11 @@ function clock(ms) {
 
 // [title, line] for an error of ViewImage or ViewVideo.
 function errorWords(error, limit, video) {
-    const what = video ? "video" : "picture";
-    switch (error) {
-    case "missing":
-        return ["This file is gone", "It was moved or deleted after the folder was read"];
-    case "not-image":
-    case "not-video":
-        return ["Isla can't open this file", "It is not a picture or a video Isla knows"];
-    case "too-large":
-        return ["This " + what + " is too large (" + limit + ")", video ? "Isla plays videos up to 7680x4320, 240 fps and 6 hours" : "Isla opens pictures up to 16384 pixels a side and 64 megapixels"];
-    case "unsupported":
-        return ["Isla can't open this format", "Pictures: PNG, JPEG, WebP, GIF, AVIF. Videos: H.264, HEVC, VP8, VP9, AV1"];
-    case "damaged":
-        return ["This file is damaged or incomplete", "The player could not read it to the end"];
-    case "kernel":
-        return ["Isla Viewer needs Landlock", "The system's Landlock is off or older than Linux 6.2"];
-    case "unavailable":
-        return ["Isla Viewer's player isn't installed", "Its player or bubblewrap is missing from the system"];
-    case "gpu":
-        return ["This " + what + " can't be shown", "The graphics card did not take its frames"];
-    case "crashed":
-        return ["This " + what + " can't be shown", "The player stopped while reading it"];
-    case "timeout":
-        return ["This " + what + " can't be shown", "The player took too long to answer"];
-    default:
-        return ["This " + what + " can't be shown", error];
-    }
+    return Words.errorWords(error, limit, video);
 }
 
 // The toast when Copy or Edit (`action` "copy" or "edit") could not
-// export the picture: ViewerExport's errors, the picture's own among them
-// (the player refused it: the same reason the well gives).
+// export the picture (media-words.js).
 function exportWords(error, action) {
-    if (error === "too-large")
-        return "This picture is too large to " + action + " (over 64 megapixels or 16384 pixels a side)";
-    const not = "This picture can't be " + (action === "copy" ? "copied" : "edited");
-    switch (error) {
-    case "not-ready":
-        return not + " until it shows";
-    case "no-runtime":
-        return not + ": Isla has no runtime folder (XDG_RUNTIME_DIR)";
-    case "missing":
-        return not + ": the file is gone";
-    case "not-image":
-        return not + ": it is not a picture Isla knows";
-    case "unsupported":
-        return not + ": Isla can't open this format";
-    case "kernel":
-        return not + ": Isla Viewer needs Landlock";
-    case "damaged":
-        return not + ": the file is damaged or incomplete";
-    case "crashed":
-        return not + ": the player stopped while reading it";
-    case "timeout":
-        return not + ": the player took too long to answer";
-    case "unavailable":
-        return not + ": the player isn't installed";
-    case "write":
-        return not + ": Isla could not write its copy";
-    default:
-        return not;
-    }
+    return Words.exportWords(error, action);
 }

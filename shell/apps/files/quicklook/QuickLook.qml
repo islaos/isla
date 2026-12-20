@@ -56,90 +56,45 @@ Item {
 
     // True when the key was consumed.
     function handleKey(event) {
-        return navigationKey(event.key) || actionKey(event);
-    }
-
-    // Close, walk and scroll.
-    function navigationKey(key) {
-        switch (key) {
-        case Qt.Key_Escape:
-        case Qt.Key_Space:
-            hide();
-            return true;
-        case Qt.Key_Left:
-        case Qt.Key_Up:
-            go(index - 1);
-            return true;
-        case Qt.Key_Right:
-        case Qt.Key_Down:
-            go(index + 1);
-            return true;
-        case Qt.Key_PageDown:
-            scroll(1);
-            return true;
-        case Qt.Key_PageUp:
-            scroll(-1);
-            return true;
-        }
-        return false;
-    }
-
-    // Open, pause and copy.
-    function actionKey(event) {
-        switch (event.key) {
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            lookController.openDefault();
-            return true;
-        case Qt.Key_K:
-            if (body.shown && body.shown.toggle)
-                body.shown.toggle();
-            return true;
-        case Qt.Key_C:
-            return copySelection(event);
-        }
-        return false;
-    }
-
-    // Ctrl+C with text selected in the body.
-    function copySelection(event) {
-        if (!(event.modifiers & Qt.ControlModifier) || !body.shown || !body.shown.selectedText)
-            return false;
-        Files.request("copyText", {
-            "text": body.shown.selectedText
-        });
-        return true;
+        return keys.handleKey(event);
     }
 
     function scroll(direction) {
-        if (body.shown && body.shown.scroll)
-            body.shown.scroll(direction);
+        keys.scroll(direction);
+    }
+
+    QuickLookKeys {
+        id: keys
+
+        host: look
+        body: card.body
+        controller: lookController
     }
 
     // A Drive file shows a spinner while its source is asked, and the
     // glyph card with the reason when it could not be had.
     function viewFor(e) {
         if (lookController.failure !== "")
-            return cardView;
+            return views.cardView;
         if (lookController.waiting)
-            return loadingView;
-        const views = {
-            "folder": cardView,
-            "image": imageView,
-            "pdf": pdfView,
-            "media": mediaView,
-            "text": textView,
-            "other": cardView
+            return views.loadingView;
+        const byKind = {
+            "folder": views.cardView,
+            "image": views.imageView,
+            "pdf": views.pdfView,
+            "media": views.mediaView,
+            "text": views.textView,
+            "other": views.cardView
         };
-        return views[lookController.viewKind(e)] || null;
+        return byKind[lookController.viewKind(e)] || null;
     }
 
     // Loads the body for `entry` from scratch: every file gets a fresh view
     // (a video stops, a PDF closes) and fresh meta.
     function reload() {
-        body.sourceComponent = null;
+        card.body.sourceComponent = null;
         lookController.reload(entry);
-        body.sourceComponent = viewFor(lookController.current);
+        card.body.sourceComponent = viewFor(lookController.current);
     }
 
     anchors.fill: parent
@@ -147,7 +102,7 @@ Item {
     visible: progress > 0.001
     onVisibleChanged: {
         if (!visible) {
-            body.sourceComponent = null;
+            card.body.sourceComponent = null;
             lookController.current = null;
         }
     }
@@ -170,7 +125,7 @@ Item {
     QuickLookController {
         id: lookController
 
-        onResolved: body.sourceComponent = look.viewFor(lookController.current)
+        onResolved: card.body.sourceComponent = look.viewFor(lookController.current)
     }
 
     // The host dims under the card; a click on it closes.
@@ -187,133 +142,17 @@ Item {
         }
     }
 
-    Rectangle {
+    QuickLookCard {
         id: card
 
-        readonly property real margin: Math.max(12, Math.min(22, look.height * 0.03))
-
-        anchors.centerIn: parent
-        width: Math.min(look.width - 2 * margin, Math.max(520, look.width * 0.64))
-        height: look.height - 2 * margin
-        radius: 22
-        color: Theme.overlay
-        opacity: look.progress
-        scale: 0.96 + 0.04 * look.progress
-        clip: true
-
-        // Swallows clicks so they never reach the backdrop.
-        MouseArea {
-            anchors.fill: parent
-            onClicked: look.forceActiveFocus()
-        }
-
-        QuickLookHeader {
-            id: header
-
-            width: parent.width
-            controller: lookController
-            onOpenClicked: lookController.openDefault()
-            onCloseClicked: look.hide()
-        }
-
-        Rectangle {
-            id: bodyArea
-
-            y: header.height
-            width: parent.width
-            height: parent.height - header.height - footer.height
-            color: Theme.raised
-            clip: true
-
-            Loader {
-                id: body
-
-                // The loaded body, untyped: its members (scroll, toggle,
-                // selectedText) depend on the kind.
-                readonly property var shown: item
-
-                // Demo mode: the whole preview (picture, text, pages, the
-                // name on a glyph card) outside ~/Demo.
-                layer.enabled: lookController.veiled
-                layer.effect: DemoBlur {}
-
-                anchors.fill: parent
-            }
-        }
-
-        QuickLookFooter {
-            id: footer
-
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
-            count: look.entries.length
-            navKeys: look.navKeys
-            opens: !lookController.onDrive
-            bodyItem: body.shown
-        }
+        host: look
+        controller: lookController
     }
 
-    Component {
-        id: cardView
+    QuickLookViews {
+        id: views
 
-        GlyphCard {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            note: lookController.cardNote()
-        }
-    }
-
-    Component {
-        id: loadingView
-
-        Item {
-            PickSpinner {
-                anchors.centerIn: parent
-                size: 22
-            }
-        }
-    }
-
-    Component {
-        id: imageView
-
-        ImageBody {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            source: lookController.source
-            playing: look.active
-        }
-    }
-
-    Component {
-        id: pdfView
-
-        PdfBody {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            source: lookController.source
-            onDetailLearned: detail => lookController.detail = detail
-        }
-    }
-
-    Component {
-        id: textView
-
-        TextBody {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            answer: lookController.text
-        }
-    }
-
-    Component {
-        id: mediaView
-
-        MediaBody {
-            file: lookController.current
-            meta: lookController.meta(lookController.current)
-            source: lookController.source
-            onDurationLearned: ms => lookController.showDuration(ms)
-        }
+        host: look
+        controller: lookController
     }
 }

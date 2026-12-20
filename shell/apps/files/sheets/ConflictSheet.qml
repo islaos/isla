@@ -76,124 +76,24 @@ Sheet {
             }
         ]
 
-        Rectangle {
-            id: card
-
+        ConflictCard {
             required property var modelData
 
             width: parent.width
-            height: 60
-            radius: 14
-            color: Theme.fill
-
-            FileThumb {
-                id: thumb
-
-                x: 10
-                anchors.verticalCenter: parent.verticalCenter
-                width: 40
-                height: 40
-                entry: card.modelData.entry
-            }
-            Column {
-                anchors.left: thumb.right
-                anchors.leftMargin: 12
-                anchors.right: parent.right
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 2
-
-                Text {
-                    text: card.modelData.title
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(11)
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
-                Text {
-                    width: parent.width
-                    text: card.modelData.entry ? (card.modelData.entry.dir ? "Folder" : Files.formatSize(card.modelData.entry.size)) + ", modified " + Files.formatDate(card.modelData.entry.mtime) : ""
-                    elide: Text.ElideRight
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-            }
+            title: modelData.title
+            entry: modelData.entry
         }
     }
 
-    // "Apply to all", only when more files may still clash.
-    Item {
+    ConflictApplyAll {
         width: parent.width
-        height: 26
+        checked: sheet.all
         visible: sheet.job !== null && sheet.job.totalFiles > 1
-
-        Rectangle {
-            id: box
-
-            anchors.verticalCenter: parent.verticalCenter
-            width: 18
-            height: 18
-            radius: 5
-            color: sheet.all ? Theme.accent : "transparent"
-            border.width: sheet.all ? 0 : 1.5
-            border.color: Theme.inkDim
-
-            Glyph {
-                anchors.centerIn: parent
-                visible: sheet.all
-                text: FileIcons.check
-                size: 13
-                color: Theme.inkOnAccent
-            }
-        }
-        Text {
-            anchors.left: box.right
-            anchors.leftMargin: 10
-            anchors.verticalCenter: parent.verticalCenter
-            text: "Do this for every conflict in this job"
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13)
-            color: Theme.ink
-            renderType: Theme.textRendering
-        }
-        MouseArea {
-            anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            onClicked: sheet.all = !sheet.all
-        }
+        onToggled: sheet.all = !sheet.all
     }
 
-    Item {
+    ConflictActions {
         width: parent.width
-        height: 38
-
-        DeskButton {
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            text: "Cancel"
-            quiet: true
-            onClicked: sheet.answer("cancel")
-        }
-        Row {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 8
-
-            DeskButton {
-                text: "Skip"
-                onClicked: sheet.answer("skip")
-            }
-            DeskButton {
-                text: "Keep both"
-                onClicked: sheet.answer("rename")
-            }
-            DeskButton {
-                text: "Replace"
-                primary: true
-                onClicked: sheet.answer("replace")
-            }
-        }
+        onAnswered: action => sheet.answer(action)
     }
 }

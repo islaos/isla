@@ -60,6 +60,37 @@ Item {
         renderType: Theme.textRendering
     }
 
+    // The keys for what is in hand, as the mock sets them: what can act
+    // now, never a key that would do nothing here. Space and Enter in
+    // Drive keep their own wording (files preview, folders open).
+    function hints() {
+        const folder = desk.folder;
+        const n = desk.selection.count;
+        const grid = IslaState.filesView === "grid";
+        const view = grid ? {
+            "keys": ["Ctrl", "2"],
+            "text": "List"
+        } : {
+            "keys": ["Ctrl", "1"],
+            "text": "Grid"
+        };
+        const search = {
+            "keys": ["Ctrl", "F"],
+            "text": "Search"
+        };
+        if (desk.rename.path !== "")
+            return [{"keys": ["Enter"], "text": "Keep"}, {"keys": ["Esc"], "text": "Cancel"}];
+        if (folder.isDrive)
+            return [{"keys": ["Space"], "text": "Quick Look", "hidden": !driveFile}, {"keys": ["Enter"], "text": driveFile ? "Preview" : "Open"}].filter(h => !h.hidden);
+        if (folder.isTrash && n > 0)
+            return [{"keys": ["Enter"], "text": "Restore"}, {"keys": ["Shift", "Del"], "text": "Delete forever"}];
+        if (n > 1)
+            return [{"keys": ["Enter"], "text": "Open"}, {"keys": ["Ctrl", "C"], "text": "Copy"}, {"keys": ["Del"], "text": "Trash"}, {"keys": ["Esc"], "text": "Clear"}];
+        if (n === 1)
+            return [{"keys": ["Space"], "text": "Look"}, {"keys": ["Enter"], "text": "Open"}].concat(folder.isPacked || folder.isRecent ? [] : [{"keys": ["F2"], "text": "Rename"}, {"keys": ["Del"], "text": "Trash"}]);
+        return desk.ops.canMakeFolder() ? [search, {"keys": ["Ctrl", "Shift", "N"], "text": "New folder"}, view] : [search, view];
+    }
+
     Row {
         anchors.right: parent.right
         anchors.rightMargin: 6
@@ -67,27 +98,15 @@ Item {
         spacing: 14
         visible: status.width > 560 && !status.desk.pick.picking
 
-        KeyHint {
-            visible: !status.desk.folder.isDrive || status.driveFile
-            keys: ["Space"]
-            text: "Quick Look"
-        }
-        // In Drive folders open and files preview (no app opens them).
-        KeyHint {
-            visible: status.desk.folder.isDrive
-            keys: ["Enter"]
-            text: status.driveFile ? "Preview" : "Open"
-        }
-        // A packed backup is read only: copying out is how it is restored.
-        KeyHint {
-            visible: !status.desk.folder.isDrive
-            keys: status.desk.folder.isPacked ? ["Ctrl", "C"] : (status.desk.shelfOpen ? ["Ctrl", "Shift", "V"] : ["Ctrl", "A"])
-            text: status.desk.folder.isPacked ? "Copy" : (status.desk.shelfOpen ? "Drop the shelf here" : "Select all")
-        }
-        KeyHint {
-            visible: !status.desk.folder.isDrive
-            keys: status.desk.shelfOpen ? ["Ctrl", "D"] : ["Ctrl", "L"]
-            text: status.desk.shelfOpen ? "Add to shelf" : "Type a path"
+        Repeater {
+            model: status.hints()
+
+            KeyHint {
+                required property var modelData
+
+                keys: modelData.keys
+                text: modelData.text
+            }
         }
     }
 }

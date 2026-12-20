@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.apps.files.search.parts
 import qs.services.demo
 import qs.services.state
 import qs.ui
@@ -97,53 +98,17 @@ Rectangle {
                 }
             ]
 
-            Item {
+            PreviewAction {
                 id: action
 
                 required property var modelData
 
                 width: parent.width
-                height: 32
+                glyph: modelData.glyph
+                label: modelData.text
+                keys: modelData.keys
                 visible: !(modelData.text === "Quick Look" && card.finder.current && card.finder.current.dir)
-
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.leftMargin: -6
-                    anchors.rightMargin: -6
-                    radius: 8
-                    color: actionMouse.containsMouse ? Theme.fill : "transparent"
-                }
-                Glyph {
-                    id: actionGlyph
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: action.modelData.glyph
-                    size: 15
-                    color: Theme.inkDim
-                }
-                Text {
-                    anchors.left: actionGlyph.right
-                    anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: action.modelData.text
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-                KeyHint {
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    keys: action.modelData.keys
-                }
-                MouseArea {
-                    id: actionMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: action.modelData.run()
-                }
+                onTriggered: modelData.run()
             }
         }
     }

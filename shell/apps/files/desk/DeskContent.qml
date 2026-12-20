@@ -89,35 +89,25 @@ Item {
         desk: content.desk
     }
 
-    // Empty folder, error, or the core missing.
-    Column {
+    // Empty folder, error, or the core missing; a third of the way down
+    // the body, as the mock sits it.
+    EmptyState {
         id: empty
 
         readonly property FolderModel folder: content.desk.folder
+        readonly property bool broken: Files.failed || folder.error !== ""
 
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 110
         width: Math.min(parent.width - 40, 360)
-        spacing: 8
         visible: content.listing && folder.entries.length === 0 && (!folder.loading || Files.failed) && folder.driveError !== "signedOut" && folder.driveError !== "offline"
-
-        Glyph {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: Files.failed || empty.folder.error !== "" ? FileIcons.info : (empty.folder.isTrash ? FileIcons.trash : FileIcons.kinds.folder)
-            size: 40
-            color: Theme.inkFaint
-        }
-        Text {
-            readonly property FolderModel folder: empty.folder
-
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.Wrap
-            text: Files.failed ? "Files could not start its helper (isla-files)." : (folder.error !== "" ? folder.error : (folder.isTrash ? "The Trash is empty" : (folder.isRecent ? "Nothing opened recently" : "This folder is empty")))
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
-        }
+        danger: broken
+        glyphCode: broken ? 0xF0A4C : (folder.isTrash ? 0xF0A7A : (folder.isRecent ? 0xF0150 : 0xF0256))
+        title: Files.failed ? "Files could not start" : (folder.error !== "" ? "Could not open this folder" : (folder.isTrash ? "The Trash is empty" : (folder.isRecent ? "Nothing opened recently" : "This folder is empty")))
+        body: Files.failed ? "Its helper (isla-files) is not running." : (folder.error !== "" ? folder.error : (folder.isTrash ? "What you delete waits here until you empty it, so it can come back." : (folder.isRecent ? "" : "Drop files here from anywhere, or make a folder to start.")))
+        action: folder.error !== "" && !Files.failed ? "Try again" : (!broken && !folder.isTrash && !folder.isRecent && content.desk.ops.canWrite() ? "New folder" : "")
+        actionGlyph: folder.error !== "" ? FileIcons.refresh : FileIcons.newFolder
+        onActivated: folder.error !== "" ? folder.reload() : content.desk.ops.newFolder()
     }
 
     SearchPanel {

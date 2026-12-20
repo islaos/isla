@@ -1,9 +1,8 @@
 // One row of the Desk's places column: glyph or account letter, name, free space, trash count, eject or backup badge, and a drop target.
 import QtQuick
 import qs.apps.files
-import qs.apps.files.cloud
+import qs.apps.files.browser.place
 import qs.apps.files.drive
-import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
 import qs.ui
@@ -36,29 +35,9 @@ Item {
     // Drives say how full they are under the name.
     readonly property bool showsSpace: (place.kind === "drive" || place.kind === "mount") && place.mounted === true && place.total > 0
     readonly property bool veiled: (place.kind === "drive" || place.kind === "mount" || place.kind === "bookmark" || cloud) && !Demo.reveals(place.path)
-    readonly property var badge: cloud ? accountBadge() : (place.path && place.path.startsWith("/") ? Files.drive.badgeFor(place.path) : null)
 
     signal activated
     signal menuRequested(real x, real y)
-
-    // An account's badge: busy while a backup to it runs, waiting (Google's
-    // daily limit, offline), or red when signed out.
-    function accountBadge() {
-        const state = signedOut ? "signedOut" : Files.drive.accountState(place.device);
-        const looks = {
-            "running": ["cloudUp", Theme.accent],
-            "signedOut": ["alertCircle", Theme.danger],
-            "uploadLimit": ["timerSand", Theme.warning],
-            "offline": ["wifiOff", Theme.warning]
-        }[state];
-        // "busy", not "running": an account shows the cloud, not a ring.
-        return looks ? {
-            "state": state === "running" ? "busy" : state,
-            "glyph": looks[0],
-            "color": looks[1],
-            "tip": ""
-        } : null;
-    }
 
     height: showsSpace ? 44 : 34
 
@@ -78,7 +57,7 @@ Item {
             visible: !row.cloud
             text: row.connect ? FileIcons.plus : FileIcons.place(row.place.icon)
             size: 16
-            color: row.dropHot ? Theme.inkOnAccent : (row.dimmed ? Theme.inkFaint : (row.connect ? Theme.accent : Theme.ink))
+            color: row.dropHot ? Theme.inkOnAccent : (row.dimmed ? Theme.inkFaint : (row.connect || row.current ? Theme.accent : Theme.inkDim))
         }
         Avatar {
             anchors.centerIn: icon
@@ -88,78 +67,29 @@ Item {
             size: 18
             off: row.signedOut
         }
-        Column {
+        PlaceName {
             anchors.left: icon.right
             anchors.leftMargin: 10
             anchors.right: trailing.left
             anchors.rightMargin: 6
             anchors.verticalCenter: parent.verticalCenter
-
-            Text {
-                width: parent.width
-                text: row.place.name
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(14)
-                font.weight: row.current ? Font.Medium : Font.Normal
-                color: row.signedOut && !row.dropHot ? Theme.inkDim : icon.color
-                renderType: Theme.textRendering
-                layer.enabled: row.veiled
-                layer.effect: DemoBlur {}
-            }
-            Text {
-                width: parent.width
-                visible: row.showsSpace
-                text: row.showsSpace ? Files.formatSize(row.place.free) + " free of " + Files.formatSize(row.place.total) : ""
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(11)
-                color: row.dropHot ? Theme.inkOnAccent : Theme.inkFaint
-                renderType: Theme.textRendering
-            }
+            place: row.place
+            current: row.current
+            dropHot: row.dropHot
+            signedOut: row.signedOut
+            dimmed: row.dimmed
+            veiled: row.veiled
+            showsSpace: row.showsSpace
         }
-        Item {
+        PlaceTrailing {
             id: trailing
 
             anchors.right: parent.right
             anchors.rightMargin: 8
-            width: Math.max(count.implicitWidth, eject.visible ? eject.width : 0, mark.implicitWidth)
             height: parent.height
-
-            Text {
-                id: count
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.place.kind === "trash" && Files.trashCount > 0
-                text: Files.trashCount
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(11)
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
-            }
-            IconButton {
-                id: eject
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                visible: row.place.mounted === true && (row.place.canEject === true || row.place.removable === true) && (row.place.kind === "drive" || row.place.kind === "mount")
-                diameter: 24
-                glyph: FileIcons.eject
-                label: "Eject " + row.place.name
-                z: 1
-                onClicked: row.desk.ops.eject(row.place)
-            }
-            BackupMark {
-                id: mark
-
-                anchors.right: parent.right
-                anchors.rightMargin: 2
-                anchors.verticalCenter: parent.verticalCenter
-                desk: row.desk
-                badge: row.badge
-                size: 13
-            }
+            desk: row.desk
+            place: row.place
+            signedOut: row.signedOut
         }
     }
 
@@ -197,22 +127,11 @@ Item {
         }
     }
 
-    // The drop label on an account, and what the connect row does.
-    DeskTip {
+    PlaceTips {
         desk: row.desk
-        target: row
-        shown: row.cloud && row.dropHot
-        label: true
-        text: "Copy " + row.desk.dnd.paths.length + (row.desk.dnd.paths.length === 1 ? " file" : " files") + " once to " + row.place.name
-        dx: row.width
-        dy: -18
-    }
-    DeskTip {
-        desk: row.desk
-        target: row
-        shown: row.connect && rowMouse.containsMouse
-        text: "Connect Google account\nOpens Google's sign in page in your browser. The account then shows up here as a place, and you can back up any folder from its right click menu."
-        dx: row.width - 2
-        dy: row.height + 6
+        place: row.place
+        rowItem: row
+        dropHot: row.dropHot
+        hovered: rowMouse.containsMouse
     }
 }

@@ -1,6 +1,7 @@
 // Find in the Desk: recent files, streamed name and content search, and path completion.
 import QtQuick
 import qs.apps.files
+import "logic/search-keys.js" as SearchKeys
 
 // Find (concept 2) in the Desk's content area. An empty query lists recent
 // files; typing searches names (and, with "Inside files", contents) from
@@ -56,55 +57,13 @@ Item {
 
     // Escape closes Find; arrows and page keys move the selection.
     function moveKey(key) {
-        switch (key) {
-        case Qt.Key_Escape:
-            panel.desk.closeSearch();
-            break;
-        case Qt.Key_Up:
-            panel.move(-1);
-            break;
-        case Qt.Key_Down:
-            panel.move(1);
-            break;
-        case Qt.Key_PageUp:
-            panel.move(-8);
-            break;
-        case Qt.Key_PageDown:
-            panel.move(8);
-            break;
-        default:
-            return false;
-        }
-        return true;
+        return SearchKeys.moveKey(panel, key);
     }
 
     // Enter opens (Ctrl reveals), Tab completes a path; in the list, Space
     // previews and Ctrl+C copies the path.
     function actionKey(key, ctrl) {
-        const onHit = searchModel.inList && searchModel.current !== null;
-        switch (key) {
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            searchModel.accept(ctrl);
-            break;
-        case Qt.Key_Tab:
-            if (searchModel.pathMode)
-                panel.completePath();
-            break;
-        case Qt.Key_Space:
-            if (!onHit)
-                return false;
-            searchModel.quickLookFiles();
-            break;
-        case Qt.Key_C:
-            if (!ctrl || !onHit)
-                return false;
-            searchModel.copyPath();
-            break;
-        default:
-            return false;
-        }
-        return true;
+        return SearchKeys.actionKey(panel, searchModel, key, ctrl);
     }
 
     SearchModel {

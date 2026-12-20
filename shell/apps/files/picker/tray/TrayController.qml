@@ -3,6 +3,8 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.quicklook
 import "tray-logic.js" as Logic
+import "actions/tray-loading.js" as Loading
+import "actions/tray-picks.js" as Picks
 
 // The host's request sets `request` and `multiple`; the tray answers it
 // from `answered(paths)`, an array of plain paths in pick order or null for
@@ -71,35 +73,7 @@ QtObject {
     // A new request: fresh picks, the filter on, and the first place with
     // something to take: the shelf, else recent files, else Pictures.
     function begin() {
-        look.hide();
-        types = Logic.acceptedTypes(request);
-        selected = [];
-        showAll = false;
-        stack = [];
-        cursor = 0;
-        error = "";
-        if (shelfMatches.length > 0) {
-            go("shelf");
-            return;
-        }
-        place = "recent:";
-        raw = [];
-        loading = true;
-        const asked = request;
-        Files.request("recents", {
-            "limit": 200,
-            "sort": ctrl.newest
-        }, (ok, result) => {
-            if (ctrl.request !== asked || ctrl.folder !== "recent:")
-                return;
-            ctrl.loading = false;
-            if (ok && result.entries.some(e => !e.dir && ctrl.matches(e))) {
-                ctrl.raw = result.entries;
-                return;
-            }
-            const pictures = Files.places.find(p => p.icon === "pictures" && p.path !== "");
-            ctrl.go(pictures ? pictures.path : Files.home);
-        });
+        Loading.begin(ctrl, Files);
     }
 
     function go(key) {
@@ -125,47 +99,11 @@ QtObject {
     // Lists `folder`; `focusPath` puts the cursor back on the folder just
     // left.
     function load(focusPath) {
-        const target = folder;
-        cursor = 0;
-        error = "";
-        if (target === "shelf") {
-            raw = Files.shelf;
-            loading = false;
-            return;
-        }
-        raw = [];
-        loading = true;
-        const done = (ok, result) => {
-            if (ctrl.folder !== target)
-                return;
-            ctrl.loading = false;
-            ctrl.raw = ok ? result.entries : [];
-            ctrl.error = ok ? "" : String(result);
-            if (focusPath)
-                ctrl.cursor = Math.max(0, ctrl.entries.findIndex(e => e.path === focusPath));
-            ctrl.scrollRequested(ctrl.cursor);
-        };
-        if (target === "recent:")
-            Files.request("recents", {
-                "limit": 200,
-                "sort": newest
-            }, done);
-        else
-            Files.request("list", {
-                "path": target,
-                "hidden": false,
-                "sort": newest
-            }, done);
+        Loading.load(ctrl, Files, focusPath);
     }
 
     function toggle(entry) {
-        if (!entry || entry.dir)
-            return;
-        const at = orderOf(entry.path);
-        if (at > 0)
-            selected = selected.filter(e => e.path !== entry.path);
-        else
-            selected = multiple ? selected.concat([entry]) : [entry];
+        Picks.toggle(ctrl, entry);
     }
 
     function moveTo(at) {
@@ -185,13 +123,7 @@ QtObject {
     // A click on the tile `entry` at `at`: the middle button previews,
     // else a folder opens and a file toggles.
     function click(entry, at, middle) {
-        cursor = at;
-        if (middle)
-            preview(at);
-        else if (entry.dir)
-            enter(entry);
-        else
-            toggle(entry);
+        Picks.click(ctrl, entry, at, middle);
     }
 
     function nextPlace(step) {
@@ -204,17 +136,7 @@ QtObject {
     // Enter: the picks; with none, the file under the cursor, or into the
     // folder under it.
     function attach() {
-        if (selected.length > 0) {
-            answered(selected.map(e => e.path));
-            return;
-        }
-        const entry = entries[cursor];
-        if (!entry)
-            return;
-        if (entry.dir)
-            enter(entry);
-        else
-            answered([entry.path]);
+        Picks.attach(ctrl);
     }
 
     function cancel() {

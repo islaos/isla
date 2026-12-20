@@ -1,6 +1,7 @@
 // The Desk's selection by path (so a reload keeps it), its keyboard cursor and the Shift anchor.
 import QtQuick
 import qs.apps.files.browser
+import qs.apps.files.controllers.selection
 
 // Selection by path, so a reload keeps it; `current` is the keyboard
 // cursor (an index into folder.entries) and `anchor` where a Shift range
@@ -125,45 +126,21 @@ QtObject {
         }
     }
 
-    // Selects those of `wanted` the listing has (`index`: path to entry
-    // index) with the cursor on the first; false when none is there yet.
+    // What a reload or a filter change does to the selection lives in
+    // DeskSelectionSync; the Desk calls it here.
+    readonly property DeskSelectionSync sync: DeskSelectionSync {
+        selection: root
+    }
+
     function selectListed(wanted, index) {
-        const next = {};
-        let first = -1;
-        for (const p of wanted)
-            if (index[p] !== undefined) {
-                next[p] = true;
-                if (first < 0 || index[p] < first)
-                    first = index[p];
-            }
-        if (first < 0)
-            return false;
-        set(next);
-        current = first;
-        anchor = first;
-        currentPath = folder.entries[first].path;
-        return true;
+        return sync.selectListed(wanted, index);
     }
 
-    // After a reload: keeps what is still listed and the cursor on the
-    // same path, else as close to where it was as the listing allows.
     function keepListed(index) {
-        const next = {};
-        for (const p in paths)
-            if (index[p] !== undefined)
-                next[p] = true;
-        set(next);
-        current = currentPath !== "" && index[currentPath] !== undefined ? index[currentPath] : Math.min(current, folder.entries.length - 1);
+        return sync.keepListed(index);
     }
 
-    // What the listing no longer shows (a pick filter changed) leaves the
-    // selection.
     function dropHidden() {
-        const kept = {};
-        for (const e of folder.entries)
-            if (paths[e.path])
-                kept[e.path] = true;
-        set(kept);
-        setCurrent(folder.entries.findIndex(e => e.path === currentPath));
+        return sync.dropHidden();
     }
 }

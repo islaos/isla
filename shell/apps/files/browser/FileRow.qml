@@ -2,10 +2,9 @@ pragma ComponentBehavior: Bound
 
 // One row of the Desk's list: glyph, name, backup badge, a dim note, size and date, a drop target for folders.
 import QtQuick
-import qs.apps.files
 import qs.apps.files.cloud
+import qs.apps.files.browser.list
 import qs.apps.files.widgets
-import qs.services.demo
 import qs.services.state
 
 // An entry of the Desk's list. A backed up folder wears its backup badge
@@ -27,19 +26,6 @@ Item {
     readonly property bool current: desk.selection.current === index
     readonly property bool renaming: desk.rename.path === entry.path
     readonly property var badge: folder.backupBadge(entry)
-    readonly property string note: folder.isDrive ? driveNote() : (folder.isPacked ? Files.tilde(Files.drive.packed.sourceNote(folder.path, entry.name)) : (folder.isVirtual ? Files.tilde(folder.isTrash ? Files.parentOf(entry.origin || "") : entry.parent) : ""))
-
-    function driveNote() {
-        if (entry.olderVersions)
-            return "Removed and replaced files, by date";
-        if (entry.packed)
-            return Files.drive.backups.filter(b => b.mode === "packed" && b.remote === folder.driveRemote).map(b => Files.baseName(b.source)).join(", ");
-        const backup = entry.backup;
-        if (!backup)
-            return "";
-        const kept = Files.drive.backups.find(b => b.id === backup.id);
-        return "Backup of " + Files.tilde(backup.source) + ", " + backup.mode + (!kept || kept.daily !== "" ? " every night" : " when asked");
-    }
 
     width: ListView.view ? ListView.view.width : 0
     height: 40
@@ -66,23 +52,17 @@ Item {
             tile: false
         }
 
-        Text {
+        RowName {
             id: name
 
             anchors.left: icon.right
             anchors.leftMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, parent.width - icon.width - 36 - row.view.sizeWidth - row.view.dateWidth - (where.visible ? 60 : 0) - (mark.visible ? mark.width + 8 : 0))
-            visible: !row.renaming
-            text: row.folder.displayName(row.entry)
-            elide: Text.ElideMiddle
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(14)
-            color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.entry.hidden && !row.selected ? Theme.inkDim : Theme.ink)
-            renderType: Theme.textRendering
-            // Demo mode: a trashed item counts where it came from.
-            layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
-            layer.effect: DemoBlur {}
+            folder: row.folder
+            entry: row.entry
+            selected: row.selected
+            renaming: row.renaming
+            dropHot: folderDrop.containsDrag
         }
 
         BackupMark {
@@ -106,23 +86,17 @@ Item {
             height: parent.height
         }
 
-        Text {
+        RowNote {
             id: where
 
             anchors.left: mark.visible ? mark.right : name.right
             anchors.leftMargin: mark.visible ? 8 : 10
-            anchors.right: size.left
+            anchors.right: cells.sizeCell.left
             anchors.rightMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            visible: !row.renaming && row.note !== ""
-            text: row.note
-            elide: row.folder.isDrive ? Text.ElideRight : Text.ElideLeft
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: row.selected ? Theme.inkDim : Theme.inkFaint
-            renderType: Theme.textRendering
-            layer.enabled: !Demo.reveals(row.entry.origin || row.entry.path)
-            layer.effect: DemoBlur {}
+            folder: row.folder
+            entry: row.entry
+            selected: row.selected
+            renaming: row.renaming
         }
 
         Loader {
@@ -140,32 +114,15 @@ Item {
             }
         }
 
-        Text {
-            id: size
+        RowCells {
+            id: cells
 
-            anchors.right: parent.right
-            anchors.rightMargin: row.view.dateWidth + 12
-            anchors.verticalCenter: parent.verticalCenter
-            width: row.view.sizeWidth
-            horizontalAlignment: Text.AlignRight
-            text: row.entry.dir ? (row.entry.items >= 0 ? row.entry.items + (row.entry.items === 1 ? " item" : " items") : "") : Files.formatSize(row.entry.size)
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
-            renderType: Theme.textRendering
-        }
-
-        Text {
-            anchors.right: parent.right
-            anchors.rightMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            width: row.view.dateWidth
-            horizontalAlignment: Text.AlignRight
-            text: Files.formatDate(row.folder.timeOf(row.entry))
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(12)
-            color: folderDrop.containsDrag ? Theme.inkOnAccent : (row.selected ? Theme.ink : Theme.inkDim)
-            renderType: Theme.textRendering
+            folder: row.folder
+            entry: row.entry
+            selected: row.selected
+            dropHot: folderDrop.containsDrag
+            sizeWidth: row.view.sizeWidth
+            dateWidth: row.view.dateWidth
         }
     }
 
@@ -180,15 +137,11 @@ Item {
         body: nameArea
     }
 
-    DropArea {
+    RowDrop {
         id: folderDrop
 
-        anchors.fill: parent
-        keys: ["isla-files"]
-        enabled: row.entry.dir && !row.entry.packed && !row.folder.isTrash && !row.folder.isPacked && row.desk.dnd.paths.indexOf(row.entry.path) < 0
-        onDropped: drag => {
-            row.desk.dnd.dropOn(row.entry.path);
-            drag.accept();
-        }
+        desk: row.desk
+        folder: row.folder
+        entry: row.entry
     }
 }

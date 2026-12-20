@@ -1,10 +1,8 @@
 // Isla Files, the Desk: the file manager activity that wires the Desk's controllers to its frame and overlays.
 import QtQuick
 import Quickshell
-import qs.apps.files.browser
-import qs.apps.files.controllers
+import qs.apps.files.controllers.wiring
 import qs.apps.files.desk
-import qs.apps.files.menus
 import qs.pill
 import qs.services.state
 
@@ -50,86 +48,33 @@ Activity {
     // The sheets and menus over the Desk (the Google Drive sheets open
     // through it).
     readonly property alias overlays: overlays
+    readonly property alias deskFrame: frame
 
-    readonly property FolderModel folder: FolderModel {
-        hidden: IslaState.filesHidden
-        sortKey: IslaState.filesSort
-        sortDesc: IslaState.filesSortDesc
-        filter: view.pick.listFilter
-        onLoaded: reload => view.history.folderLoaded(reload)
-    }
-    readonly property DeskSelection selection: DeskSelection {
-        folder: view.folder
-        single: view.pick.picking && !view.pick.many
-    }
-    readonly property DeskHistory history: DeskHistory {
-        folder: view.folder
-        selection: view.selection
-        rename: view.rename
-        scroller: frame.content.activeView
-        watching: view.shown
-        onLeaving: {
-            view.searching = false;
-            view.scanning = false;
-        }
-        onPropertiesWanted: entry => view.showProperties(entry)
-        onToast: text => view.toast(text)
-    }
-    readonly property DeskRename rename: DeskRename {
-        folder: view.folder
-        selection: view.selection
-        history: view.history
-        onToast: text => view.toast(text)
-        onFinished: view.refocus()
-    }
-    readonly property DeskOps ops: DeskOps {
-        folder: view.folder
-        selection: view.selection
-        history: view.history
-        confirm: overlays.confirm
-        picking: view.pick.picking
-        shown: view.shown
-        onToast: text => view.toast(text)
-    }
-    readonly property DeskOpener opener: DeskOpener {
-        folder: view.folder
-        selection: view.selection
-        history: view.history
-        ops: view.ops
-        pick: view.pick
-        onToast: text => view.toast(text)
-        onPreviewWanted: (files, index) => overlays.quickLook.show(files, index)
-        onPropertiesWanted: entry => view.showProperties(entry)
-    }
-    readonly property DeskDnd dnd: DeskDnd {
-        ops: view.ops
-        proxy: overlays.dragProxy
-        picking: view.pick.picking
-    }
-    readonly property DeskPick pick: DeskPick {
-        screen: view.outputName
-        folder: view.folder
-        selection: view.selection
-        history: view.history
-        confirm: overlays.confirm
-        nameField: frame.pickBar.nameField
-        onToast: text => view.toast(text)
-        onRequested: view.takeRequests()
-        onBegan: {
-            view.shelfOpen = false;
-            overlays.menu.close();
-            overlays.quickLook.hide();
-        }
-        onRefocusWanted: view.refocus()
-    }
-    readonly property DeskKeys shortcuts: DeskKeys {
+    readonly property alias folder: core.folder
+    readonly property alias selection: core.selection
+    readonly property alias history: core.history
+    readonly property alias rename: core.rename
+    readonly property alias ops: core.ops
+    readonly property alias opener: input.opener
+    readonly property alias dnd: input.dnd
+    readonly property alias pick: input.pick
+    readonly property alias shortcuts: input.shortcuts
+    readonly property alias menus: input.menus
+
+    DeskCore {
+        id: core
+
         desk: view
-        content: frame.content
-        pathBar: frame.pathBar
     }
-    readonly property DeskMenus menus: DeskMenus {
+    DeskFocus {
+        id: deskFocus
+
         desk: view
-        menu: overlays.menu
+    }
+    DeskInput {
+        id: input
+
+        desk: view
     }
 
     name: "files"
@@ -142,39 +87,10 @@ Activity {
     implicitHeight: Math.round(baseHeight * factor)
     onDismissRequested: IslaState.closeFiles()
 
-    onShownChanged: {
-        if (!shown)
-            return;
-        Files.start();
-        if (takeRequests())
-            return;
-        if (folder.path === "")
-            history.navigate(history.lastPath || Files.home);
-        else
-            history.refresh();
-        refocus();
-    }
-
-    Connections {
-        target: Files
-
-        function onShowingChanged() {
-            view.takeRequests();
-        }
-    }
+    onShownChanged: deskFocus.opened(shown)
 
     function takeRequests() {
-        if (!shown)
-            return false;
-        if (pick.picking && pick.begin())
-            return true;
-        const request = Files.showing;
-        if (!request || request.screen !== outputName)
-            return false;
-        Files.showing = null;
-        history.show(request);
-        refocus();
-        return true;
+        return deskFocus.takeRequests();
     }
 
     function navigate(path) {
@@ -208,74 +124,42 @@ Activity {
     }
 
     function openSearch(text) {
-        scanning = false;
-        rename.path = "";
-        searching = true;
-        frame.content.search.begin(text);
+        deskFocus.openSearch(text);
     }
 
     function closeSearch() {
-        searching = false;
-        frame.content.search.stop();
-        refocus();
+        deskFocus.closeSearch();
     }
 
     function openScanner() {
-        if (pick.picking)
-            return;
-        searching = false;
-        scanning = true;
+        deskFocus.openScanner();
     }
 
-    // Names of the overlays that are up (for the dev harness).
     function openOverlays() {
-        return (searching ? ["search"] : []).concat(scanning ? ["scan"] : [], overlays.openNames());
+        return deskFocus.openOverlays();
     }
 
     function focusContent() {
-        if (!searching)
-            frame.content.forceActiveFocus();
+        deskFocus.focusContent();
     }
 
-    // Gives the keyboard back to the search field or the listing once an
-    // overlay or inline editor is gone. Deferred: the item that had focus
-    // is often being destroyed right now and would take it along.
     function refocus() {
-        Qt.callLater(view.focusNow);
+        deskFocus.refocus();
     }
 
-    function focusNow() {
-        if (overlays.holdsKeys() || rename.path !== "")
-            return;
-        if (pick.save && !searching)
-            frame.pickBar.nameField.forceActiveFocus();
-        else if (searching)
-            frame.content.search.focusField();
-        else
-            frame.content.forceActiveFocus();
-    }
-
-    // The mouse's side buttons walk the history anywhere over the view.
-    // Nothing under them takes these buttons; open sheets and menus catch
-    // all buttons first, and Quick Look keeps them to itself.
-    TapHandler {
-        acceptedButtons: Qt.BackButton | Qt.ForwardButton
+    SideButtons {
+        desk: view
         enabled: !overlays.quickLook.open
-        onTapped: (eventPoint, button) => {
-            if (button === Qt.BackButton)
-                view.history.goBack();
-            else
-                view.history.goForward();
-        }
     }
 
     DeskFrame {
         id: frame
 
-        x: 10
-        y: 6
-        width: parent.width - 20
-        height: parent.height - y - 10
+        // The mock's frame: inset 12 all round (files.spec.json).
+        x: 12
+        y: 12
+        width: parent.width - 24
+        height: parent.height - 24
         desk: view
     }
 

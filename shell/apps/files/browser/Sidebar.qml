@@ -77,7 +77,7 @@ Rectangle {
         id: flick
 
         anchors.fill: parent
-        anchors.topMargin: 10
+        anchors.topMargin: 8
         anchors.bottomMargin: usage.height + 14
         contentHeight: groupColumn.implicitHeight
         clip: true
@@ -100,13 +100,14 @@ Rectangle {
 
                     Text {
                         visible: group.modelData.title !== ""
-                        x: 20
+                        x: 18
                         height: 30
                         verticalAlignment: Text.AlignBottom
                         bottomPadding: 6
                         text: group.modelData.title
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(11)
+                        font.weight: Font.DemiBold
                         color: Theme.inkFaint
                         renderType: Theme.textRendering
                     }

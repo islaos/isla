@@ -3,6 +3,7 @@ import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
 import qs.apps.files.sheets
+import qs.apps.files.controllers.pick
 import "pick-spec.js" as PickSpec
 
 // Picking turns the Desk into a file chooser, with a bar at the bottom
@@ -46,11 +47,9 @@ QtObject {
     readonly property string acceptLabel: picking ? PickSpec.acceptLabel(spec) : ""
     readonly property string filterName: PickSpec.filterName(spec, filter)
 
-    // The pick the view set itself up for, the browsing to return to after
-    // it, and the file whose name the save field took last.
+    // The pick the view set itself up for and the browsing to return to after it.
     property var started: null
     property var saved: null
-    property string namedPath: ""
 
     signal toast(string text)
     // A pick came or changed on this monitor; the Desk sets up for it once
@@ -70,21 +69,6 @@ QtObject {
             requested();
     }
 
-    // A file chosen in a save lends its name to the field.
-    readonly property Connections lend: Connections {
-        target: root.selection
-
-        function onPathsChanged() {
-            if (!root.save)
-                return;
-            const chosen = root.selection.entries();
-            if (chosen.length === 1 && !chosen[0].dir && chosen[0].path !== root.namedPath) {
-                root.namedPath = chosen[0].path;
-                root.setName(chosen[0].name, false);
-            }
-        }
-    }
-
     function canWrite() {
         return !folder.isVirtual && folder.path.startsWith("/") && !folder.isPacked;
     }
@@ -102,13 +86,13 @@ QtObject {
         started = spec;
         filter = spec.filter;
         error = "";
-        namedPath = "";
+        saver.namedPath = "";
         began();
         history.navigate(spec.folder);
         history.back = [];
         history.forward = [];
         if (save)
-            setName(spec.name, true);
+            saver.setName(spec.name, true);
         refocusWanted();
         return true;
     }
@@ -128,110 +112,37 @@ QtObject {
         history.forward = back ? back.forward : [];
     }
 
-    // The save name, the part before the extension selected.
+    // The save name and the answer live in their own controllers; the
+    // Desk and the bar call them here.
+    readonly property DeskPickSave saver: DeskPickSave {
+        pick: root
+    }
+    readonly property DeskPickAnswer answerer: DeskPickAnswer {
+        pick: root
+    }
+
     function setName(name, focus) {
-        nameField.text = name;
-        const dot = name.lastIndexOf(".");
-        nameField.select(0, dot > 0 ? dot : name.length);
-        if (focus)
-            nameField.forceActiveFocus();
+        return saver.setName(name, focus);
     }
 
-    // A key typed on the listing during a save goes to the name.
     function typeName(text) {
-        nameField.forceActiveFocus();
-        if (nameField.selectedText !== "")
-            nameField.remove(nameField.selectionStart, nameField.selectionEnd);
-        nameField.insert(nameField.cursorPosition, text);
+        return saver.typeName(text);
     }
 
-    // The bar's main button (Enter in the name field too).
-    function accept() {
-        if (!picking)
-            return;
-        if (save) {
-            saveAs(nameField.text);
-            return;
-        }
-        const chosen = selection.entries();
-        if (!folders) {
-            open(chosen);
-            return;
-        }
-        if (folder.isTrash)
-            return;
-        const dirs = chosen.filter(e => e.dir).map(e => e.path);
-        if (dirs.length)
-            finish(many ? dirs : dirs.slice(0, 1));
-        else if (folder.path.startsWith("/"))
-            finish([folder.path]);
-    }
-
-    // Opening during a pick: files are the answer (a save takes the
-    // name), a folder is entered, nothing chosen accepts what the bar
-    // would.
-    function open(entries) {
-        if (folder.isTrash) {
-            toast("Restore it from the Trash first");
-            return;
-        }
-        const files = folders ? [] : entries.filter(e => e && !e.dir);
-        const dir = entries.find(e => e && e.dir);
-        if (files.length && save) {
-            setName(files[0].name, false);
-            saveAs(files[0].name);
-        } else if (files.length) {
-            finish((many ? files : files.slice(0, 1)).map(e => e.path));
-        } else if (dir) {
-            history.navigate(dir.path);
-            // A save goes back to its name in the new folder.
-            if (save)
-                refocusWanted();
-        } else if (entries.length === 0 && (save || folders)) {
-            accept();
-        }
-    }
-
-    // What is wrong with `name` as a file to save here, "" when nothing.
     function nameProblem(name) {
-        if (name === "")
-            return "Type a name";
-        if (name.indexOf("/") >= 0)
-            return "A name cannot contain \u201c/\u201d";
-        if (name === "." || name === "..")
-            return "Not a valid name";
-        return canWrite() ? "" : "Choose a folder to save in";
+        return saver.nameProblem(name);
     }
 
-    // Saves as `text` in this folder: a bad name is refused in the bar,
-    // a folder's name enters it, an existing file asks first. An error
-    // stays until the name is edited.
     function saveAs(text) {
-        const asked = spec;
-        const name = text.trim();
-        const problem = nameProblem(name);
-        if (problem !== "")
-            error = problem;
-        if (error !== "") {
-            nameField.forceActiveFocus();
-            return;
-        }
-        const dir = folder.path;
-        const target = (dir === "/" ? "" : dir) + "/" + name;
-        Files.request("stat", {
-            "path": target
-        }, (ok, result) => {
-            if (root.spec !== asked)
-                return;
-            if (!ok) {
-                root.finish([target]);
-            } else if (result.dir) {
-                root.history.navigate(target);
-                root.setName(asked.name, true);
-            } else {
-                root.confirm.ask("Replace \u201c" + name + "\u201d?", "A file with this name already exists in \u201c" + Files.baseName(dir) + "\u201d. Replacing it overwrites what it holds.", "Replace", () => root.finish([target]), target);
-            }
-        });
+        return saver.saveAs(text);
+    }
+
+    function accept() {
+        return answerer.accept();
+    }
+
+    function open(entries) {
+        return answerer.open(entries);
     }
 
     function finish(paths) {

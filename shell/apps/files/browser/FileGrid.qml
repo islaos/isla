@@ -2,11 +2,9 @@ pragma ComponentBehavior: Bound
 
 // The Desk's grid view: thumbnail tiles with names, stretched to fill each row, folders taking drops.
 import QtQuick
-import qs.apps.files.cloud
-import qs.apps.files.widgets
-import qs.services.demo
-import qs.services.state
 import qs.ui.scroll
+import qs.apps.files.browser.grid
+import "grid/grid-hits.js" as GridHits
 
 // The Desk's grid: thumbnail tiles (FileThumb asks the core for thumbnails
 // of images, videos and PDFs as tiles scroll into view; Drive files show
@@ -52,25 +50,17 @@ Item {
             view: grid
             desk: root.desk
             bandEnabled: root.bandEnabled
-            indexesIn: (x, y, w, h) => {
-                const n = root.desk.folder.entries.length;
-                const cw = grid.cellWidth;
-                const ch = grid.cellHeight;
-                const cols = root.columns;
-                const hits = [];
-                const r1 = Math.floor((y + h) / ch);
-                const c1 = Math.min(cols - 1, Math.floor((x + w) / cw));
-                for (let r = Math.max(0, Math.floor(y / ch)); r <= r1; r++) {
-                    for (let c = Math.max(0, Math.floor(x / cw)); c <= c1; c++) {
-                        const i = r * cols + c;
-                        const tx = c * cw + 6;
-                        const ty = r * ch + 4;
-                        if (i < n && x < tx + cw - 12 && x + w > tx && y < ty + ch - 4 && y + h > ty)
-                            hits.push(i);
-                    }
-                }
-                return hits;
-            }
+            indexesIn: (x, y, w, h) => GridHits.indexesIn({
+                "x": x,
+                "y": y,
+                "w": w,
+                "h": h
+            }, {
+                "n": root.desk.folder.entries.length,
+                "cw": grid.cellWidth,
+                "ch": grid.cellHeight,
+                "cols": root.columns
+            })
         }
 
         delegate: Item {
@@ -79,81 +69,27 @@ Item {
             required property int index
             readonly property var entry: root.desk.folder.at(index)
             readonly property bool selected: root.desk.selection.paths[entry.path] === true
-            readonly property bool current: root.desk.selection.current === index
             readonly property bool renaming: root.desk.rename.path === entry.path
-            // Demo mode: a trashed item counts where it came from.
-            readonly property bool veiled: !Demo.reveals(entry.origin || entry.path)
 
             width: grid.cellWidth
             height: grid.cellHeight
             opacity: root.desk.ops.isCut(entry.path) ? 0.5 : 1
 
-            Rectangle {
-                id: ring
+            GridTile {
+                id: tile
 
-                x: 6
-                y: 4
-                width: parent.width - 12
-                height: width * 0.78
-                radius: 14
-                color: folderDrop.containsDrag ? Theme.accent : (mouse.containsMouse && !cell.selected ? Theme.hover : "transparent")
-                border.width: cell.selected ? 3 : (cell.current && root.desk.contentFocused ? 1 : 0)
-                border.color: cell.selected ? Theme.accent : Qt.alpha(Theme.accent, 0.7)
-
-                FileThumb {
-                    anchors.fill: parent
-                    anchors.margins: 5
-                    entry: cell.entry
-                    radius: 10
-                    glyphOnly: root.desk.folder.isDrive || root.desk.folder.isPacked
-                }
-
-                BackupMark {
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: 10
-                    desk: root.desk
-                    badge: root.desk.folder.backupBadge(cell.entry)
-                    size: 16
-                }
-            }
-
-            Text {
-                id: label
-
-                anchors.top: ring.bottom
-                anchors.topMargin: 6
-                x: 6
-                width: parent.width - 12
-                visible: !cell.renaming
-                text: root.desk.folder.displayName(cell.entry)
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                maximumLineCount: 2
-                elide: Text.ElideMiddle
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(12)
-                font.weight: cell.selected ? Font.Medium : Font.Normal
-                color: cell.selected ? Theme.ink : (cell.entry.hidden ? Theme.inkFaint : Theme.inkDim)
-                renderType: Theme.textRendering
-                layer.enabled: cell.veiled
-                layer.effect: DemoBlur {}
-            }
-
-            // The thumbnail and the name: a left press in the gaps around
-            // them goes to the rubber band.
-            Item {
-                id: tileArea
-
-                x: ring.x
-                y: ring.y
-                width: ring.width
-                height: label.y + label.height - y
+                desk: root.desk
+                entry: cell.entry
+                selected: cell.selected
+                current: root.desk.selection.current === cell.index
+                renaming: cell.renaming
+                dropHot: folderDrop.containsDrag
+                hovered: mouse.containsMouse
             }
 
             Loader {
                 active: cell.renaming && root.visible
-                anchors.top: ring.bottom
+                anchors.top: tile.ring.bottom
                 anchors.topMargin: 4
                 x: 2
                 width: parent.width - 4
@@ -176,7 +112,7 @@ Item {
                 desk: root.desk
                 index: cell.index
                 band: rubberBand
-                body: tileArea
+                body: tile.area
             }
 
             DropArea {

@@ -103,166 +103,28 @@ Rectangle {
         model: Files.shelf
         boundsBehavior: Flickable.StopAtBounds
 
-        delegate: Item {
-            id: row
-
+        delegate: ShelfRow {
             required property var modelData
-            readonly property var item: modelData
 
             width: list.width
-            height: 54
-
-            Rectangle {
-                anchors.fill: parent
-                radius: 12
-                color: rowMouse.containsMouse ? Theme.fill : "transparent"
-            }
-
-            FileThumb {
-                id: thumb
-
-                x: 8
-                anchors.verticalCenter: parent.verticalCenter
-                width: 42
-                height: 42
-                entry: row.item
-            }
-            Column {
-                anchors.left: thumb.right
-                anchors.leftMargin: 10
-                anchors.right: remove.left
-                anchors.rightMargin: 4
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 2
-                layer.enabled: !Demo.reveals(row.item.path)
-                layer.effect: DemoBlur {}
-
-                Text {
-                    width: parent.width
-                    text: row.item.name
-                    elide: Text.ElideMiddle
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(13)
-                    color: Theme.ink
-                    renderType: Theme.textRendering
-                }
-                Text {
-                    width: parent.width
-                    text: "from " + row.item.from
-                    elide: Text.ElideLeft
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(11)
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
-            }
-
-            MouseArea {
-                id: rowMouse
-
-                property bool dragged: false
-
-                anchors.fill: parent
-                hoverEnabled: true
-                preventStealing: true
-                drag.target: panel.desk.dragProxy
-                drag.threshold: 8
-                onPressed: mouse => {
-                    dragged = false;
-                    const pos = mapToItem(panel.desk, mouse.x, mouse.y);
-                    panel.desk.dragProxy.x = pos.x - 14;
-                    panel.desk.dragProxy.y = pos.y - 14;
-                }
-                drag.onActiveChanged: {
-                    if (drag.active) {
-                        dragged = true;
-                        panel.desk.dnd.start([row.item.path], true);
-                    }
-                }
-                onReleased: mouse => {
-                    if (panel.desk.dnd.active)
-                        panel.desk.dnd.finish(mouse.modifiers & Qt.ShiftModifier);
-                }
-                onDoubleClicked: panel.desk.quickLookEntries([row.item], 0)
-            }
-
-            IconButton {
-                id: remove
-
-                anchors.right: parent.right
-                anchors.rightMargin: 4
-                anchors.verticalCenter: parent.verticalCenter
-                diameter: 26
-                glyph: FileIcons.close
-                label: "Remove from shelf"
-                opacity: rowMouse.containsMouse || hovered ? 1 : 0.5
-                onClicked: Files.shelfRemove([row.item.path])
-            }
+            item: modelData
+            desk: panel.desk
         }
 
         EdgeScroll {}
     }
 
-    Column {
+    ShelfActions {
         id: actions
 
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 12
         x: 12
         width: parent.width - 24
-        spacing: 8
-        visible: panel.count > 0
-
-        DeskButton {
-            width: parent.width
-            height: 40
-            primary: true
-            glyph: FileIcons.move
-            text: "Move " + panel.count + (panel.folderVeiled ? " here" : " to " + panel.folderName)
-            available: panel.canDrop
-            onClicked: panel.desk.ops.dropShelf(false)
-        }
-        Row {
-            width: parent.width
-            spacing: 8
-
-            DeskButton {
-                width: (parent.width - 8) / 2
-                glyph: FileIcons.copy
-                text: "Copy here"
-                available: panel.canDrop
-                onClicked: panel.desk.ops.dropShelf(true)
-            }
-            DeskButton {
-                width: (parent.width - 8) / 2
-                glyph: FileIcons.share
-                text: "Send"
-                onClicked: {
-                    Files.setClip(panel.paths(), false);
-                    panel.desk.toast("Copied " + panel.count + (panel.count === 1 ? " file" : " files") + ", paste in any app");
-                }
-            }
-        }
-        Row {
-            width: parent.width
-            spacing: 8
-
-            DeskButton {
-                width: (parent.width - 8) / 2
-                quiet: true
-                glyph: FileIcons.printer
-                text: "Print"
-                fontSize: 12
-                available: Files.shelf.some(item => !item.dir)
-                onClicked: panel.desk.printPaths(Files.shelf.filter(item => !item.dir).map(item => item.path))
-            }
-            DeskButton {
-                width: (parent.width - 8) / 2
-                quiet: true
-                text: "Clear shelf"
-                fontSize: 12
-                onClicked: Files.shelfClear()
-            }
-        }
+        desk: panel.desk
+        count: panel.count
+        canDrop: panel.canDrop
+        folderName: panel.folderName
+        folderVeiled: panel.folderVeiled
     }
 }

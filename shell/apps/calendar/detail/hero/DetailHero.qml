@@ -20,32 +20,19 @@ Rectangle {
 
     signal more(Item anchor)
 
-    implicitHeight: column.implicitHeight + 21
+    implicitHeight: column.implicitHeight + 25
     radius: 20
     border.width: event.invite ? 1 : 0
     border.color: Qt.alpha(Theme.accent, 0.42)
-    // The calendar colour over the view's surface, so it reads in Light and Dark.
-    gradient: Gradient {
-        GradientStop {
-            position: 0
-            color: Theme.mix(Theme.sheet, Qt.color(hero.event.color || Theme.accent), 0.3)
-        }
-        GradientStop {
-            position: 0.62
-            color: Theme.mix(Theme.sheet, Qt.color(hero.event.color || Theme.accent), 0.09)
-        }
-        GradientStop {
-            position: 1
-            color: Theme.raised
-        }
-    }
+    // The calendar's colour as a flat wash on the pane (the mock's tone tint: 16% dark, 14% light).
+    color: Theme.mix(Theme.raised, Qt.color(event.color || Theme.accent), Theme.dark ? 0.16 : 0.14)
 
     Column {
         id: column
 
-        x: 14
+        x: 16
         y: 9
-        width: parent.width - 22
+        width: parent.width - 28
 
         HeroActions {
             width: parent.width

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 
-// The right pane (340, a 1 px line on its left, padding 12): event details, the form or accounts; opens 0 to 340 on the slide spring (motion.slide), over the month it slides in.
+// The right pane (340, a raised card of radius 20, padding 10, 12 from the grid): event details, the form or accounts; opens 0 to 340 on the slide spring (motion.slide), over the month it slides in.
 import QtQuick
 import qs.apps.calendar
 import qs.apps.calendar.accounts
@@ -43,7 +43,8 @@ Item {
         x: pane.floating ? 40 - 380 * slide.value : 0
         width: 340
         height: pane.height
-        color: Theme.sheet
+        radius: 20
+        color: Theme.raised
         visible: pane.open || slide.value > 0.002
 
         // The float's shadow over the grid (-18 px, 36 px blur).
@@ -64,19 +65,13 @@ Item {
                 }
             }
         }
-        Rectangle {
-            width: 1
-            height: parent.height
-            visible: !pane.floating
-            color: Theme.line
-        }
-
         Loader {
             id: loader
 
-            x: pane.floating ? 14 : 13
-            width: 340 - x
-            height: parent.height
+            x: 10
+            y: 10
+            width: 320
+            height: parent.height - 20
             sourceComponent: ({
                     loading: loading,
                     empty: empty,

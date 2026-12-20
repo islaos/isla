@@ -25,6 +25,15 @@ Rectangle {
     readonly property int fit: Math.max(1, Math.floor((height - 8 - (showTime ? 14 : 0)) / 15))
     readonly property real focusTint: event.focus ? 0.14 : 0.28
 
+    // The kit's tile press: sinks to 0.97 under the pointer, 140 ms OutCubic.
+    scale: mouse.pressed ? 0.97 : 1
+    Behavior on scale {
+        NumberAnimation {
+            duration: 140
+            easing.type: Easing.OutCubic
+        }
+    }
+
     Accessible.role: Accessible.Button
     Accessible.name: event.title + ", " + Dates.hm(event.start)
 

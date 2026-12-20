@@ -1,4 +1,4 @@
-// The app's frame: the toolbar, the body 8 px under it (main column and right pane) and the status line at the foot.
+// The app's frame: the toolbar, the body 8 px under it (main column and right pane, 12 apart) and the status line at the foot.
 import QtQuick
 import qs.apps.calendar.view.toolbar
 import qs.ui
@@ -38,7 +38,7 @@ Reveal {
         MainColumn {
             id: main
 
-            width: body.width - pane.width - (pane.floating ? 0 : 8)
+            width: body.width - pane.width - (pane.floating ? 0 : 12)
             height: parent.height
             view: frame.view
             onConnectWanted: frame.connectWanted()

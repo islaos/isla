@@ -24,7 +24,8 @@ Flickable {
 
         x: 6
         y: 2
-        width: flick.width - 12
+        // 6 px left padding; the right keeps the scroll rail thumb clear.
+        width: flick.width - 18
         form: flick.form
     }
 

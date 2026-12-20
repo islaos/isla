@@ -15,12 +15,12 @@ Item {
 
     visible: head.host.account !== null && head.host.account.state === "ok"
     width: parent.width
-    height: stacked ? question.implicitHeight + 6 + chips.height : 34
+    height: stacked ? question.implicitHeight + 6 + chips.height : 36
 
     Text {
         id: question
 
-        y: head.stacked ? 0 : (34 - height) / 2
+        y: head.stacked ? 0 : (36 - height) / 2
         width: head.stacked ? parent.width - 34 : chips.x - 6
         text: head.host.ask ? "Going?" : "Your answer"
         elide: Text.ElideRight
@@ -34,7 +34,7 @@ Item {
         id: chips
 
         x: head.stacked ? 0 : (headMore.visible ? headMore.x - 6 : head.width) - width
-        y: head.stacked ? question.implicitHeight + 6 : 3
+        y: head.stacked ? question.implicitHeight + 6 : 0
         response: head.host.event.response
         pending: head.host.pending
         onAnswer: response => head.host.answer(response)
@@ -43,7 +43,7 @@ Item {
         id: headMore
 
         anchors.right: parent.right
-        y: 3
+        y: 4
         visible: !head.host.ask
         diameter: 28
         dim: true

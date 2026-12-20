@@ -42,13 +42,15 @@ function closePane(state) {
     }
 }
 
-// Esc: sheet, popover, search, pane, else false (the view closes).
+// Esc, one layer at a time, innermost first (the mock's calendar-keys.js):
+// sheet, popover, the form or accounts pane, the open event, search, else false (the view closes).
 function closeTop(state) {
-    if (state.closeSheet() || state.closePopover() || state.closeSearch(false))
+    if (state.closeSheet() || state.closePopover())
         return true;
-    if (state.pane !== "detail" || (state.mode !== "agenda" && state.selectedId !== "")) {
+    const detail = state.pane === "detail";
+    if (!detail || (state.mode !== "agenda" && state.selectedId !== "")) {
         state.closePane();
         return true;
     }
-    return false;
+    return state.closeSearch(false);
 }

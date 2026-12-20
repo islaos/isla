@@ -1,50 +1,25 @@
-pragma ComponentBehavior: Bound
-// The Yes / Maybe / No chips (28 px) of the RSVP bar; the chosen one is accent, No in danger.
+// The Going / Maybe / No answer of the RSVP bar: the kit's segmented control (the mock's SegmentedControl), the chosen answer raised on its thumb.
 import QtQuick
-import qs.apps.calendar.compose.kit
-import qs.apps.calendar.compose.kit.chip
-import "../../compose/glyphs.js" as G
+import qs.settings
 
-Row {
+Item {
     id: chips
 
     property string response
-    // A chip pressed while the answer is on its way.
+    // An answer pressed while it is on its way.
     property string pending
 
     signal answer(string response)
 
-    spacing: 4
+    width: seg.implicitWidth
+    height: seg.implicitHeight
 
-    Repeater {
-        model: [
-            {
-                "value": "accepted",
-                "text": "Yes",
-                "glyph": G.check
-            },
-            {
-                "value": "tentative",
-                "text": "Maybe",
-                "glyph": G.help
-            },
-            {
-                "value": "declined",
-                "text": "No",
-                "glyph": G.close
-            }
-        ]
+    Segmented {
+        id: seg
 
-        Chip {
-            required property var modelData
-
-            size: 28
-            pad: 10
-            text: modelData.text
-            glyph: modelData.glyph
-            on: (chips.pending || chips.response) === modelData.value
-            danger: modelData.value === "declined"
-            onClicked: chips.answer(modelData.value)
-        }
+        label: "Your answer"
+        current: chips.pending || chips.response
+        options: [["accepted", "Going"], ["tentative", "Maybe"], ["declined", "No"]]
+        onPicked: value => chips.answer(value)
     }
 }

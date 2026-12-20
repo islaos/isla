@@ -100,6 +100,7 @@ QtObject {
         a[Qt.Key_T] = () => view.goToday();
         a[Qt.Key_E] = () => view.edit();
         a[Qt.Key_Delete] = () => view.remove();
+        a[Qt.Key_Backspace] = () => view.remove();
         a[Qt.Key_J] = () => view.join();
         return a;
     }

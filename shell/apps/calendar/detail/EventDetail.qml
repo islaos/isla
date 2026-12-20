@@ -38,7 +38,10 @@ Item {
         DetailBody {
             id: column
 
-            width: flick.width - 2
+            // The mock's 6 px left padding; the right side keeps the 16 px
+            // scroll rail clear so nothing sits under its thumb.
+            x: 6
+            width: flick.width - 22
             host: detail
             onMoreRequested: anchor => more.open(anchor)
         }
@@ -58,7 +61,7 @@ Item {
 
         Item {
             width: parent.width
-            height: bar.implicitHeight + 11
+            height: bar.implicitHeight + 16
 
             Rectangle {
                 width: parent.width
@@ -68,7 +71,7 @@ Item {
             RsvpBar {
                 id: bar
 
-                y: 11
+                y: 8
                 width: parent.width
                 view: detail.view
                 event: detail.event

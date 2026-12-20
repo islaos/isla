@@ -14,13 +14,13 @@ Flow {
     property alias startField: startField
     property alias endField: endField
 
-    spacing: 8
+    spacing: 6
 
     Chip {
         id: dateChip
 
         size: 30
-        pad: 10
+        pad: 8
         glyph: G.calBlank
         tail: G.chevronDown
         text: Dates.dateShort(when.form.f.day)

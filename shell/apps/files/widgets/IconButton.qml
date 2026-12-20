@@ -34,7 +34,7 @@ Item {
         anchors.fill: parent
         radius: width / 2
         color: button.dropHot ? Theme.accent : (button.on ? Theme.fillHover : (button.hovered ? Theme.fill : "transparent"))
-        scale: mouse.pressed ? 0.9 : 1
+        scale: mouse.pressed ? 0.94 : 1
 
         Glyph {
             anchors.centerIn: parent
@@ -45,8 +45,8 @@ Item {
 
         Behavior on scale {
             NumberAnimation {
-                duration: 140
-                easing.type: Easing.OutBack
+                duration: 120
+                easing.type: Easing.OutCubic
             }
         }
     }

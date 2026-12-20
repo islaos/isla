@@ -41,7 +41,7 @@ import "library/search.js" as Search
 //   artist     arg open: hero, "Your most played", "Albums", "Singles and EPs".
 //   show       arg open: hero, then "Episodes".
 //   resume     arg null: up to 3 recently played contexts as rows for the
-//              player's ResumeRow.
+//              player's idle card.
 // `arg open` is a row's open target { kind, id, uri, title, image }.
 Scope {
     id: library

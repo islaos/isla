@@ -32,8 +32,8 @@ Flow {
         label: "Start"
         value: when.form.f.start
         onOpened: anchor => when.form.openTimes("start", anchor)
-        onClosed: when.form.closeTimes()
-        onEdited: when.form.timeEdited()
+        onClosed: when.form.menus.timePop.close()
+        onEdited: when.form.menus.timeEdited()
         onCommitted: hm => when.form.setStart(hm)
         onKeyPressed: event => when.form.handleKey(event)
     }
@@ -51,8 +51,8 @@ Flow {
         label: "End"
         value: when.form.f.end
         onOpened: anchor => when.form.openTimes("end", anchor)
-        onClosed: when.form.closeTimes()
-        onEdited: when.form.timeEdited()
+        onClosed: when.form.menus.timePop.close()
+        onEdited: when.form.menus.timeEdited()
         onCommitted: hm => when.form.set("end", hm)
         onKeyPressed: event => when.form.handleKey(event)
     }

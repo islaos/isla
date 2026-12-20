@@ -60,70 +60,9 @@ Column {
         renderType: Theme.textRendering
     }
 
-    // The backups that wait for the account.
-    Rectangle {
+    WaitingBackups {
         width: parent.width
-        height: waitList.implicitHeight + 12
-        visible: panel.waiting.length > 0
-        radius: 14
-        color: Theme.raised
-
-        Column {
-            id: waitList
-
-            x: 6
-            y: 6
-            width: parent.width - 12
-
-            Repeater {
-                model: panel.waiting
-
-                Item {
-                    id: line
-
-                    required property var modelData
-                    readonly property real last: modelData.status ? modelData.status.lastSuccess || 0 : 0
-
-                    width: waitList.width
-                    height: 28
-
-                    Glyph {
-                        id: glyph
-
-                        x: 8
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: FileIcons.kinds.folder
-                        size: 16
-                        color: FileIcons.tints.folder
-                    }
-                    Text {
-                        anchors.left: glyph.right
-                        anchors.leftMargin: 8
-                        anchors.right: lastText.left
-                        anchors.rightMargin: 8
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: Files.tilde(line.modelData.source)
-                        elide: Text.ElideMiddle
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(12)
-                        color: Theme.ink
-                        renderType: Theme.textRendering
-                    }
-                    Text {
-                        id: lastText
-
-                        anchors.right: parent.right
-                        anchors.rightMargin: 8
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: line.last > 0 ? "Last backup " + Files.formatDate(line.last) : "Not backed up yet"
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fs(12)
-                        color: Theme.inkFaint
-                        renderType: Theme.textRendering
-                    }
-                }
-            }
-        }
+        backups: panel.waiting
     }
 
     DeskButton {
@@ -135,7 +74,7 @@ Column {
         text: panel.signedOut ? "Reconnect" : "Try again"
         onClicked: {
             if (panel.signedOut)
-                panel.desk.overlays.openDriveReconnect(panel.folder.driveRemote);
+                panel.desk.overlays.drive.reconnect(panel.folder.driveRemote);
             else
                 panel.desk.history.refresh();
         }

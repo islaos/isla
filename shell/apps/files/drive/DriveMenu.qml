@@ -22,7 +22,7 @@ QtObject {
             return list.concat({
                 "text": "Connect Google account",
                 "glyph": FileIcons.google,
-                "action": () => root.desk.overlays.openDriveConnect()
+                "action": () => root.desk.overlays.drive.connect()
             });
         const one = entries.length === 1 && entries[0].dir ? entries[0] : null;
         const backup = one ? Files.drive.backupFor(one.path) : null;
@@ -32,7 +32,7 @@ QtObject {
             list.push({
                 "text": "Back up to Google Drive",
                 "glyph": FileIcons.backup,
-                "action": () => root.desk.overlays.openBackupSetup(one.path)
+                "action": () => root.desk.overlays.drive.setup(one.path)
             });
         list.push(copyItem(entries));
         return list;
@@ -46,12 +46,12 @@ QtObject {
                 "text": "Back up now",
                 "glyph": FileIcons.cloudUp,
                 "enabled": !backup.status || backup.status.state !== "running",
-                "action": () => root.desk.overlays.backUpNow(backup)
+                "action": () => root.desk.overlays.drive.backUpNow(backup)
             },
             {
                 "text": "Backup settings",
                 "glyph": FileIcons.backup,
-                "action": () => root.desk.overlays.openBackupSetup(backup)
+                "action": () => root.desk.overlays.drive.setup(backup)
             }
         ];
         if (backup.mode === "packed")
@@ -69,7 +69,7 @@ QtObject {
         list.push({
             "text": "Stop backing up",
             "glyph": FileIcons.cloudOff,
-            "action": () => root.desk.overlays.stopBackingUp(backup)
+            "action": () => root.desk.overlays.drive.stopBackingUp(backup)
         });
         return list;
     }
@@ -95,13 +95,13 @@ QtObject {
                         "glyph": FileIcons.gdrive,
                         "shortcut": place.total > 0 ? Files.formatSize(place.free) + " free" : "",
                         "enabled": place.state !== "signedOut",
-                        "action": () => root.desk.overlays.copyToDrive(paths, place.path)
+                        "action": () => root.desk.overlays.drive.copyTo(paths, place.path)
                     })), {
                 "separator": true
             }, {
                 "text": "Choose a folder in Drive",
                 "glyph": FileIcons.kinds.folder,
-                "action": () => root.desk.overlays.copyToDrive(paths, "")
+                "action": () => root.desk.overlays.drive.copyTo(paths, "")
             })
         };
     }

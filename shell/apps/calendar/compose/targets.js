@@ -70,6 +70,12 @@ function pickerRows(store, currentId, pick) {
     return rows;
 }
 
+// No overlap.
+var none = {
+    hit: false,
+    text: ""
+};
+
 // Other events overlapping [start, end): { hit: bool, text }. `skip` drops
 // the event being edited (and its series when it repeats).
 function conflict(store, start, end, skip) {

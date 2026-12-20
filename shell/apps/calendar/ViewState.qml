@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.system
 import "view/calendar-days.js" as Days
+import "compose/deleting.js" as Deleting
 
 // One per CalendarView, passed as `view` to every part (the contract in
 // docs/calendar.md). Parts read the properties and call the functions; the
@@ -23,6 +24,8 @@ QtObject {
     property string popoverAlign: "left"
     property string sheet: ""
     property var sheetData: null
+    // The event the right click menu is for.
+    property var menuEvent: null
     // The week's keyboard ring (the event under it) and the month's day cursor.
     property string cursorId: ""
     property bool cursorShown: false
@@ -45,7 +48,7 @@ QtObject {
         })
     readonly property var resultEvents: results.upcoming.concat(results.past).map(h => h.event)
     readonly property bool paneShown: {
-        if (CalendarStore.status === "signedOut" || pane === "")
+        if (CalendarStore.status === "signedOut" || pane === "" || pane === "quick")
             return false;
         if (pane !== "detail")
             return true;
@@ -56,6 +59,8 @@ QtObject {
     signal toastRequested(string text, string actionLabel, var action)
     signal revealed(string id)
     signal searchFocusRequested
+    // A right click on an event: where (in `item`) the menu opens.
+    signal menuRequested(var event, Item item, real x, real y)
     // The keyboard goes back to the view (a field is done with it).
     signal keysRequested
 
@@ -176,12 +181,9 @@ QtObject {
             });
     }
 
+    // Delete: see compose/deleting.js.
     function remove() {
-        const ev = selected;
-        if (ev && !ev.readOnly)
-            openSheet("delete", {
-                event: ev
-            });
+        Deleting.remove(state, CalendarStore);
     }
 
     function join() {

@@ -1,6 +1,7 @@
 // Base modal card over the Desk: dims behind, takes the keyboard, emits `dismissed`.
 import QtQuick
 import qs.services.state
+import qs.ui
 
 // A modal card over the Desk (properties, confirmations, conflicts): dims
 // what is behind, eats its clicks, and takes the keyboard while open. Esc
@@ -11,7 +12,11 @@ Item {
 
     property bool open: false
     property real cardWidth: 420
-    property real progress: open ? 1 : 0
+    // Spring-driven entry (the mock's Pop): 0 closed, 1 open, a little overshoot.
+    readonly property real progress: Math.max(0, Math.min(1, pop.value))
+    // Where the content pane starts (right of the sidebar): the scrim and
+    // the card sit on the pane, the sidebar stays lit and inert.
+    property real paneX: 0
     default property alias content: column.data
 
     // Esc or a click outside.
@@ -20,7 +25,7 @@ Item {
     signal accepted
 
     anchors.fill: parent
-    visible: progress > 0.01
+    visible: pop.value > 0.01 || open
     z: 50
 
     onOpenChanged: {
@@ -28,15 +33,29 @@ Item {
             scope.forceActiveFocus();
     }
 
-    Behavior on progress {
-        NumberAnimation {
-            duration: 160
-            easing.type: Easing.OutCubic
-        }
+    Spring {
+        id: pop
+
+        target: sheet.open ? 1 : 0
+        response: 0.3
+        dampingFraction: 0.8
+        epsilon: 0.002
+        window: sheet.Window.window
+    }
+
+    // The sidebar: lit, inert, and a click on it closes the dialog.
+    MouseArea {
+        width: sheet.paneX
+        height: parent.height
+        acceptedButtons: Qt.AllButtons
+        onClicked: sheet.dismissed()
+        onWheel: wheel => wheel.accepted = true
     }
 
     Rectangle {
-        anchors.fill: parent
+        x: sheet.paneX
+        width: sheet.width - sheet.paneX
+        height: parent.height
         color: Theme.scrim
         opacity: sheet.progress
 
@@ -51,13 +70,16 @@ Item {
     Rectangle {
         id: card
 
-        anchors.centerIn: parent
-        width: Math.min(sheet.cardWidth, sheet.width - 40)
+        // Centred across the pane, 120 from the top (the mock's Pop).
+        x: sheet.paneX + (sheet.width - sheet.paneX - width) / 2
+        y: Math.max(20, Math.min(120, (sheet.height - height) / 2))
+        width: Math.min(sheet.cardWidth, sheet.width - sheet.paneX - 40)
         height: Math.min(column.implicitHeight + 40, sheet.height - 40)
-        radius: 22
+        radius: 24
         color: Theme.overlay
         opacity: sheet.progress
-        scale: 0.96 + 0.04 * sheet.progress
+        transformOrigin: Item.Top
+        scale: 0.96 + 0.04 * pop.value
         clip: true
 
         MouseArea {

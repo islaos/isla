@@ -3,7 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.apps.calendar.compose.kit
 import "../../core/dates.js" as Dates
-import "../draft.js" as Draft
+import "../draft/draft.js" as Draft
+import "../draft/repeat.js" as Repeat
 import "../glyphs.js" as G
 
 Item {
@@ -15,6 +16,16 @@ Item {
     property alias timePop: timePop
     property alias reminderPop: reminderPop
     property alias repeatPop: repeatPop
+
+    Connections {
+        target: menus.form.view
+
+        function onDraftChanged() {
+            const d = menus.form.view.draft;
+            if (d && d.calendarId && d.calendarId !== menus.form.f.calendarId)
+                menus.form.set("calendarId", d.calendarId);
+        }
+    }
 
     // 15 min steps: from 06:00 for the start, after the start (with the length) for the end.
     function timeRows(which) {
@@ -37,16 +48,16 @@ Item {
     }
     function reminderRows() {
         return [-1, 5, 10, 30, 60, 1440].map(m => ({
-                    text: Draft.reminderLabel(m),
+                    text: Repeat.reminderLabel(m),
                     glyph: m < 0 ? G.bellOff : G.bell,
                     checked: f.reminder === m,
                     action: () => menus.form.set("reminder", m)
                 }));
     }
     function repeatRows() {
-        const kinds = ["none", "weekdays", "weekly"].concat(f.recurRules.length && Draft.recurKind(f.recurRules) === "custom" ? ["custom"] : []);
+        const kinds = ["none", "weekdays", "weekly"].concat(f.recurRules.length && Repeat.recurKind(f.recurRules) === "custom" ? ["custom"] : []);
         return kinds.map(k => ({
-                    text: Draft.recurText(Object.assign({}, f, {
+                    text: Repeat.recurText(Object.assign({}, f, {
                         recur: k
                     })) + (k === "weekdays" ? " (Mon to Fri)" : ""),
                     glyph: G.repeat,

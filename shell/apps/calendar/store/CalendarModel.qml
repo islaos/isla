@@ -3,8 +3,11 @@ import QtQuick
 import qs.services.demo
 import qs.services.state
 import "shape.js" as Shape
+import "shape-event.js" as ShapeEvent
 import "disguise.js" as Disguise
 import "queries.js" as Queries
+import "model/messages.js" as Messages
+import "model/rebuild.js" as Rebuild
 
 // Fed by `handle(message)` with the helper's events (PROTOCOL.md) and by
 // the replies the store routes here. `prefs` are Isla's choices
@@ -71,22 +74,7 @@ QtObject {
     }
 
     // The first account problem, else offline with the time of the data.
-    readonly property var notice: {
-        for (const a of connected)
-            if (a.state === "reauth" || a.state === "blocked" || a.state === "ics")
-                return {
-                    kind: a.state,
-                    account: a.label,
-                    accountId: a.id,
-                    at: a.syncedAt
-                };
-        return offline ? {
-            kind: "offline",
-            account: "",
-            accountId: "",
-            at: offlineSince > 0 ? new Date(offlineSince) : null
-        } : null;
-    }
+    readonly property var notice: Messages.notice(connected, offline, offlineSince)
 
     onPrefsChanged: changed()
     readonly property bool demo: Demo.active
@@ -133,40 +121,7 @@ QtObject {
     }
 
     function handle(m) {
-        switch (m.event) {
-        case "accountsChanged":
-            return setAccounts(m.accounts);
-        case "calendars":
-            return setCalendars(m.account, m.calendars);
-        case "snapshot":
-            // The `view` it changes comes next and rebuilds.
-            snapshots = Object.assign({}, snapshots, {
-                [m.account]: {
-                    from: m.from,
-                    to: m.to,
-                    events: m.events || []
-                }
-            });
-            return;
-        case "synced":
-            rawAccounts = rawAccounts.map(a => a.id === m.account ? Object.assign({}, a, {
-                        syncedAt: m.at
-                    }) : a);
-            synced(m.account);
-            return changed();
-        case "offline":
-            offline = true;
-            offlineSince = m.since || 0;
-            return;
-        case "online":
-            offline = false;
-            return;
-        case "invite":
-            return Qt.callLater(() => model.announce(m.invite));
-        default:
-            if (derived.handle(m))
-                changed();
-        }
+        return Messages.handle(model, m);
     }
 
     // An invite whose calendar is not known yet (right after a start)
@@ -183,17 +138,11 @@ QtObject {
     // calendar or account is unknown. In demo mode with the title the
     // list shows (Disguise.spread).
     function shapeOne(raw) {
-        const cal = calendars.find(c => c.id === raw.calendar && c.accountId === raw.account);
-        const acc = accounts.find(a => a.id === raw.account);
-        const e = cal && acc ? shape(raw, cal, acc) : null;
-        const shown = mask && e ? events.find(x => x.id === e.id) : null;
-        if (shown)
-            e.title = shown.title;
-        return e;
+        return Rebuild.shapeOne(model, raw);
     }
 
     function shape(raw, cal, acc) {
-        const e = Shape.event(raw, cal, acc);
+        const e = ShapeEvent.event(raw, cal, acc);
         return mask ? Disguise.event(e, mask) : e;
     }
 
@@ -214,44 +163,8 @@ QtObject {
         changed();
     }
 
-    // `complete`: the accounts known, and each connected one that syncs,
-    // or has a disk cache the helper sends on start whatever its state
-    // (`syncedAt`), with its snapshot and, when shown, its calendars.
-    function isComplete(accs) {
-        if (!helperReady || !accountsKnown || !accountsSet || (fake && !prefs.setUp))
-            return false;
-        const owing = accs.filter(a => a.connected && (a.state === "ok" || a.state === "ics" || a.syncedAt));
-        return owing.every(a => snapshots[a.id] && (a.hidden || rawCalendars[a.id] !== undefined));
-    }
-
     function rebuild() {
-        const p = {
-            connected: prefs.accounts || [],
-            hidden: prefs.hidden || [],
-            defaultId: prefs.defaultId || "",
-            labels: prefs.labels || {},
-            colors: prefs.colors || {},
-            shown: prefs.shown || {}
-        };
-        const real = Shape.accounts(rawAccounts, p);
-        const accs = demo ? Disguise.accounts(real) : real;
-        const cals = [];
-        for (const a of accs)
-            for (const c of rawCalendars[a.id] || []) {
-                const cal = Shape.calendar(c, a, p, hue => Theme.legibleTint(hue, 3));
-                cals.push(demo ? Disguise.calendar(cal, a) : cal);
-            }
-        mask = demo ? Disguise.mask(real, accs) : null;
-        accounts = accs;
-        calendars = cals;
-        shown = derived.shown(accs, cals);
-        complete = isComplete(accs);
-        events = derived.build(accs, cals, snapshots, shape, mask ? Disguise.spread : null);
-        revision++;
-        const held = waiting;
-        waiting = [];
-        for (const raw of held)
-            announce(raw);
+        Rebuild.run(model, hue => Theme.legibleTint(hue, 3));
     }
 
     // People to invite from one account's events (guests autocomplete);

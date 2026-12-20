@@ -14,12 +14,22 @@ Rectangle {
     property bool selected: false
     property bool cursor: false
 
-    readonly property bool split: lanes > 1
-    readonly property bool tiny: height < 30
-    // Title lines that fit; the start time only when 3 lines fit (the grid tells the hour).
-    readonly property int fit: Math.max(1, Math.floor((height - 6) / (split ? 13 : 14)))
-    readonly property bool showTime: fit >= 3 && !split
+    // A block under 110 px (a crowded lane, or the week squeezed by the
+    // open detail pane) gives its line to the title and drops the time.
+    readonly property bool narrow: width < 110
+    // Under 26 px high: one line, "09:30 Title".
+    readonly property bool oneLine: height < 26
+    // The time line from 36 px high (51 when narrow, so two title lines fit too).
+    readonly property bool showTime: height >= (narrow ? 51 : 36)
+    // Title lines that fit (15 px lines, 4 px padding, 14 for the time line).
+    readonly property int fit: Math.max(1, Math.floor((height - 8 - (showTime ? 14 : 0)) / 15))
     readonly property real focusTint: event.focus ? 0.14 : 0.28
+
+    Accessible.role: Accessible.Button
+    Accessible.name: event.title + ", " + Dates.hm(event.start)
+
+    // The app's view state, for the right click menu.
+    property var view: null
 
     signal clicked
 
@@ -27,26 +37,14 @@ Rectangle {
     clip: true
     z: selected || cursor ? 2 : 0
     opacity: event.end <= now && !selected ? 0.5 : 1
-    color: event.invite ? Theme.sheet : Theme.mix(Theme.sheet, Qt.color(event.color), selected ? 0.52 : mouse.containsMouse ? 0.38 : focusTint)
+    color: event.invite || (event.free && !selected) ? Theme.sheet : Theme.mix(Theme.sheet, Qt.color(event.color), selected ? 0.52 : mouse.containsMouse ? 0.38 : focusTint)
     border.width: event.invite ? 1.5 : selected ? 1.5 : cursor ? 2 : 0
     border.color: event.invite ? event.color : selected ? Theme.ink : Theme.accent
 
-    // Focus time: diagonal stripes of the calendar colour.
-    Canvas {
-        anchors.fill: parent
-        visible: block.event.focus && !block.selected && !block.event.invite
-        onPaint: {
-            const ctx = getContext("2d");
-            ctx.reset();
-            ctx.strokeStyle = "" + Theme.mix(Theme.sheet, Qt.color(block.event.color), 0.24);
-            ctx.lineWidth = 6;
-            for (let x = -height; x < width + height; x += 12) {
-                ctx.beginPath();
-                ctx.moveTo(x, height);
-                ctx.lineTo(x + height, 0);
-                ctx.stroke();
-            }
-        }
+    BlockPattern {
+        event: block.event
+        radius: block.radius
+        plain: !block.selected && !block.event.invite
     }
 
     Rectangle {
@@ -57,45 +55,49 @@ Rectangle {
     }
 
     Column {
-        x: block.split ? 6 : 7
-        y: block.tiny ? (block.height - titleText.height) / 2 : 3
-        width: block.width - x - (block.split ? 3 : 15)
-        spacing: 1
+        x: 9
+        y: block.oneLine ? (block.height - titleText.height) / 2 : 4
+        width: block.width - x - (mark.visible ? 15 : 4)
+        spacing: 0
 
         Text {
             id: titleText
 
             width: parent.width
-            text: block.split ? Dates.short(block.event.title) : block.event.title
-            wrapMode: block.split || block.tiny ? Text.NoWrap : Text.Wrap
-            maximumLineCount: block.split || block.tiny ? 1 : (block.showTime ? block.fit - 1 : block.fit)
+            text: block.oneLine && !block.narrow && !block.event.allDay ? Dates.hm(block.event.start) + " " + block.event.title : block.event.title
+            wrapMode: block.oneLine ? Text.NoWrap : Text.WrapAtWordBoundaryOrAnywhere
+            maximumLineCount: block.oneLine ? 1 : block.fit
             elide: Text.ElideRight
-            lineHeight: block.split ? 13 : 14
+            lineHeight: 15
             lineHeightMode: Text.FixedHeight
             font.family: Theme.font
-            font.pointSize: Theme.pt(block.split ? 10.5 : 11.5)
-            font.weight: Font.Bold
+            font.pixelSize: Theme.fs(12)
+            font.weight: Font.DemiBold
             font.strikeout: block.event.response === "declined"
             color: block.event.response === "declined" ? Theme.inkDim : Theme.ink
             renderType: Theme.textRendering
         }
         Text {
-            visible: block.showTime
+            width: parent.width
+            visible: block.showTime && !block.oneLine
             text: Dates.hm(block.event.start)
+            elide: Text.ElideRight
             font.family: Theme.font
-            font.pointSize: Theme.pt(10.5)
+            font.pixelSize: Theme.fs(11)
             color: Theme.inkDim
             renderType: Theme.textRendering
         }
     }
 
     AccountMark {
+        id: mark
+
         anchors.right: parent.right
         anchors.rightMargin: 3
         y: 3
         size: 10
         color: Theme.inkDim
-        visible: CalendarStore.connected.length >= 2 && !(block.split && block.width < 106)
+        visible: CalendarStore.connected.length >= 2 && !block.narrow && !block.oneLine
         event: block.event
     }
 
@@ -106,5 +108,11 @@ Rectangle {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: block.clicked()
+    }
+
+    EventMenuArea {
+        view: block.view
+        event: block.event
+        enabled: block.view !== null
     }
 }

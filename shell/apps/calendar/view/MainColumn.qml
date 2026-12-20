@@ -9,7 +9,6 @@ import qs.apps.calendar.view.month
 import qs.apps.calendar.view.search
 import qs.apps.calendar.view.week
 import qs.services.state
-import qs.services.system
 import "calendar-days.js" as Days
 import "kit/glyphs.js" as G
 
@@ -18,8 +17,10 @@ Item {
 
     required property var view
 
-    // "signedOut" | "loading" | "search" | the mode.
-    readonly property string kind: CalendarStore.status === "signedOut" ? "signedOut" : CalendarStore.status === "loading" ? "loading" : view.searching ? "search" : view.mode
+    // "signedOut" | "loading" | "search" | "empty" | the mode.
+    readonly property string kind: CalendarStore.status === "signedOut" ? "signedOut" : CalendarStore.status === "loading" ? "loading" : view.searching ? "search" : agendaEmpty ? "empty" : view.mode
+    // Nothing in the next 7 days from the day in view.
+    readonly property bool agendaEmpty: view.mode === "agenda" && CalendarStore.revision >= 0 && CalendarStore.eventsBetween(view.day, Days.addDays(view.day, 7)).length === 0
 
     // The loaded mode (untyped: each has its own handleKey).
     readonly property var mode: loader.item
@@ -40,6 +41,7 @@ Item {
         sourceComponent: ({
                 signedOut: signedOut,
                 loading: loading,
+                empty: empty,
                 search: search,
                 agenda: agenda,
                 week: week,
@@ -105,22 +107,13 @@ Item {
     Component {
         id: loading
 
-        Column {
-            Text {
-                height: 32
-                leftPadding: 10
-                verticalAlignment: Text.AlignVCenter
-                textFormat: Text.StyledText
-                text: "<b><font color=\"" + Theme.ink + "\">Today</font></b>&nbsp;" + Days.dayHead(Clock.now, Clock.now).rest
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(13)
-                color: Theme.inkDim
-                renderType: Theme.textRendering
-            }
-            Skeleton {
-                width: parent.width
-                rows: 8
-            }
+        AgendaLoading {}
+    }
+    Component {
+        id: empty
+
+        AgendaEmpty {
+            view: main.view
         }
     }
     Component {

@@ -5,6 +5,8 @@ import QtQuick
 import qs.apps.files
 import qs.services.state
 import qs.ui.scroll
+import qs.apps.files.browser.sidebar
+import "sidebar/places.js" as Places
 
 // The Desk's places column: Home and Recent, the user folders and the
 // bookmarks (GTK's; right click one to remove it), drives and mounts
@@ -24,66 +26,7 @@ Rectangle {
     readonly property real free: account ? account.free || 0 : desk.folder.free
     readonly property real total: account ? account.total || 0 : desk.folder.total
 
-    readonly property var groups: {
-        const top = [], folders = [], drives = [], accounts = [];
-        let trash = null;
-        for (const place of Files.places) {
-            if (place.kind === "home" || place.kind === "recent")
-                top.push(place);
-            else if (place.kind === "user" || place.kind === "bookmark")
-                folders.push(place);
-            else if (place.kind === "trash")
-                trash = place;
-            else if (place.kind === "cloud")
-                accounts.push(place);
-            else
-                drives.push(place);
-        }
-        if (trash)
-            drives.push(trash);
-        if (!accounts.length)
-            accounts.push({
-                "name": "Connect account",
-                "path": "",
-                "icon": "plus",
-                "kind": "connect",
-                "mounted": true
-            });
-        const list = [
-            {
-                "title": "",
-                "places": top
-            }
-        ];
-        if (folders.length)
-            list.push({
-                "title": "Folders",
-                "places": folders
-            });
-        if (drives.length)
-            list.push({
-                "title": "Drives",
-                "places": drives
-            });
-        if (!desk.pick.picking)
-            list.push({
-                "title": "Google Drive",
-                "places": accounts
-            });
-        list.push({
-            "title": "Devices",
-            "places": [
-                {
-                    "name": "Scanner",
-                    "path": "",
-                    "icon": "scanner",
-                    "kind": "scanner",
-                    "mounted": true
-                }
-            ]
-        });
-        return list;
-    }
+    readonly property var groups: Places.groups(Files.places, desk.pick.picking)
 
     // Where a place opens: a virtual folder, an account's root
     // (`drive:<remote>`), else its path; "" for the connect row.
@@ -101,7 +44,7 @@ Rectangle {
         if (place.kind === "scanner") {
             desk.openScanner();
         } else if (place.kind === "connect") {
-            desk.overlays.openDriveConnect();
+            desk.overlays.drive.connect();
         } else if ((place.kind === "drive" || place.kind === "mount") && !place.mounted) {
             Files.request("mount", {
                 "device": place.device
@@ -189,76 +132,16 @@ Rectangle {
         EdgeScroll {}
     }
 
-    Column {
+    UsageFoot {
         id: usage
 
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 18
-        spacing: 7
+        account: bar.account
+        free: bar.free
+        total: bar.total
         visible: bar.total > 0 && (bar.account !== null || !bar.desk.folder.isVirtual)
-
-        Text {
-            width: parent.width
-            text: Files.formatSize(bar.free) + " free of " + Files.formatSize(bar.total)
-            elide: Text.ElideRight
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(11)
-            color: Theme.inkFaint
-            renderType: Theme.textRendering
-        }
-        // Used space; on an account Drive's part, then Gmail and Photos'.
-        Rectangle {
-            width: parent.width
-            height: 4
-            radius: 2
-            color: Theme.fill
-            clip: true
-
-            Row {
-                height: parent.height
-
-                Rectangle {
-                    width: bar.total > 0 ? parent.parent.width * (bar.account ? (bar.account.used || 0) / bar.total : 1 - bar.free / bar.total) : 0
-                    height: parent.height
-                    radius: 2
-                    color: bar.account ? Theme.ink : Theme.inkDim
-                }
-                Rectangle {
-                    visible: bar.account !== null
-                    width: bar.account && bar.total > 0 ? parent.parent.width * (bar.account.other || 0) / bar.total : 0
-                    height: parent.height
-                    radius: 2
-                    color: Theme.inkFaint
-                }
-            }
-        }
-        Repeater {
-            model: bar.account ? [["Drive ", bar.account.used, Theme.ink], ["Gmail and Photos ", bar.account.other, Theme.inkFaint]] : []
-
-            Row {
-                id: legend
-
-                required property var modelData
-
-                spacing: 6
-
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 8
-                    height: 8
-                    radius: 2
-                    color: legend.modelData[2]
-                }
-                Text {
-                    text: legend.modelData[0] + Files.formatSize(legend.modelData[1] || 0)
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fs(11)
-                    color: Theme.inkFaint
-                    renderType: Theme.textRendering
-                }
-            }
-        }
     }
 }

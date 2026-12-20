@@ -25,7 +25,8 @@ Rectangle {
     Column {
         id: texts
 
-        x: 26
+        anchors.left: parent.left
+        anchors.leftMargin: 26
         anchors.right: where.left
         anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter

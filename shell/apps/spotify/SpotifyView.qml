@@ -124,8 +124,9 @@ Item {
 
     // The flying cover's rect in the presentation on screen.
     function coverAnchor() {
+        // Nothing playing: the idle state has no cover, as in the mock.
         if (mode === "player")
-            return { x: 20, y: 18, size: 72, r: 14 };
+            return Spotify.track === null && Spotify.stateKnown ? null : { x: 20, y: 18, size: 72, r: 14 };
         if (mode === "lyrics")
             return { x: 20, y: 12, size: 44, r: 9 };
         if (mode === "browse")

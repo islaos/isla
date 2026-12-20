@@ -4,7 +4,7 @@ import Quickshell
 import qs.apps.calendar
 import qs.apps.calendar.compose.kit
 import "../compose/glyphs.js" as G
-import "../compose/draft.js" as Draft
+import "../compose/draft/draft-out.js" as DraftOut
 
 PanePopover {
     id: popover
@@ -33,7 +33,7 @@ PanePopover {
             popover.event.readOnly ? null : {
                 "text": "Duplicate",
                 "glyph": G.copy,
-                "action": () => popover.view.compose("form", Draft.duplicate(popover.event))
+                "action": () => popover.view.compose("form", DraftOut.duplicate(popover.event))
             }
         ].filter(Boolean) : []
         onDone: popover.close()

@@ -7,8 +7,8 @@ import qs.apps.calendar.compose.kit
 import qs.apps.calendar.compose.sheets
 import qs.services.state
 import "../core/dates.js" as Dates
+import "deleting.js" as Deleting
 import "glyphs.js" as G
-import "targets.js" as Targets
 
 SheetCard {
     id: sheet
@@ -22,30 +22,12 @@ SheetCard {
     readonly property bool recurring: !!event && event.recurring
     property bool busy: false
 
-    // The event the selection moves to: the next one that day, else the last.
-    function nextAfter(ev) {
-        const day = CalendarStore.eventsOn(ev.start).filter(x => x.id !== ev.id);
-        const later = day.find(x => x.start >= ev.start);
-        return later || day[day.length - 1] || null;
-    }
     function confirm() {
         if (!event || busy)
             return;
         busy = true;
-        const view = sheet.view;
-        const ev = event;
-        const notify = notifyRow.visible && notifyRow.checked;
-        const next = nextAfter(ev);
-        CalendarStore.remove(ev.id, recurring ? scope.value : "instance", notify, (ok, result) => {
+        Deleting.run(view, CalendarStore, event, recurring ? scope.value : "instance", notifyRow.visible && notifyRow.checked, () => {
             sheet.busy = false;
-            if (!ok)
-                return;
-            view.closeSheet();
-            view.select(next ? next.id : "");
-            view.toast("Event deleted" + (notify ? " · guests notified" : ""), "Undo", () => CalendarStore.undo(result.undo, (done, back) => {
-                    if (done && back)
-                        Targets.selectWhenReady(CalendarStore, view, back.id);
-                }));
         });
     }
 

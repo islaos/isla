@@ -17,14 +17,18 @@ Item {
     id: strip
 
     readonly property bool available: Spotify.lyricStrip && line.available
+    // A song with no lyrics keeps the strip and says so, so the player does
+    // not jump between songs (the mock's "No lyrics keeps the strip").
+    readonly property bool missing: Spotify.lyricStrip && Spotify.track !== null && (Spotify.lyrics.state === "missing" || Spotify.lyrics.state === "unavailable")
+    readonly property bool placed: available || missing
     property real previewMs: -1
 
     signal openLyrics
 
     implicitWidth: 556
     implicitHeight: 32
-    visible: available
-    activeFocusOnTab: available
+    visible: placed
+    activeFocusOnTab: placed
     Accessible.role: Accessible.Button
     Accessible.name: "Open the lyrics"
 
@@ -55,6 +59,19 @@ Item {
         size: 15
         text: Icons.lyricsMicrophone
         color: Theme.inkFaint
+    }
+
+    Text {
+        x: 27
+        width: 556 - 27 - 27
+        anchors.verticalCenter: parent.verticalCenter
+        visible: strip.missing
+        text: "No lyrics for this song"
+        elide: Text.ElideRight
+        font.family: Theme.font
+        font.pixelSize: Theme.fs(15)
+        color: Theme.inkFaint
+        renderType: Theme.textRendering
     }
 
     LyricLine {

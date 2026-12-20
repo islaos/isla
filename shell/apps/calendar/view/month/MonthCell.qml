@@ -71,6 +71,7 @@ Rectangle {
 
                 width: column.width
                 event: modelData
+                view: cell.view
                 now: Clock.now
                 selected: cell.view.selectedId === modelData.id
                 onClicked: cell.view.select(modelData.id)

@@ -8,6 +8,7 @@ import qs.apps.files.cloud
 import qs.apps.files.drive
 import qs.apps.files.scan
 import qs.apps.files.search
+import qs.apps.files.widgets
 import qs.services.state
 import qs.ui
 
@@ -71,6 +72,14 @@ Item {
         active: IslaState.filesView === "grid"
         desk: content.desk
         bandEnabled: !content.desk.pick.picking || content.desk.pick.many
+    }
+
+    // Placeholders of the real layout while the first listing is read.
+    FolderSkeleton {
+        anchors.fill: parent
+        anchors.topMargin: strip.height
+        visible: content.listing && content.desk.folder.loading && content.desk.folder.entries.length === 0 && !Files.failed
+        grid: IslaState.filesView === "grid"
     }
 
     // A Drive folder that could not be listed: signed out, or offline.

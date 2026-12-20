@@ -116,7 +116,7 @@ function card(info, likedTotal, me) {
     };
 }
 
-// A player ResumeRow entry: the card plus its context kind.
+// A resume entry: the card plus its context kind.
 function resumeRow(info, likedTotal, me) {
     return Object.assign(card(info, likedTotal, me), { kind: info.kind });
 }

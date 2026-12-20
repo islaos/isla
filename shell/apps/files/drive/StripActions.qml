@@ -27,19 +27,19 @@ Row {
         text: "Reconnect"
         glyph: FileIcons.login
         primary: true
-        onClicked: actions.strip.desk.overlays.openDriveReconnect(actions.backup.remote)
+        onClicked: actions.strip.desk.overlays.drive.reconnect(actions.backup.remote)
     }
     DeskButton {
         visible: actions.local && actions.why === "tooManyDeletes"
         text: "Review"
         primary: true
-        onClicked: actions.strip.desk.overlays.backUpNow(actions.backup)
+        onClicked: actions.strip.desk.overlays.drive.backUpNow(actions.backup)
     }
     DeskButton {
         visible: actions.local && (actions.status.state === "done" || actions.why === "error")
         text: "Back up now"
         glyph: FileIcons.cloudUp
-        onClicked: actions.strip.desk.overlays.backUpNow(actions.backup)
+        onClicked: actions.strip.desk.overlays.drive.backUpNow(actions.backup)
     }
     // A packed backup has no folder in Drive: its versions open here.
     DeskButton {

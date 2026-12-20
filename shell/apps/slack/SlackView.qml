@@ -5,7 +5,7 @@ import qs.services.state
 
 // Slack inside the island, opened from IPC (toggleSlack, Super+A). Larger
 // than the WhatsApp view, since it is a work tool read for long stretches:
-// 1180x780 on a 1440p monitor, scaled with the monitor's logical height,
+// 1160x766 (1208x766 with the rail) on a 1440p monitor, scaled with the monitor's logical height,
 // and zoomed with Ctrl+= / Ctrl+- / Ctrl+0 (see WebAppView). Slack drops
 // the conversation under 960 CSS pixels with a side view open (measured on
 // the logged-in client); 1160 leaves room for a thread beside it.
@@ -25,7 +25,7 @@ WebAppView {
     app: Slack
     name: "slack"
     baseWidth: 1180
-    baseHeight: 780
+    baseHeight: 766
     minWidth: 860
     railWidth: hasRail ? iconSize + Math.round(14 * factor) : 0
 

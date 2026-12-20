@@ -1,4 +1,4 @@
-// Quick add's two-line sentence field (radius 18, 15 px): Enter submits, Shift+Enter breaks the line, Esc goes to the view.
+// Quick add's sentence field (48 high, radius 16, 15 px): Enter submits, Tab asks for more options, Esc goes to the view.
 import QtQuick
 import qs.services.state
 
@@ -11,9 +11,10 @@ Rectangle {
     readonly property alias field: edit
 
     signal submit
+    signal more
 
-    implicitHeight: 64
-    radius: 18
+    implicitHeight: 48
+    radius: 16
     color: Theme.fill
     border.width: edit.activeFocus ? 1.5 : 0
     border.color: Theme.accent
@@ -22,11 +23,11 @@ Rectangle {
         id: edit
 
         x: 14
-        y: 10
+        y: 13
         width: parent.width - 28
-        height: 44
+        height: 22
         clip: true
-        wrapMode: TextEdit.Wrap
+        wrapMode: TextEdit.NoWrap
         font.family: Theme.font
         font.pixelSize: Theme.fs(15)
         color: Theme.ink
@@ -35,9 +36,12 @@ Rectangle {
         renderType: Theme.textRendering
         Accessible.name: "New event, write it as you would say it"
         Keys.onPressed: event => {
-            if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !(event.modifiers & Qt.ShiftModifier)) {
+            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                 event.accepted = true;
                 box.submit();
+            } else if (event.key === Qt.Key_Tab && edit.text.trim() !== "") {
+                event.accepted = true;
+                box.more();
             }
         }
 
@@ -45,7 +49,7 @@ Rectangle {
             width: parent.width
             visible: edit.text === ""
             text: "Coffee with Joana Friday 9:30 for 30 min #personal with meet"
-            wrapMode: Text.Wrap
+            elide: Text.ElideRight
             font: edit.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

@@ -12,17 +12,24 @@ import qs.services.state
 // `previewMs` carries it (the lyric strip shows that moment's line);
 // nothing is sent until release. The scrubber follows Spotify's clock in
 // C++; the labels change once a second.
-Item {
+Shifted {
     id: position
 
     property var track: null
     property bool showKeys: false
+    property bool live: true
+    property real restingOpacity: 1
     readonly property real duration: track ? track.durationMs : 0
     readonly property real previewMs: seek.dragging ? seek.dragValue * duration : -1
     readonly property alias scrubber: seek
 
-    implicitWidth: 540
-    implicitHeight: 20
+    x: 20
+    width: 540
+    height: 20
+    delay: 110
+    fromScale: 0.98
+    opacity: progress * restingOpacity
+    enabled: shown && live
 
     component Time: Text {
         width: 40

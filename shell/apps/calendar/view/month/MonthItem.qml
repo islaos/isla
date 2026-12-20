@@ -1,5 +1,6 @@
 // One 15 px item in a month cell: an all-day tinted bar, or a dot, HH:MM and the title.
 import QtQuick
+import qs.apps.calendar.view.kit
 import qs.services.state
 import "../../core/dates.js" as Dates
 
@@ -11,6 +12,9 @@ Rectangle {
     property bool selected: false
 
     readonly property bool past: !event.allDay && event.end <= now
+
+    // The app's view state, for the right click menu.
+    property var view: null
 
     signal clicked
 
@@ -77,5 +81,11 @@ Rectangle {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: item.clicked()
+    }
+
+    EventMenuArea {
+        view: item.view
+        event: item.event
+        enabled: item.view !== null
     }
 }

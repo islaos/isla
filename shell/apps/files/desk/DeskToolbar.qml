@@ -1,9 +1,9 @@
-// The Desk's toolbar: back and forward, the path bar, search, list or grid, sort, hidden files, new folder, shelf.
+// The Desk's toolbar: back and forward, the path bar, search, list or grid, view options, new folder or Empty Trash, shelf; it shows only what can act.
 import QtQuick
 import qs.apps.files
 import qs.apps.files.browser
+import qs.apps.files.desk.toolbar
 import qs.apps.files.widgets
-import qs.services.demo
 import qs.services.state
 import qs.ui
 
@@ -15,6 +15,12 @@ Item {
     readonly property alias pathBar: pathBar
 
     height: 40
+
+    // Drive could not be listed (signed out or offline): nothing to arrange or make.
+    readonly property bool driveDown: desk.folder.driveError !== ""
+    // Nothing to arrange: an empty folder or a read error (not while the folder is being read or a search is up).
+    readonly property bool nothingToShow: desk.folder.entries.length === 0 && !desk.folder.loading && !desk.searching
+    readonly property bool hideView: driveDown || nothingToShow
 
     Row {
         id: history
@@ -54,102 +60,19 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 4
 
-        // A search field look-alike when there is room, else a button;
-        // both open the search panel.
-        Rectangle {
+        SearchPill {
             anchors.verticalCenter: parent.verticalCenter
-            visible: toolbar.width > 640
-            width: 180
-            height: 34
-            radius: 17
-            color: searchMouse.containsMouse ? Theme.fillHover : Theme.fill
-
-            Glyph {
-                id: searchGlyph
-
-                x: 12
-                anchors.verticalCenter: parent.verticalCenter
-                text: FileIcons.search
-                size: 16
-                color: Theme.inkDim
-            }
-            Text {
-                anchors.left: searchGlyph.right
-                anchors.leftMargin: 8
-                anchors.right: parent.right
-                anchors.rightMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Search in " + (toolbar.desk.folder.path === Files.home || toolbar.desk.folder.isVirtual ? "Home" : Files.baseName(toolbar.desk.folder.path))
-                elide: Text.ElideRight
-                font.family: Theme.font
-                font.pixelSize: Theme.fs(13)
-                color: Theme.inkFaint
-                renderType: Theme.textRendering
-                // Demo mode: the folder's name.
-                layer.enabled: toolbar.desk.folder.path !== Files.home && !toolbar.desk.folder.isVirtual && !Demo.reveals(toolbar.desk.folder.path)
-                layer.effect: DemoBlur {}
-            }
-            MouseArea {
-                id: searchMouse
-
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: toolbar.toggleSearch()
-            }
+            desk: toolbar.desk
+            wide: toolbar.width > 640
+            onActivated: toolbar.toggleSearch()
         }
-        IconButton {
-            visible: toolbar.width <= 640
-            glyph: FileIcons.search
-            label: "Search"
-            on: toolbar.desk.searching
-            onClicked: toolbar.toggleSearch()
-        }
-
-        // List or grid, as one segmented control.
-        Rectangle {
+        ViewControls {
             anchors.verticalCenter: parent.verticalCenter
-            width: 74
-            height: 36
-            radius: 18
-            color: Theme.fill
-
-            Row {
-                anchors.centerIn: parent
-                spacing: 2
-
-                IconButton {
-                    diameter: 32
-                    glyph: FileIcons.list
-                    label: "List"
-                    on: IslaState.filesView === "list"
-                    onClicked: IslaState.setFilesPref("filesView", "list")
-                }
-                IconButton {
-                    diameter: 32
-                    glyph: FileIcons.grid
-                    label: "Grid"
-                    on: IslaState.filesView === "grid"
-                    onClicked: IslaState.setFilesPref("filesView", "grid")
-                }
-            }
+            visible: !toolbar.hideView
+            desk: toolbar.desk
         }
         IconButton {
-            glyph: IslaState.filesSortDesc ? FileIcons.sortDown : FileIcons.sortUp
-            label: "Sort"
-            onClicked: {
-                const pos = mapToItem(toolbar.desk, 0, height + 4);
-                toolbar.desk.menus.openSortMenu(pos.x - 160, pos.y);
-            }
-        }
-        IconButton {
-            glyph: IslaState.filesHidden ? FileIcons.eye : FileIcons.eyeOff
-            label: "Hidden files"
-            on: IslaState.filesHidden
-            onClicked: IslaState.setFilesPref("filesHidden", !IslaState.filesHidden)
-        }
-        IconButton {
-            visible: !toolbar.desk.folder.isTrash && !toolbar.desk.pick.picking
+            visible: !toolbar.desk.folder.isTrash && !toolbar.driveDown && !toolbar.desk.pick.picking
             available: toolbar.desk.ops.canMakeFolder()
             glyph: FileIcons.newFolder
             label: "New folder"
@@ -157,15 +80,15 @@ Item {
         }
         DeskButton {
             anchors.verticalCenter: parent.verticalCenter
-            visible: toolbar.desk.folder.isTrash && !toolbar.desk.pick.picking
-            available: toolbar.desk.folder.entries.length > 0
+            visible: toolbar.desk.folder.isTrash && toolbar.desk.folder.entries.length > 0 && !toolbar.desk.pick.picking
             text: "Empty Trash"
             danger: true
             fontSize: 12
             onClicked: toolbar.desk.ops.emptyTrash()
         }
+        // The shelf shows while it holds something or is open (the item menu adds to it).
         IconButton {
-            visible: !toolbar.desk.pick.picking
+            visible: !toolbar.desk.pick.picking && (Files.shelf.length > 0 || toolbar.desk.shelfOpen)
             glyph: FileIcons.shelf
             label: "Shelf"
             on: toolbar.desk.shelfOpen

@@ -3,14 +3,15 @@ import QtQuick
 import qs.apps.spotify
 import qs.apps.spotify.lyrics
 import qs.apps.spotify.player.header
+import qs.apps.spotify.player.states
 import qs.services.state
 import qs.ui
 
 // The player presentation, 580 wide. Header text at (108, 16) next to the
 // view's flying cover (72 at 20, 18); the lyric strip 556 x 32 at (12, 104)
-// when it has a line to show; the position row at (20, 104 + strip) and the
+// when it has a line to show (or says there are no lyrics); the position row at (20, 104 + strip) and the
 // transport 552 x 52 at (14, 130 + strip). Height 200, 238 with the strip,
-// 212 with nothing playing (the ResumeRow replaces position and transport).
+// 212 with nothing playing (the IdleState replaces the header, position and transport).
 // A Free account shows the PremiumCard in the strip and position row's
 // place (238) with the transport and volume at 35%; offline dims the
 // position and transport to 40% (the header shows why, the strip lives on).
@@ -28,14 +29,14 @@ Item {
     readonly property bool premiumBlocked: !Spotify.premium && !idle && !connecting
     readonly property bool live: !connecting && !offline
     readonly property real restingOpacity: live ? 1 : 0.4
-    readonly property bool hasStrip: !idle && !connecting && !premiumBlocked && strip.available
+    readonly property bool hasStrip: !idle && !connecting && !premiumBlocked && strip.placed
     readonly property int stripShift: hasStrip || premiumBlocked ? 38 : 0
     readonly property alias header: header
     readonly property alias strip: strip
     readonly property alias position: position
-    readonly property alias shortcuts: shortcuts
-    readonly property alias transport: transport
-    readonly property alias volume: volume
+    readonly property alias shortcuts: row.shortcuts
+    readonly property alias transport: row.transport
+    readonly property alias volume: row.volume
 
     signal browse(string section)
     signal openLyrics
@@ -56,19 +57,8 @@ Item {
         });
     }
 
-    // Rows below the strip move with it, 300 ms OutCubic (instant under reduced motion).
-    component Shifted: Reveal {
-        Behavior on y {
-            enabled: !Theme.reducedMotion
-            NumberAnimation {
-                duration: 300
-                easing.type: Easing.OutCubic
-            }
-        }
-    }
-
     Reveal {
-        shown: card.shown
+        shown: card.shown && !card.idle
         delay: 60
         fromScale: 0.96
         x: 108
@@ -121,86 +111,37 @@ Item {
         }
     }
 
-    Shifted {
+    PositionRow {
+        id: position
+
         shown: card.shown && !card.idle && !card.premiumBlocked
-        delay: 110
-        fromScale: 0.98
-        x: 20
         y: 104 + card.stripShift
-        width: 540
-        height: 20
-        opacity: progress * card.restingOpacity
-        enabled: shown && card.live
-
-        PositionRow {
-            id: position
-
-            anchors.fill: parent
-            track: Spotify.track
-            showKeys: card.showKeys
-        }
+        live: card.live
+        restingOpacity: card.restingOpacity
+        track: Spotify.track
+        showKeys: card.showKeys
     }
 
-    Shifted {
+    TransportRow {
+        id: row
+
         shown: card.shown && !card.idle
         delay: 140
         fromScale: 0.97
         x: 14
         y: 130 + card.stripShift
-        width: 552
-        height: 52
-        opacity: progress * card.restingOpacity
-        enabled: shown && card.live
-
-        PlayerShortcuts {
-            id: shortcuts
-
-            anchors.verticalCenter: parent.verticalCenter
-            showKeys: card.showKeys
-            onBrowse: section => card.browse(section)
-            onOpenLyrics: card.openLyrics()
-        }
-
-        TransportControls {
-            id: transport
-
-            anchors.centerIn: parent
-            showKeys: card.showKeys
-            opacity: card.premiumBlocked ? 0.35 : 1
-            enabled: !card.premiumBlocked
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 200
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
-        VolumeControl {
-            id: volume
-
-            anchors.right: parent.right
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            showKeys: card.showKeys
-            opacity: card.premiumBlocked ? 0.35 : 1
-            enabled: !card.premiumBlocked
-        }
+        showKeys: card.showKeys
+        premiumBlocked: card.premiumBlocked
+        live: card.live
+        restingOpacity: card.restingOpacity
+        onBrowse: section => card.browse(section)
+        onOpenLyrics: card.openLyrics()
     }
 
-    Reveal {
+    IdleState {
         shown: card.shown && card.idle
-        delay: 110
-        fromScale: 0.98
-        x: 20
-        y: 104
-        width: 540
-        height: 102
-
-        ResumeRow {
-            anchors.fill: parent
-            shown: card.shown && card.idle
-        }
+        width: parent.width
+        height: parent.height
+        onSearch: card.browse("search")
     }
 }

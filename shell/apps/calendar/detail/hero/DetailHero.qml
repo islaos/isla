@@ -1,8 +1,7 @@
 pragma ComponentBehavior: Bound
-// The detail pane's hero: calendar chip (and Somente leitura), edit/delete/more, title, when line with the live pill, recurrence and invite lines, on the calendar colour's gradient.
+// The detail pane's hero: calendar chip (and Read only), edit/delete/more, title, when line with the live pill, recurrence and invite lines, on the calendar colour's gradient.
 import QtQuick
 import qs.apps.calendar
-import qs.apps.calendar.compose.kit
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -48,78 +47,13 @@ Rectangle {
         y: 9
         width: parent.width - 22
 
-        Item {
+        HeroActions {
             width: parent.width
-            height: 28
-
-            Row {
-                anchors.verticalCenter: parent.verticalCenter
-                width: parent.width - acts.width - 6
-                spacing: 6
-                clip: true
-
-                Chip {
-                    size: 26
-                    clickable: false
-                    face: Theme.mix(Theme.sheet, Qt.color(hero.event.color || Theme.accent), 0.12)
-                    glyph: hero.event.accountGlyph || ""
-                    glyphColor: Theme.inkDim
-                    dot: hero.event.color
-                    text: Copy.calLabel(hero.event)
-                }
-                Chip {
-                    visible: hero.readOnly
-                    size: 26
-                    clickable: false
-                    outline: true
-                    glyph: hero.ics ? G.rss : G.lock
-                    text: hero.ics ? "Read only (ICS)" : "Read only"
-                }
-            }
-            Row {
-                id: acts
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-
-                CircleButton {
-                    visible: !hero.readOnly
-                    diameter: 28
-                    dim: true
-                    glyph: G.pencil
-                    glyphSize: 15
-                    label: "Edit (E)"
-                    onClicked: hero.view.edit()
-                }
-                CircleButton {
-                    visible: !hero.readOnly
-                    diameter: 28
-                    dim: true
-                    glyph: G.trash
-                    glyphSize: 15
-                    label: "Delete (Del)"
-                    onClicked: hero.view.remove()
-                }
-                CircleButton {
-                    id: moreButton
-
-                    diameter: 28
-                    dim: true
-                    glyph: G.dots
-                    glyphSize: 15
-                    label: "More actions"
-                    onClicked: hero.more(moreButton)
-                }
-                CircleButton {
-                    visible: hero.view.mode !== "agenda" && !hero.view.searching
-                    diameter: 28
-                    dim: true
-                    glyph: G.close
-                    glyphSize: 15
-                    label: "Close (Esc)"
-                    onClicked: hero.view.closePane()
-                }
-            }
+            view: hero.view
+            event: hero.event
+            readOnly: hero.readOnly
+            ics: hero.ics
+            onMore: anchor => hero.more(anchor)
         }
         Text {
             topPadding: 8
@@ -140,7 +74,9 @@ Rectangle {
             spacing: 8
 
             Text {
+                width: Math.min(implicitWidth, parent.width)
                 height: 20
+                elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
                 text: Copy.when(hero.event, Clock.now)
                 font.family: Theme.font
@@ -166,40 +102,6 @@ Rectangle {
             glyph: G.email
             text: "Invite from " + Copy.host(hero.event) + ", no reply yet"
             accent: true
-        }
-    }
-
-    component HeroLine: Item {
-        id: line
-
-        property string glyph
-        property string text
-        property bool accent: false
-
-        width: lineRow.implicitWidth
-        height: visible ? 23 : 0
-
-        Row {
-            id: lineRow
-
-            y: 5
-            height: 18
-            spacing: 6
-
-            Glyph {
-                anchors.verticalCenter: parent.verticalCenter
-                text: line.glyph
-                size: 14
-                color: line.accent ? Theme.accent : Theme.inkFaint
-            }
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: line.text
-                font.family: Theme.font
-                font.pointSize: Theme.pt(12.5)
-                color: line.accent ? Theme.accent : Theme.inkFaint
-                renderType: Theme.textRendering
-            }
         }
     }
 }

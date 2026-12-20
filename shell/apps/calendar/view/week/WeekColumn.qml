@@ -42,6 +42,7 @@ Item {
             event: modelData.event
             lanes: modelData.lanes
             now: Clock.now
+            view: column.view
             selected: column.view.selectedId === modelData.event.id
             cursor: column.view.cursorShown && column.view.cursorId === modelData.event.id && !selected
             onClicked: column.view.select(modelData.event.id)

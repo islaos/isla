@@ -53,7 +53,7 @@ Item {
     }
 
     function backUpNow() {
-        desk.overlays.backUpNow(backup);
+        desk.overlays.drive.backUpNow(backup);
     }
 
     implicitHeight: look ? card.height + 8 : 0

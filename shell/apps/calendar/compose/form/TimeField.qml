@@ -1,7 +1,7 @@
 // A typeable time chip (30 high, 46 px input): "10:05", "9h30" or "14"; focus, Up or Down open the 15 min list, Enter or leaving commits, Esc reverts.
 import QtQuick
 import qs.services.state
-import "../draft.js" as Draft
+import "../draft/draft.js" as Draft
 
 Rectangle {
     id: field

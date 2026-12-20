@@ -103,6 +103,7 @@ Item {
 
                             width: group.width
                             event: modelData.event
+                            view: search.view
                             now: Clock.now
                             searchRow: true
                             titleHtml: html.title

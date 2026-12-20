@@ -55,7 +55,7 @@ export function SoundPage({ st, time, act, look, width = 396 }) {
     <div style={{ display: 'grid', gap: 12 }}>
       <Group label="Output" look={look(0)}>
         <DevicePick kind="output" list={outputs} current={st.sound.output} st={st} act={act} />
-        <SliderRow glyph={st.muted ? g.volumeOff : g.volumeHigh} label="Output volume" value={st.muted ? 0 : st.volume} onChange={act.volume} onMute={act.mute} muteLabel={st.muted ? 'Unmute' : 'Mute'} width={width} />
+        <SliderRow glyph={st.muted ? g.volumeOff : g.volumeHigh} label="Output volume" value={st.muted ? 0 : st.volume} onChange={act.volume} onMute={act.mute} muteLabel={st.muted ? 'Unmute' : 'Mute'} width={width - 16} />
       </Group>
       <Group label="Input" look={look(1)}>
         <DevicePick kind="input" list={inputs} current={st.sound.input} st={st} act={act} />
@@ -69,7 +69,7 @@ export function SoundPage({ st, time, act, look, width = 396 }) {
               <span style={{ flex: 1, fontSize: 14, fontWeight: 700 }}>{a.name}</span>
               <RouteChip app={a} st={st} />
             </div>
-            <SliderRow glyph={g.volumeMedium} label={`${a.name} volume`} value={a.volume} onChange={(v) => act.appVolume(a.id, v)} width={width} />
+            <SliderRow glyph={g.volumeMedium} label={`${a.name} volume`} value={a.volume} onChange={(v) => act.appVolume(a.id, v)} width={width - 16} />
           </div>
         )) : <GroupNote glyph={g.volumeOff}>Apps that play sound show here.</GroupNote>}
       </Group>

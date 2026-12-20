@@ -71,7 +71,7 @@ export function Sidebar({ history, time, st, act }) {
   const s = sideSpec;
   return (
     <nav aria-label="Settings pages" style={{ position: 'absolute', left: s.x, top: s.y, bottom: s.y, width: s.width, borderRadius: s.radius, background: 'var(--isla-raised)', overflow: 'hidden' }}>
-      <div ref={list} style={{ position: 'absolute', inset: 0, overflowY: 'auto', padding: s.pad, scrollbarWidth: 'none', maskImage: 'linear-gradient(to bottom, #000 calc(100% - 28px), transparent)' }}>
+      <div ref={list} style={{ position: 'absolute', inset: 0, overflowY: 'auto', padding: s.pad, maskImage: 'linear-gradient(to bottom, #000 calc(100% - 28px), transparent)' }}>
         <div style={{ position: 'sticky', top: 0, zIndex: 1, height: s.title, margin: `${-s.pad}px ${-s.pad}px 0`, padding: `${s.pad}px ${s.pad}px 0`, display: 'flex', alignItems: 'center', gap: 8, background: 'var(--isla-raised)' }}>
           {act.hosted ? null : <CircleButton glyph={g.close} label="Close Settings" size={32} variant="quiet" onPress={() => act.open('rest')} />}
           <h1 style={{ margin: 0, fontSize: 15, fontWeight: 700, paddingLeft: act.hosted ? 6 : 0 }}>Settings</h1>

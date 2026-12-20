@@ -24,7 +24,7 @@ export function FadeList({ height, label, role = 'listbox', onKeyDown, fade = fa
       tabIndex={-1}
       onScroll={measure}
       onKeyDown={onKeyDown}
-      style={{ height, overflowY: 'auto', overflowX: 'hidden', scrollbarWidth: 'none', maskImage: mask, WebkitMaskImage: mask, outline: 'none', ...style }}
+      style={{ height, overflowY: 'auto', overflowX: 'hidden', maskImage: mask, WebkitMaskImage: mask, outline: 'none', ...style }}
     >
       {children}
     </div>

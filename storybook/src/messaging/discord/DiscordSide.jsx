@@ -67,7 +67,7 @@ export function ChannelCard({ state: st, act, time }) {
         <span style={{ flex: 1, minWidth: 0, textAlign: 'left', fontSize: 16, fontWeight: 700, color: 'var(--isla-ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{serverName(st.server)}</span>
         <Glyph code={g.chevronDown} size={18} color="var(--isla-inkDim)" />
       </button>
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'thin', paddingTop: 2 }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingTop: 2 }}>
         {st.loading ? <Loading /> : <NavList label="Channels" caps groups={groups} folded={st.navFolded} selected={st.chat} onOpen={openOf(st, act)} onFold={fold} extra={extra} onMenu={act.menu ? (e, id) => act.menu(e, 'chat', id) : undefined} />}
       </div>
       {st.call?.kind === 'voice' ? <VoicePanel state={st} act={act} time={time} server={serverName(st.server)} /> : null}

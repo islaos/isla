@@ -91,7 +91,7 @@ export function Sidebar({ state: st, act, time }) {
         <span style={{ flex: 1, minWidth: 0, fontSize: 18, fontWeight: 700, color: 'var(--isla-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ws.name}</span>
         <CircleButton glyph={g.pencil} label="New message" size={34} onPress={act.switcher?.open} />
       </div>
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'thin' }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         {st.loading ? <Loading /> : (
           <>
             <div style={{ padding: '0 8px' }}>{quick.map((q) => <NavRow key={q.id} chat={q} onPress={act.tip ? () => act.tip(`${q.name} opens in the main view`, q.glyph) : undefined} />)}</div>

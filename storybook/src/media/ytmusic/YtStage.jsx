@@ -57,7 +57,7 @@ function Window({ history, time, state: st, act }) {
     <div style={{ position: 'absolute', left: 0, top: 0, width: ytSpec.width, height: ytSpec.height }}>
       <Guide state={st} on={act} />
       <TopBar state={st} on={act} />
-      <main aria-label={player ? 'Now playing' : 'YouTube Music'} style={{ position: 'absolute', left: c.x, top: c.y, width: c.w, height: c.h, overflow: player ? 'hidden' : 'auto', boxSizing: 'border-box', padding: player ? `0 ${c.padX}px` : `8px ${c.padX}px 24px`, scrollbarWidth: 'thin', maskImage: player ? undefined : 'linear-gradient(#000 calc(100% - 28px), transparent)' }}>
+      <main aria-label={player ? 'Now playing' : 'YouTube Music'} style={{ position: 'absolute', left: c.x, top: c.y, width: c.w, height: c.h, overflow: player ? 'hidden' : 'auto', boxSizing: 'border-box', padding: player ? `0 ${c.padX}px` : `8px ${c.padX}px 24px`, maskImage: player ? undefined : 'linear-gradient(#000 calc(100% - 28px), transparent)' }}>
         <div style={{ opacity: k, transform: `translateY(${(1 - k) * 8}px)` }}>
           <Body state={st} time={time} on={act} />
         </div>

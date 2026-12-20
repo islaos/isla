@@ -46,7 +46,7 @@ function PageLayer({ p, history, time, st, act }) {
         </div>
         <AlsoInControl p={p} act={act} />
       </header>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: a.contentY, bottom: 0, overflowY: 'auto', scrollbarWidth: 'thin', padding: `0 ${a.padX}px 24px`, boxSizing: 'border-box', maskImage: 'linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 24px), transparent)' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: a.contentY, bottom: 0, overflowY: 'auto', padding: `0 ${a.padX}px 24px`, boxSizing: 'border-box', maskImage: 'linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 24px), transparent)' }}>
         <div style={{ width: a.content, paddingTop: 12 }}>
           <Page st={st} time={time} act={act} look={look} width={a.content - 16} embedded />
         </div>

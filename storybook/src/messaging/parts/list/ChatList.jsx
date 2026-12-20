@@ -50,7 +50,7 @@ function Chip({ text, count, on, onPress }) {
 // fading (Telegram's folder tabs do the same).
 export function Chips({ chips, value, onPick, label = 'Filter chats' }) {
   return (
-    <div role="tablist" aria-label={label} style={{ display: 'flex', gap: 6, padding: '0 12px 8px 14px', flexWrap: 'nowrap', overflowX: 'auto', scrollbarWidth: 'none', maskImage: 'linear-gradient(to right, #000 calc(100% - 28px), transparent)' }}>
+    <div role="tablist" data-scrollbar="none" aria-label={label} style={{ display: 'flex', gap: 6, padding: '0 12px 8px 14px', flexWrap: 'nowrap', overflowX: 'auto', maskImage: 'linear-gradient(to right, #000 calc(100% - 28px), transparent)' }}>
       {chips.map((c) => (
         <Chip key={c.id} text={c.text} count={c.count} on={value === c.id} onPress={onPick ? () => onPick(c.id) : undefined} />
       ))}

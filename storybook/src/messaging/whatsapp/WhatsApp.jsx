@@ -45,7 +45,7 @@ function ListCard({ state: st, act }) {
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 22, background: 'var(--isla-raised)', overflow: 'hidden' }}>
       {tab === 'chats' ? <ListHead title="Chats" actions={[{ glyph: g.plus, label: 'New chat', onPress: act.switcher?.open }, { glyph: g.menu, label: 'Fold the list (Ctrl B)', onPress: act.fold }]} search={st.search} onSearch={act.search ?? null} /> : <ListHead title={tabHead[tab]} actions={[{ glyph: tab === 'calls' ? g.phone : g.camera, label: tab === 'calls' ? 'New call' : 'New status', onPress: act.switcher?.open }]} />}
       {tab === 'chats' ? <Chips chips={chips} value={st.filter} onPick={act.filter} /> : null}
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'thin' }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         {tab === 'chats' ? <Chats state={st} act={act} /> : tab === 'status' ? <StatusList state={st} act={act} /> : <CallsList state={st} act={act} />}
       </div>
       {st.statuses ? <TabBar value={tab} badges={{ chats: unread, status: fresh, calls: missed }} onPick={pick} /> : null}

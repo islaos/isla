@@ -20,7 +20,7 @@ function Brightness({ st, act, width }) {
         <span style={{ fontSize: 13, fontWeight: 700 }}>{m.name}</span>
         <span style={{ fontSize: 12, color: 'var(--isla-inkDim)' }}>{m.mode}</span>
       </div>
-      <SliderRow glyph={g.brightness} label={`${m.name} brightness`} value={st.display.levels[i]} onChange={(v) => act.level(i, v)} width={width} />
+      <SliderRow glyph={g.brightness} label={`${m.name} brightness`} value={st.display.levels[i]} onChange={(v) => act.level(i, v)} width={width - 16} />
     </div>
   ));
 }
@@ -53,10 +53,10 @@ export function DisplayPage({ st, act, look, embedded, width = 396 }) {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
       <Group label="Brightness, per monitor over DDC/CI" look={look(0)}>
-        <Brightness st={st} act={act} width={width} />
+        <Brightness st={st} act={act} width={width - 16} />
       </Group>
       <Group ring={st.tiles.night ? 'warningTint' : undefined} look={look(1)}>
-        <Night st={st} act={act} width={width} />
+        <Night st={st} act={act} width={width - 16} />
       </Group>
       <Group look={look(2)}>
         <Row title="Wallpaper and theme" glyph={g.palette} trailing={<Glyph code={g.chevronRight} size={16} color="var(--isla-inkFaint)" />} onPress={() => (embedded ? act.page('wallpaper') : act.cpage('wallpaper'))} />

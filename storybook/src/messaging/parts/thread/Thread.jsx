@@ -80,7 +80,7 @@ export function Thread({ list, flat = false, nameOf = (x) => x, group = false, r
     return q ? { who: q.from === 'me' ? 'You' : nameOf(q.from), text: q.text ?? 'Attachment' } : null;
   };
   return (
-    <div onPointerLeave={act.hover ? () => act.hover(null) : undefined} style={{ height: '100%', display: 'flex', flexDirection: 'column-reverse', overflowY: 'auto', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
+    <div onPointerLeave={act.hover ? () => act.hover(null) : undefined} style={{ height: '100%', display: 'flex', flexDirection: 'column-reverse', overflowY: 'auto', overflowX: 'hidden' }}>
       <div role="log" aria-label="Messages" onKeyDown={walk} style={{ display: 'flex', flexDirection: 'column', gap: flat ? 0 : bubbleSpec.gap, padding: flat ? '12px 0 10px' : '16px 22px 12px' }}>
         {shown.map((m, i) => {
           const prev = shown[i - 1];

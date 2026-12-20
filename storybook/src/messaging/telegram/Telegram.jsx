@@ -25,7 +25,7 @@ function ListCard({ state: st, act }) {
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 22, background: 'var(--isla-raised)', overflow: 'hidden' }}>
       <ListHead title="Chats" actions={[{ glyph: g.pencil, label: 'New message', onPress: act.switcher?.open }]} search={st.search} onSearch={act.search ?? null} placeholder="Search" />
       <Chips chips={chips} value={st.filter} onPick={act.filter} label="Folders" />
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'thin' }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         {st.loading ? <ListLoading /> : <ChatList chats={chats} selected={st.chat} typing={st.typing} typingText={(who) => `${who.split(' ')[0]} is typing…`} onOpen={act.openChat} onMenu={act.menu ? (e, id) => act.menu(e, 'chat', id) : undefined} />}
         {!st.loading && !chats.length ? <Note>{none}</Note> : null}
       </div>

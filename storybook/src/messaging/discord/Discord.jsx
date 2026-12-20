@@ -42,7 +42,7 @@ function Members() {
   const offline = discordMembers.filter((m) => m.presence === 'offline');
   const head = { margin: '14px 8px 4px', fontSize: 11.5, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase', color: 'var(--isla-inkDim)' };
   return (
-    <aside aria-label="Members" style={{ height: '100%', overflowY: 'auto', scrollbarWidth: 'thin', borderRadius: 22, background: 'var(--isla-raised)', padding: '0 8px' }}>
+    <aside aria-label="Members" style={{ height: '100%', overflowY: 'auto', borderRadius: 22, background: 'var(--isla-raised)', padding: '0 8px' }}>
       <h3 style={head}>Online, {online.length}</h3>
       <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>{online.map((m) => <Member key={m.name} m={m} />)}</ul>
       <h3 style={head}>Offline, {offline.length}</h3>

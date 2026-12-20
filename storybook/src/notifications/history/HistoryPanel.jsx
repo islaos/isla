@@ -92,7 +92,7 @@ export function HistoryPanel({ state: st, on = {} }) {
       {st.dnd ? <DndNote on={on} /> : null}
       {st.items.length ? (
         <>
-          <div style={{ flex: 1, minHeight: 0, overflow: 'auto', scrollbarWidth: 'none', margin: '0 -4px', padding: '0 4px', maskImage: height >= h.max ? 'linear-gradient(#000 calc(100% - 24px), transparent)' : undefined }}>
+          <div style={{ flex: 1, minHeight: 0, overflow: 'auto', margin: '0 -4px', padding: '0 4px', maskImage: height >= h.max ? 'linear-gradient(#000 calc(100% - 24px), transparent)' : undefined }}>
             <List st={st} on={on} />
           </div>
           <Foot st={st} on={on} />

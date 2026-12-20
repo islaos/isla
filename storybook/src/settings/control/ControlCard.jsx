@@ -22,6 +22,9 @@ function trailingOf(page, st, act) {
 }
 
 // One page: its head and its body, scrolling inside the card when taller.
+// The scroll bar's width (theme/scrollbar.css): the page's right padding gives it back, so the page keeps its laid-out width and the bar sits in the card's margin.
+const SCROLLBAR = 10;
+
 function PageLayer({ id, history, time, st, act, width }) {
   const on = (s) => s.view === 'control' && (s.cpage ?? 'front') === id;
   if (!alive(history, time, on)) return null;
@@ -36,7 +39,7 @@ function PageLayer({ id, history, time, st, act, width }) {
       <div style={{ position: 'absolute', left: cardSpec.padX, right: cardSpec.padX, top: cardSpec.pad }}>
         <ControlHead title={head.title} sub={head.sub} glyph={head.glyph} onBack={id === 'front' ? undefined : () => act.cpage('front')} trailing={trailingOf(id, st, act)} look={look(-2)} />
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: cardSpec.pad + cardSpec.head + cardSpec.gap, bottom: 0, overflowY: id === 'front' ? 'visible' : 'auto', padding: `0 ${cardSpec.padX}px ${cardSpec.gap}px`, boxSizing: 'border-box', scrollbarWidth: 'thin' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: cardSpec.pad + cardSpec.head + cardSpec.gap, bottom: 0, overflowY: id === 'front' ? 'visible' : 'auto', scrollbarGutter: id === 'front' ? undefined : 'stable', padding: `0 ${id === 'front' ? cardSpec.padX : cardSpec.padX - SCROLLBAR}px ${cardSpec.gap}px ${cardSpec.padX}px`, boxSizing: 'border-box' }}>
         <Page st={st} time={time} act={act} look={look} width={inner} />
       </div>
     </div>

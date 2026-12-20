@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { clock } from '../src/clock/clock.js';
 import { Timeline } from '../src/clock/Timeline.jsx';
 import { IslaTheme } from '../src/theme/IslaTheme.jsx';
+import '../src/theme/scrollbar.css';
 
 function Frame(Story, context) {
   const frozen = context.globals.islaTime;

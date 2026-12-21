@@ -42,8 +42,8 @@ jobs:
     # minutes on a cold runner.
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v5
-      - uses: cachix/install-nix-action@v31
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
       - name: Evaluate the flake
         run: nix flake check --no-build
       - name: Formatting (nixfmt)

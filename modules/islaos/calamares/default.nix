@@ -1,7 +1,7 @@
 # The graphical installer on the live ISO: nixpkgs' Calamares (kpmcore partitioning) with islaOS' config and branding, started from an "Install islaOS" launcher entry.
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
-  config = pkgs.callPackage ./package.nix { calamares = pkgs.calamares-nixos; };
+  calamaresConfig = pkgs.callPackage ./package.nix { calamares = pkgs.calamares-nixos; };
 
   # Calamares needs root; pkexec drops the session variables, so they are passed back in.
   # `-c` points it at islaOS' config, ahead of the nixos extensions the nixpkgs wrapper adds.
@@ -14,7 +14,7 @@ let
       XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
       WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
       QT_QPA_PLATFORM=wayland \
-      ${pkgs.calamares-nixos}/bin/calamares -c ${config}/etc/calamares
+      ${pkgs.calamares-nixos}/bin/calamares -c ${calamaresConfig}/etc/calamares
   '';
 
   entry = pkgs.makeDesktopItem {
@@ -43,6 +43,13 @@ in
         return polkit.Result.YES;
       }
     });
+  '';
+
+  # The live session opens the installer as it starts; closing it leaves the live desktop.
+  home-manager.users.${config.islaos.user}.wayland.windowManager.hyprland.extraConfig = ''
+    hl.on("hyprland.start", function()
+      hl.exec_cmd("install-islaos")
+    end)
   '';
 
   environment.systemPackages = [

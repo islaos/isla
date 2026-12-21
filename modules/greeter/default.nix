@@ -63,9 +63,11 @@ let
   };
 in
 {
-  options.islaos.greeter.enable = lib.mkEnableOption "Isla's login screen (greetd's greeter) in place of the autologin" // {
-    default = true;
-  };
+  options.islaos.greeter.enable =
+    lib.mkEnableOption "Isla's login screen (greetd's greeter) in place of the autologin"
+    // {
+      default = true;
+    };
 
   config = lib.mkIf cfg.enable {
     services.greetd = {

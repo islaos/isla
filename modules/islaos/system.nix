@@ -11,7 +11,9 @@ let
   # The keyboard layout the installer picked, for Hyprland as well as the
   # console (services.xserver.xkb is only the setting, no X server runs).
   hyprlandConfig =
-    builtins.replaceStrings [ ''kb_layout = "us"'' ] [ ''kb_layout = "${config.services.xserver.xkb.layout}"'' ]
+    builtins.replaceStrings
+      [ ''kb_layout = "us"'' ]
+      [ ''kb_layout = "${config.services.xserver.xkb.layout}"'' ]
       (builtins.readFile ./hyprland.lua);
 in
 {
@@ -109,6 +111,8 @@ in
       sharedModules = [ self.homeManagerModules.default ];
       users.${user} = {
         home.stateVersion = lib.mkDefault config.system.stateVersion;
+        # A first wallpaper in Isla's folder, so a new session is not black.
+        home.file."Pictures/wallpapers/islaos.png".source = ../greeter/backdrop.png;
         modules.isla = {
           enable = true;
           browser = {

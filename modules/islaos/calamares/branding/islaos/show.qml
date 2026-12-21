@@ -10,19 +10,24 @@ Presentation {
     component Card: Slide {
         property string head
         property string body
-        Rectangle { anchors.fill: parent; color: "#000000" }
-        Image {
-            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 70 }
-            source: "isla-mark.svg"; width: 96; height: 96; sourceSize: Qt.size(192, 192)
-        }
-        Text {
-            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 200 }
-            text: head; color: "#ffffff"; font { pixelSize: 28; bold: true }
-        }
-        Text {
-            anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 252 }
-            width: parent.width - 120; horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap; text: body; color: "#bfbfbf"; font.pixelSize: 16
+        Column {
+            anchors.centerIn: parent
+            width: parent.width - 120
+            spacing: 14
+            Image {
+                anchors.horizontalCenter: parent.horizontalCenter
+                source: "isla-mark.svg"; width: 72; height: 72; sourceSize: Qt.size(144, 144)
+            }
+            Item { width: 1; height: 10 }
+            Text {
+                width: parent.width; horizontalAlignment: Text.AlignHCenter
+                text: head; color: "#ffffff"; font { pixelSize: 26; bold: true }
+            }
+            Text {
+                width: parent.width; horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap; text: body; color: "#bfbfbf"; font.pixelSize: 15
+                lineHeight: 1.25
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// The stepper rail: Isla's raised surface, the current step on the selected fill with an accent disc.
+// The stepper rail, after the mock: steps in groups, an icon disc each, a selection that slides on a spring.
 import io.calamares.ui 1.0
 import io.calamares.core 1.0
 import QtQuick 2.15
@@ -7,6 +7,21 @@ Rectangle {
     id: rail
     color: "#000000"
     implicitWidth: 244; clip: true
+
+    readonly property int cur: ViewManager.currentStepIndex
+    readonly property string curName: labels[cur] !== undefined ? labels[cur] : ""
+    property var labels: []
+    function groupOf(n) {
+        if (n === "Welcome" || n === "Location" || n === "Keyboard") return "Setup"
+        if (n === "Partitions") return "Disk"
+        if (n === "Users") return "You"
+        return "Install"
+    }
+    function footer() {
+        if (cur >= steps.count - 1 && steps.count > 0) return qsTr("islaOS is installed on this disk.")
+        if (curName === "Install") return qsTr("Installing. Keep the computer on and plugged in.")
+        return qsTr("Nothing is written to your disk until you press Install.")
+    }
 
     Rectangle {
         anchors { fill: parent; margins: 12; rightMargin: 0 }
@@ -26,32 +41,50 @@ Rectangle {
             }
         }
 
+        Rectangle {
+            id: pick
+            property Item target: steps.itemAt(rail.cur)
+            x: 8; width: parent.width - 16; height: 36; radius: 10; color: "#16304c"
+            y: target ? col.y + target.y + target.head : 0
+            visible: target !== null && rail.cur < steps.count - 1
+            Behavior on y { SpringAnimation { spring: 4; damping: 0.4; epsilon: 0.5 } }
+        }
+
         Column {
-            x: 8; y: 60; width: parent.width - 16; spacing: 2
+            id: col
+            x: 8; y: 56; width: parent.width - 16
             Repeater {
+                id: steps
                 model: ViewManager
-                Rectangle {
-                    readonly property bool now: index === ViewManager.currentStepIndex
-                    readonly property bool done: index < ViewManager.currentStepIndex
-                    width: parent.width; height: 36; radius: 10
-                    color: now ? "#16304c" : "transparent"
+                Item {
+                    id: row
+                    readonly property bool now: index === rail.cur
+                    readonly property bool done: index < rail.cur
+                    readonly property bool first: index === 0 || rail.groupOf(display) !== rail.groupOf(rail.labels[index - 1])
+                    readonly property int head: first ? 26 : 0
+                    width: parent.width; height: head + 38
+                    Component.onCompleted: { var l = rail.labels.slice(); l[index] = display; rail.labels = l }
+                    Text {
+                        visible: row.first
+                        x: 6; y: 8
+                        text: rail.groupOf(display)
+                        color: "#757575"; font { pixelSize: 11; bold: true }
+                    }
                     Rectangle {
-                        x: 12; anchors.verticalCenter: parent.verticalCenter
-                        width: 20; height: 20; radius: 10
-                        color: done ? "#49a2fe" : "#1fffffff"
-                        border { width: now ? 2 : 0; color: "#49a2fe" }
-                        Text {
-                            anchors.centerIn: parent
-                            text: done ? "✓" : (index + 1)
-                            font.pixelSize: 11
-                            color: done ? "#000000" : (now ? "#49a2fe" : "#9b9b9b")
+                        x: 12; y: row.head + 9; width: 20; height: 20; radius: 10
+                        color: row.done ? "#49a2fe" : "#1fffffff"
+                        border { width: row.now ? 2 : 0; color: "#49a2fe" }
+                        Icon {
+                            anchors.centerIn: parent; width: 12; height: 12
+                            name: row.done ? "done" : display
+                            tint: row.done ? "#000000" : (row.now ? "#49a2fe" : "#757575")
                         }
                     }
                     Text {
-                        x: 44; anchors.verticalCenter: parent.verticalCenter
+                        x: 44; y: row.head; height: 38; verticalAlignment: Text.AlignVCenter
                         text: display
-                        color: now || done ? "#ffffff" : "#bfbfbf"
-                        font { pixelSize: 13; bold: now }
+                        color: row.now || row.done ? "#ffffff" : "#9b9b9b"
+                        font { pixelSize: 13; bold: row.now }
                     }
                 }
             }
@@ -60,7 +93,7 @@ Rectangle {
         Text {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16 }
             wrapMode: Text.WordWrap
-            text: qsTr("Nothing is written to your disk until you press Install.")
+            text: rail.footer()
             color: "#bfbfbf"; font.pixelSize: 12
         }
     }

@@ -29,6 +29,7 @@ stdenv.mkDerivation {
     ln -s ${calamares}/share/calamares/qml $out/etc/calamares/qml
 
     substituteInPlace $out/etc/calamares/settings.conf --replace-fail @out@ $out
+    substituteInPlace $out/share/calamares/branding/islaos/stylesheet.qss --replace-fail @out@ $out/etc/calamares
     substituteInPlace $out/etc/calamares/modules/locale.conf --replace-fail @glibcLocales@ ${glibcLocales}
     for f in main.py islaos_flake.py; do
       substituteInPlace $out/lib/calamares/modules/islaos/$f \

@@ -1,24 +1,83 @@
-/* Isla's dark tokens: sheet #000000, raised #1f1f1f, fill #ffffff1f, accent #49a2fe, ink #ffffff, inkDim #bfbfbf. */
+/* Isla's dark tokens: sheet #000000, raised #1f1f1f, chip #2b2b2b, selected #16304c, accent #49a2fe, ink #ffffff, inkDim #bfbfbf, inkFaint #9b9b9b.
+   @out@ is the installed config root (package.nix), where QSS url() needs an absolute path. */
 QWidget { background-color: #000000; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; }
+QFrame { border: none; }
 QLabel { background: transparent; }
-QLabel#welcomeText, QLabel#mainText { font-size: 15px; }
-QPushButton { background-color: #2b2b2b; color: #ffffff; border: none; border-radius: 20px; min-height: 40px; padding: 0 20px; }
+QLabel#welcomeText, QLabel#mainText { font-size: 15px; color: #bfbfbf; }
+QLabel:disabled { color: #7a7a7a; }
+
+/* Buttons: quiet chips; Next and Install are the accent pills in the navigation QML. */
+QPushButton { background-color: #2b2b2b; color: #ffffff; border: none; border-radius: 18px; min-height: 36px; padding: 0 18px; }
 QPushButton:hover { background-color: #363636; }
 QPushButton:pressed { background-color: #424242; }
-QPushButton:disabled { color: #7a7a7a; }
-QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit { background-color: #1f1f1f; color: #ffffff; border: 1px solid #3a3a3a; border-radius: 26px; min-height: 52px; padding: 0 16px; selection-background-color: #49a2fe; selection-color: #000000; }
-QTextEdit, QPlainTextEdit { border-radius: 16px; padding: 12px; min-height: 0; }
-QLineEdit:focus, QComboBox:focus { border: 2px solid #49a2fe; }
-QComboBox QAbstractItemView, QListView, QTreeView, QTableView { background-color: #1f1f1f; color: #ffffff; border: none; border-radius: 16px; selection-background-color: #16304c; selection-color: #ffffff; outline: 0; }
+QPushButton:focus { border: 2px solid #49a2fe; }
+QPushButton:disabled { color: #7a7a7a; background-color: #1a1a1a; }
+
+/* Fields: 40px pills on the raised surface, the accent ring on focus. */
+QLineEdit, QComboBox, QSpinBox { background-color: #1f1f1f; color: #ffffff; border: 2px solid transparent; border-radius: 20px; min-height: 36px; padding: 0 16px; selection-background-color: #49a2fe; selection-color: #000000; }
+QTextEdit, QPlainTextEdit { background-color: #1f1f1f; color: #ffffff; border: 2px solid transparent; border-radius: 16px; padding: 10px; selection-background-color: #49a2fe; selection-color: #000000; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QComboBox:on { border: 2px solid #49a2fe; }
+QLineEdit:disabled, QComboBox:disabled, QSpinBox:disabled { color: #7a7a7a; }
+
+/* The arrow lives inside the pill: a transparent 36px well at the right edge. */
+QComboBox { padding-right: 40px; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right; width: 36px; border: none; background: transparent; }
+QComboBox::down-arrow { image: url(@out@/branding/islaos/icons/chevron-down.svg); width: 16px; height: 16px; }
+QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; width: 28px; border: none; background: transparent; }
+QSpinBox::up-button { subcontrol-position: top right; }
+QSpinBox::down-button { subcontrol-position: bottom right; }
+QSpinBox::up-arrow { image: url(@out@/branding/islaos/icons/chevron-up.svg); width: 12px; height: 12px; }
+QSpinBox::down-arrow { image: url(@out@/branding/islaos/icons/chevron-down.svg); width: 12px; height: 12px; }
+
+/* Lists and popups: a raised surface with rounded rows on the selected fill. */
+QComboBox QAbstractItemView { background-color: #1f1f1f; color: #ffffff; border: 1px solid #2b2b2b; border-radius: 12px; padding: 4px; selection-background-color: #16304c; selection-color: #ffffff; outline: 0; }
+QListView, QTreeView, QTableView, QListWidget { background-color: #1f1f1f; color: #ffffff; border: none; border-radius: 16px; padding: 6px; selection-background-color: #16304c; selection-color: #ffffff; outline: 0; }
+QListView::item, QListWidget::item { min-height: 28px; padding: 0 10px; border-radius: 10px; }
+QListView::item:hover, QListWidget::item:hover, QTreeView::item:hover { background-color: rgba(255, 255, 255, 0.07); }
+QListView::item:selected, QListWidget::item:selected, QTreeView::item:selected, QComboBox QAbstractItemView::item:selected { background-color: #16304c; color: #ffffff; }
+QTreeView::item { min-height: 28px; border-radius: 10px; }
 QHeaderView::section { background-color: #1f1f1f; color: #bfbfbf; border: none; padding: 6px; }
+QAbstractItemView:disabled { color: #7a7a7a; }
+
 QCheckBox, QRadioButton { spacing: 10px; background: transparent; }
 QCheckBox::indicator, QRadioButton::indicator { width: 18px; height: 18px; border: 2px solid #7a7a7a; background: #000000; }
-QCheckBox::indicator { border-radius: 6px; }
-QRadioButton::indicator { border-radius: 10px; }
-QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: #49a2fe; border-color: #49a2fe; }
-QProgressBar { background-color: #1f1f1f; border: none; border-radius: 4px; max-height: 8px; text-align: center; color: transparent; }
+QCheckBox::indicator { border-radius: 7px; }
+QRadioButton::indicator { border-radius: 11px; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: #bfbfbf; }
+QCheckBox::indicator:checked { background-color: #49a2fe; border-color: #49a2fe; image: url(@out@/branding/islaos/icons/check.svg); }
+QRadioButton::indicator:checked { background-color: #49a2fe; border-color: #49a2fe; image: url(@out@/branding/islaos/icons/radio-dot.svg); }
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color: #3a3a3a; }
+
+/* The install bar: the accent fill is the one moving thing on the page. */
+QProgressBar { background-color: #1f1f1f; border: none; border-radius: 4px; min-height: 8px; max-height: 8px; text-align: center; color: transparent; }
 QProgressBar::chunk { background-color: #49a2fe; border-radius: 4px; }
-QScrollBar:vertical { background: transparent; width: 10px; }
-QScrollBar::handle:vertical { background: #3a3a3a; border-radius: 5px; min-height: 24px; }
-QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+
+QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
+QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
+QScrollBar::handle:vertical { background: #3a3a3a; border-radius: 5px; min-height: 28px; }
+QScrollBar::handle:horizontal { background: #3a3a3a; border-radius: 5px; min-width: 28px; }
+QScrollBar::handle:hover { background: #4d4d4d; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 QToolTip { background-color: #ffffff; color: #000000; border: none; padding: 4px 8px; }
+
+/* Keyboard: the painted preview ignores QSS and clashes with the dark page, so it collapses; the test field keeps room. */
+KeyBoardPreview { qproperty-maximumHeight: 0; qproperty-minimumHeight: 0; max-height: 0; min-height: 0; }
+KeyboardPage QLabel { padding-right: 12px; }
+KeyboardPage QListView { margin-bottom: 10px; }
+QLineEdit#LE_TestKeyboard { min-width: 240px; }
+
+/* Users: roomier rows, wider fields. */
+UsersPage QLineEdit { min-width: 320px; margin-bottom: 8px; }
+UsersPage QLabel { padding-top: 4px; color: #bfbfbf; }
+UsersPage QCheckBox { margin-top: 8px; }
+
+/* Summary: quiet scroll area, breathing room around each block. */
+QScrollArea { border: none; background: transparent; }
+SummaryPage QLabel { padding: 6px 8px; }
+
+/* Install: the log toggle is a ghost button, the slideshow has no frame. */
+QToolButton { background: transparent; color: #bfbfbf; border: none; border-radius: 14px; padding: 4px 12px; }
+QToolButton:hover { background-color: rgba(255, 255, 255, 0.07); color: #ffffff; }
+QQuickWidget, QQuickView { border: none; background: #000000; }
+QTextBrowser { background-color: #1f1f1f; color: #bfbfbf; border: none; border-radius: 16px; padding: 10px; }

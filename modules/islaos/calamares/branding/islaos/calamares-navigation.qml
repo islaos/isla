@@ -1,4 +1,4 @@
-// The bottom bar: Back as a quiet pill, Next as the accent pill, Cancel on the left.
+// The bottom bar: Cancel and Back as ghost buttons, Next and Install as the accent pill.
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
 import QtQuick 2.15
@@ -8,15 +8,30 @@ Rectangle {
     color: "#000000"
     implicitHeight: 68
 
-    component Pill: Rectangle {
+    component Pill: Item {
         id: pill
         property alias label: caption.text
         property bool primary: false
-        property bool enabledNow: true
+        property bool live: true
         signal pressed()
-        height: 40; width: Math.max(96, caption.implicitWidth + 40); radius: 20
-        opacity: enabledNow ? 1 : 0.4
-        color: primary ? "#49a2fe" : (area.containsMouse && enabledNow ? "#363636" : "#2b2b2b")
+        height: 40; width: Math.max(88, caption.implicitWidth + 40)
+        activeFocusOnTab: live
+        opacity: live ? 1 : 0.4
+        scale: area.pressed && live ? 0.97 : 1
+        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+        Keys.onReturnPressed: if (live) pressed()
+        Keys.onSpacePressed: if (live) pressed()
+        Rectangle {
+            anchors.fill: parent; radius: 20
+            color: primary ? (area.containsMouse && live ? "#6bb4ff" : "#49a2fe")
+                           : (area.containsMouse && live ? "#1fffffff" : "transparent")
+            Behavior on color { ColorAnimation { duration: 120 } }
+        }
+        Rectangle {
+            anchors { fill: parent; margins: -3 }
+            radius: 23; color: "transparent"; visible: pill.activeFocus
+            border { width: 2; color: "#49a2fe" }
+        }
         Text {
             id: caption
             anchors.centerIn: parent
@@ -26,32 +41,32 @@ Rectangle {
         MouseArea {
             id: area
             anchors.fill: parent; hoverEnabled: true
-            enabled: pill.enabledNow
+            enabled: pill.live
             onClicked: pill.pressed()
         }
     }
 
     Pill {
-        anchors { left: parent.left; leftMargin: 28; verticalCenter: parent.verticalCenter }
-        visible: ViewManager.quitVisible
+        anchors { left: parent.left; leftMargin: 24; verticalCenter: parent.verticalCenter }
+        visible: !!ViewManager.quitVisible
         label: ViewManager.quitLabel.replace("&", "")
-        enabledNow: ViewManager.quitEnabled
+        live: ViewManager.quitEnabled !== false
         onPressed: ViewManager.quit()
     }
     Row {
-        anchors { right: parent.right; rightMargin: 28; verticalCenter: parent.verticalCenter }
+        anchors { right: parent.right; rightMargin: 24; verticalCenter: parent.verticalCenter }
         spacing: 8
         Pill {
-            visible: ViewManager.backVisible
+            visible: ViewManager.backAndNextVisible === true
             label: ViewManager.backLabel.replace("&", "")
-            enabledNow: ViewManager.backEnabled
+            live: ViewManager.backEnabled !== false
             onPressed: ViewManager.back()
         }
         Pill {
-            visible: ViewManager.nextVisible
+            visible: ViewManager.backAndNextVisible === true
             primary: true
             label: ViewManager.nextLabel.replace("&", "")
-            enabledNow: ViewManager.nextEnabled
+            live: !!ViewManager.nextEnabled
             onPressed: ViewManager.next()
         }
     }

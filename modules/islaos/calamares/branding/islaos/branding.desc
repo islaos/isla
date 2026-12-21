@@ -3,7 +3,7 @@
 componentName:  islaos
 
 welcomeStyleCalamares:   false
-welcomeExpandingLogo:   true
+welcomeExpandingLogo:   false
 
 windowExpanding:    normal
 windowSize: 1000px,660px

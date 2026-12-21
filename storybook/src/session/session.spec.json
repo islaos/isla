@@ -1,0 +1,11 @@
+{
+  "desk": { "width": 1120, "height": 700 },
+  "card": { "width": 460, "radius": 40, "pad": 32, "gap": 16, "inSpring": { "response": 0.42, "dampingFraction": 0.84 }, "outMs": 550 },
+  "clock": { "digits": 96, "tracking": -0.035, "date": 15, "weather": 13, "dateTop": 8, "weatherTop": 16 },
+  "who": { "avatar": 36, "name": 15, "hint": 12 },
+  "field": { "height": 52, "radius": 26, "unlock": 40, "padLeft": 16, "padRight": 6, "ring": 2, "text": 14, "line": 20, "shakePx": [0, -10, 10, -8, 8, -4, 4, 0], "shakeMs": 420 },
+  "footer": { "button": [64, 52], "radius": 14, "glyph": 18, "label": 11, "chip": 28 },
+  "picker": { "row": 56, "gap": 4, "avatar": 36 },
+  "countdown": { "seconds": 10, "ring": 56 },
+  "timing": { "authS": 0.9, "fadeS": 0.2, "password": "isla" }
+}

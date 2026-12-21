@@ -13,6 +13,7 @@ in
   imports = [
     "${modulesPath}/installer/cd-dvd/installation-cd-base.nix"
     ./installer.nix
+    ./calamares
   ];
 
   system = {
@@ -52,5 +53,5 @@ in
   system.extraDependencies = lib.attrValues (lib.filterAttrs (_: i: i ? outPath) self.inputs);
 
   # The live session greets with a hint on the tty.
-  services.getty.helpLine = "islaOS live: the desktop is Isla; run `sudo islaos-install` to install.";
+  services.getty.helpLine = "islaOS live: the desktop is Isla; open Install islaOS from the launcher, or run `sudo islaos-install`.";
 }

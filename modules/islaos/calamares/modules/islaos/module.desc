@@ -1,0 +1,6 @@
+# The islaOS install job: writes the flake and runs nixos-install.
+---
+type:       "job"
+name:       "islaos"
+interface:  "python"
+script:     "main.py"

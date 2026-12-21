@@ -68,7 +68,8 @@ jobs:
           3. Verify:  sha256sum -c SHA256SUMS
           4. Write it to a USB stick (replace /dev/sdX, this erases it):
                sudo dd if=islaos-${TAG#v}-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress
-          5. Boot it (UEFI), then run: sudo islaos-install
+          5. Boot it (UEFI) and choose "Install islaOS" in the launcher. Text fallback:
+             sudo islaos-install
           EOF
           ls -l
       - name: Upload to the release

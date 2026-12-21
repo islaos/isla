@@ -1,0 +1,47 @@
+# islaOS' Calamares branding: Isla's dark tokens, the QML rail and navigation, the slideshow.
+---
+componentName:  islaos
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+
+windowExpanding:    normal
+windowSize: 1000px,660px
+windowPlacement: center
+
+sidebar: qml
+navigation: qml
+
+strings:
+    productName:         islaOS
+    shortProductName:    islaOS
+    version:
+    shortVersion:
+    versionedName:       islaOS
+    shortVersionedName:  islaOS
+    bootloaderEntryName: islaOS
+    productUrl:          https://islaos.org/
+    supportUrl:          https://islaos.org/
+    knownIssuesUrl:      https://islaos.org/
+    releaseNotesUrl:     https://islaos.org/
+    donateUrl:           https://islaos.org/
+
+images:
+    productIcon:         "isla-mark.svg"
+    productLogo:         "isla-mark.svg"
+    productWelcome:      "isla-wordmark.svg"
+
+# Isla's dark tokens (shell/services/theme): raised, selected, ink, accent.
+style:
+   SidebarBackground:        "#1f1f1f"
+   SidebarText:              "#ffffff"
+   SidebarTextCurrent:       "#ffffff"
+   SidebarBackgroundCurrent: "#16304c"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+uploadServer :
+    type :    "none"
+    url :     ""
+    sizeLimit : -1

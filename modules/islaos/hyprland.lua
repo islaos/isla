@@ -40,6 +40,9 @@ do
     hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
   end
 
+  -- The live installer (Calamares) is a window on the desktop, not a tile.
+  hl.window_rule({ match = { class = "^calamares$" }, float = true, center = true })
+
   -- Isla's palette writer's border colors, when it has written them.
   local colors = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/isla-colors.lua"
   local f = io.open(colors, "r")

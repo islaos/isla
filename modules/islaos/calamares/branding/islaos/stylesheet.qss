@@ -1,0 +1,24 @@
+/* Isla's dark tokens: sheet #000000, raised #1f1f1f, fill #ffffff1f, accent #49a2fe, ink #ffffff, inkDim #bfbfbf. */
+QWidget { background-color: #000000; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; }
+QLabel { background: transparent; }
+QLabel#welcomeText, QLabel#mainText { font-size: 15px; }
+QPushButton { background-color: #2b2b2b; color: #ffffff; border: none; border-radius: 20px; min-height: 40px; padding: 0 20px; }
+QPushButton:hover { background-color: #363636; }
+QPushButton:pressed { background-color: #424242; }
+QPushButton:disabled { color: #7a7a7a; }
+QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit { background-color: #1f1f1f; color: #ffffff; border: 1px solid #3a3a3a; border-radius: 26px; min-height: 52px; padding: 0 16px; selection-background-color: #49a2fe; selection-color: #000000; }
+QTextEdit, QPlainTextEdit { border-radius: 16px; padding: 12px; min-height: 0; }
+QLineEdit:focus, QComboBox:focus { border: 2px solid #49a2fe; }
+QComboBox QAbstractItemView, QListView, QTreeView, QTableView { background-color: #1f1f1f; color: #ffffff; border: none; border-radius: 16px; selection-background-color: #16304c; selection-color: #ffffff; outline: 0; }
+QHeaderView::section { background-color: #1f1f1f; color: #bfbfbf; border: none; padding: 6px; }
+QCheckBox, QRadioButton { spacing: 10px; background: transparent; }
+QCheckBox::indicator, QRadioButton::indicator { width: 18px; height: 18px; border: 2px solid #7a7a7a; background: #000000; }
+QCheckBox::indicator { border-radius: 6px; }
+QRadioButton::indicator { border-radius: 10px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked { background: #49a2fe; border-color: #49a2fe; }
+QProgressBar { background-color: #1f1f1f; border: none; border-radius: 4px; max-height: 8px; text-align: center; color: transparent; }
+QProgressBar::chunk { background-color: #49a2fe; border-radius: 4px; }
+QScrollBar:vertical { background: transparent; width: 10px; }
+QScrollBar::handle:vertical { background: #3a3a3a; border-radius: 5px; min-height: 24px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QToolTip { background-color: #ffffff; color: #000000; border: none; padding: 4px 8px; }

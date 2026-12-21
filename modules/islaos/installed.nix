@@ -5,12 +5,12 @@
   networking.hostName = lib.mkDefault "islaos";
   islaos.user = lib.mkDefault "isla";
 
-  # `islaos-install` labels the two partitions.
-  fileSystems."/" = {
+  # `islaos-install` labels the two partitions; Calamares' generated hardware-configuration.nix (by UUID) replaces these.
+  fileSystems."/" = lib.mkDefault {
     device = "/dev/disk/by-label/islaos";
     fsType = "ext4";
   };
-  fileSystems."/boot" = {
+  fileSystems."/boot" = lib.mkDefault {
     device = "/dev/disk/by-label/ESP";
     fsType = "vfat";
     options = [ "umask=0077" ];

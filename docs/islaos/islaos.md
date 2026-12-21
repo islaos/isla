@@ -7,7 +7,8 @@ VM to try the real interface on a development machine. The modules live in
 |File|What|
 |---|---|
 |`system.nix`|the shared system: Hyprland, greetd autologin, NetworkManager, PipeWire, Bluetooth, fonts, foot, Firefox, CUPS printing, and Home Manager with `modules.isla.enable`|
-|`live.nix`, `installer.nix`, `install.sh`|the ISO and the `islaos-install` command|
+|`live.nix`, `installer.nix`, `install.sh`|the ISO and the `islaos-install` command (the TUI installer, kept as the fallback)|
+|`calamares.nix`, `calamares/`|the graphical installer: nixpkgs' Calamares with islaOS' branding, module confs and `islaos` install job|
 |`installed.nix`|the installed-system template (`nixosConfigurations.islaos`)|
 |`vm.nix`, `vm-run.sh`, `vm-app.nix`|the VM and the `islaos-vm` command|
 |`hyprland.lua`|the base session config; Isla appends its own binds|
@@ -23,7 +24,7 @@ The Qt stack comes from the Isla binary cache (`docs/qt.md`): without the
 substituter and key configured, Nix would compile QtWebEngine for hours.
 If `--dry-run` lists `qtwebengine` as "will be built", stop and fix the cache.
 
-Measured: the ISO is 2.85 GiB (3064233984 bytes), built in about 7 min on top of a warm VM build (VM alone: 7 min 18 s cold). The ISO boots under UEFI (OVMF) to the Isla desktop in under 90 s.
+Measured with Calamares: the ISO is 2.84 GiB (3044507648 bytes, xz squashfs), under the 2 GiB-per-asset limit only after the release workflow splits it. The ISO boots under UEFI (OVMF) to the Isla desktop in under 90 s (measured before Calamares was added; not re-booted).
 
 ## The VM
 
@@ -46,8 +47,45 @@ used when present.
 ## The ISO and installing
 
 Write it to a USB stick (`dd`) or boot it in a VM (UEFI). It logs the live
-user `nixos` into Hyprland with Isla; Wi-Fi is in Isla's panel. To install
-(UEFI only), open a terminal (Super+Return):
+user `nixos` into Hyprland with Isla: that is "Try islaOS". Wi-Fi is in
+Isla's panel. To install (UEFI only), open the launcher and run **Install
+islaOS** (`install-islaos`), or use the terminal installer below.
+
+### The graphical installer (Calamares)
+
+`install-islaos` starts nixpkgs' `calamares-nixos` as root through `pkexec`
+(the live user is a wheel member and polkit allows it, as on nixpkgs'
+graphical ISOs), passing `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` through.
+On a machine that did not boot in UEFI mode it shows a notification and stops.
+Pages: Welcome (storage, RAM and internet requirements), Location (language
+and time zone), Keyboard, Partitions, Account, Summary, Installing, Finished.
+Calamares' own `partition` module (kpmcore) does the disk: erase, alongside,
+manual, swap and LUKS. Nothing is partitioned by islaOS code.
+
+`modules/islaos/calamares/` holds the whole customization and is built as the
+`islaos-calamares` package, which `install-islaos` passes to Calamares with `-c`:
+
+|Part|What|
+|---|---|
+|`config/settings.conf`|the sequence: welcome, locale, keyboard, partition, users, summary, then exec (UEFI guard, partition, mount, `islaos`, users, umount), finished|
+|`config/modules/*.conf`|module settings: ext4 and btrfs, a 1 GiB ESP, swap choices, no root password|
+|`branding/islaos/`|`branding.desc`, `stylesheet.qss` (Isla's dark tokens), the QML rail and navigation, the slideshow, the Isla mark and wordmark|
+|`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`)|
+
+The `islaos` job is the Calamares twin of `install.sh`: it copies Isla's flake
+to `<root>/etc/islaos/flake`, writes `/etc/nixos/flake.nix` (the same file
+`install.sh` writes, with `hardware-configuration.nix` added) and `local.nix`
+(host name, `islaos.user`, time zone, locale, keyboard), runs
+`nixos-generate-config` for the hardware and filesystems (by UUID, with any
+LUKS and btrfs settings), locks the flake and runs `nixos-install --flake`.
+`installed.nix` declares its labelled filesystems with `mkDefault`, so the
+generated ones win. The account password is set by Calamares' `users` job
+after the install. The ISO closure has no `qtwebengine` (Calamares' webview
+module is not built by nixpkgs' package).
+
+### The terminal installer
+
+Open a terminal (Super+Return):
 
 ```bash
 sudo islaos-install /dev/nvme0n1 --user alice --host mybox
@@ -89,7 +127,7 @@ time zone, language and keyboard layout and writes them to `local.nix`.
 Not included: Google Chrome (unfree, not cached), a printer settings page in Isla (printers are added at http://localhost:631), NVIDIA's driver (the image
 uses Mesa; on NVIDIA hardware add the driver in `local.nix`), any login
 (WhatsApp, Slack, Spotify, calendar and mail accounts are the user's to add),
-BIOS boot, disk encryption, a graphical installer, secure boot.
+BIOS boot, secure boot. Disk encryption exists only in the graphical installer's guided erase flow (untested).
 
 ## Install notes (tested)
 

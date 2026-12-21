@@ -131,3 +131,8 @@ reason = "the theme provider defines the --isla-* variables"
 path = "tools/ui/goldens"
 rules = ["loose-files"]
 reason = "golden screenshots: one PNG per state or story"
+
+[[exempt]]
+path = "modules/islaos/calamares/branding/islaos"
+rules = ["naming"]
+reason = "Calamares loads calamares-sidebar.qml, calamares-navigation.qml and the slideshow by fixed lower case names"

@@ -90,6 +90,13 @@ in
     i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
     console.useXkbConfig = true;
 
+    # The plain arrow, not Hyprland's own cursor: Hyprland and XWayland read
+    # XCURSOR_* (pam_env sets them for the session greetd starts).
+    environment.sessionVariables = {
+      XCURSOR_THEME = "Adwaita";
+      XCURSOR_SIZE = "24";
+    };
+
     fonts.packages = with pkgs; [
       inter
       noto-fonts
@@ -99,6 +106,7 @@ in
     ];
 
     environment.systemPackages = [
+      pkgs.adwaita-icon-theme
       pkgs.foot
       pkgs.git
       pkgs.grim

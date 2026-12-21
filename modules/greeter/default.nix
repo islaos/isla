@@ -58,6 +58,10 @@ let
       ISLA_GREETER_RUN = lib.getExe run;
       ISLA_GREETER_KB = config.services.xserver.xkb.layout;
       ISLA_GREETER_CACHE = cache;
+      # The plain arrow, not Hyprland's own cursor.
+      XCURSOR_THEME = "Adwaita";
+      XCURSOR_SIZE = "24";
+      XCURSOR_PATH = "${pkgs.adwaita-icon-theme}/share/icons";
     };
     text = builtins.readFile ./session.sh;
   };

@@ -34,6 +34,9 @@ let
       XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
       WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
       QT_QPA_PLATFORM=wayland \
+      XCURSOR_THEME="''${XCURSOR_THEME:-Adwaita}" \
+      XCURSOR_SIZE="''${XCURSOR_SIZE:-24}" \
+      XCURSOR_PATH="${pkgs.adwaita-icon-theme}/share/icons" \
       ${pkgs.calamares-nixos}/bin/calamares -c "$cfg"
   '';
 

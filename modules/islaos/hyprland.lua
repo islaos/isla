@@ -40,6 +40,12 @@ do
     hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
   end
 
+  -- The plain arrow (Adwaita, the system's XCURSOR_THEME) for Wayland
+  -- clients too, instead of Hyprland's own cursor.
+  hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl setcursor Adwaita 24")
+  end)
+
   -- The live installer (Calamares) is a window on the desktop, not a tile.
   hl.window_rule({ match = { class = "^calamares$" }, float = true, center = true })
 

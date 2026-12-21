@@ -141,3 +141,8 @@ reason = "golden screenshots: one PNG per state or story"
 path = "modules/islaos/calamares/branding/islaos"
 rules = ["naming"]
 reason = "Calamares loads calamares-sidebar.qml, calamares-navigation.qml and the slideshow by fixed lower case names"
+
+[[exempt]]
+path = "modules/islaos/calamares/branding/islaos"
+rules = ["qmllint"]
+reason = "Calamares branding QML is a template (double-brace marks for Isla's colors) that runs in Calamares' own QML host, not in Quickshell"

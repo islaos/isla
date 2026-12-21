@@ -1,5 +1,5 @@
 //@ pragma UseQApplication
-// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview, Features map), a recording found again and its region's corners, and the IPC handlers (IslaIpc, PowerIpc, DisplayIpc, SystemIpc, ThemeIpc, WallpaperIpc, NotificationsIpc, SettingsIpc, ToolsIpc, PolkitIpc, AnnotateIpc, CaptureIpc, ViewerIpc, YouTubeMusicIpc, WallhavenIpc, WorkshopIpc, RecorderIpc, NotesIpc, GuideIpc).
+// Isla's entrypoint: the per-monitor islands and their scrims, the helpers' starts, Keep awake's idle inhibitor, night light, the wallpaper layers, the lock screen's facts, the polkit dialog, the overlays (window switcher, workspace overview, Features map), a recording found again and its region's corners, and the IPC handlers (IslaIpc and ShellIpcs' targets), and on the live ISO the welcome and Install button (LiveShell).
 //
 // The WhatsApp view is a WebEngineView: Quickshell has to prepare
 // QtWebEngine before it creates the app (needs the patched build, see
@@ -57,6 +57,7 @@ import qs.glances.system
 import qs.guide
 import qs.overview
 import qs.glances.notes
+import qs.live
 import qs.pill
 import qs.polkit
 import qs.scrim
@@ -200,8 +201,6 @@ ShellRoot {
         delegate: GuideWindow {}
     }
 
-    GuideIpc {}
-
     // The polkit dialog (modules.isla.polkit.enable), centred on the
     // focused monitor over every monitor's scrim.
     LazyLoader {
@@ -214,7 +213,8 @@ ShellRoot {
         }
     }
 
-    PolkitIpc {}
+    // The live ISO session's welcome and Install button (only there).
+    LiveShell {}
 
     IslaIpc {
         windows: islands

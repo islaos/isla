@@ -5,7 +5,7 @@ import calamares.slideshow 1.0
 Presentation {
     id: show
 
-    Rectangle { anchors.fill: parent; z: -1; color: "#000000" }
+    Rectangle { anchors.fill: parent; z: -1; color: "{{sheet}}" }
 
     component Card: Slide {
         property string head
@@ -21,11 +21,11 @@ Presentation {
             Item { width: 1; height: 10 }
             Text {
                 width: parent.width; horizontalAlignment: Text.AlignHCenter
-                text: head; color: "#ffffff"; font { pixelSize: 26; bold: true }
+                text: head; color: "{{ink}}"; font { pixelSize: 26; bold: true }
             }
             Text {
                 width: parent.width; horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.WordWrap; text: body; color: "#bfbfbf"; font.pixelSize: 15
+                wrapMode: Text.WordWrap; text: body; color: "{{inkDim}}"; font.pixelSize: 15
                 lineHeight: 1.25
             }
         }

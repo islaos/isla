@@ -5,7 +5,7 @@ import QtQuick 2.15
 
 Rectangle {
     id: rail
-    color: "#000000"
+    color: "{{sheet}}"
     implicitWidth: 244; clip: true
 
     readonly property int cur: ViewManager.currentStepIndex
@@ -26,7 +26,7 @@ Rectangle {
     Rectangle {
         anchors { fill: parent; margins: 12; rightMargin: 0 }
         radius: 16
-        color: "#1f1f1f"
+        color: "{{raised}}"
 
         Row {
             x: 16; y: 14; spacing: 10
@@ -37,14 +37,14 @@ Rectangle {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Branding.string(Branding.ProductName)
-                color: "#ffffff"; font { pixelSize: 15; bold: true }
+                color: "{{ink}}"; font { pixelSize: 15; bold: true }
             }
         }
 
         Rectangle {
             id: pick
             property Item target: steps.itemAt(rail.cur)
-            x: 8; width: parent.width - 16; height: 36; radius: 10; color: "#16304c"
+            x: 8; width: parent.width - 16; height: 36; radius: 10; color: "{{selected}}"
             y: target ? col.y + target.y + target.head : 0
             visible: target !== null && rail.cur < steps.count - 1
             Behavior on y { SpringAnimation { spring: 4; damping: 0.4; epsilon: 0.5 } }
@@ -68,22 +68,22 @@ Rectangle {
                         visible: row.first
                         x: 6; y: 8
                         text: rail.groupOf(display)
-                        color: "#757575"; font { pixelSize: 11; bold: true }
+                        color: "{{disabled}}"; font { pixelSize: 11; bold: true }
                     }
                     Rectangle {
                         x: 12; y: row.head + 9; width: 20; height: 20; radius: 10
-                        color: row.done ? "#49a2fe" : "#1fffffff"
-                        border { width: row.now ? 2 : 0; color: "#49a2fe" }
+                        color: row.done ? "{{accent}}" : "{{ink12}}"
+                        border { width: row.now ? 2 : 0; color: "{{accent}}" }
                         Icon {
                             anchors.centerIn: parent; width: 12; height: 12
                             name: row.done ? "done" : display
-                            tint: row.done ? "#000000" : (row.now ? "#49a2fe" : "#757575")
+                            tint: row.done ? "{{inkOnAccent}}" : (row.now ? "{{accent}}" : "{{disabled}}")
                         }
                     }
                     Text {
                         x: 44; y: row.head; height: 38; verticalAlignment: Text.AlignVCenter
                         text: display
-                        color: row.now || row.done ? "#ffffff" : "#9b9b9b"
+                        color: row.now || row.done ? "{{ink}}" : "{{inkFaint}}"
                         font { pixelSize: 13; bold: row.now }
                     }
                 }
@@ -94,7 +94,7 @@ Rectangle {
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 16 }
             wrapMode: Text.WordWrap
             text: rail.footer()
-            color: "#bfbfbf"; font.pixelSize: 12
+            color: "{{inkDim}}"; font.pixelSize: 12
         }
     }
 }

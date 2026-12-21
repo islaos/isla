@@ -10,6 +10,7 @@
   util-linux,
   gnused,
   calamares,
+  python3,
 }:
 stdenv.mkDerivation {
   pname = "islaos-calamares";
@@ -23,13 +24,19 @@ stdenv.mkDerivation {
     cp config/settings.conf $out/etc/calamares/settings.conf
     cp -r config/modules $out/etc/calamares/modules
     cp -r modules $out/lib/calamares/modules
-    cp -r branding $out/share/calamares/branding
+    # The branding is a template of Isla's tokens: the dark defaults are rendered into
+    # the config, and install-islaos renders the user's current colors at launch.
+    mkdir -p $out/share/calamares/{branding,theme}
+    cp theme/*.py $out/share/calamares/theme/
+    cp -r branding/islaos $out/share/calamares/theme/islaos
     # `calamares -c DIR` reads everything from DIR: the branding and Calamares' own QML pages.
     ln -s $out/share/calamares/branding $out/etc/calamares/branding
     ln -s ${calamares}/share/calamares/qml $out/etc/calamares/qml
 
     substituteInPlace $out/etc/calamares/settings.conf --replace-fail @out@ $out
-    substituteInPlace $out/share/calamares/branding/islaos/stylesheet.qss --replace-fail @out@ $out/etc/calamares
+    # @out@ in the branding is the config root, where QSS url() needs an absolute path.
+    ${python3}/bin/python3 -I $out/share/calamares/theme/render.py \
+      $out/share/calamares/theme/islaos $out/share/calamares/branding/islaos --root $out/etc/calamares
     substituteInPlace $out/etc/calamares/modules/locale.conf --replace-fail @glibcLocales@ ${glibcLocales}
     for f in main.py islaos_flake.py; do
       substituteInPlace $out/lib/calamares/modules/islaos/$f \

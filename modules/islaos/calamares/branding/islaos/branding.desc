@@ -31,12 +31,12 @@ images:
     productLogo:         "isla-mark.svg"
     productWelcome:      "isla-wordmark.svg"
 
-# Isla's dark tokens (shell/services/theme): raised, selected, ink, accent.
+# Isla's tokens (shell/services/theme): raised, selected, ink, accent.
 style:
-   SidebarBackground:        "#1f1f1f"
-   SidebarText:              "#ffffff"
-   SidebarTextCurrent:       "#ffffff"
-   SidebarBackgroundCurrent: "#16304c"
+   SidebarBackground:        "{{raised}}"
+   SidebarText:              "{{ink}}"
+   SidebarTextCurrent:       "{{ink}}"
+   SidebarBackgroundCurrent: "{{selected}}"
 
 slideshow:               "show.qml"
 slideshowAPI: 2

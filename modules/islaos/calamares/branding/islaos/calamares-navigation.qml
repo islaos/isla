@@ -5,7 +5,7 @@ import QtQuick 2.15
 
 Rectangle {
     id: bar
-    color: "#000000"
+    color: "{{sheet}}"
     implicitHeight: 68
 
     component Pill: Item {
@@ -23,19 +23,19 @@ Rectangle {
         Keys.onSpacePressed: if (live) pressed()
         Rectangle {
             anchors.fill: parent; radius: 20
-            color: primary ? "#49a2fe"
-                           : (area.containsMouse && live ? "#1fffffff" : "transparent")
+            color: primary ? "{{accent}}"
+                           : (area.containsMouse && live ? "{{ink12}}" : "transparent")
             Behavior on color { ColorAnimation { duration: 120 } }
         }
         Rectangle {
             anchors { fill: parent; margins: -3 }
             radius: 23; color: "transparent"; visible: pill.activeFocus
-            border { width: 2; color: "#49a2fe" }
+            border { width: 2; color: "{{accent}}" }
         }
         Text {
             id: caption
             anchors.centerIn: parent
-            color: pill.primary ? "#000000" : "#ffffff"
+            color: pill.primary ? "{{inkOnAccent}}" : "{{ink}}"
             font { pixelSize: 14; bold: pill.primary }
         }
         MouseArea {

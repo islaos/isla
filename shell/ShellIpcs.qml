@@ -1,4 +1,4 @@
-// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes) and the recording's corner marks, grouped for shell.qml.
+// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes, guide, polkit) and the recording's corner marks, grouped for shell.qml.
 import QtQuick
 import Quickshell
 import qs.appearance
@@ -8,7 +8,9 @@ import qs.apps.ytmusic
 import qs.capture
 import qs.glances.notes
 import qs.glances.system
+import qs.services.guide
 import qs.notifications
+import qs.polkit
 import qs.services.annotate
 import qs.services.capture
 import qs.services.display
@@ -71,4 +73,10 @@ Scope {
 
     // The corners around a region being recorded.
     RecordMarks {}
+
+    // The Features map's IPC target.
+    GuideIpc {}
+
+    // The polkit dialog's IPC target.
+    PolkitIpc {}
 }

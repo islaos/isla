@@ -1,4 +1,4 @@
-# The lock's and the idle's scripts as packages: isla-lock-bake, isla-lock-session, isla-lock and isla-idle.
+# The lock's and the idle's scripts as packages: isla-lock-bake, isla-lock-session, isla-lock and isla-idle (a package of its own).
 # Called by ./default.nix with the module's arguments.
 {
   self,
@@ -11,7 +11,7 @@ let
   cfg = config.modules.isla;
   quickshell = self.packages.${pkgs.stdenv.hostPlatform.system}.quickshell-webengine;
   hyprland = config.wayland.windowManager.hyprland;
-  # hyprctl, for the lock's keyboard and hypridle's monitors off.
+  # hyprctl, for the lock's keyboard.
   hyprctl = lib.optional (hyprland.enable && hyprland.finalPackage != null) hyprland.finalPackage;
 
   # The lock's backdrop for one screen: its wallpaper blurred once.
@@ -68,17 +68,8 @@ let
     text = builtins.readFile ./isla-lock.sh;
   };
 
-  islaIdle = pkgs.writeShellApplication {
-    name = "isla-idle";
-    runtimeInputs = [
-      pkgs.hypridle
-      pkgs.jq
-      pkgs.systemd
-    ]
-    ++ hyprctl;
-    runtimeEnv.ISLA_LOCKER = lib.getExe islaLock;
-    text = builtins.readFile ./isla-idle.sh;
-  };
+  # isla-idle.service's daemon (packages/isla-idle): no Hyprland tools.
+  islaIdle = self.packages.${pkgs.stdenv.hostPlatform.system}.isla-idle;
 
   # The path unit's job when idle.json changes: a running isla-idle
   # restarts with the new settings; a failed one (for any reason) is reset

@@ -155,7 +155,7 @@ ShellRoot {
 
     // Keep awake (services/power/KeepAwake): an idle inhibitor on the
     // first island's window, which stays mapped, so it outlives the
-    // Control center; Hyprland and hypridle honour it.
+    // Control center; Hyprland and isla-idle honour it.
     IdleInhibitor {
         window: islands.instances.length > 0 ? islands.instances[0] : null
         enabled: KeepAwake.on

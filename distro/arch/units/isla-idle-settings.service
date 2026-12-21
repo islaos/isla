@@ -1,4 +1,4 @@
-# Restarts Isla idle for new settings: hypridle reads its config once.
+# Restarts Isla idle for new settings: isla-idle reads its settings once.
 [Unit]
 Description=Restart Isla idle for new settings
 StartLimitIntervalSec=0

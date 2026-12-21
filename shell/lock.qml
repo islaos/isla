@@ -5,7 +5,7 @@ pragma ComponentBehavior: Bound
 // Started as `qs -p <shell>/lock.qml` by its supervisor
 // (modules/lock/isla-lock-session.sh) in isla-lock.service, a user unit of
 // its own, never in the island's process or cgroup: a crash, restart or
-// switch of the island (its web views included) or of hypridle never
+// switch of the island (its web views included) or of isla-idle never
 // touches the lock, and a crash of the lock leaves the compositor locked
 // until the supervisor starts it again. No
 // QtWebEngine here; the same render loop and animation driver as the

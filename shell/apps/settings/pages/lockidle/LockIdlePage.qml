@@ -9,7 +9,7 @@ import qs.services.state
 import qs.settings
 
 // HANDOFF "Slice 14" and "Slice 15". Every choice goes to idle.json
-// (IdleSettings.set), which restarts hypridle with it (modules/lock). The
+// (IdleSettings.set), which restarts isla-idle with it (modules/lock). The
 // lock screen is a fixed design, so the section only says what it shows
 // and previews it: Preview locks for real (isla-lock, ISLA_LOCKER), which
 // a password ends. Shown only where modules.isla.lock runs (the sidebar's

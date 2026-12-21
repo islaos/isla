@@ -6,7 +6,7 @@
 # session` lists them), so a session action tested in the sandbox never
 # reaches the real machine. As in logind, LockSession and UnlockSession
 # (and LockSessions, UnlockSessions) emit the session's Lock and Unlock
-# signals, which a locker (hypridle) follows, and the locker reports the
+# signals, which a locker (isla-idle) follows, and the locker reports the
 # lock through the session's SetLockedHint. GetSession takes the session's
 # id or the caller's ("", "self", "auto": the sandbox's one session), and
 # the paths session/auto and session/self (loginctl's) act on it. The
@@ -69,7 +69,7 @@ def load(mock, parameters):
             ("LockSessions", "", "", lambda _self: emit_on_session(SESSION_ID, "Lock")),
             ("UnlockSessions", "", "", lambda _self: emit_on_session(SESSION_ID, "Unlock")),
         ]
-        # systemctl and hypridle call these first (flags 0), the plain
+        # systemctl calls these first (flags 0), the plain
         # forms only on an old logind.
         + [(name + "WithFlags", "t", "", "") for name in SLEEPS],
     )

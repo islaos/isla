@@ -3,7 +3,7 @@
 #
 # Started only through isla-lock.service (modules/lock/default.nix), so the
 # lock lives in a cgroup of its own and never dies with the unit that asked
-# for it (hypridle, the island); the sandbox, which has no user manager,
+# for it (isla-idle, the island); the sandbox, which has no user manager,
 # runs it directly (tools/lock/sandbox-lock.sh). One at a time: the flock
 # below, held for its whole life, which isla-lock and the island's Suspend
 # probe to tell a live lock.

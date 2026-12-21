@@ -1,9 +1,9 @@
 # Isla's lock screen and idle behind `modules.isla.lock.enable` (on by
 # default): isla-lock.service (../../shell/lock.qml in a Quickshell process
 # of its own, under ./isla-lock-session.sh, which starts it again if it
-# dies while locked), `isla-lock` (./isla-lock.sh) that starts it, hypridle
-# as isla-idle (./isla-idle.sh: lock on logind's Lock and before sleep,
-# Lock after and Turn off monitors after from Isla's idle.json), the
+# dies while locked), `isla-lock` (./isla-lock.sh) that starts it, the idle
+# daemon isla-idle (packages/isla-idle: lock on logind's Lock and before
+# sleep, Lock after and Turn off monitors after from Isla's idle.json), the
 # lock's backdrops baked ahead (./lock-bake.sh), Super+L, the island's
 # Lock and Suspend going through isla-lock (ISLA_LOCKER), and Hyprland's
 # misc:allow_session_lock_restore.
@@ -47,7 +47,7 @@ in
 {
   options.modules.isla.lock.enable =
     lib.mkEnableOption ''
-      Isla's lock screen (isla-lock) and idle (hypridle): Super+L, lock on
+      Isla's lock screen (isla-lock) and idle (isla-idle): Super+L, lock on
       sleep and after idle, Turn off monitors after idle. Needs the NixOS
       module's modules.isla.lock.enable (on by default too) for its PAM
       service. Off, the host brings its own locker

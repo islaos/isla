@@ -244,7 +244,7 @@ only its PSK, and an activation takes 0.8 s, then fails as NetworkManager
 does (the device FAILED with reason NO_SECRETS, which Quickshell turns into
 `connectionFailed(NoSecrets)`); BlueZ pairs as bluetoothd does (below); a
 power profile hold switches the profile; Suspend, PowerOff and Reboot (and
-their `*WithFlags` forms, which systemctl and hypridle call first) only
+their `*WithFlags` forms, which systemctl calls first) only
 log the call, and `fake session` lists them with the Lock*, Unlock* and
 Terminate* calls and the session's own Lock, Unlock, Terminate and
 SetLockedHint (as `Session.Lock`, ...). As in logind, `LockSession` and
@@ -830,12 +830,12 @@ the results without running the tools, for shots and `frame-rate.sh`.
 The lock screen is its own Quickshell process (`shell/lock.qml`) under a
 supervisor (`modules/lock/isla-lock-session.sh`) that starts it again if
 it dies while locked. On a desk it runs as `isla-lock.service`, a user
-unit of its own, so the island or hypridle stopping never takes it down.
+unit of its own, so the island or isla-idle stopping never takes it down.
 The sandbox has no user manager: `tools/lock/sandbox-lock.sh` runs the
 same supervisor directly, detached in its own session, after the same
 shared flock check `isla-lock` makes. Use it as the island's
 `ISLA_LOCKER` (its Lock and Suspend), its `ISLA_LOCK_BAKE` (the
-backdrops, `bake`), hypridle's `lock_cmd`, and for the lock's dev IPC.
+backdrops, `bake`), isla-idle's lock, and for the lock's dev IPC.
 `$S restart` restarts the island only and leaves the lock screen alone.
 
 Its PAM config lives in `$DIR/pam`, never `/etc/pam.d`: `pam_exec` runs
@@ -860,8 +860,8 @@ $S type isla-test; $S key Return                    # unlocks: exit 10, the supe
 $L pam twice; $L pam locked; $L pam error           # a second prompt; a lockout; PAM fails
 $L pam ok; $L pam delay 2                           # works again; "Unlocking" for 2 s
 $L ipc media "Vento Sul" "Os Vagalumes" true        # a fake player for shots
-$L idle 20 10                                       # hypridle: lock after 20 s, monitors off after 10 s
-$S run loginctl lock-session                        # the fake's Lock signal: hypridle runs the lock
+$L idle 20 10                                       # isla-idle: lock after 20 s, monitors off after 10 s
+$S run loginctl lock-session                        # the fake's Lock signal: isla-idle runs the lock
 $S fake session sleep on; $S fake session sleep off # PrepareForSleep: the lock's clock turns at once
 $S fake session                                     # Session.SetLockedHint true, then false
 $S run env ISLA_LOCK_CONFIG_TEST=$PWD/broken.qml $PWD/tools/lock/sandbox-lock.sh   # the watchdog

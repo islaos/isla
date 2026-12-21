@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# The lock screen in isla-sandbox: the sandbox's isla-lock (this checkout's shell/lock.qml under modules/lock/isla-lock-session.sh), its fake PAM stacks, the backdrop baker, hypridle with test timeouts, and the lock's dev IPC.
+# The lock screen in isla-sandbox: the sandbox's isla-lock (this checkout's shell/lock.qml under modules/lock/isla-lock-session.sh), its fake PAM stacks, the backdrop baker, isla-idle with test timeouts, and the lock's dev IPC.
 #
 # Runs with the sandbox's environment (`isla-sandbox run`, or as the
 # island's ISLA_LOCKER and ISLA_LOCK_BAKE: start the sandbox with
 # `ISLA_LOCKER=$PWD/tools/lock/sandbox-lock.sh "ISLA_LOCK_BAKE=$PWD/tools/lock/sandbox-lock.sh bake" ISLA_DEV=1`):
-#   sandbox-lock.sh [lock]          isla-lock, as hypridle and the island run it
+#   sandbox-lock.sh [lock]          isla-lock, as isla-idle and the island run it
 #                                   (ISLA_LOCK_CONFIG_TEST: another entrypoint
 #                                   than shell/lock.qml, for the watchdog)
 #   sandbox-lock.sh ipc FN [ARG...] the lock's dev IPC (isladevlock: state,
@@ -16,7 +16,7 @@
 #                                   in a lockout), error (PAM itself fails)
 #   sandbox-lock.sh pam delay S     PAM takes S seconds to answer
 #   sandbox-lock.sh bake SCREEN PATH W H   the backdrop baker (isla-lock-bake)
-#   sandbox-lock.sh idle LOCK OFF   hypridle (isla-idle) with Lock after LOCK s
+#   sandbox-lock.sh idle LOCK OFF   isla-idle with Lock after LOCK s
 #                                   and Turn off monitors after OFF s (0: never)
 # The sandbox has no user manager, so where the module starts
 # isla-lock.service this starts the supervisor itself, detached in its own
@@ -121,11 +121,9 @@ bake)
 idle)
   mkdir -p "$XDG_STATE_HOME/isla"
   printf '{"lockAfter": %d, "monitorsOffAfter": %d}\n' "${2:?lock after s}" "${3:?monitors off after s}" >"$XDG_STATE_HOME/isla/idle.json"
-  hypridle=$(nix build --no-link --print-out-paths --inputs-from "$root" nixpkgs#hypridle)/bin
-  jq=$(nix build --no-link --print-out-paths --inputs-from "$root" nixpkgs#jq.bin)/bin
-  PATH=$hypridle:$jq:$PATH ISLA_LOCKER=$here/sandbox-lock.sh setsid bash "$root/modules/lock/isla-idle.sh" \
-    >>"$sandbox/hypridle.log" 2>&1 </dev/null &
-  echo "hypridle: $sandbox/hypridle.log"
+  idle=$(nix build --no-link --print-out-paths "$root#isla-idle")/bin
+  ISLA_LOCKER=$here/sandbox-lock.sh setsid "$idle/isla-idle" >>"$sandbox/isla-idle.log" 2>&1 </dev/null &
+  echo "isla-idle: $sandbox/isla-idle.log"
   ;;
 *)
   sed -n '6,21p' "${BASH_SOURCE[0]}" >&2

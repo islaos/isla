@@ -12,7 +12,7 @@
 }:
 {
   services = {
-    # The lock, in a unit of its own: whatever asks for it (hypridle,
+    # The lock, in a unit of its own: whatever asks for it (isla-idle,
     # the island, Super+L) only starts this unit, so stopping,
     # restarting or switching them never takes a lock down with their
     # cgroup. Static: started on demand, never at login. A switch
@@ -50,13 +50,14 @@
     # sleep.
     isla-idle = {
       Unit = {
-        Description = "Isla idle: lock and monitors off (hypridle)";
+        Description = "Isla idle: lock and monitors off";
         PartOf = [ target ];
         After = [ target ];
         StartLimitIntervalSec = 0;
       };
       Service = {
         ExecStart = lib.getExe islaIdle;
+        Environment = [ "ISLA_LOCKER=${lib.getExe islaLock}" ];
         Restart = "always";
         RestartSec = 1;
       };
@@ -76,7 +77,7 @@
     };
   };
 
-  # hypridle reads its config once: a change to idle.json (the Settings
+  # isla-idle reads idle.json once: a change to idle.json (the Settings
   # app) restarts it with the new values; a lock running then stays.
   paths.isla-idle-settings = {
     Unit.Description = "Isla idle settings (idle.json)";

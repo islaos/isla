@@ -8,7 +8,7 @@ import "../../services/power/power.js" as Words
 
 // HANDOFF "Slice 4": the `coffee` row (accent while on), "No lock and no
 // monitors off for 52 more minutes", or while off "Off: the screen locks
-// after 10 min idle" (hypridle's Lock after, IdleSettings; just "Off"
+// after 10 min idle" (isla-idle's Lock after, IdleSettings; just "Off"
 // while another locker locks or it is Never), the
 // switch; on, a "For" row with the durations. The time left
 // ticks only while the page shows it (AwakeLeft). Keyboard: the switch,

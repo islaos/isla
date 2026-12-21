@@ -99,9 +99,9 @@ Singleton {
         }
     }
 
-    // With Apps can keep the screen awake off, hypridle ignores Wayland's
-    // inhibitors, this island's included (isla-idle): Keep awake then also
-    // holds a systemd idle inhibitor, which hypridle still honours. It dies
+    // With Apps can keep the screen awake off, isla-idle ignores Wayland's
+    // inhibitors, this island's included: Keep awake then also
+    // holds a systemd idle inhibitor, which isla-idle still honours. It dies
     // with the island: setpriv's parent death signal, on both processes.
     Process {
         running: root.on && !!Quickshell.env("ISLA_LOCKER") && !IdleSettings.appsKeepAwake

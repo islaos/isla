@@ -31,7 +31,7 @@ Singleton {
     readonly property bool locked: IslaSystem.locked
     readonly property bool powerSaver: Power.mode === "power-saver"
     // Isla's own Turn off monitors, until the first input after it.
-    // hypridle's monitors off is not mirrored here: it follows D-Bus
+    // isla-idle's monitors off is not mirrored here: it follows D-Bus
     // ScreenSaver inhibits too, which Quickshell's IdleMonitor does not
     // see. A monitor really off sends no frame callbacks, so Qt unexposes
     // the wallpaper's window and ShaderClock stops by itself.

@@ -39,7 +39,7 @@ build() {
       -D ISLA_WALLPAPER_PROTO="$srcdir/isla/packages/isla-wallpaper-player/proto"
     cmake --build "$mod-build"
   done
-  for mod in isla-files isla-calendar isla-mail isla-paseo isla-system; do
+  for mod in isla-files isla-calendar isla-mail isla-paseo isla-system isla-idle; do
     (cd "isla/packages/$mod" && CARGO_TARGET_DIR="$srcdir/$mod-target" cargo build --release --locked)
   done
 }
@@ -56,7 +56,7 @@ package_isla-quickshell() {
 
 package_isla() {
   pkgdesc='A Dynamic Island style shell for Hyprland, written in Quickshell QML'
-  depends=(isla-quickshell hyprland hypridle hyprsunset hyprpicker xdg-desktop-portal-hyprland
+  depends=(isla-quickshell hyprland hyprsunset hyprpicker xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk bubblewrap wl-clipboard cliphist jq curl libsecret python libnotify
     pipewire libqalculate tesseract tesseract-data-eng tesseract-data-por slurp ddcutil iproute2
     xdg-utils util-linux matugen dconf adw-gtk-theme adwaita-icon-theme gnome-online-accounts
@@ -81,7 +81,7 @@ package_isla() {
   for f in isla-motion isla-native isla-wallpaper-player; do
     DESTDIR="$pkgdir" cmake --install "$f-build"
   done
-  for f in isla-files isla-calendar isla-mail isla-paseo isla-system; do
+  for f in isla-files isla-calendar isla-mail isla-paseo isla-system isla-idle; do
     install -Dm755 "$f-target/release/$f" -t "$pkgdir/usr/bin/"
   done
   bash isla/distro/arch/package-files.sh "$srcdir/isla" "$pkgdir"

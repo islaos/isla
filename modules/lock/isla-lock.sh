@@ -1,8 +1,8 @@
-# isla-lock: locks the session with Isla's lock screen by starting isla-lock.service; a no-op while a lock runs. hypridle's lock_cmd, Super+L and the island's Lock run it.
+# isla-lock: locks the session with Isla's lock screen by starting isla-lock.service; a no-op while a lock runs. isla-idle's lock, Super+L and the island's Lock run it.
 # shellcheck shell=bash
 #
 # The lock runs in its own unit (isla-lock-session.sh under
-# isla-lock.service), never in the caller's cgroup: hypridle or the island
+# isla-lock.service), never in the caller's cgroup: isla-idle or the island
 # stopping, restarting or being switched must not take the lock with it.
 # The lock's supervisor holds $XDG_RUNTIME_DIR/isla-lock.lock (exclusive)
 # while it runs; this only checks it (shared, so two checks never block

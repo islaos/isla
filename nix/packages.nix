@@ -21,6 +21,9 @@ in
   # The BlueZ pairing agent and the System glance's sampler, for
   # shell/services/core/IslaSystem.qml.
   isla-system = pkgs.callPackage ../packages/isla-system { };
+  # The idle daemon (isla-idle.service): Lock after, Turn off monitors after,
+  # lock before sleep and the idle inhibitors, in place of hypridle.
+  isla-idle = pkgs.callPackage ../packages/isla-idle { };
   # Isla's C++ QML modules outside Quickshell's build (Isla.Graph):
   # on nixpkgs-isla's stock Qt, away from the patched scope's rebuilds.
   isla-native = isla.pkgs.callPackage ../packages/isla-native { };
@@ -86,6 +89,7 @@ in
           "isla-mail"
           "isla-paseo"
           "isla-system"
+          "isla-idle"
         ]
     );
   };

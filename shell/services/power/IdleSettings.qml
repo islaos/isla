@@ -1,14 +1,14 @@
 pragma Singleton
 
-// Lock and idle settings (idle.json in Isla's state folder): Lock after and Turn off monitors after in seconds (0: never), Lock before sleep and Apps can keep the screen awake, which isla-idle renders into hypridle's config.
+// Lock and idle settings (idle.json in Isla's state folder): Lock after and Turn off monitors after in seconds (0: never), Lock before sleep and Apps can keep the screen awake, which isla-idle follows.
 import QtQuick
 import Quickshell
 import Quickshell.Io
 
 // The Settings app's Lock and idle writes the file (set(), 1 s after the
 // last change); isla-idle
-// (modules/lock/isla-idle.sh) reads it as hypridle starts, and a systemd
-// path unit restarts hypridle when it changes. It is followed here
+// (packages/isla-idle) reads it as it starts, and a systemd
+// path unit restarts it when it changes. It is followed here
 // through inotify, for that section, the Keep awake line on the Power
 // page, Session's suspend (Lock before sleep) and Keep awake's own hold
 // (Apps can keep the screen awake). A time that is missing or not a whole
@@ -45,7 +45,7 @@ Singleton {
 
     // One key ("lockAfter", "monitorsOffAfter", "lockBeforeSleep",
     // "appsKeepAwake") to `value` at once; the file follows 1 s after the
-    // last change, whole, so a burst of picks restarts hypridle once.
+    // last change, whole, so a burst of picks restarts isla-idle once.
     function set(key, value) {
         if (root[key] === value)
             return;

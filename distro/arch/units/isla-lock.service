@@ -1,4 +1,4 @@
-# The lock screen, in a unit of its own so no restart of the island or hypridle takes a lock down; started on demand (modules/lock/default.nix).
+# The lock screen, in a unit of its own so no restart of the island or isla-idle takes a lock down; started on demand (modules/lock/default.nix).
 [Unit]
 Description=Isla lock screen
 X-SwitchMethod=keep-old

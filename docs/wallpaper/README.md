@@ -308,7 +308,7 @@ event, nothing polled; the first that holds is the reason:
 |---|---|---|
 |`game`|GameMode's clients (isla-system's `gamemode` event), or any window Hyprland marks `content game`|every output; `stopped`: each shader and video is unloaded (a video's player and buffers with it, freeing its VRAM) and its poster crossfades in, until the game ends|
 |`locked`|logind's LockedHint (`IslaSystem.locked`)|every output|
-|`monitor-off`|Isla's own Turn off monitors, until the next input. hypridle's monitors off is not mirrored (it follows D-Bus ScreenSaver inhibits, which Quickshell's idle monitor does not see): a monitor really off sends no frame callbacks, Qt unexposes the window and the clock stops by itself|every output|
+|`monitor-off`|Isla's own Turn off monitors, until the next input. isla-idle's monitors off is not mirrored (it follows D-Bus ScreenSaver inhibits, which Quickshell's idle monitor does not see): a monitor really off sends no frame callbacks, Qt unexposes the window and the clock stops by itself|every output|
 |`power-saver`|power-profiles-daemon's profile (`Power.mode`)|every output|
 |`reduced-motion`|Island settings, Reduced motion|every output|
 |`paused`|Pause in the Playback group, or `isla-wallpaper pause`; not saved|that output|

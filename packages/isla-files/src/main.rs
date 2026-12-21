@@ -5,7 +5,8 @@
 //!
 //! `isla-files open [PATH|URI...]` and `isla-files wake NAME` are the
 //! command lines of the desktop entry and the D-Bus activation files;
-//! `isla-files jail TOOL ARGS...` is the thumbnail sandbox's (thumbs/);
+//! `isla-files jail TOOL ARGS...` is the thumbnail sandbox's (thumbs/), and
+//! `isla-files image-thumb PX` the image decoder it runs;
 //! `isla-files drive run ID [--manual]` and `isla-files drive due` run
 //! Google Drive backups (drive/).
 
@@ -41,6 +42,10 @@ fn main() {
     let raw: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
     if raw.first().is_some_and(|command| command == "jail") {
         thumbs::jail_main(&raw[1..]);
+    }
+    // The jailed image decoder: the jail re-executes this binary as it.
+    if raw.first().is_some_and(|command| command == "image-thumb") {
+        thumbs::helper_main(&raw[1..]);
     }
     let args: Vec<String> = std::env::args().skip(1).collect();
     if let Some(command) = args.first() {

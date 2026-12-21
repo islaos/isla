@@ -1,4 +1,5 @@
-//! The sandbox the thumbnail tools (ffmpeg, ffprobe, pdftoppm) run in.
+//! The sandbox the thumbnail tools (ffmpeg, ffprobe, pdftoppm and the image
+//! decoder, this binary's `image-thumb` mode) run in.
 //!
 //! The video wallpapers' player's profile (PROTOCOL.md, "Thumbnails").
 //!
@@ -29,6 +30,9 @@ use std::sync::LazyLock;
 
 pub use jail::main as jail_main;
 pub(super) use run::{Deadline, Job};
+
+/// The `Job::tool` that is this binary (the image decoder), not a store tool.
+pub(super) const OWN_TOOL: &str = "isla-files";
 
 /// The file the tool reads, inside the sandbox: its fd, and that fd as
 /// ffmpeg's `-fd` argument and as a path for tools that want one.
@@ -124,6 +128,21 @@ fn lead_args() -> Vec<OsString> {
     ["--exact", "-q", "--test-threads=1", "--", "thumbs::sandbox::tests::jail", tests::MARKER]
         .map(OsString::from)
         .to_vec()
+}
+
+/// The arguments of the jailed image decoder, whose tool is this binary at
+/// `JAIL_PATH`: `isla-files image-thumb PX`.
+#[cfg(not(test))]
+pub(super) fn own_args(px: u32) -> Vec<OsString> {
+    vec!["image-thumb".into(), px.to_string().into()]
+}
+
+/// In tests the binary is libtest, which runs only `tests::image_helper`.
+#[cfg(test)]
+pub(super) fn own_args(px: u32) -> Vec<OsString> {
+    let name = "thumbs::sandbox::tests::image_helper";
+    let list = ["--exact", "--nocapture", "--test-threads=1", "--", name, tests::HELPER_MARKER];
+    list.map(OsString::from).into_iter().chain([px.to_string().into()]).collect()
 }
 
 /// `name` on `PATH`, resolved.

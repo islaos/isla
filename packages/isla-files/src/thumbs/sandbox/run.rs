@@ -10,7 +10,7 @@ use std::fs::File;
 use std::io::{self, Read};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::os::unix::process::CommandExt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
@@ -18,7 +18,7 @@ use std::time::{Duration, Instant};
 use anyhow::anyhow;
 
 use super::input::open_input;
-use super::{INPUT_FD, OUTPUT_FD, STATUS_FD, Sandbox, fonts_dir, scope, store_tool};
+use super::{INPUT_FD, JAIL_PATH, OUTPUT_FD, OWN_TOOL, STATUS_FD, Sandbox, fonts_dir, scope, store_tool};
 use crate::thumbs::Failure;
 
 /// The time one file's thumbnail may take, every tool run on it together.
@@ -86,7 +86,12 @@ impl Job<'_> {
 
 impl Sandbox {
     pub(super) fn run(&self, job: &Job) -> Result<Vec<u8>, Failure> {
-        let tool = store_tool(job.tool).map_err(Failure::Skip)?;
+        // The image decoder is this binary, bound at `JAIL_PATH`.
+        let tool = if job.tool == OWN_TOOL {
+            PathBuf::from(JAIL_PATH)
+        } else {
+            store_tool(job.tool).map_err(Failure::Skip)?
+        };
         if let Some(spent) = job.deadline.spent(job.tool) {
             return Err(spent);
         }

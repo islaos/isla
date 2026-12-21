@@ -1,27 +1,25 @@
-//! Picks a thumbnailer by file kind and decodes images in process with the
-//! `image` crate, under explicit limits, scaled down to the requested bucket.
+//! Picks a thumbnailer by file kind. Images, videos, audio and PDFs are all
+//! decoded in the sandbox; this process only reads back the small PNG a
+//! jailed run printed, under explicit limits, scaled to the requested bucket.
 
 use std::io::Cursor;
 use std::path::Path;
 
 use anyhow::Context;
-use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, Limits, imageops::FilterType};
+use image::{DynamicImage, ImageFormat, ImageReader, Limits, imageops::FilterType};
 
 use super::Failure;
+use super::image_job::from_image;
 use super::tools::{Media, from_ffmpeg, from_pdf};
 
 /// Images above this are not worth decoding for a thumbnail.
 const MAX_IMAGE_BYTES: u64 = 200 * 1024 * 1024;
-/// An image file's decode: at most 16384 px a side and 256 MiB (an 8K by
-/// 8K RGBA photo), half the `image` crate's default allocation.
-const IMAGE_SIDE: u32 = 16384;
-const IMAGE_ALLOC: u64 = 256 * 1024 * 1024;
 /// A tool's PNG: the tools already scale to the bucket, so a few pixels
 /// over it and enough memory for that, no more.
 const TOOL_MARGIN: u32 = 16;
 const TOOL_ALLOC: u64 = 32 * 1024 * 1024;
 
-fn limits(side: u32, alloc: u64) -> Limits {
+pub(super) fn limits(side: u32, alloc: u64) -> Limits {
     let mut limits = Limits::default();
     limits.max_image_width = Some(side);
     limits.max_image_height = Some(side);
@@ -61,33 +59,6 @@ pub(super) fn render(
         _ => return None,
     };
     Some(made)
-}
-
-/// Decodes an image with the `image` crate (honouring EXIF orientation)
-/// and scales it down; formats it cannot read go through ffmpeg. Returns
-/// the thumbnail and the original dimensions.
-fn from_image(path: &Path, px: u32) -> Result<(DynamicImage, (u32, u32)), Failure> {
-    let decoded = (|| -> image::ImageResult<DynamicImage> {
-        let mut reader = ImageReader::open(path)?.with_guessed_format()?;
-        reader.limits(limits(IMAGE_SIDE, IMAGE_ALLOC));
-        let mut decoder = reader.into_decoder()?;
-        let orientation = decoder.orientation()?;
-        let mut image = DynamicImage::from_decoder(decoder)?;
-        image.apply_orientation(orientation);
-        Ok(image)
-    })();
-    let image = match decoded {
-        Ok(image) => image,
-        // AVIF, HEIF, SVG and friends: ffmpeg knows some of them.
-        Err(image::ImageError::Unsupported(_)) => {
-            let image = from_ffmpeg(path, px, Media::Image)?;
-            let dims = (image.width(), image.height());
-            return Ok((image, dims));
-        }
-        Err(error) => return Err(Failure::Broken(error.into())),
-    };
-    let dims = (image.width(), image.height());
-    Ok((fit(image, px), dims))
 }
 
 /// Scales `image` to fit in `px` x `px`, keeping its aspect ratio. Small

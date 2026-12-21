@@ -42,6 +42,7 @@ fn check_thumb(thumb: &Path, source: &Path) -> (u32, u32) {
 }
 
 #[test]
+#[ignore = "needs bubblewrap and user namespaces: the isla-files-sandbox check"]
 fn png_and_jpeg_thumbnails() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("thumbnails");
@@ -67,6 +68,7 @@ fn png_and_jpeg_thumbnails() {
 }
 
 #[test]
+#[ignore = "needs bubblewrap and user namespaces: the isla-files-sandbox check"]
 fn small_images_are_not_upscaled() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("thumbnails");
@@ -78,6 +80,7 @@ fn small_images_are_not_upscaled() {
 }
 
 #[test]
+#[ignore = "needs bubblewrap and user namespaces: the isla-files-sandbox check"]
 fn stale_thumbnail_is_remade() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("thumbnails");
@@ -94,6 +97,7 @@ fn stale_thumbnail_is_remade() {
 }
 
 #[test]
+#[ignore = "needs bubblewrap and user namespaces: the isla-files-sandbox check"]
 fn corrupt_image_gets_a_fail_marker() {
     let dir = tempfile::tempdir().unwrap();
     let root = dir.path().join("thumbnails");
@@ -117,4 +121,5 @@ fn no_thumbnailer_no_marker() {
     assert!(!root.exists());
 }
 
+mod images;
 mod media;

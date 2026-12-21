@@ -55,6 +55,8 @@ pub(super) const DENIED: &[libc::c_long] = &[
     libc::SYS_lremovexattr,
     libc::SYS_fremovexattr,
     466, // removexattrat
+    468, // file_getattr
+    469, // file_setattr (bypasses the FS_IOC_FSSETXATTR ioctl rule)
     libc::SYS_modify_ldt,
     libc::SYS_syslog,
     libc::SYS_vmsplice,

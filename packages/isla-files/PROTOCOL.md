@@ -186,7 +186,9 @@ with `{"event": "thumb", "path", "size", "thumb": "", "dropped": true}`,
 which settles nothing (ask again to get it).
 
 The tools that parse a file for its thumbnail (`ffmpeg`, `ffprobe`,
-`pdftoppm`) never run as the user does. Each runs in bubblewrap, the video
+`pdftoppm`, and the image decoder, `isla-files image-thumb PX`, this binary
+again, which decodes png, jpeg, webp, gif and the rest of the `image` crate's
+formats and prints a scaled PNG) never run as the user does. Each runs in bubblewrap, the video
 wallpaper player's profile (`--unshare-all --die-with-parent --new-session
 --cap-drop ALL --clearenv`, only `/nix/store`, a private `/dev` and `/proc`,
 and for `pdftoppm` the system's `/etc/fonts` from the store): no home, no

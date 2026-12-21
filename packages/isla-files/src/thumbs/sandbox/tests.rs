@@ -32,6 +32,23 @@ fn jail() {
     }
 }
 
+/// Marks where the jailed image decoder's arguments start.
+pub(super) const HELPER_MARKER: &str = "isla-files-test-image-thumb";
+
+/// Not a test of its own: the jailed image decoder while testing
+/// (`own_args`), after `HELPER_MARKER`; in a normal run, and in the jail
+/// (whose arguments carry both markers), it does nothing.
+#[test]
+fn image_helper() {
+    let args: Vec<OsString> = std::env::args_os().collect();
+    if args.iter().any(|arg| arg == MARKER) {
+        return;
+    }
+    if let Some(at) = args.iter().position(|arg| arg == HELPER_MARKER) {
+        crate::thumbs::helper_main(&args[at + 1..]);
+    }
+}
+
 /// A hostile tool: builtins only (no fork), each attempt reported.
 const STUB: &str = r#"
 secret=$1 dir=$2 port=$3

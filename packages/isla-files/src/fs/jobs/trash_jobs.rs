@@ -1,7 +1,7 @@
 //! The trash, delete, restore and empty trash jobs, on top of the trash
 //! store in `fs::trash`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::Result;
 
@@ -40,19 +40,30 @@ pub fn restore_paths(run: &mut Run, items: &[PathBuf]) -> Result<()> {
     run.total_files = items.len() as u64;
     for item in items {
         run.check()?;
-        let target = trash::restore_target(item)?;
-        if let Some(parent) = target.parent() {
-            std::fs::create_dir_all(parent).map_err(|e| sys::io_err(e, parent))?;
-        }
-        let meta = std::fs::symlink_metadata(item).map_err(|e| sys::io_err(e, item))?;
+        run.set_current(item);
         let files_before = run.files;
-        move_to(run, item, &meta, &target)?;
+        // A drive's trash restores through folder fds, never by name twice.
+        let target = match trash::restore_beneath(item)? {
+            Some(target) => target,
+            None => restore_by_path(run, item)?,
+        };
         // Progress here is per item, whatever the tree held.
         run.files = files_before + 1;
         trash::forget(item);
         run.results.push(target.to_string_lossy().into_owned());
     }
     Ok(())
+}
+
+/// The home trash: the target by path, its folders made, the item moved.
+fn restore_by_path(run: &mut Run, item: &Path) -> Result<PathBuf> {
+    let target = trash::restore_target(item)?;
+    if let Some(parent) = target.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| sys::io_err(e, parent))?;
+    }
+    let meta = std::fs::symlink_metadata(item).map_err(|e| sys::io_err(e, item))?;
+    move_to(run, item, &meta, &target)?;
+    Ok(target)
 }
 
 pub fn empty_trash(run: &mut Run) -> Result<()> {

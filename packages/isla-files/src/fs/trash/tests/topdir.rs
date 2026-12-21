@@ -64,3 +64,58 @@ fn topdir_selection_rules() {
     assert_eq!(topdir_trash(top.path(), uid, true), Some(top.path().join(format!(".Trash-{uid}"))));
     assert!(!real.join(uid.to_string()).exists());
 }
+
+/// A drive with `real/x.png` trashed, and the trash item.
+pub(super) fn trashed_below_real() -> (tempfile::TempDir, PathBuf, PathBuf) {
+    let top = tempfile::tempdir().unwrap();
+    std::fs::create_dir(top.path().join("real")).unwrap();
+    let file = top.path().join("real/x.png");
+    std::fs::write(&file, "x").unwrap();
+    let trash = topdir_trash(top.path(), sys::uid(), true).unwrap();
+    let item = trash_into(&file, &trash, Some(top.path())).unwrap();
+    (top, trash, item)
+}
+
+#[test]
+fn restore_beneath_makes_folders_and_keeps_both() {
+    let (top, trash, item) = trashed_below_real();
+    // The info file now names a folder that does not exist yet.
+    let info = trash.join("info/x.png.trashinfo");
+    std::fs::write(&info, info_text("new/sub/x.png", "2024-05-06T07:08:09")).unwrap();
+    let restored = restore_beneath(&item).unwrap().unwrap();
+    assert_eq!(restored, top.path().join("new/sub/x.png"));
+    assert_eq!(std::fs::read_to_string(&restored).unwrap(), "x");
+    assert!(!item.exists());
+
+    // A taken name restores next to it, never over it.
+    let (top, trash, item) = trashed_below_real();
+    std::fs::write(top.path().join("real/x.png"), "mine").unwrap();
+    let restored = restore_beneath(&item).unwrap().unwrap();
+    assert_eq!(restored, top.path().join("real/x (2).png"));
+    assert_eq!(std::fs::read_to_string(top.path().join("real/x.png")).unwrap(), "mine");
+    drop(trash);
+}
+
+#[test]
+fn restore_beneath_does_not_follow_a_link_planted_below_the_first_level() {
+    let (top, trash, item) = trashed_below_real();
+    let away = tempfile::tempdir().unwrap();
+    // The folder check passes (top/real/link does not exist yet) ...
+    let info = trash.join("info/x.png.trashinfo");
+    std::fs::write(&info, info_text("real/link/x.png", "2024-05-06T07:08:09")).unwrap();
+    assert_eq!(origin(&item).unwrap().0, top.path().join("real/link/x.png"));
+    // ... and a link takes its place before the restore opens it.
+    std::os::unix::fs::symlink(away.path(), top.path().join("real/link")).unwrap();
+    assert!(restore_beneath(&item).is_err());
+    assert!(item.exists());
+    assert_eq!(std::fs::read_dir(away.path()).unwrap().count(), 0);
+
+    // The walk itself refuses links at any depth, with no help from the
+    // lexical check, and makes nothing through them.
+    for rel in ["real/link", "real/link/deeper"] {
+        assert!(open_dir_beneath(top.path(), Path::new(rel)).is_err(), "{rel}");
+    }
+    std::os::unix::fs::symlink(away.path(), top.path().join("first")).unwrap();
+    assert!(open_dir_beneath(top.path(), Path::new("first")).is_err());
+    assert_eq!(std::fs::read_dir(away.path()).unwrap().count(), 0);
+}

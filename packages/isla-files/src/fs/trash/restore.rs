@@ -7,6 +7,7 @@ use std::path::{Component, Path, PathBuf};
 use anyhow::{Result, anyhow};
 
 use super::dirs::{topdir_of, trash_of};
+use super::fd_restore::restore_item;
 use super::info::parse_info;
 use crate::fs::{names, sys};
 
@@ -91,4 +92,16 @@ pub fn restore_target(item: &Path) -> Result<PathBuf> {
     let name = origin.file_name().and_then(|n| n.to_str()).ok_or_else(|| anyhow!("bad origin"))?;
     let is_dir = std::fs::symlink_metadata(item).is_ok_and(|m| m.is_dir());
     Ok(names::keep_both(parent, name, is_dir))
+}
+
+/// Restores `item` into a drive's own folders, through folder fds (see
+/// `beneath`): the origin's folders are opened one by one with no link
+/// followed, and the item is renamed into the last, to a keep-both name
+/// when its own is taken. `None` for the home trash, which restores by
+/// path. An error when the drive has swapped a folder or the info file
+/// for a link.
+pub fn restore_beneath(item: &Path) -> Result<Option<PathBuf>> {
+    let trash = trash_of(item).ok_or_else(|| anyhow!("{} is not in the trash", item.display()))?;
+    let Some(top) = topdir_of(&trash) else { return Ok(None) };
+    restore_item(item, &trash, &top).map(Some)
 }

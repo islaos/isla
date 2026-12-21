@@ -5,10 +5,11 @@
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
+use super::beneath::open_dir_beneath;
 use super::dirs::{topdir_of, topdir_trash, trash_of};
 use super::info::{info_text, parse_info};
 use super::put::trash_into;
-use super::restore::{checked_origin, forget, origin, restore_target};
+use super::restore::{checked_origin, forget, origin, restore_beneath, restore_target};
 use crate::fs::sys;
 
 #[test]
@@ -97,4 +98,5 @@ fn restore_refuses_dot_dot() {
     assert!(restore_target(&item).is_err());
 }
 
+mod fd;
 mod topdir;

@@ -56,11 +56,14 @@ def write_flake(root, choices):
     etc = os.path.join(root, "etc/nixos")
     copy = os.path.join(root, "etc/islaos/flake")
     os.makedirs(etc, exist_ok=True)
-    shutil.copytree(os.path.realpath(FLAKE_SRC), copy, dirs_exist_ok=True)
+    # Keep symlinks as links: the source has some that point up the tree, which a copy would follow forever.
+    shutil.copytree(os.path.realpath(FLAKE_SRC), copy, symlinks=True, dirs_exist_ok=True)
     for dirpath, _, files in os.walk(copy):
         os.chmod(dirpath, 0o755)
         for name in files:
-            os.chmod(os.path.join(dirpath, name), 0o644)
+            path = os.path.join(dirpath, name)
+            if not os.path.islink(path):
+                os.chmod(path, 0o644)
     with open(os.path.join(etc, "flake.nix"), "w") as f:
         f.write(FLAKE_NIX.replace("/mnt", root))
     with open(os.path.join(etc, "local.nix"), "w") as f:

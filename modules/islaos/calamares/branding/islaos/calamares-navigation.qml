@@ -17,13 +17,13 @@ Rectangle {
         height: 40; width: Math.max(88, caption.implicitWidth + 40)
         activeFocusOnTab: live
         opacity: live ? 1 : 0.4
-        scale: area.pressed && live ? 0.97 : 1
+        scale: !live ? 1 : (area.pressed ? 0.97 : (area.containsMouse ? 1.03 : 1))
         Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
         Keys.onReturnPressed: if (live) pressed()
         Keys.onSpacePressed: if (live) pressed()
         Rectangle {
             anchors.fill: parent; radius: 20
-            color: primary ? (area.containsMouse && live ? "#6bb4ff" : "#49a2fe")
+            color: primary ? "#49a2fe"
                            : (area.containsMouse && live ? "#1fffffff" : "transparent")
             Behavior on color { ColorAnimation { duration: 120 } }
         }

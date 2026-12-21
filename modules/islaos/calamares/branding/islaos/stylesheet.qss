@@ -3,7 +3,7 @@
 QWidget { background-color: #000000; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; }
 QFrame { border: none; }
 QLabel { background: transparent; }
-QLabel#welcomeText, QLabel#mainText { font-size: 15px; color: #bfbfbf; }
+QLabel#welcomeText, QLabel#mainText { font-size: 15px; color: #ffffff; }
 QLabel:disabled { color: #7a7a7a; }
 
 /* Buttons: quiet chips; Next and Install are the accent pills in the navigation QML. */
@@ -52,8 +52,9 @@ QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color: 
 QProgressBar { background-color: #1f1f1f; border: none; border-radius: 4px; min-height: 8px; max-height: 8px; text-align: center; color: transparent; }
 QProgressBar::chunk { background-color: #49a2fe; border-radius: 4px; }
 
-QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
-QScrollBar:horizontal { background: transparent; height: 10px; margin: 0; }
+QScrollBar:vertical { background: transparent; width: 12px; margin: 10px 2px 10px 0; }
+QScrollBar:horizontal { background: transparent; height: 12px; margin: 0 10px 2px 10px; }
+QListView QScrollBar, QTreeView QScrollBar, QListWidget QScrollBar, QTextBrowser QScrollBar, QTextEdit QScrollBar { background: #1f1f1f; }
 QScrollBar::handle:vertical { background: #3a3a3a; border-radius: 5px; min-height: 28px; }
 QScrollBar::handle:horizontal { background: #3a3a3a; border-radius: 5px; min-width: 28px; }
 QScrollBar::handle:hover { background: #4d4d4d; }
@@ -62,22 +63,34 @@ QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 QToolTip { background-color: #ffffff; color: #000000; border: none; padding: 4px 8px; }
 
 /* Keyboard: the painted preview ignores QSS and clashes with the dark page, so it collapses; the test field keeps room. */
-KeyBoardPreview { qproperty-maximumHeight: 0; qproperty-minimumHeight: 0; max-height: 0; min-height: 0; }
+KeyBoardPreview { min-width: 0; max-width: 0; min-height: 0; max-height: 0; }
+KeyboardPage QComboBox { qproperty-placeholderText: "None"; }
 KeyboardPage QLabel { padding-right: 12px; }
 KeyboardPage QListView { margin-bottom: 10px; }
 QLineEdit#LE_TestKeyboard { min-width: 240px; }
 
+/* Locale: the Change buttons are ghosts, the way the rail and navigation are. */
+LocalePage QPushButton { background: transparent; color: #bfbfbf; border: 1px solid #3a3a3a; }
+LocalePage QPushButton:hover { background-color: rgba(255, 255, 255, 0.07); color: #ffffff; }
+
 /* Users: roomier rows, wider fields. */
 UsersPage QLineEdit { min-width: 320px; margin-bottom: 8px; }
-UsersPage QLabel { padding-top: 4px; color: #bfbfbf; }
+UsersPage QLabel { padding: 4px 0 0 13px; color: #bfbfbf; }
+QLineEdit#textBoxUserPassword, QLineEdit#textBoxRootPassword { margin-right: 10px; }
+QLabel#labelFullName, QLabel#labelUsername, QLabel#labelHostname, QLabel#labelUserPassword, QLabel#labelRootPassword { min-width: 0; max-width: 0; padding: 0; }
+QLabel#labelFullNameError, QLabel#labelUsernameError, QLabel#labelHostnameError, QLabel#labelUserPasswordError, QLabel#labelRootPasswordError { color: #ff8a80; }
 UsersPage QCheckBox { margin-top: 8px; }
 
 /* Summary: quiet scroll area, breathing room around each block. */
 QScrollArea { border: none; background: transparent; }
 SummaryPage QLabel { padding: 6px 8px; }
+QLabel#summaryTitle { color: #bfbfbf; }
+QLabel#summaryItemTitle { color: #ffffff; font-size: 16px; font-weight: 600; }
+QLabel#summaryItemBody { color: #bfbfbf; }
 
 /* Install: the log toggle is a ghost button, the slideshow has no frame. */
 QToolButton { background: transparent; color: #bfbfbf; border: none; border-radius: 14px; padding: 4px 12px; }
+QToolButton { qproperty-icon: url(@out@/branding/islaos/icons/chevron-right.svg); qproperty-iconSize: 12px 12px; qproperty-toolButtonStyle: ToolButtonTextBesideIcon; qproperty-layoutDirection: RightToLeft; }
 QToolButton:hover { background-color: rgba(255, 255, 255, 0.07); color: #ffffff; }
 QQuickWidget, QQuickView { border: none; background: #000000; }
 QTextBrowser { background-color: #1f1f1f; color: #bfbfbf; border: none; border-radius: 16px; padding: 10px; }

@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   iso:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 120
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir assets
           src=$(ls "$(cat iso-out)"/iso/*.iso)
-          # The same name the ISO has inside (live.nix): the version, no "v".
+          # The release asset name: the version, no "v".
           name="islaos-${TAG#v}-x86_64.iso"
           cp "$src" "assets/$name"
           cd assets

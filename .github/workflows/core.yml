@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     # The gates plus the native, fuzz and sandbox builds take about 35
     # minutes on a cold runner.
     timeout-minutes: 60

@@ -44,6 +44,8 @@ Activity {
     property bool shelfOpen: false
 
     readonly property bool contentFocused: frame.content.activeFocus
+    // The last input on the listing was a key: the focus ring shows, a click hides it.
+    property bool keyed: false
     readonly property Item dragProxy: overlays.dragProxy
     // The sheets and menus over the Desk (the Google Drive sheets open
     // through it).

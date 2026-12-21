@@ -6,6 +6,7 @@ import qs.apps.files.cloud
 import qs.apps.files.browser.list
 import qs.apps.files.widgets
 import qs.services.state
+import qs.ui.press
 
 // An entry of the Desk's list. A backed up folder wears its backup badge
 // after the name. The dim note after it says where a recent file lives or
@@ -36,9 +37,15 @@ Item {
         anchors.bottomMargin: 1
         radius: 10
         color: folderDrop.containsDrag ? Theme.accent : (row.selected ? Theme.selected : (mouse.pressed ? Theme.fillPress : (mouse.containsMouse ? Theme.hover : "transparent")))
-        border.width: row.current && row.desk.contentFocused ? 1 : 0
-        border.color: Qt.alpha(Theme.accent, 0.7)
+        scale: feedback.value
         opacity: row.desk.ops.isCut(row.entry.path) ? 0.5 : 1
+
+        PressFeedback {
+            id: feedback
+
+            pressed: mouse.pressed
+            ring: row.current && row.desk.contentFocused && row.desk.keyed
+        }
 
         FileThumb {
             id: icon

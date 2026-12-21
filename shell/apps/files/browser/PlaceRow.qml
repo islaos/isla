@@ -6,6 +6,7 @@ import qs.apps.files.drive
 import qs.services.demo
 import qs.services.state
 import qs.ui
+import qs.ui.press
 
 // A place in the sidebar. Drives say how full they are under the name and
 // offer eject; Trash shows its count; a backed up folder wears its backup
@@ -40,12 +41,17 @@ Item {
     signal menuRequested(real x, real y)
 
     height: showsSpace ? 44 : 34
+    // Tab reaches the row (a click never takes focus), Enter and Space open it.
+    activeFocusOnTab: true
+    Keys.onReturnPressed: row.activated()
+    Keys.onSpacePressed: row.activated()
 
     Rectangle {
         anchors.fill: parent
         anchors.leftMargin: 8
         anchors.rightMargin: 8
         radius: 10
+        scale: feedback.value
         // The hover tint fades in 140 ms OutCubic like the shell's HoverFill; the press fill lands at once.
         Behavior on color {
             enabled: !rowMouse.pressed
@@ -56,24 +62,23 @@ Item {
         }
         color: row.dropHot ? Theme.accent : (row.current ? Theme.fillHover : (rowMouse.pressed ? Theme.fillPress : (rowMouse.containsMouse ? Theme.fill : "transparent")))
 
-        Glyph {
+        PressFeedback {
+            id: feedback
+
+            pressed: rowMouse.pressed
+            ring: row.activeFocus
+        }
+
+        PlaceGlyph {
             id: icon
 
-            x: 10
-            width: 16
-            anchors.verticalCenter: parent.verticalCenter
-            visible: !row.cloud
-            text: row.connect ? FileIcons.plus : FileIcons.place(row.place.icon)
-            size: 16
-            color: row.dropHot ? Theme.inkOnAccent : (row.dimmed ? Theme.inkFaint : (row.connect || row.current ? Theme.accent : Theme.inkDim))
-        }
-        Avatar {
-            anchors.centerIn: icon
-            visible: row.cloud
-            label: row.place.name || ""
-            remote: row.place.device || ""
-            size: 18
-            off: row.signedOut
+            place: row.place
+            cloud: row.cloud
+            connect: row.connect
+            current: row.current
+            dropHot: row.dropHot
+            dimmed: row.dimmed
+            signedOut: row.signedOut
         }
         PlaceName {
             anchors.left: icon.right

@@ -4,6 +4,7 @@ import qs.apps.files.cloud
 import qs.apps.files.widgets
 import qs.services.demo
 import qs.services.state
+import qs.ui.press
 
 // A selected name sits on the accent tint, so a selection reads at a
 // glance when the thumbnail is busy. The cell around it owns the mouse,
@@ -18,6 +19,7 @@ Item {
     required property bool renaming
     required property bool dropHot
     required property bool hovered
+    property bool pressed: false
     // Demo mode: a trashed item counts where it came from.
     readonly property bool veiled: !Demo.reveals(entry.origin || entry.path)
     readonly property alias ring: ring
@@ -26,6 +28,7 @@ Item {
     readonly property alias area: tileArea
 
     anchors.fill: parent
+    scale: feedback.value
 
     Rectangle {
         id: ring
@@ -36,8 +39,16 @@ Item {
         height: width * 0.78
         radius: 14
         color: tile.dropHot ? Theme.accent : (tile.hovered && !tile.selected ? Theme.hover : "transparent")
-        border.width: tile.selected ? 3 : (tile.current && tile.desk.contentFocused ? 1 : 0)
-        border.color: tile.selected ? Theme.accent : Qt.alpha(Theme.accent, 0.7)
+        border.width: tile.selected ? 3 : 0
+        border.color: Theme.accent
+
+        PressFeedback {
+            id: feedback
+
+            pressed: tile.pressed
+            amount: 0.97
+            ring: tile.current && tile.desk.contentFocused && tile.desk.keyed
+        }
 
         FileThumb {
             anchors.fill: parent

@@ -34,6 +34,7 @@ Item {
     focus: true
 
     Keys.onPressed: event => {
+        content.desk.keyed = true;
         if (content.desk.shortcuts.handleKey(event))
             event.accepted = true;
     }

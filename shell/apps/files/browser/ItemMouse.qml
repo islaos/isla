@@ -32,6 +32,7 @@ MouseArea {
             return;
         }
         dragged = false;
+        desk.keyed = false;
         const pos = mapToItem(desk, mouse.x, mouse.y);
         desk.dragProxy.x = pos.x - 14;
         desk.dragProxy.y = pos.y - 14;

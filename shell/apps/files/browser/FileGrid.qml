@@ -85,6 +85,7 @@ Item {
                 renaming: cell.renaming
                 dropHot: folderDrop.containsDrag
                 hovered: mouse.containsMouse
+                pressed: mouse.pressed
             }
 
             Loader {

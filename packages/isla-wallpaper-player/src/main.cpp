@@ -3,6 +3,7 @@
 #include "modes/modes.h"
 #include "sys/channel.h"
 #include "sys/landlock.h"
+#include "sys/limits.h"
 #include "sys/seccomp.h"
 
 #include <clocale>
@@ -21,7 +22,7 @@ int main()
     const Landlock landlock = installLandlock();
     if (landlock == Landlock::Unsupported)
         Channel(3).fail(wallproto::ErrorKernel);
-    if (landlock != Landlock::Applied || !installSeccomp())
+    if (landlock != Landlock::Applied || !installLimits() || !installSeccomp())
         return 1;
     // mpv needs the C locale for its number parsing.
     std::setlocale(LC_NUMERIC, "C");

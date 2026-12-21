@@ -19,9 +19,11 @@ QtObject {
     property string appName: ""
     // readText's answer for `current`.
     property var text: Labels.textAnswer("", "")
-    // Where the body reads `current`: its file:// URL; in Drive the core's
-    // http URL (pictures, video, audio) or the file:// URL of its copy in
-    // memory (PDFs). "" while asked, or for a Drive file read otherwise.
+    // The file the sandboxed player reads, as a path ("" while there is none).
+    readonly property string mediaPath: source.startsWith("file://") ? decodeURIComponent(source.slice(7)) : ""
+    // Where the body reads `current`: its file:// URL; in Drive the file://
+    // URL of its copy in memory (pictures, video and PDFs). "" while asked,
+    // or for a Drive file read otherwise.
     property string source: ""
     // Asking the core for a Drive file's `source`.
     property bool waiting: false
@@ -57,12 +59,13 @@ QtObject {
             fetchText(current.path);
     }
 
-    // A Drive picture, video or audio streams from the core's server
-    // (driveUrl); a PDF is copied into memory first (driveFetch).
+    // The sandboxed player and the PDF view read files, never a stream: a
+    // Drive picture, video or PDF is copied into memory first (driveFetch,
+    // at most 64 MB).
     function fetchSource(path, kind) {
-        const cmd = kind === "pdf" ? "driveFetch" : (kind === "image" || kind === "media" ? "driveUrl" : "");
-        if (cmd === "")
+        if (kind !== "pdf" && kind !== "image" && kind !== "media")
             return;
+        const cmd = "driveFetch";
         waiting = true;
         Files.request(cmd, {
             "path": path
@@ -73,7 +76,7 @@ QtObject {
             if (!ok)
                 controller.failure = controller.driveWords(result);
             else
-                controller.source = cmd === "driveFetch" ? Files.fileUrl(result.path) : result.url;
+                controller.source = Files.fileUrl(result.path);
             controller.resolved();
         });
     }

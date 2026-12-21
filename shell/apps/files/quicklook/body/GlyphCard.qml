@@ -9,6 +9,8 @@ Item {
     property var file: null
     property string meta
     property string note
+    // Glyph only: no thumbnail, so nothing is decoded in the shell.
+    property bool glyphOnly: false
 
     Column {
         anchors.centerIn: parent
@@ -22,7 +24,7 @@ Item {
             radius: 22
             entry: glyphCard.file
             // Drive files get no thumbnails.
-            glyphOnly: glyphCard.file !== null && String(glyphCard.file.path).startsWith("drive:")
+            glyphOnly: glyphCard.glyphOnly || glyphCard.file !== null && String(glyphCard.file.path).startsWith("drive:")
             size: "x-large"
         }
 

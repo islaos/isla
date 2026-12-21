@@ -4,6 +4,9 @@
 #include "../core/log.h"
 
 #include <cerrno>
+#include <cstring>
+#include <linux/fs.h>
+#include <linux/fsverity.h>
 #include <sched.h>
 #include <seccomp.h>
 #include <sys/socket.h>
@@ -16,7 +19,11 @@ namespace {
 // userfaultfd, io_uring, the keyring, mounts and namespaces, kexec,
 // kernel modules, exec, fork's own syscalls, and what kernel exploits
 // spray or probe with (System V messages, extended attributes, the LDT,
-// the kernel log, vmsplice, file handles).
+// the kernel log, vmsplice, file handles), and what a file's owner can
+// still change through the read only video fd, which Landlock has no right
+// for: its mode, group, times and extended attributes (setxattr above,
+// removal here), plus System V shared memory, which no scope caps. The
+// inode flag and fs-verity ioctls are in addArgumentRules.
 constexpr const char *kDenied[] = {
     "ptrace",       "process_vm_readv", "process_vm_writev", "bpf",               "perf_event_open",
     "userfaultfd",  "io_uring_setup",   "io_uring_enter",    "io_uring_register", "keyctl",
@@ -27,14 +34,61 @@ constexpr const char *kDenied[] = {
     "open_tree",    "mount_setattr",    "msgget",            "msgsnd",            "msgrcv",
     "msgctl",       "setxattr",         "lsetxattr",         "fsetxattr",         "setxattrat",
     "modify_ldt",   "syslog",           "vmsplice",          "name_to_handle_at", "open_by_handle_at",
-    "open_tree_attr",
+    "open_tree_attr", "chmod",          "fchmod",            "fchmodat",          "fchmodat2",
+    "chown",        "fchown",           "lchown",            "fchownat",          "chown32",
+    "fchown32",     "lchown32",         "utime",             "utimes",            "futimesat",
+    "utimensat",    "utimensat_time64", "removexattr",       "lremovexattr",      "fremovexattr",
+    "removexattrat", "shmget",          "shmat",             "shmctl",          "file_setattr",
+    "file_getattr",
 };
+
+// Names that only some architectures have (legacy or 32 bit calls, the LDT):
+// absent from the native table they cannot be called here, so skipping them
+// is right. Any other name no table knows is a bug, and setup fails.
+constexpr const char *kArchSpecific[] = {
+    "chmod",  "chown",   "lchown",           "chown32",    "fchown32", "lchown32", "utime",
+    "utimes", "futimesat", "utimensat_time64", "fork",       "vfork",    "modify_ldt",
+};
+
+// Syscalls newer than an older libseccomp's table, by their number (the
+// same on every architecture): without it a name the library does not
+// know would be skipped as "not callable" while the kernel runs it.
+struct Numbered {
+    const char *name;
+    int nr;
+};
+constexpr Numbered kNewer[] = {{"fchmodat2", 452}, {"setxattrat", 463}, {"removexattrat", 466},
+                              {"open_tree_attr", 467}, {"file_getattr", 468}, {"file_setattr", 469}};
 
 bool deny(scmp_filter_ctx ctx, const char *name)
 {
-    const int nr = seccomp_syscall_resolve_name(name);
-    // A name this libseccomp or kernel does not know cannot be called either.
-    return nr == __NR_SCMP_ERROR || seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), nr, 0) == 0;
+    int nr = seccomp_syscall_resolve_name(name);
+    for (const Numbered &n : kNewer)
+        if (nr == __NR_SCMP_ERROR && std::strcmp(n.name, name) == 0)
+            nr = n.nr;
+    if (nr == __NR_SCMP_ERROR) {
+        for (const char *legacy : kArchSpecific)
+            if (std::strcmp(legacy, name) == 0)
+                return true; // another architecture's call, not callable here
+        logLine("seccomp: unknown syscall name in the deny list");
+        return false;
+    }
+    return seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), nr, 0) == 0;
+}
+
+// ioctl requests that change a file's inode: the flags (chattr, both word
+// sizes), the extended flags and fs-verity's enable (which makes the file
+// permanently read only). Compared on the low 32 bits: the kernel takes an
+// unsigned int, so a request with high bits set must not slip past.
+bool addIoctlRules(scmp_filter_ctx ctx)
+{
+    constexpr unsigned kRequests[] = {FS_IOC_SETFLAGS, FS_IOC32_SETFLAGS, FS_IOC_FSSETXATTR, FS_IOC_ENABLE_VERITY};
+    for (const unsigned request : kRequests)
+        if (seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(ioctl), 1,
+                             SCMP_A1(SCMP_CMP_MASKED_EQ, 0xffffffffu, request))
+            != 0)
+            return false;
+    return true;
 }
 
 // Threads only: clone without CLONE_THREAD (a fork) fails; clone3 says
@@ -44,7 +98,8 @@ bool deny(scmp_filter_ctx ctx, const char *name)
 // Preview).
 bool addArgumentRules(scmp_filter_ctx ctx)
 {
-    return seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(clone), 1,
+    return addIoctlRules(ctx)
+           && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(clone), 1,
                             SCMP_A0(SCMP_CMP_MASKED_EQ, CLONE_THREAD, 0))
                    == 0
            && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(ENOSYS), SCMP_SYS(clone3), 0) == 0

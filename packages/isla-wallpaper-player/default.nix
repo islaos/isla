@@ -76,7 +76,8 @@ let
   flood = headless.overrideAttrs { meta.mainProgram = "isla-wallpaper-flood-frames"; };
 
   # libFuzzer needs clang. The check phase runs the harness with a fixed
-  # seed and run count (fuzz/CMakeLists.txt); the output is its log.
+  # seed and run count and the seccomp metadata test (fuzz/CMakeLists.txt);
+  # the output is their log.
   fuzz = clangStdenv.mkDerivation {
     pname = "isla-wallpaper-player-fuzz";
     version = "1.0";
@@ -86,6 +87,8 @@ let
       ninja
       pkg-config
     ];
+    # libseccomp: the seccomp metadata test, which runs the real filter.
+    buildInputs = [ libseccomp ];
     cmakeFlags = [
       (lib.cmakeBool "ISLA_PLAYER_BUILD" false)
       (lib.cmakeBool "ISLA_PLAYER_FUZZ" true)

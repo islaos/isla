@@ -33,7 +33,7 @@ QtObject {
         ImageBody {
             file: views.controller.current
             meta: views.controller.meta(views.controller.current)
-            source: views.controller.source
+            source: views.controller.mediaPath
             playing: views.host.active
         }
     }
@@ -59,7 +59,7 @@ QtObject {
         MediaBody {
             file: views.controller.current
             meta: views.controller.meta(views.controller.current)
-            source: views.controller.source
+            source: views.controller.mediaPath
             onDurationLearned: ms => views.controller.showDuration(ms)
         }
     }

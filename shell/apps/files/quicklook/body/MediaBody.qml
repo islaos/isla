@@ -1,39 +1,41 @@
 pragma ComponentBehavior: Bound
-// Quick Look's body for video and audio: loads QuickLookMedia.qml by URL so QtMultimedia stays optional.
+// Quick Look's body for video: QuickLookMedia (the sandboxed player's frames), or the glyph card for audio and when Isla.Viewer is missing.
 import QtQuick
+import qs.apps.viewer.native
 
-// QuickLookMedia.qml is never imported statically: a Quickshell without
-// QtMultimedia fails only that load, and the card says so.
+// Video only: the sandboxed Watch player needs a video track, so audio
+// files get the card (Isla Viewer's audio is later work), and a shell
+// whose Isla.Viewer did not load says so on the card too, never decoding
+// in the island.
 Item {
     id: mediaBody
 
     required property var file
     required property string meta
-    // Where the player reads: a file:// or the core's http URL.
+    // The local file the player reads.
     required property string source
 
-    readonly property bool ready: media.status === Loader.Ready
+    readonly property bool audio: file.kind === "audio"
+    readonly property bool playable: !audio && ViewerKit.available
+    // The loaded player, untyped: it is loaded by URL, so qmllint cannot know it.
+    readonly property var player: media.item
+    readonly property bool ready: playable && player !== null && player.ready
 
     // The player learned the length, in milliseconds (always > 0).
     signal durationLearned(real ms)
 
     function toggle() {
-        if (media.player)
-            media.player.toggle();
+        if (player)
+            player.toggle();
     }
 
     Loader {
         id: media
 
-        // The loaded player, untyped: QuickLookMedia's toggle and duration.
-        readonly property var player: item
-
         anchors.fill: parent
-        Component.onCompleted: setSource(Qt.resolvedUrl("QuickLookMedia.qml"), {
-            "source": mediaBody.source,
-            "audioOnly": mediaBody.file.kind === "audio",
-            "entry": mediaBody.file
-        })
+        active: mediaBody.playable
+        source: "QuickLookMedia.qml"
+        onLoaded: item.source = Qt.binding(() => mediaBody.source)
     }
 
     Connections {
@@ -41,19 +43,19 @@ Item {
         ignoreUnknownSignals: true
 
         function onDurationChanged() {
-            if (media.player.duration > 0)
-                mediaBody.durationLearned(media.player.duration);
+            if (mediaBody.player.duration > 0)
+                mediaBody.durationLearned(mediaBody.player.duration);
         }
     }
 
     Loader {
         anchors.fill: parent
-        active: media.status === Loader.Error
+        active: !mediaBody.playable
 
         sourceComponent: GlyphCard {
             file: mediaBody.file
             meta: mediaBody.meta
-            note: (mediaBody.file.kind === "audio" ? "Audio" : "Video") + " preview needs QtMultimedia"
+            note: mediaBody.audio ? "Audio can't be previewed yet" : "Video preview needs Isla Viewer's player"
         }
     }
 }

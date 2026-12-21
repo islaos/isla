@@ -41,9 +41,11 @@ intent back.
   keyboard navigation, the mouse's Back/Forward buttons, drag to move onto
   folders and places (Shift copies).
 - **Quick Look** (Space) is one component for browse, search and pick:
-  images (`Image`/`AnimatedImage`), video and audio (QtMultimedia, loaded
-  lazily so a Quickshell without it still runs), PDF (`QtQuick.Pdf`, ships
-  with QtWebEngine), text and code (`readText` from the core).
+  images and video (decoded by the sandboxed `isla-wallpaper-player`
+  through Isla.Viewer's `ViewImage` and `ViewVideo`, so the island never
+  parses them; Drive files are copied into memory first), PDF
+  (`QtQuick.Pdf`, ships with QtWebEngine, still in the island), text and
+  code (`readText` from the core). Audio has no preview yet.
 - **Search** is concept 2 (Find): typing anywhere in Files opens it.
   Filename search walks from the chosen root with `ignore` (gitignore and
   hidden rules) and streams scored hits; content search uses the ripgrep

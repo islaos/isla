@@ -524,7 +524,23 @@ shows `Seccomp: 2`, `NoNewPrivs: 1`) allows everything except, with
 `finit_module`, `delete_module`, `execve`, `execveat`, `fork`, `vfork`,
 what kernel exploits spray or probe with (`msgget`, `msgsnd`, `msgrcv`,
 `msgctl`, `setxattr`, `lsetxattr`, `fsetxattr`, `setxattrat`, `modify_ldt`,
-`syslog`, `vmsplice`, `name_to_handle_at`, `open_by_handle_at`),
+`syslog`, `vmsplice`, `name_to_handle_at`, `open_by_handle_at`), the System V
+shared memory calls (`shmget`, `shmat`, `shmctl`: no scope caps them), and
+what a file's owner can still change through the read only video fd, since
+Landlock has no right for it: its mode (`chmod`, `fchmod`, `fchmodat`,
+`fchmodat2`), group (`chown`, `fchown`, `lchown`, `fchownat`), times
+(`utime`, `utimes`, `futimesat`, `utimensat`), xattrs (`removexattr`,
+`lremovexattr`, `fremovexattr`, `removexattrat`), and its inode flags
+(`ioctl` with `FS_IOC_SETFLAGS`, `FS_IOC32_SETFLAGS`, `FS_IOC_FSSETXATTR`
+or `FS_IOC_ENABLE_VERITY`, compared on the request's low 32 bits, as the
+kernel reads it). `ftruncate` and `fallocate` stay allowed: the frame
+memfds need them, and Landlock already stops them on the video. The
+flake check `isla-wallpaper-player-fuzz` also runs `fuzz/seccomp_test.cpp`,
+which installs this filter and checks each of these fails with `EPERM`
+and that what the modes use (`fstat`, `mmap`, `memfd_create`, `ftruncate`
+and `fallocate` on a memfd, its seals) still works. Before the filter,
+`main` sets `RLIMIT_RTPRIO` and `RLIMIT_CORE` to 0 (`src/sys/limits.cpp`);
+the memory and task caps are the scope's alone.
 `personality` other than the query (`0xffffffff`; nothing in the player
 calls it, strace of Play with NVDEC and of Preview), and `clone` without
 `CLONE_THREAD`; `clone3` returns `ENOSYS` (glibc falls back to `clone`,

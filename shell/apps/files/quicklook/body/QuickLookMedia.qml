@@ -1,29 +1,45 @@
-// Quick Look's video and audio player, loaded apart so a missing QtMultimedia only fails here.
+// Quick Look's video player: Isla.Viewer's ViewVideo, so the sandboxed player decodes and the island only draws its frames and plays its PCM.
 import QtQuick
-import QtMultimedia
 import qs.apps.files
 import qs.apps.files.widgets
+import qs.apps.viewer.native
 import qs.services.state
 import qs.ui
+import "../../../viewer/media.js" as Media
 
-// Video and audio for Quick Look. A file of its own because QtMultimedia
-// is optional: MediaBody loads it through a Loader, so when the module is
-// missing only this file fails and the card says so. Plays with sound at
-// once; a click or K pauses, the scrubber seeks.
+// Plays with sound at once; a click or K pauses, the scrubber seeks. The
+// player is loaded through ViewerKit (a shell without Isla.Viewer shows
+// the card instead, MediaBody checks first), and starts once per file:
+// the box is the area this item leaves above the controls.
 Item {
     id: media
 
-    property url source
-    property bool audioOnly: false
-    property var entry: null
-    readonly property real duration: player.duration
-    readonly property bool playing: player.playbackState === MediaPlayer.PlayingState
+    // A local file's path.
+    property string source
+    readonly property var video: loader.item
+    readonly property real duration: video?.durationMs ?? 0
+    readonly property real position: video?.positionMs ?? 0
+    readonly property bool failed: video?.status === "error"
+    readonly property bool ready: video?.status === "ready"
+    // Paused by the click, or ended and waiting for another one.
+    property bool paused: false
+    readonly property bool playing: ready && !paused && !video.ended
 
     function toggle() {
-        if (playing)
-            player.pause();
-        else
-            player.play();
+        if (!video)
+            return;
+        if (video.ended) {
+            // Playing again past the end starts over (ViewVideo seeks to 0).
+            video.playing = false;
+            paused = false;
+        } else {
+            paused = !paused;
+        }
+        video.playing = !paused;
+    }
+
+    function seekTo(ms) {
+        video?.seek(Math.round(ms));
     }
 
     function clock(ms) {
@@ -34,52 +50,22 @@ Item {
         return h > 0 ? h + ":" + pad(m) + ":" + pad(s % 60) : m + ":" + pad(s % 60);
     }
 
-    MediaPlayer {
-        id: player
-
-        source: media.source
-        videoOutput: video
-        audioOutput: AudioOutput {}
-        Component.onCompleted: play()
-    }
-
-    VideoOutput {
-        id: video
+    Loader {
+        id: loader
 
         anchors.fill: parent
         anchors.margins: 12
         anchors.bottomMargin: controls.height + 12
-        visible: !media.audioOnly
-        fillMode: VideoOutput.PreserveAspectFit
-    }
-
-    // Audio has nothing to draw: its picture and name stand in.
-    Column {
-        anchors.centerIn: video
-        visible: media.audioOnly
-        spacing: 14
-
-        FileThumb {
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 140
-            height: 140
-            radius: 22
-            entry: media.entry
-        }
-
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: media.entry ? media.entry.name : ""
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(16)
-            font.weight: Font.Bold
-            color: Theme.ink
-            renderType: Theme.textRendering
+        sourceComponent: ViewerKit.video
+        onLoaded: {
+            item.source = Qt.binding(() => media.source);
+            item.playing = true;
         }
     }
 
     MouseArea {
-        anchors.fill: video
+        anchors.fill: loader
+        enabled: media.ready
         cursorShape: Qt.PointingHandCursor
         onClicked: media.toggle()
     }
@@ -87,12 +73,12 @@ Item {
     // Paused: a play mark over the frame (on the video image, so a black
     // disc and a white glyph in both modes).
     Rectangle {
-        anchors.centerIn: video
+        anchors.centerIn: loader
         width: 64
         height: 64
         radius: 32
         color: Qt.alpha("#000000", 0.55)
-        visible: !media.playing && !media.audioOnly && player.error === MediaPlayer.NoError
+        visible: media.ready && !media.playing
         opacity: visible ? 1 : 0
 
         Glyph {
@@ -104,12 +90,12 @@ Item {
     }
 
     Text {
-        anchors.centerIn: video
-        width: video.width - 48
-        visible: player.error !== MediaPlayer.NoError
+        anchors.centerIn: loader
+        width: loader.width - 48
+        visible: media.failed
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        text: "Can't play this file: " + player.errorString
+        text: media.failed ? Media.errorWords(media.video.error, media.video.limit, true)[0] : ""
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -119,8 +105,9 @@ Item {
     QuickLookControls {
         id: controls
 
-        engine: player
         owner: media
+        position: media.position
+        duration: media.duration
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom

@@ -22,9 +22,8 @@ Scope {
     function thumbFor(entry, size) {
         if (!entry || !(entry.kind === "image" || entry.kind === "video" || entry.kind === "pdf"))
             return "";
-        // The core makes no thumbnails of SVG; Qt draws the file itself.
-        if (entry.mime === "image/svg+xml")
-            return entry.path;
+        // Never hand an SVG to QtSvg in the shell: it parses untrusted input.
+        // Only a thumbnail made by the core's jail may stand in for it.
         const key = entry.path + "|" + entry.mtime;
         const known = thumbs[key];
         if (known !== undefined)

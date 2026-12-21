@@ -149,7 +149,7 @@
     "shell/apps/calendar/view/agenda/sync/sticky.js:find": 7,
     "shell/apps/calendar/view/search/SearchList.qml:handleKey": 7,
     "shell/apps/files/controllers/DeskKeys.qml:handleKey": 7,
-    "shell/apps/files/core/Thumbnails.qml:thumbFor": 8,
+    "shell/apps/files/core/Thumbnails.qml:thumbFor": 7,
     "shell/apps/files/desk/StatusLine.qml:summary": 8,
     "shell/apps/files/jobs/JobStrip.qml:verb": 11,
     "shell/apps/files/picker/tray/TrayKeys.qml:browse": 10,

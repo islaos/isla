@@ -31,6 +31,7 @@ if(ISLA_PLAYER_BUILD)
         src/sys/channel.cpp
         src/sys/memfd.cpp
         src/sys/landlock.cpp
+        src/sys/limits.cpp
         src/sys/seccomp.cpp
         src/media/media.cpp
         src/media/options.cpp

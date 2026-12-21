@@ -10,11 +10,11 @@ import qs.services.state
 // Quick Look (Space): the file large over its host without leaving it. One
 // overlay for the Desk, search and the WhatsApp picker: the host hands over
 // its entries and the index on `show`, and follows `moved` as the arrows
-// walk through them. Images and animations draw directly, PDFs through
-// QtQuick.Pdf, text and code through the core's readText, video and audio
-// through body/QuickLookMedia.qml, loaded only when needed so a Quickshell
-// without QtMultimedia still previews everything else. Drive files stream
-// from the core's server or are copied into memory first
+// walk through them. Images, animations and video are decoded by the
+// sandboxed isla-wallpaper-player (Isla.Viewer's ViewImage and ViewVideo,
+// through qs.apps.viewer.native), so the island never parses them; audio
+// has no preview yet. PDFs go through QtQuick.Pdf, text and code through
+// the core's readText. Drive files are copied into memory first
 // (QuickLookController), a spinner showing until their source is known.
 Item {
     id: look

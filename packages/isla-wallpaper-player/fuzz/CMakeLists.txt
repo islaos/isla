@@ -17,3 +17,11 @@ add_test(NAME player-fuzz
     COMMAND sh -c "rm -rf '${corpus}' && mkdir -p '${corpus}' && \
 '$<TARGET_FILE:player-fuzz-seeds>' '${corpus}' && \
 '$<TARGET_FILE:player-fuzz>' -seed=1 -runs=${ISLA_FUZZ_RUNS} -max_len=1480 -print_final_stats=1 '${corpus}'")
+
+# The seccomp filter's metadata rules (seccomp_test.cpp): a read only fd's
+# mode, owner, times, xattrs and inode flags stay out of reach, System V
+# shared memory too, and what the player's modes need still works.
+pkg_check_modules(SECCOMP REQUIRED IMPORTED_TARGET libseccomp)
+add_executable(player-seccomp seccomp_test.cpp ../src/sys/seccomp.cpp)
+target_link_libraries(player-seccomp PRIVATE PkgConfig::SECCOMP)
+add_test(NAME player-seccomp COMMAND player-seccomp)

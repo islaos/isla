@@ -8,9 +8,11 @@ import qs.ui
 Item {
     id: controls
 
-    // The MediaPlayer and the QuickLookMedia that owns it (toggle, playing, clock).
-    required property var engine
+    // The QuickLookMedia that owns the player (toggle, playing, clock, seekTo).
     required property var owner
+    // Where the player is and how long it runs, in milliseconds.
+    required property real position
+    required property real duration
 
     CircleButton {
         id: playButton
@@ -28,7 +30,7 @@ Item {
         anchors.left: playButton.right
         anchors.leftMargin: 12
         anchors.verticalCenter: parent.verticalCenter
-        text: controls.owner.clock(controls.engine.position)
+        text: controls.owner.clock(controls.position)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         font.features: {
@@ -43,7 +45,7 @@ Item {
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        text: controls.owner.clock(controls.engine.duration)
+        text: controls.owner.clock(controls.duration)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim
@@ -53,7 +55,7 @@ Item {
     Item {
         id: scrubber
 
-        readonly property real ratio: controls.engine.duration > 0 ? Math.min(1, controls.engine.position / controls.engine.duration) : 0
+        readonly property real ratio: controls.duration > 0 ? Math.min(1, controls.position / controls.duration) : 0
 
         anchors.left: elapsed.right
         anchors.right: total.left
@@ -96,8 +98,8 @@ Item {
             id: seek
 
             function to(x) {
-                if (controls.engine.seekable && controls.engine.duration > 0)
-                    controls.engine.setPosition(Math.max(0, Math.min(1, x / width)) * controls.engine.duration);
+                if (controls.duration > 0)
+                    controls.owner.seekTo(Math.max(0, Math.min(1, x / width)) * controls.duration);
             }
 
             anchors.fill: parent

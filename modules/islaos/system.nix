@@ -8,11 +8,11 @@
 }:
 let
   user = config.islaos.user;
-  # Isla's app links run google-chrome-stable (unfree, and not in the binary
-  # cache); islaOS ships Chromium under that name.
-  chrome = pkgs.writeShellScriptBin "google-chrome-stable" ''
-    exec ${lib.getExe pkgs.chromium} "$@"
-  '';
+  # The keyboard layout the installer picked, for Hyprland as well as the
+  # console (services.xserver.xkb is only the setting, no X server runs).
+  hyprlandConfig =
+    builtins.replaceStrings [ ''kb_layout = "us"'' ] [ ''kb_layout = "${config.services.xserver.xkb.layout}"'' ]
+      (builtins.readFile ./hyprland.lua);
 in
 {
   imports = [
@@ -28,8 +28,12 @@ in
 
   config = {
     modules.isla.enable = true;
-    programs.hyprland.enable = true;
-    programs.dconf.enable = true;
+    programs = {
+      hyprland.enable = true;
+      dconf.enable = true;
+      # The default browser (modules.isla.browser below).
+      firefox.enable = true;
+    };
     security.polkit.enable = true;
     nixpkgs.config.allowUnfree = false;
 
@@ -65,10 +69,21 @@ in
       power-profiles-daemon.enable = true;
       udisks2.enable = true;
       gvfs.enable = true;
+      # Printers: CUPS with driverless (IPP Everywhere) network printers
+      # found over mDNS.
+      printing.enable = true;
+      avahi = {
+        enable = true;
+        nssmdns4 = true;
+      };
+      # The installer's keyboard layout, for the console and Hyprland.
+      xserver.xkb.layout = lib.mkDefault "us";
     };
-    # Isla's weather, calendar and Spotify glances read the network.
+    # The installer writes the machine's time zone, locale and layout into
+    # local.nix; these are the defaults it offers.
     time.timeZone = lib.mkDefault "UTC";
-    i18n.defaultLocale = "en_US.UTF-8";
+    i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
+    console.useXkbConfig = true;
 
     fonts.packages = with pkgs; [
       inter
@@ -79,8 +94,6 @@ in
     ];
 
     environment.systemPackages = [
-      chrome
-      pkgs.chromium
       pkgs.foot
       pkgs.git
       pkgs.grim
@@ -93,14 +106,21 @@ in
       sharedModules = [ self.homeManagerModules.default ];
       users.${user} = {
         home.stateVersion = lib.mkDefault config.system.stateVersion;
-        modules.isla.enable = true;
+        modules.isla = {
+          enable = true;
+          browser = {
+            command = "firefox";
+            name = "Firefox";
+            icon = "firefox";
+          };
+        };
         wayland.windowManager.hyprland = {
           enable = true;
           configType = "lua";
           # The system's Hyprland (programs.hyprland) is the one that runs.
           package = null;
           portalPackage = null;
-          extraConfig = builtins.readFile ./hyprland.lua;
+          extraConfig = hyprlandConfig;
         };
       };
     };

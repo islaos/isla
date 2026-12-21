@@ -117,7 +117,7 @@ let
             fi
           done
           if [ "$#" -eq 0 ] || [ "''${#rest[@]}" -gt 0 ]; then
-            exec google-chrome-stable "''${rest[@]}"
+            exec ${cfg.browser.command} "''${rest[@]}"
           fi
           ;;
         viewer)
@@ -136,7 +136,7 @@ let
             *) path="$PWD/$path" ;;
           esac
           if ! opened "$(viewer open "$path")"; then
-            exec google-chrome-stable "$path"
+            exec ${cfg.browser.command} "$path"
           fi
           ;;
         *)
@@ -325,6 +325,27 @@ in
       // {
         default = true;
       };
+    browser = {
+      command = lib.mkOption {
+        type = lib.types.str;
+        default = "google-chrome-stable";
+        example = "firefox";
+        description = ''
+          The web browser isla-open runs for links no Isla app takes and for
+          files the viewer cannot open. It must be on PATH.
+        '';
+      };
+      name = lib.mkOption {
+        type = lib.types.str;
+        default = "Chrome";
+        description = "The browser's name in the default browser's desktop entry.";
+      };
+      icon = lib.mkOption {
+        type = lib.types.str;
+        default = "google-chrome";
+        description = "The icon of the default browser's desktop entry.";
+      };
+    };
     nixos.switchCommand = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -446,11 +467,11 @@ in
           ];
           mimeType = [ "x-scheme-handler/tg" ];
         };
-        # The default web browser: Chrome, but for the links above.
+        # The default web browser (modules.isla.browser), but for the links above.
         isla-browser = {
-          name = "Chrome (Isla links)";
+          name = "${cfg.browser.name} (Isla links)";
           exec = "${lib.getExe islaOpen} browser %U";
-          icon = "google-chrome";
+          icon = cfg.browser.icon;
           noDisplay = true;
           mimeType = [
             "x-scheme-handler/http"

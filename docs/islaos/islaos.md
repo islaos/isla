@@ -6,7 +6,7 @@ VM to try the real interface on a development machine. The modules live in
 
 |File|What|
 |---|---|
-|`system.nix`|the shared system: Hyprland, greetd autologin, NetworkManager, PipeWire, Bluetooth, fonts, foot, Chromium, and Home Manager with `modules.isla.enable`|
+|`system.nix`|the shared system: Hyprland, greetd autologin, NetworkManager, PipeWire, Bluetooth, fonts, foot, Firefox, CUPS printing, and Home Manager with `modules.isla.enable`|
 |`live.nix`, `installer.nix`, `install.sh`|the ISO and the `islaos-install` command|
 |`installed.nix`|the installed-system template (`nixosConfigurations.islaos`)|
 |`vm.nix`, `vm-run.sh`, `vm-app.nix`|the VM and the `islaos-vm` command|
@@ -63,11 +63,13 @@ later with `sudo nixos-rebuild switch --flake /etc/nixos#islaos`.
 ## Included and not included
 
 Included: the whole Isla shell (pill, hub, launcher, settings, Files,
-wallpaper, lock, polkit and Bluetooth agents), Hyprland, Chromium (also
-under the name `google-chrome-stable`, which Isla's app links run), foot,
-NetworkManager, PipeWire, Bluetooth, all redistributable firmware.
+wallpaper, lock, polkit and Bluetooth agents), Hyprland, Firefox (the default
+browser: `modules.isla.browser`, which Isla's links fall back to), foot,
+NetworkManager, PipeWire, Bluetooth, CUPS with driverless network printers
+(found over mDNS), all redistributable firmware. The installer asks for the
+time zone, language and keyboard layout and writes them to `local.nix`.
 
-Not included: Google Chrome (unfree, not cached), NVIDIA's driver (the image
+Not included: Google Chrome (unfree, not cached), a printer settings page in Isla (printers are added at http://localhost:631), NVIDIA's driver (the image
 uses Mesa; on NVIDIA hardware add the driver in `local.nix`), any login
 (WhatsApp, Slack, Spotify, calendar and mail accounts are the user's to add),
 BIOS boot, disk encryption, a graphical installer, secure boot.

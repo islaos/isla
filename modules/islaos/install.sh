@@ -1,4 +1,4 @@
-# islaos-install DISK [--user NAME] [--host NAME]: wipe DISK (UEFI, GPT: a 512 MiB ESP and ext4 root), write /etc/nixos/flake.nix and run nixos-install. Run it as root.
+# islaos-install DISK [--user NAME] [--host NAME]: wipe DISK (UEFI, GPT: a 512 MiB ESP and ext4 root), ask the password, time zone, language and keyboard, write /etc/nixos/flake.nix and run nixos-install. Run it as root.
 # shellcheck shell=bash
 disk=${1:-}
 user=isla host=islaos
@@ -29,6 +29,17 @@ read -r -s -p "Password for $user: " pass; echo
 read -r -s -p "Again: " pass2; echo
 [ -n "$pass" ] && [ "$pass" = "$pass2" ] || { echo "passwords differ or are empty" >&2; exit 1; }
 hash=$(mkpasswd -m sha-512 "$pass")
+
+# Time zone, language and keyboard, each with a default on Enter.
+read -r -p "Time zone (e.g. America/Sao_Paulo) [UTC]: " tz
+tz=${tz:-UTC}
+[[ $tz != *..* ]] && [ -f "/etc/zoneinfo/$tz" ] || { echo "unknown time zone: $tz" >&2; exit 2; }
+read -r -p "Language (e.g. pt_BR.UTF-8) [en_US.UTF-8]: " locale
+locale=${locale:-en_US.UTF-8}
+[[ $locale =~ ^[a-z]{2,3}_[A-Z]{2}\.UTF-8$ ]] || { echo "bad locale: $locale" >&2; exit 2; }
+read -r -p "Keyboard layout (e.g. br, us) [us]: " layout
+layout=${layout:-us}
+[[ $layout =~ ^[a-z]{2,8}$ ]] || { echo "bad keyboard layout: $layout" >&2; exit 2; }
 
 # nvme0n1p1 and sda1 name their partitions differently.
 part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac; }
@@ -65,6 +76,9 @@ cat >/mnt/etc/nixos/local.nix <<EOF
   networking.hostName = "$host";
   islaos.user = "$user";
   users.users.$user.hashedPassword = "$hash";
+  time.timeZone = "$tz";
+  i18n.defaultLocale = "$locale";
+  services.xserver.xkb.layout = "$layout";
 }
 EOF
 # Flakes read tracked files only, and a path input needs a lock. The input is

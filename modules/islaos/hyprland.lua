@@ -25,7 +25,7 @@ do
 
   hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("foot"))
   hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-  hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("google-chrome-stable"))
+  hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
   hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
   hl.bind(mainMod .. " + ALT + V", hl.dsp.window.float({ action = "toggle" }))
   hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))

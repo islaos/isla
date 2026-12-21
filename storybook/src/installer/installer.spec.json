@@ -1,0 +1,62 @@
+{
+  "stage": {
+    "width": 1280,
+    "height": 800
+  },
+  "window": {
+    "width": 1000,
+    "height": 660,
+    "radius": 28
+  },
+  "rail": {
+    "x": 12,
+    "y": 12,
+    "width": 232,
+    "radius": 16,
+    "pad": 8,
+    "title": 44,
+    "group": 28,
+    "item": 36,
+    "gap": 2,
+    "disc": 20,
+    "glyphX": 12,
+    "labelX": 44
+  },
+  "main": {
+    "x": 256,
+    "padX": 28,
+    "headY": 24,
+    "contentY": 96,
+    "footer": 68
+  },
+  "field": {
+    "height": 52,
+    "radius": 26,
+    "glyph": 16,
+    "text": 14,
+    "button": 40
+  },
+  "welcome": {
+    "card": 300,
+    "height": 340,
+    "radius": 28,
+    "gap": 20
+  },
+  "motion": {
+    "pageMs": 220,
+    "rise": 12,
+    "railSpring": {
+      "response": 0.36,
+      "dampingFraction": 0.8
+    }
+  },
+  "install": {
+    "stages": 4,
+    "mockSeconds": 26,
+    "failStage": "copy",
+    "failAt": 9
+  },
+  "live": {
+    "hint": "Live session: changes are lost when you restart."
+  }
+}

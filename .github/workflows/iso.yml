@@ -1,0 +1,76 @@
+# Builds the islaOS live ISO for a published release and attaches it
+# (docs/islaos/islaos.md, "Releasing"). Assets are capped at 2 GiB per file,
+# so a larger ISO is split into parts.
+name: iso
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach to (for example v1.0.0)
+        required: true
+
+concurrency:
+  group: iso-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force || true
+          df -h /
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - uses: cachix/install-nix-action@v31
+      - name: Check the tag matches VERSION
+        run: |
+          want="v$(cat VERSION)"
+          if [ "$TAG" != "$want" ]; then
+            echo "tag $TAG does not match VERSION ($want)" >&2
+            exit 1
+          fi
+      - name: Build the ISO
+        run: nix build -L --no-link --print-out-paths .#islaos-iso > iso-out
+      - name: Prepare the assets
+        run: |
+          mkdir assets
+          src=$(ls "$(cat iso-out)"/iso/*.iso)
+          # The same name the ISO has inside (live.nix): the version, no "v".
+          name="islaos-${TAG#v}-x86_64.iso"
+          cp "$src" "assets/$name"
+          cd assets
+          sha256sum "$name" > SHA256SUMS
+          # 1900 MiB parts stay under the 2 GiB asset limit.
+          if [ "$(stat -c %s "$name")" -gt 2000000000 ]; then
+            split -b 1900M "$name" "$name.part-"
+            rm "$name"
+          fi
+          cat > INSTALL.txt <<EOF
+          islaOS ${TAG}: install note
+
+          1. Download every file of this release into one folder.
+          2. If the ISO came in parts (islaos-${TAG#v}-x86_64.iso.part-*), join them:
+               cat islaos-${TAG#v}-x86_64.iso.part-* > islaos-${TAG#v}-x86_64.iso
+          3. Verify:  sha256sum -c SHA256SUMS
+          4. Write it to a USB stick (replace /dev/sdX, this erases it):
+               sudo dd if=islaos-${TAG#v}-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress
+          5. Boot it (UEFI), then run: sudo islaos-install
+          EOF
+          ls -l
+      - name: Upload to the release
+        run: gh release upload "$TAG" assets/* --clobber

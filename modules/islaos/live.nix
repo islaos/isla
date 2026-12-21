@@ -6,19 +6,32 @@
   pkgs,
   ...
 }:
+let
+  version = lib.fileContents (self + "/VERSION");
+in
 {
   imports = [
     "${modulesPath}/installer/cd-dvd/installation-cd-base.nix"
     ./installer.nix
   ];
 
-  system.stateVersion = "26.05";
+  system = {
+    stateVersion = "26.05";
+    # The release version (the VERSION file) labels the system.
+    nixos.label = "islaos-${version}";
+  };
   networking.hostName = "islaos";
   # The installation device's own user is the live user: passwordless, in wheel.
   islaos.user = "nixos";
-  isoImage.edition = "islaos";
+  isoImage = {
+    edition = "islaos";
+    volumeID = "ISLAOS";
+    # xz at the largest dictionary: the release asset limit is 2 GiB per file.
+    squashfsCompression = "xz -Xdict-size 100%";
+  };
   image.baseName = lib.mkForce "islaos";
-  isoImage.volumeID = "ISLAOS";
+  # The release version (the VERSION file) names the ISO.
+  image.fileName = "islaos-${version}-x86_64.iso";
 
   nix.settings.experimental-features = [
     "nix-command"

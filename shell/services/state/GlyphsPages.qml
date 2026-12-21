@@ -33,6 +33,8 @@ GlyphsBase {
     readonly property string star: String.fromCodePoint(0xF04CE)
     readonly property string restart: String.fromCodePoint(0xF0709)
     readonly property string powerSleep: String.fromCodePoint(0xF0904)
+    // Sleep as the mock draws it (the moon), for the session menus.
+    readonly property string sleep: String.fromCodePoint(0xF04B2)
     // The Bluetooth page (control/bluetooth): a device by its kind
     // (headphones and headsets are the earbuds, speakers the wireless one).
     readonly property string keyboard: String.fromCodePoint(0xF030C)

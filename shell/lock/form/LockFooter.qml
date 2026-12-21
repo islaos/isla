@@ -1,26 +1,18 @@
-// The lock card's footer: how many notifications wait (never what they say), the keyboard layout's code, and Suspend, Restart and Shut down.
+// The lock card's footer: how many notifications wait (never what they say), and Sleep, Restart and Shut down.
 import QtQuick
 import qs.services.lock
 import qs.services.state
-import qs.switcher
 import qs.ui
 import "../../services/lock/words.js" as Words
 
-// HANDOFF "Slice 14": a 1 px `line` above, 12 top; "3 notifications
-// hidden" with `bellOutline` (the count only, from LockFacts), the layout
-// code as a key cap, then the three buttons. Suspend goes at once (the
-// screen is locked already); Restart and Shut down ask first, as the
-// countdown on this card (LockPower).
+// The mock's lock footer (storybook session): no line above; "3
+// notifications hidden" with `bellOutline` (the count only, from
+// LockFacts), then the three buttons. The layout code is not here (the
+// greeter has the chip; the lock shows Caps Lock under the field). Sleep
+// goes at once (the screen is locked already); Restart and Shut down ask
+// first, as the countdown on this card (LockPower).
 Column {
     id: footer
-
-    spacing: 12
-
-    Rectangle {
-        width: footer.width
-        height: 1
-        color: Theme.line
-    }
 
     Item {
         width: footer.width
@@ -33,8 +25,8 @@ Column {
 
             Glyph {
                 anchors.verticalCenter: count.verticalCenter
-                size: 16
-                color: Theme.inkDim
+                size: 14
+                color: Theme.inkFaint
                 text: Theme.glyph.bellOutline
             }
             Text {
@@ -46,7 +38,7 @@ Column {
                 font.features: {
                     "tnum": 1
                 }
-                color: Theme.inkDim
+                color: Theme.inkFaint
                 renderType: Theme.textRendering
             }
         }
@@ -56,19 +48,9 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 4
 
-            Keycap {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: LockKeyboard.layoutCode !== ""
-                key: LockKeyboard.layoutCode
-                Accessible.name: "Keyboard layout " + LockKeyboard.layoutCode
-            }
-            Item {
-                width: 8
-                height: 1
-            }
             FooterButton {
-                glyph: Theme.glyph.powerSleep
-                label: "Suspend"
+                glyph: Theme.glyph.sleep
+                label: "Sleep"
                 onClicked: LockPower.suspend()
             }
             FooterButton {

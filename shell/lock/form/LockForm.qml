@@ -1,6 +1,7 @@
 // The lock card's main body: the clock with the date and weather, the media group while something plays, the password form and the footer, each revealing in turn.
 import QtQuick
 import qs.glances.parts
+import qs.lock.countdown
 import qs.services.lock
 
 // Sections 16 apart (HANDOFF "Slice 14"); each reveals as an island card's
@@ -12,6 +13,8 @@ Column {
     id: form
 
     property bool shown: false
+    // Restart or Shut down asked: the countdown takes the form's place.
+    readonly property bool asking: LockPower.action !== ""
 
     spacing: 16
 
@@ -41,9 +44,22 @@ Column {
         delay: 160
         fromScale: 0.96
 
+        implicitHeight: form.asking ? countdown.implicitHeight : password.implicitHeight
+
         PasswordForm {
+            id: password
+
             width: parent.width
-            active: form.shown
+            active: form.shown && !form.asking
+            away: form.asking
+        }
+
+        LockCountdown {
+            id: countdown
+
+            width: parent.width
+            shown: form.shown && form.asking
+            asking: form.asking
         }
     }
 

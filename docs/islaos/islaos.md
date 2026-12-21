@@ -6,12 +6,13 @@ VM to try the real interface on a development machine. The modules live in
 
 |File|What|
 |---|---|
-|`system.nix`|the shared system: Hyprland, greetd autologin, NetworkManager, PipeWire, Bluetooth, fonts, foot, Firefox, CUPS printing, and Home Manager with `modules.isla.enable`|
+|`system.nix`|the shared system: Hyprland, greetd (autologin on the live ISO and the VM, the login screen on an installed system), NetworkManager, PipeWire, Bluetooth, fonts, foot, Firefox, CUPS printing, and Home Manager with `modules.isla.enable`|
 |`live.nix`, `installer.nix`, `install.sh`|the ISO and the `islaos-install` command (the TUI installer, kept as the fallback)|
-|`calamares.nix`, `calamares/`|the graphical installer: nixpkgs' Calamares with islaOS' branding, module confs and `islaos` install job|
+|`calamares/`|the graphical installer: nixpkgs' Calamares with islaOS' branding, module confs and `islaos` install job|
 |`installed.nix`|the installed-system template (`nixosConfigurations.islaos`)|
 |`vm.nix`, `vm-run.sh`, `vm-app.nix`|the VM and the `islaos-vm` command|
 |`hyprland.lua`|the base session config; Isla appends its own binds|
+|`../greeter/`|the login screen: greetd's `default_session` (see below)|
 
 ## Build
 
@@ -114,6 +115,34 @@ system label. To cut a release:
 To use a downloaded release: `cat islaos-v1.0.0-x86_64.iso.part-* >
 islaos-v1.0.0-x86_64.iso` (only when in parts), `sha256sum -c SHA256SUMS`,
 then `sudo dd if=<iso> of=/dev/sdX bs=4M conv=fsync status=progress`.
+
+## The login screen
+
+An installed system boots to Isla's own login screen, a greetd greeter
+written in QML (`shell/greeter.qml`, reusing the lock's card and password
+form). `modules/greeter` makes greetd's `default_session` run
+`isla-greeter-session` as the `greeter` user: a minimal Hyprland
+(`modules/greeter/hyprland.lua`, no animations, the keyboard layout from
+`services.xserver.xkb.layout`) that starts Quickshell on the greeter and
+exits when it ends. The greeter talks to greetd over `$GREETD_SOCK`; on a
+right password it launches `start-hyprland`, which ends the greeter.
+
+- The live ISO and the VM set `islaos.greeter.enable = false` and keep the
+  autologin; `islaos.greeter.enable` is true on an installed system.
+- Accounts come from `/etc/passwd` (uid 1000 and up with a real shell); with
+  several, the name opens a list. The last user is remembered in
+  `/var/cache/isla-greeter/last-user`.
+- Power is one button with Sleep, Restart and Shut down; Restart and Shut
+  down run the 10 s countdown, which takes the password form's place on the
+  card (the clock, the user and the footer stay). The lock keeps its three
+  buttons and shows the same countdown.
+- The card floats at the centre over a baked, blurred picture of the default
+  wallpaper (`modules/greeter/backdrop.png`, passed as
+  `ISLA_GREETER_BACKDROP`; dark plain black without it): the greeter runs
+  before any home folder is readable, so it follows neither the user's theme
+  nor wallpaper.
+- Try it without greetd: `tools/greeter/sandbox-greeter.sh` inside an
+  `isla-sandbox` (the password `isla` signs in; power calls only log).
 
 ## Included and not included
 

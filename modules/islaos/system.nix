@@ -1,4 +1,4 @@
-# islaOS's shared system: Hyprland with Isla as the desktop, one autologin user, networking, audio, Bluetooth, fonts and the tools Isla's apps expect. Live, VM and installed system all import it.
+# islaOS's shared system: Hyprland with Isla as the desktop, the user the greeter or the autologin starts, networking, audio, Bluetooth, fonts and the tools Isla's apps expect. Live, VM and installed system all import it.
 { self, home-manager }:
 {
   config,
@@ -18,12 +18,13 @@ in
   imports = [
     home-manager.nixosModules.home-manager
     self.nixosModules.default
+    (import ../greeter { inherit self; })
   ];
 
   options.islaos.user = lib.mkOption {
     type = lib.types.str;
     default = "isla";
-    description = "The user that logs in on its own into the Isla desktop.";
+    description = "The user whose Isla desktop starts: after the greeter's password, or on its own where the greeter is off.";
   };
 
   config = {
@@ -47,15 +48,17 @@ in
       ];
     };
 
-    # The first login is the session: greetd starts Hyprland as the user,
-    # and again after a logout.
+    # Without the greeter (the live ISO and the VM, `islaos.greeter.enable
+    # = false`) the first login is the session: greetd starts Hyprland as
+    # the user, and again after a logout. With it, Isla's login screen
+    # (../greeter) asks for the password first.
 
     networking.networkmanager.enable = true;
     hardware.bluetooth.enable = true;
     services = {
       greetd = {
         enable = true;
-        settings.default_session = {
+        settings.default_session = lib.mkIf (!config.islaos.greeter.enable) {
           inherit user;
           command = "${config.programs.hyprland.package}/bin/start-hyprland";
         };

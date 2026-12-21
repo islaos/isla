@@ -1,4 +1,4 @@
-// The lock screen's words: the line under the password field, the hidden notifications' count and the field's placeholder.
+// The lock screen's words: the line under the password field, the hidden notifications' count.
 .pragma library
 
 // Under the field: what PAM said (faillock's lockout, a second prompt,
@@ -27,8 +27,4 @@ function hidden(n) {
     if (n <= 0)
         return "";
     return n + (n === 1 ? " notification hidden" : " notifications hidden");
-}
-
-function placeholder(busy) {
-    return busy ? "Unlocking" : "Password";
 }

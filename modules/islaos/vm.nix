@@ -7,6 +7,8 @@
     system.stateVersion = "26.05";
     networking.hostName = "islaos-vm";
     islaos.user = "isla";
+    # The test machine logs in on its own, so scripts reach the desktop.
+    islaos.greeter.enable = false;
 
     # A test machine: a known password, and sshd so a script can drive it
     # (islaos-vm ssh, ipc, shot).

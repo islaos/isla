@@ -16,8 +16,31 @@ Column {
     id: form
 
     property alias active: field.active
+    property var auth: LockAuth
+    property alias actionLabel: field.actionLabel
+    property alias busyText: field.busyText
+    property alias spin: field.spin
+    // Another view takes the slot (the account list, the countdown): the
+    // form fades out in 180 ms and stops taking the pointer and the keys.
+    property bool away: false
+
+    opacity: away ? 0 : 1
+    visible: opacity > 0
+    enabled: !away
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: 180
+            easing.type: Easing.OutCubic
+        }
+    }
 
     spacing: 8
+
+    function focusInput() {
+        field.focusInput();
+    }
+
     transform: Translate {
         id: shift
     }
@@ -25,13 +48,14 @@ Column {
     PasswordField {
         id: field
 
+        auth: form.auth
         width: form.width
     }
 
     Row {
         id: lineRow
 
-        readonly property string tone: Words.tone(LockAuth.failure, LockKeyboard.capsLock, LockAuth.message, LockAuth.messageIsError)
+        readonly property string tone: Words.tone(form.auth.failure, LockKeyboard.capsLock, form.auth.message, form.auth.messageIsError)
 
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 8
@@ -48,7 +72,7 @@ Column {
 
             width: Math.min(implicitWidth, form.width - 24)
             elide: Text.ElideRight
-            text: Words.line(LockAuth.failure, LockKeyboard.capsLock, LockAuth.message)
+            text: Words.line(form.auth.failure, LockKeyboard.capsLock, form.auth.message)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -61,7 +85,7 @@ Column {
     }
 
     Connections {
-        target: LockAuth
+        target: form.auth
 
         function onTriesChanged() {
             if (!Theme.reducedMotion)

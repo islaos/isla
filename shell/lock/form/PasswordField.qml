@@ -1,9 +1,9 @@
 // The lock's password field: 52 px on the input fill with the lock glyph, the hidden password, and the filled Unlock button; Enter or the button hands the password to PAM.
 import QtQuick
+import qs.apps.spotify.kit
 import qs.services.lock
 import qs.services.state
 import qs.ui
-import "../../services/lock/words.js" as Words
 
 // HANDOFF "Field" (lock: 52 high, radius 26, padding 0 6 0 16, gap 8):
 // `input`, `lock` 16 `inkDim`, the password as dots `fs(14)`, a filled 40
@@ -22,9 +22,20 @@ Rectangle {
     // The form is on screen (not leaving, not the countdown): it may hold
     // the keyboard.
     property bool active: true
+    // The password check this field answers to (LockAuth; the greeter's
+    // GreeterAuth has the same surface), and the words that name it.
+    property var auth: LockAuth
+    property string actionLabel: "Unlock"
+    property string busyText: "Unlocking"
+    // A turning ring around the button while the check runs.
+    property bool spin: false
+
+    function focusInput() {
+        input.forceActiveFocus();
+    }
 
     function submit() {
-        if (LockAuth.submit(input.text))
+        if (field.auth.submit(input.text))
             input.text = "";
     }
 
@@ -51,7 +62,7 @@ Rectangle {
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
         focus: field.active
-        readOnly: LockAuth.busy
+        readOnly: field.auth.busy
         echoMode: TextInput.Password
         passwordCharacter: "\u2022"
         passwordMaskDelay: 0
@@ -68,7 +79,7 @@ Rectangle {
         // Its own caret blinks on a timer; this one is drawn below, still.
         onCursorVisibleChanged: if (cursorVisible)
             cursorVisible = false
-        onTextEdited: LockAuth.clearFailure()
+        onTextEdited: field.auth.clearFailure()
         Keys.onPressed: event => LockKeyboard.noteKey(event, false)
         Keys.onReleased: event => LockKeyboard.noteKey(event, true)
         Keys.onReturnPressed: field.submit()
@@ -78,7 +89,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: Words.placeholder(LockAuth.busy)
+            text: (field.auth.busy ? field.busyText : "Password")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             color: Theme.inkFaint
@@ -92,7 +103,7 @@ Rectangle {
             height: Theme.fs(18)
             radius: 1
             color: Theme.accent
-            visible: input.activeFocus && !LockAuth.busy && input.text !== ""
+            visible: input.activeFocus && !field.auth.busy && input.text !== ""
         }
     }
 
@@ -100,16 +111,16 @@ Rectangle {
     // prompt in the same conversation (a second factor). A submit that
     // found no prompt yet goes out as the prompt comes.
     Connections {
-        target: LockAuth
+        target: field.auth
 
         function onTriesChanged() {
             input.text = "";
         }
 
         function onPrompted() {
-            if (LockAuth.waiting && input.activeFocus)
+            if (field.auth.waiting && input.activeFocus)
                 field.submit();
-            else if (LockAuth.prompts > 1)
+            else if (field.auth.prompts > 1)
                 input.text = "";
         }
     }
@@ -121,10 +132,17 @@ Rectangle {
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
         diameter: 40
+        accent: true
         glyph: Theme.glyph.chevronRight
-        label: "Unlock"
-        available: !LockAuth.busy
+        label: field.actionLabel
+        available: !field.auth.busy
         onClicked: field.submit()
+    }
+
+    Spinner {
+        anchors.centerIn: unlock
+        size: 28
+        visible: field.spin && field.auth.busy
     }
 
     Rectangle {
@@ -132,7 +150,7 @@ Rectangle {
         radius: field.radius
         color: "transparent"
         border.width: 2
-        border.color: LockAuth.failure !== "" ? Theme.danger : Theme.accent
-        visible: LockAuth.failure !== "" || input.activeFocus
+        border.color: field.auth.failure !== "" ? Theme.danger : Theme.accent
+        visible: field.auth.failure !== "" || input.activeFocus
     }
 }

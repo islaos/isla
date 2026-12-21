@@ -1,26 +1,27 @@
-// The lock card's countdown for Restart and Shut down: the 10 s ring, "{Action} in {n} s", what happens, Cancel and "{Action} now"; at 0 the action runs.
+// The countdown for Restart and Shut down, in the slot of the lock's and the greeter's password form: the 10 s ring, "{Action} in {n} s", what happens, Cancel and "{Action} now"; at 0 the action runs.
 import QtQuick
 import qs.control.parts
 import qs.control.states
-import qs.glances.parts as Card
 import qs.services.lock
 import qs.services.state
 import qs.session
 import qs.ui
 import "../../services/power/power.js" as Power
 
-// HANDOFF "Slice 4", Countdown, on the lock card (HANDOFF "Slice 14":
-// Restart and Shut down ask first): the 72 px ring around the action's
-// glyph, the title 18 bold with its number in a 2 ch tabular box, the line
-// `fs(13)` `inkDim` 8 under it, logind's refusal as an error line, then
-// Cancel (quiet) and "{Action} now" (danger), equal width. Esc cancels.
-// No list of apps with unsaved work: their titles name files, and the
-// lock screen shows nothing of the session behind it. The seconds tick
-// only while the countdown shows.
+// The mock's Countdown (storybook session/parts/PowerMenu.jsx): a row with
+// the ring (56 px, the 72 px ring scaled), the title 15 bold with its number
+// in a 2 ch tabular box and the line `fs(13)` `inkDim` under it, logind's
+// refusal as an error line, then Cancel (quiet) and "{Action} now" (danger)
+// in two equal columns 8 apart. The clock, the user and the footer stay
+// around it. Esc cancels. No list of apps with unsaved work: their titles
+// name files, and the screen shows nothing of the session behind it. The
+// seconds tick only while the countdown shows.
 Column {
     id: view
 
     property bool shown: false
+    // The slot's crossfade with the password form.
+    property bool asking: false
     readonly property var words: Power.action(LockPower.action || shownAction)
     property string shownAction: "poweroff"
     property int secondsLeft: LockPower.seconds
@@ -29,7 +30,17 @@ Column {
         secondsLeft = Math.max(0, Math.ceil((LockPower.deadline - Date.now()) / 1000));
     }
 
-    spacing: 16
+    spacing: 12
+    opacity: asking ? 1 : 0
+    visible: opacity > 0
+    enabled: asking
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: 180
+            easing.type: Easing.OutCubic
+        }
+    }
     onShownChanged: {
         if (shown) {
             shownAction = LockPower.action;
@@ -57,47 +68,44 @@ Column {
         }
     }
 
-    Card.Section {
-        shown: view.shown
-        delay: 80
-        fromScale: 0.96
+    Row {
+        spacing: 14
 
-        // Esc cancels; the password field takes the keyboard back as the
-        // form returns.
-        CountdownRing {
-            id: ring
+        Item {
+            width: 56
+            height: 56
 
-            x: (parent.width - width) / 2
-            glyph: view.shownAction === "reboot" ? Theme.glyph.restart : Theme.glyph.power
-            Keys.onEscapePressed: LockPower.cancel()
-        }
-    }
+            // Esc cancels; the password field takes the keyboard back as
+            // the form returns.
+            CountdownRing {
+                id: ring
 
-    Card.Section {
-        shown: view.shown
-        delay: 120
-        fromScale: 0.96
-
-        CountdownLine {
-            id: title
-
-            anchors.horizontalCenter: parent.horizontalCenter
-            action: view.words.title
-            seconds: view.secondsLeft
+                glyph: view.shownAction === "reboot" ? Theme.glyph.restart : Theme.glyph.power
+                scale: 56 / size
+                transformOrigin: Item.TopLeft
+                Keys.onEscapePressed: LockPower.cancel()
+            }
         }
 
-        Text {
-            id: line
+        Column {
+            y: 8
+            width: view.width - 56 - 14
+            spacing: 2
 
-            y: title.height + 8
-            width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: view.words.text
-            font.family: Theme.font
-            font.pixelSize: Theme.fs(13)
-            color: Theme.inkDim
-            renderType: Theme.textRendering
+            CountdownLine {
+                action: view.words.title
+                seconds: view.secondsLeft
+            }
+
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                text: view.words.text
+                font.family: Theme.font
+                font.pixelSize: Theme.fs(13)
+                color: Theme.inkDim
+                renderType: Theme.textRendering
+            }
         }
     }
 
@@ -105,28 +113,22 @@ Column {
         text: LockPower.error !== "" ? "Could not " + view.words.title.toLowerCase() + ": " + LockPower.error : ""
     }
 
-    Card.Section {
-        shown: view.shown
-        delay: 160
-        fromScale: 0.96
+    Row {
+        width: parent.width
+        spacing: 8
 
-        Row {
-            width: parent.width
-            spacing: 8
-
-            PillButton {
-                width: (parent.width - 8) / 2
-                text: "Cancel"
-                available: !LockPower.running
-                onClicked: LockPower.cancel()
-            }
-            PillButton {
-                width: (parent.width - 8) / 2
-                text: view.words.title + " now"
-                danger: true
-                available: !LockPower.running
-                onClicked: LockPower.now()
-            }
+        PillButton {
+            width: (parent.width - 8) / 2
+            text: "Cancel"
+            available: !LockPower.running
+            onClicked: LockPower.cancel()
+        }
+        PillButton {
+            width: (parent.width - 8) / 2
+            text: view.words.title + " now"
+            danger: true
+            available: !LockPower.running
+            onClicked: LockPower.now()
         }
     }
 }

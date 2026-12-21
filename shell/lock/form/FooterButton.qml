@@ -3,6 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.ui
 import qs.ui.motion
+import qs.ui.press
 
 // HANDOFF "Slice 14": 64 x 52, radius 14, glyph 18 `ink`, label `fs(11)`
 // `inkDim`; hover `fill` faded by opacity (HoverFill), pressed `fillPress`.
@@ -16,6 +17,10 @@ Item {
 
     implicitWidth: 64
     implicitHeight: 52
+    activeFocusOnTab: true
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
+    Keys.onSpacePressed: clicked()
 
     Accessible.role: Accessible.Button
     Accessible.name: label
@@ -31,6 +36,11 @@ Item {
         color: Theme.fillPress
         on: mouse.pressed
         instant: true
+    }
+
+    KeyFocusRing {
+        shown: button.activeFocus
+        radius: 14
     }
 
     Column {

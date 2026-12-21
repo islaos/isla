@@ -27,6 +27,13 @@ Singleton {
         settle.restart();
     }
 
+    // The next layout on every keyboard (the greeter's chip); the lock has
+    // no button for it.
+    function next() {
+        if (!switching.running)
+            switching.running = true;
+    }
+
     function noteKey(event, released) {
         if (event.key === Qt.Key_CapsLock) {
             if (released)
@@ -48,6 +55,13 @@ Singleton {
         id: settle
 
         interval: 2000
+    }
+
+    Process {
+        id: switching
+
+        command: ["hyprctl", "switchxkblayout", "all", "next"]
+        onExited: root.refresh()
     }
 
     Process {

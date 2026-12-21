@@ -11,7 +11,10 @@ import qs.ui.circle
 // rest: something unavailable), `toggled` (accent glyph and a 4 px accent
 // dot, no fill), `lit` (accent glyph only), `solid` (the ink disc with a
 // glyph of the sheet: the one play button; hovered, a 2 px fill hover ring
-// shows around it, never a size change). `available: false` fades it to 34% and
+// shows around it, never a size change), `accent` (the accent disc with a
+// glyph of `inkOnAccent`, as `on` draws it but not a toggle's state: a
+// primary action, like the password field's send button).
+// `available: false` fades it to 34% and
 // ignores the pointer. With keyboard focus, Enter and Space click it; put a
 // FocusRing inside to show that focus.
 Item {
@@ -29,6 +32,7 @@ Item {
     property bool faint: false
     property bool lit: false
     property bool solid: false
+    property bool accent: false
     property bool available: true
     // Toggles announce a checked state to screen readers.
     property bool checkable: false
@@ -38,6 +42,8 @@ Item {
     // Pins the hover look (scenes, a key hint showing the press).
     property bool pinHover: false
     readonly property bool hovered: mouse.containsMouse || pinHover
+    // The accent laid over the face: a toggle that is on, or an accent action.
+    readonly property bool filled: on || accent
 
     signal clicked
 
@@ -72,7 +78,7 @@ Item {
     function glyphColor() {
         if (solid)
             return Theme.sheet;
-        if (on)
+        if (filled)
             return Theme.inkOnAccent;
         if (toggled || lit)
             return Theme.accent;
@@ -87,7 +93,7 @@ Item {
         anchors.fill: parent
         color: button.faceColor()
         scale: pressSpring.value
-        on: button.on
+        on: button.filled
         toggled: button.toggled
         glyph: button.glyph
         glyphSize: button.glyphSize

@@ -60,6 +60,11 @@ path = "shell/lock.qml"
 rules = ["naming"]
 reason = "the lock screen's Quickshell entrypoint, lower case like shell.qml: a PascalCase file would be a type of the root module"
 
+[[exempt]]
+path = "shell/greeter.qml"
+rules = ["naming"]
+reason = "the login screen's Quickshell entrypoint, lower case like shell.qml and lock.qml: a PascalCase file would be a type of the root module"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

@@ -14,6 +14,9 @@ import qs.ui
 Column {
     id: block
 
+    // The greeter shows the date only (nothing of the island's reaches it).
+    property bool weather: true
+
     // The CSS line box (96 x 0.9) with the digits centred in it: the font's
     // own ascent and descent would leave twice the room above and below.
     Item {
@@ -62,16 +65,16 @@ Column {
         anchors.horizontalCenter: parent.horizontalCenter
         topPadding: 16
         spacing: 8
-        visible: LockFacts.weatherText !== ""
+        visible: block.weather && LockFacts.weatherText !== ""
 
         Glyph {
-            anchors.verticalCenter: weather.verticalCenter
+            anchors.verticalCenter: weatherLine.verticalCenter
             size: 14
             color: Theme.inkDim
             text: LockFacts.weatherGlyph
         }
         Text {
-            id: weather
+            id: weatherLine
 
             text: LockFacts.weatherText
             font.family: Theme.font

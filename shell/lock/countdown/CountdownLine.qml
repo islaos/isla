@@ -1,4 +1,4 @@
-// The countdown's title: "{Action} in {n} s", the number in a 2 ch tabular box so it does not shift as it ticks.
+// The countdown's title: "{Action} in {n} s" 15 bold, the number in a 2 ch tabular box so it does not shift as it ticks.
 import QtQuick
 import qs.services.state
 
@@ -27,7 +27,7 @@ Row {
 
             text: "0"
             font.family: Theme.font
-            font.pixelSize: 18
+            font.pixelSize: 15
             font.weight: Font.Bold
             font.features: {
                 "tnum": 1

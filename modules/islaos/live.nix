@@ -24,6 +24,8 @@ in
   networking.hostName = "islaos";
   # The installation device's own user is the live user: passwordless, in wheel.
   islaos.user = "nixos";
+  # The live user has no password: it logs in on its own, with no login screen.
+  islaos.greeter.enable = false;
   isoImage = {
     edition = "islaos";
     volumeID = "ISLAOS";

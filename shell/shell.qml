@@ -156,10 +156,11 @@ ShellRoot {
 
     // Keep awake (services/power/KeepAwake): an idle inhibitor on the
     // first island's window, which stays mapped, so it outlives the
-    // Control center; Hyprland and isla-idle honour it.
+    // Control center; Hyprland and isla-idle honour it. The live ISO's
+    // installer holds it too, so the screen stays on while it installs.
     IdleInhibitor {
         window: islands.instances.length > 0 ? islands.instances[0] : null
-        enabled: KeepAwake.on
+        enabled: KeepAwake.on || Live.installing
     }
 
     // With Isla's lock on (modules.isla.lock, ISLA_LOCKER): what the lock

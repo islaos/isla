@@ -2,14 +2,21 @@
 # Partitioning and mounting are done by Calamares' own modules before this runs.
 import json
 import os
+import shutil
 import subprocess
+import sys
+import tempfile
 
 import libcalamares
 
-from islaos_flake import PATH, lock_flake, machine_choices, run_tool, write_flake
+# Calamares runs this file without its directory on the import path.
+sys.path.insert(0, "@moduleDir@")
+
+from islaos_flake import PATH, lock_flake, machine_choices, run_tool, write_flake  # noqa: E402
 
 GENERATE = "@nixosGenerateConfig@"
 INSTALL = "@nixosInstall@"
+BUILDS = "/var/lib/islaos-install"
 
 status = "Installing islaOS"
 
@@ -39,16 +46,25 @@ def nix_progress(line):
 
 
 def install_system(root, flake):
-    env = dict(os.environ, PATH=PATH, HOME="/root")
+    # Calamares mounts the target under /tmp, and Nix refuses a build dir below
+    # a world-writable dir, so the builds go to the live system (o+x, as its
+    # build users need).
+    os.makedirs(BUILDS, mode=0o755, exist_ok=True)
+    build = tempfile.mkdtemp(dir=BUILDS)
+    os.chmod(build, 0o755)
+    env = dict(os.environ, PATH=PATH, HOME="/root", TMPDIR=build)
     cmd = [INSTALL, "--root", root, "--no-root-passwd", "--log-format", "internal-json",
-           "-v", "--flake", flake]
-    proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    seen, tail = 0, []
-    for line in proc.stdout:
-        seen += nix_progress(line)
-        tail = (tail + [line])[-12:]
-        libcalamares.job.setprogress(0.2 + 0.78 * seen / (seen + 300))
-    return proc.wait(), "".join(tail)
+           "-v", "--option", "build-dir", build, "--flake", flake]
+    try:
+        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        seen, tail = 0, []
+        for line in proc.stdout:
+            seen += nix_progress(line)
+            tail = (tail + [line])[-12:]
+            libcalamares.job.setprogress(0.2 + 0.78 * seen / (seen + 300))
+        return proc.wait(), "".join(tail)
+    finally:
+        shutil.rmtree(build, ignore_errors=True)
 
 
 def run():

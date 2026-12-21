@@ -51,7 +51,8 @@ stdenv.mkDerivation {
           ]
         } \
         --replace-quiet @nixosGenerateConfig@ ${nixos-install-tools}/bin/nixos-generate-config \
-        --replace-quiet @nixosInstall@ ${nixos-install-tools}/bin/nixos-install
+        --replace-quiet @nixosInstall@ ${nixos-install-tools}/bin/nixos-install \
+        --replace-quiet @moduleDir@ $out/lib/calamares/modules/islaos
     done
     runHook postInstall
   '';

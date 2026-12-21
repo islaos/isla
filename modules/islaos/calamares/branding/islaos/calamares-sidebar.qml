@@ -18,7 +18,8 @@ Rectangle {
         return "Install"
     }
     function footer() {
-        if (cur >= steps.count - 1 && steps.count > 0) return qsTr("islaOS is installed on this disk.")
+        // The Finish page says whether it worked: the sidebar cannot tell a failure.
+        if (cur >= steps.count - 1 && steps.count > 0) return ""
         if (curName === "Install") return qsTr("Installing. Keep the computer on and plugged in.")
         return qsTr("Nothing is written to your disk until you press Install.")
     }

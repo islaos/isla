@@ -1,8 +1,8 @@
 name: ci
 
 # Every pull request runs every job: no path filters, so `ci-ok`, the one
-# check to require, always reports. Each job is a cold microVM on the owner's
-# VMX runner, one at a time, hence few jobs, cheap failures first.
+# check to require, always reports. `check` and `e2e` are cold microVMs on the
+# owner's VMX runner, one at a time, hence few jobs, cheap failures first.
 # policy.yml holds the other required check. docs/quality/README.md says
 # what each gate is.
 on:
@@ -80,7 +80,9 @@ jobs:
   ci-ok:
     needs: [check, e2e]
     if: always()
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
+    # GitHub's runner while the free minutes last, like policy.yml: on the owner's
+    # machine these seconds wait in line behind whole jobs of other runs.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.POLICY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Every job succeeded

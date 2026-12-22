@@ -79,6 +79,9 @@ CoreState {
         available = false;
         Lines.lose(core);
         stopped();
+        // A listener that gave up leaves no start to time out.
+        if (!wanted)
+            startTimeout.stop();
         if (wanted && !failed) {
             restarts++;
             if (restarts > 5)
@@ -108,7 +111,7 @@ CoreState {
     Process {
         id: proc
 
-        command: [core.binary]
+        command: core.argv.length > 0 ? core.argv : [core.binary]
         running: core.wanted && !core.failed
         stdinEnabled: true
 

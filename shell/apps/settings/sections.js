@@ -28,6 +28,7 @@ const groups = [
         { id: "island", title: "Island", glyph: "island", sub: "How the pill looks and behaves" },
         { id: "mail", title: "Mail", glyph: "mail", sub: "Accounts, notifications and rules" },
         { id: "features", title: "Features", glyph: "star", sub: "What Isla can do, and what is new" },
+        { id: "plugins", title: "Plugins", glyph: "puzzle", sub: "Add to Isla, and take away" },
         { id: "about", title: "About", glyph: "information", sub: "Versions of everything underneath" }
     ] }
 ];

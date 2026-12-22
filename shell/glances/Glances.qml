@@ -23,9 +23,10 @@ import qs.glances.nixos
 import qs.glances.tools
 import qs.glances.notes
 import qs.glances.recorder
+import qs.services.plugins.registry
 
 // One GlanceDef per kind, global; adding a glance is one more line in
-// `defs`, and a carousel glance's name in IslaState.glanceNames too (its
+// `builtin`, and a carousel glance's name in IslaState.glanceNames too (its
 // place for new and existing users). The Deck reads `available`,
 // `liveRank` and the user's order to build each monitor's carousel. Typed
 // QtObject because the linter loses `list<GlanceDef>` when it also lints
@@ -33,7 +34,8 @@ import qs.glances.recorder
 Singleton {
     id: root
 
-    readonly property list<QtObject> defs: [
+    readonly property var defs: Array.from(builtin).concat(PluginRegistry.glances)
+    readonly property list<QtObject> builtin: [
         HomeGlance {},
         NotificationGlance {},
         PeekGlance {},

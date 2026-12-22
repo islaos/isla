@@ -11,6 +11,7 @@ import qs.apps.settings.pages.keyboard
 import qs.apps.settings.pages.location
 import qs.apps.settings.pages.lockidle
 import qs.apps.settings.pages.mail
+import qs.apps.settings.pages.plugins
 import qs.apps.settings.pages.privacy
 
 QtObject {
@@ -28,6 +29,7 @@ QtObject {
             island: island,
             mail: mail,
             features: features,
+            plugins: plugins,
             about: about
         })
 
@@ -81,6 +83,12 @@ QtObject {
 
     readonly property Component features: Component {
         FeaturesPage {
+            view: pages.host
+        }
+    }
+
+    readonly property Component plugins: Component {
+        PluginsPage {
             view: pages.host
         }
     }

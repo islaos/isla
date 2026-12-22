@@ -1,0 +1,82 @@
+// One loaded plugin: its context, helper and the objects built from its QML files; all or nothing.
+import QtQuick
+import qs.plugin
+import "rules.js" as Rules
+
+QtObject {
+    id: instance
+
+    required property var entry
+    readonly property string loadedKey: Rules.key(entry)
+    property PluginContext context: null
+    property var glances: []
+    property var sources: []
+    property var commands: []
+    // Why it did not load, "" while it did.
+    property string error: ""
+
+    readonly property Component contextComponent: Component {
+        PluginContext {}
+    }
+
+    function settingsOf(list) {
+        const values = {};
+        for (const s of list)
+            values[s.key] = s.value;
+        return values;
+    }
+
+    // The object a plugin file declares; throws when it does not compile
+    // or its root is not the facade type asked for.
+    function make(file, type, properties) {
+        const component = Qt.createComponent(Rules.fileUrl(file));
+        if (component.status === Component.Error)
+            throw new Error(component.errorString());
+        const object = component.createObject(instance, Object.assign({
+            plugin: context
+        }, properties));
+        if (!object || !(object instanceof type))
+            throw new Error(file + ": the root item is the wrong type");
+        return object;
+    }
+
+    function build() {
+        context = contextComponent.createObject(instance, {
+            pluginId: entry.id,
+            settings: settingsOf(entry.settings)
+        });
+        if (entry.helper.length > 0)
+            context.startHelper(entry.dir, entry.helper);
+        glances = entry.glances.map(g => make(g.file, PluginGlance, {
+                name: entry.id + "/" + g.id
+            }));
+        sources = entry.launcher.map(s => ({
+                    plugin: entry.id,
+                    id: s.id,
+                    object: make(s.file, PluginSource, {})
+                }));
+        commands = entry.ipc.map(c => ({
+                    plugin: entry.id,
+                    id: c.id,
+                    object: make(c.file, PluginCommand, {})
+                }));
+    }
+
+    function load() {
+        try {
+            build();
+        } catch (failure) {
+            error = Rules.reason(failure, entry.dir);
+            console.warn("plugin " + entry.id + " failed: " + error);
+            context?.stopHelper();
+            glances = [];
+            sources = [];
+            commands = [];
+        }
+    }
+
+    function update(next) {
+        if (context)
+            context.settings = settingsOf(next.settings);
+    }
+}

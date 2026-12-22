@@ -1,0 +1,42 @@
+// The plugin host's pure rules (shell/services/plugins/rules.js): reload plan, file URLs, errors, backoff, launcher results.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+const file = new URL("../../shell/services/plugins/rules.js", import.meta.url);
+const source = readFileSync(file, "utf8").replace(".pragma library", "");
+const rules = new Function(`${source}; return { key, plan, fileUrl, reason, backoff, results };`)();
+
+const entry = (id, extra) => ({ id, enabled: true, error: "", dir: `/p/${id}`, version: "1", glances: [{ id: "g", file: "G.qml" }], launcher: [], ipc: [], helper: [], ...extra });
+
+test("an unchanged plugin is kept, whatever its objects' key order", () => {
+    const loaded = { a: rules.key(entry("a")) };
+    const plan = rules.plan(loaded, [entry("a", { glances: [{ file: "G.qml", id: "g" }] })]);
+    assert.deepEqual([plan.drop, plan.add.length, plan.keep.length], [[], 0, 1]);
+});
+
+test("disabled, broken and gone plugins are dropped, changed ones reloaded", () => {
+    const loaded = { a: rules.key(entry("a")), b: rules.key(entry("b")), c: "x", d: "y" };
+    const plan = rules.plan(loaded, [entry("a", { enabled: false }), entry("b", { error: "bad" }), entry("c")]);
+    assert.deepEqual(plan.drop, ["a", "b", "c", "d"]);
+    assert.deepEqual(plan.add.map(e => e.id), ["c"]);
+});
+
+test("a file URL escapes what a path may hold", () => {
+    assert.equal(rules.fileUrl("/a b/#c.qml"), "file:///a%20b/%23c.qml");
+});
+
+test("a reason is one line, relative to the plugin", () => {
+    assert.equal(rules.reason(new Error("file:///p/a/G.qml:2 bad\nmore"), "/p/a"), "G.qml:2 bad; more");
+});
+
+test("the helper's restarts back off, then stop", () => {
+    assert.deepEqual([1, 2, 3, 4, 5, 6].map(rules.backoff), [1, 2, 4, 8, 16, -1]);
+});
+
+test("a source's answer is trimmed to five well formed rows", () => {
+    const found = rules.results([null, { title: "" }, { title: "a\nb", score: 9000 }, ...Array(9).fill({ title: "t" })]);
+    assert.equal(found.length, 5);
+    assert.deepEqual([found[0].title, found[0].score], ["a b", 440]);
+    assert.deepEqual(rules.results("nope"), []);
+});

@@ -2,6 +2,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.services.plugins.registry
+import "rules.js" as Rules
 
 // `qs -c isla ipc call isla-plugins run hello:greet world`
 IpcHandler {
@@ -15,9 +16,9 @@ IpcHandler {
     }
 
     function status(): string {
-        return JSON.stringify(Object.keys(PluginHost.instances).sort().map(id => ({
-                    id: id,
-                    failure: PluginHost.failure(PluginHost.instances[id].entry)
+        return JSON.stringify(Rules.reported(PluginStore.entries).map(entry => ({
+                    id: entry.id,
+                    failure: PluginHost.failure(entry)
                 })));
     }
 }

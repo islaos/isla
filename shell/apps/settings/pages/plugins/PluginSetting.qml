@@ -5,6 +5,7 @@ import QtQuick
 import qs.apps.settings.parts
 import qs.services.plugins
 import qs.settings
+import "../../../../services/plugins/rules.js" as Rules
 
 SettingRow {
     id: row
@@ -16,7 +17,7 @@ SettingRow {
     readonly property string type: setting?.type ?? ""
 
     function save(value) {
-        PluginStore.change(["set", plugin, setting.key, String(value)]);
+        PluginStore.change(Rules.setArgs(plugin, setting.key, value));
     }
 
     title: setting?.label ?? ""

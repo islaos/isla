@@ -87,6 +87,9 @@ QtObject {
         keepNext = "";
         const was = d.index;
         d.entries = list;
+        // A plugin turned off takes its open card with it.
+        if (d.openView === "glance" && d.openEntry && !d.defOf(d.openEntry))
+            d.close("gone");
         let i = list.findIndex(e => e.key === keep);
         if (i < 0)
             i = Math.min(was, list.length - 1);

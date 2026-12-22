@@ -51,6 +51,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             text: option.modelData[1]
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.weight: option.on ? Font.Bold : Font.Normal

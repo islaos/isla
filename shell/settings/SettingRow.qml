@@ -37,6 +37,7 @@ Item {
             width: parent.width
             wrapMode: Text.WordWrap
             text: row.title
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             font.weight: Font.Bold
@@ -53,6 +54,7 @@ Item {
             lineHeightMode: Text.FixedHeight
             lineHeight: Math.round(16 * Theme.text)
             text: row.sub
+            textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

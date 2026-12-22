@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 const file = new URL("../../shell/services/plugins/rules.js", import.meta.url);
 const source = readFileSync(file, "utf8").replace(".pragma library", "");
-const rules = new Function(`${source}; return { key, plan, fileUrl, reason, backoff, results, listing, enabledIds, gate };`)();
+const rules = new Function(`${source}; return { key, plan, fileUrl, reason, backoff, results, listing, enabledIds, gate, setArgs, reported };`)();
 
 const entry = (id, extra) => ({ id, enabled: true, error: "", dir: `/p/${id}`, version: "1", glances: [{ id: "g", file: "G.qml" }], launcher: [], ipc: [], helper: [], ...extra });
 
@@ -54,4 +54,13 @@ test("an id plugins.json no longer enables is dropped, whatever the listing says
     assert.deepEqual(rules.plan(loaded, entries).drop, ["a"]);
     assert.deepEqual(rules.enabledIds('{"enabled": NaN}'), []);
     assert.deepEqual(rules.enabledIds("null"), []);
+});
+
+test("a changed setting's value may start with a dash", () => {
+    assert.deepEqual(rules.setArgs("a", "n", -3), ["set", "--", "a", "n", "-3"]);
+});
+
+test("status reports the enabled and the broken plugins", () => {
+    const entries = [entry("a"), entry("b", { enabled: false }), entry("c", { enabled: false, error: "bad" })];
+    assert.deepEqual(rules.reported(entries).map(e => e.id), ["a", "c"]);
 });

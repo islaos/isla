@@ -59,11 +59,13 @@ Scope {
 
     function receive(event) {
         if (event.event === "ready") {
-            core.markReady();
-            steady.restart();
+            // Ahead of the requests that waited for the helper.
+            core.available = true;
             core.request("settings", {
                 values: helper.settings
             });
+            core.markReady();
+            steady.restart();
         } else if (event.event === "failed") {
             giveUp(String(event.reason).slice(0, 200));
         } else {

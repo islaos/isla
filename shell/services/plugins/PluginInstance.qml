@@ -14,6 +14,8 @@ QtObject {
     property var commands: []
     // Why it did not load, "" while it did.
     property string error: ""
+    // The settings' values as last sent, so a listing alone sends nothing.
+    property string sent: ""
 
     readonly property Component contextComponent: Component {
         PluginContext {}
@@ -45,6 +47,7 @@ QtObject {
             pluginId: entry.id,
             settings: settingsOf(entry.settings)
         });
+        sent = JSON.stringify(settingsOf(entry.settings));
         if (entry.helper.length > 0)
             context.startHelper(entry.dir, entry.helper);
         glances = entry.glances.map(g => make(g.file, PluginGlance, {
@@ -76,7 +79,10 @@ QtObject {
     }
 
     function update(next) {
-        if (context)
-            context.settings = settingsOf(next.settings);
+        const values = settingsOf(next.settings);
+        if (context && JSON.stringify(values) !== sent) {
+            sent = JSON.stringify(values);
+            context.settings = values;
+        }
     }
 }

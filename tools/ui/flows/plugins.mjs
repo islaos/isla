@@ -1,5 +1,5 @@
 // The plugin system end to end: install the example with the CLI, enable it, use its glance, launcher result and setting, break it, remove it.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, readlinkSync, realpathSync, writeFileSync } from "node:fs";
 import { run, until, sleep } from "../lib/run.mjs";
 
 const SCREEN = "DP-2";
@@ -14,6 +14,18 @@ function cli(sb, ...args) {
   const done = run(process.env.ISLA_PLUGIN_BIN || "isla-plugin", args, { env });
   expect(done.code === 0, `isla-plugin ${args.join(" ")}: ${done.err}`);
   return done.out;
+}
+
+/** The processes (guard and helper) running from the plugin folder `id`. */
+function processes(sb, id) {
+  const folder = realpathSync(`${sb.dir}/config/isla/plugins/${id}`);
+  return readdirSync("/proc").filter((pid) => {
+    try {
+      return readlinkSync(`/proc/${pid}/cwd`) === folder;
+    } catch {
+      return false;
+    }
+  });
 }
 
 /** Waits for the shell's plugin states, `{ id: failure }`, to pass `test`. */
@@ -76,7 +88,17 @@ export const pluginFlow = { name: "flow-plugins", async run(sb) {
   try {
     await use(sb);
     await breakIt(sb);
+    expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the flooding helper is still running");
+    cli(sb, "set", "hello", "misbehave", "no");
+    cli(sb, "disable", "hello");
+    cli(sb, "enable", "hello");
+    expect(await until(() => processes(sb, "hello").length > 0, 8000, 200), "the helper did not start again");
+    await states(sb, (s) => s.hello === "", "the plugin did not come back");
+    sb.ipc("isladevpanel", "tile", SCREEN, "hello/greeting");
+    expect(await until(() => sb.deck(SCREEN).openKey === "hello/greeting", 4000, 150), "its glance did not open again");
     for (const id of ["hello", "broken"]) cli(sb, "disable", id);
+    expect(await until(() => processes(sb, "hello").length === 0, 8000, 200), "the helper outlived its disabled plugin");
+    expect(await until(() => sb.deck(SCREEN).openKey === "", 4000, 150), "a disabled plugin left its card open");
     await states(sb, (s) => Object.keys(s).length === 0, "disabled plugins stayed loaded");
     for (const id of ["hello", "broken"]) cli(sb, "remove", id);
     expect(cli(sb, "list", "--json").trim() === "[]", "removed plugins are still listed");

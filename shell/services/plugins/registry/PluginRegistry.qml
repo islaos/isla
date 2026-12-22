@@ -18,6 +18,8 @@ Singleton {
     readonly property var names: glances.map(g => g.name)
 
     signal faulted(string plugin, string reason)
+    // How a source's last search went, "" when it answered.
+    signal searched(string plugin, string reason)
 
     function guard(plugin, run, fallback) {
         try {
@@ -50,7 +52,13 @@ Singleton {
         if (query.trim() === "")
             return [];
         return sources.reduce((all, source) => {
-            const found = guard(source.plugin, () => Rules.results(source.object.search(query)), []);
+            let found = [], failure = "";
+            try {
+                found = Rules.results(source.object.search(query));
+            } catch (error) {
+                failure = String(error);
+            }
+            searched(source.plugin, failure);
             return all.concat(found.map(f => result(source, f, done)));
         }, []);
     }

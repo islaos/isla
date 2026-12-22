@@ -13,6 +13,8 @@ Singleton {
     property var instances: ({})
     // { id: reason } for what went wrong while running.
     property var faults: ({})
+    // { id: reason } while its last search threw; the next good one clears it.
+    property var searchFaults: ({})
 
     readonly property Component instanceComponent: Component {
         PluginInstance {}
@@ -25,7 +27,7 @@ Singleton {
     // The reason shown for `entry`, "" when all is well.
     function failure(entry) {
         const instance = instances[entry.id];
-        return entry.error || instance?.error || instance?.context?.helperFailure || faults[entry.id] || "";
+        return entry.error || instance?.error || instance?.context?.helperFailure || faults[entry.id] || searchFaults[entry.id] || "";
     }
 
     function apply(entries) {
@@ -38,6 +40,7 @@ Singleton {
         for (const id of plan.drop) {
             delete next[id];
             delete faults[id];
+            delete searchFaults[id];
         }
         for (const entry of plan.add) {
             next[entry.id] = instanceComponent.createObject(root, {
@@ -77,6 +80,18 @@ Singleton {
 
     Connections {
         target: PluginRegistry
+
+        function onSearched(plugin, reason) {
+            const short = reason.slice(0, 300);
+            if ((root.searchFaults[plugin] ?? "") === short)
+                return;
+            if (short !== "")
+                console.warn("plugin " + plugin + " search failed: " + short);
+            // Later: the search runs inside a binding.
+            Qt.callLater(() => root.searchFaults = Object.assign({}, root.searchFaults, {
+                    [plugin]: short
+                }));
+        }
 
         function onFaulted(plugin, reason) {
             console.warn("plugin " + plugin + " failed: " + reason);

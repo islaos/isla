@@ -51,6 +51,17 @@ function plan(loaded, entries) {
     };
 }
 
+// The CLI's arguments for a changed setting; `--` lets a value start
+// with a dash.
+function setArgs(plugin, key, value) {
+    return ["set", "--", plugin, key, String(value)];
+}
+
+// The listing's entries `status` reports: enabled or broken ones.
+function reported(entries) {
+    return entries.filter(e => e.enabled || e.error);
+}
+
 function fileUrl(path) {
     return "file://" + path.split("/").map(encodeURIComponent).join("/");
 }

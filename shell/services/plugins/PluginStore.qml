@@ -19,6 +19,8 @@ Singleton {
     property bool watching: false
     property var enabled: []
     property var queue: []
+    // isla-plugin could not be started.
+    property bool missing: false
 
     function scan() {
         if (enabled.length === 0 && !watching) {
@@ -82,6 +84,7 @@ Singleton {
         id: lister
 
         property bool again: false
+        property bool started: false
 
         command: [root.binary, "list", "--json"]
         stdout: StdioCollector {
@@ -91,6 +94,16 @@ Singleton {
                     console.warn("isla-plugin list: no usable listing, plugins are off");
                 root.entries = Rules.gate(found, root.enabled);
             }
+        }
+        onStarted: {
+            started = true;
+        }
+        // A command that cannot start never exits, it only stops running.
+        onRunningChanged: {
+            if (running)
+                started = false;
+            else
+                root.missing = !started;
         }
         onExited: {
             if (again) {

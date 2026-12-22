@@ -78,13 +78,15 @@ start_session_bus() {
 
 # Headless Hyprland: DRM on a monitorless card only for buffers, a no-op
 # seat (no logind session, so no VT and no input devices), and no export
-# of its variables to systemd or D-Bus. $1 is the card.
+# of its variables to systemd or D-Bus. $1 is the card. A CI runner is root in
+# a throwaway VM, which Hyprland refuses without its own override.
 start_hyprland() {
-  local dir=$sandbox rt=$sandbox/r sig="" display=""
+  local dir=$sandbox rt=$sandbox/r sig="" display="" as_root=()
+  [ "$EUID" != 0 ] || [ -z "${CI:-}" ] || as_root=(--i-am-really-stupid)
   write_hyprland_lua "$dir/hyprland.lua"
   (cd "$dir" && ns_prefix LIBSEAT_BACKEND=noop AQ_DRM_DEVICES="$1" \
     HYPRLAND_NO_SD_NOTIFY=1 HYPRLAND_NO_SD_VARS=1 HYPRLAND_NO_CRASHREPORTER=1 &&
-    exec "${ns_enter[@]}" "$(resolve setsid)" "$(resolve Hyprland)" --config "$dir/hyprland.lua" \
+    exec "${ns_enter[@]}" "$(resolve setsid)" "$(resolve Hyprland)" --config "$dir/hyprland.lua" "${as_root[@]}" \
       >"$dir/hyprland.log" 2>&1 </dev/null) &
 
   for _ in $(seq 100); do

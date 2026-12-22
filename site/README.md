@@ -1,9 +1,9 @@
 # islaOS landing page
 
 The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
-Quickshell desktop, as one system. The ISO is published on GitHub Releases
-and the repo is public (MIT), so the pages link to GitHub: the repo, the
-releases and the sponsor page. The site has three pages (the landing page,
+Quickshell desktop, as one system. The project is below 1.0 and no ISO is
+published yet. The repo is MIT and will be public; the pages already link to
+GitHub: the repo, the releases and the sponsor page. The site has three pages (the landing page,
 `/docs/` and `/privacy/`), each in 11 languages (see Languages). Static
 files: the repo keeps them split into small sources, and `build.sh`
 bundles and renders them into `dist/` for deploy. The "Try it" frame embeds
@@ -236,8 +236,8 @@ the CSP (see Deploy).
 
 ## Waitlist (removed)
 
-The email waitlist and its Worker are gone: the ISO exists, so the page points
-to GitHub Releases. The addresses collected earlier stay in the `WAITLIST`
+The email waitlist and its Worker are gone, and the page points to GitHub
+Releases. The addresses collected earlier stay in the `WAITLIST`
 Workers KV namespace (Cloudflare account of the site) and can be read with
 wrangler, dropping `--remote` for the local one:
 

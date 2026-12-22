@@ -11,9 +11,8 @@ const site = path.join(__dirname, '..');
 const [tplDir, out] = process.argv.slice(2);
 const ORIGIN = 'https://islaos.org';
 const URLS = {
-  'url.repo': 'https://github.com/alysnnix/isla',
-  'url.releases': 'https://github.com/alysnnix/isla/releases',
-  'url.latest': 'https://github.com/alysnnix/isla/releases/latest',
+  'url.repo': 'https://github.com/islaos/isla',
+  'url.releases': 'https://github.com/islaos/isla/releases',
   'url.sponsor': 'https://github.com/sponsors/alysnnix',
 };
 const PAGES = [

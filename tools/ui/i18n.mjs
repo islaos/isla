@@ -17,6 +17,26 @@ const inPortuguese = (name, setup) => ({ name, async setup({ sb }) {
   setup(sb);
 }, settle: 2500 });
 
+// Opens a surface in pt-BR and types into it once it has the keyboard.
+const typed = (name, show, text) => ({ name, async setup({ sb }) {
+  language(sb, "pt_BR");
+  show(sb);
+  await sleep(1500);
+  sb.sb("type", text);
+}, settle: 2500 });
+
+// The Features map, with nothing new on it: its own look marks everything seen,
+// so it is closed again and the mark cleared for the states that follow.
+const seen = (sb, date) => sb.ipc("isladevstate", "setPref", "guideSeen", JSON.stringify(date));
+const showMap = (sb) => {
+  seen(sb, "2999-01-01");
+  sb.ipc("isla-guide", "toggle");
+};
+const onTheMap = (state) => ({ ...state, teardown({ sb }) {
+  sb.ipc("isla-guide", "close");
+  seen(sb, "");
+} });
+
 export const I18N_STATES = [
   ...PAGES.map((page) => inPortuguese(`pt-br-control-${page}`, (sb) => open(sb, page))),
   // The narrowest buttons (Suspender) at the largest text size.
@@ -33,6 +53,17 @@ export const I18N_STATES = [
       sb.sb("move", 1400, 450);
       sb.sb("scroll", 3000);
     } },
+  inPortuguese("pt-br-launcher", (sb) => sb.ipc("isla", "openLauncher")),
+  typed("pt-br-launcher-results", (sb) => sb.ipc("isla", "openLauncher"), "grav"),
+  inPortuguese("pt-br-clipboard", (sb) => sb.ipc("isla", "toggleClipboard")),
+  onTheMap(inPortuguese("pt-br-features", showMap)),
+  onTheMap(typed("pt-br-features-search", showMap, "not")),
+  inPortuguese("pt-br-notifications", (sb) => {
+    // Earlier states leave their notifications in the history.
+    sb.ipc("isladevnotif", "inboxFill", "0");
+    sb.ipc("isladevnotif", "pendingFill", "3");
+    sb.ipc("isladevpanel", "open", SCREEN, "notifications");
+  }),
 ];
 
 // Filled rows, shot in a sandbox of their own with the fake BlueZ and NetworkManager.

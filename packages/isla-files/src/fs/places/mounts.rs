@@ -12,6 +12,10 @@ use crate::fs::sys;
 /// mounts and anything under the usual mount roots.
 pub(super) fn other_mounts(skip: &[String]) -> Vec<Value> {
     let mut out = Vec::new();
+    // With an invented disk the host's mounts stay out too.
+    if sys::fake_space().is_some() {
+        return out;
+    }
     for mount in sys::mounts() {
         let point = mount.point.to_string_lossy().into_owned();
         if skip.contains(&point) || out.iter().any(|p: &Value| p["path"] == point.as_str()) {

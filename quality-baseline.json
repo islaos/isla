@@ -758,8 +758,7 @@
     "storybook/src/settings/parts/ControlTile.jsx:ControlTile": 31,
     "storybook/src/shell/closed/Closed.stories.jsx:ClosedStory": 44,
     "storybook/src/shell/hub/parts/Tools.jsx:TrayPill": 42,
-    "tools/gestures/lib/steps.sh:step_run": 41,
-    "tools/ui/lib/sandbox.mjs:start": 45
+    "tools/gestures/lib/steps.sh:step_run": 41
   },
   "header": {},
   "loose-files": {},

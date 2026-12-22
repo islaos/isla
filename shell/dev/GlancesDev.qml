@@ -1,4 +1,4 @@
-// Dev IPC fakes for the static glances (timer, calendar, media, weather), for the sandbox and its scene scripts.
+// Dev IPC fakes for the static glances (timer, calendar, media, weather, system), for the sandbox and its scene scripts.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -25,10 +25,13 @@ import qs.services.island
 //   isladevweather fake                      20° Nublado in Lisbon, six hours, rain at 17h (80%)
 //                  place "<lat> <lon> <name>"  night light's place ("" for none: not known yet)
 //                  clear                     no weather (Clima hidden) until the next real answer
+//   isladevsystem  fake                      invented load, disks and processes in place of this
+//                                            machine's; `clear` lets the helper's samples back
 Scope {
     id: dev
 
     CalDev {}
+    SystemDev {}
     MediaDev {}
     WeatherDev {}
 

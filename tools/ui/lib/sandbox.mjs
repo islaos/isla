@@ -1,5 +1,6 @@
 // Drives one isla-sandbox: start it with the dev hooks on, call its IPC, take shots, stop it.
-import { mkdirSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
+import { fixtureHome, hostFreeEnv } from "./fixture-home.mjs";
 import { dumpLogs } from "./report.mjs";
 import { run, until } from "./run.mjs";
 
@@ -14,19 +15,26 @@ function languageEnv() {
   return env.flatMap((pair) => ["--env", pair]);
 }
 
+function launch(config, flags) {
+  const home = fixtureHome();
+  const args = ["start", config, ...flags, ...languageEnv(), ...hostFreeEnv(home)];
+  const r = run(BIN, args, { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
+  const dir = /ISLA_SANDBOX=[\x22\x27]?([^\x22\x27\s]+)/.exec(r.out)?.[1];
+  if (!dir) throw new Error(`sandbox did not start: ${r.err || r.out}`);
+  return new Sandbox(dir, true, home);
+}
+
 export class Sandbox {
-  constructor(dir, owned) {
+  constructor(dir, owned, home) {
     this.dir = dir;
     this.owned = owned;
+    this.home = home;
   }
 
   /** Starts a sandbox on `config` with `flags` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
   static async start(config, flags = []) {
-    if (process.env.ISLA_SANDBOX) return new Sandbox(process.env.ISLA_SANDBOX, false).ready();
-    const r = run(BIN, ["start", config, ...flags, ...languageEnv()], { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
-    const dir = /ISLA_SANDBOX=['"]?([^'"\s]+)/.exec(r.out)?.[1];
-    if (!dir) throw new Error(`sandbox did not start: ${r.err || r.out}`);
-    return new Sandbox(dir, true).ready();
+    const attached = process.env.ISLA_SANDBOX;
+    return (attached ? new Sandbox(attached, false) : launch(config, flags)).ready();
   }
 
   async ready() {
@@ -66,5 +74,6 @@ export class Sandbox {
   /** Stops a sandbox this run started; an attached one is left alone. */
   stop() {
     if (this.owned) this.sb("stop");
+    if (this.home) rmSync(this.home, { recursive: true, force: true });
   }
 }

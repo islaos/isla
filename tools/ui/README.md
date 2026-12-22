@@ -33,6 +33,9 @@ After a change that moves the UI on purpose, regenerate the goldens with
 `nix run .#ui-check -- --update` and `nix run .#ci-storybook-check -- --update`,
 then review the PNG diff in git.
 
+Goldens never show host data: the sandbox gets invented folders, disk and sample
+numbers (`lib/fixture-home.mjs`, the `isladev*` fakes), so no shot depends on the machine.
+
 The mock distance in `goldens/shell/mock.json` is the pixel difference between
 a shell shot and the story of the same size. Backgrounds and sample data
 dominate it, so it is a trend ratchet: it fails only when a state grows more

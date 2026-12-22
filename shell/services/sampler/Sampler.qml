@@ -27,6 +27,8 @@ Singleton {
     // True until the first reply says otherwise, the desktop's case.
     property bool gpu: true
     property string gpuName: ""
+    // The dev fake (isladevsystem) feeds take() itself: the helper's word is ignored.
+    property bool fake: false
 
     // The latest sample per kind (PROTOCOL.md's fields), null before it.
     property var cpu: null
@@ -88,8 +90,7 @@ Singleton {
             return;
         }
         const plan = Samples.union(list);
-        const kinds = plan.kinds;
-        const interval = plan.interval;
+        const kinds = plan.kinds, interval = plan.interval;
         const key = kinds.join(",") + "@" + interval;
         if (key === sent)
             return;
@@ -104,7 +105,7 @@ Singleton {
         }, (ok, result) => {
             // NVML loads with the first watch that asks for the GPU; a
             // reply before that says nothing about it.
-            if (ok && kinds.includes("gpu")) {
+            if (ok && kinds.includes("gpu") && !root.fake) {
                 root.gpu = result.gpu === true;
                 root.gpuName = result.gpuName ?? "";
             } else if (!ok && result === "unknown") {
@@ -148,7 +149,7 @@ Singleton {
         target: IslaSystem
 
         function onEvent(m) {
-            if (m.event === "sample")
+            if (m.event === "sample" && !root.fake)
                 root.take(m);
         }
 

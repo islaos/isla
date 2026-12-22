@@ -40,7 +40,8 @@ CaptureSession {
             go(() => Annotate.output("shot", Qt.rect(0, 0, 0, 0)));
     }
 
-    // The layer's selection: a drag or a click on a window.
+    // The layer's selection: a drag, a click for the whole screen, or a
+    // click on a window (Window).
     function picked(rect) {
         menu = "";
         if (mode === "record") {

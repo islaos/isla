@@ -81,7 +81,7 @@ do
 
   -- Capture (isla-capture): Print and Super+Shift+S freeze the screen and
   -- turn the island into Capture's bar with Area armed, so a drag (or a
-  -- click on a window) takes the shot as before, and the bar offers the
+  -- click, for the whole screen) takes the shot, and the bar offers the
   -- window, the monitor, recording, Annotate, the color picker and text
   -- from a region. Shift for the whole monitor, Alt for the focused window,
   -- at once. Copied and saved to ~/Pictures/Screenshots, with Open, Edit
@@ -186,7 +186,7 @@ do
   hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs -c isla ipc call isla-system toggle"))
 
   -- The screen recorder (gpu-screen-recorder, apart from the island): a
-  -- region (drag, or click a window) or the focused monitor, with the
+  -- region (drag, or click for the whole screen) or the focused monitor, with the
   -- remembered audio (system audio unless a launcher result chose another;
   -- the IPC records any). The same key again stops and saves to
   -- ~/Videos/Isla. Free on the host.

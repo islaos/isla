@@ -1,4 +1,4 @@
-// Capture's hint under the bar while it waits for a region or a window: "Drag a region or click a window" (or "Click a window") with the Esc key, gone once a drag starts.
+// Capture's hint under the bar while it waits for a region or a window: "Drag a region or click for the whole screen" (or "Click a window") with the Esc key, gone once a drag starts.
 import QtQuick
 import qs.services.state
 

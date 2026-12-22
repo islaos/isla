@@ -1,4 +1,4 @@
-// InkSelect: a rectangle chosen over the frozen screen (Capture's area, window and region, Annotate's crop): drag, a click on a window, handles to adjust, the dim around it, all in C++.
+// InkSelect: a rectangle chosen over the frozen screen (Capture's area, window and region, Annotate's crop): drag, a click for the screen or a window, handles to adjust, the dim around it, all in C++.
 #pragma once
 
 #include <QtCore/qrect.h>
@@ -10,9 +10,10 @@
 #include <vector>
 
 // `mode`:
-// - "pick": a drag draws a new rectangle, a click takes the window under
-//   it (`windows`, topmost first); the window under the pointer is lit.
-// - "window": only the window under the pointer, lit, a click takes it.
+// - "pick": a drag draws a new rectangle, a click takes the whole screen
+//   (`bounds`).
+// - "window": the window under the pointer (`windows`, topmost first),
+//   lit, a click takes it.
 // - "adjust": `rect` with eight handles: a handle resizes it, a drag
 //   inside moves it, a drag outside draws a new one; thirds while held.
 // - "": nothing is drawn and no pointer is taken.

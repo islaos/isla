@@ -266,6 +266,13 @@ void InkSelect::mouseReleaseEvent(QMouseEvent *event)
         emit picked(r, false);
         return;
     }
+    // A click in "pick" takes the whole screen (the bounds); windows are
+    // the "window" mode's.
+    if (m_mode == QLatin1String("pick")) {
+        if (drag == Drag::New)
+            emit picked(limits(), false);
+        return;
+    }
     const QRectF w = windowAt(event->position());
     if (!w.isEmpty())
         emit picked(w, true);
@@ -302,7 +309,7 @@ void InkSelect::pointCursor(QPointF p)
                                        : Qt::CrossCursor);
         return;
     }
-    if (m_drag == Drag::None)
+    if (m_drag == Drag::None && m_mode == QLatin1String("window"))
         setLit(windowAt(p));
 }
 

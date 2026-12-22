@@ -1378,7 +1378,7 @@ recorder above, the fake gsr included.
 
 ```bash
 $S hyprctl dispatch exec foot                          # a window to click
-$S qs ipc call isla-capture open screenshot            # Area armed: $S drag, or $S click on a window
+$S qs ipc call isla-capture open screenshot            # Area armed: $S drag, or $S click for the whole screen
 $S qs ipc call isla-capture status                     # {"active":true,"mode":"screenshot","target":"area",...}
 $S qs ipc call isla-capture shot monitor               # Shift+Print; `shot window` is Alt+Print
 $S run wl-paste -t image/png | sha256sum               # the same bytes as the newest file in $DIR/pictures/Screenshots

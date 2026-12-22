@@ -55,7 +55,7 @@ Item {
 
     SelectHint {
         visible: !selection.dragged && (sel.mode === "pick" || sel.mode === "window") && Capture.menu === ""
-        text: sel.mode === "window" ? "Click a window" : "Drag a region or click a window"
+        text: sel.mode === "window" ? "Click a window" : "Drag a region or click for the whole screen"
     }
 
     Connections {

@@ -246,7 +246,7 @@ not "Pin Expanded Pill"), except the product names.
 |---|---|
 |Capture|the bar the island becomes over the frozen screen (Print, Super+Shift+S), its name for screen readers, the panel's tool (tooltip "Print") and the launcher's result, line "Screenshot, record, or a screen tool (Print)"|
 |Screenshot, Record|the bar's two modes|
-|Area (Super+Shift+S), Window (Alt+Print), Monitor (Shift+Print)|a screenshot's targets, their keys in the accessible names; Area takes a drag or a click on a window, Window a click on one, Monitor shoots at once|
+|Area (Super+Shift+S), Window (Alt+Print), Monitor (Shift+Print)|a screenshot's targets, their keys in the accessible names; Area takes a drag, or a click for the whole screen, Window a click on one, Monitor shoots at once|
 |Region (Super+Shift+R), Monitor (Super+Alt+R)|a recording's targets; a region stays with handles and its size until Record (or Enter)|
 |Annotate the screen, Pick a color, Text from a region|the bar's tools, with their keys|
 |No sound, Microphone, System audio, System audio and mic|the audio button; its pick list says "System audio and microphone", with the footer "System audio is what the speakers play." and "The record keys use this too."|
@@ -255,7 +255,7 @@ not "Pin Expanded Pill"), except the product names.
 |Screenshot in {n}; Recording in {n}; Text in {n}; Cancel|the countdown in the pill while the screen is live|
 |Screenshot captured; Copied, and saved to {folder}; Open, Edit, Folder|a shot's notification; Open (and a click on it) shows the shot in Isla Viewer|
 |Close|the bar's last button (Esc steps back first: a pick list, then a recording's region)|
-|Drag a region or click a window; Click a window; Esc|the hint under the bar while it waits for a selection, gone once a drag starts|
+|Drag a region or click for the whole screen; Click a window; Esc|the hint under the bar while it waits for a selection, gone once a drag starts|
 
 ## Isla Viewer
 
@@ -361,8 +361,8 @@ not "Pin Expanded Pill"), except the product names.
 
 |Term|Use|
 |---|---|
-|Record the screen; Record a region|the recorder's launcher results with the remembered audio (the record keys'); lines "The focused monitor, with system audio (Super+Alt+R)", "Drag a region or click a window, with system audio (Super+Shift+R)" (no audio words without sound)|
-|Record the screen with system audio; with the microphone; with system audio and the microphone; without sound (and the same for Record a region)|the launcher's results for the other audio choices, line "The focused monitor; the record keys keep this audio" (or "Drag a region or click a window; ..."): the choice becomes the remembered one. System audio is what the speakers play|
+|Record the screen; Record a region|the recorder's launcher results with the remembered audio (the record keys'); lines "The focused monitor, with system audio (Super+Alt+R)", "Drag a region or click for the whole screen, with system audio (Super+Shift+R)" (no audio words without sound)|
+|Record the screen with system audio; with the microphone; with system audio and the microphone; without sound (and the same for Record a region)|the launcher's results for the other audio choices, line "The focused monitor; the record keys keep this audio" (or "Drag a region or click for the whole screen; ..."): the choice becomes the remembered one. System audio is what the speakers play|
 |Stop recording, Saves it to Videos/Isla|the one recorder result while a recording runs; Stop recording is also the row's button|
 |{elapsed}, {monitor}, with mic; with system audio; with system audio and mic; Region on {monitor}; Saving|the recorder's live row and its quick actions' head: "02:14 DP-2, with system audio"; Saving while the file is finalized|
 |Stop and save|the recorder glance's quick action|

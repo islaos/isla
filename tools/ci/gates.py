@@ -19,6 +19,8 @@ PROTECTED = (
     "nix/native-checks.nix",
     "nix/packages.nix",
     "nix/ui-env.nix",
+    "nix/ui-fonts.nix",
+    "nix/ui-node.nix",
     "nix/ui-path.nix",
     ".github/CODEOWNERS",
     "tools/ci/",

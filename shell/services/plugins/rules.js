@@ -1,11 +1,12 @@
 // The plugin host's pure rules: what to load or drop, file URLs, readable errors, the helper's backoff and launcher results.
 .pragma library
 
-// What makes a loaded plugin stale: its folder, version or files. Field by
+// What makes a loaded plugin stale: its folder, version, files or a new
+// enable (`since`, so a quick disable and enable reloads it). Field by
 // field: an object's key order does not survive a QML var property.
 function key(entry) {
     const files = list => (list ?? []).map(c => c.id + "=" + c.file);
-    return JSON.stringify([entry.dir, entry.version, files(entry.glances), files(entry.launcher), files(entry.ipc), entry.helper]);
+    return JSON.stringify([entry.dir, entry.version, files(entry.glances), files(entry.launcher), files(entry.ipc), entry.helper, entry.since]);
 }
 
 function wanted(entry) {

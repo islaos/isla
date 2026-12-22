@@ -31,6 +31,16 @@ class StoreTest(Sandboxed):
         self.assertEqual(cli.main(["remove", "demo"]), 0)
         self.assertEqual((state.read()["enabled"], discover.scan()), ([], []))
 
+    def test_only_a_new_enable_is_a_new_load(self):
+        install.install(str(self.plugin()))
+        cli.main(["enable", "demo"])
+        first = discover.get("demo")["since"]
+        cli.main(["enable", "demo"])
+        self.assertEqual(discover.get("demo")["since"], first)
+        cli.main(["disable", "demo"])
+        cli.main(["enable", "demo"])
+        self.assertGreater(discover.get("demo")["since"], first)
+
     def test_remove_never_leaves_the_folder(self):
         outside = self.plugin("outside")
         dirs.user_plugins().mkdir(parents=True)

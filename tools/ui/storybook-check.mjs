@@ -13,6 +13,7 @@ import { Browser } from "./lib/browser.mjs";
 import { serve } from "./lib/server.mjs";
 import { parseArgs, run } from "./lib/run.mjs";
 import { checkGolden } from "./lib/golden.mjs";
+import { annotate } from "./lib/report.mjs";
 import { SNAPSHOTS } from "./snapshots.mjs";
 import { VIEWPORT } from "./states.mjs";
 
@@ -81,7 +82,8 @@ async function main() {
     server.close();
   }
   failures.forEach((f) => console.log(`FAIL ${f}`));
+  failures.slice(0, 10).forEach(annotate);
   process.exit(failures.length ? 1 : 0);
 }
 
-main().catch((e) => (console.error(`storybook-check: ${e.message}`), process.exit(2)));
+main().catch((e) => (annotate(e.message), console.error(`storybook-check: ${e.message}`), process.exit(2)));

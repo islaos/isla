@@ -14,7 +14,7 @@ class GatesTest(unittest.TestCase):
 
     def test_the_wiring_is_protected_and_ordinary_files_are_not(self):
         wiring = [".github/CODEOWNERS", "flake.nix", "nix/apps.nix", "nix/checks.nix", "nix/native-checks.nix",
-                  "nix/packages.nix", "nix/ui-env.nix", "nix/ui-path.nix", "packages/a/.clippy.toml",
+                  "nix/packages.nix", "nix/ui-env.nix", "nix/ui-fonts.nix", "nix/ui-node.nix", "nix/ui-path.nix", "packages/a/.clippy.toml",
                   "packages/isla-files/clippy.toml"]
         self.assertEqual(gates.touched_rules([{"filename": f} for f in wiring]), wiring)
         self.assertEqual(gates.touched_rules([{"filename": f} for f in ("flake.lock", "nix/greeter.nix", "a/clippy.toml.md")]), [])

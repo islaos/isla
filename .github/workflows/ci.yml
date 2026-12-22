@@ -55,8 +55,30 @@ jobs:
           nix build .#coverage-data -o coverage-data &&
             python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json >>"$GITHUB_STEP_SUMMARY"
 
+  e2e:
+    needs: check
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+
+      - name: Virtual GPU and namespaces
+        run: tools/ci/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
+
+      # The behaviour flows only: the shell's goldens carry the maintainer's
+      # theme and GPU, so they stay a local check (docs/quality/README.md).
+      - name: Shell flows
+        timeout-minutes: 25
+        run: nix run .#ci-ui-check -- --flows
+
+      - name: Storybook stories
+        timeout-minutes: 15
+        run: nix run .#ci-storybook-check
+
   ci-ok:
-    needs: [check]
+    needs: [check, e2e]
     if: always()
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 5
@@ -64,4 +86,5 @@ jobs:
       - name: Every job succeeded
         env:
           CHECK: ${{ needs.check.result }}
-        run: '[ "$CHECK" = success ]'
+          E2E: ${{ needs.e2e.result }}
+        run: '[ "$CHECK" = success ] && [ "$E2E" = success ]'

@@ -1,4 +1,4 @@
-# The UI checks' environment on a host without the maintainer's desktop (a CI runner or a throwaway VM): Quickshell on the stock QtWebEngine (from the public binary cache, never the patched one) and what the quickshell service gets on a desktop.
+# The UI checks' environment in CI: Quickshell on the stock QtWebEngine (from the public binary cache, never the patched one) and what the quickshell service gets on a desktop.
 { self, lib }:
 system: pkgs:
 let
@@ -10,14 +10,8 @@ let
   sandbox = own.isla-sandbox.override {
     web-dictionaries = stable.callPackage ../packages/web-dictionaries { };
   };
-  fonts = stable.makeFontsConf {
-    fontDirectories = [
-      stable.gyre-fonts
-      stable.nerd-fonts.jetbrains-mono
-      stable.noto-fonts
-      stable.noto-fonts-color-emoji
-    ];
-  };
+  fonts = import ./ui-fonts.nix stable;
+  nodeFlags = import ./ui-node.nix;
   tools = import ./ui-path.nix { inherit own pkgs quickshell; };
   serviceEnv = pkgs.writeText "isla-ci-service-env" ''
     PATH=${lib.makeBinPath tools}
@@ -44,7 +38,7 @@ let
         ++ inputs;
       }
     );
-    meta.description = "Headless run of the UI checks, see docs/quality/README.md";
+    meta.description = "CI's run of the UI checks, see docs/quality/README.md";
   };
 in
 {
@@ -55,7 +49,7 @@ in
     export ISLA_SANDBOX_QUICKSHELL=${lib.getExe quickshell}
     export ISLA_UI_GOLDENS=skip
     root=$(git rev-parse --show-toplevel)
-    exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
+    exec node ${nodeFlags} "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
   '';
   # Every story rendered in nixpkgs' Chromium (tools/ui/storybook-check.mjs).
   ci-storybook-check = app "ci-storybook-check" [ pkgs.agent-browser ] ''
@@ -63,6 +57,6 @@ in
     export FONTCONFIG_FILE=${fonts}
     export ISLA_STORYBOOK_DIST=${own.storybook}
     root=$(git rev-parse --show-toplevel)
-    exec node "$root/tools/ui/storybook-check.mjs" "$@"
+    exec node ${nodeFlags} "$root/tools/ui/storybook-check.mjs" "$@"
   '';
 }

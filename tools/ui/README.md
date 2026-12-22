@@ -30,7 +30,7 @@ Not covered: the Alt+Tab switcher (the sandbox has no windows), the web apps
 ## Goldens
 
 After a change that moves the UI on purpose, regenerate the goldens with
-`nix run .#ui-check -- --update` and `nix run .#storybook-check -- --update`,
+`nix run .#ui-check -- --update` and `nix run .#ci-storybook-check -- --update`,
 then review the PNG diff in git.
 
 The mock distance in `goldens/shell/mock.json` is the pixel difference between

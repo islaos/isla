@@ -1,4 +1,4 @@
-# plugins.json: the enabled ids and the settings values. isla-plugin is its
+# plugins.json: the enabled ids, since which `rev`, and the settings values. isla-plugin is its
 # only writer; the shell watches it and reads it through `scan`.
 import contextlib
 import fcntl
@@ -17,7 +17,7 @@ def _parse():
         return {}
     if not isinstance(data, dict):
         raise ValueError("it does not hold an object")
-    for key, kind in (("enabled", list), ("settings", dict)):
+    for key, kind in (("enabled", list), ("since", dict), ("settings", dict)):
         if not isinstance(data.get(key, kind()), kind):
             raise ValueError(f"{key!r} is not a {kind.__name__}")
     return data
@@ -27,6 +27,7 @@ def _shape(data):
     return {
         "rev": data.get("rev") if isinstance(data.get("rev"), int) else 0,
         "enabled": [n for n in data.get("enabled", []) if isinstance(n, str)],
+        "since": data.get("since", {}),
         "settings": data.get("settings", {}),
     }
 

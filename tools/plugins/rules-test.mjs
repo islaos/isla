@@ -22,6 +22,11 @@ test("disabled, broken and gone plugins are dropped, changed ones reloaded", () 
     assert.deepEqual(plan.add.map(e => e.id), ["c"]);
 });
 
+test("a new enable reloads a plugin whose disable was never seen", () => {
+    const loaded = { a: rules.key(entry("a", { since: 1 })) };
+    assert.deepEqual(rules.plan(loaded, [entry("a", { since: 3 })]).drop, ["a"]);
+});
+
 test("a file URL escapes what a path may hold", () => {
     assert.equal(rules.fileUrl("/a b/#c.qml"), "file:///a%20b/%23c.qml");
 });

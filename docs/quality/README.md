@@ -5,7 +5,7 @@ The gates, the ratchet, the test levels and the coverage floors.
 CI runs on every pull request. Two checks are required:
 
 - `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
-  `check` did.
+  `check` and `e2e` did.
 - `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
   loosened. It runs again when the title or a label changes. It runs the
   base branch's workflow and scripts and only reads the pull request through
@@ -30,7 +30,8 @@ Pull requests from forks run on GitHub's runners, never on the owner's machine.
   `tools/coverage/unloaded.py`, `nix/coverage.nix`, `tools/ci/`,
   `.github/workflows/`, `.github/rulesets/`, `.github/CODEOWNERS`,
   `flake.nix`, `nix/apps.nix`, `nix/checks.nix`, `nix/native-checks.nix`,
-  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-path.nix` and any
+  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-fonts.nix`, `nix/ui-node.nix`, `nix/ui-path.nix`
+  and any
   `clippy.toml` or `.clippy.toml`. Not `flake.lock`: input bumps are routine
   and reviewed. Adding a coverage component is a good reason for the
   label. Code owner review stays the real barrier; this check only makes
@@ -53,14 +54,19 @@ an entry to a rule the file already has.
 | one crate | `cargo test` in `packages/<crate>` |
 | everything headless | `nix flake check -L` (needs unprivileged user namespaces) |
 | coverage table | `nix build .#coverage-data -o coverage-data && python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json` |
-| shell flows, with a default look, local only | `nix run .#ci-ui-check -- --flows` |
-| Storybook, with CI's Chromium, local only | `nix run .#ci-storybook-check` |
+| shell flows, as CI | `nix run .#ci-ui-check -- --flows` |
+| Storybook, as CI | `nix run .#ci-storybook-check` |
 | shell goldens, local only | `nix run .#ui-check` |
 
-The shell flows and the Storybook check are still local checks: CI does not
-run them (issue #7). Run them before merging a change to `shell/`. The golden
-shots are taken with the maintainer's theme and GPU, so `ci-ui-check` skips
-them (`ISLA_UI_GOLDENS=skip`) and keeps the flows.
+The shell's golden shots are taken with the maintainer's theme and GPU. With
+CI's default look all 11 differ by 45 to 99% while the flows pass, so CI
+runs the flows and the goldens stay local. A golden comparison inside a flow
+(the language switch) is skipped there too (`ISLA_UI_GOLDENS=skip`).
+
+CI's Storybook run pins its fonts and their rendering (`nix/ui-fonts.nix`),
+so update the story goldens with `nix run .#ci-storybook-check -- --update`.
+A failed UI check prints the end of the sandbox's logs and an error
+annotation per failure.
 
 ## Coverage floors
 

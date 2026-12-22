@@ -24,7 +24,7 @@ A check's name is its job id (the jobs set no `name:`):
 
 |Check|Workflow|What it covers|
 |---|---|---|
-|`ci-ok`|`ci.yml`|succeeds only when `check` and `e2e` did|
+|`ci-ok`|`ci.yml`|succeeds only when `check` did|
 |`policy`|`policy.yml`|PR title, coverage floors and baseline not loosened|
 
 Neither workflow filters by path, so both report on every pull request: a
@@ -40,7 +40,7 @@ required check whose workflow never starts would stay pending forever.
       (Settings, Actions, General), and reading workflow changes before
       approving
 - [ ] Run `ci.yml` once on `ubuntu-latest`: forks land there, and it may lack
-      the disk for `check` or vkms for `e2e`
+      the disk for `check`
 - [ ] Actions settings: require approval before workflows run for outside
       contributors, and a read-only default token
 - [ ] No secret is exposed to workflows triggered by forks

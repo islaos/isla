@@ -1,4 +1,4 @@
-# The UI checks' environment in CI: Quickshell on the stock QtWebEngine (from the public binary cache, never the patched one) and what the quickshell service gets on a desktop.
+# The UI checks' environment on a host without the maintainer's desktop (a CI runner or a throwaway VM): Quickshell on the stock QtWebEngine (from the public binary cache, never the patched one) and what the quickshell service gets on a desktop.
 { self, lib }:
 system: pkgs:
 let
@@ -44,7 +44,7 @@ let
         ++ inputs;
       }
     );
-    meta.description = "CI's run of the UI checks, see docs/quality/README.md";
+    meta.description = "Headless run of the UI checks, see docs/quality/README.md";
   };
 in
 {

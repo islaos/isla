@@ -58,7 +58,7 @@
             <li>{{inst.s2}}
             <div class="code">
               <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-join">{{ui.copy}}</button></div>
-<pre id="c-join" dir="ltr"><code>cat islaos-1.0.0-x86_64.iso.part-* &gt; islaos-1.0.0-x86_64.iso</code></pre>
+<pre id="c-join" dir="ltr"><code>cat islaos-X.Y.Z-x86_64.iso.part-* &gt; islaos-X.Y.Z-x86_64.iso</code></pre>
             </div></li>
             <li>{{inst.s3}}
             <div class="code">
@@ -68,7 +68,7 @@
             <li>{{inst.s4}}
             <div class="code">
               <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-dd">{{ui.copy}}</button></div>
-<pre id="c-dd" dir="ltr"><code>sudo dd if=islaos-1.0.0-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre id="c-dd" dir="ltr"><code>sudo dd if=islaos-X.Y.Z-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
             </div></li>
             <li>{{inst.s5}}</li>
           </ol>
@@ -129,7 +129,7 @@
           <p>{{flake.p1}}</p>
           <div class="code">
               <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#c-flake">{{ui.copy}}</button></div>
-<pre id="c-flake" dir="ltr"><code>inputs.isla.url = &quot;github:alysnnix/isla&quot;;
+<pre id="c-flake" dir="ltr"><code>inputs.isla.url = &quot;github:islaos/isla&quot;;
 
 home-manager.users.you = {
   imports = [ isla.homeManagerModules.default ];

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# isla-demo: demo mode from a terminal, for screen recordings (docs/demo.md); the Arch copy of modules/home.nix islaDemo.
+# isla-demo: demo mode from a terminal, for screen recordings (docs/demo/README.md); the Arch copy of modules/home.nix islaDemo.
 set -euo pipefail
 read -ra qs <<<"${ISLA_QS:-qs -c isla}"
 case "${1:-}" in

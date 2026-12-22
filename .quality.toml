@@ -76,6 +76,16 @@ rules = ["naming"]
 reason = "GitHub's community file, upper case so the repo page links it"
 
 [[exempt]]
+path = ".github/CODE_OF_CONDUCT.md"
+rules = ["naming"]
+reason = "GitHub's community file, found only under this name"
+
+[[exempt]]
+path = ".github/SUPPORT.md"
+rules = ["naming"]
+reason = "GitHub's community file, found only under this name"
+
+[[exempt]]
 path = ".github/pull_request_template.md"
 rules = ["naming"]
 reason = "GitHub only reads the pull request template under this name"

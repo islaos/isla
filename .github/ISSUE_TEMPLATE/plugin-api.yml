@@ -1,0 +1,24 @@
+name: Plugin or API request
+description: Ask for a way to extend Isla (a plugin, a hook or an IPC call)
+title: "feat(plugins): "
+labels: ["area: plugins", "enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to build?
+      description: The plugin or integration, and what the user would see.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: What does it need from Isla?
+      description: Data, events, places in the island or the panel, IPC calls.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What did you try?
+      description: Existing IPC targets, forks or patches you considered.

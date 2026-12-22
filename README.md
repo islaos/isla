@@ -6,12 +6,12 @@
 
 ### A Dynamic Island style shell for Hyprland, and the NixOS system built around it
 
-[![Release](https://img.shields.io/github/v/release/alysnnix/isla?style=flat-square&color=38BDF8)](https://github.com/alysnnix/isla/releases/latest)
+[![Status](https://img.shields.io/badge/status-road%20to%201.0-38BDF8?style=flat-square)](https://github.com/islaos/isla/milestones)
 [![Platform](https://img.shields.io/badge/platform-NixOS%20%7C%20Hyprland-181818?style=flat-square)](docs/islaos/islaos.md)
-[![License](https://img.shields.io/github/license/alysnnix/isla?style=flat-square&color=4ADE80)](LICENSE)
+[![License](https://img.shields.io/github/license/islaos/isla?style=flat-square&color=4ADE80)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-islaos.org-000000?style=flat-square)](https://islaos.org/docs/)
 
-[Website](https://islaos.org) · [Docs](https://islaos.org/docs/) · [Download](https://github.com/alysnnix/isla/releases/latest) · [Contributing](.github/CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/alysnnix)
+[Website](https://islaos.org) · [Docs](https://islaos.org/docs/) · [Contributing](.github/CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/alysnnix)
 
 <img src="site/art/og-1200x630.png" alt="The Isla island over a Hyprland desktop" width="840" />
 
@@ -41,23 +41,18 @@ one installable system.
 
 ### islaOS (ISO)
 
-Download every file of the [latest release](https://github.com/alysnnix/isla/releases/latest), then:
-
-```bash
-cat islaos-*-x86_64.iso.part-* > islaos.iso   # join the parts
-sha256sum -c SHA256SUMS                        # verify
-sudo dd if=islaos.iso of=/dev/sdX bs=4M conv=fsync status=progress
-```
-
-Boot it (UEFI) and choose **Install islaOS**. `sudo islaos-install` is the
-text fallback.
+The project is at 0.9.0, not yet 1.0. There is no ISO to download yet: a new
+one comes later, with no date set. It will be published on
+[GitHub Releases](https://github.com/islaos/isla/releases). Until then, build
+it from a checkout (`nix build .#islaos-iso`, see
+[`docs/islaos/islaos.md`](docs/islaos/islaos.md)).
 
 ### Home Manager module (existing NixOS with Hyprland)
 
 ```nix
 # flake.nix
 {
-  inputs.isla.url = "github:alysnnix/isla";
+  inputs.isla.url = "github:islaos/isla";
 }
 
 # home.nix
@@ -95,8 +90,9 @@ An Arch Linux package recipe lives in [`distro/arch/`](distro/arch).
 
 ## Development
 
-Read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md), then [`INDEX.md`](INDEX.md) for
-the map of every source file. Everything is tested in `isla-sandbox`, a
+Read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) and the
+[docs index](docs/README.md), then [`INDEX.md`](INDEX.md) for the map of every
+source file. Everything is tested in `isla-sandbox`, a
 headless Hyprland harness ([`docs/sandbox.md`](docs/sandbox.md)):
 
 ```bash

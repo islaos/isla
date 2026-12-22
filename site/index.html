@@ -36,7 +36,7 @@
             <div class="side">
               <p class="lede">{{hero.lede}}</p>
               <div class="cta">
-                <a class="btn" href="{{url.latest}}" data-track="download_cta">{{ui.downloadOs}}</a>
+                <a class="btn" href="{{base}}/#install" data-track="download_cta">{{ui.install}}</a>
                 <a class="btn btn-ghost" href="{{url.repo}}" data-track="github_cta"><svg class="try-ic" aria-hidden="true"><use href="#g-github" /></svg>{{ui.viewGithub}}</a>
               </div>
               <p class="promise">{{hero.promise}}</p>
@@ -190,7 +190,7 @@
           </div>
           <div class="paths">
             <article class="path">
-              <div class="path-h"><h3>{{install.isoTitle}}</h3><span class="tag live">{{install.isoTag}}</span></div>
+              <div class="path-h"><h3>{{install.isoTitle}}</h3><span class="tag soon">{{install.isoTag}}</span></div>
               <p>{{install.isoText}}</p>
               <ol class="steps">
                 <li>{{install.iso1}}</li>
@@ -198,7 +198,7 @@
                 <li>{{install.iso3}}</li>
               </ol>
               <div class="cta cta-start">
-                <a class="btn" href="{{url.latest}}" data-track="download_iso">{{install.isoButton}}</a>
+                <a class="btn" href="{{url.releases}}" data-track="download_iso">{{ui.releases}}</a>
                 <a class="btn btn-ghost" href="{{base}}/docs/#install">{{install.isoDocs}}</a>
               </div>
               <p class="note">{{install.isoNote}}</p>
@@ -208,7 +208,7 @@
               <p>{{install.hmText}}</p>
               <div class="code">
                 <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#snippet">{{ui.copy}}</button></div>
-<pre id="snippet" dir="ltr"><code>inputs.isla.url = <span class="s">"github:alysnnix/isla"</span>;
+<pre id="snippet" dir="ltr"><code>inputs.isla.url = <span class="s">"github:islaos/isla"</span>;
 
 home-manager.users.you = {
   <span class="k">imports</span> = [ isla.homeManagerModules.default ];
@@ -233,7 +233,7 @@ home-manager.users.you = {
           <h2 id="h-outro" class="disp d-l">{{outro.title}}</h2>
           <p class="lede">{{outro.lede}}</p>
           <div class="cta">
-            <a class="btn" href="{{url.latest}}" data-track="download_cta">{{ui.downloadOs}}</a>
+            <a class="btn" href="{{base}}/#install" data-track="download_cta">{{ui.install}}</a>
             <a class="btn btn-ghost" href="{{base}}/docs/">{{ui.readDocs}}</a>
           </div>
           <p class="promise">{{outro.sponsor}} <a href="{{url.sponsor}}">{{ui.sponsorOn}}</a></p>

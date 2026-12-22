@@ -5,11 +5,15 @@ Thank you for your interest in contributing to Isla!
 ## How to contribute
 
 1. **Open an issue first.** Before writing code, open an
-   [issue](https://github.com/alysnnix/isla/issues/new/choose) describing the
+   [issue](https://github.com/islaos/isla/issues/new/choose) describing the
    bug, feature or improvement, so we can agree on the approach.
-2. **Pull requests are open to everyone.**
+2. **Pull requests are open to everyone.** Every pull request needs the
+   maintainer's approval before it is merged.
 3. **Review cadence.** Isla is maintained by one person; PRs are reviewed on a
    best-effort basis. Thank you for your patience!
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md). For questions, see
+[SUPPORT](SUPPORT.md).
 
 ## Workflow (PR to main)
 
@@ -25,8 +29,12 @@ Thank you for your interest in contributing to Isla!
 
 ## Where to start
 
-- Read [`CLAUDE.md`](CLAUDE.md) (the layout, the flake outputs and the rules)
-  and [`INDEX.md`](INDEX.md), the map of every source file, one line each.
+- Read [`AGENTS.md`](../AGENTS.md) (the layout, the flake outputs and the
+  rules) and [`INDEX.md`](../INDEX.md), the map of every source file, one line
+  each.
+- [`docs/`](../docs/README.md) indexes the guides, among them
+  [development](../docs/development.md) and
+  [architecture](../docs/architecture.md).
 - Every directory under `shell/` is a QML module (`import qs.<path>`).
 - Storybook (`storybook/`) is the design reference for components: tune the
   story first, then make the QML match it.
@@ -34,14 +42,14 @@ Thank you for your interest in contributing to Isla!
 ## Testing
 
 All testing happens in `isla-sandbox`, a headless Hyprland harness, never on
-your live session. [`docs/sandbox.md`](docs/sandbox.md) explains how to drive
+your live session. [`docs/sandbox.md`](../docs/sandbox.md) explains how to drive
 it, fake system services and compare against the mocks.
 
 ```bash
 nix run .#isla-sandbox -- start ./shell
 ```
 
-The Qt stack is patched (QtWebEngine and Qt Quick, see [`docs/qt.md`](docs/qt.md)).
+The Qt stack is patched (QtWebEngine and Qt Quick, see [`docs/qt.md`](../docs/qt.md)).
 Without the maintainer's binary cache, building it means compiling Chromium,
 which takes hours: check `nix build --dry-run` before building anything that
 lists `qtwebengine`.
@@ -49,10 +57,13 @@ lists `qtwebengine`.
 ## Quality gates
 
 `nix run .#quality` runs every gate; the pre-commit hook (`nix develop`
-installs it) runs `nix fmt` and `quality --fast`.
+installs it) runs `nix fmt` and `quality --fast`. New code meets the size
+limits below; older files over them are listed in `quality-baseline.json` or
+are still allowed by the looser numbers in `.quality.toml`, which the gate is
+moving away from.
 
-- Files: at most 250 code lines and 10 loose files per directory.
-- Functions: at most 60 code lines and complexity 15.
+- Files: at most 100 code lines, and 10 loose files per directory.
+- Functions: at most 30 code lines and complexity 15.
 - Names: `PascalCase.qml`, `snake_case` for Rust and Python, `kebab-case`
   for everything else.
 - Every source file starts with a one-line comment saying what it does; run
@@ -65,11 +76,11 @@ installs it) runs `nix fmt` and `quality --fast`.
 
 Code, comments, tests, commit messages, PR descriptions and documentation are
 written in English. User-facing text follows the glossary in
-[`docs/terms.md`](docs/terms.md). No em dashes or en dashes.
+[`docs/terms.md`](../docs/terms.md). No em dashes or en dashes.
 
 ## License
 
 By contributing, you agree that your contributions are licensed under the
-[MIT License](LICENSE). Patches to third-party code under `packages/`
+[MIT License](../LICENSE). Patches to third-party code under `packages/`
 (Quickshell, QtWebEngine, Qt Quick) are licensed under those projects' own
 license, LGPL-3.0.

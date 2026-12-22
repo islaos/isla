@@ -1,0 +1,33 @@
+# Docs
+
+## Start here
+
+- [Development](development.md): setup, the sandbox, tests, gates and adding
+  a glance.
+- [Architecture](architecture.md): how the island, the glances, the services,
+  the helpers and the Nix modules fit.
+- [Contributing](../.github/CONTRIBUTING.md), [`AGENTS.md`](../AGENTS.md) (the
+  layout and the rules) and [`INDEX.md`](../INDEX.md) (every source file).
+
+## Working on Isla
+
+- [Sandbox](sandbox.md): testing, fakes and mock comparisons.
+- [Qt stack](qt.md): the pinned Qt, its patches and the binary cache.
+- [Terms](terms.md): the glossary of user-facing words.
+- [Areas and CI](areas/README.md): core, site and storybook.
+
+## Features
+
+- [Calendar](calendar.md) and its [provider contract](calendar-provider.md)
+- [Mail](mail/README.md)
+- [Google Drive in Files](drive/README.md)
+- [Wallpaper](wallpaper/README.md)
+- [Themes](themes.md)
+- [Slack's restyle](slack/README.md)
+- [Demo mode](demo/README.md)
+
+## Installing and using
+
+- [islaOS: ISO, VM and installed system](islaos/islaos.md)
+- [Arch Linux](distro/arch.md)
+- [If the island freezes](freeze.md)

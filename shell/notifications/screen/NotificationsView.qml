@@ -31,7 +31,8 @@ Activity {
     // goes back to the panel or the Control center, and its words.
     property string lastView: ""
     property bool fromPanel: false
-    property string backLabel: qsTr("Back to panel")
+    property bool fromHub: false
+    readonly property string backLabel: fromHub ? deck.hub.backLabel : qsTr("Back to panel")
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
@@ -99,7 +100,7 @@ Activity {
         function onOpenViewChanged() {
             if (view.deck.openView === "notifications") {
                 view.fromPanel = view.deck.fromPanel || view.lastView === "panel";
-                view.backLabel = view.deck.fromPanel ? view.deck.hub.backLabel : qsTr("Back to panel");
+                view.fromHub = view.deck.fromPanel;
             }
             view.lastView = view.deck.openView;
         }

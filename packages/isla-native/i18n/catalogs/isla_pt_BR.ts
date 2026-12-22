@@ -2,6 +2,48 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR" sourcelanguage="en">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Versions</source>
+        <translation>Versões</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>Copiar tudo</translation>
+    </message>
+    <message>
+        <source>Versions copied</source>
+        <translation>Versões copiadas</translation>
+    </message>
+    <message>
+        <source>Reading the versions</source>
+        <translation>Lendo as versões</translation>
+    </message>
+    <message>
+        <source>The versions did not load. Check the shell&apos;s log, then retry.</source>
+        <translation>Não foi possível carregar as versões. Confira o log do shell e tente de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>AccountsGroup</name>
+    <message>
+        <source>Accounts</source>
+        <translation>Contas</translation>
+    </message>
+    <message>
+        <source>Mail isn&apos;t running yet.</source>
+        <translation>O e-mail ainda não está em execução.</translation>
+    </message>
+    <message>
+        <source>No Google account yet. Add one in Online Accounts, with Mail turned on.</source>
+        <translation>Nenhuma conta do Google ainda. Adicione uma em Contas online, com o E-mail ativado.</translation>
+    </message>
+    <message>
+        <source>Online Accounts</source>
+        <translation>Contas online</translation>
+    </message>
+</context>
+<context>
     <name>AdapterGroup</name>
     <message>
         <source>No Bluetooth adapter was found.</source>
@@ -65,6 +107,13 @@
     <message>
         <source>Bluetooth did not take that name. Try a shorter one.</source>
         <translation>O Bluetooth recusou o nome. Tente um mais curto.</translation>
+    </message>
+</context>
+<context>
+    <name>AlsoInControl</name>
+    <message>
+        <source>Control center</source>
+        <translation>Central de controle</translation>
     </message>
 </context>
 <context>
@@ -277,6 +326,28 @@
     <message>
         <source>Automatic, nothing playing</source>
         <translation>Automática, nada tocando</translation>
+    </message>
+</context>
+<context>
+    <name>CityField</name>
+    <message>
+        <source>City</source>
+        <translation>Cidade</translation>
+    </message>
+    <message>
+        <source>City, then Enter</source>
+        <translation>Cidade e Enter</translation>
+    </message>
+</context>
+<context>
+    <name>CitySearch</name>
+    <message>
+        <source>Looking up the city</source>
+        <translation>Procurando a cidade</translation>
+    </message>
+    <message>
+        <source>Finding your place</source>
+        <translation>Buscando sua localização</translation>
     </message>
 </context>
 <context>
@@ -501,6 +572,38 @@
     </message>
 </context>
 <context>
+    <name>FeatureRow</name>
+    <message>
+        <source>New</source>
+        <translation>Novo</translation>
+    </message>
+</context>
+<context>
+    <name>FeatureSearch</name>
+    <message>
+        <source>Search features</source>
+        <translation>Buscar recursos</translation>
+    </message>
+</context>
+<context>
+    <name>FeaturesPage</name>
+    <message>
+        <source>New since you last looked</source>
+        <translation>Novidades desde a última visita</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feature(s)</source>
+        <translation>
+            <numerusform>%n recurso</numerusform>
+            <numerusform>%n recursos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+</context>
+<context>
     <name>FrontPage</name>
     <message>
         <source>Control center</source>
@@ -563,6 +666,53 @@
     </message>
 </context>
 <context>
+    <name>GlancesGroup</name>
+    <message>
+        <source>Glances</source>
+        <translation>Glances</translation>
+    </message>
+    <message>
+        <source>Glances on monitors</source>
+        <translation>Glances nos monitores</translation>
+    </message>
+    <message>
+        <source>Each its own</source>
+        <translation>Cada um com o seu</translation>
+    </message>
+    <message>
+        <source>Synced</source>
+        <translation>Sincronizados</translation>
+    </message>
+    <message>
+        <source>Which glances show</source>
+        <translation>Quais glances aparecem</translation>
+    </message>
+    <message>
+        <source>Order, and which ones show in the pill; holding the pill also edits</source>
+        <translation>A ordem e quais aparecem na pílula; segurar a pílula também edita</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <source>Peek at the track on song change</source>
+        <translation>Espiar a faixa quando a música mudar</translation>
+    </message>
+    <message>
+        <source>Show what plays, with its controls</source>
+        <translation>Mostra o que está tocando, com os controles</translation>
+    </message>
+    <message>
+        <source>Slack in Isla&apos;s look</source>
+        <translation>Slack com a cara da Isla</translation>
+    </message>
+    <message>
+        <source>Messages arrive as Isla notifications</source>
+        <translation>As mensagens chegam como notificações da Isla</translation>
+    </message>
+</context>
+<context>
     <name>GridSkeleton</name>
     <message>
         <source>Searching</source>
@@ -609,6 +759,13 @@
     <message>
         <source>%1 is sharing your screen</source>
         <translation>%1 está compartilhando sua tela</translation>
+    </message>
+</context>
+<context>
+    <name>IslandSettingsBody</name>
+    <message>
+        <source>Appearance, light and dark themes moved to their own page under Look.</source>
+        <translation>A aparência e os temas claro e escuro agora têm uma página própria em Visual.</translation>
     </message>
 </context>
 <context>
@@ -692,6 +849,37 @@
     </message>
 </context>
 <context>
+    <name>KeyboardPage</name>
+    <message>
+        <source>Layouts, in order</source>
+        <translation>Layouts, em ordem</translation>
+    </message>
+    <message>
+        <source>Reading the layouts</source>
+        <translation>Lendo os layouts</translation>
+    </message>
+    <message>
+        <source>Active</source>
+        <translation>Ativo</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Subir</translation>
+    </message>
+    <message>
+        <source>Next layout</source>
+        <translation>Próximo layout</translation>
+    </message>
+    <message>
+        <source>Shows the layout on the island</source>
+        <translation>Mostra o layout na ilha</translation>
+    </message>
+    <message>
+        <source>The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.</source>
+        <translation>Um teclado novo começa no primeiro layout. A sua ordem vale até a configuração do Nix listar outros layouts.</translation>
+    </message>
+</context>
+<context>
     <name>LanguageGroup</name>
     <message>
         <source>Language</source>
@@ -767,6 +955,131 @@
     </message>
 </context>
 <context>
+    <name>LocationPage</name>
+    <message>
+        <source>Approximate, from your network: %1. The weather glance already uses the same place.</source>
+        <translation>Aproximada, pela sua rede: %1. O glance do clima já usa o mesmo lugar.</translation>
+    </message>
+    <message>
+        <source>Finding your place from the network.</source>
+        <translation>Buscando sua localização pela rede.</translation>
+    </message>
+    <message>
+        <source>Set to %1. Type another city to change it.</source>
+        <translation>Definida como %1. Digite outra cidade para mudar.</translation>
+    </message>
+    <message>
+        <source>a place</source>
+        <translation>um lugar</translation>
+    </message>
+    <message>
+        <source>Type your city and press Enter.</source>
+        <translation>Digite sua cidade e pressione Enter.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <source>For the weather and the sunset of night light</source>
+        <translation>Para o clima e o pôr do sol da luz noturna</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+</context>
+<context>
+    <name>LockIdlePage</name>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Lock after</source>
+        <translation>Bloquear após</translation>
+    </message>
+    <message>
+        <source>With no input</source>
+        <translation>Sem uso</translation>
+    </message>
+    <message>
+        <source>Turn off monitors after</source>
+        <translation>Desligar monitores após</translation>
+    </message>
+    <message>
+        <source>With no input, locked or not</source>
+        <translation>Sem uso, bloqueado ou não</translation>
+    </message>
+    <message>
+        <source>Lock before sleep</source>
+        <translation>Bloquear antes de suspender</translation>
+    </message>
+    <message>
+        <source>Suspend always locks first</source>
+        <translation>Suspender sempre bloqueia antes</translation>
+    </message>
+    <message>
+        <source>The computer wakes up unlocked</source>
+        <translation>O computador volta desbloqueado</translation>
+    </message>
+    <message>
+        <source>Apps can keep the screen awake</source>
+        <translation>Apps podem manter a tela ligada</translation>
+    </message>
+    <message>
+        <source>Videos, calls and games that ask for it</source>
+        <translation>Vídeos, chamadas e jogos que pedirem</translation>
+    </message>
+    <message>
+        <source>Players and browsers no longer hold it; Keep awake and systemd inhibitors still do</source>
+        <translation>Players e navegadores não a seguram mais; Manter ativo e os inibidores do systemd ainda seguram</translation>
+    </message>
+    <message>
+        <source>Lock screen</source>
+        <translation>Tela de bloqueio</translation>
+    </message>
+    <message>
+        <source>A fixed design: the clock, weather, media controls and the count of hidden notifications. Their content never shows while locked.</source>
+        <translation>Um desenho fixo: relógio, clima, controles de mídia e a contagem de notificações ocultas. O conteúdo delas nunca aparece com a tela bloqueada.</translation>
+    </message>
+    <message>
+        <source>Preview the lock screen</source>
+        <translation>Pré-visualizar a tela de bloqueio</translation>
+    </message>
+</context>
+<context>
+    <name>MailPage</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Banners for new mail</source>
+        <translation>Banners para e-mails novos</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Regras</translation>
+    </message>
+    <message>
+        <source>Add rule</source>
+        <translation>Adicionar regra</translation>
+    </message>
+    <message>
+        <source>A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. From takes a name or an address; the search takes Gmail&apos;s own words (from:, subject:, has:attachment, label:).</source>
+        <translation>Uma mensagem nova mostra um banner quando atende a qualquer regra. Dentro de uma regra, todas as partes preenchidas precisam bater; uma regra vazia vale para todas as mensagens. Remetente aceita um nome ou um endereço; a busca aceita os operadores do próprio Gmail (from:, subject:, has:attachment, label:).</translation>
+    </message>
+</context>
+<context>
     <name>ModeGroup</name>
     <message>
         <source>Power mode</source>
@@ -778,6 +1091,37 @@
     <message>
         <source>This monitor reports only %1. Its connection lost its details: turn the monitor off and on, or reconnect its cable.</source>
         <translation>Este monitor só informa %1. A conexão perdeu os detalhes: desligue e ligue o monitor ou reconecte o cabo.</translation>
+    </message>
+</context>
+<context>
+    <name>ModuleChips</name>
+    <message>
+        <source>Date</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Relógio</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mídia</translation>
+    </message>
+    <message>
+        <source>Next event</source>
+        <translation>Próximo evento</translation>
+    </message>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>Espaços de trabalho</translation>
+    </message>
+    <message>
+        <source>Network and sound</source>
+        <translation>Rede e som</translation>
     </message>
 </context>
 <context>
@@ -1028,6 +1372,125 @@
     </message>
 </context>
 <context>
+    <name>PillGroup</name>
+    <message>
+        <source>The pill</source>
+        <translation>A pílula</translation>
+    </message>
+    <message>
+        <source>On hover</source>
+        <translation>Ao passar o ponteiro</translation>
+    </message>
+    <message>
+        <source>What the minimal pill does under the pointer</source>
+        <translation>O que a pílula mínima faz sob o ponteiro</translation>
+    </message>
+    <message>
+        <source>Nothing</source>
+        <translation>Nada</translation>
+    </message>
+    <message>
+        <source>Expand</source>
+        <translation>Expandir</translation>
+    </message>
+    <message>
+        <source>Pin expanded pill</source>
+        <translation>Fixar a pílula expandida</translation>
+    </message>
+    <message>
+        <source>It stays open until you close it</source>
+        <translation>Ela fica aberta até você fechar</translation>
+    </message>
+    <message>
+        <source>Expanded pill shows</source>
+        <translation>A pílula expandida mostra</translation>
+    </message>
+    <message>
+        <source>In this order. Press a chip to add or remove it.</source>
+        <translation>Nesta ordem. Clique em um item para adicionar ou remover.</translation>
+    </message>
+    <message>
+        <source>Show workspaces on the island</source>
+        <translation>Mostrar espaços de trabalho na ilha</translation>
+    </message>
+    <message>
+        <source>Only the number on the minimal pill</source>
+        <translation>Só o número na pílula mínima</translation>
+    </message>
+    <message>
+        <source>Return to rest after</source>
+        <translation>Voltar ao repouso após</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+</context>
+<context>
+    <name>Places</name>
+    <message>
+        <source>Could not reach the place search. Check the connection and try again.</source>
+        <translation>Não foi possível acessar a busca de lugares. Confira a conexão e tente de novo.</translation>
+    </message>
+    <message>
+        <source>No place called %1. Try the nearest city.</source>
+        <translation>Nenhum lugar chamado %1. Tente a cidade mais próxima.</translation>
+    </message>
+</context>
+<context>
+    <name>PluginItem</name>
+    <message>
+        <source>%1 by %2</source>
+        <translation>%1, de %2</translation>
+    </message>
+    <message>
+        <source>%1, from Nix</source>
+        <translation>%1, do Nix</translation>
+    </message>
+    <message>
+        <source>the helper keeps exiting</source>
+        <translation>o processo auxiliar fica encerrando</translation>
+    </message>
+    <message>
+        <source>the helper did not say ready within 3 s</source>
+        <translation>o processo auxiliar não respondeu em 3 s</translation>
+    </message>
+    <message>
+        <source>Failed: %1</source>
+        <translation>Falhou: %1</translation>
+    </message>
+    <message>
+        <source>Permissions: %1</source>
+        <translation>Permissões: %1</translation>
+    </message>
+    <message>
+        <source>none declared</source>
+        <translation>nenhuma declarada</translation>
+    </message>
+</context>
+<context>
+    <name>PluginSetting</name>
+    <message>
+        <source>Enter to save</source>
+        <translation>Enter para salvar</translation>
+    </message>
+</context>
+<context>
+    <name>PluginsPage</name>
+    <message>
+        <source>isla-plugin was not found, so plugins cannot be listed or changed.</source>
+        <translation>O isla-plugin não foi encontrado, então não dá para listar nem alterar plugins.</translation>
+    </message>
+    <message>
+        <source>No plugins installed. Add one with isla-plugin install.</source>
+        <translation>Nenhum plugin instalado. Adicione um com isla-plugin install.</translation>
+    </message>
+    <message>
+        <source>A plugin runs inside the shell with your rights. Permissions are what it says it does, not a limit: enable only plugins you trust.</source>
+        <translation>Um plugin roda dentro do shell com os seus privilégios. As permissões são o que ele declara fazer, não um limite: ative só plugins em que você confia.</translation>
+    </message>
+</context>
+<context>
     <name>Power</name>
     <message>
         <source>an app</source>
@@ -1066,6 +1529,65 @@
     </message>
 </context>
 <context>
+    <name>PrivacyPage</name>
+    <message>
+        <source>Clipboard history cleared</source>
+        <translation>Histórico da área de transferência apagado</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>Histórico da área de transferência</translation>
+    </message>
+    <message>
+        <source>cliphist, 200 items, in ~/.cache</source>
+        <translation>cliphist, 200 itens, em ~/.cache</translation>
+    </message>
+    <message>
+        <source>Keep copies after the app closes</source>
+        <translation>Manter as cópias depois que o app fecha</translation>
+    </message>
+    <message>
+        <source>wl-clip-persist, on in Nix (clipboardPersist)</source>
+        <translation>wl-clip-persist, ativado no Nix (clipboardPersist)</translation>
+    </message>
+    <message>
+        <source>Set clipboardPersist in Nix; applies after the next switch</source>
+        <translation>Defina clipboardPersist no Nix; vale após o próximo switch</translation>
+    </message>
+    <message>
+        <source>Skip password managers</source>
+        <translation>Ignorar gerenciadores de senhas</translation>
+    </message>
+    <message>
+        <source>Copies marked secret are never stored</source>
+        <translation>Cópias marcadas como secretas nunca são guardadas</translation>
+    </message>
+    <message>
+        <source>Clear history</source>
+        <translation>Apagar histórico</translation>
+    </message>
+    <message>
+        <source>Pinned items too</source>
+        <translation>Itens fixados também</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Show in-use dots on the pill</source>
+        <translation>Mostrar os pontos de uso na pílula</translation>
+    </message>
+    <message>
+        <source>Microphone, camera and screen sharing</source>
+        <translation>Microfone, câmera e compartilhamento de tela</translation>
+    </message>
+</context>
+<context>
     <name>ResolutionRow</name>
     <message>
         <source>Resolution</source>
@@ -1092,6 +1614,37 @@
     <message>
         <source>Plays on %1, move to the next output</source>
         <translation>Toca em %1, mover para a próxima saída</translation>
+    </message>
+</context>
+<context>
+    <name>RuleCard</name>
+    <message>
+        <source>Rule %1: %2</source>
+        <translation>Regra %1: %2</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Categoria</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Remetente</translation>
+    </message>
+    <message>
+        <source>From: a name or an address</source>
+        <translation>Remetente: um nome ou um endereço</translation>
+    </message>
+    <message>
+        <source>Gmail search</source>
+        <translation>Busca do Gmail</translation>
+    </message>
+    <message>
+        <source>Gmail search, optional (has:attachment, subject:invoice)</source>
+        <translation>Busca do Gmail, opcional (has:attachment, subject:invoice)</translation>
     </message>
 </context>
 <context>
@@ -1181,6 +1734,91 @@
     </message>
 </context>
 <context>
+    <name>SideMenu</name>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Open in Control center</source>
+        <translation>Abrir na Central de controle</translation>
+    </message>
+    <message>
+        <source>Reset %1 settings</source>
+        <translation>Restaurar ajustes de %1</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>Ajustes de %1 restaurados</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+</context>
+<context>
+    <name>Sidebar</name>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
+</context>
+<context>
+    <name>SizeGroup</name>
+    <message>
+        <source>Size and motion</source>
+        <translation>Tamanho e movimento</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Tamanho da interface</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation>Tamanho do texto</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Notification size</source>
+        <translation>Tamanho das notificações</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation>Grande</translation>
+    </message>
+    <message>
+        <source>Larger</source>
+        <translation>Maior</translation>
+    </message>
+    <message>
+        <source>Reduced motion</source>
+        <translation>Movimento reduzido</translation>
+    </message>
+    <message>
+        <source>Fades instead of springs, everywhere</source>
+        <translation>Transições suaves no lugar de molas, em tudo</translation>
+    </message>
+    <message>
+        <source>Demo mode</source>
+        <translation>Modo demonstração</translation>
+    </message>
+    <message>
+        <source>Hides names and messages for screenshots</source>
+        <translation>Oculta nomes e mensagens para capturas de tela</translation>
+    </message>
+    <message>
+        <source>Hide music too</source>
+        <translation>Ocultar também a música</translation>
+    </message>
+</context>
+<context>
     <name>SoundPage</name>
     <message>
         <source>Sound</source>
@@ -1205,6 +1843,33 @@
     <message>
         <source>Card profiles, sample rate</source>
         <translation>Perfis das placas de som, taxa de amostragem</translation>
+    </message>
+</context>
+<context>
+    <name>SunTimes</name>
+    <message>
+        <source>Not known yet</source>
+        <translation>Ainda não se sabe</translation>
+    </message>
+    <message>
+        <source>The sun stays up</source>
+        <translation>O sol não se põe</translation>
+    </message>
+    <message>
+        <source>The sun stays down</source>
+        <translation>O sol não nasce</translation>
+    </message>
+    <message>
+        <source>Sunset today %1, sunrise %2</source>
+        <translation>Pôr do sol hoje %1, nascer do sol %2</translation>
+    </message>
+    <message>
+        <source>Sunset today</source>
+        <translation>Pôr do sol hoje</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Nascer do sol</translation>
     </message>
 </context>
 <context>
@@ -1379,6 +2044,64 @@
     </message>
 </context>
 <context>
+    <name>about</name>
+    <message>
+        <source>just now</source>
+        <translation>agora mesmo</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>há %1 h</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day(s) ago</source>
+        <translation>
+            <numerusform>há %n dia</numerusform>
+            <numerusform>há %n dias</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Not a NixOS system profile</source>
+        <translation>Não é um perfil de sistema do NixOS</translation>
+    </message>
+    <message>
+        <source>%1, switched %2</source>
+        <translation>%1, aplicada %2</translation>
+    </message>
+    <message>
+        <source>No date from nixos-version</source>
+        <translation>Sem data no nixos-version</translation>
+    </message>
+    <message>
+        <source>From %1, %2</source>
+        <translation>De %1, %2</translation>
+    </message>
+    <message>
+        <source>NixOS generation</source>
+        <translation>Geração do NixOS</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Não encontrado</translation>
+    </message>
+    <message>
+        <source>Unknown revision</source>
+        <translation>Revisão desconhecida</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>GPU driver</source>
+        <translation>Driver da GPU</translation>
+    </message>
+</context>
+<context>
     <name>apps</name>
     <message>
         <source>An app</source>
@@ -1402,6 +2125,1036 @@
     <message>
         <source>onboard audio</source>
         <translation>áudio integrado</translation>
+    </message>
+</context>
+<context>
+    <name>feature-list</name>
+    <message>
+        <source>Isla Files</source>
+        <translation>Arquivos da Isla</translation>
+    </message>
+    <message>
+        <source>Folders, the shelf, Quick Look and printing</source>
+        <translation>Pastas, a prateleira, Quick Look e impressão</translation>
+    </message>
+    <message>
+        <source>file manager folders browse documents</source>
+        <translation>gerenciador de arquivos pastas navegar documentos</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Your library, lyrics and Spotify Connect</source>
+        <translation>Sua biblioteca, letras e Spotify Connect</translation>
+    </message>
+    <message>
+        <source>music player songs playlists</source>
+        <translation>música tocador canções playlists</translation>
+    </message>
+    <message>
+        <source>Calendar</source>
+        <translation>Agenda</translation>
+    </message>
+    <message>
+        <source>Your Google calendars, events and meetings</source>
+        <translation>Seus calendários do Google, eventos e reuniões</translation>
+    </message>
+    <message>
+        <source>events agenda schedule google</source>
+        <translation>eventos agenda compromissos calendário</translation>
+    </message>
+    <message>
+        <source>Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Your Gmail: read, triage and reply</source>
+        <translation>Seu Gmail: ler, triar e responder</translation>
+    </message>
+    <message>
+        <source>email gmail inbox messages reply</source>
+        <translation>e-mail correio caixa de entrada mensagens responder</translation>
+    </message>
+    <message>
+        <source>Mail notifications</source>
+        <translation>Notificações de e-mail</translation>
+    </message>
+    <message>
+        <source>Which new mail shows a banner: off, by rules or all</source>
+        <translation>Quais e-mails novos mostram banner: nenhum, por regras ou todos</translation>
+    </message>
+    <message>
+        <source>mail email gmail notifications banners rules primary</source>
+        <translation>e-mail correio notificações banners regras principal</translation>
+    </message>
+    <message>
+        <source>Join the meeting</source>
+        <translation>Entrar na reunião</translation>
+    </message>
+    <message>
+        <source>The meeting starting now, in the browser</source>
+        <translation>A reunião que está começando, no navegador</translation>
+    </message>
+    <message>
+        <source>meet call video join</source>
+        <translation>reunião chamada vídeo entrar</translation>
+    </message>
+    <message>
+        <source>WhatsApp</source>
+        <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Your chats inside the island</source>
+        <translation>Suas conversas dentro da ilha</translation>
+    </message>
+    <message>
+        <source>chat messages</source>
+        <translation>bate-papo mensagens conversas</translation>
+    </message>
+    <message>
+        <source>Slack</source>
+        <translation>Slack</translation>
+    </message>
+    <message>
+        <source>Your workspaces inside the island</source>
+        <translation>Seus workspaces dentro da ilha</translation>
+    </message>
+    <message>
+        <source>chat messages work</source>
+        <translation>bate-papo mensagens trabalho</translation>
+    </message>
+    <message>
+        <source>Discord</source>
+        <translation>Discord</translation>
+    </message>
+    <message>
+        <source>Servers and calls inside the island</source>
+        <translation>Servidores e chamadas dentro da ilha</translation>
+    </message>
+    <message>
+        <source>chat voice servers</source>
+        <translation>bate-papo voz servidores</translation>
+    </message>
+    <message>
+        <source>Telegram</source>
+        <translation>Telegram</translation>
+    </message>
+    <message>
+        <source>YouTube Music</source>
+        <translation>YouTube Music</translation>
+    </message>
+    <message>
+        <source>Your music inside the island, never a video</source>
+        <translation>Sua música dentro da ilha, nunca um vídeo</translation>
+    </message>
+    <message>
+        <source>music player songs playlists youtube</source>
+        <translation>música tocador canções playlists</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Every setting, in one app</source>
+        <translation>Todos os ajustes em um só app</translation>
+    </message>
+    <message>
+        <source>preferences configuration options</source>
+        <translation>preferências configurações opções</translation>
+    </message>
+    <message>
+        <source>Isla Viewer</source>
+        <translation>Visualizador da Isla</translation>
+    </message>
+    <message>
+        <source>Pictures and videos, from a screenshot&apos;s Open or any app</source>
+        <translation>Fotos e vídeos, pelo Abrir de uma captura ou por qualquer app</translation>
+    </message>
+    <message>
+        <source>viewer image picture photo video screenshot recording open</source>
+        <translation>visualizador imagem foto vídeo captura gravação abrir</translation>
+    </message>
+    <message>
+        <source>Opens a file</source>
+        <translation>Abre um arquivo</translation>
+    </message>
+    <message>
+        <source>Launcher</source>
+        <translation>Lançador</translation>
+    </message>
+    <message>
+        <source>Search apps and settings: tap Super</source>
+        <translation>Busque apps e ajustes: toque em Super</translation>
+    </message>
+    <message>
+        <source>search apps run open</source>
+        <translation>buscar apps executar abrir</translation>
+    </message>
+    <message>
+        <source>Calculator</source>
+        <translation>Calculadora</translation>
+    </message>
+    <message>
+        <source>Sums and conversions: type = first</source>
+        <translation>Contas e conversões: digite = primeiro</translation>
+    </message>
+    <message>
+        <source>math calc convert units sum qalc</source>
+        <translation>matemática cálculo converter unidades somar</translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>Search emoji and paste one: type : first</source>
+        <translation>Busque um emoji e cole um: digite : primeiro</translation>
+    </message>
+    <message>
+        <source>emoji smiley emoticon</source>
+        <translation>emoji carinha emoticon</translation>
+    </message>
+    <message>
+        <source>Clipboard history</source>
+        <translation>Histórico da área de transferência</translation>
+    </message>
+    <message>
+        <source>Your last 200 copies; Enter pastes</source>
+        <translation>Suas últimas 200 cópias; Enter cola</translation>
+    </message>
+    <message>
+        <source>clipboard paste copies history</source>
+        <translation>área de transferência colar copiar histórico</translation>
+    </message>
+    <message>
+        <source>Capture</source>
+        <translation>Captura</translation>
+    </message>
+    <message>
+        <source>Screenshot, record, or a screen tool</source>
+        <translation>Captura de tela, gravação ou uma ferramenta de tela</translation>
+    </message>
+    <message>
+        <source>capture screenshot screen shot snip print record recording grab</source>
+        <translation>captura de tela print recorte imprimir gravar gravação</translation>
+    </message>
+    <message>
+        <source>Screenshot of the monitor</source>
+        <translation>Captura do monitor</translation>
+    </message>
+    <message>
+        <source>The whole monitor at once, copied and saved</source>
+        <translation>O monitor inteiro de uma vez, copiado e salvo</translation>
+    </message>
+    <message>
+        <source>screenshot screen shot monitor print</source>
+        <translation>captura de tela print monitor</translation>
+    </message>
+    <message>
+        <source>Screenshot of the window</source>
+        <translation>Captura da janela</translation>
+    </message>
+    <message>
+        <source>The focused window at once, copied and saved</source>
+        <translation>A janela em foco de uma vez, copiada e salva</translation>
+    </message>
+    <message>
+        <source>screenshot screen shot window print</source>
+        <translation>captura de tela print janela</translation>
+    </message>
+    <message>
+        <source>Record a region</source>
+        <translation>Gravar uma região</translation>
+    </message>
+    <message>
+        <source>Drag a region or click for the whole screen; the same key stops</source>
+        <translation>Arraste uma região ou clique para a tela toda; a mesma tecla para</translation>
+    </message>
+    <message>
+        <source>record recording screen video screencast capture region area window</source>
+        <translation>gravar gravação tela vídeo captura região área janela</translation>
+    </message>
+    <message>
+        <source>Record the monitor</source>
+        <translation>Gravar o monitor</translation>
+    </message>
+    <message>
+        <source>The focused monitor; the same key stops</source>
+        <translation>O monitor em foco; a mesma tecla para</translation>
+    </message>
+    <message>
+        <source>record recording screen video screencast capture monitor record the screen</source>
+        <translation>gravar gravação tela vídeo captura monitor</translation>
+    </message>
+    <message>
+        <source>Annotate the screen</source>
+        <translation>Anotar na tela</translation>
+    </message>
+    <message>
+        <source>Draw over the frozen screen, then copy</source>
+        <translation>Desenhe sobre a tela congelada e copie</translation>
+    </message>
+    <message>
+        <source>annotate draw pen highlighter screenshot markup</source>
+        <translation>anotar desenhar caneta marca-texto captura marcação</translation>
+    </message>
+    <message>
+        <source>Pick a color</source>
+        <translation>Selecionar uma cor</translation>
+    </message>
+    <message>
+        <source>Copies its hex, also rgb and hsl</source>
+        <translation>Copia o hex, também rgb e hsl</translation>
+    </message>
+    <message>
+        <source>color colour picker eyedropper pipette hex rgb hsl</source>
+        <translation>cor seletor conta-gotas hex rgb hsl</translation>
+    </message>
+    <message>
+        <source>Text from a region</source>
+        <translation>Texto de uma região</translation>
+    </message>
+    <message>
+        <source>Copies the text it reads</source>
+        <translation>Copia o texto que ele lê</translation>
+    </message>
+    <message>
+        <source>ocr text recognition read extract copy scan</source>
+        <translation>ocr reconhecimento de texto ler extrair copiar escanear</translation>
+    </message>
+    <message>
+        <source>Workspace overview</source>
+        <translation>Visão geral dos espaços de trabalho</translation>
+    </message>
+    <message>
+        <source>Every workspace of every monitor at once</source>
+        <translation>Todos os espaços de trabalho de todos os monitores de uma vez</translation>
+    </message>
+    <message>
+        <source>workspaces overview expose windows move</source>
+        <translation>espaços de trabalho visão geral janelas mover</translation>
+    </message>
+    <message>
+        <source>Window switcher</source>
+        <translation>Alternador de janelas</translation>
+    </message>
+    <message>
+        <source>Windows by recency; release Alt to switch</source>
+        <translation>Janelas por uso recente; solte Alt para trocar</translation>
+    </message>
+    <message>
+        <source>switcher alt tab windows recent</source>
+        <translation>alternar alt tab janelas recentes</translation>
+    </message>
+    <message>
+        <source>Wallpaper and theme</source>
+        <translation>Papel de parede e tema</translation>
+    </message>
+    <message>
+        <source>Pick images, shaders or videos</source>
+        <translation>Escolha imagens, shaders ou vídeos</translation>
+    </message>
+    <message>
+        <source>wallpaper background theme images</source>
+        <translation>papel de parede fundo tema imagens</translation>
+    </message>
+    <message>
+        <source>Shader wallpapers</source>
+        <translation>Papéis de parede com shader</translation>
+    </message>
+    <message>
+        <source>Moving wallpapers drawn on the GPU</source>
+        <translation>Papéis de parede em movimento desenhados na GPU</translation>
+    </message>
+    <message>
+        <source>wallpaper animated moving live shader</source>
+        <translation>papel de parede animado movimento ao vivo shader</translation>
+    </message>
+    <message>
+        <source>Video wallpapers</source>
+        <translation>Papéis de parede em vídeo</translation>
+    </message>
+    <message>
+        <source>Your videos as wallpapers, played in a sandbox</source>
+        <translation>Seus vídeos como papel de parede, tocados em uma sandbox</translation>
+    </message>
+    <message>
+        <source>wallpaper animated moving live video</source>
+        <translation>papel de parede animado movimento vídeo</translation>
+    </message>
+    <message>
+        <source>Steam Workshop</source>
+        <translation>Steam Workshop</translation>
+    </message>
+    <message>
+        <source>Wallpaper Engine videos to get in Steam</source>
+        <translation>Vídeos do Wallpaper Engine para pegar na Steam</translation>
+    </message>
+    <message>
+        <source>wallpaper engine workshop steam video live animated</source>
+        <translation>papel de parede wallpaper engine oficina steam vídeo animado</translation>
+    </message>
+    <message>
+        <source>Wallhaven</source>
+        <translation>Wallhaven</translation>
+    </message>
+    <message>
+        <source>Search and download wallpapers</source>
+        <translation>Busque e baixe papéis de parede</translation>
+    </message>
+    <message>
+        <source>wallpaper wallpapers background browse download</source>
+        <translation>papel de parede fundos navegar baixar</translation>
+    </message>
+    <message>
+        <source>Dark mode</source>
+        <translation>Modo escuro</translation>
+    </message>
+    <message>
+        <source>Light or dark; GTK and apps follow</source>
+        <translation>Claro ou escuro; GTK e apps acompanham</translation>
+    </message>
+    <message>
+        <source>dark light theme mode</source>
+        <translation>escuro claro tema modo</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Colors from the wallpaper, or built in</source>
+        <translation>Cores do papel de parede, ou as embutidas</translation>
+    </message>
+    <message>
+        <source>colors palette matugen theme accent</source>
+        <translation>cores paleta matugen tema destaque</translation>
+    </message>
+    <message>
+        <source>Keyboard layouts</source>
+        <translation>Layouts de teclado</translation>
+    </message>
+    <message>
+        <source>Their order, and the layout on the island</source>
+        <translation>A ordem deles e o layout na ilha</translation>
+    </message>
+    <message>
+        <source>keyboard layout language input</source>
+        <translation>teclado layout idioma entrada</translation>
+    </message>
+    <message>
+        <source>Control center</source>
+        <translation>Central de controle</translation>
+    </message>
+    <message>
+        <source>Quick toggles and the system pages</source>
+        <translation>Atalhos rápidos e as páginas do sistema</translation>
+    </message>
+    <message>
+        <source>settings quick toggles super+c</source>
+        <translation>ajustes atalhos rápidos configurações</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <source>Outputs, inputs and app volumes</source>
+        <translation>Saídas, entradas e volumes dos apps</translation>
+    </message>
+    <message>
+        <source>audio volume speakers microphone output input</source>
+        <translation>áudio volume alto-falantes microfone saída entrada</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>Wi-Fi and wired</source>
+        <translation>Wi-Fi e cabo</translation>
+    </message>
+    <message>
+        <source>internet ethernet wired wifi connection</source>
+        <translation>internet ethernet cabo wifi conexão</translation>
+    </message>
+    <message>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <source>Devices and pairing</source>
+        <translation>Dispositivos e pareamento</translation>
+    </message>
+    <message>
+        <source>devices pair headphones mouse keyboard</source>
+        <translation>dispositivos parear fones mouse teclado</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <source>Brightness over DDC/CI, night light and monitors</source>
+        <translation>Brilho por DDC/CI, luz noturna e monitores</translation>
+    </message>
+    <message>
+        <source>brightness screen monitors ddc night light warmth</source>
+        <translation>brilho tela monitores ddc luz noturna calor</translation>
+    </message>
+    <message>
+        <source>Displays</source>
+        <translation>Monitores</translation>
+    </message>
+    <message>
+        <source>Resolution, scale and refresh rate</source>
+        <translation>Resolução, escala e taxa de atualização</translation>
+    </message>
+    <message>
+        <source>resolution scale refresh rate hz monitors arrangement</source>
+        <translation>resolução escala taxa de atualização hz monitores disposição</translation>
+    </message>
+    <message>
+        <source>Volume and media keys</source>
+        <translation>Teclas de volume e mídia</translation>
+    </message>
+    <message>
+        <source>Volume, microphone, media and brightness, each with its OSD</source>
+        <translation>Volume, microfone, mídia e brilho, cada um com seu OSD</translation>
+    </message>
+    <message>
+        <source>volume media keys brightness osd mute</source>
+        <translation>volume mídia teclas brilho osd mudo</translation>
+    </message>
+    <message>
+        <source>Their own keys</source>
+        <translation>Teclas próprias</translation>
+    </message>
+    <message>
+        <source>Night light</source>
+        <translation>Luz noturna</translation>
+    </message>
+    <message>
+        <source>Warmer colors, by hand or from sunset</source>
+        <translation>Cores mais quentes, manualmente ou a partir do pôr do sol</translation>
+    </message>
+    <message>
+        <source>night light warm warmth blue filter sunset</source>
+        <translation>luz noturna quente calor filtro azul pôr do sol</translation>
+    </message>
+    <message>
+        <source>Turn off monitors</source>
+        <translation>Desligar monitores</translation>
+    </message>
+    <message>
+        <source>Any key or the mouse wakes them</source>
+        <translation>Qualquer tecla ou o mouse os acorda</translation>
+    </message>
+    <message>
+        <source>monitors screen off dpms blank</source>
+        <translation>monitores tela desligar apagar</translation>
+    </message>
+    <message>
+        <source>Power mode</source>
+        <translation>Modo de energia</translation>
+    </message>
+    <message>
+        <source>Power saver, Balanced or Performance</source>
+        <translation>Economia de energia, Balanceado ou Desempenho</translation>
+    </message>
+    <message>
+        <source>power mode performance balanced saver</source>
+        <translation>modo de energia desempenho balanceado economia</translation>
+    </message>
+    <message>
+        <source>Keep awake</source>
+        <translation>Manter ativo</translation>
+    </message>
+    <message>
+        <source>No lock and no monitors off for a while</source>
+        <translation>Sem bloqueio e sem desligar monitores por um tempo</translation>
+    </message>
+    <message>
+        <source>keep awake caffeine idle inhibit</source>
+        <translation>manter ativo cafeína inatividade inibir</translation>
+    </message>
+    <message>
+        <source>Game mode</source>
+        <translation>Modo de jogo</translation>
+    </message>
+    <message>
+        <source>Do not disturb, the minimal pill and Performance</source>
+        <translation>Não perturbe, a pílula mínima e Desempenho</translation>
+    </message>
+    <message>
+        <source>game mode gaming performance</source>
+        <translation>modo de jogo jogos desempenho</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Em uso</translation>
+    </message>
+    <message>
+        <source>Apps using the microphone, a camera or the screen</source>
+        <translation>Apps usando o microfone, uma câmera ou a tela</translation>
+    </message>
+    <message>
+        <source>privacy microphone camera screen share in use</source>
+        <translation>privacidade microfone câmera tela compartilhamento em uso</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>CPU, GPU, memory, disks and network</source>
+        <translation>CPU, GPU, memória, discos e rede</translation>
+    </message>
+    <message>
+        <source>cpu gpu memory ram disk processes btop monitor</source>
+        <translation>cpu gpu memória ram disco processos monitor</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>NordVPN and its countries</source>
+        <translation>NordVPN e seus países</translation>
+    </message>
+    <message>
+        <source>vpn nordvpn country</source>
+        <translation>vpn nordvpn país</translation>
+    </message>
+    <message>
+        <source>Tailscale</source>
+        <translation>Tailscale</translation>
+    </message>
+    <message>
+        <source>Your tailnet, its peers and the exit node</source>
+        <translation>Sua tailnet, os pares e o nó de saída</translation>
+    </message>
+    <message>
+        <source>tailscale tailnet exit node peers</source>
+        <translation>tailscale tailnet nó de saída pares</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+    <message>
+        <source>Blocks distracting sites and apps in work hours</source>
+        <translation>Bloqueia sites e apps que distraem no horário de trabalho</translation>
+    </message>
+    <message>
+        <source>focus block distraction sites apps social x twitter reddit work hours unlock pause</source>
+        <translation>foco bloquear distração sites apps redes sociais horário de trabalho liberar pausar</translation>
+    </message>
+    <message>
+        <source>Focus sites and apps</source>
+        <translation>Sites e apps do Foco</translation>
+    </message>
+    <message>
+        <source>What Focus blocks, and on which days and hours</source>
+        <translation>O que o Foco bloqueia, e em quais dias e horários</translation>
+    </message>
+    <message>
+        <source>focus block list sites apps schedule work hours</source>
+        <translation>foco lista de bloqueio sites apps agenda horário de trabalho</translation>
+    </message>
+    <message>
+        <source>NixOS switch</source>
+        <translation>Switch do NixOS</translation>
+    </message>
+    <message>
+        <source>Builds this computer&apos;s configuration and switches</source>
+        <translation>Compila a configuração deste computador e a aplica</translation>
+    </message>
+    <message>
+        <source>nixos switch rebuild update generation</source>
+        <translation>nixos switch reconstruir atualizar geração</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <source>For the weather and the sunset of night light</source>
+        <translation>Para o clima e o pôr do sol da luz noturna</translation>
+    </message>
+    <message>
+        <source>location city place weather sunset</source>
+        <translation>localização cidade lugar clima pôr do sol</translation>
+    </message>
+    <message>
+        <source>Clipboard and privacy</source>
+        <translation>Cópias e privacidade</translation>
+    </message>
+    <message>
+        <source>Clipboard history and the in-use dots</source>
+        <translation>Histórico da área de transferência e os pontos de uso</translation>
+    </message>
+    <message>
+        <source>privacy clipboard history dots</source>
+        <translation>privacidade área de transferência histórico pontos</translation>
+    </message>
+    <message>
+        <source>Administrator prompts</source>
+        <translation>Pedidos de administrador</translation>
+    </message>
+    <message>
+        <source>Apps ask for your password over a dimmed desktop</source>
+        <translation>Apps pedem sua senha sobre a área de trabalho escurecida</translation>
+    </message>
+    <message>
+        <source>polkit password administrator sudo</source>
+        <translation>polkit senha administrador sudo</translation>
+    </message>
+    <message>
+        <source>Shows by itself</source>
+        <translation>Aparece sozinho</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Bloquear</translation>
+    </message>
+    <message>
+        <source>Locks the screen at once</source>
+        <translation>Bloqueia a tela na hora</translation>
+    </message>
+    <message>
+        <source>lock screen</source>
+        <translation>bloquear tela</translation>
+    </message>
+    <message>
+        <source>Lock and idle</source>
+        <translation>Bloqueio e inatividade</translation>
+    </message>
+    <message>
+        <source>When the screen locks and the monitors turn off</source>
+        <translation>Quando a tela bloqueia e os monitores desligam</translation>
+    </message>
+    <message>
+        <source>lock idle timeout sleep hypridle</source>
+        <translation>bloqueio inatividade tempo suspender</translation>
+    </message>
+    <message>
+        <source>Suspend</source>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Locks first, then the computer sleeps</source>
+        <translation>Bloqueia antes e então o computador suspende</translation>
+    </message>
+    <message>
+        <source>suspend sleep</source>
+        <translation>suspender dormir</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Encerrar sessão</translation>
+    </message>
+    <message>
+        <source>Asks first, 10 s countdown</source>
+        <translation>Pergunta antes, contagem de 10 s</translation>
+    </message>
+    <message>
+        <source>log out logout exit hyprland</source>
+        <translation>sair encerrar sessão deslogar</translation>
+    </message>
+    <message>
+        <source>Restart</source>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>reboot restart</source>
+        <translation>reiniciar reboot</translation>
+    </message>
+    <message>
+        <source>Shut down</source>
+        <translation>Desligar</translation>
+    </message>
+    <message>
+        <source>power off shutdown poweroff</source>
+        <translation>desligar computador</translation>
+    </message>
+    <message>
+        <source>Emergency restart</source>
+        <translation>Reinício de emergência</translation>
+    </message>
+    <message>
+        <source>Restarts a frozen island; locks stay locked</source>
+        <translation>Reinicia uma ilha travada; bloqueios continuam bloqueados</translation>
+    </message>
+    <message>
+        <source>frozen restart island emergency</source>
+        <translation>travada reiniciar ilha emergência</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <source>Everything Isla does, and how to open it</source>
+        <translation>Tudo que a Isla faz, e como abrir</translation>
+    </message>
+    <message>
+        <source>features help shortcuts keys ? what guide cheat sheet</source>
+        <translation>recursos ajuda atalhos teclas guia o que</translation>
+    </message>
+    <message>
+        <source>Panel</source>
+        <translation>Painel</translation>
+    </message>
+    <message>
+        <source>Every glance and app; Super twice opens it too</source>
+        <translation>Todos os glances e apps; Super duas vezes também abre</translation>
+    </message>
+    <message>
+        <source>panel hub home glances apps</source>
+        <translation>painel central início glances apps</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>The history, Pending and replies</source>
+        <translation>O histórico, Pendentes e respostas</translation>
+    </message>
+    <message>
+        <source>notifications history pending messages</source>
+        <translation>notificações histórico pendentes mensagens</translation>
+    </message>
+    <message>
+        <source>Clear notifications</source>
+        <translation>Limpar notificações</translation>
+    </message>
+    <message>
+        <source>Off every island; the history keeps them</source>
+        <translation>Somem de todas as ilhas; o histórico as guarda</translation>
+    </message>
+    <message>
+        <source>clear notifications dismiss</source>
+        <translation>limpar notificações dispensar</translation>
+    </message>
+    <message>
+        <source>Do not disturb</source>
+        <translation>Não perturbe</translation>
+    </message>
+    <message>
+        <source>Banners wait in the history</source>
+        <translation>Os banners esperam no histórico</translation>
+    </message>
+    <message>
+        <source>do not disturb dnd quiet silence</source>
+        <translation>não perturbe silêncio silenciar</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message>
+        <source>Timer, stopwatch and alarms</source>
+        <translation>Temporizador, cronômetro e alarmes</translation>
+    </message>
+    <message>
+        <source>timer stopwatch alarm countdown</source>
+        <translation>temporizador cronômetro alarme contagem</translation>
+    </message>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>Today and the next days</source>
+        <translation>Hoje e os próximos dias</translation>
+    </message>
+    <message>
+        <source>weather forecast temperature</source>
+        <translation>clima previsão do tempo temperatura</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mídia</translation>
+    </message>
+    <message>
+        <source>What plays now, and what comes next</source>
+        <translation>O que está tocando e o que vem depois</translation>
+    </message>
+    <message>
+        <source>media music now playing queue</source>
+        <translation>mídia música tocando agora fila</translation>
+    </message>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letras</translation>
+    </message>
+    <message>
+        <source>The song playing, line by line</source>
+        <translation>A música tocando, linha a linha</translation>
+    </message>
+    <message>
+        <source>lyrics song words karaoke</source>
+        <translation>letra música palavras karaokê</translation>
+    </message>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
+    </message>
+    <message>
+        <source>One plain text note</source>
+        <translation>Uma nota em texto simples</translation>
+    </message>
+    <message>
+        <source>notes note scratchpad jot write text</source>
+        <translation>notas nota rascunho anotar escrever texto</translation>
+    </message>
+    <message>
+        <source>Glances by key</source>
+        <translation>Glances por tecla</translation>
+    </message>
+    <message>
+        <source>Next, previous, open, or jump to one</source>
+        <translation>Próximo, anterior, abrir ou pular para um</translation>
+    </message>
+    <message>
+        <source>glances carousel next previous jump</source>
+        <translation>glances carrossel próximo anterior pular</translation>
+    </message>
+    <message>
+        <source>Bubbles</source>
+        <translation>Bolhas</translation>
+    </message>
+    <message>
+        <source>A glance popped out beside the pill</source>
+        <translation>Um glance destacado ao lado da pílula</translation>
+    </message>
+    <message>
+        <source>bubble pop out detach</source>
+        <translation>bolha destacar soltar</translation>
+    </message>
+    <message>
+        <source>Quick actions</source>
+        <translation>Ações rápidas</translation>
+    </message>
+    <message>
+        <source>A glance&apos;s menu: right click it, or Shift+F10</source>
+        <translation>O menu de um glance: clique direito nele, ou Shift+F10</translation>
+    </message>
+    <message>
+        <source>quick actions menu right click</source>
+        <translation>ações rápidas menu clique direito</translation>
+    </message>
+    <message>
+        <source>Edit glances</source>
+        <translation>Editar glances</translation>
+    </message>
+    <message>
+        <source>Reorder, and choose what the pill shows</source>
+        <translation>Reordene e escolha o que a pílula mostra</translation>
+    </message>
+    <message>
+        <source>edit glances reorder pill</source>
+        <translation>editar glances reordenar pílula</translation>
+    </message>
+    <message>
+        <source>Pin expanded pill</source>
+        <translation>Fixar a pílula expandida</translation>
+    </message>
+    <message>
+        <source>The expanded pill as the rest form</source>
+        <translation>A pílula expandida como forma de repouso</translation>
+    </message>
+    <message>
+        <source>pin expanded pill rest</source>
+        <translation>fixar pílula expandida repouso</translation>
+    </message>
+    <message>
+        <source>Keep open</source>
+        <translation>Manter aberto</translation>
+    </message>
+    <message>
+        <source>An app stays on screen when you click outside</source>
+        <translation>Um app continua na tela quando você clica fora</translation>
+    </message>
+    <message>
+        <source>keep open app pin</source>
+        <translation>manter aberto app fixar</translation>
+    </message>
+    <message>
+        <source>Beside an open app</source>
+        <translation>Ao lado de um app aberto</translation>
+    </message>
+    <message>
+        <source>Interface size</source>
+        <translation>Tamanho da interface</translation>
+    </message>
+    <message>
+        <source>The whole island bigger or smaller</source>
+        <translation>A ilha inteira maior ou menor</translation>
+    </message>
+    <message>
+        <source>size scale zoom bigger smaller</source>
+        <translation>tamanho escala zoom maior menor</translation>
+    </message>
+    <message>
+        <source>Demo mode</source>
+        <translation>Modo demonstração</translation>
+    </message>
+    <message>
+        <source>Hides messages and names for recordings</source>
+        <translation>Oculta mensagens e nomes em gravações</translation>
+    </message>
+    <message>
+        <source>demo recording hide privacy stream</source>
+        <translation>demonstração gravação ocultar privacidade transmissão</translation>
+    </message>
+    <message>
+        <source>Island settings</source>
+        <translation>Ajustes da ilha</translation>
+    </message>
+    <message>
+        <source>Appearance, size and glances</source>
+        <translation>Aparência, tamanho e glances</translation>
+    </message>
+    <message>
+        <source>preferences island appearance theme size glances</source>
+        <translation>preferências ilha aparência tema tamanho glances</translation>
+    </message>
+</context>
+<context>
+    <name>features</name>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>Launcher</source>
+        <translation>Lançador</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Tela</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>Área de trabalho</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Sessão</translation>
+    </message>
+    <message>
+        <source>Island</source>
+        <translation>Ilha</translation>
     </message>
 </context>
 <context>
@@ -1521,6 +3274,256 @@
     <message>
         <source>For %1</source>
         <translation>Por %1</translation>
+    </message>
+</context>
+<context>
+    <name>rules</name>
+    <message>
+        <source>Off</source>
+        <translation>Desativadas</translation>
+    </message>
+    <message>
+        <source>Matching rules</source>
+        <translation>Só com regras</translation>
+    </message>
+    <message>
+        <source>All new mail</source>
+        <translation>Todo e-mail novo</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Qualquer</translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation>Principal</translation>
+    </message>
+    <message>
+        <source>Social</source>
+        <translation>Social</translation>
+    </message>
+    <message>
+        <source>Promotions</source>
+        <translation>Promoções</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Atualizações</translation>
+    </message>
+    <message>
+        <source>Forums</source>
+        <translation>Fóruns</translation>
+    </message>
+    <message>
+        <source>No banners for new mail, and no count on Home&apos;s Mail button.</source>
+        <translation>Sem banners para e-mails novos e sem contagem no botão E-mail da Home.</translation>
+    </message>
+    <message>
+        <source>A banner for every new message in the Inbox. Home&apos;s Mail button counts every unread one.</source>
+        <translation>Um banner para cada mensagem nova na Caixa de entrada. O botão E-mail da Home conta todas as não lidas.</translation>
+    </message>
+    <message>
+        <source>No rules yet: add one, or nothing shows a banner.</source>
+        <translation>Nenhuma regra ainda: adicione uma, ou nada mostrará banner.</translation>
+    </message>
+    <message>
+        <source>A banner only for new messages in the Inbox that match a rule below. Home&apos;s Mail button counts the unread ones that match.</source>
+        <translation>Banner só para mensagens novas na Caixa de entrada que atendam a uma regra abaixo. O botão E-mail da Home conta as não lidas que atendem.</translation>
+    </message>
+    <message>
+        <source>from %1</source>
+        <translation>de %1</translation>
+    </message>
+    <message>
+        <source>matching %1</source>
+        <translation>com %1</translation>
+    </message>
+    <message>
+        <source>Every new message</source>
+        <translation>Toda mensagem nova</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectada</translation>
+    </message>
+    <message>
+        <source>Sign in again in Online Accounts</source>
+        <translation>Entre de novo em Contas online</translation>
+    </message>
+    <message>
+        <source>Mail is off for this account in Online Accounts</source>
+        <translation>O e-mail está desativado para esta conta em Contas online</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <source>Not working: %1</source>
+        <translation>Com problema: %1</translation>
+    </message>
+    <message>
+        <source>Not working</source>
+        <translation>Com problema</translation>
+    </message>
+</context>
+<context>
+    <name>sections</name>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>Wired and Wi-Fi, VPN</source>
+        <translation>Cabo e Wi-Fi, VPN</translation>
+    </message>
+    <message>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <source>Pair and connect devices</source>
+        <translation>Parear e conectar dispositivos</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <source>Outputs, inputs and app volumes</source>
+        <translation>Saídas, entradas e volumes dos apps</translation>
+    </message>
+    <message>
+        <source>Displays</source>
+        <translation>Monitores</translation>
+    </message>
+    <message>
+        <source>Brightness and night light</source>
+        <translation>Brilho e luz noturna</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Energia</translation>
+    </message>
+    <message>
+        <source>Power mode, keep awake and the session</source>
+        <translation>Modo de energia, manter ativo e sessão</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>Jogos</translation>
+    </message>
+    <message>
+        <source>Frame rate, pacing and the overlay</source>
+        <translation>Taxa de quadros, ritmo e overlay</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <source>For the weather and night light</source>
+        <translation>Para o clima e a luz noturna</translation>
+    </message>
+    <message>
+        <source>Look</source>
+        <translation>Visual</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Light and dark, and their themes</source>
+        <translation>Claro e escuro, e os temas de cada um</translation>
+    </message>
+    <message>
+        <source>Wallpaper</source>
+        <translation>Papel de parede</translation>
+    </message>
+    <message>
+        <source>Images, shaders and videos per monitor</source>
+        <translation>Imagens, shaders e vídeos por monitor</translation>
+    </message>
+    <message>
+        <source>Session</source>
+        <translation>Sessão</translation>
+    </message>
+    <message>
+        <source>Lock and idle</source>
+        <translation>Bloqueio e inatividade</translation>
+    </message>
+    <message>
+        <source>When the screen locks and the monitors sleep</source>
+        <translation>Quando a tela bloqueia e os monitores apagam</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+    <message>
+        <source>Quiet hours for work</source>
+        <translation>Horários sem distração para trabalhar</translation>
+    </message>
+    <message>
+        <source>Keyboard</source>
+        <translation>Teclado</translation>
+    </message>
+    <message>
+        <source>Layouts and the order they cycle in</source>
+        <translation>Layouts e a ordem em que alternam</translation>
+    </message>
+    <message>
+        <source>Clipboard and privacy</source>
+        <translation>Cópias e privacidade</translation>
+    </message>
+    <message>
+        <source>What is kept, and who is listening</source>
+        <translation>O que fica guardado e quem está ouvindo</translation>
+    </message>
+    <message>
+        <source>Island</source>
+        <translation>Ilha</translation>
+    </message>
+    <message>
+        <source>How the pill looks and behaves</source>
+        <translation>Aparência e comportamento da pílula</translation>
+    </message>
+    <message>
+        <source>Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Accounts, notifications and rules</source>
+        <translation>Contas, notificações e regras</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <source>What Isla can do, and what is new</source>
+        <translation>O que a Isla faz e o que há de novo</translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Add to Isla, and take away</source>
+        <translation>Adicione à Isla, ou remova</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Sobre</translation>
+    </message>
+    <message>
+        <source>Versions of everything underneath</source>
+        <translation>Versões de tudo que está por baixo</translation>
     </message>
 </context>
 <context>

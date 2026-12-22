@@ -7,8 +7,8 @@ import "words.js" as Words
 
 // Shown wherever the nordvpn CLI is installed (Vpn.installed).
 GlanceDef {
-    name: "vpn"
-    label: "VPN"
+    name: "vpn" // i18n: not text
+    label: "VPN" // i18n: not text
     glyph: Words.glyph("on")
     available: Vpn.installed
     row: Component {

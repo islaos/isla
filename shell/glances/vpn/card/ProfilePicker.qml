@@ -75,7 +75,7 @@ Column {
             anchors.centerIn: parent
             size: 13
             color: Theme.inkDim
-            text: "No Pritunl profiles"
+            text: qsTr("No Pritunl profiles")
             visible: Vpn.profiles.length === 0
         }
 

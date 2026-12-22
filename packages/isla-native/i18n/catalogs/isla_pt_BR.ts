@@ -538,6 +538,28 @@
     </message>
 </context>
 <context>
+    <name>CountryPicker</name>
+    <message>
+        <source>No country matches</source>
+        <translation>Nenhum país encontrado</translation>
+    </message>
+</context>
+<context>
+    <name>CountryRow</name>
+    <message>
+        <source>%1, connected</source>
+        <translation>%1, conectado</translation>
+    </message>
+    <message>
+        <source>%1, connecting</source>
+        <translation>%1, conectando</translation>
+    </message>
+    <message>
+        <source>Connecting</source>
+        <translation>Conectando</translation>
+    </message>
+</context>
+<context>
     <name>DarkModeTile</name>
     <message>
         <source>Dark mode</source>
@@ -1894,6 +1916,13 @@
     </message>
 </context>
 <context>
+    <name>NordVpn</name>
+    <message>
+        <source>Fastest server</source>
+        <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
     <name>NoticePresent</name>
     <message>
         <source>Notification, %1: %2</source>
@@ -2325,6 +2354,39 @@
     </message>
 </context>
 <context>
+    <name>ProfileAuth</name>
+    <message>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePicker</name>
+    <message>
+        <source>No Pritunl profiles</source>
+        <translation>Nenhum perfil do Pritunl</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRow</name>
+    <message>
+        <source>%1, connected</source>
+        <translation>%1, conectado</translation>
+    </message>
+    <message>
+        <source>%1, connecting</source>
+        <translation>%1, conectando</translation>
+    </message>
+    <message>
+        <source>Connecting</source>
+        <translation>Conectando</translation>
+    </message>
+</context>
+<context>
     <name>RecorderResults</name>
     <message>
         <source>%1 without sound</source>
@@ -2569,6 +2631,13 @@
     </message>
 </context>
 <context>
+    <name>SearchField</name>
+    <message>
+        <source>Search countries</source>
+        <translation>Buscar países</translation>
+    </message>
+</context>
+<context>
     <name>SessionGroup</name>
     <message>
         <source>Lock</source>
@@ -2803,6 +2872,17 @@
     <message>
         <source>Loading</source>
         <translation>Carregando</translation>
+    </message>
+</context>
+<context>
+    <name>VpnCard</name>
+    <message>
+        <source>VPN provider</source>
+        <translation>Provedor de VPN</translation>
+    </message>
+    <message>
+        <source>Log in</source>
+        <translation>Fazer login</translation>
     </message>
 </context>
 <context>
@@ -3067,6 +3147,37 @@
     </message>
 </context>
 <context>
+    <name>actions</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Turning off</source>
+        <translation>Desligando</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>Desligar</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Ligar</translation>
+    </message>
+    <message>
+        <source>Choose a profile</source>
+        <translation>Escolher um perfil</translation>
+    </message>
+    <message>
+        <source>Choose a country</source>
+        <translation>Escolher um país</translation>
+    </message>
+    <message>
+        <source>Log in</source>
+        <translation>Fazer login</translation>
+    </message>
+</context>
+<context>
     <name>apps</name>
     <message>
         <source>An app</source>
@@ -3125,6 +3236,13 @@
     <message>
         <source>Image, %1</source>
         <translation>Imagem, %1</translation>
+    </message>
+</context>
+<context>
+    <name>country-rank</name>
+    <message>
+        <source>Fastest server</source>
+        <translation>Servidor mais rápido</translation>
     </message>
 </context>
 <context>
@@ -4635,6 +4753,109 @@
     <message>
         <source>Thunderstorm</source>
         <translation>Tempestade</translation>
+    </message>
+</context>
+<context>
+    <name>words</name>
+    <message>
+        <source>Enter password</source>
+        <translation>Digite a senha</translation>
+    </message>
+    <message>
+        <source>Enter PIN and OTP</source>
+        <translation>Digite o PIN e o OTP</translation>
+    </message>
+    <message>
+        <source>The VPN command failed</source>
+        <translation>O comando da VPN falhou</translation>
+    </message>
+    <message>
+        <source>Pritunl failed to start</source>
+        <translation>O Pritunl não conseguiu iniciar</translation>
+    </message>
+    <message>
+        <source>Pritunl failed to stop</source>
+        <translation>O Pritunl não conseguiu parar</translation>
+    </message>
+    <message>
+        <source>the fastest server</source>
+        <translation>o servidor mais rápido</translation>
+    </message>
+    <message>
+        <source>Log in</source>
+        <translation>Fazer login</translation>
+    </message>
+    <message>
+        <source>Connecting</source>
+        <translation>Conectando</translation>
+    </message>
+    <message>
+        <source>Turning off</source>
+        <translation>Desligando</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ligada</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desligada</translation>
+    </message>
+    <message>
+        <source>VPN on</source>
+        <translation>VPN ligada</translation>
+    </message>
+    <message>
+        <source>VPN off</source>
+        <translation>VPN desligada</translation>
+    </message>
+    <message>
+        <source>Finish the login in your browser</source>
+        <translation>Conclua o login no navegador</translation>
+    </message>
+    <message>
+        <source>Log in to connect</source>
+        <translation>Faça login para conectar</translation>
+    </message>
+    <message>
+        <source>To %1</source>
+        <translation>Para %1</translation>
+    </message>
+    <message>
+        <source>No Pritunl profiles</source>
+        <translation>Nenhum perfil do Pritunl</translation>
+    </message>
+    <message>
+        <source>Turn on connects to %1</source>
+        <translation>Ligar usa %1</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Turn off</source>
+        <translation>Desligar</translation>
+    </message>
+    <message>
+        <source>Turn on</source>
+        <translation>Ligar</translation>
+    </message>
+    <message>
+        <source>Connected just now</source>
+        <translation>Conectado agora</translation>
+    </message>
+    <message>
+        <source>Connected for %1 min</source>
+        <translation>Conectado há %1 min</translation>
+    </message>
+    <message>
+        <source>Connected for %1 h %2 min</source>
+        <translation>Conectado há %1 h e %2 min</translation>
+    </message>
+    <message>
+        <source>Connected for %1 h</source>
+        <translation>Conectado há %1 h</translation>
     </message>
 </context>
 </TS>

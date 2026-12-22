@@ -22,6 +22,7 @@
     "shell/glances/media",
     "shell/glances/parts",
     "shell/glances/system",
+    "shell/glances/vpn",
     "shell/glances/weather",
     "shell/guide",
     "shell/launcher",
@@ -48,5 +49,8 @@
     "shell/services/system/weather/WeatherState.qml",
     "shell/services/system/wmo-codes.js",
     "shell/services/text/names.js",
+    "shell/services/vpn/NordVpn.qml",
+    "shell/services/vpn/Pritunl.qml",
+    "shell/services/vpn/VpnAccount.qml",
     "shell/settings"
 ]

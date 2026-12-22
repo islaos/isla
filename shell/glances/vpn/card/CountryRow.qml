@@ -25,7 +25,7 @@ Rectangle {
     color: current ? Theme.accentTint : mouse.containsMouse ? Theme.fill : "transparent"
 
     Accessible.role: Accessible.Button
-    Accessible.name: modelData.name + (inUse ? (Vpn.on ? ", connected" : ", connecting") : "")
+    Accessible.name: !inUse ? modelData.name : Vpn.on ? qsTr("%1, connected").arg(modelData.name) : qsTr("%1, connecting").arg(modelData.name)
     Accessible.onPressAction: row.picked()
 
     Glyph {
@@ -34,7 +34,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         size: 16
         color: row.inUse ? Theme.accent : Theme.inkDim
-        text: Words.glyph(row.modelData.id === "" ? "fastest" : "earth")
+        text: Words.glyph(row.modelData.id === "" ? "fastest" : "earth") // i18n: not text
     }
 
     Label {
@@ -70,7 +70,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.accent
-            text: "Connecting"
+            text: qsTr("Connecting")
             visible: !Vpn.on
         }
     }

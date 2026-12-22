@@ -14,7 +14,7 @@ Scope {
     id: root
 
     // ISLA_NORDVPN points the sandbox at tools/vpn/fake-nordvpn.sh.
-    readonly property string cli: Quickshell.env("ISLA_NORDVPN") || "nordvpn"
+    readonly property string cli: Quickshell.env("ISLA_NORDVPN") || "nordvpn" // i18n: not text
 
     property bool installed: false
     readonly property bool accountKnown: account.known
@@ -40,7 +40,7 @@ Scope {
     readonly property var recent: IslaState.vpnRecent
 
     function name(id) {
-        return id ? Nord.displayName(id) : "Fastest server";
+        return id ? Nord.displayName(id) : qsTr("Fastest server");
     }
 
     function connect(id) {
@@ -88,7 +88,7 @@ Scope {
         if (Nord.notLoggedIn(out))
             account.loggedOut();
         else
-            error = Nord.errorLine(out) || "The VPN command failed";
+            error = Nord.errorLine(out) || "nordvpn-failed"; // i18n: not text
     }
 
     NordRun {
@@ -120,7 +120,7 @@ Scope {
 
     Process {
         running: true
-        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli]
+        command: ["sh", "-c", "command -v \"$0\" >/dev/null 2>&1", root.cli] // i18n: not text
         onExited: code => {
             root.installed = code === 0;
             if (!root.installed)

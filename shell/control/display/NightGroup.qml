@@ -72,13 +72,14 @@ Group {
         buttonLabel: qsTr("Warmth")
         sliderLabel: qsTr("Warmth")
         value: (NightLight.coolest - NightLight.warmth) / (NightLight.coolest - NightLight.warmest)
-        valueText: NightLight.warmth + " K"
+        valueText: NightLight.warmth + " K" // i18n: not text
         focusedPart: group.focusIndex === 1 ? "slider" : ""
         onMoved: v => NightLight.setWarmth(NightLight.coolest - v * (NightLight.coolest - NightLight.warmest))
     }
 
     InfoRow {
         title: qsTr("Schedule")
+        wraps: true
 
         Segmented {
             id: schedule

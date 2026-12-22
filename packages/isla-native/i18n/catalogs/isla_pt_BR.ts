@@ -25,7 +25,7 @@
     </message>
     <message>
         <source>Visible as &quot;%1&quot; while this page is open</source>
-        <translation>Visível como &quot;%1&quot; com esta página aberta</translation>
+        <translation>Visível como &quot;%1&quot; nesta página</translation>
     </message>
     <message>
         <source>Off</source>
@@ -147,7 +147,7 @@
     </message>
     <message>
         <source>Adapter name, trusted devices</source>
-        <translation>Nome do adaptador, confiáveis</translation>
+        <translation>Nome do adaptador, dispositivos confiáveis</translation>
     </message>
 </context>
 <context>
@@ -199,7 +199,7 @@
     <name>BrightnessGroup</name>
     <message>
         <source>Brightness, per monitor over DDC/CI</source>
-        <translation>Brilho, por monitor via DDC/CI</translation>
+        <translation>Brilho por monitor via DDC/CI</translation>
     </message>
     <message>
         <source>Finding monitors</source>
@@ -252,7 +252,7 @@
     </message>
     <message>
         <source>Card profiles</source>
-        <translation>Perfis das placas</translation>
+        <translation>Perfis das placas de som</translation>
     </message>
     <message>
         <source>Reading the sound cards</source>
@@ -456,7 +456,7 @@
     </message>
     <message>
         <source>Resolution, scale, refresh rate, arrangement</source>
-        <translation>Resolução, escala, atualização, disposição</translation>
+        <translation>Resolução, escala, taxa de atualização, disposição</translation>
     </message>
 </context>
 <context>
@@ -815,7 +815,7 @@
     </message>
     <message>
         <source>Refresh rate</source>
-        <translation>Atualização</translation>
+        <translation>Taxa de atualização</translation>
     </message>
     <message>
         <source>%1 refresh rate</source>
@@ -885,11 +885,11 @@
     </message>
     <message>
         <source>Sunset to sunrise</source>
-        <translation>Pelo sol</translation>
+        <translation>Do pôr ao nascer do sol</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation>Horário</translation>
+        <translation>Personalizado</translation>
     </message>
     <message>
         <source>Night light</source>
@@ -913,7 +913,7 @@
     </message>
     <message>
         <source>Schedule</source>
-        <translation>Agenda</translation>
+        <translation>Programação</translation>
     </message>
 </context>
 <context>
@@ -944,7 +944,7 @@
     </message>
     <message>
         <source>At sunset</source>
-        <translation>No pôr do sol</translation>
+        <translation>Ao pôr do sol</translation>
     </message>
     <message>
         <source>At %1</source>
@@ -1028,6 +1028,13 @@
     </message>
 </context>
 <context>
+    <name>Power</name>
+    <message>
+        <source>an app</source>
+        <translation>um app</translation>
+    </message>
+</context>
+<context>
     <name>PowerModeTile</name>
     <message>
         <source>Power mode</source>
@@ -1091,7 +1098,7 @@
     <name>ScheduleDetail</name>
     <message>
         <source>Stays as you set it until you turn it off.</source>
-        <translation>Fica como você deixou até você desligar.</translation>
+        <translation>Continua como você deixou até ser desligada.</translation>
     </message>
     <message>
         <source>Change location</source>
@@ -1099,7 +1106,7 @@
     </message>
     <message>
         <source>Sunset to sunrise needs your location, which is not known yet.</source>
-        <translation>O modo pelo sol requer seu local, ainda desconhecido.</translation>
+        <translation>O modo do pôr ao nascer do sol precisa da sua localização, que ainda é desconhecida.</translation>
     </message>
     <message>
         <source>The sun does not set or rise here today.</source>
@@ -1107,19 +1114,19 @@
     </message>
     <message>
         <source>Sunset %1, sunrise %2 in %3, eased over 30 min.</source>
-        <translation>Pôr do sol %1, nascer %2 em %3, transição de 30 min.</translation>
+        <translation>Pôr do sol às %1, nascer às %2 em %3, transição de 30 min.</translation>
     </message>
     <message>
         <source>Sunset %1, sunrise %2, eased over 30 min.</source>
-        <translation>Pôr do sol %1, nascer %2, transição de 30 min.</translation>
+        <translation>Pôr do sol às %1, nascer às %2, transição de 30 min.</translation>
     </message>
     <message>
         <source>From</source>
-        <translation>Das</translation>
+        <translation>De</translation>
     </message>
     <message>
         <source>To</source>
-        <translation>Às</translation>
+        <translation>Até</translation>
     </message>
 </context>
 <context>
@@ -1197,7 +1204,7 @@
     </message>
     <message>
         <source>Card profiles, sample rate</source>
-        <translation>Perfis das placas, taxa de amostragem</translation>
+        <translation>Perfis das placas de som, taxa de amostragem</translation>
     </message>
 </context>
 <context>
@@ -1486,18 +1493,18 @@
     </message>
     <message>
         <source>No lock and no monitors off until you turn it off</source>
-        <translation>Sem bloqueio e sem desligar telas até você desativar</translation>
+        <translation>Sem bloqueio e sem desligar monitores até você desativar</translation>
     </message>
     <message numerus="yes">
         <source>No lock and no monitors off for %n more minute(s)</source>
         <translation>
-            <numerusform>Sem bloqueio e sem desligar telas por mais %n minuto</numerusform>
-            <numerusform>Sem bloqueio e sem desligar telas por mais %n minutos</numerusform>
+            <numerusform>Sem bloqueio e sem desligar monitores por mais %n minuto</numerusform>
+            <numerusform>Sem bloqueio e sem desligar monitores por mais %n minutos</numerusform>
         </translation>
     </message>
     <message>
         <source>No lock and no monitors off for %1 more</source>
-        <translation>Sem bloqueio e sem desligar telas por mais %1</translation>
+        <translation>Sem bloqueio e sem desligar monitores por mais %1</translation>
     </message>
     <message>
         <source>Off: the screen locks after %1 idle</source>
@@ -1528,7 +1535,7 @@
     </message>
     <message>
         <source>That password did not work for %1.</source>
-        <translation>A senha não funcionou em %1.</translation>
+        <translation>A senha não funcionou na rede %1.</translation>
     </message>
     <message>
         <source>%1 is out of range.</source>

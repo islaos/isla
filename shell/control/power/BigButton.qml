@@ -86,6 +86,10 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 maximumLineCount: 2
+                // A word wider than the button shrinks to fit (a longer
+                // language at a large text size).
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 9
                 text: button.title
                 textFormat: Text.PlainText
                 font.family: Theme.font

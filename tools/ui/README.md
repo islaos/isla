@@ -18,6 +18,8 @@ running sandbox instead of booting one.
 Flows covered: Esc closes one layer at a time; Super tap opens the launcher;
 Super+I, Super+C and Super+V open the hub, control center and clipboard;
 Super+grave opens the overview; right click on the pill opens the glance menu;
+the language changes live on the open Control center and
+back (`i18n.mjs`, which also holds the pt-BR states);
 hover does not expand the pill by default (with a positive control for
 `hover=expand`); a notification arrives, Clear all empties the history and Undo brings it back.
 

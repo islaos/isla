@@ -16,10 +16,12 @@
     "shell/apps/settings/sections.js",
     "shell/apps/settings/side",
     "shell/control",
+    "shell/launcher",
     "shell/plugin",
     "shell/services/audio/Cards.qml",
     "shell/services/audio/audio.js",
     "shell/services/bluetooth/names.js",
+    "shell/services/clipboard/clip.js",
     "shell/services/display/NightLight.qml",
     "shell/services/display/Screens.qml",
     "shell/services/guide/features.js",
@@ -30,6 +32,7 @@
     "shell/services/power/Power.qml",
     "shell/services/power/power.js",
     "shell/services/privacy/apps.js",
+    "shell/services/state/apps",
     "shell/services/text/names.js",
     "shell/settings"
 ]

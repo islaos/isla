@@ -12,12 +12,12 @@ QtObject {
 
     readonly property list<QtObject> apps: [
         IslaApp {
-            name: "WhatsApp"
+            name: "WhatsApp" // i18n: not text
             glyph: Theme.glyph.whatsapp
             icon: "whatsapp"
-            shortcut: "Super+W"
-            description: "Chats in the island"
-            keywords: ["chat", "messages"]
+            shortcut: "Super+W" // i18n: not text
+            description: qsTr("Chats in the island")
+            keywords: ["chat", "messages", qsTr("chat messages")]
             unread: chat.state.whatsappUnread
             running: chat.state.whatsappRunning
             webApp: "whatsapp"
@@ -25,12 +25,12 @@ QtObject {
             onQuitRequested: chat.state.quitWebApp("whatsapp")
         },
         IslaApp {
-            name: "Slack"
+            name: "Slack" // i18n: not text
             glyph: Theme.glyph.slack
             icon: "slack"
-            shortcut: "Super+A"
-            description: "Workspaces in the island"
-            keywords: ["chat", "messages", "work"]
+            shortcut: "Super+A" // i18n: not text
+            description: qsTr("Workspaces in the island")
+            keywords: ["chat", "messages", "work", qsTr("chat messages work")]
             unread: chat.state.slackUnread
             running: chat.state.slackRunning
             webApp: "slack"
@@ -38,12 +38,12 @@ QtObject {
             onQuitRequested: chat.state.quitWebApp("slack")
         },
         IslaApp {
-            name: "Discord"
+            name: "Discord" // i18n: not text
             glyph: Theme.glyph.discord
             icon: "discord"
-            shortcut: "Super+G"
-            description: "Servers and friends in the island"
-            keywords: ["chat", "messages", "voice", "games"]
+            shortcut: "Super+G" // i18n: not text
+            description: qsTr("Servers and friends in the island")
+            keywords: ["chat", "messages", "voice", "games", qsTr("chat messages voice games")]
             unread: chat.state.discordUnread
             running: chat.state.discordRunning
             webApp: "discord"
@@ -51,12 +51,12 @@ QtObject {
             onQuitRequested: chat.state.quitWebApp("discord")
         },
         IslaApp {
-            name: "Telegram"
+            name: "Telegram" // i18n: not text
             glyph: Theme.glyph.telegram
             icon: "telegram"
-            shortcut: "Super+T"
-            description: "Chats and channels in the island"
-            keywords: ["chat", "messages", "channels"]
+            shortcut: "Super+T" // i18n: not text
+            description: qsTr("Chats and channels in the island")
+            keywords: ["chat", "messages", "channels", qsTr("chat messages channels")]
             unread: chat.state.telegramUnread
             running: chat.state.telegramRunning
             webApp: "telegram"

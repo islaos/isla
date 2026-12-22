@@ -91,7 +91,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             visible: row.tile === null
-            text: "Isla"
+            text: "Isla" // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             color: Theme.inkDim

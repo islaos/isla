@@ -117,6 +117,22 @@
     </message>
 </context>
 <context>
+    <name>AppRow</name>
+    <message>
+        <source>Open in the island</source>
+        <translation>Abrir na ilha</translation>
+    </message>
+    <message>
+        <source>Switch to window</source>
+        <translation>Ir para a janela</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <comment>open the selected result</comment>
+        <translation>Abrir</translation>
+    </message>
+</context>
+<context>
     <name>AppStream</name>
     <message>
         <source>Volume</source>
@@ -125,6 +141,13 @@
     <message>
         <source>%1 volume</source>
         <translation>Volume de %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppsBody</name>
+    <message>
+        <source>Nothing matches “%1”. Start with = to calculate, : for emoji or &gt; for the clipboard.</source>
+        <translation>Nada corresponde a “%1”. Comece com = para calcular, : para emoji ou &gt; para a área de transferência.</translation>
     </message>
 </context>
 <context>
@@ -272,6 +295,32 @@
     </message>
 </context>
 <context>
+    <name>CalcBlock</name>
+    <message>
+        <source>copies the result</source>
+        <translation>copia o resultado</translation>
+    </message>
+    <message>
+        <source>Calculating</source>
+        <translation>Calculando</translation>
+    </message>
+</context>
+<context>
+    <name>CalcBody</name>
+    <message>
+        <source>Nothing to calculate in “%1”.</source>
+        <translation>Nada a calcular em “%1”.</translation>
+    </message>
+    <message>
+        <source>Type a sum or a conversion, like 42 km in mi.</source>
+        <translation>Digite uma conta ou uma conversão, como 42 km in mi.</translation>
+    </message>
+    <message>
+        <source>Calculating</source>
+        <translation>Calculando</translation>
+    </message>
+</context>
+<context>
     <name>CardRow</name>
     <message>
         <source>%1 profiles</source>
@@ -348,6 +397,74 @@
     <message>
         <source>Finding your place</source>
         <translation>Buscando sua localização</translation>
+    </message>
+</context>
+<context>
+    <name>ClipBody</name>
+    <message>
+        <source>Copy something and it shows here.</source>
+        <translation>Copie algo e aparece aqui.</translation>
+    </message>
+    <message>
+        <source>Nothing copied matches “%1”.</source>
+        <translation>Nada copiado corresponde a “%1”.</translation>
+    </message>
+</context>
+<context>
+    <name>ClipFooter</name>
+    <message>
+        <source>Clear history</source>
+        <translation>Apagar histórico</translation>
+    </message>
+    <message>
+        <source>paste</source>
+        <translation>colar</translation>
+    </message>
+    <message>
+        <source>copy</source>
+        <translation>copiar</translation>
+    </message>
+    <message>
+        <source>remove</source>
+        <translation>remover</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s). Copies that apps mark as passwords are skipped.</source>
+        <translation>
+            <numerusform>%n item. Cópias que os apps marcam como senha são ignoradas.</numerusform>
+            <numerusform>%n itens. Cópias que os apps marcam como senha são ignoradas.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ClipMenu</name>
+    <message>
+        <source>Paste</source>
+        <translation>Colar</translation>
+    </message>
+    <message>
+        <source>Copy again</source>
+        <translation>Copiar de novo</translation>
+    </message>
+    <message>
+        <source>Forget</source>
+        <translation>Esquecer</translation>
+    </message>
+</context>
+<context>
+    <name>ClipRow</name>
+    <message>
+        <source>Unpin</source>
+        <translation>Desafixar</translation>
+    </message>
+    <message>
+        <source>Pin</source>
+        <comment>keep a clipboard item</comment>
+        <translation>Fixar</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Excluir</translation>
     </message>
 </context>
 <context>
@@ -572,6 +689,29 @@
     </message>
 </context>
 <context>
+    <name>EmojiBody</name>
+    <message>
+        <source>pastes</source>
+        <translation>cola</translation>
+    </message>
+    <message>
+        <source>copies only</source>
+        <translation>só copia</translation>
+    </message>
+    <message>
+        <source>Emoji search is unavailable: the Isla.Emoji module is missing.</source>
+        <translation>A busca de emoji está indisponível: falta o módulo Isla.Emoji.</translation>
+    </message>
+    <message>
+        <source>The emoji list is missing: ISLA_EMOJI_TEST names no file.</source>
+        <translation>Falta a lista de emoji: ISLA_EMOJI_TEST não aponta para um arquivo.</translation>
+    </message>
+    <message>
+        <source>No emoji match “%1”.</source>
+        <translation>Nenhum emoji corresponde a “%1”.</translation>
+    </message>
+</context>
+<context>
     <name>FeatureRow</name>
     <message>
         <source>New</source>
@@ -762,6 +902,116 @@
     </message>
 </context>
 <context>
+    <name>IslaAppList</name>
+    <message>
+        <source>Music in the island</source>
+        <translation>Música na ilha</translation>
+    </message>
+    <message>
+        <source>music player</source>
+        <translation>música tocador</translation>
+    </message>
+    <message>
+        <source>Music in the island, without the videos</source>
+        <translation>Música na ilha, sem os vídeos</translation>
+    </message>
+    <message>
+        <source>music player songs</source>
+        <translation>música tocador canções</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>Arquivos</translation>
+    </message>
+    <message>
+        <source>Browse, search and print files</source>
+        <translation>Navegue, busque e imprima arquivos</translation>
+    </message>
+    <message>
+        <source>files folders documents</source>
+        <translation>arquivos pastas documentos</translation>
+    </message>
+    <message>
+        <source>Calendar</source>
+        <translation>Agenda</translation>
+    </message>
+    <message>
+        <source>Agenda, week and month</source>
+        <translation>Agenda, semana e mês</translation>
+    </message>
+    <message>
+        <source>calendar events meetings agenda</source>
+        <translation>calendário eventos reuniões agenda</translation>
+    </message>
+    <message>
+        <source>Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Gmail: read, triage and reply</source>
+        <translation>Gmail: ler, organizar e responder</translation>
+    </message>
+    <message>
+        <source>mail email inbox messages</source>
+        <translation>e-mail correio caixa de entrada mensagens</translation>
+    </message>
+    <message>
+        <source>Keychron keyboard settings, in Chrome for WebHID</source>
+        <translation>Ajustes do teclado Keychron, no Chrome para o WebHID</translation>
+    </message>
+    <message>
+        <source>keyboard keymap macros lighting</source>
+        <translation>teclado mapa de teclas macros iluminação</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Network, sound, displays, appearance and more</source>
+        <translation>Rede, som, telas, aparência e mais</translation>
+    </message>
+    <message>
+        <source>settings preferences system control displays keyboard location privacy about</source>
+        <translation>ajustes configurações preferências sistema controle telas teclado localização privacidade sobre</translation>
+    </message>
+</context>
+<context>
+    <name>IslaChatApps</name>
+    <message>
+        <source>Chats in the island</source>
+        <translation>Conversas na ilha</translation>
+    </message>
+    <message>
+        <source>chat messages</source>
+        <translation>bate-papo mensagens conversas</translation>
+    </message>
+    <message>
+        <source>Workspaces in the island</source>
+        <translation>Espaços de trabalho na ilha</translation>
+    </message>
+    <message>
+        <source>chat messages work</source>
+        <translation>bate-papo mensagens trabalho</translation>
+    </message>
+    <message>
+        <source>Servers and friends in the island</source>
+        <translation>Servidores e amigos na ilha</translation>
+    </message>
+    <message>
+        <source>chat messages voice games</source>
+        <translation>bate-papo mensagens voz jogos</translation>
+    </message>
+    <message>
+        <source>Chats and channels in the island</source>
+        <translation>Conversas e canais na ilha</translation>
+    </message>
+    <message>
+        <source>chat messages channels</source>
+        <translation>bate-papo mensagens canais</translation>
+    </message>
+</context>
+<context>
     <name>IslandSettingsBody</name>
     <message>
         <source>Appearance, light and dark themes moved to their own page under Look.</source>
@@ -892,6 +1142,25 @@
     <message>
         <source>Text not translated yet stays in English</source>
         <translation>O que não foi traduzido fica em inglês</translation>
+    </message>
+</context>
+<context>
+    <name>LauncherField</name>
+    <message>
+        <source>Search the clipboard</source>
+        <translation>Buscar na área de transferência</translation>
+    </message>
+    <message>
+        <source>Search apps and settings</source>
+        <translation>Buscar apps e ajustes</translation>
+    </message>
+    <message>
+        <source>Search the clipboard, Backspace for apps</source>
+        <translation>Buscar na área de transferência, Backspace para apps</translation>
+    </message>
+    <message>
+        <source>Search apps and settings, = to calculate, : emoji, &gt; clipboard</source>
+        <translation>Buscar apps e ajustes, = calcula, : emoji, &gt; copiados</translation>
     </message>
 </context>
 <context>
@@ -1588,6 +1857,71 @@
     </message>
 </context>
 <context>
+    <name>RecorderResults</name>
+    <message>
+        <source>%1 without sound</source>
+        <extracomment>A recording&apos;s name and the audio it takes.</extracomment>
+        <translation>%1, sem som</translation>
+    </message>
+    <message>
+        <source>%1 with the microphone</source>
+        <translation>%1, com o microfone</translation>
+    </message>
+    <message>
+        <source>%1 with system audio</source>
+        <translation>%1, com o áudio do sistema</translation>
+    </message>
+    <message>
+        <source>%1 with system audio and the microphone</source>
+        <translation>%1, com o áudio do sistema e o microfone</translation>
+    </message>
+    <message>
+        <source>, with mic</source>
+        <translation>, com microfone</translation>
+    </message>
+    <message>
+        <source>, with system audio</source>
+        <translation>, com áudio do sistema</translation>
+    </message>
+    <message>
+        <source>, with system audio and mic</source>
+        <translation>, com áudio do sistema e microfone</translation>
+    </message>
+    <message>
+        <source>silent mute</source>
+        <translation>sem som mudo</translation>
+    </message>
+    <message>
+        <source>microphone mic voice sound</source>
+        <translation>microfone voz som</translation>
+    </message>
+    <message>
+        <source>system audio sound desktop speakers</source>
+        <translation>áudio do sistema som alto-falantes</translation>
+    </message>
+    <message>
+        <source>system audio sound desktop speakers microphone mic voice</source>
+        <translation>áudio do sistema som alto-falantes microfone voz</translation>
+    </message>
+    <message>
+        <source>Stop recording</source>
+        <translation>Parar gravação</translation>
+    </message>
+    <message>
+        <source>Saves it to Videos/Isla</source>
+        <translation>Salva em Videos/Isla</translation>
+    </message>
+    <message>
+        <source>record recording screen video capture stop save</source>
+        <extracomment>Search words of Stop recording.</extracomment>
+        <translation>gravar gravação tela vídeo captura parar salvar</translation>
+    </message>
+    <message>
+        <source>%1; the record keys keep this audio</source>
+        <translation>%1; os atalhos de gravação passam a usar este áudio</translation>
+    </message>
+</context>
+<context>
     <name>ResolutionRow</name>
     <message>
         <source>Resolution</source>
@@ -1600,6 +1934,26 @@
     <message>
         <source>Native</source>
         <translation>Nativa</translation>
+    </message>
+</context>
+<context>
+    <name>ResultMenu</name>
+    <message>
+        <source>Open</source>
+        <comment>open the selected result</comment>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Open in the island</source>
+        <translation>Abrir na ilha</translation>
+    </message>
+    <message>
+        <source>Switch to window</source>
+        <translation>Ir para a janela</translation>
+    </message>
+    <message>
+        <source>Pin to the hub</source>
+        <translation>Fixar no painel</translation>
     </message>
 </context>
 <context>
@@ -1873,6 +2227,14 @@
     </message>
 </context>
 <context>
+    <name>SystemResults</name>
+    <message>
+        <source>toggle switch</source>
+        <extracomment>Search words of a quick toggle.</extracomment>
+        <translation>ligar desligar alternar</translation>
+    </message>
+</context>
+<context>
     <name>SystemStatus</name>
     <message>
         <source>Wired</source>
@@ -2125,6 +2487,34 @@
     <message>
         <source>onboard audio</source>
         <translation>áudio integrado</translation>
+    </message>
+</context>
+<context>
+    <name>clip</name>
+    <message>
+        <source>now</source>
+        <comment>copied less than a minute ago</comment>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>há %1 h</translation>
+    </message>
+    <message>
+        <source>Pinned</source>
+        <translation>Fixado</translation>
+    </message>
+    <message>
+        <source>Binary data</source>
+        <translation>Dados binários</translation>
+    </message>
+    <message>
+        <source>Image, %1</source>
+        <translation>Imagem, %1</translation>
     </message>
 </context>
 <context>
@@ -3155,6 +3545,21 @@
     <message>
         <source>Island</source>
         <translation>Ilha</translation>
+    </message>
+</context>
+<context>
+    <name>modes</name>
+    <message>
+        <source>Calculator</source>
+        <translation>Calculadora</translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>Clipboard</source>
+        <translation>Área de transferência</translation>
     </message>
 </context>
 <context>

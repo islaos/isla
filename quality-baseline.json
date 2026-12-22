@@ -872,7 +872,6 @@
     "shell/dev/viewer/ViewerDev.qml:stats": 7,
     "shell/glances/parts/CardKeys.qml:handle": 7,
     "shell/glances/vpn/words.js:sub": 9,
-    "shell/launcher/system/SystemResults.qml:search": 7,
     "shell/notifications/notice/NoticePicture.qml:iconFor": 9,
     "shell/notifications/notice/NoticePresent.qml:open": 8,
     "shell/panel/hub/HubKeys.qml:move": 8,

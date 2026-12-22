@@ -5,6 +5,8 @@ import Quickshell
 
 QtObject {
     required property string name
+    // `name` as the launcher shows it: `name` itself stays the app's key.
+    property string title: name
     // Nerd Font glyph, drawn when the icon theme has no `icon`.
     required property string glyph
     // Icon theme name; drawn instead of the glyph when the theme has it.

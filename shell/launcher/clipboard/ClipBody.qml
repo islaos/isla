@@ -147,7 +147,7 @@ LauncherBody {
 
         width: parent.width
         visible: body.empty
-        text: body.query === "" ? "Copy something and it shows here." : "Nothing copied matches \u201c" + body.query + "\u201d."
+        text: body.query === "" ? qsTr("Copy something and it shows here.") : qsTr("Nothing copied matches \u201c%1\u201d.").arg(body.query)
     }
 
     ClipFooter {

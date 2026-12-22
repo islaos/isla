@@ -22,6 +22,16 @@
     </message>
 </context>
 <context>
+    <name>ClipFooter</name>
+    <message numerus="yes">
+        <source>%n item(s). Copies that apps mark as passwords are skipped.</source>
+        <translation>
+            <numerusform>%n item. Copies that apps mark as passwords are skipped.</numerusform>
+            <numerusform>%n items. Copies that apps mark as passwords are skipped.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>DisplayPage</name>
     <message numerus="yes">
         <source>%n monitor(s)</source>

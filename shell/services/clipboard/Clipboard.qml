@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import qs.services.core
+import qs.services.i18n
 import qs.services.state
 import "clip.js" as Clip
 
@@ -40,7 +41,11 @@ ClipboardBase {
 
     // The row's line, "Pinned, 2 min ago", against `now` (ms).
     function line(item, now) {
-        return Clip.line(item, now);
+        return Clip.line(item, now, I18n.locale);
+    }
+
+    function title(item) {
+        return Clip.title(item);
     }
 
     // The item matches every word of the query.

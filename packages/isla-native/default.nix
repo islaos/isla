@@ -25,7 +25,7 @@
 # and pan, the minimap and the seek bar's position (its tests: the flake
 # check isla-native-viewer).
 # i18n/: Isla.I18n, the translation catalogs and the type that installs one
-# (docs/i18n.md; its tests: the flake check isla-native-i18n).
+# (docs/i18n/README.md; its tests: the flake check isla-native-i18n).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to

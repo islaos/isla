@@ -21,7 +21,7 @@ in
     program = lib.getExe self.packages.${system}.quality;
     meta.description = "Run Isla's quality gates against the baseline";
   };
-  # `nix run .#i18n-update`: refreshes the catalogs from the sources, docs/i18n.md.
+  # `nix run .#i18n-update`: refreshes the catalogs from the sources, docs/i18n/README.md.
   i18n-update = {
     type = "app";
     program = "${pkgs.writeShellScript "i18n-update" ''

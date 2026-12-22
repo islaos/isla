@@ -1,4 +1,4 @@
-// The translation layer's UI checks (docs/i18n.md): the Control center pages in pt-BR, and a live language change and back.
+// The translation layer's UI checks (docs/i18n/README.md): the Control center pages in pt-BR, and a live language change and back.
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { distance } from "./lib/golden.mjs";

@@ -99,7 +99,7 @@ system: pkgs: {
   # Features' registry (shell/services/guide/features.js) names
   # every bind and public IPC call, and only binds that exist; the
   # test plants each kind of drift and expects it caught.
-  # The translation gates (docs/i18n.md): catalogs match the sources,
+  # The translation gates (docs/i18n/README.md): catalogs match the sources,
   # translations keep their placeholders, translated areas stay translated.
   i18n =
     pkgs.runCommand "isla-i18n-check"

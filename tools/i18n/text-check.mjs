@@ -19,7 +19,7 @@ for (const file of areas.flatMap(area => files(join(root, area)))) {
     }
 }
 if (count > 0) {
-    console.log(`${count} untranslated string(s): wrap them in qsTr (docs/i18n.md).`);
+    console.log(`${count} untranslated string(s): wrap them in qsTr (docs/i18n/README.md).`);
     process.exit(1);
 }
 console.log("No hardcoded text in the translated areas.");

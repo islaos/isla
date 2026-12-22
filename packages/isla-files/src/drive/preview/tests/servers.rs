@@ -16,6 +16,7 @@ fn one_server_per_remote_reused_until_idle() {
     assert_ne!(servers.base("gdrive-trabalho").unwrap(), base);
     assert_eq!(starts(dir.path()).len(), 2);
     // Used again just now: the reaper keeps it.
+    assert_eq!(servers.base("gdrive-pessoal").unwrap(), base);
     servers.reap();
     assert!(servers.running("gdrive-pessoal"));
     std::thread::sleep(Duration::from_millis(400));

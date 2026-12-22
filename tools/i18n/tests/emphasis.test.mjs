@@ -15,3 +15,10 @@ test("the marked part is bold and the rest is around it", () => {
 test("a value holding an asterisk stays itself", () => {
     assert.deepEqual(split("%1 *done*", ["5*5"]), { text: "5*5 ", bold: "done", tail: "" });
 });
+
+test("a huddle's first names are one sentence", () => {
+    const source = readFileSync(new URL("../../../shell/glances/call/words.js", import.meta.url), "utf8").replace(/^\.(pragma|import).*$/gm, "");
+    const { names } = new Function("Fill", "qsTr", `${source}\nreturn { names };`)(Fill, () => "%1 e %2");
+    assert.equal(names([{ name: "Carla Souza" }]), "Carla");
+    assert.equal(names([{ name: "Carla" }, { name: "Diego" }, { name: "Elisa %1" }]), "Carla, Diego e Elisa");
+});

@@ -17,6 +17,7 @@
     "shell/apps/settings/side",
     "shell/control",
     "shell/glances/calendar",
+    "shell/glances/call",
     "shell/glances/focus",
     "shell/glances/home",
     "shell/glances/kit",

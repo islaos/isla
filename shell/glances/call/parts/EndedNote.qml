@@ -34,7 +34,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             textFormat: Text.StyledText
-            text: "<b>" + note.title + "</b><font color=\"" + Theme.inkDim + "\">, " + note.minutes + " min</font>"
+            text: "<b>" + note.title + "</b><font color=\"" + Theme.inkDim + "\">, " + qsTr("%1 min").arg(note.minutes) + "</font>" // i18n: not text
             font.family: Theme.font
             font.pointSize: Theme.pt(13.5)
             color: Theme.ink

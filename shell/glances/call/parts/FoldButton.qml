@@ -18,7 +18,7 @@ Rectangle {
     color: mouse.containsMouse ? Theme.fillHover : Theme.fill
 
     Accessible.role: Accessible.Button
-    Accessible.name: fold.back ? BackLabel.of(fold) : "Close"
+    Accessible.name: fold.back ? BackLabel.of(fold) : qsTr("Close")
 
     Glyph {
         anchors.centerIn: parent

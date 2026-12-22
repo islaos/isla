@@ -4,6 +4,7 @@ import qs.apps.slack
 import qs.glances.call.parts
 import qs.glances.kit
 import qs.services.state
+import "../../services/i18n/emphasis.js" as Emphasis
 
 // Never a carousel glance of its own (available false): Calls hands
 // decks the temporary entry { key: "ring", id: "ring" } or an ear while
@@ -12,8 +13,8 @@ import qs.services.state
 // Call): Answer, Decline, Reply with a message (declines and opens
 // Slack, where the message is typed).
 GlanceDef {
-    name: "ring"
-    label: "Call"
+    name: "ring" // i18n: not text
+    label: qsTr("Call")
     glyph: LiveStyle.phone
     bubbleable: false
     hideable: false
@@ -27,28 +28,24 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return {
-            glyph: LiveStyle.inTalk,
-            text: "",
-            bold: Calls.caller,
-            tail: ", " + Calls.inviteWhere.charAt(0).toLowerCase() + Calls.inviteWhere.slice(1)
-        };
+        const sentence = Calls.inviteChannel !== "" ? qsTr("*%1*, huddle in %2") : qsTr("*%1*, huddle in Slack");
+        return Object.assign({ glyph: LiveStyle.inTalk }, Emphasis.split(sentence, [Calls.caller, Calls.inviteChannel]));
     }
 
     function actions(entry) {
         return [
             {
-                label: "Answer",
+                label: qsTr("Answer"),
                 glyph: LiveStyle.phone,
                 run: (deck, e) => SlackCalls.action("join")
             },
             {
-                label: "Decline",
+                label: qsTr("Decline"),
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("decline")
             },
             {
-                label: "Reply with a message",
+                label: qsTr("Reply with a message"),
                 glyph: LiveStyle.reply,
                 run: (deck, e) => {
                     SlackCalls.action("decline");

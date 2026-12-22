@@ -26,7 +26,7 @@ GlanceRow {
         visible: row.ended
         glyph: LiveStyle.hangup
         tint: Theme.inkDim
-        title: "Call ended"
+        title: qsTr("Call ended")
         minutes: Calls.endedMin
     }
 

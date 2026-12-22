@@ -22,19 +22,19 @@ Item {
             return [
                 {
                     id: "decline",
-                    label: "Decline",
+                    label: qsTr("Decline"),
                     glyph: LiveStyle.hangup,
                     tone: "danger"
                 },
                 {
                     id: "message",
-                    label: "Message",
+                    label: qsTr("Message"),
                     glyph: LiveStyle.reply,
                     tone: ""
                 },
                 {
                     id: "join",
-                    label: "Answer",
+                    label: qsTr("Answer"),
                     glyph: LiveStyle.phone,
                     tone: "accept"
                 }
@@ -43,7 +43,7 @@ Item {
             return [
                 {
                     id: "open",
-                    label: "Open in Slack",
+                    label: qsTr("Open in Slack"),
                     glyph: LiveStyle.openInNew,
                     tone: ""
                 }
@@ -51,25 +51,25 @@ Item {
         return [
             {
                 id: "mute",
-                label: Calls.muted ? "Muted" : "Microphone",
+                label: Calls.muted ? qsTr("Muted") : qsTr("Microphone"),
                 glyph: Calls.muted ? LiveStyle.microphoneOff : LiveStyle.microphone,
                 tone: Calls.muted ? "off" : ""
             },
             {
                 id: "video",
-                label: "Camera",
+                label: qsTr("Camera"),
                 glyph: Calls.video ? LiveStyle.video : LiveStyle.videoOff,
                 tone: Calls.video ? "on" : ""
             },
             {
                 id: "share",
-                label: Calls.sharing ? "Sharing" : "Share screen",
+                label: Calls.sharing ? qsTr("Sharing") : qsTr("Share screen"),
                 glyph: LiveStyle.share,
                 tone: Calls.sharing ? "on" : ""
             },
             {
                 id: "leave",
-                label: "Leave",
+                label: qsTr("Leave"),
                 glyph: LiveStyle.hangup,
                 tone: "danger"
             }

@@ -11,9 +11,10 @@ Language. `System`, the default, follows `LC_ALL`, `LC_MESSAGES` or `LANG`:
 Translated so far, in Brazilian Portuguese: the Control center
 (`shell/control/`), the Settings app (except the Games, Focus, Appearance and
 Wallpaper pages), Island settings, the Plugins page, the plugin views' own
-chrome, the Features registry and map, the launcher, the notifications, and the
-calendar, meeting, weather, media, lyrics, home, system and VPN glances. Text a plugin
-supplies stays the plugin's.
+chrome, the Features registry and map, the launcher, the notifications and the
+glances, with the rows of their menus and the pill's edit mode. Text a plugin
+supplies stays the plugin's, and so does what an external tool prints (a
+recorder's log, a Tailscale message).
 
 ## For translators
 
@@ -164,7 +165,6 @@ Rough: the heuristic counts some identifiers and demo data as text.
 | Area | Directories | Strings |
 |---|---|---|
 | Games, Focus, Appearance and Wallpaper pages | `apps/settings/pages/{games,focus}`, `appearance`, `wallpaper`, `services/{focus,wallpaper}` | 450 |
-| Remaining glances | `glances/{tailscale,nixos,focus,call,timer,notes,recorder,tools,peek,pending,notification}` | 345 |
 | Lock screen and greeter | `lock`, `services/lock`, `services/greeter` | 65 |
 | Files, Mail and Calendar | `apps/files`, `apps/mail`, `apps/calendar` | 1710 |
 | Everything else | Spotify (480), Viewer, the rest | 1700 |

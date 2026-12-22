@@ -1,0 +1,55 @@
+# The manifest's rules.
+import json
+from pathlib import Path
+
+from islaplugin.model import manifest
+
+from .support import MANIFEST, Sandboxed
+
+GLANCE = {"glances": [{"id": "main", "file": "Main.qml"}]}
+SCHEMA = Path(__file__).parents[3] / "docs/plugins/plugin.schema.json"
+
+
+class ManifestTest(Sandboxed):
+    def problems(self, files=(), **changes):
+        return manifest.load(self.plugin(files=files, **changes))[1]
+
+    def test_minimal_and_full(self):
+        self.assertEqual(self.problems(files=[("Main.qml", "")], contributes=GLANCE,
+                                       helper=["python3", "h.py"], permissions=["network"]), [])
+
+    def test_ids(self):
+        for good in ("demo", "my-plugin", "org.example.demo"):
+            self.assertTrue(manifest.is_id(good), good)
+        for bad in ("", "../x", "a/b", "A", "-a", "a..b", ".a", "a" * 65, None):
+            self.assertFalse(manifest.is_id(bad), bad)
+
+    def test_bad_values(self):
+        found = self.problems(apiVersion=2, version="one", name="a\nb", extra=1)
+        for word in ("apiVersion", "version", "name", "extra"):
+            self.assertTrue(any(word in line for line in found), word)
+
+    def test_files_must_exist_inside(self):
+        for file in ("Main.qml", "../Main.qml", "/etc/Main.qml", "main.qml"):
+            with self.subTest(file):
+                folder = f"p{abs(hash(file))}"
+                path = self.plugin(folder, contributes={"glances": [{"id": "m", "file": file}]})
+                self.assertTrue(manifest.load(path)[1])
+
+    def test_helper_program_stays_inside(self):
+        for argv in (["/bin/sh"], ["../x"], [], "sh", ["./missing"]):
+            with self.subTest(str(argv)):
+                path = self.plugin(f"h{abs(hash(str(argv)))}", helper=argv)
+                self.assertTrue(manifest.load(path)[1])
+
+    def test_unreadable(self):
+        path = self.plugin()
+        (path / "plugin.json").write_text("{", encoding="utf-8")
+        self.assertIn("cannot be read", manifest.load(path)[1][0])
+
+    def test_schema_agrees(self):
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        self.assertEqual(set(schema["properties"]), manifest.KEYS)
+        self.assertEqual(schema["properties"]["id"]["pattern"], manifest.ID.pattern)
+        self.assertEqual(schema["properties"]["apiVersion"]["const"], manifest.API_VERSION)
+        self.assertEqual(set(schema["required"]), set(MANIFEST))

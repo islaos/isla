@@ -1,0 +1,72 @@
+# install and remove: copy a folder or a git clone in, never running it.
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from ..model import manifest, paths
+from . import dirs, state
+
+GIT_URL = ("https://", "ssh://", "git@", "file://")
+# No hooks, no submodules, no helper protocols: cloning runs nothing.
+GIT = ["git", "-c", "core.hooksPath=/dev/null", "-c", "protocol.ext.allow=never",
+       "clone", "--depth=1", "--no-recurse-submodules", "--quiet"]
+
+
+def _fetch(source, staging):
+    if source.startswith(GIT_URL):
+        clone = staging / "clone"
+        subprocess.run([*GIT, "--", source, str(clone)], check=True)
+        shutil.rmtree(clone / ".git")
+        return clone
+    path = Path(source)
+    if not path.is_dir():
+        raise ValueError(f"{source} is not a folder or a git URL")
+    return path
+
+
+def _validate(folder):
+    bad = paths.bad_entries(folder)
+    if bad:
+        raise ValueError("links that leave the folder or special files: " + ", ".join(bad))
+    data, problems = manifest.load(folder)
+    if problems:
+        raise ValueError("; ".join(problems))
+    return data
+
+
+def install(source):
+    """Installs `source` disabled; returns its manifest."""
+    root = dirs.user_plugins()
+    root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".staging-", dir=root) as temporary:
+        folder = _fetch(source, Path(temporary))
+        data = _validate(folder)
+        target = root / data["id"]
+        if os.path.lexists(target):
+            raise ValueError(f"{data['id']} is already installed, remove it first")
+        copy = Path(temporary, "copy")
+        shutil.copytree(folder, copy, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+        _validate(copy)
+        with state.edit() as saved:
+            saved["enabled"] = [n for n in saved["enabled"] if n != data["id"]]
+            os.rename(copy, target)
+    return data
+
+
+def remove(name):
+    """Deletes a plugin of the user folder, its switch and its settings."""
+    if not manifest.is_id(name):
+        raise ValueError(f"bad id {name!r}")
+    target = dirs.user_plugins() / name
+    if not os.path.lexists(target):
+        raise ValueError(f"{name} is not in {dirs.user_plugins()}")
+    with state.edit() as saved:
+        # A linked folder loses its link only, never what it points to.
+        if target.is_symlink() or not target.is_dir():
+            target.unlink()
+        else:
+            shutil.rmtree(target)
+        saved["enabled"] = [n for n in saved["enabled"] if n != name]
+        saved["settings"].pop(name, None)

@@ -48,6 +48,16 @@ system: pkgs: {
         HOME=$TMPDIR python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
         cat $out
       '';
+  # isla-plugin's manifest, store, install and limiter rules. The tests
+  # read docs/plugins/plugin.schema.json at its place in the repo.
+  plugin-tests = pkgs.runCommand "isla-plugin-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    mkdir -p repo/packages repo/docs
+    cp -r ${../packages/isla-plugin} repo/packages/isla-plugin
+    cp -r ${../docs/plugins} repo/docs/plugins
+    cd repo/packages/isla-plugin
+    python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
+    cat $out
+  '';
   # tools/ui's PNG codec and image diff (the UI checks' own tests).
   ui-tools = pkgs.runCommand "isla-ui-tools-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; } ''
     cp -r ${../tools/ui} ui
@@ -63,6 +73,16 @@ system: pkgs: {
         cp ${../shell/services/monitors/monitors.js} shell/services/monitors/monitors.js
         cp ${../tools/monitors/layout-test.mjs} tools/monitors/layout-test.mjs
         node tools/monitors/layout-test.mjs >$out
+        cat $out
+      '';
+  # The plugin host's pure rules (shell/services/plugins/rules.js).
+  plugin-rules =
+    pkgs.runCommand "isla-plugin-rules-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
+      ''
+        mkdir -p shell/services/plugins tools/plugins
+        cp ${../shell/services/plugins/rules.js} shell/services/plugins/rules.js
+        cp ${../tools/plugins/rules-test.mjs} tools/plugins/rules-test.mjs
+        node --test tools/plugins/rules-test.mjs >$out || { cat $out; exit 1; }
         cat $out
       '';
   # Features' registry (shell/services/guide/features.js) names

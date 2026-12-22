@@ -28,13 +28,13 @@ Rectangle {
     function subline() {
         if (kind === "offline") {
             const at = notice && notice.kind === "offline" && notice.at ? notice.at : new Date(AgendaClock.now);
-            return "showing data from " + Fmt.hm(at);
+            return qsTr("showing data from %1").arg(Fmt.hm(at));
         }
         if (kind === "reauth")
             return Events.accountEmail(Calendar.today, Calendar.tomorrow, accountId);
         if (kind === "blocked")
-            return "this account's events are hidden";
-        return "no replying to invites or editing";
+            return qsTr("this account's events are hidden");
+        return qsTr("no replying to invites or editing");
     }
 
     function act() {
@@ -97,12 +97,12 @@ Rectangle {
                 elide: Text.ElideRight
                 text: {
                     if (strip.kind === "offline")
-                        return "Offline";
+                        return qsTr("Offline");
                     if (strip.kind === "reauth")
-                        return strip.label + " needs to sign in again";
+                        return qsTr("%1 needs to sign in again").arg(strip.label);
                     if (strip.kind === "blocked")
-                        return strip.label + " blocked by the administrator";
-                    return strip.label + " is read only (ICS)";
+                        return qsTr("%1 blocked by the administrator").arg(strip.label);
+                    return qsTr("%1 is read only (ICS)").arg(strip.label);
                 }
             }
             CalText {
@@ -122,7 +122,7 @@ Rectangle {
             look: strip.kind === "reauth" ? "accent" : ""
             glyph: strip.kind === "offline" ? CalGlyph.refresh : ""
             spin: strip.busy
-            text: strip.kind === "offline" ? "Try again" : strip.kind === "reauth" ? "Sign in" : "See options"
+            text: strip.kind === "offline" ? qsTr("Try again") : strip.kind === "reauth" ? qsTr("Sign in") : qsTr("See options")
             onClicked: strip.act()
         }
     }

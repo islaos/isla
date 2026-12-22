@@ -1,8 +1,8 @@
-// Calendar copy for the pill in English, dates and times in the system locale: "in 8 min", lengths, short titles, RSVP counts.
+// Calendar copy for the pill, dates and times in the interface's locale: "in 8 min", lengths, short titles, RSVP counts.
 .pragma library
+.import "../../../services/i18n/locale.js" as Lang
 
 const MIN = 60000;
-const DAY = 86400000;
 // Locale.FormatType values (enums are not reachable from a library).
 const LONG = 0;
 const SHORT = 1;
@@ -17,13 +17,13 @@ function cap(s) {
 
 // The locale's short time: "9:30 AM", "09:30".
 function hm(d) {
-    return d ? Qt.formatTime(d, Qt.locale().timeFormat(SHORT)) : "";
+    return d ? Lang.chosen().toString(d, Lang.chosen().timeFormat(SHORT)) : "";
 }
 
 // The short time without ":00": "8 PM", "20", "9:30 PM".
 function hmShort(d) {
-    const f = Qt.locale().timeFormat(SHORT);
-    return Qt.formatTime(d, d.getMinutes() ? f : f.replace(/[:.]mm/, ""));
+    const f = Lang.chosen().timeFormat(SHORT);
+    return Lang.chosen().toString(d, d.getMinutes() ? f : f.replace(/[:.]mm/, ""));
 }
 
 // The widest short time of the day, to size time columns.
@@ -34,7 +34,7 @@ function widestTime() {
 // Minutes as a length: "30 min", "1h", "1h20".
 function dur(min) {
     if (min < 60)
-        return min + " min";
+        return min + " min"; // i18n: not text
     const h = Math.floor(min / 60), m = min % 60;
     return m ? h + "h" + pad(m) : h + "h";
 }
@@ -45,17 +45,17 @@ function lengthOf(e) {
 
 // "2:00 PM to 3:00 PM".
 function span(e) {
-    return e.allDay ? "All day" : hm(e.start) + " to " + hm(e.end);
+    return e.allDay ? qsTr("All day") : qsTr("%1 to %2").arg(hm(e.start)).arg(hm(e.end));
 }
 
 // A distance in ms: "in 8 min", "in 1h20", "now", "5 min ago".
 function rel(ms) {
     const min = Math.round(ms / MIN);
     if (Math.abs(min) < 1)
-        return "now";
+        return qsTr("now");
     const a = Math.abs(min);
-    const t = a < 60 ? a + " min" : dur(a);
-    return min > 0 ? "in " + t : t + " ago";
+    const t = a < 60 ? a + " min" : dur(a); // i18n: not text
+    return min > 0 ? qsTr("in %1").arg(t) : qsTr("%1 ago").arg(t);
 }
 
 // A countdown in ms: "4:59", "1:04:59" (whole seconds rounded up).
@@ -67,27 +67,27 @@ function clock(ms) {
 
 // The locale's long date without weekday and year: "MMMM d", "d 'de' MMMM".
 function monthDayFormat() {
-    return Qt.locale().dateFormat(LONG).replace(/d{4}[,.]?\s*/, "").replace(/[\s,.]*('[^']*'\s*)?y+[.]?/, "").trim();
+    return Lang.chosen().dateFormat(LONG).replace(/d{4}[,.]?\s*/, "").replace(/[\s,.]*('[^']*'\s*)?y+[.]?/, "").trim();
 }
 
 // "Tuesday, October 6".
 function dateLong(d) {
-    return cap(Qt.locale().dayName(d.getDay(), LONG)) + ", " + Qt.formatDate(d, monthDayFormat());
+    return cap(Lang.chosen().dayName(d.getDay(), LONG)) + ", " + Lang.chosen().toString(d, monthDayFormat());
 }
 
 // "Tue Oct 6".
 function dateShort(d) {
-    return cap(Qt.locale().dayName(d.getDay(), SHORT)) + " " + Qt.formatDate(d, monthDayFormat().replace("MMMM", "MMM"));
+    return cap(Lang.chosen().dayName(d.getDay(), SHORT)) + " " + Lang.chosen().toString(d, monthDayFormat().replace("MMMM", "MMM")); // i18n: not text
 }
 
 // "TUE".
 function dayShort(d) {
-    return Qt.locale().dayName(d.getDay(), SHORT).replace(".", "").toUpperCase();
+    return Lang.chosen().dayName(d.getDay(), SHORT).replace(".", "").toUpperCase();
 }
 
 // "Wednesday".
 function weekday(d) {
-    return Qt.locale().dayName(d.getDay(), LONG);
+    return Lang.chosen().dayName(d.getDay(), LONG);
 }
 
 // A short title for tight places: "Daily", "Refinement", "1:1 with Renata".

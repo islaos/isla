@@ -21,7 +21,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: root.hasInvite
         glance: true
-        text: "invite"
+        text: qsTr("invite")
     }
     AccountMark {
         anchors.verticalCenter: parent.verticalCenter

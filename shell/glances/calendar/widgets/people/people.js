@@ -15,13 +15,13 @@ function rsvpSummary(e) {
     const bits = [];
     const a = count(e, "accepted"), t = count(e, "tentative"), d = count(e, "declined"), q = count(e, "needsAction");
     if (a)
-        bits.push(a + " accepted");
+        bits.push(qsTr("%n accepted", "", a));
     if (t)
-        bits.push(t + " maybe");
+        bits.push(qsTr("%n maybe", "", t));
     if (d)
-        bits.push(d + " declined");
+        bits.push(qsTr("%n declined", "", d));
     if (q)
-        bits.push(q + " no reply");
+        bits.push(qsTr("%n no reply", "", q));
     return bits.join(" · ");
 }
 

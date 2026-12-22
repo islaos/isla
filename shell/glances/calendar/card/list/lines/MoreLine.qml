@@ -21,7 +21,12 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         size: 12
         color: hover.containsMouse ? Theme.ink : Theme.inkFaint
-        text: root.line.text
+        text: {
+            const n = root.line.count ?? 0;
+            if (root.line.which === "past")
+                return qsTr("%n earlier", "", n);
+            return root.line.which === "later" ? qsTr("+%n later", "", n) : qsTr("+%n tomorrow", "", n);
+        }
     }
     MouseArea {
         id: hover

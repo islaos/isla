@@ -18,7 +18,8 @@ function rowItem(e, i, g, c) {
         kind: "row",
         event: e,
         past: past,
-        rel: ongoing ? "now" : !past && s - now <= COUNT_MIN * MINUTE ? Fmt.rel(s - now) : "",
+        // Ms to the start (0 while on) for the "in N min" note, or null.
+        lead: ongoing ? 0 : !past && s - now <= COUNT_MIN * MINUTE ? s - now : null,
         soon: Fmt.soon(e, now, SOON_MIN),
         invite: Ev.isInvite(e, c.answers),
         declined: Ev.responseOf(e, c.answers) === "declined",
@@ -35,7 +36,7 @@ function conflictsOf(e, c) {
 
 // The peek continues its row's bracket unless it is the cluster's last.
 function peekBracket(i, g) {
-    return g.length > 1 && i < g.length - 1 ? "mid" : "";
+    return g.length > 1 && i < g.length - 1 ? "mid" : ""; // i18n: not text
 }
 
 function peekItem(e, i, g, c) {
@@ -63,22 +64,23 @@ function pushGroups(out, groups, c) {
     }
 }
 
-function section(title, note) {
-    return { kind: "section", title: title, note: note };
+// The lines carry ids and counts only; their delegates put them into words.
+// `count` is -1 while loading.
+function section(day, count, date) {
+    return { kind: "section", day: day, count: count, date: date }; // i18n: not text
 }
 
-function more(text, which) {
-    return { kind: "more", text: text, which: which };
+function more(count, which) {
+    return { kind: "more", count: count, which: which }; // i18n: not text
 }
 
 // Today: ended events folded, the now line after what started, up to 5 to come.
 function pushToday(out, today, c, p) {
     const ended = today.filter(e => Ev.ms(e.end) <= c.now);
     const ahead = today.filter(e => Ev.ms(e.end) > c.now);
-    const n = today.length;
-    out.items.push(section("Today", n + (n === 1 ? " event" : " events")));
+    out.items.push(section("today", today.length));
     if (ended.length && !p.pastOpen)
-        out.items.push(more(ended.length + " earlier", "past"));
+        out.items.push(more(ended.length, "past"));
     if (p.pastOpen)
         pushGroups(out, Ev.clusters(ended, c.answers), c);
     pushAhead(out, ahead, ended.length > 0, c, p);
@@ -95,24 +97,24 @@ function pushAhead(out, ahead, hadEnded, c, p) {
     }
     pushGroups(out, first < 0 ? [] : f.shown.slice(first), c);
     if (!f.shown.length)
-        out.items.push({ kind: "note", text: "Nothing else today" });
+        out.items.push({ kind: "note", day: "today" });
     if (f.hidden > 0)
-        out.items.push(more("+" + f.hidden + " later", "later"));
+        out.items.push(more(f.hidden, "later"));
 }
 
 // Tomorrow: up to 3, the same cluster rule.
 function pushTomorrow(out, tomorrow, c, p) {
     const d = new Date(c.now);
     d.setDate(d.getDate() + 1);
-    out.items.push(section("Tomorrow", Fmt.weekday(d)));
+    out.items.push(section("tomorrow", tomorrow.length, d));
     if (!tomorrow.length) {
-        out.items.push({ kind: "note", text: "Nothing scheduled" });
+        out.items.push({ kind: "note", day: "tomorrow" });
         return;
     }
     const f = Ev.fold(Ev.clusters(tomorrow, c.answers), TOMORROW_LIMIT, p.tomorrowOpen);
     pushGroups(out, f.shown, c);
     if (f.hidden > 0)
-        out.items.push(more("+" + f.hidden + " tomorrow", "tomorrow"));
+        out.items.push(more(f.hidden, "tomorrow"));
 }
 
 // p: { today, tomorrow, now, loading, open, pastOpen, laterOpen, tomorrowOpen, answers }.
@@ -120,7 +122,7 @@ function pushTomorrow(out, tomorrow, c, p) {
 function build(p) {
     const out = { items: [], order: [] };
     if (p.loading) {
-        out.items.push(section("Today", "loading"), { kind: "skeleton" });
+        out.items.push(section("today", -1), { kind: "skeleton" });
         return out;
     }
     const today = Ev.timed(p.today), tomorrow = Ev.timed(p.tomorrow);

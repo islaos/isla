@@ -16,6 +16,7 @@
     "shell/apps/settings/sections.js",
     "shell/apps/settings/side",
     "shell/control",
+    "shell/glances/calendar",
     "shell/glances/home",
     "shell/glances/kit",
     "shell/glances/lyrics",

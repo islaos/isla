@@ -25,6 +25,13 @@
     </message>
 </context>
 <context>
+    <name>AccountMark</name>
+    <message>
+        <source>Account %1</source>
+        <translation>Conta %1</translation>
+    </message>
+</context>
+<context>
     <name>AccountsGroup</name>
     <message>
         <source>Accounts</source>
@@ -107,6 +114,39 @@
     <message>
         <source>Bluetooth did not take that name. Try a shorter one.</source>
         <translation>O Bluetooth recusou o nome. Tente um mais curto.</translation>
+    </message>
+</context>
+<context>
+    <name>AgendaFooter</name>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
+    </message>
+    <message>
+        <source>Open calendar</source>
+        <translation>Abrir agenda</translation>
+    </message>
+</context>
+<context>
+    <name>AgendaHeader</name>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
+    </message>
+    <message>
+        <source>Open calendar</source>
+        <translation>Abrir agenda</translation>
+    </message>
+    <message>
+        <source>Collapse into the bubble</source>
+        <translation>Recolher na bolha</translation>
+    </message>
+</context>
+<context>
+    <name>AgendaRow</name>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
     </message>
 </context>
 <context>
@@ -336,6 +376,20 @@
     <message>
         <source>Calculating</source>
         <translation>Calculando</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarGlance</name>
+    <message>
+        <source>Calendar</source>
+        <translation>Agenda</translation>
+    </message>
+</context>
+<context>
+    <name>CalendarMarks</name>
+    <message>
+        <source>invite</source>
+        <translation>convite</translation>
     </message>
 </context>
 <context>
@@ -798,6 +852,29 @@
     <message>
         <source>No emoji match “%1”.</source>
         <translation>Nenhum emoji corresponde a “%1”.</translation>
+    </message>
+</context>
+<context>
+    <name>EmptyDay</name>
+    <message>
+        <source>Free day</source>
+        <translation>Dia livre</translation>
+    </message>
+    <message>
+        <source>Nothing scheduled this %1.</source>
+        <translation>Nada na agenda de %1.</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message>
+        <source>Tomorrow is free too</source>
+        <translation>Amanhã também está livre</translation>
+    </message>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
     </message>
 </context>
 <context>
@@ -1761,6 +1838,30 @@
     </message>
 </context>
 <context>
+    <name>MoreLine</name>
+    <message numerus="yes">
+        <source>%n earlier</source>
+        <translation>
+            <numerusform>%n anterior</numerusform>
+            <numerusform>%n anteriores</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n later</source>
+        <translation>
+            <numerusform>+%n depois</numerusform>
+            <numerusform>+%n depois</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n tomorrow</source>
+        <translation>
+            <numerusform>+%n amanhã</numerusform>
+            <numerusform>+%n amanhã</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>MoreRow</name>
     <message>
         <source>More settings</source>
@@ -1920,6 +2021,17 @@
     <message>
         <source>Fastest server</source>
         <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
+    <name>NoteLine</name>
+    <message>
+        <source>Nothing else today</source>
+        <translation>Nada mais hoje</translation>
+    </message>
+    <message>
+        <source>Nothing scheduled</source>
+        <translation>Nada marcado</translation>
     </message>
 </context>
 <context>
@@ -2120,6 +2232,45 @@
     <message>
         <source>Connect</source>
         <translation>Conectar</translation>
+    </message>
+</context>
+<context>
+    <name>PeekActions</name>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar link</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Detalhes</translation>
+    </message>
+</context>
+<context>
+    <name>PeekConflict</name>
+    <message>
+        <source>Overlaps %1</source>
+        <translation>Conflita com %1</translation>
+    </message>
+</context>
+<context>
+    <name>PeekPeople</name>
+    <message numerus="yes">
+        <source>%n accepted</source>
+        <translation>
+            <numerusform>%n confirmado</numerusform>
+            <numerusform>%n confirmados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n no reply</source>
+        <translation>
+            <numerusform>%n sem resposta</numerusform>
+            <numerusform>%n sem resposta</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2528,6 +2679,44 @@
     </message>
 </context>
 <context>
+    <name>RowMeta</name>
+    <message>
+        <source>invite</source>
+        <translation>convite</translation>
+    </message>
+    <message>
+        <source>overlap</source>
+        <translation>conflito</translation>
+    </message>
+</context>
+<context>
+    <name>RsvpBlock</name>
+    <message>
+        <source>Read only (ICS): reply in Google Calendar</source>
+        <translation>Somente leitura (ICS): responda no Google Agenda</translation>
+    </message>
+    <message>
+        <source>Reply as %1</source>
+        <translation>Responder como %1</translation>
+    </message>
+    <message>
+        <source>Replied as %1</source>
+        <translation>Respondido como %1</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>Maybe</source>
+        <translation>Talvez</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+</context>
+<context>
     <name>RuleCard</name>
     <message>
         <source>Rule %1: %2</source>
@@ -2635,6 +2824,28 @@
     <message>
         <source>Search countries</source>
         <translation>Buscar países</translation>
+    </message>
+</context>
+<context>
+    <name>SectionLine</name>
+    <message>
+        <source>Today</source>
+        <translation>Hoje</translation>
+    </message>
+    <message>
+        <source>Tomorrow</source>
+        <translation>Amanhã</translation>
+    </message>
+    <message>
+        <source>loading</source>
+        <translation>carregando</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n event(s)</source>
+        <translation>
+            <numerusform>%n evento</numerusform>
+            <numerusform>%n eventos</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -2775,6 +2986,49 @@
     <message>
         <source>Card profiles, sample rate</source>
         <translation>Perfis das placas de som, taxa de amostragem</translation>
+    </message>
+</context>
+<context>
+    <name>StatusStrip</name>
+    <message>
+        <source>showing data from %1</source>
+        <translation>mostrando dados de %1</translation>
+    </message>
+    <message>
+        <source>this account&apos;s events are hidden</source>
+        <translation>os eventos desta conta estão ocultos</translation>
+    </message>
+    <message>
+        <source>no replying to invites or editing</source>
+        <translation>sem responder convites nem editar</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Sem conexão</translation>
+    </message>
+    <message>
+        <source>%1 needs to sign in again</source>
+        <translation>%1 precisa entrar novamente</translation>
+    </message>
+    <message>
+        <source>%1 blocked by the administrator</source>
+        <translation>%1 bloqueada pelo administrador</translation>
+    </message>
+    <message>
+        <source>%1 is read only (ICS)</source>
+        <translation>%1 é somente leitura (ICS)</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>See options</source>
+        <translation>Ver opções</translation>
     </message>
 </context>
 <context>
@@ -3149,6 +3403,54 @@
 <context>
     <name>actions</name>
     <message>
+        <source>No account connected</source>
+        <translation>Nenhuma conta conectada</translation>
+    </message>
+    <message>
+        <source>Next:</source>
+        <translation>Próximo:</translation>
+    </message>
+    <message>
+        <source>Now:</source>
+        <translation>Agora:</translation>
+    </message>
+    <message>
+        <source>nothing scheduled</source>
+        <translation>nada marcado</translation>
+    </message>
+    <message>
+        <source>Join: %1</source>
+        <translation>Entrar: %1</translation>
+    </message>
+    <message>
+        <source>Copy Meet link</source>
+        <translation>Copiar link do Meet</translation>
+    </message>
+    <message>
+        <source>Snooze reminder</source>
+        <translation>Adiar lembrete</translation>
+    </message>
+    <message>
+        <source>Open in Maps</source>
+        <translation>Abrir no Maps</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Abrir no navegador</translation>
+    </message>
+    <message>
+        <source>Connect Google account</source>
+        <translation>Conectar conta Google</translation>
+    </message>
+    <message>
+        <source>New event</source>
+        <translation>Novo evento</translation>
+    </message>
+    <message>
+        <source>Open calendar</source>
+        <translation>Abrir agenda</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -3175,6 +3477,28 @@
     <message>
         <source>Log in</source>
         <translation>Fazer login</translation>
+    </message>
+</context>
+<context>
+    <name>agenda-events</name>
+    <message>
+        <source>Syncing…</source>
+        <translation>Sincronizando…</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ahead · free after %1</source>
+        <translation>
+            <numerusform>%n pela frente · livre depois das %1</numerusform>
+            <numerusform>%n pela frente · livre depois das %1</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Free the rest of the day</source>
+        <translation>Livre pelo resto do dia</translation>
+    </message>
+    <message>
+        <source>Nothing scheduled today</source>
+        <translation>Nada marcado hoje</translation>
     </message>
 </context>
 <context>
@@ -4276,6 +4600,29 @@
     </message>
 </context>
 <context>
+    <name>fmt</name>
+    <message>
+        <source>All day</source>
+        <translation>O dia todo</translation>
+    </message>
+    <message>
+        <source>%1 to %2</source>
+        <translation>%1 às %2</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>em %1</translation>
+    </message>
+    <message>
+        <source>%1 ago</source>
+        <translation>há %1</translation>
+    </message>
+</context>
+<context>
     <name>format</name>
     <message>
         <source>%1 of %2</source>
@@ -4307,6 +4654,87 @@
     <message>
         <source>of %1, swap %2</source>
         <translation>de %1, swap %2</translation>
+    </message>
+</context>
+<context>
+    <name>glance</name>
+    <message>
+        <source>tomorrow %1 %2</source>
+        <translation>amanhã %1 %2</translation>
+    </message>
+    <message>
+        <source>tomorrow is free</source>
+        <translation>amanhã está livre</translation>
+    </message>
+    <message>
+        <source>at %1</source>
+        <translation>às %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n today</source>
+        <translation>
+            <numerusform>+%n hoje</numerusform>
+            <numerusform>+%n hoje</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>last today</source>
+        <translation>último de hoje</translation>
+    </message>
+    <message>
+        <source>all day</source>
+        <translation>o dia todo</translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n · no times</source>
+        <translation>
+            <numerusform>+%n · sem horário</numerusform>
+            <numerusform>+%n · sem horário</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>no times today</source>
+        <translation>sem horários hoje</translation>
+    </message>
+    <message>
+        <source>Free the rest of the day</source>
+        <translation>Livre pelo resto do dia</translation>
+    </message>
+    <message>
+        <source>Nothing today</source>
+        <translation>Nada hoje</translation>
+    </message>
+    <message>
+        <source>Calendar</source>
+        <translation>Agenda</translation>
+    </message>
+    <message>
+        <source>Connect account</source>
+        <translation>Conectar conta</translation>
+    </message>
+    <message>
+        <source>syncing…</source>
+        <translation>sincronizando…</translation>
+    </message>
+    <message>
+        <source>in call %1</source>
+        <translation>em chamada %1</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>ends %1</source>
+        <translation>termina %1</translation>
+    </message>
+</context>
+<context>
+    <name>locale</name>
+    <message>
+        <source>en</source>
+        <comment>locale code for day and month names</comment>
+        <translation>pt_BR</translation>
     </message>
 </context>
 <context>
@@ -4359,6 +4787,37 @@
     <message>
         <source>%1 and %2</source>
         <translation>%1 e %2</translation>
+    </message>
+</context>
+<context>
+    <name>people</name>
+    <message numerus="yes">
+        <source>%n accepted</source>
+        <translation>
+            <numerusform>%n confirmado</numerusform>
+            <numerusform>%n confirmados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n maybe</source>
+        <translation>
+            <numerusform>%n talvez</numerusform>
+            <numerusform>%n talvez</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n declined</source>
+        <translation>
+            <numerusform>%n recusado</numerusform>
+            <numerusform>%n recusados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n no reply</source>
+        <translation>
+            <numerusform>%n sem resposta</numerusform>
+            <numerusform>%n sem resposta</numerusform>
+        </translation>
     </message>
 </context>
 <context>

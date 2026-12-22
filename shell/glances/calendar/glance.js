@@ -1,6 +1,7 @@
 // What the Calendar glance and its bubble mini say at `now`: the mock's glanceModel() and bubbleMini() over the Calendar provider.
 .pragma library
 .import "widgets/fmt.js" as Fmt
+.import "../../services/i18n/fill.js" as Fill
 
 const MIN = 60000;
 
@@ -34,7 +35,7 @@ function current(cal, now) {
 
 function tomorrowLine(cal) {
     const t = timed(cal.tomorrow)[0];
-    return t ? "tomorrow " + Fmt.hm(t.start) + " " + Fmt.short(t.title) : "tomorrow is free";
+    return t ? Fill.fill(qsTr("tomorrow %1 %2"), [Fmt.hm(t.start), Fmt.short(t.title)]) : qsTr("tomorrow is free");
 }
 
 function nextModel(nx, today, now) {
@@ -42,8 +43,8 @@ function nextModel(nx, today, now) {
     const left = today.filter(e => e.start.getTime() > now && e !== nx).length;
     return {
         mode: "next", color: nx.color, title: Fmt.short(nx.title),
-        when: lead <= 3 * 3600000 ? Fmt.rel(lead) : "at " + Fmt.hm(nx.start),
-        rest: left ? "+" + left + " today" : "last today", event: nx, invite: !!nx.invite
+        when: lead <= 3 * 3600000 ? Fmt.rel(lead) : qsTr("at %1").arg(Fmt.hm(nx.start)),
+        rest: left ? qsTr("+%n today", "", left) : qsTr("last today"), event: nx, invite: !!nx.invite
     };
 }
 
@@ -51,27 +52,27 @@ function restModel(cal, now) {
     const ad = cal.today.filter(e => untimed(e) && live(e));
     if (ad.length)
         return {
-            mode: "allday", glyph: ad[0].calendarGlyph || "", glyphColor: ad[0].color, title: ad[0].title, when: "all day",
-            rest: ad.length > 1 ? "+" + (ad.length - 1) + " · no times" : "no times today", event: ad[0]
+            mode: "allday", glyph: ad[0].calendarGlyph || "", glyphColor: ad[0].color, title: ad[0].title, when: qsTr("all day"),
+            rest: ad.length > 1 ? qsTr("+%n · no times", "", ad.length - 1) : qsTr("no times today"), event: ad[0]
         };
     const had = cal.today.some(e => !untimed(e));
-    return { mode: "empty", hollow: true, title: had ? "Free the rest of the day" : "Nothing today", rest: tomorrowLine(cal) };
+    return { mode: "empty", hollow: true, title: had ? qsTr("Free the rest of the day") : qsTr("Nothing today"), rest: tomorrowLine(cal) }; // i18n: not text
 }
 
 // { mode, color, hollow, glyph, glyphColor, title, when, rest, progress, event, invite }
 function glance(cal, now) {
     if (cal.status === "signedOut")
-        return { mode: "signedOut", glyph: "account", title: "Calendar", when: "Connect account" };
+        return { mode: "signedOut", glyph: "account", title: qsTr("Calendar"), when: qsTr("Connect account") }; // i18n: not text
     if (cal.status === "loading")
-        return { mode: "loading", glyph: "sync", title: "Calendar", rest: "syncing…" };
+        return { mode: "loading", glyph: "sync", title: qsTr("Calendar"), rest: qsTr("syncing…") }; // i18n: not text
     const call = inCall(cal, now);
     if (call)
-        return { mode: "call", title: Fmt.short(call.event.title), when: "in call " + callElapsed(call, now) };
+        return { mode: "call", title: Fmt.short(call.event.title), when: qsTr("in call %1").arg(callElapsed(call, now)) }; // i18n: not text
     const cur = current(cal, now);
     if (cur)
         return {
-            mode: "meeting", color: cur.color, title: Fmt.short(cur.title), when: "now",
-            rest: "ends " + Fmt.rel(cur.end.getTime() - now),
+            mode: "meeting", color: cur.color, title: Fmt.short(cur.title), when: qsTr("now"),
+            rest: qsTr("ends %1").arg(Fmt.rel(cur.end.getTime() - now)),
             progress: (now - cur.start.getTime()) / (cur.end.getTime() - cur.start.getTime()), event: cur
         };
     const today = timed(cal.today).filter(e => e.end.getTime() > now);
@@ -87,7 +88,7 @@ function nextMeet(cal, now) {
 // The bubble mini: { glyph ("account"|"check"), dot, text, call, alert }.
 function mini(cal, now) {
     if (cal.status === "signedOut")
-        return { glyph: "account" };
+        return { glyph: "account" }; // i18n: not text
     const call = inCall(cal, now);
     if (call)
         return { call: true, text: callElapsed(call, now) };
@@ -95,13 +96,13 @@ function mini(cal, now) {
     if (meet) {
         const lead = meet.start.getTime() - now;
         if (lead <= 10 * MIN)
-            return { dot: meet.color, text: lead > 0 ? Fmt.clock(lead) : "now", alert: lead <= 2 * MIN && lead > -3 * MIN };
+            return { dot: meet.color, text: lead > 0 ? Fmt.clock(lead) : qsTr("now"), alert: lead <= 2 * MIN && lead > -3 * MIN };
     }
     const nx = timed(cal.today).find(e => e.start.getTime() > now);
     if (nx)
         return { text: Fmt.hm(nx.start) };
     const cur = current(cal, now);
     if (cur)
-        return { dot: cur.color, text: "now" };
-    return { glyph: "check" };
+        return { dot: cur.color, text: qsTr("now") };
+    return { glyph: "check" }; // i18n: not text
 }

@@ -55,7 +55,7 @@ Item {
             if (button.look === "accent")
                 return button.hovered ? Theme.mix(Theme.accent, Theme.ink, 0.08) : Theme.accent;
             if (button.look === "ghost")
-                return button.hovered ? Theme.fill : "transparent";
+                return button.hovered ? Theme.fill : "transparent"; // i18n: not text
             return button.hovered ? Theme.fillHover : Theme.fill;
         }
 

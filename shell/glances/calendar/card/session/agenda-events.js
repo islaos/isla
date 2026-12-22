@@ -69,7 +69,7 @@ function fold(groups, limit, all) {
 function bracketOf(i, g) {
     if (g.length < 2)
         return "";
-    return i === 0 ? "first" : i === g.length - 1 ? "last" : "mid";
+    return i === 0 ? "first" : i === g.length - 1 ? "last" : "mid"; // i18n: not text
 }
 
 function find(today, tomorrow, id) {
@@ -95,12 +95,12 @@ function accountEmail(today, tomorrow, accountId) {
 // The header's line: "8 ahead · free after 8 PM".
 function headline(list, now, loading, answers) {
     if (loading)
-        return "Syncing…";
+        return qsTr("Syncing…");
     const today = timed(list);
     const live = today.filter(e => ms(e.end) > now && responseOf(e, answers) !== "declined");
     if (live.length) {
         const free = new Date(Math.max.apply(null, live.map(e => ms(e.end))));
-        return live.length + " ahead · free after " + Fmt.hmShort(free);
+        return qsTr("%n ahead · free after %1", "", live.length).arg(Fmt.hmShort(free));
     }
-    return today.length ? "Free the rest of the day" : "Nothing scheduled today";
+    return today.length ? qsTr("Free the rest of the day") : qsTr("Nothing scheduled today");
 }

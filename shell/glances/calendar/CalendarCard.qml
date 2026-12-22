@@ -24,7 +24,7 @@ GlanceCard {
             return "signedOut";
         if (accountView !== "")
             return accountView;
-        return inBubble && LiveMeeting.alert ? "room" : "agenda";
+        return inBubble && LiveMeeting.alert ? "room" : "agenda"; // i18n: not text
     }
     readonly property Item item: loader.item as Item
     readonly property AgendaCard agendaCard: loader.item as AgendaCard
@@ -93,7 +93,7 @@ GlanceCard {
 
     // Lets the scene driver reach this card (ISLA_DEV=1 only).
     Loader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "card";

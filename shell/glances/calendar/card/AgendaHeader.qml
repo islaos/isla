@@ -83,13 +83,13 @@ Item {
         IconButton {
             size: "lg"
             glyph: CalGlyph.plus
-            label: "New event"
+            label: qsTr("New event")
             onClicked: Calendar.newEvent()
         }
         IconButton {
             size: "lg"
             glyph: CalGlyph.calMonth
-            label: "Open calendar"
+            label: qsTr("Open calendar")
             onClicked: Calendar.openApp()
         }
         // Grown out of a bubble the chevron shrinks it back; opened from
@@ -101,7 +101,7 @@ Item {
             dim: true
             // nf-md-chevron_left, or chevron_up
             glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
-            label: head.back ? BackLabel.of(head) : "Collapse into the bubble"
+            label: head.back ? BackLabel.of(head) : qsTr("Collapse into the bubble")
             onClicked: head.closeRequested()
         }
     }

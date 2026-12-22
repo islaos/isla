@@ -113,7 +113,7 @@ Item {
             size: "sm"
             look: "accent"
             glyph: CalGlyph.video
-            text: "Join"
+            text: qsTr("Join")
             pulse: row.event.start.getTime() > AgendaClock.now
             onClicked: Calendar.join(row.event.id)
         }

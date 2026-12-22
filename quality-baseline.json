@@ -422,7 +422,7 @@
     "shell/glances/calendar/card/EmptyDay.qml": 111,
     "shell/glances/calendar/card/StatusStrip.qml": 108,
     "shell/glances/calendar/card/list/AgendaRow.qml": 109,
-    "shell/glances/calendar/card/session/agenda-model.js": 119,
+    "shell/glances/calendar/card/session/agenda-model.js": 118,
     "shell/glances/calendar/widgets/CalButton.qml": 113,
     "shell/glances/calendar/widgets/fmt.js": 106,
     "shell/glances/call/Calls.qml": 113,

@@ -34,7 +34,7 @@ Item {
             if (button.accent)
                 return mouse.containsMouse ? Theme.mix(Theme.accent, Theme.ink, 0.08) : Theme.accent;
             if (button.bare)
-                return mouse.containsMouse ? Theme.fill : "transparent";
+                return mouse.containsMouse ? Theme.fill : "transparent"; // i18n: not text
             return mouse.containsMouse ? Theme.fillHover : Theme.fill;
         }
 

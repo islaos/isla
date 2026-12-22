@@ -31,7 +31,7 @@ Column {
             size: 12.5
             color: Theme.inkFaint
             elide: Text.ElideRight
-            text: "Read only (ICS): reply in Google Calendar"
+            text: qsTr("Read only (ICS): reply in Google Calendar")
         }
     }
     PeekLine {
@@ -47,7 +47,7 @@ Column {
             size: 12.5
             color: Theme.inkFaint
             elide: Text.ElideRight
-            text: (block.item.invite ? "Reply as " : "Replied as ") + (block.event.invitedAs || block.event.account || "")
+            text: (block.item.invite ? qsTr("Reply as %1") : qsTr("Replied as %1")).arg(block.event.invitedAs || block.event.account || "")
         }
     }
     Row {
@@ -58,17 +58,17 @@ Column {
             model: [
                 {
                     value: "accepted",
-                    label: "Yes",
+                    label: qsTr("Yes"),
                     glyph: CalGlyph.check
                 },
                 {
                     value: "tentative",
-                    label: "Maybe",
+                    label: qsTr("Maybe"),
                     glyph: CalGlyph.helpCircle
                 },
                 {
                     value: "declined",
-                    label: "No",
+                    label: qsTr("No"),
                     glyph: CalGlyph.close
                 }
             ]

@@ -10,7 +10,7 @@ import qs.pill
 import qs.services.power
 import qs.services.state
 import qs.ui
-import "../services/power/power.js" as Words
+import "../services/power/parts/countdown.js" as Words
 
 // HANDOFF "Slice 4", Countdown (concept scene `session-confirm`): card 420,
 // padding 24 20 20, sections 16 apart; the ring 72; the title 18 bold with

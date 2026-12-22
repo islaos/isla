@@ -1,5 +1,6 @@
-// The Power page's words: mode names and hints, the hold line, Keep awake's time left, a game's name and the session actions' titles.
+// The Power page's words: mode names and hints, the hold line, Keep awake's time left, and a game's name.
 .pragma library
+.import "../i18n/fill.js" as Sentence
 
 function modeName(m) {
     return m === "power-saver" ? qsTr("Power saver") : m === "performance" ? qsTr("Performance") : qsTr("Balanced");
@@ -16,10 +17,9 @@ function modeHint(m) {
 // "Held at Performance by GameMode while Steam runs." `app` "Game mode" is
 // Isla's own hold.
 function heldHint(mode, app, game) {
-    const holder = app === "Game mode" ? qsTr("Game mode") : app;
+    const holder = app === "Game mode" ? qsTr("Game mode") : app; // i18n: not text
     const line = game ? qsTr("Held at %1 by %2 while %3 runs.") : qsTr("Held at %1 by %2.");
-    const held = line.arg(mode).arg(holder);
-    return game ? held.arg(game) : held;
+    return Sentence.fill(line, [mode, holder, game]);
 }
 
 // Minutes left, whole and rounded up, of a deadline `until` at `now`.
@@ -61,24 +61,4 @@ function awakeState(minutes) {
 function gameName(exe) {
     const base = String(exe || "").substring(String(exe || "").lastIndexOf("/") + 1);
     return base ? base.charAt(0).toUpperCase() + base.slice(1) : "";
-}
-
-// The countdown's words per action.
-function action(a) {
-    switch (a) {
-    case "logout":
-        return {
-            title: "Log out",
-            text: "Your apps close and Hyprland exits."
-        };
-    case "reboot":
-        return {
-            title: "Restart",
-            text: "Your apps close and the computer starts again."
-        };
-    }
-    return {
-        title: "Shut down",
-        text: "Your apps close and the computer turns off."
-    };
 }

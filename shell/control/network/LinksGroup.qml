@@ -2,6 +2,7 @@
 import QtQuick
 import qs.control.parts
 import qs.services.core
+import "../../services/i18n/fill.js" as Sentence
 import qs.services.state
 import qs.services.vpn
 
@@ -37,7 +38,7 @@ Group {
         visible: Vpn.installed
         glyph: Vpn.on || Vpn.busy ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
         title: qsTr("VPN")
-        sub: (Vpn.state === "connecting" ? qsTr("%1, connecting") : Vpn.state === "disconnecting" ? qsTr("%1, turning off") : !Vpn.on ? qsTr("%1, off") : Vpn.country ? qsTr("%1, connected to %2") : qsTr("%1, connected")).arg(Vpn.providerName).arg(Vpn.country)
+        sub: Sentence.fill(Vpn.state === "connecting" ? qsTr("%1, connecting") : Vpn.state === "disconnecting" ? qsTr("%1, turning off") : !Vpn.on ? qsTr("%1, off") : Vpn.country ? qsTr("%1, connected to %2") : qsTr("%1, connected"), [Vpn.providerName, Vpn.country])
         trailText: qsTr("Open VPN")
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0

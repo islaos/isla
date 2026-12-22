@@ -1,6 +1,7 @@
 // The Timer glance's quick actions and menu head per timer state (gestures SPEC 4.4, mock actions.js).
 .pragma library
 .import "../parts/format.js" as Fmt
+.import "../../services/i18n/emphasis.js" as Emphasis
 
 const G = {
     timer: String.fromCodePoint(0xF13AB),
@@ -16,36 +17,36 @@ const G = {
 // `t` is the TimerService singleton.
 function head(t) {
     if (t.state === "done")
-        return { glyph: G.bell, text: t.label + " ", bold: "done" };
+        return Object.assign({ glyph: G.bell }, Emphasis.split(qsTr("%1 *done*"), [t.label]));
     if (t.state === "idle")
-        return { glyph: G.idle, text: "Timer ", bold: "stopped" };
-    const running = t.state === "running";
-    return { glyph: G.timer, text: t.label + ", ", bold: Fmt.face(t.remaining), tail: running ? " left" : " (paused)" };
+        return Object.assign({ glyph: G.idle }, Emphasis.split(qsTr("Timer *stopped*")));
+    const sentence = t.state === "running" ? qsTr("%1, *%2* left") : qsTr("%1, *%2* (paused)");
+    return Object.assign({ glyph: G.timer }, Emphasis.split(sentence, [t.label, Fmt.face(t.remaining)]));
 }
 
 function idleRows(t) {
     const start = min => () => t.start(min * 60000);
     return [
-        { label: "Start 5 min", glyph: G.play, run: start(5) },
-        { label: "10 min", glyph: G.play, run: start(10) },
-        { label: "25 min", glyph: G.play, hint: "Pomodoro", run: start(25) }
+        { label: qsTr("Start 5 min"), glyph: G.play, run: start(5) },
+        { label: qsTr("10 min"), glyph: G.play, run: start(10) },
+        { label: qsTr("25 min"), glyph: G.play, hint: qsTr("Pomodoro"), run: start(25) }
     ];
 }
 
 function doneRows(t) {
     return [
-        { label: "Stop the alarm", glyph: G.stop, run: () => t.stopAlarm() },
-        { label: "+1 min", glyph: G.plus, run: () => t.addMinute() },
-        { label: "Repeat 5 min", glyph: G.restart, run: () => t.start(5 * 60000) }
+        { label: qsTr("Stop the alarm"), glyph: G.stop, run: () => t.stopAlarm() },
+        { label: qsTr("+1 min"), glyph: G.plus, run: () => t.addMinute() },
+        { label: qsTr("Repeat 5 min"), glyph: G.restart, run: () => t.start(5 * 60000) }
     ];
 }
 
 function runningRows(t) {
     const running = t.state === "running";
     return [
-        { label: running ? "Pause" : "Resume", glyph: running ? G.pause : G.play, keep: true, run: () => t.togglePause() },
-        { label: "+1 min", glyph: G.plus, keep: true, run: () => t.addMinute() },
-        { label: "Reset", glyph: G.restart, hint: Fmt.face(t.duration), run: () => t.reset() }
+        { label: running ? qsTr("Pause") : qsTr("Resume"), glyph: running ? G.pause : G.play, keep: true, run: () => t.togglePause() },
+        { label: qsTr("+1 min"), glyph: G.plus, keep: true, run: () => t.addMinute() },
+        { label: qsTr("Reset"), glyph: G.restart, hint: Fmt.face(t.duration), run: () => t.reset() }
     ];
 }
 

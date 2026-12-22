@@ -8,8 +8,8 @@ import "actions.js" as Actions
 // (at the front of the carousel and the rest target); the idle return never fires on it while it counts or rings
 // (SPEC 3.1).
 GlanceDef {
-    name: "timer"
-    label: "Timer"
+    name: "timer" // i18n: not text
+    label: qsTr("Timer")
     glyph: String.fromCodePoint(0xF13AB)
     busyGuard: TimerService.state === "running" || TimerService.state === "done"
     liveRank: TimerService.state === "running" || TimerService.state === "paused" ? 10 : 0

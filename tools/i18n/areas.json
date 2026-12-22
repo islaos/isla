@@ -24,6 +24,7 @@
     "shell/glances/meeting",
     "shell/glances/parts",
     "shell/glances/system",
+    "shell/glances/timer",
     "shell/glances/vpn",
     "shell/glances/weather",
     "shell/guide",

@@ -8,8 +8,8 @@ import "actions.js" as Actions
 // TimerService.finished when the Timer glance is not on screen, and drops
 // it once the timer leaves "done". Never bubbled, never in edit mode.
 GlanceDef {
-    name: "timerdone"
-    label: "Timer"
+    name: "timerdone" // i18n: not text
+    label: qsTr("Timer")
     glyph: String.fromCodePoint(0xF009E)
     bubbleable: false
     hideable: false

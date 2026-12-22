@@ -18,15 +18,15 @@ CardBody {
     property int tab: 0
     readonly property string timerState: TimerService.state
     readonly property var subs: ({
-            idle: TimerService.label + ", pick a time",
-            done: "the alarm is ringing",
-            stopwatch: TimerService.swRunning ? "stopwatch running" : "stopwatch stopped",
+            idle: qsTr("%1, pick a time").arg(TimerService.label),
+            done: qsTr("the alarm is ringing"),
+            stopwatch: TimerService.swRunning ? qsTr("stopwatch running") : qsTr("stopwatch stopped"),
             alarm: alarmLine()
         })
 
     function alarmLine() {
         const on = TimerService.alarms.filter(a => a.on).length;
-        return on ? on + (on > 1 ? " alarms on" : " alarm on") : "no alarms on";
+        return on ? qsTr("%n alarm(s) on", "", on) : qsTr("no alarms on");
     }
 
     function sub() {
@@ -43,7 +43,7 @@ CardBody {
 
         CardHead {
             glyph: String.fromCodePoint(0xF13AB)
-            title: "Timer"
+            title: qsTr("Timer")
             sub: card.sub()
             back: card.fromPanel
             onFold: card.closeRequested()
@@ -66,7 +66,7 @@ CardBody {
                 spacing: 2
 
                 Repeater {
-                    model: ["Timer", "Stopwatch", "Alarm"]
+                    model: [qsTr("Timer"), qsTr("Stopwatch"), qsTr("Alarm")]
 
                     Rectangle {
                         id: tabItem

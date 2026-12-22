@@ -20,15 +20,15 @@ Singleton {
 
     property string state: "idle"
     property string mode: "timer"
-    property string label: "Timer"
+    // Kept as a function, so the default names follow the interface's language.
+    property var naming: () => qsTr("Timer")
+    readonly property string label: naming()
     property real duration: 5 * 60 * 1000
     property real remaining: duration
     property var doneAt: null
     readonly property real swElapsed: sw.elapsed
     readonly property bool swRunning: sw.running
     property alias alarms: al.list
-
-    readonly property bool active: state === "running" || state === "done"
 
     // Wall clock ends, so a busy event loop never slows the count.
     property real _endsAt: 0
@@ -38,7 +38,7 @@ Singleton {
     // Starts a countdown of `ms`; `label` keeps the last one when omitted.
     function start(ms, label) {
         if (label !== undefined && label !== "")
-            root.label = label;
+            root.naming = () => label;
         mode = "timer";
         duration = Math.max(1000, ms);
         remaining = duration;
@@ -147,7 +147,7 @@ Singleton {
         id: al
 
         onDue: {
-            root.label = "Alarm";
+            root.naming = () => qsTr("Alarm");
             root.duration = 60000;
             root.ring("alarm");
         }

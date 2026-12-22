@@ -49,14 +49,14 @@ Item {
 
                     required property int modelData
 
-                    text: preset.modelData + " min"
+                    text: qsTr("%1 min").arg(preset.modelData)
                     chosen: body.minutes === preset.modelData
                     onClicked: body.minutes = preset.modelData
                 }
             }
             Chip {
                 glyph: String.fromCodePoint(0xF051F)
-                text: "Pomodoro"
+                text: qsTr("Pomodoro")
                 onClicked: body.minutes = 25
             }
         }
@@ -65,7 +65,7 @@ Item {
             size: "lg"
             accent: true
             glyph: Theme.glyph.play
-            text: "Start"
+            text: qsTr("Start")
             onClicked: TimerService.start(body.minutes * 60000)
         }
     }

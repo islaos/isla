@@ -35,7 +35,7 @@ Item {
                 size: "lg"
                 accent: true
                 glyph: TimerService.swRunning ? Theme.glyph.pause : Theme.glyph.play
-                text: TimerService.swRunning ? "Pause" : TimerService.swElapsed > 0 ? "Resume" : "Start"
+                text: TimerService.swRunning ? qsTr("Pause") : TimerService.swElapsed > 0 ? qsTr("Resume") : qsTr("Start")
                 onClicked: TimerService.swToggle()
             }
             PillButton {
@@ -43,7 +43,7 @@ Item {
 
                 size: "lg"
                 glyph: String.fromCodePoint(0xF0709)
-                text: "Reset"
+                text: qsTr("Reset")
                 onClicked: TimerService.swReset()
             }
         }

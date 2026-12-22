@@ -8,5 +8,5 @@ function of(item) {
     for (let p = item; p; p = p.parent)
         if (typeof p.backLabel === "string" && p.fromPanel !== undefined)
             return p.backLabel;
-    return "Back to panel";
+    return qsTr("Back to panel");
 }

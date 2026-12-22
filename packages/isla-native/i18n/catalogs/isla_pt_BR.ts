@@ -339,6 +339,13 @@
     </message>
 </context>
 <context>
+    <name>CardHead</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>CardRow</name>
     <message>
         <source>%1 profiles</source>
@@ -490,6 +497,19 @@
     <message>
         <source>Delete</source>
         <translation>Excluir</translation>
+    </message>
+</context>
+<context>
+    <name>Clock</name>
+    <message>
+        <source>dddd, MMMM d</source>
+        <extracomment>A date format: weekday, month, day.</extracomment>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
+    <message>
+        <source>ddd, MMM d</source>
+        <extracomment>A short date format: weekday, month, day.</extracomment>
+        <translation>ddd, d &apos;de&apos; MMM</translation>
     </message>
 </context>
 <context>
@@ -839,6 +859,13 @@
     <message>
         <source>Power settings</source>
         <translation>Ajustes de energia</translation>
+    </message>
+</context>
+<context>
+    <name>GlanceCard</name>
+    <message>
+        <source>Back to panel</source>
+        <translation>Voltar ao painel</translation>
     </message>
 </context>
 <context>
@@ -2601,6 +2628,71 @@
     </message>
 </context>
 <context>
+    <name>WeatherCard</name>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>há %1 h</translation>
+    </message>
+    <message>
+        <source>low %1°, high %2°</source>
+        <translation>mín. %1°, máx. %2°</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>No rain in the next few hours</source>
+        <translation>Sem chuva nas próximas horas</translation>
+    </message>
+    <message>
+        <source>Rain at %1, take an umbrella</source>
+        <translation>Chuva às %1, leve guarda-chuva</translation>
+    </message>
+</context>
+<context>
+    <name>WeatherGlance</name>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>%1 h ago</source>
+        <translation>há %1 h</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <source>Open forecast</source>
+        <translation>Abrir previsão</translation>
+    </message>
+</context>
+<context>
+    <name>WeatherState</name>
+    <message>
+        <source>rain at %1</source>
+        <translation>chuva às %1</translation>
+    </message>
+</context>
+<context>
     <name>WifiGroup</name>
     <message>
         <source>Wi-Fi</source>
@@ -2793,6 +2885,13 @@
     <message>
         <source>onboard audio</source>
         <translation>áudio integrado</translation>
+    </message>
+</context>
+<context>
+    <name>back-label</name>
+    <message>
+        <source>Back to panel</source>
+        <translation>Voltar ao painel</translation>
     </message>
 </context>
 <context>
@@ -4258,6 +4357,45 @@
     <message>
         <source>Could not connect to %1.</source>
         <translation>Não foi possível conectar a %1.</translation>
+    </message>
+</context>
+<context>
+    <name>wmo-codes</name>
+    <message>
+        <source>Clear</source>
+        <translation>Céu limpo</translation>
+    </message>
+    <message>
+        <source>Mostly clear</source>
+        <translation>Quase limpo</translation>
+    </message>
+    <message>
+        <source>Partly cloudy</source>
+        <translation>Parcialmente nublado</translation>
+    </message>
+    <message>
+        <source>Overcast</source>
+        <translation>Nublado</translation>
+    </message>
+    <message>
+        <source>Fog</source>
+        <translation>Neblina</translation>
+    </message>
+    <message>
+        <source>Drizzle</source>
+        <translation>Garoa</translation>
+    </message>
+    <message>
+        <source>Rain</source>
+        <translation>Chuva</translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation>Neve</translation>
+    </message>
+    <message>
+        <source>Thunderstorm</source>
+        <translation>Tempestade</translation>
     </message>
 </context>
 </TS>

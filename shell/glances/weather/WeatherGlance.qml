@@ -5,8 +5,8 @@ import qs.services.system
 
 // Shown once Open-Meteo answered (Weather.ready).
 GlanceDef {
-    name: "weather"
-    label: "Weather"
+    name: "weather" // i18n: not text
+    label: qsTr("Weather")
     glyph: String.fromCodePoint(0xF0590)
     available: Weather.ready
     row: Component {
@@ -23,8 +23,8 @@ GlanceDef {
     function updatedLine() {
         const min = Math.floor((Date.now() - Weather.updatedAt) / 60000);
         if (Weather.updatedAt <= 0 || min < 1)
-            return "now";
-        return min < 60 ? min + " min ago" : Math.floor(min / 60) + " h ago";
+            return qsTr("now");
+        return min < 60 ? qsTr("%1 min ago").arg(min) : qsTr("%1 h ago").arg(Math.floor(min / 60));
     }
 
     function menuHead(entry) {
@@ -33,8 +33,8 @@ GlanceDef {
 
     function actions(entry) {
         return [
-            { label: "Refresh", glyph: String.fromCodePoint(0xF0450), hint: updatedLine(), run: () => Weather.refresh() },
-            { label: "Open forecast", glyph: String.fromCodePoint(0xF03CC), run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e) }
+            { label: qsTr("Refresh"), glyph: String.fromCodePoint(0xF0450), hint: updatedLine(), run: () => Weather.refresh() },
+            { label: qsTr("Open forecast"), glyph: String.fromCodePoint(0xF03CC), run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e) }
         ];
     }
 }

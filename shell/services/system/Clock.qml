@@ -4,6 +4,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import qs.services.i18n
 
 // `offset` (ms) moves the island's time: 0 in normal runs; the dev IPC
 // (`isladevclock`, ISLA_DEV=1) sets it so the calendar's scenes play at
@@ -24,10 +25,12 @@ Singleton {
     // The current minute of the moved time, in ms since the epoch.
     property real minute: 0
     readonly property date now: new Date(minute)
-    readonly property string time: Qt.formatTime(now, "HH:mm")
-    readonly property string date: Qt.locale().toString(now, "dddd, MMMM d")
+    readonly property string time: Qt.formatTime(now, "HH:mm") // i18n: not text
+    //: A date format: weekday, month, day.
+    readonly property string date: I18n.locale.toString(now, qsTr("dddd, MMMM d"))
     // Today, short ("Tue, Oct 27" in English): the expanded pill's date.
-    readonly property string shortDate: Qt.locale().toString(now, "ddd, MMM d")
+    //: A short date format: weekday, month, day.
+    readonly property string shortDate: I18n.locale.toString(now, qsTr("ddd, MMM d"))
 
     // The current time in ms, to the millisecond, offset included.
     function ms(): real {

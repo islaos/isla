@@ -17,6 +17,8 @@ source "$lib_dir/host.sh"
 source "$lib_dir/copy.sh"
 # shellcheck source=lib/compositor.sh
 source "$lib_dir/compositor.sh"
+# shellcheck source=lib/start/session-bus.sh
+source "$lib_dir/start/session-bus.sh"
 # shellcheck source=lib/input.sh
 source "$lib_dir/input.sh"
 # shellcheck source=lib/start/start-args.sh

@@ -1,5 +1,5 @@
-# isla-sandbox compositor: its config, the private session bus, and the
-# headless Hyprland with its two virtual monitors.
+# isla-sandbox compositor: its config and the headless Hyprland with its two
+# virtual monitors.
 # sandbox and prog are globals of isla-sandbox.sh and common.sh.
 # shellcheck shell=bash disable=SC2154
 
@@ -8,6 +8,8 @@ write_hyprland_lua() {
 -- isla-sandbox compositor: two headless monitors laid out like the desk.
 hl.monitor({ output = "DP-2", mode = "2560x1440@60", position = "0x0", scale = 1 })
 hl.monitor({ output = "DP-4", mode = "1920x1080@60", position = "2560x0", scale = 1 })
+-- A CI runner's vkms card has a connected connector; only the two above count.
+hl.monitor({ output = "Virtual-1", disabled = true })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 hl.on("hyprland.start", function()
   hl.exec_cmd("hyprctl setcursor Adwaita 24")
@@ -68,12 +70,6 @@ hl.bind("SUPER + grave", hl.dsp.event("isla-overview toggle"))
 hl.bind("SUPER + code:61", hl.dsp.event("isla-guide toggle"))
 hl.bind("SUPER + code:97", hl.dsp.event("isla-guide toggle"))
 EOF
-}
-
-# Private session bus; services it activates inherit the sandbox env.
-start_session_bus() {
-  in_sandbox setsid dbus-daemon --session --address="unix:path=$sandbox/r/bus" --nofork --nopidfile \
-    >"$sandbox/dbus.log" 2>&1 </dev/null &
 }
 
 # Headless Hyprland: DRM on a monitorless card only for buffers, a no-op

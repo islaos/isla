@@ -78,11 +78,11 @@ async function main() {
   const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--config"]);
   const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
   const only = opts.get("--only");
+  // An attached sandbox keeps its own HOME, whose folder names would end up in the goldens.
+  if (flags.has("--update") && process.env.ISLA_SANDBOX) throw new Error("--update cannot attach to ISLA_SANDBOX; unset it");
   const o = { update: flags.has("--update"), out: mkdtempSync(join(tmpdir(), "isla-ui-")), mock: {},
     baseline: readJson(MOCK_FILE, {}) };
   const sb = await Sandbox.start(config);
-  const stop = () => sb.stop();
-  process.on("SIGINT", () => (stop(), process.exit(130)));
   const results = [];
   let done = false;
   try {
@@ -94,7 +94,7 @@ async function main() {
     done = true;
   } finally {
     if (!done || results.some((r) => r.problems.length)) dumpLogs(sb.dir);
-    stop();
+    sb.stop();
   }
   if (o.update && !only) writeJson(MOCK_FILE, { ...o.mock });
   for (const r of results) console.log(`${r.problems.length ? "FAIL" : "ok  "} ${r.name}: ${r.line}`);

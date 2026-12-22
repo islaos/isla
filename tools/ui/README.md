@@ -13,7 +13,7 @@ Headless regression checks that keep the shell and the apps matching the mock
 Flags: `--update` rewrites goldens (and the mock distances), `--only NAME`,
 `--states`, `--flows`, `--config DIR`; `storybook-check` also takes `--dist`,
 `--jobs` (default 2), `--smoke` and `--shots`. Set `ISLA_SANDBOX` to attach to a
-running sandbox instead of booting one.
+running sandbox instead of booting one (not with `--update`: it has its own HOME).
 
 Flows covered: Esc closes one layer at a time; Super tap opens the launcher;
 Super+I, Super+C and Super+V open the hub, control center and clipboard;

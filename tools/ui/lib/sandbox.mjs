@@ -6,6 +6,16 @@ import { run, until } from "./run.mjs";
 
 const BIN = process.env.ISLA_SANDBOX_BIN || "isla-sandbox";
 
+// Sandboxes this run booted and has not stopped: Ctrl-C takes them down with their homes.
+// Registered on import, so a signal during the blocking `start` is held until they are listed.
+const live = new Set();
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    for (const sb of live) sb.stop();
+    process.exit(130);
+  });
+}
+
 // The goldens are English whatever the host speaks, and Isla.I18n alone joins the import
 // path (ISLA_I18N_QML, set by the ui-check app): the other native modules would change them.
 function languageEnv() {
@@ -20,8 +30,13 @@ function launch(config, flags) {
   const args = ["start", config, ...flags, ...languageEnv(), ...hostFreeEnv(home)];
   const r = run(BIN, args, { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
   const dir = /ISLA_SANDBOX=[\x22\x27]?([^\x22\x27\s]+)/.exec(r.out)?.[1];
-  if (!dir) throw new Error(`sandbox did not start: ${r.err || r.out}`);
-  return new Sandbox(dir, true, home);
+  if (!dir) {
+    rmSync(home, { recursive: true, force: true });
+    throw new Error(`sandbox did not start: ${r.err || r.out}`);
+  }
+  const sb = new Sandbox(dir, true, home);
+  live.add(sb);
+  return sb;
 }
 
 export class Sandbox {
@@ -34,7 +49,13 @@ export class Sandbox {
   /** Starts a sandbox on `config` with `flags` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
   static async start(config, flags = []) {
     const attached = process.env.ISLA_SANDBOX;
-    return (attached ? new Sandbox(attached, false) : launch(config, flags)).ready();
+    const sb = attached ? new Sandbox(attached, false) : launch(config, flags);
+    try {
+      return await sb.ready();
+    } catch (e) {
+      sb.stop();
+      throw e;
+    }
   }
 
   async ready() {
@@ -73,6 +94,7 @@ export class Sandbox {
 
   /** Stops a sandbox this run started; an attached one is left alone. */
   stop() {
+    live.delete(this);
     if (this.owned) this.sb("stop");
     if (this.home) rmSync(this.home, { recursive: true, force: true });
   }

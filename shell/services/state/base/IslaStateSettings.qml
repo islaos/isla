@@ -64,6 +64,7 @@ Singleton {
     // Appearance: "auto", "light" or "dark", and the theme of each mode
     // (Theme resolves them; set through setIslandPref).
     readonly property string appearance: saved.appearance
+    readonly property string language: saved.language
     readonly property string lightTheme: saved.lightTheme
     readonly property string darkTheme: saved.darkTheme
     // The island's interface size, its text size on top, and the

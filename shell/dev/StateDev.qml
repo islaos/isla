@@ -40,6 +40,7 @@ Scope {
             glanceOrder: ["home", "calendar", "timer", "media", "lyrics", "weather", "vpn"],
             glancePill: ["calendar", "timer", "media", "lyrics", "weather"],
             reducedMotion: false,
+            language: "system",
             // The mock's sizes (notifications included, which ship at 1.2),
             // so scene shots compare with it.
             uiScale: 1,

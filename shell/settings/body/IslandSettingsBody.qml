@@ -28,6 +28,10 @@ Column {
         shown: body.shown
         delay: 160
     }
+    LanguageGroup {
+        shown: body.shown
+        delay: 180
+    }
     GroupNote {
         text: "Appearance, light and dark themes moved to their own page under Look."
     }

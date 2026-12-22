@@ -218,7 +218,7 @@ a new one comes later and promises no date.
 
 `nix run .#quality` runs every gate; CI (`.github/workflows/ci.yml`) runs
 it, a `nix fmt` check, `nix flake check` (every test and the coverage
-floors) and the UI flows; `docs/quality.md` has the levels and how to run
+floors) and the UI flows; `docs/quality/README.md` has the levels and how to run
 each. The pre-commit hook runs nixfmt and `quality --fast` (everything but
 qmllint and clippy). The checker in `scripts/quality` is shared with other
 repos; only `.quality.toml` differs.

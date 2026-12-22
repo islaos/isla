@@ -1,5 +1,7 @@
 # Quality gates and tests
 
+The gates, the ratchet, the test levels and the coverage floors.
+
 CI (`.github/workflows/ci.yml`) runs on every pull request and on `main`.
 Require one check, `ci-ok`: it succeeds only when every job did. The jobs
 are `title`, `check` and `e2e`. Pull requests from forks run on GitHub's

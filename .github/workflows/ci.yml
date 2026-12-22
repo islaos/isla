@@ -3,7 +3,7 @@ name: ci
 # Every pull request runs every job: no path filters, so `ci-ok`, the one
 # check to require, always reports. Each job is a cold microVM on the owner's
 # VMX runner, one at a time, hence few jobs, cheap failures first.
-# docs/quality.md says what each gate is.
+# docs/quality/README.md says what each gate is.
 on:
   pull_request:
   push:
@@ -92,7 +92,7 @@ jobs:
         run: tools/ci/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
 
       # The behaviour flows only: the shell's goldens carry the maintainer's
-      # theme and GPU, so they stay a local check (docs/quality.md).
+      # theme and GPU, so they stay a local check (docs/quality/README.md).
       - name: Shell flows
         run: nix run .#ci-ui-check -- --flows
 

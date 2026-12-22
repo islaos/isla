@@ -44,7 +44,7 @@ let
         ++ inputs;
       }
     );
-    meta.description = "CI's run of the UI checks, see docs/quality.md";
+    meta.description = "CI's run of the UI checks, see docs/quality/README.md";
   };
 in
 {

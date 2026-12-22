@@ -48,7 +48,7 @@
     "shell/apps/mail/view/kit/KeyHint.qml": 15,
     "shell/apps/mail/view/kit/PillButton.qml": 26,
     "shell/apps/mail/view/list/SearchField.qml": 13,
-    "shell/apps/settings/pages/features/FeatureSearch.qml": 35,
+    "shell/apps/settings/pages/features/FeatureSearch.qml": 24,
     "shell/apps/settings/pages/location/CityField.qml": 17,
     "shell/apps/settings/pages/mail/RuleField.qml": 12,
     "shell/apps/settings/parts/SettingsField.qml": 29,

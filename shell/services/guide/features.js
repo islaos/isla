@@ -5,13 +5,13 @@
 // The areas in reading order, and the map's four columns of them
 // (balanced so the tallest column fits a 1080 p monitor at 100%).
 const AREAS = [
-    { id: "apps", title: "Apps" },
-    { id: "launcher", title: "Launcher" },
-    { id: "screen", title: "Screen" },
-    { id: "desktop", title: "Desktop" },
-    { id: "system", title: "System" },
-    { id: "session", title: "Session" },
-    { id: "island", title: "Island" }
+    { id: "apps", title: QT_TR_NOOP("Apps") },
+    { id: "launcher", title: QT_TR_NOOP("Launcher") },
+    { id: "screen", title: QT_TR_NOOP("Screen") },
+    { id: "desktop", title: QT_TR_NOOP("Desktop") },
+    { id: "system", title: QT_TR_NOOP("System") },
+    { id: "session", title: QT_TR_NOOP("Session") },
+    { id: "island", title: QT_TR_NOOP("Island") }
 ];
 const COLUMNS = [["apps", "launcher", "session"], ["screen", "desktop"], ["system"], ["island"]];
 
@@ -37,7 +37,13 @@ function all() {
 }
 
 function areas() {
-    return AREAS;
+    return AREAS.map(a => ({ id: a.id, title: qsTr(a.title) }));
+}
+
+// A feature's name, line, words or hint in the chosen language; the
+// registry keeps the English.
+function text(source) {
+    return source ? qsTranslate("feature-list", source) : "";
 }
 
 function columns() {
@@ -53,14 +59,14 @@ function newest() {
     return FEATURES.reduce((top, e) => e.added > top ? e.added : top, "");
 }
 
-const MODS = { SUPER: "Super", CTRL: "Ctrl", ALT: "Alt", SHIFT: "Shift" };
-const NAMES = { grave: "`", comma: ",", "code:61": "/", "code:97": "/", bracketleft: "[", bracketright: "]", equal: "=", minus: "-", BackSpace: "Backspace", Super_L: "", down: "Down", up: "Up", home: "Home" };
+const MODS = { SUPER: "Super", CTRL: "Ctrl", ALT: "Alt", SHIFT: "Shift" }; // i18n: not text
+const NAMES = { grave: "`", comma: ",", "code:61": "/", "code:97": "/", bracketleft: "[", bracketright: "]", equal: "=", minus: "-", BackSpace: "Backspace", Super_L: "", down: "Down", up: "Up", home: "Home" }; // i18n: not text
 
 // A bind's keys as keycap words: "SUPER SHIFT, D" is ["Super", "Shift",
 // "D"]; a tap of Super alone is ["Super"].
 function caps(bind) {
-    const [mods, key] = bind.split(",").map(s => s.trim());
-    const out = mods.split(" ").filter(m => m !== "").map(m => MODS[m] ?? m);
+    const [mods, key] = bind.split(",").map(s => s.trim()); // i18n: not text
+    const out = mods.split(" ").filter(m => m !== "").map(m => MODS[m] ?? m); // i18n: not text
     const name = key in NAMES ? NAMES[key] : key.length === 1 ? key.toUpperCase() : key;
     return name === "" ? out : out.concat([name]);
 }
@@ -75,12 +81,14 @@ function keycaps(entry) {
 
 // "Super+Shift+D", for a line or a tooltip; "" without a bind.
 function keyText(entry) {
-    return entry.keys.length > 0 && !entry.hint ? caps(entry.keys[0]).join("+") : "";
+    return entry.keys.length > 0 && !entry.hint ? caps(entry.keys[0]).join("+") : ""; // i18n: not text
 }
 
-// Whether `entry` holds every word of `query` in its name, line or words.
+// Whether `entry` holds every word of `query` in its name, line or words,
+// in English or in the chosen language.
 function matches(entry, query) {
-    const terms = String(query ?? "").toLowerCase().split(/\s+/).filter(t => t !== "");
-    const hay = (entry.name + " " + entry.line + " " + entry.words).toLowerCase();
+    const terms = String(query ?? "").toLowerCase().split(/\s+/).filter(t => t !== ""); // i18n: not text
+    const source = [entry.name, entry.line, entry.words];
+    const hay = source.concat(source.map(text)).join(" ").toLowerCase(); // i18n: not text
     return terms.every(t => hay.includes(t));
 }

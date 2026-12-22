@@ -20,6 +20,9 @@ function reader(root, overrides) {
     return rel => overrides[rel] ?? readFileSync(join(root, rel), "utf8");
 }
 
+// Qt's translation globals, answering with the English source.
+const QT = { QT_TR_NOOP: s => s, qsTr: s => s, qsTranslate: (context, s) => s };
+
 // A `.pragma library` file's top-level functions, as an object; its own
 // `.import "x.js" as Name` lines load `x.js` beside it the same way.
 function loadLibrary(source, dir, read, tail) {
@@ -31,7 +34,8 @@ function loadLibrary(source, dir, read, tail) {
     });
     const exported = [...body.matchAll(/^function (\w+)/gm)].map(m => m[1]);
     const ret = tail ?? `return { ${exported.join(", ")} };`;
-    return new Function(...libs.map(l => l[0]), `${body}\n${ret}`)(...libs.map(l => l[1]));
+    const names = Object.keys(QT).concat(libs.map(l => l[0]));
+    return new Function(...names, `${body}\n${ret}`)(...Object.values(QT), ...libs.map(l => l[1]));
 }
 
 // The registry, loaded as QML loads a `.pragma library` file; `read` maps a

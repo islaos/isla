@@ -23,19 +23,28 @@ function reader(root, overrides) {
 // Qt's translation globals, answering with the English source.
 const QT = { QT_TR_NOOP: s => s, qsTr: s => s, qsTranslate: (context, s) => s };
 
+// A `.import "x.js" as Name` line.
+const IMPORT = /^\.import "([^"]+)" as (\w+)\s*$/gm;
+
 // A `.pragma library` file's top-level functions, as an object; its own
 // `.import "x.js" as Name` lines load `x.js` beside it the same way.
 function loadLibrary(source, dir, read, tail) {
-    const libs = [];
-    const body = source.replace(".pragma library", "").replace(/^\.import "([^"]+)" as (\w+)\s*$/gm, (_, file, name) => {
-        const path = posix.join(dir, file);
-        libs.push([name, loadLibrary(read(path), posix.dirname(path), read)]);
-        return "";
-    });
+    const { body, libs } = imports(source.replace(".pragma library", ""), dir, read);
     const exported = [...body.matchAll(/^function (\w+)/gm)].map(m => m[1]);
     const ret = tail ?? `return { ${exported.join(", ")} };`;
     const names = Object.keys(QT).concat(libs.map(l => l[0]));
     return new Function(...names, `${body}\n${ret}`)(...Object.values(QT), ...libs.map(l => l[1]));
+}
+
+// `source` without its `.import` lines, and the libraries they name, loaded.
+function imports(source, dir, read) {
+    const libs = [];
+    const body = source.replace(IMPORT, (_, file, name) => {
+        const path = posix.join(dir, file);
+        libs.push([name, loadLibrary(read(path), posix.dirname(path), read)]);
+        return "";
+    });
+    return { body, libs };
 }
 
 // The registry, loaded as QML loads a `.pragma library` file; `read` maps a

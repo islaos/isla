@@ -16,7 +16,7 @@ import qs.services.core
 Singleton {
     id: root
 
-    readonly property string command: (Quickshell.env("ISLA_SWITCH_COMMAND") ?? "").trim()
+    readonly property string command: (Quickshell.env("ISLA_SWITCH_COMMAND") ?? "").trim() // i18n: not text
     readonly property bool available: command !== ""
     readonly property string script: Qt.resolvedUrl("switch.sh").toString().replace(/^file:\/\//, "")
     // "idle", "starting", "running" or "stopping".
@@ -42,7 +42,7 @@ Singleton {
     function attach() {
         if (!available)
             return;
-        cmd.run("bash \"$1\" status", [script], (code, out) => {
+        cmd.run("bash \"$1\" status", [script], (code, out) => { // i18n: not text
             const s = parse(out);
             if (!s || phase !== "idle")
                 return;
@@ -69,7 +69,7 @@ Singleton {
         if (!available || phase !== "idle")
             return false;
         phase = "starting";
-        cmd.run("bash \"$1\" start \"$2\"", [script, command], (code, out) => {
+        cmd.run("bash \"$1\" start \"$2\"", [script, command], (code, out) => { // i18n: not text
             const s = parse(out);
             if (code === 0 && s && s.state === "running") {
                 follow(s, false);
@@ -92,7 +92,7 @@ Singleton {
         if (phase !== "running")
             return;
         phase = "stopping";
-        cmd.run("bash \"$1\" stop >/dev/null", [script], () => {});
+        cmd.run("bash \"$1\" stop >/dev/null", [script], () => {}); // i18n: not text
     }
 
     function follow(s, resumed) {
@@ -123,7 +123,7 @@ Singleton {
             ended: s.ended,
             error: ""
         });
-        cmd.run("bash \"$1\" seen", [script], () => {});
+        cmd.run("bash \"$1\" seen", [script], () => {}); // i18n: not text
     }
 
     function parse(text) {

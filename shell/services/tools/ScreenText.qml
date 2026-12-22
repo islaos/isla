@@ -21,7 +21,7 @@ import "text.js" as Ocr
 Singleton {
     id: root
 
-    readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-ocr"
+    readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-ocr" // i18n: not text
     readonly property string script: Qt.resolvedUrl("ocr.sh").toString().replace(/^file:\/\//, "")
     property int code: -1
     property string file: ""

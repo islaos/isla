@@ -64,7 +64,7 @@ TailscaleState {
         IslaSystem.request("tailscaleProbe", {}, (ok, result) => {
             if (!ok) {
                 if (result === "unknown")
-                    console.warn("isla-system has no Tailscale client");
+                    console.warn("isla-system has no Tailscale client"); // i18n: not text
                 root.present = false;
                 return;
             }

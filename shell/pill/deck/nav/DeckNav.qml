@@ -73,7 +73,7 @@ Item {
         const local = deck.localMove;
         deck.localMove = false;
         deck.index = i;
-        deck.say(deck.labelOf(deck.current) + ", " + (deck.index + 1) + " of " + deck.entries.length);
+        deck.say(qsTr("%1, %2 of %3").arg(deck.labelOf(deck.current)).arg(deck.index + 1).arg(deck.entries.length));
         deck.changed(deck.current, from);
         if (!local && IslaState.sync === "sync")
             Decks.all.filter(other => other !== deck).forEach(other => other.follow(deck.currentKey));

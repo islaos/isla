@@ -17,7 +17,7 @@ QtObject {
     function begin(kind, audio) {
         if (kind === "region") {
             rec.phase = "picking";
-            queue.run("bash \"$1\" pick", [rec.script], (code, out) => {
+            queue.run("bash \"$1\" pick", [rec.script], (code, out) => { // i18n: not text
                 ToolRun.finish();
                 const parts = out.trim().split(" ");
                 if (code === 0 && parts[0])
@@ -27,7 +27,7 @@ QtObject {
             });
             return;
         }
-        queue.run("bash \"$1\" focused", [rec.script], (code, out) => {
+        queue.run("bash \"$1\" focused", [rec.script], (code, out) => { // i18n: not text
             ToolRun.finish();
             const name = out.trim();
             if (name)
@@ -41,7 +41,7 @@ QtObject {
     function launch(target, monitor, audio) {
         rec.phase = "starting";
         const folder = Folders.path("record", IslaState.saved.recordFolder, n => Quickshell.env(n));
-        queue.run("bash \"$1\" start \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", [rec.script, target, monitor, audio, IslaState.saved.recordPointer ? "yes" : "no", folder], (code, out) => {
+        queue.run("bash \"$1\" start \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", [rec.script, target, monitor, audio, IslaState.saved.recordPointer ? "yes" : "no", folder], (code, out) => { // i18n: not text
             const s = State.parse(out);
             if (code === 0 && s && s.state === "recording") {
                 rec.follow(s);

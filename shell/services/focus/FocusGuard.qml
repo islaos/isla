@@ -27,7 +27,7 @@ Singleton {
     function close(address) {
         const bare = String(address).replace(/^0x/, "");
         if (/^[0-9a-f]+$/i.test(bare))
-            Hyprland.dispatch('hl.dsp.window.close({ window = "address:0x' + bare + '" })');
+            Hyprland.dispatch('hl.dsp.window.close({ window = "address:0x' + bare + '" })'); // i18n: not text
     }
 
     // A window opened: closed when its class is blocked.

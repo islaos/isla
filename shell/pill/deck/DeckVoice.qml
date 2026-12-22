@@ -19,7 +19,7 @@ Item {
     height: shape.bodyHeight
 
     Accessible.role: Accessible.Grouping
-    Accessible.name: "Isla"
+    Accessible.name: "Isla" // i18n: not text
     Accessible.description: deck.announcement
     Accessible.focusable: true
 

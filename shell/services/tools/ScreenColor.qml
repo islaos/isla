@@ -25,7 +25,7 @@ Singleton {
     }
 
     function run() {
-        cmd.run("hyprpicker --format=hex --no-fancy --render-inactive 2>/dev/null", [], (code, out) => {
+        cmd.run("hyprpicker --format=hex --no-fancy --render-inactive 2>/dev/null", [], (code, out) => { // i18n: not text
             ToolRun.finish();
             done(code, out);
         });

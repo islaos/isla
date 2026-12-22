@@ -15,7 +15,7 @@ Singleton {
     // "unknown" before the first event of a watch, then the helper's:
     // running, stopped, starting, needsLogin, needsMachineAuth, otherUser,
     // unavailable.
-    property string state: "unknown"
+    property string state: "unknown" // i18n: not text
     readonly property bool on: state === "running"
     property string tailnet: ""
     // This device: { name, ip }, or null.

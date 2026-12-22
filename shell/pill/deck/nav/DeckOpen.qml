@@ -30,7 +30,7 @@ Item {
         deck.fromPanel = deck.hub.opening;
         deck.openEntry = entry;
         deck.openView = "glance";
-        say(deck.labelOf(entry) + ", open");
+        say(qsTr("%1, open").arg(deck.labelOf(entry)));
         deck.opened("glance");
     }
 
@@ -41,7 +41,7 @@ Item {
         deck.openEntry = entry ?? deck.current;
         deck.fromPanel = view !== "panel" && deck.hub.opening;
         deck.openView = view;
-        say((view === "panel" ? "Panel" : deck.labelOf(deck.openEntry)) + ", open");
+        say(view === "panel" ? qsTr("Panel, open") : qsTr("%1, open").arg(deck.labelOf(deck.openEntry)));
         deck.opened(view);
     }
 
@@ -68,7 +68,7 @@ Item {
         deck.openView = "";
         deck.openEntry = null;
         deck.fromPanel = false;
-        say("Closed, " + deck.labelOf(deck.current));
+        say(qsTr("Closed, %1").arg(deck.labelOf(deck.current)));
         deck.closed(was);
     }
 

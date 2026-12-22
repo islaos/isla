@@ -32,6 +32,16 @@
     </message>
 </context>
 <context>
+    <name>BubbleState</name>
+    <message numerus="yes">
+        <source>already %n bubble(s), return one first</source>
+        <translation>
+            <numerusform>already %n bubble, return one first</numerusform>
+            <numerusform>already %n bubbles, return one first</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ClipFooter</name>
     <message numerus="yes">
         <source>%n item(s). Copies that apps mark as passwords are skipped.</source>

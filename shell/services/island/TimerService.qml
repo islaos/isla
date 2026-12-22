@@ -18,7 +18,7 @@ import Quickshell
 Singleton {
     id: root
 
-    property string state: "idle"
+    property string state: "idle" // i18n: not text
     property string mode: "timer"
     // Kept as a function, so the default names follow the interface's language.
     property var naming: () => qsTr("Timer")

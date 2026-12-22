@@ -22,7 +22,7 @@ Singleton {
     // "idle", "running", "done" or "failed". The island's own run ends
     // by its exit status: 0 done, 4 done with failed services, 126 the
     // password dismissed (idle, like a cancel), anything else failed.
-    property string state: "idle"
+    property string state: "idle" // i18n: not text
     // "evaluating", "downloading", "building" or "activating"; "" while
     // unknown (the island restarted under a switch it started).
     property string phase: "evaluating"

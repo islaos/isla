@@ -27,7 +27,7 @@ Activity {
     property var names: []
     readonly property real chipsWidth: slotX(edit.order.length) - (edit.order.length > 0 ? 6 : 0)
 
-    name: "edit"
+    name: "edit" // i18n: not text
     priority: 48
     wanted: edit.on
     radius: 26

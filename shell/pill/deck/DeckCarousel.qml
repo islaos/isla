@@ -52,7 +52,7 @@ QtObject {
     function lives(defs, bubbled) {
         const live = defs.filter(d => d.liveRank > 0 && d.available && !bubbled.includes(d.name));
         live.sort((a, b) => b.liveRank - a.liveRank);
-        return live.map(d => entryFor(d, "live"));
+        return live.map(d => entryFor(d, "live")); // i18n: not text
     }
 
     // Home and the user's pill glances in order; Home first unless placed.

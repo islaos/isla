@@ -34,7 +34,7 @@ Activity {
         }
     }
 
-    name: "glances"
+    name: "glances" // i18n: not text
     priority: 0
     wanted: true
     fill: true

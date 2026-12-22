@@ -54,7 +54,7 @@ QtObject {
             id: "peek",
             kind: "temp",
             data: data ?? null,
-            spoken: "Playing " + (data ? data.title : Media.title)
+            spoken: qsTr("Playing %1").arg(data ? data.title : Media.title)
         });
     }
 
@@ -71,12 +71,12 @@ QtObject {
             id: "timerdone",
             kind: "temp",
             data: null,
-            spoken: "Timer done"
+            spoken: qsTr("Timer done")
         }, {
             key: "timerdone",
             glyph: Theme.glyph.bell,
             icon: "",
-            title: "Timer",
+            title: qsTr("Timer"),
             open: () => deck.open({
                     key: "timer",
                     id: "timer",
@@ -99,7 +99,7 @@ QtObject {
     // its signals are hooked by name, with no target when it is absent, so
     // the deck loads either way.
     Component.onCompleted: {
-        const hook = Qt.createQmlObject("import QtQuick; import qs.services.island; Connections { property var sink; ignoreUnknownSignals: true; target: typeof TimerService === 'undefined' ? null : TimerService; function onFinished() { sink.timerDone(); } function onStateChanged() { if (target.state !== 'done') sink.gone('timerdone'); } }", temps, "TimerHook");
+        const hook = Qt.createQmlObject("import QtQuick; import qs.services.island; Connections { property var sink; ignoreUnknownSignals: true; target: typeof TimerService === 'undefined' ? null : TimerService; function onFinished() { sink.timerDone(); } function onStateChanged() { if (target.state !== 'done') sink.gone('timerdone'); } }", temps, "TimerHook"); // i18n: not text
         hook.sink = temps;
     }
 }

@@ -97,7 +97,7 @@ QtObject {
     // monitor on Home follows the setting (onPinnedChanged).
     function pinHere() {
         const d = deck;
-        d.say(IslaState.pinned ? "Expanded pill pinned" : "Minimal pill");
+        d.say(IslaState.pinned ? qsTr("Expanded pill pinned") : qsTr("Minimal pill"));
         if (!IslaState.pinned || d.currentKey === "home")
             return;
         d.upper = "expanded";

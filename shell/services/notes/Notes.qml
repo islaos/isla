@@ -23,7 +23,7 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property string dir: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/isla"
+    readonly property string dir: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/isla" // i18n: not text
     readonly property string file: dir + "/notes.md"
     // The note as last read, saved, or typed.
     property string text: ""

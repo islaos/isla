@@ -408,6 +408,51 @@
     </message>
 </context>
 <context>
+    <name>BubbleMoves</name>
+    <message>
+        <source>%1 popped out as a bubble on the right</source>
+        <translation>%1 destacado como bolha à direita</translation>
+    </message>
+    <message>
+        <source>%1 popped out as a bubble on the left</source>
+        <translation>%1 destacado como bolha à esquerda</translation>
+    </message>
+    <message>
+        <source>%1 returned to the island</source>
+        <translation>%1 voltou para a ilha</translation>
+    </message>
+    <message>
+        <source>%1 is on Home only</source>
+        <translation>%1: só na Início</translation>
+    </message>
+</context>
+<context>
+    <name>BubbleState</name>
+    <message>
+        <source>%1 can&apos;t become a bubble</source>
+        <translation>%1 não pode virar bolha</translation>
+    </message>
+    <message>
+        <source>already in a bubble</source>
+        <translation>já está em uma bolha</translation>
+    </message>
+    <message numerus="yes">
+        <source>already %n bubble(s), return one first</source>
+        <translation>
+            <numerusform>já há %n bolha, recolha uma antes</numerusform>
+            <numerusform>já há %n bolhas, recolha uma antes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1, open in bubble</source>
+        <translation>%1, aberto na bolha</translation>
+    </message>
+    <message>
+        <source>%1, bubble</source>
+        <translation>%1, bolha</translation>
+    </message>
+</context>
+<context>
     <name>CalcBlock</name>
     <message>
         <source>copies the result</source>
@@ -861,6 +906,50 @@
     </message>
 </context>
 <context>
+    <name>DeckHome</name>
+    <message>
+        <source>Expanded pill pinned</source>
+        <translation>Pílula expandida fixada</translation>
+    </message>
+    <message>
+        <source>Minimal pill</source>
+        <translation>Pílula mínima</translation>
+    </message>
+</context>
+<context>
+    <name>DeckIdle</name>
+    <message>
+        <source>At rest</source>
+        <translation>Em repouso</translation>
+    </message>
+    <message>
+        <source>Workspace %1</source>
+        <translation>Espaço de trabalho %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeckNav</name>
+    <message>
+        <source>%1, %2 of %3</source>
+        <translation>%1, %2 de %3</translation>
+    </message>
+</context>
+<context>
+    <name>DeckOpen</name>
+    <message>
+        <source>%1, open</source>
+        <translation>%1, aberto</translation>
+    </message>
+    <message>
+        <source>Panel, open</source>
+        <translation>Painel, aberto</translation>
+    </message>
+    <message>
+        <source>Closed, %1</source>
+        <translation>Fechado, %1</translation>
+    </message>
+</context>
+<context>
     <name>DeckPanel</name>
     <message>
         <source>Back to Control center</source>
@@ -884,6 +973,17 @@
     <message>
         <source>Replies as %1</source>
         <translation>Responde como %1</translation>
+    </message>
+</context>
+<context>
+    <name>DemoNotices</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notificação</translation>
+    </message>
+    <message>
+        <source>New message</source>
+        <translation>Nova mensagem</translation>
     </message>
 </context>
 <context>
@@ -1087,6 +1187,24 @@
     <message>
         <source>· note</source>
         <translation>· nota</translation>
+    </message>
+</context>
+<context>
+    <name>Ear</name>
+    <message>
+        <source>Arrived: %1</source>
+        <translation>Chegou: %1</translation>
+    </message>
+</context>
+<context>
+    <name>EditChip</name>
+    <message>
+        <source>Show in pill</source>
+        <translation>Mostrar na pílula</translation>
+    </message>
+    <message>
+        <source>Home only</source>
+        <translation>Só na Início</translation>
     </message>
 </context>
 <context>
@@ -1651,6 +1769,13 @@
     </message>
 </context>
 <context>
+    <name>IdleHover</name>
+    <message>
+        <source>Expanded pill</source>
+        <translation>Pílula expandida</translation>
+    </message>
+</context>
+<context>
     <name>InUseGroup</name>
     <message>
         <source>Microphone muted for every app</source>
@@ -1815,6 +1940,17 @@
     <message>
         <source>Power settings</source>
         <translation>Ajustes de energia</translation>
+    </message>
+</context>
+<context>
+    <name>KeepOpen</name>
+    <message>
+        <source>Stop keeping open</source>
+        <translation>Deixar de manter aberto</translation>
+    </message>
+    <message>
+        <source>Keep open</source>
+        <translation>Manter aberto</translation>
     </message>
 </context>
 <context>
@@ -4168,6 +4304,36 @@
     <message>
         <source>Tailscale did not answer. Try again.</source>
         <translation>O Tailscale não respondeu. Tente de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>TempArrivals</name>
+    <message>
+        <source>Playing %1</source>
+        <translation>Tocando %1</translation>
+    </message>
+    <message>
+        <source>Timer done</source>
+        <translation>Temporizador encerrado</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+</context>
+<context>
+    <name>TempExit</name>
+    <message>
+        <source>Saved to Pending, %1</source>
+        <translation>Salvo em Pendentes, %1</translation>
+    </message>
+    <message>
+        <source>Dismissed</source>
+        <translation>Dispensado</translation>
+    </message>
+    <message>
+        <source>Gone</source>
+        <translation>Removido</translation>
     </message>
 </context>
 <context>
@@ -6881,11 +7047,6 @@
         <translation>Desligado</translation>
     </message>
     <message>
-        <source>Off</source>
-        <comment>focus</comment>
-        <translation>Desligado</translation>
-    </message>
-    <message>
         <source>Needs login</source>
         <translation>Precisa de login</translation>
     </message>
@@ -6974,6 +7135,11 @@
     <message>
         <source>Off</source>
         <translation>Desligada</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <comment>focus</comment>
+        <translation>Desligado</translation>
     </message>
     <message>
         <source>%1 and %2 blocked</source>

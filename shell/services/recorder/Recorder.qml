@@ -44,7 +44,7 @@ Singleton {
     readonly property string line: info ? State.line(info) : ""
 
     function attach() {
-        cmd.run("bash \"$1\" status", [script], (code, out) => {
+        cmd.run("bash \"$1\" status", [script], (code, out) => { // i18n: not text
             const s = State.parse(out);
             if (s && s.state === "recording" && phase === "idle")
                 follow(s);
@@ -82,7 +82,7 @@ Singleton {
     }
 
     function soundOf(audio) {
-        return audio === "last" ? root.audio : audios.includes(audio) ? audio : "none";
+        return audio === "last" ? root.audio : audios.includes(audio) ? audio : "none"; // i18n: not text
     }
 
     // A start the user chose the audio for: that audio is remembered for
@@ -101,7 +101,7 @@ Singleton {
         if (phase !== "recording")
             return;
         phase = "stopping";
-        cmd.run("bash \"$1\" stop >/dev/null", [script], () => {});
+        cmd.run("bash \"$1\" stop >/dev/null", [script], () => {}); // i18n: not text
     }
 
     // A key's toggle: stops the recording, else starts `kind`.

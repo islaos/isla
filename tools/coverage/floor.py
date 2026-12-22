@@ -61,6 +61,18 @@ def table(rows):
     return "\n".join(lines)
 
 
+def _reject(constant):
+    raise ValueError(f"{constant} is not a number")
+
+
+def load_floors(text):
+    """{component: floor}; NaN and the infinities are refused, as is any non-number."""
+    floors = json.loads(text, parse_constant=_reject)
+    if not all(type(v) in (int, float) and math.isfinite(v) for v in floors.values()):
+        raise ValueError("every floor must be a finite number")
+    return floors
+
+
 def read_data(folder):
     """{component: percent} from the folder's lcov files."""
     return {p.stem: lcov_percent(p.read_text()) for p in Path(folder).glob("*.info")}
@@ -73,7 +85,7 @@ def main(argv=None):
     args.add_argument("--update", action="store_true")
     opts = args.parse_args(argv)
     measured = read_data(opts.data)
-    floors = json.loads(opts.floors.read_text()) if opts.floors.exists() else {}
+    floors = load_floors(opts.floors.read_text()) if opts.floors.exists() else {}
     if opts.update:
         floors = raised(measured, floors)
         opts.floors.write_text(json.dumps(floors, indent=2) + "\n")

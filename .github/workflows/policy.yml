@@ -3,8 +3,10 @@ name: policy
 # Its own workflow so that a rename or a label change checks again: `ci.yml`
 # does not run on those, and a green run there says nothing about either.
 # `policy` is a required check, beside `ci-ok`.
+# `pull_request_target` runs this file and the scripts from the base, so a
+# pull request cannot edit its own judge. Never check out or run its head.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, edited, reopened, synchronize, labeled, unlabeled]
 
 concurrency:
@@ -13,29 +15,22 @@ concurrency:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   policy:
     # A pull request from a fork never reaches the owner's machine.
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
+    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
     steps:
-      # The merge commit and its parents: HEAD^1 is the base it merges into.
+      # The base only: the head is read through the API, as data.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          fetch-depth: 2
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
 
-      # Title and labels are read now, not from the event, so a re-run after a
-      # change passes.
-      - name: Title, coverage floors and quality baseline
+      - name: Title, gate files, coverage floors and quality baseline
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          curl -fsS -H "Authorization: Bearer $GH_TOKEN" -o "$RUNNER_TEMP/pr.json" \
-            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pulls/$NUMBER"
-          python3 tools/ci/policy.py "$RUNNER_TEMP/pr.json" 'HEAD^1'
+        run: python3 tools/ci/policy.py

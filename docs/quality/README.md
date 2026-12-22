@@ -7,7 +7,9 @@ CI runs on every pull request. Two checks are required:
 - `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
   `check` and `e2e` did.
 - `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
-  loosened. It runs again when the title or a label changes.
+  loosened. It runs again when the title or a label changes. It runs the
+  base branch's workflow and scripts and only reads the pull request through
+  the API, so a change to the policy applies once it is merged.
 
 Pull requests from forks run on GitHub's runners, never on the owner's machine.
 
@@ -19,9 +21,13 @@ Pull requests from forks run on GitHub's runners, never on the owner's machine.
   clippy and is the pre-commit hook.
 - `nix fmt` leaves no diff.
 - PR title: `type(scope): description`, 50 characters, lowercase, no period.
-- A lower or removed coverage floor, or a new or raised baseline entry,
-  fails unless the pull request has the `gate-change` label, which only
-  people with write access can add. A moved file counts as a new entry.
+- Without the `gate-change` label, which only people with write access can
+  add, these fail: a lower or removed coverage floor, a new or raised
+  baseline entry (a moved file counts as new), and any change to the rules:
+  `.quality.toml`, `scripts/quality/`, `tools/coverage/floor.py`,
+  `tools/coverage/unloaded.py`, `nix/coverage.nix`, `tools/ci/`,
+  `.github/workflows/`, `.github/rulesets/`. Adding a coverage component is
+  a good reason for the label.
 
 ## The ratchet
 

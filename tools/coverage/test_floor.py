@@ -34,6 +34,11 @@ class FloorTest(unittest.TestCase):
             self.assertEqual(floor.main(["--data", tmp, "--floors", str(floors), "--update"]), 1)
             self.assertEqual(json.loads(floors.read_text()), {"a": 50.0})
 
+    def test_floors_must_be_finite_numbers(self):
+        for bad in ('{"a": NaN}', '{"a": Infinity}', '{"a": 1e999}', '{"a": true}'):
+            with self.assertRaises(ValueError, msg=bad):
+                floor.load_floors(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

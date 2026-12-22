@@ -75,7 +75,7 @@ let
       coverage combine
       coverage lcov -o $out
     '';
-    ci-tools = suite "ci-tools" [ python pkgs.git ] [ "tools/ci" "tools/coverage" ] ''
+    ci-tools = suite "ci-tools" [ python ] [ "tools/ci" "tools/coverage" ] ''
       for dir in tools/ci tools/coverage; do
         (cd "$dir" && coverage run --data-file="$TMPDIR/.coverage.''${dir##*/}" --source=. --omit='test_*' -m unittest)
       done

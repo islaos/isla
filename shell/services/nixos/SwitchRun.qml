@@ -3,6 +3,7 @@ pragma Singleton
 // The NixOS switch the island starts: the user's switch command (modules.isla.nixos.switchCommand) run by switch.sh outside the island, found again when the island starts, cancelled on request, and how it ended.
 import QtQuick
 import Quickshell
+import "switch-result.js" as Result
 import Quickshell.Io
 import qs.services.core
 
@@ -78,10 +79,9 @@ Singleton {
             } else {
                 phase = "idle";
                 ended({
-                    code: -1,
-                    cancelled: false,
+                    code: -1, cancelled: false,
                     ended: Date.now(),
-                    error: "The switch could not start."
+                    error: Result.NOT_STARTED
                 });
             }
         });

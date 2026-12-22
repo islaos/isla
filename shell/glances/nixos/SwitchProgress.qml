@@ -99,7 +99,7 @@ Item {
         LoadingBar {
             width: parent.width
             visible: NixSwitch.running && (NixSwitch.waiting || Words.fraction(NixSwitch) < 0)
-            label: NixSwitch.waiting ? "Waiting for your password" : "Switching"
+            label: NixSwitch.waiting ? qsTr("Waiting for your password") : qsTr("Switching")
         }
 
         Text {

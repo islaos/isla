@@ -96,7 +96,7 @@ Rectangle {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: "Switch log"
+            Accessible.name: qsTr("Switch log")
             onSelectedTextChanged: {
                 if (selectedText === "" && panel.pending)
                     panel.apply();
@@ -118,7 +118,7 @@ Rectangle {
 
         Control.RoundButton {
             glyph: Theme.glyph.arrowDown
-            label: "Follow the end"
+            label: qsTr("Follow the end")
             onClicked: panel.resume()
         }
     }

@@ -34,7 +34,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Builds this computer's configuration and switches to it. It asks for your password before anything changes."
+            text: qsTr("Builds this computer's configuration and switches to it. It asks for your password before anything changes.")
             wrapMode: Text.WordWrap
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -51,7 +51,7 @@ Item {
                 anchors.right: parent.right
                 primary: true
                 glyph: Theme.glyph.sync
-                text: "Switch"
+                text: qsTr("Switch")
                 available: NixSwitch.canSwitch
                 focused: group.focusKey === "switch"
                 onClicked: group.acted("switch")

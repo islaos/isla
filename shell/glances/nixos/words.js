@@ -1,16 +1,18 @@
 // The NixOS glance's words: the title for the switch's state, the card's subtitle and lines, and its phase line ("building 41 of 63").
 .pragma library
+.import "../../services/nixos/switch-result.js" as Result
+.import "when.js" as When
 
 // `s` is the NixSwitch singleton (qs.services.nixos).
 
 function title(s) {
     if (s.running)
-        return "Switching";
+        return qsTr("Switching");
     if (!s.shown)
-        return "NixOS";
+        return "NixOS"; // i18n: not text
     if (s.state === "failed")
-        return "Switch failed";
-    return s.status === 4 ? "Switched, some services failed" : "Switched";
+        return qsTr("Switch failed");
+    return s.status === 4 ? qsTr("Switched, some services failed") : qsTr("Switched");
 }
 
 // The state's glyph (`g` is Theme.glyph) and its Theme colour's name.
@@ -24,12 +26,12 @@ function glyph(s, g) {
 
 function tone(s) {
     if (s.running)
-        return "accent";
+        return "accent"; // i18n: not text
     if (!s.shown)
-        return "ink";
+        return "ink"; // i18n: not text
     if (s.state === "failed")
-        return "danger";
-    return s.status === 4 ? "warning" : "success";
+        return "danger"; // i18n: not text
+    return s.status === 4 ? "warning" : "success"; // i18n: not text
 }
 
 // nix's error for the card (cleaned by the helper: no colours, store
@@ -40,7 +42,7 @@ function brief(error) {
     const head = [];
     let last = "";
     let tail = false;
-    for (const line of error.split("\n")) {
+    for (const line of Result.said(error).split("\n")) {
         if (/^Last \d+ log lines:$/.test(line))
             tail = true;
         else if (tail && line.startsWith("> "))
@@ -51,38 +53,31 @@ function brief(error) {
     return head.slice(0, 2).concat(last !== "" ? [last] : []).join("\n");
 }
 
-// When a switch ended: "at 14:07" today, "on 24 Oct at 14:07" before.
-function when(ms) {
-    const d = new Date(ms);
-    const today = new Date().toDateString() === d.toDateString();
-    return today ? "at " + Qt.formatTime(d, "HH:mm") : "on " + Qt.formatDate(d, "d MMM") + " at " + Qt.formatTime(d, "HH:mm");
-}
-
 // The last result for the card's head and Home's tile: "Switched at
 // 14:07"; "" before any.
 function last(s) {
     if (s.lastResult === "" || s.endedAt <= 0)
         return "";
     const words = {
-        done: "Switched",
-        units: "Switched with failed services",
-        failed: "Switch failed",
-        cancelled: "Switch cancelled",
-        dismissed: "Cancelled"
+        done: qsTr("Switched %1"),
+        units: qsTr("Switched with failed services %1"),
+        failed: qsTr("Switch failed %1"),
+        cancelled: qsTr("Switch cancelled %1"),
+        dismissed: qsTr("Cancelled %1, nothing changed")
     };
-    return words[s.lastResult] + " " + when(s.endedAt) + (s.lastResult === "dismissed" ? ", nothing changed" : "");
+    return (words[s.lastResult] ?? "").arg(When.when(s.endedAt));
 }
 
 // The card's head subtitle.
 function sub(s) {
     if (s.running)
-        return s.waiting ? "Waiting for your password" : "Switching";
-    return last(s) || (s.shown ? title(s) : "No switch from here yet");
+        return s.waiting ? qsTr("Waiting for your password") : qsTr("Switching");
+    return last(s) || (s.shown ? title(s) : qsTr("No switch from here yet"));
 }
 
 // What the card shows: "idle" (Switch), "running" or "result".
 function view(s) {
-    return s.running ? "running" : s.shown ? "result" : "idle";
+    return s.running ? "running" : s.shown ? "result" : "idle"; // i18n: not text
 }
 
 // The finished card's line, when nix gave no error of its own (`units`:
@@ -90,14 +85,14 @@ function view(s) {
 function outcome(s, units, logged) {
     if (s.state === "failed") {
         if (!s.ownRun)
-            return "The switch failed. Its log is in the terminal that ran it.";
-        return logged !== "" ? logged : "The switch failed. Show log has the details.";
+            return qsTr("The switch failed. Its log is in the terminal that ran it.");
+        return logged !== "" ? logged : qsTr("The switch failed. Show log has the details.");
     }
     if (s.status !== 4)
-        return "The new generation is active.";
+        return qsTr("The new generation is active.");
     if (units.length > 0)
-        return "The new generation is active, but these did not start: " + units.join(", ") + ".";
-    return "The new generation is active. systemctl --failed lists what did not start.";
+        return qsTr("The new generation is active, but these did not start: %1.").arg(units.join(", "));
+    return qsTr("The new generation is active. systemctl --failed lists what did not start.");
 }
 
 // Why the island's running switch has no Cancel: past its build, it
@@ -106,27 +101,27 @@ function locked(s, own) {
     if (!s.running || !own || s.cancellable)
         return "";
     if (s.waiting)
-        return "The build is done. Cancel in the password dialog to stop without changes.";
+        return qsTr("The build is done. Cancel in the password dialog to stop without changes.");
     if (s.pastBuild)
-        return "Activating cannot be cancelled. The island restarts during it and comes back here.";
+        return qsTr("Activating cannot be cancelled. The island restarts during it and comes back here.");
     return "";
 }
 
 // The phase's verb, lower case for the pill and the card's line.
 function verb(s) {
     if (s.waiting)
-        return "waiting for your password";
+        return qsTr("waiting for your password");
     switch (s.phase) {
     case "building":
-        return "building";
+        return qsTr("building");
     case "downloading":
-        return "downloading";
+        return qsTr("downloading");
     case "activating":
-        return "activating";
+        return qsTr("activating");
     case "":
-        return s.pastBuild ? "activating" : "switching";
+        return s.pastBuild ? qsTr("activating") : qsTr("switching");
     default:
-        return "evaluating";
+        return qsTr("evaluating");
     }
 }
 
@@ -139,7 +134,7 @@ function counted(s) {
 function line(s) {
     if (!s.running)
         return "";
-    return counted(s) ? verb(s) + " " + s.done + " of " + s.expected : verb(s);
+    return counted(s) ? qsTr("%1 %2 of %3").arg(verb(s)).arg(s.done).arg(s.expected) : verb(s);
 }
 
 // The card's progress, 0 to 1, or -1 while it has no counts (the

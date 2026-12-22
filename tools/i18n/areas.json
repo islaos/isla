@@ -24,6 +24,7 @@
     "shell/glances/lyrics",
     "shell/glances/media",
     "shell/glances/meeting",
+    "shell/glances/nixos",
     "shell/glances/parts",
     "shell/glances/system",
     "shell/glances/timer",

@@ -104,7 +104,7 @@ GlanceCard {
 
                 width: parent.width
                 glyph: Theme.glyph.nix
-                title: "NixOS"
+                title: "NixOS" // i18n: not text
                 sub: Words.sub(NixSwitch)
                 back: card.fromPanel
                 backLabel: card.backLabel
@@ -139,7 +139,7 @@ GlanceCard {
             id: button
 
             small: true
-            text: "Dismiss"
+            text: qsTr("Dismiss")
             onClicked: NixSwitch.dismiss()
 
             function activate() {

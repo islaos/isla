@@ -437,7 +437,7 @@
     "shell/glances/meeting/live/MeetingEscalation.qml": 109,
     "shell/glances/nixos/NixosCard.qml": 114,
     "shell/glances/nixos/SwitchProgress.qml": 109,
-    "shell/glances/nixos/words.js": 113,
+    "shell/glances/nixos/words.js": 110,
     "shell/glances/notes/NoteEditor.qml": 104,
     "shell/glances/notification/NotificationRow.qml": 107,
     "shell/glances/peek/PeekRow.qml": 111,

@@ -9,8 +9,8 @@ import "actions.js" as Actions
 // there). A static glance; a pause is a live activity, so its countdown
 // comes to the front of the carousel until the block is back.
 GlanceDef {
-    name: "focus"
-    label: "Focus"
+    name: "focus" // i18n: not text
+    label: qsTr("Focus")
     glyph: Theme.glyph.focus
     available: Focus.installed
     liveRank: Focus.paused || FocusUnlock.running ? 5 : 0
@@ -30,6 +30,6 @@ GlanceDef {
     }
 
     function actions(entry) {
-        return Actions.rows(Focus, FocusUnlock, Theme.glyph, deck => SettingsApp.open(deck.screenName, "focus"));
+        return Actions.rows(Focus, FocusUnlock, Theme.glyph, deck => SettingsApp.open(deck.screenName, "focus")); // i18n: not text
     }
 }

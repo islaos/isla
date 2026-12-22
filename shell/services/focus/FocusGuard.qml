@@ -7,6 +7,7 @@ import Quickshell.Hyprland
 import qs.services.island
 import qs.services.state
 import qs.services.system
+import "../i18n/fill.js" as Fill
 
 // Apps are matched by Hyprland window class, case folded, against the
 // status' effective `apps`. Closing is Hyprland's close (the app may ask
@@ -66,17 +67,14 @@ Singleton {
             key: "focusblock:" + serial,
             id: "focusblock",
             kind: "temp",
-            data: {
-                name: app.name,
-                until: until
-            },
+            data: { name: app.name, until: until },
             dwell: 5000,
-            spoken: app.name + " is blocked until " + until
+            spoken: Fill.fill(qsTr("%1 is blocked until %2"), [app.name, until])
         }, {
             key: "focusblock",
             glyph: Theme.glyph.focus,
             icon: "",
-            title: app.name + " is blocked",
+            title: qsTr("%1 is blocked").arg(app.name),
             open: () => deck.open({
                     key: "focus",
                     id: "focus",

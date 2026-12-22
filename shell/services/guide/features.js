@@ -84,11 +84,25 @@ function keyText(entry) {
     return entry.keys.length > 0 && !entry.hint ? caps(entry.keys[0]).join("+") : ""; // i18n: not text
 }
 
+// Lower case without accents, so "musica" finds "Música".
+function fold(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // i18n: not text
+}
+
+// The searched strings folded once each, in every language they were asked in.
+const FOLDED = new Map();
+
+function folded(source) {
+    if (!FOLDED.has(source))
+        FOLDED.set(source, fold(source));
+    return FOLDED.get(source);
+}
+
 // Whether `entry` holds every word of `query` in its name, line or words,
-// in English or in the chosen language.
+// in English or in the chosen language, accents aside.
 function matches(entry, query) {
-    const terms = String(query ?? "").toLowerCase().split(/\s+/).filter(t => t !== ""); // i18n: not text
+    const terms = fold(String(query ?? "")).split(/\s+/).filter(t => t !== ""); // i18n: not text
     const source = [entry.name, entry.line, entry.words];
-    const hay = source.concat(source.map(text)).join(" ").toLowerCase(); // i18n: not text
+    const hay = source.concat(source.map(text)).map(folded).join(" "); // i18n: not text
     return terms.every(t => hay.includes(t));
 }

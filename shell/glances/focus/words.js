@@ -27,7 +27,7 @@ function short(f, u) {
     case "paused":
         return qsTr("paused %1").arg(clock(f.pauseLeft));
     }
-    return qsTr("Off");
+    return qsTr("Off", "focus");
 }
 
 // "3 sites and 1 app blocked", "Nothing blocked yet".

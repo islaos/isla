@@ -6881,6 +6881,11 @@
         <translation>Desligado</translation>
     </message>
     <message>
+        <source>Off</source>
+        <comment>focus</comment>
+        <translation>Desligado</translation>
+    </message>
+    <message>
         <source>Needs login</source>
         <translation>Precisa de login</translation>
     </message>

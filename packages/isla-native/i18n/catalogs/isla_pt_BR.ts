@@ -428,7 +428,7 @@
     <name>ClipBody</name>
     <message>
         <source>Copy something and it shows here.</source>
-        <translation>Copie algo e aparece aqui.</translation>
+        <translation>O que você copiar aparece aqui.</translation>
     </message>
     <message>
         <source>Nothing copied matches “%1”.</source>
@@ -3067,7 +3067,7 @@
     </message>
     <message>
         <source>Drag a region or click for the whole screen; the same key stops</source>
-        <translation>Arraste uma região ou clique para a tela toda; a mesma tecla para</translation>
+        <translation>Arraste uma região ou clique para gravar a tela toda; a mesma tecla encerra</translation>
     </message>
     <message>
         <source>record recording screen video screencast capture region area window</source>
@@ -3079,7 +3079,7 @@
     </message>
     <message>
         <source>The focused monitor; the same key stops</source>
-        <translation>O monitor em foco; a mesma tecla para</translation>
+        <translation>O monitor em foco; a mesma tecla encerra</translation>
     </message>
     <message>
         <source>record recording screen video screencast capture monitor record the screen</source>

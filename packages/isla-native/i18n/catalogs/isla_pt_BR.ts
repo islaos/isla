@@ -1090,7 +1090,18 @@
     </message>
 </context>
 <context>
+    <name>EditDone</name>
+    <message>
+        <source>Done</source>
+        <translation>Concluído</translation>
+    </message>
+</context>
+<context>
     <name>EditState</name>
+    <message>
+        <source>Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies</source>
+        <translation>Modo de edição: arraste para reordenar, o olho põe um glance na pílula ou só na Início, Concluído aplica</translation>
+    </message>
     <message>
         <source>%1 shown in pill</source>
         <translation>%1: visível na pílula</translation>
@@ -6420,6 +6431,21 @@
     <message>
         <source>For %1</source>
         <translation>Por %1</translation>
+    </message>
+</context>
+<context>
+    <name>quick-actions</name>
+    <message>
+        <source>Return to island</source>
+        <translation>Voltar para a ilha</translation>
+    </message>
+    <message>
+        <source>Pop out as bubble</source>
+        <translation>Destacar como bolha</translation>
+    </message>
+    <message>
+        <source>drag %1</source>
+        <translation>arraste %1</translation>
     </message>
 </context>
 <context>

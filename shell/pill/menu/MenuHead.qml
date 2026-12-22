@@ -43,7 +43,7 @@ Row {
     }
 
     function markup(h) {
-        const bold = h.bold ? "<b><font color=\"" + Theme.ink + "\">" + esc(h.bold) + "</font></b>" : "";
+        const bold = h.bold ? "<b><font color=\"" + Theme.ink + "\">" + esc(h.bold) + "</font></b>" : ""; // i18n: not text
         return esc(h.text) + bold + esc(h.tail);
     }
 }

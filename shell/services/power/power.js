@@ -2,20 +2,24 @@
 .pragma library
 
 function modeName(m) {
-    return m === "power-saver" ? "Power saver" : m === "performance" ? "Performance" : "Balanced";
+    return m === "power-saver" ? qsTr("Power saver") : m === "performance" ? qsTr("Performance") : qsTr("Balanced");
 }
 
 function modeHint(m) {
     if (m === "power-saver")
-        return "Lower clocks and quieter fans.";
+        return qsTr("Lower clocks and quieter fans.");
     if (m === "performance")
-        return "Full clocks for games and builds. The GPU stays awake.";
-    return "The default for daily work.";
+        return qsTr("Full clocks for games and builds. The GPU stays awake.");
+    return qsTr("The default for daily work.");
 }
 
-// "Held at Performance by GameMode while Steam runs."
+// "Held at Performance by GameMode while Steam runs." `app` "Game mode" is
+// Isla's own hold.
 function heldHint(mode, app, game) {
-    return "Held at " + mode + " by " + app + (game ? " while " + game + " runs" : "") + ".";
+    const holder = app === "Game mode" ? qsTr("Game mode") : app;
+    const line = game ? qsTr("Held at %1 by %2 while %3 runs.") : qsTr("Held at %1 by %2.");
+    const held = line.arg(mode).arg(holder);
+    return game ? held.arg(game) : held;
 }
 
 // Minutes left, whole and rounded up, of a deadline `until` at `now`.
@@ -28,28 +32,28 @@ function span(minutes) {
     const h = Math.floor(minutes / 60);
     const m = minutes % 60;
     if (h === 0)
-        return m + " min";
-    return m === 0 ? h + " h" : h + " h " + m + " min";
+        return qsTr("%1 min").arg(m);
+    return m === 0 ? qsTr("%1 h").arg(h) : qsTr("%1 h %2 min").arg(h).arg(m);
 }
 
 // Keep awake's line on the Power page; `minutes` is -1 until turned off.
 function awakeLine(minutes) {
     if (minutes < 0)
-        return "No lock and no monitors off until you turn it off";
+        return qsTr("No lock and no monitors off until you turn it off");
     if (minutes < 60)
-        return "No lock and no monitors off for " + minutes + (minutes === 1 ? " more minute" : " more minutes");
-    return "No lock and no monitors off for " + span(minutes) + " more";
+        return qsTr("No lock and no monitors off for %n more minute(s)", "", minutes);
+    return qsTr("No lock and no monitors off for %1 more").arg(span(minutes));
 }
 
 // Keep awake's line while off: when the screen locks on idle (`seconds`,
 // 0 while nothing locks on idle: another locker, or Never).
 function awakeOffLine(seconds) {
-    return seconds > 0 ? "Off: the screen locks after " + span(Math.max(1, Math.round(seconds / 60))) + " idle" : "Off";
+    return seconds > 0 ? qsTr("Off: the screen locks after %1 idle").arg(span(Math.max(1, Math.round(seconds / 60)))) : qsTr("Off");
 }
 
 // The Keep awake tile's state.
 function awakeState(minutes) {
-    return minutes < 0 ? "Until off" : "For " + span(minutes);
+    return minutes < 0 ? qsTr("Until off") : qsTr("For %1").arg(span(minutes));
 }
 
 // A GameMode client for people, from its executable: "/usr/bin/steam" is

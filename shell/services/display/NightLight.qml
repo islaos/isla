@@ -49,8 +49,8 @@ Singleton {
     readonly property string untilText: Qt.formatTime(new Date(until), "HH:mm")
     readonly property string nextText: Qt.formatTime(new Date(nextOn), "HH:mm")
     // The Display page's line and the tile's.
-    readonly property string stateLine: active ? (until > 0 ? "On until " + untilText : "On") : nextOn <= 0 ? "Off" : schedule === "sun" ? "Turns on at sunset, " + nextText : "Turns on at " + nextText
-    readonly property string tileState: active ? (until > 0 ? "Until " + untilText : "On") : nextOn <= 0 ? "Off" : schedule === "sun" ? "At sunset" : "At " + nextText
+    readonly property string stateLine: active ? (until > 0 ? qsTr("On until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("Turns on at sunset, %1").arg(nextText) : qsTr("Turns on at %1").arg(nextText)
+    readonly property string tileState: active ? (until > 0 ? qsTr("Until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("At sunset") : qsTr("At %1").arg(nextText)
 
     // Private: the next change, ms since the epoch (0: none).
     property real deadline: 0

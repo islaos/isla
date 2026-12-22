@@ -53,7 +53,7 @@ Group {
             Audio.setInput(node);
         } else {
             Audio.setOutput(node);
-            view.toast("Sound plays on " + Audio.name(node));
+            view.toast(qsTr("Sound plays on %1").arg(Audio.name(node)));
         }
     }
 
@@ -75,13 +75,13 @@ Group {
     }
 
     Caption {
-        text: group.input ? "Input" : "Output"
+        text: group.input ? qsTr("Input") : qsTr("Output")
     }
 
     ListRow {
         glyph: group.current ? group.glyphOf(group.current) : (group.input ? Theme.glyph.microphoneOff : Theme.glyph.volumeOff)
         glyphColor: group.current ? Theme.accent : Theme.ink
-        title: group.current ? Audio.name(group.current) : group.input ? "No input" : "No output"
+        title: group.current ? Audio.name(group.current) : group.input ? qsTr("No input") : qsTr("No output")
         sub: group.current ? Audio.detail(group.current, group.input) : ""
         trail: group.nodes.length < 2 ? "" : group.open ? Theme.glyph.chevronUp : Theme.glyph.chevronDown
         focused: group.focusIndex === 0
@@ -105,10 +105,10 @@ Group {
         visible: group.ready
         glyph: group.input ? (group.muted ? Theme.glyph.microphoneOff : Theme.glyph.microphone) : SystemStatus.volumeGlyph
         glyphColor: group.muted ? Theme.danger : Theme.ink
-        buttonLabel: group.muted ? "Unmute" : "Mute"
-        sliderLabel: group.input ? "Input volume" : "Output volume"
+        buttonLabel: group.muted ? qsTr("Unmute") : qsTr("Mute")
+        sliderLabel: group.input ? qsTr("Input volume") : qsTr("Output volume")
         value: group.muted ? 0 : group.level
-        valueText: group.muted ? "Muted" : Math.round(group.level * 100) + "%"
+        valueText: group.muted ? qsTr("Muted") : Math.round(group.level * 100) + "%"
         focusedPart: ["button", "slider"][stop] ?? ""
         onButtonClicked: group.toggleMute()
         onMoved: v => group.setLevel(v)

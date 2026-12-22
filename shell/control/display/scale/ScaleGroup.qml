@@ -30,7 +30,7 @@ Group {
     signal refocus(int i)
 
     readonly property var monitors: Screens.list.filter(s => MonitorConfig.find(s.name) !== null)
-    readonly property var stopList: monitors.reduce((all, s) => all.concat(resStops(s), [{ kind: "scale", name: s.name }], MonitorConfig.rates(s.name).length > 1 ? [{ kind: "rate", name: s.name }] : []), []).concat(MonitorConfig.pending ? [{ kind: "keep" }] : [])
+    readonly property var stopList: monitors.reduce((all, s) => all.concat(resStops(s), [{ kind: "scale", name: s.name }], MonitorConfig.rates(s.name).length > 1 ? [{ kind: "rate", name: s.name }] : []), []).concat(MonitorConfig.pending ? [{ kind: "keep" }] : []) // i18n: not text
     readonly property int stops: stopList.length
 
     // The resolution row's stops: the row, then each resolution while open.
@@ -96,7 +96,7 @@ Group {
     }
 
     function rateOptions(name) {
-        return MonitorConfig.rates(name).map(r => [Math.round(r), Math.round(r) + " Hz", r]);
+        return MonitorConfig.rates(name).map(r => [Math.round(r), Math.round(r) + " Hz", r]); // i18n: not text
     }
 
     function nearest(options, value) {

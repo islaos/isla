@@ -43,13 +43,13 @@ Group {
     // The Mute button, and Enter on a microphone row.
     function toggleMic() {
         if (Captures.toggleMute() === "muted")
-            view.toast("Microphone muted for every app");
+            view.toast(qsTr("Microphone muted for every app"));
     }
 
     ring: Theme.attentionTint
 
     Caption {
-        text: "In use"
+        text: qsTr("In use")
     }
 
     Repeater {
@@ -66,13 +66,13 @@ Group {
 
             glyph: muted ? Theme.glyph.microphoneOff : Theme.glyph.microphone
             tint: Theme.attention
-            title: Apps.isolate(Audio.appName(modelData)) + " is using the microphone"
-            sub: "Since " + Captures.sinceOf(modelData)
+            title: qsTr("%1 is using the microphone").arg(Apps.isolate(Audio.appName(modelData)))
+            sub: qsTr("Since %1").arg(Captures.sinceOf(modelData))
 
             PillButton {
                 small: true
                 // The button acts on every source in use, so its word does too.
-                text: Captures.allMuted ? "Unmute" : "Mute"
+                text: Captures.allMuted ? qsTr("Unmute") : qsTr("Mute")
                 focused: group.focusIndex === mic.index
                 onClicked: group.toggleMic()
             }
@@ -87,8 +87,8 @@ Group {
 
             glyph: Theme.glyph.camera
             tint: Theme.success
-            title: Apps.isolate(modelData.app) + " is using the camera"
-            sub: "Since " + InUse.sinceText(modelData.since)
+            title: qsTr("%1 is using the camera").arg(Apps.isolate(modelData.app))
+            sub: qsTr("Since %1").arg(InUse.sinceText(modelData.since))
         }
     }
 
@@ -100,8 +100,8 @@ Group {
 
             glyph: Theme.glyph.monitorShare
             tint: Theme.accent
-            title: Apps.isolate(modelData.app) + " is sharing your screen"
-            sub: "Since " + InUse.sinceText(modelData.since)
+            title: qsTr("%1 is sharing your screen").arg(Apps.isolate(modelData.app))
+            sub: qsTr("Since %1").arg(InUse.sinceText(modelData.since))
         }
     }
 }

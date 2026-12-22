@@ -19,11 +19,11 @@ import qs.services.state
 ControlPage {
     id: page
 
-    title: "Display"
-    sub: NightLight.active ? "Night light on" : Screens.list.length === 1 ? "1 monitor" : Screens.list.length + " monitors"
+    title: qsTr("Display")
+    sub: NightLight.active ? qsTr("Night light on") : qsTr("%n monitor(s)", "", Screens.list.length)
     trailing: Component {
         RoundButton {
-            label: "Control center"
+            label: qsTr("Control center")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }

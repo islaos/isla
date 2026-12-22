@@ -9,12 +9,12 @@ TileDef {
     readonly property int connected: on ? adapter.devices.values.filter(d => d.connected).length : 0
 
     key: "bluetooth"
-    title: "Bluetooth"
+    title: qsTr("Bluetooth")
     available: adapter !== null
     on: SystemStatus.bluetoothOn
     glyph: on ? Theme.glyph.bluetooth : Theme.glyph.bluetoothOff
-    state: !on ? "Off" : connected > 0 ? connected + " connected" : "On"
-    detailLabel: "Bluetooth settings"
+    state: !on ? qsTr("Off") : connected > 0 ? qsTr("%n connected", "", connected) : qsTr("On")
+    detailLabel: qsTr("Bluetooth settings")
     settingsSection: "bluetooth"
 
     function toggle() {

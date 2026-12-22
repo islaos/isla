@@ -9,12 +9,12 @@ import qs.services.vpn
 // back, Esc, push up and key return here.
 TileDef {
     key: "vpn"
-    title: "VPN"
+    title: qsTr("VPN")
     available: Vpn.installed
     on: Vpn.on || Vpn.busy
     glyph: on ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
-    state: Vpn.state === "connecting" ? "Connecting" : Vpn.state === "disconnecting" ? "Turning off" : Vpn.on ? (Vpn.country || "On") : "Off"
-    detailLabel: "VPN card"
+    state: Vpn.state === "connecting" ? qsTr("Connecting") : Vpn.state === "disconnecting" ? qsTr("Turning off") : Vpn.on ? (Vpn.country || qsTr("On")) : qsTr("Off")
+    detailLabel: qsTr("VPN card")
     settingsSection: "network"
 
     function toggle() {

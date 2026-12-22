@@ -28,7 +28,9 @@ Item {
     readonly property bool open: bt.openPath === device.dbusPath
     readonly property int link: device.state
     readonly property bool connected: device.connected
-    readonly property string line: link === BluetoothDeviceState.Connecting ? "Connecting" : link === BluetoothDeviceState.Disconnecting ? "Disconnecting" : connected ? "Connected" : "Paired"
+    // Neither connected nor on the way there or back.
+    readonly property bool idle: !connected && link !== BluetoothDeviceState.Connecting && link !== BluetoothDeviceState.Disconnecting
+    readonly property string line: link === BluetoothDeviceState.Connecting ? qsTr("Connecting") : link === BluetoothDeviceState.Disconnecting ? qsTr("Disconnecting") : connected ? qsTr("Connected") : qsTr("Paired")
 
     width: parent ? parent.width : 0
     implicitHeight: head.implicitHeight + drop.value
@@ -46,7 +48,7 @@ Item {
         glyphColor: row.connected ? Theme.accent : Theme.ink
         title: Names.safe(row.device.name)
         sub: row.line
-        subColor: row.line === "Paired" ? Theme.inkDim : Theme.accent
+        subColor: row.idle ? Theme.inkDim : Theme.accent
         trailing: row.connected && row.device.batteryAvailable ? battery : null
         hoverable: !row.open
         focused: row.focusKey === "row"
@@ -85,12 +87,12 @@ Item {
             spacing: 8
 
             PillButton {
-                text: "Forget device"
+                text: qsTr("Forget device")
                 focused: row.focusKey === "forget"
                 onClicked: row.bt.forget(row.device)
             }
             PillButton {
-                text: row.connected ? "Disconnect" : "Connect"
+                text: row.connected ? qsTr("Disconnect") : qsTr("Connect")
                 primary: !row.connected
                 focused: row.focusKey === "action"
                 onClicked: row.connected ? row.bt.disconnect(row.device) : row.bt.connect(row.device)

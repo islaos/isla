@@ -9,11 +9,11 @@ import qs.services.state
 // page (HANDOFF's tile table), whose settings button reaches Appearance.
 TileDef {
     key: "dark"
-    title: "Dark mode"
+    title: qsTr("Dark mode")
     on: Theme.dark
     glyph: Theme.glyph.themeLightDark
-    state: on ? "On" : "Off"
-    detailLabel: "Wallpaper and theme"
+    state: on ? qsTr("On") : qsTr("Off")
+    detailLabel: qsTr("Wallpaper and theme")
     settingsSection: "appearance"
 
     function toggle() {

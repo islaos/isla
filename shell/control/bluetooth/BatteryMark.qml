@@ -14,7 +14,7 @@ Row {
     spacing: 8
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Battery " + percent.text
+    Accessible.name: qsTr("Battery %1").arg(percent.text)
 
     Item {
         anchors.verticalCenter: parent.verticalCenter

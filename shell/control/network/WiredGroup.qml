@@ -33,8 +33,8 @@ Group {
     SwitchRow {
         glyph: Theme.glyph.lan
         glyphColor: group.up ? Theme.accent : Theme.ink
-        title: "Wired"
-        sub: !group.link ? "Cable unplugged" : group.up ? ["Connected", Networks.speed(group.dev.linkSpeed), group.dev.name].filter(s => s !== "").join(", ") : group.joining ? "Connecting" : "Not connected"
+        title: qsTr("Wired")
+        sub: !group.link ? qsTr("Cable unplugged") : group.up ? [qsTr("Connected"), Networks.speed(group.dev.linkSpeed), group.dev.name].filter(s => s !== "").join(", ") : group.joining ? qsTr("Connecting") : qsTr("Not connected")
         subColor: group.up || group.joining ? Theme.accent : Theme.inkDim
         checked: group.up || group.joining
         available: group.link

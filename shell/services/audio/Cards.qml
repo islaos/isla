@@ -27,7 +27,7 @@ Singleton {
     id: root
 
     readonly property string cliCommand: Quickshell.env("ISLA_PW_CLI") || "pw-cli"
-    readonly property string unavailable: "Sound cards are unavailable."
+    readonly property string unavailable: qsTr("Sound cards are unavailable.")
 
     // [{ id, description, profiles: [{ index, description }], current }].
     property var cards: []
@@ -101,7 +101,7 @@ Singleton {
     }
 
     function profileName(card) {
-        return card.profiles.find(p => p.index === card.current)?.description ?? "No profile";
+        return card.profiles.find(p => p.index === card.current)?.description ?? qsTr("No profile");
     }
 
     // "48 kHz", "44.1 kHz".
@@ -115,7 +115,7 @@ Singleton {
         cards = cards.map(c => c.id === card.id ? Object.assign({}, c, { current: index }) : c);
         cmd.run("\"$1\" set-param \"$2\" Profile \"$3\"", [cliCommand, String(card.id), JSON.stringify({ index: index, save: true })], code => {
             if (code !== 0)
-                root.error = "PipeWire did not take that profile.";
+                root.error = qsTr("PipeWire did not take that profile.");
             root.afterWrite(at);
         });
     }

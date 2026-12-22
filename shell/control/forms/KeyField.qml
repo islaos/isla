@@ -50,7 +50,7 @@ Rectangle {
         selectedTextColor: Theme.ink
         clip: true
 
-        Accessible.name: "API key"
+        Accessible.name: qsTr("API key")
         Accessible.passwordEdit: !box.form.showKey
 
         Keys.onReturnPressed: box.form.save()
@@ -64,7 +64,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: entry.text === ""
-            text: box.form.service.keyed ? "A key is kept; type another to change it" : box.form.placeholder
+            text: box.form.service.keyed ? qsTr("A key is kept; type another to change it") : box.form.placeholder
             font: entry.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -78,7 +78,7 @@ Rectangle {
         anchors.rightMargin: 4
         anchors.verticalCenter: parent.verticalCenter
         glyph: box.form.showKey ? Theme.glyph.eyeOff : Theme.glyph.eye
-        label: box.form.showKey ? "Hide key" : "Show key"
+        label: box.form.showKey ? qsTr("Hide key") : qsTr("Show key")
         focused: box.form.focusKey === "eye"
         onClicked: box.form.showKey = !box.form.showKey
     }

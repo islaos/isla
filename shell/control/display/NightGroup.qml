@@ -22,7 +22,7 @@ Group {
 
     readonly property bool custom: NightLight.schedule === "custom"
     readonly property int stops: custom ? 5 : NightLight.schedule === "sun" ? 4 : 3
-    readonly property var options: [["manual", "Manual"], ["sun", "Sunset to sunrise"], ["custom", "Custom"]]
+    readonly property var options: [["manual", qsTr("Manual")], ["sun", qsTr("Sunset to sunrise")], ["custom", qsTr("Custom")]]
 
     function activate(i) {
         if (i === 0)
@@ -50,7 +50,7 @@ Group {
     SwitchRow {
         glyph: Theme.glyph.sunThermometer
         glyphColor: NightLight.active ? Theme.warning : Theme.ink
-        title: "Night light"
+        title: qsTr("Night light")
         sub: NightLight.stateLine
         checked: NightLight.active
         focused: group.focusIndex === 0
@@ -61,7 +61,7 @@ Group {
         x: 48
         width: parent.width - 60
         bottomPadding: 8
-        text: !NightLight.failed ? "" : NightLight.failure === "another" ? "Another night light is running. Turn it off, then turn this one on again." : NightLight.failure === "missing" ? "Night light needs hyprsunset, which is not installed." : "Night light stopped: hyprsunset quit. Turn it off and on to try again."
+        text: !NightLight.failed ? "" : NightLight.failure === "another" ? qsTr("Another night light is running. Turn it off, then turn this one on again.") : NightLight.failure === "missing" ? qsTr("Night light needs hyprsunset, which is not installed.") : qsTr("Night light stopped: hyprsunset quit. Turn it off and on to try again.")
     }
 
     SliderRow {
@@ -69,8 +69,8 @@ Group {
 
         pressable: false
         glyph: Theme.glyph.thermometer
-        buttonLabel: "Warmth"
-        sliderLabel: "Warmth"
+        buttonLabel: qsTr("Warmth")
+        sliderLabel: qsTr("Warmth")
         value: (NightLight.coolest - NightLight.warmth) / (NightLight.coolest - NightLight.warmest)
         valueText: NightLight.warmth + " K"
         focusedPart: group.focusIndex === 1 ? "slider" : ""
@@ -78,14 +78,14 @@ Group {
     }
 
     InfoRow {
-        title: "Schedule"
+        title: qsTr("Schedule")
 
         Segmented {
             id: schedule
 
             options: group.options
             current: NightLight.schedule
-            label: "Schedule"
+            label: qsTr("Schedule")
             activeFocusOnTab: false
             focused: group.focusIndex === 2
             onPicked: value => NightLight.setSchedule(value)

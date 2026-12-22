@@ -39,12 +39,12 @@ Item {
                 action: () => def.toggle()
             },
             {
-                text: "Open " + def.title,
+                text: qsTr("Open %1").arg(def.title),
                 glyph: Theme.glyph.chevronRight,
                 action: () => def.detail(tile.view)
             },
             {
-                text: "Open in Settings",
+                text: qsTr("Open in Settings"),
                 glyph: Theme.glyph.settings,
                 enabled: def.settingsSection !== "",
                 action: () => tile.view.openSettings(def.settingsSection)

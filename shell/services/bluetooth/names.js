@@ -2,16 +2,16 @@
 .pragma library
 .import "../text/names.js" as Clean
 
-const UNNAMED = "A Bluetooth device";
+const UNNAMED = QT_TR_NOOP("A Bluetooth device");
 
 function safe(raw) {
-    return Clean.safe(raw, UNNAMED);
+    return Clean.safe(raw, qsTr(UNNAMED));
 }
 
 function isolate(raw) {
-    return Clean.isolate(raw, UNNAMED);
+    return Clean.isolate(raw, qsTr(UNNAMED));
 }
 
 function list(raws) {
-    return Clean.list(raws, UNNAMED);
+    return Clean.list(raws, qsTr(UNNAMED));
 }

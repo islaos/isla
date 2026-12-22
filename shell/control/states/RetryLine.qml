@@ -9,7 +9,7 @@ Item {
     id: line
 
     property string text
-    property string actionText: "Retry"
+    property string actionText: qsTr("Retry")
     property string actionGlyph: Theme.glyph.reload
 
     signal retried

@@ -61,7 +61,7 @@ Item {
         if (wasKnown || Networks.isOpen(net))
             start(net, null);
         else if (!formOpen)
-            error = "Set up " + net.name + " in More settings first.";
+            error = qsTr("Set up %1 in More settings first.").arg(net.name);
     }
 
     // False keeps the field: 8 to 63 characters, or the 64 hex digit key.
@@ -110,7 +110,7 @@ Item {
         if (net.connected) {
             pending = null;
             close();
-            view.toast("Connected to " + net.name);
+            view.toast(qsTr("Connected to %1").arg(net.name));
         } else if (seen && !net.stateChanging) {
             fail(net);
         }
@@ -128,7 +128,7 @@ Item {
     function forget(net) {
         detailsOpen = false;
         net.forget();
-        view.toast("Forgot " + net.name);
+        view.toast(qsTr("Forgot %1").arg(net.name));
     }
 
     function disconnect(net) {

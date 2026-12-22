@@ -72,7 +72,7 @@ Rectangle {
             visible: input.activeFocus
         }
 
-        Accessible.name: "Password for " + field.net.name
+        Accessible.name: qsTr("Password for %1").arg(field.net.name)
         Accessible.passwordEdit: !field.wifi.showPassword
 
         // A refusal stays on the field until the next keystroke.
@@ -90,7 +90,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Password"
+            text: qsTr("Password")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -104,7 +104,7 @@ Rectangle {
         anchors.rightMargin: 4
         anchors.verticalCenter: parent.verticalCenter
         glyph: field.wifi.showPassword ? Theme.glyph.eyeOff : Theme.glyph.eye
-        label: field.wifi.showPassword ? "Hide password" : "Show password"
+        label: field.wifi.showPassword ? qsTr("Hide password") : qsTr("Show password")
         focused: field.focusKey === "eye"
         onClicked: field.wifi.showPassword = !field.wifi.showPassword
     }

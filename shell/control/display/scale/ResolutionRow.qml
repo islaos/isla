@@ -37,7 +37,7 @@ Column {
     width: parent ? parent.width : 0
 
     ListRow {
-        title: "Resolution"
+        title: qsTr("Resolution")
         trailText: row.current
         trail: row.open ? Theme.glyph.chevronDown : Theme.glyph.chevronRight
         focused: row.focusIndex === 0
@@ -69,7 +69,7 @@ Column {
             color: Theme.fill
 
             Accessible.role: Accessible.List
-            Accessible.name: row.label + " resolutions"
+            Accessible.name: qsTr("%1 resolutions").arg(row.label)
 
             Column {
                 id: column
@@ -89,7 +89,7 @@ Column {
 
                         compact: true
                         title: modelData.key
-                        trailText: modelData.native ? "Native" : ""
+                        trailText: modelData.native ? qsTr("Native") : ""
                         selected: modelData.key === row.current
                         trail: selected ? Theme.glyph.check : ""
                         trailColor: Theme.accent

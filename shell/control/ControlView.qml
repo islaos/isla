@@ -94,7 +94,7 @@ Activity {
         keys.reset();
     }
 
-    name: "control"
+    name: "control" // i18n: not text
     priority: 50
     wanted: deck.openView === "control"
     keyboard: true

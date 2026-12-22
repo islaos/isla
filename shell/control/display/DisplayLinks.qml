@@ -26,11 +26,11 @@ Group {
     // "Recife", "Recife, accent from the wallpaper", or who draws it.
     readonly property string wallpaperLine: {
         if (!Wallpaper.enabled)
-            return "Isla's wallpaper is off";
+            return qsTr("Isla's wallpaper is off");
         const path = Wallpaper.pathFor(Wallpaper.outputs[0] ?? "");
         const name = path.split("/").pop().replace(/\.[^.]+$/, "");
         const accent = ThemePalette.writer && ThemePalette.source === "wallpaper";
-        return name === "" ? "" : accent ? name + ", accent from the wallpaper" : name;
+        return name === "" ? "" : accent ? qsTr("%1, accent from the wallpaper").arg(name) : name;
     }
 
     function activate(i) {
@@ -53,7 +53,7 @@ Group {
 
     ListRow {
         glyph: Theme.glyph.palette
-        title: "Wallpaper and theme"
+        title: qsTr("Wallpaper and theme")
         sub: group.wallpaperLine
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0
@@ -62,8 +62,8 @@ Group {
 
     ListRow {
         glyph: Theme.glyph.monitorOff
-        title: "Turn off monitors"
-        sub: "Any key or the mouse wakes them"
+        title: qsTr("Turn off monitors")
+        sub: qsTr("Any key or the mouse wakes them")
         focused: group.focusIndex === 1
         onClicked: group.monitorsOff()
 
@@ -71,7 +71,7 @@ Group {
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            keys: "Super+Shift+O"
+            keys: "Super+Shift+O" // i18n: not text
         }
     }
 
@@ -80,7 +80,7 @@ Group {
 
         view: group.view
         section: "displays"
-        sub: "Resolution, scale, refresh rate, arrangement"
+        sub: qsTr("Resolution, scale, refresh rate, arrangement")
         focused: group.focusIndex === 2
     }
 }

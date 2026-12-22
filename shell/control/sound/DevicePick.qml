@@ -45,7 +45,7 @@ Item {
         color: Theme.fill
 
         Accessible.role: Accessible.List
-        Accessible.name: pick.input ? "Input" : "Output"
+        Accessible.name: pick.input ? qsTr("Input") : qsTr("Output")
 
         Column {
             id: column

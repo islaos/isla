@@ -4,13 +4,13 @@ import qs.services.power
 
 TileDef {
     key: "power"
-    title: "Power mode"
+    title: qsTr("Power mode")
     on: Power.mode !== "balanced"
     glyph: Power.glyph(Power.mode)
     state: Power.name(Power.mode)
-    detailLabel: "Power settings"
+    detailLabel: qsTr("Power settings")
     settingsSection: "power"
-    toggleLabel: "Next mode"
+    toggleLabel: qsTr("Next mode")
 
     function toggle() {
         Power.cycle();

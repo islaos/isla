@@ -6,11 +6,11 @@ import qs.services.system
 
 TileDef {
     key: "wifi"
-    title: "Wi-Fi"
+    title: qsTr("Wi-Fi")
     on: Networking.wifiEnabled
     glyph: on ? Theme.glyph.wifi : Theme.glyph.wifiOff
-    state: !on ? "Off" : SystemStatus.wifiNetwork ? SystemStatus.wifiNetwork.name : "On"
-    detailLabel: "Network settings"
+    state: !on ? qsTr("Off") : SystemStatus.wifiNetwork ? SystemStatus.wifiNetwork.name : qsTr("On")
+    detailLabel: qsTr("Network settings")
     settingsSection: "network"
 
     function toggle() {

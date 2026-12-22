@@ -92,6 +92,6 @@ function list(raws, unnamed) {
     const names = raws.slice(0, 2).map(r => isolate(r, unnamed));
     const rest = raws.length - names.length;
     if (rest > 0)
-        return names.join(", ") + " and " + rest + " more";
-    return names.length < 2 ? names.join("") : names[0] + " and " + names[1];
+        return qsTr("%1 and %n more", "", rest).arg(names.join(", "));
+    return names.length < 2 ? names.join("") : qsTr("%1 and %2").arg(names[0]).arg(names[1]);
 }

@@ -48,9 +48,9 @@ Singleton {
         case WifiSecurityType.Owe:
             return "OWE";
         case WifiSecurityType.Open:
-            return "Open";
+            return qsTr("Open");
         default:
-            return "Secured";
+            return qsTr("Secured");
         }
     }
 

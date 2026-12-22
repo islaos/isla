@@ -15,11 +15,12 @@ import qs.services.state
 ControlPage {
     id: page
 
-    title: "Power"
-    sub: Power.name(Power.mode) + (KeepAwake.on ? ", kept awake" : "")
+    //: Page title: energy settings, not a power switch
+    title: qsTr("Power")
+    sub: KeepAwake.on ? qsTr("%1, kept awake").arg(Power.name(Power.mode)) : Power.name(Power.mode)
     trailing: Component {
         RoundButton {
-            label: "Control center"
+            label: qsTr("Control center")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }

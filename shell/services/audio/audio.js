@@ -40,13 +40,13 @@ function deviceDetail(node, input) {
     if (!node)
         return "";
     if (prop(node, "factory.name") === "support.null-audio-sink")
-        return "Virtual device";
+        return qsTr("Virtual device");
     if (prop(node, "device.api") === "bluez5")
         return "Bluetooth";
     const w = words(node);
     const bus = prop(node, "device.bus");
-    const port = /hdmi/.test(w) ? "HDMI" : /analog/.test(w) ? (input ? "Line in" : "Line out") : "";
-    const where = bus === "usb" ? "USB" : bus === "pci" ? "onboard audio" : "";
+    const port = /hdmi/.test(w) ? "HDMI" : /analog/.test(w) ? (input ? qsTr("Line in") : qsTr("Line out")) : "";
+    const where = bus === "usb" ? "USB" : bus === "pci" ? qsTr("onboard audio") : "";
     return [port, where].filter(s => s !== "").join(", ");
 }
 

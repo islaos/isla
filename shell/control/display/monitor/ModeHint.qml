@@ -36,7 +36,7 @@ Item {
         width: parent.width - 60
         wrapMode: Text.WordWrap
         lineHeight: 1.4
-        text: "This monitor reports only " + hint.mode + ". Its connection lost its details: turn the monitor off and on, or reconnect its cable."
+        text: qsTr("This monitor reports only %1. Its connection lost its details: turn the monitor off and on, or reconnect its cable.").arg(hint.mode)
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

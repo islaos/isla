@@ -1,23 +1,11 @@
 // Functional micro-interaction flows: real keys and pointer through the sandbox, state read back through the dev IPC.
-import { existsSync, writeFileSync } from "node:fs";
 import { until, sleep } from "./lib/run.mjs";
 import { pluginFlow } from "./flows/plugins.mjs";
 
+export { installBinds } from "./flows/binds.mjs";
+
 const SCREEN = "DP-2";
 const PILL = [1280, 16]; // layout coordinates of the resting pill
-
-/** Binds the real config's Super shortcuts (modules/hyprland.lua) in the sandbox compositor, which has none. */
-export function installBinds(sb, config) {
-  const marker = `${sb.dir}/ui-check-binds`; // an attached sandbox keeps the binds of an earlier run
-  if (existsSync(marker)) return;
-  writeFileSync(marker, "");
-  const qs = (fn) => `hl.dsp.exec_cmd('qs -p ${config} ipc call isla ${fn}')`;
-  const bind = (keys, fn, extra = "") => sb.sb("hyprctl", "eval", `hl.bind('${keys}', ${qs(fn)}${extra})`);
-  bind("SUPER + I", "toggleHome");
-  bind("SUPER + C", "toggleControl");
-  bind("SUPER + V", "toggleClipboard");
-  bind("Super_L", "superTap", ", { release = true }");
-}
 
 function expect(ok, message) {
   if (!ok) throw new Error(message);

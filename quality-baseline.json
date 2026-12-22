@@ -495,7 +495,7 @@
     "shell/services/annotate/Annotate.qml": 116,
     "shell/services/bluetooth/Pairing.qml": 111,
     "shell/services/capture/Capture.qml": 103,
-    "shell/services/core/CoreProcess.qml": 114,
+    "shell/services/core/CoreProcess.qml": 111,
     "shell/services/display/Ddc.qml": 120,
     "shell/services/display/DdcMonitor.qml": 118,
     "shell/services/display/Hyprsunset.qml": 112,
@@ -576,7 +576,6 @@
     "tools/drive/lib/state.py": 111,
     "tools/gestures/lib/steps.sh": 110,
     "tools/polkit/real-polkitd-check.sh": 103,
-    "tools/ui/flows.mjs": 103,
     "tools/vpn/fake-nordvpn.sh": 104
   },
   "folder-readme": {},

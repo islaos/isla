@@ -353,6 +353,17 @@
     </message>
 </context>
 <context>
+    <name>CardTiles</name>
+    <message>
+        <source>Memory</source>
+        <translation>Memória</translation>
+    </message>
+    <message>
+        <source>Disks</source>
+        <translation>Discos</translation>
+    </message>
+</context>
+<context>
     <name>Cards</name>
     <message>
         <source>Sound cards are unavailable.</source>
@@ -1742,6 +1753,21 @@
     </message>
 </context>
 <context>
+    <name>NetworkGroup</name>
+    <message>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <source>%1, bridges hidden</source>
+        <translation>%1, pontes ocultas</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>Carregando</translation>
+    </message>
+</context>
+<context>
     <name>NetworkPage</name>
     <message>
         <source>Network</source>
@@ -2284,6 +2310,21 @@
     </message>
 </context>
 <context>
+    <name>ProcessGroup</name>
+    <message>
+        <source>Top processes</source>
+        <translation>Processos principais</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>Memória</translation>
+    </message>
+    <message>
+        <source>Loading</source>
+        <translation>Carregando</translation>
+    </message>
+</context>
+<context>
     <name>RecorderResults</name>
     <message>
         <source>%1 without sound</source>
@@ -2695,6 +2736,28 @@
     </message>
 </context>
 <context>
+    <name>SystemCard</name>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>Open btop</source>
+        <translation>Abrir btop</translation>
+    </message>
+</context>
+<context>
+    <name>SystemGlance</name>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>Open btop</source>
+        <translation>Abrir btop</translation>
+    </message>
+</context>
+<context>
     <name>SystemResults</name>
     <message>
         <source>toggle switch</source>
@@ -2733,6 +2796,13 @@
     <message>
         <source>Turn on</source>
         <translation>Ligar</translation>
+    </message>
+</context>
+<context>
+    <name>TileFrame</name>
+    <message>
+        <source>Loading</source>
+        <translation>Carregando</translation>
     </message>
 </context>
 <context>
@@ -4085,6 +4155,40 @@
     <message>
         <source>Island</source>
         <translation>Ilha</translation>
+    </message>
+</context>
+<context>
+    <name>format</name>
+    <message>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>Up %n day(s), %1 h</source>
+        <translation>
+            <numerusform>Ligado há %n dia e %1 h</numerusform>
+            <numerusform>Ligado há %n dias e %1 h</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Up %1 h, %2 min</source>
+        <translation>Ligado há %1 h e %2 min</translation>
+    </message>
+    <message>
+        <source>Up %1 min</source>
+        <translation>Ligado há %1 min</translation>
+    </message>
+    <message>
+        <source>%1, load %2</source>
+        <translation>%1, carga %2</translation>
+    </message>
+    <message>
+        <source>%1 smoothed</source>
+        <translation>%1 suavizado</translation>
+    </message>
+    <message>
+        <source>of %1, swap %2</source>
+        <translation>de %1, swap %2</translation>
     </message>
 </context>
 <context>

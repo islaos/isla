@@ -21,6 +21,7 @@
     "shell/glances/lyrics",
     "shell/glances/media",
     "shell/glances/parts",
+    "shell/glances/system",
     "shell/glances/weather",
     "shell/guide",
     "shell/launcher",

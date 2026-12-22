@@ -130,6 +130,16 @@
     </message>
 </context>
 <context>
+    <name>format</name>
+    <message numerus="yes">
+        <source>Up %n day(s), %1 h</source>
+        <translation>
+            <numerusform>Up %n day, %1 h</numerusform>
+            <numerusform>Up %n days, %1 h</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>names</name>
     <message numerus="yes">
         <source>%1 and %n more</source>

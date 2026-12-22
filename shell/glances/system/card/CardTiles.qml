@@ -27,7 +27,7 @@ Item {
         height: tiles.firstRow
         compact: tiles.three
         glyph: Theme.glyph.cpu
-        name: "CPU"
+        name: "CPU" // i18n: not text
         value: Format.percent(Sampler.cpu?.usage)
         caption: Format.cpuCaption(Sampler.cpu)
         loading: Sampler.cpu === null
@@ -46,7 +46,7 @@ Item {
         height: tiles.firstRow
         visible: !tiles.three
         glyph: Theme.glyph.gpu
-        name: "GPU"
+        name: "GPU" // i18n: not text
         value: Format.percent(Sampler.gpuNow?.usage)
         caption: Format.gpuCaption(Sampler.gpuName, Sampler.gpuNow)
         loading: Sampler.gpuNow === null
@@ -66,7 +66,7 @@ Item {
         height: tiles.three ? tiles.firstRow : tiles.secondRow
         compact: tiles.three
         glyph: Theme.glyph.memory
-        name: "Memory"
+        name: qsTr("Memory")
         value: Format.size(Sampler.memory?.used)
         valueChars: 7.5
         caption: Format.memoryCaption(Sampler.memory)
@@ -87,7 +87,7 @@ Item {
         height: tiles.three ? tiles.firstRow : tiles.secondRow
         compact: tiles.three
         glyph: Theme.glyph.harddisk
-        name: "Disks"
+        name: qsTr("Disks")
         value: Sampler.disks && Sampler.disks.length > 0 ? Format.percent(100 * Sampler.disks[0].used / Sampler.disks[0].total) : ""
         loading: Sampler.disks === null
         captioned: false

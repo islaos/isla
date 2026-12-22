@@ -15,6 +15,6 @@ Singleton {
 
     Component.onCompleted: {
         if (!ok)
-            console.warn("isla: the System glance draws no graphs (Isla.Graph did not load): " + (graph ? graph.errorString().trim() : "no component"));
+            console.warn("isla: the System glance draws no graphs (Isla.Graph did not load): " + (graph ? graph.errorString().trim() : "no component")); // i18n: not text
     }
 }

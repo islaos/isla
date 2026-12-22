@@ -39,7 +39,7 @@ Block {
             Text {
                 x: 4
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Top processes"
+                text: qsTr("Top processes")
                 font: head.font
                 color: Theme.inkDim
                 renderType: Theme.textRendering
@@ -49,7 +49,7 @@ Block {
                 width: 56
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignRight
-                text: "CPU"
+                text: "CPU" // i18n: not text
                 font: head.font
                 color: Theme.inkDim
                 renderType: Theme.textRendering
@@ -61,7 +61,7 @@ Block {
                 width: 72
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignRight
-                text: "Memory"
+                text: qsTr("Memory")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
@@ -81,7 +81,7 @@ Block {
                 x: 4
                 width: parent.width - 8
                 anchors.verticalCenter: parent.verticalCenter
-                label: "Loading"
+                label: qsTr("Loading")
             }
         }
 

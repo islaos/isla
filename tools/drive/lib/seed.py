@@ -9,29 +9,29 @@ CLIENT = {
 
 # remote -> total, used (Drive), other (Gmail and Photos), as `rclone about` reports them.
 QUOTAS = {
-    "gdrive-pessoal": (5 * TIB, int(29.7 * GIB), 405 * GIB),
-    "gdrive-trabalho": (2 * TIB, int(318.6 * GIB), int(41.2 * GIB)),
+    "gdrive-pessoal": (2 * TIB, 64 * GIB, 120 * GIB),
+    "gdrive-trabalho": (2 * TIB, 300 * GIB, 40 * GIB),
 }
 # A Google account connected in the fake: 15 GB of free storage.
 NEW_QUOTA = (15 * GIB, 0, int(2.1 * GIB))
 
 # remote -> root folder -> (its modification time, [(path, size or None for a Google document)]).
-# Pessoal's are the 14 real root folder names of the mock.
+# All invented: never copy names or sizes from a real account.
 TREES = {
     "gdrive-pessoal": {
-        "Arquivos": ("2026-10-30 18:22", [("contrato_aluguel.pdf", 482 * KIB), ("rg_frente_verso.jpg", 1204 * KIB)]),
+        "Scans": ("2026-10-30 18:22", [("contrato_aluguel.pdf", 482 * KIB), ("rg_frente_verso.jpg", 1204 * KIB)]),
         "Documents": ("2026-11-02 21:40", [("Curriculo 2026.pdf", 188 * KIB), ("Planilha de gastos", None)]),
-        "Google AI Studio": ("2026-09-03 11:15", [("Prompt sem titulo", None)]),
-        "Google Meet": ("2026-10-21 16:02", [("Recordings/Reuniao 2026-10-21.mp4", 412 * MIB)]),
+        "Prompts": ("2026-09-03 11:15", [("Prompt sem titulo", None)]),
+        "Meetings": ("2026-10-21 16:02", [("Recordings/Reuniao 2026-10-21.mp4", 412 * MIB)]),
         "Movies": ("2026-07-12 22:48", [("Aftersun (2022).mkv", 2150 * MIB), ("Past Lives (2023).mkv", 1890 * MIB)]),
         "Music": ("2026-06-02 09:30", [("Caetano Veloso/Transa/01 You Don't Know Me.flac", 31 * MIB)]),
         "Projects": ("2026-11-03 10:05", [("isla/roadmap.md", 6 * KIB), ("isla/logo.svg", 14 * KIB)]),
-        "RPG": ("2026-08-18 20:10", [("Tormenta20 Livro Basico.pdf", 96 * MIB), ("Ficha Kira.pdf", 340 * KIB)]),
-        "Records": ("2026-10-07 14:41", [("exame_sangue_2026.pdf", 720 * KIB)]),
-        "Saved from Chrome": ("2026-03-09 19:03", [("boleto_condominio_marco.pdf", 96 * KIB)]),
-        "Software": ("2026-05-26 08:55", [("nixos-minimal-25.05-x86_64.iso", 1210 * MIB)]),
-        "Steam": ("2026-02-14 23:12", [("screenshots/hades_ii_0001.png", 3 * MIB)]),
-        "Faculdade": ("2026-10-29 17:20", [("Calculo II/lista_03.pdf", 410 * KIB), ("Calculo II/Resumo", None)]),
+        "Books": ("2026-08-18 20:10", [("Atlas Ilustrado.pdf", 96 * MIB), ("Guia de Campo.pdf", 340 * KIB)]),
+        "Health": ("2026-10-07 14:41", [("exame_sangue_2026.pdf", 720 * KIB)]),
+        "Bills": ("2026-03-09 19:03", [("boleto_condominio_marco.pdf", 96 * KIB)]),
+        "Installers": ("2026-05-26 08:55", [("nixos-minimal-25.05-x86_64.iso", 1210 * MIB)]),
+        "Games": ("2026-02-14 23:12", [("screenshots/hades_ii_0001.png", 3 * MIB)]),
+        "Classes": ("2026-10-29 17:20", [("Calculo II/lista_03.pdf", 410 * KIB), ("Calculo II/Resumo", None)]),
         "notes": ("2026-11-03 08:02", [("todo.md", 812), ("Ideias", None)]),
     },
     "gdrive-trabalho": {

@@ -50,14 +50,21 @@ system: pkgs: {
       '';
   # isla-plugin's manifest, store, install and limiter rules. The tests
   # read docs/plugins/plugin.schema.json at its place in the repo.
-  plugin-tests = pkgs.runCommand "isla-plugin-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-    mkdir -p repo/packages repo/docs
-    cp -r ${../packages/isla-plugin} repo/packages/isla-plugin
-    cp -r ${../docs/plugins} repo/docs/plugins
-    cd repo/packages/isla-plugin
-    python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
-    cat $out
-  '';
+  plugin-tests =
+    pkgs.runCommand "isla-plugin-tests"
+      {
+        nativeBuildInputs = [ pkgs.python3 ];
+        # test_launch runs the packaged command.
+        ISLA_PLUGIN_BIN = pkgs.lib.getExe (pkgs.callPackage ../packages/isla-plugin { });
+      }
+      ''
+        mkdir -p repo/packages repo/docs
+        cp -r ${../packages/isla-plugin} repo/packages/isla-plugin
+        cp -r ${../docs/plugins} repo/docs/plugins
+        cd repo/packages/isla-plugin
+        python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
+        cat $out
+      '';
   # tools/ui's PNG codec and image diff (the UI checks' own tests).
   ui-tools = pkgs.runCommand "isla-ui-tools-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; } ''
     cp -r ${../tools/ui} ui

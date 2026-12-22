@@ -17,7 +17,7 @@ def _permissions(entry):
 def listing(args):
     entries = discover.scan()
     if args.json:
-        print(json.dumps(entries))
+        print(json.dumps(entries, allow_nan=False))
         return 0
     for e in entries:
         status = "enabled" if e["enabled"] else "disabled"

@@ -1,9 +1,8 @@
 # plugin.json: read it and say why it is invalid.
-import json
 import re
 from pathlib import Path
 
-from . import contributes, paths
+from . import contributes, paths, strict
 
 API_VERSION = 1
 ID = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
@@ -67,7 +66,7 @@ def load(root):
     try:
         if not paths.inside(root, file) or file.stat().st_size > 65536:
             return {}, ["plugin.json is too big or leaves the folder"]
-        data = json.loads(file.read_text(encoding="utf-8"))
+        data = strict.loads(file.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return {}, ["plugin.json is missing"]
     except (OSError, ValueError) as error:

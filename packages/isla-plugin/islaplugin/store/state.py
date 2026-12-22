@@ -5,12 +5,13 @@ import fcntl
 import json
 import os
 
+from ..model import strict
 from . import dirs
 
 
 def read():
     try:
-        data = json.loads(dirs.state_file().read_text(encoding="utf-8"))
+        data = strict.loads(dirs.state_file().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         data = {}
     data = data if isinstance(data, dict) else {}
@@ -18,7 +19,7 @@ def read():
     saved = data.get("settings")
     return {
         "rev": data.get("rev") if isinstance(data.get("rev"), int) else 0,
-        "enabled": enabled if isinstance(enabled, list) else [],
+        "enabled": [n for n in enabled if isinstance(n, str)] if isinstance(enabled, list) else [],
         "settings": saved if isinstance(saved, dict) else {},
     }
 
@@ -26,7 +27,7 @@ def read():
 def _write(data):
     path = dirs.state_file()
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     os.replace(temporary, path)
 
 

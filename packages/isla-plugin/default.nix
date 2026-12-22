@@ -14,9 +14,10 @@ runCommand "isla-plugin"
   ''
     mkdir -p $out/lib
     cp -r ${./islaplugin} $out/lib/islaplugin
+    # -P: never import from the current folder, which may be a plugin's.
     # git only clones, for `install <url>`; the user's own wins.
     makeWrapper ${lib.getExe python3} $out/bin/isla-plugin \
-      --add-flags "-B -m islaplugin" \
+      --add-flags "-P -B -m islaplugin" \
       --set PYTHONPATH $out/lib \
       --suffix PATH : ${lib.makeBinPath [ gitMinimal ]}
   ''

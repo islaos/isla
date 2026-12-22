@@ -53,3 +53,17 @@ class ManifestTest(Sandboxed):
         self.assertEqual(schema["properties"]["id"]["pattern"], manifest.ID.pattern)
         self.assertEqual(schema["properties"]["apiVersion"]["const"], manifest.API_VERSION)
         self.assertEqual(set(schema["required"]), set(MANIFEST))
+
+    def test_numbers_qml_cannot_parse(self):
+        for index, text in enumerate(("NaN", "Infinity", "-Infinity", "1e999", "1" + "0" * 400)):
+            for field in ("default", "min", "max", "step"):
+                spec = {"key": "n", "type": "number", "label": "N", "default": 1, field: 7777}
+                path = self.plugin(f"src/{index}-{field}", contributes={"settings": [spec]})
+                file = path / "plugin.json"
+                file.write_text(file.read_text().replace("7777", text))
+                self.assertTrue(manifest.load(path)[1], (text, field))
+
+    def test_deep_nesting_is_a_problem_not_a_crash(self):
+        path = self.plugin()
+        (path / "plugin.json").write_text("[" * 60000)
+        self.assertTrue(manifest.load(path)[1])

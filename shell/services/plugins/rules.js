@@ -12,6 +12,33 @@ function wanted(entry) {
     return entry.enabled && !entry.error;
 }
 
+// `list --json`'s output; [] when it does not parse, so nothing stale runs.
+function listing(text) {
+    try {
+        const entries = JSON.parse(text);
+        return Array.isArray(entries) ? entries : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// The ids plugins.json enables; none when it does not parse.
+function enabledIds(text) {
+    try {
+        const list = JSON.parse(text).enabled;
+        return Array.isArray(list) ? list : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// Whatever a listing says, an id plugins.json does not enable is off.
+function gate(entries, enabled) {
+    return entries.map(e => e.enabled && !enabled.includes(e.id) ? Object.assign({}, e, {
+            enabled: false
+        }) : e);
+}
+
 // `loaded` maps an id to the key it was loaded with.
 function plan(loaded, entries) {
     const keys = {};

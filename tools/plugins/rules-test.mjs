@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 const file = new URL("../../shell/services/plugins/rules.js", import.meta.url);
 const source = readFileSync(file, "utf8").replace(".pragma library", "");
-const rules = new Function(`${source}; return { key, plan, fileUrl, reason, backoff, results };`)();
+const rules = new Function(`${source}; return { key, plan, fileUrl, reason, backoff, results, listing, enabledIds, gate };`)();
 
 const entry = (id, extra) => ({ id, enabled: true, error: "", dir: `/p/${id}`, version: "1", glances: [{ id: "g", file: "G.qml" }], launcher: [], ipc: [], helper: [], ...extra });
 
@@ -39,4 +39,19 @@ test("a source's answer is trimmed to five well formed rows", () => {
     assert.equal(found.length, 5);
     assert.deepEqual([found[0].title, found[0].score], ["a b", 440]);
     assert.deepEqual(rules.results("nope"), []);
+});
+
+test("a listing that does not parse loads nothing", () => {
+    for (const text of ["", "[{\"a\": NaN}]", "[1e", "{}"])
+        assert.deepEqual(rules.listing(text), []);
+    const loaded = { a: rules.key(entry("a")) };
+    assert.deepEqual(rules.plan(loaded, rules.listing("[NaN]")).drop, ["a"]);
+});
+
+test("an id plugins.json no longer enables is dropped, whatever the listing says", () => {
+    const loaded = { a: rules.key(entry("a")), b: rules.key(entry("b")) };
+    const entries = rules.gate([entry("a"), entry("b")], rules.enabledIds('{"enabled": ["b"]}'));
+    assert.deepEqual(rules.plan(loaded, entries).drop, ["a"]);
+    assert.deepEqual(rules.enabledIds('{"enabled": NaN}'), []);
+    assert.deepEqual(rules.enabledIds("null"), []);
 });

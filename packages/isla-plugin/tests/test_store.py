@@ -64,3 +64,16 @@ class StoreTest(Sandboxed):
         self.assertEqual(discover.get("demo")["settings"][0]["value"], 4)
         self.assertEqual(cli.main(["set", "demo", "n", "9"]), 1)
         self.assertEqual(cli.main(["set", "demo", "x", "1"]), 1)
+
+    def test_the_listing_carries_only_known_spec_keys(self):
+        spec = {"key": "c", "type": "choice", "label": "C", "default": "a", "junk": 1,
+                "choices": [{"value": "a", "label": "A", "more": 2}]}
+        install.install(str(self.plugin(contributes={"settings": [spec]})))
+        shown = discover.get("demo")["settings"][0]
+        self.assertNotIn("junk", shown)
+        self.assertEqual(shown["choices"], [{"value": "a", "label": "A"}])
+
+    def test_a_state_with_nan_enables_nothing(self):
+        dirs.state_file().parent.mkdir(parents=True)
+        dirs.state_file().write_text('{"enabled": ["demo"], "settings": {"demo": {"n": NaN}}}')
+        self.assertEqual(state.read()["enabled"], [])

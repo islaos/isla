@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "rules.js" as Rules
 
 // Nothing runs while no plugin is enabled and the Plugins page is closed:
 // only the watch on plugins.json, which isla-plugin alone writes.
@@ -16,11 +17,11 @@ Singleton {
     property var entries: []
     // The Plugins page is on screen.
     property bool watching: false
-    property bool enabledAny: false
+    property var enabled: []
     property var queue: []
 
     function scan() {
-        if (!enabledAny && !watching) {
+        if (enabled.length === 0 && !watching) {
             entries = [];
         } else if (lister.running) {
             lister.again = true;
@@ -44,11 +45,9 @@ Singleton {
     }
 
     function read(text) {
-        let state = {};
-        try {
-            state = JSON.parse(text);
-        } catch (error) {}
-        enabledAny = (state.enabled?.length ?? 0) > 0;
+        enabled = Rules.enabledIds(text);
+        // Off at once, not only when the next listing arrives.
+        entries = Rules.gate(entries, enabled);
         scan();
     }
 
@@ -87,11 +86,10 @@ Singleton {
         command: [root.binary, "list", "--json"]
         stdout: StdioCollector {
             onStreamFinished: {
-                try {
-                    root.entries = JSON.parse(text);
-                } catch (error) {
-                    console.warn("isla-plugin list:", error);
-                }
+                const found = Rules.listing(text);
+                if (found.length === 0 && text.trim() !== "[]")
+                    console.warn("isla-plugin list: no usable listing, plugins are off");
+                root.entries = Rules.gate(found, root.enabled);
             }
         }
         onExited: {

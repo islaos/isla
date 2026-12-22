@@ -18,6 +18,7 @@ def guard(script):
             argv = [sys.executable, "-B", "-m", "islaplugin", "helper", folder,
                     sys.executable, "-c", script]
             return subprocess.run(argv, cwd=ROOT, stdin=read, capture_output=True,
+                                  env=dict(os.environ, PYTHONPATH=str(ROOT)),
                                   text=True, timeout=20)
     finally:
         os.close(read)
@@ -25,6 +26,10 @@ def guard(script):
 
 
 class GuardTest(unittest.TestCase):
+    def test_the_helper_does_not_inherit_the_wrappers_path(self):
+        done = guard("import os; print(os.environ.get('PYTHONPATH'))")
+        self.assertEqual(done.stdout.strip(), "None")
+
     def test_a_crash_is_an_error_exit(self):
         self.assertEqual(guard("raise SystemExit(5)").returncode, 1)
 

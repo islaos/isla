@@ -37,6 +37,16 @@ class ImprovementTests(unittest.TestCase):
         self.assertEqual(ratchet.improvements({"file-size": {"a.qml": 300, "b.qml": 200}}, BASE), [])
 
 
+class ParseTests(unittest.TestCase):
+    def test_bad_baselines_are_refused(self):
+        bad = ['{"r": {"k": NaN}}', '{"r": {"k": Infinity}}', '{"r": {"k": 1.5}}', '{"r": {"k": -1}}',
+               '{"r": {"k": true}}', '{"r": {"k": "1"}}', '{"r": 1}', "[]", "{"]
+        for text in bad:
+            with self.assertRaises(ValueError, msg=text):
+                ratchet.parse(text)
+        self.assertEqual(ratchet.parse('{"r": {"k": 0}}'), {"r": {"k": 0}})
+
+
 class ShrinkTests(unittest.TestCase):
     def test_shrink_lowers_and_drops(self):
         shrunk = ratchet.shrink({"file-size": {"a.qml": 250}}, BASE)

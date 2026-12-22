@@ -22,6 +22,7 @@ Item {
     // (a longer language).
     property bool wraps: false
     readonly property bool wrapped: wraps && heading.implicitWidth > row.width - trail.width - 20 - text.x
+
     width: parent ? parent.width : 0
     implicitHeight: wrapped ? text.height + trail.height + 24 : Math.max(52, text.height + 16)
 

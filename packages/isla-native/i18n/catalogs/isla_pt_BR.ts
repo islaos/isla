@@ -982,7 +982,7 @@
     </message>
     <message>
         <source>Scan to find devices in pairing mode.</source>
-        <translation>Busque para achar dispositivos em pareamento.</translation>
+        <translation>Busque para encontrar dispositivos em modo de pareamento.</translation>
     </message>
     <message>
         <source>Pairing</source>
@@ -1098,7 +1098,7 @@
     <name>ScheduleDetail</name>
     <message>
         <source>Stays as you set it until you turn it off.</source>
-        <translation>Continua como você deixou até ser desligada.</translation>
+        <translation>Fica como você deixar, até você desligar.</translation>
     </message>
     <message>
         <source>Change location</source>

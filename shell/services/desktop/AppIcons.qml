@@ -24,7 +24,6 @@ Singleton {
             "google chrome": "google-chrome",
             "google-chrome": "google-chrome",
             "obsidian": "obsidian",
-            "paseo": "paseo",
             "slack": "slack",
             "solaar": "solaar",
             "spotify": "spotify",

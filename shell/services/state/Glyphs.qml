@@ -90,7 +90,7 @@ GlyphsPages {
     // Features (guide/, services/guide): the guide itself, and the
     // features whose own views name them with no Glyphs.qml key yet: the
     // calendar (CalGlyph's calToday), joining a meeting, the window
-    // switcher, Lock and idle, the panel, the Timer and Agents glances,
+    // switcher, Lock and idle, the panel, the Timer glance,
     // the glance keys, a bubble, quick actions, edit mode's reordering,
     // Pin expanded pill, the interface size and demo mode (its OSD's).
     readonly property string compassOutline: String.fromCodePoint(0xF018C)

@@ -47,8 +47,7 @@ QtObject {
 
     // Puts the bubble `key` back in the carousel at its place; the pager
     // crossfades to it while the bubble sinks into the pill. A glance that
-    // stopped being live while out (a timer that ran out, agents that
-    // stopped) has no place there any more: a timer that rang is announced
+    // stopped being live while out (a timer that ran out) has no place there any more: a timer that rang is announced
     // as the timer done glance, any other went to Home only. `opening`: the
     // caller opens its card next, so nothing is announced.
     function merge(key, opening) {

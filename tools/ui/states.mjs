@@ -32,7 +32,6 @@ export const STATES = [
 
 /** The reset every state starts from: defaults, dark theme, pointer parked away from the island. */
 export function reset(sb) {
-  sb.ipc("isladevpaseo", "offline", "on"); // the fake agents ask now and then: keep the pill at rest
   sb.ipc("isladevstate", "reset");
   sb.ipc("isla", "appearance", "dark");
   sb.sb("move", 2400, 1350);

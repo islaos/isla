@@ -73,7 +73,7 @@ Singleton {
     readonly property alias successTint: shown.successTint
     readonly property alias warning: shown.warning
     readonly property alias warningTint: shown.warningTint
-    // Something waits on the user (an agent asking): Coral.
+    // Something waits on the user (a window asking for attention): Coral.
     readonly property alias attention: shown.attention
     readonly property alias attentionTint: shown.attentionTint
     // Tooltips and key hints, inverse in both modes.
@@ -114,7 +114,7 @@ Singleton {
 
     readonly property string font: "TeX Gyre Heros"
     readonly property string iconFont: "JetBrainsMono Nerd Font Propo"
-    // Commands and paths (an agent's prompt).
+    // Commands and paths.
     readonly property string mono: "JetBrainsMono Nerd Font Mono"
 
     // Sizes (IslaState: uiScale, textScale, noticeScale). `ui` scales the

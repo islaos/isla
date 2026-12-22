@@ -7,7 +7,6 @@ import qs.dev.display
 import qs.dev.guide
 import qs.dev.input
 import qs.dev.mail
-import qs.dev.paseo
 import qs.dev.perf
 import qs.dev.power
 import qs.dev.tools
@@ -28,7 +27,6 @@ Scope {
     LiveDev {}
     BubbleDev {}
     CalendarDevHooks {}
-    PaseoDev {}
     FramesDev {}
     InUseDev {}
     StallDev {}

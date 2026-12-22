@@ -220,9 +220,6 @@ let
   # The mail helper (../shell/apps/mail): Gmail over IMAP and SMTP with
   # the access tokens of GNOME Online Accounts, spoken to over stdio.
   islaMail = pkgs.callPackage ../packages/isla-mail { };
-  # The Paseo helper (../shell/services/paseo): the Paseo daemon's agents
-  # and prompts over its WebSocket, spoken to over stdio.
-  islaPaseo = pkgs.callPackage ../packages/isla-paseo { };
   # The system helper (../shell/services/core/IslaSystem.qml): the BlueZ
   # pairing agent, BlueZ's default one when bluetooth.defaultAgent is on,
   # else a plain agent (packages/isla-system/PROTOCOL.md, "Registration"),
@@ -569,8 +566,7 @@ in
     # PKCE); the WhatsApp view hands page notifications to notify-send; Isla
     # Files starts isla-files, the calendar isla-calendar and Mail
     # isla-mail (both open the Online Accounts panel from the user's
-    # profile, on PATH below) and the agents isla-paseo (which reaches
-    # paseo-desktop, there too); the Bluetooth page pairs through
+    # profile, on PATH below); the Bluetooth page pairs through
     # isla-system; the Sound page moves
     # an app to another output with pw-metadata; night light runs
     # hyprsunset while the screen is warm, under util-linux's setpriv so it
@@ -613,7 +609,6 @@ in
             islaFiles
             islaCalendar
             islaMail
-            islaPaseo
             islaSystem
             pkgs.cliphist
             pkgs.wl-clipboard

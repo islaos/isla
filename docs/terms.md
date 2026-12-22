@@ -42,8 +42,6 @@ not "Pin Expanded Pill"), except the product names.
 |Call|Chamada|
 |Meeting|Reunião|
 |VPN|VPN|
-|Agents|new: Paseo's agents (the glance, its overview card, the chip at rest)|
-|Agent|new: an agent's prompt and its finished or failed peek|
 |Tailscale|new: tailscaled's state, exit node and peers (the glance and its card)|
 |NixOS|new: the NixOS switch: a static glance whose card starts one (Switch) when the island has a switch command, and a live glance while one runs|
 |Screen recorder|new: a recording while it runs (a live glance, no card)|
@@ -97,11 +95,6 @@ not "Pin Expanded Pill"), except the product names.
 |Switched at {time}, Switched with failed services at {time}, Switch failed at {time}, Switch cancelled at {time}, Cancelled at {time}, nothing changed (the password dialog dismissed), No switch from here yet|the NixOS card's subtitle at rest and Home's tile: the last switch the island ran or saw ("on {date} at {time}" before today)|
 |The build is done. Cancel in the password dialog to stop without changes.; Activating cannot be cancelled. The island restarts during it and comes back here.|the NixOS card's line once Cancel is gone|
 |The new generation is active, but these did not start: {units}.; The switch failed. Show log has the details.; The switch could not start.; Not authorized, or pkexec is not available. Nothing was switched.; The activation refused the new system. Nothing was switched.|the NixOS card's lines for the island's own switch|
-|Agents, Waiting, Running, Done, Review, Open Paseo, Open in Paseo|the agents overview and quick actions; "3 running, 1 waiting", "Nothing running"|
-|{provider} wants to run a command, {provider} asks, {provider} has a plan|a prompt's title (also "wants to edit a file", "to read a file", "to open a page", "to search", "to change mode", "to use {tool}")|
-|Reply to {provider}, Question 1 of 3, Already answered|a prompt card; the actions are the provider's own labels (Deny, Always allow, Allow once; Deny, Allow by default; Implement for a plan)|
-|Allowed, Always allowed, Denied, Answered, Done; the same with "in Paseo"|a prompt's receipt, "in Paseo" when answered in Paseo's window|
-|Done in 2m 14s, Finished, ready to review, Failed, N agents finished, Open the overview|finished and failed agents|
 |Join, Snooze 1 min, Decline, Dismiss|meeting; Dismiss takes it off the island and sends no reply, Decline answers No|
 |Add to sidebar / Remove from sidebar|Isla Files: a folder's menu adds it to the sidebar's Folders (the GTK bookmarks, shared with other file managers); a bookmark's right-click menu removes it|
 |Lyrics are unavailable|Spotify's lyrics view when Isla.Playback did not load: "Isla's playback module didn't load."|

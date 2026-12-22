@@ -5,8 +5,7 @@ import qs.services.island
 import "actions.js" as Actions
 
 // One TimerService for every monitor. Live while it counts or is paused
-// (at the front of the carousel and the rest target, as Agents while they
-// work); the idle return never fires on it while it counts or rings
+// (at the front of the carousel and the rest target); the idle return never fires on it while it counts or rings
 // (SPEC 3.1).
 GlanceDef {
     name: "timer"

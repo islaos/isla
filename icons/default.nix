@@ -42,10 +42,6 @@ let
     obsidian = [ "md.obsidian.Obsidian" ];
     firefox = [ "org.mozilla.firefox" ];
     thunderbird = [ "org.mozilla.Thunderbird" ];
-    paseo = [
-      "paseo-desktop"
-      "webapp-paseo"
-    ];
     chatgpt = [ "webapp-chatgpt" ];
     gemini = [ "webapp-gemini" ];
     "youtube-music" = [ "webapp-youtube-music" ];

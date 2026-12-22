@@ -40,7 +40,7 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 ## How the desktop works
 
 - The pill: at rest it is a clock where a notch would be, with the album art and a small wave while music plays. Each monitor has its own pill, with its own glances or one carousel kept in sync.
-- Glances: drag the pill sideways or scroll on it to page through Home, Calendar, Timer, Media, Lyrics and Weather, then System, VPN, Tailscale and NixOS when they are set up, and coding agents (Paseo) while they run. Click a glance for its card, right-click for quick actions, hold to reorder or hide glances. Pull one down and it pops out as a live bubble beside the pill.
+- Glances: drag the pill sideways or scroll on it to page through Home, Calendar, Timer, Media, Lyrics and Weather, then System, VPN, Tailscale and NixOS when they are set up. Click a glance for its card, right-click for quick actions, hold to reorder or hide glances. Pull one down and it pops out as a live bubble beside the pill.
 - The panel: clicking Home (or Super+I, or a double tap of Super) opens Isla's hub: clock and weather, network, sound and Bluetooth, what is live and playing, a tile for every glance, Isla's apps, the tray and the latest notifications. Tray menus are drawn by Isla.
 - Notifications: a message slides in as a temporary glance and slides back out; missed ones wait in Pending at the end of the carousel. Slack and WhatsApp messages take a reply right in the notification. While an app is open, a message only peeks out as a small ear instead of covering it.
 - Apps in the pill: Slack (Super+A), WhatsApp (Super+W), Discord (Super+G) and Telegram (Super+T) run inside the shell, restyled in Isla's own design and theme, not in a browser window. Spotify (Super+S) is a native client Isla draws itself, with synced lyrics from LRCLIB and sound from spotifyd (Spotify Connect); the official app is never installed. Mail (Super+Shift+M) is a Gmail client and Calendar (Super+Shift+C) shows Google calendars through GNOME Online Accounts, kept offline.
@@ -53,7 +53,7 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 - NixOS switch: the NixOS card builds the computer's configuration and switches to it, following the build on the pill and asking for the password in Isla's own prompt first.
 - Smoothness: the island and the Slack and WhatsApp pages draw at the monitor's refresh rate (up to 240 fps on a 240 Hz screen). Idle, the island's CPU use stays at zero. Springs and animation timing run in native C++.
 - Memory: with both open, Isla's Slack and Spotify take about 540 MB, against about 1,220 MB for Slack's desktop app plus Spotify in Chrome (measured before later changes; WhatsApp in the pill uses more than in Chrome).
-- Built with: QML on Quickshell, Rust helpers (files, calendar, mail, system, agents) and a C++ QML module for motion and wallpapers, on a pinned Qt with a patched QtWebEngine.
+- Built with: QML on Quickshell, Rust helpers (files, calendar, mail, system) and a C++ QML module for motion and wallpapers, on a pinned Qt with a patched QtWebEngine.
 
 ## Every feature
 

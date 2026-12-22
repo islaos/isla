@@ -77,7 +77,7 @@ EXPECT = {
     "features": lambda s, b: s["guide"], "panel": lambda s, b: s["openView"] == "panel",
     "notifications": lambda s, b: s["openView"] == "notifications", "clear-notifications": notif_gone,
     "dnd": flip("dnd"), "timer": card("timer"), "weather": card("weather"), "media": card("media"),
-    "lyrics": card("lyrics"), "agents": card("agents"), "notes": card("notes"),
+    "lyrics": card("lyrics"), "notes": card("notes"),
     "glances": lambda s, b: s["index"] != b["index"], "bubbles": lambda s, b: s["bubbles"] != b["bubbles"],
     "quick-actions": lambda s, b: s["menu"], "edit": lambda s, b: s["edit"], "pin": flip("pinned"),
     "keep-open": stays, "size": section("island"), "demo": flip("demo"), "island": section("island"),

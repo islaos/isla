@@ -8,7 +8,6 @@ import Quickshell
 import Quickshell.Services.Notifications
 import qs.services.core
 import qs.services.island
-import qs.services.paseo
 import qs.services.system
 import qs.services.demo
 import qs.services.desktop
@@ -42,13 +41,6 @@ Singleton {
             deck.temps.open(e.key, "notification", e);
         else
             deck.openScreen("notification", e);
-    }
-
-    // Paseo's desktop app notifies of the same prompts and finished turns
-    // the island shows through isla-paseo: while that is connected they
-    // go to the history only.
-    function fromPaseo(n) {
-        return Paseo.online && (n.desktopEntry === "paseo-desktop" || n.appName === "Paseo");
     }
 
     // On the focused island: a temporary glance when it is passive, else

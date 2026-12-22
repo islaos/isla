@@ -154,7 +154,7 @@ ones a theme gives (`shell/services/theme/derive.js`), so overriding
 |`danger`, `dangerTint`, `inkOnDanger`|Errors|held to 4.5:1; tint 16% alpha (dark), opaque 9% wash over `overlay` (light, as every status tint: success 10%, warning 10%, attention 13%)|
 |`success`, `successFill`, `inkOnSuccess`, `successTint`|Success text; the green fill (Join, live)|held to 4.5:1; `#2ec27e`|
 |`warning`, `warningTint`|Warnings|held to 4.5:1|
-|`attention`, `attentionTint`|Something waits on the user (an agent asking, Coral)|held to 4.5:1; `#fb9769` (dark), `#b8541f` (light)|
+|`attention`, `attentionTint`|Something waits on the user (a window asking for attention, Coral)|held to 4.5:1; `#fb9769` (dark), `#b8541f` (light)|
 |`tip`, `tipInk`|Tooltips and key hints (inverse)|near white (dark), `#1d1f26` (light)|
 |`scrim`|Behind modal sheets|black 55% (dark), ink-tinted 28% (light)|
 |`shadow`, `restShadow`|The island's shadow open and at rest|black 55% and none (dark); ink-tinted 18% and 16% (light)|

@@ -42,9 +42,8 @@ the Spotify client id into the sandbox (copies, deleted on stop), so Spotify
 shows its signed-out card; `--with-spotify-login` also copies the Spotify
 token and sets `ISLA_SPOTIFY_NO_REFRESH=1`; `--devtools PORT` serves
 QtWebEngine DevTools on 127.0.0.1:PORT; `--env K=V` adds environment, and
-`ISLA_*` variables of the caller pass through. `--with-real-paseo` lets
-the Paseo glance reach the real daemon ("The namespace"), and
-`--with-real-mail` lets Mail's helper read real accounts ("Mail").
+`ISLA_*` variables of the caller pass through. `--with-real-mail` lets
+Mail's helper read real accounts ("Mail").
 `--with-system-fakes`, `--with-audio` and `--slow-cpu` have their own
 sections below.
 Logs: `$DIR/quickshell.log`, `$DIR/r/hypr/*/hyprland.log`.
@@ -121,10 +120,6 @@ Limits:
   call fails, once). Isla caches the detect in `$XDG_CACHE_HOME/isla/ddc.json`
   (the sandbox's own) and detects again when the cache lacks a screen or
   the screens change.
-- The Paseo glance's helper runs in its fake mode (`ISLA_PASEO_FAKE=1`,
-  `docs/paseo.md`) unless the sandbox starts with `--with-real-paseo`:
-  the daemon listens on loopback, which the namespace shares, and the
-  island could answer real agents' prompts.
 - Mail's helper runs in its fake mode (`ISLA_MAIL_FAKE=1`, `docs/mail/README.md`)
   unless the sandbox starts with `--with-real-mail`, so no test archives,
   marks or sends anything in a real mailbox.
@@ -203,10 +198,8 @@ a directory also covers sockets made after the sandbox started.
 Shared with the host: the network, loopback TCP included, which the web
 views need. Anything listening there is reachable from inside: CUPS on
 `127.0.0.1:631` (`lp` would print on real paper), the host's sshd on
-`:22`, the Postgres (`:5432`) and Redis (`:6379`) other agents use, and
-the Paseo daemon (`127.0.0.1:6767`) to any client given its address,
-which is why the glance runs its fake unless `--with-real-paseo`. Also
-shared: `$HOME`, the rest of `/tmp` (the sandbox dir, other sandboxes'),
+`:22`, and the Postgres (`:5432`) and Redis (`:6379`) other agents use.
+Also shared: `$HOME`, the rest of `/tmp` (the sandbox dir, other sandboxes'),
 `/nix`, `/etc`, `/var` and the rest of `/sys` (read only to the user).
 The host side (`stop`, the input FIFOs,
 `tools/perf/*.sh`, a shell that sourced the export lines) works as before;
@@ -944,7 +937,7 @@ dev hook `isladevframes` (start the sandbox with `ISLA_DEV=1`). By default
 it times the hub opening and closing and a glance page there and back:
 
 ```bash
-ISLA_DEV=1 isla-sandbox start <checkout>/shell --slow-cpu --env ISLA_PASEO_BIN=false
+ISLA_DEV=1 isla-sandbox start <checkout>/shell --slow-cpu
 $S hyprctl keyword monitor DP-2,2560x1440@240,0x0,1; $S restart
 ISLA_SANDBOX=$DIR tools/perf/frame-rate.sh 3
 # toggleHome 238 fps, worst 6 ms, late 0.3, busy 31%  toggleHome (back) ...  glanceNext ...
@@ -961,7 +954,7 @@ and run both in the same mode, one right after the other:
 ```bash
 main=$(mktemp -d); git archive origin/main shell | tar -x -C "$main"
 for tree in "$main/shell" "$PWD/shell"; do
-  eval "$(ISLA_DEV=1 isla-sandbox start "$tree" --slow-cpu --env ISLA_PASEO_BIN=false)"
+  eval "$(ISLA_DEV=1 isla-sandbox start "$tree" --slow-cpu)"
   isla-sandbox hyprctl keyword monitor DP-2,2560x1440@240,0x0,1; isla-sandbox restart
   tools/perf/frame-rate.sh 3; isla-sandbox stop
 done
@@ -987,11 +980,9 @@ ISLA_SANDBOX=$DIR PERF=$PERF tools/perf/open-budget.sh 3
 # Slack 21% 1601M  ...  mean 18% 1385M  idle 0% 1M
 ```
 
-Set the desk's refresh rates first (above), and start the sandbox with
-`--env ISLA_PASEO_BIN=false` unless the agents matter: its `isla-paseo`
-otherwise reaches the real Paseo daemon, and any running agent keeps the
-agents glance animating. Judge by the instructions: the busy share moves
-with the host's load and CPU power profile, the instruction count barely.
+Set the desk's refresh rates first (above). Judge by the instructions: the
+busy share moves with the host's load and CPU power profile, the instruction
+count barely.
 Compare two versions in the same sandbox, one right after the other.
 It and `theme-switch.sh` (below) run `perf` inside the sandbox's namespace
 (`$S run`): from outside its user namespace perf counts nothing, and every
@@ -1204,7 +1195,6 @@ with `*`), rates and countdown.
 
 ```bash
 eval "$(isla-sandbox start <checkout>/shell --with-system-fakes \
-  --env ISLA_PASEO_BIN=false \
   --env ISLA_NORDVPN=$PWD/tools/vpn/fake-nordvpn.sh \
   --env ISLA_DDCUTIL=$PWD/tools/display/fake-ddcutil.sh \
   --env ISLA_XKB_RULES=$(nix build --no-link --print-out-paths nixpkgs#xkeyboard_config)/share/X11/xkb/rules/evdev.lst)"
@@ -1284,9 +1274,8 @@ The panel is the hub (`mocks/home-hub`, option A, and its `PLAN.md`).
 `tools/gestures/scenes/hub.steps` holds its scenes, played like the
 gestures ones (`run-scenes.sh hub-open hub-busy hub-keys ...`); they set
 `glancePill` empty, the slim carousel every user starts with, since
-`isladevstate reset` puts the mock's glances in the pill. `hub-busy` and
-`hub-dp4-150` raise an agent prompt, so start the sandbox with the fake
-Paseo helper (`docs/paseo.md`). Three dev calls check what a shot cannot:
+`isladevstate reset` puts the mock's glances in the pill. Three dev calls
+check what a shot cannot:
 
 ```bash
 $S qs ipc call isladevpanel hub DP-2           # {"open":true,"height":622,"sections":["status:3",...],"focus":"glances:4",...}
@@ -1485,7 +1474,7 @@ build, with the dev IPC on:
 
 ```bash
 (cd packages/isla-mail && nice cargo build -j4)
-isla-sandbox start <checkout>/shell --env ISLA_DEV=1 --env ISLA_PASEO_BIN=false \
+isla-sandbox start <checkout>/shell --env ISLA_DEV=1 \
   --env ISLA_MAIL_BIN=<checkout>/packages/isla-mail/target/debug/isla-mail \
   --env ISLA_MAIL_FIXTURE=<checkout>/packages/isla-mail/fixtures/mock.json
 $S qs ipc call isla toggleMail                  # or Super+Shift+M once bound:
@@ -1496,9 +1485,6 @@ $S qs ipc call isladevmail fakeArrive '{"account":"<id>","from":{"name":"Ana Sou
 $S qs ipc call isladevmail fakeState <id> reauth     # reauth, mailOff, offline, ok
 $S qs ipc call isla-settings open mail           # the Mail settings page
 ```
-
-`ISLA_PASEO_BIN=false` keeps the fake Paseo's "agents finished" peeks
-from covering the pill while you watch for banners.
 
 A `fakeArrive` shows a banner only when the notification settings let it
 through (the default rule is Primary: a `promotions` arrival stays

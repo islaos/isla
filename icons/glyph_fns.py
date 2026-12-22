@@ -74,14 +74,3 @@ def g_keychron():
     ring = P.parse("M19.6 6.8A9.5 9.5 0 1 0 19.6 17.2")
     k = P.parse("M9.4 7.2V16.8M15.6 7.2L10.2 12L15.6 16.8")
     return [(ring, ("stroke", 2.3, "round")), (k, ("stroke", 2.3, "round"))]
-
-
-def g_traced(name, flip_h):
-    """A potrace path (0.1 units, y up); normalized into the 24 box."""
-    d = open(os.path.join(SI, name + ".svg")).read().split(' d="', 1)[1].split('"', 1)[0].replace("\n", " ")
-    cmds = P.transform(P.parse(d), 0.1, 0, flip_h, flip=True)
-    x0, y0, x1, y1 = P.bbox(cmds)
-    s = 24 / max(x1 - x0, y1 - y0)
-    cmds = P.transform(cmds, s, -x0 * s, -y0 * s)
-    w, h = (x1 - x0) * s, (y1 - y0) * s
-    return [(P.transform(cmds, 1, (24 - w) / 2, (24 - h) / 2), "fill")]

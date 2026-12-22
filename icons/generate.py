@@ -3,8 +3,8 @@
 """Generates Isla's app icons in three styles from one glyph registry.
 
 Glyphs are drawn on a 24-unit box: Simple Icons' CC0 brand paths in
-glyphs/, a potrace trace of Paseo's mark, Sunshine's logo fitted to the
-box from its app icon, and a few drawn here. Each style composes them
+glyphs/, Sunshine's logo fitted to the box from its app icon, and a few
+drawn here. Each style composes them
 into a 48-unit master (24 px and up) and an 18-unit small master with a
 larger glyph (tray, menus: 8-23 px), with every coordinate baked so the
 SVGs carry no transforms.

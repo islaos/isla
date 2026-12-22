@@ -140,7 +140,7 @@ screen, all drawing while any of its motions runs).
 
 So a motion that loops for long (the meeting's breath, a bubble's alert,
 Join's halo, the in-call dot, the ringing bell and answer button, the
-speakers' halos, the skeletons, edit mode's jiggle, the agents' star,
+speakers' halos, the skeletons, edit mode's jiggle,
 the waveform, Spotify's equalizer) never runs on Qt's animation timer:
 `Isla.Wave` (`packages/isla-native/wave`) steps it on its own window's
 frames only. `WindowClock` runs its clients on that window's
@@ -148,7 +148,7 @@ frames only. `WindowClock` runs its clients on that window's
 alone for the next frame; `Cycle`, through `shell/ui/wave/WaveLoop.qml`,
 is a looping keyframe track (keys, durations, easings, as a
 SequentialAnimation of NumberAnimations), and `Oscillator` writes a sine
-product (the star's rays, the waveform's bars). Both write the property
+product (the waveform's bars). Both write the property
 straight from C++. In the sandbox at a meeting's start (the waiting room
 breathing on DP-2, 155 and 240 Hz, wallpapers on), DP-4's island went
 from 242 frames a second to none and both wallpaper threads went idle:

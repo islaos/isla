@@ -14,7 +14,7 @@ import qs.ui
 // compact clock sat in spirit, with the weather beside it; the status trio
 // becomes buttons into the Control center, each at its page. Below, inset
 // sections concentric with the pill stack up: what is live or just
-// arrived (a call, agents at work, a running timer, a notification), what
+// arrived (a call, a running timer, a notification), what
 // is playing, a tile per glance (the pill only carries what is live), the
 // island's own apps, the tray with the tools at its end, and the latest
 // notifications.

@@ -81,7 +81,6 @@ function second(f) {
         f("weather", "island", "Weather", "Today and the next days", "cloudy", [], [], "weather forecast temperature", "2026-10-06"),
         f("media", "island", "Media", "What plays now, and what comes next", "music", [], [], "media music now playing queue", "2026-10-06"),
         f("lyrics", "island", "Lyrics", "The song playing, line by line", "formatQuoteOpen", [], [], "lyrics song words karaoke", "2026-10-06"),
-        f("agents", "island", "Agents", "Paseo's agents, their prompts and answers", "robot", [], [], "agents paseo claude codex prompts", "2026-10-11"),
         f("notes", "island", "Scratchpad", "One plain text note", "noteText", ["SUPER, N"], ["isla-notes toggle", "isla-notes open", "isla-notes close"], "notes note scratchpad jot write text", "2026-10-24"),
         f("glances", "island", "Glances by key", "Next, previous, open, or jump to one", "carousel", ["SUPER ALT, bracketright", "SUPER ALT, bracketleft", "SUPER ALT, down", "SUPER ALT, up", "SUPER ALT, home", "SUPER ALT, 1", "SUPER ALT, 2", "SUPER ALT, 3", "SUPER ALT, 4", "SUPER ALT, 5", "SUPER ALT, 6", "SUPER ALT, 7", "SUPER ALT, 8", "SUPER ALT, 9"], ["isla glanceNext", "isla glancePrev", "isla glanceOpen", "isla glanceClose", "isla glanceDismiss", "isla glanceHome", "isla glanceJump"], "glances carousel next previous jump", "2026-10-06"),
         f("bubbles", "island", "Bubbles", "A glance popped out beside the pill", "popOut", ["SUPER ALT, B"], ["isla glanceDetach"], "bubble pop out detach", "2026-10-06"),

@@ -9,14 +9,13 @@ ipc isladevstate setPref glancePill " "
 ipc isla toggleHome
 wait 900
 
-# The busiest state the height budget is about: a call, an agent prompt, notifications, the running timer, media, every tile.
+# The busiest state the height budget is about: a call, notifications, the running timer, media, every tile.
 # base.steps already plays media and starts the timer; they are started again here so the scene says what it shows.
 scene hub-busy
 ipc isladevstate setPref glancePill " "
 ipc isladevmedia play "Maré Alta" "Os Vagalumes"
 ipc isladevtimer start 252 Chá
 ipc isladevcall live
-ipc isladevpaseo at 6
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
 ipc isladevnotif notify slack Bruno "subi a release, conferem?"
 wait 600
@@ -83,7 +82,6 @@ ipc isladevstate setPref uiScale 1.5
 ipc isladevmedia play "Maré Alta" "Os Vagalumes"
 ipc isladevtimer start 252 Chá
 ipc isladevcall live
-ipc isladevpaseo at 6
 ipc isladevnotif notify whatsapp Ana "o deploy passou? queria subir a release antes da daily"
 ipc isladevnotif notify slack Bruno "subi a release, conferem?"
 hypr focusmonitor DP-4

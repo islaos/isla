@@ -6,7 +6,7 @@
 # entries).
 parse_start_args() {
   start_config="" start_logins=0 start_spotify=0 start_extra=()
-  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_paseo=0 start_real_mail=0 start_qml_debug=""
+  start_with_fakes=0 start_with_audio=0 start_with_slow_cpu=0 start_real_mail=0 start_qml_debug=""
   while [ $# -gt 0 ]; do
     case $1 in
     --with-logins) start_logins=1 ;;
@@ -14,7 +14,6 @@ parse_start_args() {
     # Its RTKit requests must reach a fake bus, never the host's RTKit.
     --with-audio) start_with_audio=1 start_with_fakes=1 ;;
     --slow-cpu) start_with_slow_cpu=1 ;;
-    --with-real-paseo) start_real_paseo=1 ;;
     --with-real-mail) start_real_mail=1 ;;
     --with-spotify-login)
       start_spotify=1
@@ -44,7 +43,7 @@ parse_start_args() {
     esac
     shift
   done
-  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-paseo] [--with-real-mail] [--devtools PORT] [--qml-debug PORT] [--env K=V]"
+  [ -n "$start_config" ] || die "usage: $prog start CONFIG_DIR [--with-logins] [--with-spotify-login] [--with-system-fakes] [--with-audio] [--slow-cpu] [--with-real-mail] [--devtools PORT] [--qml-debug PORT] [--env K=V]"
   start_config=$(realpath "$start_config")
   [ -f "$start_config/shell.qml" ] || die "$start_config has no shell.qml"
 }

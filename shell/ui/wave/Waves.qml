@@ -7,7 +7,7 @@ import qs.services.state
 
 // Nothing imports Isla.Wave by name but the Native*.qml files here,
 // loaded by URL: a shell whose QML_IMPORT_PATH lacks isla-native still
-// loads, what would loop (the Spark, the waveform, every pulse) holds its
+// loads, what would loop (the waveform, every pulse) holds its
 // rest pose, and WaveSpring and WaveTween fall back to Spring and
 // NumberAnimation (an isla-native older than FrameSpring costs those
 // alone). A component that failed to load is never instantiated (`ok`
@@ -89,7 +89,7 @@ Singleton {
 
     Component.onCompleted: {
         if (!ok)
-            warn("nothing loops, the Spark, the waveform and the pulses hold still", [oscillator, cycle]);
+            warn("nothing loops, the waveform and the pulses hold still", [oscillator, cycle]);
         if (!glides)
             warn("overlays and fades step on Qt's clock, which wakes every window", [spring, tween]);
     }

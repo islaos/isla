@@ -1,5 +1,5 @@
 # Isla icon registry: one APPS entry per app, with its glyph and colors per style.
-from glyph_fns import g_files, g_keychron, g_si, g_solaar, g_traced
+from glyph_fns import g_files, g_keychron, g_si, g_solaar
 from shapes import LAGUNA, isla_mark
 
 # ------------------------------------------------------------------ apps
@@ -41,7 +41,6 @@ APPS = [
     dict(id="thunderbird", name="Thunderbird", glyph=lambda: g_si("thunderbird"),
          dark=[("lin", 0, 0, 0, 1, [(0, "#5cc4ff"), (1, "#1373ff")])],
          light=[("lin", 0, 0, 0, 1, [(0, "#2ea8ff"), (1, "#0a5ad8")])], scale=0.94),
-    dict(id="paseo", name="Paseo", glyph=lambda: g_traced("paseo-traced", 512), dark=[W], scale=0.84),
     dict(id="chatgpt", name="ChatGPT", glyph=lambda: g_si("openai"), dark=[W], scale=0.92),
     dict(id="gemini", name="Gemini", glyph=lambda: g_si("googlegemini"),
          dark=[("lin", 0, 0, 1, 1, [(0, "#4f8ff7"), (0.55, "#9b72cb"), (1, "#e06f7a")])], scale=1.06),

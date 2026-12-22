@@ -1,6 +1,6 @@
 # isla-system protocol
 
-JSON lines over stdio, like isla-paseo. The island
+JSON lines over stdio. The island
 (`shell/services/core/IslaSystem.qml`) starts one long-running helper and
 writes one request per line to its stdin; the helper writes replies and
 events, one per line, to stdout. Logs go to stderr and never carry a code,

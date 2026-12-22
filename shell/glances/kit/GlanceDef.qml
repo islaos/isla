@@ -24,7 +24,7 @@ QtObject {
     // False: the carousel skips it (no provider, nothing to show).
     property bool available: true
     // Above 0: a live activity at the front of the carousel, ordered by
-    // rank (call 30, meeting 20, agents at work 15, a running timer 10),
+    // rank (call 30, meeting 20, a running timer 10),
     // and the rest target.
     property int liveRank: 0
     // The idle return never fires while it is on screen (a running or

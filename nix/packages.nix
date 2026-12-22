@@ -16,8 +16,6 @@ in
   # Gmail over IMAP and SMTP through GNOME Online Accounts, for
   # shell/apps/mail.
   isla-mail = pkgs.callPackage ../packages/isla-mail { };
-  # The Paseo daemon's agents and prompts, for shell/services/paseo.
-  isla-paseo = pkgs.callPackage ../packages/isla-paseo { };
   # The BlueZ pairing agent and the System glance's sampler, for
   # shell/services/core/IslaSystem.qml.
   isla-system = pkgs.callPackage ../packages/isla-system { };
@@ -87,7 +85,6 @@ in
           "isla-files"
           "isla-calendar"
           "isla-mail"
-          "isla-paseo"
           "isla-system"
           "isla-idle"
         ]

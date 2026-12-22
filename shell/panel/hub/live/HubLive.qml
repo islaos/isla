@@ -8,9 +8,9 @@ import qs.panel.hub
 import qs.services.state
 import qs.ui
 
-// The deck's entries of kind "live" (a call, a meeting, agents at work, a
-// running timer) and "temp" (a notification, the track, a prompt, the
-// timer done), in carousel order. A chip is 32 tall, radius 16, on the
+// The deck's entries of kind "live" (a call, a meeting, a running
+// timer) and "temp" (a notification, the track, the timer
+// done), in carousel order. A chip is 32 tall, radius 16, on the
 // raised fill, the glance's bubble mini inside (minis carry their own
 // padding) or, for a glance without one, its glyph and name; 6 apart.
 // Never scrolls: the chips that fit show (`shown`), and a "+N" chip says

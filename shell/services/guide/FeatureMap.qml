@@ -93,7 +93,6 @@ QtObject {
             weather: s => host.glance(s, "weather"),
             media: s => host.glance(s, "media"),
             lyrics: s => host.glance(s, "lyrics"),
-            agents: s => host.glance(s, "agents"),
             notes: s => host.glance(s, "notes"),
             glances: s => Decks.deck(s)?.step(1),
             bubbles: () => Decks.detach(),

@@ -69,9 +69,6 @@ write_env() {
     fi
   done < <(env -0)
   [ ${#start_extra[@]} -eq 0 ] || printf '%s\0' "${start_extra[@]}"
-  # The Paseo daemon listens on loopback, which the sandbox shares: only
-  # --with-real-paseo lets the glance reach it (and answer real agents).
-  [ "$start_real_paseo" = 1 ] || printf '%s\0' "ISLA_PASEO_FAKE=1"
   # Mail never reaches a real mailbox from the sandbox: the helper answers
   # from its fixture (ISLA_MAIL_FAKE=1) unless --with-real-mail.
   [ "$start_real_mail" = 1 ] || printf '%s\0' "ISLA_MAIL_FAKE=1"

@@ -23,15 +23,15 @@ function words(node) {
 // the speaker; inputs are microphones.
 function deviceGlyph(node, input) {
     if (input)
-        return "microphone";
+        return "microphone"; // i18n: not text
     const w = words(node);
     if (/head(set|phone)|buds|hands-free/.test(w))
-        return "earbuds";
+        return "earbuds"; // i18n: not text
     if (/hdmi|displayport|\bdp\b/.test(w))
-        return "monitor";
+        return "monitor"; // i18n: not text
     if (prop(node, "device.api") === "bluez5")
-        return "speakerWireless";
-    return "speaker";
+        return "speakerWireless"; // i18n: not text
+    return "speaker"; // i18n: not text
 }
 
 // The line under a device's name: its port and bus ("Line out, onboard
@@ -40,13 +40,13 @@ function deviceDetail(node, input) {
     if (!node)
         return "";
     if (prop(node, "factory.name") === "support.null-audio-sink")
-        return "Virtual device";
+        return qsTr("Virtual device");
     if (prop(node, "device.api") === "bluez5")
-        return "Bluetooth";
+        return "Bluetooth"; // i18n: not text
     const w = words(node);
     const bus = prop(node, "device.bus");
-    const port = /hdmi/.test(w) ? "HDMI" : /analog/.test(w) ? (input ? "Line in" : "Line out") : "";
-    const where = bus === "usb" ? "USB" : bus === "pci" ? "onboard audio" : "";
+    const port = /hdmi/.test(w) ? "HDMI" : /analog/.test(w) ? (input ? qsTr("Line in") : qsTr("Line out")) : ""; // i18n: not text
+    const where = bus === "usb" ? "USB" : bus === "pci" ? qsTr("onboard audio") : ""; // i18n: not text
     return [port, where].filter(s => s !== "").join(", ");
 }
 

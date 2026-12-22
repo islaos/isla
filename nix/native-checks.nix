@@ -22,6 +22,16 @@ system: pkgs: {
       (lib.cmakeFeature "ISLA_QT_QML" old.passthru.qtQml)
     ];
   });
+  # Isla.I18n's tests (packages/isla-native/i18n/tests): the locale
+  # fallback and QML text following a language change.
+  isla-native-i18n = self.packages.${system}.isla-native.overrideAttrs (old: {
+    pname = "isla-native-i18n-check";
+    doCheck = true;
+    cmakeFlags = old.cmakeFlags ++ [
+      (lib.cmakeBool "ISLA_I18N_TESTS" true)
+      (lib.cmakeFeature "ISLA_QT_QML" old.passthru.qtQml)
+    ];
+  });
   # Isla.Wallpaper's tests (packages/isla-native/wallpaper/tests):
   # FenceWait (a dropped frame never fires, even on a reused fd
   # number) and VideoFile (a Workshop video opens only beneath its

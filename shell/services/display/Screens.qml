@@ -16,7 +16,7 @@ import "../monitors/monitors.js" as Rules
 Singleton {
     id: root
 
-    readonly property var ordinals: ["Main", "Second", "Third", "Fourth"]
+    readonly property var labels: [qsTr("Main monitor"), qsTr("Second monitor"), qsTr("Third monitor"), qsTr("Fourth monitor")]
     // Dev only (isladevmodes): { "DP-4": { availableModes: [...], make,
     // model } } stands in for what hyprctl reports of a monitor, which
     // the sandbox's headless outputs leave nearly empty.
@@ -29,7 +29,7 @@ Singleton {
         all.sort((a, b) => (b.name === IslaState.primaryScreen) - (a.name === IslaState.primaryScreen) || a.x - b.x);
         return all.map((m, i) => ({
                     name: m.name,
-                    label: (ordinals[i] ?? "Other") + " monitor",
+                    label: labels[i] ?? qsTr("Other monitor"),
                     sub: [m.name, m.width + "x" + m.height, root.rate(m)].filter(s => s !== "").join(", "),
                     lost: m.lastIpcObject ? Rules.lost(root.withModes(m.lastIpcObject)) : ""
                 }));
@@ -43,7 +43,7 @@ Singleton {
 
     function rate(m) {
         const r = m.lastIpcObject?.refreshRate;
-        return r ? Math.round(r) + " Hz" : "";
+        return r ? Math.round(r) + " Hz" : ""; // i18n: not text
     }
 
     function refresh() {
@@ -67,7 +67,7 @@ Singleton {
 
         interval: 500
         onTriggered: {
-            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.dpms({ action = "disable" })']);
+            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.dpms({ action = "disable" })']); // i18n: not text
             root.turnedOff();
         }
     }

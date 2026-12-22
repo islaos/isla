@@ -88,12 +88,12 @@ function allOk(out) {
 // What the monitor reported differs from what was asked: its words, or "".
 function mismatch(asked, got) {
     if (!got)
-        return "Hyprland lost the monitor " + asked.name + ".";
+        return qsTr("Hyprland lost the monitor %1.").arg(asked.name);
     if (got.width !== asked.width || got.height !== asked.height)
-        return "Hyprland kept " + got.width + "x" + got.height + " on " + asked.name + ".";
+        return qsTr("Hyprland kept %1 on %2.").arg(got.width + "x" + got.height).arg(asked.name);
     if (Math.abs(got.scale - asked.scale) > 1e-3)
-        return "Hyprland used " + Math.round(got.scale * 100) + "% on " + asked.name + " instead.";
+        return qsTr("Hyprland used %1% on %2 instead.").arg(Math.round(got.scale * 100)).arg(asked.name);
     if (Math.round(got.refreshRate) !== Math.round(asked.refreshRate))
-        return "Hyprland kept " + Math.round(got.refreshRate) + " Hz on " + asked.name + ".";
+        return qsTr("Hyprland kept %1 Hz on %2.").arg(Math.round(got.refreshRate)).arg(asked.name);
     return "";
 }

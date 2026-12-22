@@ -24,7 +24,7 @@ Group {
     readonly property var spans: Cards.cards.map(c => 1 + (c.id === openId ? c.profiles.length : 0))
     readonly property int cardStops: spans.reduce((a, b) => a + b, 0)
     readonly property int stops: cardStops + 1
-    readonly property var rateOptions: [[0, "Automatic"], [44100, "44.1 kHz"], [48000, "48 kHz"], [96000, "96 kHz"]]
+    readonly property var rateOptions: [[0, qsTr("Automatic")], [44100, "44.1 kHz"], [48000, "48 kHz"], [96000, "96 kHz"]] // i18n: not text
 
     // Card `n` and the stop inside it for the group's stop `i`.
     function locate(i) {
@@ -62,14 +62,14 @@ Group {
     Component.onCompleted: Cards.refresh()
 
     Caption {
-        text: "Card profiles"
+        text: qsTr("Card profiles")
     }
 
     LoadingBar {
         x: 12
         width: parent.width - 24
         visible: !Cards.loaded
-        label: "Reading the sound cards"
+        label: qsTr("Reading the sound cards")
     }
 
     Text {
@@ -79,7 +79,7 @@ Group {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        text: "No sound card with profiles was found."
+        text: qsTr("No sound card with profiles was found.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -113,13 +113,13 @@ Group {
     }
 
     InfoRow {
-        title: "Sample rate"
-        sub: Cards.forceRate !== 0 ? "For this session, until PipeWire restarts" : Cards.rate > 0 ? "Automatic, running at " + Cards.khz(Cards.rate) : "Automatic, nothing playing"
+        title: qsTr("Sample rate")
+        sub: Cards.forceRate !== 0 ? qsTr("For this session, until PipeWire restarts") : Cards.rate > 0 ? qsTr("Automatic, running at %1").arg(Cards.khz(Cards.rate)) : qsTr("Automatic, nothing playing")
 
         Segmented {
             id: rate
 
-            label: "Sample rate"
+            label: qsTr("Sample rate")
             options: group.rateOptions
             current: group.rateOptions.some(o => o[0] === Cards.forceRate) ? Cards.forceRate : 0
             focused: group.focusIndex === group.cardStops

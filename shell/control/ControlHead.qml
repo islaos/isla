@@ -16,7 +16,7 @@ Item {
     property string title
     property string sub
     property bool back: false
-    property string backLabel: "Back"
+    property string backLabel: qsTr("Back")
     property Component trailing: null
     // The hub keys' focused stop in the head, -1 for none.
     property int focusIndex: -1

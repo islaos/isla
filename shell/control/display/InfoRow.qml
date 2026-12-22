@@ -18,9 +18,13 @@ Item {
     property color subColor: Theme.inkDim
     property bool indent: false
     default property alias trailing: trail.data
+    // Puts the control on a line of its own when it would cut the title
+    // (a longer language).
+    property bool wraps: false
+    readonly property bool wrapped: wraps && heading.implicitWidth > row.width - trail.width - 20 - text.x
 
     width: parent ? parent.width : 0
-    implicitHeight: Math.max(52, text.height + 16)
+    implicitHeight: wrapped ? text.height + trail.height + 24 : Math.max(52, text.height + 16)
 
     Accessible.role: Accessible.StaticText
     Accessible.name: row.title + (row.sub !== "" ? ", " + row.sub : "")
@@ -39,12 +43,14 @@ Item {
         id: text
 
         x: row.glyph !== "" || row.indent ? 48 : 12
-        anchors.verticalCenter: parent.verticalCenter
+        y: row.wrapped ? 8 : (row.height - height) / 2
         height: row.sub !== "" ? implicitHeight : Theme.fs(18)
-        width: (trail.width > 0 ? trail.x - 8 : row.width - 12) - x
+        width: (trail.width > 0 && !row.wrapped ? trail.x - 8 : row.width - 12) - x
         spacing: 4
 
         Text {
+            id: heading
+
             width: parent.width
             elide: Text.ElideRight
             text: row.title
@@ -79,7 +85,7 @@ Item {
 
         anchors.right: parent.right
         anchors.rightMargin: 12
-        anchors.verticalCenter: parent.verticalCenter
+        y: row.wrapped ? text.y + text.height + 8 : (row.height - height) / 2
         width: childrenRect.width
         height: childrenRect.height
     }

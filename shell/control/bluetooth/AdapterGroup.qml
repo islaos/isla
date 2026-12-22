@@ -60,15 +60,15 @@ Group {
 
     function offLine() {
         if (!adapter)
-            return "No Bluetooth adapter was found.";
-        return devices.length > 0 ? "Turn on Bluetooth to use " + Names.list(devices.map(d => d.name)) + "." : "Turn on Bluetooth to use your devices.";
+            return qsTr("No Bluetooth adapter was found.");
+        return devices.length > 0 ? qsTr("Turn on Bluetooth to use %1.").arg(Names.list(devices.map(d => d.name))) : qsTr("Turn on Bluetooth to use your devices.");
     }
 
     SwitchRow {
         glyph: group.bt.on ? Theme.glyph.bluetooth : Theme.glyph.bluetoothOff
         glyphColor: group.bt.on ? Theme.accent : Theme.ink
-        title: "Bluetooth"
-        sub: !group.adapter ? "No adapter" : group.bt.on ? "Visible as \"" + Names.isolate(group.adapter.name) + "\" while this page is open" : "Off"
+        title: qsTr("Bluetooth")
+        sub: !group.adapter ? qsTr("No adapter") : group.bt.on ? qsTr("Visible as \"%1\" while this page is open").arg(Names.isolate(group.adapter.name)) : qsTr("Off")
         checked: group.bt.on
         available: group.adapter !== null
         focused: group.focusKey === "switch"
@@ -95,7 +95,7 @@ Group {
     Caption {
         visible: group.bt.on
         first: false
-        text: "My devices"
+        text: qsTr("My devices")
     }
 
     Text {
@@ -107,7 +107,7 @@ Group {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(20 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: "Devices you pair show here."
+        text: qsTr("Devices you pair show here.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

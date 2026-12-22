@@ -9,11 +9,11 @@ import qs.services.state
 // until the schedule's next change ("Until 06:12", "At sunset").
 TileDef {
     key: "night"
-    title: "Night light"
+    title: qsTr("Night light")
     on: NightLight.active
     glyph: Theme.glyph.sunThermometer
     state: NightLight.tileState
-    detailLabel: "Display settings"
+    detailLabel: qsTr("Display settings")
     settingsSection: "displays"
 
     function toggle() {

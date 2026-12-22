@@ -21,28 +21,29 @@ Group {
         {
             id: "lock",
             glyph: Theme.glyph.lock,
-            title: "Lock",
-            key: "Super+L"
+            //: Verb: lock the screen
+            title: qsTr("Lock"),
+            key: "Super+L" // i18n: not text
         },
         {
             id: "suspend",
             glyph: Theme.glyph.powerSleep,
-            title: "Suspend"
+            title: qsTr("Suspend")
         },
         {
             id: "logout",
             glyph: Theme.glyph.logout,
-            title: "Log out"
+            title: qsTr("Log out")
         },
         {
             id: "reboot",
             glyph: Theme.glyph.restart,
-            title: "Restart"
+            title: qsTr("Restart")
         },
         {
             id: "poweroff",
             glyph: Theme.glyph.power,
-            title: "Shut down"
+            title: qsTr("Shut down")
         }
     ]
 
@@ -60,7 +61,7 @@ Group {
     }
 
     Caption {
-        text: "Session"
+        text: qsTr("Session")
     }
 
     Row {

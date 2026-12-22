@@ -22,7 +22,7 @@ Group {
     required property var service
     // What the key is for and where it is kept, under the field.
     property string hint
-    property string placeholder: "API key"
+    property string placeholder: qsTr("API key")
     property string linkText: ""
     property int focusIndex: -1
     property bool showKey: false

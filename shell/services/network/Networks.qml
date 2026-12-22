@@ -29,28 +29,28 @@ Singleton {
     function security(net) {
         switch (securityOf(net)) {
         case WifiSecurityType.Wpa3SuiteB192:
-            return "WPA3 Enterprise";
+            return "WPA3 Enterprise"; // i18n: not text
         case WifiSecurityType.Sae:
-            return "WPA3";
+            return "WPA3"; // i18n: not text
         case WifiSecurityType.Wpa2Eap:
-            return "WPA2 Enterprise";
+            return "WPA2 Enterprise"; // i18n: not text
         case WifiSecurityType.Wpa2Psk:
-            return "WPA2";
+            return "WPA2"; // i18n: not text
         case WifiSecurityType.WpaEap:
-            return "WPA Enterprise";
+            return "WPA Enterprise"; // i18n: not text
         case WifiSecurityType.WpaPsk:
-            return "WPA";
+            return "WPA"; // i18n: not text
         case WifiSecurityType.StaticWep:
         case WifiSecurityType.DynamicWep:
-            return "WEP";
+            return "WEP"; // i18n: not text
         case WifiSecurityType.Leap:
-            return "LEAP";
+            return "LEAP"; // i18n: not text
         case WifiSecurityType.Owe:
-            return "OWE";
+            return "OWE"; // i18n: not text
         case WifiSecurityType.Open:
-            return "Open";
+            return qsTr("Open");
         default:
-            return "Secured";
+            return qsTr("Secured");
         }
     }
 
@@ -70,13 +70,13 @@ Singleton {
     function signalGlyph(net) {
         const s = net ? net.signalStrength : 0;
         const level = s >= 0.75 ? 4 : s >= 0.5 ? 3 : s >= 0.3 ? 2 : 1;
-        return Theme.glyph["wifiStrength" + level + (net && !isOpen(net) ? "Lock" : "")];
+        return Theme.glyph["wifiStrength" + level + (net && !isOpen(net) ? "Lock" : "")]; // i18n: not text
     }
 
     // NetworkManager's Mb/s as "1 Gb/s", "2.5 Gb/s", "866 Mb/s".
     function speed(mbps) {
         if (!(mbps > 0))
             return "";
-        return mbps >= 1000 ? Math.round(mbps / 100) / 10 + " Gb/s" : Math.round(mbps) + " Mb/s";
+        return mbps >= 1000 ? Math.round(mbps / 100) / 10 + " Gb/s" : Math.round(mbps) + " Mb/s"; // i18n: not text
     }
 }

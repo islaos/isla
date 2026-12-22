@@ -1,6 +1,7 @@
 // A name something untrusted chose (a Bluetooth device, an app's PipeWire stream or process) made safe to show: no format, private use, unassigned, control or invisible characters, at most two combining marks on a letter, cut short, and isolated inside a sentence.
 .pragma library
 .import "name-table.js" as Table
+.import "../i18n/fill.js" as Sentence
 
 // A device or an app names itself, so its name is untrusted. Bidi overrides and
 // isolates, zero width characters, tags (all Cf), private use (Co, which
@@ -92,6 +93,6 @@ function list(raws, unnamed) {
     const names = raws.slice(0, 2).map(r => isolate(r, unnamed));
     const rest = raws.length - names.length;
     if (rest > 0)
-        return names.join(", ") + " and " + rest + " more";
-    return names.length < 2 ? names.join("") : names[0] + " and " + names[1];
+        return qsTr("%1 and %n more", "", rest).arg(names.join(", "));
+    return names.length < 2 ? names.join("") : Sentence.fill(qsTr("%1 and %2"), names);
 }

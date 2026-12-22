@@ -53,7 +53,7 @@ QtObject {
     // A row's own stop ("row", a form key) from the keys' focused one.
     function rowFocus(n) {
         if (focusKey === "row:" + n.name)
-            return "row";
-        return wifi.openName === n.name && ["field", "eye", "cancel", "connect"].includes(focusKey) ? focusKey : "";
+            return "row"; // i18n: not text
+        return wifi.openName === n.name && ["field", "eye", "cancel", "connect"].includes(focusKey) ? focusKey : ""; // i18n: not text
     }
 }

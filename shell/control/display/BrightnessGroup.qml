@@ -41,7 +41,7 @@ Group {
     }
 
     Caption {
-        text: "Brightness, per monitor over DDC/CI"
+        text: qsTr("Brightness, per monitor over DDC/CI")
     }
 
     // A lost monitor's row and hint while the monitors' rows are not up
@@ -70,7 +70,7 @@ Group {
 
     LoadingBar {
         x: 12
-        label: "Finding monitors"
+        label: qsTr("Finding monitors")
         width: parent.width - 24
         visible: group.loading
     }
@@ -89,7 +89,7 @@ Group {
         bottomPadding: 12
         wrapMode: Text.WordWrap
         lineHeight: 1.5
-        text: "Brightness needs ddcutil, which did not answer."
+        text: qsTr("Brightness needs ddcutil, which did not answer.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -110,7 +110,7 @@ Group {
 
             MonitorName {
                 title: entry.modelData.screen.label
-                sub: entry.available ? entry.modelData.screen.sub : "This monitor does not answer DDC/CI"
+                sub: entry.available ? entry.modelData.screen.sub : qsTr("This monitor does not answer DDC/CI")
             }
 
             ModeHint {
@@ -124,8 +124,8 @@ Group {
                 pressable: false
                 sliderEnabled: entry.ddc !== null && entry.ddc.known
                 glyph: Theme.glyph.brightness
-                buttonLabel: "Brightness"
-                sliderLabel: entry.modelData.screen.label + " brightness"
+                buttonLabel: qsTr("Brightness")
+                sliderLabel: qsTr("%1 brightness").arg(entry.modelData.screen.label)
                 value: entry.ddc && entry.ddc.known ? entry.ddc.value / 100 : 0
                 valueText: entry.ddc && entry.ddc.known ? entry.ddc.value + "%" : ""
                 focusedPart: entry.available && group.focusIndex >= 0 && group.stops[group.focusIndex]?.screen.name === entry.modelData.screen.name ? "slider" : ""

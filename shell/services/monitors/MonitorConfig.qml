@@ -23,7 +23,7 @@ Singleton {
     id: root
 
     readonly property int revertAfter: 15
-    readonly property string revertFile: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/monitor-revert.json"
+    readonly property string revertFile: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/monitor-revert.json" // i18n: not text
     // The rules to put back, [line], or null while nothing waits.
     property var restore: null
     property real deadline: 0
@@ -86,14 +86,14 @@ Singleton {
             if (now.length > 0)
                 list.readBack = now;
             const got = now.find(m => m.name === asked.name);
-            root.error = !ok ? "Hyprland did not take the change." : Rule.mismatch(asked, got);
+            root.error = !ok ? qsTr("Hyprland did not take the change.") : Rule.mismatch(asked, got);
             const moved = got ? Rules.neighbours(now, asked, got) : [];
             if (moved.length === 0)
                 return root.done();
             root.remember(moved.map(m => all.find(a => a.name === m.name) ?? m), all);
             io.write(moved.map(m => Rule.line(m, now)), ok2 => {
                 if (!ok2)
-                    root.error = "Hyprland did not move the other monitors.";
+                    root.error = qsTr("Hyprland did not move the other monitors.");
                 io.settle(() => root.done());
             });
         });
@@ -135,7 +135,7 @@ Singleton {
         if (lines.length > 0)
             io.write(lines, ok => {
                 if (!ok)
-                    root.error = "Hyprland did not take the old settings back.";
+                    root.error = qsTr("Hyprland did not take the old settings back.");
                 io.settle(() => root.refresh());
             });
     }

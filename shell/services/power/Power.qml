@@ -66,9 +66,9 @@ Singleton {
     // of a reverse-DNS id ("com.feralinteractive.GameMode" is GameMode).
     // Isla's own hold is Game mode's.
     function appName(id) {
-        if (id === "Isla")
-            return "Game mode";
+        if (id === "Isla") // i18n: not text
+            return "Game mode"; // i18n: not text
         const entry = id ? DesktopEntries.byId(id) : null;
-        return entry ? entry.name : id.substring(id.lastIndexOf(".") + 1) || "an app";
+        return entry ? entry.name : id.substring(id.lastIndexOf(".") + 1) || qsTr("an app");
     }
 }

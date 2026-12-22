@@ -17,6 +17,7 @@ include(CTest)
 # One line per module: its directory holds its CMakeLists.txt and src/.
 add_subdirectory(fade)
 add_subdirectory(graph)
+add_subdirectory(i18n)
 add_subdirectory(ink)
 add_subdirectory(playback)
 add_subdirectory(scroll)

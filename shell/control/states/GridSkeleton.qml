@@ -28,7 +28,7 @@ Grid {
                 width: parent.width - 24
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 12
-                label: "Searching"
+                label: qsTr("Searching")
             }
         }
     }

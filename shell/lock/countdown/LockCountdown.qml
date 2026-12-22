@@ -6,7 +6,7 @@ import qs.services.lock
 import qs.services.state
 import qs.session
 import qs.ui
-import "../../services/power/power.js" as Power
+import "../../services/power/parts/countdown.js" as Power
 
 // The mock's Countdown (storybook session/parts/PowerMenu.jsx): a row with
 // the ring (56 px, the 72 px ring scaled), the title 15 bold with its number

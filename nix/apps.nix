@@ -1,4 +1,5 @@
-# Isla's `nix run` apps for one system: sandbox, quality, ui-check, storybook-check.
+# Isla's `nix run` apps for one system: sandbox, quality, i18n-update, ui-check,
+# storybook-check.
 { self, lib }:
 system: pkgs:
 let
@@ -20,6 +21,16 @@ in
     program = lib.getExe self.packages.${system}.quality;
     meta.description = "Run Isla's quality gates against the baseline";
   };
+  # `nix run .#i18n-update`: refreshes the catalogs from the sources, docs/i18n/README.md.
+  i18n-update = {
+    type = "app";
+    program = "${pkgs.writeShellScript "i18n-update" ''
+      export LUPDATE=${lib.getExe' pkgs.qt6.qttools "lupdate"}
+      cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel)"
+      exec ${lib.getExe pkgs.bash} tools/i18n/lupdate.sh packages/isla-native/i18n/catalogs
+    ''}";
+    meta.description = "Refresh the translation catalogs from the shell's sources";
+  };
   # `nix run .#islaos-vm`: islaOS in a QEMU VM, docs/islaos/islaos.md.
   islaos-vm = {
     type = "app";
@@ -39,6 +50,11 @@ in
         ]
       }:$PATH
       export ISLA_PLUGIN_BIN=${lib.getExe self.packages.${system}.isla-plugin}
+      export ISLA_I18N_QML=${
+        pkgs.linkFarm "isla-i18n-qml" {
+          "Isla/I18n" = "${self.packages.${system}.isla-native}/lib/qt-6/qml/Isla/I18n";
+        }
+      }
       root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
       exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
     ''}";

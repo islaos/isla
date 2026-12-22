@@ -16,7 +16,7 @@ QtObject {
     // The Settings section the tile's right-click menu opens ("" for none).
     property string settingsSection
     // The menu's first row; the power tile says "Next mode".
-    property string toggleLabel: on ? "Turn off" : "Turn on"
+    property string toggleLabel: on ? qsTr("Turn off") : qsTr("Turn on")
 
     // The main area's click: flip what the tile stands for.
     function toggle() {

@@ -37,6 +37,8 @@ JsonAdapter {
     // dark mode, "light" and "dark" force one; the theme used in each mode
     // (a built-in id or "file:<name>", ThemeRegistry).
     property string appearance: "auto"
+    // The shell's language (services/i18n): "system" or a catalog's code.
+    property string language: "system"
     property string lightTheme: "light"
     property string darkTheme: "dark"
     // Sizes (Island settings, Size): the whole island's scale

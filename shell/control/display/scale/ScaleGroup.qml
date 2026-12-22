@@ -30,7 +30,7 @@ Group {
     signal refocus(int i)
 
     readonly property var monitors: Screens.list.filter(s => MonitorConfig.find(s.name) !== null)
-    readonly property var stopList: monitors.reduce((all, s) => all.concat(resStops(s), [{ kind: "scale", name: s.name }], MonitorConfig.rates(s.name).length > 1 ? [{ kind: "rate", name: s.name }] : []), []).concat(MonitorConfig.pending ? [{ kind: "keep" }] : [])
+    readonly property var stopList: monitors.reduce((all, s) => all.concat(resStops(s), [{ kind: "scale", name: s.name }], MonitorConfig.rates(s.name).length > 1 ? [{ kind: "rate", name: s.name }] : []), []).concat(MonitorConfig.pending ? [{ kind: "keep" }] : []) // i18n: not text
     readonly property int stops: stopList.length
 
     // The resolution row's stops: the row, then each resolution while open.
@@ -38,7 +38,7 @@ Group {
         if (!picks(s))
             return [];
         const count = s.name === openName ? MonitorConfig.resolutions(s.name).length : 0;
-        return Array.from({ length: 1 + count }, (_, at) => ({ kind: "res", name: s.name, at: at }));
+        return Array.from({ length: 1 + count }, (_, at) => ({ kind: "res", name: s.name, at: at })); // i18n: not text
     }
 
     // A pick list only when there is something to pick.
@@ -52,7 +52,7 @@ Group {
     }
 
     function resFocus(name) {
-        return focusOf("res", name) ? stopList[focusIndex].at : -1;
+        return focusOf("res", name) ? stopList[focusIndex].at : -1; // i18n: not text
     }
 
     function activate(i) {
@@ -96,7 +96,7 @@ Group {
     }
 
     function rateOptions(name) {
-        return MonitorConfig.rates(name).map(r => [Math.round(r), Math.round(r) + " Hz", r]);
+        return MonitorConfig.rates(name).map(r => [Math.round(r), Math.round(r) + " Hz", r]); // i18n: not text
     }
 
     function nearest(options, value) {

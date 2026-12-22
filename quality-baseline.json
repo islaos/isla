@@ -52,7 +52,7 @@
     "shell/apps/settings/pages/location/CityField.qml": 17,
     "shell/apps/settings/pages/mail/RuleField.qml": 12,
     "shell/apps/settings/parts/SettingsField.qml": 29,
-    "shell/control/display/InfoRow.qml": 27,
+    "shell/control/display/InfoRow.qml": 25,
     "shell/control/display/scale/ResolutionRow.qml": 22,
     "shell/control/parts/CardToast.qml": 36,
     "shell/control/parts/RoundButton.qml": 17,

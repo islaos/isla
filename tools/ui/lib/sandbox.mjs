@@ -4,16 +4,25 @@ import { run, until } from "./run.mjs";
 
 const BIN = process.env.ISLA_SANDBOX_BIN || "isla-sandbox";
 
+// The goldens are English whatever the host speaks, and Isla.I18n alone joins the import
+// path (ISLA_I18N_QML, set by the ui-check app): the other native modules would change them.
+function languageEnv() {
+  const qml = process.env.ISLA_I18N_QML;
+  const env = ["LC_ALL=", "LC_MESSAGES=C.UTF-8"];
+  if (qml) env.push(`QML_IMPORT_PATH=${[qml, process.env.QML_IMPORT_PATH].filter(Boolean).join(":")}`);
+  return env.flatMap((pair) => ["--env", pair]);
+}
+
 export class Sandbox {
   constructor(dir, owned) {
     this.dir = dir;
     this.owned = owned;
   }
 
-  /** Starts a sandbox on `config` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
-  static async start(config) {
+  /** Starts a sandbox on `config` with `flags` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
+  static async start(config, flags = []) {
     if (process.env.ISLA_SANDBOX) return new Sandbox(process.env.ISLA_SANDBOX, false).ready();
-    const r = run(BIN, ["start", config], { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
+    const r = run(BIN, ["start", config, ...flags, ...languageEnv()], { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
     const dir = /ISLA_SANDBOX=['"]?([^'"\s]+)/.exec(r.out)?.[1];
     if (!dir) throw new Error(`sandbox did not start: ${r.err || r.out}`);
     return new Sandbox(dir, true).ready();

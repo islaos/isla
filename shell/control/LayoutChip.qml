@@ -26,7 +26,7 @@ Rectangle {
     color: Theme.fill
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Keyboard layout " + (Osd.layoutName || Osd.layoutCode) + ", switch"
+    Accessible.name: qsTr("Keyboard layout %1, switch").arg(Osd.layoutName || Osd.layoutCode)
     Accessible.onPressAction: activate()
 
     // fillHover and fillPress over the chip's fill, as overlays of the

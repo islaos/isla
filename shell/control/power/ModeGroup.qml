@@ -18,7 +18,7 @@ Group {
 
     property int focusIndex: -1
     readonly property var stops: Power.modes.filter(m => Power.available(m))
-    readonly property bool held: Power.held !== null && Power.held.mode === Power.mode && (Power.held.app === "Game mode" || GameMode.clients.length > 0)
+    readonly property bool held: Power.held !== null && Power.held.mode === Power.mode && (Power.held.app === "Game mode" || GameMode.clients.length > 0) // i18n: not text
 
     function activate(i) {
         if (i >= 0 && i < stops.length)
@@ -26,7 +26,7 @@ Group {
     }
 
     Caption {
-        text: "Power mode"
+        text: qsTr("Power mode")
     }
 
     Row {

@@ -5,6 +5,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services.state
 import qs.services.system
+import "night/status-line.js" as Status
 
 // `qs -c isla ipc call isla-night toggle|on|off|warmth <K>` and
 // `qs -c isla ipc call isla-display up|down|set <percent>|monitorsOff`.
@@ -62,9 +63,10 @@ Scope {
             NightLight.setWarmth(kelvin);
         }
         // For scripts and tests: "On until 06:12; warmth 3400 K; screen
-        // 3400 K" (the screen's temperature eases behind the state).
+        // 3400 K" (the screen's temperature eases behind the state). English in
+        // any language.
         function status(): string {
-            return NightLight.stateLine + "; warmth " + NightLight.warmth + " K; screen " + NightLight.kelvin + " K";
+            return Status.state(NightLight) + "; warmth " + NightLight.warmth + " K; screen " + NightLight.kelvin + " K";
         }
     }
 

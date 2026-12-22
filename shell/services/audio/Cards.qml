@@ -26,8 +26,8 @@ import qs.services.core
 Singleton {
     id: root
 
-    readonly property string cliCommand: Quickshell.env("ISLA_PW_CLI") || "pw-cli"
-    readonly property string unavailable: "Sound cards are unavailable."
+    readonly property string cliCommand: Quickshell.env("ISLA_PW_CLI") || "pw-cli" // i18n: not text
+    readonly property string unavailable: qsTr("Sound cards are unavailable.")
 
     // [{ id, description, profiles: [{ index, description }], current }].
     property var cards: []
@@ -87,7 +87,7 @@ Singleton {
 
     function readRate() {
         const at = writes;
-        cmd.run("pw-metadata -n settings", [], (code, out) => {
+        cmd.run("pw-metadata -n settings", [], (code, out) => { // i18n: not text
             if (at === root.writes)
                 root.forceRate = root.forced(out);
         });
@@ -101,21 +101,21 @@ Singleton {
     }
 
     function profileName(card) {
-        return card.profiles.find(p => p.index === card.current)?.description ?? "No profile";
+        return card.profiles.find(p => p.index === card.current)?.description ?? qsTr("No profile");
     }
 
     // "48 kHz", "44.1 kHz".
     function khz(r) {
-        return (Math.round(r / 100) / 10) + " kHz";
+        return (Math.round(r / 100) / 10) + " kHz"; // i18n: not text
     }
 
     function setProfile(card, index) {
         error = "";
         const at = ++writes;
         cards = cards.map(c => c.id === card.id ? Object.assign({}, c, { current: index }) : c);
-        cmd.run("\"$1\" set-param \"$2\" Profile \"$3\"", [cliCommand, String(card.id), JSON.stringify({ index: index, save: true })], code => {
+        cmd.run("\"$1\" set-param \"$2\" Profile \"$3\"", [cliCommand, String(card.id), JSON.stringify({ index: index, save: true })], code => { // i18n: not text
             if (code !== 0)
-                root.error = "PipeWire did not take that profile.";
+                root.error = qsTr("PipeWire did not take that profile.");
             root.afterWrite(at);
         });
     }
@@ -123,7 +123,7 @@ Singleton {
     function setRate(value) {
         const at = ++writes;
         forceRate = value;
-        cmd.run("pw-metadata -n settings 0 clock.force-rate \"$1\"", [String(value)], () => root.afterWrite(at));
+        cmd.run("pw-metadata -n settings 0 clock.force-rate \"$1\"", [String(value)], () => root.afterWrite(at)); // i18n: not text
         readRate();
     }
 

@@ -15,6 +15,7 @@ import { parseArgs, sleep } from "./lib/run.mjs";
 import { checkGolden, distance, readJson, writeJson } from "./lib/golden.mjs";
 import { STATES, WINDOW, reset, specProblems } from "./states.mjs";
 import { FLOWS, installBinds } from "./flows.mjs";
+import { I18N_FAKE_STATES, I18N_FLOWS, I18N_STATES } from "./i18n.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GOLDENS = join(HERE, "goldens");
@@ -54,6 +55,19 @@ async function runFlow(sb, flow) {
   }
 }
 
+// The states that need the fake system services, in a sandbox of their own; an attached sandbox skips them.
+async function runFaked(config, states, o) {
+  if (!states.length || process.env.ISLA_SANDBOX) return [];
+  const sb = await Sandbox.start(config, ["--with-system-fakes"]);
+  const results = [];
+  try {
+    for (const s of states) results.push(await runState(sb, s, o));
+  } finally {
+    sb.stop();
+  }
+  return results;
+}
+
 async function main() {
   const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--config"]);
   const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
@@ -67,8 +81,9 @@ async function main() {
   try {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
-    if (!flags.has("--flows")) for (const s of pick(STATES)) results.push(await runState(sb, s, o));
-    if (!flags.has("--states")) for (const f of pick(FLOWS)) results.push(await runFlow(sb, f));
+    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES])) results.push(await runState(sb, s, o));
+    if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS])) results.push(await runFlow(sb, f));
+    if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
   } finally {
     stop();
   }

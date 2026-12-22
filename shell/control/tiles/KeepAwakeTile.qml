@@ -12,11 +12,11 @@ TileDef {
     }
 
     key: "awake"
-    title: "Keep awake"
+    title: qsTr("Keep awake")
     on: KeepAwake.on
     glyph: Theme.glyph.coffee
-    state: on ? Words.awakeState(left.minutes) : "Off"
-    detailLabel: "Power settings"
+    state: on ? Words.awakeState(left.minutes) : qsTr("Off")
+    detailLabel: qsTr("Power settings")
     settingsSection: "power"
 
     function toggle() {

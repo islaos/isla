@@ -36,7 +36,7 @@ Item {
     }
 
     function hm(ms) {
-        return Qt.formatTime(new Date(ms), "HH:mm");
+        return Qt.formatTime(new Date(ms), "HH:mm"); // i18n: not text
     }
 
     function escaped(text) {
@@ -46,13 +46,15 @@ Item {
     // The hint, as styled text: the sunset one ends in the link.
     readonly property string hintText: {
         if (mode === "manual")
-            return "Stays as you set it until you turn it off.";
-        const link = " <a href=\"location\">Change location</a>";
+            return qsTr("Stays as you set it until you turn it off.");
+        const link = " <a href=\"location\">" + qsTr("Change location") + "</a>"; // i18n: not text
         if (!NightLight.hasPlace)
-            return "Sunset to sunrise needs your location, which is not known yet." + link;
+            return qsTr("Sunset to sunrise needs your location, which is not known yet.") + link;
         if (!night)
-            return "The sun does not set or rise here today." + link;
-        return "Sunset " + hm(night[0]) + ", sunrise " + hm(night[1]) + (NightLight.place !== "" ? " in " + escaped(NightLight.place) : "") + ", eased over 30 min." + link;
+            return qsTr("The sun does not set or rise here today.") + link;
+        const times = NightLight.place !== "" ? qsTr("Sunset %1, sunrise %2 in %3, eased over 30 min.") : qsTr("Sunset %1, sunrise %2, eased over 30 min.");
+        const hint = times.arg(hm(night[0])).arg(hm(night[1]));
+        return (NightLight.place !== "" ? hint.arg(escaped(NightLight.place)) : hint) + link;
     }
 
     width: parent ? parent.width : 0
@@ -122,7 +124,7 @@ Item {
         TimeField {
             id: from
 
-            label: "From"
+            label: qsTr("From")
             value: NightLight.from
             focused: detail.focusIndex === 0
             onPicked: hm => NightLight.setTime("from", hm)
@@ -131,7 +133,7 @@ Item {
         TimeField {
             id: to
 
-            label: "To"
+            label: qsTr("To")
             value: NightLight.to
             focused: detail.focusIndex === 1
             onPicked: hm => NightLight.setTime("to", hm)

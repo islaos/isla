@@ -28,7 +28,7 @@ Column {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(20 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: notes.wired ? "Wi-Fi is off. The wired connection keeps you online." : "Wi-Fi is off. Turn it on to see networks."
+        text: notes.wired ? qsTr("Wi-Fi is off. The wired connection keeps you online.") : qsTr("Wi-Fi is off. Turn it on to see networks.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -38,9 +38,9 @@ Column {
     EmptyNote {
         visible: notes.radioOn && notes.count === 0
         glyph: Theme.glyph.wifiOff
-        title: "No networks in range"
-        body: notes.wired ? "Wi-Fi keeps looking. The wired connection keeps you online." : "Wi-Fi keeps looking. Move closer to the router, or plug in a cable."
-        actionText: "Scan again"
+        title: qsTr("No networks in range")
+        body: notes.wired ? qsTr("Wi-Fi keeps looking. The wired connection keeps you online.") : qsTr("Wi-Fi keeps looking. Move closer to the router, or plug in a cable.")
+        actionText: qsTr("Scan again")
         onActed: rescan.running = true
     }
 

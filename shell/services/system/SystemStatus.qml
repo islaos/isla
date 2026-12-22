@@ -24,7 +24,7 @@ Singleton {
     readonly property var wifiNetwork: wifi ? (wifi.networks.values.find(n => n.connected) ?? null) : null
     readonly property bool online: wired !== null || wifiNetwork !== null
     readonly property string networkGlyph: wired ? Theme.glyph.lan : (wifiNetwork ? Theme.glyph.wifi : Theme.glyph.wifiOff)
-    readonly property string networkLabel: wired ? "Wired" : (wifiNetwork ? wifiNetwork.name : "Offline")
+    readonly property string networkLabel: wired ? qsTr("Wired") : (wifiNetwork ? wifiNetwork.name : qsTr("Offline"))
     // "Wired, 1 Gb/s": NetworkManager's link speed when it knows it.
     readonly property string networkCaption: {
         const rate = wired ? Networks.speed(wired.linkSpeed ?? 0) : "";

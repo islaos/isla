@@ -4,11 +4,11 @@ import qs.services.state
 
 TileDef {
     key: "dnd"
-    title: "Do not disturb"
+    title: qsTr("Do not disturb")
     on: IslaState.dnd
     glyph: on ? Theme.glyph.bellOff : Theme.glyph.bellOutline
-    state: on ? "On" : "Off"
-    detailLabel: "Notifications"
+    state: on ? qsTr("On") : qsTr("Off")
+    detailLabel: qsTr("Notifications")
 
     function toggle() {
         IslaState.toggleDnd();

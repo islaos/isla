@@ -52,12 +52,12 @@ Item {
         const name = Names.isolate(device.name);
         close();
         device.forget();
-        view.toast("Forgot " + name);
+        view.toast(qsTr("Forgot %1").arg(name));
     }
 
     function deviceName(path) {
         const d = Pairing.deviceAt(path);
-        return d ? Names.isolate(d.name) : "the device";
+        return d ? Names.isolate(d.name) : qsTr("the device");
     }
 
     onOnChanged: if (!on)
@@ -72,9 +72,9 @@ Item {
         function onPaired(path, ok, error) {
             const name = bt.deviceName(path);
             if (ok)
-                bt.view.toast("Paired with " + name);
+                bt.view.toast(qsTr("Paired with %1").arg(name));
             else if (error !== "rejected" && error !== "cancelled")
-                bt.view.toast("Could not pair with " + name);
+                bt.view.toast(qsTr("Could not pair with %1").arg(name));
         }
     }
 }

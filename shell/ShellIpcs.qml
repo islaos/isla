@@ -1,4 +1,4 @@
-// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes, guide, polkit) and the recording's corner marks, grouped for shell.qml.
+// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes, guide, polkit) and the recording's corner marks, grouped for shell.qml, and the language's start.
 import QtQuick
 import Quickshell
 import qs.appearance
@@ -9,6 +9,7 @@ import qs.capture
 import qs.glances.notes
 import qs.glances.system
 import qs.services.guide
+import qs.services.i18n
 import qs.services.plugins
 import qs.notifications
 import qs.polkit
@@ -23,6 +24,9 @@ import qs.wallpaper
 import qs.workshop
 
 Scope {
+    // The shell's language, from the start (services/i18n).
+    Component.onCompleted: I18n.start()
+
     // The power mode's own IPC target, `isla-power`.
     PowerIpc {}
 

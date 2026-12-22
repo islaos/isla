@@ -21,11 +21,11 @@ ControlPage {
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property int connected: adapter && adapter.enabled ? adapter.devices.values.filter(d => d.connected).length : 0
 
-    title: "Bluetooth"
-    sub: !adapter || !adapter.enabled ? "Off" : connected > 0 ? connected + " connected" : "On"
+    title: qsTr("Bluetooth")
+    sub: !adapter || !adapter.enabled ? qsTr("Off") : connected > 0 ? qsTr("%n connected", "", connected) : qsTr("On")
     trailing: Component {
         RoundButton {
-            label: "Control center"
+            label: qsTr("Control center")
             glyph: Theme.glyph.tune
             onClicked: page.view.front()
         }
@@ -69,7 +69,7 @@ ControlPage {
 
             view: page.view
             section: "bluetooth"
-            sub: "Adapter name, trusted devices"
+            sub: qsTr("Adapter name, trusted devices")
             focused: page.view.keys.indexIn("more") === 0
         }
     }

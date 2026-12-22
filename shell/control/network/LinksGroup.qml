@@ -2,6 +2,7 @@
 import QtQuick
 import qs.control.parts
 import qs.services.core
+import "../../services/i18n/fill.js" as Sentence
 import qs.services.state
 import qs.services.vpn
 
@@ -36,9 +37,9 @@ Group {
     ListRow {
         visible: Vpn.installed
         glyph: Vpn.on || Vpn.busy ? Theme.glyph.vpnOn : Theme.glyph.vpnOff
-        title: "VPN"
-        sub: Vpn.providerName + ", " + (Vpn.state === "connecting" ? "connecting" : Vpn.state === "disconnecting" ? "turning off" : Vpn.on ? (Vpn.country ? "connected to " + Vpn.country : "connected") : "off")
-        trailText: "Open VPN"
+        title: qsTr("VPN")
+        sub: Sentence.fill(Vpn.state === "connecting" ? qsTr("%1, connecting") : Vpn.state === "disconnecting" ? qsTr("%1, turning off") : !Vpn.on ? qsTr("%1, off") : Vpn.country ? qsTr("%1, connected to %2") : qsTr("%1, connected"), [Vpn.providerName, Vpn.country])
+        trailText: qsTr("Open VPN")
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === 0
         onClicked: group.view.openVpn()
@@ -48,8 +49,8 @@ Group {
         visible: group.editorRow
         glyph: Theme.glyph.appCog
         glyphColor: Theme.inkDim
-        title: "More settings"
-        sub: "Hidden networks, static IP, proxies"
+        title: qsTr("More settings")
+        sub: qsTr("Hidden networks, static IP, proxies")
         trail: Theme.glyph.chevronRight
         focused: group.focusIndex === group.stops - 1
         onClicked: group.openEditor()

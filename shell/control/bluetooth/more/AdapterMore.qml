@@ -41,12 +41,12 @@ Group {
         if (!adapter || text === adapter.name)
             return;
         error = "";
-        alias.command = ["busctl", "call", "--", "org.bluez", adapter.dbusPath, "org.freedesktop.DBus.Properties", "Set", "ssv", "org.bluez.Adapter1", "Alias", "s", text];
+        alias.command = ["busctl", "call", "--", "org.bluez", adapter.dbusPath, "org.freedesktop.DBus.Properties", "Set", "ssv", "org.bluez.Adapter1", "Alias", "s", text]; // i18n: not text
         alias.running = true;
     }
 
     Caption {
-        text: "Name"
+        text: qsTr("Name")
     }
 
     Item {
@@ -73,7 +73,7 @@ Group {
     }
 
     Caption {
-        text: "Trusted devices"
+        text: qsTr("Trusted devices")
     }
 
     Repeater {
@@ -87,7 +87,7 @@ Group {
 
             glyph: Theme.glyph[Words.glyphKey(modelData.icon)]
             title: Names.safe(modelData.name)
-            sub: modelData.trusted ? "Connects without asking" : "Asks before it connects"
+            sub: modelData.trusted ? qsTr("Connects without asking") : qsTr("Asks before it connects")
             checked: modelData.trusted
             focused: group.focusIndex === index + 1
             onToggled: value => modelData.trusted = value
@@ -101,7 +101,7 @@ Group {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        text: "Devices you pair show here."
+        text: qsTr("Devices you pair show here.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim
@@ -113,7 +113,7 @@ Group {
 
         onExited: code => {
             if (code !== 0)
-                group.error = "Bluetooth did not take that name. Try a shorter one.";
+                group.error = qsTr("Bluetooth did not take that name. Try a shorter one.");
         }
     }
 }

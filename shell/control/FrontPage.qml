@@ -25,8 +25,8 @@ ControlPage {
     readonly property bool inUse: InUse.any
     readonly property bool brightness: Ddc.usable.length > 0
 
-    title: "Control center"
-    sub: "Super+C"
+    title: qsTr("Control center")
+    sub: "Super+C" // i18n: not text
     glyph: Theme.glyph.tune
     trailing: Component {
         LayoutChip {}
@@ -105,10 +105,10 @@ ControlPage {
             readonly property int stop: page.view.keys.indexIn("sliders")
 
             glyph: SystemStatus.volumeGlyph
-            buttonLabel: SystemStatus.muted ? "Unmute" : "Mute"
-            sliderLabel: "Volume"
+            buttonLabel: SystemStatus.muted ? qsTr("Unmute") : qsTr("Mute")
+            sliderLabel: qsTr("Volume")
             value: SystemStatus.muted ? 0 : SystemStatus.volume
-            link: SystemStatus.audioReady ? Audio.name(SystemStatus.sink) : "Sound"
+            link: SystemStatus.audioReady ? Audio.name(SystemStatus.sink) : qsTr("Sound")
             focusedPart: ["button", "slider", "link"][stop] ?? ""
             onButtonClicked: SystemStatus.toggleMute()
             onMoved: v => SystemStatus.setVolume(v)
@@ -122,11 +122,11 @@ ControlPage {
 
             visible: page.brightness
             glyph: Theme.glyph.brightness
-            buttonLabel: "Display"
-            sliderLabel: "Brightness, every monitor"
+            buttonLabel: qsTr("Display")
+            sliderLabel: qsTr("Brightness, every monitor")
             value: Ddc.level() / 100
             sliderEnabled: Ddc.known
-            link: Ddc.usable.length === 2 ? "Both monitors" : Ddc.usable.length > 2 ? "All monitors" : "Display"
+            link: Ddc.usable.length === 2 ? qsTr("Both monitors") : Ddc.usable.length > 2 ? qsTr("All monitors") : qsTr("Display")
             focusedPart: ["button", "slider", "link"][stop] ?? ""
             onButtonClicked: page.view.go("display")
             onMoved: v => Ddc.setAll(v * 100)

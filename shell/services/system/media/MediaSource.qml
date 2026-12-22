@@ -37,8 +37,8 @@ Singleton {
     readonly property bool active: player !== null || fromSpotify
     readonly property bool playing: fromSpotify ? Spotify.isPlaying : active && player.isPlaying
 
-    readonly property string title: Demo.hidesMusic && active ? "Now playing" : fromSpotify ? Spotify.track.title : active ? (player.trackTitle || playerName) : ""
-    readonly property string artist: Demo.hidesMusic && active ? "Music" : fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || playerName) : ""
+    readonly property string title: Demo.hidesMusic && active ? qsTr("Now playing") : fromSpotify ? Spotify.track.title : active ? (player.trackTitle || playerName) : ""
+    readonly property string artist: Demo.hidesMusic && active ? qsTr("Music") : fromSpotify ? Spotify.track.artists : active ? (player.trackArtist || player.trackAlbum || playerName) : ""
     readonly property string art: Demo.hidesMusic ? "" : fromSpotify ? Spotify.track.image : active ? (player.trackArtUrl || "") : ""
     // Seconds.
     readonly property real length: fromSpotify ? Spotify.track.durationMs / 1000 : active && player.lengthSupported ? player.length : 0

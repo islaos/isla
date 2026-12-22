@@ -13,7 +13,7 @@ function stateWord(t) {
     case "running":
         return "";
     case "stopped":
-        return qsTr("Off");
+        return qsTr("Off", "tailscale");
     case "needsLogin":
         return qsTr("Needs login");
     case "needsMachineAuth":

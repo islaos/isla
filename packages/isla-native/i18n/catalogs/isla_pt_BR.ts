@@ -150,6 +150,17 @@
     </message>
 </context>
 <context>
+    <name>AlarmBody</name>
+    <message>
+        <source>Alarm at %1</source>
+        <translation>Alarme às %1</translation>
+    </message>
+    <message>
+        <source>No alarms</source>
+        <translation>Nenhum alarme</translation>
+    </message>
+</context>
+<context>
     <name>AlsoInControl</name>
     <message>
         <source>Control center</source>
@@ -217,6 +228,17 @@
     <message>
         <source>Join</source>
         <translation>Entrar</translation>
+    </message>
+</context>
+<context>
+    <name>Attention</name>
+    <message>
+        <source>A window</source>
+        <translation>Uma janela</translation>
+    </message>
+    <message>
+        <source>%1 asks for attention</source>
+        <translation>%1 pede atenção</translation>
     </message>
 </context>
 <context>
@@ -426,6 +448,116 @@
     </message>
 </context>
 <context>
+    <name>CallCard</name>
+    <message>
+        <source>%1 is calling...</source>
+        <translation>%1 está ligando...</translation>
+    </message>
+    <message>
+        <source>Ended, %1 min</source>
+        <translation>Encerrada, %1 min</translation>
+    </message>
+    <message>
+        <source>Live, %1, microphone muted</source>
+        <translation>Ao vivo, %1, microfone mudo</translation>
+    </message>
+    <message>
+        <source>Live, %1</source>
+        <translation>Ao vivo, %1</translation>
+    </message>
+</context>
+<context>
+    <name>CallControls</name>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mensagem</translation>
+    </message>
+    <message>
+        <source>Answer</source>
+        <translation>Atender</translation>
+    </message>
+    <message>
+        <source>Open in Slack</source>
+        <translation>Abrir no Slack</translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation>Mudo</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Microfone</translation>
+    </message>
+    <message>
+        <source>Camera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <source>Sharing</source>
+        <translation>Compartilhando</translation>
+    </message>
+    <message>
+        <source>Share screen</source>
+        <translation>Compartilhar tela</translation>
+    </message>
+    <message>
+        <source>Leave</source>
+        <translation>Sair</translation>
+    </message>
+</context>
+<context>
+    <name>CallGlance</name>
+    <message>
+        <source>Call</source>
+        <translation>Chamada</translation>
+    </message>
+    <message>
+        <source>Call ended, *%1 min*</source>
+        <translation>Chamada encerrada, *%1 min*</translation>
+    </message>
+    <message>
+        <source>Open in %1</source>
+        <translation>Abrir no %1</translation>
+    </message>
+    <message>
+        <source>Unmute microphone</source>
+        <translation>Ativar microfone</translation>
+    </message>
+    <message>
+        <source>Mute microphone</source>
+        <translation>Silenciar microfone</translation>
+    </message>
+    <message>
+        <source>Leave call</source>
+        <translation>Sair da chamada</translation>
+    </message>
+</context>
+<context>
+    <name>CallMini</name>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+</context>
+<context>
+    <name>CallPerson</name>
+    <message>
+        <source>You</source>
+        <translation>Você</translation>
+    </message>
+</context>
+<context>
+    <name>CallRow</name>
+    <message>
+        <source>Call ended</source>
+        <translation>Chamada encerrada</translation>
+    </message>
+</context>
+<context>
     <name>CallTail</name>
     <message>
         <source>Next: %1 at %2</source>
@@ -446,6 +578,25 @@
     <message>
         <source>Switch</source>
         <translation>Mudar</translation>
+    </message>
+</context>
+<context>
+    <name>Calls</name>
+    <message>
+        <source>Huddle %1</source>
+        <translation>Huddle %1</translation>
+    </message>
+    <message>
+        <source>Huddle in %1</source>
+        <translation>Huddle em %1</translation>
+    </message>
+    <message>
+        <source>Huddle in Slack</source>
+        <translation>Huddle no Slack</translation>
+    </message>
+    <message>
+        <source>Call from %1</source>
+        <translation>Chamada de %1</translation>
     </message>
 </context>
 <context>
@@ -1004,10 +1155,36 @@
     </message>
 </context>
 <context>
+    <name>EndedNote</name>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+</context>
+<context>
     <name>EndedRow</name>
     <message>
         <source>%1 ended</source>
         <translation>%1 terminou</translation>
+    </message>
+</context>
+<context>
+    <name>ExitNodeGroup</name>
+    <message>
+        <source>Exit node</source>
+        <translation>Nó de saída</translation>
+    </message>
+    <message>
+        <source>Changing exit node</source>
+        <translation>Trocando o nó de saída</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Traffic goes out from this device</source>
+        <translation>O tráfego sai deste dispositivo</translation>
     </message>
 </context>
 <context>
@@ -1056,6 +1233,119 @@
         <source>asks for attention</source>
         <extracomment>After the name of the window that wants attention.</extracomment>
         <translation>pede atenção</translation>
+    </message>
+</context>
+<context>
+    <name>FocusBlockGlance</name>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+    <message>
+        <source>%1 is blocked</source>
+        <translation>%1 está bloqueado</translation>
+    </message>
+    <message>
+        <source>This app is blocked</source>
+        <translation>Este app está bloqueado</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Desbloquear</translation>
+    </message>
+    <message>
+        <source>after 60 s</source>
+        <translation>após 60 s</translation>
+    </message>
+</context>
+<context>
+    <name>FocusBlockRow</name>
+    <message>
+        <source>%1 is blocked</source>
+        <translation>%1 está bloqueado</translation>
+    </message>
+    <message>
+        <source>This app is blocked</source>
+        <translation>Este app está bloqueado</translation>
+    </message>
+    <message>
+        <source>until %1</source>
+        <translation>até %1</translation>
+    </message>
+</context>
+<context>
+    <name>FocusCard</name>
+    <message>
+        <source>Then 15 minutes open. Cancel any time.</source>
+        <translation>Depois, 15 minutos liberados. Cancele quando quiser.</translation>
+    </message>
+    <message>
+        <source>Blocked again at %1</source>
+        <translation>Bloqueia de novo às %1</translation>
+    </message>
+    <message>
+        <source>No days on in the schedule</source>
+        <translation>Nenhum dia ativo na agenda</translation>
+    </message>
+    <message>
+        <source>Starts today at %1</source>
+        <translation>Começa hoje às %1</translation>
+    </message>
+    <message>
+        <source>Starts tomorrow at %1</source>
+        <translation>Começa amanhã às %1</translation>
+    </message>
+    <message>
+        <source>Starts %1 at %2</source>
+        <translation>Começa %1 às %2</translation>
+    </message>
+    <message>
+        <source>Keep focusing</source>
+        <translation>Continuar focando</translation>
+    </message>
+    <message>
+        <source>Unlock for 15 minutes</source>
+        <translation>Desbloquear por 15 minutos</translation>
+    </message>
+    <message>
+        <source>Block now</source>
+        <translation>Bloquear agora</translation>
+    </message>
+    <message>
+        <source>Choose what to block</source>
+        <translation>Escolher o que bloquear</translation>
+    </message>
+</context>
+<context>
+    <name>FocusGlance</name>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+</context>
+<context>
+    <name>FocusGuard</name>
+    <message>
+        <source>%1 is blocked until %2</source>
+        <translation>%1 está bloqueado até %2</translation>
+    </message>
+    <message>
+        <source>%1 is blocked</source>
+        <translation>%1 está bloqueado</translation>
+    </message>
+</context>
+<context>
+    <name>FocusLine</name>
+    <message>
+        <source>Focus</source>
+        <translation>Foco</translation>
+    </message>
+</context>
+<context>
+    <name>FoldButton</name>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -1336,6 +1626,17 @@
     <message>
         <source>System</source>
         <translation>Sistema</translation>
+    </message>
+</context>
+<context>
+    <name>IdleGroup</name>
+    <message>
+        <source>Builds this computer&apos;s configuration and switches to it. It asks for your password before anything changes.</source>
+        <translation>Compila a configuração deste computador e passa a usá-la. Pede sua senha antes de mudar qualquer coisa.</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Aplicar</translation>
     </message>
 </context>
 <context>
@@ -1831,6 +2132,17 @@
     </message>
 </context>
 <context>
+    <name>LogPanel</name>
+    <message>
+        <source>Switch log</source>
+        <translation>Log do switch</translation>
+    </message>
+    <message>
+        <source>Follow the end</source>
+        <translation>Acompanhar o final</translation>
+    </message>
+</context>
+<context>
     <name>LyricsCard</name>
     <message>
         <source>%1, synced lyrics</source>
@@ -1932,6 +2244,17 @@
     </message>
 </context>
 <context>
+    <name>MediaSource</name>
+    <message>
+        <source>Now playing</source>
+        <translation>Tocando agora</translation>
+    </message>
+    <message>
+        <source>Music</source>
+        <translation>Música</translation>
+    </message>
+</context>
+<context>
     <name>MeetingChoice</name>
     <message>
         <source>Two events at %1</source>
@@ -1954,6 +2277,17 @@
     <message>
         <source>now</source>
         <translation>agora</translation>
+    </message>
+</context>
+<context>
+    <name>MicButton</name>
+    <message>
+        <source>Unmute microphone</source>
+        <translation>Ativar microfone</translation>
+    </message>
+    <message>
+        <source>Mute microphone</source>
+        <translation>Silenciar microfone</translation>
     </message>
 </context>
 <context>
@@ -2223,10 +2557,35 @@
     </message>
 </context>
 <context>
+    <name>NixosCard</name>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
+    <name>NixosGlance</name>
+    <message>
+        <source>Cancel switch</source>
+        <translation>Cancelar o switch</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
     <name>NordVpn</name>
     <message>
         <source>Fastest server</source>
         <translation>Servidor mais rápido</translation>
+    </message>
+</context>
+<context>
+    <name>NoteEditor</name>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
     </message>
 </context>
 <context>
@@ -2238,6 +2597,62 @@
     <message>
         <source>Nothing scheduled</source>
         <translation>Nada marcado</translation>
+    </message>
+</context>
+<context>
+    <name>Notes</name>
+    <message>
+        <source>Could not save the note (%1). It stays here until a save works.</source>
+        <translation>Não foi possível salvar a nota (%1). Ela fica aqui até conseguir salvar.</translation>
+    </message>
+    <message>
+        <source>Could not read %2 (%1). Check the file, then open the Scratchpad again.</source>
+        <translation>Não foi possível ler %2 (%1). Verifique o arquivo e abra o Bloco de rascunho de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>NotesCard</name>
+    <message>
+        <source>Saved as you type</source>
+        <translation>Salvo enquanto você digita</translation>
+    </message>
+    <message>
+        <source>Not saved</source>
+        <translation>Não salvo</translation>
+    </message>
+    <message>
+        <source>Could not read the note</source>
+        <translation>Não foi possível ler a nota</translation>
+    </message>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>Copiar tudo</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+</context>
+<context>
+    <name>NotesGlance</name>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
+    </message>
+    <message>
+        <source>Copy all</source>
+        <translation>Copiar tudo</translation>
+    </message>
+</context>
+<context>
+    <name>NotesRow</name>
+    <message>
+        <source>Scratchpad</source>
+        <translation>Bloco de rascunho</translation>
     </message>
 </context>
 <context>
@@ -2274,6 +2689,29 @@
     </message>
 </context>
 <context>
+    <name>NotificationGlance</name>
+    <message>
+        <source>Notification</source>
+        <translation>Notificação</translation>
+    </message>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Mark as read</source>
+        <translation>Marcar como lida</translation>
+    </message>
+    <message>
+        <source>Mute %1 for 1 h</source>
+        <translation>Silenciar %1 por 1 h</translation>
+    </message>
+    <message>
+        <source>Mute the app for 1 h</source>
+        <translation>Silenciar o app por 1 h</translation>
+    </message>
+</context>
+<context>
     <name>NotificationHistory</name>
     <message>
         <source>New notifications wait here quietly.</source>
@@ -2282,6 +2720,13 @@
     <message>
         <source>You are all caught up.</source>
         <translation>Você está em dia.</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationRow</name>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
     </message>
 </context>
 <context>
@@ -2501,6 +2946,33 @@
     </message>
 </context>
 <context>
+    <name>PeekGlance</name>
+    <message>
+        <source>Track</source>
+        <translation>Faixa</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+    <message>
+        <source>Liked</source>
+        <translation>Curtida</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>Curtir</translation>
+    </message>
+</context>
+<context>
     <name>PeekPeople</name>
     <message numerus="yes">
         <source>%n accepted</source>
@@ -2515,6 +2987,61 @@
             <numerusform>%n sem resposta</numerusform>
             <numerusform>%n sem resposta</numerusform>
         </translation>
+    </message>
+</context>
+<context>
+    <name>PeerGroup</name>
+    <message>
+        <source>Peers</source>
+        <translation>Pares</translation>
+    </message>
+    <message>
+        <source>Peers, %1 of %2 online</source>
+        <translation>Pares, %1 de %2 online</translation>
+    </message>
+    <message>
+        <source>No other devices in this tailnet yet.</source>
+        <translation>Ainda não há outros dispositivos nesta tailnet.</translation>
+    </message>
+</context>
+<context>
+    <name>PendingGlance</name>
+    <message>
+        <source>Pending</source>
+        <translation>Pendentes</translation>
+    </message>
+    <message numerus="yes">
+        <source>*%n* pending</source>
+        <translation>
+            <numerusform>*%n* pendente</numerusform>
+            <numerusform>*%n* pendentes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tudo como lido</translation>
+    </message>
+    <message>
+        <source>Open pending</source>
+        <translation>Abrir pendentes</translation>
+    </message>
+</context>
+<context>
+    <name>PendingRow</name>
+    <message numerus="yes">
+        <source>pending</source>
+        <comment>after a count badge</comment>
+        <translation>
+            <numerusform>pendente</numerusform>
+            <numerusform>pendentes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PhaseLine</name>
+    <message>
+        <source>of %1</source>
+        <translation>de %1</translation>
     </message>
 </context>
 <context>
@@ -2792,6 +3319,86 @@
     </message>
 </context>
 <context>
+    <name>RecordNoteGlance</name>
+    <message>
+        <source>Screen recorder</source>
+        <translation>Gravador de tela</translation>
+    </message>
+    <message>
+        <source>Recording stopped early</source>
+        <translation>A gravação parou antes da hora</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Gravação salva</translation>
+    </message>
+    <message>
+        <source>Show in Files</source>
+        <translation>Mostrar no Arquivos</translation>
+    </message>
+    <message>
+        <source>Copy path</source>
+        <translation>Copiar caminho</translation>
+    </message>
+</context>
+<context>
+    <name>RecordNoteRow</name>
+    <message>
+        <source>Recording stopped early</source>
+        <translation>A gravação parou antes da hora</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Gravação salva</translation>
+    </message>
+    <message>
+        <source>Could not record the screen</source>
+        <translation>Não foi possível gravar a tela</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Show in Files</source>
+        <translation>Mostrar no Arquivos</translation>
+    </message>
+    <message>
+        <source>Copy path</source>
+        <translation>Copiar caminho</translation>
+    </message>
+</context>
+<context>
+    <name>RecordNotes</name>
+    <message>
+        <source>Recording stopped early</source>
+        <translation>A gravação parou antes da hora</translation>
+    </message>
+    <message>
+        <source>Recording saved</source>
+        <translation>Gravação salva</translation>
+    </message>
+    <message>
+        <source>Could not record the screen</source>
+        <translation>Não foi possível gravar a tela</translation>
+    </message>
+</context>
+<context>
+    <name>RecorderGlance</name>
+    <message>
+        <source>Screen recorder</source>
+        <translation>Gravador de tela</translation>
+    </message>
+    <message>
+        <source>Recording *%1*</source>
+        <translation>Gravando *%1*</translation>
+    </message>
+    <message>
+        <source>Stop and save</source>
+        <translation>Parar e salvar</translation>
+    </message>
+</context>
+<context>
     <name>RecorderResults</name>
     <message>
         <source>%1 without sound</source>
@@ -2854,6 +3461,17 @@
     <message>
         <source>%1; the record keys keep this audio</source>
         <translation>%1; os atalhos de gravação passam a usar este áudio</translation>
+    </message>
+</context>
+<context>
+    <name>RecorderRow</name>
+    <message>
+        <source>Saving</source>
+        <translation>Salvando</translation>
+    </message>
+    <message>
+        <source>Stop recording</source>
+        <translation>Parar gravação</translation>
     </message>
 </context>
 <context>
@@ -2923,6 +3541,44 @@
     <message>
         <source>Retry</source>
         <translation>Tentar de novo</translation>
+    </message>
+</context>
+<context>
+    <name>RingGlance</name>
+    <message>
+        <source>Call</source>
+        <translation>Chamada</translation>
+    </message>
+    <message>
+        <source>*%1*, huddle in %2</source>
+        <translation>*%1*, huddle em %2</translation>
+    </message>
+    <message>
+        <source>*%1*, huddle in Slack</source>
+        <translation>*%1*, huddle no Slack</translation>
+    </message>
+    <message>
+        <source>Answer</source>
+        <translation>Atender</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message>
+        <source>Reply with a message</source>
+        <translation>Responder com mensagem</translation>
+    </message>
+</context>
+<context>
+    <name>RingRow</name>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message>
+        <source>Answer</source>
+        <translation>Atender</translation>
     </message>
 </context>
 <context>
@@ -3086,6 +3742,17 @@
     </message>
 </context>
 <context>
+    <name>ScreenColor</name>
+    <message>
+        <source>%1 copied</source>
+        <translation>%1 copiado</translation>
+    </message>
+    <message>
+        <source>Could not pick a color</source>
+        <translation>Não foi possível capturar a cor</translation>
+    </message>
+</context>
+<context>
     <name>ScreenFoot</name>
     <message>
         <source>Clear history</source>
@@ -3097,6 +3764,24 @@
     <message>
         <source>Back</source>
         <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenText</name>
+    <message>
+        <source>Could not read text</source>
+        <translation>Não foi possível ler o texto</translation>
+    </message>
+    <message>
+        <source>No text found</source>
+        <translation>Nenhum texto encontrado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s) copied</source>
+        <translation>
+            <numerusform>%n linha copiada</numerusform>
+            <numerusform>%n linhas copiadas</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -3335,6 +4020,25 @@
     </message>
 </context>
 <context>
+    <name>StopwatchBody</name>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Zerar</translation>
+    </message>
+</context>
+<context>
     <name>SunTimes</name>
     <message>
         <source>Not known yet</source>
@@ -3359,6 +4063,44 @@
     <message>
         <source>Sunrise</source>
         <translation>Nascer do sol</translation>
+    </message>
+</context>
+<context>
+    <name>SwitchFoot</name>
+    <message>
+        <source>Hide log</source>
+        <translation>Ocultar log</translation>
+    </message>
+    <message>
+        <source>Show log</source>
+        <translation>Mostrar log</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Copy log</source>
+        <translation>Copiar log</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+</context>
+<context>
+    <name>SwitchProgress</name>
+    <message>
+        <source>Waiting for your password</source>
+        <translation>Aguardando sua senha</translation>
+    </message>
+    <message>
+        <source>Switching</source>
+        <translation>Aplicando</translation>
     </message>
 </context>
 <context>
@@ -3403,6 +4145,21 @@
     </message>
 </context>
 <context>
+    <name>TailscaleState</name>
+    <message>
+        <source>Tailscale is not running.</source>
+        <translation>O Tailscale não está rodando.</translation>
+    </message>
+    <message>
+        <source>Tailscale refused: %1</source>
+        <translation>O Tailscale recusou: %1</translation>
+    </message>
+    <message>
+        <source>Tailscale did not answer. Try again.</source>
+        <translation>O Tailscale não respondeu. Tente de novo.</translation>
+    </message>
+</context>
+<context>
     <name>Tile</name>
     <message>
         <source>Open %1</source>
@@ -3429,6 +4186,202 @@
     <message>
         <source>Loading</source>
         <translation>Carregando</translation>
+    </message>
+</context>
+<context>
+    <name>TimerCard</name>
+    <message>
+        <source>%1, pick a time</source>
+        <translation>%1, escolha um tempo</translation>
+    </message>
+    <message>
+        <source>the alarm is ringing</source>
+        <translation>o alarme está tocando</translation>
+    </message>
+    <message>
+        <source>stopwatch running</source>
+        <translation>cronômetro rodando</translation>
+    </message>
+    <message>
+        <source>stopwatch stopped</source>
+        <translation>cronômetro parado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n alarm(s) on</source>
+        <translation>
+            <numerusform>%n alarme ativo</numerusform>
+            <numerusform>%n alarmes ativos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>no alarms on</source>
+        <translation>nenhum alarme ativo</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message>
+        <source>Stopwatch</source>
+        <translation>Cronômetro</translation>
+    </message>
+    <message>
+        <source>Alarm</source>
+        <translation>Alarme</translation>
+    </message>
+</context>
+<context>
+    <name>TimerDoneGlance</name>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+</context>
+<context>
+    <name>TimerGlance</name>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+</context>
+<context>
+    <name>TimerIdle</name>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Pomodoro</source>
+        <translation>Pomodoro</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+</context>
+<context>
+    <name>TimerRow</name>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message>
+        <source>5 · 10 · 25 min</source>
+        <translation>5 · 10 · 25 min</translation>
+    </message>
+    <message>
+        <source>%1 done</source>
+        <translation>%1 concluído</translation>
+    </message>
+    <message>
+        <source>%1 finished at %2</source>
+        <translation>%1 terminou às %2</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <source>+1 min</source>
+        <translation>+1 min</translation>
+    </message>
+</context>
+<context>
+    <name>TimerRun</name>
+    <message>
+        <source>ends at %1</source>
+        <translation>termina às %1</translation>
+    </message>
+    <message>
+        <source>paused</source>
+        <translation>pausado</translation>
+    </message>
+    <message>
+        <source>%1 done</source>
+        <translation>%1 concluído</translation>
+    </message>
+    <message>
+        <source>%1 finished at %2</source>
+        <translation>%1 terminou às %2</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
+        <source>+1 min</source>
+        <translation>+1 min</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Zerar</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+</context>
+<context>
+    <name>TimerService</name>
+    <message>
+        <source>Timer</source>
+        <translation>Temporizador</translation>
+    </message>
+    <message>
+        <source>Alarm</source>
+        <translation>Alarme</translation>
+    </message>
+</context>
+<context>
+    <name>ToolGlance</name>
+    <message>
+        <source>Screen tool</source>
+        <translation>Ferramenta de tela</translation>
+    </message>
+    <message>
+        <source>Copy %1</source>
+        <translation>Copiar %1</translation>
+    </message>
+</context>
+<context>
+    <name>ToolRow</name>
+    <message>
+        <source>Another screen tool is running</source>
+        <translation>Outra ferramenta de tela está em uso</translation>
+    </message>
+    <message>
+        <source>Could not pick a color</source>
+        <translation>Não foi possível capturar a cor</translation>
+    </message>
+    <message>
+        <source>Could not read text</source>
+        <translation>Não foi possível ler o texto</translation>
+    </message>
+    <message>
+        <source>No text found</source>
+        <translation>Nenhum texto encontrado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n line(s) copied</source>
+        <translation>
+            <numerusform>%n linha copiada</numerusform>
+            <numerusform>%n linhas copiadas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>copied, also rgb and hsl</source>
+        <translation>copiado, também em rgb e hsl</translation>
+    </message>
+</context>
+<context>
+    <name>ToolRun</name>
+    <message>
+        <source>Another screen tool is running</source>
+        <translation>Outra ferramenta de tela está em uso</translation>
     </message>
 </context>
 <context>
@@ -3797,6 +4750,22 @@
         <translation>Ligar</translation>
     </message>
     <message>
+        <source>Turn off exit node</source>
+        <translation>Desligar nó de saída</translation>
+    </message>
+    <message>
+        <source>Use %1</source>
+        <translation>Usar %1</translation>
+    </message>
+    <message>
+        <source>Exit node</source>
+        <translation>Nó de saída</translation>
+    </message>
+    <message>
+        <source>Peers and exit node</source>
+        <translation>Pares e nó de saída</translation>
+    </message>
+    <message>
         <source>Choose a profile</source>
         <translation>Escolher um perfil</translation>
     </message>
@@ -3807,6 +4776,86 @@
     <message>
         <source>Log in</source>
         <translation>Fazer login</translation>
+    </message>
+    <message>
+        <source>Focus *%1*</source>
+        <translation>Foco *%1*</translation>
+    </message>
+    <message>
+        <source>Keep focusing</source>
+        <translation>Continuar focando</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Desbloquear</translation>
+    </message>
+    <message>
+        <source>after 60 s</source>
+        <translation>após 60 s</translation>
+    </message>
+    <message>
+        <source>Block now</source>
+        <translation>Bloquear agora</translation>
+    </message>
+    <message>
+        <source>Edit Focus</source>
+        <translation>Editar Foco</translation>
+    </message>
+    <message>
+        <source>%1 *done*</source>
+        <translation>%1 *concluído*</translation>
+    </message>
+    <message>
+        <source>Timer *stopped*</source>
+        <translation>Temporizador *parado*</translation>
+    </message>
+    <message>
+        <source>%1, *%2* left</source>
+        <translation>%1, faltam *%2*</translation>
+    </message>
+    <message>
+        <source>%1, *%2* (paused)</source>
+        <translation>%1, *%2* (pausado)</translation>
+    </message>
+    <message>
+        <source>Start 5 min</source>
+        <translation>Iniciar 5 min</translation>
+    </message>
+    <message>
+        <source>10 min</source>
+        <translation>10 min</translation>
+    </message>
+    <message>
+        <source>25 min</source>
+        <translation>25 min</translation>
+    </message>
+    <message>
+        <source>Pomodoro</source>
+        <translation>Pomodoro</translation>
+    </message>
+    <message>
+        <source>Stop the alarm</source>
+        <translation>Parar o alarme</translation>
+    </message>
+    <message>
+        <source>+1 min</source>
+        <translation>+1 min</translation>
+    </message>
+    <message>
+        <source>Repeat 5 min</source>
+        <translation>Repetir 5 min</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Zerar</translation>
     </message>
 </context>
 <context>
@@ -5143,6 +6192,57 @@
     </message>
 </context>
 <context>
+    <name>messages</name>
+    <message>
+        <source>15 minutes is one more job application.</source>
+        <translation>15 minutos são mais uma candidatura enviada.</translation>
+    </message>
+    <message>
+        <source>This scroll will not be remembered tonight. The work will.</source>
+        <translation>Hoje à noite você não vai lembrar dessa rolagem. Do trabalho, vai.</translation>
+    </message>
+    <message>
+        <source>15 minutes of English is a whole lesson.</source>
+        <translation>15 minutos de inglês são uma aula inteira.</translation>
+    </message>
+    <message>
+        <source>Ten pages of the book are waiting.</source>
+        <translation>Dez páginas do livro estão esperando.</translation>
+    </message>
+    <message>
+        <source>The course does not finish itself.</source>
+        <translation>O curso não se termina sozinho.</translation>
+    </message>
+    <message>
+        <source>Nothing new happened there in the last hour.</source>
+        <translation>Nada de novo aconteceu lá na última hora.</translation>
+    </message>
+    <message>
+        <source>Bored is fine. Bored is where ideas start.</source>
+        <translation>Tédio faz bem. É dele que saem as ideias.</translation>
+    </message>
+    <message>
+        <source>Short breaks rest you. Feeds do not.</source>
+        <translation>Pausas curtas descansam. Feeds, não.</translation>
+    </message>
+    <message>
+        <source>One application today beats ten someday.</source>
+        <translation>Uma candidatura hoje vale mais que dez algum dia.</translation>
+    </message>
+    <message>
+        <source>The next call goes better with a clear head.</source>
+        <translation>A próxima chamada vai melhor com a cabeça leve.</translation>
+    </message>
+    <message>
+        <source>You set this block on a good day. Trust that day.</source>
+        <translation>Você criou esse bloqueio num dia bom. Confie naquele dia.</translation>
+    </message>
+    <message>
+        <source>Still want it in a minute? Then it is yours.</source>
+        <translation>Ainda quer daqui a um minuto? Então é seu.</translation>
+    </message>
+</context>
+<context>
     <name>modes</name>
     <message>
         <source>Calculator</source>
@@ -5320,6 +6420,49 @@
     <message>
         <source>For %1</source>
         <translation>Por %1</translation>
+    </message>
+</context>
+<context>
+    <name>record-state</name>
+    <message>
+        <source>Could not select a region</source>
+        <translation>Não foi possível selecionar a região</translation>
+    </message>
+    <message>
+        <source>No monitor to record</source>
+        <translation>Nenhum monitor para gravar</translation>
+    </message>
+    <message>
+        <source>Could not start recording</source>
+        <translation>Não foi possível iniciar a gravação</translation>
+    </message>
+    <message>
+        <source>The recording ended</source>
+        <translation>A gravação terminou</translation>
+    </message>
+    <message>
+        <source>Region on %1</source>
+        <translation>Região em %1</translation>
+    </message>
+    <message>
+        <source>a monitor</source>
+        <translation>um monitor</translation>
+    </message>
+    <message>
+        <source>Monitor</source>
+        <translation>Monitor</translation>
+    </message>
+    <message>
+        <source>%1, with mic</source>
+        <translation>%1, com microfone</translation>
+    </message>
+    <message>
+        <source>%1, with system audio</source>
+        <translation>%1, com áudio do sistema</translation>
+    </message>
+    <message>
+        <source>%1, with system audio and mic</source>
+        <translation>%1, com áudio do sistema e microfone</translation>
     </message>
 </context>
 <context>
@@ -5573,6 +6716,37 @@
     </message>
 </context>
 <context>
+    <name>switch-result</name>
+    <message>
+        <source>Not authorized, or pkexec is not available. Nothing was switched.</source>
+        <translation>Sem autorização, ou o pkexec não está disponível. Nada foi aplicado.</translation>
+    </message>
+    <message>
+        <source>The activation refused the new system. Nothing was switched.</source>
+        <translation>A ativação recusou o novo sistema. Nada foi aplicado.</translation>
+    </message>
+    <message>
+        <source>The switch could not start.</source>
+        <translation>Não foi possível iniciar o switch.</translation>
+    </message>
+</context>
+<context>
+    <name>when</name>
+    <message>
+        <source>at %1</source>
+        <translation>às %1</translation>
+    </message>
+    <message>
+        <source>d MMM</source>
+        <comment>day and month of a date</comment>
+        <translation>d MMM</translation>
+    </message>
+    <message>
+        <source>on %1 at %2</source>
+        <translation>em %1 às %2</translation>
+    </message>
+</context>
+<context>
     <name>wifi-rules</name>
     <message>
         <source>Wi-Fi passwords have at least 8 characters.</source>
@@ -5668,17 +6842,166 @@
         <source>Connecting</source>
         <translation>Conectando</translation>
     </message>
+    <message numerus="yes">
+        <source>%n peer(s)</source>
+        <translation>
+            <numerusform>%n par</numerusform>
+            <numerusform>%n pares</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <comment>tailscale</comment>
+        <translation>Desligado</translation>
+    </message>
+    <message>
+        <source>Needs login</source>
+        <translation>Precisa de login</translation>
+    </message>
+    <message>
+        <source>Needs approval</source>
+        <translation>Precisa de aprovação</translation>
+    </message>
+    <message>
+        <source>In use by another user</source>
+        <translation>Em uso por outro usuário</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Parado</translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation>Iniciando</translation>
+    </message>
+    <message numerus="yes">
+        <source>via %1, %n peer(s)</source>
+        <translation>
+            <numerusform>via %1, %n par</numerusform>
+            <numerusform>via %1, %n pares</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>exit node off, %n peer(s)</source>
+        <translation>
+            <numerusform>sem nó de saída, %n par</numerusform>
+            <numerusform>sem nó de saída, %n pares</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>via %1</source>
+        <translation>via %1</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
     <message>
         <source>Turning off</source>
         <translation>Desligando</translation>
+    </message>
+    <message>
+        <source>Turning on</source>
+        <translation>Ligando</translation>
+    </message>
+    <message>
+        <source>Log in with tailscale login in a terminal.</source>
+        <translation>Faça login com tailscale login em um terminal.</translation>
+    </message>
+    <message>
+        <source>An admin of the tailnet has to approve this device.</source>
+        <translation>Um administrador da tailnet precisa aprovar este dispositivo.</translation>
+    </message>
+    <message>
+        <source>Another user of this computer runs Tailscale.</source>
+        <translation>Outro usuário deste computador está usando o Tailscale.</translation>
+    </message>
+    <message>
+        <source>tailscaled is not running.</source>
+        <translation>O tailscaled não está rodando.</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <source>Needs operator: run %1</source>
+        <translation>Precisa de um operador: execute %1</translation>
     </message>
     <message>
         <source>On</source>
         <translation>Ligada</translation>
     </message>
     <message>
+        <source>until %1</source>
+        <translation>até %1</translation>
+    </message>
+    <message>
+        <source>paused %1</source>
+        <translation>pausado %1</translation>
+    </message>
+    <message>
         <source>Off</source>
         <translation>Desligada</translation>
+    </message>
+    <message>
+        <source>%1 and %2 blocked</source>
+        <translation>%1 e %2 bloqueados</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n site(s)</source>
+        <translation>
+            <numerusform>%n site</numerusform>
+            <numerusform>%n sites</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n app(s)</source>
+        <translation>
+            <numerusform>%n app</numerusform>
+            <numerusform>%n apps</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n site(s) blocked</source>
+        <translation>
+            <numerusform>%n site bloqueado</numerusform>
+            <numerusform>%n sites bloqueados</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n app(s) blocked</source>
+        <translation>
+            <numerusform>%n app bloqueado</numerusform>
+            <numerusform>%n apps bloqueados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Nothing blocked yet</source>
+        <translation>Nada bloqueado ainda</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n more</source>
+        <translation>
+            <numerusform>%1 e mais %n</numerusform>
+            <numerusform>%1 e mais %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Unlocking in %1</source>
+        <translation>Desbloqueia em %1</translation>
+    </message>
+    <message>
+        <source>Focus until %1</source>
+        <translation>Foco até %1</translation>
+    </message>
+    <message>
+        <source>Paused, %1 left</source>
+        <translation>Pausado, faltam %1</translation>
+    </message>
+    <message>
+        <source>Focus is off</source>
+        <translation>Foco desligado</translation>
     </message>
     <message>
         <source>VPN on</source>
@@ -5735,6 +7058,110 @@
     <message>
         <source>Connected for %1 h</source>
         <translation>Conectado há %1 h</translation>
+    </message>
+    <message>
+        <source>%1 and %2</source>
+        <translation>%1 e %2</translation>
+    </message>
+    <message>
+        <source>Switching</source>
+        <translation>Aplicando</translation>
+    </message>
+    <message>
+        <source>Switch failed</source>
+        <translation>O switch falhou</translation>
+    </message>
+    <message>
+        <source>Switched, some services failed</source>
+        <translation>Aplicado, alguns serviços falharam</translation>
+    </message>
+    <message>
+        <source>Switched</source>
+        <translation>Aplicado</translation>
+    </message>
+    <message>
+        <source>Switched %1</source>
+        <translation>Aplicado %1</translation>
+    </message>
+    <message>
+        <source>Switched with failed services %1</source>
+        <translation>Aplicado com serviços com falha %1</translation>
+    </message>
+    <message>
+        <source>Switch failed %1</source>
+        <translation>O switch falhou %1</translation>
+    </message>
+    <message>
+        <source>Switch cancelled %1</source>
+        <translation>Switch cancelado %1</translation>
+    </message>
+    <message>
+        <source>Cancelled %1, nothing changed</source>
+        <translation>Cancelado %1, nada mudou</translation>
+    </message>
+    <message>
+        <source>Waiting for your password</source>
+        <translation>Aguardando sua senha</translation>
+    </message>
+    <message>
+        <source>No switch from here yet</source>
+        <translation>Nenhum switch feito por aqui ainda</translation>
+    </message>
+    <message>
+        <source>The switch failed. Its log is in the terminal that ran it.</source>
+        <translation>O switch falhou. O log está no terminal que o executou.</translation>
+    </message>
+    <message>
+        <source>The switch failed. Show log has the details.</source>
+        <translation>O switch falhou. Veja os detalhes em Mostrar log.</translation>
+    </message>
+    <message>
+        <source>The new generation is active.</source>
+        <translation>A nova geração está ativa.</translation>
+    </message>
+    <message>
+        <source>The new generation is active, but these did not start: %1.</source>
+        <translation>A nova geração está ativa, mas estes não iniciaram: %1.</translation>
+    </message>
+    <message>
+        <source>The new generation is active. systemctl --failed lists what did not start.</source>
+        <translation>A nova geração está ativa. systemctl --failed lista o que não iniciou.</translation>
+    </message>
+    <message>
+        <source>The build is done. Cancel in the password dialog to stop without changes.</source>
+        <translation>A compilação terminou. Cancele no diálogo de senha para parar sem mudanças.</translation>
+    </message>
+    <message>
+        <source>Activating cannot be cancelled. The island restarts during it and comes back here.</source>
+        <translation>A ativação não pode ser cancelada. A ilha reinicia durante ela e volta para cá.</translation>
+    </message>
+    <message>
+        <source>waiting for your password</source>
+        <translation>aguardando sua senha</translation>
+    </message>
+    <message>
+        <source>building</source>
+        <translation>compilando</translation>
+    </message>
+    <message>
+        <source>downloading</source>
+        <translation>baixando</translation>
+    </message>
+    <message>
+        <source>activating</source>
+        <translation>ativando</translation>
+    </message>
+    <message>
+        <source>switching</source>
+        <translation>aplicando</translation>
+    </message>
+    <message>
+        <source>evaluating</source>
+        <translation>avaliando</translation>
+    </message>
+    <message>
+        <source>%1 %2 of %3</source>
+        <translation>%1 %2 de %3</translation>
     </message>
 </context>
 </TS>

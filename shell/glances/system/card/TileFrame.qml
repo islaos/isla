@@ -82,7 +82,7 @@ Block {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width
                     visible: tile.loading
-                    label: "Loading"
+                    label: qsTr("Loading")
                 }
             }
 

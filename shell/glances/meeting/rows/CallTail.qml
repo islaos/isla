@@ -6,6 +6,7 @@ import qs.services.calendar
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 import "../live/markup.js" as Markup
 
 // Gap 6, ink faint, tabular. Switching (the planned next meeting within
@@ -30,8 +31,8 @@ RowLayout {
         textFormat: Text.StyledText
         text: {
             if (tail.next)
-                return "Next: " + Markup.tint(Fmt.nick(tail.next.title), Theme.inkDim, true) + " at " + Fmt.hm(tail.next.start);
-            return tail.event ? "until " + Fmt.hm(tail.event.end) : "";
+                return Fill.fill(qsTr("Next: %1 at %2"), [Markup.tint(Fmt.nick(tail.next.title), Theme.inkDim, true), Fmt.hm(tail.next.start)]);
+            return tail.event ? Fill.fill(qsTr("until %1"), [Fmt.hm(tail.event.end)]) : "";
         }
     }
     Glyph {
@@ -52,7 +53,7 @@ RowLayout {
         bold: true
         tnum: true
         color: Theme.accent
-        text: tail.nextLead > 0 ? "in " + Fmt.clock(tail.nextLead) : "started"
+        text: tail.nextLead > 0 ? Fill.fill(qsTr("in %1"), [Fmt.clock(tail.nextLead)]) : qsTr("started")
     }
     CalButton {
         Layout.leftMargin: 2
@@ -62,7 +63,7 @@ RowLayout {
         pad: 11
         textSize: 12.5
         look: "accent"
-        text: "Switch"
+        text: qsTr("Switch")
         onClicked: Calendar.switchTo(tail.next.id)
     }
 }

@@ -25,7 +25,7 @@ GlanceRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
-            text: "VPN"
+            text: "VPN" // i18n: not text
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter

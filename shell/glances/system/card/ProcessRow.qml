@@ -62,7 +62,7 @@ Item {
 
         x: memory.x - 12 - width
         width: 56
-        text: row.process ? row.process.cpu.toFixed(1) + "%" : ""
+        text: row.process ? Format.share(row.process.cpu) : ""
     }
 
     Value {

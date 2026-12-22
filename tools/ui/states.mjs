@@ -4,11 +4,21 @@
 // 1440x900 window centred on the pill (x 560..2000 of 2560), so it lines up with
 // a story rendered in a 1440x900 viewport. `spec` is the mock's *.spec.json
 // geometry, checked on the deck (isladev deckState: w, h, r).
+import { sleep } from "./lib/run.mjs";
+
 export const WINDOW = "560,0 1440x900";
 export const VIEWPORT = [1440, 900];
 
 const ipc = (target, fn, ...args) => (ctx) => ctx.sb.ipc(target, fn, ...args);
 const isla = (fn, ...args) => ipc("isla", fn, ...args);
+
+// The System card on invented numbers, so no golden shows this machine's. Fed once the card
+// is up: opening it starts a watch, which the fake then silences.
+export async function systemCard({ sb }) {
+  sb.ipc("isla-system", "open");
+  await sleep(1500);
+  sb.ipc("isladevsystem", "fake");
+}
 const panel = (fn, ...args) => ipc("isladevpanel", fn, ...args);
 
 export const STATES = [
@@ -27,7 +37,7 @@ export const STATES = [
   { name: "calendar", story: "apps-calendar-app--signed-out", spec: { w: 1040, h: 680, r: 28 },
     setup: isla("openCalendar", "DP-2", ""), settle: 3000 },
   { name: "mail", spec: { w: 1040, h: 680, r: 28 }, setup: isla("openMail", "DP-2", ""), settle: 3000 },
-  { name: "system", setup: ipc("isla-system", "open"), settle: 2000 },
+  { name: "system", setup: systemCard, settle: 2000, teardown: ({ sb }) => sb.ipc("isladevsystem", "clear") },
 ];
 
 /** The reset every state starts from: defaults, dark theme, pointer parked away from the island. */

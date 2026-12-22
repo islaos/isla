@@ -17,25 +17,25 @@ Block {
 
     readonly property var readings: [
         {
-            label: "CPU",
+            label: "CPU", // i18n: not text
             value: Format.degrees(Sampler.cpu?.temp),
             chars: 2.8,
             shown: true
         },
         {
-            label: "GPU",
+            label: "GPU", // i18n: not text
             value: Format.degrees(Sampler.gpuNow?.temp),
             chars: 2.8,
             shown: Sampler.gpu
         },
         {
-            label: "NVMe",
+            label: "NVMe", // i18n: not text
             value: Format.degrees(Sampler.sensors?.nvme),
             chars: 2.8,
             shown: Sampler.sensors === null || Sampler.sensors.nvme !== null
         },
         {
-            label: "GPU",
+            label: "GPU", // i18n: not text
             value: Format.watts(Sampler.gpuNow?.power),
             chars: 5.6,
             shown: Sampler.gpu

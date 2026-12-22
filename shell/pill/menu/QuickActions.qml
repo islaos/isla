@@ -5,6 +5,7 @@ import QtQuick
 import qs.glances
 import qs.ui
 import "quick-actions.js" as Data
+import "../../services/i18n/fill.js" as Fill
 
 // SPEC 4.4 (mock src/engine/menu.js, engine.css .f-qa). The rows are the
 // def's actions(entry) plus "Pop out as bubble" (a bubbleable glance on
@@ -86,7 +87,7 @@ Item {
         target = menu.target;
         focusIndex = menu.how === "key" ? 0 : -1;
         if (def)
-            deck.say(def.label + " actions, " + rows.length + (rows.length === 1 ? " item" : " items"));
+            deck.say(Fill.fill(qsTr("%1 actions, %n item(s)", "", rows.length), [def.label]));
         Qt.callLater(() => body.card.forceActiveFocus());
     }
 

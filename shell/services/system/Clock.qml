@@ -26,8 +26,6 @@ Singleton {
     readonly property date now: new Date(minute)
     readonly property string time: Qt.formatTime(now, "HH:mm")
     readonly property string date: Qt.locale().toString(now, "dddd, MMMM d")
-    // Today, short ("Tue, Oct 27" in English): the expanded pill's date.
-    readonly property string shortDate: Qt.locale().toString(now, "ddd, MMM d")
 
     // The current time in ms, to the millisecond, offset included.
     function ms(): real {

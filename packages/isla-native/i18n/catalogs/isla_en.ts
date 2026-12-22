@@ -2,6 +2,16 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en" sourcelanguage="en">
 <context>
+    <name>ArriveRow</name>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n person</numerusform>
+            <numerusform>%n people</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>BluetoothPage</name>
     <message numerus="yes">
         <source>%n connected</source>
@@ -103,6 +113,30 @@
     </message>
 </context>
 <context>
+    <name>MoreLine</name>
+    <message numerus="yes">
+        <source>%n earlier</source>
+        <translation>
+            <numerusform>%n earlier</numerusform>
+            <numerusform>%n earlier</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n later</source>
+        <translation>
+            <numerusform>+%n later</numerusform>
+            <numerusform>+%n later</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n tomorrow</source>
+        <translation>
+            <numerusform>+%n tomorrow</numerusform>
+            <numerusform>+%n tomorrow</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>NotificationsView</name>
     <message numerus="yes">
         <source>%n pending</source>
@@ -120,6 +154,53 @@
     </message>
 </context>
 <context>
+    <name>OptionCard</name>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n person</numerusform>
+            <numerusform>%n people</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PeekPeople</name>
+    <message numerus="yes">
+        <source>%n accepted</source>
+        <translation>
+            <numerusform>%n accepted</numerusform>
+            <numerusform>%n accepted</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n no reply</source>
+        <translation>
+            <numerusform>%n no reply</numerusform>
+            <numerusform>%n no reply</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>QuickActions</name>
+    <message numerus="yes">
+        <source>%1 actions, %n item(s)</source>
+        <translation>
+            <numerusform>%1 actions, %n item</numerusform>
+            <numerusform>%1 actions, %n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>SectionLine</name>
+    <message numerus="yes">
+        <source>%n event(s)</source>
+        <translation>
+            <numerusform>%n event</numerusform>
+            <numerusform>%n events</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>about</name>
     <message numerus="yes">
         <source>%n day(s) ago</source>
@@ -130,12 +211,80 @@
     </message>
 </context>
 <context>
+    <name>agenda-events</name>
+    <message numerus="yes">
+        <source>%n ahead · free after %1</source>
+        <translation>
+            <numerusform>%n ahead · free after %1</numerusform>
+            <numerusform>%n ahead · free after %1</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>format</name>
+    <message numerus="yes">
+        <source>Up %n day(s), %1 h</source>
+        <translation>
+            <numerusform>Up %n day, %1 h</numerusform>
+            <numerusform>Up %n days, %1 h</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>glance</name>
+    <message numerus="yes">
+        <source>+%n today</source>
+        <translation>
+            <numerusform>+%n today</numerusform>
+            <numerusform>+%n today</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>+%n · no times</source>
+        <translation>
+            <numerusform>+%n · no times</numerusform>
+            <numerusform>+%n · no times</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>names</name>
     <message numerus="yes">
         <source>%1 and %n more</source>
         <translation>
             <numerusform>%1 and %n more</numerusform>
             <numerusform>%1 and %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>people</name>
+    <message numerus="yes">
+        <source>%n accepted</source>
+        <translation>
+            <numerusform>%n accepted</numerusform>
+            <numerusform>%n accepted</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n maybe</source>
+        <translation>
+            <numerusform>%n maybe</numerusform>
+            <numerusform>%n maybe</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n declined</source>
+        <translation>
+            <numerusform>%n declined</numerusform>
+            <numerusform>%n declined</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n no reply</source>
+        <translation>
+            <numerusform>%n no reply</numerusform>
+            <numerusform>%n no reply</numerusform>
         </translation>
     </message>
 </context>

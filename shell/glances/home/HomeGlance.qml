@@ -5,8 +5,8 @@ import qs.services.state
 import qs.services.system
 
 GlanceDef {
-    name: "home"
-    label: "Home"
+    name: "home" // i18n: not text
+    label: qsTr("Home")
     glyph: Theme.glyph.monitor
     bubbleable: false
     hideable: false
@@ -23,7 +23,8 @@ GlanceDef {
     function menuHead(entry) {
         return {
             glyph: Theme.glyph.monitor,
-            text: "Home, ",
+            //: Before the time, which shows in bold.
+            text: qsTr("Home, "),
             bold: Clock.time
         };
     }
@@ -32,19 +33,19 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: "Edit glances",
+                label: qsTr("Edit glances"),
                 glyph: String.fromCodePoint(0xF03EB),
                 run: deck => deck.edit.enter()
             },
             {
-                label: "Do not disturb",
+                label: qsTr("Do not disturb"),
                 glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bellOutline,
                 on: IslaState.dnd,
                 keep: true,
                 run: deck => IslaState.toggleDnd()
             },
             {
-                label: "Pin expanded pill",
+                label: qsTr("Pin expanded pill"),
                 glyph: String.fromCodePoint(IslaState.pinned ? 0xF0403 : 0xF0931),
                 on: IslaState.pinned,
                 keep: true,
@@ -54,12 +55,12 @@ GlanceDef {
                 }
             },
             {
-                label: "Notifications",
+                label: qsTr("Notifications"),
                 glyph: Theme.glyph.bell,
                 run: deck => deck.openScreen("notifications")
             },
             {
-                label: "Island settings",
+                label: qsTr("Island settings"),
                 glyph: Theme.glyph.island,
                 run: deck => SettingsApp.open(deck.screenName, "island")
             }

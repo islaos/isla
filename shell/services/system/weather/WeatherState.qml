@@ -10,7 +10,7 @@ import "../wmo-codes.js" as Wmo
 Singleton {
     id: root
 
-    readonly property string configPath: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla/weather.json"
+    readonly property string configPath: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/isla/weather.json" // i18n: not text
 
     property real latitude: NaN
     property real longitude: NaN
@@ -39,13 +39,13 @@ Singleton {
     readonly property string glyph: glyphFor(code, day)
     readonly property string condition: conditionFor(code)
     // For the Weather glance: "rain at 17:00".
-    readonly property string rainLine: rainHour >= 0 ? "rain at " + hourLabel(rainHour) : ""
+    readonly property string rainLine: rainHour >= 0 ? qsTr("rain at %1").arg(hourLabel(rainHour)) : ""
 
     // An hour of today (0 to 23) as the shell's time, "17:00".
     function hourLabel(h) {
         const d = new Date();
         d.setHours(h, 0, 0, 0);
-        return Qt.formatTime(d, "HH:mm");
+        return Qt.formatTime(d, "HH:mm"); // i18n: not text
     }
 
     // WMO weather interpretation codes, grouped the way Open-Meteo documents them.
@@ -72,7 +72,7 @@ Singleton {
             }
             done(data);
         };
-        xhr.open("GET", url);
+        xhr.open("GET", url); // i18n: not text
         xhr.send();
     }
 

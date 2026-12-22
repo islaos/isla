@@ -4,6 +4,7 @@ import qs.apps.spotify
 import qs.apps.spotify.kit
 import qs.glances.parts
 import qs.services.system
+import "../../services/i18n/fill.js" as Fill
 
 // Mock x_lyrics (420 x 236, r34): head with art 40, "<artist>, synced
 // lyrics", then LyricScroll.
@@ -22,7 +23,7 @@ CardBody {
             useArt: true
             art: Media.art
             title: Media.title
-            sub: (Media.artist ? Media.artist + ", " : "") + "synced lyrics"
+            sub: Media.artist ? Fill.fill(qsTr("%1, synced lyrics"), [Media.artist]) : qsTr("synced lyrics")
             back: card.fromPanel
             onFold: card.closeRequested()
         }

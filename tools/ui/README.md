@@ -13,7 +13,7 @@ Headless regression checks that keep the shell and the apps matching the mock
 Flags: `--update` rewrites goldens (and the mock distances), `--only NAME`,
 `--states`, `--flows`, `--config DIR`; `storybook-check` also takes `--dist`,
 `--jobs` (default 2), `--smoke` and `--shots`. Set `ISLA_SANDBOX` to attach to a
-running sandbox instead of booting one.
+running sandbox instead of booting one (not with `--update`: it has its own HOME).
 
 Flows covered: Esc closes one layer at a time; Super tap opens the launcher;
 Super+I, Super+C and Super+V open the hub, control center and clipboard;
@@ -32,6 +32,9 @@ Not covered: the Alt+Tab switcher (the sandbox has no windows), the web apps
 After a change that moves the UI on purpose, regenerate the goldens with
 `nix run .#ui-check -- --update` and `nix run .#ci-storybook-check -- --update`,
 then review the PNG diff in git.
+
+Goldens never show host data: the sandbox gets invented folders, disk and sample
+numbers (`lib/fixture-home.mjs`, the `isladev*` fakes), so no shot depends on the machine.
 
 The mock distance in `goldens/shell/mock.json` is the pixel difference between
 a shell shot and the story of the same size. Backgrounds and sample data

@@ -15,8 +15,8 @@ import "menu.js" as Menu
 GlanceDef {
     readonly property bool alert: LiveMeeting.alert
 
-    name: "meeting"
-    label: "Meeting"
+    name: "meeting" // i18n: not text
+    label: qsTr("Meeting")
     glyph: CalGlyph.video
     liveRank: 20
     // SPEC 6.2: with the calendar as a bubble the escalation lives there.

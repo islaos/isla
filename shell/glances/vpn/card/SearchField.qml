@@ -31,7 +31,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         size: 16
         color: input.activeFocus ? Theme.ink : Theme.inkDim
-        text: Words.glyph("search")
+        text: Words.glyph("search") // i18n: not text
     }
 
     TextInput {
@@ -54,7 +54,7 @@ Rectangle {
             visible: input.activeFocus
         }
         clip: true
-        Accessible.name: "Search countries"
+        Accessible.name: qsTr("Search countries")
 
         Keys.onPressed: event => {
             if (field.keyHandler && field.keyHandler(event))
@@ -64,7 +64,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Search countries"
+            text: qsTr("Search countries")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

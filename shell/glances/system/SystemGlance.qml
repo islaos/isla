@@ -8,8 +8,8 @@ import "format.js" as Format
 // Shown wherever isla-system runs with its sampler (Sampler.available).
 // Its views sample only while they are on screen (SamplerWatch).
 GlanceDef {
-    name: "system"
-    label: "System"
+    name: "system" // i18n: not text
+    label: qsTr("System")
     glyph: Theme.glyph.chip
     available: Sampler.available
     row: Component {
@@ -28,7 +28,7 @@ GlanceDef {
     function menuHead(entry) {
         return {
             glyph: Theme.glyph.cpu,
-            text: "CPU ",
+            text: "CPU ", // i18n: not text
             bold: Format.percent(Sampler.cpu?.usage)
         };
     }
@@ -36,7 +36,7 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: "Open btop",
+                label: qsTr("Open btop"),
                 glyph: Theme.glyph.chip,
                 run: () => SystemActions.openBtop()
             }

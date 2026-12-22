@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.services.system
+import "../system/wmo-codes.js" as Wmo
 
 // isla-lock is a process of its own (shell/lock.qml) and asks the island
 // nothing: it reads this file, $XDG_RUNTIME_DIR/isla-lock.json, and
@@ -17,7 +18,7 @@ FileView {
 
     readonly property var weather: Weather.ready ? {
         glyph: Weather.glyph,
-        text: Weather.temperatureLabel + ", " + (Weather.rainHour >= 0 ? "rain from " + Weather.hourLabel(Weather.rainHour) : Weather.condition.toLowerCase())
+        text: Weather.temperatureLabel + ", " + (Weather.rainHour >= 0 ? "rain from " + Weather.hourLabel(Weather.rainHour) : Wmo.english(Weather.code).toLowerCase())
     } : null
     readonly property string facts: JSON.stringify({
         hidden: Pending.count,

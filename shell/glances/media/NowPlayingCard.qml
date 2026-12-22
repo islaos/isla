@@ -22,8 +22,8 @@ CardBody {
     }
 
     function source() {
-        const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName;
-        return where + (Media.playing ? "" : ", paused");
+        const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName; // i18n: not text
+        return where === "" ? qsTr("Nothing playing") : Media.playing ? where : qsTr("%1, paused").arg(where);
     }
 
     ActiveHold {
@@ -44,7 +44,7 @@ CardBody {
 
         CardHead {
             glyph: String.fromCodePoint(0xF075A)
-            title: "Now playing"
+            title: qsTr("Now playing")
             sub: card.source()
             back: card.fromPanel
             onFold: card.closeRequested()
@@ -66,19 +66,19 @@ CardBody {
         delay: 140
 
         Foot {
-            note: card.upNext !== "" ? "Up next: " + card.upNext : ""
+            note: card.upNext !== "" ? qsTr("Up next: %1").arg(card.upNext) : ""
 
             FootIcon {
                 on: Spotify.shuffle
                 text: String.fromCodePoint(0xF049D)
-                label: "Shuffle"
+                label: qsTr("Shuffle")
                 visible: Media.fromSpotify
                 onClicked: Spotify.toggleShuffle()
             }
             FootIcon {
                 on: Spotify.repeat !== "off"
                 text: String.fromCodePoint(Spotify.repeat === "track" ? 0xF0458 : 0xF0456)
-                label: "Repeat"
+                label: qsTr("Repeat")
                 visible: Media.fromSpotify
                 onClicked: Spotify.cycleRepeat()
             }
@@ -88,7 +88,7 @@ CardBody {
                 bare: true
                 on: Media.liked
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5)
-                label: Media.liked ? "Liked" : "Like"
+                label: Media.liked ? qsTr("Liked") : qsTr("Like")
                 visible: Media.canLike
                 onClicked: Media.toggleLike()
             }

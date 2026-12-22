@@ -12,8 +12,8 @@ import "glance.js" as Glance
 GlanceDef {
     readonly property bool alert: Calendar.ready && Glance.mini(Calendar, AgendaClock.now).alert === true
 
-    name: "calendar"
-    label: "Calendar"
+    name: "calendar" // i18n: not text
+    label: qsTr("Calendar")
     glyph: CalGlyph.calToday
     available: Calendar.ready
     row: Component {

@@ -46,7 +46,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             size: 16
             color: passInput.activeFocus ? Theme.ink : Theme.inkDim
-            text: Words.glyph("key")
+            text: Words.glyph("key") // i18n: not text
         }
 
         TextInput {
@@ -70,7 +70,7 @@ Column {
                 visible: passInput.activeFocus
             }
             clip: true
-            Accessible.name: Vpn.authPrompt || "Enter PIN and OTP"
+            Accessible.name: Words.prompt(Vpn.authPrompt)
 
             Keys.onReturnPressed: auth.submit()
             Keys.onEnterPressed: auth.submit()
@@ -79,7 +79,7 @@ Column {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: passInput.text === ""
-                text: Vpn.authPrompt || "Enter PIN and OTP"
+                text: Words.prompt(Vpn.authPrompt)
                 font: passInput.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering
@@ -103,7 +103,7 @@ Column {
             size: "pill"
             accent: true
             glyph: Words.glyph("power")
-            text: "Connect"
+            text: qsTr("Connect")
             onClicked: auth.submit()
         }
 
@@ -111,7 +111,7 @@ Column {
             width: (parent.width - 8) / 2
             size: "pill"
             accent: false
-            text: "Cancel"
+            text: qsTr("Cancel")
             onClicked: Vpn.cancelAuth()
         }
     }

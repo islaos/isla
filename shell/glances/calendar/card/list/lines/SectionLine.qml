@@ -2,6 +2,7 @@
 import QtQuick
 import qs.glances.calendar.widgets
 import qs.services.state
+import "../../../widgets/fmt.js" as Fmt
 
 // Padding 6 10 4, 12 px, title bold ink dim, note faint on the right.
 Item {
@@ -20,7 +21,7 @@ Item {
         size: 12
         bold: true
         color: Theme.inkDim
-        text: root.line.title
+        text: root.line.day === "today" ? qsTr("Today") : qsTr("Tomorrow")
     }
     CalText {
         anchors.right: parent.right
@@ -28,6 +29,10 @@ Item {
         anchors.baseline: title.baseline
         size: 12
         color: Theme.inkFaint
-        text: root.line.note
+        text: {
+            if (root.line.day === "tomorrow")
+                return root.line.date ? Fmt.weekday(root.line.date) : "";
+            return root.line.count < 0 ? qsTr("loading") : qsTr("%n event(s)", "", root.line.count ?? 0);
+        }
     }
 }

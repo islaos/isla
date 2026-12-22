@@ -17,5 +17,5 @@ Glyph {
     size: 13
     color: strong ? Theme.inkDim : Theme.inkFaint
     text: glyphText
-    Accessible.name: event ? "Account " + (event.accountLabel || "") : ""
+    Accessible.name: event ? qsTr("Account %1").arg(event.accountLabel || "") : ""
 }

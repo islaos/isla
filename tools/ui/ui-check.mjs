@@ -18,6 +18,7 @@ import { FLOWS, installBinds } from "./flows.mjs";
 import { annotate, dumpLogs } from "./lib/report.mjs";
 import { I18N_FAKE_STATES, I18N_FLOWS, I18N_STATES } from "./i18n.mjs";
 import { SETTINGS_STATES } from "./i18n-settings.mjs";
+import { GLANCE_STATES } from "./i18n-glances.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GOLDENS = join(HERE, "goldens");
@@ -77,23 +78,23 @@ async function main() {
   const { flags, opts } = parseArgs(process.argv.slice(2), ["--only", "--config"]);
   const config = resolve(opts.get("--config") || join(HERE, "..", "..", "shell"));
   const only = opts.get("--only");
+  // An attached sandbox keeps its own HOME, whose folder names would end up in the goldens.
+  if (flags.has("--update") && process.env.ISLA_SANDBOX) throw new Error("--update cannot attach to ISLA_SANDBOX; unset it");
   const o = { update: flags.has("--update"), out: mkdtempSync(join(tmpdir(), "isla-ui-")), mock: {},
     baseline: readJson(MOCK_FILE, {}) };
   const sb = await Sandbox.start(config);
-  const stop = () => sb.stop();
-  process.on("SIGINT", () => (stop(), process.exit(130)));
   const results = [];
   let done = false;
   try {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
-    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
+    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...GLANCE_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
     if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS])) results.push(await runFlow(sb, f));
     if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
     done = true;
   } finally {
     if (!done || results.some((r) => r.problems.length)) dumpLogs(sb.dir);
-    stop();
+    sb.stop();
   }
   if (o.update && !only) writeJson(MOCK_FILE, { ...o.mock });
   for (const r of results) console.log(`${r.problems.length ? "FAIL" : "ok  "} ${r.name}: ${r.line}`);

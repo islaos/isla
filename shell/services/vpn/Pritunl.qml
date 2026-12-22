@@ -16,7 +16,7 @@ Scope {
     id: root
 
     // ISLA_PRITUNL points the sandbox at a fake pritunl-client script.
-    readonly property string cli: Quickshell.env("ISLA_PRITUNL") || "pritunl-client"
+    readonly property string cli: Quickshell.env("ISLA_PRITUNL") || "pritunl-client" // i18n: not text
 
     readonly property bool installed: status.installed
     // "off", "connecting", "on" or "disconnecting".
@@ -105,7 +105,7 @@ Scope {
         if (code !== 0) {
             if (verb === "start")
                 pendingAuthCheck = "";
-            error = PritunlParse.errorLine(out) || "Pritunl failed to " + verb;
+            error = PritunlParse.errorLine(out) || "pritunl-" + verb + "-failed"; // i18n: not text
         }
         refresh();
     }

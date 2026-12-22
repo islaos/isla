@@ -79,7 +79,7 @@ Rectangle {
                 tnum: true
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: "<font color=\"" + Theme.inkFaint + "\">meet.google.com/</font><b>" + block.code + "</b>"
+                text: "<font color=\"" + Theme.inkFaint + "\">meet.google.com/</font><b>" + block.code + "</b>" // i18n: not text
             }
             IconButton {
                 id: copy
@@ -91,7 +91,7 @@ Rectangle {
                 dim: true
                 tint: block.copied ? Theme.success : Theme.inkDim
                 glyph: block.copied ? CalGlyph.check : CalGlyph.copy
-                label: "Copy link"
+                label: qsTr("Copy link")
                 onClicked: {
                     Calendar.copyLink(block.event.id);
                     block.copied = true;
@@ -117,7 +117,7 @@ Rectangle {
                 size: 11.5
                 color: Theme.inkFaint
                 elide: Text.ElideRight
-                text: "Opens in the browser as " + (block.event ? block.event.account || "" : "")
+                text: qsTr("Opens in the browser as %1").arg(block.event ? block.event.account || "" : "")
             }
         }
     }

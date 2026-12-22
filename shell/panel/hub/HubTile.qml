@@ -2,6 +2,7 @@
 import QtQuick
 import qs.services.state
 import qs.ui
+import "../../services/i18n/fill.js" as Fill
 
 // 48 tall, radius 16. The name (11 px, ink dim) sits 7 from the top and
 // the glance's own mini (its `hub`, else the bubble's, 32 tall) under it, never wider
@@ -23,7 +24,7 @@ Item {
     signal menuRequested
 
     Accessible.role: Accessible.Button
-    Accessible.name: def.label + ", open"
+    Accessible.name: Fill.fill(qsTr("%1, open"), [def.label])
     Accessible.onPressAction: tile.activated()
 
     // The hover and press fills laid on the panel's sheet as opaque colours,

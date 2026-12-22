@@ -55,6 +55,9 @@ fn cpath(path: &Path) -> io::Result<CString> {
 /// (free bytes for unprivileged users, total bytes) of the file system
 /// holding `path`; zeros when it cannot be asked.
 pub fn space(path: &Path) -> (u64, u64) {
+    if let Some(fake) = fake_space() {
+        return fake;
+    }
     let Ok(c) = cpath(path) else { return (0, 0) };
     let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
     // SAFETY: `c` is a valid C string and `st` a writable statvfs.
@@ -63,6 +66,14 @@ pub fn space(path: &Path) -> (u64, u64) {
     }
     let unit = st.f_frsize as u64;
     (st.f_bavail as u64 * unit, st.f_blocks as u64 * unit)
+}
+
+/// `ISLA_FILES_FAKE_SPACE` ("<free>:<total>" bytes): the invented disk of the
+/// UI checks, so their shots show nothing of the host's.
+pub fn fake_space() -> Option<(u64, u64)> {
+    let raw = std::env::var("ISLA_FILES_FAKE_SPACE").ok()?;
+    let (free, total) = raw.split_once(':')?;
+    Some((free.parse().ok()?, total.parse().ok()?))
 }
 
 /// Whether this user may create files in `path` (access(2), so ACLs and

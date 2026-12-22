@@ -18,11 +18,12 @@ Activity {
     // panel or the Control center opened it, and its head's back label.
     property var entry: null
     property bool fromPanel: false
-    property string backLabel: "Back to panel"
+    property string returnView: ""
+    readonly property string backLabel: deck.hub.labelFor(returnView)
     readonly property var def: entry ? Glances.def(entry.id) : null
     readonly property GlanceCard card: loader.item as GlanceCard
 
-    name: "glance-card"
+    name: "glance-card" // i18n: not text
     priority: 50
     wanted: deck.openView === "glance"
     keyboard: true
@@ -43,7 +44,7 @@ Activity {
         if (deck.openView === "glance" && deck.openEntry) {
             entry = deck.openEntry;
             fromPanel = deck.fromPanel;
-            backLabel = deck.hub.backLabel;
+            returnView = deck.hub.returnTo;
         }
     }
 

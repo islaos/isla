@@ -66,7 +66,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             bare: true
             opacity: Media.canGoPrevious ? 1 : 0.4
-            label: "Previous"
+            label: qsTr("Previous")
             glyph: Theme.glyph.previous
             onClicked: Media.previous()
         }
@@ -74,7 +74,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             diameter: 40
             glyphSize: 17
-            label: Media.playing ? "Pause" : "Play"
+            label: Media.playing ? qsTr("Pause") : qsTr("Play")
             glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play
             onClicked: Media.togglePlaying()
 
@@ -89,7 +89,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             bare: true
             opacity: Media.canGoNext ? 1 : 0.4
-            label: "Next"
+            label: qsTr("Next")
             glyph: Theme.glyph.next
             onClicked: Media.next()
         }

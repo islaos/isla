@@ -6,6 +6,7 @@ import qs.glances.parts
 import qs.services.state
 import qs.services.system
 import qs.ui
+import "../../services/i18n/fill.js" as Fill
 
 // Mock x_weather (420 x 224, r34): head with "12 min ago" at the right,
 // six hour tiles (r18 on the raised surface, 6 apart), then the rain foot.
@@ -18,21 +19,21 @@ CardBody {
     function updated() {
         const min = Math.floor((card.now - Weather.updatedAt) / 60000);
         if (Weather.updatedAt <= 0 || min < 1)
-            return "now";
-        return min < 60 ? min + " min ago" : Math.floor(min / 60) + " h ago";
+            return qsTr("now");
+        return min < 60 ? qsTr("%1 min ago").arg(min) : qsTr("%1 h ago").arg(Math.floor(min / 60));
     }
 
     function range() {
         if (isNaN(Weather.min) || isNaN(Weather.max))
             return Weather.place;
-        const r = "low " + Math.round(Weather.min) + "\u00b0, high " + Math.round(Weather.max) + "\u00b0";
-        return Weather.place ? Weather.place + ", " + r : r;
+        const r = Fill.fill(qsTr("low %1\u00b0, high %2\u00b0"), [Math.round(Weather.min), Math.round(Weather.max)]);
+        return Weather.place ? Fill.fill(qsTr("%1, %2"), [Weather.place, r]) : r;
     }
 
     function rainText() {
         if (Weather.rainHour < 0)
-            return "No rain in the next few hours";
-        return "Rain at " + Weather.hourLabel(Weather.rainHour) + ", take an umbrella";
+            return qsTr("No rain in the next few hours");
+        return qsTr("Rain at %1, take an umbrella").arg(Weather.hourLabel(Weather.rainHour));
     }
 
     Section {
@@ -41,7 +42,7 @@ CardBody {
 
         CardHead {
             glyph: Weather.glyph
-            title: Weather.temperatureLabel + " " + Weather.condition
+            title: Weather.temperatureLabel + " " + Weather.condition // i18n: not text
             sub: card.range()
             note: card.updated()
             back: card.fromPanel

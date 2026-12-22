@@ -14,14 +14,14 @@ GlanceRow {
     readonly property string form: {
         switch (LiveMeeting.phase) {
         case "arrive":
-            return "arrive";
+            return "arrive"; // i18n: not text
         case "late":
         case "lateMin":
         case "call":
         case "ended":
             return LiveMeeting.phase;
         }
-        return "count";
+        return "count"; // i18n: not text
     }
     readonly property Item current: ({
             arrive: arrive,

@@ -16,13 +16,13 @@ Row {
     Glyph {
         size: 16
         color: Theme.danger
-        text: Words.glyph("alert")
+        text: Words.glyph("alert") // i18n: not text
     }
     Label {
         width: parent.width - 24
         size: 12.5
         color: Theme.danger
         wrapMode: Text.Wrap
-        text: Vpn.error
+        text: Words.failure(Vpn.error)
     }
 }

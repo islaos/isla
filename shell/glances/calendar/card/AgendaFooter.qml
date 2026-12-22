@@ -17,7 +17,7 @@ RowLayout {
         Layout.preferredWidth: 1
         Layout.preferredHeight: 40
         glyph: CalGlyph.calPlus
-        text: "New event"
+        text: qsTr("New event")
         keyCap: "N"
         onClicked: Calendar.newEvent()
     }
@@ -26,7 +26,7 @@ RowLayout {
         Layout.preferredWidth: 1
         Layout.preferredHeight: 40
         glyph: CalGlyph.calMonth
-        text: "Open calendar"
+        text: qsTr("Open calendar")
         keyCap: "A"
         onClicked: Calendar.openApp()
     }

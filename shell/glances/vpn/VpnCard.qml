@@ -64,9 +64,9 @@ CardBody {
 
         Segmented {
             anchors.horizontalCenter: parent.horizontalCenter
-            options: [["nordvpn", "NordVPN"], ["pritunl", "Pritunl"]]
+            options: [["nordvpn", "NordVPN"], ["pritunl", "Pritunl"]] // i18n: not text
             current: Vpn.provider
-            label: "VPN provider"
+            label: qsTr("VPN provider")
             onPicked: value => Vpn.selectProvider(value)
         }
     }
@@ -81,7 +81,7 @@ CardBody {
             size: "pill"
             accent: card.login || Vpn.state === "off"
             glyph: Words.glyph(card.login ? "login" : "power")
-            text: card.login ? "Log in" : Words.power(Vpn)
+            text: card.login ? qsTr("Log in") : Words.power(Vpn)
             onClicked: card.power()
         }
     }

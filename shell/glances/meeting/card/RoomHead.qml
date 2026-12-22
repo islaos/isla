@@ -106,7 +106,7 @@ Item {
         dim: true
         // nf-md-chevron_left, or chevron_up
         glyph: head.back ? String.fromCodePoint(0xF0141) : CalGlyph.chevronUp
-        label: head.back ? BackLabel.of(head) : "Collapse into bubble"
+        label: head.back ? BackLabel.of(head) : qsTr("Collapse into bubble")
         onClicked: head.fold()
     }
 }

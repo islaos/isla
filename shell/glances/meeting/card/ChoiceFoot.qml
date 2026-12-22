@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.glances.calendar.widgets
+import "../../../services/i18n/fill.js" as Fill
 
 // Nothing kept: two small buttons, the swap one on the fill and the ghost
 // one. One kept: Confirm (accent, flex; "Confirm and reply No" when the
@@ -28,13 +29,13 @@ Item {
         CalButton {
             size: "sm"
             glyph: CalGlyph.swap
-            text: "Both: switch at " + foot.later
+            text: Fill.fill(qsTr("Both: switch at %1"), [foot.later])
             onClicked: foot.both()
         }
         CalButton {
             size: "sm"
             look: "ghost"
-            text: "Decide later"
+            text: qsTr("Decide later")
             onClicked: foot.decideLater()
         }
     }
@@ -48,13 +49,13 @@ Item {
             Layout.fillWidth: true
             size: "md"
             look: "accent"
-            text: foot.dropInvite ? "Confirm and reply No" : "Confirm"
+            text: foot.dropInvite ? qsTr("Confirm and reply No") : qsTr("Confirm")
             onClicked: foot.confirm()
         }
         CalButton {
             size: "md"
             look: "ghost"
-            text: "Back"
+            text: qsTr("Back")
             onClicked: foot.back()
         }
     }

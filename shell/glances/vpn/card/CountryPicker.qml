@@ -117,7 +117,7 @@ Column {
             anchors.centerIn: parent
             size: 13
             color: Theme.inkDim
-            text: "No country matches"
+            text: qsTr("No country matches")
             visible: picker.matches.length === 0
         }
 

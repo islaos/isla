@@ -1,8 +1,10 @@
 // The hover panel's clock and weather, over a caption line (date or the hovered status).
 import QtQuick
+import qs.services.i18n
 import qs.services.state
 import qs.services.system
 import qs.ui
+import "../services/i18n/fill.js" as Fill
 
 // The time grows where the compact clock sat in spirit, with the weather
 // beside it. The line under it shows the date, or names whatever the pointer
@@ -66,8 +68,9 @@ Column {
         width: 220
         elide: Text.ElideRight
         text: header.statusHovered ? header.statusCaption
-            : weatherHover.hovered && Weather.ready ? Weather.condition + (Weather.place ? " in " + Weather.place : "")
-            : Clock.date
+            : weatherHover.hovered && Weather.ready ? (Weather.place ? Fill.fill(qsTr("%1 in %2"), [Weather.condition, Weather.place]) : Weather.condition)
+            //: A date format: weekday, month, day.
+            : I18n.locale.toString(Clock.now, qsTr("dddd, MMMM d"))
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

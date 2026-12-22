@@ -38,7 +38,7 @@ Block {
                 id: title
 
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Network"
+                text: qsTr("Network")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold
@@ -49,7 +49,7 @@ Block {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - title.width - 40
                 elide: Text.ElideRight
-                text: !group.net || group.net.iface === "" ? "" : group.net.iface + (group.net.hidden > 0 ? ", bridges hidden" : "")
+                text: !group.net || group.net.iface === "" ? "" : group.net.hidden > 0 ? qsTr("%1, bridges hidden").arg(group.net.iface) : group.net.iface
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 color: Theme.inkDim
@@ -80,7 +80,7 @@ Block {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
                 visible: group.loading
-                label: "Loading"
+                label: qsTr("Loading")
             }
             GraphSlot {
                 anchors.fill: parent

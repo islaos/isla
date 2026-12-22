@@ -8,6 +8,7 @@ import qs.services.calendar
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 
 // .cl-arr: padding 0 12 0 10, gap 12. The ring (stroke 3, the calendar
 // colour, fraction lead / 10 min) holds ceil(lead / 1 min) in 13.5 bold
@@ -56,7 +57,7 @@ Reveal {
                     anchors.horizontalCenter: parent.horizontalCenter
                     size: 9
                     color: Theme.inkFaint
-                    text: "min"
+                    text: qsTr("min")
                 }
             }
         }
@@ -78,14 +79,14 @@ Reveal {
                 tnum: true
                 color: Theme.inkDim
                 elide: Text.ElideRight
-                text: "starts in " + Fmt.clock(arrive.lead) + " · Google Meet · " + (arrive.event && arrive.event.attendees ? arrive.event.attendees.length : 0) + " people"
+                text: Fill.fill(qsTr("starts in %1 · Google Meet · %2"), [Fmt.clock(arrive.lead), qsTr("%n people", "", arrive.event && arrive.event.attendees ? arrive.event.attendees.length : 0)])
             }
         }
 
         CalButton {
             size: "sm"
             look: "accent"
-            text: "Join"
+            text: qsTr("Join")
             onClicked: Calendar.join(arrive.event.id)
         }
     }

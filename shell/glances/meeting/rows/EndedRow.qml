@@ -5,6 +5,7 @@ import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 
 CompactRow {
     Glyph {
@@ -15,7 +16,7 @@ CompactRow {
     CalText {
         size: 13.5
         bold: true
-        text: LiveMeeting.event ? Fmt.nick(LiveMeeting.event.title) + " ended" : ""
+        text: LiveMeeting.event ? Fill.fill(qsTr("%1 ended"), [Fmt.nick(LiveMeeting.event.title)]) : ""
     }
     CalText {
         size: 13.5

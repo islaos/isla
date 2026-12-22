@@ -2,6 +2,7 @@
 import QtQuick
 import qs.glances
 import qs.services.state
+import "../../services/i18n/fill.js" as Fill
 
 // SPEC 4.6: `on` while the chips row is up (shell/pill/edit draws it).
 // `order` and `pill` are the working copies of IslaState.glanceOrder and
@@ -53,7 +54,8 @@ QtObject {
             return;
         const was = pill.includes(name);
         pill = was ? pill.filter(n => n !== name) : pill.concat([name]);
-        deck.say(def.label + (was ? (IslaState.glanceOptional.includes(name) ? " hidden" : " on Home only") : " shown in pill"));
+        const sentence = !was ? qsTr("%1 shown in pill") : IslaState.glanceOptional.includes(name) ? qsTr("%1 hidden") : qsTr("%1 on Home only");
+        deck.say(Fill.fill(sentence, [def.label]));
     }
 
     // Applies the order (always: Esc applies too) and leaves. Names the
@@ -73,6 +75,6 @@ QtObject {
         if (d.indexOf(was) < 0)
             d.jumpTo("home");
         const shown = order.filter(n => inPill(n)).map(n => Glances.def(n).label);
-        d.say("In the pill: " + shown.join(", "));
+        d.say(Fill.fill(qsTr("In the pill: %1"), [shown.join(", ")]));
     }
 }

@@ -35,7 +35,7 @@ Singleton {
     readonly property real from: event ? Math.max(meeting.joinedAt || 0, event.start.getTime()) : 0
     readonly property real elapsedMs: Math.max(0, now - from)
     // The call row's and the mini's elapsed time ("in room" before the start).
-    readonly property string elapsed: event && now < event.start.getTime() ? "in room" : Fmt.clock(elapsedMs)
+    readonly property string elapsed: event && now < event.start.getTime() ? qsTr("in room") : Fmt.clock(elapsedMs)
     readonly property int endedMin: {
         if (!event)
             return 0;

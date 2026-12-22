@@ -26,14 +26,14 @@ Item {
             size: "sm"
             look: root.soon ? "accent" : ""
             glyph: CalGlyph.video
-            text: "Join"
+            text: qsTr("Join")
             onClicked: Calendar.join(root.event.id)
         }
         CalButton {
             visible: Fmt.isMeet(root.event)
             size: "sm"
             glyph: CalGlyph.copy
-            text: "Copy link"
+            text: qsTr("Copy link")
             onClicked: Calendar.copyLink(root.event.id)
         }
         Item {
@@ -44,7 +44,7 @@ Item {
             size: "sm"
             look: "ghost"
             pad: 9
-            text: "Details"
+            text: qsTr("Details")
             tail: CalGlyph.chevronRight
             onClicked: Calendar.openEvent(root.event.id)
         }

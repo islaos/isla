@@ -52,6 +52,7 @@ import ./ui-env.nix { inherit self lib; } system pkgs
         ]
       }:$PATH
       export ISLA_PLUGIN_BIN=${lib.getExe self.packages.${system}.isla-plugin}
+      export ISLA_FILES_BIN=${lib.getExe self.packages.${system}.isla-files}
       export ISLA_I18N_QML=${
         pkgs.linkFarm "isla-i18n-qml" {
           "Isla/I18n" = "${self.packages.${system}.isla-native}/lib/qt-6/qml/Isla/I18n";

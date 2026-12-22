@@ -7,6 +7,7 @@ import qs.services.calendar
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 import "../live/markup.js" as Markup
 
 // .cl-late: padding 0 8, gap 12; the tile 40 radius 13 (clock_alert 20);
@@ -55,7 +56,7 @@ Reveal {
                 color: Theme.inkDim
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: Markup.tint("started " + Fmt.rel(LiveMeeting.lead), Theme.danger, true) + " · Google Meet"
+                text: Markup.tint(Fill.fill(qsTr("started %1"), [Fmt.rel(LiveMeeting.lead)]), Theme.danger, true) + " · Google Meet" // i18n: not text
             }
         }
 
@@ -63,7 +64,7 @@ Reveal {
             size: "md"
             look: "accent"
             glyph: CalGlyph.video
-            text: "Join"
+            text: qsTr("Join")
             pulse: true
             onClicked: Calendar.join(late.event.id)
         }
@@ -72,7 +73,7 @@ Reveal {
             bare: true
             dim: true
             glyph: CalGlyph.close
-            label: "Dismiss"
+            label: qsTr("Dismiss")
             onClicked: Calendar.dismiss(late.event.id)
         }
     }

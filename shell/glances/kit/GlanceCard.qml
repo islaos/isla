@@ -16,7 +16,7 @@ Item {
     // there, and a head's back chevron reads `backLabel` (DeckPanel's:
     // "Back to panel", "Back to Control center"; BackLabel.of finds it).
     property bool fromPanel: false
-    property string backLabel: "Back to panel"
+    property string backLabel: qsTr("Back to panel")
     property real radius: 34
 
     // The card's own close (its chevron, an action that ends it).

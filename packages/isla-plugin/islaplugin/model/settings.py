@@ -55,7 +55,7 @@ def problems(specs):
     found, seen = [], set()
     for spec in specs:
         key = spec.get("key") if isinstance(spec, dict) else None
-        if not isinstance(key, str) or not KEY.match(key) or key in seen:
+        if not isinstance(key, str) or not KEY.fullmatch(key) or key in seen:
             found.append(f"settings: bad or repeated key {key!r}")
             continue
         seen.add(key)

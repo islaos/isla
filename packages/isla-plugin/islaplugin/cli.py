@@ -4,6 +4,7 @@ import subprocess
 import sys
 
 from . import commands
+from .tools.printable import printable
 
 # name: (function, help, arguments)
 COMMANDS = {
@@ -13,6 +14,7 @@ COMMANDS = {
     "disable": (commands.disable, "turn a plugin off", ["id"]),
     "remove": (commands.remove, "delete a plugin of the user folder", ["id"]),
     "set": (commands.set_value, "change a plugin's setting", ["id", "key", "value"]),
+    "rescan": (commands.rescan, "tell the shell plugins changed on disk", []),
     "new": (commands.new, "scaffold a plugin", ["id", "parent?"]),
     "check": (commands.lint, "validate a plugin folder", ["path"]),
     "helper": (commands.helper, "run a helper under limits (the shell's)", ["folder", "argv..."]),
@@ -46,5 +48,5 @@ def main(argv=None):
     try:
         return args.run(args)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
-        print(f"isla-plugin: {error}", file=sys.stderr)
+        print(printable(f"isla-plugin: {error}"), file=sys.stderr)
         return 1

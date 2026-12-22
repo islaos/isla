@@ -53,7 +53,11 @@ system: pkgs: {
   plugin-tests =
     pkgs.runCommand "isla-plugin-tests"
       {
-        nativeBuildInputs = [ pkgs.python3 ];
+        # git: the test that installs from a repository.
+        nativeBuildInputs = [
+          pkgs.python3
+          pkgs.gitMinimal
+        ];
         # test_launch runs the packaged command.
         ISLA_PLUGIN_BIN = pkgs.lib.getExe (pkgs.callPackage ../packages/isla-plugin { });
       }

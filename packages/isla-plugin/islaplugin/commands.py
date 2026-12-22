@@ -2,8 +2,9 @@
 import json
 
 from .model import settings
-from .store import discover, install, state
+from .store import dirs, discover, install, state
 from .tools import check, guard, scaffold
+from .tools.printable import printable
 
 TRUST = "A plugin's QML runs inside the shell with your rights. Permissions are what its author declares, not a sandbox."
 
@@ -22,7 +23,7 @@ def listing(args):
     for e in entries:
         status = "enabled" if e["enabled"] else "disabled"
         note = e["error"] or e["warning"]
-        print(f"{e['id']}  {e.get('version', '')}  {status}" + (f"  ({note})" if note else ""))
+        print(printable(f"{e['id']}  {e.get('version', '')}  {status}" + (f"  ({note})" if note else "")))
     return 0
 
 
@@ -63,6 +64,14 @@ def set_value(args):
     return 0
 
 
+def rescan(args):
+    """Tells a running shell that plugins changed on disk (a Nix switch)."""
+    if dirs.state_file().exists():
+        with state.edit():
+            pass
+    return 0
+
+
 def remove(args):
     install.remove(args.id)
     print(f"Removed {args.id}.")
@@ -77,7 +86,7 @@ def new(args):
 def lint(args):
     found = check.check(args.path)
     for line in found:
-        print(line)
+        print(printable(line))
     print("ok" if not found else f"{len(found)} problem(s)")
     return 1 if found else 0
 

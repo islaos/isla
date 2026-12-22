@@ -13,10 +13,10 @@ def _entry_problem(kind, entry, root, seen):
     if not isinstance(entry, dict) or set(entry) != {"id", "file"}:
         return f"{kind}: each entry is {{id, file}}"
     name, file = entry["id"], entry["file"]
-    if not isinstance(name, str) or not NAME.match(name) or name in seen:
+    if not isinstance(name, str) or not NAME.fullmatch(name) or name in seen:
         return f"{kind}: bad or repeated id {name!r}"
     seen.add(name)
-    if not paths.is_safe_relative(file) or not QML.match(Path(file).name):
+    if not paths.is_safe_relative(file) or not QML.fullmatch(Path(file).name):
         return f"{kind}.{name}: file must be a relative PascalCase .qml path"
     path = Path(root, file)
     if not path.is_file() or not paths.inside(root, path):

@@ -1,11 +1,23 @@
 # A throwaway XDG tree and plugin folders for the tests.
+import contextlib
+import io
 import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 
+from islaplugin import cli
+
 MANIFEST = {"id": "demo", "name": "Demo", "version": "1.0.0", "apiVersion": 1}
+
+
+def output(*argv):
+    """(exit code, everything printed) of one CLI call."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        code = cli.main(list(argv))
+    return code, out.getvalue()
 
 
 class Sandboxed(unittest.TestCase):

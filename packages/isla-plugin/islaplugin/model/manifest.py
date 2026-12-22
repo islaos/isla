@@ -13,7 +13,7 @@ KEYS = {"$schema", "id", "name", "version", "apiVersion", "permissions",
 
 
 def is_id(value):
-    return isinstance(value, str) and len(value) <= 64 and bool(ID.match(value))
+    return isinstance(value, str) and len(value) <= 64 and bool(ID.fullmatch(value))
 
 
 def _line(value, limit):
@@ -44,7 +44,7 @@ def _field_problems(data):
         (data.get("apiVersion") == API_VERSION, f"apiVersion {data.get('apiVersion')!r} is not {API_VERSION}"),
         (is_id(data.get("id")), f"bad id {data.get('id')!r}"),
         (_line(data.get("name"), 60) and data.get("name"), "name must be one short line"),
-        (VERSION.match(str(data.get("version", ""))), "version must look like 1.2.3"),
+        (VERSION.fullmatch(str(data.get("version", ""))), "version must look like 1.2.3"),
     ]
     checks += [(_line(data.get(k, ""), 300), f"{k} must be one line") for k in TEXT]
     return found + [message for ok, message in checks if not ok]

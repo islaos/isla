@@ -1,6 +1,7 @@
 # install and remove: copy a folder or a git clone in, never running it.
 import os
 import shutil
+import stat
 import subprocess
 import tempfile
 from pathlib import Path
@@ -36,6 +37,31 @@ def _validate(folder):
     return data
 
 
+def _writable(folder):
+    """Gives the owner write access to every folder of `folder`: a copy of a
+    read only tree (the Nix store) could be neither moved nor deleted."""
+    for base, _, _ in os.walk(folder):
+        mode = os.stat(base).st_mode
+        if not mode & stat.S_IWUSR:
+            os.chmod(base, mode | stat.S_IWUSR)
+
+
+def _commit(copy, target, name):
+    """Moves the checked `copy` in, switched off on disk before it appears."""
+    with state.lock():
+        if os.path.lexists(target):
+            raise ValueError(f"{name} is already installed, remove it first")
+        saved = state.load()
+        saved["enabled"] = [n for n in saved["enabled"] if n != name]
+        # Another plugin's values must not reach the one that now hides it.
+        if os.path.isdir(dirs.system_plugins() / name):
+            saved["settings"].pop(name, None)
+        state.save(saved)
+        os.rename(copy, target)
+        # Again, for a shell that looked between the two.
+        state.save(saved)
+
+
 def install(source):
     """Installs `source` disabled; returns its manifest."""
     root = dirs.user_plugins()
@@ -43,16 +69,24 @@ def install(source):
     with tempfile.TemporaryDirectory(prefix=".staging-", dir=root) as temporary:
         folder = _fetch(source, Path(temporary))
         data = _validate(folder)
-        target = root / data["id"]
-        if os.path.lexists(target):
-            raise ValueError(f"{data['id']} is already installed, remove it first")
         copy = Path(temporary, "copy")
         shutil.copytree(folder, copy, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+        _writable(copy)
         _validate(copy)
-        with state.edit() as saved:
-            saved["enabled"] = [n for n in saved["enabled"] if n != data["id"]]
-            os.rename(copy, target)
+        _commit(copy, root / data["id"], data["id"])
     return data
+
+
+def _detach(target):
+    """Takes `target` out of the listing in one step; what is left to delete."""
+    # A linked folder loses its link only, never what it points to.
+    if target.is_symlink() or not target.is_dir():
+        target.unlink()
+        return None
+    _writable(target)
+    trash = Path(tempfile.mkdtemp(prefix=".removed-", dir=target.parent))
+    os.rename(target, trash / target.name)
+    return trash
 
 
 def remove(name):
@@ -60,13 +94,14 @@ def remove(name):
     if not manifest.is_id(name):
         raise ValueError(f"bad id {name!r}")
     target = dirs.user_plugins() / name
-    if not os.path.lexists(target):
-        raise ValueError(f"{name} is not in {dirs.user_plugins()}")
     with state.edit() as saved:
-        # A linked folder loses its link only, never what it points to.
-        if target.is_symlink() or not target.is_dir():
-            target.unlink()
-        else:
-            shutil.rmtree(target)
+        if not os.path.lexists(target):
+            raise ValueError(f"{name} is not in {dirs.user_plugins()}")
+        trash = _detach(target)
         saved["enabled"] = [n for n in saved["enabled"] if n != name]
         saved["settings"].pop(name, None)
+    if trash:
+        try:
+            shutil.rmtree(trash)
+        except OSError as error:
+            raise OSError(f"{name} is removed, but its files are left in {trash}: {error}") from error

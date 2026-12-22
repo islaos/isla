@@ -50,6 +50,7 @@ def _move(source, child, limiters):
 
 
 def _pump(child):
+    """Forwards until an end; True when it is the helper's."""
     limiters = {1: Limiter(time.monotonic()), 2: Limiter(time.monotonic(), rate=5, burst=50)}
     sources = [0, child.stdout.fileno(), child.stderr.fileno()]
     while child.stdout.fileno() in sources:
@@ -57,16 +58,25 @@ def _pump(child):
             if _move(source, child, limiters):
                 continue
             if source != child.stderr.fileno():
-                return
+                return source != 0
             sources.remove(source)
+    return True
+
+
+def _status(child):
+    """1 for a helper that failed. Its output can end a moment before its
+    exit can be read, so this waits for it."""
+    try:
+        return 0 if child.wait(timeout=1) == 0 else 1
+    except subprocess.TimeoutExpired:
+        return 0
 
 
 def run(folder, argv):
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     child = _spawn(folder, argv)
     try:
-        _pump(child)
-        return 0 if child.poll() in (None, 0) else 1
+        return _status(child) if _pump(child) else 0
     except Flood as flood:
         print(json.dumps({"event": "failed", "reason": f"the helper {flood}"}), flush=True)
         return 3

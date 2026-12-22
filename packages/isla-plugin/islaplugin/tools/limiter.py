@@ -22,6 +22,8 @@ class Limiter:
         self.tokens = min(self.burst, self.tokens + refill) - count
         self.stamp = now
         if self.tokens < 0:
+            # Dropped lines owe nothing, or a burst would mute a log for ages.
+            self.tokens = 0
             raise Flood(f"wrote more than {self.rate} lines a second")
 
     def feed(self, chunk, now):

@@ -1,12 +1,7 @@
-#!/usr/bin/env python3
-# Checks a pull request title against the commit title rule (the `title` job).
+# Checks a pull request title against the commit title rule (part of policy.py).
 """Fails a pull request title that breaks the commit title rule: `type(scope): description`, 50 characters at most, lowercase, no period.
-
-The title comes from the PR_TITLE environment variable, never from an argument
-a shell would have to expand.
 """
 
-import os
 import re
 import sys
 
@@ -23,14 +18,3 @@ def problems(title):
         (title.endswith("."), "ends with a period"),
     ]
     return [why for broken, why in checks if broken]
-
-
-def main():
-    found = problems(os.environ.get("PR_TITLE", ""))
-    for why in found:
-        print(f"The PR title {why}")
-    return 1 if found else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

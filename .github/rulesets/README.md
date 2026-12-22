@@ -22,26 +22,25 @@ so nothing here is applied yet. Apply them once the repository is public:
 
 A check's name is its job id (the jobs set no `name:`):
 
-|Check|Workflow|Required|
+|Check|Workflow|What it covers|
 |---|---|---|
-|`quality`|`core.yml`|yes|
-|`site`|`site.yml`|no, path filtered|
-|`storybook`|`storybook.yml`|no, path filtered|
+|`ci-ok`|`ci.yml`|succeeds only when `check` and `e2e` did|
+|`policy`|`policy.yml`|PR title, coverage floors and baseline not loosened|
 
-A required check whose workflow never starts stays pending and blocks the
-pull request forever. `core.yml` skips site-only and storybook-only changes
-(`paths-ignore`), so **before applying**, `core.yml` must start on every pull
-request (drop `paths-ignore`, or add a job that always runs and require that
-one). `site` and `storybook` can be required only behind such an always
-running job.
+Neither workflow filters by path, so both report on every pull request: a
+required check whose workflow never starts would stay pending forever.
 
 ## Going public
 
-- [ ] `core.yml` starts on every pull request (see above)
 - [ ] Self-hosted runners: fork pull requests never run on the owner's VMX
-      machine. The `VMX_<actor>` variable falls back to `ubuntu-latest`, but a
-      fork can edit `runs-on`, so also keep the runner group closed to public
-      repositories or require approval for all outside collaborators
+      machine by the workflows' own `runs-on`, but a fork can edit it. The
+      runner is registered on the repository and runner groups are an
+      organization feature, so closing a group may not cover it. The control
+      that matters is "Require approval for all external contributors"
+      (Settings, Actions, General), and reading workflow changes before
+      approving
+- [ ] Run `ci.yml` once on `ubuntu-latest`: forks land there, and it may lack
+      the disk for `check` or vkms for `e2e`
 - [ ] Actions settings: require approval before workflows run for outside
       contributors, and a read-only default token
 - [ ] No secret is exposed to workflows triggered by forks
@@ -50,3 +49,7 @@ running job.
 - [ ] Two-factor authentication required in the organization
 - [ ] History checked for secrets and personal data
 - [ ] Change the visibility, then run `apply.sh` and confirm both rulesets
+- [ ] After the repository is public: export the waitlist entries, then deploy
+      the site (`site/README.md`, Waitlist and Deploy). The live site still
+      has a waitlist and says the source is not public, so the new site must
+      not be deployed before that

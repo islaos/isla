@@ -2,10 +2,14 @@
 
 The gates, the ratchet, the test levels and the coverage floors.
 
-CI (`.github/workflows/ci.yml`) runs on every pull request and on `main`.
-Require one check, `ci-ok`: it succeeds only when every job did. The jobs
-are `title`, `check` and `e2e`. Pull requests from forks run on GitHub's
-runners, never on the owner's machine.
+CI runs on every pull request. Two checks are required:
+
+- `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
+  `check` and `e2e` did.
+- `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
+  loosened. It runs again when the title or a label changes.
+
+Pull requests from forks run on GitHub's runners, never on the owner's machine.
 
 ## Gates
 
@@ -15,7 +19,9 @@ runners, never on the owner's machine.
   clippy and is the pre-commit hook.
 - `nix fmt` leaves no diff.
 - PR title: `type(scope): description`, 50 characters, lowercase, no period.
-  After renaming, re-run the failed jobs.
+- A lower or removed coverage floor, or a new or raised baseline entry,
+  fails unless the pull request has the `gate-change` label, which only
+  people with write access can add. A moved file counts as a new entry.
 
 ## The ratchet
 
@@ -45,5 +51,6 @@ runs the flows and the goldens stay local.
 below it fails `checks.coverage`. After adding tests, raise the floors with
 the table's command plus `--update`; it never lowers one. `isla-files` has
 0.2 points of tolerance, since identical sources measure 56.3 or 56.4%.
+Every source file of a component counts, also the ones no test loads.
 QML, C++ and `tools/monitors` (its layout test evaluates the script as text)
 are tested but not measured.

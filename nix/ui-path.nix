@@ -11,6 +11,7 @@
   own.isla-calendar
   own.isla-mail
   own.isla-system
+  own.isla-plugin
   pkgs.python3
   pkgs.libnotify
   pkgs.pipewire

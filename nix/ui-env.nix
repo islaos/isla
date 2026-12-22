@@ -50,6 +50,7 @@ in
 {
   # The shell's states and flows (tools/ui/ui-check.mjs) on a runner.
   ci-ui-check = app "ci-ui-check" [ sandbox pkgs.hyprland quickshell ] ''
+    export ISLA_PLUGIN_BIN=${lib.getExe own.isla-plugin}
     export ISLA_SANDBOX_SERVICE_ENV=${serviceEnv}
     export ISLA_SANDBOX_QUICKSHELL=${lib.getExe quickshell}
     root=$(git rev-parse --show-toplevel)

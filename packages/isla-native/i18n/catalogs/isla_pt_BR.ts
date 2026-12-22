@@ -4710,7 +4710,7 @@
     </message>
     <message>
         <source>Connect account</source>
-        <translation>Conectar conta</translation>
+        <translation>Conectar</translation>
     </message>
     <message>
         <source>syncing…</source>

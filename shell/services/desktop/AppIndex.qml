@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.services.state
 import "../guide/features.js" as Registry
+import "rank.js" as Rank
 
 // Desktop entries, fuzzy search over them, and which ones already have a
 // window. "Has a window" mirrors hypr-focus-or-launch: a toplevel whose app
@@ -38,47 +39,9 @@ Singleton {
             || (entry.startupClass !== "" && ids[entry.startupClass.toLowerCase()] === true);
     }
 
-    function folded(text) {
-        const flat = typeof text === "string" ? text : Array.from(text).join(" ");
-        return Registry.fold(flat);
-    }
-
-    // Subsequence: every query letter in order. Consecutive letters and
-    // letters that start a word score higher, gaps cost.
-    function subsequence(t, q) {
-        let score = 0;
-        let ti = 0;
-        let prev = -2;
-        for (const ch of q) {
-            const found = t.indexOf(ch, ti);
-            if (found < 0)
-                return 0;
-            score += found === prev + 1 ? 12 : 4;
-            if (found === 0 || /[\s\-_.]/.test(t[found - 1]))
-                score += 10;
-            score -= Math.min(found - ti, 10);
-            prev = found;
-            ti = found + 1;
-        }
-        return Math.max(1, 300 + score);
-    }
-
     // Ranks one string (or list of strings) against the query; 0 is no match.
     function rank(text, q) {
-        if (!text || text.length === 0)
-            return 0;
-        const t = folded(text);
-        if (t === q)
-            return 1000;
-        if (t.startsWith(q))
-            return 900 - Math.min(t.length, 80);
-        const words = t.split(/[\s\-_.]+/);
-        if (words.some(w => w.startsWith(q)))
-            return 800 - Math.min(t.length, 80);
-        const at = t.indexOf(q);
-        if (at >= 0)
-            return 700 - Math.min(at, 80);
-        return subsequence(t, q);
+        return Rank.rank(text, q);
     }
 
     // Before anything is typed only apps with a window are listed, so the

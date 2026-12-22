@@ -4,6 +4,7 @@ import qs.services.recorder
 import qs.services.state
 import "../../services/guide/features.js" as Registry
 import "../../services/i18n/fill.js" as Fill
+import "recorder.js" as Names
 
 // Their names and lines are the registry's. A def is SystemResults'.
 QtObject {
@@ -40,6 +41,7 @@ QtObject {
     readonly property var defs: Recorder.recording ? [
         {
             title: qsTr("Stop recording"),
+            english: Names.STOP,
             sub: qsTr("Saves it to Videos/Isla"),
             glyph: Theme.glyph.stop,
             //: Search words of Stop recording.
@@ -56,7 +58,7 @@ QtObject {
         const last = Recorder.audio;
         const others = Recorder.audios.filter(a => a !== last).map(a => record(e, {
                     title: Fill.fill(titles[a], [Registry.text(e.name)]),
-                    english: e.name,
+                    english: Names.english(e.name, a),
                     sub: qsTr("%1; the record keys keep this audio").arg(Registry.text(e.line))
                 }, a, () => Recorder.choose(kind, a)));
         return [record(e, {

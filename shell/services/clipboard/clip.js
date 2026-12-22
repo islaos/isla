@@ -1,5 +1,6 @@
 // Clipboard items from `cliphist list`: their kind, title and age, and the copy times the store wrapper keeps.
 .pragma library
+.import "../guide/features.js" as Registry
 
 // cliphist's preview of an image: "[[ binary data 12 KiB png 1280x720 ]]".
 const IMAGE = /^\[\[ binary data (.+) (\w+) (\d+)x(\d+) \]\]$/;
@@ -86,9 +87,9 @@ function title(item) {
     return image ? qsTr("Image, %1").arg(image[1] + " x " + image[2] + " " + image[3]) : item.title; // i18n: not text
 }
 
-// Matches every word of the query, in any order.
+// Matches every word of the query, in any order, accents or not.
 function matches(item, query) {
-    const q = query.toLowerCase().split(/\s+/).filter(w => w !== "");
-    const t = (item.title + " " + title(item)).toLowerCase(); // i18n: not text
+    const q = Registry.fold(query).split(/\s+/).filter(w => w !== "");
+    const t = Registry.fold(item.title + " " + title(item)); // i18n: not text
     return q.every(w => t.includes(w));
 }

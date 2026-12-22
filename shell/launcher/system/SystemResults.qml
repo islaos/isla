@@ -31,12 +31,24 @@ QtObject {
                 act: screen => FeatureActions.run(e.id, screen, "launcher")
             }))
     readonly property RecorderResults recorder: RecorderResults {}
+    // The toggles' English titles, by tile key.
+    readonly property var tileNames: ({
+            wifi: "Wi-Fi", // i18n: not text
+            bluetooth: "Bluetooth", // i18n: not text
+            dnd: "Do not disturb", // i18n: not text
+            night: "Night light", // i18n: not text
+            awake: "Keep awake", // i18n: not text
+            vpn: "VPN", // i18n: not text
+            dark: "Dark mode", // i18n: not text
+            game: "Game mode" // i18n: not text
+        })
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
     // tiles (Night light, Wi-Fi, ...): Power mode steps through three
     // modes, which a switch would misstate, so it is the Power page's.
     readonly property var toggles: tiles.shown.filter(t => t.key !== "power").map(t => ({
                 title: t.title,
+                english: results.tileNames[t.key],
                 //: Search words of a quick toggle.
                 words: "toggle switch " + qsTr("toggle switch") + " " + t.key, // i18n: not text
                 tile: t

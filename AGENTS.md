@@ -224,9 +224,9 @@ branches and on pull requests to `main`. The pre-commit hook runs nixfmt and
 `quality --fast` (everything but qmllint and clippy). The checker in
 `scripts/quality` is shared with other repos; only `.quality.toml` differs.
 
-- Files: at most 120 code lines (tokei) and 10 loose files per directory
+- Files: at most 100 code lines (tokei) and 10 loose files per directory
   (icon directories exempt, see `.quality.toml`).
-- Functions: at most 60 code lines and complexity 15 (lizard for Rust, JS,
+- Functions: at most 30 code lines and complexity 15 (lizard for Rust, JS,
   JSX, Python; QML `function` bodies and `onFoo: { ... }` handlers, and
   shell functions too), at most 6 parameters and nesting depth 6.
 - No hardcoded colours in QML or stories (use theme tokens), no duplicated

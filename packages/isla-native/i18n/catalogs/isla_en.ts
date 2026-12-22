@@ -22,6 +22,16 @@
     </message>
 </context>
 <context>
+    <name>ClipFooter</name>
+    <message numerus="yes">
+        <source>%n item(s). Copies that apps mark as passwords are skipped.</source>
+        <translation>
+            <numerusform>%n item. Copies that apps mark as passwords are skipped.</numerusform>
+            <numerusform>%n items. Copies that apps mark as passwords are skipped.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>DisplayPage</name>
     <message numerus="yes">
         <source>%n monitor(s)</source>
@@ -38,6 +48,74 @@
         <translation>
             <numerusform>%n feature</numerusform>
             <numerusform>%n features</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>GuideHead</name>
+    <message numerus="yes">
+        <source>%n of %1 features match</source>
+        <translation>
+            <numerusform>%n of %1 features matches</numerusform>
+            <numerusform>%n of %1 features match</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feature(s)</source>
+        <translation>
+            <numerusform>%n feature</numerusform>
+            <numerusform>%n features</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1, %n new since your last look</source>
+        <translation>
+            <numerusform>%1, %n new since your last look</numerusform>
+            <numerusform>%1, %n new since your last look</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>HistoryHeader</name>
+    <message numerus="yes">
+        <source>%n new notification(s)</source>
+        <translation>
+            <numerusform>%n new notification</numerusform>
+            <numerusform>%n new notifications</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Show %n more</numerusform>
+            <numerusform>Show %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>MarkAllRead</name>
+    <message numerus="yes">
+        <source>Mark all as read (%n more)</source>
+        <translation>
+            <numerusform>Mark all as read (%n more)</numerusform>
+            <numerusform>Mark all as read (%n more)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsView</name>
+    <message numerus="yes">
+        <source>%n pending</source>
+        <translation>
+            <numerusform>%n pending</numerusform>
+            <numerusform>%n pending</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n today</source>
+        <translation>
+            <numerusform>%n today</numerusform>
+            <numerusform>%n today</numerusform>
         </translation>
     </message>
 </context>

@@ -30,7 +30,7 @@ Rectangle {
         width: note.width - x - 20
         wrapMode: Text.WordWrap
         lineHeight: 1.5
-        text: "Nothing here. Messages that arrive while Do not disturb is on wait in this list."
+        text: qsTr("Nothing here. Messages that arrive while Do not disturb is on wait in this list.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

@@ -41,7 +41,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             maximumLineCount: 1
-            text: row.entry.title
+            text: Clipboard.title(row.entry)
             textFormat: Text.PlainText
             font.family: code ? Theme.mono : Theme.font
             font.pixelSize: Theme.fs(code ? 12 : 14)
@@ -83,13 +83,13 @@ Item {
 
         ClipButton {
             glyph: Theme.glyph.keptOpen
-            label: row.entry.pinned ? "Unpin" : "Pin"
+            label: row.entry.pinned ? qsTr("Unpin") : qsTr("Pin", "keep a clipboard item")
             lit: row.entry.pinned
             onClicked: Clipboard.togglePin(row.entry)
         }
         ClipButton {
             glyph: Theme.glyph.deleteOutline
-            label: "Delete"
+            label: qsTr("Delete")
             onClicked: Clipboard.remove(row.entry)
         }
     }

@@ -4,6 +4,7 @@ import qs.services.guide
 import qs.services.state
 import qs.ui
 import "../services/guide/features.js" as Registry
+import "../services/i18n/fill.js" as Fill
 
 Item {
     id: head
@@ -14,9 +15,10 @@ Item {
     readonly property int total: Registry.all().length
     readonly property string line: {
         if (Guide.query !== "")
-            return Guide.matched.length === 0 ? "Nothing matches \u201c" + Guide.query + "\u201d." : Guide.matched.length + " of " + total + " features match";
+            return Guide.matched.length === 0 ? qsTr("Nothing matches \u201c%1\u201d.").arg(Guide.query) : qsTr("%n of %1 features match", "", Guide.matched.length).arg(total);
         const fresh = Guide.newIds.length;
-        return fresh === 0 ? total + " features" : total + " features, " + fresh + " new since your last look";
+        const count = qsTr("%n feature(s)", "", total);
+        return fresh === 0 ? count : Fill.fill(qsTr("%1, %n new since your last look", "", fresh), [count]);
     }
 
     implicitHeight: 40
@@ -46,7 +48,7 @@ Item {
 
         Text {
             width: parent.width
-            text: "Features"
+            text: qsTr("Features")
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold

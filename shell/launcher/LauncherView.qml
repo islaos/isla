@@ -22,7 +22,7 @@ import "modes.js" as Modes
 Activity {
     id: launcher
 
-    name: "launcher"
+    name: "launcher" // i18n: not text
     priority: 100
     keyboard: true
     radius: 28

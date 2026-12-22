@@ -59,7 +59,7 @@ Column {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !block.hovered
-                    text: "now"
+                    text: qsTr("now")
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(12 * block.k)
                     color: Theme.inkFaint
@@ -73,7 +73,7 @@ Column {
                     diameter: Math.round(22 * block.k)
                     quiet: true
                     visible: block.hovered
-                    label: "Close"
+                    label: qsTr("Close")
                     glyph: Theme.glyph.close
                     onClicked: block.closeRequested()
                 }

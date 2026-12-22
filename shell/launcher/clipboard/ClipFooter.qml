@@ -15,14 +15,14 @@ Item {
 
     PillButton {
         small: true
-        text: "Clear history"
+        text: qsTr("Clear history")
         onClicked: Clipboard.clear()
     }
 
     KeyHint {
         x: parent.width - width - 4
         y: (32 - height) / 2
-        keys: [["Enter", "paste"], ["Shift+Enter", "copy"], ["Delete", "remove"]]
+        keys: [["Enter", qsTr("paste")], ["Shift+Enter", qsTr("copy")], ["Delete", qsTr("remove")]] // i18n: not text
     }
 
     Text {
@@ -32,7 +32,7 @@ Item {
         y: 40
         width: parent.width - 8
         elide: Text.ElideRight
-        text: Clipboard.cap + " items. Copies that apps mark as passwords are skipped."
+        text: qsTr("%n item(s). Copies that apps mark as passwords are skipped.", "", Clipboard.cap)
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
         color: Theme.inkDim

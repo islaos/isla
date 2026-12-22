@@ -3,10 +3,15 @@
 
 // In the order of the field's chips.
 const CHIPS = [
-    { prefix: "=", mode: "calc", glyphName: "calculator", label: "Calculator" },
-    { prefix: ":", mode: "emoji", glyphName: "emoticon", label: "Emoji" },
-    { prefix: ">", mode: "clip", glyphName: "clipboard", label: "Clipboard" }
+    { prefix: "=", mode: "calc", glyphName: "calculator", label: QT_TR_NOOP("Calculator") },
+    { prefix: ":", mode: "emoji", glyphName: "emoticon", label: QT_TR_NOOP("Emoji") },
+    { prefix: ">", mode: "clip", glyphName: "clipboard", label: QT_TR_NOOP("Clipboard") }
 ];
+
+// A chip's label in the chosen language.
+function text(label) {
+    return qsTr(label);
+}
 
 // The chips, for the field (a library's top-level const is not visible
 // from QML).
@@ -21,7 +26,7 @@ function parse(text, pinned) {
         return { mode: pinned, query: text.trim() };
     const t = text.replace(/^\s+/, "");
     const chip = CHIPS.find(c => t.startsWith(c.prefix));
-    return chip ? { mode: chip.mode, query: t.slice(1).trim() } : { mode: "apps", query: t.trim() };
+    return chip ? { mode: chip.mode, query: t.slice(1).trim() } : { mode: "apps", query: t.trim() }; // i18n: not text
 }
 
 // The text that means the same once the pinned mode lets go: its prefix in

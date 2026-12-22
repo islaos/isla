@@ -1,5 +1,6 @@
 // Clipboard items from `cliphist list`: their kind, title and age, and the copy times the store wrapper keeps.
 .pragma library
+.import "../guide/features.js" as Registry
 
 // cliphist's preview of an image: "[[ binary data 12 KiB png 1280x720 ]]".
 const IMAGE = /^\[\[ binary data (.+) (\w+) (\d+)x(\d+) \]\]$/;
@@ -17,15 +18,15 @@ const BINARY = /[\u0000-\u0008\u000e-\u001f\ufffd]/;
 function classify(preview) {
     const image = IMAGE.exec(preview);
     if (image)
-        return { kind: "image", title: "Image, " + image[3] + " x " + image[4] + " " + image[2].toUpperCase(), ext: image[2] };
-    if (preview.startsWith("[[ binary data") || BINARY.test(preview))
-        return { kind: "binary", title: "Binary data", ext: "" };
+        return { kind: "image", title: "Image, " + image[3] + " x " + image[4] + " " + image[2].toUpperCase(), ext: image[2] }; // i18n: not text
+    if (preview.startsWith("[[ binary data") || BINARY.test(preview)) // i18n: not text
+        return { kind: "binary", title: "Binary data", ext: "" }; // i18n: not text
     const colour = COLOUR.exec(preview);
     if (colour)
-        return { kind: "colour", title: preview, ext: "", swatch: swatch(colour[1]) };
+        return { kind: "colour", title: preview, ext: "", swatch: swatch(colour[1]) }; // i18n: not text
     if (LINK.test(preview))
-        return { kind: "link", title: preview, ext: "" };
-    return { kind: CODE.test(preview) ? "code" : "text", title: preview, ext: "" };
+        return { kind: "link", title: preview, ext: "" }; // i18n: not text
+    return { kind: CODE.test(preview) ? "code" : "text", title: preview, ext: "" }; // i18n: not text
 }
 
 // A CSS hex's digits as Qt's colour string: Qt reads eight digits as
@@ -59,27 +60,36 @@ function parse(text) {
 }
 
 // "now", "5 min ago", "2 h ago", else the date; "" when unknown.
-function ago(at, now) {
+function ago(at, now, locale) {
     if (!at)
         return "";
     const min = Math.floor((now - at) / 60000);
     if (min < 1)
-        return "now";
+        return qsTr("now", "copied less than a minute ago");
     if (min < 60)
-        return min + " min ago";
+        return qsTr("%1 min ago").arg(min);
     if (min < 1440)
-        return Math.floor(min / 60) + " h ago";
-    return Qt.locale().toString(new Date(at), Qt.locale().dateFormat(1));
+        return qsTr("%1 h ago").arg(Math.floor(min / 60));
+    return locale.toString(new Date(at), locale.dateFormat(1));
 }
 
 // The row's line: "Pinned, 2 min ago".
-function line(item, now) {
-    return [item.pinned ? "Pinned" : "", ago(item.at, now)].filter(s => s !== "").join(", ");
+function line(item, now, locale) {
+    return [item.pinned ? qsTr("Pinned") : "", ago(item.at, now, locale)].filter(s => s !== "").join(", ");
 }
 
-// Matches every word of the query, in any order.
+// The row's first line: the copy itself; an image or binary data is named
+// in the chosen language (the item keeps the English).
+function title(item) {
+    if (item.kind === "binary")
+        return qsTr("Binary data");
+    const image = item.kind === "image" ? /^Image, (\d+) x (\d+) (\w+)$/.exec(item.title) : null;
+    return image ? qsTr("Image, %1").arg(image[1] + " x " + image[2] + " " + image[3]) : item.title; // i18n: not text
+}
+
+// Matches every word of the query, in any order, accents or not.
 function matches(item, query) {
-    const q = query.toLowerCase().split(/\s+/).filter(w => w !== "");
-    const t = item.title.toLowerCase();
+    const q = Registry.fold(query).split(/\s+/).filter(w => w !== "");
+    const t = Registry.fold(item.title + " " + title(item)); // i18n: not text
     return q.every(w => t.includes(w));
 }

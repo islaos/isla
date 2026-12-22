@@ -61,7 +61,7 @@ Rectangle {
         x: parent.width - width - 16
         anchors.verticalCenter: parent.verticalCenter
         opacity: block.current ? 1 : 0
-        keys: [["Enter", "copies the result"]]
+        keys: [["Enter", qsTr("copies the result")]] // i18n: not text
     }
 
     // Enter asked for an answer that is still computing (Calculator.copy).
@@ -70,7 +70,7 @@ Rectangle {
         y: parent.height - 10
         width: parent.width - 32
         visible: Calculator.waiting
-        label: "Calculating"
+        label: qsTr("Calculating")
     }
 
     MotionArea {

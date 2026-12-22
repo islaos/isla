@@ -48,7 +48,7 @@ Rectangle {
 
         x: 16
         anchors.verticalCenter: parent.verticalCenter
-        text: foot.more > 0 ? "Mark all as read (" + foot.more + " more)" : "Mark all as read"
+        text: foot.more > 0 ? qsTr("Mark all as read (%n more)", "", foot.more) : qsTr("Mark all as read")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.ink

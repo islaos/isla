@@ -9,16 +9,16 @@ QtObject {
     function items(pick, paste, copy, forget) {
         return [
             {
-                text: "Paste",
+                text: qsTr("Paste"),
                 glyph: Theme.glyph.clipboard,
-                shortcut: "Enter",
+                shortcut: "Enter", // i18n: not text
                 action: () => {
                     pick();
                     paste();
                 }
             },
             {
-                text: "Copy again",
+                text: qsTr("Copy again"),
                 glyph: Theme.glyph.copy,
                 action: () => {
                     pick();
@@ -29,10 +29,10 @@ QtObject {
                 separator: true
             },
             {
-                text: "Forget",
+                text: qsTr("Forget"),
                 glyph: Theme.glyph.deleteOutline,
                 danger: true,
-                shortcut: "Delete",
+                shortcut: "Delete", // i18n: not text
                 action: () => {
                     pick();
                     forget();

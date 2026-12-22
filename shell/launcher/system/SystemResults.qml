@@ -23,47 +23,34 @@ QtObject {
     readonly property var tileKeys: tiles.shown.map(t => t.key)
 
     readonly property var features: Registry.all().filter(e => e.opens !== false && e.launcher !== false && !(e.tile && tileKeys.includes(e.tile))).map(e => ({
-                title: e.name,
+                title: Registry.text(e.name),
+                english: e.name,
                 sub: results.line(e),
                 glyph: Theme.glyph[e.glyph] ?? "",
-                words: e.words,
+                words: e.words + " " + Registry.text(e.words),
                 act: screen => FeatureActions.run(e.id, screen, "launcher")
             }))
-    // An audio choice in a result's title, and the words it answers to.
-    readonly property var audioTitles: ({
-            none: " without sound",
-            mic: " with the microphone",
-            system: " with system audio",
-            both: " with system audio and the microphone"
+    readonly property RecorderResults recorder: RecorderResults {}
+    // The toggles' English titles, by tile key.
+    readonly property var tileNames: ({
+            wifi: "Wi-Fi", // i18n: not text
+            bluetooth: "Bluetooth", // i18n: not text
+            dnd: "Do not disturb", // i18n: not text
+            night: "Night light", // i18n: not text
+            awake: "Keep awake", // i18n: not text
+            vpn: "VPN", // i18n: not text
+            dark: "Dark mode", // i18n: not text
+            game: "Game mode" // i18n: not text
         })
-    readonly property var audioWords: ({
-            none: " silent mute",
-            mic: " microphone mic voice sound",
-            system: " system audio sound desktop speakers",
-            both: " system audio sound desktop speakers microphone mic voice"
-        })
-    // One Stop recording while one runs; else per kind, one with the
-    // remembered audio (the keys'), then one per other audio, which the
-    // keys then keep. Their names and lines are the registry's.
-    readonly property var recorder: Recorder.recording ? [
-        {
-            title: "Stop recording",
-            sub: "Saves it to Videos/Isla",
-            glyph: Theme.glyph.stop,
-            words: "record recording screen video capture stop save",
-            act: () => {
-                IslaState.closeLauncher();
-                Recorder.stop();
-            }
-        }
-    ] : records("record-monitor", "monitor").concat(records("record-region", "region"))
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
     // tiles (Night light, Wi-Fi, ...): Power mode steps through three
     // modes, which a switch would misstate, so it is the Power page's.
     readonly property var toggles: tiles.shown.filter(t => t.key !== "power").map(t => ({
                 title: t.title,
-                words: "toggle switch " + t.key,
+                english: results.tileNames[t.key],
+                //: Search words of a quick toggle.
+                words: "toggle switch " + qsTr("toggle switch") + " " + t.key, // i18n: not text
                 tile: t
             }))
 
@@ -71,24 +58,15 @@ QtObject {
     // (Super+Shift+X)".
     function line(e) {
         const keys = Registry.keyText(e);
-        return keys !== "" ? e.line + " (" + keys + ")" : e.line;
+        const text = Registry.text(e.line);
+        return keys !== "" ? text + " (" + keys + ")" : text; // i18n: not text
     }
 
-    function records(id, kind) {
-        const e = Registry.byId(id);
-        const kept = Recorder.audio;
-        const others = Recorder.audios.filter(a => a !== kept).map(a => record(e, e.name + audioTitles[a], e.line + "; the record keys keep this audio", a, () => Recorder.choose(kind, a)));
-        return [record(e, e.name, e.line + Recorder.audioWords[kept] + " (" + Registry.keyText(e) + ")", kept, () => Recorder.start(kind, "last"))].concat(others);
-    }
-
-    function record(e, title, sub, audio, act) {
-        return {
-            title: title,
-            sub: sub,
-            glyph: Theme.glyph[e.glyph],
-            words: e.words + audioWords[audio],
-            act: act
-        };
+    // A def's score: its title in either language, else its words.
+    function rank(def, q) {
+        const title = Math.max(AppIndex.rank(def.title, q), AppIndex.rank(def.english, q));
+        const word = Registry.fold(" " + def.words).includes(" " + q);
+        return Math.max(title, word ? 440 : 0);
     }
 
     // The title ranks like an app's name (AppIndex.rank); the extra words
@@ -97,13 +75,12 @@ QtObject {
     // find every "switch"). A step behind an app of the same name: what
     // the user named is more often the app.
     function search(query) {
-        const q = query.trim().toLowerCase();
+        const q = Registry.fold(query.trim());
         if (q === "")
             return [];
         const found = [];
-        for (const def of features.concat(toggles, recorder)) {
-            const word = (" " + def.words).includes(" " + q) ? 440 : 0;
-            const score = Math.max(AppIndex.rank(def.title, q), word);
+        for (const def of features.concat(toggles, recorder.defs)) {
+            const score = rank(def, q);
             if (score > 0)
                 found.push({
                     system: def,

@@ -41,9 +41,9 @@ Item {
         x: 16
         height: 40
         verticalAlignment: Text.AlignVCenter
-        text: IslaState.dnd ? "Do not disturb is on"
-            : header.count > 0 ? header.count + (header.count === 1 ? " new notification" : " new notifications")
-            : "No notifications"
+        text: IslaState.dnd ? qsTr("Do not disturb is on")
+            : header.count > 0 ? qsTr("%n new notification(s)", "", header.count)
+            : qsTr("No notifications")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold
@@ -61,7 +61,7 @@ Item {
             diameter: 30
             quiet: true
             visible: header.count > header.rows
-            label: "Show " + (header.count - header.rows) + " more"
+            label: qsTr("Show %n more", "", header.count - header.rows)
             // nf-md-arrow_expand
             glyph: String.fromCodePoint(0xF0616)
             onClicked: header.expand()
@@ -71,7 +71,7 @@ Item {
             diameter: 30
             quiet: !IslaState.dnd
             on: IslaState.dnd
-            label: IslaState.dnd ? "Turn off Do not disturb" : "Turn on Do not disturb"
+            label: IslaState.dnd ? qsTr("Turn off Do not disturb") : qsTr("Turn on Do not disturb")
             glyph: IslaState.dnd ? Theme.glyph.bellOff : Theme.glyph.bell
             onClicked: IslaState.toggleDnd()
         }
@@ -80,7 +80,7 @@ Item {
             quiet: true
             enabled: header.count > 0
             opacity: enabled ? 1 : 0.4
-            label: "Clear all"
+            label: qsTr("Clear all")
             glyph: Theme.glyph.clearAll
             onClicked: {
                 NotificationCenter.clearHistory(true);

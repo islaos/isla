@@ -13,7 +13,7 @@ Item {
     property string title
     property string sub
     property bool back: false
-    property string backLabel: "Back"
+    property string backLabel: qsTr("Back")
 
     signal backRequested
 

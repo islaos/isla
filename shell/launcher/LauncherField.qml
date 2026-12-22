@@ -75,7 +75,7 @@ Rectangle {
         }
         clip: true
         focus: true
-        Accessible.name: field.mode === "clip" ? "Search the clipboard" : "Search apps and settings"
+        Accessible.name: field.mode === "clip" ? qsTr("Search the clipboard") : qsTr("Search apps and settings")
         Keys.onPressed: event => field.keyPressed(event)
 
         Text {
@@ -84,7 +84,7 @@ Rectangle {
             elide: Text.ElideRight
             visible: input.text === ""
             // Empty text in clipboard mode: the launcher opened in it (Super+V).
-            text: field.mode === "clip" ? "Search the clipboard, Backspace for apps" : "Search apps and settings, = to calculate, : emoji, > clipboard"
+            text: field.mode === "clip" ? qsTr("Search the clipboard, Backspace for apps") : qsTr("Search apps and settings, = to calculate, : emoji, > clipboard")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
             color: Theme.inkFaint
@@ -109,7 +109,7 @@ Rectangle {
 
                 prefix: modelData.prefix
                 glyph: Theme.glyph[modelData.glyphName]
-                label: modelData.label
+                label: Modes.text(modelData.label)
                 active: field.mode === chip.modelData.mode
                 onClicked: field.chipClicked(chip.prefix)
             }

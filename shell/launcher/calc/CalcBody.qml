@@ -18,7 +18,7 @@ LauncherBody {
     readonly property bool hasResult: Calculator.result !== ""
     // The hint stays while the first answer computes, so the island never
     // shrinks to the bare field between it and the result.
-    readonly property string noteText: Calculator.failed && Calculator.asked === query && query !== "" ? "Nothing to calculate in \u201c" + query + "\u201d." : "Type a sum or a conversion, like 42 km in mi."
+    readonly property string noteText: Calculator.failed && Calculator.asked === query && query !== "" ? qsTr("Nothing to calculate in \u201c%1\u201d.").arg(query) : qsTr("Type a sum or a conversion, like 42 km in mi.")
     contentHeight: hasResult ? block.implicitHeight : note.implicitHeight + (Calculator.waiting ? 12 : 0)
 
     function activate() {
@@ -51,6 +51,6 @@ LauncherBody {
         y: note.implicitHeight + 4
         width: parent.width - 24
         visible: !body.hasResult && Calculator.waiting
-        label: "Calculating"
+        label: qsTr("Calculating")
     }
 }

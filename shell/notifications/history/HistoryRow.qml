@@ -89,7 +89,7 @@ Item {
         anchors.rightMargin: 12
         y: 10
         visible: !rowMouse.containsMouse
-        text: Qt.formatTime(NotificationCenter.arrivedAt(row.n), "HH:mm")
+        text: Qt.formatTime(NotificationCenter.arrivedAt(row.n), "HH:mm") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         font.features: { "tnum": 1 }
@@ -120,7 +120,7 @@ Item {
         diameter: 22
         quiet: true
         visible: rowMouse.containsMouse || hovered
-        label: "Dismiss"
+        label: qsTr("Dismiss")
         glyph: Theme.glyph.close
         onClicked: NotificationCenter.dismiss(row.n)
     }}

@@ -15,7 +15,7 @@ import "menu.js" as Menu
 GlanceDef {
     readonly property bool alert: LiveMeeting.alert
 
-    name: "meeting"
+    name: "meeting" // i18n: not text
     label: qsTr("Meeting")
     glyph: CalGlyph.video
     liveRank: 20

@@ -44,7 +44,7 @@ Column {
         spacing: 5
 
         Repeater {
-            model: ["In another meeting", "I'll watch the recording"]
+            model: ["In another meeting", "I'll watch the recording"] // i18n: not text
 
             delegate: Chip {
                 required property string modelData

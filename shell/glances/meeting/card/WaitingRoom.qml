@@ -34,7 +34,7 @@ Item {
         return o.self ? qsTr("you organize") : qsTr("%1 organizes").arg(People.first(o.name || o.email));
     }
     readonly property string sub: {
-        const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : ""));
+        const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : "")); // i18n: not text
         const clash = LiveMeeting.clash;
         return clash ? base + Markup.tint(" · " + qsTr("overlaps %1").arg(Fmt.nick(clash.title)), Theme.danger, false) : base;
     }
@@ -58,7 +58,7 @@ Item {
 
     // Lets the scene driver reach this room (ISLA_DEV=1 only).
     Loader {
-        active: Quickshell.env("ISLA_DEV") === "1"
+        active: Quickshell.env("ISLA_DEV") === "1" // i18n: not text
         source: Quickshell.shellPath("dev/calendar/ViewHook.qml")
         onLoaded: {
             item.name = "room";

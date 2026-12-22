@@ -56,7 +56,7 @@ Reveal {
                 color: Theme.inkDim
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: Markup.tint(Fill.fill(qsTr("started %1"), [Fmt.rel(LiveMeeting.lead)]), Theme.danger, true) + " · Google Meet"
+                text: Markup.tint(Fill.fill(qsTr("started %1"), [Fmt.rel(LiveMeeting.lead)]), Theme.danger, true) + " · Google Meet" // i18n: not text
             }
         }
 

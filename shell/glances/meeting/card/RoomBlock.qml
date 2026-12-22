@@ -79,7 +79,7 @@ Rectangle {
                 tnum: true
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: "<font color=\"" + Theme.inkFaint + "\">meet.google.com/</font><b>" + block.code + "</b>"
+                text: "<font color=\"" + Theme.inkFaint + "\">meet.google.com/</font><b>" + block.code + "</b>" // i18n: not text
             }
             IconButton {
                 id: copy

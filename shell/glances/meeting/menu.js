@@ -44,7 +44,7 @@ function callRows(m, cal, g, e) {
 // the browser.
 function waitRows(m, cal, g, e) {
     return [
-        { label: qsTr("Join"), glyph: g.video, hint: "Super+Alt+J", on: true, run: () => cal.join(e.id) },
+        { label: qsTr("Join"), glyph: g.video, hint: "Super+Alt+J", on: true, run: () => cal.join(e.id) }, // i18n: not text
         copy(cal, g, e),
         { label: qsTr("Snooze 5 min"), glyph: g.alarmSnooze, hint: Fill.fill(qsTr("until %1"), [Fmt.hm(new Date(m.now + 5 * 60000))]), run: () => cal.snooze(e.id, 5) },
         {
@@ -66,7 +66,7 @@ function rows(m, cal, g) {
     if (m.phase === "conflict")
         return [
             { label: qsTr("Choose"), glyph: g.swap, on: true, run: (deck, entry) => deck.open(entry) },
-            { label: qsTr("Decide later"), glyph: g.clockOutline, run: () => cal.choose("later") }
+            { label: qsTr("Decide later"), glyph: g.clockOutline, run: () => cal.choose("later") } // i18n: not text
         ];
     if (m.phase === "call")
         return callRows(m, cal, g, e);

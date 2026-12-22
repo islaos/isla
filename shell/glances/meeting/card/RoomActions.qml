@@ -21,7 +21,7 @@ RowLayout {
 
     signal answer(var run)
 
-    readonly property bool lateNote: LiveMeeting.note === "5 min late"
+    readonly property bool lateNote: LiveMeeting.note === "5 min late" // i18n: not text
     readonly property bool late: LiveMeeting.phase === "late" || LiveMeeting.phase === "lateMin"
 
     spacing: 6

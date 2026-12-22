@@ -65,7 +65,7 @@ Rectangle {
             spacing: 6
 
             Repeater {
-                model: ["5 min late", "In another meeting", "I'll watch the recording"]
+                model: ["5 min late", "In another meeting", "I'll watch the recording"] // i18n: not text
 
                 delegate: Chip {
                     required property string modelData

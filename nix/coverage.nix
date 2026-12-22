@@ -35,11 +35,15 @@ let
       export HOME=$TMPDIR
       ${script}
     '';
+  # Node reports only the files the tests load: `sources` (a find
+  # expression) names every source file, and the rest count as unrun.
   node =
-    name: dirs: files:
-    suite name [ pkgs.nodejs-slim ] dirs ''
+    name: dirs: sources: tests:
+    suite name [ pkgs.nodejs-slim pkgs.python3 ] dirs ''
       node --test --experimental-test-coverage --test-reporter=lcov \
-        --test-reporter-destination=$out ${files}
+        --test-reporter-destination=lines.info ${tests}
+      find ${sources} | sort |
+        python3 ${../tools/coverage/unloaded.py} lines.info >$out
     '';
   components = {
     isla-calendar = rust "isla-calendar";
@@ -71,19 +75,21 @@ let
       coverage combine
       coverage lcov -o $out
     '';
-    ci-tools = suite "ci-tools" [ python ] [ "tools/ci" "tools/coverage" ] ''
+    ci-tools = suite "ci-tools" [ python pkgs.git ] [ "tools/ci" "tools/coverage" ] ''
       for dir in tools/ci tools/coverage; do
         (cd "$dir" && coverage run --data-file="$TMPDIR/.coverage.''${dir##*/}" --source=. --omit='test_*' -m unittest)
       done
       coverage combine "$TMPDIR"
       coverage lcov -o $out
     '';
-    ui-tools = node "ui-tools" [ "tools/ui" ] "tools/ui/tests/*.test.mjs";
+    ui-tools = node "ui-tools" [
+      "tools/ui"
+    ] "tools/ui -name '*.mjs' ! -path '*/tests/*'" "tools/ui/tests/*.test.mjs";
     features-guide = node "features-guide" [
       "shell"
       "modules"
       "tools/guide"
-    ] "tools/guide/drift-test.mjs";
+    ] "tools/guide -name '*.mjs' ! -name '*-test.mjs'" "tools/guide/drift-test.mjs";
   };
   data = pkgs.linkFarm "isla-coverage-data" (
     lib.mapAttrsToList (name: path: {

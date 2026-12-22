@@ -1,16 +1,13 @@
 // The translation layer's UI checks (docs/i18n/README.md): the Control center pages in pt-BR, and a live language change and back.
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { distance } from "./lib/golden.mjs";
-import { until, sleep } from "./lib/run.mjs";
+import { golden, language, looks } from "./i18n-look.mjs";
+import { sleep } from "./lib/run.mjs";
 import { WINDOW } from "./states.mjs";
 
 const SCREEN = "DP-2";
-const GOLDENS = fileURLToPath(new URL("goldens/shell/", import.meta.url));
 const CUSTOM = [1420, 446]; // the schedule's Custom segment
 const PAGES = ["front", "network", "bluetooth", "sound", "display", "power"];
 
-const language = (sb, code) => sb.ipc("isladevstate", "setPref", "language", code);
 const open = (sb, page) => sb.ipc("isladevpanel", "control", SCREEN, page);
 const inPortuguese = (name, setup) => ({ name, async setup({ sb }) {
   language(sb, "pt_BR");
@@ -89,18 +86,6 @@ export const I18N_FAKE_STATES = [
   }, settle: 2500 },
 ];
 
-/** Waits until the screen is within `max` percent of (or, `differs`, further than it from) `reference`. */
-async function looks(sb, reference, max, message, differs = false) {
-  const shot = join(sb.dir, "i18n-flow.png");
-  let percent = null;
-  const ok = await until(() => {
-    sb.shot(shot, WINDOW);
-    percent = distance(shot, reference);
-    return percent !== null && (percent > max) === differs;
-  }, 8000, 500);
-  if (!ok) throw new Error(`${message} (${percent?.toFixed(2)}% differs)`);
-}
-
 export const I18N_FLOWS = [
   { name: "flow-language-switch", async run(sb) {
     const english = join(sb.dir, "i18n-english.png");
@@ -109,11 +94,7 @@ export const I18N_FLOWS = [
     sb.shot(english, WINDOW);
     language(sb, "pt_BR");
     await looks(sb, english, 0.3, "choosing pt_BR changed no text on the open Control center", true);
-    // Goldens match only the maintainer's machine: CI sets ISLA_UI_GOLDENS=skip.
-    if (process.env.ISLA_UI_GOLDENS !== "skip") {
-      await looks(sb, join(GOLDENS, "pt-br-control-front.png"), 0.8,
-        "the open Control center does not read as its pt-BR golden");
-    }
+    await golden(sb, "pt-br-control-front", "the open Control center does not read as its pt-BR golden");
     language(sb, "system");
     await looks(sb, english, 0.1, "going back to System did not bring the English text back");
   } },

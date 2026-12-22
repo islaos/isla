@@ -93,7 +93,7 @@ Singleton {
         evaluate(2000);
     }
 
-    // `which` is "from" or "to"; `hm` a valid "HH:mm". // i18n: not text
+    // `which` is "from" or "to"; `hm` a valid "HH:mm".
     function setTime(which, hm) {
         if (Schedule.minutes(hm) === null)
             return;

@@ -54,3 +54,14 @@ test("ids compared, matched or passed around are not text", () => {
     assert.deepEqual(found('if (kind === "network")\n    open("network");'), []);
     assert.deepEqual(found('return key === "row" ? 1 : 0;'), []);
 });
+
+test("line and block comments hold no literals, a // inside a string is not one", () => {
+    const source = [
+        "// the \"Old name\" row",
+        "x: 1 // then \"Another one\"",
+        "/* a \"Block comment\"",
+        "   over \"two lines\" */",
+        "url: \"https://example.org/a\" + \"Kept text\""
+    ].join("\n");
+    assert.deepEqual(literals(source).map(literal => literal.value), ["https://example.org/a", "Kept text"]);
+});

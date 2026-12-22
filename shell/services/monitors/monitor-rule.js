@@ -16,11 +16,11 @@ function colorFields(m) {
     const preset = m.colorManagementPreset;
     if (!preset || preset === "srgb")
         return [];
-    const out = ["cm = " + JSON.stringify(preset)]; // i18n: not text
+    const out = ["cm = " + JSON.stringify(preset)];
     if (/hdr/.test(preset) && typeof m.sdrBrightness === "number")
-        out.push("sdrbrightness = " + String(m.sdrBrightness)); // i18n: not text
+        out.push("sdrbrightness = " + String(m.sdrBrightness));
     if (/hdr/.test(preset) && typeof m.sdrSaturation === "number")
-        out.push("sdrsaturation = " + String(m.sdrSaturation)); // i18n: not text
+        out.push("sdrsaturation = " + String(m.sdrSaturation));
     return out;
 }
 
@@ -30,22 +30,22 @@ function colorFields(m) {
 // `all` (the same `hyprctl -j monitors` answer).
 function line(m, all) {
     const fields = [
-        "output = " + JSON.stringify(m.name), // i18n: not text
-        "mode = " + JSON.stringify(m.width + "x" + m.height + "@" + rate(m.refreshRate)), // i18n: not text
-        "position = " + JSON.stringify(m.x + "x" + m.y), // i18n: not text
-        "scale = " + scaleText(m.scale) // i18n: not text
+        "output = " + JSON.stringify(m.name),
+        "mode = " + JSON.stringify(m.width + "x" + m.height + "@" + rate(m.refreshRate)),
+        "position = " + JSON.stringify(m.x + "x" + m.y),
+        "scale = " + scaleText(m.scale)
     ];
     if (m.transform)
-        fields.push("transform = " + String(m.transform)); // i18n: not text
+        fields.push("transform = " + String(m.transform));
     const mirrored = mirrorName(m, all);
     if (mirrored !== "")
-        fields.push("mirror = " + JSON.stringify(mirrored)); // i18n: not text
+        fields.push("mirror = " + JSON.stringify(mirrored));
     if (/2101010/.test(m.currentFormat ?? ""))
-        fields.push("bitdepth = 10"); // i18n: not text
+        fields.push("bitdepth = 10");
     if (m.vrr)
-        fields.push("vrr = 1"); // i18n: not text
+        fields.push("vrr = 1");
     fields.push(...colorFields(m));
-    return "hl.monitor({ " + fields.join(", ") + " })"; // i18n: not text
+    return "hl.monitor({ " + fields.join(", ") + " })";
 }
 
 function mirrorName(m, all) {
@@ -75,7 +75,7 @@ function plan(all, old, asked) {
 
 // The saved rules `kept` plus those of the monitors in `before` not yet in them.
 function remembered(kept, before, all) {
-    const fresh = before.filter(m => !kept.some(l => l.includes("output = " + JSON.stringify(m.name)))); // i18n: not text
+    const fresh = before.filter(m => !kept.some(l => l.includes("output = " + JSON.stringify(m.name))));
     return kept.concat(fresh.map(m => line(m, all)));
 }
 

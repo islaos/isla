@@ -8,7 +8,6 @@
     "shell/services/display/NightLight.qml",
     "shell/services/display/Screens.qml",
     "shell/services/monitors/MonitorConfig.qml",
-    "shell/services/monitors/monitor-rule.js",
     "shell/services/network/Networks.qml",
     "shell/services/power/power.js",
     "shell/services/power/Power.qml",

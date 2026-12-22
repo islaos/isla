@@ -35,7 +35,7 @@ function deviceGlyph(node, input) {
 }
 
 // The line under a device's name: its port and bus ("Line out, onboard
-// audio", "USB", "Bluetooth"), or "Virtual device" for a null sink. // i18n: not text
+// audio", "USB", "Bluetooth"), or "Virtual device" for a null sink.
 function deviceDetail(node, input) {
     if (!node)
         return "";

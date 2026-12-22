@@ -8,7 +8,7 @@ import qs.services.core
 // Quickshell's PipeWire service has no devices or profiles, so the
 // section asks isla-system for the cards as it opens (refresh(),
 // `audioCards`: the helper runs pw-dump and parses it off the GUI thread,
-// PROTOCOL.md "Sound cards") and sets a profile with `pw-cli set-param // i18n: not text
+// PROTOCOL.md "Sound cards") and sets a profile with `pw-cli set-param
 // <device> Profile`, which WirePlumber keeps. The sample rate is the
 // settings metadata's clock.force-rate (0: automatic, PipeWire picks per
 // stream); it lasts until PipeWire restarts. `rate` is the one a running

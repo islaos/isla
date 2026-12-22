@@ -1,0 +1,47 @@
+# Quality gates and tests
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and on `main`.
+Require one check, `ci-ok`: it succeeds only when every job did. The jobs
+are `title`, `check` and `e2e`. Pull requests from forks run on GitHub's
+runners, never on the owner's machine.
+
+## Gates
+
+- `nix run .#quality`: size (100 code lines a file, 30 a function),
+  complexity, parameters, nesting, duplicates, names, headers, INDEX.md and
+  the linters (`.quality.toml`). `nix run .#quality-fast` skips qmllint and
+  clippy and is the pre-commit hook.
+- `nix fmt` leaves no diff.
+- PR title: `type(scope): description`, 50 characters, lowercase, no period.
+  After renaming, re-run the failed jobs.
+
+## The ratchet
+
+`quality-baseline.json` lists the debt that existed when a rule arrived. A
+new violation, or a listed one that grows, fails. Entries only shrink:
+`nix run .#quality -- --update-baseline` drops what was fixed. It never adds
+an entry to a rule the file already has.
+
+## Running each level
+
+| level | command |
+|---|---|
+| one crate | `cargo test` in `packages/<crate>` |
+| everything headless | `nix flake check -L` (needs unprivileged user namespaces) |
+| coverage table | `nix build .#coverage-data -o coverage-data && python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json` |
+| shell flows, as CI | `nix run .#ci-ui-check -- --flows` |
+| Storybook, as CI | `nix run .#ci-storybook-check` |
+| shell goldens, local only | `nix run .#ui-check` |
+
+The shell's golden shots are taken with the maintainer's theme and GPU. With
+CI's default look all 11 differ by 45 to 99% while the flows pass, so CI
+runs the flows and the goldens stay local.
+
+## Coverage floors
+
+`tools/coverage/floors.json` holds each component's line coverage. A drop
+below it fails `checks.coverage`. After adding tests, raise the floors with
+the table's command plus `--update`; it never lowers one. `isla-files` has
+0.2 points of tolerance, since identical sources measure 56.3 or 56.4%.
+QML, C++ and `tools/monitors` (its layout test evaluates the script as text)
+are tested but not measured.

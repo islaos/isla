@@ -179,11 +179,10 @@ slow, run on demand and in CI docs, not in pre-commit; update goldens with
 
 The repo is three areas that build and ship apart: core (the shell and
 everything at the root), site (`site/`) and storybook (`storybook/`).
-Each has one CI workflow that runs only when its paths change:
-`core.yml` (full gates, native tests), `site.yml` and `storybook.yml`
-(their build plus `nix run .#quality-fast`). A web area reads the core
-only through the files its package's fileset names. `docs/areas/README.md` has
-the table, the rules and how to add an area.
+One CI workflow, `ci.yml`, runs every gate and test on every pull request
+and reports as `ci-ok`. A web area reads the core only through the files
+its package's fileset names. `docs/areas/README.md` has the table, the
+rules and how to add an area.
 
 ## Storybook
 
@@ -217,12 +216,12 @@ a new one comes later and promises no date.
 
 ## Code quality
 
-`nix run .#quality` runs every gate; CI (`.github/workflows/core.yml`, skipped when only another area changes, see `docs/areas/README.md`) runs
-it, plus a `nix fmt` check and builds of `checks.x86_64-linux.isla-native-emoji`,
-`isla-native-wave`, `isla-native-wallpaper`, `isla-wallpaper-player-fuzz` and `isla-files-sandbox` (which `nix flake check --no-build` skips), on pushes to `main` and `ci/*`
-branches and on pull requests to `main`. The pre-commit hook runs nixfmt and
-`quality --fast` (everything but qmllint and clippy). The checker in
-`scripts/quality` is shared with other repos; only `.quality.toml` differs.
+`nix run .#quality` runs every gate; CI (`.github/workflows/ci.yml`) runs
+it, a `nix fmt` check, `nix flake check` (every test and the coverage
+floors) and the UI flows; `docs/quality.md` has the levels and how to run
+each. The pre-commit hook runs nixfmt and `quality --fast` (everything but
+qmllint and clippy). The checker in `scripts/quality` is shared with other
+repos; only `.quality.toml` differs.
 
 - Files: at most 100 code lines (tokei) and 10 loose files per directory
   (icon directories exempt, see `.quality.toml`).

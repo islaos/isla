@@ -27,7 +27,7 @@ Item {
     opacity: lit ? 1 : 0.34
 
     Accessible.role: Accessible.Button
-    Accessible.name: entry.name + ", " + entry.line + (caps.length > 0 ? ", " + caps.join("+") : "")
+    Accessible.name: Registry.text(entry.name) + ", " + Registry.text(entry.line) + (caps.length > 0 ? ", " + caps.join("+") : "")
     Accessible.onPressAction: Guide.run(entry.id)
 
     HoverFill {
@@ -61,7 +61,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, parent.width - (dot.visible ? 12 : 0))
             elide: Text.ElideRight
-            text: row.entry.name
+            text: Registry.text(row.entry.name)
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -99,7 +99,7 @@ Item {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.caps.length === 0 && (row.entry.hint ?? "") !== ""
-            text: row.entry.hint ?? ""
+            text: Registry.text(row.entry.hint)
             font.family: Theme.font
             font.pixelSize: Theme.fs(11)
             color: Theme.inkFaint

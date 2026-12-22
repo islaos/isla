@@ -8,7 +8,8 @@ let
     configFile = ../.quality.toml;
   };
 in
-{
+import ./ui-env.nix { inherit self lib; } system pkgs
+// {
   # `nix run .#isla-sandbox -- start ./shell`, see docs/sandbox.md.
   isla-sandbox = {
     type = "app";

@@ -36,8 +36,13 @@ user_busctl() {
 }
 
 # The environment systemd gives the quickshell service: the manager's
-# environment, then the unit's Environment= (its PATH).
+# environment, then the unit's Environment= (its PATH). Without a user
+# manager (CI), ISLA_SANDBOX_SERVICE_ENV names a file of NAME=VALUE lines.
 service_env() {
+  if [ -n "${ISLA_SANDBOX_SERVICE_ENV:-}" ]; then
+    tr '\n' '\0' <"$ISLA_SANDBOX_SERVICE_ENV"
+    return
+  fi
   user_busctl /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager Environment |
     jq -j '.data[] | ., "\u0000"'
   user_busctl /org/freedesktop/systemd1/unit/quickshell_2eservice \

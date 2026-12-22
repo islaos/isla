@@ -65,6 +65,21 @@ path = "shell/greeter.qml"
 rules = ["naming"]
 reason = "the login screen's Quickshell entrypoint, lower case like shell.qml and lock.qml: a PascalCase file would be a type of the root module"
 
+[[exempt]]
+path = ".github/ISSUE_TEMPLATE"
+rules = ["naming"]
+reason = "GitHub only reads issue forms from a folder with this exact name"
+
+[[exempt]]
+path = ".github/CONTRIBUTING.md"
+rules = ["naming"]
+reason = "GitHub's community file, upper case so the repo page links it"
+
+[[exempt]]
+path = ".github/pull_request_template.md"
+rules = ["naming"]
+reason = "GitHub only reads the pull request template under this name"
+
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.
 [[qmllint_filter]]

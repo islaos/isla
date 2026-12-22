@@ -81,7 +81,7 @@ def build(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--shell", default="/tmp/gestures-compare/shell")
-    p.add_argument("--mock", default="~/isla-mocks/gestures-final/shots")
+    p.add_argument("--mock", default=str(pathlib.Path.home() / "isla-mocks/gestures-final/shots"))
     p.add_argument("--verdicts", default=str(HERE / "verdicts.tsv"))
     p.add_argument("--out", default="/tmp/gestures-compare")
     p.add_argument("ids", nargs="*")

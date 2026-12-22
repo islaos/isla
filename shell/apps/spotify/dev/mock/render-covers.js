@@ -14,7 +14,7 @@ const path = require("path");
 const vm = require("vm");
 const { execFileSync } = require("child_process");
 
-const mockDir = process.argv[2] || "~/isla-mocks/spotify-final";
+const mockDir = process.argv[2] || `${process.env.HOME}/isla-mocks/spotify-final`;
 const outDir = path.join(__dirname, "covers");
 
 function loadData() {

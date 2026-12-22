@@ -11,7 +11,7 @@ pkgrel=1
 _qs=0.3.2
 arch=(x86_64)
 url="https://github.com/alysnnix/isla"
-license=(custom)
+license=(MIT)
 makedepends=(cmake ninja rust cli11 pkgconf qt6-shadertools qt6-tools spirv-tools
   vulkan-headers wayland-protocols libarchive libseccomp mpv hunspell-en_us)
 source=(isla-src.tar.gz
@@ -46,6 +46,7 @@ build() {
 
 package_isla-quickshell() {
   pkgdesc='Quickshell built with QtWebEngine, the runtime of the Isla shell'
+  license=(LGPL-3.0-only)
   depends=(cpptrace hicolor-icon-theme jemalloc libdrm libglvnd libpipewire libxcb mesa pam
     polkit qt6-base qt6-declarative qt6-svg qt6-wayland qt6-webengine qt6-multimedia wayland)
   provides=(quickshell)
@@ -74,6 +75,7 @@ package_isla() {
     'gnome-control-center: the Online Accounts panel the calendar connect card opens'
     'hunspell-pt-br: pt-BR spell checking in the web views')
   install=isla.install
+  install -Dm644 isla/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   local f
   install -d "$pkgdir/usr/share/isla" "$pkgdir/usr/lib/isla" "$pkgdir/etc/xdg/quickshell"
   cp -r isla/shell "$pkgdir/usr/share/isla/shell"

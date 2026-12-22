@@ -10,7 +10,7 @@ binary and environment as the service, minus the service's NVIDIA pins
 The web views' spell checking dictionaries are the checkout's
 (`QTWEBENGINE_DICTIONARIES_PATH`, from `packages/web-dictionaries`).
 
-`isla-sandbox` is on PATH after `switch` in host-config. From a checkout of this
+`isla-sandbox` is on PATH wherever the Home Manager module is on. From a checkout of this
 repo (or a worktree) that changes it: `nix run .#isla-sandbox -- <command>`.
 
 ```bash

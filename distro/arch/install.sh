@@ -38,7 +38,7 @@ build_packages() {
   sudo pacman -S --needed --noconfirm base-devel git
   mkdir -p "$build"
   tar -C "$root" --exclude=target --exclude=node_modules -czf "$build/isla-src.tar.gz" \
-    --transform 's|^|isla/|' shell modules packages icons distro
+    --transform 's|^|isla/|' LICENSE shell modules packages icons distro
   cp "$here/PKGBUILD" "$here/isla.install" "$build/"
   (cd "$build" && MAKEFLAGS="-j${JOBS:-4}" makepkg -sfC --noconfirm)
 }

@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Isla or islaOS
+title: "bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots or a short recording help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Press Super+Shift+S
+        2. Click on the screen
+        3. Observe nothing is saved
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run Isla?
+      options:
+        - islaOS (installed from the ISO)
+        - Home Manager module on NixOS
+        - Arch package (distro/arch)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Isla version or commit, `hyprctl version | head -1`, `uname -a`, GPU, and the relevant lines of `journalctl --user -u quickshell -b`.
+      render: shell
+    validations:
+      required: true

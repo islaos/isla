@@ -377,7 +377,7 @@ Patching QtWebEngine means building Chromium: 1h40 on 12 cores of the
 desktop (6.11.2), longer on a busier host. So the whole Qt stack comes
 from its own input, `nixpkgs-isla`, pinned to a fixed nixpkgs revision in
 `flake.nix` and not following the consumer's `nixpkgs`. A
-`nix flake update` in host-config never moves it.
+`nix flake update` in the consumer never moves it.
 `packages.quickshell-webengine`, `packages.qtwebengine`,
 `packages.isla-motion` and `packages.web-dictionaries` use it, and the
 Home Manager module takes them from this flake
@@ -388,10 +388,9 @@ Pinned now: `c59305bab2065cfecc4944690d9eedbb56f3a9fa` (QtWebEngine 6.11.2).
 ## The binary cache
 
 The built closure (patched QtWebEngine, Quickshell, the dictionaries)
-lives in `isla-cache`, a private Cloudflare R2 bucket on the personal
-account. The personal layer of host-config (`nixos/isla-cache.nix` in
-host-config) lists it as a substituter and hands the nix-daemon a
-read-only token through sops.
+lives in `isla-cache`, a private Cloudflare R2 bucket. The maintainer's
+own NixOS config lists it as a substituter and hands the nix-daemon a
+read-only token.
 
 ```
 substituter  s3://isla-cache?endpoint=c4c6b9a48d0af8cbf5b00546b388b78c.r2.cloudflarestorage.com&region=auto&profile=isla-cache
@@ -402,9 +401,7 @@ On the build host, never committed: the signing key
 `~/.config/nix/isla-cache.key`, and the write token as an AWS credentials
 file with an `isla-cache` profile, `~/.config/nix/isla-cache-r2-write`.
 Both tokens are bucket-scoped R2 tokens; the read one cannot write. The
-bucket holds only Qt and Quickshell binaries, no Isla code. It used to be
-a release of the host-config repo, which stopped serving when that repo went
-private: release downloads of a private repo answer 404 to any token.
+bucket holds only Qt and Quickshell binaries, no Isla code.
 
 The cache holds the runtime outputs, not the `-dev` ones. Anything that
 compiles against the patched scope needs those, so changing
@@ -419,7 +416,7 @@ shell has already loaded under that soname.
 ## Bumping
 
 1. Set the new revision in `flake.nix` (`nixpkgs-isla.url`), usually the
-   one host-config locks for `nixpkgs`, and `nix flake lock`.
+   one the consumer locks for `nixpkgs`, and `nix flake lock`.
 2. Check the patches still apply: `nix build .#qtwebengine.src`, unpack
    `src/core/render_widget_host_view_qt.cpp` and
    `src/core/compositor/native_skia_output_device_opengl.cpp`,

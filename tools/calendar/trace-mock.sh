@@ -26,7 +26,7 @@ up() { python3 -c "import urllib.request as u, sys; u.urlopen(sys.argv[1])" "$ur
 mkdir -p "$(dirname "$out")"
 server=""
 if ! up; then
-  python3 -m http.server 8791 --bind 127.0.0.1 --directory ~/isla-mocks >/dev/null 2>&1 &
+  python3 -m http.server 8791 --bind 127.0.0.1 --directory "$HOME/isla-mocks" >/dev/null 2>&1 &
   server=$!
   for _ in $(seq 50); do
     if up; then break; fi

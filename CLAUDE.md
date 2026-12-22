@@ -2,8 +2,8 @@
 
 A Dynamic Island style shell for Hyprland, written in Quickshell QML: one pill
 at the top center that is the bar, the app launcher, notifications, Spotify,
-WhatsApp, Slack, Discord, Telegram and a file manager (Isla Files). Private flake, consumed by the
-`host-config` NixOS config as its optional `isla` input.
+WhatsApp, Slack, Discord, Telegram and a file manager (Isla Files). An open source (MIT) flake: a Home Manager and NixOS module, and islaOS,
+the installable image built on it.
 
 Read `INDEX.md` first: the map of every source file, one line each.
 
@@ -125,9 +125,9 @@ which comes from Isla's binary cache (`docs/qt.md`). If `nix build
 --dry-run` lists `qtwebengine-*.drv` as to be built, the cache is missing
 or the pin moved: that is a Chromium build, never start it by accident.
 
-To try uncommitted changes in the real session, the user runs
-`switch --isla-local` in host-config, which builds against the
-`~/Projects/setup/isla/core` checkout.
+To try uncommitted changes in the real session, point the consuming
+flake's `isla` input at the local checkout (`--override-input isla
+path:<checkout>`) and rebuild.
 
 ## Areas and CI
 

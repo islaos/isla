@@ -3,7 +3,7 @@
 # shellcheck shell=bash disable=SC2034
 
 TOOLS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-MOCK_DIR=${SPOTIFY_MOCK_DIR:-~/isla-mocks/spotify-final}
+MOCK_DIR=${SPOTIFY_MOCK_DIR:-$HOME/isla-mocks/spotify-final}
 OUT_DIR=${SPOTIFY_COMPARE_DIR:-/tmp/spotify-compare}
 SETTLE_MS=${SETTLE_MS:-1200}
 SANDBOX_CMD=${ISLA_SANDBOX_CMD:-isla-sandbox}

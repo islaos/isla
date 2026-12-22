@@ -15,7 +15,7 @@ import json
 import pathlib
 import re
 
-MOCK = pathlib.Path("~/isla-mocks/calendar-final")
+MOCK = pathlib.Path.home() / "isla-mocks/calendar-final"
 DEFAULT_CROP = (560, 0, 1440, 810)
 BOX = r"\{\s*x:\s*(\d+),\s*y:\s*(\d+),\s*w:\s*(\d+),\s*h:\s*(\d+)\s*\}"
 

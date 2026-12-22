@@ -21,9 +21,9 @@ in Dark, the shell's own tokens, fonts and springs.
 - Today's Isla, the truth of what exists: the shell in this worktree,
   `shell/` (layout in `AGENTS.md`, table "Layout"). `shell/ui/` has the
   shared widgets (CircleButton, Reveal, Spring, Glyph...).
-- Screenshots of the real Isla: `~/src/isla/core/screenshots/`.
+- Screenshots of the real Isla: `screenshots/` at the repo root.
 - Older HTML mocks, many already approved designs (`*-final` folders, with
-  SPEC.md): `~/src/isla/mocks/` (home-hub, os-shell,
+  SPEC.md): `../mocks/` beside the checkout (home-hub, os-shell,
   light-final, calendar-final, slack-final, spotify-final, whatsapp, files,
   files-drive, gestures-final, identity-final, icons). Use them as input;
   where a mock and the shell disagree, the shell is what ships today and

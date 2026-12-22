@@ -16,7 +16,7 @@ set -euo pipefail
 
 scene=${1:?usage: trace-mock.sh SCENE [OUT]}
 out=${2:-/tmp/gestures-compare/traces/mock-$scene.jsonl}
-mock=~/isla-mocks/gestures-final
+mock=$HOME/isla-mocks/gestures-final
 port=${MOCK_PORT:-8823}
 tail_ms=${TRACE_TAIL:-2500}
 export AGENT_BROWSER_SESSION=${AGENT_BROWSER_SESSION:-gestures-verify-trace}

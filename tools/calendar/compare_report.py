@@ -67,7 +67,7 @@ def build(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--shell", default="/tmp/calendar-compare/shell")
-    p.add_argument("--mock", default="~/isla-mocks/calendar-final")
+    p.add_argument("--mock", default=str(pathlib.Path.home() / "isla-mocks/calendar-final"))
     p.add_argument("--verdicts", default=str(HERE / "verdicts.tsv"))
     p.add_argument("--out", default="/tmp/calendar-compare")
     p.add_argument("ids", nargs="*")

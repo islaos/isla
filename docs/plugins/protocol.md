@@ -58,6 +58,7 @@ Giving up: the shell stops the helper for good and shows the reason:
   dropped.
 - An exit restarts it after 1, 2, 4, 8 and 16 seconds, then the shell gives
   up. A minute of running clears the count.
-- stdin closes when the plugin is disabled or the shell ends: exit then. The
-  process group is killed in any case.
+- When the plugin is disabled or the shell ends, the process group is killed
+  at once (SIGKILL), with no time to shut down: save state as you go. A helper
+  that sees stdin close should exit.
 - Flush after each line.

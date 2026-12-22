@@ -52,7 +52,9 @@ need a shell restart (not tested).
 A plugin is code you choose to run. Its QML lives in the shell's process with
 your rights: it can read your files, start processes, reach the network, and
 import any QML module, including Isla's internals if it ignores `check`. Its
-helper is an ordinary program. `permissions` are declarations shown to you, not
+helper is an ordinary program. Enabling is by id, so it also covers whatever is
+later found under that id: an updated Nix plugin, or a folder you replace by
+hand (`install` switches the id off first). `permissions` are declarations shown to you, not
 enforced. `check` lints imports to keep plugins on the public API; it protects
 compatibility, not you.
 

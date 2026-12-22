@@ -369,14 +369,21 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # A switch resets gtk-theme (the host's GTK module, in dconfSettings):
-    # re-apply Isla's palette after it, a no-op when the island is not
-    # running.
-    home.activation.islaPaletteReapply = lib.mkIf cfg.palette.enable (
-      lib.hm.dag.entryAfter [ "dconfSettings" ] ''
-        run ${paletteReapply}
-      ''
-    );
+    home.activation = {
+      # A switch resets gtk-theme (the host's GTK module, in dconfSettings):
+      # re-apply Isla's palette after it, a no-op when the island is not
+      # running.
+      islaPaletteReapply = lib.mkIf cfg.palette.enable (
+        lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+          run ${paletteReapply}
+        ''
+      );
+      # A switch may change a plugin's store path with plugins.json
+      # untouched: rewrite it so a running island lists them again.
+      islaPluginRescan = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run env XDG_STATE_HOME=${lib.escapeShellArg config.xdg.stateHome} ${lib.getExe islaPlugin} rescan || true
+      '';
+    };
 
     home.packages = [
       islaSandbox

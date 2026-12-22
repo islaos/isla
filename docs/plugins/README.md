@@ -16,7 +16,8 @@ isla-plugin install ./my-plugin  # copied in, still off
 isla-plugin enable my-plugin     # now it runs
 ```
 
-The new glance is in the island's carousel and hub. Edit your source folder,
+The new glance is in the hub; to have it in the island's carousel too, add it to
+the pill in edit mode. Edit your source folder,
 then `isla-plugin remove my-plugin`, install and enable again. The shell keeps
 compiled QML, so restart it after changing a file it has already loaded.
 
@@ -112,6 +113,7 @@ isla-plugin install <folder | git URL>
 isla-plugin enable <id>
 isla-plugin disable <id>
 isla-plugin remove <id>
+isla-plugin rescan                 # tell a running shell to list them again
 ```
 
 Git URLs start with `https://`, `ssh://`, `git@` or `file://`; the plugin is at

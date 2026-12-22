@@ -6,7 +6,7 @@
 # Stock Arch Qt and QtWebEngine are used: no vsync patch (docs/distro/arch.md).
 pkgbase=isla
 pkgname=(isla-quickshell isla)
-pkgver=0.1.0
+pkgver=0.9.0
 pkgrel=1
 _qs=0.3.2
 arch=(x86_64)

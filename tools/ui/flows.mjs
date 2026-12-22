@@ -1,6 +1,7 @@
 // Functional micro-interaction flows: real keys and pointer through the sandbox, state read back through the dev IPC.
 import { existsSync, writeFileSync } from "node:fs";
 import { until, sleep } from "./lib/run.mjs";
+import { pluginFlow } from "./flows/plugins.mjs";
 
 const SCREEN = "DP-2";
 const PILL = [1280, 16]; // layout coordinates of the resting pill
@@ -110,4 +111,5 @@ export const FLOWS = [
       await sleep(600);
       expect(count() <= 1, `the final Clear all left ${count()} notification rows`);
     } },
+  pluginFlow,
 ];

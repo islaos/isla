@@ -28,6 +28,7 @@ GlyphsBase {
     readonly property string performance: String.fromCodePoint(0xF04C5)
     readonly property string coffee: String.fromCodePoint(0xF0176)
     readonly property string gamepad: String.fromCodePoint(0xF0297)
+    readonly property string puzzle: String.fromCodePoint(0xF0431)
     readonly property string lock: String.fromCodePoint(0xF033E)
     readonly property string logout: String.fromCodePoint(0xF0343)
     readonly property string star: String.fromCodePoint(0xF04CE)

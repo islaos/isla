@@ -16,6 +16,8 @@ in
   # Gmail over IMAP and SMTP through GNOME Online Accounts, for
   # shell/apps/mail.
   isla-mail = pkgs.callPackage ../packages/isla-mail { };
+  # Plugins: the CLI and the guard their helpers run under, docs/plugins.
+  isla-plugin = pkgs.callPackage ../packages/isla-plugin { };
   # The BlueZ pairing agent and the System glance's sampler, for
   # shell/services/core/IslaSystem.qml.
   isla-system = pkgs.callPackage ../packages/isla-system { };

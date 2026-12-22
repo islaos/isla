@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Isla plugin manifest (plugin.json), apiVersion 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "apiVersion"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
+    "apiVersion": { "const": 1 },
+    "description": { "type": "string", "maxLength": 300 },
+    "author": { "type": "string", "maxLength": 300 },
+    "license": { "type": "string", "maxLength": 300 },
+    "permissions": { "type": "array", "items": { "type": "string", "maxLength": 80 } },
+    "helper": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "contributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "glances": { "$ref": "#/$defs/components" },
+        "launcher": { "$ref": "#/$defs/components" },
+        "ipc": { "$ref": "#/$defs/components" },
+        "settings": { "type": "array", "items": { "$ref": "#/$defs/setting" } }
+      }
+    }
+  },
+  "$defs": {
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "file": { "type": "string", "pattern": "^([^/]+/)*[A-Z][A-Za-z0-9]*\\.qml$" }
+        }
+      }
+    },
+    "setting": {
+      "type": "object",
+      "required": ["key", "type", "label", "default"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]{0,39}$" },
+        "type": { "enum": ["boolean", "string", "number", "choice"] },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "default": {},
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number" },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": { "value": { "type": "string" }, "label": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

@@ -35,6 +35,7 @@ export const IPC_EXCLUSIONS = {
     "isla-switcher commit": "Alt's release, the switcher's own step",
     "isla-switcher cancel": "Esc, the switcher's own step",
     "isla-power get": "a query",
+    "isla-plugins run": "runs a command a plugin adds, which differ per plugin",
     "isla-theme reapply": "the palette writer's own retry",
     "isla-wallpaper reply": "a helper of the handler",
     "isla-wallpaper unknown": "a helper of the handler"

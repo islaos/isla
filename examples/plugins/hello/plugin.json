@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../docs/plugins/plugin.schema.json",
+  "id": "hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A greeting in the pill and the launcher.",
+  "author": "Isla",
+  "license": "MIT",
+  "permissions": ["Runs a python3 helper"],
+  "helper": ["python3", "helper.py"],
+  "contributes": {
+    "glances": [{ "id": "greeting", "file": "Glance.qml" }],
+    "launcher": [{ "id": "greet", "file": "Source.qml" }],
+    "ipc": [{ "id": "greet", "file": "Greet.qml" }, { "id": "last", "file": "Last.qml" }],
+    "settings": [
+      { "key": "greeting", "type": "string", "label": "Greeting", "description": "The word before the name", "default": "Hello" },
+      { "key": "loud", "type": "boolean", "label": "Loud", "description": "In capitals", "default": false },
+      { "key": "misbehave", "type": "choice", "label": "Misbehave", "description": "Makes the helper fail, to see that Isla does not", "default": "no",
+        "choices": [{ "value": "no", "label": "No" }, { "value": "crash", "label": "Crash" }, { "value": "flood", "label": "Flood" }] }
+    ]
+  }
+}

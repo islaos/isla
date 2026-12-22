@@ -226,6 +226,8 @@ let
   # the polkit agent with polkit.enable ("Polkit"), and the System glance's
   # sampler, which runs only while the glance shows.
   islaSystem = pkgs.callPackage ../packages/isla-system { };
+  # The plugins' CLI, which the island runs to list them and their helpers.
+  islaPlugin = islaPackages.isla-plugin;
   # Isla's C++ QML modules outside Quickshell (Isla.Graph, the System
   # glance's graphs), on the shell's QML import path (packages/isla-native
   # says why they are not built into Quickshell).
@@ -273,6 +275,15 @@ in
 
   options.modules.isla = {
     enable = lib.mkEnableOption "Isla, the island shell for Hyprland";
+    plugins = lib.mkOption {
+      type = lib.types.attrsOf lib.types.path;
+      default = { };
+      example = lib.literalExpression "{ hello = ./plugins/hello; }";
+      description = ''
+        Plugins to install, each folder under its id (docs/plugins). They
+        are listed like any other and run only once enabled.
+      '';
+    };
     iconStyle = lib.mkOption {
       type = lib.types.enum [
         "tile"
@@ -358,20 +369,28 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # A switch resets gtk-theme (the host's GTK module, in dconfSettings):
-    # re-apply Isla's palette after it, a no-op when the island is not
-    # running.
-    home.activation.islaPaletteReapply = lib.mkIf cfg.palette.enable (
-      lib.hm.dag.entryAfter [ "dconfSettings" ] ''
-        run ${paletteReapply}
-      ''
-    );
+    home.activation = {
+      # A switch resets gtk-theme (the host's GTK module, in dconfSettings):
+      # re-apply Isla's palette after it, a no-op when the island is not
+      # running.
+      islaPaletteReapply = lib.mkIf cfg.palette.enable (
+        lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+          run ${paletteReapply}
+        ''
+      );
+      # A switch may change a plugin's store path with plugins.json
+      # untouched: rewrite it so a running island lists them again.
+      islaPluginRescan = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run env XDG_STATE_HOME=${lib.escapeShellArg config.xdg.stateHome} ${lib.getExe islaPlugin} rescan || true
+      '';
+    };
 
     home.packages = [
       islaSandbox
       islaOpen
       islaDemo
       islaRestart
+      islaPlugin
     ]
     # The GTK 3 themes the palette writer switches between.
     ++ lib.optional cfg.palette.enable pkgs.adw-gtk3
@@ -610,6 +629,7 @@ in
             islaCalendar
             islaMail
             islaSystem
+            islaPlugin
             pkgs.cliphist
             pkgs.wl-clipboard
             pkgs.libqalculate
@@ -688,6 +708,11 @@ in
     # file, not the service's environment, so a commit that leaves the
     # QML alone never restarts the island.
     xdg.dataFile."isla/rev".text = "${self.shortRev or self.dirtyShortRev or "unknown"}\n";
+
+    # Declared plugins, read only; the user's folder wins on the same id.
+    xdg.dataFile."isla/plugins" = lib.mkIf (cfg.plugins != { }) {
+      source = pkgs.linkFarm "isla-plugins" cfg.plugins;
+    };
 
     # Spotify Connect device the island's Spotify view plays on, so music
     # does not depend on the official app being open. Logs in once with

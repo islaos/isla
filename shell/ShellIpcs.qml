@@ -9,6 +9,7 @@ import qs.capture
 import qs.glances.notes
 import qs.glances.system
 import qs.services.guide
+import qs.services.plugins
 import qs.notifications
 import qs.polkit
 import qs.services.annotate
@@ -76,6 +77,9 @@ Scope {
 
     // The Features map's IPC target.
     GuideIpc {}
+
+    // `isla-plugins`: plugin commands and state.
+    PluginIpc {}
 
     // The polkit dialog's IPC target.
     PolkitIpc {}

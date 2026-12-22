@@ -3,6 +3,7 @@ import QtQuick
 import qs.control
 import qs.services.desktop
 import qs.services.guide
+import qs.services.plugins.registry
 import qs.services.recorder
 import qs.services.state
 import "../../services/guide/features.js" as Registry
@@ -110,6 +111,7 @@ QtObject {
                     score: score - 5
                 });
         }
-        return found;
+        // The plugins' sources are ranked with the rest.
+        return found.concat(PluginRegistry.search(query, () => IslaState.closeLauncher()));
     }
 }

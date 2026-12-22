@@ -6,6 +6,8 @@ Scope {
     id: core
 
     required property string binary
+    // The whole command, when the binary takes arguments.
+    property var argv: []
     // The helper's name in log lines.
     property string name: "isla-files"
 

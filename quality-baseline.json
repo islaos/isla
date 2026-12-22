@@ -516,7 +516,7 @@
     "shell/services/power/Session.qml": 103,
     "shell/services/power/parts/SessionLock.qml": 106,
     "shell/services/privacy/VideoUses.qml": 110,
-    "shell/services/recorder/Recorder.qml": 117,
+    "shell/services/recorder/Recorder.qml": 111,
     "shell/services/sampler/Sampler.qml": 120,
     "shell/services/state/Theme.qml": 102,
     "shell/services/state/base/IslaStateSettings.qml": 101,

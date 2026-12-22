@@ -26,14 +26,14 @@ TempRow {
 
     function title() {
         if (busy)
-            return "Another screen tool is running";
+            return qsTr("Another screen tool is running");
         if (failed)
-            return picked ? "Could not pick a color" : "Could not read text";
+            return picked ? qsTr("Could not pick a color") : qsTr("Could not read text");
         if (picked)
             return note.hex;
         if (empty)
-            return "No text found";
-        return (note.lines === 1 ? "1 line" : note.lines + " lines") + " copied";
+            return qsTr("No text found");
+        return qsTr("%n line(s) copied", "", note.lines);
     }
 
     Row {
@@ -74,7 +74,7 @@ TempRow {
             visible: !row.failed && !row.empty && !row.busy
             size: 12
             color: Theme.inkDim
-            text: row.picked ? "copied, also rgb and hsl" : "por, eng"
+            text: row.picked ? qsTr("copied, also rgb and hsl") : "por, eng" // i18n: not text
         }
 
         Item {

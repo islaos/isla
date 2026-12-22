@@ -40,14 +40,8 @@ Singleton {
     // which the keys record with; a choice in the launcher keeps it.
     readonly property var audios: ["none", "mic", "system", "both"]
     readonly property string audio: audios.includes(IslaState.saved.recordAudio) ? IslaState.saved.recordAudio : "system"
-    readonly property var audioWords: ({
-            none: "",
-            mic: ", with mic",
-            system: ", with system audio",
-            both: ", with system audio and mic"
-        })
     // "DP-2, with system audio", "Region on DP-2, with mic".
-    readonly property string line: info ? State.line(info, audioWords) : ""
+    readonly property string line: info ? State.line(info) : ""
 
     function attach() {
         cmd.run("bash \"$1\" status", [script], (code, out) => {

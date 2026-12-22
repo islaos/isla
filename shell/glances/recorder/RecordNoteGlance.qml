@@ -11,8 +11,8 @@ import qs.services.state
 // elsewhere on a saved one opens the same two as quick actions, on a
 // failure it dismisses it.
 GlanceDef {
-    name: "recordnote"
-    label: "Screen recorder"
+    name: "recordnote" // i18n: not text
+    label: qsTr("Screen recorder")
     glyph: Theme.glyph.recordCircle
     bubbleable: false
     hideable: false
@@ -30,7 +30,7 @@ GlanceDef {
         return {
             glyph: Theme.glyph.recordCircle,
             text: "",
-            bold: file(entry) !== "" ? (entry.data.early ? "Recording stopped early" : "Recording saved") : label
+            bold: file(entry) !== "" ? (entry.data.early ? qsTr("Recording stopped early") : qsTr("Recording saved")) : label
         };
     }
 
@@ -40,12 +40,12 @@ GlanceDef {
             return [];
         return [
             {
-                label: "Show in Files",
+                label: qsTr("Show in Files"),
                 glyph: Theme.glyph.folder,
                 run: () => Files.show("items", [f])
             },
             {
-                label: "Copy path",
+                label: qsTr("Copy path"),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(f)
             }

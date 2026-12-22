@@ -1,6 +1,7 @@
 // The screen recorder glance: live only while a recording runs, the dot, elapsed time, what it records and Stop in the pill, the dot and time in a bubble and on the hub.
 import QtQuick
 import qs.glances.kit
+import "../../services/i18n/emphasis.js" as Emphasis
 import qs.services.recorder
 import qs.services.state
 
@@ -9,8 +10,8 @@ import qs.services.state
 // mode never lists it. No card: a click on the row (not its stop button)
 // opens its quick actions, whose one row stops and saves.
 GlanceDef {
-    name: "recorder"
-    label: "Screen recorder"
+    name: "recorder" // i18n: not text
+    label: qsTr("Screen recorder")
     glyph: Theme.glyph.recordCircle
     available: Recorder.recording
     liveRank: Recorder.recording ? 25 : 0
@@ -22,11 +23,9 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return {
-            glyph: Theme.glyph.recordCircle,
-            text: "Recording ",
-            bold: Recorder.line
-        };
+        return Object.assign({
+            glyph: Theme.glyph.recordCircle
+        }, Emphasis.split(qsTr("Recording *%1*"), [Recorder.line]));
     }
 
     function actions(entry) {
@@ -34,7 +33,7 @@ GlanceDef {
             return [];
         return [
             {
-                label: "Stop and save",
+                label: qsTr("Stop and save"),
                 glyph: Theme.glyph.stop,
                 run: () => Recorder.stop()
             }

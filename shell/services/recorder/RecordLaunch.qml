@@ -23,7 +23,7 @@ QtObject {
                 if (code === 0 && parts[0])
                     launch(parts[0], parts[1] || "", audio);
                 else
-                    rec.fail(code === 10 ? "" : "Could not select a region");
+                    rec.fail(code === 10 ? "" : State.NO_REGION);
             });
             return;
         }
@@ -33,7 +33,7 @@ QtObject {
             if (name)
                 launch(name, name, audio);
             else
-                rec.fail("No monitor to record");
+                rec.fail(State.NO_MONITOR);
         });
     }
 
@@ -49,7 +49,7 @@ QtObject {
                 rec.phase = "idle";
                 rec.attach();
             } else {
-                rec.fail(s && s.error ? Names.safe(s.error, "Could not start recording") : "Could not start recording");
+                rec.fail(s && s.error ? Names.safe(s.error, State.NOT_STARTED) : State.NOT_STARTED);
             }
         });
     }

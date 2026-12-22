@@ -800,6 +800,14 @@
     </message>
 </context>
 <context>
+    <name>FlashForm</name>
+    <message>
+        <source>asks for attention</source>
+        <extracomment>After the name of the window that wants attention.</extracomment>
+        <translation>pede atenção</translation>
+    </message>
+</context>
+<context>
     <name>FrontPage</name>
     <message>
         <source>Control center</source>
@@ -1031,6 +1039,38 @@
     <message>
         <source>Dismiss</source>
         <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
+    <name>HomeGlance</name>
+    <message>
+        <source>Home</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Home, </source>
+        <extracomment>Before the time, which shows in bold.</extracomment>
+        <translation>Início, </translation>
+    </message>
+    <message>
+        <source>Edit glances</source>
+        <translation>Editar glances</translation>
+    </message>
+    <message>
+        <source>Do not disturb</source>
+        <translation>Não perturbe</translation>
+    </message>
+    <message>
+        <source>Pin expanded pill</source>
+        <translation>Fixar a pílula expandida</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Island settings</source>
+        <translation>Ajustes da ilha</translation>
     </message>
 </context>
 <context>
@@ -1500,6 +1540,24 @@
     </message>
 </context>
 <context>
+    <name>LyricsCard</name>
+    <message>
+        <source>%1, synced lyrics</source>
+        <translation>%1, letra sincronizada</translation>
+    </message>
+    <message>
+        <source>synced lyrics</source>
+        <translation>letra sincronizada</translation>
+    </message>
+</context>
+<context>
+    <name>LyricsGlance</name>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letras</translation>
+    </message>
+</context>
+<context>
     <name>MailPage</name>
     <message>
         <source>Notifications</source>
@@ -1534,6 +1592,52 @@
     <message>
         <source>Mark all as read</source>
         <translation>Marcar tudo como lido</translation>
+    </message>
+</context>
+<context>
+    <name>MediaBox</name>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+</context>
+<context>
+    <name>MediaGlance</name>
+    <message>
+        <source>Media</source>
+        <translation>Mídia</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Tocar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+    <message>
+        <source>Liked</source>
+        <translation>Curtida</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>Curtir</translation>
     </message>
 </context>
 <context>
@@ -1865,6 +1969,37 @@
     <message>
         <source>Undo</source>
         <translation>Desfazer</translation>
+    </message>
+</context>
+<context>
+    <name>NowPlayingCard</name>
+    <message>
+        <source>%1, paused</source>
+        <translation>%1, pausada</translation>
+    </message>
+    <message>
+        <source>Now playing</source>
+        <translation>Tocando agora</translation>
+    </message>
+    <message>
+        <source>Up next: %1</source>
+        <translation>A seguir: %1</translation>
+    </message>
+    <message>
+        <source>Shuffle</source>
+        <translation>Aleatório</translation>
+    </message>
+    <message>
+        <source>Repeat</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Liked</source>
+        <translation>Curtida</translation>
+    </message>
+    <message>
+        <source>Like</source>
+        <translation>Curtir</translation>
     </message>
 </context>
 <context>

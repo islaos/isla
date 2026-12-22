@@ -20,7 +20,7 @@ Item {
 
     readonly property var modules: {
         const shown = IslaState.expandWith.filter(m => form.has(m));
-        return shown.length > 0 ? shown : ["clock"];
+        return shown.length > 0 ? shown : ["clock"]; // i18n: not text
     }
 
     implicitWidth: content.implicitWidth

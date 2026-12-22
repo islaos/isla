@@ -59,7 +59,8 @@ Row {
             }
 
             AlertText {
-                text: "asks for attention"
+                //: After the name of the window that wants attention.
+                text: qsTr("asks for attention")
             }
         }
     }

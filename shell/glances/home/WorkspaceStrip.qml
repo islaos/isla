@@ -70,7 +70,7 @@ Item {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + slot.modelData.id + '" })')
+                    onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + slot.modelData.id + '" })') // i18n: not text
                 }
             }
         }

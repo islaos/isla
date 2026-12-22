@@ -8,8 +8,8 @@ import qs.services.system
 // knows once Spotify polls, which the Media row, these rows and the
 // cards hold while on screen). Its quick actions are the bubble ones.
 GlanceDef {
-    name: "lyrics"
-    label: "Lyrics"
+    name: "lyrics" // i18n: not text
+    label: qsTr("Lyrics")
     glyph: Theme.glyph.formatQuoteOpen
     available: Media.lyricsAvailable
     row: Component {

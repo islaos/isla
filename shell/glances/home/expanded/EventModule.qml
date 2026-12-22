@@ -17,7 +17,7 @@ Row {
         text: String.fromCodePoint(0xF00F6)
     }
     ModuleLabel {
-        text: eventRow.next ? Qt.formatTime(eventRow.next.start, "HH:mm") : ""
+        text: eventRow.next ? Qt.formatTime(eventRow.next.start, "HH:mm") : "" // i18n: not text
         bold: true
         color: Theme.accent
         font.features: { "tnum": 1 }

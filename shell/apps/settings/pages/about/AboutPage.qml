@@ -9,6 +9,7 @@ import qs.control.display
 import qs.control.parts
 import qs.control.states
 import qs.services.clipboard
+import qs.services.i18n
 import qs.services.state
 import "about.js" as About
 
@@ -18,17 +19,19 @@ import "about.js" as About
 ControlPage {
     id: page
 
-    property var rows: []
+    // What facts.sh found, null until it answers.
+    property var found: null
+    readonly property var rows: found ? About.rows(found, Date.now(), d => I18n.locale.toString(d, I18n.locale.dateFormat(Locale.ShortFormat))) : []
     property bool failed: false
 
     // The versions as text, one "Title: line" each, for a bug report.
     function asText() {
-        return rows.map(r => r.title + ": " + r.sub).join("\n");
+        return rows.map(r => r.title + ": " + r.sub).join("\n"); // i18n: not text
     }
 
     function reload() {
         failed = false;
-        rows = [];
+        found = null;
         facts.running = true;
     }
 
@@ -42,7 +45,7 @@ ControlPage {
         onExited: code => page.failed = code !== 0
         stdout: StdioCollector {
             onStreamFinished: if (text.trim() !== "")
-                page.rows = About.rows(About.read(text), Date.now(), d => Qt.formatDate(d, Qt.locale().dateFormat(Locale.ShortFormat)))
+                page.found = About.read(text)
             else
                 page.failed = true
         }
@@ -60,7 +63,7 @@ ControlPage {
                 x: 12
                 height: 32
                 verticalAlignment: Text.AlignVCenter
-                text: "Versions"
+                text: qsTr("Versions")
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(12)
                 font.weight: Font.Bold
@@ -74,8 +77,8 @@ ControlPage {
                 visible: page.rows.length > 0
                 small: true
                 glyph: Theme.glyph.copy
-                text: "Copy all"
-                onClicked: Clipboard.copyText(page.asText(), () => page.view.toast("Versions copied"))
+                text: qsTr("Copy all")
+                onClicked: Clipboard.copyText(page.asText(), () => page.view.toast(qsTr("Versions copied")))
             }
         }
 
@@ -83,13 +86,13 @@ ControlPage {
             x: 12
             width: parent.width - 24
             visible: page.rows.length === 0 && !page.failed
-            label: "Reading the versions"
+            label: qsTr("Reading the versions")
         }
 
         RetryLine {
             x: 12
             width: parent.width - 24
-            text: page.failed && page.rows.length === 0 ? "The versions did not load. Check the shell's log, then retry." : ""
+            text: page.failed && page.rows.length === 0 ? qsTr("The versions did not load. Check the shell's log, then retry.") : ""
             onRetried: page.reload()
         }
 

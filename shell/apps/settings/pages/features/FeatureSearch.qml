@@ -35,13 +35,7 @@ Item {
         radius: 20
         color: Theme.input
 
-        Rectangle {
-            anchors.fill: parent
-            anchors.margins: -2
-            radius: 22
-            color: "transparent"
-            border.width: 2
-            border.color: Theme.accent
+        TypingRing {
             visible: input.activeFocus
         }
 
@@ -78,7 +72,7 @@ Item {
             }
 
             Accessible.role: Accessible.EditableText
-            Accessible.name: "Search features"
+            Accessible.name: qsTr("Search features")
             Keys.onEscapePressed: {
                 if (input.text === "")
                     field.escaped();
@@ -92,7 +86,7 @@ Item {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: input.text === ""
-                text: "Search features"
+                text: qsTr("Search features")
                 font: input.font
                 color: Theme.inkFaint
                 renderType: Theme.textRendering
@@ -105,7 +99,7 @@ Item {
             x: parent.width - width - 10
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text !== ""
-            key: "Esc"
+            key: "Esc" // i18n: not text
         }
 
         Ring {

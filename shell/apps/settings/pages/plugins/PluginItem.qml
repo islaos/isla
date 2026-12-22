@@ -7,6 +7,7 @@ import qs.control.parts
 import qs.services.plugins
 import qs.services.state
 import qs.settings
+import "../../../../services/i18n/fill.js" as Sentence
 
 Group {
     id: item
@@ -23,9 +24,18 @@ Group {
     }
 
     function about() {
-        const by = entry.author ? " by " + entry.author : "";
-        const from = entry.source === "nix" ? ", from Nix" : "";
-        return [entry.version + by + from, entry.description].filter(t => t).join(". ");
+        const by = entry.author ? Sentence.fill(qsTr("%1 by %2"), [entry.version, entry.author]) : entry.version;
+        const from = entry.source === "nix" ? qsTr("%1, from Nix").arg(by) : by;
+        return [from, entry.description].filter(t => t).join(". ");
+    }
+
+    // Isla's own reasons in the chosen language; the rest comes as it is.
+    function reason(text) {
+        if (text === "the helper keeps exiting") // i18n: not text
+            return qsTr("the helper keeps exiting"); // i18n: not text
+        if (text === "the helper did not say ready within 3 s") // i18n: not text
+            return qsTr("the helper did not say ready within 3 s"); // i18n: not text
+        return text;
     }
 
     delay: 120
@@ -35,7 +45,7 @@ Group {
 
         glyph: Theme.glyph.puzzle
         title: item.entry?.name ?? ""
-        sub: !item.entry ? "" : item.failure !== "" ? "Failed: " + item.failure : item.about()
+        sub: !item.entry ? "" : item.failure !== "" ? qsTr("Failed: %1").arg(item.reason(item.failure)) : item.about()
         subColor: item.failure !== "" ? Theme.danger : Theme.inkDim
         checked: item.entry?.enabled ?? false
         // A broken one can still be turned off.
@@ -50,7 +60,7 @@ Group {
     }
 
     Hint {
-        text: !item.entry ? "" : "Permissions: " + (item.entry.permissions.join(", ") || "none declared")
+        text: !item.entry ? "" : qsTr("Permissions: %1").arg(item.entry.permissions.join(", ") || qsTr("none declared"))
     }
 
     Repeater {

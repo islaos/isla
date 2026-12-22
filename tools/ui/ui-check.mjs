@@ -16,6 +16,7 @@ import { checkGolden, distance, readJson, writeJson } from "./lib/golden.mjs";
 import { STATES, WINDOW, reset, specProblems } from "./states.mjs";
 import { FLOWS, installBinds } from "./flows.mjs";
 import { I18N_FAKE_STATES, I18N_FLOWS, I18N_STATES } from "./i18n.mjs";
+import { SETTINGS_STATES } from "./i18n-settings.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GOLDENS = join(HERE, "goldens");
@@ -30,6 +31,7 @@ async function runState(sb, state, o) {
   await sleep(state.settle ?? 1800);
   const shot = join(o.out, `${state.name}.png`);
   sb.shot(shot, WINDOW);
+  await state.teardown?.({ sb });
   const golden = join(GOLDENS, "shell", `${state.name}.png`);
   const g = checkGolden({ name: state.name, shot, golden, diffDir: o.out, maxPercent: MAX_PERCENT, update: o.update });
   const problems = specProblems(sb, state).map((p) => `spec: ${p}`);
@@ -81,7 +83,7 @@ async function main() {
   try {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
-    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES])) results.push(await runState(sb, s, o));
+    if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
     if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS])) results.push(await runFlow(sb, f));
     if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
   } finally {

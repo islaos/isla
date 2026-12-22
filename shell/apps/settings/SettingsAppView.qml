@@ -57,7 +57,7 @@ Activity {
         frame?.toast(text, actionLabel, act);
     }
 
-    name: "settingsApp"
+    name: "settingsApp" // i18n: not text
     priority: 95
     keyboard: true
     canKeepOpen: true
@@ -92,12 +92,12 @@ Activity {
 
     Shortcut {
         enabled: activity.shown
-        sequences: ["Ctrl+Tab", "Ctrl+PgDown"]
+        sequences: ["Ctrl+Tab", "Ctrl+PgDown"] // i18n: not text
         onActivated: activity.step(1)
     }
     Shortcut {
         enabled: activity.shown
-        sequences: ["Ctrl+Shift+Tab", "Ctrl+Backtab", "Ctrl+PgUp"]
+        sequences: ["Ctrl+Shift+Tab", "Ctrl+Backtab", "Ctrl+PgUp"] // i18n: not text
         onActivated: activity.step(-1)
     }
 

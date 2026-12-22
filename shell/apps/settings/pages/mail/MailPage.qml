@@ -51,13 +51,13 @@ ControlPage {
 
         InfoRow {
             glyph: Theme.glyph.mail
-            title: "Notifications"
-            sub: "Banners for new mail"
+            title: qsTr("Notifications")
+            sub: qsTr("Banners for new mail")
 
             Segmented {
                 id: mode
 
-                label: "Notifications"
+                label: qsTr("Notifications")
                 options: Rules.modes()
                 current: page.settings.mode
                 focused: page.view.keys.indexIn("mode") === 0
@@ -75,7 +75,7 @@ ControlPage {
         delay: 120
 
         Caption {
-            text: "Rules"
+            text: qsTr("Rules")
         }
 
         Repeater {
@@ -102,7 +102,7 @@ ControlPage {
                 y: 4
                 width: parent.width - 8
                 small: true
-                text: "Add rule"
+                text: qsTr("Add rule")
                 focused: page.view.keys.indexIn("add") === 0
                 onClicked: page.save(Rules.add(page.settings))
             }
@@ -110,7 +110,7 @@ ControlPage {
 
         Hint {
             topPadding: 12
-            text: "A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. From takes a name or an address; the search takes Gmail's own words (from:, subject:, has:attachment, label:)."
+            text: qsTr("A new message shows a banner when it matches any rule. Within a rule, every part you set must match; a rule with nothing set matches every message. From takes a name or an address; the search takes Gmail's own words (from:, subject:, has:attachment, label:).")
         }
     }
 

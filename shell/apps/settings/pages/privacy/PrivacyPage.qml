@@ -18,7 +18,7 @@ import qs.services.state
 ControlPage {
     id: page
 
-    readonly property bool persist: Quickshell.env("ISLA_CLIP_PERSIST") === "1"
+    readonly property bool persist: Quickshell.env("ISLA_CLIP_PERSIST") === "1" // i18n: not text
 
     sections: [view.keys.group("clip", 3, 1, i => [history, secrets, clear][i].press()), view.keys.group("dots", 1, 1, () => dots.flip())]
 
@@ -30,7 +30,7 @@ ControlPage {
     // page or closing the app wipes at once, so a clear is never dropped.
     function clearLater() {
         wipe.restart();
-        view.toast("Clipboard history cleared", "Undo", () => wipe.stop());
+        view.toast(qsTr("Clipboard history cleared"), qsTr("Undo"), () => wipe.stop());
     }
 
     Timer {
@@ -55,16 +55,16 @@ ControlPage {
             }
 
             glyph: Theme.glyph.clipboard
-            title: "Clipboard history"
-            sub: "cliphist, 200 items, in ~/.cache"
+            title: qsTr("Clipboard history")
+            sub: qsTr("cliphist, 200 items, in ~/.cache")
             checked: IslaState.saved.clipHistory
             focused: page.view.keys.indexIn("clip") === 0
             onToggled: value => page.set("clipHistory", value)
         }
 
         SwitchRow {
-            title: "Keep copies after the app closes"
-            sub: page.persist ? "wl-clip-persist, on in Nix (clipboardPersist)" : "Set clipboardPersist in Nix; applies after the next switch"
+            title: qsTr("Keep copies after the app closes")
+            sub: page.persist ? qsTr("wl-clip-persist, on in Nix (clipboardPersist)") : qsTr("Set clipboardPersist in Nix; applies after the next switch")
             checked: page.persist
             available: false
         }
@@ -76,8 +76,8 @@ ControlPage {
                 flip();
             }
 
-            title: "Skip password managers"
-            sub: "Copies marked secret are never stored"
+            title: qsTr("Skip password managers")
+            sub: qsTr("Copies marked secret are never stored")
             checked: IslaState.saved.clipSkipSecrets
             available: IslaState.saved.clipHistory
             focused: page.view.keys.indexIn("clip") === 1
@@ -85,15 +85,15 @@ ControlPage {
         }
 
         InfoRow {
-            title: "Clear history"
-            sub: "Pinned items too"
+            title: qsTr("Clear history")
+            sub: qsTr("Pinned items too")
 
             PillButton {
                 id: clear
 
                 small: true
                 danger: true
-                text: "Clear"
+                text: qsTr("Clear")
                 focused: page.view.keys.indexIn("clip") === 2
                 onClicked: page.clearLater()
             }
@@ -107,8 +107,8 @@ ControlPage {
         SwitchRow {
             id: dots
 
-            title: "Show in-use dots on the pill"
-            sub: "Microphone, camera and screen sharing"
+            title: qsTr("Show in-use dots on the pill")
+            sub: qsTr("Microphone, camera and screen sharing")
             checked: IslaState.saved.inUseDots
             focused: page.view.keys.indexIn("dots") === 0
             onToggled: value => page.set("inUseDots", value)

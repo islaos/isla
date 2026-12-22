@@ -17,54 +17,54 @@ SettingsCard {
         IslaState.setIslandPref(key, value);
     }
 
-    label: "Glances"
+    label: qsTr("Glances")
 
     SettingRow {
-        title: "Glances on monitors"
+        title: qsTr("Glances on monitors")
 
         Segmented {
-            label: "Glances on monitors"
-            options: [["monitor", "Each its own"], ["sync", "Synced"]]
+            label: qsTr("Glances on monitors")
+            options: [["monitor", qsTr("Each its own")], ["sync", qsTr("Synced")]]
             current: IslaState.sync
             onPicked: value => group.set("sync", value)
         }
     }
     SettingRow {
-        title: "Which glances show"
-        sub: "Order, and which ones show in the pill; holding the pill also edits"
+        title: qsTr("Which glances show")
+        sub: qsTr("Order, and which ones show in the pill; holding the pill also edits")
 
         Chip {
             interactive: true
             glyph: String.fromCodePoint(0xF03EB)
-            text: "Edit"
+            text: qsTr("Edit")
             onClicked: group.editRequested()
         }
     }
     SettingRow {
-        title: "Peek at the track on song change"
+        title: qsTr("Peek at the track on song change")
 
         Toggle {
-            label: "Peek at the track on song change"
+            label: qsTr("Peek at the track on song change")
             checked: IslaState.trackPeek
             onToggled: value => group.set("trackPeek", value)
         }
     }
     SettingRow {
-        title: "Spotify"
-        sub: "Show what plays, with its controls"
+        title: "Spotify" // i18n: not text
+        sub: qsTr("Show what plays, with its controls")
 
         Toggle {
-            label: "Spotify"
+            label: "Spotify" // i18n: not text
             checked: IslaState.spotifyEnabled
             onToggled: value => group.set("spotifyEnabled", value)
         }
     }
     SettingRow {
-        title: "Slack in Isla's look"
-        sub: "Messages arrive as Isla notifications"
+        title: qsTr("Slack in Isla's look")
+        sub: qsTr("Messages arrive as Isla notifications")
 
         Toggle {
-            label: "Slack in Isla's look"
+            label: qsTr("Slack in Isla's look")
             checked: IslaState.slackRestyle
             onToggled: value => group.set("slackRestyle", value)
         }

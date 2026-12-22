@@ -21,8 +21,8 @@ ListRow {
     compact: true
     glyph: Theme.glyph[entry.glyph] ?? ""
     glyphColor: Theme.inkDim
-    title: entry.name
-    sub: entry.line
+    title: Registry.text(entry.name)
+    sub: Registry.text(entry.line)
     hoverable: entry.opens !== false
     trailing: Component {
         Row {
@@ -40,7 +40,7 @@ ListRow {
                     id: mark
 
                     anchors.centerIn: parent
-                    text: "New"
+                    text: qsTr("New")
                     font.family: Theme.font
                     font.pixelSize: Theme.fs(11)
                     font.weight: Font.Bold
@@ -66,7 +66,7 @@ ListRow {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: row.caps.length === 0 && (row.entry.hint ?? "") !== ""
-                text: row.entry.hint ?? ""
+                text: Registry.text(row.entry.hint)
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(11)
                 color: Theme.inkFaint

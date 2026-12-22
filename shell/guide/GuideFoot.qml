@@ -15,14 +15,6 @@ Rectangle {
     readonly property var entry: Registry.byId(Guide.selected)
     readonly property var caps: entry ? Registry.keycaps(entry) : []
 
-    component Hint: Text {
-        anchors.verticalCenter: parent.verticalCenter
-        font.family: Theme.font
-        font.pixelSize: Theme.fs(12)
-        color: Theme.inkDim
-        renderType: Theme.textRendering
-    }
-
     height: 56
     radius: 22
     color: Theme.raised
@@ -45,7 +37,7 @@ Rectangle {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: foot.entry ? foot.entry.name : "Nothing to open"
+            text: foot.entry ? Registry.text(foot.entry.name) : "Nothing to open"
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -56,7 +48,7 @@ Rectangle {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            text: foot.entry ? foot.entry.line : "Try other words."
+            text: foot.entry ? Registry.text(foot.entry.line) : "Try other words."
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
@@ -65,57 +57,12 @@ Rectangle {
         }
     }
 
-    Row {
+    GuideFootKeys {
         id: trail
 
         x: foot.width - width - 16
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
-
-        Repeater {
-            model: foot.caps
-
-            delegate: Keycap {
-                required property string modelData
-
-                anchors.verticalCenter: parent.verticalCenter
-                key: modelData
-            }
-        }
-        Hint {
-            visible: foot.caps.length === 0 && (foot.entry?.hint ?? "") !== ""
-            text: foot.entry?.hint ?? ""
-        }
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: foot.caps.length > 0 || (foot.entry?.hint ?? "") !== ""
-            width: 13
-            height: 24
-            color: "transparent"
-
-            Rectangle {
-                anchors.centerIn: parent
-                width: 1
-                height: 24
-                color: Theme.line
-            }
-        }
-        Keycap {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: foot.entry !== null && foot.entry.opens !== false
-            key: "Enter"
-        }
-        Hint {
-            visible: foot.entry !== null && foot.entry.opens !== false
-            text: "opens"
-            rightPadding: 8
-        }
-        Keycap {
-            anchors.verticalCenter: parent.verticalCenter
-            key: "Esc"
-        }
-        Hint {
-            text: "closes"
-        }
+        entry: foot.entry
+        caps: foot.caps
     }
 }

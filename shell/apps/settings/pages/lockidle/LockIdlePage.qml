@@ -18,8 +18,8 @@ import qs.settings
 ControlPage {
     id: page
 
-    readonly property var lockOptions: withOwn([[300, "5 min"], [600, "10 min"], [1800, "30 min"], [0, "Never"]], IdleSettings.lockAfter)
-    readonly property var offOptions: withOwn([[60, "1 min"], [300, "5 min"], [0, "Never"]], IdleSettings.monitorsOffAfter)
+    readonly property var lockOptions: withOwn([[300, "5 min"], [600, "10 min"], [1800, "30 min"], [0, qsTr("Never")]], IdleSettings.lockAfter) // i18n: not text
+    readonly property var offOptions: withOwn([[60, "1 min"], [300, "5 min"], [0, qsTr("Never")]], IdleSettings.monitorsOffAfter) // i18n: not text
 
     sections: [view.keys.group("idle", 4, 1, i => page.press(i), (i, dir) => page.adjust(i, dir)), view.keys.group("lock", 1, 1, () => preview.press())]
 
@@ -27,7 +27,7 @@ ControlPage {
     function withOwn(options, value) {
         if (options.some(o => o[0] === value))
             return options;
-        const own = [value, Math.round(value / 60) + " min"];
+        const own = [value, qsTr("%1 min").arg(Math.round(value / 60))];
         return options.slice(0, -1).concat([own]).sort((a, b) => a[0] - b[0]).concat([options[options.length - 1]]);
     }
 
@@ -55,13 +55,13 @@ ControlPage {
         delay: 80
 
         InfoRow {
-            title: "Lock after"
-            sub: "With no input"
+            title: qsTr("Lock after")
+            sub: qsTr("With no input")
 
             Segmented {
                 id: lockAfter
 
-                label: "Lock after"
+                label: qsTr("Lock after")
                 options: page.lockOptions
                 current: IdleSettings.lockAfter
                 focused: page.view.keys.indexIn("idle") === 0
@@ -70,13 +70,13 @@ ControlPage {
         }
 
         InfoRow {
-            title: "Turn off monitors after"
-            sub: "With no input, locked or not"
+            title: qsTr("Turn off monitors after")
+            sub: qsTr("With no input, locked or not")
 
             Segmented {
                 id: monitorsOff
 
-                label: "Turn off monitors after"
+                label: qsTr("Turn off monitors after")
                 options: page.offOptions
                 current: IdleSettings.monitorsOffAfter
                 focused: page.view.keys.indexIn("idle") === 1
@@ -87,8 +87,8 @@ ControlPage {
         SwitchRow {
             id: beforeSleep
 
-            title: "Lock before sleep"
-            sub: IdleSettings.lockBeforeSleep ? "Suspend always locks first" : "The computer wakes up unlocked"
+            title: qsTr("Lock before sleep")
+            sub: IdleSettings.lockBeforeSleep ? qsTr("Suspend always locks first") : qsTr("The computer wakes up unlocked")
             checked: IdleSettings.lockBeforeSleep
             focused: page.view.keys.indexIn("idle") === 2
             onToggled: value => IdleSettings.set("lockBeforeSleep", value)
@@ -97,8 +97,8 @@ ControlPage {
         SwitchRow {
             id: apps
 
-            title: "Apps can keep the screen awake"
-            sub: IdleSettings.appsKeepAwake ? "Videos, calls and games that ask for it" : "Players and browsers no longer hold it; Keep awake and systemd inhibitors still do"
+            title: qsTr("Apps can keep the screen awake")
+            sub: IdleSettings.appsKeepAwake ? qsTr("Videos, calls and games that ask for it") : qsTr("Players and browsers no longer hold it; Keep awake and systemd inhibitors still do")
             checked: IdleSettings.appsKeepAwake
             focused: page.view.keys.indexIn("idle") === 3
             onToggled: value => IdleSettings.set("appsKeepAwake", value)
@@ -110,11 +110,11 @@ ControlPage {
         delay: 120
 
         Caption {
-            text: "Lock screen"
+            text: qsTr("Lock screen")
         }
 
         Hint {
-            text: "A fixed design: the clock, weather, media controls and the count of hidden notifications. Their content never shows while locked."
+            text: qsTr("A fixed design: the clock, weather, media controls and the count of hidden notifications. Their content never shows while locked.")
         }
 
         PillButton {
@@ -125,7 +125,7 @@ ControlPage {
             width: parent.width - 8
             small: true
             glyph: Theme.glyph.lock
-            text: "Preview the lock screen"
+            text: qsTr("Preview the lock screen")
             focused: page.view.keys.indexIn("lock") === 0
             onClicked: page.previewLock()
         }

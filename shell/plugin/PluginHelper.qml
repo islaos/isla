@@ -52,7 +52,7 @@ Scope {
         crashes++;
         const wait = Rules.backoff(crashes);
         if (wait < 0)
-            return giveUp("the helper keeps exiting");
+            return giveUp("the helper keeps exiting"); // i18n: not text
         retry.interval = wait * 1000;
         retry.start();
     }
@@ -81,13 +81,13 @@ Scope {
     CoreProcess {
         id: core
 
-        binary: Quickshell.env("ISLA_PLUGIN_BIN") || "isla-plugin"
+        binary: Quickshell.env("ISLA_PLUGIN_BIN") || "isla-plugin" // i18n: not text
         argv: [binary, "helper", helper.dir].concat(helper.argv)
         name: helper.name
         onEvent: event => helper.receive(event)
         onStopped: helper.exited()
         onFailedChanged: if (failed)
-            helper.giveUp("the helper did not say ready within 3 s")
+            helper.giveUp("the helper did not say ready within 3 s") // i18n: not text
     }
 
     Timer {

@@ -7,6 +7,7 @@ import qs.control.parts
 import qs.services.guide
 import qs.services.state
 import "../../../../services/guide/features.js" as Registry
+import "../../../../services/i18n/fill.js" as Sentence
 
 // review/features-guide, direction A: the search field, then a group per
 // area (Caption and 48 high rows), "New since you last looked" first
@@ -21,8 +22,8 @@ ControlPage {
     readonly property string query: search.query
     readonly property var fresh: Registry.all().filter(e => Guide.newIds.includes(e.id))
     readonly property var blocks: [{
-            id: "new",
-            title: "New since you last looked",
+            id: "new", // i18n: not text
+            title: qsTr("New since you last looked"),
             rows: fresh
         }].concat(Registry.areas().map(a => ({
                 id: a.id,
@@ -56,7 +57,7 @@ ControlPage {
         view.keys.forceActiveFocus();
     }
 
-    sections: [view.keys.group("find", 1, 1, () => search.focusInput())].concat(blocks.map(b => view.keys.group(b.id, lit(b).length, 1, i => page.open(lit(b)[i]))))
+    sections: [view.keys.group("find", 1, 1, () => search.focusInput())].concat(blocks.map(b => view.keys.group(b.id, lit(b).length, 1, i => page.open(lit(b)[i])))) // i18n: not text
 
     onShownChanged: {
         if (!shown)
@@ -69,7 +70,7 @@ ControlPage {
         id: search
 
         width: parent.width
-        count: page.query === "" ? page.total + " features" : page.shownCount + " of " + page.total
+        count: page.query === "" ? qsTr("%n feature(s)", "", page.total) : Sentence.fill(qsTr("%1 of %2"), [page.shownCount, page.total])
         focused: page.view.keys.indexIn("find") === 0
         onLeave: dir => {
             if (dir > 0)

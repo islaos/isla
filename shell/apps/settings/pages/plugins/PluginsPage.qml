@@ -25,7 +25,7 @@ ControlPage {
         Hint {
             topPadding: 8
             bottomPadding: 8
-            text: (PluginStore.missing ? "isla-plugin was not found, so plugins cannot be listed or changed. " : page.entries.length === 0 ? "No plugins installed. Add one with isla-plugin install. " : "") + "A plugin runs inside the shell with your rights. Permissions are what it says it does, not a limit: enable only plugins you trust."
+            text: [PluginStore.missing ? qsTr("isla-plugin was not found, so plugins cannot be listed or changed.") : page.entries.length === 0 ? qsTr("No plugins installed. Add one with isla-plugin install.") : "", qsTr("A plugin runs inside the shell with your rights. Permissions are what it says it does, not a limit: enable only plugins you trust.")].filter(t => t).join(" ")
         }
     }
 

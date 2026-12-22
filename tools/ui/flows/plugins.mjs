@@ -9,7 +9,7 @@ function expect(ok, message) {
 }
 
 /** isla-plugin against the sandbox's folders; fails on a non zero exit. */
-function cli(sb, ...args) {
+export function cli(sb, ...args) {
   const env = { ...process.env, XDG_CONFIG_HOME: `${sb.dir}/config`, XDG_STATE_HOME: `${sb.dir}/state`, XDG_DATA_HOME: `${sb.dir}/data` };
   const done = run(process.env.ISLA_PLUGIN_BIN || "isla-plugin", args, { env });
   expect(done.code === 0, `isla-plugin ${args.join(" ")}: ${done.err}`);

@@ -15,37 +15,37 @@ Flow {
     readonly property var modules: [
         {
             id: "date",
-            label: "Date",
+            label: qsTr("Date"),
             glyph: String.fromCodePoint(0xF00ED)
         },
         {
             id: "clock",
-            label: "Clock",
+            label: qsTr("Clock"),
             glyph: String.fromCodePoint(0xF0150)
         },
         {
             id: "media",
-            label: "Media",
+            label: qsTr("Media"),
             glyph: String.fromCodePoint(0xF075A)
         },
         {
             id: "event",
-            label: "Next event",
+            label: qsTr("Next event"),
             glyph: String.fromCodePoint(0xF00F6)
         },
         {
             id: "weather",
-            label: "Weather",
+            label: qsTr("Weather"),
             glyph: String.fromCodePoint(0xF0590)
         },
         {
             id: "workspaces",
-            label: "Workspaces",
+            label: qsTr("Workspaces"),
             glyph: String.fromCodePoint(0xF0379)
         },
         {
             id: "status",
-            label: "Network and sound",
+            label: qsTr("Network and sound"),
             glyph: String.fromCodePoint(0xF05A9)
         }
     ]

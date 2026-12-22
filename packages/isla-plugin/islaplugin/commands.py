@@ -40,6 +40,9 @@ def enable(args):
     if entry["error"]:
         raise ValueError(entry["error"])
     with state.edit() as saved:
+        # A new enable is a new load, even when the shell never saw the disable.
+        if args.id not in saved["enabled"]:
+            saved["since"][args.id] = saved["rev"] + 1
         saved["enabled"] = sorted({*saved["enabled"], args.id})
     print(f"Enabled {args.id}.")
     _permissions(entry)

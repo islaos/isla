@@ -15,6 +15,7 @@ import { parseArgs, sleep } from "./lib/run.mjs";
 import { checkGolden, distance, readJson, writeJson } from "./lib/golden.mjs";
 import { STATES, WINDOW, reset, specProblems } from "./states.mjs";
 import { FLOWS, installBinds } from "./flows.mjs";
+import { annotate, dumpLogs } from "./lib/report.mjs";
 import { I18N_FAKE_STATES, I18N_FLOWS, I18N_STATES } from "./i18n.mjs";
 import { SETTINGS_STATES } from "./i18n-settings.mjs";
 
@@ -65,6 +66,8 @@ async function runFaked(config, states, o) {
   try {
     for (const s of states) results.push(await runState(sb, s, o));
   } finally {
+    // Before the folder goes with the sandbox.
+    if (results.length < states.length || results.some((r) => r.problems.length)) dumpLogs(sb.dir);
     sb.stop();
   }
   return results;
@@ -80,20 +83,24 @@ async function main() {
   const stop = () => sb.stop();
   process.on("SIGINT", () => (stop(), process.exit(130)));
   const results = [];
+  let done = false;
   try {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
     if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
     if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS])) results.push(await runFlow(sb, f));
     if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
+    done = true;
   } finally {
+    if (!done || results.some((r) => r.problems.length)) dumpLogs(sb.dir);
     stop();
   }
   if (o.update && !only) writeJson(MOCK_FILE, { ...o.mock });
   for (const r of results) console.log(`${r.problems.length ? "FAIL" : "ok  "} ${r.name}: ${r.line}`);
   const failed = results.filter((r) => r.problems.length);
+  failed.forEach((r) => annotate(`${r.name}: ${r.line}; ${r.problems.join("; ")}`));
   console.log(`ui-check: ${results.length - failed.length}/${results.length} ok; shots and diffs in ${o.out}`);
   process.exit(failed.length ? 1 : 0);
 }
 
-main().catch((e) => (console.error(`ui-check: ${e.message}`), process.exit(2)));
+main().catch((e) => (annotate(e.message), console.error(`ui-check: ${e.message}`), process.exit(2)));

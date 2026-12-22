@@ -1,5 +1,6 @@
 // Drives one isla-sandbox: start it with the dev hooks on, call its IPC, take shots, stop it.
 import { mkdirSync } from "node:fs";
+import { dumpLogs } from "./report.mjs";
 import { run, until } from "./run.mjs";
 
 const BIN = process.env.ISLA_SANDBOX_BIN || "isla-sandbox";
@@ -30,7 +31,7 @@ export class Sandbox {
 
   async ready() {
     const ok = await until(() => this.ipc("isladevstate", "reset") === "ok", 90000, 500);
-    if (!ok) throw new Error("sandbox dev IPC never answered (is ISLA_DEV=1 set on the running shell?)");
+    if (!ok) throw (dumpLogs(this.dir), new Error("sandbox dev IPC never answered (is ISLA_DEV=1 set on the running shell?)"));
     return this;
   }
 

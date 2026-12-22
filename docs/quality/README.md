@@ -62,6 +62,11 @@ CI's default look all 11 differ by 45 to 99% while the flows pass, so CI
 runs the flows and the goldens stay local. A golden comparison inside a flow
 (the language switch) is skipped there too (`ISLA_UI_GOLDENS=skip`).
 
+CI's Storybook run pins its fonts and their rendering (`nix/ui-fonts.nix`),
+so update the story goldens with `nix run .#ci-storybook-check -- --update`.
+A failed UI check prints the end of the sandbox's logs and an error
+annotation per failure.
+
 ## Coverage floors
 
 `tools/coverage/floors.json` holds each component's line coverage. A drop

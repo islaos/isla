@@ -36,7 +36,7 @@ def describe(name, place, saved):
     entry = {key: str(ok.get(key, "")) for key in ("version", "description", "author", "license")}
     entry.update(
         id=name, name=ok.get("name", name), source=source, dir=str(path.resolve()),
-        enabled=name in saved["enabled"], permissions=ok.get("permissions", []),
+        enabled=name in saved["enabled"], since=saved["since"].get(name, 0), permissions=ok.get("permissions", []),
         helper=ok.get("helper", []), error="; ".join(problems),
         warning="the user folder overrides the one from Nix" if shadows else "",
         settings=settings.values(parts.get("settings", []), saved["settings"].get(name, {})),

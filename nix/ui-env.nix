@@ -10,14 +10,7 @@ let
   sandbox = own.isla-sandbox.override {
     web-dictionaries = stable.callPackage ../packages/web-dictionaries { };
   };
-  fonts = stable.makeFontsConf {
-    fontDirectories = [
-      stable.gyre-fonts
-      stable.nerd-fonts.jetbrains-mono
-      stable.noto-fonts
-      stable.noto-fonts-color-emoji
-    ];
-  };
+  fonts = import ./ui-fonts.nix stable;
   tools = import ./ui-path.nix { inherit own pkgs quickshell; };
   serviceEnv = pkgs.writeText "isla-ci-service-env" ''
     PATH=${lib.makeBinPath tools}

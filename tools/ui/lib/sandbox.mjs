@@ -19,10 +19,10 @@ export class Sandbox {
     this.owned = owned;
   }
 
-  /** Starts a sandbox on `config` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
-  static async start(config) {
+  /** Starts a sandbox on `config` with `flags` (or attaches to ISLA_SANDBOX) and waits until the dev IPC answers. */
+  static async start(config, flags = []) {
     if (process.env.ISLA_SANDBOX) return new Sandbox(process.env.ISLA_SANDBOX, false).ready();
-    const r = run(BIN, ["start", config, ...languageEnv()], { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
+    const r = run(BIN, ["start", config, ...flags, ...languageEnv()], { env: { ...process.env, ISLA_DEV: "1" }, timeout: 120000 });
     const dir = /ISLA_SANDBOX=['"]?([^'"\s]+)/.exec(r.out)?.[1];
     if (!dir) throw new Error(`sandbox did not start: ${r.err || r.out}`);
     return new Sandbox(dir, true).ready();

@@ -7,6 +7,7 @@ import { WINDOW } from "./states.mjs";
 
 const SCREEN = "DP-2";
 const GOLDENS = fileURLToPath(new URL("goldens/shell/", import.meta.url));
+const CUSTOM = [1420, 446]; // the schedule's Custom segment
 const PAGES = ["front", "network", "bluetooth", "sound", "display", "power"];
 
 const language = (sb, code) => sb.ipc("isladevstate", "setPref", "language", code);
@@ -18,6 +19,11 @@ const inPortuguese = (name, setup) => ({ name, async setup({ sb }) {
 
 export const I18N_STATES = [
   ...PAGES.map((page) => inPortuguese(`pt-br-control-${page}`, (sb) => open(sb, page))),
+  // The narrowest buttons (Suspender) at the largest text size.
+  inPortuguese("pt-br-control-power-large", (sb) => {
+    sb.ipc("isladevstate", "setPref", "textScale", "1.6");
+    open(sb, "power");
+  }),
   // The language row is the page's last card: scroll the content down to it.
   { ...inPortuguese("pt-br-settings-island", (sb) => sb.ipc("isla-settings", "open", "island")),
     async setup({ sb }) {
@@ -27,6 +33,29 @@ export const I18N_STATES = [
       sb.sb("move", 1400, 450);
       sb.sb("scroll", 3000);
     } },
+];
+
+// Filled rows, shot in a sandbox of their own with the fake BlueZ and NetworkManager.
+const BT = [["Fones de ouvido sem fio da sala", "--kind", "headphones", "--paired", "--connected", "--battery", "40"],
+  ["Teclado sem fio", "--kind", "keyboard", "--paired"]];
+
+export const I18N_FAKE_STATES = [
+  inPortuguese("pt-br-filled-bluetooth", (sb) => {
+    for (const device of BT) sb.sb("fake", "bt", "add", ...device);
+    open(sb, "bluetooth");
+  }),
+  inPortuguese("pt-br-filled-network", (sb) => open(sb, "network")),
+  // Custom times, then off: the state line reads the same at any hour.
+  { name: "pt-br-filled-schedule", async setup({ sb }) {
+    language(sb, "pt_BR");
+    open(sb, "display");
+    await sleep(2000);
+    sb.sb("move", ...CUSTOM);
+    sb.sb("click");
+    await sleep(500);
+    sb.ipc("isla-night", "off");
+    sb.sb("move", 2400, 1350);
+  }, settle: 2500 },
 ];
 
 /** Waits until the screen is within `max` percent of (or, `differs`, further than it from) `reference`. */

@@ -7,6 +7,8 @@ import qs.glances.meeting.live
 import qs.services.state
 import qs.ui
 import "../live/markup.js" as Markup
+import "notes.js" as Notes
+import "../../../services/i18n/fill.js" as Fill
 
 // Mock declineBlock in the .cl-block (fill, radius 22, padding 12 12 11,
 // gap 9): the head line (min 26, gap 8, 12.5 dim; reply 15 in a 24 box,
@@ -19,7 +21,7 @@ Rectangle {
     property var event: null
 
     readonly property var organizer: event ? event.organizer : null
-    readonly property string who: organizer && !organizer.self && (organizer.name || organizer.email) ? (organizer.name || organizer.email) : "the organizer"
+    readonly property string who: organizer && !organizer.self && (organizer.name || organizer.email) ? (organizer.name || organizer.email) : ""
 
     implicitHeight: column.implicitHeight + 23
     radius: 22
@@ -54,7 +56,7 @@ Rectangle {
                 color: Theme.inkDim
                 elide: Text.ElideRight
                 textFormat: Text.StyledText
-                text: "Tell " + Markup.tint(block.who, Theme.ink, true) + " with a note (optional)"
+                text: block.who ? Fill.fill(qsTr("Tell %1 with a note (optional)"), [Markup.tint(block.who, Theme.ink, true)]) : qsTr("Tell the organizer with a note (optional)")
             }
         }
 
@@ -68,7 +70,7 @@ Rectangle {
                 delegate: Chip {
                     required property string modelData
 
-                    text: modelData
+                    text: Notes.label(modelData)
                     on: LiveMeeting.note === modelData
                     onClicked: LiveMeeting.note = on ? "" : modelData
                 }
@@ -92,7 +94,7 @@ Rectangle {
                 size: 11.5
                 color: Theme.inkFaint
                 elide: Text.ElideRight
-                text: "Replies as " + (block.event ? block.event.invitedAs || block.event.account || "" : "")
+                text: Fill.fill(qsTr("Replies as %1"), [block.event ? block.event.invitedAs || block.event.account || "" : ""])
             }
         }
     }

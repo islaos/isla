@@ -7,6 +7,7 @@ import qs.glances.parts
 import qs.services.state
 import qs.ui
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 
 // Also the folded waiting room (wait, start) and the folded choice. The
 // ring empties over the last 10 min (stroke 2.5, 1 px further from the
@@ -41,14 +42,14 @@ CompactRow {
         bold: true
         tnum: true
         color: Theme.accent
-        text: count.lead > 0 ? Fmt.clock(count.lead) : "started " + Fmt.clock(-count.lead) + " ago"
+        text: count.lead > 0 ? Fmt.clock(count.lead) : Fill.fill(qsTr("started %1 ago"), [Fmt.clock(-count.lead)])
     }
     Glyph {
         visible: LiveMeeting.clash !== null
         size: 14
         color: Theme.danger
         text: CalGlyph.calAlert
-        Accessible.name: LiveMeeting.clash ? "Overlaps " + Fmt.nick(LiveMeeting.clash.title) : ""
+        Accessible.name: LiveMeeting.clash ? Fill.fill(qsTr("Overlaps %1"), [Fmt.nick(LiveMeeting.clash.title)]) : ""
     }
     AccountMark {
         event: count.event

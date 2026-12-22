@@ -5,6 +5,7 @@ import QtQuick
 import qs.glances.calendar.widgets
 import qs.services.state
 import qs.ui
+import "../notes.js" as Notes
 
 Column {
     id: drop
@@ -29,13 +30,13 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.danger
-            text: drop.invite ? "Reply No" : "Can't go"
+            text: drop.invite ? qsTr("Reply No") : qsTr("Can't go")
         }
         CalText {
             anchors.verticalCenter: parent.verticalCenter
             size: 12
             color: Theme.inkFaint
-            text: "· note"
+            text: qsTr("· note")
         }
     }
     Flow {
@@ -49,7 +50,7 @@ Column {
                 required property string modelData
 
                 small: true
-                text: modelData
+                text: Notes.label(modelData)
                 on: drop.note === modelData
                 onClicked: drop.notePicked(on ? "" : modelData)
             }

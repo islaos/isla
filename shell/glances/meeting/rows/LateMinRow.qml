@@ -6,6 +6,7 @@ import qs.glances.meeting.live
 import qs.services.calendar
 import qs.services.state
 import "../../calendar/widgets/fmt.js" as Fmt
+import "../../../services/i18n/fill.js" as Fill
 
 // .cl-lm: the compact row ending 4 px from the edge; the 8 px dot in the
 // calendar colour, the nick bold (max 200), the lateness ink dim, the
@@ -33,7 +34,7 @@ CompactRow {
     CalText {
         size: 13.5
         color: Theme.inkDim
-        text: "· started " + Fmt.rel(LiveMeeting.lead)
+        text: Fill.fill(qsTr("· started %1"), [Fmt.rel(LiveMeeting.lead)])
     }
     AccountMark {
         event: lateMin.event
@@ -44,7 +45,7 @@ CompactRow {
         accent: true
         glyphSize: 14
         glyph: CalGlyph.video
-        label: "Join"
+        label: qsTr("Join")
         onClicked: Calendar.join(lateMin.event.id)
     }
 }

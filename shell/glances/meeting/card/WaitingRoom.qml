@@ -30,13 +30,13 @@ Item {
     readonly property string organizer: {
         const o = event ? event.organizer : null;
         if (!o || !(o.name || o.email || o.self))
-            return "no organizer";
-        return o.self ? "you organize" : People.first(o.name || o.email) + " organizes";
+            return qsTr("no organizer");
+        return o.self ? qsTr("you organize") : qsTr("%1 organizes").arg(People.first(o.name || o.email));
     }
     readonly property string sub: {
         const base = Markup.esc("Google Meet · " + organizer + " · " + (event ? event.accountLabel || "" : ""));
         const clash = LiveMeeting.clash;
-        return clash ? base + Markup.tint(" · overlaps " + Fmt.nick(clash.title), Theme.danger, false) : base;
+        return clash ? base + Markup.tint(" · " + qsTr("overlaps %1").arg(Fmt.nick(clash.title)), Theme.danger, false) : base;
     }
 
     implicitHeight: column.implicitHeight + 28
@@ -87,7 +87,7 @@ Item {
                 title: room.event ? room.event.title : ""
                 sub: room.sub
                 count: Fmt.clock(Math.abs(room.lead))
-                countLabel: room.lead > 0 ? "to start" : "started"
+                countLabel: room.lead > 0 ? qsTr("to start") : qsTr("started")
                 labelAbove: room.lead <= 0
                 chevron: room.inBubble
                 back: room.fromPanel

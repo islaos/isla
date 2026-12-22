@@ -198,6 +198,28 @@
     </message>
 </context>
 <context>
+    <name>ArriveRow</name>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>starts in %1 · Google Meet · %2</source>
+        <translation>começa em %1 · Google Meet · %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n pessoa</numerusform>
+            <numerusform>%n pessoas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+</context>
+<context>
     <name>AwakeGroup</name>
     <message>
         <source>Keep awake</source>
@@ -393,6 +415,29 @@
     </message>
 </context>
 <context>
+    <name>CallTail</name>
+    <message>
+        <source>Next: %1 at %2</source>
+        <translation>Próxima: %1 às %2</translation>
+    </message>
+    <message>
+        <source>until %1</source>
+        <translation>até %1</translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>em %1</translation>
+    </message>
+    <message>
+        <source>started</source>
+        <translation>começou</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Mudar</translation>
+    </message>
+</context>
+<context>
     <name>CardHead</name>
     <message>
         <source>Close</source>
@@ -465,6 +510,29 @@
     <message>
         <source>Automatic, nothing playing</source>
         <translation>Automática, nada tocando</translation>
+    </message>
+</context>
+<context>
+    <name>ChoiceFoot</name>
+    <message>
+        <source>Both: switch at %1</source>
+        <translation>As duas: mudar às %1</translation>
+    </message>
+    <message>
+        <source>Decide later</source>
+        <translation>Decidir depois</translation>
+    </message>
+    <message>
+        <source>Confirm and reply No</source>
+        <translation>Confirmar e responder Não</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Confirmar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
     </message>
 </context>
 <context>
@@ -592,6 +660,17 @@
     </message>
 </context>
 <context>
+    <name>CountRow</name>
+    <message>
+        <source>started %1 ago</source>
+        <translation>começou há %1</translation>
+    </message>
+    <message>
+        <source>Overlaps %1</source>
+        <translation>Conflita com %1</translation>
+    </message>
+</context>
+<context>
     <name>CountryPicker</name>
     <message>
         <source>No country matches</source>
@@ -641,6 +720,21 @@
     <message>
         <source>Back to panel</source>
         <translation>Voltar ao painel</translation>
+    </message>
+</context>
+<context>
+    <name>DeclineBlock</name>
+    <message>
+        <source>Tell %1 with a note (optional)</source>
+        <translation>Avisar %1 com uma nota (opcional)</translation>
+    </message>
+    <message>
+        <source>Tell the organizer with a note (optional)</source>
+        <translation>Avisar o organizador com uma nota (opcional)</translation>
+    </message>
+    <message>
+        <source>Replies as %1</source>
+        <translation>Responde como %1</translation>
     </message>
 </context>
 <context>
@@ -832,6 +926,21 @@
     </message>
 </context>
 <context>
+    <name>DropNote</name>
+    <message>
+        <source>Reply No</source>
+        <translation>Responder Não</translation>
+    </message>
+    <message>
+        <source>Can&apos;t go</source>
+        <translation>Não vou</translation>
+    </message>
+    <message>
+        <source>· note</source>
+        <translation>· nota</translation>
+    </message>
+</context>
+<context>
     <name>EmojiBody</name>
     <message>
         <source>pastes</source>
@@ -875,6 +984,13 @@
     <message>
         <source>New event</source>
         <translation>Novo evento</translation>
+    </message>
+</context>
+<context>
+    <name>EndedRow</name>
+    <message>
+        <source>%1 ended</source>
+        <translation>%1 terminou</translation>
     </message>
 </context>
 <context>
@@ -1469,6 +1585,32 @@
     </message>
 </context>
 <context>
+    <name>LateMinRow</name>
+    <message>
+        <source>· started %1</source>
+        <translation>· começou %1</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+</context>
+<context>
+    <name>LateRow</name>
+    <message>
+        <source>started %1</source>
+        <translation>começou %1</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+</context>
+<context>
     <name>LauncherField</name>
     <message>
         <source>Search the clipboard</source>
@@ -1538,6 +1680,13 @@
     <message>
         <source>Hidden networks, static IP, proxies</source>
         <translation>Redes ocultas, IP fixo, proxies</translation>
+    </message>
+</context>
+<context>
+    <name>LiveMeeting</name>
+    <message>
+        <source>in room</source>
+        <translation>na sala</translation>
     </message>
 </context>
 <context>
@@ -1748,6 +1897,31 @@
     <message>
         <source>Like</source>
         <translation>Curtir</translation>
+    </message>
+</context>
+<context>
+    <name>MeetingChoice</name>
+    <message>
+        <source>Two events at %1</source>
+        <translation>Dois eventos às %1</translation>
+    </message>
+    <message>
+        <source>%1 starts in %2 · %3 at %4</source>
+        <translation>%1 começa em %2 · %3 às %4</translation>
+    </message>
+</context>
+<context>
+    <name>MeetingGlance</name>
+    <message>
+        <source>Meeting</source>
+        <translation>Reunião</translation>
+    </message>
+</context>
+<context>
+    <name>MeetingMini</name>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
     </message>
 </context>
 <context>
@@ -2167,6 +2341,28 @@
     <message>
         <source>Like</source>
         <translation>Curtir</translation>
+    </message>
+</context>
+<context>
+    <name>OptionCard</name>
+    <message>
+        <source>invite</source>
+        <translation>convite</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n people</source>
+        <translation>
+            <numerusform>%n pessoa</numerusform>
+            <numerusform>%n pessoas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Staying here</source>
+        <translation>Ficando aqui</translation>
+    </message>
+    <message>
+        <source>Stay in this one</source>
+        <translation>Ficar nesta</translation>
     </message>
 </context>
 <context>
@@ -2672,6 +2868,55 @@
     </message>
 </context>
 <context>
+    <name>RoomActions</name>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+    <message>
+        <source>Snooze 1 min</source>
+        <translation>Adiar 1 min</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation>Recusar</translation>
+    </message>
+    <message>
+        <source>Notify and join later</source>
+        <translation>Avisar e entrar depois</translation>
+    </message>
+    <message>
+        <source>Decline and send</source>
+        <translation>Recusar e enviar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>RoomBlock</name>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar link</translation>
+    </message>
+    <message>
+        <source>Opens in the browser as %1</source>
+        <translation>Abre no navegador como %1</translation>
+    </message>
+</context>
+<context>
+    <name>RoomHead</name>
+    <message>
+        <source>Collapse into bubble</source>
+        <translation>Recolher na bolha</translation>
+    </message>
+</context>
+<context>
     <name>RouteChip</name>
     <message>
         <source>Plays on %1, move to the next output</source>
@@ -3164,6 +3409,33 @@
     <message>
         <source>VPN card</source>
         <translation>Cartão da VPN</translation>
+    </message>
+</context>
+<context>
+    <name>WaitingRoom</name>
+    <message>
+        <source>no organizer</source>
+        <translation>sem organizador</translation>
+    </message>
+    <message>
+        <source>you organize</source>
+        <translation>você organiza</translation>
+    </message>
+    <message>
+        <source>%1 organizes</source>
+        <translation>%1 organiza</translation>
+    </message>
+    <message>
+        <source>overlaps %1</source>
+        <translation>conflita com %1</translation>
+    </message>
+    <message>
+        <source>to start</source>
+        <translation>para começar</translation>
+    </message>
+    <message>
+        <source>started</source>
+        <translation>começou</translation>
     </message>
 </context>
 <context>
@@ -4738,6 +5010,81 @@
     </message>
 </context>
 <context>
+    <name>menu</name>
+    <message>
+        <source>Meeting</source>
+        <translation>Reunião</translation>
+    </message>
+    <message>
+        <source>In call: </source>
+        <translation>Em chamada: </translation>
+    </message>
+    <message>
+        <source>Ended: </source>
+        <translation>Encerrada: </translation>
+    </message>
+    <message>
+        <source>in %1</source>
+        <translation>em %1</translation>
+    </message>
+    <message>
+        <source>started %1</source>
+        <translation>começou %1</translation>
+    </message>
+    <message>
+        <source>Copy link</source>
+        <translation>Copiar link</translation>
+    </message>
+    <message>
+        <source>Open in browser</source>
+        <translation>Abrir no navegador</translation>
+    </message>
+    <message>
+        <source>Switch to %1</source>
+        <translation>Mudar para %1</translation>
+    </message>
+    <message>
+        <source>Leave call</source>
+        <translation>Sair da chamada</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Snooze 5 min</source>
+        <translation>Adiar 5 min</translation>
+    </message>
+    <message>
+        <source>until %1</source>
+        <translation>até %1</translation>
+    </message>
+    <message>
+        <source>Decline…</source>
+        <translation>Recusar…</translation>
+    </message>
+    <message>
+        <source>optional note</source>
+        <translation>nota opcional</translation>
+    </message>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
+    </message>
+    <message>
+        <source>no reply sent</source>
+        <translation>sem enviar resposta</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Escolher</translation>
+    </message>
+    <message>
+        <source>Decide later</source>
+        <translation>Decidir depois</translation>
+    </message>
+</context>
+<context>
     <name>modes</name>
     <message>
         <source>Calculator</source>
@@ -4787,6 +5134,21 @@
     <message>
         <source>%1 and %2</source>
         <translation>%1 e %2</translation>
+    </message>
+</context>
+<context>
+    <name>notes</name>
+    <message>
+        <source>5 min late</source>
+        <translation>5 min de atraso</translation>
+    </message>
+    <message>
+        <source>In another meeting</source>
+        <translation>Em outra reunião</translation>
+    </message>
+    <message>
+        <source>I&apos;ll watch the recording</source>
+        <translation>Vou ver a gravação</translation>
     </message>
 </context>
 <context>

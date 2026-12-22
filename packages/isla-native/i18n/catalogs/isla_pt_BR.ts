@@ -336,7 +336,7 @@
     </message>
     <message>
         <source>City, then Enter</source>
-        <translation>Cidade e Enter</translation>
+        <translation>Digite a cidade e pressione Enter</translation>
     </message>
 </context>
 <context>
@@ -982,7 +982,7 @@
     </message>
     <message>
         <source>For the weather and the sunset of night light</source>
-        <translation>Para o clima e o pôr do sol da luz noturna</translation>
+        <translation>Usada no clima e no horário da luz noturna</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -1049,7 +1049,7 @@
     </message>
     <message>
         <source>A fixed design: the clock, weather, media controls and the count of hidden notifications. Their content never shows while locked.</source>
-        <translation>Um desenho fixo: relógio, clima, controles de mídia e a contagem de notificações ocultas. O conteúdo delas nunca aparece com a tela bloqueada.</translation>
+        <translation>Um layout fixo: relógio, clima, controles de mídia e a contagem de notificações ocultas. O conteúdo delas nunca aparece com a tela bloqueada.</translation>
     </message>
     <message>
         <source>Preview the lock screen</source>
@@ -1441,7 +1441,7 @@
     <name>PluginItem</name>
     <message>
         <source>%1 by %2</source>
-        <translation>%1, de %2</translation>
+        <translation>%1, por %2</translation>
     </message>
     <message>
         <source>%1, from Nix</source>
@@ -1580,7 +1580,7 @@
     </message>
     <message>
         <source>Show in-use dots on the pill</source>
-        <translation>Mostrar os pontos de uso na pílula</translation>
+        <translation>Mostrar os indicadores de uso na pílula</translation>
     </message>
     <message>
         <source>Microphone, camera and screen sharing</source>
@@ -1803,7 +1803,7 @@
     </message>
     <message>
         <source>Fades instead of springs, everywhere</source>
-        <translation>Transições suaves no lugar de molas, em tudo</translation>
+        <translation>Usa transições suaves em vez de efeito de mola</translation>
     </message>
     <message>
         <source>Demo mode</source>
@@ -2171,7 +2171,7 @@
     </message>
     <message>
         <source>Your Gmail: read, triage and reply</source>
-        <translation>Seu Gmail: ler, triar e responder</translation>
+        <translation>Seu Gmail: ler, organizar e responder</translation>
     </message>
     <message>
         <source>email gmail inbox messages reply</source>
@@ -2575,11 +2575,11 @@
     </message>
     <message>
         <source>Wi-Fi and wired</source>
-        <translation>Wi-Fi e cabo</translation>
+        <translation>Wi-Fi e rede com fio</translation>
     </message>
     <message>
         <source>internet ethernet wired wifi connection</source>
-        <translation>internet ethernet cabo wifi conexão</translation>
+        <translation>internet ethernet cabo com fio wifi conexão</translation>
     </message>
     <message>
         <source>Bluetooth</source>
@@ -2663,11 +2663,11 @@
     </message>
     <message>
         <source>Power saver, Balanced or Performance</source>
-        <translation>Economia de energia, Balanceado ou Desempenho</translation>
+        <translation>Economia, Equilibrado ou Desempenho</translation>
     </message>
     <message>
         <source>power mode performance balanced saver</source>
-        <translation>modo de energia desempenho balanceado economia</translation>
+        <translation>modo de energia desempenho equilibrado balanceado economia</translation>
     </message>
     <message>
         <source>Keep awake</source>
@@ -2783,7 +2783,7 @@
     </message>
     <message>
         <source>For the weather and the sunset of night light</source>
-        <translation>Para o clima e o pôr do sol da luz noturna</translation>
+        <translation>Usada no clima e no horário da luz noturna</translation>
     </message>
     <message>
         <source>location city place weather sunset</source>
@@ -2791,11 +2791,11 @@
     </message>
     <message>
         <source>Clipboard and privacy</source>
-        <translation>Cópias e privacidade</translation>
+        <translation>Privacidade</translation>
     </message>
     <message>
         <source>Clipboard history and the in-use dots</source>
-        <translation>Histórico da área de transferência e os pontos de uso</translation>
+        <translation>Histórico da área de transferência e os indicadores de uso</translation>
     </message>
     <message>
         <source>privacy clipboard history dots</source>
@@ -2855,7 +2855,7 @@
     </message>
     <message>
         <source>Log out</source>
-        <translation>Encerrar sessão</translation>
+        <translation>Sair</translation>
     </message>
     <message>
         <source>Asks first, 10 s countdown</source>
@@ -2963,7 +2963,7 @@
     </message>
     <message>
         <source>timer stopwatch alarm countdown</source>
-        <translation>temporizador cronômetro alarme contagem</translation>
+        <translation>temporizador cronômetro alarme contagem relógio</translation>
     </message>
     <message>
         <source>Weather</source>
@@ -3328,7 +3328,7 @@
     </message>
     <message>
         <source>A banner only for new messages in the Inbox that match a rule below. Home&apos;s Mail button counts the unread ones that match.</source>
-        <translation>Banner só para mensagens novas na Caixa de entrada que atendam a uma regra abaixo. O botão E-mail da Home conta as não lidas que atendem.</translation>
+        <translation>Banner só para mensagens novas na Caixa de entrada que atendam a uma regra abaixo. O botão E-mail da Home conta as não lidas que atendem às regras.</translation>
     </message>
     <message>
         <source>from %1</source>
@@ -3379,7 +3379,7 @@
     </message>
     <message>
         <source>Wired and Wi-Fi, VPN</source>
-        <translation>Cabo e Wi-Fi, VPN</translation>
+        <translation>Com fio e Wi-Fi, VPN</translation>
     </message>
     <message>
         <source>Bluetooth</source>
@@ -3479,7 +3479,7 @@
     </message>
     <message>
         <source>Clipboard and privacy</source>
-        <translation>Cópias e privacidade</translation>
+        <translation>Privacidade</translation>
     </message>
     <message>
         <source>What is kept, and who is listening</source>
@@ -3515,7 +3515,7 @@
     </message>
     <message>
         <source>Add to Isla, and take away</source>
-        <translation>Adicione à Isla, ou remova</translation>
+        <translation>Adicione ou remova recursos da Isla</translation>
     </message>
     <message>
         <source>About</source>

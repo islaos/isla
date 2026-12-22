@@ -57,7 +57,7 @@ Rectangle {
         Text {
             x: 6
             anchors.verticalCenter: parent.verticalCenter
-            text: "Settings"
+            text: qsTr("Settings")
             font.family: Theme.font
             font.pixelSize: Theme.fs(15)
             font.weight: Font.Bold
@@ -77,24 +77,8 @@ Rectangle {
         interactive: contentHeight > height
         clip: true
 
-        // The selection: one pill under the current item that slides
-        // between them (240 ms, out-cubic) instead of each fill fading.
-        Rectangle {
-            y: 5 + side.selectionY
-            width: parent.width
-            height: 32
-            radius: 8
-            color: Theme.selected
-            visible: side.selectionY >= 0
-
-            Behavior on y {
-                enabled: !Theme.reducedMotion
-
-                NumberAnimation {
-                    duration: 240
-                    easing.type: Easing.OutCubic
-                }
-            }
+        SelectionPill {
+            selectionY: side.selectionY
         }
 
         Column {
@@ -123,22 +107,7 @@ Rectangle {
         EdgeScroll {}
     }
 
-    // The foot fades into the sidebar's face (the mock masks the list).
-    Rectangle {
-        x: 0
-        y: parent.height - 28
-        width: parent.width
-        height: 28
+    FootFade {
         radius: side.radius
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: "transparent"
-            }
-            GradientStop {
-                position: 1
-                color: Theme.raised
-            }
-        }
     }
 }

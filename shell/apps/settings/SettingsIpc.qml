@@ -11,9 +11,9 @@ IpcHandler {
 
     function open(section: string): string {
         if (section !== "" && !Sections.flat(SettingsApp.has).some(s => s.id === section))
-            return "sections: " + Sections.flat(SettingsApp.has).map(s => s.id).join(", ");
+            return "sections: " + Sections.flat(SettingsApp.has).map(s => s.id).join(", "); // i18n: not text
         SettingsApp.open("", section);
-        return "ok";
+        return "ok"; // i18n: not text
     }
 
     function toggle(): void {

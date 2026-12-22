@@ -17,14 +17,14 @@ SettingsCard {
         IslaState.setIslandPref(key, value);
     }
 
-    label: "Size and motion"
+    label: qsTr("Size and motion")
 
     SettingRow {
         stacked: true
-        title: "Interface size"
+        title: qsTr("Interface size")
 
         Segmented {
-            label: "Interface size"
+            label: qsTr("Interface size")
             options: group.percent([0.9, 1, 1.15, 1.3, 1.5])
             current: IslaState.uiScale
             onPicked: value => group.set("uiScale", value)
@@ -32,41 +32,41 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
-        title: "Text size"
+        title: qsTr("Text size")
 
         Segmented {
-            label: "Text size"
+            label: qsTr("Text size")
             options: group.percent([0.9, 1, 1.15, 1.3, 1.5])
             current: IslaState.textScale
             onPicked: value => group.set("textScale", value)
         }
     }
     SettingRow {
-        title: "Notifications"
+        title: qsTr("Notifications")
 
         Segmented {
-            label: "Notification size"
-            options: [[1, "Normal"], [1.2, "Large"], [1.4, "Larger"]]
+            label: qsTr("Notification size")
+            options: [[1, qsTr("Normal")], [1.2, qsTr("Large")], [1.4, qsTr("Larger")]]
             current: IslaState.noticeScale
             onPicked: value => group.set("noticeScale", value)
         }
     }
     SettingRow {
-        title: "Reduced motion"
-        sub: "Fades instead of springs, everywhere"
+        title: qsTr("Reduced motion")
+        sub: qsTr("Fades instead of springs, everywhere")
 
         Toggle {
-            label: "Reduced motion"
+            label: qsTr("Reduced motion")
             checked: IslaState.reducedMotion
             onToggled: value => group.set("reducedMotion", value)
         }
     }
     SettingRow {
-        title: "Demo mode"
-        sub: "Hides names and messages for screenshots"
+        title: qsTr("Demo mode")
+        sub: qsTr("Hides names and messages for screenshots")
 
         Toggle {
-            label: "Demo mode"
+            label: qsTr("Demo mode")
             checked: Demo.active
             onToggled: value => Demo.set(value)
         }
@@ -74,10 +74,10 @@ SettingsCard {
     SettingRow {
         indent: true
         off: !Demo.active
-        title: "Hide music too"
+        title: qsTr("Hide music too")
 
         Toggle {
-            label: "Hide music too"
+            label: qsTr("Hide music too")
             available: Demo.active
             checked: IslaState.demoHidesMusic
             onToggled: value => group.set("demoHidesMusic", value)

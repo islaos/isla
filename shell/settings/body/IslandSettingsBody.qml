@@ -33,6 +33,6 @@ Column {
         delay: 180
     }
     GroupNote {
-        text: "Appearance, light and dark themes moved to their own page under Look."
+        text: qsTr("Appearance, light and dark themes moved to their own page under Look.")
     }
 }

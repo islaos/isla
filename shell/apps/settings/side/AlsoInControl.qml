@@ -15,7 +15,7 @@ PillButton {
     visible: (section?.control ?? "") !== ""
     small: true
     glyph: Theme.glyph.tune
-    text: "Control center"
-    keys: ["Super", "C"]
+    text: qsTr("Control center")
+    keys: ["Super", "C"] // i18n: not text
     onClicked: link.opened(section.control)
 }

@@ -63,7 +63,7 @@ SettingRow {
             glyph: ""
             label: row.title
             text: String(row.setting?.value ?? "")
-            placeholder: "Enter to save"
+            placeholder: qsTr("Enter to save")
             onSubmitted: value => row.save(value)
         }
     }

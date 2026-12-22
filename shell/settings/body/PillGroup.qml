@@ -13,25 +13,25 @@ SettingsCard {
         IslaState.setIslandPref(key, value);
     }
 
-    label: "The pill"
+    label: qsTr("The pill")
 
     SettingRow {
-        title: "On hover"
-        sub: "What the minimal pill does under the pointer"
+        title: qsTr("On hover")
+        sub: qsTr("What the minimal pill does under the pointer")
 
         Segmented {
-            label: "On hover"
-            options: [["none", "Nothing"], ["expand", "Expand"]]
+            label: qsTr("On hover")
+            options: [["none", qsTr("Nothing")], ["expand", qsTr("Expand")]]
             current: IslaState.hover
             onPicked: value => group.set("hover", value)
         }
     }
     SettingRow {
-        title: "Pin expanded pill"
-        sub: "It stays open until you close it"
+        title: qsTr("Pin expanded pill")
+        sub: qsTr("It stays open until you close it")
 
         Toggle {
-            label: "Pin expanded pill"
+            label: qsTr("Pin expanded pill")
             available: !IslaState.gameMode
             checked: IslaState.pinned
             onToggled: value => group.set("pinned", value)
@@ -39,18 +39,18 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
-        title: "Expanded pill shows"
-        sub: "In this order. Press a chip to add or remove it."
+        title: qsTr("Expanded pill shows")
+        sub: qsTr("In this order. Press a chip to add or remove it.")
 
         ModuleChips {
             width: parent.width
         }
     }
     SettingRow {
-        title: "Show workspaces on the island"
+        title: qsTr("Show workspaces on the island")
 
         Toggle {
-            label: "Show workspaces on the island"
+            label: qsTr("Show workspaces on the island")
             checked: IslaState.workspaces
             onToggled: value => group.set("workspaces", value)
         }
@@ -58,10 +58,10 @@ SettingsCard {
     SettingRow {
         indent: true
         off: !IslaState.workspaces
-        title: "Only the number on the minimal pill"
+        title: qsTr("Only the number on the minimal pill")
 
         Toggle {
-            label: "Only the number on the minimal pill"
+            label: qsTr("Only the number on the minimal pill")
             available: IslaState.workspaces
             checked: IslaState.wsNumber
             onToggled: value => group.set("wsNumber", value)
@@ -69,11 +69,11 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
-        title: "Return to rest after"
+        title: qsTr("Return to rest after")
 
         Segmented {
-            label: "Return to rest after"
-            options: [[5000, "5 s"], [8000, "8 s"], [15000, "15 s"], [30000, "30 s"], [0, "Never"]]
+            label: qsTr("Return to rest after")
+            options: [[5000, "5 s"], [8000, "8 s"], [15000, "15 s"], [30000, "30 s"], [0, qsTr("Never")]]
             current: IslaState.idleDelay
             onPicked: value => group.set("idleDelay", value)
         }

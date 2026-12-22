@@ -19,7 +19,7 @@ QtObject {
         helper = helperComponent.createObject(context, {
             dir: dir,
             argv: argv,
-            name: "plugin " + pluginId
+            name: "plugin " + pluginId // i18n: not text
         });
         helper.settings = Qt.binding(() => context.settings);
         helper.start();
@@ -30,6 +30,6 @@ QtObject {
     }
 
     function log(text) {
-        console.log("plugin " + pluginId + ": " + text);
+        console.log("plugin " + pluginId + ": " + text); // i18n: not text
     }
 }

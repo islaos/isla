@@ -147,7 +147,7 @@ let
     '';
   };
 
-  # Demo mode from a terminal, for screen recordings (docs/demo.md):
+  # Demo mode from a terminal, for screen recordings (docs/demo/README.md):
   # `isla-demo on|off|toggle|status`, and `isla-demo notify KIND` for a
   # fake notification (slack, whatsapp, discord, telegram, calendar or generic). ISLA_QS
   # points it at another Quickshell, e.g. isla-sandbox's.

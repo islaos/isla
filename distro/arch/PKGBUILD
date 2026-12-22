@@ -10,7 +10,7 @@ pkgver=0.1.0
 pkgrel=1
 _qs=0.3.2
 arch=(x86_64)
-url="https://github.com/alysnnix/isla"
+url="https://github.com/islaos/isla"
 license=(MIT)
 makedepends=(cmake ninja rust cli11 pkgconf qt6-shadertools qt6-tools spirv-tools
   vulkan-headers wayland-protocols libarchive libseccomp mpv hunspell-en_us)

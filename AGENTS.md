@@ -59,7 +59,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
 |`tools/gestures/`|the gestures scene driver, mock comparison report and frame traces|
 |`docs/distro/arch.md`|installing, updating and removing Isla on Arch Linux, and what is not covered|
-|`docs/slack.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
+|`docs/slack/README.md`|how Slack's restyle is organized (css and js partials, tokens, `ISLA_SLACK_DEV`) and its selector health check|
 |`docs/calendar-provider.md`|the calendar provider singleton the calendar implementation fills (fields, live meeting phases, actions)|
 |`docs/calendar.md`|Isla's calendar: its pieces, sign in through GNOME Online Accounts (and what the spike showed), fake data, connecting accounts|
 |`docs/mail/`|Mail (`README.md`): its pieces, why IMAP and not the Gmail API, the notification rules, the store's contract, fake mode, trying it in the sandbox|
@@ -81,7 +81,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`tools/guide/`|`drift-check.mjs`, which fails when a bind or a public IPC function has no feature in `shell/services/guide/features.js` (or a feature names a key no bind defines, or lacks its action or glyph), and `drift-test.mjs`, which plants each drift; both run by the flake check `features-guide`. `rows.py` opens every row of both views in the sandbox and checks each opened its feature (`docs/sandbox.md`)|
 |`docs/qt.md`|Isla's pinned Qt stack (`nixpkgs-isla`), its binary cache, and how to bump them|
 |`docs/terms.md`|the glossary of user-facing terms (English UI, one term per concept)|
-|`docs/demo.md`|demo mode for screen recordings: what it hides, fake notifications, recording tips|
+|`docs/demo/`|demo mode for screen recordings: what it hides, fake notifications, recording tips|
 |`docs/freeze.md`|if the island freezes: Ctrl+Alt+Backspace (`isla-restart`), which kills and restarts it, a core dump in progress included|
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
@@ -195,7 +195,8 @@ It is public at design.islaos.org, a static-assets Worker
 
 ## Landing page
 
-`site/` is the islaOS promotional page at islaos.org, a Cloudflare
+`site/` is islaOS's site at islaos.org (landing, docs and privacy pages,
+rendered in 11 languages from `site/i18n/`), a Cloudflare
 static-assets Worker (`site/wrangler.jsonc`), with a second Worker
 (`site/redirect/`) sending www.islaos.org and the old isla.aly.engineer
 there. The repo keeps its sources split into small files; `site/build.sh`
@@ -205,11 +206,10 @@ every feature from the shell's own `shell/services/guide/features.js`,
 wrapped by `site/registry.sh`, and the build fails when that registry
 stops loading. Both
 Workers are deployed manually with `wrangler deploy` from `site/`, never
-from CI. The repo is private, so the page never links to code or GitHub;
-only the privacy policy (`site/privacy.html`) links outside the site, to
-the policies of the services it uses.
-islaOS's installable image does not exist yet: the page marks everything
-that needs it as Coming.
+from CI. The page
+links to the GitHub repository, its releases and the sponsor page; the
+repository is meant to be public. No ISO is published yet: the page says
+a new one comes later and promises no date.
 
 ## Code quality
 

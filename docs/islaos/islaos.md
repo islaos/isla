@@ -105,15 +105,15 @@ The `VERSION` file at the repo root is the version source of truth: the flake
 reads it into the ISO's file name (`islaos-<version>-x86_64.iso`) and the
 system label. To cut a release:
 
-1. Set `VERSION` (for example `1.0.0`) and merge it to `main`.
-2. Tag and publish: `gh release create v1.0.0 --generate-notes`.
+1. Set `VERSION` (for example `0.9.0`) and merge it to `main`.
+2. Tag and publish: `gh release create v0.9.0 --generate-notes`.
 3. `.github/workflows/iso.yml` runs on the published release, builds
    `.#islaos-iso`, and attaches the ISO (split into `.iso.part-aa`, `-ab`, ...
    if it exceeds the 2 GiB asset limit), `SHA256SUMS` and `INSTALL.txt`.
    To rebuild an existing release, run the workflow by hand with its tag.
 
-To use a downloaded release: `cat islaos-v1.0.0-x86_64.iso.part-* >
-islaos-v1.0.0-x86_64.iso` (only when in parts), `sha256sum -c SHA256SUMS`,
+To use a downloaded release: `cat islaos-<version>-x86_64.iso.part-* >
+islaos-<version>-x86_64.iso` (only when in parts), `sha256sum -c SHA256SUMS`,
 then `sudo dd if=<iso> of=/dev/sdX bs=4M conv=fsync status=progress`.
 
 ## The login screen

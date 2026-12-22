@@ -16,7 +16,7 @@ NixOS build (see `../qt.md`), and that is the main difference from it.
 ## Install
 
 ```sh
-git clone https://github.com/alysnnix/isla && cd isla
+git clone https://github.com/islaos/isla && cd isla
 distro/arch/install.sh
 ```
 

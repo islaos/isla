@@ -46,9 +46,9 @@ Singleton {
     // The night the sunset schedule shows: [sunset, sunrise], or null.
     property var night: null
 
-    readonly property string untilText: Qt.formatTime(new Date(until), "HH:mm")
-    readonly property string nextText: Qt.formatTime(new Date(nextOn), "HH:mm")
-    // The Display page's line and the tile's.
+    readonly property string untilText: Qt.formatTime(new Date(until), "HH:mm") // i18n: not text
+    readonly property string nextText: Qt.formatTime(new Date(nextOn), "HH:mm") // i18n: not text
+    // The Display page's line and the tile's (translated; IPC: status-line.js).
     readonly property string stateLine: active ? (until > 0 ? qsTr("On until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("Turns on at sunset, %1").arg(nextText) : qsTr("Turns on at %1").arg(nextText)
     readonly property string tileState: active ? (until > 0 ? qsTr("Until %1").arg(untilText) : qsTr("On")) : nextOn <= 0 ? qsTr("Off") : schedule === "sun" ? qsTr("At sunset") : qsTr("At %1").arg(nextText)
 
@@ -93,7 +93,7 @@ Singleton {
         evaluate(2000);
     }
 
-    // `which` is "from" or "to"; `hm` a valid "HH:mm".
+    // `which` is "from" or "to"; `hm` a valid "HH:mm". // i18n: not text
     function setTime(which, hm) {
         if (Schedule.minutes(hm) === null)
             return;

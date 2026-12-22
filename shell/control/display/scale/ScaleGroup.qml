@@ -38,7 +38,7 @@ Group {
         if (!picks(s))
             return [];
         const count = s.name === openName ? MonitorConfig.resolutions(s.name).length : 0;
-        return Array.from({ length: 1 + count }, (_, at) => ({ kind: "res", name: s.name, at: at }));
+        return Array.from({ length: 1 + count }, (_, at) => ({ kind: "res", name: s.name, at: at })); // i18n: not text
     }
 
     // A pick list only when there is something to pick.
@@ -52,7 +52,7 @@ Group {
     }
 
     function resFocus(name) {
-        return focusOf("res", name) ? stopList[focusIndex].at : -1;
+        return focusOf("res", name) ? stopList[focusIndex].at : -1; // i18n: not text
     }
 
     function activate(i) {

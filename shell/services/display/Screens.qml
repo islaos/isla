@@ -11,8 +11,8 @@ import "../monitors/monitors.js" as Rules
 // right. Modes come from Hyprland's monitor list, refreshed when the page
 // opens (refresh()). monitorsOff() waits half a second, so the click or
 // key that asked does not wake them at once; Hyprland wakes them on any
-// key or pointer motion (misc.key_press_enables_dpms and
-// mouse_move_enables_dpms in modules/hyprland.lua).
+// key or pointer motion (misc.key_press_enables_dpms and // i18n: not text
+// mouse_move_enables_dpms in modules/hyprland.lua). // i18n: not text
 Singleton {
     id: root
 
@@ -43,7 +43,7 @@ Singleton {
 
     function rate(m) {
         const r = m.lastIpcObject?.refreshRate;
-        return r ? Math.round(r) + " Hz" : "";
+        return r ? Math.round(r) + " Hz" : ""; // i18n: not text
     }
 
     function refresh() {
@@ -67,7 +67,7 @@ Singleton {
 
         interval: 500
         onTriggered: {
-            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.dpms({ action = "disable" })']);
+            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.dpms({ action = "disable" })']); // i18n: not text
             root.turnedOff();
         }
     }

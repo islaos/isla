@@ -13,7 +13,7 @@ import "monitor-rule.js" as Rule
 // reads them again 300 ms later and compares (hyprctl --batch exits 0
 // whatever happened: its replies and the read-back are what count), then
 // moves the neighbours again if Hyprland gave another size. Before any write, the rules to
-// put back and the deadline go to $XDG_RUNTIME_DIR/isla/monitor-revert.json:
+// put back and the deadline go to $XDG_RUNTIME_DIR/isla/monitor-revert.json: // i18n: not text
 // start() applies and deletes a file left by an island that stopped
 // mid-countdown; Keep and the revert delete it. Keep and the revert wait
 // for a change still being placed (`busy`), so neither splits a monitor
@@ -23,7 +23,7 @@ Singleton {
     id: root
 
     readonly property int revertAfter: 15
-    readonly property string revertFile: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/monitor-revert.json"
+    readonly property string revertFile: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla/monitor-revert.json" // i18n: not text
     // The rules to put back, [line], or null while nothing waits.
     property var restore: null
     property real deadline: 0

@@ -34,3 +34,23 @@ test("names, ids, compared values and marked lines are not text", () => {
     ].join("\n");
     assert.deepEqual(found(source), []);
 });
+
+test("returned, assigned, toasted and continued lowercase words are text", () => {
+    assert.deepEqual(found('return "connected";'), ["connected"]);
+    assert.deepEqual(found('view.toast("saved");'), ["saved"]);
+    assert.deepEqual(found('root.error = "failed";'), ["failed"]);
+    assert.deepEqual(found('sub: on\n    ? "running"\n    : "stopped"'), ["running", "stopped"]);
+});
+
+test("a unit glued to a value is text", () => {
+    assert.deepEqual(found('text: n + " h"'), [" h"]);
+});
+
+test("the marker counts only at the end of its line", () => {
+    assert.deepEqual(found('text: "Night light" // i18n: not textual'), ["Night light"]);
+});
+
+test("ids compared, matched or passed around are not text", () => {
+    assert.deepEqual(found('if (kind === "network")\n    open("network");'), []);
+    assert.deepEqual(found('return key === "row" ? 1 : 0;'), []);
+});

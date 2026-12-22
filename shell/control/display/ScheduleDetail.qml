@@ -47,7 +47,7 @@ Item {
     readonly property string hintText: {
         if (mode === "manual")
             return qsTr("Stays as you set it until you turn it off.");
-        const link = " <a href=\"location\">" + qsTr("Change location") + "</a>" // i18n: not text;
+        const link = " <a href=\"location\">" + qsTr("Change location") + "</a>"; // i18n: not text
         if (!NightLight.hasPlace)
             return qsTr("Sunset to sunrise needs your location, which is not known yet.") + link;
         if (!night)

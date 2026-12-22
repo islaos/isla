@@ -1,5 +1,17 @@
 [
     "shell/control",
     "shell/settings/body/LanguageGroup.qml",
-    "shell/services/i18n"
+    "shell/services/i18n",
+    "shell/services/audio/Cards.qml",
+    "shell/services/audio/audio.js",
+    "shell/services/bluetooth/names.js",
+    "shell/services/display/NightLight.qml",
+    "shell/services/display/Screens.qml",
+    "shell/services/monitors/MonitorConfig.qml",
+    "shell/services/monitors/monitor-rule.js",
+    "shell/services/network/Networks.qml",
+    "shell/services/power/power.js",
+    "shell/services/power/Power.qml",
+    "shell/services/privacy/apps.js",
+    "shell/services/text/names.js"
 ]

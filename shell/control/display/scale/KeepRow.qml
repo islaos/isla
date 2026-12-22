@@ -34,7 +34,7 @@ InfoRow {
                 renderType: Theme.textRendering
             }
             Text {
-                text: " s"
+                text: " s" // i18n: not text
                 font: digits.font
                 color: Theme.inkDim
                 renderType: Theme.textRendering

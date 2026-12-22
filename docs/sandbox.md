@@ -1497,8 +1497,8 @@ isla-notifications invokeLatest` presses the banner (Open).
 `start` points Isla Files' Google Drive at the fake rclone
 (`tools/drive/fake_rclone.py`): `ISLA_RCLONE=$DIR/fake-rclone`, with its
 state in `$DIR/drive` (`ISLA_FAKE_DRIVE`), seeded with two accounts,
-`gdrive-pessoal` (Pessoal: 5 TiB, 29.7 GiB in Drive, 405 GiB in Gmail and
-Photos, the mock's 14 root folders) and `gdrive-trabalho` (Trabalho). The
+`gdrive-pessoal` (Pessoal: 2 TiB, 64 GiB in Drive, 120 GiB in Gmail and
+Photos, 14 invented root folders) and `gdrive-trabalho` (Trabalho). The
 host's `rclone.conf` and Google are never touched. Every call the core
 makes is appended to `$DIR/drive/calls.log`; sign in links go to the fake
 xdg-open (`$DIR/fakes/xdg-open.log`), never a browser. Try this
@@ -1597,7 +1597,7 @@ Then in Files open the Pessoal place, then `Preview`, select a file and
 press Space: the picture and the video stream from the fake's server (its
 `serve http` line is in `$DIR/drive/calls.log`), the text comes from `cat`,
 and the PDF is copied into the core's `$XDG_RUNTIME_DIR/isla/drive-preview/`.
-`RPG/Tormenta20 Livro Basico.pdf` (96 MiB) shows the too big state (from
+`Books/Atlas Ilustrado.pdf` (96 MiB) shows the too big state (from
 the kept listing, or `lsjson --stat` when its folder was not listed);
 `ctl signedOut gdrive-pessoal on` or `ctl offline '*' on` before the first
 preview of a session makes the server's start fail, and turned on later the

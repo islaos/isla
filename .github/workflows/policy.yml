@@ -21,8 +21,11 @@ permissions:
 
 jobs:
   policy:
-    # A pull request from a fork never reaches the owner's machine.
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
+    # GitHub's runner while the free minutes last: this takes seconds. When they
+    # run out, set the POLICY_RUNNER variable to the VMX label, on a vmx that
+    # accepts `pull_request_target` (1.0.2 refuses it, with no option to allow
+    # it). A pull request from a fork never reaches the owner's machine.
+    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && vars.POLICY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       # The base only: the head is read through the API, as data.

@@ -15,6 +15,8 @@
 - [Qt stack](qt.md): the pinned Qt, its patches and the binary cache.
 - [Terms](terms.md): the glossary of user-facing words.
 - [Areas and CI](areas/README.md): core, site and storybook.
+- [Plugins](plugins/README.md): writing, installing and configuring one, the
+  [helper protocol](plugins/protocol.md) and the [design](plugins/design.md).
 - [Translating](i18n/README.md): catalogs, marking text and the text gate.
 
 ## Features

@@ -92,20 +92,20 @@ fn drive_text_and_copies() {
     let movie = "drive:gdrive-pessoal/Movies/Aftersun (2022).mkv";
     assert_eq!(core.ask("readText", json!({ "path": movie, "max": 10 }))["result"]["binary"], true);
 
-    let pdf = core.ask("driveFetch", json!({ "path": "drive:gdrive-pessoal/RPG/Ficha Kira.pdf" }));
+    let pdf = core.ask("driveFetch", json!({ "path": "drive:gdrive-pessoal/Books/Guia de Campo.pdf" }));
     let local = PathBuf::from(pdf["result"]["path"].as_str().unwrap_or_else(|| panic!("{pdf}")));
     assert!(local.starts_with(root.path().join("run/isla/drive-preview")), "{}", local.display());
     assert_eq!(std::fs::metadata(&local).unwrap().len(), 340 * 1024);
     assert!(calls(root.path()).contains(" copyto --max-transfer 64Mi --cutoff-mode hard "));
     // Not listed yet: `lsjson --stat` refuses it, and a folder, without copying.
-    let big = json!({ "path": "drive:gdrive-pessoal/RPG/Tormenta20 Livro Basico.pdf" });
+    let big = json!({ "path": "drive:gdrive-pessoal/Books/Atlas Ilustrado.pdf" });
     assert_eq!(core.ask("driveFetch", big.clone())["error"], "drive:tooBig");
     let folder = core.ask("driveFetch", json!({ "path": "drive:gdrive-pessoal/Movies" }));
     assert!(folder["error"].as_str().is_some_and(|e| e.ends_with("is a folder")), "{folder}");
     assert_eq!(calls(root.path()).matches(" --stat ").count(), 3);
     assert_eq!(calls(root.path()).matches("copyto").count(), 1);
     // Listed: refused from the kept listing, without rclone.
-    assert_eq!(core.ask("list", json!({ "path": "drive:gdrive-pessoal/RPG" }))["ok"], true);
+    assert_eq!(core.ask("list", json!({ "path": "drive:gdrive-pessoal/Books" }))["ok"], true);
     assert_eq!(core.ask("driveFetch", big)["error"], "drive:tooBig");
     assert_eq!(calls(root.path()).matches(" --stat ").count(), 3);
     assert_eq!(calls(root.path()).matches("copyto").count(), 1);
@@ -118,7 +118,7 @@ fn the_fake_cuts_a_copy_past_max_transfer() {
     let to = root.path().join("out/big.pdf");
     let out = Command::new(fake)
         .args(["copyto", "--max-transfer", "64Mi", "--cutoff-mode", "hard"])
-        .arg("gdrive-pessoal:RPG/Tormenta20 Livro Basico.pdf")
+        .arg("gdrive-pessoal:Books/Atlas Ilustrado.pdf")
         .arg(&to)
         .env("ISLA_FAKE_DRIVE", root.path().join("drive"))
         .output()

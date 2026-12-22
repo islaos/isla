@@ -32,6 +32,7 @@
     "shell/glances/pending",
     "shell/glances/recorder",
     "shell/glances/system",
+    "shell/glances/tailscale",
     "shell/glances/timer",
     "shell/glances/tools",
     "shell/glances/vpn",

@@ -21,7 +21,7 @@ GroupFrame {
     SwitchRow {
         glyph: Theme.glyph.vpn
         glyphColor: Tailscale.on ? Theme.accent : Theme.ink
-        title: "Tailscale"
+        title: "Tailscale" // i18n: not text
         sub: Words.powerLine(Tailscale)
         checked: Tailscale.on
         available: group.switchable && Tailscale.busy === ""
@@ -34,7 +34,7 @@ GroupFrame {
     }
 
     Note {
-        text: Tailscale.operator || Tailscale.denied ? "" : Words.operatorHint
+        text: Tailscale.operator || Tailscale.denied ? "" : Words.operatorHint()
     }
 
     Item {
@@ -48,7 +48,7 @@ GroupFrame {
             x: 12
             y: 8
             width: parent.width - 24
-            text: Tailscale.denied ? Words.operatorHint : Tailscale.error
+            text: Tailscale.denied ? Words.operatorHint() : Tailscale.error
         }
     }
 

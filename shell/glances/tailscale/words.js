@@ -4,7 +4,7 @@
 // `t` is the Tailscale singleton (qs.services.tailscale).
 
 function peers(n) {
-    return n === 1 ? "1 peer" : n + " peers";
+    return qsTr("%n peer(s)", "", n);
 }
 
 // A state that is not running, in words; "" while it is.
@@ -13,19 +13,19 @@ function stateWord(t) {
     case "running":
         return "";
     case "stopped":
-        return "Off";
+        return qsTr("Off");
     case "needsLogin":
-        return "Needs login";
+        return qsTr("Needs login");
     case "needsMachineAuth":
-        return "Needs approval";
+        return qsTr("Needs approval");
     case "otherUser":
-        return "In use by another user";
+        return qsTr("In use by another user");
     case "unavailable":
-        return "Not running";
+        return qsTr("Not running");
     case "unknown":
         return "";
     default:
-        return "Starting";
+        return qsTr("Starting");
     }
 }
 
@@ -33,27 +33,27 @@ function stateWord(t) {
 function short(t) {
     if (!t.on)
         return stateWord(t);
-    return (t.exitNode ? "via " + t.exitNode.name : "exit node off") + ", " + peers(t.online);
+    return t.exitNode ? qsTr("via %1, %n peer(s)", "", t.online).arg(t.exitNode.name) : qsTr("exit node off, %n peer(s)", "", t.online);
 }
 
 // The bubble: "4 peers", "via homelab", or the state.
 function mini(t) {
     if (!t.on)
-        return stateWord(t) || "Tailscale";
-    return t.exitNode ? "via " + t.exitNode.name : peers(t.online);
+        return stateWord(t) || "Tailscale"; // i18n: not text
+    return t.exitNode ? qsTr("via %1").arg(t.exitNode.name) : peers(t.online);
 }
 
 // The card head's line: the tailnet while on, else the state.
 function sub(t) {
     if (t.on)
-        return t.tailnet !== "" ? t.tailnet : "Connected";
+        return t.tailnet !== "" ? t.tailnet : qsTr("Connected");
     return stateWord(t) || "\u00a0";
 }
 
 // The power row's line.
 function powerLine(t) {
     if (t.busy === "running")
-        return t.on ? "Turning off" : "Turning on";
+        return t.on ? qsTr("Turning off") : qsTr("Turning on");
     if (t.on && t.device)
         return t.device.ip !== "" ? t.device.name + ", " + t.device.ip : t.device.name;
     return stateWord(t) || "\u00a0";
@@ -63,13 +63,13 @@ function powerLine(t) {
 function blocked(t) {
     switch (t.state) {
     case "needsLogin":
-        return "Log in with tailscale login in a terminal.";
+        return qsTr("Log in with tailscale login in a terminal.");
     case "needsMachineAuth":
-        return "An admin of the tailnet has to approve this device.";
+        return qsTr("An admin of the tailnet has to approve this device.");
     case "otherUser":
-        return "Another user of this computer runs Tailscale.";
+        return qsTr("Another user of this computer runs Tailscale.");
     case "unavailable":
-        return "tailscaled is not running.";
+        return qsTr("tailscaled is not running.");
     default:
         return "";
     }
@@ -78,8 +78,10 @@ function blocked(t) {
 // A peer's line: "linux, 100.64.0.2", or "Offline".
 function peerLine(p) {
     if (!p.online)
-        return "Offline";
+        return qsTr("Offline");
     return p.ip !== "" ? (p.os !== "" ? p.os + ", " + p.ip : p.ip) : p.os;
 }
 
-const operatorHint = "Needs operator: run sudo tailscale set --operator=$USER";
+function operatorHint() {
+    return qsTr("Needs operator: run %1").arg("sudo tailscale set --operator=$USER"); // i18n: not text
+}

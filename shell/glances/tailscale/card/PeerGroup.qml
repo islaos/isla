@@ -16,7 +16,7 @@ GroupFrame {
     readonly property int lines: Math.min(Tailscale.peers.length, 6)
 
     Caption {
-        text: Tailscale.peers.length === 0 ? "Peers" : "Peers, " + Tailscale.online + " of " + Tailscale.peers.length + " online"
+        text: Tailscale.peers.length === 0 ? qsTr("Peers") : qsTr("Peers, %1 of %2 online").arg(Tailscale.online).arg(Tailscale.peers.length)
     }
 
     Text {
@@ -26,7 +26,7 @@ GroupFrame {
         topPadding: 8
         bottomPadding: 12
         wrapMode: Text.WordWrap
-        text: "No other devices in this tailnet yet."
+        text: qsTr("No other devices in this tailnet yet.")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         lineHeight: 1.5

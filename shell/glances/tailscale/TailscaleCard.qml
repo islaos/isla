@@ -78,7 +78,7 @@ GlanceCard {
             ControlHead {
                 width: parent.width
                 glyph: Theme.glyph.vpn
-                title: "Tailscale"
+                title: "Tailscale" // i18n: not text
                 back: card.fromPanel
                 backLabel: card.backLabel
                 sub: Words.sub(Tailscale)

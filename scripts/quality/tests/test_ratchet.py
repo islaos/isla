@@ -47,6 +47,12 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(ratchet.parse('{"r": {"k": 0}}'), {"r": {"k": 0}})
 
 
+    def test_a_repeated_key_is_refused(self):
+        for text in ('{"r": {}, "r": {}}', '{"r": {"k": 1, "k": 9}}'):
+            with self.assertRaisesRegex(ValueError, "twice", msg=text):
+                ratchet.parse(text)
+
+
 class ShrinkTests(unittest.TestCase):
     def test_shrink_lowers_and_drops(self):
         shrunk = ratchet.shrink({"file-size": {"a.qml": 250}}, BASE)

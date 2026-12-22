@@ -22,12 +22,22 @@ Pull requests from forks run on GitHub's runners, never on the owner's machine.
 - `nix fmt` leaves no diff.
 - PR title: `type(scope): description`, 50 characters, lowercase, no period.
 - Without the `gate-change` label, which only people with write access can
-  add, these fail: a lower or removed coverage floor, a new or raised
+  add (it is not tied to a revision: the ruleset dismisses approvals on every
+  new push; with it, `policy` still lists each loosening it excuses), these
+  fail: a lower or removed coverage floor, a new or raised
   baseline entry (a moved file counts as new), and any change to the rules:
   `.quality.toml`, `scripts/quality/`, `tools/coverage/floor.py`,
   `tools/coverage/unloaded.py`, `nix/coverage.nix`, `tools/ci/`,
-  `.github/workflows/`, `.github/rulesets/`. Adding a coverage component is
-  a good reason for the label.
+  `.github/workflows/`, `.github/rulesets/`, `.github/CODEOWNERS`,
+  `flake.nix`, `nix/apps.nix`, `nix/checks.nix`, `nix/native-checks.nix`,
+  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-path.nix` and any
+  `clippy.toml` or `.clippy.toml`. Not `flake.lock`: input bumps are routine
+  and reviewed. Adding a coverage component is a good reason for the
+  label. Code owner review stays the real barrier; this check only makes
+  loosening visible.
+- What is judged is the pull request's own change, from its merge base: a floor
+  raised on `main` since then survives the three-way merge or conflicts, so
+  branches need not be up to date (CI is serial).
 
 ## The ratchet
 

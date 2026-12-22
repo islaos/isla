@@ -65,9 +65,15 @@ def _reject(constant):
     raise ValueError(f"{constant} is not a number")
 
 
+def _unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("a key appears twice")
+    return dict(pairs)
+
+
 def load_floors(text):
-    """{component: floor}; NaN and the infinities are refused, as is any non-number."""
-    floors = json.loads(text, parse_constant=_reject)
+    """{component: floor}; NaN, infinities, non-numbers and repeated keys are refused."""
+    floors = json.loads(text, parse_constant=_reject, object_pairs_hook=_unique)
     if not all(type(v) in (int, float) and math.isfinite(v) for v in floors.values()):
         raise ValueError("every floor must be a finite number")
     return floors

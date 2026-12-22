@@ -17,9 +17,15 @@ def _reject(constant: str):
     raise ValueError(f"{constant} is not a number")
 
 
+def _unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("a key appears twice")
+    return dict(pairs)
+
+
 def parse(text: str) -> Violations:
     """The baseline, or ValueError: a NaN count would pass every comparison."""
-    data = json.loads(text, parse_constant=_reject)
+    data = json.loads(text, parse_constant=_reject, object_pairs_hook=_unique)
     entries = data.values() if isinstance(data, dict) else [None]
     if not all(isinstance(rule, dict) for rule in entries):
         raise ValueError("the baseline must map each rule to its entries")

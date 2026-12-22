@@ -7,6 +7,8 @@ name: policy
 # pull request cannot edit its own judge. Never check out or run its head.
 on:
   pull_request_target:
+    # Only main's copy of the policy ever runs.
+    branches: [main]
     types: [opened, edited, reopened, synchronize, labeled, unlabeled]
 
 concurrency:

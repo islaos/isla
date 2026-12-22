@@ -12,6 +12,18 @@ class GatesTest(unittest.TestCase):
                  {"filename": "tools/coverage/floors.json"}, {"filename": "docs/.quality.toml"}]
         self.assertEqual(gates.touched_rules(files), ["scripts/quality/core/ratchet.py", "tools/ci/a.py"])
 
+    def test_the_wiring_is_protected_and_ordinary_files_are_not(self):
+        wiring = [".github/CODEOWNERS", "flake.nix", "nix/apps.nix", "nix/checks.nix", "nix/native-checks.nix",
+                  "nix/packages.nix", "nix/ui-env.nix", "nix/ui-path.nix", "packages/a/.clippy.toml",
+                  "packages/isla-files/clippy.toml"]
+        self.assertEqual(gates.touched_rules([{"filename": f} for f in wiring]), wiring)
+        self.assertEqual(gates.touched_rules([{"filename": f} for f in ("flake.lock", "nix/greeter.nix", "a/clippy.toml.md")]), [])
+
+    def test_a_repeated_key_is_refused(self):
+        for text in ('{"a": 1, "a": 0}', '{"r": {"k": 1, "k": 9}}'):
+            with self.assertRaisesRegex(ValueError, "twice", msg=text):
+                gates._object(text, "it")
+
     def test_floors_must_be_finite_numbers(self):
         for bad in ('{"a": NaN}', '{"a": -Infinity}', '{"a": 1e999}', '{"a": true}', '{"a": "1"}', "[]", None):
             with self.assertRaises(ValueError, msg=bad):

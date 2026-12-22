@@ -12,14 +12,27 @@ PROTECTED = (
     "tools/coverage/floor.py",
     "tools/coverage/unloaded.py",
     "nix/coverage.nix",
+    # What calls the gates: a check can be kept intact and never run.
+    "flake.nix",
+    "nix/apps.nix",
+    "nix/checks.nix",
+    "nix/native-checks.nix",
+    "nix/packages.nix",
+    "nix/ui-env.nix",
+    "nix/ui-path.nix",
+    ".github/CODEOWNERS",
     "tools/ci/",
     ".github/workflows/",
     ".github/rulesets/",
 )
 
 
+# Lint thresholds, under either name clippy reads, wherever they sit.
+PROTECTED_NAMES = ("clippy.toml", ".clippy.toml")
+
+
 def protected(path):
-    return any(path == p or (p.endswith("/") and path.startswith(p)) for p in PROTECTED)
+    return path.rsplit("/", 1)[-1] in PROTECTED_NAMES or any(path == p or (p.endswith("/") and path.startswith(p)) for p in PROTECTED)
 
 
 def touched_rules(files):
@@ -32,10 +45,17 @@ def _reject(constant):
     raise ValueError(f"{constant} is not a number")
 
 
+def _unique(pairs):
+    """Refuses a repeated key: two readers could each keep a different one."""
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("a key appears twice")
+    return dict(pairs)
+
+
 def _object(text, what):
     if text is None:
         raise ValueError(f"{what} is missing")
-    data = json.loads(text, parse_constant=_reject)
+    data = json.loads(text, parse_constant=_reject, object_pairs_hook=_unique)
     if not isinstance(data, dict):
         raise ValueError(f"{what} is not an object")
     return data

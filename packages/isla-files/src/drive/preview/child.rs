@@ -15,8 +15,9 @@ use std::time::{Duration, Instant};
 use super::super::rclone::{self, Failure};
 use crate::fs::sys::lock;
 
-/// How long rclone has to say it listens.
-const START_TIMEOUT: Duration = Duration::from_secs(15);
+/// How long rclone has to say it listens; longer in tests, where a busy
+/// CI machine can take that long to run the fake one.
+const START_TIMEOUT: Duration = Duration::from_secs(if cfg!(test) { 60 } else { 15 });
 
 const STARTED: &str = "HTTP Server started on [";
 
@@ -82,7 +83,7 @@ pub fn start(bin: &OsStr, remote: &str) -> Result<Server, Failure> {
         Err(said) => {
             let exited = !server.alive();
             drop(server);
-            let otherwise = if exited { "rclone serve exited" } else { "rclone serve did not start in 15 s" };
+            let otherwise = if exited { "rclone serve exited" } else { "rclone serve did not start in time" };
             Err(rclone::failure_of(said.iter().map(String::as_str), otherwise))
         }
     }

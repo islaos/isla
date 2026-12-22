@@ -30,7 +30,8 @@ Pull requests from forks run on GitHub's runners, never on the owner's machine.
   `tools/coverage/unloaded.py`, `nix/coverage.nix`, `tools/ci/`,
   `.github/workflows/`, `.github/rulesets/`, `.github/CODEOWNERS`,
   `flake.nix`, `nix/apps.nix`, `nix/checks.nix`, `nix/native-checks.nix`,
-  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-path.nix` and any
+  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-fonts.nix`, `nix/ui-node.nix`, `nix/ui-path.nix`
+  and any
   `clippy.toml` or `.clippy.toml`. Not `flake.lock`: input bumps are routine
   and reviewed. Adding a coverage component is a good reason for the
   label. Code owner review stays the real barrier; this check only makes

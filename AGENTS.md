@@ -172,8 +172,9 @@ the mock (details in `tools/ui/README.md`): `nix run .#storybook-check`
 (every story renders, snapshots of key stories) and `nix run .#ui-check`
 (shell states diffed against goldens, geometry from the `spec.json` files,
 and micro-interaction flows such as Esc layers and Super shortcuts). Both are
-slow, run on demand and in CI docs, not in pre-commit; update goldens with
-`-- --update` after an intended visual change.
+slow, run on demand and in CI docs, not in pre-commit. After an intended visual
+change, update the shell's goldens with `nix run .#ui-check -- --update` and
+Storybook's with `nix run .#ci-storybook-check -- --update`.
 
 ## Areas and CI
 

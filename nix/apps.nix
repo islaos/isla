@@ -38,6 +38,7 @@ in
           self.packages.${system}.isla-sandbox
         ]
       }:$PATH
+      export ISLA_PLUGIN_BIN=${lib.getExe self.packages.${system}.isla-plugin}
       root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
       exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
     ''}";

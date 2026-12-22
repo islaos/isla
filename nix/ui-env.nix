@@ -11,6 +11,7 @@ let
     web-dictionaries = stable.callPackage ../packages/web-dictionaries { };
   };
   fonts = import ./ui-fonts.nix stable;
+  nodeFlags = import ./ui-node.nix;
   tools = import ./ui-path.nix { inherit own pkgs quickshell; };
   serviceEnv = pkgs.writeText "isla-ci-service-env" ''
     PATH=${lib.makeBinPath tools}
@@ -48,7 +49,7 @@ in
     export ISLA_SANDBOX_QUICKSHELL=${lib.getExe quickshell}
     export ISLA_UI_GOLDENS=skip
     root=$(git rev-parse --show-toplevel)
-    exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
+    exec node ${nodeFlags} "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
   '';
   # Every story rendered in nixpkgs' Chromium (tools/ui/storybook-check.mjs).
   ci-storybook-check = app "ci-storybook-check" [ pkgs.agent-browser ] ''
@@ -56,6 +57,6 @@ in
     export FONTCONFIG_FILE=${fonts}
     export ISLA_STORYBOOK_DIST=${own.storybook}
     root=$(git rev-parse --show-toplevel)
-    exec node "$root/tools/ui/storybook-check.mjs" "$@"
+    exec node ${nodeFlags} "$root/tools/ui/storybook-check.mjs" "$@"
   '';
 }

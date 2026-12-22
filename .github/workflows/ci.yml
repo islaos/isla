@@ -58,7 +58,7 @@ jobs:
   e2e:
     needs: check
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -70,9 +70,11 @@ jobs:
       # The behaviour flows only: the shell's goldens carry the maintainer's
       # theme and GPU, so they stay a local check (docs/quality/README.md).
       - name: Shell flows
+        timeout-minutes: 25
         run: nix run .#ci-ui-check -- --flows
 
       - name: Storybook stories
+        timeout-minutes: 15
         run: nix run .#ci-storybook-check
 
   ci-ok:

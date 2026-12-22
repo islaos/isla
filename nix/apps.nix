@@ -7,6 +7,7 @@ let
     inherit pkgs;
     configFile = ../.quality.toml;
   };
+  nodeFlags = import ./ui-node.nix;
 in
 import ./ui-env.nix { inherit self lib; } system pkgs
 // {
@@ -57,7 +58,7 @@ import ./ui-env.nix { inherit self lib; } system pkgs
         }
       }
       root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
-      exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
+      exec node ${nodeFlags} "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
     ''}";
     meta.description = "Drive the shell in a sandbox and diff it against goldens and the mock";
   };
@@ -69,7 +70,7 @@ import ./ui-env.nix { inherit self lib; } system pkgs
       export PATH=${lib.makeBinPath [ pkgs.nodejs-slim ]}:$PATH
       export ISLA_STORYBOOK_DIST=''${ISLA_STORYBOOK_DIST:-${self.packages.${system}.storybook}}
       root=$(${lib.getExe pkgs.git} rev-parse --show-toplevel)
-      exec node "$root/tools/ui/storybook-check.mjs" "$@"
+      exec node ${nodeFlags} "$root/tools/ui/storybook-check.mjs" "$@"
     ''}";
     meta.description = "Render every Storybook story and diff the key ones against goldens";
   };

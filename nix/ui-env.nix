@@ -53,6 +53,7 @@ in
     export ISLA_PLUGIN_BIN=${lib.getExe own.isla-plugin}
     export ISLA_SANDBOX_SERVICE_ENV=${serviceEnv}
     export ISLA_SANDBOX_QUICKSHELL=${lib.getExe quickshell}
+    export ISLA_UI_GOLDENS=skip
     root=$(git rev-parse --show-toplevel)
     exec node "$root/tools/ui/ui-check.mjs" --config "$root/shell" "$@"
   '';

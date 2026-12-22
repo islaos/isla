@@ -59,7 +59,8 @@ an entry to a rule the file already has.
 
 The shell's golden shots are taken with the maintainer's theme and GPU. With
 CI's default look all 11 differ by 45 to 99% while the flows pass, so CI
-runs the flows and the goldens stay local.
+runs the flows and the goldens stay local. A golden comparison inside a flow
+(the language switch) is skipped there too (`ISLA_UI_GOLDENS=skip`).
 
 ## Coverage floors
 

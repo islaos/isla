@@ -63,7 +63,7 @@ Item {
         y: 11
         width: 108
         visible: part.replyShown
-        text: "Reply"
+        text: qsTr("Reply")
         glyph: Theme.glyph.reply
         onClicked: part.row.replyRequested()
 

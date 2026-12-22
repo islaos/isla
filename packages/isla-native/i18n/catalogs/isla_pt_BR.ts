@@ -186,6 +186,24 @@
     </message>
 </context>
 <context>
+    <name>BannerActions</name>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+</context>
+<context>
+    <name>BannerText</name>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
     <name>BatteryMark</name>
     <message>
         <source>Battery %1</source>
@@ -400,6 +418,13 @@
     </message>
 </context>
 <context>
+    <name>ClearedNote</name>
+    <message>
+        <source>Nothing here. Messages that arrive while Do not disturb is on wait in this list.</source>
+        <translation>Nada aqui. As mensagens que chegam com o Não perturbe ligado esperam nesta lista.</translation>
+    </message>
+</context>
+<context>
     <name>ClipBody</name>
     <message>
         <source>Copy something and it shows here.</source>
@@ -498,6 +523,17 @@
     <message>
         <source>Wallpaper and theme</source>
         <translation>Papel de parede e tema</translation>
+    </message>
+</context>
+<context>
+    <name>DeckPanel</name>
+    <message>
+        <source>Back to Control center</source>
+        <translation>Voltar à Central de controle</translation>
+    </message>
+    <message>
+        <source>Back to panel</source>
+        <translation>Voltar ao painel</translation>
     </message>
 </context>
 <context>
@@ -924,6 +960,50 @@
     <message>
         <source>Features</source>
         <translation>Recursos</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryHeader</name>
+    <message>
+        <source>Do not disturb is on</source>
+        <translation>Não perturbe ligado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new notification(s)</source>
+        <translation>
+            <numerusform>%n notificação nova</numerusform>
+            <numerusform>%n notificações novas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>No notifications</source>
+        <translation>Nenhuma notificação</translation>
+    </message>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Mostrar mais %n</numerusform>
+            <numerusform>Mostrar mais %n</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Turn off Do not disturb</source>
+        <translation>Desligar o Não perturbe</translation>
+    </message>
+    <message>
+        <source>Turn on Do not disturb</source>
+        <translation>Ligar o Não perturbe</translation>
+    </message>
+    <message>
+        <source>Clear all</source>
+        <translation>Apagar tudo</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryRow</name>
+    <message>
+        <source>Dismiss</source>
+        <translation>Dispensar</translation>
     </message>
 </context>
 <context>
@@ -1416,6 +1496,20 @@
     </message>
 </context>
 <context>
+    <name>MarkAllRead</name>
+    <message numerus="yes">
+        <source>Mark all as read (%n more)</source>
+        <translation>
+            <numerusform>Marcar tudo como lido (mais %n)</numerusform>
+            <numerusform>Marcar tudo como lido (mais %n)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Mark all as read</source>
+        <translation>Marcar tudo como lido</translation>
+    </message>
+</context>
+<context>
     <name>ModeGroup</name>
     <message>
         <source>Power mode</source>
@@ -1640,6 +1734,110 @@
     <message>
         <source>Display settings</source>
         <translation>Ajustes de tela</translation>
+    </message>
+</context>
+<context>
+    <name>NoticePresent</name>
+    <message>
+        <source>Notification, %1: %2</source>
+        <translation>Notificação, %1: %2</translation>
+    </message>
+    <message>
+        <source>Notification, %1</source>
+        <translation>Notificação, %1</translation>
+    </message>
+</context>
+<context>
+    <name>NoticeRow</name>
+    <message>
+        <source>now</source>
+        <translation>agora</translation>
+    </message>
+    <message>
+        <source>%1 min ago</source>
+        <translation>há %1 min</translation>
+    </message>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+</context>
+<context>
+    <name>NoticeSide</name>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationHistory</name>
+    <message>
+        <source>New notifications wait here quietly.</source>
+        <translation>As novas notificações esperam aqui em silêncio.</translation>
+    </message>
+    <message>
+        <source>You are all caught up.</source>
+        <translation>Você está em dia.</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsColumn</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Pendentes</translation>
+    </message>
+    <message>
+        <source>All read</source>
+        <translation>Tudo lido</translation>
+    </message>
+    <message>
+        <source>Earlier</source>
+        <translation>Anteriores</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsView</name>
+    <message>
+        <source>Back to panel</source>
+        <translation>Voltar ao painel</translation>
+    </message>
+    <message>
+        <source>All read</source>
+        <translation>Tudo lido</translation>
+    </message>
+    <message>
+        <source>nothing pending</source>
+        <translation>nada pendente</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n pending</source>
+        <translation>
+            <numerusform>%n pendente</numerusform>
+            <numerusform>%n pendentes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n today</source>
+        <translation>
+            <numerusform>%n hoje</numerusform>
+            <numerusform>%n hoje</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>History cleared</source>
+        <translation>Histórico apagado</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
     </message>
 </context>
 <context>
@@ -1989,6 +2187,33 @@
     </message>
 </context>
 <context>
+    <name>ReplyField</name>
+    <message>
+        <source>Reply</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Sending</source>
+        <translation>Enviando</translation>
+    </message>
+    <message>
+        <source>Sent</source>
+        <translation>Enviada</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Não enviada</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Tentar de novo</translation>
+    </message>
+    <message>
+        <source>Send reply</source>
+        <translation>Enviar resposta</translation>
+    </message>
+</context>
+<context>
     <name>ResolutionRow</name>
     <message>
         <source>Resolution</source>
@@ -2101,6 +2326,20 @@
     <message>
         <source>To</source>
         <translation>Até</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenFoot</name>
+    <message>
+        <source>Clear history</source>
+        <translation>Apagar histórico</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenHead</name>
+    <message>
+        <source>Back</source>
+        <translation>Voltar</translation>
     </message>
 </context>
 <context>

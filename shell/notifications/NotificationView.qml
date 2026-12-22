@@ -38,7 +38,7 @@ Activity {
     // One text line: the title's box and each body line.
     readonly property int line: Math.round(17 * Theme.text * k)
 
-    name: "notification"
+    name: "notification" // i18n: not text
     priority: 90
     wanted: deck.openView === "notification"
     keyboard: true

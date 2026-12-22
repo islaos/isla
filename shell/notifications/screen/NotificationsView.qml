@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 // The notifications screen activity: Pending, then today's history, mark all read and Clear history (with Undo), the cleared note, and a back chevron to the panel.
+import "../../services/i18n/fill.js" as Fill
 import QtQuick
 import qs.notifications.undo
 import qs.control.parts
@@ -30,7 +31,7 @@ Activity {
     // goes back to the panel or the Control center, and its words.
     property string lastView: ""
     property bool fromPanel: false
-    property string backLabel: "Back to panel"
+    property string backLabel: qsTr("Back to panel")
     // The notification whose row shows its ReplyField.
     property var replying: null
     property var now: new Date()
@@ -44,14 +45,15 @@ Activity {
 
     function subLine() {
         if (cleared)
-            return "All read";
+            return qsTr("All read");
         const p = pending.length;
-        return (p === 0 ? "nothing pending" : p + " pending") + ", " + today.length + " today";
+        const waiting = p === 0 ? qsTr("nothing pending") : qsTr("%n pending", "", p);
+        return Fill.fill(qsTr("%1, %2"), [waiting, qsTr("%n today", "", today.length)]);
     }
 
     function clearAll() {
         NotificationCenter.clearHistory(true);
-        ToastBus.show(screenName, "History cleared", "Undo", NotificationCenter.clearing.undo);
+        ToastBus.show(screenName, qsTr("History cleared"), qsTr("Undo"), NotificationCenter.clearing.undo);
     }
 
     function openRow(n) {
@@ -75,7 +77,7 @@ Activity {
             deck.openScreen("panel");
     }
 
-    name: "notifications"
+    name: "notifications" // i18n: not text
     priority: 50
     wanted: deck.openView === "notifications"
     keyboard: true
@@ -97,7 +99,7 @@ Activity {
         function onOpenViewChanged() {
             if (view.deck.openView === "notifications") {
                 view.fromPanel = view.deck.fromPanel || view.lastView === "panel";
-                view.backLabel = view.deck.fromPanel ? view.deck.hub.backLabel : "Back to panel";
+                view.backLabel = view.deck.fromPanel ? view.deck.hub.backLabel : qsTr("Back to panel");
             }
             view.lastView = view.deck.openView;
         }

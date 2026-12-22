@@ -24,7 +24,7 @@ QtObject {
     readonly property string backLabel: labelFor(returnTo)
 
     function labelFor(view) {
-        return view === "control" ? "Back to Control center" : "Back to panel";
+        return view === "control" ? qsTr("Back to Control center") : qsTr("Back to panel");
     }
 
     function run(work, from) {

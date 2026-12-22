@@ -2,6 +2,7 @@ pragma Singleton
 
 // Presents a new notification on the focused island: temporary glance, ear or Pending.
 
+import "../../services/i18n/fill.js" as Fill
 import QtQuick
 import qs.notifications
 import Quickshell
@@ -27,7 +28,8 @@ Singleton {
                 reply: reply === true
             },
             dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
-            spoken: "Notification, " + who + (NotificationCenter.bodyOf(n) ? ": " + NotificationCenter.bodyOf(n) : "")
+            spoken: NotificationCenter.bodyOf(n) ? Fill.fill(qsTr("Notification, %1: %2"), [who, NotificationCenter.bodyOf(n)])
+                : qsTr("Notification, %1").arg(who)
         };
     }
 
@@ -52,7 +54,7 @@ Singleton {
         const deck = Decks.focused();
         if (!deck)
             return;
-        if (IslaSystem.locked && (Quickshell.env("ISLA_LOCKER") ?? "") !== "") {
+        if (IslaSystem.locked && (Quickshell.env("ISLA_LOCKER") ?? "") !== "") { // i18n: not text
             keep(n);
             return;
         }

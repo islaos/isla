@@ -18,6 +18,8 @@
     "shell/control",
     "shell/guide",
     "shell/launcher",
+    "shell/notifications",
+    "shell/pill/deck/DeckPanel.qml",
     "shell/plugin",
     "shell/services/audio/Cards.qml",
     "shell/services/audio/audio.js",

@@ -65,10 +65,10 @@ Item {
         const at = NotificationCenter.arrivedAt(n);
         const min = Math.floor((now - at) / 60000);
         if (min < 1)
-            return "now";
+            return qsTr("now");
         if (min < 60)
-            return min + " min ago";
-        return Qt.formatTime(at, "HH:mm");
+            return qsTr("%1 min ago").arg(min);
+        return Qt.formatTime(at, "HH:mm"); // i18n: not text
     }
 
     Rectangle {
@@ -141,7 +141,7 @@ Item {
         width: row.width - x - 12
         visible: row.replying
         notification: row.n
-        placeholder: "Reply"
+        placeholder: qsTr("Reply")
         onCancelled: row.replyClosed()
         onSent: {
             NotificationCenter.dismiss(row.n);

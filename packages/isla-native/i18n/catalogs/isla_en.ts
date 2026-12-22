@@ -76,6 +76,50 @@
     </message>
 </context>
 <context>
+    <name>HistoryHeader</name>
+    <message numerus="yes">
+        <source>%n new notification(s)</source>
+        <translation>
+            <numerusform>%n new notification</numerusform>
+            <numerusform>%n new notifications</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Show %n more</source>
+        <translation>
+            <numerusform>Show %n more</numerusform>
+            <numerusform>Show %n more</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>MarkAllRead</name>
+    <message numerus="yes">
+        <source>Mark all as read (%n more)</source>
+        <translation>
+            <numerusform>Mark all as read (%n more)</numerusform>
+            <numerusform>Mark all as read (%n more)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsView</name>
+    <message numerus="yes">
+        <source>%n pending</source>
+        <translation>
+            <numerusform>%n pending</numerusform>
+            <numerusform>%n pending</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n today</source>
+        <translation>
+            <numerusform>%n today</numerusform>
+            <numerusform>%n today</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>about</name>
     <message numerus="yes">
         <source>%n day(s) ago</source>

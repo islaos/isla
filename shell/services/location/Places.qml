@@ -31,7 +31,7 @@ Singleton {
             root.searching = false;
             root.answer(xhr.status, xhr.responseText, query);
         };
-        xhr.open("GET", "https://geocoding-api.open-meteo.com/v1/search?count=4&language=en&format=json&name=" + encodeURIComponent(query));
+        xhr.open("GET", "https://geocoding-api.open-meteo.com/v1/search?count=4&language=en&format=json&name=" + encodeURIComponent(query)); // i18n: not text
         xhr.send();
     }
 
@@ -43,7 +43,7 @@ Singleton {
             data = null;
         }
         if (!data) {
-            error = "Could not reach the place search. Check the connection and try again.";
+            error = qsTr("Could not reach the place search. Check the connection and try again.");
             return;
         }
         results = (data.results ?? []).map(r => ({
@@ -53,7 +53,7 @@ Singleton {
                     longitude: r.longitude
                 }));
         if (results.length === 0)
-            error = "No place called " + query + ". Try the nearest city.";
+            error = qsTr("No place called %1. Try the nearest city.").arg(query);
     }
 
     function reset() {

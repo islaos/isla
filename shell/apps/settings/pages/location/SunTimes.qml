@@ -3,6 +3,7 @@ import QtQuick
 import qs.services.state
 import qs.services.system
 import "../../../../services/display/sun.js" as Sun
+import "../../../../services/i18n/fill.js" as Sentence
 
 // Computed locally (sun.js) for today at Weather's place, again when the
 // place changes or the page opens on another day; no timer runs. The
@@ -14,14 +15,14 @@ Item {
     readonly property var today: known ? Sun.times(new Date().setHours(12, 0, 0, 0), Weather.latitude, Weather.longitude) : null
 
     function time(ms) {
-        return Qt.formatTime(new Date(ms), "HH:mm");
+        return Qt.formatTime(new Date(ms), "HH:mm"); // i18n: not text
     }
 
     function line(key) {
         if (!today)
-            return "Not known yet";
+            return qsTr("Not known yet");
         if (today.polar)
-            return today.polar === "day" ? "The sun stays up" : "The sun stays down";
+            return today.polar === "day" ? qsTr("The sun stays up") : qsTr("The sun stays down");
         return time(today[key]);
     }
 
@@ -29,7 +30,7 @@ Item {
     height: 52
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Sunset today " + line("sunset") + ", sunrise " + line("sunrise")
+    Accessible.name: Sentence.fill(qsTr("Sunset today %1, sunrise %2"), [line("sunset"), line("sunrise")]) // i18n: not text
 
     Column {
         x: 12
@@ -37,7 +38,7 @@ Item {
         spacing: 4
 
         Text {
-            text: "Sunset today"
+            text: qsTr("Sunset today")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -45,7 +46,7 @@ Item {
             renderType: Theme.textRendering
         }
         Text {
-            text: row.line("sunset")
+            text: row.line("sunset") // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {
@@ -64,7 +65,7 @@ Item {
 
         Text {
             anchors.right: parent.right
-            text: "Sunrise"
+            text: qsTr("Sunrise")
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold
@@ -73,7 +74,7 @@ Item {
         }
         Text {
             anchors.right: parent.right
-            text: row.line("sunrise")
+            text: row.line("sunrise") // i18n: not text
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
             font.features: {

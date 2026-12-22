@@ -20,11 +20,11 @@ Group {
     }
 
     Caption {
-        text: "Accounts"
+        text: qsTr("Accounts")
     }
 
     Hint {
-        text: !MailStore.available ? "Mail isn't running yet." : MailStore.accounts.length === 0 ? "No Google account yet. Add one in Online Accounts, with Mail turned on." : ""
+        text: !MailStore.available ? qsTr("Mail isn't running yet.") : MailStore.accounts.length === 0 ? qsTr("No Google account yet. Add one in Online Accounts, with Mail turned on.") : ""
     }
 
     Repeater {
@@ -53,7 +53,7 @@ Group {
             y: 4
             width: parent.width - 8
             small: true
-            text: "Online Accounts"
+            text: qsTr("Online Accounts")
             available: MailStore.available
             focused: group.focused
             onClicked: MailStore.openAccounts()

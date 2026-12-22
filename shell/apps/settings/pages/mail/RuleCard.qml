@@ -4,6 +4,7 @@ import qs.control.parts
 import qs.services.state
 import qs.settings
 import "rules.js" as Rules
+import "../../../../services/i18n/fill.js" as Sentence
 
 // Four keyboard stops (`focusAt`, -1 for none): the category (Left and
 // Right move it), From and Search (Enter types) and Remove. Every change
@@ -48,7 +49,7 @@ Column {
             width: remove.x - x - 8
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
-            text: "Rule " + (card.index + 1) + ": " + Rules.ruleLine(card.modelData)
+            text: Sentence.fill(qsTr("Rule %1: %2"), [card.index + 1, Rules.ruleLine(card.modelData)])
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(13)
@@ -63,7 +64,7 @@ Column {
             anchors.right: parent.right
             anchors.rightMargin: 12
             small: true
-            text: "Remove"
+            text: qsTr("Remove")
             focused: card.focusAt === 3
             onClicked: card.removed()
         }
@@ -73,7 +74,7 @@ Column {
         id: category
 
         x: 12
-        label: "Category"
+        label: qsTr("Category")
         options: Rules.categories()
         current: card.modelData.category ?? ""
         focused: card.focusAt === 0
@@ -86,11 +87,11 @@ Column {
         x: 12
         width: parent.width - 24
         glyph: Theme.glyph.mail
-        label: "From"
-        placeholder: "From: a name or an address"
+        label: qsTr("From")
+        placeholder: qsTr("From: a name or an address")
         value: card.modelData.from ?? ""
         focused: card.focusAt === 1
-        onCommitted: text => card.changed("from", text)
+        onCommitted: text => card.changed("from", text) // i18n: not text
         onLeave: card.leave()
     }
 
@@ -100,11 +101,11 @@ Column {
         x: 12
         width: parent.width - 24
         glyph: Theme.glyph.search
-        label: "Gmail search"
-        placeholder: "Gmail search, optional (has:attachment, subject:invoice)"
+        label: qsTr("Gmail search")
+        placeholder: qsTr("Gmail search, optional (has:attachment, subject:invoice)")
         value: card.modelData.query ?? ""
         focused: card.focusAt === 2
-        onCommitted: text => card.changed("query", text)
+        onCommitted: text => card.changed("query", text) // i18n: not text
         onLeave: card.leave()
     }
 }

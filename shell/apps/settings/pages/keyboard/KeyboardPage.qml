@@ -47,14 +47,14 @@ ControlPage {
         delay: 80
 
         Caption {
-            text: "Layouts, in order"
+            text: qsTr("Layouts, in order")
         }
 
         LoadingBar {
             x: 12
             width: parent.width - 24
             visible: !Layouts.loaded
-            label: "Reading the layouts"
+            label: qsTr("Reading the layouts")
         }
 
         Repeater {
@@ -76,7 +76,7 @@ ControlPage {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: page.active(layoutRow.modelData)
-                        text: "Active"
+                        text: qsTr("Active")
                         font.family: Theme.font
                         font.pixelSize: Theme.fs(12)
                         font.weight: Font.Bold
@@ -88,7 +88,7 @@ ControlPage {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: layoutRow.index > 0
                         small: true
-                        text: "Move up"
+                        text: qsTr("Move up")
                         focused: page.view.keys.indexIn("order") === layoutRow.index - 1
                         onClicked: Layouts.moveUp(layoutRow.index)
                     }
@@ -97,16 +97,16 @@ ControlPage {
         }
 
         InfoRow {
-            title: "Next layout"
-            sub: "Shows the layout on the island"
+            title: qsTr("Next layout")
+            sub: qsTr("Shows the layout on the island")
 
             Keycap {
-                keys: "Super+Space"
+                keys: "Super+Space" // i18n: not text
             }
         }
 
         Hint {
-            text: "The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts."
+            text: qsTr("The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.")
         }
     }
 }

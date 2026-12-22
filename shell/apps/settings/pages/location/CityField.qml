@@ -76,7 +76,7 @@ Rectangle {
             visible: input.activeFocus
         }
 
-        Accessible.name: "City"
+        Accessible.name: qsTr("City")
 
         Keys.onReturnPressed: field.submitted(text)
         Keys.onEnterPressed: field.submitted(text)
@@ -89,7 +89,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "City, then Enter"
+            text: qsTr("City, then Enter")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering

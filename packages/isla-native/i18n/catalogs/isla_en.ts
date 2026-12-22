@@ -181,6 +181,16 @@
     </message>
 </context>
 <context>
+    <name>QuickActions</name>
+    <message numerus="yes">
+        <source>%1 actions, %n item(s)</source>
+        <translation>
+            <numerusform>%1 actions, %n item</numerusform>
+            <numerusform>%1 actions, %n items</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SectionLine</name>
     <message numerus="yes">
         <source>%n event(s)</source>

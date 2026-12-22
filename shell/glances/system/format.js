@@ -1,10 +1,16 @@
 // The System glance's words and numbers: percentages, temperatures, sizes, network rates, uptime and the card's captions.
 .pragma library
 .import "../../services/i18n/fill.js" as Fill
+.import "../../services/i18n/locale.js" as Lang
 
 // "13%"; "" while there is no value yet (the box stays empty).
 function percent(v) {
     return v === null || v === undefined ? "" : Math.round(v) + "%";
+}
+
+// "8.4%": one process's CPU share.
+function share(v) {
+    return Lang.decimal(v.toFixed(1)) + "%";
 }
 
 // "54°".
@@ -24,7 +30,7 @@ function size(bytes) {
         v /= 1024;
         i++;
     }
-    return (v >= 100 || i === 0 ? Math.round(v) : Math.round(v * 10) / 10) + " " + units[i];
+    return Lang.decimal(String(v >= 100 || i === 0 ? Math.round(v) : Math.round(v * 10) / 10)) + " " + units[i];
 }
 
 // "412 of 931 GB" when both share a unit, else "820 MB of 1.8 TB".
@@ -42,9 +48,9 @@ function rate(bytesPerSecond) {
         return "";
     const bits = bytesPerSecond * 8;
     if (bits >= 1e9)
-        return (bits / 1e9).toFixed(1) + " Gb/s"; // i18n: not text
+        return Lang.decimal((bits / 1e9).toFixed(1)) + " Gb/s"; // i18n: not text
     if (bits >= 1e5)
-        return (bits / 1e6).toFixed(1) + " Mb/s"; // i18n: not text
+        return Lang.decimal((bits / 1e6).toFixed(1)) + " Mb/s"; // i18n: not text
     return Math.round(bits / 1e3) + " kb/s"; // i18n: not text
 }
 
@@ -74,7 +80,7 @@ function uptime(seconds) {
 
 // The head's line: "Up 3 days, 4 h, load 1.2".
 function headLine(load) {
-    return load ? Fill.fill(qsTr("%1, load %2"), [uptime(load.uptime), load.one.toFixed(1)]) : "";
+    return load ? Fill.fill(qsTr("%1, load %2"), [uptime(load.uptime), Lang.decimal(load.one.toFixed(1))]) : "";
 }
 
 // "54° smoothed, 4.2 GHz".
@@ -85,7 +91,7 @@ function cpuCaption(cpu) {
     if (cpu.temp !== null)
         parts.push(qsTr("%1 smoothed").arg(degrees(cpu.temp)));
     if (cpu.mhz !== null)
-        parts.push((cpu.mhz / 1000).toFixed(1) + " GHz"); // i18n: not text
+        parts.push(Lang.decimal((cpu.mhz / 1000).toFixed(1)) + " GHz"); // i18n: not text
     return parts.join(", ");
 }
 

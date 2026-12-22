@@ -6,3 +6,8 @@ function chosen() {
     const code = qsTr("en", "locale code for day and month names");
     return code === "en" ? Qt.locale() : Qt.locale(code);
 }
+
+// A number already written with a dot, in the interface's decimal separator. English keeps the dot whatever the system's locale.
+function decimal(text) {
+    return qsTr("en", "locale code for day and month names") === "en" ? text : text.replace(".", chosen().decimalPoint);
+}

@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.glances.home.expanded
 import qs.services.calendar
+import qs.services.i18n
 import qs.services.state
 import qs.services.system
 import qs.ui
@@ -93,9 +94,9 @@ Item {
     Component {
         id: dateModule
 
-        ModuleLabel {
-            text: Clock.shortDate
-        }
+        // Today, short ("Tue, Oct 27" in English).
+        //: A short date format: weekday, month, day.
+        ModuleLabel { text: I18n.locale.toString(Clock.now, qsTr("ddd, MMM d")) }
     }
 
     Component {

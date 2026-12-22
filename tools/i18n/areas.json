@@ -47,7 +47,6 @@
     "shell/services/power/power.js",
     "shell/services/privacy/apps.js",
     "shell/services/state/apps",
-    "shell/services/system/Clock.qml",
     "shell/services/system/weather/WeatherState.qml",
     "shell/services/system/wmo-codes.js",
     "shell/services/text/names.js",

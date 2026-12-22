@@ -53,8 +53,13 @@ function glyphKey(code, isDay) {
     return isDay ? key : (nightGlyphs[key] || key);
 }
 
-// A short condition name for `code`, empty when unknown.
+// The English condition name for `code`, empty when unknown: the lock screen's, which is not translated yet.
+function english(code) {
+    return conditions[code] || (code >= 95 ? QT_TR_NOOP("Thunderstorm") : "");
+}
+
+// The same in the interface's language.
 function condition(code) {
-    const name = conditions[code] || (code >= 95 ? QT_TR_NOOP("Thunderstorm") : "");
+    const name = english(code);
     return name && qsTr(name);
 }

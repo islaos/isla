@@ -375,6 +375,17 @@
     </message>
 </context>
 <context>
+    <name>Bubble</name>
+    <message>
+        <source>%1, open in bubble</source>
+        <translation>%1, com card aberto na bolha</translation>
+    </message>
+    <message>
+        <source>%1, bubble</source>
+        <translation>%1, bolha</translation>
+    </message>
+</context>
+<context>
     <name>CalcBlock</name>
     <message>
         <source>copies the result</source>
@@ -630,19 +641,6 @@
     <message>
         <source>Delete</source>
         <translation>Excluir</translation>
-    </message>
-</context>
-<context>
-    <name>Clock</name>
-    <message>
-        <source>dddd, MMMM d</source>
-        <extracomment>A date format: weekday, month, day.</extracomment>
-        <translation>dddd, d &apos;de&apos; MMMM</translation>
-    </message>
-    <message>
-        <source>ddd, MMM d</source>
-        <extracomment>A short date format: weekday, month, day.</extracomment>
-        <translation>ddd, d &apos;de&apos; MMM</translation>
     </message>
 </context>
 <context>
@@ -941,6 +939,25 @@
     </message>
 </context>
 <context>
+    <name>EditState</name>
+    <message>
+        <source>%1 shown in pill</source>
+        <translation>%1: visível na pílula</translation>
+    </message>
+    <message>
+        <source>%1 hidden</source>
+        <translation>%1: fora da pílula</translation>
+    </message>
+    <message>
+        <source>%1 on Home only</source>
+        <translation>%1: só na Início</translation>
+    </message>
+    <message>
+        <source>In the pill: %1</source>
+        <translation>Na pílula: %1</translation>
+    </message>
+</context>
+<context>
     <name>EmojiBody</name>
     <message>
         <source>pastes</source>
@@ -991,6 +1008,14 @@
     <message>
         <source>%1 ended</source>
         <translation>%1 terminou</translation>
+    </message>
+</context>
+<context>
+    <name>ExpandedForm</name>
+    <message>
+        <source>ddd, MMM d</source>
+        <extracomment>A short date format: weekday, month, day.</extracomment>
+        <translation>ddd, d &apos;de&apos; MMM</translation>
     </message>
 </context>
 <context>
@@ -1297,6 +1322,13 @@
     <message>
         <source>Island settings</source>
         <translation>Ajustes da ilha</translation>
+    </message>
+</context>
+<context>
+    <name>HubTile</name>
+    <message>
+        <source>%1, open</source>
+        <translation>%1, abrir</translation>
     </message>
 </context>
 <context>
@@ -2315,6 +2347,10 @@
 <context>
     <name>NowPlayingCard</name>
     <message>
+        <source>Nothing playing</source>
+        <translation>Nada tocando</translation>
+    </message>
+    <message>
         <source>%1, paused</source>
         <translation>%1, pausada</translation>
     </message>
@@ -2398,6 +2434,18 @@
     <message>
         <source>Pair</source>
         <translation>Parear</translation>
+    </message>
+</context>
+<context>
+    <name>PanelHeader</name>
+    <message>
+        <source>%1 in %2</source>
+        <translation>%1 em %2</translation>
+    </message>
+    <message>
+        <source>dddd, MMMM d</source>
+        <extracomment>A date format: weekday, month, day.</extracomment>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
     </message>
 </context>
 <context>
@@ -2731,6 +2779,16 @@
     <message>
         <source>Connecting</source>
         <translation>Conectando</translation>
+    </message>
+</context>
+<context>
+    <name>QuickActions</name>
+    <message numerus="yes">
+        <source>%1 actions, %n item(s)</source>
+        <translation>
+            <numerusform>Ações de %1, %n item</numerusform>
+            <numerusform>Ações de %1, %n itens</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -4921,7 +4979,7 @@
     </message>
     <message>
         <source>%1 smoothed</source>
-        <translation>%1 suavizado</translation>
+        <translation>média de %1</translation>
     </message>
     <message>
         <source>of %1, swap %2</source>

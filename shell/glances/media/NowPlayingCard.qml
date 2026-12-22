@@ -23,7 +23,7 @@ CardBody {
 
     function source() {
         const where = Media.fromSpotify ? "Spotify" + (Media.deviceName ? ", " + Media.deviceName : "") : Media.playerName; // i18n: not text
-        return Media.playing ? where : qsTr("%1, paused").arg(where);
+        return where === "" ? qsTr("Nothing playing") : Media.playing ? where : qsTr("%1, paused").arg(where);
     }
 
     ActiveHold {

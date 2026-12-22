@@ -53,18 +53,18 @@ Row {
     Keycap {
         anchors.verticalCenter: parent.verticalCenter
         visible: keys.entry !== null && keys.entry.opens !== false
-        key: "Enter"
+        key: "Enter" // i18n: not text
     }
     Hint {
         visible: keys.entry !== null && keys.entry.opens !== false
-        text: "opens"
+        text: qsTr("opens", "what Enter does")
         rightPadding: 8
     }
     Keycap {
         anchors.verticalCenter: parent.verticalCenter
-        key: "Esc"
+        key: "Esc" // i18n: not text
     }
     Hint {
-        text: "closes"
+        text: qsTr("closes", "what Esc does")
     }
 }

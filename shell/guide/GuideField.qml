@@ -98,12 +98,12 @@ Rectangle {
         Keys.onPressed: event => field.press(event)
 
         Accessible.role: Accessible.EditableText
-        Accessible.name: "Search features"
+        Accessible.name: qsTr("Search features")
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
-            text: "Type to search"
+            text: qsTr("Type to search")
             font: input.font
             color: Theme.inkFaint
             renderType: Theme.textRendering
@@ -116,6 +116,6 @@ Rectangle {
         x: parent.width - width - 10
         anchors.verticalCenter: parent.verticalCenter
         visible: input.text !== ""
-        key: "Esc"
+        key: "Esc" // i18n: not text
     }
 }

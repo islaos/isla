@@ -52,6 +52,30 @@
     </message>
 </context>
 <context>
+    <name>GuideHead</name>
+    <message numerus="yes">
+        <source>%n of %1 features match</source>
+        <translation>
+            <numerusform>%n of %1 features matches</numerusform>
+            <numerusform>%n of %1 features match</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feature(s)</source>
+        <translation>
+            <numerusform>%n feature</numerusform>
+            <numerusform>%n features</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1, %n new since your last look</source>
+        <translation>
+            <numerusform>%1, %n new since your last look</numerusform>
+            <numerusform>%1, %n new since your last look</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>about</name>
     <message numerus="yes">
         <source>%n day(s) ago</source>

@@ -860,6 +860,73 @@
     </message>
 </context>
 <context>
+    <name>GuideField</name>
+    <message>
+        <source>Search features</source>
+        <translation>Buscar recursos</translation>
+    </message>
+    <message>
+        <source>Type to search</source>
+        <translation>Digite para buscar</translation>
+    </message>
+</context>
+<context>
+    <name>GuideFoot</name>
+    <message>
+        <source>Nothing to open</source>
+        <translation>Nada para abrir</translation>
+    </message>
+    <message>
+        <source>Try other words.</source>
+        <translation>Tente outras palavras.</translation>
+    </message>
+</context>
+<context>
+    <name>GuideFootKeys</name>
+    <message>
+        <source>opens</source>
+        <comment>what Enter does</comment>
+        <translation>abre</translation>
+    </message>
+    <message>
+        <source>closes</source>
+        <comment>what Esc does</comment>
+        <translation>fecha</translation>
+    </message>
+</context>
+<context>
+    <name>GuideHead</name>
+    <message>
+        <source>Nothing matches “%1”.</source>
+        <translation>Nada corresponde a “%1”.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n of %1 features match</source>
+        <translation>
+            <numerusform>%n de %1 recursos corresponde</numerusform>
+            <numerusform>%n de %1 recursos correspondem</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n feature(s)</source>
+        <translation>
+            <numerusform>%n recurso</numerusform>
+            <numerusform>%n recursos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1, %n new since your last look</source>
+        <translation>
+            <numerusform>%1, %n novo desde a última visita</numerusform>
+            <numerusform>%1, %n novos desde a última visita</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Recursos</translation>
+    </message>
+</context>
+<context>
     <name>I18n</name>
     <message>
         <source>System</source>

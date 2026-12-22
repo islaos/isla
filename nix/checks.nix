@@ -99,6 +99,26 @@ system: pkgs: {
   # Features' registry (shell/services/guide/features.js) names
   # every bind and public IPC call, and only binds that exist; the
   # test plants each kind of drift and expects it caught.
+  # The translation gates (docs/i18n.md): catalogs match the sources,
+  # translations keep their placeholders, translated areas stay translated.
+  i18n =
+    pkgs.runCommand "isla-i18n-check"
+      {
+        nativeBuildInputs = [ pkgs.nodejs-slim ];
+        LUPDATE = lib.getExe' pkgs.qt6.qttools "lupdate";
+      }
+      ''
+        mkdir -p packages/isla-native
+        cp -r ${../shell} shell
+        mkdir tools
+        cp -r ${../tools/i18n} tools/i18n
+        cp -r ${../packages/isla-native/i18n} packages/isla-native/i18n
+        node --test tools/i18n/tests/*.test.mjs >$out
+        node tools/i18n/text-check.mjs . >>$out
+        node tools/i18n/placeholder-check.mjs >>$out
+        bash tools/i18n/catalog-check.sh >>$out
+      '';
+
   features-guide =
     pkgs.runCommand "isla-features-guide-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
       ''

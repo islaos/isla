@@ -1,0 +1,5 @@
+[
+    "shell/control",
+    "shell/settings/body/LanguageGroup.qml",
+    "shell/services/i18n"
+]

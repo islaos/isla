@@ -40,11 +40,11 @@ Singleton {
     // (services/text); `phrase` isolates it in "{name} asks for attention".
     function name(t) {
         const app = named(t).app || (t ? String(t.title ?? "") : "");
-        return Clean.safe(app, "A window");
+        return Clean.safe(app, qsTr("A window"));
     }
 
     function phrase(t) {
-        return "\u2068" + name(t) + "\u2069 asks for attention";
+        return qsTr("%1 asks for attention").arg("\u2068" + name(t) + "\u2069");
     }
 
     function bare(address) {

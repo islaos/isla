@@ -114,7 +114,7 @@ Rectangle {
             selectionColor: Theme.accent
             selectedTextColor: Theme.inkOnAccent
             renderType: Theme.textRendering
-            Accessible.name: "Scratchpad"
+            Accessible.name: qsTr("Scratchpad")
             onTextChanged: {
                 const v = box.current();
                 if (box.filling || v === box.taken)

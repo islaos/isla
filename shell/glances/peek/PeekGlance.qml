@@ -8,8 +8,8 @@ import qs.services.system
 // on a track change (Media.announce: a new song, a media key) while
 // IslaState.trackPeek is on. Never an ear, never kept in Pending.
 GlanceDef {
-    name: "peek"
-    label: "Track"
+    name: "peek" // i18n: not text
+    label: qsTr("Track")
     glyph: Theme.glyph.music
     bubbleable: false
     hideable: false
@@ -29,20 +29,20 @@ GlanceDef {
     function actions(entry) {
         const rows = [
             {
-                label: Media.playing ? "Pause" : "Play",
+                label: Media.playing ? qsTr("Pause") : qsTr("Play"),
                 glyph: Media.playing ? Theme.glyph.pause : Theme.glyph.play,
                 keep: true,
                 run: () => Media.togglePlaying()
             },
             {
-                label: "Next",
+                label: qsTr("Next"),
                 glyph: Theme.glyph.next,
                 run: () => Media.next()
             }
         ];
         if (Media.canLike)
             rows.push({
-                label: Media.liked ? "Liked" : "Like",
+                label: Media.liked ? qsTr("Liked") : qsTr("Like"),
                 glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5),
                 on: Media.liked,
                 keep: true,

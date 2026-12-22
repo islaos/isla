@@ -116,7 +116,7 @@ TempRow {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             leftPadding: Math.round(4 * row.k)
-            text: "now"
+            text: qsTr("now")
             font.family: Theme.font
             font.pixelSize: Theme.fs(12 * row.k)
             color: Theme.inkFaint

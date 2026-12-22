@@ -11,8 +11,8 @@ import qs.services.state
 // `isla-notes` either way. Its views hold the note open only while they
 // show (NotesWatch), so a closed card and panel cost nothing.
 GlanceDef {
-    name: "notes"
-    label: "Scratchpad"
+    name: "notes" // i18n: not text
+    label: qsTr("Scratchpad")
     glyph: Theme.glyph.noteText
     row: Component {
         NotesRow {}
@@ -39,7 +39,7 @@ GlanceDef {
     function actions(entry) {
         return [
             {
-                label: "Copy all",
+                label: qsTr("Copy all"),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(Notes.text)
             }

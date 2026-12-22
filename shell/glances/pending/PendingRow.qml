@@ -63,7 +63,7 @@ GlanceRow {
                 id: word
 
                 x: -3
-                text: "pending"
+                text: qsTr("pending", "after a count badge", row.count)
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(14)
                 font.weight: Font.Bold

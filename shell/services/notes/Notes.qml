@@ -30,7 +30,9 @@ Singleton {
     // The open file was read: the editor may take keys.
     property bool ready: false
     // What went wrong reading or saving, for the card; "" when nothing.
-    property string error: ""
+    // Kept as a function, so the sentence follows the interface's language.
+    property var trouble: null
+    readonly property string error: trouble?.() ?? ""
     property int watchers: 0
     // The editor holds the keyboard.
     property bool editing: false
@@ -101,7 +103,7 @@ Singleton {
     function failed(why) {
         writing = false;
         dirty = true;
-        error = "Could not save the note (" + why + "). It stays here until a save works.";
+        trouble = () => qsTr("Could not save the note (%1). It stays here until a save works.").arg(why);
     }
 
     // The island stopping with a draft or a save still running: written
@@ -124,13 +126,12 @@ Singleton {
         printErrors: false
         onPathChanged: {
             root.ready = false;
-            if (!root.dirty)
-                root.error = "";
+            root.trouble = root.dirty ? root.trouble : null;
         }
         // The text first, then `ready`: an editor waiting on `ready` takes
         // the file's text and puts its cursor at the end in one step.
         onLoaded: {
-            root.error = "";
+            root.trouble = null;
             const t = view.text();
             root.arrive(t, !root.dirty && t !== root.text);
         }
@@ -139,17 +140,17 @@ Singleton {
         onLoadFailed: error => {
             if (error !== FileViewError.FileNotFound) {
                 root.ready = false;
-                root.error = "Could not read " + root.file + " (" + FileViewError.toString(error) + "). Check the file, then open the Scratchpad again.";
+                root.trouble = () => qsTr("Could not read %2 (%1). Check the file, then open the Scratchpad again.").arg(FileViewError.toString(error)).arg(root.file);
                 return;
             }
-            root.error = "";
+            root.trouble = null;
             root.arrive("", !root.dirty && !root.writing && root.text !== "");
         }
         onSaved: {
             root.writing = false;
             if (root.dirty)
                 return root.flush();
-            root.error = "";
+            root.trouble = null;
             if (root.changedOutside && !root.editing) {
                 root.changedOutside = false;
                 view.reload();

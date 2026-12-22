@@ -8,7 +8,8 @@ let
     configFile = ../.quality.toml;
   };
 in
-{
+import ./ui-env.nix { inherit self lib; } system pkgs
+// {
   # `nix run .#isla-sandbox -- start ./shell`, see docs/sandbox.md.
   isla-sandbox = {
     type = "app";
@@ -73,7 +74,7 @@ in
     meta.description = "Render every Storybook story and diff the key ones against goldens";
   };
   # The gates without qmllint and clippy, which need the shell's Qt
-  # and the crates built: CI's site and storybook areas run this.
+  # and the crates built.
   quality-fast = {
     type = "app";
     program = "${pkgs.writeShellScript "quality-fast" ''

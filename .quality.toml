@@ -21,8 +21,8 @@ baseline = "quality-baseline.json"
 index = "INDEX.md"
 
 [limits]
-code_lines = 120
-function_lines = 60
+code_lines = 100
+function_lines = 30
 complexity = 15
 max_params = 6
 max_nesting = 6

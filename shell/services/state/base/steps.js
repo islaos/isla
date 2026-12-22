@@ -14,3 +14,8 @@ function stepped(steps, value, step, reset) {
     const below = steps.filter(s => s < value - 0.001);
     return below.length === 0 ? steps[0] : below[below.length - 1];
 }
+
+// A web app's text size one step along; "reset" is the app's default.
+function zoomed(value, step, appId) {
+    return stepped([0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2], value, step, appId === "slack" ? 1.4 : 1);
+}

@@ -10,7 +10,28 @@ UPDATE_HINT = "run `nix run .#quality -- --update-baseline`"
 def load(path: Path) -> Violations:
     if not path.is_file():
         return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+    return parse(path.read_text(encoding="utf-8"))
+
+
+def _reject(constant: str):
+    raise ValueError(f"{constant} is not a number")
+
+
+def _unique(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("a key appears twice")
+    return dict(pairs)
+
+
+def parse(text: str) -> Violations:
+    """The baseline, or ValueError: a NaN count would pass every comparison."""
+    data = json.loads(text, parse_constant=_reject, object_pairs_hook=_unique)
+    entries = data.values() if isinstance(data, dict) else [None]
+    if not all(isinstance(rule, dict) for rule in entries):
+        raise ValueError("the baseline must map each rule to its entries")
+    if not all(type(count) is int and count >= 0 for rule in entries for count in rule.values()):
+        raise ValueError("every baseline count must be a non-negative integer")
+    return data
 
 
 def save(path: Path, baseline: Violations) -> None:

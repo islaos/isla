@@ -82,13 +82,8 @@ CoreState {
         // A listener that gave up leaves no start to time out.
         if (!wanted)
             startTimeout.stop();
-        if (wanted && !failed) {
-            restarts++;
-            if (restarts > 5)
-                failed = true;
-            else
-                restart.start();
-        }
+        if (Lines.countRestart(core))
+            restart.start();
     }
 
     // Kills the process and starts a fresh one (a fresh helper state),

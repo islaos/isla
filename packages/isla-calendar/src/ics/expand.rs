@@ -19,34 +19,33 @@ pub fn expand(
     to_ms: &dyn Fn(NaiveDateTime) -> i64,
     limit_ms: i64,
 ) -> Vec<NaiveDateTime> {
-    let until_ms = rule.until.map(|until| match until {
-        Until::Date(date) => to_ms(date.and_hms_opt(23, 59, 59).unwrap_or_default()),
-        Until::Utc(time) => time.and_utc().timestamp_millis(),
-        Until::Local(time) => to_ms(time),
-    });
+    let until_ms = until_ms(rule, to_ms);
+    // Both limits are inclusive: the last instant an occurrence may start at.
+    let last_ms = until_ms.map_or(limit_ms - 1, |until| until.min(limit_ms - 1));
+    let count = rule.count.map_or(MAX_OCCURRENCES, |count| (count as usize).min(MAX_OCCURRENCES));
     let mut out = Vec::new();
     for k in 0..MAX_PERIODS {
         let Some((period_start, dates)) = period(rule, start, k) else { break };
         if to_ms(period_start.and_time(start.time())) >= limit_ms {
             break;
         }
-        for date in dates {
-            let at = date.and_time(start.time());
-            if at < start {
-                continue;
-            }
-            let ms = to_ms(at);
-            let counted_out = rule.count.is_some_and(|count| out.len() >= count as usize);
-            if counted_out || until_ms.is_some_and(|until| ms > until) || out.len() >= MAX_OCCURRENCES {
-                return out;
-            }
-            if ms >= limit_ms {
+        for at in dates.into_iter().map(|date| date.and_time(start.time())).filter(|at| *at >= start) {
+            if out.len() >= count || to_ms(at) > last_ms {
                 return out;
             }
             out.push(at);
         }
     }
     out
+}
+
+/// UNTIL as Unix ms; a date includes its whole day.
+fn until_ms(rule: &Rule, to_ms: &dyn Fn(NaiveDateTime) -> i64) -> Option<i64> {
+    rule.until.map(|until| match until {
+        Until::Date(date) => to_ms(date.and_hms_opt(23, 59, 59).unwrap_or_default()),
+        Until::Utc(time) => time.and_utc().timestamp_millis(),
+        Until::Local(time) => to_ms(time),
+    })
 }
 
 /// The `k`th period: its first day and its candidate dates, sorted.

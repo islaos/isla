@@ -1,0 +1,46 @@
+# The PATH of the UI checks' sandbox: what the quickshell service gets on a desktop (modules/home.nix) and what isla-sandbox itself runs.
+{
+  own,
+  pkgs,
+  quickshell,
+}:
+[
+  quickshell
+  pkgs.hyprland
+  own.isla-files
+  own.isla-calendar
+  own.isla-mail
+  own.isla-system
+  own.isla-plugin
+  pkgs.python3
+  pkgs.libnotify
+  pkgs.pipewire
+  pkgs.hyprsunset
+  pkgs.util-linux
+  pkgs.ddcutil
+  pkgs.cliphist
+  pkgs.wl-clipboard
+  pkgs.libqalculate
+  pkgs.bubblewrap
+  pkgs.hyprpicker
+  pkgs.grimblast
+  pkgs.curl
+  pkgs.libsecret
+  pkgs.slurp
+  pkgs.jq
+  pkgs.iproute2
+  pkgs.xdg-utils
+  pkgs.matugen
+  pkgs.dconf
+  pkgs.coreutils
+  pkgs.bash
+  pkgs.dbus
+  pkgs.findutils
+  pkgs.gnugrep
+  pkgs.gnused
+  pkgs.gawk
+  pkgs.grim
+  pkgs.procps
+  pkgs.ffmpeg-headless
+  pkgs.restic
+]

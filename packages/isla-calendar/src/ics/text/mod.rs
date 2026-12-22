@@ -1,9 +1,12 @@
 //! English recurrence descriptions ("Weekdays", "Every Tuesday", "Monthly
 //! on day 6", "Monthly on the second Tuesday", ", until Nov 20"...).
 
-use chrono::{Datelike, Days, NaiveDate, Weekday};
+use chrono::{Datelike, NaiveDate, Weekday};
 
 use super::rule::{self, Freq, Rule, Until};
+use names::{day_list, day_name};
+
+mod names;
 
 const WEEKDAYS: [Weekday; 5] = [Weekday::Mon, Weekday::Tue, Weekday::Wed, Weekday::Thu, Weekday::Fri];
 const ORDINALS: [&str; 5] = ["first", "second", "third", "fourth", "fifth"];
@@ -60,17 +63,6 @@ fn weekly(rule: &Rule, start: Option<NaiveDate>) -> Option<String> {
     })
 }
 
-/// "Tuesday", "Tuesday and Thursday", "Mon, Wed and Fri".
-fn day_list(days: &[Weekday]) -> String {
-    let format = if days.len() > 2 { "%a" } else { "%A" };
-    let names: Vec<String> = days.iter().map(|d| day_name(*d, format)).collect();
-    match names.split_last() {
-        Some((last, [])) => last.clone(),
-        Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
-        None => String::new(),
-    }
-}
-
 /// "day 6", "the last day", "the second Tuesday", "the last Friday".
 fn month_part(rule: &Rule, start: Option<NaiveDate>) -> Option<String> {
     match (rule.by_month_day.as_slice(), rule.by_day.as_slice()) {
@@ -114,12 +106,4 @@ fn suffix(rule: &Rule) -> String {
         (None, Some(d)) => format!(", until {}", d.format("%b %-d")),
         _ => String::new(),
     }
-}
-
-/// chrono's English name of `wd` (`%A` full, `%a` short).
-fn day_name(wd: Weekday, format: &str) -> String {
-    // 2024-01-01 is a Monday.
-    let monday = NaiveDate::from_ymd_opt(2024, 1, 1).unwrap_or_default();
-    let day = monday.checked_add_days(Days::new(wd.num_days_from_monday().into())).unwrap_or(monday);
-    day.format(format).to_string()
 }

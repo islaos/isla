@@ -4,9 +4,9 @@
 use chrono::{Duration, NaiveDateTime};
 
 use super::lines::Prop;
-use super::people::{meet, person};
+use super::people::{meet, people};
 use super::time::{self, When};
-use crate::model::{Attendee, Event, Organizer, Reminders};
+use crate::model::{Event, Reminders};
 
 pub struct Vevent {
     pub uid: String,
@@ -59,30 +59,7 @@ impl Vevent {
 fn template(props: &[Prop], account: &str, me: &str, status: &str, all_day: bool) -> Event {
     let text = |name: &str| props.iter().find(|p| p.name == name).map(Prop::text).unwrap_or_default();
     let (location, description) = (text("LOCATION"), text("DESCRIPTION"));
-    let organizer = props.iter().find(|p| p.name == "ORGANIZER").map(|p| person(p, me)).unwrap_or_default();
-    let organizer = Organizer {
-        email: organizer.email,
-        display_name: organizer.display_name,
-        is_self: organizer.is_self,
-    };
-    let mut room = String::new();
-    let attendees: Vec<Attendee> = props
-        .iter()
-        .filter(|p| p.name == "ATTENDEE")
-        .filter_map(|p| {
-            if p.param("CUTYPE")
-                .is_some_and(|c| c.eq_ignore_ascii_case("RESOURCE") || c.eq_ignore_ascii_case("ROOM"))
-            {
-                room = p.param("CN").unwrap_or_default().to_owned();
-                return None;
-            }
-            let mut a = person(p, me);
-            a.organizer = !organizer.email.is_empty() && a.email.eq_ignore_ascii_case(&organizer.email);
-            Some(a)
-        })
-        .collect();
-    let my_response =
-        attendees.iter().find(|a| a.is_self).map_or("accepted".to_owned(), |a| a.response_status.clone());
+    let people = people(props, me);
     Event {
         ical_uid: text("UID"),
         calendar: me.to_owned(),
@@ -90,23 +67,22 @@ fn template(props: &[Prop], account: &str, me: &str, status: &str, all_day: bool
         title: text("SUMMARY"),
         all_day,
         status: if status.is_empty() { "confirmed".to_owned() } else { status.to_owned() },
-        transparency: if text("TRANSP").eq_ignore_ascii_case("TRANSPARENT") {
-            "transparent"
-        } else {
-            "opaque"
-        }
-        .to_owned(),
+        transparency: transparency(&text("TRANSP")),
         event_type: "default".to_owned(),
         meet: meet(props, &location, &description),
         location,
-        room,
+        room: people.room,
         description,
         html_link: text("URL"),
-        organizer,
-        attendees,
-        my_response,
+        organizer: people.organizer,
+        attendees: people.attendees,
+        my_response: people.my_response,
         reminders: Reminders { use_default: true, overrides: vec![] },
         read_only: true,
         ..Event::default()
     }
+}
+
+fn transparency(transp: &str) -> String {
+    if transp.eq_ignore_ascii_case("TRANSPARENT") { "transparent" } else { "opaque" }.to_owned()
 }

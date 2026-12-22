@@ -53,3 +53,12 @@ function drain(core, all) {
             break;
     }
 }
+
+// After a stop: whether to start again. Five times in a row, then `failed`.
+function countRestart(core) {
+    if (!core.wanted || core.failed)
+        return false;
+    core.restarts++;
+    core.failed = core.restarts > 5;
+    return !core.failed;
+}

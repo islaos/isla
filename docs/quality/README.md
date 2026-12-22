@@ -1,0 +1,73 @@
+# Quality gates and tests
+
+The gates, the ratchet, the test levels and the coverage floors.
+
+CI runs on every pull request. Two checks are required:
+
+- `ci-ok` (`.github/workflows/ci.yml`, also on `main`): succeeds only when
+  `check` did.
+- `policy` (`.github/workflows/policy.yml`): the PR title, and no gate
+  loosened. It runs again when the title or a label changes. It runs the
+  base branch's workflow and scripts and only reads the pull request through
+  the API, so a change to the policy applies once it is merged.
+
+Pull requests from forks run on GitHub's runners, never on the owner's machine.
+
+## Gates
+
+- `nix run .#quality`: size (100 code lines a file, 30 a function),
+  complexity, parameters, nesting, duplicates, names, headers, INDEX.md and
+  the linters (`.quality.toml`). `nix run .#quality-fast` skips qmllint and
+  clippy and is the pre-commit hook.
+- `nix fmt` leaves no diff.
+- PR title: `type(scope): description`, 50 characters, lowercase, no period.
+- Without the `gate-change` label, which only people with write access can
+  add (it is not tied to a revision: the ruleset dismisses approvals on every
+  new push; with it, `policy` still lists each loosening it excuses), these
+  fail: a lower or removed coverage floor, a new or raised
+  baseline entry (a moved file counts as new), and any change to the rules:
+  `.quality.toml`, `scripts/quality/`, `tools/coverage/floor.py`,
+  `tools/coverage/unloaded.py`, `nix/coverage.nix`, `tools/ci/`,
+  `.github/workflows/`, `.github/rulesets/`, `.github/CODEOWNERS`,
+  `flake.nix`, `nix/apps.nix`, `nix/checks.nix`, `nix/native-checks.nix`,
+  `nix/packages.nix`, `nix/ui-env.nix`, `nix/ui-path.nix` and any
+  `clippy.toml` or `.clippy.toml`. Not `flake.lock`: input bumps are routine
+  and reviewed. Adding a coverage component is a good reason for the
+  label. Code owner review stays the real barrier; this check only makes
+  loosening visible.
+- What is judged is the pull request's own change, from its merge base: a floor
+  raised on `main` since then survives the three-way merge or conflicts, so
+  branches need not be up to date (CI is serial).
+
+## The ratchet
+
+`quality-baseline.json` lists the debt that existed when a rule arrived. A
+new violation, or a listed one that grows, fails. Entries only shrink:
+`nix run .#quality -- --update-baseline` drops what was fixed. It never adds
+an entry to a rule the file already has.
+
+## Running each level
+
+| level | command |
+|---|---|
+| one crate | `cargo test` in `packages/<crate>` |
+| everything headless | `nix flake check -L` (needs unprivileged user namespaces) |
+| coverage table | `nix build .#coverage-data -o coverage-data && python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json` |
+| shell flows, with a default look, local only | `nix run .#ci-ui-check -- --flows` |
+| Storybook, with CI's Chromium, local only | `nix run .#ci-storybook-check` |
+| shell goldens, local only | `nix run .#ui-check` |
+
+The shell flows and the Storybook check are still local checks: CI does not
+run them (issue #7). Run them before merging a change to `shell/`. The golden
+shots are taken with the maintainer's theme and GPU, so `ci-ui-check` skips
+them (`ISLA_UI_GOLDENS=skip`) and keeps the flows.
+
+## Coverage floors
+
+`tools/coverage/floors.json` holds each component's line coverage. A drop
+below it fails `checks.coverage`. After adding tests, raise the floors with
+the table's command plus `--update`; it never lowers one. `isla-files` has
+0.2 points of tolerance, since identical sources measure 56.3 or 56.4%.
+Every source file of a component counts, also the ones no test loads.
+QML, C++ and `tools/monitors` (its layout test evaluates the script as text)
+are tested but not measured.

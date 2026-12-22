@@ -7,6 +7,9 @@ use chrono_tz::Tz;
 
 use super::lines::Prop;
 
+mod duration;
+pub use duration::duration;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Zone {
     Utc,
@@ -82,37 +85,4 @@ fn parse_value(value: &str, date: bool, zone: Option<Zone>) -> Option<When> {
     let naive = NaiveDateTime::parse_from_str(body, "%Y%m%dT%H%M%S").ok()?;
     let zone = if utc { Zone::Utc } else { zone.unwrap_or(Zone::Floating) };
     Some(When { naive, zone, date: false })
-}
-
-/// `P1D`, `PT1H30M`, `-PT15M`, `P2W`.
-pub fn duration(value: &str) -> Option<Duration> {
-    let value = value.trim();
-    let (sign, body) = match value.strip_prefix('-') {
-        Some(rest) => (-1, rest),
-        None => (1, value.strip_prefix('+').unwrap_or(value)),
-    };
-    let body = body.strip_prefix('P')?;
-    let mut total = Duration::zero();
-    let mut number = String::new();
-    let mut in_time = false;
-    for c in body.chars() {
-        if c.is_ascii_digit() {
-            number.push(c);
-            continue;
-        }
-        if c == 'T' {
-            in_time = true;
-            continue;
-        }
-        let n: i64 = std::mem::take(&mut number).parse().ok()?;
-        total += match (c, in_time) {
-            ('W', false) => Duration::weeks(n),
-            ('D', false) => Duration::days(n),
-            ('H', true) => Duration::hours(n),
-            ('M', true) => Duration::minutes(n),
-            ('S', true) => Duration::seconds(n),
-            _ => return None,
-        };
-    }
-    Some(total * sign)
 }

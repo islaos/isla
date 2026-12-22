@@ -59,6 +59,7 @@
       inherit (islaos) nixosConfigurations;
 
       packages = forAllSystems (
+        system: pkgs:
         import ./nix/packages.nix {
           inherit
             self
@@ -66,7 +67,8 @@
             islaQt
             islaos
             ;
-        }
+        } system pkgs
+        // (import ./nix/coverage.nix { inherit self lib; } system pkgs).packages
       );
 
       apps = forAllSystems (import ./nix/apps.nix { inherit self lib; });
@@ -77,6 +79,7 @@
         system: pkgs:
         import ./nix/checks.nix { inherit self lib git-hooks; } system pkgs
         // import ./nix/native-checks.nix { inherit self lib; } system pkgs
+        // (import ./nix/coverage.nix { inherit self lib; } system pkgs).checks
       );
 
       devShells = forAllSystems (

@@ -103,8 +103,7 @@ Singleton {
 
     // `step` is "in", "out" or "reset" (back to the app's default).
     function zoomApp(appId, step) {
-        const key = appId + "Zoom";
-        saved[key] = Steps.stepped([0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.75, 2], saved[key], step, appId === "slack" ? 1.4 : 1);
+        saved[appId + "Zoom"] = Steps.zoomed(saved[appId + "Zoom"], step, appId);
     }
     // Files: "list" or "grid", the sort key ("name", "modified", "size",
     // "kind"), its direction, and whether hidden files show.

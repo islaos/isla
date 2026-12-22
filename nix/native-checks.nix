@@ -2,7 +2,7 @@
 { self, lib }:
 system: pkgs: {
   # Isla.Emoji's parity and model tests (packages/isla-native/emoji/
-  # tests) on the emoji list the shell reads; CI builds it by name.
+  # tests) on the emoji list the shell reads.
   # The parity test's one function compares about 8500 full result
   # lists (about 90 s here), so its Qt Test watchdog is raised to
   # 20 min in emoji/CMakeLists.txt, for that test only.
@@ -13,7 +13,7 @@ system: pkgs: {
   });
   # Isla.Wave's Cycle easing test (packages/isla-native/wave/tests):
   # spline lists as QML hands them over, list<real> properties
-  # included. CI builds it by name.
+  # included.
   isla-native-wave = self.packages.${system}.isla-native.overrideAttrs (old: {
     pname = "isla-native-wave-check";
     doCheck = true;

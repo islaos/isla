@@ -39,9 +39,12 @@ import { shareOption, wireShareToggle } from './share.js';
 
 // The effects are gated in CSS and read from the attributes, so declare them for the governor.
 budget.configure({ uses: ['entrances', 'shimmer', 'blur'], share: shareOption() });
-wireShareToggle(budget);
-
-// The classic scripts (the waitlist funnel) send their events through this.
+// The classic scripts send their events through this.
 window.IslaAnalytics = { track };
 mountAnalytics();
-wireAnalyticsToggle();
+
+// This module runs before core.js publishes window.I18N, so the /privacy switches wait for every script.
+document.addEventListener('DOMContentLoaded', () => {
+  wireShareToggle(budget);
+  wireAnalyticsToggle();
+});

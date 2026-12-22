@@ -1,15 +1,16 @@
-// Google Analytics 4: page views, one event per link or button click, the waitlist funnel, and the switch on /privacy.
+// Google Analytics 4: page views, one event per link or button click, and the switch on /privacy.
 //
 // On unless the browser sends Global Privacy Control or the visitor turns it off on /privacy (localStorage
 // `analytics` = `off`). gtag.js loads only once the page has loaded and gone idle, so it never competes with
 // the first paint or framebudget's benchmark. Classic scripts send their own events through
-// window.IslaAnalytics.track (the waitlist funnel, site/waitlist.js). Never send an email or any other
+// window.IslaAnalytics.track. Never send an email or any other
 // personal data: Google's policy forbids it. Its origins are allowed in the CSP (build.sh, write_headers).
 
 // The GA4 measurement ID, the one place it lives.
 export const GA_MEASUREMENT_ID = 'G-4GY7NL5C2L';
 
 const OPT_OUT_KEY = 'analytics';
+const i18n = (key) => window.I18N.t(key);
 
 // Analytics runs unless this browser opted out or sends Global Privacy Control.
 function tracking() {
@@ -31,7 +32,6 @@ function gtag(command, target, params) {
 function areaOf(el) {
   if (el.closest('header.top')) return 'header';
   if (el.closest('footer.foot')) return 'footer';
-  if (el.closest('#waitlist')) return 'waitlist';
   if (el.closest('.hero')) return 'hero';
   if (el.closest('.outro')) return 'outro';
   if (el.closest('main.policy')) return 'policy';
@@ -121,13 +121,11 @@ export function wireAnalyticsToggle() {
     const gpc = Boolean(navigator.globalPrivacyControl);
     const off = !tracking();
     button.hidden = gpc;
-    button.textContent = off ? 'Turn analytics on' : 'Turn analytics off';
+    button.textContent = i18n(off ? 'priv.anOn' : 'priv.anOff');
     button.setAttribute('aria-pressed', off ? 'true' : 'false');
     status.textContent = gpc
-      ? 'Your browser sends Global Privacy Control, so this browser sends no analytics.'
-      : off
-        ? 'This browser sends no analytics.'
-        : 'This browser sends analytics.';
+      ? i18n('priv.gpc')
+      : i18n(off ? 'priv.anNo' : 'priv.anYes');
   };
   button.addEventListener('click', () => {
     setTracking(!tracking());

@@ -18,14 +18,15 @@
   }
 
   // A day with the island: each step sets the fixed pill to its moment.
+  const T = window.I18N.t;
   const DAY = [
-    { id: 'rest', time: '08:58', title: 'Morning. Just the clock.', keys: [], text: 'Nothing is happening, so the island is the time and nothing else. No bar of icons, no tray to read.' },
-    { id: 'switch', time: '09:12', title: 'You switch the system.', keys: [], text: 'A rebuild shows its progress in the pill while you keep working, then a quiet card: Switched at 09:12.' },
-    { id: 'meeting', time: '09:50', title: 'A call in ten minutes.', keys: ['Super', 'Alt', 'J'], text: 'The countdown starts on the pill. Two minutes before, the waiting room opens with who accepted and a Join button.' },
-    { id: 'message', time: '11:04', title: 'A message you can answer in place.', keys: [], text: 'Slack and WhatsApp take a reply right in the notification. Type, press Enter, and it goes out without opening the app.' },
-    { id: 'music', time: '14:30', title: 'Music, while you work.', keys: ['Super', 'S'], text: 'A new song peeks out for a moment, then folds back to the clock with its cover and a small wave.' },
-    { id: 'control', time: '18:10', title: 'Evening. Night light on.', keys: ['Super', 'C'], text: 'The Control center grows out of the same pill: Wi-Fi, Bluetooth, night light, sound and brightness, one key away.' },
-  ];
+    { id: 'rest', time: '08:58', keys: [] },
+    { id: 'switch', time: '09:12', keys: [] },
+    { id: 'meeting', time: '09:50', keys: ['Super', 'Alt', 'J'] },
+    { id: 'message', time: '11:04', keys: [] },
+    { id: 'music', time: '14:30', keys: ['Super', 'S'] },
+    { id: 'control', time: '18:10', keys: ['Super', 'C'] },
+  ].map((d, i) => ({ ...d, title: T(`day.${i + 1}.title`), text: T(`day.${i + 1}.text`) }));
 
   function buildDay() {
     $('#daysteps').innerHTML = DAY.map(

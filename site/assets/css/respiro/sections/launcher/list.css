@@ -69,7 +69,8 @@
     display: flex;
   }
 }
-.ll kbd {
+.ll kbd,
+.lhint kbd {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.14);
   color: #fff;

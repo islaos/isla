@@ -1,0 +1,100 @@
+/* The docs page's reading blocks: headings, prose, code, notes, calls to action and numbered steps. */
+.doc section {
+  margin-top: 72px;
+}
+.doc h2 {
+  font: 600 clamp(28px, 4vw, 38px) / 1.15 var(--font);
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+}
+.doc h3 {
+  margin-top: 36px;
+  font: 600 20px/28px var(--font);
+}
+.doc h4.tab-h {
+  margin: 20px 0 0;
+  font: 600 16px/24px var(--font);
+}
+.doc p,
+.doc li {
+  color: var(--dim);
+  line-height: 1.7;
+}
+.doc p,
+.doc ul,
+.doc ol,
+.doc .code,
+.doc .tbl,
+.doc .cta {
+  margin-top: 14px;
+}
+.doc ul {
+  padding-inline-start: 22px;
+}
+.doc li + li {
+  margin-top: 6px;
+}
+.doc b {
+  color: var(--text);
+  font-weight: 600;
+}
+.doc a:not(.btn) {
+  color: var(--link);
+}
+.doc code {
+  font: 400 0.9em var(--mono);
+  color: var(--text);
+  background: var(--kbd);
+  padding: 2px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.doc .code code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  overflow-wrap: normal;
+}
+.doc p kbd {
+  margin-inline: 1px;
+}
+.doc .note {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--kbd);
+  font-size: 15px;
+}
+.doc .cta {
+  margin-top: 20px;
+}
+
+.doc-steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: d;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.doc-steps > li {
+  min-width: 0;
+  counter-increment: d;
+  position: relative;
+  padding-inline-start: 40px;
+  margin: 0;
+}
+.doc-steps > li::before {
+  content: counter(d);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 13px/1 var(--font);
+  background: var(--kbd);
+  color: var(--text);
+}
+

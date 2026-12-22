@@ -1,7 +1,7 @@
 // The island: Isla's black pill, drawn in the page. One body clipped by a clip-path inset and two
 // shoulders, moved by the shell's own springs (SwiftUI style response and damping fraction, as in
 // Spring.qml), solved at 240 Hz. Its views live in views.js, its springs in spring.js.
-// Adds the engine to window.Respiro for page.js and waitlist.js.
+// Adds the engine to window.Respiro for page.js.
 (function () {
   'use strict';
 

@@ -1,9 +1,8 @@
-/* The site's one stylesheet, for index.html and privacy.html. build.sh bundles the imports in order. */
+/* The site's one stylesheet, for every page (partials/head.html). build.sh bundles the imports in order. */
 @import './respiro/core/tokens.css';
 @import './respiro/core/base.css';
 @import './respiro/core/type.css';
 @import './respiro/core/controls.css';
-@import './respiro/core/form.css';
 @import './respiro/island/island.css';
 @import './respiro/island/views.css';
 @import './respiro/island/burst.css';
@@ -26,4 +25,12 @@
 @import './respiro/sections/install/code.css';
 @import './respiro/sections/outro.css';
 @import './respiro/sections/privacy.css';
+@import './respiro/chrome/lang.css';
+@import './respiro/chrome/cta.css';
+@import './respiro/chrome/nav.css';
+@import './respiro/docs/docs.css';
+@import './respiro/docs/chips.css';
+@import './respiro/docs/blocks.css';
+@import './respiro/docs/tables.css';
+@import './respiro/core/i18n.css';
 @import './respiro/core/motion.css';

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bundles the landing page into dist/, one css and one js file per area.
+# Bundles and renders the site (landing, docs, privacy, 11 languages) into dist/, one css and one js file per area.
 #
 #   ./build.sh [out-dir]    (default: dist/ next to this script)
 #
@@ -8,9 +8,10 @@
 #   order and copies the fonts they point to, rebasing their url()s.
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
-# - index.html, with each area's script tags folded into one tag in place,
-#   and privacy.html, the privacy policy, which has no area scripts.
-# - assets/js/theme.js as it is: both pages load it blocking in <head> to set
+# - the pages: the templates (index, docs, privacy) rendered per language
+#   from i18n/ by lib/render.js, each area's script tags folded into one tag,
+#   plus sitemap.xml and robots.txt.
+# - assets/js/theme.js as it is: every page loads it blocking in <head> to set
 #   the theme before the first paint, so it is not an area.
 # - assets/js/budget/: the device budget (assets/js/budget/budget.js) as
 #   an ES module with framebudget's core, its diagnostics panel a chunk
@@ -69,7 +70,9 @@ bundle_budget() {
 # <head> (it must run before the first paint), then the module that keeps its
 # decision current; the script's hash joins the CSP's script-src in _headers.
 inline_boot() {
-  (cd "$here" && node --input-type=module - "$out/_headers" "$out/index.html" "$out/privacy.html") <<'EOF'
+  local pages
+  mapfile -t pages < <(find "$out" -name '*.html')
+  (cd "$here" && node --input-type=module - "$out/_headers" "${pages[@]}") <<'EOF'
 import { bootScript } from "framebudget/boot";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -78,7 +81,7 @@ const [headers, ...pages] = process.argv.slice(process.argv.indexOf("-") + 1);
 const marker = /^( *)<!-- framebudget: .* -->$/m;
 if (/<\/script/i.test(bootScript)) throw new Error("the boot script closes its own tag");
 const tags = (_, indent) =>
-  `${indent}<script>${bootScript}</script>\n${indent}<script type="module" src="assets/js/budget/budget.js"></script>`;
+  `${indent}<script>${bootScript}</script>\n${indent}<script type="module" src="/assets/js/budget/budget.js"></script>`;
 for (const html of pages) {
   const page = readFileSync(html, "utf8");
   if (!marker.test(page)) throw new Error(`${html} lacks the framebudget marker`);
@@ -95,20 +98,20 @@ copy_assets() {
   mkdir -p "$out/assets/fonts" "$out/assets/js" "$out/art"
   cp --no-preserve=mode "$here"/assets/fonts/instrument-sans.woff2 "$here"/assets/fonts/LICENSE-instrument-sans.txt "$out/assets/fonts/"
   cp -r --no-preserve=mode "$here/assets/img" "$here/assets/favicon" "$out/assets/"
-  cp --no-preserve=mode "$here/favicon.ico" "$out/"
+  cp --no-preserve=mode "$here/assets/favicon/favicon.ico" "$out/"
   cp --no-preserve=mode "$here/assets/js/theme.js" "$out/assets/js/"
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
 }
 
-# Cloudflare's static assets read dist/_headers: a strict CSP (Turnstile's
-# script and frame, framebudget.dev for the performance report and its
+# Cloudflare's static assets read dist/_headers: a strict CSP (the demo's
+# frame, framebudget.dev for the performance report and its
 # calibration, and Google Analytics' tag and hits, as Google documents them
 # for GA4, are the only other origins; the memory bars' inline `--w`
 # widths need style attributes), HSTS, no sniffing, no framing.
 write_headers() {
   cat >"$out/_headers" <<'EOF'
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com https://design.islaos.org; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://framebudget.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com; frame-src https://design.islaos.org; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://framebudget.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -124,11 +127,13 @@ node "$here/registry-check.js" "$here/llms/registry.js" >/dev/null || die "the f
 copy_assets
 write_headers
 node "$here/llms/llms.js" "$here/llms/registry.js" "$here/llms/llms.md" "$out/llms.txt" || die "llms.txt was not written"
+check_core
 bundle_css
 while read -r area; do
   bundle_js "$area"
 done < <(areas)
 rewrite_html
+render_pages
 bundle_budget
 inline_boot
 echo "build.sh: wrote $out ($(find "$out" -type f | wc -l) files)"

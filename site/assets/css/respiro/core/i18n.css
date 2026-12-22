@@ -1,0 +1,89 @@
+/* Languages: right-to-left mirroring, and the fonts and tracking for scripts Instrument Sans lacks. */
+:lang(zh),
+:lang(ja),
+:lang(ko),
+:lang(hi),
+:lang(ar) {
+  --font: 'Instrument Sans', system-ui, 'Noto Sans', 'PingFang SC', 'Hiragino Sans', 'Microsoft YaHei', 'Malgun Gothic',
+    'Noto Sans CJK SC', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+}
+:lang(zh) {
+  --font: 'Instrument Sans', system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+}
+:lang(ja) {
+  --font: 'Instrument Sans', system-ui, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif;
+}
+:lang(ko) {
+  --font: 'Instrument Sans', system-ui, 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif;
+}
+:lang(hi) {
+  --font: 'Instrument Sans', system-ui, 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+}
+:lang(ar) {
+  --font: 'Instrument Sans', system-ui, 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+/* Negative tracking and the narrow width are Latin display settings; joined scripts break under them. */
+:lang(zh) .disp,
+:lang(ja) .disp,
+:lang(ko) .disp,
+:lang(hi) .disp,
+:lang(ar) .disp,
+:lang(zh) .big,
+:lang(ja) .big,
+:lang(ko) .big,
+:lang(hi) .big,
+:lang(ar) .big {
+  letter-spacing: 0;
+  font-stretch: 100%;
+  line-height: 1.12;
+}
+:lang(ar) .lede,
+:lang(hi) .lede {
+  line-height: 1.8;
+}
+:lang(zh) body,
+:lang(ja) body {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+/* The mirrored page. The island and the sample desktop are drawings: they keep their own direction. */
+[dir='rtl'] .isl,
+[dir='rtl'] .fixisl,
+[dir='rtl'] .try-stage,
+[dir='rtl'] .plot,
+[dir='rtl'] .mem .track,
+[dir='rtl'] .code,
+[dir='rtl'] kbd,
+[dir='rtl'] .keys {
+  direction: ltr;
+}
+[dir='rtl'] .step .keys {
+  justify-content: flex-end;
+}
+[dir='rtl'] .code-top > span {
+  unicode-bidi: plaintext;
+}
+[dir='rtl'] .policy ul {
+  padding-left: 0;
+  padding-right: 20px;
+}
+[dir='rtl'] .fig .big small {
+  margin-left: 0;
+  margin-right: 0.1em;
+}
+/* Code and keys read left to right inside Arabic sentences; lib/bidi.js isolates the Latin runs of the strings. */
+[dir='rtl'] code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.policy h1,
+.doc-head h1 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+/* The longest single word in any title; not every browser can hyphenate it. */
+@media (max-width: 480px) {
+  .policy h1:lang(ru) {
+    font-size: 7.6vw;
+  }
+}

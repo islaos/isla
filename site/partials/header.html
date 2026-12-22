@@ -1,0 +1,24 @@
+<header class="top{{headerClass}}">
+      <a class="brand" href="{{base}}/" aria-label="{{ui.brandLabel}}">
+        <img class="on-light" src="/assets/img/logo/islaos/lockup-light.svg" width="113" height="26" alt="" />
+        <img class="on-dark" src="/assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
+      </a>
+      <nav aria-label="{{ui.navLabel}}">
+        <a class="ln keep" data-fold="5" href="{{base}}/docs/">{{ui.docs}}</a>
+        <a class="ln" data-fold="3" href="{{base}}/#try">{{ui.try}}</a>
+        <a class="ln" data-fold="1" href="{{base}}/#install">{{ui.install}}</a>
+        <a class="ln" data-fold="2" href="{{url.repo}}">GitHub</a>
+        <details class="pop more-nav" hidden>
+          <summary aria-label="{{ui.more}}">
+            <svg aria-hidden="true"><use href="#g-more" /></svg>
+          </summary>
+          <ul class="lang-menu"></ul>
+        </details>
+        {{>lang-picker}}
+        <button class="theme" type="button" id="theme" aria-label="{{ui.useDark}}" data-label-light="{{ui.useLight}}" data-label-dark="{{ui.useDark}}">
+          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
+          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
+        </button>
+        <a class="btn btn-sm hide-sm" data-fold="6" href="{{url.latest}}" data-track="download_cta">{{ui.download}}</a>
+      </nav>
+    </header>

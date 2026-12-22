@@ -253,7 +253,7 @@
     "shell/ui/menu/MenuKeys.qml:handle": 8,
     "shell/wallpaper/picker/find.js:key": 7,
     "site/art/src/kit/geometry.js:bathymetry": 11,
-    "site/assets/js/budget/analytics.js:areaOf": 8,
+    "site/assets/js/budget/analytics.js:areaOf": 7,
     "storybook/.storybook/preview.jsx:Frame": 7,
     "storybook/src/calendar/calendar-act.js:eventOfForm": 8,
     "storybook/src/calendar/calendar-act.js:quickAdd": 7,

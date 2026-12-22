@@ -1,103 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="{{htmlLang}}" dir="{{dir}}" data-theme="light">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- framebudget: build.sh inlines the boot script here, before any stylesheet (assets/js/budget/budget.js) -->
-    <title>islaOS: the Isla desktop on NixOS and Hyprland</title>
-    <meta
-      name="description"
-      content="islaOS is NixOS and Hyprland with Isla on top: one black pill at the top of every screen that grows into the launcher, your messages, your music and your meetings. Join the waitlist for the first image."
-    />
-    <link rel="canonical" href="https://islaos.org/" />
-    <meta name="theme-color" content="#eef0f4" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://islaos.org/" />
-    <meta property="og:site_name" content="islaOS" />
-    <meta property="og:title" content="islaOS, the whole desktop grown out of one island" />
-    <meta
-      property="og:description"
-      content="Hyprland places your windows. Isla draws the rest of the desktop, around one pill at the top of every screen. NixOS, Hyprland and Isla, coming as one image."
-    />
-    <meta property="og:image" content="https://islaos.org/art/og-1200x630.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Isla pill hanging from the top edge of a blue field, above the islaOS wordmark." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://islaos.org/art/og-1200x630.png" />
-    <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicon/site.webmanifest" />
-    <link rel="alternate" type="text/plain" title="islaOS for AI agents" href="/llms.txt" />
-    <!-- Blocking on purpose: sets data-theme before first paint and preloads the hero picture for that theme. -->
-    <script
-      src="assets/js/theme.js"
-      data-preload-light="assets/img/respiro/horizon-light-2400.webp 2400w, assets/img/respiro/horizon-light-1200.webp 1200w"
-      data-preload-dark="assets/img/respiro/horizon-dark-2400.webp 2400w, assets/img/respiro/horizon-dark-1200.webp 1200w"
-      data-preload-sizes="(max-width:719px) 260vw, 116vw"
-    ></script>
-    <link rel="stylesheet" href="assets/css/respiro.css" />
-    <script src="assets/js/respiro/views.js" defer></script>
-    <script src="assets/js/respiro/island/spring.js" defer></script>
-    <script src="assets/js/respiro/island.js" defer></script>
-    <script src="assets/js/respiro/island/contours.js" defer></script>
-    <script src="assets/js/respiro/page/day.js" defer></script>
-    <script src="assets/js/respiro/page.js" defer></script>
-    <script src="assets/js/respiro/sections/launcher.js" defer></script>
-    <script src="assets/js/respiro/sections/plot.js" defer></script>
-    <script src="assets/js/respiro/sections.js" defer></script>
-    <script src="assets/js/respiro/try.js" defer></script>
-    <script src="assets/js/respiro/waitlist/turnstile.js" defer></script>
-    <script src="assets/js/respiro/waitlist.js" defer></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    {{>head}}
+    <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/copy.js" defer></script>
+    <script src="/assets/js/core/lang.js" defer></script>
+    <script src="/assets/js/core/nav.js" defer></script>
+    <script src="/assets/js/respiro/views.js" defer></script>
+    <script src="/assets/js/respiro/island/spring.js" defer></script>
+    <script src="/assets/js/respiro/island.js" defer></script>
+    <script src="/assets/js/respiro/island/contours.js" defer></script>
+    <script src="/assets/js/respiro/page/day.js" defer></script>
+    <script src="/assets/js/respiro/page.js" defer></script>
+    <script src="/assets/js/respiro/sections/launcher.js" defer></script>
+    <script src="/assets/js/respiro/sections/plot.js" defer></script>
+    <script src="/assets/js/respiro/sections.js" defer></script>
+    <script src="/assets/js/respiro/try.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{{ui.skip}}</a>
 
-    <svg class="icons" aria-hidden="true" focusable="false">
-      <defs>
-        <symbol id="g-note" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z" /></symbol>
-        <symbol id="g-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" /><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" /></g></symbol>
-        <symbol id="g-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" /><circle cx="12" cy="19.4" r=".6" fill="currentColor" /></g></symbol>
-        <symbol id="g-bt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10-5 4V3l5 4L7 17" /></symbol>
-        <symbol id="g-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
-        <symbol id="g-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3" /></symbol>
-        <symbol id="g-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /></symbol>
-        <symbol id="g-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></g></symbol>
-        <symbol id="g-vol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></g></symbol>
-        <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></symbol>
-        <symbol id="g-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
-        <symbol id="g-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></g></symbol>
-        <symbol id="g-glance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4" /><circle cx="9" cy="20.5" r=".5" fill="currentColor" /><circle cx="12" cy="20.5" r=".5" fill="currentColor" /><circle cx="15" cy="20.5" r=".5" fill="currentColor" /></g></symbol>
-        <symbol id="g-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" /></symbol>
-        <symbol id="g-panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="4" /><path d="M3 10h18M12 10v10" /></g></symbol>
-        <symbol id="g-screens" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="12" height="9" rx="2" /><rect x="10" y="9" width="12" height="9" rx="2" /></g></symbol>
-        <symbol id="g-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z" /></symbol>
-        <symbol id="g-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></g></symbol>
-        <symbol id="g-folder" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
-        <symbol id="g-shot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><circle cx="12" cy="12" r="3" /></g></symbol>
-        <symbol id="g-wall" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 16l5-5 4 4 3-3 6 6" /></g></symbol>
-        <symbol id="g-toggles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="3.5" /><rect x="3" y="13" width="18" height="7" rx="3.5" /><circle cx="16.5" cy="7.5" r="1.5" fill="currentColor" /><circle cx="7.5" cy="16.5" r="1.5" fill="currentColor" /></g></symbol>
-      </defs>
-    </svg>
+    {{>sprite}}
 
-    <header class="top">
-      <a class="brand" href="#top" aria-label="islaOS, back to top">
-        <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="113" height="26" alt="" />
-        <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
-      </a>
-      <nav aria-label="Page">
-        <a class="ln" href="#try">Try it</a>
-        <a class="ln" href="#made">What islaOS is made of</a>
-        <a class="ln" href="#install">Install</a>
-        <button class="theme" type="button" id="theme" aria-label="Use dark theme">
-          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
-          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
-        </button>
-        <a class="btn btn-sm" href="#waitlist" data-track="waitlist_cta">Join the waitlist</a>
-      </nav>
-    </header>
+    {{>header}}
 
     <!-- The live pill, fixed at the top edge. It opens with the page and follows the section in view (assets/js/respiro/page.js). -->
     <div class="fixisl" aria-hidden="true"><div class="isl" id="isl-fixed"></div></div>
@@ -106,22 +31,15 @@
       <section class="hero" id="top" aria-labelledby="h-hero">
         <div class="wrap hero-copy">
           <div class="row">
-            <div class="status"><span class="tag live">Isla runs today</span><span>The islaOS image is coming</span></div>
-            <h1 id="h-hero" class="disp d-xl">The whole desktop, grown out of one <span class="tp">island.</span></h1>
+            <div class="status"><span class="tag live">{{hero.tagLive}}</span><span>{{hero.tagOs}}</span></div>
+            <h1 id="h-hero" class="disp d-xl">{{hero.title}}</h1>
             <div class="side">
-              <p class="lede">The coming islaOS image is NixOS and Hyprland with Isla on top. Isla already runs every day, on real desks.</p>
-              <form class="join" data-waitlist novalidate>
-                <label class="sr" for="hero-email">Email address</label>
-                <input id="hero-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required />
-                <div class="trap" aria-hidden="true">
-                  <label for="hero-website">Website</label>
-                  <input type="text" id="hero-website" name="website" tabindex="-1" autocomplete="off" />
-                </div>
-                <button class="btn" type="submit">Join the waitlist</button>
-              </form>
-              <div class="ts"></div>
-              <p class="form-msg" role="status" aria-live="polite"></p>
-              <p class="promise">News about islaOS, starting with the first image. Stop any time. <a href="/privacy">Privacy</a></p>
+              <p class="lede">{{hero.lede}}</p>
+              <div class="cta">
+                <a class="btn" href="{{url.latest}}" data-track="download_cta">{{ui.downloadOs}}</a>
+                <a class="btn btn-ghost" href="{{url.repo}}" data-track="github_cta"><svg class="try-ic" aria-hidden="true"><use href="#g-github" /></svg>{{ui.viewGithub}}</a>
+              </div>
+              <p class="promise">{{hero.promise}}</p>
             </div>
           </div>
         </div>
@@ -129,27 +47,27 @@
         <div class="art hero-art">
           <img
             class="on-light"
-            src="assets/img/respiro/horizon-light-2400.webp"
-            srcset="assets/img/respiro/horizon-light-2400.webp 2400w, assets/img/respiro/horizon-light-1200.webp 1200w"
+            src="/assets/img/respiro/horizon-light-2400.webp"
+            srcset="/assets/img/respiro/horizon-light-2400.webp 2400w, /assets/img/respiro/horizon-light-1200.webp 1200w"
             sizes="(max-width:719px) 260vw, 116vw"
             width="2400"
             height="911"
             loading="lazy"
             fetchpriority="high"
             decoding="async"
-            alt="A small black island on a calm blue sea under a pale sky, its dark reflection running down the water."
+            alt="{{hero.altLight}}"
           />
           <img
             class="on-dark"
-            src="assets/img/respiro/horizon-dark-2400.webp"
-            srcset="assets/img/respiro/horizon-dark-2400.webp 2400w, assets/img/respiro/horizon-dark-1200.webp 1200w"
+            src="/assets/img/respiro/horizon-dark-2400.webp"
+            srcset="/assets/img/respiro/horizon-dark-2400.webp 2400w, /assets/img/respiro/horizon-dark-1200.webp 1200w"
             sizes="(max-width:719px) 260vw, 116vw"
             width="2400"
             height="911"
             loading="lazy"
             fetchpriority="high"
             decoding="async"
-            alt="A small black island on a dark sea at night, its reflection running down the water."
+            alt="{{hero.altDark}}"
           />
         </div>
       </section>
@@ -157,69 +75,69 @@
       <section class="sec made" id="made" aria-labelledby="h-made" data-pill="switch">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="h-made" class="disp d-l">Three parts you can trust, one image.</h2>
-            <p>islaOS is for people who want a finished Hyprland desktop on NixOS without writing the configuration first, and who can still open it and change anything.</p>
+            <h2 id="h-made" class="disp d-l">{{made.title}}</h2>
+            <p>{{made.lede}}</p>
           </div>
           <div class="edge">
-            <div class="term"><h3>NixOS</h3><p>The base. One configuration declares the whole machine.</p><span class="tag">Base</span></div>
+            <div class="term"><h3>NixOS</h3><p>{{made.nixos}}</p><span class="tag">{{made.tagBase}}</span></div>
             <div class="op" aria-hidden="true">+</div>
-            <div class="term"><h3>Hyprland</h3><p>The compositor. Windows, workspaces and input.</p><span class="tag">Compositor</span></div>
+            <div class="term"><h3>Hyprland</h3><p>{{made.hypr}}</p><span class="tag">{{made.tagComp}}</span></div>
             <div class="op" aria-hidden="true">+</div>
-            <div class="term isla"><h3>Isla</h3><p>The desktop. The pill and everything it grows into, from the launcher to the lock screen.</p><span class="tag live">Runs today</span></div>
+            <div class="term isla"><h3>Isla</h3><p>{{made.isla}}</p><span class="tag live">{{made.tagToday}}</span></div>
             <div class="op" aria-hidden="true">=</div>
-            <div class="term os"><h3>islaOS</h3><p>All three on one image you install.</p><span class="tag soon">Coming</span></div>
+            <div class="term os"><h3>islaOS</h3><p>{{made.os}}</p><span class="tag live">{{made.tagOut}}</span></div>
           </div>
         </div>
       </section>
 
-      <section class="tagline" aria-label="What Isla does" data-pill="restmusic">
-        <div class="wrap"><p id="tagline">Hyprland places your windows. Isla draws the rest of the desktop.</p></div>
+      <section class="tagline" aria-label="{{tagline.label}}" data-pill="restmusic">
+        <div class="wrap"><p id="tagline">{{tagline.text}}</p></div>
       </section>
 
       <section class="sec day-sec" id="day" aria-labelledby="h-day">
         <div class="wrap">
           <div class="sec-head center">
-            <h2 id="h-day" class="disp d-l">A day with the island.</h2>
-            <p>Keep scrolling. The pill at the top of this page is the one at the top of your screen, and it grows into whatever the moment needs.</p>
+            <h2 id="h-day" class="disp d-l">{{day.title}}</h2>
+            <p>{{day.lede}}</p>
           </div>
           <div class="day" id="daysteps"></div>
         </div>
-        <div class="daynav"><div class="tabs" role="tablist" aria-label="Moments of the day" id="daytabs"></div></div>
+        <div class="daynav"><div class="tabs" role="tablist" aria-label="{{day.tabs}}" id="daytabs"></div></div>
       </section>
 
       <section class="sec try" id="try" aria-labelledby="h-try" data-pill="rest">
         <div class="wrap">
           <div class="sec-head center">
-            <h2 id="h-try" class="disp d-l">Sit at the desktop for a minute.</h2>
-            <p>This is the real island, running in your browser over a wallpaper. Click the pill, press the shortcuts, and let a message arrive.</p>
+            <h2 id="h-try" class="disp d-l">{{try.title}}</h2>
+            <p>{{try.lede}}</p>
           </div>
           <div class="try-stage" id="try-stage" data-state="idle">
-            <img class="try-poster on-light" src="assets/img/respiro/try-light-1200.webp" width="1200" height="720" alt="A desktop with the island at the top, resting as a clock over a painted wallpaper." loading="lazy" decoding="async" />
-            <img class="try-poster on-dark" src="assets/img/respiro/try-dark-1200.webp" width="1200" height="720" alt="" loading="lazy" decoding="async" />
+            <img class="try-poster on-light" src="/assets/img/respiro/try-light-1200.webp" width="1200" height="720" alt="{{try.poster}}" loading="lazy" decoding="async" />
+            <img class="try-poster on-dark" src="/assets/img/respiro/try-dark-1200.webp" width="1200" height="720" alt="" loading="lazy" decoding="async" />
             <div class="try-desk" id="try-desk" hidden></div>
             <div class="try-over" id="try-over">
               <button class="btn try-go" type="button" id="try-go" data-track="demo_start">
                 <svg class="try-ic" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z" /></svg>
-                Try it
+                {{ui.try}}
               </button>
-              <p class="try-busy" id="try-busy" role="status" hidden><span class="try-spin" aria-hidden="true"></span><span id="try-busy-t">Setting up the desk</span></p>
-              <p class="try-fail" id="try-fail" hidden>The desk did not load. <button class="try-retry" type="button" id="try-retry">Try again</button></p>
+              <p class="try-busy" id="try-busy" role="status" hidden><span class="try-spin" aria-hidden="true"></span><span id="try-busy-t">{{try.busy}}</span></p>
+              <p class="try-fail" id="try-fail" hidden>{{try.fail}} <button class="try-retry" type="button" id="try-retry">{{try.retry}}</button></p>
             </div>
             <button class="btn btn-sm try-fs" type="button" id="try-fs" aria-pressed="false" hidden>
               <svg class="try-ic" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" /></g></svg>
-              <span id="try-fs-t">Full screen</span>
+              <span id="try-fs-t">{{try.fs}}</span>
             </button>
           </div>
-          <p class="try-note">The people, messages and songs here are made up, and nothing you do is sent anywhere.</p>
-          <p class="try-phone">Isla is made for a keyboard and a wide screen. Open this page on a computer to try it.</p>
+          <p class="try-note">{{try.note}}</p>
+          <p class="try-phone">{{try.phone}}</p>
         </div>
       </section>
 
       <section class="sec feats" id="features" aria-labelledby="h-feat" data-pill="rest">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="h-feat" class="disp d-l">Everything around the windows, one key away.</h2>
-            <p>This is Isla's launcher, with the features as results. Type to filter them; the keys on the right are the real shortcuts.</p>
+            <h2 id="h-feat" class="disp d-l">{{feat.title}}</h2>
+            <p>{{feat.lede}}</p>
           </div>
         </div>
         <div class="launch-edge"></div>
@@ -227,36 +145,37 @@
           <div class="launch">
             <div class="lf">
               <svg aria-hidden="true"><use href="#g-search" /></svg>
-              <label class="sr" for="fq">Search features</label>
-              <input id="fq" type="search" placeholder="Search features, like Spotify or Files" autocomplete="off" spellcheck="false" />
+              <label class="sr" for="fq">{{feat.searchLabel}}</label>
+              <input id="fq" type="search" placeholder="{{feat.searchHint}}" autocomplete="off" spellcheck="false" />
               <span class="count" id="fcount" aria-live="polite"></span>
             </div>
             <ul class="ll" id="flist"></ul>
             <p class="lempty" id="fempty" hidden></p>
-            <div class="lhint" aria-hidden="true"><span>In Isla, <kbd>Super</kbd> opens this</span></div>
+            <div class="lhint" aria-hidden="true"><span>{{feat.hint}}</span></div>
           </div>
+          <p class="more"><a href="{{base}}/docs/#features">{{feat.more}}</a></p>
         </div>
       </section>
 
       <section class="sec numbers" aria-labelledby="h-nums" data-pill="restmusic">
         <div class="wrap">
-          <div class="sec-head"><h2 id="h-nums" class="disp d-l">Fast where you can feel it, light where you cannot.</h2></div>
+          <div class="sec-head"><h2 id="h-nums" class="disp d-l">{{nums.title}}</h2></div>
           <div class="nums">
             <article class="fig">
               <div class="big num">240<small>Hz</small></div>
-              <h3>It moves at the speed of your screen.</h3>
-              <p>The island runs on springs solved 240 times a second, so it keeps up with the display it lives on. These are the shell's real curves for the pill's height.</p>
-              <svg class="plot" id="plot" viewBox="0 0 520 180" role="img" aria-label="Two spring curves over one second: open settles with a small overshoot, close settles without one."></svg>
-              <div class="legend"><span><i></i>Open: response 0.50 s, damping 0.72</span><span class="cl"><i></i>Close: response 0.40 s, damping 0.88</span></div>
+              <h3>{{nums.speedTitle}}</h3>
+              <p>{{nums.speedText}}</p>
+              <svg class="plot" id="plot" viewBox="0 0 520 180" role="img" aria-label="{{nums.plotLabel}}"></svg>
+              <div class="legend"><span><i></i>{{nums.open}}</span><span class="cl"><i></i>{{nums.close}}</span></div>
             </article>
             <article class="fig">
               <!-- Instrument Sans has no fraction glyphs, so the half is set from plain digits. -->
-              <div class="big num"><span class="sr">Under half</span><span class="half" aria-hidden="true"><span class="lt">&lt;</span><span class="n">1</span><span class="s">/</span><span class="d">2</span></span></div>
-              <h3>Slack and Spotify in the pill, at under half the memory.</h3>
-              <p>Isla draws Spotify itself and plays through spotifyd, and Slack runs inside the shell instead of its own Electron app.</p>
+              <div class="big num"><span class="sr">{{nums.underHalf}}</span><span class="half" aria-hidden="true"><span class="lt">&lt;</span><span class="n">1</span><span class="s">/</span><span class="d">2</span></span></div>
+              <h3>{{nums.memTitle}}</h3>
+              <p>{{nums.memText}}</p>
               <div class="mem" id="mem">
-                <div class="mem-row"><div class="lb"><span>In the pill</span><b class="num">about 540 MB</b></div><div class="track"><i style="--w: 0.443"></i></div></div>
-                <div class="mem-row them"><div class="lb"><span>Their own apps</span><b class="num">about 1,220 MB</b></div><div class="track"><i style="--w: 1"></i></div></div>
+                <div class="mem-row"><div class="lb"><span>{{nums.inPill}}</span><b class="num">{{nums.memIsla}}</b></div><div class="track"><i style="--w: 0.443"></i></div></div>
+                <div class="mem-row them"><div class="lb"><span>{{nums.theirs}}</span><b class="num">{{nums.memTheirs}}</b></div><div class="track"><i style="--w: 1"></i></div></div>
               </div>
             </article>
           </div>
@@ -266,28 +185,30 @@
       <section class="sec install" id="install" aria-labelledby="h-install" data-pill="switch">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="h-install" class="disp d-l">Two ways in. One is ready today.</h2>
-            <p>The islaOS image is not out yet. If you already run NixOS with Home Manager, Isla is one module away.</p>
+            <h2 id="h-install" class="disp d-l">{{install.title}}</h2>
+            <p>{{install.lede}}</p>
           </div>
           <div class="paths">
             <article class="path">
-              <div class="path-h"><h3>The islaOS image</h3><span class="tag soon">Coming</span></div>
-              <p>A bootable image with NixOS, Hyprland and Isla set up. Write it to a USB stick and install.</p>
+              <div class="path-h"><h3>{{install.isoTitle}}</h3><span class="tag live">{{install.isoTag}}</span></div>
+              <p>{{install.isoText}}</p>
               <ol class="steps">
-                <li>Download the ISO, once it is out</li>
-                <li>Write it to a USB stick and boot from it</li>
-                <li>Install, then finish the first boot setup</li>
+                <li>{{install.iso1}}</li>
+                <li>{{install.iso2}}</li>
+                <li>{{install.iso3}}</li>
               </ol>
-              <div><button class="btn" type="button" disabled aria-describedby="iso-note">Download the ISO</button></div>
-              <p class="note" id="iso-note">Not available yet. The waitlist hears first when the image ships.</p>
+              <div class="cta cta-start">
+                <a class="btn" href="{{url.latest}}" data-track="download_iso">{{install.isoButton}}</a>
+                <a class="btn btn-ghost" href="{{base}}/docs/#install">{{install.isoDocs}}</a>
+              </div>
+              <p class="note">{{install.isoNote}}</p>
             </article>
             <article class="path">
-              <div class="path-h"><h3>Isla on your NixOS</h3><span class="tag live">Runs today</span></div>
-              <p>Isla is a flake with a Home Manager module. Add it next to your Hyprland config and switch.</p>
+              <div class="path-h"><h3>{{install.hmTitle}}</h3><span class="tag live">{{install.hmTag}}</span></div>
+              <p>{{install.hmText}}</p>
               <div class="code">
-                <div class="code-top"><span>flake.nix</span><button class="copy" type="button" id="copy">Copy</button></div>
-<pre id="snippet"><code><span class="c"># Shown for shape. The flake source is not public yet.</span>
-<span class="k">inputs</span>.isla.url = <span class="s">"&lt;isla flake&gt;"</span>;
+                <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#snippet">{{ui.copy}}</button></div>
+<pre id="snippet" dir="ltr"><code>inputs.isla.url = <span class="s">"github:alysnnix/isla"</span>;
 
 home-manager.users.you = {
   <span class="k">imports</span> = [ isla.homeManagerModules.default ];
@@ -296,41 +217,33 @@ home-manager.users.you = {
 };</code></pre>
               </div>
               <ol class="steps">
-                <li>Add the input and import the module</li>
-                <li>Rebuild, and the pill takes the top of every screen</li>
+                <li>{{install.hm1}}</li>
+                <li>{{install.hm2}}</li>
               </ol>
+              <p class="note"><a href="{{base}}/docs/#flake">{{install.hmDocs}}</a></p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="outro" id="waitlist" aria-labelledby="h-outro" data-pill="edge">
+      <section class="outro" id="get" aria-labelledby="h-outro" data-pill="edge">
         <svg class="contours" id="outro-contours" aria-hidden="true"></svg>
         <div class="isl" id="isl-outro" aria-hidden="true"></div>
         <div class="wrap">
-          <h2 id="h-outro" class="disp d-l">One <span class="tp">island.</span> The whole desktop.</h2>
-          <p class="lede">Join the waitlist and hear when the first islaOS image is ready to install.</p>
-          <div class="side">
-            <form class="join" data-waitlist novalidate>
-              <label class="sr" for="outro-email">Email address</label>
-              <input id="outro-email" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required />
-              <div class="trap" aria-hidden="true">
-                <label for="outro-website">Website</label>
-                <input type="text" id="outro-website" name="website" tabindex="-1" autocomplete="off" />
-              </div>
-              <button class="btn" type="submit">Join the waitlist</button>
-            </form>
-            <div class="ts"></div>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-            <p class="promise">News about islaOS, starting with the first image. Stop any time. <a href="/privacy">Privacy</a></p>
+          <h2 id="h-outro" class="disp d-l">{{outro.title}}</h2>
+          <p class="lede">{{outro.lede}}</p>
+          <div class="cta">
+            <a class="btn" href="{{url.latest}}" data-track="download_cta">{{ui.downloadOs}}</a>
+            <a class="btn btn-ghost" href="{{base}}/docs/">{{ui.readDocs}}</a>
           </div>
+          <p class="promise">{{outro.sponsor}} <a href="{{url.sponsor}}">{{ui.sponsorOn}}</a></p>
         </div>
         <!-- The island from above: the 1600x640 window at +730+191 of the aerial canvas. Light and dark are cut from the same window. -->
         <div class="art outro-art">
           <img
             class="on-light"
-            src="assets/img/respiro/aerial-light-isle-1600.webp"
-            srcset="assets/img/respiro/aerial-light-isle-1600.webp 1600w, assets/img/respiro/aerial-light-isle-800.webp 800w"
+            src="/assets/img/respiro/aerial-light-isle-1600.webp"
+            srcset="/assets/img/respiro/aerial-light-isle-1600.webp 1600w, /assets/img/respiro/aerial-light-isle-800.webp 800w"
             sizes="(max-width:719px) 150vw, min(100vw, 1600px)"
             width="1600"
             height="640"
@@ -340,8 +253,8 @@ home-manager.users.you = {
           />
           <img
             class="on-dark"
-            src="assets/img/respiro/aerial-dark-isle-1600.webp"
-            srcset="assets/img/respiro/aerial-dark-isle-1600.webp 1600w, assets/img/respiro/aerial-dark-isle-800.webp 800w"
+            src="/assets/img/respiro/aerial-dark-isle-1600.webp"
+            srcset="/assets/img/respiro/aerial-dark-isle-1600.webp 1600w, /assets/img/respiro/aerial-dark-isle-800.webp 800w"
             sizes="(max-width:719px) 150vw, min(100vw, 1600px)"
             width="1600"
             height="640"
@@ -353,15 +266,7 @@ home-manager.users.you = {
       </section>
     </main>
 
-    <footer class="foot">
-      <div class="wrap">
-        <a class="brand" href="#top" aria-label="islaOS, back to top">
-          <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="104" height="24" alt="" />
-          <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="104" height="24" alt="" />
-        </a>
-        <p>islaOS. Isla is Spanish for island.</p>
-        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a><a href="#top">Back to top</a></nav>
-      </div>
-    </footer>
+    {{>footer}}
+    {{i18nData}}
   </body>
 </html>

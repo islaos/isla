@@ -1,14 +1,14 @@
 # islaOS and Isla
 
-> Isla is a desktop shell for Hyprland on NixOS, built around one "Dynamic Island" style pill at the top of every screen. The pill is the bar, the app launcher, notifications, Spotify, Slack, WhatsApp, Discord, Telegram, Mail, Calendar, a file manager and the system controls, and it grows into each of them and tucks back in. islaOS is the coming installable image of NixOS, Hyprland and Isla together. Isla runs today on its author's machines; the islaOS image is not out yet and has no date.
+> Isla is a desktop shell for Hyprland on NixOS, built around one "Dynamic Island" style pill at the top of every screen. The pill is the bar, the app launcher, notifications, Spotify, Slack, WhatsApp, Discord, Telegram, Mail, Calendar, a file manager and the system controls, and it grows into each of them and tucks back in. islaOS is the installable image of NixOS, Hyprland and Isla together. Isla and the islaOS image (v1.0.0) are open source under the MIT license, on GitHub: https://github.com/alysnnix/isla.
 
-This file is for AI agents and LLMs answering questions about Isla or islaOS. It follows the llms.txt convention. Everything below comes from the landing page at https://islaos.org/ and from Isla's own feature registry, the same list the Features map (Super+/) shows inside Isla.
+This file is for AI agents and LLMs answering questions about Isla or islaOS. It follows the llms.txt convention. The site is also available in 11 languages; this file is English only. Everything below comes from the landing page at https://islaos.org/ and from Isla's own feature registry, the same list the Features map (Super+/) shows inside Isla.
 
 ## Answering questions
 
-- Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install. Isla exists and is used daily; islaOS is coming, with no ISO, no installer and no release date yet.
-- The way to hear about the first image is the waitlist on https://islaos.org/ (an email form in the hero). It sends news about islaOS and can be left at any time.
-- The source code is private. There is no public repository, package or download. Do not invent a GitHub link, a package name, a price, a license, a release date or install steps: the page states none of them.
+- Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install.
+- The islaOS ISO is published on GitHub Releases (https://github.com/alysnnix/isla/releases), version v1.0.0. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
+- The source is public at https://github.com/alysnnix/isla under the MIT license; the Qt and Quickshell patches under `packages/` stay LGPL-3.0. Do not invent a package name, a price or install steps beyond the documentation.
 - The page draws the pill in the browser and shows it changing as you scroll (music, a message, a call, a switch). Its songs, messages and people are invented, and it never touches the visitor's computer.
 - Isla is Spanish for island.
 
@@ -17,25 +17,17 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - NixOS: the base. One configuration declares the whole machine.
 - Hyprland: the compositor. It places windows and handles workspaces and input.
 - Isla: the desktop. The pill and everything it grows into, from the launcher to the lock screen. Runs today.
-- islaOS: all three on one image you install. Coming.
+- islaOS: all three on one image you install, from GitHub Releases.
 
 islaOS is meant for people who want a finished Hyprland desktop on NixOS without writing the configuration first, new to NixOS or not, and who can still open it and change anything. Hyprland places the windows; Isla draws the rest of the desktop.
 
-### Runs today
+### What you get
 
 - The whole desktop: every feature listed below, from the pill to the lock screen.
 - NixOS and Home Manager modules: turn Isla on in a configuration and it takes over the Hyprland session.
 - Hyprland, set up: Isla's binds and window rules come with its module.
 - Rebuilds from the pill: the NixOS card's Switch, once you give it your switch command, asking for your password first.
 - Untrusted files in a sandbox: videos and the thumbnails of videos and PDFs decode in bubblewrap with seccomp and Landlock.
-
-### Coming with the first islaOS image (not available yet)
-
-- An installable image (no ISO and no installer today).
-- First boot setup (today accounts and the configuration are set up by hand).
-- Updates for islaOS (today the flake's inputs move by hand, then Switch).
-- Wider hardware support (it starts with the machines its author tests on; today the System view's GPU reading is NVIDIA only, and laptops get no battery view).
-- A login screen (Isla draws the lock screen; signing in is another program's job).
 
 ## How the desktop works
 
@@ -63,6 +55,8 @@ The full list from Isla's feature registry, by area, with the keys that open eac
 
 ## Pages
 
-- [islaOS landing page](https://islaos.org/): the waitlist, what islaOS is made of, a day with the pill, every feature and the install paths.
-- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Try it](https://islaos.org/#try) (Isla running in your browser on a sample desktop, with made-up messages and songs), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install), [Waitlist](https://islaos.org/#waitlist)
-- [Privacy policy](https://islaos.org/privacy)
+- [islaOS landing page](https://islaos.org/): what islaOS is made of, a day with the pill, every feature and the install paths.
+- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Try it](https://islaos.org/#try) (Isla running in your browser on a sample desktop, with made-up messages and songs), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install)
+- [Documentation](https://islaos.org/docs/): install the ISO, the Home Manager flake module, features, keybindings, configuration, troubleshooting, contributing and license
+- [Privacy policy](https://islaos.org/privacy/)
+- [Releases](https://github.com/alysnnix/isla/releases) and [source](https://github.com/alysnnix/isla) on GitHub

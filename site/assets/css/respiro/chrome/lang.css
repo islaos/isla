@@ -1,0 +1,76 @@
+/* The language picker in the header (partials/lang-picker.html): a details with a globe and a menu of links. */
+.lang {
+  position: relative;
+}
+.lang summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 600 13px/1 var(--font);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line2);
+  transition: background-color 0.3s var(--out-cubic);
+}
+.lang summary::-webkit-details-marker {
+  display: none;
+}
+.lang summary svg {
+  width: 16px;
+  height: 16px;
+}
+.lang-code {
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .lang summary:hover {
+    background: var(--kbd);
+  }
+}
+.lang-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: 200px;
+  max-height: min(70vh, 460px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surf);
+  border-radius: 16px;
+  box-shadow: var(--float-sh);
+}
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--text);
+}
+.lang-menu a[aria-current] {
+  background: var(--kbd);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .lang-menu a:hover {
+    background: var(--kbd);
+  }
+}
+@media (max-width: 719px) {
+  .top:not(.fit) nav a.ln.keep {
+    display: inline;
+  }
+  .hide-sm {
+    display: none;
+  }
+}

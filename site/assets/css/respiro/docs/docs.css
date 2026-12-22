@@ -1,0 +1,76 @@
+/* The docs page (docs.html): a sticky table of contents beside one column of reading. On a phone the contents
+   become a strip of chips that sticks to the top. */
+.docs {
+  display: grid;
+  gap: 8px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.doc {
+  min-width: 0;
+  max-width: 780px;
+}
+.doc-head {
+  padding: 24px 0 8px;
+}
+.eyebrow {
+  font: 600 14px/20px var(--font);
+  color: var(--link);
+  margin-bottom: 12px;
+}
+.doc-head .lede {
+  margin-top: 20px;
+}
+
+.toc nav {
+  min-width: 0;
+  padding-top: 36px;
+}
+.toc-h {
+  font: 600 13px/20px var(--font);
+  color: var(--faint);
+  margin: 0 0 8px;
+}
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+.toc a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--dim);
+  text-decoration: none;
+  transition:
+    color 0.3s var(--out-cubic),
+    background-color 0.3s var(--out-cubic);
+}
+.toc a[aria-current] {
+  color: var(--text);
+  background: var(--kbd);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .toc a:hover {
+    color: var(--text);
+  }
+}
+
+@media (min-width: 900px) {
+  .docs {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 56px;
+    padding-top: 128px;
+  }
+  .toc {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    padding-top: 24px;
+  }
+}

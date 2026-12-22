@@ -1,28 +1,32 @@
 # islaOS landing page
 
-The page at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
-Quickshell desktop, as one system. The installable image does not exist
-yet: everything the page shows working is the Isla desktop, which runs
-today, and anything that needs the image carries a "Coming" mark. The
-waitlist is for news about islaOS, starting with the first image. Static
+The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
+Quickshell desktop, as one system. The ISO is published on GitHub Releases
+and the repo is public (MIT), so the pages link to GitHub: the repo, the
+releases and the sponsor page. The site has three pages (the landing page,
+`/docs/` and `/privacy/`), each in 11 languages (see Languages). Static
 files: the repo keeps them split into small sources, and `build.sh`
-bundles them for deploy. The page is promotional: it links to nothing
-outside itself (the "Try it" frame embeds our own design site, with no link to it). The one exception is the privacy policy, `privacy.html`,
-which links to the policies of the services the site uses (Cloudflare
-Turnstile, framebudget and Google Analytics) and nothing else. The Isla
-repo is private, so no page may ever link to code, the repo or GitHub,
-and the copy names no person.
+bundles and renders them into `dist/` for deploy. The "Try it" frame embeds
+our own design site. The privacy policy links to the policies of the
+services the site uses (Cloudflare, framebudget and Google Analytics). The
+copy names no person.
 
-Names: islaOS is the system (the image, the waitlist, the title), Isla the
-desktop (every feature, in the present tense).
+Names: islaOS is the system (the image, the title), Isla the desktop (every
+feature, in the present tense). Product terms follow `docs/terms.md` at the
+repo root.
 
 All paths below are relative to `site/`.
 
-- `index.html`: the page ("Respiro"). A painted horizon behind the hero,
-  the live pill fixed at the top edge, then what islaOS is made of, a day
-  with the island, a live demo desktop ("Try it", see below), the features as Isla's launcher, the numbers, the two
-  install paths, and the outro with the island seen from above. The pill
-  follows the section in view (each section's `data-pill`).
+- `index.html`, `docs.html`, `privacy.html`: the page templates. Text is
+  `{{key}}` and shared pieces are `{{>partial}}` (see Languages). `index.html`
+  is the landing ("Respiro"): a painted horizon behind the hero, the live
+  pill fixed at the top edge, what islaOS is made of, a day with the island,
+  a live demo desktop ("Try it", see below), the features as Isla's launcher,
+  the numbers, the install paths, and the outro. The pill follows the section
+  in view (each section's `data-pill`). `docs.html` is the documentation: a
+  sticky table of contents beside the sections.
+- `partials/`: head (meta, hreflang), sprite, header, language picker, footer.
+- `i18n/`: the strings, one folder per language (see Languages).
 - `assets/css/respiro.css`: the one stylesheet entry, `@import`s of its
   partials in `assets/css/respiro/` in cascade order (`tokens.css` holds
   the font, the brand colors and the light and dark themes).
@@ -31,8 +35,12 @@ All paths below are relative to `site/`.
   with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
   section watcher, with `page/day.js` for the day), `sections.js` (the
   tagline, the memory bars and the copy button, with `sections/launcher.js`
-  and `sections/plot.js`), `try.js` (the demo frame, see Try it) and
-  `waitlist.js` (both forms, with `waitlist/turnstile.js`).
+  and `sections/plot.js`), `try.js` (the demo frame, see Try it)
+  and `docs/` scripts (`tabs.js`, `toc.js`) for the docs page; `core/` holds
+  the i18n, copy-button, language and header scripts every page loads.
+  `core/nav.js` fits the header in every language: links that do not fit beside
+  the brand and the pill move into a "More" menu, in `data-fold` order
+  (`partials/header.html`); `page.js` sends it the pill's width (`isla:pill`).
 - `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
   area. It sets `data-theme` before the first paint (`?theme=light|dark`,
   then localStorage `isla-theme`, then the system), preloads the hero
@@ -45,15 +53,14 @@ All paths below are relative to `site/`.
   `.on-light` / `.on-dark` and CSS shows the one for the theme.
 - `assets/img/respiro/try-light-1200.webp`, `try-dark-1200.webp`: posters of the demo desktop (screenshots of the Storybook story at 1200x720, taken a couple of seconds after load, before the first message). Retake them when the story's look changes.
 - `privacy.html`: the privacy policy at `/privacy` (see Privacy), styled
-  by `assets/css/respiro/privacy.css`, linked from the footer and from the
-  line under each waitlist form.
+  by `assets/css/respiro/privacy.css`, linked from the footer.
 - `assets/img/icons/`: tiles from the Isla icon theme (the pill's message
   state uses `slack.svg`).
 - `assets/img/logo/`: the mark and the islaOS wordmark and lockups
   (`islaos/lockup-light.svg` for the light theme, `lockup-dark.svg` for
   the dark one), drawn from Heros by `art/islaos_wordmark.py`.
 - `assets/favicon/`: favicons, touch and manifest icons and
-  `site.webmanifest`; `favicon.ico` is also at the site root.
+  `site.webmanifest`; build.sh also copies `favicon.ico` to the site root.
 - `assets/fonts/instrument-sans.woff2`: the page's one font, with its
   license. Code uses the system monospace stack.
 - `art/`: exported artwork: the OG image `art/og-1200x630.png` and the
@@ -64,7 +71,9 @@ All paths below are relative to `site/`.
 - `package.json`, `package-lock.json`: framebudget, the page's one npm
   dependency, inlined and bundled by the build (see Device budget).
 - `assets/js/budget/`: the device budget and analytics (see Device budget).
-- `worker/waitlist.js`: the site's only server code (see Waitlist).
+- `lib/`: the build's parts: `bundle.sh` (bundling), `render.js` (renders
+  the templates into pages, the sitemap and robots.txt), `strings.js` (loads
+  and validates the locale files).
 - `redirect/`: the second Worker, which sends `www.islaos.org` and the old
   `isla.aly.engineer` to `https://islaos.org` (see Deploy).
 
@@ -74,17 +83,38 @@ and a script tag next to the other `respiro/` tags; the build picks both
 up from there. No inline `<script>` or `<style>`: the CSP allows style
 attributes only.
 
+## Languages
+
+Eleven languages, listed in `i18n/langs.json`: English (the default, served
+at `/`), zh-cn, hi, es, fr, ar (right to left), pt-br, ru, ja, de and ko
+(each under `/<code>/`, for example `/ja/docs/`). Strings live in
+`i18n/<code>/{common,landing,docs,privacy,app}.json`, flat key to string;
+English is the source. `lib/strings.js` fails the build when a language lacks
+a file or key, has one more, changes a `{placeholder}` or an HTML tag of a
+string, or contains an en or em dash. `lib/render.js` fills each template per
+language and writes the pages, `<html lang dir>`, hreflang links, a language
+picker in the header, `sitemap.xml` (every page with its alternates) and
+`robots.txt`. Strings the scripts need (`app.json`, the copy button, the
+theme button) ship in a `<script type="application/json" id="i18n">` block
+that `core/i18n.js` reads into `window.I18N`. Product terms follow
+`docs/terms.md`. `llms.txt` stays in English. In right-to-left languages
+`lib/bidi.js` wraps Latin words and numbers in directional isolates at build
+time, so strings need no marks of their own.
+
+To add a language: copy `i18n/en/` to `i18n/<code>/`, translate, and add it to
+`langs.json` (with a native name and a font stack in `core/i18n.css` if it
+needs one). To change a string: edit English first, then every language.
+
 ## Run locally
 
 From `site/`:
 
 ```sh
-python3 -m http.server 8765    # then open http://127.0.0.1:8765/
+./build.sh && python3 -m http.server 8765 -d dist    # http://127.0.0.1:8765/
 ```
 
-This serves the split sources, one request per partial and script,
-without the device budget: its boot script is inlined only by the build,
-so every effect runs. The forms need the Worker (see Waitlist).
+The templates carry `{{keys}}`, so the page needs the build to render. Build,
+then serve `dist/`:
 
 ## Build
 
@@ -100,10 +130,11 @@ fails the build. Then it writes:
 - `assets/js/respiro.js`: the area's scripts joined in the order of their
   tags in `index.html`, under one `'use strict'` (every part is strict
   already; the build fails on one that is not).
-- `index.html`, with the area's run of script tags replaced in place by
-  one tag for its bundle, and framebudget's boot script inlined at the
-  `<!-- framebudget: ... -->` marker, first in `<head>` (see Device
-  budget); `privacy.html` likewise.
+- every page in every language (`render.js`): the templates with the area's
+  run of script tags replaced in place by one tag for its bundle, and
+  framebudget's boot script inlined at the `<!-- framebudget: ... -->`
+  marker, first in `<head>` (see Device budget); plus `sitemap.xml` and
+  `robots.txt`.
 - `assets/js/theme.js` as it is.
 - `assets/js/budget/`: `budget.js` bundled by esbuild as an ES module
   with framebudget's core, and its diagnostics panel as a chunk the core
@@ -112,8 +143,7 @@ fails the build. Then it writes:
   `favicon.ico` and the exported artwork in `art/`.
 - `_headers`, the security headers (see Deploy).
 - `llms.txt`, for AI agents asked about Isla: `llms/llms.md` (the prose:
-  what Isla and islaOS are, what runs today and what is coming, how to
-  answer, the page's sections) with every feature of the registry written
+  what Isla and islaOS are, how to answer, the pages) with every feature of the registry written
   in at its `<!-- features -->` marker by `llms/llms.js`, so a feature
   added to Isla reaches it with no edit. Change the prose when the page's
   claims change. The page links it from the footer and a `rel="alternate"`
@@ -180,18 +210,15 @@ The `#try` section embeds the Storybook story `Playground/Demo` (id `playground-
 ## Privacy
 
 `privacy.html` says what the site really does, and must change with it:
-the requests a page makes (its own origin, Turnstile's script on every
-visit, framebudget.dev, Google Analytics, the demo frame from design.islaos.org), what `worker/` receives and
-stores (the email and its join date in KV, the IP sent to Turnstile's
-siteverify, the rate limit's counters), the browser storage keys
+the requests a page makes (its own origin, framebudget.dev, Google
+Analytics, the demo frame from design.islaos.org), the browser storage keys
 (`isla-theme`, `framebudget`, `islaos-share`, `analytics`), Google
 Analytics' `_ga` / `_ga_*` cookies, Cloudflare's NEL failure reports, and
 that nothing else runs: no other cookies, no Worker logs. A change to any of
 those updates the policy and its date in the same commit. Requests go to
-privacy@islaos.org (Cloudflare Email Routing on islaos.org). The waitlist
-promise: news about islaOS (the first image, then releases and updates),
-every email saying how to stop, and a stop request deleting the address's
-`email:<address>` entry from KV.
+privacy@islaos.org (Cloudflare Email Routing on islaos.org). The page also
+says the closed waitlist's addresses stay in Workers KV until their owner
+asks for removal.
 
 ## Analytics
 
@@ -200,83 +227,44 @@ it, is Google Analytics 4. Its measurement ID is the `GA_MEASUREMENT_ID`
 constant at its top. gtag.js loads on idle after the load event; then come
 page views, one event per click on a link or button
 (`internal_link_click`, `outbound_link_click`, `button_click`, or the
-element's `data-track`, like the waitlist buttons' `waitlist_cta`) with
+element's `data-track`, like the download button's `download_cta`) with
 `link_text`, `link_url`, `link_domain`, `location` (the landmark or
-feature section clicked in) and `page_path`, and the waitlist funnel from
-`respiro/waitlist.js` through `window.IslaAnalytics.track`:
-`waitlist_submit`, `waitlist_signup` and `waitlist_error` with its
-`reason` (`email`, `rate`, `challenge`, `unloaded`, `failed`). Never the
-email or any other personal data. Off under Global Privacy Control or
+feature section clicked in) and `page_path`. Never any personal data. Off under Global Privacy Control or
 with localStorage `analytics` = `off`, set by the switch on `/privacy`
 (which also sets GA's `ga-disable-<ID>` kill switch). Its origins are in
 the CSP (see Deploy).
 
-## Waitlist
+## Waitlist (removed)
 
-Two email forms, one in the hero and one in the outro (`#waitlist`), both
-real (`assets/js/respiro/waitlist.js`, every `form[data-waitlist]`); the
-header button scrolls to the outro form and focuses it, and a joined
-address shows briefly in the pill. Each
-submission runs a Cloudflare Turnstile challenge (managed mode: it shows a
-checkbox under the form only when Cloudflare wants a click) and posts
-`{ email, website, token }` to `/api/waitlist`. `worker/waitlist.js`
-answers that path (the assets config runs it first only for `/api/*`), in
-this order:
-
-- `WAITLIST_LIMIT`: at most 5 attempts a minute per IPv4 address or IPv6
-  /64, else 429. Cloudflare counts it per location, and some networks
-  reach a different location on each request, so it slows a flood without
-  stopping it; Turnstile is the check that holds.
-- the honeypot: a hidden `website` field; a request that fills it gets a
-  success and is not stored.
-- the email: valid and at most 254 characters, else 400.
-- the token (`worker/guard.js`): checked with Turnstile's siteverify
-  against the `TURNSTILE_SECRET` Worker secret, else 403. Tokens count
-  once, so the form resets the widget after every submission.
-
-A passing address is stored, trimmed and lowercased, in the `WAITLIST` KV
-namespace as `email:<address>` with its `joinedAt` date; joining twice
-keeps the first. The Turnstile widget ("isla waitlist", site key in
-`respiro/waitlist.js`) accepts `islaos.org` (and still `isla.aly.engineer`,
-which now only redirects). The Worker checks no hostname of its own: a
-request with an `Origin` header must come from the page's own origin, so
-`/api/waitlist` works on whichever host serves the page. The form needs the
-Worker, so the static servers above show its error. To try it locally,
-with a local KV and Cloudflare's test keys (on localhost the page uses the
-always-passing test site key; the `2x...AA` secret makes every check fail):
-
-```sh
-wrangler dev --local --var TURNSTILE_SECRET:1x0000000000000000000000000000000AA
-# add --compatibility-date with an older date if workerd says it is too new
-```
-
-To read the list (drop `--remote` for the local one):
+The email waitlist and its Worker are gone: the ISO exists, so the page points
+to GitHub Releases. The addresses collected earlier stay in the `WAITLIST`
+Workers KV namespace (Cloudflare account of the site) and can be read with
+wrangler, dropping `--remote` for the local one:
 
 ```sh
 wrangler kv key list --binding WAITLIST --remote
 wrangler kv key get --binding WAITLIST --remote 'email:someone@example.com'
 ```
 
+The binding is no longer in `wrangler.jsonc`, so pass the namespace id with
+`--namespace-id` (see `wrangler kv namespace list`) instead of `--binding`.
+A removal request deletes the address's `email:<address>` entry.
+
 ## Deploy
 
 Two Workers, both configured in `site/`, both deployed by hand:
 
-- **`isla-site`** (`wrangler.jsonc`): the static assets of `dist/` plus the
-  waitlist Worker, on the custom domain `islaos.org`. Its `run_worker_first`
-  is only `/api/*`, so every page and asset is served without running a
-  Worker. Its `build.command` runs `./build.sh`, so every wrangler command
+- **`isla-site`** (`wrangler.jsonc`): the static assets of `dist/` on the custom
+  domain `islaos.org`, with no Worker code. Its `build.command` runs `./build.sh`, so every wrangler command
   that uploads builds `dist/` first from the working tree.
 - **`isla-redirect`** (`redirect/wrangler.jsonc`, `redirect/worker.js`): owns
   `www.islaos.org` and the old `isla.aly.engineer`, and answers every
   request on them with a 301 to the same path and query on
-  `https://islaos.org`. Old links keep working; a waitlist form left open
-  on the old host fails until the tab is reloaded (the 301 turns its POST
-  into a cross-origin GET). Keeping those hosts off `isla-site` is what
+  `https://islaos.org`. Old links keep working. Keeping those hosts off `isla-site` is what
   lets `islaos.org` skip the Worker for assets.
 
 `build.sh` writes `dist/_headers`, which Cloudflare's static assets send on
 every page and asset: a Content Security Policy (the page's own origin,
-plus `challenges.cloudflare.com` for Turnstile's script and frame,
 Google Analytics' origins as Google documents them for GA4
 (`*.googletagmanager.com`, `*.google-analytics.com`,
 `*.analytics.google.com`), the hash of the inline framebudget boot
@@ -316,8 +304,7 @@ curl -sI 'https://www.islaos.org/a?b=1' | grep -iE '^(HTTP|location)'
 
 Both should answer `301` with `location: https://islaos.org/a?b=1`. Later
 `wrangler deploy` runs of `isla-site` (its config lists only islaos.org)
-leave `isla.aly.engineer` with `isla-redirect`. After a few weeks, remove
-`isla.aly.engineer` from the Turnstile widget's hostnames.
+leave `isla.aly.engineer` with `isla-redirect`.
 
 Wrangler writes its cache to `site/.wrangler/`, ignored by the repo's
 `.gitignore`; it is outside `dist/`, so it is never uploaded.

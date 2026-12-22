@@ -6,6 +6,7 @@
   'use strict';
 
   const { $ } = window.Respiro;
+  const { t } = window.I18N;
   const stage = $('#try-stage');
   if (!stage) return;
   const desk = $('#try-desk');
@@ -59,7 +60,7 @@
     desk.hidden = false;
     fit();
     frame = document.createElement('iframe');
-    frame.title = 'Isla, running on a sample desktop';
+    frame.title = t('try.frame');
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     frame.src = `${origin}/iframe.html?id=${STORY}&viewMode=story&globals=islaTheme:${theme()}`;
@@ -109,7 +110,7 @@
   document.addEventListener('fullscreenchange', () => {
     const on = document.fullscreenElement === stage;
     fs.setAttribute('aria-pressed', String(on));
-    fsText.textContent = on ? 'Exit full screen' : 'Full screen';
+    fsText.textContent = on ? t('try.fsExit') : t('try.fs');
     if (!on && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
     fit();
   });

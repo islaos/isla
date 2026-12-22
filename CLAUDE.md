@@ -47,7 +47,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`modules/share-picker.sh`|`isla-share-picker`, xdg-desktop-portal-hyprland's custom picker: asks the island over IPC (`pickShare`), else hyprland-share-picker|
 |`modules/clipboard.nix`, `modules/clip-store.sh`|the clipboard history's watchers (`wl-paste --watch isla-clip-store`: cliphist, 200 items, copies apps mark as passwords skipped, a copy its app clears again soon after dropped, copy times) and `modules.isla.clipboardPersist` (wl-clip-persist, on by default)|
 |`modules/nixos.nix`|NixOS module: the Chrome link policy, and i2c access for DDC/CI brightness (`modules.isla.ddc`)|
-|`site/`|the islaOS landing page at islaos.org: split static sources, bundled into `site/dist/` by `site/build.sh` on deploy (with llms.txt's feature list generated from `shell/services/guide/features.js`), deployed by hand with its redirect Worker in `site/redirect/` (see `site/README.md`)|
+|`site/`|the islaOS site at islaos.org (landing, docs and privacy in 11 languages): split static sources and `i18n/` strings, bundled and rendered into `site/dist/` by `site/build.sh` on deploy (with llms.txt's feature list generated from `shell/services/guide/features.js`), deployed by hand, plus its redirect Worker in `site/redirect/` (see `site/README.md`)|
 |`storybook/`|Isla's component reference (React stories on the shell's own theme tokens and a port of its spring, with a scrubbable story clock): the target the QML is held to (see `storybook/README.md`)|
 |`docs/areas/README.md`|the repo's areas (core, site, storybook): their paths, packages, CI workflows and what each may read from the core|
 |`docs/sandbox.md`|how to test, and how to compare the gestures with their mock (`tools/gestures/`)|
@@ -147,23 +147,22 @@ the shell's own files and move with a port of `NativeSpring`, so they
 never drift from the shell's theme. See `storybook/README.md`.
 It is public at design.islaos.org, a static-assets Worker
 (`storybook/wrangler.jsonc`) deployed by hand with `wrangler deploy` from
-`storybook/`, never from CI; the page never links to code or GitHub.
+`storybook/`, never from CI.
 
 ## Landing page
 
-`site/` is the islaOS promotional page at islaos.org, a Cloudflare
-static-assets Worker (`site/wrangler.jsonc`), with a second Worker
-(`site/redirect/`) sending www.islaos.org and the old isla.aly.engineer
-there. The repo keeps its sources split into small files; `site/build.sh`
-bundles them into `site/dist/` (gitignored), one css and one js file per
-area, and wrangler uploads only `dist/`. Its llms.txt lists
-every feature from the shell's own `shell/services/guide/features.js`,
-wrapped by `site/registry.sh`, and the build fails when that registry
-stops loading. Both
-Workers are deployed manually with `wrangler deploy` from `site/`, never
-from CI. The repo is private, so the page never links to code or GitHub.
-islaOS's installable image does not exist yet: the page marks everything
-that needs it as Coming.
+`site/` is the islaOS site at islaos.org (landing, `/docs/` and `/privacy/`,
+each in 11 languages, see `site/README.md`), a Cloudflare static-assets
+Worker (`site/wrangler.jsonc`), with a second Worker (`site/redirect/`)
+sending www.islaos.org and the old isla.aly.engineer there. The repo keeps its
+sources split into small files; `site/build.sh` bundles them and renders the
+templates with the `site/i18n/` strings into `site/dist/` (gitignored), and
+wrangler uploads only `dist/`. Its llms.txt lists every feature from the
+shell's own `shell/services/guide/features.js`, wrapped by `site/registry.sh`,
+and the build fails when that registry stops loading or when a language
+lacks a key. Both Workers are deployed manually with `wrangler deploy` from
+`site/`, never from CI. The repo is public, so the pages link to GitHub (repo,
+releases, sponsor). The email waitlist is gone; the ISO is on GitHub Releases.
 
 ## Code quality
 

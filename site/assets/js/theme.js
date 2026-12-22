@@ -49,7 +49,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = t === 'dark' ? '#1e1e1e' : '#eef0f4';
     const toggle = document.getElementById('theme');
-    if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? 'Use light theme' : 'Use dark theme');
+    if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? toggle.dataset.labelLight : toggle.dataset.labelDark);
   }
 
   system.addEventListener('change', (event) => {

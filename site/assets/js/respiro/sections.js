@@ -1,4 +1,4 @@
-// The page's still sections: the tagline's reveal, the memory bars and the copy button. Runs after island.js (window.Respiro).
+// The page's still sections: the tagline's reveal, and the memory bars. Runs after island.js (window.Respiro).
 (function () {
   'use strict';
 
@@ -7,8 +7,13 @@
   // The tagline's words light up in reading order.
   function buildTagline() {
     const p = $('#tagline');
-    const words = p.textContent.trim().split(/\s+/);
-    p.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+    const text = p.textContent.trim();
+    // Chinese and Japanese set no spaces between words: the browser's segmenter finds them.
+    const spaced = !/^(zh|ja)/.test(window.I18N.lang) || !window.Intl?.Segmenter;
+    const words = spaced
+      ? text.split(/\s+/)
+      : [...new Intl.Segmenter(window.I18N.lang, { granularity: 'word' }).segment(text)].map((s) => s.segment);
+    p.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span>`).join(spaced ? ' ' : '');
     if (still()) {
       $$('.w', p).forEach((w) => w.classList.add('lit'));
       return;
@@ -41,22 +46,6 @@
     io.observe($('#mem'));
   }
 
-  function wireCopy() {
-    const b = $('#copy');
-    b.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText($('#snippet').innerText);
-        b.textContent = 'Copied';
-      } catch {
-        b.textContent = 'Select the text to copy';
-      }
-      setTimeout(() => {
-        b.textContent = 'Copy';
-      }, 1800);
-    });
-  }
-
   buildTagline();
-  wireCopy();
   watchMem();
 })();

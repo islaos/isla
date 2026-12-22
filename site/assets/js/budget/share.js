@@ -1,5 +1,6 @@
 // The visitor's choice about framebudget's performance report, kept in localStorage, and its switch on /privacy.
 const KEY = 'islaos-share';
+const i18n = (key) => window.I18N.t(key);
 
 function refused() {
   try {
@@ -32,9 +33,9 @@ export function wireShareToggle(budget) {
   const status = box.querySelector('[data-share-status]');
   const render = () => {
     const off = refused();
-    button.textContent = off ? 'Share again' : "Don't share";
+    button.textContent = i18n(off ? 'priv.shareOn' : 'priv.shareOff');
     button.setAttribute('aria-pressed', off ? 'true' : 'false');
-    status.textContent = off ? 'This browser does not share the report.' : 'This browser may share the report.';
+    status.textContent = i18n(off ? 'priv.sharedNo' : 'priv.sharedYes');
   };
   button.addEventListener('click', () => {
     remember(!refused());

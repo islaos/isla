@@ -1,189 +1,68 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="{{htmlLang}}" dir="{{dir}}" data-theme="light">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- framebudget: build.sh inlines the boot script here, before any stylesheet (assets/js/budget/budget.js) -->
-    <title>Privacy, islaOS</title>
-    <meta name="description" content="What islaos.org does with your data: Google Analytics you can turn off, no ads, and a waitlist email used only for news about islaOS." />
-    <link rel="canonical" href="https://islaos.org/privacy" />
-    <meta name="theme-color" content="#eef0f4" />
-    <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicon/site.webmanifest" />
-    <!-- Blocking on purpose: sets data-theme before first paint. -->
-    <script src="assets/js/theme.js"></script>
-    <link rel="stylesheet" href="assets/css/respiro.css" />
+    {{>head}}
+    <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/copy.js" defer></script>
+    <script src="/assets/js/core/lang.js" defer></script>
+    <script src="/assets/js/core/nav.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{{ui.skip}}</a>
 
-    <!-- The privacy policy: what the site, its Worker and the services it
-         loads really do with a visitor's data (site/README.md, Privacy).
-         The only page allowed to link outside the site. -->
-    <svg class="icons" aria-hidden="true" focusable="false">
-      <defs>
-        <symbol id="g-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
-        <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g></symbol>
-      </defs>
-    </svg>
+    {{>sprite}}
 
-    <header class="top plain">
-      <a class="brand" href="/" aria-label="islaOS, home">
-        <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="113" height="26" alt="" />
-        <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
-      </a>
-      <nav aria-label="Page">
-        <button class="theme" type="button" id="theme" aria-label="Use dark theme">
-          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
-          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
-        </button>
-        <a class="btn btn-sm" href="/#waitlist" data-track="waitlist_cta">Join the waitlist</a>
-      </nav>
-    </header>
+    {{>header}}
 
     <main id="main" class="policy">
       <div class="wrap">
-        <h1>Privacy</h1>
-        <p class="policy-lede">
-          What islaos.org does with your data. In short: Google Analytics counts visits and clicks, and you can turn
-          it off below; no ads. The waitlist keeps your email for news about islaOS until you ask to stop.
-        </p>
-        <p class="policy-date">Last updated December 19, 2026.</p>
+        <h1>{{p.h}}</h1>
+        <p class="policy-lede">{{p.lede}}</p>
+        <p class="policy-date">{{p.date}}</p>
 
-        <h2>Contact</h2>
-        <p>
-          For a copy of what we hold about you, or to have it deleted, write to
-          <a href="mailto:privacy@islaos.org">privacy@islaos.org</a>.
-        </p>
+        <h2>{{p.contactH}}</h2>
+        <p>{{p.contact}}</p>
 
-        <h2>Visiting the site</h2>
-        <p>
-          Cloudflare hosts the site. Like any server, it receives your IP address and your browser's request headers
-          with each request. The site keeps no record of them: its server code writes no logs, and its fonts, images
-          and its own scripts all come from islaos.org itself. The other services it loads, Google Analytics and the
-          bot check, are described below.
-        </p>
-        <p>
-          Cloudflare asks your browser to report requests to islaos.org that fail to load (Network Error Logging).
-          Your browser sends those reports to Cloudflare at a.nel.cloudflare.com; requests that succeed are never
-          reported.
-        </p>
+        <h2>{{p.visitH}}</h2>
+        <p>{{p.visit1}}</p>
+        <p>{{p.visit2}}</p>
 
-        <h2>The waitlist</h2>
-        <p>
-          When you join, the form sends your email address to islaos.org, with a bot check token (below) and a
-          hidden field that only bots fill in. We store two things in Cloudflare Workers KV: your address, trimmed and
-          lowercased, and the date and time you joined. Joining twice keeps the first date. Nothing else is stored.
-        </p>
-        <p>
-          We use your address only to send news about islaOS: the first image, then later releases and updates. We
-          keep it until you ask to stop, and stopping deletes it. You can stop at any time by writing to
-          <a href="mailto:privacy@islaos.org">privacy@islaos.org</a>, and every email we send says how to stop.
-        </p>
+        <h2>{{p.demoH}}</h2>
+        <p>{{p.demo}}</p>
 
-        <h2>The demo</h2>
-        <p>
-          The "Try it" section shows Isla running in a frame. The frame loads from design.islaos.org, our design
-          system's own site, which Cloudflare also hosts, so that host receives your IP address and your browser's
-          request headers, as islaos.org does. The page starts loading it when the section nears the screen, or when you
-          press Try it if your browser asks to save data. The demo runs in your browser, sets no cookies, loads nothing
-          from any other service and sends nothing back: what you do in it stays in the tab.
-        </p>
+        <h2>{{p.waitH}}</h2>
+        <p>{{p.wait}}</p>
 
-        <h2>The bot check</h2>
-        <p>
-          The waitlist uses Cloudflare Turnstile to keep bots out. Its script loads from challenges.cloudflare.com on
-          every visit, so Cloudflare receives that request from your browser. When you join, Turnstile runs its check
-          in Cloudflare's frame on the page and gives the form a token; our server then sends that token and your IP
-          address to Cloudflare to verify it. See Cloudflare's
-          <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy addendum</a>.
-        </p>
-        <p>
-          To slow down floods, the server also counts attempts to join per IPv4 address, or per IPv6 /64 network,
-          at most 5 a minute. Cloudflare keeps those counters only for that minute; we store no address.
-        </p>
-
-        <h2>Analytics</h2>
-        <p>
-          The site uses Google Analytics to learn how visitors use it. Once the page has loaded, your browser loads
-          Google's script from googletagmanager.com and sends Google the pages you view, the links and buttons you
-          click (their text, where they sit on the page and where they lead), and the steps of joining the waitlist:
-          that you sent the form, that you joined, or which kind of error stopped you. It never sends your email
-          address or anything else you type. Google also receives your IP address and your browser's details with
-          each request.
-        </p>
-        <p>
-          Google Analytics sets two cookies, <code>_ga</code> and <code>_ga_*</code>, that tell your visits apart;
-          they last up to 2 years. See
-          <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use
-          its services</a>.
-        </p>
-        <p>
-          Nothing is loaded or sent while your browser sends Global Privacy Control. You can also turn it off here;
-          your choice is kept in this browser.
-        </p>
+        <h2>{{p.anH}}</h2>
+        <p>{{p.an1}}</p>
+        <p>{{p.an2}}</p>
+        <p>{{p.an3}}</p>
         <p class="policy-share" data-analytics hidden>
           <button type="button" class="btn policy-share-btn" data-analytics-toggle></button>
           <span data-analytics-status role="status" aria-live="polite"></span>
         </p>
 
-        <h2>Your browser's storage</h2>
-        <p>
-          The only cookies are Google Analytics' <code>_ga</code> and <code>_ga_*</code> (see Analytics). The site
-          keeps these entries in your browser, and reads them only there:
-        </p>
+        <h2>{{p.stH}}</h2>
+        <p>{{p.st1}}</p>
         <ul>
-          <li>
-            <code>isla-theme</code>, in local storage, only if you pick a light or dark theme with the button at the top.
-          </li>
-          <li>
-            <code>framebudget</code>, in local storage: how fast this device ran the page and which effects stuttered
-            on it, so the next visit starts with the right ones.
-          </li>
-          <li>
-            <code>islaos-share</code>, in local storage, only if you choose not to share the performance report below.
-          </li>
-          <li>
-            <code>analytics</code>, in local storage, only if you turn Google Analytics off above.
-          </li>
+          <li>{{p.st2}}</li>
+          <li>{{p.st3}}</li>
+          <li>{{p.st4}}</li>
+          <li>{{p.st5}}</li>
         </ul>
 
-        <h2>The performance report</h2>
-        <p>
-          The site picks which visual effects your device can afford with
-          <a href="https://framebudget.dev/privacy">framebudget</a>. To calibrate it on real devices, a sample of page
-          views (one in ten, at most once a week per browser) sends an anonymous performance report to
-          framebudget.dev: benchmark scores, hardware hints such as processor cores and memory, the reduced motion
-          setting, the effects used and the frame rates. It carries no cookies, no identifiers and no address of the
-          page; framebudget.dev does not store your IP address. The site also fetches framebudget's calibration
-          from framebudget.dev, at most once a day.
-        </p>
-        <p>
-          Nothing is sent, and nothing is fetched, while your browser sends Global Privacy Control or asks to save
-          data. You can also turn it off here; your choice is kept in this browser.
-        </p>
+        <h2>{{p.pfH}}</h2>
+        <p>{{p.pf1}}</p>
+        <p>{{p.pf2}}</p>
         <p class="policy-share" data-share hidden>
           <button type="button" class="btn policy-share-btn" data-share-toggle></button>
           <span data-share-status role="status" aria-live="polite"></span>
         </p>
-        <p>
-          See <a href="https://framebudget.dev/privacy">framebudget's privacy page</a> for what it keeps from each
-          report.
-        </p>
+        <p>{{p.pf3}}</p>
       </div>
     </main>
 
-    <footer class="foot">
-      <div class="wrap">
-        <a class="brand" href="/" aria-label="islaOS, home">
-          <img class="on-light" src="assets/img/logo/islaos/lockup-light.svg" width="104" height="24" alt="" />
-          <img class="on-dark" src="assets/img/logo/islaos/lockup-dark.svg" width="104" height="24" alt="" />
-        </a>
-        <p>islaOS. Isla is Spanish for island.</p>
-        <nav aria-label="Footer"><a href="/">Home</a><a href="/llms.txt" title="What Isla is, for AI agents">llms.txt</a></nav>
-      </div>
-    </footer>
+    {{>footer}}
+    {{i18nData}}
   </body>
 </html>

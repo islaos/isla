@@ -1,0 +1,44 @@
+/* The calls to action under the hero and the outro, the ghost button and the "more" link. */
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.cta-start {
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line2);
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--kbd);
+  }
+}
+.more {
+  margin-top: 24px;
+  text-align: center;
+}
+.more a {
+  color: var(--link);
+  font-weight: 600;
+}
+.promise {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.promise a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

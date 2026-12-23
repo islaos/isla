@@ -13,6 +13,8 @@ if [ -n "${VMX_CACHE_DIR:-}" ]; then
   store="$VMX_CACHE_DIR/nix" mode="${VMX_CACHE_MODE:-ro}"
 else
   store="$RUNNER_TEMP/nix-cache" mode="${NIX_CACHE_MODE:-ro}"
+  # The owner's runner without its disk: the folder dies with the machine.
+  [ "${RUNNER_ENVIRONMENT:-}" != self-hosted ] || mode=ro
 fi
 
 use() {
@@ -22,6 +24,8 @@ use() {
     echo "NIX_CONFIG<<NIX_CACHE_END"
     [ -z "${NIX_CONFIG:-}" ] || echo "$NIX_CONFIG"
     echo "extra-substituters = file://$store?trusted=1&priority=10"
+    # A damaged entry is built again instead of failing the job.
+    echo "fallback = true"
     echo "NIX_CACHE_END"
   } >>"$GITHUB_ENV"
   echo "nix cache: reading $store, $(du -sh "$store" | cut -f1)"

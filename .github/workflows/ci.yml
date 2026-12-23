@@ -13,7 +13,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on main finishes even when another push lands: it writes the cache.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
     # Only routing, which a pull request can edit: what keeps forks off the
     # owner's machine is its runner, which refuses their runs (vmx watch).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 70
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -108,7 +109,8 @@ jobs:
         run: tools/ci/runner/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
 
       # On its own, so building (about 40 minutes with no cache) never eats the
-      # flows' time, and a failed flow does not throw the builds away.
+      # flows' time. On GitHub's runners a failed flow also keeps the builds;
+      # VMX publishes its disk only when the whole job succeeds.
       - name: Build
         timeout-minutes: 65
         run: |

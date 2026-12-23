@@ -53,6 +53,10 @@ class NixCacheTest(unittest.TestCase):
         self.run_script("save", NIX_CACHE_MODE="rw")
         self.assertIn(f"--to file://{restored}?", self.calls.read_text())
 
+    def test_the_owners_runner_without_a_disk_saves_nothing(self):
+        self.run_script("save", NIX_CACHE_MODE="rw", RUNNER_ENVIRONMENT="self-hosted")
+        self.assertFalse(self.calls.exists())
+
     def test_only_what_was_built_here_is_saved(self):
         self.run_script("save", VMX_CACHE_DIR=str(self.root), VMX_CACHE_MODE="rw")
         _, paths, *listing = self.calls.read_text().splitlines()
@@ -72,7 +76,7 @@ class NixCacheTest(unittest.TestCase):
         (self.store / "nix-cache-info").touch()
         self.run_script("use", VMX_CACHE_DIR=str(self.root), NIX_CONFIG="cores = 3")
         line = f"extra-substituters = file://{self.store}?trusted=1&priority=10"
-        want = f"NIX_CONFIG<<NIX_CACHE_END\ncores = 3\n{line}\nNIX_CACHE_END\n"
+        want = f"NIX_CONFIG<<NIX_CACHE_END\ncores = 3\n{line}\nfallback = true\nNIX_CACHE_END\n"
         self.assertEqual(self.github_env.read_text(), want)
 
     def test_only_a_writable_cache_is_saved(self):

@@ -18,7 +18,7 @@ import "focus.js" as Rules
 Singleton {
     id: root
 
-    readonly property string dir: Quickshell.env("ISLA_FOCUS_DIR") || "/var/lib/focus"
+    readonly property string dir: Quickshell.env("ISLA_FOCUS_DIR") || "/var/lib/focus" // i18n: not text
     readonly property int pauseSeconds: 900
 
     property bool installed: false

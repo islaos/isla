@@ -57,6 +57,6 @@ Singleton {
 
     // "14:00".
     function hm(date): string {
-        return date ? Qt.formatTime(date, "HH:mm") : "";
+        return date ? Qt.formatTime(date, "HH:mm") : ""; // i18n: not text
     }
 }

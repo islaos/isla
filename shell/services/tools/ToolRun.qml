@@ -32,7 +32,7 @@ Singleton {
                 ToolNotes.show({
                     kind: "busy",
                     tool: running
-                }, "Another screen tool is running");
+                }, qsTr("Another screen tool is running"));
             }
             return false;
         }

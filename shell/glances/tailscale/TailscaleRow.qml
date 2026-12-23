@@ -37,7 +37,7 @@ GlanceRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
-            text: "Tailscale"
+            text: "Tailscale" // i18n: not text
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter

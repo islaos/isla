@@ -10,8 +10,8 @@ import "actions.js" as Actions
 // the pill once the user puts it there. Its views watch tailscaled only
 // while they are on screen (TailscaleWatch).
 GlanceDef {
-    name: "tailscale"
-    label: "Tailscale"
+    name: "tailscale" // i18n: not text
+    label: "Tailscale" // i18n: not text
     glyph: Theme.glyph.vpn
     available: Tailscale.present
     row: Component {

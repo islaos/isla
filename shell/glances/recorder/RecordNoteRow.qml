@@ -1,5 +1,6 @@
 // How a recording ended, in the pill: "Recording saved" (or "Recording stopped early", the recorder having ended by itself) with Open (Isla Viewer), Show in Files and Copy path, or why it could not record, and the dwell ring.
 import QtQuick
+import "../../services/recorder/record-state.js" as State
 import qs.apps.files
 import qs.apps.viewer
 import qs.glances.notification
@@ -46,7 +47,7 @@ TempRow {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             bold: true
-            text: row.early ? "Recording stopped early" : row.saved ? "Recording saved" : "Could not record the screen"
+            text: row.early ? qsTr("Recording stopped early") : row.saved ? qsTr("Recording saved") : qsTr("Could not record the screen")
         }
         Label {
             anchors.verticalCenter: parent.verticalCenter
@@ -55,7 +56,7 @@ TempRow {
             elide: Text.ElideRight
             size: 12
             color: Theme.inkDim
-            text: row.note.error ?? ""
+            text: State.said(row.note.error ?? "")
             textFormat: Text.PlainText
         }
         Item {
@@ -67,7 +68,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: "Open"
+            text: qsTr("Open")
             onClicked: {
                 if (Viewer.open(row.note.file, "") !== "opened")
                     Files.show("items", [row.note.file]);
@@ -78,7 +79,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: "Show in Files"
+            text: qsTr("Show in Files")
             onClicked: {
                 Files.show("items", [row.note.file]);
                 row.done();
@@ -88,7 +89,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: "Copy path"
+            text: qsTr("Copy path")
             onClicked: Clipboard.copyText(row.note.file, () => row.done())
         }
         Item {

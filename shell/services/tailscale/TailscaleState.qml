@@ -15,7 +15,7 @@ Singleton {
     // "unknown" before the first event of a watch, then the helper's:
     // running, stopped, starting, needsLogin, needsMachineAuth, otherUser,
     // unavailable.
-    property string state: "unknown"
+    property string state: "unknown" // i18n: not text
     readonly property bool on: state === "running"
     property string tailnet: ""
     // This device: { name, ip }, or null.
@@ -33,7 +33,8 @@ Singleton {
     property string busy: ""
     // The last change's failure, in words ("" for none); "denied" changes
     // show the operator hint instead.
-    property string error: ""
+    property var trouble: null
+    readonly property string error: trouble?.() ?? ""
     property bool denied: false
 
     function take(m) {
@@ -74,7 +75,7 @@ Singleton {
         if (busy !== "")
             return;
         busy = what;
-        error = "";
+        trouble = null;
         IslaSystem.request("tailscaleSet", args, (ok, code, message) => {
             root.busy = "";
             if (ok)
@@ -83,7 +84,7 @@ Singleton {
                 root.denied = true;
                 root.operator = false;
             } else {
-                root.error = code === "offline" ? "Tailscale is not running." : message !== "" ? "Tailscale refused: " + message : "Tailscale did not answer. Try again.";
+                root.trouble = code === "offline" ? () => qsTr("Tailscale is not running.") : message !== "" ? () => qsTr("Tailscale refused: %1").arg(message) : () => qsTr("Tailscale did not answer. Try again.");
             }
         });
     }

@@ -156,5 +156,5 @@ Item {
     }
 
     Accessible.role: Accessible.Button
-    Accessible.name: "Arrived: " + (ear.entry.title || "")
+    Accessible.name: qsTr("Arrived: %1").arg(ear.entry.title || "")
 }

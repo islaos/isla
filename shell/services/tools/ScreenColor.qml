@@ -25,7 +25,7 @@ Singleton {
     }
 
     function run() {
-        cmd.run("hyprpicker --format=hex --no-fancy --render-inactive 2>/dev/null", [], (code, out) => {
+        cmd.run("hyprpicker --format=hex --no-fancy --render-inactive 2>/dev/null", [], (code, out) => { // i18n: not text
             ToolRun.finish();
             done(code, out);
         });
@@ -39,12 +39,12 @@ Singleton {
                     hex: c.hex,
                     rgb: c.rgb,
                     hsl: c.hsl
-                }, c.hex + " copied"));
+                }, qsTr("%1 copied").arg(c.hex)));
         } else if (code === 127 || (code > 128 && code !== 143) || /\[(ERR|CRITICAL)\]/.test(out)) {
             ToolNotes.show({
                 kind: "color",
                 failed: true
-            }, "Could not pick a color");
+            }, qsTr("Could not pick a color"));
         }
     }
 

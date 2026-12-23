@@ -18,7 +18,7 @@ import { FLOWS, installBinds } from "./flows.mjs";
 import { annotate, dumpLogs } from "./lib/report.mjs";
 import { I18N_FAKE_STATES, I18N_FLOWS, I18N_STATES } from "./i18n.mjs";
 import { SETTINGS_STATES } from "./i18n-settings.mjs";
-import { GLANCE_STATES } from "./i18n-glances.mjs";
+import { GLANCE_FLOWS, GLANCE_STATES } from "./i18n-glances.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GOLDENS = join(HERE, "goldens");
@@ -89,7 +89,7 @@ async function main() {
     installBinds(sb, config);
     const pick = (list) => list.filter((x) => !only || x.name === only);
     if (!flags.has("--flows")) for (const s of pick([...STATES, ...I18N_STATES, ...GLANCE_STATES, ...SETTINGS_STATES])) results.push(await runState(sb, s, o));
-    if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS])) results.push(await runFlow(sb, f));
+    if (!flags.has("--states")) for (const f of pick([...FLOWS, ...I18N_FLOWS, ...GLANCE_FLOWS])) results.push(await runFlow(sb, f));
     if (!flags.has("--flows")) results.push(...await runFaked(config, pick(I18N_FAKE_STATES), o));
     done = true;
   } finally {

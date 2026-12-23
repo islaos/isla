@@ -38,7 +38,7 @@ function banded(raw, n) {
 function axisOf(dx, dy) {
     if (Math.abs(dx) > Math.abs(dy) * T.axisBias)
         return "x";
-    return dy > 0 ? "down" : "up";
+    return dy > 0 ? "down" : "up"; // i18n: not text
 }
 
 // Pointer velocity in px/ms over the kept samples [[t, x], ...]; zero

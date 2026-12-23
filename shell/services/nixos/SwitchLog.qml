@@ -14,7 +14,7 @@ import "log.js" as Log
 Singleton {
     id: root
 
-    readonly property string file: (Quickshell.env("XDG_RUNTIME_DIR") ?? "") + "/isla/switch.log"
+    readonly property string file: (Quickshell.env("XDG_RUNTIME_DIR") ?? "") + "/isla/switch.log" // i18n: not text
     // Views that show the log (the card's panel).
     property int watchers: 0
     // The user's choice in the card: the log panel open. Kept for the

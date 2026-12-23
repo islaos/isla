@@ -20,7 +20,7 @@ GroupFrame {
     readonly property string using: Tailscale.exitNode ? Tailscale.exitNode.id : ""
 
     Caption {
-        text: "Exit node"
+        text: qsTr("Exit node")
     }
 
     Item {
@@ -32,7 +32,7 @@ GroupFrame {
             x: 12
             y: 4
             width: parent.width - 24
-            label: "Changing exit node"
+            label: qsTr("Changing exit node")
         }
     }
 
@@ -40,8 +40,8 @@ GroupFrame {
         compact: true
         glyph: Theme.glyph.close
         glyphColor: Theme.inkDim
-        title: "None"
-        sub: "Traffic goes out from this device"
+        title: qsTr("None")
+        sub: qsTr("Traffic goes out from this device")
         selected: group.using === ""
         focused: group.focusKey === "exit:"
         trail: group.using === "" ? Theme.glyph.check : ""

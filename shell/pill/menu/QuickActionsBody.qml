@@ -19,7 +19,7 @@ Item {
     width: card.width
     height: 12 + card.height
     visible: card.opacity > 0.001 || neckScale.yScale > 0.001
-    state: qa.open && qa.entry ? "shown" : ""
+    state: qa.open && qa.entry ? "shown" : "" // i18n: not text
 
     MenuNeck {
         id: neck
@@ -58,7 +58,7 @@ Item {
     }
 
     states: State {
-        name: "shown"
+        name: "shown" // i18n: not text
 
         PropertyChanges {
             card.opacity: 1

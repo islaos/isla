@@ -104,10 +104,10 @@ MouseArea {
             return;
         }
         if (mouse.button === Qt.MiddleButton)
-            return d.jumpTo("home");
+            return d.jumpTo("home"); // i18n: not text
         if (mouse.button === Qt.RightButton) {
             d.resolve();
-            return d.menu.show(d.currentKey, "pill", "pointer");
+            return d.menu.show(d.currentKey, "pill", "pointer"); // i18n: not text
         }
         begin(mouse);
     }

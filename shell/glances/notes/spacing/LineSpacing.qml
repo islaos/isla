@@ -24,7 +24,7 @@ Singleton {
         if (ok)
             return;
         const bad = line.status !== Component.Ready ? line : raw;
-        console.warn("isla: the Scratchpad keeps the font's line spacing and folds no-break spaces (" + (bad === line ? "NoteLineHeight" : "NoteRawText") + " did not load): " + bad.errorString().trim());
+        console.warn("isla: the Scratchpad keeps the font's line spacing and folds no-break spaces (" + (bad === line ? "NoteLineHeight" : "NoteRawText") + " did not load): " + bad.errorString().trim()); // i18n: not text
     }
 
     // Both made on `parent` for TextEdit `edit`; the raw reader, or null.

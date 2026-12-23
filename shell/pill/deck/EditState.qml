@@ -36,7 +36,7 @@ QtObject {
         order = names.filter(n => Glances.def(n) !== null && (IslaState.glanceNames.includes(n) || IslaState.glanceOptional.includes(n)));
         pill = IslaState.glancePill.filter(n => order.includes(n) && n !== "home");
         on = true;
-        d.say("Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies");
+        d.say(qsTr("Edit mode: drag to reorder, the eye puts a glance in the pill or on Home only, Done applies"));
     }
 
     // Moves the chip `name` to slot `to`; the others close ranks.

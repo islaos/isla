@@ -88,11 +88,11 @@ function withSite(c, site) {
     const d = domain(site);
     if (d === "" || c.sites.includes(d) || c.sites.length >= maxSites)
         return c;
-    return with_(c, "sites", c.sites.concat([d]));
+    return with_(c, "sites", c.sites.concat([d])); // i18n: not text
 }
 
 function withoutSite(c, site) {
-    return with_(c, "sites", c.sites.filter(s => s !== site));
+    return with_(c, "sites", c.sites.filter(s => s !== site)); // i18n: not text
 }
 
 function hasApp(c, cls) {
@@ -103,16 +103,16 @@ function withApp(c, name, cls) {
     const k = appClass(cls);
     if (k === "" || hasApp(c, k) || c.apps.length >= maxApps)
         return c;
-    return with_(c, "apps", c.apps.concat([{ name: String(name || k).trim().slice(0, 64), class: k }]));
+    return with_(c, "apps", c.apps.concat([{ name: String(name || k).trim().slice(0, 64), class: k }])); // i18n: not text
 }
 
 function withoutApp(c, cls) {
-    return with_(c, "apps", c.apps.filter(a => !sameClass(a.class, cls)));
+    return with_(c, "apps", c.apps.filter(a => !sameClass(a.class, cls))); // i18n: not text
 }
 
 function withDay(c, day, on) {
     const days = on ? Array.from(new Set(c.schedule.days.concat([day]))).sort() : c.schedule.days.filter(d => d !== day);
-    return with_(c, "schedule", Object.assign({}, c.schedule, { days: days }));
+    return with_(c, "schedule", Object.assign({}, c.schedule, { days: days })); // i18n: not text
 }
 
 // A new start or end, or the config unchanged when it would end the
@@ -121,7 +121,7 @@ function withTime(c, key, hm) {
     const next = Object.assign({}, c.schedule, { [key]: hm });
     if (minutes(next.start) < 0 || minutes(next.end) <= minutes(next.start))
         return c;
-    return with_(c, "schedule", next);
+    return with_(c, "schedule", next); // i18n: not text
 }
 
 // Time off through `iso` (the last day off), or none for "". A day

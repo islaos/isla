@@ -22,11 +22,11 @@ Item {
     function report(seconds, ticks) {
         const fps = Math.round(ticks / seconds);
         const own = Math.round(check.frames / seconds);
-        const line = `${check.screenName} ${Math.round(check.hz)} Hz, animations ${fps} fps, frames ${own} fps`;
+        const line = `${check.screenName} ${Math.round(check.hz)} Hz, animations ${fps} fps, frames ${own} fps`; // i18n: not text
         if (Math.min(fps, own) < 0.9 * check.hz)
-            console.warn(`isla: ${line}: slower than the monitor, see docs/qt.md`);
+            console.warn(`isla: ${line}: slower than the monitor, see docs/qt.md`); // i18n: not text
         else
-            console.info(`isla: ${line}`);
+            console.info(`isla: ${line}`); // i18n: not text
     }
 
     // The monitor's refresh rate, from the compositor.
@@ -40,7 +40,7 @@ Item {
                     const monitor = JSON.parse(text).find(m => m.name === check.screenName);
                     check.hz = monitor ? monitor.refreshRate : 0;
                 } catch (e) {
-                    console.warn("isla: no refresh rate for", check.screenName, e);
+                    console.warn("isla: no refresh rate for", check.screenName, e); // i18n: not text
                 }
             }
         }

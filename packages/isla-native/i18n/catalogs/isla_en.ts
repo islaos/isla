@@ -32,6 +32,16 @@
     </message>
 </context>
 <context>
+    <name>BubbleState</name>
+    <message numerus="yes">
+        <source>already %n bubble(s), return one first</source>
+        <translation>
+            <numerusform>already %n bubble, return one first</numerusform>
+            <numerusform>already %n bubbles, return one first</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>ClipFooter</name>
     <message numerus="yes">
         <source>%n item(s). Copies that apps mark as passwords are skipped.</source>
@@ -181,6 +191,27 @@
     </message>
 </context>
 <context>
+    <name>PendingGlance</name>
+    <message numerus="yes">
+        <source>*%n* pending</source>
+        <translation>
+            <numerusform>*%n* pending</numerusform>
+            <numerusform>*%n* pending</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PendingRow</name>
+    <message numerus="yes">
+        <source>pending</source>
+        <comment>after a count badge</comment>
+        <translation>
+            <numerusform>pending</numerusform>
+            <numerusform>pending</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>QuickActions</name>
     <message numerus="yes">
         <source>%1 actions, %n item(s)</source>
@@ -191,12 +222,42 @@
     </message>
 </context>
 <context>
+    <name>ScreenText</name>
+    <message numerus="yes">
+        <source>%n line(s) copied</source>
+        <translation>
+            <numerusform>%n line copied</numerusform>
+            <numerusform>%n lines copied</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>SectionLine</name>
     <message numerus="yes">
         <source>%n event(s)</source>
         <translation>
             <numerusform>%n event</numerusform>
             <numerusform>%n events</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>TimerCard</name>
+    <message numerus="yes">
+        <source>%n alarm(s) on</source>
+        <translation>
+            <numerusform>%n alarm on</numerusform>
+            <numerusform>%n alarms on</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>ToolRow</name>
+    <message numerus="yes">
+        <source>%n line(s) copied</source>
+        <translation>
+            <numerusform>%n line copied</numerusform>
+            <numerusform>%n lines copied</numerusform>
         </translation>
     </message>
 </context>
@@ -295,6 +356,65 @@
         <translation>
             <numerusform>No lock and no monitors off for %n more minute</numerusform>
             <numerusform>No lock and no monitors off for %n more minutes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>words</name>
+    <message numerus="yes">
+        <source>%n site(s)</source>
+        <translation>
+            <numerusform>%n site</numerusform>
+            <numerusform>%n sites</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n app(s)</source>
+        <translation>
+            <numerusform>%n app</numerusform>
+            <numerusform>%n apps</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n site(s) blocked</source>
+        <translation>
+            <numerusform>%n site blocked</numerusform>
+            <numerusform>%n sites blocked</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n app(s) blocked</source>
+        <translation>
+            <numerusform>%n app blocked</numerusform>
+            <numerusform>%n apps blocked</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 and %n more</source>
+        <translation>
+            <numerusform>%1 and %n more</numerusform>
+            <numerusform>%1 and %n more</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n peer(s)</source>
+        <translation>
+            <numerusform>%n peer</numerusform>
+            <numerusform>%n peers</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>via %1, %n peer(s)</source>
+        <translation>
+            <numerusform>via %1, %n peer</numerusform>
+            <numerusform>via %1, %n peers</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>exit node off, %n peer(s)</source>
+        <translation>
+            <numerusform>exit node off, %n peer</numerusform>
+            <numerusform>exit node off, %n peers</numerusform>
         </translation>
     </message>
 </context>

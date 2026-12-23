@@ -26,7 +26,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         bold: true
         visible: line.named
-        text: "Focus"
+        text: qsTr("Focus")
     }
     Label {
         anchors.verticalCenter: parent.verticalCenter

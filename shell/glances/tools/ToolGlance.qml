@@ -10,8 +10,8 @@ import qs.services.state
 // hsl (a right click too; glanceOpen focuses the first); a click on text
 // dismisses it, and text has no actions, so no menu.
 GlanceDef {
-    name: "toolnote"
-    label: "Screen tool"
+    name: "toolnote" // i18n: not text
+    label: qsTr("Screen tool")
     glyph: Theme.glyph.eyedropper
     bubbleable: false
     hideable: false
@@ -40,12 +40,12 @@ GlanceDef {
             return [];
         return [
             {
-                label: "Copy " + c.rgb,
+                label: qsTr("Copy %1").arg(c.rgb),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(c.rgb)
             },
             {
-                label: "Copy " + c.hsl,
+                label: qsTr("Copy %1").arg(c.hsl),
                 glyph: Theme.glyph.copy,
                 run: () => Clipboard.copyText(c.hsl)
             }

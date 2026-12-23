@@ -2,6 +2,17 @@
 .pragma library
 .import "../text/names.js" as Names
 
+// The shell's own reasons: kept in English in the note, translated when shown.
+const NO_REGION = QT_TR_NOOP("Could not select a region");
+const NO_MONITOR = QT_TR_NOOP("No monitor to record");
+const NOT_STARTED = QT_TR_NOOP("Could not start recording");
+const ENDED = QT_TR_NOOP("The recording ended");
+
+// The recorder's own last line stays as it came.
+function said(error) {
+    return [NO_REGION, NO_MONITOR, NOT_STARTED, ENDED].includes(error) ? qsTr(error) : error;
+}
+
 function parse(text) {
     try {
         return text.trim() === "" ? null : JSON.parse(text);
@@ -23,9 +34,14 @@ function infoOf(s, audios) {
 }
 
 // "DP-2, with system audio", "Region on DP-2, with mic".
-function line(info, audioWords) {
-    const where = info.region ? "Region on " + Names.isolate(info.monitor, "a monitor") : Names.safe(info.monitor, "Monitor");
-    return where + (audioWords[info.audio] ?? "");
+function line(info) {
+    const where = info.region ? qsTr("Region on %1").replace("%1", () => Names.isolate(info.monitor, qsTr("a monitor"))) : Names.safe(info.monitor, qsTr("Monitor"));
+    const sentences = {
+        mic: qsTr("%1, with mic"),
+        system: qsTr("%1, with system audio"),
+        both: qsTr("%1, with system audio and mic")
+    };
+    return (sentences[info.audio] ?? "%1").replace("%1", () => where);
 }
 
 // The RecordNotes payload for the final state `s` (null when unreadable).
@@ -38,6 +54,6 @@ function note(s) {
         };
     return {
         saved: false,
-        error: s && s.error ? Names.safe(s.error, "The recording ended") : "The recording ended"
+        error: s && s.error ? Names.safe(s.error, ENDED) : ENDED
     };
 }

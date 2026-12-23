@@ -67,11 +67,11 @@ QtObject {
         const e = deck.entryAt(deck.indexOf(key));
         const d = deck.defOf(e);
         if (!e || !d || !d.bubbleable || (e.kind !== "glance" && e.kind !== "live"))
-            return (d ? d.label : key) + " can't become a bubble";
+            return qsTr("%1 can't become a bubble").arg(d ? d.label : key);
         if (has(key))
-            return "already in a bubble";
+            return qsTr("already in a bubble");
         if (list.length >= max)
-            return "already 2 bubbles, return one first";
+            return qsTr("already %n bubble(s), return one first", "", max);
         return "";
     }
 
@@ -98,7 +98,7 @@ QtObject {
             return;
         deck.menu.hide();
         cardKey = key;
-        deck.say(labelOf(key) + ", open in bubble");
+        deck.say(qsTr("%1, open in bubble").arg(labelOf(key)));
     }
 
     function closeCard() {
@@ -106,7 +106,7 @@ QtObject {
             return;
         const key = cardKey;
         cardKey = "";
-        deck.say(labelOf(key) + ", bubble");
+        deck.say(qsTr("%1, bubble").arg(labelOf(key)));
     }
 
     // An arrival while the island is busy: { key, glyph, icon, title, ring

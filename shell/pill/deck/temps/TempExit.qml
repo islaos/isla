@@ -21,7 +21,7 @@ QtObject {
         else if (n) {
             Pending.add(n);
             drop(key, "keep");
-            temps.deck.say("Saved to Pending, " + Pending.count);
+            temps.deck.say(qsTr("Saved to Pending, %1").arg(Pending.count));
         } else
             drop(key, "away");
     }
@@ -62,7 +62,7 @@ QtObject {
         if (e && temps.deck.indexOf(e.after) >= 0)
             return e.after;
         const rest = temps.deck.home.restTarget();
-        return rest ? rest.key : "home";
+        return rest ? rest.key : "home"; // i18n: not text
     }
 
     function mark(key, how) {
@@ -82,7 +82,7 @@ QtObject {
             drop(key, how);
             return;
         }
-        deck.say(how === "dismiss" ? "Dismissed" : "Gone");
+        deck.say(how === "dismiss" ? qsTr("Dismissed") : qsTr("Gone"));
         temps.local();
         deck.go(deck.indexOf(originOf(key)));
     }

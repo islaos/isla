@@ -39,7 +39,7 @@ Row {
         tnum: true
         color: Theme.inkDim
         visible: phase.counted
-        text: "of " + NixSwitch.expected
+        text: qsTr("of %1").arg(NixSwitch.expected)
     }
 
     TextMetrics {

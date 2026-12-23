@@ -97,7 +97,7 @@ Item {
             x: keep.pad
             anchors.verticalCenter: parent.verticalCenter
             opacity: Math.max(0, Math.min(1, (keep.width - keep.size) / Math.max(1, keep.openWidth - keep.size)))
-            text: keep.on ? "Stop keeping open" : "Keep open"
+            text: keep.on ? qsTr("Stop keeping open") : qsTr("Keep open")
             font.family: Theme.font
             font.pixelSize: Theme.fs(13 * keep.k)
             font.weight: Font.Bold
@@ -150,7 +150,7 @@ Item {
     }
 
     Accessible.role: Accessible.CheckBox
-    Accessible.name: "Keep open"
+    Accessible.name: qsTr("Keep open")
     Accessible.checkable: true
     Accessible.checked: on
     Accessible.onPressAction: toggle()

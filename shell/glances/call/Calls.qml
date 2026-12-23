@@ -7,6 +7,7 @@ import qs.apps.slack
 import qs.glances.call.parts
 import qs.services.desktop
 import qs.services.island
+import "words.js" as Words
 
 // Slack huddles are the only call source (the WhatsApp page reports no
 // calls). `state` is "live" while a huddle runs, "ended" for the 2.6 s
@@ -23,16 +24,16 @@ Singleton {
     property var last: null
     property bool noting: false
     property int endedMin: 0
-    readonly property string state: huddle !== null ? "live" : noting ? "ended" : ""
+    readonly property string state: huddle !== null ? "live" : noting ? "ended" : "" // i18n: not text
 
     readonly property var call: huddle ?? last
-    readonly property string appName: "Slack"
+    readonly property string appName: "Slack" // i18n: not text
     readonly property string icon: AppIcons.lookup(["slack"])
     readonly property var people: call ? call.people : []
     readonly property string where: call ? channelOf(call.channel) : ""
     // The row's title and the card's head.
-    readonly property string title: where !== "" ? "Huddle " + where : names(people.filter(p => !p.me))
-    readonly property string heading: where !== "" ? "Huddle in " + where : title
+    readonly property string title: where !== "" ? qsTr("Huddle %1").arg(where) : Words.names(people.filter(p => !p.me))
+    readonly property string heading: where !== "" ? qsTr("Huddle in %1").arg(where) : title
     readonly property bool muted: huddle ? huddle.muted : false
     readonly property bool video: huddle ? huddle.video : false
     readonly property bool sharing: huddle ? huddle.sharing : false
@@ -40,16 +41,11 @@ Singleton {
     readonly property string elapsed: huddle ? LiveStyle.clockText((LiveStyle.now - huddle.startedAt) / 1000) : ""
 
     readonly property string caller: invite ? invite.from.name : ""
-    readonly property string inviteWhere: invite ? (invite.channel !== "" ? "Huddle in " + channelOf(invite.channel) : "Huddle in Slack") : ""
+    readonly property string inviteChannel: invite ? channelOf(invite.channel) : ""
+    readonly property string inviteWhere: invite ? (inviteChannel !== "" ? qsTr("Huddle in %1").arg(inviteChannel) : qsTr("Huddle in Slack")) : ""
 
     function channelOf(channel: string): string {
         return channel === "" ? "" : channel.startsWith("#") ? channel : "#" + channel;
-    }
-
-    // "Carla, Diego and Elisa".
-    function names(list): string {
-        const n = list.map(p => p.name.trim().split(/\s+/)[0]);
-        return n.length < 2 ? n.join("") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
     }
 
     function passive(deck): bool {
@@ -70,7 +66,7 @@ Singleton {
         const d = Decks.focused();
         if (!d)
             return;
-        d.say("Call from " + caller);
+        d.say(qsTr("Call from %1").arg(caller));
         if (passive(d)) {
             d.temps.arrive(ringEntry());
             return;

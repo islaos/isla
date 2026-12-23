@@ -25,7 +25,7 @@ Item {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: mini.live ? Calls.elapsed : Calls.endedMin + " min"
+            text: mini.live ? Calls.elapsed : qsTr("%1 min").arg(Calls.endedMin)
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
             font.weight: Font.Bold

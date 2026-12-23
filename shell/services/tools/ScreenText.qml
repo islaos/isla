@@ -21,7 +21,7 @@ import "text.js" as Ocr
 Singleton {
     id: root
 
-    readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-ocr"
+    readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-ocr" // i18n: not text
     readonly property string script: Qt.resolvedUrl("ocr.sh").toString().replace(/^file:\/\//, "")
     property int code: -1
     property string file: ""
@@ -56,7 +56,7 @@ Singleton {
                 kind: "text",
                 failed: true,
                 lines: 0
-            }, "Could not read text");
+            }, qsTr("Could not read text"));
             return;
         }
         const t = Ocr.clean(text);
@@ -66,9 +66,9 @@ Singleton {
             lines: t.lines
         };
         if (t.lines === 0)
-            ToolNotes.show(note, "No text found");
+            ToolNotes.show(note, qsTr("No text found"));
         else
-            Clipboard.copyText(t.text, () => ToolNotes.show(note, (t.lines === 1 ? "1 line" : t.lines + " lines") + " copied"), true);
+            Clipboard.copyText(t.text, () => ToolNotes.show(note, qsTr("%n line(s) copied", "", t.lines)), true);
     }
 
     Process {

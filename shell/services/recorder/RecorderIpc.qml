@@ -17,7 +17,7 @@ Scope {
         target: "isla-recorder"
 
         function start(what: string, audio: string): string {
-            return Recorder.start(what === "region" ? "region" : "monitor", audio) ? "ok" : "busy";
+            return Recorder.start(what === "region" ? "region" : "monitor", audio) ? "ok" : "busy"; // i18n: not text
         }
 
         function stop(): void {
@@ -33,7 +33,7 @@ Scope {
             if (!Recorder.recording || !i)
                 return Recorder.phase;
             const seconds = Math.round((Date.now() - i.started) / 1000);
-            return [Recorder.phase, seconds, i.monitor, i.region ? "region" : "monitor", i.audio, i.file].join("\t");
+            return [Recorder.phase, seconds, i.monitor, i.region ? "region" : "monitor", i.audio, i.file].join("\t"); // i18n: not text
         }
     }
 }

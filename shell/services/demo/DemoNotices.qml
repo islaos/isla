@@ -21,7 +21,7 @@ Singleton {
     property var counts: ({})
     // Replies waiting for their fake "Sent".
     property var replies: []
-    readonly property string pictureDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-demo"
+    readonly property string pictureDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/isla-demo" // i18n: not text
 
     function isFake(n) {
         return n !== null && n.hints["x-isla-demo"] === true;
@@ -33,11 +33,11 @@ Singleton {
     }
 
     function summary(n) {
-        return masks(n) ? n.appName || "Notification" : n.summary || n.appName;
+        return masks(n) ? n.appName || qsTr("Notification") : n.summary || n.appName;
     }
 
     function body(n) {
-        return masks(n) ? "New message" : n.body;
+        return masks(n) ? qsTr("New message") : n.body;
     }
 
     // Sends the next fake of `kind` (fakes.js); false for an unknown kind.
@@ -53,13 +53,13 @@ Singleton {
             args.push("--hint=string:desktop-entry:" + f.entry);
         if (f.reply)
             args.push("--hint=string:x-isla-reply:demo");
-        const path = `${pictureDir}/${f.face}-${f.hue.replace("#", "")}.svg`;
+        const path = `${pictureDir}/${f.face}-${f.hue.replace("#", "")}.svg`; // i18n: not text
         if (f.face)
             args.push("--hint=string:image-path:file://" + path);
         const svg = f.face ? Fakes.faceSvg(f.face, f.hue, Theme.font) : "";
         sender.createObject(root, {
             opens: f.opens,
-            command: ["sh", "-c", "[ -z \"$2\" ] || { mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"; }; shift 2; exec \"$@\"", "sh", path, svg].concat(args, ["--", f.summary, f.body])
+            command: ["sh", "-c", "[ -z \"$2\" ] || { mkdir -p \"$(dirname \"$1\")\" && printf '%s' \"$2\" > \"$1\"; }; shift 2; exec \"$@\"", "sh", path, svg].concat(args, ["--", f.summary, f.body]) // i18n: not text
         });
         return true;
     }

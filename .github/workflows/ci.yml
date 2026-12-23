@@ -24,7 +24,8 @@ env:
 
 jobs:
   check:
-    # A pull request from a fork never reaches the owner's machine.
+    # Only routing, which a pull request can edit: what keeps forks off the
+    # owner's machine is its runner, which refuses their runs (vmx watch).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 70
     steps:

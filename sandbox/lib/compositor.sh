@@ -8,8 +8,11 @@ write_hyprland_lua() {
 -- isla-sandbox compositor: two headless monitors laid out like the desk.
 hl.monitor({ output = "DP-2", mode = "2560x1440@60", position = "0x0", scale = 1 })
 hl.monitor({ output = "DP-4", mode = "1920x1080@60", position = "2560x0", scale = 1 })
--- A CI runner's vkms card has a connected connector; only the two above count.
-hl.monitor({ output = "Virtual-1", disabled = true })
+-- A CI runner's vkms card has a connected connector, numbered after those of
+-- the runner's other virtual cards; only the two above count.
+for i = 1, 8 do
+  hl.monitor({ output = "Virtual-" .. i, disabled = true })
+end
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 hl.on("hyprland.start", function()
   hl.exec_cmd("hyprctl setcursor Adwaita 24")

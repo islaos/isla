@@ -2,8 +2,7 @@ name: ci
 
 # Every pull request runs every job: no path filters, so `ci-ok`, the one
 # check to require, always reports. Each job is a cold microVM on the owner's
-# VMX runner, one at a time, hence few jobs, cheap failures first. Nix builds
-# carry over only through that runner's cache disk (tools/ci/runner/nix-cache.sh).
+# VMX runner, one at a time, hence few jobs, cheap failures first.
 # policy.yml holds the other required check. docs/quality/README.md says
 # what each gate is.
 on:
@@ -29,6 +28,7 @@ jobs:
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
 
+      # The only thing that carries over between the owner's microVMs.
       - name: Use the runner's Nix cache
         run: tools/ci/runner/nix-cache.sh use
 

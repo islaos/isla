@@ -53,7 +53,7 @@ async function pool(items, jobs, fn) {
   const queue = [...items], results = [];
   const worker = async (n) => {
     const br = new Browser(`isla-sb-${process.pid}-${n}`);
-    br.viewport(...VIEWPORT);
+    await br.viewport(...VIEWPORT);
     for (let id = queue.shift(); id; id = queue.shift()) results.push([id, await fn(br, id)]);
     br.close();
   };

@@ -1,6 +1,9 @@
 //! Tests of the background reads: refreshes run two at a time and once
-//! per folder, ahead of reading ahead, and a folder the user left does
-//! not replace the subfolders read ahead.
+//! per folder, and a folder the user left does not replace the subfolders
+//! read ahead. `order` covers which read goes first.
+
+#[path = "tests/order.rs"]
+mod order;
 
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -76,28 +79,6 @@ fn refreshes_run_two_at_a_time_once_per_folder() {
     assert_eq!(order, ["d0", "d1", "d2", "d3", "d4", "d5"]);
     assert_eq!(reads.most.load(Ordering::SeqCst), 2);
     assert_eq!(lock(&changed).len(), 6);
-}
-
-#[test]
-fn a_refresh_goes_before_reading_ahead() {
-    let subfolders = |dir: &DrivePath| -> Vec<Item> {
-        if dir.path.is_empty() {
-            (0..6).map(|n| item(&format!("f{n}"), true, 1)).collect()
-        } else {
-            Vec::new()
-        }
-    };
-    let temp = tempfile::tempdir().unwrap();
-    let (cache, reads, _) = cache(temp.path(), |_| 50, subfolders);
-    aged(&cache, "drive:g/x", Vec::new());
-    cache.list(&path("drive:g")).unwrap();
-    cache.list(&path("drive:g/x")).unwrap();
-    settle(&cache);
-    // The root, then at most the two reads ahead already running, then
-    // the refresh (whose empty listing then replaces the rest).
-    let order = reads.order();
-    let refresh = order.iter().position(|dir| dir == "x");
-    assert!(refresh.is_some_and(|at| at <= 3), "{order:?}");
 }
 
 #[test]

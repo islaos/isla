@@ -12,8 +12,18 @@ export class Browser {
     return run(BIN, ["--session", this.name, ...args.map(String)], { timeout: 60000 });
   }
 
-  viewport(width, height) {
-    this.cmd("set", "viewport", width, height);
+  /**
+   * Sets the page size and reads it back, since the browser may still be
+   * starting: a session left at its default size fails every later shot.
+   */
+  async viewport(width, height, { tries = 5, step = 1000 } = {}) {
+    let last;
+    const fits = () => {
+      last = this.cmd("set", "viewport", width, height);
+      const page = this.eval("[innerWidth, innerHeight]");
+      return page?.[0] === width && page?.[1] === height;
+    };
+    if (!(await until(fits, tries * step, step))) throw new Error(`${this.name}: viewport not set: ${last.err || last.out}`);
   }
 
   /** Evaluates JS in the page; `expr` must return a JSON-able value. */

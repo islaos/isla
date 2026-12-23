@@ -13,10 +13,11 @@ CI runs on every pull request. Two checks are required:
 
 Pull requests from forks run on GitHub's runners, never on the owner's machine.
 
-On the owner's runner, Nix builds carry over between runs through a cache disk
-(`tools/ci/runner/nix-cache.sh`): pull requests read what `check` built on `main` and
-cannot write to it. A check whose inputs did not change is then taken from the
-cache, not run again. Other runners build everything.
+Nix builds carry over between runs (`tools/ci/runner/nix-cache.sh`), through a
+cache disk on the owner's runner and GitHub's cache on GitHub's. It holds only
+what the public caches lack. Pull requests read what `main` built and cannot
+write to it. A check whose inputs did not change is then taken from the cache,
+not run again.
 
 ## Gates
 

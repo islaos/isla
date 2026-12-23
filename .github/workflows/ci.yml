@@ -18,6 +18,10 @@ concurrency:
 permissions:
   contents: read
 
+# Only main writes the Nix cache (tools/ci/runner/nix-cache.sh).
+env:
+  NIX_CACHE_MODE: ${{ github.ref == 'refs/heads/main' && 'rw' || 'ro' }}
+
 jobs:
   check:
     # A pull request from a fork never reaches the owner's machine.
@@ -28,8 +32,16 @@ jobs:
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
 
-      # The only thing that carries over between the owner's microVMs.
-      - name: Use the runner's Nix cache
+      # The only thing that carries over between runs: what main built.
+      - name: Restore the Nix cache
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-check-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nix-check-${{ hashFiles('flake.lock') }}-
+
+      - name: Use the Nix cache
         run: tools/ci/runner/nix-cache.sh use
 
       - name: Flake evaluates
@@ -60,8 +72,15 @@ jobs:
             python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json >>"$GITHUB_STEP_SUMMARY"
 
       # Last, so only a run whose every gate passed is saved.
-      - name: Save to the runner's Nix cache
+      - name: Add to the Nix cache
         run: tools/ci/runner/nix-cache.sh save
+
+      - name: Save the Nix cache
+        if: runner.environment == 'github-hosted' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-check-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   e2e:
     needs: check
@@ -72,7 +91,16 @@ jobs:
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
 
-      - name: Use the runner's Nix cache
+      # The only thing that carries over between runs: what main built.
+      - name: Restore the Nix cache
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-e2e-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nix-e2e-${{ hashFiles('flake.lock') }}-
+
+      - name: Use the Nix cache
         run: tools/ci/runner/nix-cache.sh use
 
       - name: Virtual GPU and namespaces
@@ -87,6 +115,16 @@ jobs:
       - name: Storybook stories
         timeout-minutes: 15
         run: nix run .#ci-storybook-check
+
+      - name: Add to the Nix cache
+        run: tools/ci/runner/nix-cache.sh save
+
+      - name: Save the Nix cache
+        if: runner.environment == 'github-hosted' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-e2e-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   ci-ok:
     needs: [check, e2e]

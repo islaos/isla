@@ -1,8 +1,8 @@
 name: ci
 
 # Every pull request runs every job: no path filters, so `ci-ok`, the one
-# check to require, always reports. Each job is a cold microVM on the owner's
-# VMX runner, one at a time, hence few jobs, cheap failures first.
+# check to require, always reports. Each job is a cold machine, GitHub's or the
+# owner's VMX runner (one at a time), hence few jobs, cheap failures first.
 # policy.yml holds the other required check. docs/quality/README.md says
 # what each gate is.
 on:
@@ -86,7 +86,7 @@ jobs:
   e2e:
     needs: check
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 40
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -107,15 +107,13 @@ jobs:
       - name: Virtual GPU and namespaces
         run: tools/ci/runner/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
 
-      # The behaviour flows only: the shell's goldens carry the maintainer's
-      # theme and GPU, so they stay a local check (docs/quality/README.md).
-      - name: Shell flows
-        timeout-minutes: 25
-        run: nix run .#ci-ui-check -- --flows
-
-      - name: Storybook stories
-        timeout-minutes: 15
-        run: nix run .#ci-storybook-check
+      # On its own, so building (about 40 minutes with no cache) never eats the
+      # flows' time, and a failed flow does not throw the builds away.
+      - name: Build
+        timeout-minutes: 65
+        run: |
+          nix run .#ci-ui-check -- --build
+          nix run .#ci-storybook-check -- --build
 
       - name: Add to the Nix cache
         run: tools/ci/runner/nix-cache.sh save
@@ -126,6 +124,16 @@ jobs:
         with:
           path: ${{ runner.temp }}/nix-cache
           key: nix-e2e-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # The behaviour flows only: the shell's goldens carry the maintainer's
+      # theme and GPU, so they stay a local check (docs/quality/README.md).
+      - name: Shell flows
+        timeout-minutes: 25
+        run: nix run .#ci-ui-check -- --flows
+
+      - name: Storybook stories
+        timeout-minutes: 15
+        run: nix run .#ci-storybook-check
 
   ci-ok:
     needs: [check, e2e]

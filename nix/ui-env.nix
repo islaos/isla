@@ -32,7 +32,12 @@ let
     type = "app";
     program = lib.getExe (
       pkgs.writeShellApplication {
-        inherit name text;
+        inherit name;
+        # `--build` stops here: `nix run` has then built all the check needs.
+        text = ''
+          [ "''${1-}" != --build ] || exit 0
+        ''
+        + text;
         runtimeInputs = [
           pkgs.nodejs-slim
           pkgs.git

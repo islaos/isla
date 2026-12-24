@@ -1,0 +1,28 @@
+/* What each option line does, struck through while it is commented out, and where to set it. */
+.conf-effects {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px 24px;
+  color: var(--dim);
+}
+@media (min-width: 900px) {
+  .conf-effects {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.conf.off-tg [data-fx='tg'],
+.conf.off-slack [data-fx='slack'],
+.conf.off-discord [data-fx='discord'],
+.conf.off-scale [data-fx='scale'] {
+  text-decoration: line-through;
+}
+.conf-where {
+  margin-top: 24px;
+  color: var(--dim);
+  max-width: 52em;
+}
+.conf-where a {
+  color: var(--link);
+}

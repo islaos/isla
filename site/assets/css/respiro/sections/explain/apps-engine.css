@@ -1,0 +1,55 @@
+/* The engine under the apps, one shared or one each, the notes after them, and the four-column layout. */
+.engine-bar {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: var(--engine);
+  margin-top: 8px;
+  padding: 20px 24px;
+  border-radius: 28px;
+  background: var(--pill);
+  color: #fff;
+  text-align: center;
+}
+:root[data-theme='dark'] .engine-bar,
+:root[data-theme='dark'] .own-engine {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.engine-bar b {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.engine-bar span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 22px;
+}
+.own-engine,
+.engine-bar {
+  transition:
+    opacity 0.3s var(--out-cubic),
+    transform 0.5s var(--site-ease),
+    visibility 0.3s;
+}
+.stackv[data-mode='isla'] .own-engine {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.9);
+}
+.stackv[data-mode='each'] .engine-bar {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9, 0.7);
+}
+.stackv-say {
+  display: grid;
+  margin-top: 16px;
+}
+.stackv-say span {
+  grid-area: 1 / 1;
+}
+.stackv[data-mode='isla'] .say-each,
+.stackv[data-mode='each'] .say-isla {
+  visibility: hidden;
+}

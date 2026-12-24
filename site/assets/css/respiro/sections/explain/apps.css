@@ -1,0 +1,45 @@
+/* The web apps, as they stack: Isla's CSS over each service's own page, in its own profile. */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--kbd);
+  margin-bottom: 24px;
+}
+.seg button {
+  font: 600 14px/20px var(--font);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .seg button:hover {
+    color: var(--text);
+  }
+}
+.seg button[aria-pressed='true'] {
+  background: var(--pill);
+  color: #fff;
+}
+.stackv-css,
+.stackv-say {
+  color: var(--dim);
+  max-width: 46em;
+}
+.stackv-css b {
+  color: var(--text);
+  font-weight: 600;
+}
+.stackv-body {
+  --engine: 112px;
+  position: relative;
+  margin-top: 16px;
+}
+.seg button:active {
+  transform: scale(0.97);
+}

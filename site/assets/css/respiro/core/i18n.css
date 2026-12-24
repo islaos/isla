@@ -53,6 +53,7 @@
 [dir='rtl'] .plot,
 [dir='rtl'] .mem .track,
 [dir='rtl'] .code,
+[dir='rtl'] .half,
 [dir='rtl'] kbd,
 [dir='rtl'] .keys {
   direction: ltr;

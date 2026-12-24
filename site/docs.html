@@ -135,9 +135,20 @@ home-manager.users.you = {
   imports = [ isla.homeManagerModules.default ];
   modules.isla.enable = true;
   modules.isla.iconStyle = &quot;tile&quot;;
-};</code></pre>
+};
+
+# the system side, with Isla's binary cache
+imports = [ isla.nixosModules.default ];
+modules.isla.enable = true;</code></pre>
             </div>
           <p>{{flake.p2}}</p>
+          <p>{{flake.cacheP}}</p>
+          <div class="code">
+              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-first">{{ui.copy}}</button></div>
+<pre id="c-first" dir="ltr"><code>sudo nixos-rebuild switch --flake .#HOST \
+  --option extra-substituters https://cache.islaos.org \
+  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</code></pre>
+            </div>
           <h3>{{flake.optH}}</h3>
           <div class="tabs" data-tabs>
             <div class="tablist" role="tablist" aria-label="{{flake.tabs}}" hidden>
@@ -158,6 +169,9 @@ home-manager.users.you = {
             <tr><td><code>modules.isla.lock.enable</code></td><td><code>true</code></td><td>{{opt.lock}}</td></tr>
             <tr><td><code>modules.isla.polkit.enable</code></td><td><code>true</code></td><td>{{opt.polkit}}</td></tr>
             <tr><td><code>modules.isla.bluetooth.defaultAgent</code></td><td><code>true</code></td><td>{{opt.bt}}</td></tr>
+            <tr><td><code>modules.isla.apps.&lt;name&gt;.enable</code></td><td><code>true</code></td><td>{{opt.apps}}</td></tr>
+            <tr><td><code>modules.isla.keybinds.&lt;name&gt;</code></td><td><code>{ }</code></td><td>{{opt.keys}}</td></tr>
+            <tr><td><code>modules.isla.settings</code></td><td><code>{ }</code></td><td>{{opt.settings}}</td></tr>
           </tbody>
         </table></div>
             </div>
@@ -175,6 +189,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <thead><tr><th scope="col">{{opt.hOption}}</th><th scope="col">{{opt.hDefault}}</th><th scope="col">{{opt.hWhat}}</th></tr></thead>
           <tbody>
             <tr><td><code>modules.isla.enable</code></td><td><code>false</code></td><td>{{opt.nenable}}</td></tr>
+            <tr><td><code>modules.isla.cache.enable</code></td><td><code>true</code></td><td>{{opt.cache}}</td></tr>
             <tr><td><code>modules.isla.ddc.enable</code></td><td><code>false</code></td><td>{{opt.ddc}}</td></tr>
             <tr><td><code>modules.isla.ddc.users</code></td><td><code>[ ]</code></td><td>{{opt.ddcu}}</td></tr>
             <tr><td><code>modules.isla.lock.enable</code></td><td><code>true</code></td><td>{{opt.nlock}}</td></tr>
@@ -234,6 +249,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
         <section id="keys" aria-labelledby="h-keys">
           <h2 id="h-keys">{{kb.h}}</h2>
           <p>{{kb.p}}</p>
+          <p>{{kb.defaults}}</p>
           <h3>{{kb.panelH}}</h3>
         <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
@@ -330,6 +346,30 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <h3>{{cfg.themeH}}</h3>
           <p>{{cfg.theme1}}</p>
           <p>{{cfg.theme2}}</p>
+          <h3 id="options">{{cfg.ownH}}</h3>
+          <p>{{cfg.own1}}</p>
+          <p>{{cfg.hm}}</p>
+          <div class="code">
+              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-own">{{ui.copy}}</button></div>
+<pre id="c-own" dir="ltr"><code>modules.isla = {
+  apps.telegram.enable = false;        # slack whatsapp discord telegram spotify ytmusic files calendar mail
+  keybinds = {
+    slack = &quot;SUPER + SHIFT + A&quot;;       # a key, a list of keys, or null for none
+    discord = null;
+  };
+  settings.uiScale = 1.1;              # any of Isla's settings
+};</code></pre>
+            </div>
+          <p>{{cfg.os}}</p>
+          <div class="code">
+              <div class="code-top"><span>/etc/nixos/local.nix</span><button class="copy" type="button" data-copy="#c-own-os">{{ui.copy}}</button></div>
+<pre id="c-own-os" dir="ltr"><code>home-manager.users.alice.modules.isla = {
+  apps.telegram.enable = false;
+  keybinds.slack = &quot;SUPER + SHIFT + A&quot;;
+  settings.uiScale = 1.1;
+};</code></pre>
+            </div>
+          <p>{{cfg.names}}</p>
           <h3>{{cfg.sysH}}</h3>
           <p>{{cfg.sys}}</p>
         </section>

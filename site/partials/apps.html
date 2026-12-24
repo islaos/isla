@@ -1,0 +1,27 @@
+      <section class="sec webapps" id="apps" aria-labelledby="h-apps" data-pill="rest">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-apps" class="disp d-l">{{apps.title}}</h2>
+            <p>{{apps.lede}}</p>
+          </div>
+          <div class="stackv" id="stackv" data-mode="isla">
+            <div class="seg" role="group" aria-label="{{apps.modeLabel}}" hidden>
+              <button type="button" data-mode="isla" aria-pressed="true">{{apps.modeIsla}}</button>
+              <button type="button" data-mode="each" aria-pressed="false">{{apps.modeEach}}</button>
+            </div>
+            <p class="stackv-css"><b>{{apps.cssH}}</b> {{apps.cssP}}</p>
+            <div class="stackv-body">
+              <ul class="profiles">
+{{>apps/profiles}}
+              </ul>
+              <div class="engine-bar"><b>{{apps.engineH}}</b><span>{{apps.engineP}}</span></div>
+            </div>
+            <p class="stackv-say" aria-live="polite"><span class="say-isla">{{apps.sayIsla}}</span><span class="say-each">{{apps.sayEach}}</span></p>
+          </div>
+          <div class="apps-notes">
+            <div><h3>{{apps.ownH}}</h3><p>{{apps.ownP}}</p></div>
+            <div><h3>{{apps.ytH}}</h3><p>{{apps.ytP}}</p></div>
+            <div><h3>{{apps.namesH}}</h3><p>{{apps.namesP}}</p></div>
+          </div>
+        </div>
+      </section>

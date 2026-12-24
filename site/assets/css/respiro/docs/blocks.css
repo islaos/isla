@@ -7,6 +7,9 @@
   font-stretch: 90%;
   letter-spacing: -0.02em;
 }
+.doc h3[id] {
+  scroll-margin-top: 72px;
+}
 .doc h3 {
   margin-top: 36px;
   font: 600 20px/28px var(--font);

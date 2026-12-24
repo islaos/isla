@@ -1,0 +1,43 @@
+/* The lanes' caption and pause button, and the lanes on a phone. */
+.lanes figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.66);
+}
+.lanes figcaption span {
+  max-width: 46em;
+}
+.lane-pause {
+  font: 600 13px/18px var(--font);
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .lane-pause:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+}
+.lane-pause[aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+@media (max-width: 719px) {
+  .lanes {
+    --dot: 24px;
+    padding: 24px;
+  }
+}
+.lane-pause:active {
+  transform: scale(0.97);
+}

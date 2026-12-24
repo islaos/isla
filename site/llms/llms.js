@@ -8,6 +8,8 @@ const vm = require('vm');
 
 const [registryFile, sourceFile, outFile] = process.argv.slice(2);
 const MARKER = '<!-- features -->';
+// Features the site presents as beta; the registry does not say it.
+const BETA = new Set(['ytmusic']);
 
 const fail = (why) => {
   console.error(`llms.js: ${why}`);
@@ -37,7 +39,7 @@ function featureList(F) {
       .filter((entry) => entry.area === area.id)
       .map((entry) => {
         const how = howToOpen(F, entry);
-        return `- ${entry.name}${how ? ` (${how})` : ''}: ${entry.line}.`;
+        return `- ${entry.name}${BETA.has(entry.id) ? ' (beta)' : ''}${how ? ` (${how})` : ''}: ${entry.line}.`;
       });
     return [`### ${area.title}`, '', ...rows].join('\n');
   });

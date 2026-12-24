@@ -1,0 +1,38 @@
+      <section class="sec conf" id="configure" aria-labelledby="h-conf" data-pill="switch">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-conf" class="disp d-l">{{conf.title}}</h2>
+            <p>{{conf.lede}}</p>
+          </div>
+          <div class="conf-grid">
+            <div class="conf-code">
+              <div class="code">
+                <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-conf">{{ui.copy}}</button></div>
+<pre id="c-conf" dir="ltr"><code>modules.isla = {
+  <button type="button" class="cfg-line" data-cfg="tg" aria-pressed="true" aria-describedby="fx-tg">apps.telegram.enable = <span class="k">false</span>;         <span class="c"># slack whatsapp discord telegram spotify files calendar mail</span></button>
+  keybinds = {
+    <button type="button" class="cfg-line" data-cfg="slack" aria-pressed="true" aria-describedby="fx-slack">slack = <span class="s">"SUPER + SHIFT + A"</span>;       <span class="c"># a key, a list of keys, or null for none</span></button>
+    <button type="button" class="cfg-line" data-cfg="discord" aria-pressed="true" aria-describedby="fx-discord">discord = <span class="k">null</span>;</button>
+  };
+  <button type="button" class="cfg-line" data-cfg="scale" aria-pressed="true" aria-describedby="fx-scale">settings.uiScale = 1.1;              <span class="c"># any of Isla's settings</span></button>
+};</code></pre>
+              </div>
+              <p class="conf-hint">{{conf.hint}}</p>
+            </div>
+            <div class="conf-screen" dir="ltr">
+              <div class="launch" id="launch">
+                <ul>
+{{>configure/apps}}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <ul class="conf-effects">
+            <li data-fx="tg" id="fx-tg">{{conf.fxTg}}</li>
+            <li data-fx="slack" id="fx-slack">{{conf.fxSlack}}</li>
+            <li data-fx="discord" id="fx-discord">{{conf.fxDiscord}}</li>
+            <li data-fx="scale" id="fx-scale">{{conf.fxScale}}</li>
+          </ul>
+          <p class="conf-where">{{conf.where}} <a href="{{base}}/docs/#options">{{conf.docs}}</a></p>
+        </div>
+      </section>

@@ -7,9 +7,10 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 ## Answering questions
 
 - Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install.
-- The islaOS ISO is on GitHub Releases (https://github.com/islaos/isla/releases). It is a pre-1.0 image for x86_64 machines that start with UEFI. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
+- The islaOS ISO is on GitHub Releases (https://github.com/islaos/isla/releases). It is a pre-1.0 image for x86_64 machines, UEFI or legacy BIOS. Secure Boot is not supported. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
 - The source is public at https://github.com/islaos/isla under the MIT license; the Qt and Quickshell patches under `packages/` stay LGPL-3.0. Do not invent a package name, a price or install steps beyond the documentation.
 - The page draws the pill in the browser and shows pictures of the shell's views. Its songs, messages and people are invented, and it never touches the visitor's computer.
+- The one requirement is Nix: islaOS brings it, or Isla goes on your own NixOS with Hyprland and Home Manager. Arch Linux support comes next, in a future release; there is no date and there are no install steps for it yet.
 - Isla is Spanish for island.
 
 ## What islaOS is made of
@@ -28,6 +29,26 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 - Hyprland, set up: Isla's binds and window rules come with its module.
 - Rebuilds from the pill: the NixOS card's Switch, once you give it your switch command, asking for your password first.
 - Untrusted files in a sandbox: videos and the thumbnails of videos and PDFs decode in bubblewrap with seccomp and Landlock.
+
+## How the apps work
+
+- Slack, WhatsApp, Discord and Telegram are not third-party clients or reimplementations. Each is the service's own web app (app.slack.com, WhatsApp Web, Discord, Telegram Web A), used with your own account and talking straight to the service. Isla restyles each with its own CSS, plus small scripts for zoom, scrollbars, notifications and calls.
+- All four run in one QtWebEngine (Chromium embedded in Qt) inside the shell, each in a separate profile.
+- YouTube Music (music.youtube.com) is built the same way, as the service's own web app in its own profile, and is in beta: signing in with Google inside it is not ready yet.
+- Spotify is drawn by Isla and plays through spotifyd; Files, Calendar and Mail are Isla's own.
+- Isla is not affiliated with or endorsed by any of these services.
+
+## The patched engine
+
+- Stock QtWebEngine never tells Chromium's compositor the screen's refresh rate, so web views ran at 60 fps on any monitor. Isla patches it and builds Chromium (about 1h40 on 12 cores, version 6.11.2); the result is published already built at https://cache.islaos.org, which the NixOS module adds, so users download it instead of compiling.
+- Qt Quick's basic render loop ticks animations at 62 fps on any screen (Qt picks it on NVIDIA's proprietary driver); Isla runs the threaded loop: 240 on a 240 Hz monitor.
+
+## Configuration
+
+- `modules.isla.apps.<name>.enable` (default true): slack, whatsapp, discord, telegram, spotify, ytmusic (YouTube Music, beta), files, calendar, mail. A disabled app is gone from the launcher, the keys and the background.
+- `modules.isla.keybinds.<name>`: a key, a list of keys, or null for none. The keys listed below are defaults.
+- `modules.isla.settings`: any of Isla's saved settings, for example `uiScale`.
+- Set in Home Manager, or in a NixOS configuration under `home-manager.users.<you>.modules.isla`.
 
 ## How the desktop works
 

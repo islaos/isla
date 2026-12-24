@@ -1,0 +1,32 @@
+/* The patches behind the numbers, and the figures' small print. */
+.patches {
+  display: grid;
+  gap: 32px 48px;
+  margin: 48px 0 64px;
+}
+@media (min-width: 900px) {
+  .patches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.patches dt {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.patches dd {
+  margin: 0;
+  color: var(--dim);
+  max-width: 34em;
+}
+.mem-note {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mem-row .lb {
+  gap: 12px;
+}
+.mem-row .lb b {
+  white-space: nowrap;
+}

@@ -21,6 +21,16 @@
 @import './respiro/sections/numbers.css';
 @import './respiro/sections/numbers/plot.css';
 @import './respiro/sections/numbers/memory.css';
+@import './respiro/sections/explain/apps.css';
+@import './respiro/sections/explain/apps-profiles.css';
+@import './respiro/sections/explain/apps-engine.css';
+@import './respiro/sections/explain/apps-wide.css';
+@import './respiro/sections/explain/lanes.css';
+@import './respiro/sections/explain/lanes-caption.css';
+@import './respiro/sections/explain/patches.css';
+@import './respiro/sections/explain/configure.css';
+@import './respiro/sections/explain/configure-island.css';
+@import './respiro/sections/explain/configure-effects.css';
 @import './respiro/sections/try.css';
 @import './respiro/sections/try/status.css';
 @import './respiro/sections/try/note.css';

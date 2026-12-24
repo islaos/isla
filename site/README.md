@@ -21,8 +21,10 @@ All paths below are relative to `site/`.
   `{{key}}` and shared pieces are `{{>partial}}` (see Languages). `index.html`
   is the landing ("Respiro"): a painted horizon behind the hero, the live
   pill fixed at the top edge, the tagline, the features (see Features), a
-  live demo desktop ("Try it", see below), what islaOS is made of, the
-  numbers, the install paths, and the outro. The pill follows the section
+  live demo desktop ("Try it", see below), what islaOS is made of, how
+  the apps run (`partials/apps.html`), the patched engine and its numbers
+  (`partials/engine.html`), configuration (`partials/configure.html`),
+  the install paths, and the outro. The pill follows the section
   in view (each section's `data-pill`). `docs.html` is the documentation: a
   sticky table of contents beside the sections.
 - `partials/`: head (meta, hreflang), sprite, header, language picker, footer,
@@ -36,8 +38,10 @@ All paths below are relative to `site/`.
   `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
   with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
   section watcher), `sections.js` (the tagline, the memory bars and the copy
-  button, with `sections/pills.js`, the features' row of pills, and
-  `sections/plot.js`), `try.js` (the demo frame, see Try it)
+  button, with `sections/pills.js`, the features' row of pills,
+  `sections/plot.js`, `sections/apps.js` (the engine switch),
+  `sections/lanes.js` (the frame rate lanes) and `sections/configure.js`
+  (the option lines)), `try.js` (the demo frame, see Try it)
   and `docs/` scripts (`tabs.js`, `toc.js`) for the docs page; `core/` holds
   the i18n, copy-button, language and header scripts every page loads.
   `core/nav.js` fits the header in every language: links that do not fit beside
@@ -185,6 +189,16 @@ are in it; `nix flake check` builds it too. To preview the deployed page:
 ```sh
 ./build.sh && python3 -m http.server 8765 -d dist
 ```
+
+## Claims to keep true
+
+The apps and engine sections state facts of the shell: the four web apps
+shown and their addresses (`shell/apps/`; YouTube Music is only named as
+beta), and the numbers of `docs/qt.md`, each
+with its condition. The configuration sample is the `modules.isla` options
+contract (`apps`, `keybinds`, `settings`). Change them when the code does.
+The frame lanes are slowed 8 times so a 60 Hz screen stays honest; they
+loop only with `entrances` and `shimmer`, and show still marks otherwise.
 
 ## Device budget
 

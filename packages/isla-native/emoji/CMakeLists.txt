@@ -25,7 +25,7 @@ install(FILES
     DESTINATION "${QML_INSTALL_DIR}/Isla/Emoji"
 )
 
-# ISLA_EMOJI_TEST names emoji-test.txt: flake.nix's isla-native-emoji
+# ISLA_EMOJI_TEST names emoji-test.txt: flake.nix's isla-native
 # check sets it to the package's passthru.emojiTest. Unset (the package's
 # own build), no test is built.
 set(ISLA_EMOJI_TEST "" CACHE FILEPATH "emoji-test.txt, for the tests")

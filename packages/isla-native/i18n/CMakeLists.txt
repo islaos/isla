@@ -27,7 +27,7 @@ install(FILES
     DESTINATION "${QML_INSTALL_DIR}/Isla/I18n"
 )
 
-# ISLA_I18N_TESTS: flake.nix's isla-native-i18n check turns it on.
+# ISLA_I18N_TESTS: flake.nix's isla-native check turns it on.
 option(ISLA_I18N_TESTS "Build Isla.I18n's tests" OFF)
 if(BUILD_TESTING AND ISLA_I18N_TESTS)
     add_subdirectory(tests)

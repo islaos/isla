@@ -7,11 +7,11 @@
 # clock, lyric timeline and the items they move per frame in C++; scroll/:
 # Isla.Scroll, the long lists' row window and scroll thumb, followed in C++;
 # emoji/: Isla.Emoji, the launcher's emoji search, whose tests run only in
-# the flake check isla-native-emoji (passthru.emojiTest is the file both
+# the flake check isla-native (passthru.emojiTest is the file both
 # the check and the shell read); wave/: Isla.Wave, loops, waves, springs
 # and tweens written straight into QML properties on one window's frames, so they run
 # no script per frame and wake no other window (its tests: the flake check
-# isla-native-wave); probe/: Isla.Probe, dev only, the pointer handlers an
+# isla-native); probe/: Isla.Probe, dev only, the pointer handlers an
 # item holds; wallpaper/: Isla.Wallpaper, the moving wallpapers' posters
 # (their clock is Isla.Wave's ShaderClock), the built-in shaders compiled
 # to .qsb by qtshadertools' qsb at build time, and the video wallpaper's
@@ -23,9 +23,9 @@
 # static libraries with hidden symbols), its sound as raw PCM played by
 # QtMultimedia's QAudioSink (nothing else of QtMultimedia is used), zoom
 # and pan, the minimap and the seek bar's position (its tests: the flake
-# check isla-native-viewer).
+# check isla-native).
 # i18n/: Isla.I18n, the translation catalogs and the type that installs one
-# (docs/i18n/README.md; its tests: the flake check isla-native-i18n).
+# (docs/i18n/README.md; its tests: the flake check isla-native).
 # A new module is a new directory plus its add_subdirectory line in
 # CMakeLists.txt.
 # Outside isla-motion and quickshell-webengine on purpose: a change to
@@ -70,8 +70,8 @@ stdenv.mkDerivation {
   dontWrapQtApps = true;
 
   # No tests here: a switch builds this, and a failing test would cost every
-  # module, not just its own. flake.nix's isla-native-emoji check turns the
-  # check phase on with ISLA_EMOJI_TEST set to emojiTest.
+  # module, not just its own. The flake check isla-native
+  # (nix/native-checks.nix) turns every module's on.
   doCheck = false;
 
   cmakeFlags = [

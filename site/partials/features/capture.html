@@ -3,9 +3,15 @@
     <h3 id="h-capture" class="disp">{{feat.captureH}}</h3>
     <p>{{feat.captureP}}</p>
   </div>
-  <div class="scr wp-a cap" dir="ltr" role="img" aria-label="{{feat.capture.alt}}">
-{{>features/drawn/capture-bar}}
-{{>features/drawn/capture-ink}}
+  <div class="cap full" dir="ltr" role="img" aria-label="{{feat.capture.alt}}">
+  <div class="scr cap-strip">
+    <img class="on-light" src="/assets/img/features/capture/bar-light.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
+    <img class="on-dark" src="/assets/img/features/capture/bar-dark.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
+  </div>
+  <div class="scr cap-draw">
+    <img class="on-light" src="/assets/img/features/capture/annotate-light.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
+    <img class="on-dark" src="/assets/img/features/capture/annotate-dark.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
+  </div>
   </div>
   <ul class="cap-list">
     <li><span>{{feat.cap.shot}}</span> <span class="kset" dir="ltr"><kbd>Print</kbd><span class="or">/</span><kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd></span></li>

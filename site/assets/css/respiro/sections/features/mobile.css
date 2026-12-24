@@ -8,9 +8,6 @@
     width: 165%;
     max-width: none;
   }
-  .cropped .scr img {
-    border-radius: 0;
-  }
   .pan-mid .scr img {
     margin-left: -32%;
   }

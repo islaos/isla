@@ -42,5 +42,3 @@ while read -r -u 3 name story width; do
 done 3<"$here/shots.list"
 agent-browser close >/dev/null
 
-# Mail has no story: its picture is cut from the shell's golden shot.
-magick "$here/../../../tools/ui/goldens/shell/mail.png" -crop 1032x492+205+0 +repage -quality 82 "$out/answer/mail-dark.webp"

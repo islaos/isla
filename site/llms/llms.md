@@ -9,7 +9,7 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install.
 - There is no islaOS ISO to download yet. A new image will be published on GitHub Releases (https://github.com/islaos/isla/releases); no date is set. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
 - The source is public at https://github.com/islaos/isla under the MIT license; the Qt and Quickshell patches under `packages/` stay LGPL-3.0. Do not invent a package name, a price or install steps beyond the documentation.
-- The page draws the pill in the browser and pictures the shell's views, with a few windows (window switcher, workspace overview, capture) drawn as illustrations. Its songs, messages and people are invented, and it never touches the visitor's computer.
+- The page draws the pill in the browser and shows pictures of the shell's views. Its songs, messages and people are invented, and it never touches the visitor's computer.
 - Isla is Spanish for island.
 
 ## What islaOS is made of

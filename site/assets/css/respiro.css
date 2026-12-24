@@ -16,11 +16,7 @@
 @import './respiro/sections/features/shots.css';
 @import './respiro/sections/features/mobile.css';
 @import './respiro/sections/features/pills.css';
-@import './respiro/sections/features/windows.css';
-@import './respiro/sections/features/switcher.css';
-@import './respiro/sections/features/overview.css';
-@import './respiro/sections/features/capture.css';
-@import './respiro/sections/features/capture-bar.css';
+@import './respiro/sections/features/screens.css';
 @import './respiro/sections/features/index.css';
 @import './respiro/sections/numbers.css';
 @import './respiro/sections/numbers/plot.css';

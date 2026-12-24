@@ -7,8 +7,8 @@
 # "isla" is Heros Bold and "OS" Heros Regular, both lowercase-led so the system
 # reads apart from the desktop's capitalised "Isla" wordmark; the lockup puts
 # the existing mark (assets/img/logo/mark.svg) before it, as the Isla lockup
-# does. Writes assets/img/logo/islaos/wordmark-white.svg, lockup-dark.svg and
-# lockup-light.svg, and art/src/wordmark-islaos-abyss.svg.
+# does. Writes assets/img/logo/islaos/lockup-dark.svg and lockup-light.svg, and
+# art/src/wordmark-islaos-abyss.svg.
 import os
 import re
 
@@ -71,13 +71,12 @@ def write(path, svg):
 def main():
     bold, regular, right = wordmark(0, 87)
     w = f"{right:.3f}"
-    # White for dark grounds; Abyss for the artwork's Laguna field (art/src).
-    for name, ink in (("assets/img/logo/islaos/wordmark-white.svg", "#ffffff"), ("art/src/wordmark-islaos-abyss.svg", "#031020")):
-        write(
-            name,
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {13 - OVERSHOOT} {w} {CAP + 2 * OVERSHOOT:g}" width="{w}" height="{CAP + 2 * OVERSHOOT:g}" role="img" aria-label="islaOS">'
-            f'<path d="{bold}" fill="{ink}"/><path d="{regular}" fill="{ink}" fill-opacity="0.72"/></svg>\n',
-        )
+    # Abyss, for the artwork's Laguna field (art/src).
+    write(
+        "art/src/wordmark-islaos-abyss.svg",
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {13 - OVERSHOOT} {w} {CAP + 2 * OVERSHOOT:g}" width="{w}" height="{CAP + 2 * OVERSHOOT:g}" role="img" aria-label="islaOS">'
+        f'<path d="{bold}" fill="#031020"/><path d="{regular}" fill="#031020" fill-opacity="0.72"/></svg>\n',
+    )
     mark = open(os.path.join(LOGO, "mark.svg")).read()
     bold, regular, right = wordmark(124, 87)
     w = f"{right:.3f}"

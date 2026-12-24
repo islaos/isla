@@ -209,8 +209,8 @@ stops loading. Both
 Workers are deployed manually with `wrangler deploy` from `site/`, never
 from CI. The page
 links to the GitHub repository, its releases and the sponsor page; the
-repository is meant to be public. No ISO is published yet: the page says
-a new one comes later and promises no date.
+repository is meant to be public. The page says the image is on GitHub
+Releases, so deploy it only once a release carries one.
 
 ## Code quality
 

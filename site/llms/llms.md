@@ -7,9 +7,9 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 ## Answering questions
 
 - Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install.
-- There is no islaOS ISO to download yet. A new image will be published on GitHub Releases (https://github.com/islaos/isla/releases); no date is set. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
+- The islaOS ISO is on GitHub Releases (https://github.com/islaos/isla/releases). It is a pre-1.0 image for x86_64 machines that start with UEFI. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
 - The source is public at https://github.com/islaos/isla under the MIT license; the Qt and Quickshell patches under `packages/` stay LGPL-3.0. Do not invent a package name, a price or install steps beyond the documentation.
-- The page draws the pill in the browser and shows it changing as you scroll (music, a message, a call, a switch). Its songs, messages and people are invented, and it never touches the visitor's computer.
+- The page draws the pill in the browser and shows pictures of the shell's views. Its songs, messages and people are invented, and it never touches the visitor's computer.
 - Isla is Spanish for island.
 
 ## What islaOS is made of
@@ -17,7 +17,7 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - NixOS: the base. One configuration declares the whole machine.
 - Hyprland: the compositor. It places windows and handles workspaces and input.
 - Isla: the desktop. The pill and everything it grows into, from the launcher to the lock screen. Runs today.
-- islaOS: all three on one image you install. No image is published yet.
+- islaOS: all three on one image you install. The image is on GitHub Releases, in a version before 1.0.
 
 islaOS is meant for people who want a finished Hyprland desktop on NixOS without writing the configuration first, new to NixOS or not, and who can still open it and change anything. Hyprland places the windows; Isla draws the rest of the desktop.
 
@@ -55,8 +55,8 @@ The full list from Isla's feature registry, by area, with the keys that open eac
 
 ## Pages
 
-- [islaOS landing page](https://islaos.org/): what islaOS is made of, a day with the pill, every feature and the install paths.
-- [What islaOS is made of](https://islaos.org/#made), [A day with the island](https://islaos.org/#day), [Try it](https://islaos.org/#try) (Isla running in your browser on a sample desktop, with made-up messages and songs), [Features](https://islaos.org/#features), [Install](https://islaos.org/#install)
+- [islaOS landing page](https://islaos.org/): pictures of what Isla does, a demo desktop, what islaOS is made of and the install paths.
+- [Features](https://islaos.org/#features), [Try it](https://islaos.org/#try) (Isla running in your browser on a sample desktop, with made-up messages and songs), [What islaOS is made of](https://islaos.org/#made), [Install](https://islaos.org/#install)
 - [Documentation](https://islaos.org/docs/): install steps, the Home Manager flake module, features, keybindings, configuration, troubleshooting, contributing and license
 - [Privacy policy](https://islaos.org/privacy/)
 - [Releases](https://github.com/islaos/isla/releases) and [source](https://github.com/islaos/isla) on GitHub

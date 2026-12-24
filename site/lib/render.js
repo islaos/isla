@@ -38,7 +38,7 @@ function fill(text, ctx) {
   let prev;
   do {
     prev = text;
-    text = text.replace(/\{\{>([\w-]+)\}\}/g, (_, n) => partial(n));
+    text = text.replace(/\{\{>([\w/-]+)\}\}/g, (_, n) => partial(n));
     text = text.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
       if (!(k in ctx)) throw new Error(`render: no value for ${m}`);
       return ctx[k];

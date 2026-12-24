@@ -1,9 +1,9 @@
 // The landing page's pills: the fixed pill that follows the section in view and the outro pill.
-// Runs after island.js and day.js (window.Respiro); publishes Respiro.fixed.
+// Runs after island.js (window.Respiro); publishes Respiro.fixed.
 (function () {
   'use strict';
 
-  const { $, $$, Island, contours, STATES, SH, MAXW, buildDay, dayStep } = window.Respiro;
+  const { $, $$, Island, contours, STATES, SH, MAXW } = window.Respiro;
   const root = document.documentElement;
 
   // The clock in the pill is the visitor's own time.
@@ -11,9 +11,7 @@
   let islands = [];
   function tickClock() {
     const t = hhmm(new Date());
-    islands.forEach((i) => {
-      if (!i.fixedClock) i.setClock(t);
-    });
+    islands.forEach((i) => i.setClock(t));
   }
 
   let fixedIsl;
@@ -26,12 +24,6 @@
         for (const e of es) {
           if (!e.isIntersecting) continue;
           const el = e.target;
-          if (el.classList.contains('step')) {
-            dayStep(fixedIsl, +el.dataset.i);
-            continue;
-          }
-          fixedIsl.fixedClock = false;
-          tickClock();
           if (el.id === 'top' && fixedIsl.opening) continue;
           const want = el.id === 'top' ? 'restmusic' : el.dataset.pill;
           fixedIsl.want = want;
@@ -43,7 +35,7 @@
       },
       { rootMargin: '-48% 0px -48% 0px' }
     );
-    $$('.step, section[data-pill], #top').forEach((s) => io.observe(s));
+    $$('section[data-pill], #top').forEach((s) => io.observe(s));
   }
 
   // The rebuild in the switch view counts up while it shows.
@@ -55,7 +47,6 @@
     $$('.sw-txt').forEach((e) => (e.textContent = window.I18N.t('v.building', { n, total: 1203 })));
     $$('.sw-bar').forEach((e) => (e.style.transform = `scaleX(${(n / 1203).toFixed(3)})`));
   }
-
 
   // Once the page has loaded, fetch the other theme's hero art too, so the toggle swaps without a gap.
   function warmOtherArt() {
@@ -84,7 +75,6 @@
   tickClock();
   setInterval(tickClock, 15000);
   setInterval(tickSwitch, 700);
-  buildDay();
   watchSections();
   layout();
   fixedIsl.respiro();

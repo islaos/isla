@@ -1,0 +1,6 @@
+
+ ~/projects/tide-chart $ ./serve
+ listening on 127.0.0.1:8080
+ GET /            200   3 ms
+ GET /tides.json  200   1 ms
+ GET /chart.svg   200   6 ms

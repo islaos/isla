@@ -22,7 +22,7 @@
   "what.b2": "<b>islaOS</b> ist für x86_64-Computer, die mit UEFI starten.",
   "what.b3": "Alles ist in Nix beschrieben. Ein Flake beschreibt die ganze Maschine, sodass du es lesen, ändern und zurückrollen kannst.",
   "inst.h": "islaOS installieren",
-  "inst.p1": "Noch gibt es kein Image zum Herunterladen. Ein neues folgt später auf GitHub Releases, ein Datum steht nicht fest.",
+  "inst.p1": "Das Image wird auf GitHub Releases veröffentlicht. Es erscheint vor Version 1.0: Rechne mit kleinen Ecken und Kanten und sichere deine Dateien.",
   "inst.button": "Releases öffnen",
   "inst.stepsH": "Das Image auf einen USB-Stick schreiben",
   "inst.s1": "Lade alle Dateien des Releases in einen Ordner herunter: alle ISO-Teile, <code>SHA256SUMS</code> und <code>INSTALL.txt</code>.",

@@ -1,0 +1,20 @@
+/* On a phone a wide window would shrink past reading, so it is drawn larger and cut at one side. */
+@media (max-width: 599px) {
+  .wide .scr {
+    align-items: flex-start;
+    padding-inline: 0;
+  }
+  .wide .scr img {
+    width: 165%;
+    max-width: none;
+  }
+  .pan-mid .scr img {
+    margin-left: -32%;
+  }
+  .pan-end .scr img {
+    margin-left: -66%;
+  }
+  .pan-start .scr img {
+    margin-left: 0;
+  }
+}

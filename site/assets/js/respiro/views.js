@@ -12,8 +12,6 @@
   const wave = () => '<span class="wave"><i></i><i></i><i></i><i></i></span>';
   const cover = (sz, tone = '#4d5b27') =>
     `<span class="cov" style="width:${sz}px;height:${sz}px;border-radius:${Math.round(sz * 0.24)}px;--tone:${tone}">${g('note')}</span>`;
-  const tile = (ic, t, sub, on) =>
-    `<span class="tile${on ? ' on' : ''}">${g(ic)}<span class="tt"><b>${t}</b><span>${sub}</span></span></span>`;
 
   const STATES = {
     edge: { w: 24, h: 0, r: 0, html: '' },
@@ -44,16 +42,9 @@
       r: 26,
       html: `<div class="v-peek"><span class="ico">${g('snow')}</span><span class="t"><b>${T('v.switching')}</b><span class="num sw-txt">${T('v.building', { n: 412, total: 1203 })}</span><span class="bar"><i class="sw-bar" style="transform:scaleX(.342)"></i></span></span></div>`,
     },
-    control: {
-      w: 430,
-      h: 196,
-      r: 28,
-      html: `<div class="v-cc"><div class="grid">${tile('wifi', T('v.wifi'), T('v.wifiSub'), true)}${tile('bt', T('v.bt'), T('v.btSub'), true)}${tile('moon', T('v.night'), T('v.off'))}${tile('cup', T('v.awake'), T('v.off'))}${tile('shield', T('v.vpn'), T('v.off'))}${tile('mic', T('v.mic'), T('v.on'), true)}</div><div class="sl">${g('vol')}<span class="bar"><i style="transform:scaleX(.62)"></i></span></div><div class="sl">${g('sun')}<span class="bar"><i style="transform:scaleX(.8)"></i></span></div></div>`,
-    },
   };
 
-  const keysHTML = (k) => k.map((x) => (x === '/' ? `<span class="or">${T('ui.or')}</span>` : `<kbd>${x}</kbd>`)).join('');
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-  window.Respiro = { g, keysHTML, esc, STATES, SH, MAXW, MAXH };
+  window.Respiro = { g, esc, STATES, SH, MAXW, MAXH };
 })();

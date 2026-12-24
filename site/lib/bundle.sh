@@ -71,7 +71,7 @@ bundle_css() {
   local entries
   mapfile -t entries < <(grep -oh 'href="/assets/css/[^"]*\.css"' "$here/partials/head.html" | sed 's/^href="\///; s/"$//' | sort -u)
   (cd "$here" && esbuild "${entries[@]}" --bundle --outbase=. --outdir="$out" \
-    --loader:.woff2=file --loader:.svg=file --loader:.png=file \
+    --loader:.woff2=file --loader:.svg=file --loader:.png=file '--external:/assets/img/*' \
     '--asset-names=[dir]/[name]' --log-level=warning)
 }
 

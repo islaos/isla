@@ -1,0 +1,45 @@
+/* Whole-screen pictures of the shell: edge to edge, with their own background. */
+.full .scr {
+  padding: 0;
+}
+.full .scr img {
+  width: 100%;
+}
+.cap {
+  display: grid;
+  gap: 12px;
+}
+.cap-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cap-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+/* On a phone each picture is drawn larger, centered on what it is about. */
+@media (max-width: 599px) {
+  .zoom .scr img {
+    width: 128%;
+    max-width: none;
+  }
+  .cap .scr {
+    align-items: flex-start;
+  }
+  .cap .cap-strip img {
+    width: 180%;
+    max-width: none;
+    margin-left: -40%;
+  }
+  .cap .cap-draw img {
+    width: 170%;
+    max-width: none;
+    margin-left: -36%;
+  }
+}

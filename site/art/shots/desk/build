@@ -1,0 +1,12 @@
+
+ ~/projects/tide-chart $ make test
+ compiling tide.c
+ compiling chart.c
+ compiling main.c
+ linking tide-chart
+ running 24 tests
+ ok  parses a tide table
+ ok  draws the noon mark
+ ok  handles an empty day
+ 24 passed, 0 failed
+ ~/projects/tide-chart $

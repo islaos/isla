@@ -497,7 +497,7 @@
     "shell/services/display/NightLight.qml": 120,
     "shell/services/focus/focus.js": 109,
     "shell/services/games/Games.qml": 114,
-    "shell/services/greeter/GreeterAuth.qml": 113,
+    "shell/services/greeter/GreeterAuth.qml": 112,
     "shell/services/guide/FeatureMap.qml": 104,
     "shell/services/guide/Guide.qml": 120,
     "shell/services/island/TimerService.qml": 113,

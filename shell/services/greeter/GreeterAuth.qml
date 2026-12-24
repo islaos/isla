@@ -8,7 +8,8 @@ import Quickshell.Services.Greetd
 // greetd's IPC (Quickshell.Services.Greetd): createSession(user) starts a
 // PAM conversation; each authMessage is a prompt (responseRequired, which
 // respond() answers) or a note; authFailure ends it, and a new session
-// starts at once after a submit's failure (greetd allows one at a time);
+// starts soon after a submit's failure (GreeterRestart; greetd allows one
+// at a time);
 // readyToLaunch means the password was right: `succeeded` plays the
 // leaving motion, then launch() starts the session, which ends the
 // greeter. ISLA_GREETER_USER names the user, ISLA_GREETER_CMD the session
@@ -31,7 +32,6 @@ Singleton {
     property bool ready: false
     property int prompts: 0
     property bool waiting: false
-    property int backoff: 5000
     property bool restarting: false
     property bool leaving: false
 
@@ -44,7 +44,7 @@ Singleton {
             failure = "error";
             return;
         }
-        if (link.state !== GreetdState.Inactive)
+        if (restart.settling || link.state !== GreetdState.Inactive)
             return;
         prompts = 0;
         message = "";
@@ -81,9 +81,8 @@ Singleton {
         ready = false;
         busy = false;
         failure = "";
-        retry.stop();
         if (link.state === GreetdState.Inactive) {
-            begin();
+            restart.soon();
         } else {
             restarting = true;
             link.cancelSession();
@@ -100,7 +99,7 @@ Singleton {
             prompts++;
             busy = false;
             ready = true;
-            backoff = 5000;
+            restart.reset();
             prompted();
         }
         const own = asks && prompts === 1;
@@ -109,17 +108,17 @@ Singleton {
     }
 
     function onFailure() {
+        if (leaving)
+            return restart.fresh();
         const submitted = busy;
         busy = false;
         ready = false;
         failure = submitted ? "wrong" : "error";
         if (submitted) {
             tries++;
-            Qt.callLater(begin);
+            restart.soon();
         } else {
-            retry.interval = backoff;
-            backoff = Math.min(60000, backoff * 2);
-            retry.start();
+            restart.later();
         }
     }
 
@@ -129,14 +128,15 @@ Singleton {
         id: mock
     }
 
+    GreeterRestart {
+        id: restart
+
+        onDue: root.begin()
+    }
+
     GreeterEvents {
         auth: root
         link: root.link
-    }
-
-    Timer {
-        id: retry
-
-        onTriggered: root.begin()
+        restart: restart
     }
 }

@@ -8,6 +8,7 @@ Scope {
 
     required property var auth
     required property var link
+    required property GreeterRestart restart
 
     Connections {
         target: events.link
@@ -25,10 +26,13 @@ Scope {
         function onStateChanged() {
             if (events.auth.restarting && events.link.state === GreetdState.Inactive) {
                 events.auth.restarting = false;
-                events.auth.begin();
+                events.restart.soon();
             }
         }
         function onError(error) {
+            // The answer to the cancel of a conversation already over.
+            if (events.restart.settling)
+                return;
             console.warn("isla-greeter: greetd:", error);
             events.auth.onFailure();
         }

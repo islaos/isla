@@ -79,7 +79,7 @@
   "flake.tabs": "Modul",
   "flake.nixP": "Die Systemseite von Isla: eine Link-Richtlinie für Chrome, falls du es nutzt, der PAM-Dienst für den Sperrbildschirm und optional Zugriff auf die Monitorhelligkeit.",
   "ft.apps.files": "<b>Isla Files</b>: Ordner, die Ablage, Quick Look und Drucken.",
-  "ft.apps.spotify": "<b>Spotify</b> und <b>YouTube Music</b>: deine Bibliothek, Songtexte und Spotify Connect, in der Insel.",
+  "ft.apps.spotify": "<b>Spotify</b> und <b>YouTube Music</b> (Beta): deine Bibliothek, Songtexte und Spotify Connect, in der Insel. Die Anmeldung mit Google in YouTube Music ist noch nicht fertig.",
   "ft.apps.calendar": "<b>Kalender</b>: deine Google-Kalender, Termine und Meetings, mit einer Taste, um dem Meeting beizutreten, das gerade beginnt.",
   "ft.apps.mail": "<b>Mail</b>: dein Gmail, zum Lesen, Sortieren und Antworten.",
   "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> und <b>Telegram</b>: deine Chats und Anrufe in der Insel.",
@@ -121,7 +121,7 @@
   "kb.appsH": "Apps",
   "kb.files": "Files.",
   "kb.spotify": "Spotify.",
-  "kb.ytm": "YouTube Music.",
+  "kb.ytm": "YouTube Music (Beta).",
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
@@ -204,5 +204,5 @@
   "cfg.own1": "Du bestimmst, welche Apps es gibt, wie jedes Kürzel lautet und welchen Wert jede Einstellung hat. Apps lassen sich auch in Islas Einstellungen abschalten.",
   "cfg.hm": "Mit Home Manager:",
   "cfg.os": "Auf einem installierten islaOS in <code>/etc/nixos/local.nix</code>, mit deinem Benutzernamen statt <code>alice</code>:",
-  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>, <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
 }

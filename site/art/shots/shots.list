@@ -5,7 +5,6 @@ answer/agenda apps-calendar-app--agenda 1000
 open/files apps-files-browser--grid 1240
 open/launcher shell-launcher--suggestions 880
 play/spotify apps-spotify-now-playing--playing 880
-play/ytmusic apps-youtube-music-now-playing--lyrics 1240
 run/control settings-control-center--front 700
 run/panel shell-hub--full 700
 run/lock session-lock--with-media 900

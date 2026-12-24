@@ -36,6 +36,10 @@
 .scr img {
   height: auto;
 }
+/* A small island alone in its chapter: the full row, with room of sea under it. */
+.solo .scr {
+  padding-bottom: clamp(16px, 7vw, 88px);
+}
 .lockshot .scr {
   justify-content: center;
   padding-block: 16px 24px;

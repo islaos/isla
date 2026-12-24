@@ -1,4 +1,4 @@
-/* The engine under the apps, one shared or one each, the notes after them, and the five-column layout. */
+/* The engine under the apps, one shared or one each, the notes after them, and the four-column layout. */
 .engine-bar {
   display: grid;
   align-content: center;

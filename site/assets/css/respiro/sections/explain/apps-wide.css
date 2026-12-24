@@ -1,4 +1,4 @@
-/* The notes after the diagram, and the diagram's five columns on a wide screen. */
+/* The notes after the diagram, and the diagram's four columns on a wide screen. */
 .apps-notes {
   display: grid;
   gap: 24px;
@@ -21,7 +21,7 @@
 }
 @media (min-width: 1000px) {
   .profiles {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
   .profiles li {

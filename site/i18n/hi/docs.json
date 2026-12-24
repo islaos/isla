@@ -79,7 +79,7 @@
   "flake.tabs": "मॉड्यूल",
   "flake.nixP": "Isla का सिस्टम वाला हिस्सा: Chrome के लिए लिंक नीति (अगर आप उसे चलाते हैं), लॉक स्क्रीन की PAM सेवा, और मॉनिटर की चमक तक वैकल्पिक पहुँच।",
   "ft.apps.files": "<b>Isla Files</b>: फ़ोल्डर, शेल्फ़, Quick Look और प्रिंटिंग।",
-  "ft.apps.spotify": "<b>Spotify</b> और <b>YouTube Music</b>: आपकी लाइब्रेरी, लिरिक्स और Spotify Connect, आइलैंड के अंदर।",
+  "ft.apps.spotify": "<b>Spotify</b> और <b>YouTube Music</b> (बीटा): आपकी लाइब्रेरी, लिरिक्स और Spotify Connect, आइलैंड के अंदर। YouTube Music के अंदर Google से साइन-इन अभी तैयार नहीं है।",
   "ft.apps.calendar": "<b>कैलेंडर</b>: आपके Google कैलेंडर, इवेंट और मीटिंग, अभी शुरू हो रही मीटिंग में जुड़ने की एक कुंजी के साथ।",
   "ft.apps.mail": "<b>मेल</b>: आपका Gmail, पढ़ने, छाँटने और जवाब देने के लिए।",
   "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> और <b>Telegram</b>: आपकी चैट और कॉल आइलैंड के अंदर।",
@@ -121,7 +121,7 @@
   "kb.appsH": "ऐप",
   "kb.files": "Files।",
   "kb.spotify": "Spotify।",
-  "kb.ytm": "YouTube Music।",
+  "kb.ytm": "YouTube Music (बीटा)।",
   "kb.wa": "WhatsApp।",
   "kb.slack": "Slack।",
   "kb.discord": "Discord।",
@@ -204,5 +204,5 @@
   "cfg.own1": "कौन से ऐप रहें, हर शॉर्टकट क्या हो और किसी भी सेटिंग का मान क्या हो, यह आप तय करते हैं। ऐप Isla की Settings से भी बंद किए जा सकते हैं।",
   "cfg.hm": "Home Manager के साथ:",
   "cfg.os": "इंस्टॉल किए गए islaOS पर, <code>/etc/nixos/local.nix</code> में, <code>alice</code> की जगह अपना उपयोगकर्ता नाम लिखें:",
-  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>, <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> में दिए क्रिया-नाम हैं।"
+  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> में दिए क्रिया-नाम हैं।"
 }

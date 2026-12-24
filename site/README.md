@@ -192,8 +192,9 @@ are in it; `nix flake check` builds it too. To preview the deployed page:
 
 ## Claims to keep true
 
-The apps and engine sections state facts of the shell: the five web apps
-and their addresses (`shell/apps/`), and the numbers of `docs/qt.md`, each
+The apps and engine sections state facts of the shell: the four web apps
+shown and their addresses (`shell/apps/`; YouTube Music is only named as
+beta), and the numbers of `docs/qt.md`, each
 with its condition. The configuration sample is the `modules.isla` options
 contract (`apps`, `keybinds`, `settings`). Change them when the code does.
 The frame lanes are slowed 8 times so a 60 Hz screen stays honest; they

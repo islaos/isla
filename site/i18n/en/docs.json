@@ -79,7 +79,7 @@
   "flake.tabs": "Module",
   "flake.nixP": "The system side of Isla: a link policy for Chrome if you use it, the PAM service behind the lock screen, and optional access for monitor brightness.",
   "ft.apps.files": "<b>Isla Files</b>: folders, the shelf, Quick Look and printing.",
-  "ft.apps.spotify": "<b>Spotify</b> and <b>YouTube Music</b>: your library, lyrics and Spotify Connect, inside the island.",
+  "ft.apps.spotify": "<b>Spotify</b> and <b>YouTube Music</b> (beta): your library, lyrics and Spotify Connect, inside the island. Signing in with Google inside YouTube Music is not ready yet.",
   "ft.apps.calendar": "<b>Calendar</b>: your Google calendars, events and meetings, with a key to join the meeting starting now.",
   "ft.apps.mail": "<b>Mail</b>: your Gmail, to read, triage and reply.",
   "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> and <b>Telegram</b>: your chats and calls inside the island.",
@@ -121,7 +121,7 @@
   "kb.appsH": "Apps",
   "kb.files": "Files.",
   "kb.spotify": "Spotify.",
-  "kb.ytm": "YouTube Music.",
+  "kb.ytm": "YouTube Music (beta).",
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
@@ -204,5 +204,5 @@
   "cfg.own1": "You choose which apps exist, what each shortcut is and the value of any setting. Apps can also be switched off in Isla's Settings.",
   "cfg.hm": "With Home Manager:",
   "cfg.os": "On an installed islaOS, in <code>/etc/nixos/local.nix</code>, with your user name in place of <code>alice</code>:",
-  "cfg.names": "App names: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>, <code>files</code>, <code>calendar</code> and <code>mail</code>. Shortcut names are the action names in <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "App names: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> and <code>mail</code>. Shortcut names are the action names in <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
 }

@@ -340,7 +340,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <div class="code">
               <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-own">{{ui.copy}}</button></div>
 <pre id="c-own" dir="ltr"><code>modules.isla = {
-  apps.ytmusic.enable = false;         # slack whatsapp discord telegram spotify ytmusic files calendar mail
+  apps.telegram.enable = false;        # slack whatsapp discord telegram spotify ytmusic files calendar mail
   keybinds = {
     slack = &quot;SUPER + SHIFT + A&quot;;       # a key, a list of keys, or null for none
     discord = null;
@@ -352,7 +352,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <div class="code">
               <div class="code-top"><span>/etc/nixos/local.nix</span><button class="copy" type="button" data-copy="#c-own-os">{{ui.copy}}</button></div>
 <pre id="c-own-os" dir="ltr"><code>home-manager.users.alice.modules.isla = {
-  apps.ytmusic.enable = false;
+  apps.telegram.enable = false;
   keybinds.slack = &quot;SUPER + SHIFT + A&quot;;
   settings.uiScale = 1.1;
 };</code></pre>

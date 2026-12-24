@@ -32,9 +32,9 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 
 ## How the apps work
 
-- Slack, WhatsApp, Discord, Telegram and YouTube Music are not third-party clients or reimplementations. Each is the service's own web app (app.slack.com, WhatsApp Web, Discord, Telegram Web A, music.youtube.com), used with your own account and talking straight to the service. Isla restyles each with its own CSS, plus small scripts for zoom, scrollbars, notifications and calls.
-- All five run in one QtWebEngine (Chromium embedded in Qt) inside the shell, each in a separate profile.
-- Google's account sign-in page never loads in the YouTube Music view, so only a YouTube session is stored there.
+- Slack, WhatsApp, Discord and Telegram are not third-party clients or reimplementations. Each is the service's own web app (app.slack.com, WhatsApp Web, Discord, Telegram Web A), used with your own account and talking straight to the service. Isla restyles each with its own CSS, plus small scripts for zoom, scrollbars, notifications and calls.
+- All four run in one QtWebEngine (Chromium embedded in Qt) inside the shell, each in a separate profile.
+- YouTube Music (music.youtube.com) is built the same way, as the service's own web app in its own profile, and is in beta: signing in with Google inside it is not ready yet.
 - Spotify is drawn by Isla and plays through spotifyd; Files, Calendar and Mail are Isla's own.
 - Isla is not affiliated with or endorsed by any of these services.
 
@@ -45,7 +45,7 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 
 ## Configuration
 
-- `modules.isla.apps.<name>.enable` (default true): slack, whatsapp, discord, telegram, spotify, ytmusic, files, calendar, mail. A disabled app is gone from the launcher, the keys and the background.
+- `modules.isla.apps.<name>.enable` (default true): slack, whatsapp, discord, telegram, spotify, ytmusic (YouTube Music, beta), files, calendar, mail. A disabled app is gone from the launcher, the keys and the background.
 - `modules.isla.keybinds.<name>`: a key, a list of keys, or null for none. The keys listed below are defaults.
 - `modules.isla.settings`: any of Isla's saved settings, for example `uiScale`.
 - Set in Home Manager, or in a NixOS configuration under `home-manager.users.<you>.modules.isla`.

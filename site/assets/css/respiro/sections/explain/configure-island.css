@@ -13,11 +13,6 @@
 .conf:not(.off-scale) .launch {
   transform: scale(1.1);
 }
-@media (max-width: 480px) {
-  .launch {
-    max-width: 90%;
-  }
-}
 .launch ul {
   list-style: none;
   margin: 0;
@@ -28,7 +23,7 @@
   row-gap: 8px;
 }
 .launch li {
-  width: 33.33%;
+  width: max(25%, min(33.33%, 88px)); /* four a row, three where the keys would not fit */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,6 +35,11 @@
     opacity 0.3s var(--out-cubic),
     transform 0.5s var(--site-ease),
     background-color 0.3s var(--out-cubic);
+}
+@media (max-width: 480px) {
+  .launch {
+    max-width: 90%;
+  }
 }
 .launch img,
 .launch .glyph {
@@ -84,7 +84,7 @@
   color: rgba(255, 255, 255, 0.66);
 }
 /* Each option, applied. A removed app closes its place; the rest of the row stays centred. */
-.conf:not(.off-ytm) [data-app='ytm'] {
+.conf:not(.off-tg) [data-app='tg'] {
   display: none;
 }
 .conf:not(.off-slack) [data-app='slack'] .kd,
@@ -93,7 +93,7 @@
 .conf.off-discord [data-app='discord'] .kn {
   display: none;
 }
-.conf.at-ytm [data-app='ytm'],
+.conf.at-tg [data-app='tg'],
 .conf.at-slack [data-app='slack'],
 .conf.at-discord [data-app='discord'] {
   background: rgba(73, 162, 254, 0.28);

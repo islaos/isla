@@ -79,7 +79,7 @@
   "flake.tabs": "Módulo",
   "flake.nixP": "A parte de sistema do Isla: uma política de links para o Chrome, se você usar, o serviço PAM da tela de bloqueio e o acesso opcional ao brilho do monitor.",
   "ft.apps.files": "<b>Isla Files</b>: pastas, a prateleira, Quick Look e impressão.",
-  "ft.apps.spotify": "<b>Spotify</b> e <b>YouTube Music</b>: sua biblioteca, letras e Spotify Connect, dentro da ilha.",
+  "ft.apps.spotify": "<b>Spotify</b> e <b>YouTube Music</b> (beta): sua biblioteca, letras e Spotify Connect, dentro da ilha. Entrar com o Google dentro do YouTube Music ainda não está pronto.",
   "ft.apps.calendar": "<b>Calendário</b>: seus calendários do Google, eventos e reuniões, com uma tecla para entrar na reunião que está começando.",
   "ft.apps.mail": "<b>E-mail</b>: seu Gmail, para ler, organizar e responder.",
   "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> e <b>Telegram</b>: suas conversas e chamadas dentro da ilha.",
@@ -121,7 +121,7 @@
   "kb.appsH": "Apps",
   "kb.files": "Files.",
   "kb.spotify": "Spotify.",
-  "kb.ytm": "YouTube Music.",
+  "kb.ytm": "YouTube Music (beta).",
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
@@ -204,5 +204,5 @@
   "cfg.own1": "Você escolhe quais apps existem, qual é cada atalho e o valor de qualquer configuração. Os apps também podem ser desligados nos Ajustes do Isla.",
   "cfg.hm": "Com o Home Manager:",
   "cfg.os": "Num islaOS instalado, em <code>/etc/nixos/local.nix</code>, com o seu nome de usuário no lugar de <code>alice</code>:",
-  "cfg.names": "Nomes dos apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>, <code>files</code>, <code>calendar</code> e <code>mail</code>. Os nomes dos atalhos são os das ações em <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "Nomes dos apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> e <code>mail</code>. Os nomes dos atalhos são os das ações em <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
 }

@@ -79,7 +79,7 @@
   "flake.tabs": "モジュール",
   "flake.nixP": "Islaのシステム側です。Chromeを使う場合のリンクポリシー、ロック画面のPAMサービス、任意のモニター輝度アクセスを含みます。",
   "ft.apps.files": "<b>Isla Files</b>: フォルダー、シェルフ、クイックルック、印刷。",
-  "ft.apps.spotify": "<b>Spotify</b>と<b>YouTube Music</b>: ライブラリ、歌詞、Spotify Connectをアイランドの中で。",
+  "ft.apps.spotify": "<b>Spotify</b>と<b>YouTube Music</b>（ベータ版）: ライブラリ、歌詞、Spotify Connectをアイランドの中で。YouTube Music内でのGoogleログインはまだ使えません。",
   "ft.apps.calendar": "<b>カレンダー</b>: Googleカレンダー、予定、会議。今始まる会議にはキー1つで参加できます。",
   "ft.apps.mail": "<b>メール</b>: Gmailの閲覧、仕分け、返信。",
   "ft.apps.chat": "<b>WhatsApp</b>、<b>Slack</b>、<b>Discord</b>、<b>Telegram</b>: チャットと通話をアイランドの中で。",
@@ -121,7 +121,7 @@
   "kb.appsH": "アプリ",
   "kb.files": "Files。",
   "kb.spotify": "Spotify。",
-  "kb.ytm": "YouTube Music。",
+  "kb.ytm": "YouTube Music（ベータ版）。",
   "kb.wa": "WhatsApp。",
   "kb.slack": "Slack。",
   "kb.discord": "Discord。",
@@ -204,5 +204,5 @@
   "cfg.own1": "どのアプリを置くか、各ショートカット、あらゆる設定の値を自分で決められます。アプリはIslaの「設定」からもオフにできます。",
   "cfg.hm": "Home Managerの場合:",
   "cfg.os": "インストール済みのislaOSでは <code>/etc/nixos/local.nix</code> に書きます。<code>alice</code> は自分のユーザー名に置き換えてください。",
-  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> の操作名です。"
+  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（ベータ版）、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> の操作名です。"
 }

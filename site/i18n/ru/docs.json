@@ -79,7 +79,7 @@
   "flake.tabs": "Модуль",
   "flake.nixP": "Системная часть Isla: политика ссылок для Chrome, если вы им пользуетесь, служба PAM для экрана блокировки и необязательный доступ к яркости монитора.",
   "ft.apps.files": "<b>Isla Files</b>: папки, полка, быстрый просмотр и печать.",
-  "ft.apps.spotify": "<b>Spotify</b> и <b>YouTube Music</b>: ваша библиотека, тексты песен и Spotify Connect прямо в острове.",
+  "ft.apps.spotify": "<b>Spotify</b> и <b>YouTube Music</b> (бета): ваша библиотека, тексты песен и Spotify Connect прямо в острове. Вход через Google внутри YouTube Music ещё не готов.",
   "ft.apps.calendar": "<b>Календарь</b>: ваши календари Google, события и встречи, с клавишей, чтобы войти во встречу, которая начинается сейчас.",
   "ft.apps.mail": "<b>Почта</b>: ваш Gmail, чтобы читать, разбирать и отвечать.",
   "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> и <b>Telegram</b>: ваши чаты и звонки прямо в острове.",
@@ -121,7 +121,7 @@
   "kb.appsH": "Приложения",
   "kb.files": "Файлы.",
   "kb.spotify": "Spotify.",
-  "kb.ytm": "YouTube Music.",
+  "kb.ytm": "YouTube Music (бета).",
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
@@ -204,5 +204,5 @@
   "cfg.own1": "Вы решаете, какие приложения есть, какое у каждого действия сочетание и какое значение у любой настройки. Приложения можно отключить и в Настройках Isla.",
   "cfg.hm": "Через Home Manager:",
   "cfg.os": "В установленном islaOS, в <code>/etc/nixos/local.nix</code>, с вашим именем пользователя вместо <code>alice</code>:",
-  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>, <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
 }

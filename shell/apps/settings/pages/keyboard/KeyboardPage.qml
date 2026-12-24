@@ -19,7 +19,10 @@ import qs.services.system
 ControlPage {
     id: page
 
-    sections: [view.keys.group("order", Math.max(0, Layouts.layouts.length - 1), 1, i => Layouts.moveUp(i + 1))]
+    // Nix sets the order (modules.isla.settings): Move up takes no input.
+    readonly property bool locked: IslaState.nixSets("kbLayouts") || IslaState.nixSets("kbVariants")
+
+    sections: [view.keys.group("order", locked ? 0 : Math.max(0, Layouts.layouts.length - 1), 1, i => Layouts.moveUp(i + 1))]
 
     // The keymap Hyprland switched to last (Osd), or the one read with
     // the layouts when that is newer than any switch (a new order).
@@ -88,6 +91,7 @@ ControlPage {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: layoutRow.index > 0
                         small: true
+                        available: !page.locked
                         text: qsTr("Move up")
                         focused: page.view.keys.indexIn("order") === layoutRow.index - 1
                         onClicked: Layouts.moveUp(layoutRow.index)
@@ -106,7 +110,7 @@ ControlPage {
         }
 
         Hint {
-            text: qsTr("The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.")
+            text: page.locked ? qsTr("Set in the Nix configuration") : qsTr("The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.")
         }
     }
 }

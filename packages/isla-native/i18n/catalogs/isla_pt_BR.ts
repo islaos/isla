@@ -793,6 +793,13 @@
     </message>
 </context>
 <context>
+    <name>CaptureItems</name>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
     <name>CardHead</name>
     <message>
         <source>Close</source>
@@ -888,6 +895,13 @@
     <message>
         <source>Back</source>
         <translation>Voltar</translation>
+    </message>
+</context>
+<context>
+    <name>ChoiceRow</name>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
     </message>
 </context>
 <context>
@@ -2010,6 +2024,20 @@
     </message>
 </context>
 <context>
+    <name>InfoPanel</name>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+</context>
+<context>
+    <name>InfoRow</name>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
     <name>IslaAppList</name>
     <message>
         <source>Music in the island</source>
@@ -2246,6 +2274,17 @@
     <message>
         <source>The first layout is the one a new keyboard starts with. Your order holds until the Nix config lists other layouts.</source>
         <translation>Um teclado novo começa no primeiro layout. A sua ordem vale até a configuração do Nix listar outros layouts.</translation>
+    </message>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
+    <name>KeysHelp</name>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
     </message>
 </context>
 <context>
@@ -3734,6 +3773,10 @@
         <translation>Mostrar no Arquivos</translation>
     </message>
     <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+    <message>
         <source>Copy path</source>
         <translation>Copiar caminho</translation>
     </message>
@@ -3759,6 +3802,10 @@
     <message>
         <source>Show in Files</source>
         <translation>Mostrar no Arquivos</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
     </message>
     <message>
         <source>Copy path</source>
@@ -4850,6 +4897,13 @@
     <message>
         <source>Another screen tool is running</source>
         <translation>Outra ferramenta de tela está em uso</translation>
+    </message>
+</context>
+<context>
+    <name>ViewerHead</name>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
     </message>
 </context>
 <context>

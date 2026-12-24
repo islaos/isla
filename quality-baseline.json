@@ -710,7 +710,6 @@
     "shell/apps/spotify/dev/tools/scene-steps.sh:run_step": 39,
     "shell/apps/spotify/service/library/lists.js:followArtists": 46,
     "shell/apps/whatsapp/web/js/sync.js:sync": 44,
-    "shell/capture/CaptureMenu.qml:optionItems": 32,
     "shell/panel/hub/menu/AppRows.qml:list": 34,
     "shell/pill/bubbles/parts/LayerFlow.qml:syncBubbles": 35,
     "shell/services/desktop/AppIndex.qml:search": 31,

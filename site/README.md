@@ -20,12 +20,14 @@ All paths below are relative to `site/`.
 - `index.html`, `docs.html`, `privacy.html`: the page templates. Text is
   `{{key}}` and shared pieces are `{{>partial}}` (see Languages). `index.html`
   is the landing ("Respiro"): a painted horizon behind the hero, the live
-  pill fixed at the top edge, what islaOS is made of, a day with the island,
-  a live demo desktop ("Try it", see below), the features as Isla's launcher,
-  the numbers, the install paths, and the outro. The pill follows the section
+  pill fixed at the top edge, the tagline, the features (see Features), a
+  live demo desktop ("Try it", see below), what islaOS is made of, the
+  numbers, the install paths, and the outro. The pill follows the section
   in view (each section's `data-pill`). `docs.html` is the documentation: a
   sticky table of contents beside the sections.
-- `partials/`: head (meta, hreflang), sprite, header, language picker, footer.
+- `partials/`: head (meta, hreflang), sprite, header, language picker, footer,
+  and the features section's chapters (`features/`, subfolders included:
+  a partial's name is its path, like `{{>features/pill}}`).
 - `i18n/`: the strings, one folder per language (see Languages).
 - `assets/css/respiro.css`: the one stylesheet entry, `@import`s of its
   partials in `assets/css/respiro/` in cascade order (`tokens.css` holds
@@ -33,9 +35,9 @@ All paths below are relative to `site/`.
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
   `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
   with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
-  section watcher, with `page/day.js` for the day), `sections.js` (the
-  tagline, the memory bars and the copy button, with `sections/launcher.js`
-  and `sections/plot.js`), `try.js` (the demo frame, see Try it)
+  section watcher), `sections.js` (the tagline, the memory bars and the copy
+  button, with `sections/pills.js`, the features' row of pills, and
+  `sections/plot.js`), `try.js` (the demo frame, see Try it)
   and `docs/` scripts (`tabs.js`, `toc.js`) for the docs page; `core/` holds
   the i18n, copy-button, language and header scripts every page loads.
   `core/nav.js` fits the header in every language: links that do not fit beside
@@ -105,6 +107,27 @@ time, so strings need no marks of their own.
 To add a language: copy `i18n/en/` to `i18n/<code>/`, translate, and add it to
 `langs.json` (with a native name and a font stack in `core/i18n.css` if it
 needs one). To change a string: edit English first, then every language.
+
+## Features
+
+`#features` shows the product in chapters by what a person wants to do, then
+an index of every feature without a picture, with its shortcuts. Claim only
+what `shell/services/guide/feature-list.js` has, and put a new feature in
+the index or give it a picture.
+
+- A picture is the island alone, cut out with alpha from a Storybook story
+  in both themes (`assets/img/features/<chapter>/<name>-<theme>.webp`), hanging from
+  the top of a screen whose wallpaper is the hero's painted sea. Retake
+  them with `art/shots/shots.sh` (the stories are listed in
+  `art/shots/shots.list`) after `npm run build` in `storybook/`, with its
+  `dist/` served on port 8816. Set `width` and `height` in the partial to
+  half the picture's size. Mail has no story and is cut from the shell's
+  golden shot, dark only.
+- The pill's states are live (`sections/pills.js`); the window switcher, the
+  workspace overview and Capture are drawn in HTML, CSS and SVG, their words
+  in English as in the shell.
+- Below 600px a wide window is drawn larger and cut at one side (`wide` with
+  `pan-start`, `pan-mid` or `pan-end`).
 
 ## Run locally
 

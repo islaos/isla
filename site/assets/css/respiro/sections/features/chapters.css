@@ -1,0 +1,63 @@
+/* Features: one chapter per thing a person wants to do, each a heading over a 12 column grid. */
+.chap {
+  margin-top: 96px;
+}
+.sec-head + .chap {
+  margin-top: 0;
+}
+.chap-head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-width: 640px;
+}
+.chap-head h3 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+}
+.chap-head p {
+  color: var(--dim);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.feats .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+.stack {
+  display: grid;
+  gap: 32px;
+  grid-template-rows: auto 1fr;
+}
+.more-row {
+  margin-top: 32px;
+}
+@media (min-width: 900px) {
+  .feats .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .s3 {
+    grid-column: span 3;
+  }
+  .s4 {
+    grid-column: span 4;
+  }
+  .s5 {
+    grid-column: span 5;
+  }
+  .s6 {
+    grid-column: span 6;
+  }
+  .s7 {
+    grid-column: span 7;
+  }
+  .s12 {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 719px) {
+  .chap {
+    margin-top: 64px;
+  }
+}

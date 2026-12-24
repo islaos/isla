@@ -10,9 +10,8 @@
     <script src="/assets/js/respiro/island/spring.js" defer></script>
     <script src="/assets/js/respiro/island.js" defer></script>
     <script src="/assets/js/respiro/island/contours.js" defer></script>
-    <script src="/assets/js/respiro/page/day.js" defer></script>
     <script src="/assets/js/respiro/page.js" defer></script>
-    <script src="/assets/js/respiro/sections/launcher.js" defer></script>
+    <script src="/assets/js/respiro/sections/pills.js" defer></script>
     <script src="/assets/js/respiro/sections/plot.js" defer></script>
     <script src="/assets/js/respiro/sections.js" defer></script>
     <script src="/assets/js/respiro/try.js" defer></script>
@@ -72,37 +71,25 @@
         </div>
       </section>
 
-      <section class="sec made" id="made" aria-labelledby="h-made" data-pill="switch">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 id="h-made" class="disp d-l">{{made.title}}</h2>
-            <p>{{made.lede}}</p>
-          </div>
-          <div class="edge">
-            <div class="term"><h3>NixOS</h3><p>{{made.nixos}}</p><span class="tag">{{made.tagBase}}</span></div>
-            <div class="op" aria-hidden="true">+</div>
-            <div class="term"><h3>Hyprland</h3><p>{{made.hypr}}</p><span class="tag">{{made.tagComp}}</span></div>
-            <div class="op" aria-hidden="true">+</div>
-            <div class="term isla"><h3>Isla</h3><p>{{made.isla}}</p><span class="tag live">{{made.tagToday}}</span></div>
-            <div class="op" aria-hidden="true">=</div>
-            <div class="term os"><h3>islaOS</h3><p>{{made.os}}</p><span class="tag live">{{made.tagOut}}</span></div>
-          </div>
-        </div>
-      </section>
-
       <section class="tagline" aria-label="{{tagline.label}}" data-pill="restmusic">
         <div class="wrap"><p id="tagline">{{tagline.text}}</p></div>
       </section>
 
-      <section class="sec day-sec" id="day" aria-labelledby="h-day">
+      <section class="sec feats" id="features" aria-labelledby="h-feat" data-pill="rest">
         <div class="wrap">
-          <div class="sec-head center">
-            <h2 id="h-day" class="disp d-l">{{day.title}}</h2>
-            <p>{{day.lede}}</p>
+          <div class="sec-head">
+            <h2 id="h-feat" class="disp d-l">{{feat.title}}</h2>
+            <p>{{feat.lede}}</p>
           </div>
-          <div class="day" id="daysteps"></div>
+{{>features/pill}}
+{{>features/answer}}
+{{>features/mail}}
+{{>features/open}}
+{{>features/capture}}
+{{>features/play}}
+{{>features/run}}
+{{>features/index/all}}
         </div>
-        <div class="daynav"><div class="tabs" role="tablist" aria-label="{{day.tabs}}" id="daytabs"></div></div>
       </section>
 
       <section class="sec try" id="try" aria-labelledby="h-try" data-pill="rest">
@@ -133,27 +120,21 @@
         </div>
       </section>
 
-      <section class="sec feats" id="features" aria-labelledby="h-feat" data-pill="rest">
+      <section class="sec made" id="made" aria-labelledby="h-made" data-pill="switch">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="h-feat" class="disp d-l">{{feat.title}}</h2>
-            <p>{{feat.lede}}</p>
+            <h2 id="h-made" class="disp d-l">{{made.title}}</h2>
+            <p>{{made.lede}}</p>
           </div>
-        </div>
-        <div class="launch-edge"></div>
-        <div class="wrap">
-          <div class="launch">
-            <div class="lf">
-              <svg aria-hidden="true"><use href="#g-search" /></svg>
-              <label class="sr" for="fq">{{feat.searchLabel}}</label>
-              <input id="fq" type="search" placeholder="{{feat.searchHint}}" autocomplete="off" spellcheck="false" />
-              <span class="count" id="fcount" aria-live="polite"></span>
-            </div>
-            <ul class="ll" id="flist"></ul>
-            <p class="lempty" id="fempty" hidden></p>
-            <div class="lhint" aria-hidden="true"><span>{{feat.hint}}</span></div>
+          <div class="edge">
+            <div class="term"><h3>NixOS</h3><p>{{made.nixos}}</p><span class="tag">{{made.tagBase}}</span></div>
+            <div class="op" aria-hidden="true">+</div>
+            <div class="term"><h3>Hyprland</h3><p>{{made.hypr}}</p><span class="tag">{{made.tagComp}}</span></div>
+            <div class="op" aria-hidden="true">+</div>
+            <div class="term isla"><h3>Isla</h3><p>{{made.isla}}</p><span class="tag live">{{made.tagToday}}</span></div>
+            <div class="op" aria-hidden="true">=</div>
+            <div class="term os"><h3>islaOS</h3><p>{{made.os}}</p><span class="tag live">{{made.tagOut}}</span></div>
           </div>
-          <p class="more"><a href="{{base}}/docs/#features">{{feat.more}}</a></p>
         </div>
       </section>
 

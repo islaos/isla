@@ -57,9 +57,6 @@
 [dir='rtl'] .keys {
   direction: ltr;
 }
-[dir='rtl'] .step .keys {
-  justify-content: flex-end;
-}
 [dir='rtl'] .code-top > span {
   unicode-bidi: plaintext;
 }
@@ -86,4 +83,9 @@
   .policy h1:lang(ru) {
     font-size: 7.6vw;
   }
+}
+/* Feature screens and the windows drawn in them read left to right, as the shell does. */
+[dir='rtl'] .scr,
+[dir='rtl'] .kset {
+  direction: ltr;
 }

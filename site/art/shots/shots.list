@@ -1,0 +1,13 @@
+answer/banner notifications-banner--banner 880
+answer/chat apps-slack--channel 1240
+answer/meeting apps-calendar-meeting--waiting 660
+answer/agenda apps-calendar-app--agenda 1000
+open/files apps-files-browser--grid 1240
+open/launcher shell-launcher--suggestions 880
+play/spotify apps-spotify-now-playing--playing 880
+play/ytmusic apps-youtube-music-now-playing--lyrics 1240
+run/control settings-control-center--front 700
+run/panel shell-hub--full 700
+run/wallpaper settings-control-center--wallpaper 760
+run/lock session-lock--with-media 900
+run/settings settings-app--power 1240

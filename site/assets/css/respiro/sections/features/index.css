@@ -1,0 +1,31 @@
+/* Everything that has no picture: names and shortcuts by area, in newspaper columns. */
+.idx {
+  columns: 4 240px;
+  column-gap: 32px;
+}
+.idx-g {
+  break-inside: avoid;
+  padding-bottom: 32px;
+}
+.idx-g ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.idx-g li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+}
+.index .more {
+  margin: 0;
+}
+.index .more a {
+  color: var(--link);
+}

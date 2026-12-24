@@ -13,8 +13,8 @@
       .release .name {
         left: 0;
         right: 0;
-        top: 236px;
-        height: 170px;
+        --cap: 170px;
+        top: calc(236px - var(--cap) * 2 / 74);
         display: flex;
         justify-content: center;
       }

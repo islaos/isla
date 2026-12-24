@@ -26,6 +26,7 @@ LOGO = os.path.join(SITE, "assets", "img", "logo")
 CAP = 74.0
 TRACKING = -0.02
 GAP_OS = 0.04  # extra room between "isla" and "OS", in em
+OVERSHOOT = 2  # room for round letters, which pass the cap height and baseline
 
 
 def run(font_file, text, x, baseline, scale):
@@ -74,7 +75,7 @@ def main():
     for name, ink in (("assets/img/logo/islaos/wordmark-white.svg", "#ffffff"), ("art/src/wordmark-islaos-abyss.svg", "#031020")):
         write(
             name,
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 {w} 74" width="{w}" height="74" role="img" aria-label="islaOS">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {13 - OVERSHOOT} {w} {CAP + 2 * OVERSHOOT:g}" width="{w}" height="{CAP + 2 * OVERSHOOT:g}" role="img" aria-label="islaOS">'
             f'<path d="{bold}" fill="{ink}"/><path d="{regular}" fill="{ink}" fill-opacity="0.72"/></svg>\n',
         )
     mark = open(os.path.join(LOGO, "mark.svg")).read()

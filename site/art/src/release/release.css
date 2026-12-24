@@ -27,6 +27,11 @@
   display: block;
   height: 100%;
 }
+/* --cap is the wordmark's 74 unit cap height; its box adds 2 units of
+   overshoot above and below. */
+.release .name {
+  height: calc(var(--cap) * 78 / 74);
+}
 .release .ver {
   margin: 0;
   font-family: var(--heros);

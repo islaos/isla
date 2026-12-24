@@ -1,6 +1,7 @@
 # Keybinds by action name, shared by Isla's Home Manager module and islaOS's base binds: the actions read from a Lua bind table, the option type, name and key checks, and the Lua values handed back to it.
 { lib }:
 let
+  normal = import ./modifiers.nix { inherit lib; };
   # Every `bind("name", { "KEYS", ... }` line of `file`: { name = [ keys ]; }.
   actions =
     file:
@@ -37,7 +38,7 @@ let
         map (
           key:
           if valid key then
-            key
+            normal option name key
           else
             throw ''${option}.${name}: "${key}" is not a key combination; write it as "SUPER + SHIFT + A".''
         ) (list v);

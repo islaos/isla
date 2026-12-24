@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b>와 <b>YouTube Music</b>(베타): 라이브러리, 가사, Spotify Connect를 아일랜드 안에서. YouTube Music 안에서 Google로 로그인하는 기능은 아직 준비되지 않았습니다.",
   "ft.apps.calendar": "<b>캘린더</b>: Google 캘린더, 일정, 회의를 보고, 지금 시작하는 회의에는 키 하나로 참여합니다.",
   "ft.apps.mail": "<b>메일</b>: Gmail을 읽고, 분류하고, 답장합니다.",
-  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b>, <b>Telegram</b>: 채팅과 통화를 아일랜드 안에서.",
+  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b>, <b>Telegram</b>(베타): 채팅과 통화를 아일랜드 안에서.",
   "ft.apps.settings": "<b>설정</b>: 모든 설정을 하나의 앱에서.",
   "ft.apps": "앱",
   "ft.launcher.launcher": "<b>런처</b>: Super를 눌러 앱과 설정을 검색합니다.",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
-  "kb.tg": "Telegram.",
+  "kb.tg": "Telegram(베타).",
   "kb.notes": "스크래치패드, 일반 텍스트 메모 하나.",
   "kb.sys": "시스템: CPU, GPU, 메모리, 디스크, 네트워크.",
   "kb.ctrl": "제어 센터.",
@@ -190,7 +190,7 @@
   "fix.printH": "프린터",
   "fix.print": "Isla에는 프린터 설정 페이지가 없습니다. 드라이버 없는 프린터는 인쇄 대화상자에 나타나며, <code>http://localhost:631</code>에서 관리할 수 있습니다.",
   "fix.apiH": "앱이 로그인을 요구해요",
-  "fix.api": "WhatsApp, Slack, Discord, Telegram, Spotify, Google 캘린더, Gmail은 아일랜드 안에서 실행됩니다. 사용하는 서비스마다 처음에 내 계정을 요청합니다.",
+  "fix.api": "WhatsApp, Slack, Discord, Telegram(베타), Spotify, Google 캘린더, Gmail은 아일랜드 안에서 실행됩니다. 사용하는 서비스마다 처음에 내 계정을 요청합니다.",
   "con.h": "기여와 라이선스",
   "con.p1": "Isla는 오픈 소스이며, 코드, 이슈, 풀 리퀘스트는 <a href=\"{{url.repo}}\">GitHub</a>에 있습니다. 버그, 아이디어, 수정 모두 환영합니다.",
   "con.p2": "저장소를 체크아웃한 상태에서 <code>nix develop</code>은 pre-commit 훅을 설치하고, <code>nix run .#quality</code>는 프로젝트가 스스로 지키는 품질 검사를 실행합니다.",
@@ -206,5 +206,8 @@
   "cfg.own1": "어떤 앱을 둘지, 각 단축키가 무엇인지, 모든 설정의 값을 직접 정합니다. 앱은 Isla 설정에서도 끌 수 있습니다.",
   "cfg.hm": "Home Manager 사용 시:",
   "cfg.os": "설치된 islaOS에서는 <code>/etc/nixos/local.nix</code>에 작성하고 <code>alice</code>를 내 사용자 이름으로 바꿉니다.",
-  "cfg.names": "앱 이름: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>(베타), <code>files</code>, <code>calendar</code>, <code>mail</code>. 단축키 이름은 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>의 동작 이름입니다."
+  "cfg.names": "앱 이름: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>(베타), <code>spotify</code>, <code>ytmusic</code>(베타), <code>files</code>, <code>calendar</code>, <code>mail</code>. 단축키 이름은 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>의 동작 이름입니다.",
+  "opt.restyle": "Slack, WhatsApp, Discord, Telegram(베타), YouTube Music(베타)에 입히는 Isla 디자인. <code>false</code>면 제작사가 그린 그대로 보여줍니다.",
+  "cfg.origH": "원래 모습",
+  "cfg.orig": "새로 꾸민 서비스는 모두 제작사가 그린 그대로 쓸 수 있습니다. 알림과 읽지 않음 표시는 계속 작동합니다. 같은 스위치가 Isla 설정의 앱 항목에도 있습니다."
 }

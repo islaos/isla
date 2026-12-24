@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> und <b>YouTube Music</b> (Beta): deine Bibliothek, Songtexte und Spotify Connect, in der Insel. Die Anmeldung mit Google in YouTube Music ist noch nicht fertig.",
   "ft.apps.calendar": "<b>Kalender</b>: deine Google-Kalender, Termine und Meetings, mit einer Taste, um dem Meeting beizutreten, das gerade beginnt.",
   "ft.apps.mail": "<b>Mail</b>: dein Gmail, zum Lesen, Sortieren und Antworten.",
-  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> und <b>Telegram</b>: deine Chats und Anrufe in der Insel.",
+  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> und <b>Telegram</b> (Beta): deine Chats und Anrufe in der Insel.",
   "ft.apps.settings": "<b>Einstellungen</b>: alle Einstellungen in einer App.",
   "ft.apps": "Apps",
   "ft.launcher.launcher": "<b>Launcher</b>: tippe auf Super, um Apps und Einstellungen zu suchen.",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
-  "kb.tg": "Telegram.",
+  "kb.tg": "Telegram (Beta).",
   "kb.notes": "Notizblock, eine einfache Textnotiz.",
   "kb.sys": "System: CPU, GPU, Speicher, Laufwerke und Netzwerk.",
   "kb.ctrl": "Kontrollzentrum.",
@@ -190,7 +190,7 @@
   "fix.printH": "Drucker",
   "fix.print": "Isla hat keine Seite für Druckereinstellungen. Treiberlose Drucker erscheinen in Druckdialogen, und du kannst sie unter <code>http://localhost:631</code> verwalten.",
   "fix.apiH": "Eine App bittet dich um eine Anmeldung",
-  "fix.api": "WhatsApp, Slack, Discord, Telegram, Spotify, Google-Kalender und Gmail laufen in der Insel. Jeder Dienst, den du nutzt, fragt beim ersten Mal nach deinem eigenen Konto.",
+  "fix.api": "WhatsApp, Slack, Discord, Telegram (Beta), Spotify, Google-Kalender und Gmail laufen in der Insel. Jeder Dienst, den du nutzt, fragt beim ersten Mal nach deinem eigenen Konto.",
   "con.h": "Mitmachen und Lizenz",
   "con.p1": "Isla ist Open Source, und Code, Issues und Pull Requests liegen auf <a href=\"{{url.repo}}\">GitHub</a>. Bugs, Ideen und Fixes sind willkommen.",
   "con.p2": "In einem Checkout des Repositorys installiert <code>nix develop</code> den Pre-Commit-Hook, und <code>nix run .#quality</code> führt die Qualitätsprüfungen aus, an denen sich das Projekt misst.",
@@ -206,5 +206,8 @@
   "cfg.own1": "Du bestimmst, welche Apps es gibt, wie jedes Kürzel lautet und welchen Wert jede Einstellung hat. Apps lassen sich auch in Islas Einstellungen abschalten.",
   "cfg.hm": "Mit Home Manager:",
   "cfg.os": "Auf einem installierten islaOS in <code>/etc/nixos/local.nix</code>, mit deinem Benutzernamen statt <code>alice</code>:",
-  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
+  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (Beta), <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
+  "opt.restyle": "Islas Design auf Slack, WhatsApp, Discord, Telegram (Beta) und YouTube Music (Beta). <code>false</code> zeigt den Dienst so, wie sein Anbieter ihn zeichnet.",
+  "cfg.origH": "Original-Aussehen",
+  "cfg.orig": "Jeden eingekleideten Dienst kannst du so nutzen, wie sein Anbieter ihn zeichnet. Benachrichtigungen und Ungelesenes funktionieren weiter. Denselben Schalter gibt es in Islas Einstellungen unter Apps."
 }

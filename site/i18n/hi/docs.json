@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> और <b>YouTube Music</b> (बीटा): आपकी लाइब्रेरी, लिरिक्स और Spotify Connect, आइलैंड के अंदर। YouTube Music के अंदर Google से साइन-इन अभी तैयार नहीं है।",
   "ft.apps.calendar": "<b>कैलेंडर</b>: आपके Google कैलेंडर, इवेंट और मीटिंग, अभी शुरू हो रही मीटिंग में जुड़ने की एक कुंजी के साथ।",
   "ft.apps.mail": "<b>मेल</b>: आपका Gmail, पढ़ने, छाँटने और जवाब देने के लिए।",
-  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> और <b>Telegram</b>: आपकी चैट और कॉल आइलैंड के अंदर।",
+  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> और <b>Telegram</b> (बीटा): आपकी चैट और कॉल आइलैंड के अंदर।",
   "ft.apps.settings": "<b>सेटिंग</b>: हर सेटिंग एक ऐप में।",
   "ft.apps": "ऐप",
   "ft.launcher.launcher": "<b>लॉन्चर</b>: ऐप और सेटिंग खोजने के लिए Super टैप करें।",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp।",
   "kb.slack": "Slack।",
   "kb.discord": "Discord।",
-  "kb.tg": "Telegram।",
+  "kb.tg": "Telegram (बीटा)।",
   "kb.notes": "Scratchpad, एक सादा टेक्स्ट नोट।",
   "kb.sys": "सिस्टम: CPU, GPU, मेमोरी, डिस्क और नेटवर्क।",
   "kb.ctrl": "कंट्रोल सेंटर।",
@@ -190,7 +190,7 @@
   "fix.printH": "प्रिंटर",
   "fix.print": "Isla में प्रिंटर सेटिंग का पेज नहीं है। ड्राइवर के बिना चलने वाले प्रिंटर प्रिंट डायलॉग में दिखते हैं, और आप उन्हें <code>http://localhost:631</code> पर मैनेज कर सकते हैं।",
   "fix.apiH": "कोई ऐप साइन इन करने को कहता है",
-  "fix.api": "WhatsApp, Slack, Discord, Telegram, Spotify, Google कैलेंडर और Gmail आइलैंड के अंदर चलते हैं। जो भी आप चलाते हैं, वह पहली बार आपका अपना खाता माँगता है।",
+  "fix.api": "WhatsApp, Slack, Discord, Telegram (बीटा), Spotify, Google कैलेंडर और Gmail आइलैंड के अंदर चलते हैं। जो भी आप चलाते हैं, वह पहली बार आपका अपना खाता माँगता है।",
   "con.h": "योगदान और लाइसेंस",
   "con.p1": "Isla ओपन सोर्स है, और कोड, इश्यू और पुल रिक्वेस्ट <a href=\"{{url.repo}}\">GitHub</a> पर हैं। बग, आइडिया और फ़िक्स का स्वागत है।",
   "con.p2": "रिपॉज़िटरी के चेकआउट से <code>nix develop</code> प्री-कमिट हुक इंस्टॉल करता है, और <code>nix run .#quality</code> वे क्वालिटी जाँचें चलाता है जिन पर प्रोजेक्ट खुद खरा उतरना चाहता है।",
@@ -206,5 +206,8 @@
   "cfg.own1": "कौन से ऐप रहें, हर शॉर्टकट क्या हो और किसी भी सेटिंग का मान क्या हो, यह आप तय करते हैं। ऐप Isla की Settings से भी बंद किए जा सकते हैं।",
   "cfg.hm": "Home Manager के साथ:",
   "cfg.os": "इंस्टॉल किए गए islaOS पर, <code>/etc/nixos/local.nix</code> में, <code>alice</code> की जगह अपना उपयोगकर्ता नाम लिखें:",
-  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> में दिए क्रिया-नाम हैं।"
+  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (बीटा), <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> में दिए क्रिया-नाम हैं।",
+  "opt.restyle": "Slack, WhatsApp, Discord, Telegram (बीटा) और YouTube Music (बीटा) पर Isla का डिज़ाइन। <code>false</code> सेवा को उसके निर्माता के बनाए रूप में दिखाता है।",
+  "cfg.origH": "मूल रूप",
+  "cfg.orig": "नए रूप वाली कोई भी सेवा उसके निर्माता के बनाए रूप में चल सकती है। सूचनाएँ और अनपढ़े संदेश चलते रहते हैं। यही स्विच Isla की सेटिंग्स में ऐप के नीचे है।"
 }

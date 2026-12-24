@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b>と<b>YouTube Music</b>（ベータ版）: ライブラリ、歌詞、Spotify Connectをアイランドの中で。YouTube Music内でのGoogleログインはまだ使えません。",
   "ft.apps.calendar": "<b>カレンダー</b>: Googleカレンダー、予定、会議。今始まる会議にはキー1つで参加できます。",
   "ft.apps.mail": "<b>メール</b>: Gmailの閲覧、仕分け、返信。",
-  "ft.apps.chat": "<b>WhatsApp</b>、<b>Slack</b>、<b>Discord</b>、<b>Telegram</b>: チャットと通話をアイランドの中で。",
+  "ft.apps.chat": "<b>WhatsApp</b>、<b>Slack</b>、<b>Discord</b>、<b>Telegram</b>（ベータ版）: チャットと通話をアイランドの中で。",
   "ft.apps.settings": "<b>設定</b>: すべての設定を1つのアプリに。",
   "ft.apps": "アプリ",
   "ft.launcher.launcher": "<b>ランチャー</b>: Superを軽く押して、アプリや設定を検索。",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp。",
   "kb.slack": "Slack。",
   "kb.discord": "Discord。",
-  "kb.tg": "Telegram。",
+  "kb.tg": "Telegram（ベータ版）。",
   "kb.notes": "スクラッチパッド。プレーンテキストのメモ1枚です。",
   "kb.sys": "システム: CPU、GPU、メモリ、ディスク、ネットワーク。",
   "kb.ctrl": "コントロールセンター。",
@@ -190,7 +190,7 @@
   "fix.printH": "プリンター",
   "fix.print": "Islaにはプリンター設定ページがありません。ドライバー不要のプリンターは印刷ダイアログに表示され、<code>http://localhost:631</code>で管理できます。",
   "fix.apiH": "アプリがサインインを求めてくる",
-  "fix.api": "WhatsApp、Slack、Discord、Telegram、Spotify、Googleカレンダー、Gmailはアイランド内で動きます。使うものはそれぞれ、初回に自分のアカウントを求めます。",
+  "fix.api": "WhatsApp、Slack、Discord、Telegram（ベータ版）、Spotify、Googleカレンダー、Gmailはアイランド内で動きます。使うものはそれぞれ、初回に自分のアカウントを求めます。",
   "con.h": "コントリビューションとライセンス",
   "con.p1": "Islaはオープンソースで、コード、issue、プルリクエストは<a href=\"{{url.repo}}\">GitHub</a>にあります。バグ報告、アイデア、修正を歓迎します。",
   "con.p2": "リポジトリのチェックアウトで<code>nix develop</code>を実行するとpre-commitフックがインストールされ、<code>nix run .#quality</code>を実行すると、プロジェクト自身が守っている品質チェックが走ります。",
@@ -206,5 +206,8 @@
   "cfg.own1": "どのアプリを置くか、各ショートカット、あらゆる設定の値を自分で決められます。アプリはIslaの「設定」からもオフにできます。",
   "cfg.hm": "Home Managerの場合:",
   "cfg.os": "インストール済みのislaOSでは <code>/etc/nixos/local.nix</code> に書きます。<code>alice</code> は自分のユーザー名に置き換えてください。",
-  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（ベータ版）、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> の操作名です。"
+  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>（ベータ版）、<code>spotify</code>、<code>ytmusic</code>（ベータ版）、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> の操作名です。",
+  "opt.restyle": "Slack、WhatsApp、Discord、Telegram（ベータ版）、YouTube Music（ベータ版）に適用するIslaのデザイン。<code>false</code>にすると提供元のままの見た目になります。",
+  "cfg.origH": "本来の見た目",
+  "cfg.orig": "デザインを変えたサービスは、どれも提供元のままの見た目で使えます。通知と未読はそのまま動きます。同じ切り替えはIslaの設定の「アプリ」にもあります。"
 }

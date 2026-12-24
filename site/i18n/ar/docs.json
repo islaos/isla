@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> و<b>YouTube Music</b> (تجريبي): مكتبتك وكلمات الأغاني وSpotify Connect، داخل الجزيرة. تسجيل الدخول بحساب Google داخل YouTube Music ليس جاهزًا بعد.",
   "ft.apps.calendar": "<b>التقويم</b>: تقاويم Google وأحداثك واجتماعاتك، مع مفتاح للانضمام إلى الاجتماع الذي يبدأ الآن.",
   "ft.apps.mail": "<b>البريد</b>: بريد Gmail للقراءة والفرز والرد.",
-  "ft.apps.chat": "<b>WhatsApp</b> و<b>Slack</b> و<b>Discord</b> و<b>Telegram</b>: محادثاتك ومكالماتك داخل الجزيرة.",
+  "ft.apps.chat": "<b>WhatsApp</b> و<b>Slack</b> و<b>Discord</b> و<b>Telegram</b> (تجريبي): محادثاتك ومكالماتك داخل الجزيرة.",
   "ft.apps.settings": "<b>الإعدادات</b>: كل إعداد في تطبيق واحد.",
   "ft.apps": "التطبيقات",
   "ft.launcher.launcher": "<b>المشغّل</b>: انقر على Super للبحث في التطبيقات والإعدادات.",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
-  "kb.tg": "Telegram.",
+  "kb.tg": "Telegram (تجريبي).",
   "kb.notes": "المفكرة، ملاحظة واحدة بنص عادي.",
   "kb.sys": "النظام: المعالج وبطاقة الرسوميات والذاكرة والأقراص والشبكة.",
   "kb.ctrl": "مركز التحكم.",
@@ -190,7 +190,7 @@
   "fix.printH": "الطابعات",
   "fix.print": "ليس في Isla صفحة إعدادات للطابعات. تظهر الطابعات التي لا تحتاج تعريفات في نوافذ الطباعة، ويمكنك إدارتها من <code>http://localhost:631</code>.",
   "fix.apiH": "تطبيق يطلب منك تسجيل الدخول",
-  "fix.api": "يعمل WhatsApp وSlack وDiscord وTelegram وSpotify وتقاويم Google وGmail داخل الجزيرة. كل ما تستخدمه منها يطلب حسابك أنت في المرة الأولى.",
+  "fix.api": "يعمل WhatsApp وSlack وDiscord وTelegram (تجريبي) وSpotify وتقاويم Google وGmail داخل الجزيرة. كل ما تستخدمه منها يطلب حسابك أنت في المرة الأولى.",
   "con.h": "المساهمة والرخصة",
   "con.p1": "Isla مفتوحة المصدر، والشيفرة والمشكلات وطلبات الدمج كلها على <a href=\"{{url.repo}}\">GitHub</a>. نرحب بالأخطاء والأفكار والإصلاحات.",
   "con.p2": "من نسخة مستنسخة من المستودع، يثبّت <code>nix develop</code> خطاف pre-commit، ويشغّل <code>nix run .#quality</code> فحوص الجودة التي يلتزم بها المشروع.",
@@ -206,5 +206,8 @@
   "cfg.own1": "أنت تختار التطبيقات الموجودة وكل اختصار وقيمة أي إعداد. يمكن أيضًا إيقاف التطبيقات من إعدادات Isla.",
   "cfg.hm": "مع Home Manager:",
   "cfg.os": "على islaOS مثبّت، في <code>/etc/nixos/local.nix</code>، مع وضع اسم المستخدم لديك مكان <code>alice</code>:",
-  "cfg.names": "أسماء التطبيقات: <code>slack</code> و<code>whatsapp</code> و<code>discord</code> و<code>telegram</code> و<code>spotify</code> و<code>ytmusic</code> (تجريبي) و<code>files</code> و<code>calendar</code> و<code>mail</code>. أسماء الاختصارات هي أسماء الإجراءات في <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
+  "cfg.names": "أسماء التطبيقات: <code>slack</code> و<code>whatsapp</code> و<code>discord</code> و<code>telegram</code> (تجريبي) و<code>spotify</code> و<code>ytmusic</code> (تجريبي) و<code>files</code> و<code>calendar</code> و<code>mail</code>. أسماء الاختصارات هي أسماء الإجراءات في <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
+  "opt.restyle": "تصميم Isla على Slack وWhatsApp وDiscord وTelegram (تجريبي) وYouTube Music (تجريبي). القيمة <code>false</code> تعرض الخدمة كما رسمها صانعها.",
+  "cfg.origH": "الشكل الأصلي",
+  "cfg.orig": "أي خدمة معاد تصميمها يمكن استخدامها كما رسمها صانعها. تظل الإشعارات وغير المقروء تعمل. المفتاح نفسه في إعدادات Isla تحت التطبيقات."
 }

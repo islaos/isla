@@ -9,7 +9,7 @@ const vm = require('vm');
 const [registryFile, sourceFile, outFile] = process.argv.slice(2);
 const MARKER = '<!-- features -->';
 // Features the site presents as beta; the registry does not say it.
-const BETA = new Set(['ytmusic']);
+const BETA = new Set(['telegram', 'ytmusic']);
 
 const fail = (why) => {
   console.error(`llms.js: ${why}`);

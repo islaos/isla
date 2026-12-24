@@ -38,6 +38,12 @@
 @import './respiro/sections/install/code.css';
 @import './respiro/sections/outro.css';
 @import './respiro/sections/privacy.css';
+@import './respiro/sections/pages/head.css';
+@import './respiro/sections/pages/apps.css';
+@import './respiro/sections/pages/hang.css';
+@import './respiro/sections/pages/original.css';
+@import './respiro/sections/pages/releases.css';
+@import './respiro/sections/pages/notes.css';
 @import './respiro/chrome/lang.css';
 @import './respiro/chrome/cta.css';
 @import './respiro/chrome/nav.css';

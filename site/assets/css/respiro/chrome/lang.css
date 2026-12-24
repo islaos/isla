@@ -70,7 +70,11 @@
   .top:not(.fit) nav a.ln.keep {
     display: inline;
   }
-  .hide-sm {
-    display: none;
+  /* The More button is not at the edge on phones, so its menu hangs from the nav's end. */
+  .top nav {
+    position: relative;
+  }
+  .top nav .more-nav {
+    position: static;
   }
 }

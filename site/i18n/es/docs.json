@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> y <b>YouTube Music</b> (beta): tu biblioteca, letras y Spotify Connect, dentro de la isla. Iniciar sesión con Google dentro de YouTube Music aún no está listo.",
   "ft.apps.calendar": "<b>Calendario</b>: tus calendarios de Google, eventos y reuniones, con una tecla para unirte a la reunión que empieza ahora.",
   "ft.apps.mail": "<b>Correo</b>: tu Gmail, para leer, clasificar y responder.",
-  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> y <b>Telegram</b>: tus chats y llamadas dentro de la isla.",
+  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> y <b>Telegram</b> (beta): tus chats y llamadas dentro de la isla.",
   "ft.apps.settings": "<b>Ajustes</b>: todos los ajustes en una sola app.",
   "ft.apps": "Apps",
   "ft.launcher.launcher": "<b>Lanzador</b>: toca Super para buscar apps y ajustes.",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
-  "kb.tg": "Telegram.",
+  "kb.tg": "Telegram (beta).",
   "kb.notes": "Bloc de notas, una nota de texto plano.",
   "kb.sys": "Sistema: CPU, GPU, memoria, discos y red.",
   "kb.ctrl": "Centro de control.",
@@ -190,7 +190,7 @@
   "fix.printH": "Impresoras",
   "fix.print": "Isla no tiene una página de ajustes de impresoras. Las impresoras sin controladores aparecen en los diálogos de impresión, y puedes administrarlas en <code>http://localhost:631</code>.",
   "fix.apiH": "Una app te pide iniciar sesión",
-  "fix.api": "WhatsApp, Slack, Discord, Telegram, Spotify, los calendarios de Google y Gmail se ejecutan dentro de la isla. Cada uno que uses pide tu propia cuenta la primera vez.",
+  "fix.api": "WhatsApp, Slack, Discord, Telegram (beta), Spotify, los calendarios de Google y Gmail se ejecutan dentro de la isla. Cada uno que uses pide tu propia cuenta la primera vez.",
   "con.h": "Contribuir y licencia",
   "con.p1": "Isla es de código abierto, y el código, las incidencias y los pull requests están en <a href=\"{{url.repo}}\">GitHub</a>. Los errores, ideas y correcciones son bienvenidos.",
   "con.p2": "Desde una copia del repositorio, <code>nix develop</code> instala el hook de pre-commit, y <code>nix run .#quality</code> ejecuta las comprobaciones de calidad que el proyecto se exige.",
@@ -206,5 +206,8 @@
   "cfg.own1": "Tú eliges qué apps existen, cuál es cada atajo y el valor de cualquier ajuste. Las apps también se pueden desactivar en los Ajustes de Isla.",
   "cfg.hm": "Con Home Manager:",
   "cfg.os": "En un islaOS instalado, en <code>/etc/nixos/local.nix</code>, con tu nombre de usuario en lugar de <code>alice</code>:",
-  "cfg.names": "Nombres de las apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> y <code>mail</code>. Los nombres de los atajos son los de las acciones en <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
+  "cfg.names": "Nombres de las apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (beta), <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> y <code>mail</code>. Los nombres de los atajos son los de las acciones en <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
+  "opt.restyle": "El diseño de Isla en Slack, WhatsApp, Discord, Telegram (beta) y YouTube Music (beta). <code>false</code> muestra el servicio como lo dibuja su creador.",
+  "cfg.origH": "Aspecto original",
+  "cfg.orig": "Cualquier servicio rediseñado se puede usar tal como lo dibuja su creador. Las notificaciones y los no leídos siguen funcionando. El mismo ajuste está en los Ajustes de Isla, en Apps."
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bundles and renders the site (landing, docs, privacy, 11 languages) into dist/, one css and one js file per area.
+# Bundles and renders the site (landing, docs, privacy, apps, releases; 11 languages) into dist/, one css and one js file per area.
 #
 #   ./build.sh [out-dir]    (default: dist/ next to this script)
 #
@@ -8,8 +8,8 @@
 #   order and copies the fonts they point to, rebasing their url()s.
 # - assets/js/<area>.js: the area's classic scripts joined in the order of
 #   their script tags in index.html.
-# - the pages: the templates (index, docs, privacy) rendered per language
-#   from i18n/ by lib/render.js, each area's script tags folded into one tag,
+# - the pages: the templates (index, docs, privacy, pages/apps, pages/releases) rendered per language
+#   from i18n/ (and pages/releases.json) by lib/render.js, each area's script tags folded into one tag,
 #   plus sitemap.xml and robots.txt.
 # - assets/js/theme.js as it is: every page loads it blocking in <head> to set
 #   the theme before the first paint, so it is not an area.
@@ -101,6 +101,9 @@ copy_assets() {
   cp --no-preserve=mode "$here/assets/favicon/favicon.ico" "$out/"
   cp --no-preserve=mode "$here/assets/js/theme.js" "$out/assets/js/"
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
+  # The release headers GitHub release notes link to.
+  mkdir -p "$out/art/release"
+  cp --no-preserve=mode "$here"/art/release/*.png "$out/art/release/"
 }
 
 # Cloudflare's static assets read dist/_headers: a strict CSP (the demo's

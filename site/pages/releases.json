@@ -1,0 +1,17 @@
+{
+  "releases": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12",
+      "status": "soon",
+      "title": "rel.first",
+      "arch": "x86_64",
+      "sizeGiB": 2.8,
+      "parts": 2,
+      "art": "release-1600x900.png",
+      "highlights": ["hl.island", "hl.apps", "hl.installer", "hl.firmware", "hl.screens", "hl.plugins", "hl.nix", "hl.original", "hl.cache"],
+      "limits": ["lim.vm", "lim.secureboot", "lim.nvidia", "lim.english", "lim.i18n"]
+    }
+  ],
+  "coming": [{ "title": "coming.arch", "text": "coming.archText" }]
+}

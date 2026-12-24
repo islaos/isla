@@ -19,5 +19,7 @@
   "ui.sponsor": "Sponsor",
   "ui.privacy": "Privacy",
   "ui.llmsTitle": "What Isla is, for AI agents",
-  "ui.top": "Back to top"
+  "ui.top": "Back to top",
+  "ui.apps": "Apps",
+  "ui.beta": "Beta"
 }

@@ -19,5 +19,7 @@
   "ui.sponsor": "후원",
   "ui.privacy": "개인정보 처리방침",
   "ui.llmsTitle": "AI 에이전트를 위한 Isla 소개",
-  "ui.top": "맨 위로"
+  "ui.top": "맨 위로",
+  "ui.apps": "앱",
+  "ui.beta": "베타"
 }

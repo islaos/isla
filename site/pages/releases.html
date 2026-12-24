@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{htmlLang}}" dir="{{dir}}" data-theme="light">
+  <head>
+    {{>head}}
+    <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/copy.js" defer></script>
+    <script src="/assets/js/core/lang.js" defer></script>
+    <script src="/assets/js/core/nav.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{{ui.skip}}</a>
+
+    {{>sprite}}
+
+    {{>header}}
+
+    <main id="main" class="pg">
+      <header class="wrap pg-head">
+        <h1 class="disp d-xl">{{rel.h}}</h1>
+        <p class="lede">{{rel.intro}}</p>
+      </header>
+
+      <div class="wrap">
+{{releases.list}}
+      </div>
+
+      <section class="sec" id="coming" aria-labelledby="h-coming">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-coming" class="disp d-l">{{coming.h}}</h2>
+          </div>
+          <div class="coming">
+{{releases.coming}}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {{>footer}}
+    {{i18nData}}
+  </body>
+</html>

@@ -1,0 +1,71 @@
+/* The releases page: each release is its art, then the version and facts beside the notes. */
+.rel {
+  margin-top: 56px;
+}
+.rel + .rel {
+  padding-top: 56px;
+  border-top: 1px solid var(--line2);
+}
+.rel-art {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.rel-body {
+  display: grid;
+  gap: 40px;
+  margin-top: 32px;
+}
+@media (min-width: 900px) {
+  .rel-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: 64px;
+  }
+  .rel-side {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+}
+.rel-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.rel-ver {
+  font-size: clamp(72px, 10vw, 128px);
+  font-variant-numeric: tabular-nums;
+}
+.rel-name {
+  font-size: 20px;
+  line-height: 28px;
+}
+.rel-facts {
+  align-self: stretch;
+  margin: 8px 0;
+}
+.rel-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.rel-facts dt {
+  color: var(--dim);
+}
+.rel-facts dd {
+  margin: 0;
+  text-align: end;
+}
+.rel-soon {
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--soon-ring);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 22px;
+}

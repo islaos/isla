@@ -3,8 +3,8 @@
 The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
 Quickshell desktop, as one system. The project is below 1.0; its images
 are on GitHub Releases. The repo is MIT and will be public; the pages already link to
-GitHub: the repo, the releases and the sponsor page. The site has three pages (the landing page,
-`/docs/` and `/privacy/`), each in 11 languages (see Languages). Static
+GitHub: the repo, the releases and the sponsor page. The site has five pages (the landing page,
+`/apps/`, `/releases/`, `/docs/` and `/privacy/`), each in 11 languages (see Languages). Static
 files: the repo keeps them split into small sources, and `build.sh`
 bundles and renders them into `dist/` for deploy. The "Try it" frame embeds
 our own design site. The privacy policy links to the policies of the
@@ -17,7 +17,17 @@ repo root.
 
 All paths below are relative to `site/`.
 
-- `index.html`, `docs.html`, `privacy.html`: the page templates. Text is
+- `pages/apps.html`: every app and feature, the beta ones and the original look. Its
+  full feature list is built from the shell's registry (`lib/features.js`,
+  with the site string of each id in `lib/feature-strings.js`; a feature
+  without one shows its English name).
+- `pages/releases.html` and `pages/releases.json`: the versions page. A release is one
+  entry of `pages/releases.json` (`version`, `date` as `YYYY-MM`, `status`, `title`,
+  `arch`, `sizeGiB`, `parts`, `art` in `art/release/`, and `highlights` and
+  `limits` as string keys of `i18n/<lang>/releases.json`); `lib/releases.js`
+  renders it. `status` is `soon` (no download button) or `published` (links
+  `releases/tag/v<version>` on GitHub).
+- `index.html`, `docs.html`, `privacy.html`: page templates. Text is
   `{{key}}` and shared pieces are `{{>partial}}` (see Languages). `index.html`
   is the landing ("Respiro"): a painted horizon behind the hero, the live
   pill fixed at the top edge, the tagline, the features (see Features), a
@@ -95,7 +105,7 @@ attributes only.
 Eleven languages, listed in `i18n/langs.json`: English (the default, served
 at `/`), zh-cn, hi, es, fr, ar (right to left), pt-br, ru, ja, de and ko
 (each under `/<code>/`, for example `/ja/docs/`). Strings live in
-`i18n/<code>/{common,landing,docs,privacy,app}.json`, flat key to string;
+`i18n/<code>/{common,landing,docs,privacy,apps,releases,app}.json`, flat key to string;
 English is the source. `lib/strings.js` fails the build when a language lacks
 a file or key, has one more, changes a `{placeholder}` or an HTML tag of a
 string, or contains an en or em dash. `lib/render.js` fills each template per
@@ -191,6 +201,13 @@ are in it; `nix flake check` builds it too. To preview the deployed page:
 ```
 
 ## Claims to keep true
+
+Telegram and YouTube Music are beta wherever the site names them as features
+(`lib/features.js` and `llms/llms.js` tag them too). `modules.isla.apps.<name>.restyle`
+(the original look) is claimed on the landing page, `/apps/`, `/docs/` and
+llms.txt. `/releases/` states what each image supports: keep its highlights and
+limits true to the file that is published. Arch Linux is shown as coming, with
+no date.
 
 The apps and engine sections state facts of the shell: the four web apps
 shown and their addresses (`shell/apps/`; YouTube Music is only named as

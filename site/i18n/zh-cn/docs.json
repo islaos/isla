@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> 和 <b>YouTube Music</b>（测试版）：你的曲库、歌词和 Spotify Connect，都在岛里。在 YouTube Music 内用 Google 账号登录尚未就绪。",
   "ft.apps.calendar": "<b>日历</b>：你的 Google 日历、事件和会议，一键加入正在开始的会议。",
   "ft.apps.mail": "<b>邮件</b>：你的 Gmail，可以阅读、分拣和回复。",
-  "ft.apps.chat": "<b>WhatsApp</b>、<b>Slack</b>、<b>Discord</b> 和 <b>Telegram</b>：你的聊天和通话，都在岛里。",
+  "ft.apps.chat": "<b>WhatsApp</b>、<b>Slack</b>、<b>Discord</b> 和 <b>Telegram</b>（测试版）：你的聊天和通话，都在岛里。",
   "ft.apps.settings": "<b>设置</b>：所有设置集中在一个应用里。",
   "ft.apps": "应用",
   "ft.launcher.launcher": "<b>启动器</b>：轻按 Super 搜索应用和设置。",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp。",
   "kb.slack": "Slack。",
   "kb.discord": "Discord。",
-  "kb.tg": "Telegram。",
+  "kb.tg": "Telegram（测试版）。",
   "kb.notes": "便签板，一份纯文本笔记。",
   "kb.sys": "系统：CPU、GPU、内存、磁盘和网络。",
   "kb.ctrl": "控制中心。",
@@ -190,7 +190,7 @@
   "fix.printH": "打印机",
   "fix.print": "Isla 没有打印机设置页面。免驱动打印机会出现在打印对话框中，你也可以在 <code>http://localhost:631</code> 管理它们。",
   "fix.apiH": "应用要求你登录",
-  "fix.api": "WhatsApp、Slack、Discord、Telegram、Spotify、Google 日历和 Gmail 都在岛里运行。你用到的每一个，第一次都会要求登录你自己的账号。",
+  "fix.api": "WhatsApp、Slack、Discord、Telegram（测试版）、Spotify、Google 日历和 Gmail 都在岛里运行。你用到的每一个，第一次都会要求登录你自己的账号。",
   "con.h": "参与贡献与许可证",
   "con.p1": "Isla 是开源的，代码、议题和拉取请求都在 <a href=\"{{url.repo}}\">GitHub</a> 上。欢迎提交 bug、想法和修复。",
   "con.p2": "在仓库的检出目录中，<code>nix develop</code> 会安装 pre-commit 钩子，<code>nix run .#quality</code> 会运行项目对自己要求的质量检查。",
@@ -206,5 +206,8 @@
   "cfg.own1": "哪些应用存在、每个快捷键是什么、任意设置的值是多少，都由你决定。应用也可以在 Isla 的设置里关闭。",
   "cfg.hm": "使用 Home Manager：",
   "cfg.os": "在已安装的 islaOS 上，写在 <code>/etc/nixos/local.nix</code> 里，把 <code>alice</code> 换成你的用户名：",
-  "cfg.names": "应用名称：<code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（测试版）、<code>files</code>、<code>calendar</code> 和 <code>mail</code>。快捷键名称即 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> 中的动作名称。"
+  "cfg.names": "应用名称：<code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>（测试版）、<code>spotify</code>、<code>ytmusic</code>（测试版）、<code>files</code>、<code>calendar</code> 和 <code>mail</code>。快捷键名称即 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> 中的动作名称。",
+  "opt.restyle": "Slack、WhatsApp、Discord、Telegram（测试版） 和 YouTube Music（测试版）上的 Isla 设计。设为 <code>false</code> 则显示服务商原本的样子。",
+  "cfg.origH": "原版外观",
+  "cfg.orig": "任何换过外观的服务都可以按服务商原本的样子使用。通知和未读照常工作。同样的开关在 Isla 设置的“应用”中。"
 }

@@ -19,5 +19,7 @@
   "ui.sponsor": "Unterstützen",
   "ui.privacy": "Datenschutz",
   "ui.llmsTitle": "Was Isla ist, für KI-Agenten",
-  "ui.top": "Nach oben"
+  "ui.top": "Nach oben",
+  "ui.apps": "Apps",
+  "ui.beta": "Beta"
 }

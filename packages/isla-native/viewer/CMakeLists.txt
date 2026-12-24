@@ -40,7 +40,7 @@ install(FILES
     DESTINATION "${QML_INSTALL_DIR}/Isla/Viewer"
 )
 
-# ISLA_VIEWER_TESTS: flake.nix's isla-native-viewer check turns it on;
+# ISLA_VIEWER_TESTS: flake.nix's isla-native check turns it on;
 # the package's own build builds no test.
 option(ISLA_VIEWER_TESTS "Build Isla.Viewer's tests" OFF)
 if(BUILD_TESTING AND ISLA_VIEWER_TESTS)

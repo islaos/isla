@@ -84,8 +84,9 @@ jobs:
           path: ${{ runner.temp }}/nix-cache
           key: nix-check-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+  # Beside check, not after it: waiting added this job's whole time to every
+  # pull request, and ci-ok needs both anyway.
   e2e:
-    needs: check
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
     timeout-minutes: 110
     steps:

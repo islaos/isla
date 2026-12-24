@@ -154,7 +154,7 @@ see:
 - text that reaches QML from a helper process.
 
 Look at the screenshots too.
-`checks.x86_64-linux.isla-native-i18n` tests the module and the locale
+`checks.x86_64-linux.isla-native` tests the module and the locale
 fallback, and `ui-check` switches the language in a running shell and back.
 
 ## Strings left

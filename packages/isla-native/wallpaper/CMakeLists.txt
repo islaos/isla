@@ -79,7 +79,7 @@ install(FILES
     DESTINATION "${QML_INSTALL_DIR}/Isla/Wallpaper"
 )
 
-# ISLA_WALLPAPER_TESTS: flake.nix's isla-native-wallpaper check turns it
+# ISLA_WALLPAPER_TESTS: flake.nix's isla-native check turns it
 # on; the package's own build builds no test.
 option(ISLA_WALLPAPER_TESTS "Build Isla.Wallpaper's tests" OFF)
 if(BUILD_TESTING AND ISLA_WALLPAPER_TESTS)

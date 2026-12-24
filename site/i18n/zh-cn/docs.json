@@ -206,5 +206,5 @@
   "cfg.own1": "哪些应用存在、每个快捷键是什么、任意设置的值是多少，都由你决定。应用也可以在 Isla 的设置里关闭。",
   "cfg.hm": "使用 Home Manager：",
   "cfg.os": "在已安装的 islaOS 上，写在 <code>/etc/nixos/local.nix</code> 里，把 <code>alice</code> 换成你的用户名：",
-  "cfg.names": "应用名称：<code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（测试版）、<code>files</code>、<code>calendar</code> 和 <code>mail</code>。快捷键名称即 <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> 中的动作名称。"
+  "cfg.names": "应用名称：<code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（测试版）、<code>files</code>、<code>calendar</code> 和 <code>mail</code>。快捷键名称即 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> 中的动作名称。"
 }

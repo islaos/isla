@@ -206,5 +206,5 @@
   "cfg.own1": "Du bestimmst, welche Apps es gibt, wie jedes Kürzel lautet und welchen Wert jede Einstellung hat. Apps lassen sich auch in Islas Einstellungen abschalten.",
   "cfg.hm": "Mit Home Manager:",
   "cfg.os": "Auf einem installierten islaOS in <code>/etc/nixos/local.nix</code>, mit deinem Benutzernamen statt <code>alice</code>:",
-  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
 }

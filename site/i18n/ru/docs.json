@@ -206,5 +206,5 @@
   "cfg.own1": "Вы решаете, какие приложения есть, какое у каждого действия сочетание и какое значение у любой настройки. Приложения можно отключить и в Настройках Isla.",
   "cfg.hm": "Через Home Manager:",
   "cfg.os": "В установленном islaOS, в <code>/etc/nixos/local.nix</code>, с вашим именем пользователя вместо <code>alice</code>:",
-  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
 }

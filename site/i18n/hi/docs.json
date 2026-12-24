@@ -206,5 +206,5 @@
   "cfg.own1": "कौन से ऐप रहें, हर शॉर्टकट क्या हो और किसी भी सेटिंग का मान क्या हो, यह आप तय करते हैं। ऐप Isla की Settings से भी बंद किए जा सकते हैं।",
   "cfg.hm": "Home Manager के साथ:",
   "cfg.os": "इंस्टॉल किए गए islaOS पर, <code>/etc/nixos/local.nix</code> में, <code>alice</code> की जगह अपना उपयोगकर्ता नाम लिखें:",
-  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> में दिए क्रिया-नाम हैं।"
+  "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> में दिए क्रिया-नाम हैं।"
 }

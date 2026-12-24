@@ -206,5 +206,5 @@
   "cfg.own1": "Você escolhe quais apps existem, qual é cada atalho e o valor de qualquer configuração. Os apps também podem ser desligados nos Ajustes do Isla.",
   "cfg.hm": "Com o Home Manager:",
   "cfg.os": "Num islaOS instalado, em <code>/etc/nixos/local.nix</code>, com o seu nome de usuário no lugar de <code>alice</code>:",
-  "cfg.names": "Nomes dos apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> e <code>mail</code>. Os nomes dos atalhos são os das ações em <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "Nomes dos apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> e <code>mail</code>. Os nomes dos atalhos são os das ações em <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
 }

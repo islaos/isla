@@ -206,5 +206,5 @@
   "cfg.own1": "어떤 앱을 둘지, 각 단축키가 무엇인지, 모든 설정의 값을 직접 정합니다. 앱은 Isla 설정에서도 끌 수 있습니다.",
   "cfg.hm": "Home Manager 사용 시:",
   "cfg.os": "설치된 islaOS에서는 <code>/etc/nixos/local.nix</code>에 작성하고 <code>alice</code>를 내 사용자 이름으로 바꿉니다.",
-  "cfg.names": "앱 이름: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>(베타), <code>files</code>, <code>calendar</code>, <code>mail</code>. 단축키 이름은 <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>의 동작 이름입니다."
+  "cfg.names": "앱 이름: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code>(베타), <code>files</code>, <code>calendar</code>, <code>mail</code>. 단축키 이름은 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>의 동작 이름입니다."
 }

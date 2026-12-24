@@ -206,5 +206,5 @@
   "cfg.own1": "どのアプリを置くか、各ショートカット、あらゆる設定の値を自分で決められます。アプリはIslaの「設定」からもオフにできます。",
   "cfg.hm": "Home Managerの場合:",
   "cfg.os": "インストール済みのislaOSでは <code>/etc/nixos/local.nix</code> に書きます。<code>alice</code> は自分のユーザー名に置き換えてください。",
-  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（ベータ版）、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a> の操作名です。"
+  "cfg.names": "アプリ名は <code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>、<code>spotify</code>、<code>ytmusic</code>（ベータ版）、<code>files</code>、<code>calendar</code>、<code>mail</code> です。ショートカット名は <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> の操作名です。"
 }

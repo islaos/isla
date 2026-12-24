@@ -206,5 +206,5 @@
   "cfg.own1": "Vous choisissez quelles applis existent, quel est chaque raccourci et la valeur de n'importe quel réglage. Les applis se désactivent aussi dans les Réglages d'Isla.",
   "cfg.hm": "Avec Home Manager :",
   "cfg.os": "Sur un islaOS installé, dans <code>/etc/nixos/local.nix</code>, avec votre nom d'utilisateur à la place de <code>alice</code> :",
-  "cfg.names": "Noms des applis : <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (bêta), <code>files</code>, <code>calendar</code> et <code>mail</code>. Les noms des raccourcis sont ceux des actions dans <a href=\"{{url.repo}}/blob/main/modules/hyprland.lua\"><code>modules/hyprland.lua</code></a>."
+  "cfg.names": "Noms des applis : <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (bêta), <code>files</code>, <code>calendar</code> et <code>mail</code>. Les noms des raccourcis sont ceux des actions dans <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
 }

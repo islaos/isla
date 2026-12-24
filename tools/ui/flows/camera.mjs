@@ -34,6 +34,11 @@ export const cameraFlow = { name: "flow-floating-camera", async run(sb) {
   await sits(sb, [2109, 1176], [427, 240], "it did not come back where it was");
   call(sb, "close");
   expect(await until(() => !windowOf(sb), 3000, 150), "it did not close again");
+  call(sb, "set", "shape", "tall");
+  call(sb, "open");
+  await sits(sb, [2296, 1096], [240, 320], "a shape set while it was closed lost its corner");
+  call(sb, "close");
+  expect(await until(() => !windowOf(sb), 3000, 150), "it did not close a third time");
   call(sb, "open");
   call(sb, "set", "shape", "square");
   await sits(sb, [2296, 1176], [240, 240], "a shape set while it opened was lost");

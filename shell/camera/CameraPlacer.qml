@@ -35,7 +35,7 @@ Item {
 
     function keep(at, frame) {
         home = Rules.screenAt(Quickshell.screens, at.x + frame.width / 2, at.y + frame.height / 2) ?? home;
-        FloatingCamera.set("place", at);
+        FloatingCamera.set("place", { x: at.x, y: at.y, width: frame.width, height: frame.height });
     }
 
     // The place the user left it at; a change of shape under way says it
@@ -65,9 +65,17 @@ Item {
     onSizeChanged: resizing.restart()
     Component.onCompleted: open()
 
+    // The saved place, from the corner the frame it had there was in: the
+    // shape or size may have changed while it was closed.
+    function saved() {
+        const p = settings.place;
+        const on = p ? Rules.screenAt(Quickshell.screens, p.x + p.width / 2, p.y + p.height / 2) : null;
+        return on ? Rules.anchored(p, p, wanted, on) : null;
+    }
+
     function open() {
         hypr.read(win => {
-            put(win, settings.place);
+            put(win, saved());
             shown.restart();
         });
     }

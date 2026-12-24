@@ -4,8 +4,8 @@
 // Saved as one object (IslaSettings.camera); a missing key takes this.
 // `size` is the frame's shorter side; `corners` 0 (square) to 1 (fully
 // round); `x` and `y` place the picture inside the frame, -1 to 1;
-// `place` is the window's top left in layout coordinates, null before the
-// first move. `device` is a camera's id, "" the system's default.
+// `place` is the window's top left in layout coordinates and the frame it
+// had there, null before the first open. `device` is a camera's id, "" the system's default.
 const DEFAULTS = {
     device: "",
     quality: "auto",
@@ -44,12 +44,13 @@ function clamp(v, low, high) {
     return Math.max(low, Math.min(high, v));
 }
 
-// A window's place, or null.
-function point(value) {
-    return Number.isFinite(value?.x) && Number.isFinite(value?.y) ? ({ x: value.x, y: value.y }) : null;
+// A window's place and frame, or null.
+function rect(value) {
+    const keys = ["x", "y", "width", "height"]; // i18n: not text
+    return keys.every(k => Number.isFinite(value?.[k])) ? ({ x: value.x, y: value.y, width: value.width, height: value.height }) : null;
 }
 
-const OTHERS = { mirror: Boolean, device: value => String(value ?? ""), place: point };
+const OTHERS = { mirror: Boolean, device: value => String(value ?? ""), place: rect };
 
 // One setting made valid; undefined when `key` is not a setting or the
 // value makes no sense for it.

@@ -25,7 +25,9 @@ The Qt stack comes from the Isla binary cache (`docs/qt.md`): without the
 substituter and key configured, Nix would compile QtWebEngine for hours.
 If `--dry-run` lists `qtwebengine` as "will be built", stop and fix the cache.
 
-Measured with Calamares: the ISO is 2.84 GiB (3044507648 bytes, xz squashfs), under the 2 GiB-per-asset limit only after the release workflow splits it. The ISO boots under UEFI (OVMF) to the Isla desktop in under 90 s (measured before Calamares was added; not re-booted).
+Measured at 0.9.0: the ISO is about 2.85 GiB (xz squashfs), over the
+2 GiB-per-asset limit, so a release carries it in parts. It boots under UEFI
+(OVMF, KVM, software video) to the Isla desktop in about 80 s.
 
 ## The VM
 
@@ -128,7 +130,8 @@ exits when it ends. The greeter talks to greetd over `$GREETD_SOCK`; on a
 right password it launches `start-hyprland`, which ends the greeter.
 
 - The live ISO and the VM set `islaos.greeter.enable = false` and keep the
-  autologin; `islaos.greeter.enable` is true on an installed system.
+  autologin (the live user has no password, so the live ISO has no lock
+  screen either: PAM would refuse the empty password); `islaos.greeter.enable` is true on an installed system.
 - Accounts come from `/etc/passwd` (uid 1000 and up with a real shell); with
   several, the name opens a list. The last user is remembered in
   `/var/cache/isla-greeter/last-user`.
@@ -148,7 +151,8 @@ right password it launches `start-hyprland`, which ends the greeter.
 
 Included: the whole Isla shell (pill, hub, launcher, settings, Files,
 wallpaper, lock, polkit and Bluetooth agents), Hyprland, Firefox (the default
-browser: `modules.isla.browser`, which Isla's links fall back to), foot,
+browser: `modules.isla.browser`, which Isla's links fall back to), foot (the
+terminal of `xdg-terminal-exec`), btop, the usual home folders,
 NetworkManager, PipeWire, Bluetooth, CUPS with driverless network printers
 (found over mDNS), all redistributable firmware. The installer asks for the
 time zone, language and keyboard layout and writes them to `local.nix`.
@@ -156,9 +160,20 @@ time zone, language and keyboard layout and writes them to `local.nix`.
 Not included: Google Chrome (unfree, not cached), a printer settings page in Isla (printers are added at http://localhost:631), NVIDIA's driver (the image
 uses Mesa; on NVIDIA hardware add the driver in `local.nix`), any login
 (WhatsApp, Slack, Spotify, calendar and mail accounts are the user's to add),
-BIOS boot, secure boot. Disk encryption exists only in the graphical installer's guided erase flow (untested).
+BIOS boot, secure boot. Disk encryption exists only in the graphical installer's guided erase flow.
 
 ## Install notes (tested)
+
+The graphical installer was run start to finish twice at 0.9.0, in QEMU
+(UEFI, KVM, blank disk, erase the disk), each time booting from the disk alone
+to the login screen and the desktop:
+
+- English, US keyboard, no encryption: 13 minutes.
+- Brazilian Portuguese, BR keyboard, LUKS: 9 minutes; the passphrase is asked
+  for at boot, and the login screen shows the full name and the layout.
+
+Sound, Wi-Fi, Bluetooth and a real GPU cannot be tested in QEMU.
+
 
 `islaos-install /dev/vda --user isla --host islaos` was run from the ISO in
 QEMU (UEFI, KVM, blank 30G disk), then the machine rebooted from the disk
@@ -167,5 +182,5 @@ fetched about 700 MiB from the binary caches (cache.nixos.org and the Isla
 cache) and built a few hundred small derivations. The flake inputs
 resolve offline (they are in the ISO store, nothing came from GitHub).
 
-The wallpaper is black until one is picked (Super+Shift+W), for example
-`islaos-vm -- ipc isla-wallpaper shader tide Virtual-1`.
+A new session starts on the default wallpaper; pick another with
+Super+Shift+W, or `islaos-vm -- ipc isla-wallpaper shader tide Virtual-1`.

@@ -26,15 +26,17 @@ in
   islaos.user = "nixos";
   # The live user has no password: it logs in on its own, with no login screen.
   islaos.greeter.enable = false;
+  # Nor a lock screen: PAM refuses an empty password, so a lock (Super+L or
+  # the idle one) would leave the live session with no way back in.
+  home-manager.users.nixos.modules.isla.lock.enable = false;
   isoImage = {
     edition = "islaos";
     volumeID = "ISLAOS";
     # xz at the largest dictionary: the release asset limit is 2 GiB per file.
     squashfsCompression = "xz -Xdict-size 100%";
   };
-  image.baseName = lib.mkForce "islaos";
   # The release version (the VERSION file) names the ISO.
-  image.fileName = "islaos-${version}-x86_64.iso";
+  image.baseName = lib.mkForce "islaos-${version}-x86_64";
 
   nix.settings.experimental-features = [
     "nix-command"

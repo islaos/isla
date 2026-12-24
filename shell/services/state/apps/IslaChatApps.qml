@@ -15,7 +15,8 @@ QtObject {
             name: "WhatsApp" // i18n: not text
             glyph: Theme.glyph.whatsapp
             icon: "whatsapp"
-            shortcut: "Super+W" // i18n: not text
+            shortcut: chat.state.keyText("whatsapp")
+            available: chat.state.appsEnabled.whatsapp
             description: qsTr("Chats in the island")
             keywords: ["chat", "messages", qsTr("chat messages")]
             unread: chat.state.whatsappUnread
@@ -28,7 +29,8 @@ QtObject {
             name: "Slack" // i18n: not text
             glyph: Theme.glyph.slack
             icon: "slack"
-            shortcut: "Super+A" // i18n: not text
+            shortcut: chat.state.keyText("slack")
+            available: chat.state.appsEnabled.slack
             description: qsTr("Workspaces in the island")
             keywords: ["chat", "messages", "work", qsTr("chat messages work")]
             unread: chat.state.slackUnread
@@ -41,7 +43,8 @@ QtObject {
             name: "Discord" // i18n: not text
             glyph: Theme.glyph.discord
             icon: "discord"
-            shortcut: "Super+G" // i18n: not text
+            shortcut: chat.state.keyText("discord")
+            available: chat.state.appsEnabled.discord
             description: qsTr("Servers and friends in the island")
             keywords: ["chat", "messages", "voice", "games", qsTr("chat messages voice games")]
             unread: chat.state.discordUnread
@@ -54,7 +57,8 @@ QtObject {
             name: "Telegram" // i18n: not text
             glyph: Theme.glyph.telegram
             icon: "telegram"
-            shortcut: "Super+T" // i18n: not text
+            shortcut: chat.state.keyText("telegram")
+            available: chat.state.appsEnabled.telegram
             description: qsTr("Chats and channels in the island")
             keywords: ["chat", "messages", "channels", qsTr("chat messages channels")]
             unread: chat.state.telegramUnread

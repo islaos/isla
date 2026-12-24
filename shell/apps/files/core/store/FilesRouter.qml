@@ -1,5 +1,6 @@
 // Routes the isla-files core's events to the Files singleton and opens Files on a folder or an item.
 import QtQuick
+import Quickshell
 import qs.services.state
 
 // One per `Files`: `handleEvent` turns a core event into the signals,
@@ -72,6 +73,14 @@ QtObject {
     // (items plus the properties of paths[0]). Inside a pick it moves the
     // picker instead.
     function show(how, paths) {
+        // Without the app, the desktop's own handler opens the folders.
+        if (files.appOff) {
+            const all = paths && paths.length > 0 ? paths : [files.home];
+            const folders = how === "items" ? all.map(p => files.parentOf(p)) : all;
+            for (const folder of new Set(folders))
+                Quickshell.execDetached(["xdg-open", folder]);
+            return;
+        }
         // ShowFolders([]): just open Files.
         if (!paths || paths.length === 0) {
             if (files.pick === null)

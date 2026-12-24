@@ -1,6 +1,7 @@
 // The isla-calendar helper process: routes its events to the model and, on the ready handshake, starts the poll and tells the store to feed and sync.
 import Quickshell
 import qs.services.core
+import qs.services.state
 
 CoreProcess {
     id: process
@@ -13,6 +14,8 @@ CoreProcess {
     // The helper said ready and is polling: the store sends its feed and starts the accounts.
     signal handshake
 
+    allowed: IslaState.appsEnabled.calendar
+    held: !IslaState.file.settled
     binary: Quickshell.env("ISLA_CALENDAR_BIN") || "isla-calendar"
     name: "isla-calendar"
     onEvent: m => {

@@ -7,6 +7,7 @@ import Quickshell
 import qs.apps.files.core
 import qs.apps.files.core.store
 import qs.services.core
+import qs.services.state
 
 // The island's side of isla-files (packages/isla-files, PROTOCOL.md): one
 // core process for the whole shell, started with the shell (it owns the
@@ -50,8 +51,19 @@ FilesStore {
 
     core: coreProcess
 
+    // Nix turned the Files app off: the core still serves the Viewer and
+    // Capture (trash, copy, folders), started by their first request and
+    // off the file manager and file chooser D-Bus names.
+    readonly property bool appOff: IslaState.appsOffByNix.includes("files")
+
+    // Whether the shell's own file pickers may be used.
+    readonly property bool picks: available && !appOff
+
     // Starts the core if it is not running yet. Cheap to call often.
     function start() {
+        // Off by Nix, nothing starts it ahead of a request.
+        if (appOff)
+            return;
         coreProcess.wanted = true;
     }
 
@@ -120,6 +132,9 @@ FilesStore {
         id: coreProcess
 
         binary: root.binary
+        environment: root.appOff ? ({
+                "ISLA_FILES_NO_BUS": "1"
+            }) : ({})
         onEvent: message => router.handleEvent(message)
         onStopped: {
             thumbnails.forgetQueued();

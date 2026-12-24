@@ -21,14 +21,16 @@ ControlPage {
 
     readonly property var settings: IslaState.saved.mailNotify
     readonly property bool byRules: settings.mode === "rules"
+    // Nix sets the mode and the rules together: nothing here takes input.
+    readonly property bool locked: IslaState.nixSets("mailNotify")
 
     sections: [
         view.keys.group("mode", 1, 1, () => {}, (i, dir) => {
             mode.move(dir);
             return true;
         }),
-        view.keys.group("rules", byRules ? settings.rules.length * 4 : 0, 1, i => page.card(i)?.press(i % 4), (i, dir) => page.card(i)?.adjust(i % 4, dir) ?? false),
-        view.keys.group("add", byRules ? 1 : 0, 1, () => add.press()),
+        view.keys.group("rules", byRules && !locked ? settings.rules.length * 4 : 0, 1, i => page.card(i)?.press(i % 4), (i, dir) => page.card(i)?.adjust(i % 4, dir) ?? false),
+        view.keys.group("add", byRules && !locked ? 1 : 0, 1, () => add.press()),
         view.keys.group("accounts", 1, 1, () => accounts.press())
     ]
 
@@ -52,6 +54,7 @@ ControlPage {
         InfoRow {
             glyph: Theme.glyph.mail
             title: qsTr("Notifications")
+            nixKey: "mailNotify" // i18n: not text
             sub: qsTr("Banners for new mail")
 
             Segmented {
@@ -72,6 +75,7 @@ ControlPage {
 
     Group {
         shown: page.shown && page.byRules
+        enabled: !page.locked
         delay: 120
 
         Caption {

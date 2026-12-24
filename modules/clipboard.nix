@@ -23,6 +23,14 @@ let
       pkgs.jq
     ];
     text = builtins.readFile ./clip-store.sh;
+    # The switches modules.isla.settings sets, which state.json never holds.
+    runtimeEnv =
+      lib.optionalAttrs (cfg.settings ? clipHistory) {
+        ISLA_CLIP_HISTORY = lib.boolToString cfg.settings.clipHistory;
+      }
+      // lib.optionalAttrs (cfg.settings ? clipSkipSecrets) {
+        ISLA_CLIP_SKIP_SECRETS = lib.boolToString cfg.settings.clipSkipSecrets;
+      };
   };
 
   # One watcher per kind, as Home Manager's cliphist module runs them: the

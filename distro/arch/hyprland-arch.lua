@@ -1,6 +1,6 @@
 -- The Arch side of Isla's Hyprland config, appended to modules/hyprland.lua by package-files.sh.
--- The palette and wallpaper binds, Super+L and the session lock restore are
--- the extraConfig of modules/home.nix and modules/lock/default.nix.
+-- The palette and wallpaper binds and Super+L are the ones Home Manager turns
+-- on there, and the session lock restore is modules/lock/default.nix's.
 do
   local mainMod = "SUPER"
   -- Isla's palette colors, written by the palette writer; missing until the first run.

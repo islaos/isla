@@ -12,7 +12,7 @@ Item {
     property bool up: false
     property var places: ({})
 
-    readonly property int total: Registry.all().length
+    readonly property int total: Registry.all(IslaState.featureView).length
     readonly property string line: {
         if (Guide.query !== "")
             return Guide.matched.length === 0 ? qsTr("Nothing matches \u201c%1\u201d.").arg(Guide.query) : qsTr("%n of %1 features match", "", Guide.matched.length).arg(total);

@@ -25,7 +25,7 @@ IpcHandler {
     // search) in the view. Prints "opened" or "unsupported". isla-open is
     // the handler that calls it.
     function openUrl(url: string): string {
-        return YouTubeMusic.openUrl(url) ? "opened" : "unsupported";
+        return IslaState.appsEnabled.ytmusic && YouTubeMusic.openUrl(url) ? "opened" : "unsupported";
     }
 
     // Stops the background page, and what it plays, until the next open.

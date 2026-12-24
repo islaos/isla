@@ -17,6 +17,11 @@ Item {
     property string sub
     property color subColor: Theme.inkDim
     property bool indent: false
+    // As ChoiceRow's: set by Nix, the row says so and its control takes no
+    // input.
+    property string nixKey
+    property bool byNix: IslaState.nixSets(nixKey)
+    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
     default property alias trailing: trail.data
     // Puts the control on a line of its own when it would cut the title
     // (a longer language).
@@ -27,7 +32,7 @@ Item {
     implicitHeight: wrapped ? text.height + trail.height + 24 : Math.max(52, text.height + 16)
 
     Accessible.role: Accessible.StaticText
-    Accessible.name: row.title + (row.sub !== "" ? ", " + row.sub : "")
+    Accessible.name: row.title + (row.line !== "" ? ", " + row.line : "")
 
     Glyph {
         x: 12
@@ -44,7 +49,7 @@ Item {
 
         x: row.glyph !== "" || row.indent ? 48 : 12
         y: row.wrapped ? 8 : (row.height - height) / 2
-        height: row.sub !== "" ? implicitHeight : Theme.fs(18)
+        height: row.line !== "" ? implicitHeight : Theme.fs(18)
         width: (trail.width > 0 && !row.wrapped ? trail.x - 8 : row.width - 12) - x
         spacing: 4
 
@@ -68,7 +73,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             visible: text !== ""
-            text: row.sub
+            text: row.line
             textFormat: Text.PlainText
             maximumLineCount: 1
             font.family: Theme.font
@@ -83,6 +88,8 @@ Item {
     Item {
         id: trail
 
+        enabled: !row.byNix
+        opacity: row.byNix ? 0.45 : 1
         anchors.right: parent.right
         anchors.rightMargin: 12
         y: row.wrapped ? text.y + text.height + 8 : (row.height - height) / 2

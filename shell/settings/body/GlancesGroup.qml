@@ -20,6 +20,7 @@ SettingsCard {
     label: qsTr("Glances")
 
     SettingRow {
+        nixKey: "sync" // i18n: not text
         title: qsTr("Glances on monitors")
 
         Segmented {
@@ -30,6 +31,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "glancePill" // i18n: not text
         title: qsTr("Which glances show")
         sub: qsTr("Order, and which ones show in the pill; holding the pill also edits")
 
@@ -41,6 +43,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "trackPeek" // i18n: not text
         title: qsTr("Peek at the track on song change")
 
         Toggle {
@@ -50,6 +53,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        byNix: IslaState.nixSets("spotifyEnabled") || IslaState.appsOffByNix.includes("spotify") // i18n: not text
         title: "Spotify" // i18n: not text
         sub: qsTr("Show what plays, with its controls")
 
@@ -60,6 +64,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "slackRestyle" // i18n: not text
         title: qsTr("Slack in Isla's look")
         sub: qsTr("Messages arrive as Isla notifications")
 

@@ -9,6 +9,8 @@
   islaLockSession,
   islaIdle,
   idleSettingsChanged,
+  # modules.isla's choices as the shell reads them, or null.
+  nixFile,
 }:
 {
   services = {
@@ -30,6 +32,7 @@
       Service = {
         ExecStart = lib.getExe islaLockSession;
         Restart = "no";
+        Environment = lib.optional (nixFile != null) "ISLA_NIX_CONFIG=${nixFile}";
       };
     };
 

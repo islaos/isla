@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // Isla Viewer's keyboard help (?): every key the viewer takes and what it does, for pictures and for videos, on an overlay card over the well.
 import QtQuick
 import QtQuick.Effects
+import qs.apps.files
 import qs.apps.viewer.parts
 import qs.services.state
 
@@ -15,7 +16,7 @@ Rectangle {
 
     property bool video: false
 
-    readonly property var common: [[["Left", "Right"], "Previous, next file"], [["Home", "End"], "First, last file"], [["Ctrl+C"], "Copy"], [["F"], "Show in Isla Files"], [["Delete"], "Move to Trash"], [["Ctrl+Z"], "Undo Move to Trash"], [["I"], "Info"], [["S"], "Pin the folder strip"], [["Esc"], "Close"]]
+    readonly property var common: [[["Left", "Right"], "Previous, next file"], [["Home", "End"], "First, last file"], [["Ctrl+C"], "Copy"], [["F"], Files.appOff ? qsTr("Show in folder") : "Show in Isla Files"], [["Delete"], "Move to Trash"], [["Ctrl+Z"], "Undo Move to Trash"], [["I"], "Info"], [["S"], "Pin the folder strip"], [["Esc"], "Close"]]
     readonly property var pictures: [[["+", "-"], "Zoom in, out"], [["0", "1"], "Fit, 100%"], [["Page Up", "Page Down"], "Previous, next file while zoomed"], [["Arrows"], "Move around while zoomed"], [["E"], "Edit in Annotate"]]
     readonly property var videos: [[["Space", "K"], "Play or pause"], [["J", "L"], "Back, forward 5 s"], [["Up", "Down"], "Volume"], [["M"], "Mute"], [["R"], "Loop"], [["[", "]"], "Slower, faster"]]
 

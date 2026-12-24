@@ -19,11 +19,17 @@ Item {
     property bool checked: false
     property bool available: true
     property bool focused: false
+    // The state.json key the switch changes. Set by Nix (`byNix`), the row
+    // says so and the switch takes no input.
+    property string nixKey
+    property bool byNix: IslaState.nixSets(nixKey)
+    readonly property bool usable: available && !byNix
 
     signal toggled(bool value)
 
     function flip() {
-        toggle.flip();
+        if (usable)
+            toggle.flip();
     }
 
     width: parent ? parent.width : 0
@@ -65,7 +71,7 @@ Item {
             width: parent.width
             elide: Text.ElideRight
             visible: text !== ""
-            text: row.sub
+            text: row.byNix ? qsTr("Set in the Nix configuration") : row.sub
             textFormat: Text.PlainText
             maximumLineCount: 1
             font.family: Theme.font
@@ -84,14 +90,14 @@ Item {
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         checked: row.checked
-        available: row.available
+        available: row.usable
         label: row.title
-        opacity: row.available ? 1 : 0.34
+        opacity: row.usable ? 1 : 0.34
         activeFocusOnTab: false
         onToggled: value => row.toggled(value)
 
         Ring {
-            shown: row.focused && row.available
+            shown: row.focused && row.usable
             cornerRadius: 11
         }
     }

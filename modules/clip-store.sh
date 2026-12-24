@@ -44,6 +44,8 @@ skip_secrets=true
 if [ -r "$state/state.json" ]; then
   read -r history skip_secrets < <(jq -r '[(.clipHistory != false), (.clipSkipSecrets != false)] | @tsv' "$state/state.json" 2>/dev/null || echo "true true") || true
 fi
+history=${ISLA_CLIP_HISTORY:-$history}
+skip_secrets=${ISLA_CLIP_SKIP_SECRETS:-$skip_secrets}
 [ "$history" = false ] && exit 0
 
 # The plain watcher's last stored copy leaves the history, if recent.

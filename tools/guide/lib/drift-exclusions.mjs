@@ -1,12 +1,6 @@
 // What drift-check.mjs leaves out on purpose: binds and IPC functions no feature names, each with its reason.
-// Binds no feature names, on purpose: Alt's release ends the window
-// switcher Alt+Tab opened (one feature, keyed by Alt+Tab).
-export const BIND_EXCLUSIONS = {
-    "ALT, ALT_L": "Alt's release commits the window switcher",
-    "ALT SHIFT, ALT_L": "Alt's release commits the window switcher",
-    "ALT, ALT_R": "Alt's release commits the window switcher",
-    "ALT SHIFT, ALT_R": "Alt's release commits the window switcher"
-};
+// Binds no feature names, on purpose: none.
+export const BIND_EXCLUSIONS = {};
 
 // Public IPC functions no feature names, on purpose. `status` (a query)
 // is left out on every target.

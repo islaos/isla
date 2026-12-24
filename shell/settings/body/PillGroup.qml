@@ -16,6 +16,7 @@ SettingsCard {
     label: qsTr("The pill")
 
     SettingRow {
+        nixKey: "hover" // i18n: not text
         title: qsTr("On hover")
         sub: qsTr("What the minimal pill does under the pointer")
 
@@ -27,6 +28,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "pinned" // i18n: not text
         title: qsTr("Pin expanded pill")
         sub: qsTr("It stays open until you close it")
 
@@ -39,6 +41,7 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
+        nixKey: "expandWith" // i18n: not text
         title: qsTr("Expanded pill shows")
         sub: qsTr("In this order. Press a chip to add or remove it.")
 
@@ -47,6 +50,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "workspaces" // i18n: not text
         title: qsTr("Show workspaces on the island")
 
         Toggle {
@@ -58,6 +62,7 @@ SettingsCard {
     SettingRow {
         indent: true
         off: !IslaState.workspaces
+        nixKey: "wsNumber" // i18n: not text
         title: qsTr("Only the number on the minimal pill")
 
         Toggle {
@@ -69,6 +74,7 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
+        nixKey: "idleDelay" // i18n: not text
         title: qsTr("Return to rest after")
 
         Segmented {

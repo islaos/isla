@@ -17,26 +17,17 @@ import "core-lines.js" as Lines
 // flight get (false, "<name>
 // stopped"), `stopped` fires and the process restarts, up to five times
 // in a row, after which (or if it never gets ready within 3 s) `failed`
-// is set.
+// is set. While `allowed` is false the process does not run and `request`
+// does nothing, its callbacks never called.
 CoreState {
     id: core
 
     function request(cmd, args, callback, onPart) {
-        wanted = true;
-        const id = nextId++;
-        const message = Object.assign({}, args || {}, {
-            "id": id,
-            "cmd": cmd
-        });
-        if (callback)
-            pending[id] = callback;
-        if (onPart)
-            parts[id] = onPart;
-        if (available)
-            proc.write(JSON.stringify(message) + "\n");
-        else
-            queue.push(message);
-        return id;
+        return Lines.request(core, cmd, args, callback, onPart);
+    }
+
+    function write(message) {
+        proc.write(JSON.stringify(message) + "\n");
     }
 
     // The core answered `ready`: requests go straight out from now on,
@@ -46,7 +37,7 @@ CoreState {
         failed = false;
         restarts = 0;
         for (const queued of queue)
-            proc.write(JSON.stringify(queued) + "\n");
+            write(queued);
         queue = [];
     }
 
@@ -80,7 +71,7 @@ CoreState {
         Lines.lose(core);
         stopped();
         // A listener that gave up leaves no start to time out.
-        if (!wanted)
+        if (!wanted || !allowed)
             startTimeout.stop();
         if (Lines.countRestart(core))
             restart.start();
@@ -103,11 +94,16 @@ CoreState {
         }
     }
 
+    // Nothing queued or in flight outlives the switch to off.
+    onAllowedChanged: if (!allowed)
+        Lines.disallow(core, proc.running)
+
     Process {
         id: proc
 
         command: core.argv.length > 0 ? core.argv : [core.binary]
-        running: core.wanted && !core.failed
+        environment: core.environment
+        running: core.allowed && !core.held && core.wanted && !core.failed
         stdinEnabled: true
 
         stdout: SplitParser {
@@ -151,7 +147,7 @@ CoreState {
         interval: 1000
         onTriggered: {
             proc.running = false;
-            proc.running = Qt.binding(() => core.wanted && !core.failed);
+            proc.running = Qt.binding(() => core.allowed && !core.held && core.wanted && !core.failed);
         }
     }
 }

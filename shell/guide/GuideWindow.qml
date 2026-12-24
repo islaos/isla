@@ -33,7 +33,7 @@ PanelWindow {
 
     screen: modelData
     implicitWidth: Math.max(1, Math.min(modelData ? modelData.width : 0, Math.ceil(Theme.ui * (Map.cardWidth() + 2 * margin))))
-    implicitHeight: Math.max(1, Math.min(modelData ? modelData.height : 0, Math.ceil(Theme.ui * (Math.min(room, Map.fullHeight()) + 2 * margin))))
+    implicitHeight: Math.max(1, Math.min(modelData ? modelData.height : 0, Math.ceil(Theme.ui * (Math.min(room, Map.fullHeight(IslaState.featureView)) + 2 * margin))))
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: motion.visible

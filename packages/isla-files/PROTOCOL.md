@@ -278,6 +278,9 @@ a new file gets `0666` less the umask in a `0700` `gtk-3.0`. They emit
 
 ## Desktop integration
 
+With `ISLA_FILES_NO_BUS` set (the island sets it when Nix turns the Files
+app off) the core takes no name. Otherwise:
+
 After `ready` the core takes two names on the session bus (taking them
 over from an owner that allows it, else queueing):
 

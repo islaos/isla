@@ -23,7 +23,7 @@ Group {
             glyph: Theme.glyph.lock,
             //: Verb: lock the screen
             title: qsTr("Lock"),
-            key: "Super+L" // i18n: not text
+            key: IslaState.keyText("lock")
         },
         {
             id: "suspend",

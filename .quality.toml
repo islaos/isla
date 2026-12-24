@@ -31,6 +31,11 @@ loose_files = 10
 
 # Every exemption carries a one-line reason. `rules` defaults to every rule.
 [[exempt]]
+path = "docs"
+rules = ["loose-files"]
+reason = "one page per subject at a stable path: the code, the other docs and the site link to them"
+
+[[exempt]]
 path = "icons/glyphs"
 rules = ["loose-files"]
 reason = "icon assets: one SVG glyph per app"

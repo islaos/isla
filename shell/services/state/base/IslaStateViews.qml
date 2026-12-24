@@ -6,9 +6,9 @@ import Quickshell.Hyprland
 import Quickshell.Services.Mpris
 import qs.services.state
 
-// The second link of IslaState's chain: one view at a time, on the output
+// The third link of IslaState's chain: one view at a time, on the output
 // the caller names or the focused monitor.
-IslaStateSettings {
+IslaStateApps {
     id: root
 
     property bool launcherOpen: false
@@ -50,7 +50,12 @@ IslaStateSettings {
     property var mailRequest: null
     property int mailUnread: 0
 
-    onSpotifyEnabledChanged: if (!spotifyEnabled) closeSpotify()
+    // An app turned off closes at once.
+    onAppsEnabledChanged: {
+        for (const name of ["spotify", "files", "calendar", "mail"].concat(webApps))
+            if (!appsEnabled[name])
+                root[name + "Screen"] = "";
+    }
     // The output that gets the workspace strip: ISLA_PRIMARY_OUTPUT, or
     // Hyprland's first monitor. `-` means none and never asks Hyprland:
     // the lock screen (its own process) sets it, so it never opens the

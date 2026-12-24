@@ -74,6 +74,28 @@ class LaunchTest(unittest.TestCase):
         self.assertIn('workspace = "4"', calls[0])
         self.assertIn("hl.dsp.focus", calls[1])
 
+    def entry(self, name, text):
+        (self.root / "applications" / name).write_text("[Desktop Entry]\n" + text)
+
+    def test_an_id_with_spaces_keeps_its_class(self):
+        self.entry("Visual Studio Code.desktop", "Exec=code %F\nStartupWMClass=code-url\n")
+        self.assertIn("0x3", self.launch(["code"], [window("code-url", "0x3")])[0])
+
+    def test_quoted_arguments_match(self):
+        self.entry("app.desktop", 'Exec="/opt/My App/app" --class "Foo" %U\n')
+        self.assertIn("0x4", self.launch(["/opt/My App/app", "--class", "Foo"], [window("app", "0x4")])[0])
+
+    def test_a_dangling_entry_is_skipped(self):
+        apps = self.root / "applications"
+        for name in ("aaa.desktop", "zzz.desktop"):
+            (apps / name).symlink_to(self.root / "gone")
+        self.assertIn("0x5", self.launch(["firefox", "--name", "firefox"], [window("firefox", "0x5")])[0])
+
+    def test_a_linked_applications_folder_is_read(self):
+        (self.root / "applications").rename(self.root / "real")
+        (self.root / "applications").symlink_to(self.root / "real")
+        self.assertIn("0x6", self.launch(["firefox", "--name", "firefox"], [window("firefox", "0x6")])[0])
+
 
 if __name__ == "__main__":
     unittest.main()

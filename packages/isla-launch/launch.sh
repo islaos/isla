@@ -6,18 +6,20 @@
 # current one. The app gets a systemd scope of its own, so a restart of the
 # island does not take it down.
 
-# The first such entry, in XDG order: "<desktop id> <StartupWMClass>".
+# The first such entry, in XDG order: the desktop id, a tab and the StartupWMClass.
+# An entry that cannot be read (a dangling link) is skipped; quotes go, as the
+# command comes already split.
 # shellcheck disable=SC2016 # awk's own variables
 MATCH='
-  BEGINFILE { section = ""; line = ""; wm = "" }
+  BEGINFILE { if (ERRNO != "") nextfile; section = ""; line = ""; wm = "" }
   /^\[/ { section = $0; next }
   section == "[Desktop Entry]" && /^Exec=/ && line == "" { line = substr($0, 6) }
   section == "[Desktop Entry]" && /^StartupWMClass=/ { wm = substr($0, 16) }
   ENDFILE {
-    gsub(/%[a-zA-Z]/, "", line); gsub(/[ \t]+/, " ", line); gsub(/^ | $/, "", line)
+    gsub(/%[a-zA-Z]|"/, "", line); gsub(/[ \t]+/, " ", line); gsub(/^ | $/, "", line)
     if (line == cmd) {
       n = split(FILENAME, path, "/"); id = path[n]; sub(/\.desktop$/, "", id)
-      print id, wm; exit
+      print id "\t" wm; exit
     }
   }'
 
@@ -35,7 +37,7 @@ entry_of() {
     if [ -d "$root/applications" ]; then dirs+=("$root/applications"); fi
   done
   [ "${#dirs[@]}" -gt 0 ] || return 0
-  find "${dirs[@]}" -maxdepth 1 -name '*.desktop' -print0 2>/dev/null | xargs -0 -r gawk -v cmd="$1" "$MATCH"
+  find -H "${dirs[@]}" -maxdepth 1 -name '*.desktop' -print0 2>/dev/null | xargs -0 -r gawk -v cmd="$1" "$MATCH"
 }
 
 focus() {
@@ -50,7 +52,7 @@ focus() {
 
 [ "$#" -gt 0 ] || { echo "usage: isla-launch COMMAND [ARG...]" >&2; exit 2; }
 
-read -r id wm <<<"$(entry_of "$*")" || true
+IFS=$'\t' read -r id wm <<<"$(entry_of "$*")" || true
 if [ -n "$id" ]; then
   window=$(hyprctl clients -j | jq -c --arg id "$id" --arg wm "$wm" "$WINDOW") || window=""
   if [ -n "$window" ]; then

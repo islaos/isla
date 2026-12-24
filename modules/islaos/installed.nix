@@ -44,6 +44,8 @@ in
           enable = true;
           device = biosDisk;
           efiSupport = false;
+          # An install alongside keeps the other system in the boot menu.
+          useOSProber = lib.mkDefault true;
         };
       };
       initrd.availableKernelModules = [

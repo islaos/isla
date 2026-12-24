@@ -223,7 +223,7 @@
   "lanes.caption": "Una décima de segundo de movimiento, un círculo por cada fotograma dibujado. El punto en movimiento va 8 veces más lento, para que una pantalla de 60 Hz también muestre la diferencia.",
   "lanes.pause": "Pausar",
   "patch.webH": "Vistas web a tu frecuencia de refresco",
-  "patch.webP": "Una llamada añadida en QtWebEngine transmite la frecuencia. Parchearlo implica compilar Chromium, cerca de 1h40 en 12 núcleos (versión 6.11.2). Sin una caché binaria que ya lo tenga, tu primera compilación hace el mismo trabajo.",
+  "patch.webP": "Una llamada añadida en QtWebEngine transmite la frecuencia. Parchearlo implica compilar Chromium, cerca de 1h40 en 12 núcleos (versión 6.11.2). Isla lo publica ya compilado, así que tu equipo solo lo descarga.",
   "patch.loopH": "El movimiento de la propia isla",
   "patch.loopP": "Qt Quick tenía su propio límite: con el bucle de renderizado básico, que Qt elige con el controlador propietario de NVIDIA, las animaciones avanzan a 62 fps en cualquier pantalla. Isla usa el bucle en un hilo aparte: 62 antes y 240 después, en un monitor de 240 Hz.",
   "patch.moveH": "Cambiar de monitor",

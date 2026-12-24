@@ -40,7 +40,7 @@ islaOS is meant for people who want a finished Hyprland desktop on NixOS without
 
 ## The patched engine
 
-- Stock QtWebEngine never tells Chromium's compositor the screen's refresh rate, so web views ran at 60 fps on any monitor. Isla patches it and builds Chromium (about 1h40 on 12 cores, version 6.11.2); without a binary cache that has the result, a first build does the same work.
+- Stock QtWebEngine never tells Chromium's compositor the screen's refresh rate, so web views ran at 60 fps on any monitor. Isla patches it and builds Chromium (about 1h40 on 12 cores, version 6.11.2); the result is published already built at https://cache.islaos.org, which the NixOS module adds, so users download it instead of compiling.
 - Qt Quick's basic render loop ticks animations at 62 fps on any screen (Qt picks it on NVIDIA's proprietary driver); Isla runs the threaded loop: 240 on a 240 Hz monitor.
 
 ## Configuration

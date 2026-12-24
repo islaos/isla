@@ -223,7 +223,7 @@
   "lanes.caption": "A tenth of a second of motion, one circle for each frame drawn. The moving dot is slowed down 8 times, so a 60 Hz screen can show the difference too.",
   "lanes.pause": "Pause",
   "patch.webH": "Web views at your refresh rate",
-  "patch.webP": "One added call in QtWebEngine passes the rate on. Patching it means building Chromium, about 1h40 on 12 cores (version 6.11.2). Without a binary cache that has it, your first build does the same work.",
+  "patch.webP": "One added call in QtWebEngine passes the rate on. Patching it means building Chromium, about 1h40 on 12 cores (version 6.11.2). Isla publishes it already built, so your machine only downloads it.",
   "patch.loopH": "The island's own motion",
   "patch.loopP": "Qt Quick had a cap of its own: on its basic render loop, which Qt picks on NVIDIA's proprietary driver, animations tick at 62 fps on any screen. Isla runs the threaded loop: 62 before and 240 after, on a 240 Hz monitor.",
   "patch.moveH": "Moving between monitors",

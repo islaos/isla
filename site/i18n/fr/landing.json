@@ -223,7 +223,7 @@
   "lanes.caption": "Un dixième de seconde de mouvement, un cercle par image dessinée. Le point mobile est ralenti 8 fois, pour qu'un écran à 60 Hz montre aussi la différence.",
   "lanes.pause": "Pause",
   "patch.webH": "Des vues web à votre fréquence",
-  "patch.webP": "Un appel ajouté dans QtWebEngine transmet la fréquence. Le corriger oblige à compiler Chromium, environ 1h40 sur 12 cœurs (version 6.11.2). Sans cache binaire qui le contient, votre première construction fait le même travail.",
+  "patch.webP": "Un appel ajouté dans QtWebEngine transmet la fréquence. Le corriger oblige à compiler Chromium, environ 1h40 sur 12 cœurs (version 6.11.2). Isla le publie déjà compilé : votre machine n'a qu'à le télécharger.",
   "patch.loopH": "Le mouvement de l'île elle-même",
   "patch.loopP": "Qt Quick avait sa propre limite : avec la boucle de rendu basique, que Qt choisit avec le pilote propriétaire de NVIDIA, les animations avancent à 62 images par seconde sur tout écran. Isla utilise la boucle dans un fil séparé : 62 avant, 240 après, sur un écran à 240 Hz.",
   "patch.moveH": "Passer d'un écran à l'autre",

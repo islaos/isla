@@ -223,7 +223,7 @@
   "lanes.caption": "Eine Zehntelsekunde Bewegung, ein Kreis je gezeichnetem Bild. Der bewegte Punkt ist achtfach verlangsamt, damit auch ein 60-Hz-Bildschirm den Unterschied zeigt.",
   "lanes.pause": "Pause",
   "patch.webH": "Webansichten mit deiner Bildwiederholrate",
-  "patch.webP": "Ein zusätzlicher Aufruf in QtWebEngine reicht die Rate weiter. Der Patch verlangt, Chromium zu bauen, etwa 1h40 auf 12 Kernen (Version 6.11.2). Ohne Binärcache, der das Ergebnis hat, leistet dein erster Build dieselbe Arbeit.",
+  "patch.webP": "Ein zusätzlicher Aufruf in QtWebEngine reicht die Rate weiter. Der Patch verlangt, Chromium zu bauen, etwa 1h40 auf 12 Kernen (Version 6.11.2). Isla veröffentlicht das fertige Ergebnis, dein Rechner lädt es nur herunter.",
   "patch.loopH": "Die Bewegung der Insel selbst",
   "patch.loopP": "Qt Quick hatte eine eigene Grenze: In der einfachen Render-Schleife, die Qt beim proprietären NVIDIA-Treiber wählt, laufen Animationen auf jedem Bildschirm mit 62 fps. Isla nutzt die Schleife mit eigenem Thread: 62 vorher, 240 nachher, auf einem 240-Hz-Monitor.",
   "patch.moveH": "Wechsel zwischen Monitoren",

@@ -223,7 +223,7 @@
   "lanes.caption": "Um décimo de segundo de movimento, um círculo para cada quadro desenhado. O ponto em movimento está 8 vezes mais lento, para que uma tela de 60 Hz também mostre a diferença.",
   "lanes.pause": "Pausar",
   "patch.webH": "Páginas web na sua taxa de atualização",
-  "patch.webP": "Uma chamada a mais no QtWebEngine repassa a taxa. Corrigir isso exige compilar o Chromium, cerca de 1h40 em 12 núcleos (versão 6.11.2). Sem um cache binário que já tenha o resultado, sua primeira build faz o mesmo trabalho.",
+  "patch.webP": "Uma chamada a mais no QtWebEngine repassa a taxa. Corrigir isso exige compilar o Chromium, cerca de 1h40 em 12 núcleos (versão 6.11.2). O Isla já publica tudo compilado, então o seu computador só baixa.",
   "patch.loopH": "O movimento da própria ilha",
   "patch.loopP": "O Qt Quick tinha um limite próprio: no loop de renderização básico, que o Qt escolhe no driver proprietário da NVIDIA, as animações avançam a 62 fps em qualquer tela. O Isla usa o loop em thread separada: 62 antes e 240 depois, num monitor de 240 Hz.",
   "patch.moveH": "Troca de monitor",

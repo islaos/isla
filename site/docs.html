@@ -135,9 +135,20 @@ home-manager.users.you = {
   imports = [ isla.homeManagerModules.default ];
   modules.isla.enable = true;
   modules.isla.iconStyle = &quot;tile&quot;;
-};</code></pre>
+};
+
+# the system side, with Isla's binary cache
+imports = [ isla.nixosModules.default ];
+modules.isla.enable = true;</code></pre>
             </div>
           <p>{{flake.p2}}</p>
+          <p>{{flake.cacheP}}</p>
+          <div class="code">
+              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-first">{{ui.copy}}</button></div>
+<pre id="c-first" dir="ltr"><code>sudo nixos-rebuild switch --flake .#HOST \
+  --option extra-substituters https://cache.islaos.org \
+  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</code></pre>
+            </div>
           <h3>{{flake.optH}}</h3>
           <div class="tabs" data-tabs>
             <div class="tablist" role="tablist" aria-label="{{flake.tabs}}" hidden>
@@ -178,6 +189,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <thead><tr><th scope="col">{{opt.hOption}}</th><th scope="col">{{opt.hDefault}}</th><th scope="col">{{opt.hWhat}}</th></tr></thead>
           <tbody>
             <tr><td><code>modules.isla.enable</code></td><td><code>false</code></td><td>{{opt.nenable}}</td></tr>
+            <tr><td><code>modules.isla.cache.enable</code></td><td><code>true</code></td><td>{{opt.cache}}</td></tr>
             <tr><td><code>modules.isla.ddc.enable</code></td><td><code>false</code></td><td>{{opt.ddc}}</td></tr>
             <tr><td><code>modules.isla.ddc.users</code></td><td><code>[ ]</code></td><td>{{opt.ddcu}}</td></tr>
             <tr><td><code>modules.isla.lock.enable</code></td><td><code>true</code></td><td>{{opt.nlock}}</td></tr>

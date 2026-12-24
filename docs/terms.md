@@ -250,6 +250,14 @@ not "Pin Expanded Pill"), except the product names.
 |Close|the bar's last button (Esc steps back first: a pick list, then a recording's region)|
 |Drag a region or click for the whole screen; Click a window; Esc|the hint under the bar while it waits for a selection, gone once a drag starts|
 
+## Floating camera
+
+|Term|Use|
+|---|---|
+|Floating camera|the camera in a window of its own over every window (Super+Alt+C); never "webcam", "PiP" or "bubble" (a bubble is a glance)|
+|Camera|the Settings app's section for it: which camera, shape, size, border and picture|
+|Circle, Square, 4:3, 16:9, Tall|its shapes|
+
 ## Isla Viewer
 
 |Term|Use|

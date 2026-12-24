@@ -1,5 +1,6 @@
 // Functional micro-interaction flows: real keys and pointer through the sandbox, state read back through the dev IPC.
 import { until, sleep } from "./lib/run.mjs";
+import { cameraFlow } from "./flows/camera.mjs";
 import { pluginFlow } from "./flows/plugins.mjs";
 
 export { installBinds } from "./flows/binds.mjs";
@@ -101,5 +102,6 @@ export const FLOWS = [
       await sleep(600);
       expect(count() <= 1, `the final Clear all left ${count()} notification rows`);
     } },
+  cameraFlow,
   pluginFlow,
 ];

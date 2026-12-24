@@ -15,6 +15,25 @@ do
   -- The screen share picker (xdg-desktop-portal-hyprland's, isla-share-picker).
   hl.window_rule({ match = { title = "^Select what to share$" }, float = true, center = true })
 
+  -- The floating camera (Super+Alt+C): on every workspace and over a
+  -- fullscreen window, with no face of Hyprland's (the shell cuts its shape
+  -- and fades it), keeping its ratio while resized. It never takes the
+  -- focus by opening or by the pointer crossing it.
+  hl.window_rule({
+    match = { title = "^Isla camera$" },
+    float = true,
+    pin = true,
+    keep_aspect_ratio = true,
+    no_initial_focus = true,
+    no_follow_mouse = true,
+    no_anim = true,
+    no_shadow = true,
+    no_blur = true,
+    no_dim = true,
+    border_size = 0,
+    rounding = 0,
+  })
+
   -- The island animates itself with springs, and the scrim (behind the
   -- pairing card, the window switcher, the workspace overview, the Features
   -- map and the polkit dialog) and the overlays fade themselves; Hyprland's
@@ -113,6 +132,10 @@ do
   -- Free on the host; the unbind keeps a host bind from firing too.
   hl.unbind(mainMod .. " + SHIFT + D")
   hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("qs -c isla ipc call isla-annotate toggle"))
+
+  -- The floating camera: opens it where it was left, or closes it.
+  -- Super+Alt+C is free on the host.
+  hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("qs -c isla ipc call isla-camera toggle"))
 
   -- Launcher in the island (Super tap = open or close, two quick taps = Home's
   -- panel, Super+key = normal shortcut; the timing lives in Isla, superTap).

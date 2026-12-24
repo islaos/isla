@@ -29,7 +29,7 @@ install(FILES
     DESTINATION "${QML_INSTALL_DIR}/Isla/Wave"
 )
 
-# ISLA_WAVE_TESTS: flake.nix's isla-native-wave check turns it on; the
+# ISLA_WAVE_TESTS: flake.nix's isla-native check turns it on; the
 # package's own build builds no test.
 option(ISLA_WAVE_TESTS "Build Isla.Wave's tests" OFF)
 if(BUILD_TESTING AND ISLA_WAVE_TESTS)

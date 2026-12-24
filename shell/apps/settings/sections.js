@@ -9,6 +9,7 @@ const groups = [
         { id: "network", title: QT_TR_NOOP("Network"), glyph: "lan", control: "network", sub: QT_TR_NOOP("Wired and Wi-Fi, VPN") }, // i18n: not text
         { id: "bluetooth", title: QT_TR_NOOP("Bluetooth"), glyph: "bluetooth", control: "bluetooth", sub: QT_TR_NOOP("Pair and connect devices") }, // i18n: not text
         { id: "sound", title: QT_TR_NOOP("Sound"), glyph: "volumeHigh", control: "sound", sub: QT_TR_NOOP("Outputs, inputs and app volumes") }, // i18n: not text
+        { id: "camera", title: QT_TR_NOOP("Camera"), glyph: "camera", sub: QT_TR_NOOP("The floating camera, its shape and picture") }, // i18n: not text
         { id: "displays", title: QT_TR_NOOP("Displays"), glyph: "monitor", control: "display", sub: QT_TR_NOOP("Brightness and night light") }, // i18n: not text
         { id: "power", title: QT_TR_NOOP("Power"), glyph: "power", control: "power", sub: QT_TR_NOOP("Power mode, keep awake and the session") }, // i18n: not text
         { id: "games", title: QT_TR_NOOP("Games"), glyph: "gamepad", sub: QT_TR_NOOP("Frame rate, pacing and the overlay") }, // i18n: not text

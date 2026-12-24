@@ -11,6 +11,8 @@ let
 
   appOn = name: cfg.apps.${name}.enable;
   appsOff = builtins.filter (n: !appOn n) (builtins.attrNames cfg.apps);
+  # Only the web apps have `restyle`.
+  appsOriginal = builtins.filter (n: !(cfg.apps.${n}.restyle or true)) (builtins.attrNames cfg.apps);
   # An app that is off has no key; neither has joining a meeting without
   # the calendar.
   offActions = appsOff ++ lib.optional (!appOn "calendar") "joinMeeting";
@@ -49,6 +51,7 @@ let
 
   data =
     lib.optionalAttrs (appsOff != [ ]) { inherit appsOff; }
+    // lib.optionalAttrs (appsOriginal != [ ]) { inherit appsOriginal; }
     // lib.optionalAttrs (featureKeys != { }) { keys = featureKeys; }
     // lib.optionalAttrs (settings != { }) { inherit settings; };
 

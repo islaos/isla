@@ -21,7 +21,7 @@ nix build .#islaos-iso --max-jobs 2 --cores 6     # result/iso/islaos-*.iso
 nix build .#nixosConfigurations.islaos-vm.config.system.build.vm
 ```
 
-The Qt stack comes from the Isla binary cache (`docs/qt.md`): without the
+The Qt stack comes from Isla's public binary cache (`docs/qt.md`): without the
 substituter and key configured, Nix would compile QtWebEngine for hours.
 If `--dry-run` lists `qtwebengine` as "will be built", stop and fix the cache.
 

@@ -388,20 +388,26 @@ Pinned now: `c59305bab2065cfecc4944690d9eedbb56f3a9fa` (QtWebEngine 6.11.2).
 ## The binary cache
 
 The built closure (patched QtWebEngine, Quickshell, the dictionaries)
-lives in `isla-cache`, a private Cloudflare R2 bucket. The maintainer's
-own NixOS config lists it as a substituter and hands the nix-daemon a
-read-only token.
+lives in the `isla-cache` Cloudflare R2 bucket, which anyone can read at
+`https://cache.islaos.org` (the bucket's custom domain: no listing, no
+writes).
 
 ```
-substituter  s3://isla-cache?endpoint=c4c6b9a48d0af8cbf5b00546b388b78c.r2.cloudflarestorage.com&region=auto&profile=isla-cache
+substituter  https://cache.islaos.org
 public key   isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=
 ```
 
+`modules/nixos.nix` adds both to the system's Nix settings
+(`modules.isla.cache.enable`, on by default), so islaOS and every host
+importing it fetch Qt. A host's first switch still runs with its old
+settings: pass them once, as in the README.
+
 On the build host, never committed: the signing key
 `~/.config/nix/isla-cache.key`, and the write token as an AWS credentials
-file with an `isla-cache` profile, `~/.config/nix/isla-cache-r2-write`.
-Both tokens are bucket-scoped R2 tokens; the read one cannot write. The
-bucket holds only Qt and Quickshell binaries, no Isla code.
+file with an `isla-cache` profile, `~/.config/nix/isla-cache-r2-write`
+(a bucket-scoped R2 token). The bucket is public: it holds only the Qt
+and Quickshell binaries and `isla-motion`, the QML module built into them.
+Never upload anything else there.
 
 The cache holds the runtime outputs, not the `-dev` ones. Anything that
 compiles against the patched scope needs those, so changing
@@ -457,7 +463,7 @@ shell has already loaded under that soname.
      cp "$h.narinfo" /tmp/isla-cache/
    done
    aws s3 cp --recursive --endpoint-url "$endpoint" --region auto /tmp/isla-cache s3://isla-cache/
-   nix path-info --store "s3://isla-cache?endpoint=${endpoint#https://}&region=auto&profile=isla-cache" $new
+   nix path-info --store https://cache.islaos.org --option narinfo-cache-negative-ttl 0 $new
    ```
 
    Old objects can stay: R2 is free up to 10 GB, and one Qt closure is

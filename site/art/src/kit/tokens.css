@@ -23,7 +23,7 @@
 }
 @font-face {
   font-family: 'Isla Glyphs';
-  src: url('../../../assets/fonts/isla-glyphs.woff2') format('woff2');
+  src: url('fonts/isla-glyphs.woff2') format('woff2');
   font-display: block;
 }
 

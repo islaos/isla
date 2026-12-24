@@ -22,7 +22,7 @@
   "what.b2": "<b>islaOS</b> 适用于以 UEFI 启动的 x86_64 电脑。",
   "what.b3": "一切都用 Nix 声明。一个 flake 描述整台机器，所以你可以阅读它、修改它，也可以回滚。",
   "inst.h": "安装 islaOS",
-  "inst.p1": "目前还没有可下载的镜像。新镜像会在以后发布，日期未定，届时会放在 GitHub Releases。",
+  "inst.p1": "镜像发布在 GitHub Releases 上。这是 1.0 之前的版本，可能还有不完善之处，请备份好您的文件。",
   "inst.button": "打开 Releases",
   "inst.stepsH": "把镜像写入 U 盘",
   "inst.s1": "把该发行版的所有文件下载到同一个文件夹：所有 ISO 部分、<code>SHA256SUMS</code> 和 <code>INSTALL.txt</code>。",

@@ -17,7 +17,7 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - NixOS: the base. One configuration declares the whole machine.
 - Hyprland: the compositor. It places windows and handles workspaces and input.
 - Isla: the desktop. The pill and everything it grows into, from the launcher to the lock screen. Runs today.
-- islaOS: all three on one image you install. No image is published yet.
+- islaOS: all three on one image you install. The image is on GitHub Releases, in a version before 1.0.
 
 islaOS is meant for people who want a finished Hyprland desktop on NixOS without writing the configuration first, new to NixOS or not, and who can still open it and change anything. Hyprland places the windows; Isla draws the rest of the desktop.
 

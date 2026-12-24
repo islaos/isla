@@ -1,8 +1,8 @@
 # islaOS landing page
 
 The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
-Quickshell desktop, as one system. The project is below 1.0 and no ISO is
-published yet. The repo is MIT and will be public; the pages already link to
+Quickshell desktop, as one system. The project is below 1.0; its images
+are on GitHub Releases. The repo is MIT and will be public; the pages already link to
 GitHub: the repo, the releases and the sponsor page. The site has three pages (the landing page,
 `/docs/` and `/privacy/`), each in 11 languages (see Languages). Static
 files: the repo keeps them split into small sources, and `build.sh`

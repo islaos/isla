@@ -22,7 +22,7 @@
   "what.b2": "O <b>islaOS</b> é para computadores x86_64 que iniciam com UEFI.",
   "what.b3": "Tudo é declarado em Nix. Um flake descreve a máquina inteira, então você pode ler, mudar e reverter.",
   "inst.h": "Instalar o islaOS",
-  "inst.p1": "Ainda não há imagem para baixar. Uma nova virá depois, sem data marcada, e será publicada nas Releases do GitHub.",
+  "inst.p1": "A imagem é publicada no GitHub Releases. Ela vem antes da 1.0: espere arestas a aparar e tenha um backup dos seus arquivos.",
   "inst.button": "Abrir as Releases",
   "inst.stepsH": "Gravar a imagem num pendrive",
   "inst.s1": "Baixe todos os arquivos da release para uma mesma pasta: todas as partes da ISO, <code>SHA256SUMS</code> e <code>INSTALL.txt</code>.",

@@ -34,7 +34,7 @@ Group {
     ChoiceRow {
         glyph: Theme.glyph.themeLightDark
         title: "Appearance"
-        sub: group.owner ? "Super+Shift+T switches; GTK and apps follow" : "The island's own mode"
+        sub: group.owner ? (IslaState.keyText("dark") ? IslaState.keyText("dark") + " switches; " : "") + "GTK and apps follow" : "The island's own mode"
 
         Segmented {
             id: appearance

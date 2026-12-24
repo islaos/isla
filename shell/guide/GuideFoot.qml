@@ -12,7 +12,7 @@ import "../services/guide/features.js" as Registry
 Rectangle {
     id: foot
 
-    readonly property var entry: Registry.byId(Guide.selected)
+    readonly property var entry: Registry.byId(Guide.selected, IslaState.featureView)
     readonly property var caps: entry ? Registry.keycaps(entry) : []
 
     height: 56

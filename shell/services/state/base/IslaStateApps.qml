@@ -1,0 +1,59 @@
+// The apps a user can turn off (modules.isla.apps in Nix, the Settings app's Apps), and the keys Features shows: the one place that answers "is this app on".
+
+import QtQuick
+import qs.services.state
+import "../../guide/features.js" as Registry
+
+// The link of IslaState's chain between IslaStateSettings and
+// IslaStateViews. An app Nix turned off stays off whatever was saved;
+// otherwise the user's saved choice stands (Spotify's is the older
+// spotifyEnabled, the rest are listed in appsOff).
+IslaStateSettings {
+    id: root
+
+    readonly property var appNames: ["slack", "whatsapp", "discord", "telegram", "spotify", "ytmusic", "files", "calendar", "mail"]
+    // Not installed: Nix turned it off.
+    readonly property var appsOffByNix: NixConfig.appsOff
+    // {name: bool}, Nix's choice over the user's.
+    readonly property var appsEnabled: {
+        const on = {};
+        for (const name of appNames)
+            on[name] = !appsOffByNix.includes(name) && (name === "spotify" ? saved.spotifyEnabled : !saved.appsOff.includes(name));
+        return on;
+    }
+    // Isla's Spotify app: off, it is inert and hidden, and Media reads
+    // MPRIS alone.
+    readonly property bool spotifyEnabled: appsEnabled.spotify
+    // What Features leaves out and the keys it shows (features.js).
+    readonly property var featureView: ({
+            off: appNames.filter(n => !appsEnabled[n]),
+            keys: NixConfig.keys
+        })
+
+    // Whether Nix sets this state.json key (modules.isla.settings); the
+    // rows showing it say so (SettingRow, SwitchRow `nixKey`).
+    function nixSets(key) {
+        return key in NixConfig.settings;
+    }
+
+    // The user's switch for an app (Settings, Apps); quits it when off.
+    function setAppOn(name, on) {
+        if (name === "spotify")
+            setIslandPref("spotifyEnabled", on);
+        else
+            setIslandPref("appsOff", saved.appsOff.filter(n => n !== name).concat(on ? [] : [name]));
+    }
+
+    // "Super+Shift+S", the keys of a Features entry as configured; "" for
+    // none.
+    function keyText(id) {
+        const entry = Registry.byId(id, featureView);
+        return entry ? Registry.keyText(entry) : "";
+    }
+
+    // `label` with its keys in parentheses, when it has any.
+    function withKey(label, id) {
+        const keys = keyText(id);
+        return keys ? label + " (" + keys + ")" : label; // i18n: not text
+    }
+}

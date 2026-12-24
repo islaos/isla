@@ -13,6 +13,7 @@ import qs.apps.settings.pages.location
 import qs.apps.settings.pages.lockidle
 import qs.apps.settings.pages.mail
 import qs.apps.settings.pages.plugins
+import qs.apps.settings.pages.apps
 import qs.apps.settings.pages.privacy
 
 QtObject {
@@ -21,6 +22,7 @@ QtObject {
     required property var host
 
     readonly property var map: ({
+            apps: apps,
             camera: camera,
             games: games,
             location: location,
@@ -34,6 +36,12 @@ QtObject {
             plugins: plugins,
             about: about
         })
+
+    readonly property Component apps: Component {
+        AppsPage {
+            view: pages.host
+        }
+    }
 
     readonly property Component camera: Component {
         CameraPage {

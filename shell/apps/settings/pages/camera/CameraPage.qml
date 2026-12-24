@@ -24,12 +24,12 @@ ControlPage {
 
     function stateLine() {
         if (!FloatingCamera.open)
-            return qsTr("Off. Super+Alt+C opens it too");
+            return IslaState.keyText("camera") ? qsTr("Off. %1 opens it too").arg(IslaState.keyText("camera")) : qsTr("Off"); // i18n: not text
         if (FloatingCamera.problem === "missing")
             return qsTr("Open, but no camera was found");
         if (FloatingCamera.problem === "busy")
             return qsTr("Open, but the camera is unavailable");
-        return qsTr("On screen. Super+Alt+C closes it too");
+        return IslaState.keyText("camera") ? qsTr("On screen. %1 closes it too").arg(IslaState.keyText("camera")) : qsTr("On screen"); // i18n: not text
     }
 
     Group {

@@ -23,6 +23,8 @@ JsonAdapter {
     property bool trackPeek: true
     // Isla's own Spotify app (Island settings): off, it neither polls nor shows.
     property bool spotifyEnabled: true
+    // Apps turned off in Settings, Apps (Spotify's is the switch above).
+    property var appsOff: []
     property string sync: "monitor"
     property var glanceOrder: []
     property var glancePill: []

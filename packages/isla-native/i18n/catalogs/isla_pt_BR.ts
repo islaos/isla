@@ -202,6 +202,65 @@
     </message>
 </context>
 <context>
+    <name>AppsPage</name>
+    <message>
+        <source>Chats in the island</source>
+        <translation>Conversas na ilha</translation>
+    </message>
+    <message>
+        <source>Workspaces in the island</source>
+        <translation>Espaços de trabalho na ilha</translation>
+    </message>
+    <message>
+        <source>Servers and friends in the island</source>
+        <translation>Servidores e amigos na ilha</translation>
+    </message>
+    <message>
+        <source>Chats and channels in the island</source>
+        <translation>Conversas e canais na ilha</translation>
+    </message>
+    <message>
+        <source>Music in the island</source>
+        <translation>Música na ilha</translation>
+    </message>
+    <message>
+        <source>Music in the island, without the videos</source>
+        <translation>Música na ilha, sem os vídeos</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>Arquivos</translation>
+    </message>
+    <message>
+        <source>Browse, search and print files</source>
+        <translation>Navegue, busque e imprima arquivos</translation>
+    </message>
+    <message>
+        <source>Calendar</source>
+        <translation>Calendário</translation>
+    </message>
+    <message>
+        <source>Agenda, week and month</source>
+        <translation>Agenda, semana e mês</translation>
+    </message>
+    <message>
+        <source>Mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <source>Gmail: read, triage and reply</source>
+        <translation>Gmail: leia, organize e responda</translation>
+    </message>
+    <message>
+        <source>Hidden; file dialogs and folders still open in it</source>
+        <translation>Oculto; diálogos de arquivo e pastas ainda abrem nele</translation>
+    </message>
+    <message>
+        <source>Off and quit; its login stays on disk</source>
+        <translation>Desligado e encerrado; o login fica no disco</translation>
+    </message>
+</context>
+<context>
     <name>Arrangement</name>
     <message>
         <source>Arrangement: %1</source>
@@ -682,8 +741,12 @@
 <context>
     <name>CameraPage</name>
     <message>
-        <source>Off. Super+Alt+C opens it too</source>
-        <translation>Desligada. Super+Alt+C também abre</translation>
+        <source>Off. %1 opens it too</source>
+        <translation>Desligada. %1 também a abre</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desligada</translation>
     </message>
     <message>
         <source>Open, but no camera was found</source>
@@ -694,8 +757,12 @@
         <translation>Aberta, mas a câmera está indisponível</translation>
     </message>
     <message>
-        <source>On screen. Super+Alt+C closes it too</source>
-        <translation>Na tela. Super+Alt+C também fecha</translation>
+        <source>On screen. %1 closes it too</source>
+        <translation>Na tela. %1 também a fecha</translation>
+    </message>
+    <message>
+        <source>On screen</source>
+        <translation>Na tela</translation>
     </message>
     <message>
         <source>Floating camera</source>
@@ -4195,6 +4262,13 @@
     </message>
 </context>
 <context>
+    <name>SettingRow</name>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
+    </message>
+</context>
+<context>
     <name>SideMenu</name>
     <message>
         <source>Open</source>
@@ -4458,6 +4532,13 @@
     <message>
         <source>Switching</source>
         <translation>Aplicando</translation>
+    </message>
+</context>
+<context>
+    <name>SwitchRow</name>
+    <message>
+        <source>Set in the Nix configuration</source>
+        <translation>Definido na configuração do Nix</translation>
     </message>
 </context>
 <context>
@@ -7107,6 +7188,14 @@
     <message>
         <source>What is kept, and who is listening</source>
         <translation>O que fica guardado e quem está ouvindo</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Apps</translation>
+    </message>
+    <message>
+        <source>Which apps the island runs</source>
+        <translation>Quais apps a ilha executa</translation>
     </message>
     <message>
         <source>Island</source>

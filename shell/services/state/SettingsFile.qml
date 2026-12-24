@@ -19,10 +19,16 @@ FileView {
     // While true, a change to the adapter does not write the file: the
     // one changing several keys writes them once after (`batch`).
     property bool batching: false
+    // Keys the Nix configuration sets ({key: value}): the adapter always
+    // holds these, the file keeps what the user had.
+    property var locked: ({})
+    readonly property NixLayer layer: NixLayer {
+        file: file
+    }
 
     readonly property Process mkdir: Process {
         command: ["mkdir", "-p", file.dir]
-        onExited: file.writeAdapter()
+        onExited: file.save()
     }
 
     path: dir + "/state.json"
@@ -41,16 +47,24 @@ FileView {
                 file.setText(JSON.stringify(next, null, 2));
                 file.blockWrites = false;
             }
+            file.layer.apply(next ?? raw);
             file.settled = true;
         });
     }
     onLoadFailed: error => {
+        layer.apply(null);
         settled = true;
         if (error === FileViewError.FileNotFound)
             file.mkdir.running = true;
     }
-    onAdapterUpdated: if (!file.batching)
-        file.writeAdapter()
+    onAdapterUpdated: if (!file.batching && !file.layer.applying) {
+        file.layer.hold();
+        file.save();
+    }
+
+    function save() {
+        Object.keys(locked).length > 0 ? layer.write() : writeAdapter();
+    }
 
     // Runs `change`, which sets several of the adapter's keys, then writes
     // them once, synchronously (`blockWrites`). Key by key, each change
@@ -65,8 +79,9 @@ FileView {
         batching = outer;
         if (outer)
             return;
+        layer.hold();
         blockWrites = true;
-        writeAdapter();
+        save();
         blockWrites = false;
     }
 }

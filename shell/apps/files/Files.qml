@@ -7,6 +7,7 @@ import Quickshell
 import qs.apps.files.core
 import qs.apps.files.core.store
 import qs.services.core
+import qs.services.state
 
 // The island's side of isla-files (packages/isla-files, PROTOCOL.md): one
 // core process for the whole shell, started with the shell (it owns the
@@ -52,6 +53,9 @@ FilesStore {
 
     // Starts the core if it is not running yet. Cheap to call often.
     function start() {
+        // Off by Nix, there is no core: pickers fall back to the desktop's.
+        if (IslaState.appsOffByNix.includes("files"))
+            return;
         coreProcess.wanted = true;
     }
 
@@ -59,6 +63,8 @@ FilesStore {
     // reply, and `onPart(items)` with each part before it (a paged
     // `list`). Requests made before the core is ready wait for it.
     function request(cmd, args, callback, onPart) {
+        if (IslaState.appsOffByNix.includes("files"))
+            return 0;
         return coreProcess.request(cmd, args, callback, onPart);
     }
 

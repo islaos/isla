@@ -41,7 +41,7 @@ Singleton {
     signal arrived(string accountId, var message)
 
     function start() {
-        parts.helper.wanted = true;
+        parts.helper.wanted = Qt.binding(() => IslaState.appsEnabled.mail);
     }
     function show(box, category, query) {
         parts.list.show(box, category, query);

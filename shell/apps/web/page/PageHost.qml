@@ -39,6 +39,7 @@ QtObject {
 
     // Quit: the page goes away with its renderer (most of the app's memory).
     // The profile stays, so the next open is signed in.
+    // Run when the app stops running (below).
     function quit() {
         app.view.destroy();
         app.view = null;
@@ -53,6 +54,18 @@ QtObject {
         const permission = app.profile.queryPermission(app.home, WebEnginePermission.PermissionType.Notifications);
         if (permission.state !== WebEnginePermission.State.Granted)
             permission.grant();
+    }
+
+    property Connections running: Connections {
+        target: root.app
+
+        function onRunningChanged() {
+            if (!root.app.running && root.app.view !== null) {
+                root.app.answerPick(null);
+                root.quit();
+                root.app.stopped();
+            }
+        }
     }
 
     property Component prototype: Component {

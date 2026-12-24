@@ -64,13 +64,13 @@ SettingsCard {
         }
     }
     SettingRow {
-        nixKey: "slackRestyle" // i18n: not text
+        byNix: IslaState.nixSets("slackRestyle") || IslaState.appsOriginalByNix.includes("slack") // i18n: not text
         title: qsTr("Slack in Isla's look")
         sub: qsTr("Messages arrive as Isla notifications")
 
         Toggle {
             label: qsTr("Slack in Isla's look")
-            checked: IslaState.slackRestyle
+            checked: IslaState.appsRestyle.slack
             onToggled: value => group.set("slackRestyle", value)
         }
     }

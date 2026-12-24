@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import qs.services.state
 
-// Two sets of partials for Slack.qml, picked by IslaState.slackRestyle.
+// Two sets of partials for Slack.qml, picked by the look (Slack.restyled).
 //
 // The island's look restyles the client into the island's black and the
 // script reshapes it (the folding sidebar card, the Home / DMs / Activity
@@ -18,8 +18,8 @@ import qs.services.state
 // buttons, the workspace keys, huddles, zoom, the column fix that keeps a
 // thread beside the conversation, and Demo mode's blur.
 Singleton {
-    readonly property list<string> styles: IslaState.slackRestyle ? SlackStyles.island : SlackStyles.demo
-    readonly property list<string> scripts: IslaState.slackRestyle ? islaScripts : plainScripts
+    readonly property list<string> styles: IslaState.appsRestyle.slack ? SlackStyles.island : SlackStyles.demo
+    readonly property list<string> scripts: IslaState.appsRestyle.slack ? islaScripts : plainScripts
 
     readonly property list<string> islaScripts: [
         "js/core.js",

@@ -391,7 +391,7 @@
     "shell/apps/viewer/well/MediaWell.qml": 117,
     "shell/apps/viewer/well/PictureStage.qml": 118,
     "shell/apps/web/FileRequests.qml": 120,
-    "shell/apps/web/WebApp.qml": 120,
+    "shell/apps/web/WebApp.qml": 115,
     "shell/apps/web/menu/MenuEntries.qml": 105,
     "shell/apps/whatsapp/web/css/layout.css": 129,
     "shell/apps/whatsapp/web/css/palette.css": 120,

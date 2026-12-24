@@ -19,7 +19,7 @@ html.isla-demo :is(.Avatar, .ProfilePhoto) :is(img, video, .inner, .letters) {
 }
 
 html.isla-demo :is(.Avatar, .ProfilePhoto) {
-  background: var(--isla-fill-hover) !important;
+  background: var(--isla-fill-hover, rgba(128, 128, 128, 0.35)) !important;
 }
 
 /* The chat list and search: names, previews, folders' chat names. */

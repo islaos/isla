@@ -8,7 +8,7 @@ html.isla-demo {
   --isla-demo-title: blur(8px);
   --isla-demo-text-opacity: 0.85;
   --isla-demo-media: blur(18px) saturate(0.7);
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
 }
 
 /* Pictures of people: the image swapped for a disc in the fill, the
@@ -24,7 +24,7 @@ html.isla-demo img:is(.c-base_icon, .c-avatar__image):not([src^="https://a.slack
  * plain disc either way. */
 html.isla-demo .c-team_icon {
   background-image: none !important;
-  background-color: var(--isla-fill-hover) !important;
+  background-color: var(--isla-fill-hover, rgba(128, 128, 128, 0.35)) !important;
   color: transparent !important;
 }
 

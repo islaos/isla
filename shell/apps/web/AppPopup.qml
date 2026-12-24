@@ -10,8 +10,9 @@ import qs.services.state
 // when the page closes it or the user does.
 //
 // It wears the app's look: the app's stylesheet and the island palette
-// (WebApp.styleSource), with <html> marked isla-popup so the app's styles
-// can tell its windows from its page (Slack's huddle window,
+// (PageScripts.styleSource; Demo mode's blur alone when the site keeps its
+// own look), with <html> marked isla-popup so the app's styles can tell its
+// windows from its page (Slack's huddle window,
 // apps/slack/web/css/calls/window.css). No zoom: CSS px are screen px.
 FloatingWindow {
     id: popup
@@ -33,7 +34,7 @@ FloatingWindow {
 })();`
 
     function source() {
-        return popup.app.stylesheet === "" ? "" : marker + popup.app.injection.styleSource();
+        return popup.app.stylesheet === "" ? "" : (popup.app.restyled ? marker : "") + popup.app.injection.styleSource();
     }
 
     // The styles from the first frame, and again once the document is
@@ -88,7 +89,7 @@ FloatingWindow {
         id: popupView
 
         anchors.fill: parent
-        backgroundColor: Theme.sheet
+        backgroundColor: popup.app.restyled ? Theme.sheet : "white"
         profile: popup.app.profile
         settings.screenCaptureEnabled: popup.app.capturesScreen
 

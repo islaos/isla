@@ -59,6 +59,31 @@ The Settings app's Apps section turns an app off too. Nix wins: an app off
 here shows its switch off and disabled. Turning Files off there only hides the
 app; file dialogs and folders still open in it, since those are set by Nix.
 
+### A site's own look
+
+`slack`, `whatsapp`, `discord`, `telegram` and `ytmusic` are their makers'
+websites, redesigned in Isla's look. `apps.<name>.restyle`, `true` by
+default, keeps one as its maker draws it:
+
+```nix
+{
+  modules.isla.apps.whatsapp.restyle = false;
+}
+```
+
+The app stays in the island, with its login, notifications, unread count,
+replies, links, file dialogs and zoom. Isla injects only Demo mode's blur and
+the script those need, so its own parts in the page are gone: WhatsApp's and
+Slack's folding list, recents and menu entries, WhatsApp's Ctrl+K sheet,
+Slack's workspace rail beside the page and its huddle clock. YouTube Music
+shows its videos again (music only is part of Isla's look). Slack's sidebar
+is still set to its narrowest width, so a thread opens beside the
+conversation.
+
+The Apps page has the same switch under "Isla's look"; a look set to `false`
+in Nix is shown off and disabled. Changing it reloads the page. The other
+apps are Isla's own and have no `restyle`.
+
 ## Keys
 
 `keybinds.<action>` is a combination (`"SUPER + SHIFT + A"`), a list of them,
@@ -177,8 +202,8 @@ Privacy and Capture's menus say a key is set here and take no input. The rest
 Disturb, the hub's and pill's menus and edit mode, Files' view options, zoom
 keys, the floating camera, VPN choices) take the click and snap back without a
 word. Runtime state
-(the `*Running` keys, `gameRestore`, `guideSeen`, `calendarSetUp`) and
-`appsOff` cannot be set.
+(the `*Running` keys, `gameRestore`, `guideSeen`, `calendarSetUp`),
+`appsOff` and `appsOriginal` cannot be set.
 
 ## Other options
 

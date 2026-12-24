@@ -3,7 +3,7 @@
 value:
 let
   # What the shell records about itself, not the user's to choose. appsOff
-  # is modules.isla.apps's.
+  # and appsOriginal are modules.isla.apps's.
   runtime = [
     "whatsappRunning"
     "slackRunning"
@@ -14,6 +14,7 @@ let
     "guideSeen"
     "calendarSetUp"
     "appsOff"
+    "appsOriginal"
   ];
   declared = lib.listToAttrs (
     lib.concatMap (

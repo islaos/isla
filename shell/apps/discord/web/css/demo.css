@@ -10,7 +10,7 @@ html.isla-demo {
   --isla-demo-text: blur(6px);
   --isla-demo-text-opacity: 0.85;
   --isla-demo-media: blur(18px) saturate(0.7);
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
 }
 
 /* Avatars and server icons anywhere: flat discs. */

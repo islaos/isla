@@ -24,8 +24,10 @@ WebEngineView {
         const frame = parent as WebFrame;
         return frame && frame.webZoom ? frame.webZoom : 1;
     }
-    // No white flash before the injected styles land.
-    backgroundColor: Theme.sheet
+    // No white flash before the injected styles land. A site in its own
+    // look expects a browser's white behind it once it has loaded.
+    property bool painted: false
+    backgroundColor: app.restyled || !painted ? Theme.sheet : "white"
     profile: app.profile
     settings.screenCaptureEnabled: app.capturesScreen
 
@@ -60,12 +62,13 @@ WebEngineView {
             app.failed = true;
         else if (request.status === WebEngineView.LoadSucceededStatus) {
             app.failed = false;
+            painted = true;
             app.pageLoaded();
         }
     }
 
     Component.onCompleted: {
-        userScripts.collection = app.injection.userScripts();
+        userScripts.collection = app.injection.start();
         url = app.startUrl || app.home;
         app.startUrl = "";
     }

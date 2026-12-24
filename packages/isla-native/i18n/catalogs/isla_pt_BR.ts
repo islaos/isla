@@ -259,6 +259,18 @@
         <source>Off and quit; its login stays on disk</source>
         <translation>Desligado e encerrado; o login fica no disco</translation>
     </message>
+    <message>
+        <source>Isla&apos;s look</source>
+        <translation>Visual da Isla</translation>
+    </message>
+    <message>
+        <source>Redesigned for the island</source>
+        <translation>Redesenhado para a ilha</translation>
+    </message>
+    <message>
+        <source>The site as its maker draws it</source>
+        <translation>O site como o fabricante o desenha</translation>
+    </message>
 </context>
 <context>
     <name>Arrangement</name>

@@ -4,7 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// The two lists SlackSources picks from (IslaState.slackRestyle).
+// The two lists SlackSources picks from (the look).
 Singleton {
     // Demo mode's blur, after everything so it wins (html.isla-demo).
     readonly property list<string> demo: ["css/demo/base.css", "css/demo/sidebar.css", "css/demo/conversation.css", "css/demo/pages.css", "css/demo/overlays.css"]

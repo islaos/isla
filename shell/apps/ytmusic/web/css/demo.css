@@ -11,7 +11,7 @@
 html.isla-demo {
   --isla-demo-text: blur(6px);
   --isla-demo-text-opacity: 0.85;
-  --isla-demo-disc: linear-gradient(var(--isla-fill-hover), var(--isla-fill-hover));
+  --isla-demo-disc: linear-gradient(var(--isla-fill-hover, rgba(128, 128, 128, 0.35)), var(--isla-fill-hover, rgba(128, 128, 128, 0.35)));
 }
 
 /* The avatar: in the top bar and at the head of the account menu. */
@@ -31,6 +31,18 @@ html.isla-demo ytmusic-multi-page-menu-renderer #header :is(yt-formatted-string,
 /* Your playlists in the guide (the first section is Home, Explore and
  * Library), and the guide's sign-in line when signed out. */
 html.isla-demo ytmusic-guide-section-renderer:not(:first-child) ytmusic-guide-entry-renderer :is(.title, .subtitle, yt-formatted-string) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}
+
+/* The comments tab, which only the site's own look shows: who wrote, what,
+ * their pictures and yours beside the box. */
+html.isla-demo :is(ytd-comments, ytmusic-comments, ytd-comment-simplebox-renderer, ytd-comment-thread-renderer) img {
+  content: var(--isla-demo-disc) !important;
+  border-radius: 50%;
+}
+
+html.isla-demo :is(ytd-comment-simplebox-renderer, ytd-comment-thread-renderer) :is(#author-text, #content-text, [contenteditable="true"]) {
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }

@@ -1,12 +1,17 @@
 # Isla Storybook
 
-Isla's component reference: each widget and view of the shell as a React
-story, drawn on the shell's own theme tokens and moved by a port of its
-spring. It is the target the shell is held to. A component is designed and
-tuned here first, where a change is a reload, and the QML is written (or
-fixed) to match it; an agent checks the shell against a story's spec
-instead of guessing from screenshots. An area of the repo (see
-`docs/areas/README.md`).
+Isla's component reference: the shell's widgets and views as React stories, public at design.islaos.org.
+
+The stories are the design reference: when a component's look or motion is in
+question, its story and `*.spec.json` are the target. Tune the story first, where
+a change is a reload and not a rebuild of the shell, then make the QML match it.
+Tokens and fonts come from the shell's own files and motion is a port of its
+`NativeSpring`, so stories do not drift from the shell's theme. Every story runs
+on one story clock, so a frame can be linked. This is an [area](../docs/areas/README.md)
+of the repo.
+
+- [Design](DESIGN.md): what is shared with the shell, story time, writing a story.
+- [`src/kit`](src/kit/README.md): the base components the screens are built from.
 
 ## Run
 
@@ -32,58 +37,33 @@ curl -sI https://design.islaos.org/ | head -1
 ```
 
 `public/_headers` lands in `dist/` and sets HSTS, `nosniff`, the referrer
-policy and same-origin framing (the manager frames `iframe.html`). The page
+policy and framing by itself and islaos.org only (the manager frames
+`iframe.html`, and the landing page embeds a story). The page
 is public and the repo is private: stories never link to code or GitHub.
 
-## What is shared with the shell
+<!-- pages:start -->
 
-Nothing is copied. `.storybook/isla-shell.js`, a Vite plugin, serves the
-shell's sources to the stories:
+## Modules
 
-- `@shell/...` resolves to `shell/`. QML `.pragma library` scripts load as
-  ES modules (`.import` lines become imports, top-level names are
-  exported), so `src/theme/tokens.js` resolves the built-in Dark and Light
-  themes with the shell's own `builtins.js`, `resolve.js` and `derive.js`.
-- `virtual:isla-palette` is the palette's default brand roles from
-  `ThemeColors.qml`, and `virtual:isla-fonts` the font names from
-  `Theme.qml`.
+- [`src/calendar/`](src/calendar/README.md): The calendar in the island: the glance in the pill and in the hub, the card it opens into, the app (week, agenda, month), an event's detail, quick add, the event form, the recurring scope sheet, delete with undo, the event's right click menu, and the meeting cards (reminder, waiting, call).
+- [`src/files/`](src/files/README.md): The file manager in the island: the glance in the pill (a picture at rest), the app (sidebar, path bar, grid and list, search, selection, rubber band, drag and drop, rename, delete with undo, the right click menus, Properties, the Trash, Google Drive and the backup disk), and the Viewer a picture or a video opens into.
+- [`src/installer/`](src/installer/README.md): A Storybook mock of the v1 graphical installer of islaOS.
+- [`src/kit/`](src/kit/README.md): The kit is the set of base components every Isla screen in this Storybook is built from.
+- [`src/media/`](src/media/README.md): The island's two music players, Spotify and YouTube Music, each drawn as its own family.
+- [`src/messaging/`](src/messaging/README.md): WhatsApp, Slack, Discord and Telegram in the island, drawn as one family: the same panel, list card, chat row, bubble or flat message, composer, reactions, hover toolbar, typing dots, switcher, call card and placeholders, with each app's own parts on top (Slack's workspace, channels and threads; Discord's servers, channels, members and voice; WhatsApp's status and calls; Telegram's folders, channels and Saved Messages).
+- [`src/notifications/`](src/notifications/README.md): A notification's whole life in the island: glance, banner, reply and history.
+- [`src/pill/`](src/pill/README.md): The pill is the island hanging from the top edge, mocked here as a fidelity reference of the Quickshell pill in `shell/`.
+- [`src/playground/`](src/playground/README.md): One clickable Isla island, built by composing the existing area components and act modules.
+- [`src/session/`](src/session/README.md): The Isla login screen (the greeter) and the lock screen, drawn as one card on the wallpaper in the visual language of `shell/lock/`.
+- [`src/settings/`](src/settings/README.md): The Settings app (sidebar and every page) and the Control center (front page, its tiles and sliders, and every page behind them), with the Bluetooth pairing card, right click menus, keyboard focus, and the loading, error and empty states of each place that waits on a service.
+- [`src/shell/`](src/shell/README.md): The shell area puts the island's own screens in Storybook under `Shell/<Screen>`: the closed island at rest, the hub it opens into, the app it launches, the launcher, the button layouts with their click effect, the right click menus, and the whole shell in one live story.
 
-The fonts themselves are not bundled: the browser uses the ones installed
-with Isla (TeX Gyre Heros, JetBrainsMono Nerd Font).
+## Small folders
 
-## Time and motion
+- `public/`: Files copied into the built site: the response headers and the demo wallpapers.
+- `src/clock/`: The story clock, state histories and the timeline bar.
+- `src/foundations/`: Stories of the theme tokens and the spring.
+- `src/motion/`: A JavaScript port of the shell's spring.
+- `src/theme/`: The theme tokens, the `IslaTheme` provider and the scroll bar style.
 
-Every story runs on one story clock (`src/clock/clock.js`), shown as the
-timeline bar under the story: play, pause, scrub, slow down to 0.1x, and
-"copy frame link", a URL with `globals=islaTime:<seconds>` that always
-opens on the same frame. Nothing animates on the wall clock or with CSS
-transitions.
-
-A component's state is a history (`src/clock/history.js`): a scripted list
-of `{at, state}` changes plus whatever the viewer does (`send(patch)`
-records a change at the current time and drops the script after it). Its
-springs (`useSpringOf`) replay that history with Isla's NativeSpring in
-closed form (`src/motion/spring.js`, a line by line port of
-`packages/isla-motion/src/spring.cpp`), so a frame is a pure function of
-the history and the time.
-
-## Layout
-
-|Path|What|
-|---|---|
-|`.storybook/`|Storybook's config, the decorator every story renders in (theme toolbar, timeline) and the shell plugin|
-|`src/theme/`|the tokens and the `IslaTheme` provider (`--isla-<token>` CSS variables, `useIslaTheme()`)|
-|`src/clock/`|the story clock, histories and the timeline bar|
-|`src/motion/`|the spring|
-|`src/foundations/`|stories of the tokens and the spring|
-|`public/`|`_headers` for the deployed site|
-|`src/pill/`|the pill: its shape, states, transitions and `pill.spec.json`|
-
-## Writing a story
-
-Use the `--isla-*` variables, never literal colors; drive every motion
-through `useHistory` and `useSpringOf`; give each state its own story and
-each tunable number an arg. Next to the component, a `*.spec.json` states
-the target in numbers (sizes, radii, spring parameters per state), with
-where each came from in the shell, so an agent can diff the shell against
-it.
+<!-- pages:end -->

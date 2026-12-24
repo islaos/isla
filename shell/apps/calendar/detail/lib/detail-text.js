@@ -1,4 +1,4 @@
-// pt-BR copy of the detail pane: calendar label, when line, live status pill, reminders, RSVP counts and attendee order.
+// The detail pane's words: calendar label, when line, live status pill, reminders, RSVP counts and attendee order.
 .pragma library
 .import "../../core/dates.js" as Dates
 

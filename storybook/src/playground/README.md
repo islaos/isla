@@ -1,6 +1,8 @@
-# Playground / Island
+# Playground
 
-One clickable Isla island, built by composing the existing area components and act modules. Story: `Playground/Island` (full screen, desktop backdrop, island at the top). It runs in real time; the dev panel at the bottom is not part of Isla.
+One clickable Isla island, built by composing the existing area components and act modules.
+
+Story: `Playground/Island` (full screen, desktop backdrop, island at the top). It runs in real time; the dev panel at the bottom is not part of Isla.
 
 ## What it covers
 
@@ -50,3 +52,24 @@ The same island for visitors, embedded by the landing page (`site/`, section Try
 ## Backward-compatible extractions
 
 `SpotifySurface`, `YtSurface`, `PanelPage`, `RestLayer` and `restProps` exports, `resultsOf(query, clips, list)`, function patches in `useHistory().send`, `Flier` `direct` and `to`, Discord and Telegram notification data.
+
+<!-- pages:start -->
+
+## Small folders
+
+- `apps/`: Each island app, built from its own area's surfaces and handlers.
+- `stage/`: The island with all its layers, the shortcuts and the handlers of the master history.
+
+## Files
+
+- `Demo.jsx`: The visitor's side of the playground: the painted wallpaper behind the island and a small hint bar (what to try, the shortcuts, a sample notification, a way back to the start).
+- `Demo.stories.jsx`: The visitor's desk: the same island over the painted wallpaper, a hint bar instead of the developer panel, and a theme the embedding page can set.
+- `DevPanel.jsx`: The developer panel under the island: not part of Isla.
+- `Playground.jsx`: The playground: one Isla island that composes every area's own components (the shell, its apps, the notification engine, Settings) on one master history, so a click anywhere runs the same flows the area stories show, in one place.
+- `Playground.stories.jsx`: The whole of Isla in one clickable island on a desktop: the hub and its apps, the launcher, notifications, Control center and Settings.
+- `apps.jsx`: The playground's app registry: for each island app, how its own state projects from the master one, how big its body is, its handlers, its Esc layers, its right click menu, its toast and the surface it draws, all reused from the area's own modules.
+- `keys.js`: The playground's shell shortcuts: the real shell's Meta combinations, with an Alt twin for each, since a browser (and most desktops) keep Meta for themselves.
+- `pill-menu.js`: The right click on the island's pill, as the shell does it (shell/pill/glances/PillInput.qml): the glance on screen lists its quick actions at the pointer, a middle click jumps to Home.
+- `state.js`: The playground's one master state and the helpers that fold it: every app keeps its own state under `sub`, a projection turns it into the state that app's own components expect, and the notification engine's timeline is merged in so the island sizes from one history.
+
+<!-- pages:end -->

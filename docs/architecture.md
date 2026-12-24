@@ -3,7 +3,7 @@
 Isla is one Quickshell (QML) process that draws the whole desktop shell, plus
 helper processes for what QML should not do, C++ modules for what runs every
 frame, and Nix modules that install it all. The full path by path map is the
-layout table in [`AGENTS.md`](../AGENTS.md).
+tree of module pages that starts at [`INDEX.md`](../INDEX.md).
 
 ```
 Nix modules (modules/) -> user units, packages, Hyprland binds, environment

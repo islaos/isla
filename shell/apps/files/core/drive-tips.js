@@ -1,3 +1,5 @@
+// The tips on a Drive backup's badge: progress, the upload limit and what went wrong.
+
 // "12 files of 40 files so far."
 function progress(s) {
     const stats = s.stats || {};

@@ -20,6 +20,10 @@ EXTENSIONS = {
     ".mts": "ts",
     ".cts": "ts",
     ".go": "go",
+    ".cpp": "cpp",
+    ".h": "cpp",
+    ".c": "cpp",
+    ".frag": "glsl",
 }
 
 SHEBANGS = {"sh": "shell", "bash": "shell", "python": "python", "python3": "python"}

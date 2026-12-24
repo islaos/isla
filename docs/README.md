@@ -1,5 +1,7 @@
 # Docs
 
+Guides by subject: how to work on Isla, how it is built, and the decisions behind each feature.
+
 ## Start here
 
 - [Development](development.md): setup, the sandbox, tests, gates and adding
@@ -7,7 +9,8 @@
 - [Architecture](architecture.md): how the island, the glances, the services,
   the helpers and the Nix modules fit.
 - [Contributing](../.github/CONTRIBUTING.md), [`AGENTS.md`](../AGENTS.md) (the
-  layout and the rules) and [`INDEX.md`](../INDEX.md) (every source file).
+  rules) and [`INDEX.md`](../INDEX.md) (the module
+  pages, from the top).
 
 ## Working on Isla
 
@@ -28,6 +31,16 @@
 - [Themes](themes.md)
 - [Slack's restyle](slack/README.md)
 - [Demo mode](demo/README.md)
+
+## Website
+
+- [The site](../site/README.md): [sources](site/sources.md), [build](site/build.md),
+  [deploy](site/deploy.md), [languages](site/languages.md),
+  [features](site/features.md), [claims](site/claims.md),
+  [components](site/components.md), [motion](site/motion.md),
+  [Try it](site/try-it.md), [device budget](site/device-budget.md),
+  [analytics](site/analytics.md), [privacy](site/privacy.md) and the
+  [waitlist](site/waitlist.md).
 
 ## Installing and using
 

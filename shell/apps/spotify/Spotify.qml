@@ -168,8 +168,6 @@ Singleton {
     // Saves (on) or removes an album, playlist, artist or show; cb(ok).
     function saveToLibrary(uri, on, cb) { svc.library.saveToLibrary(uri, on, cb); }
 
-    // ---- Final design contract functions (stubs until each area lands).
-
     // Player area.
     function toggleMute() { svc.controls.toggleMute(); }
 

@@ -20,6 +20,13 @@ qml_modules = { qs = "shell" }
 baseline = "quality-baseline.json"
 index = "INDEX.md"
 
+# INDEX.md and the README.md of each module form a tree, each page listing only
+# its own children (scripts/quality/rules/pages).
+[pages]
+min_files = 20
+max_lines = 100
+containers = ["src"]
+
 [limits]
 code_lines = 100
 function_lines = 30
@@ -94,6 +101,41 @@ reason = "GitHub's community file, found only under this name"
 path = ".github/pull_request_template.md"
 rules = ["naming"]
 reason = "GitHub only reads the pull request template under this name"
+
+[[exempt]]
+path = "docs"
+rules = ["pages"]
+reason = "docs/README.md groups the guides by hand, and each folder's README is itself a guide"
+
+[[exempt]]
+path = ".github"
+rules = ["pages"]
+reason = "GitHub's own files, read by GitHub and not part of the module tree"
+
+[[exempt]]
+path = "icons/*"
+rules = ["pages"]
+reason = "one SVG per app in every folder: icons/README.md says what each style is"
+
+[[exempt]]
+path = "site/assets/img"
+rules = ["pages"]
+reason = "pictures, copied to the site as they are"
+
+[[exempt]]
+path = "site/i18n"
+rules = ["pages"]
+reason = "one catalog per language and page, read as a set by the site's build"
+
+[[exempt]]
+path = "tools/ui/goldens"
+rules = ["pages"]
+reason = "golden screenshots, named after the state or story they show"
+
+[[exempt]]
+path = "packages/isla-native/i18n/*.ts"
+rules = ["pages"]
+reason = "Qt translation catalogs, not TypeScript"
 
 # Gaps in Quickshell's own qmltypes, not in Isla's code: the types work at
 # runtime, qmllint just cannot see them. Each filter drops matching messages.

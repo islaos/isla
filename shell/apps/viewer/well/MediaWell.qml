@@ -46,10 +46,8 @@ Rectangle {
         }
     }
     // Isla Files' large thumbnail while the player decodes: made by the
-    // isla-files core, a picture's with the Rust `image` crate in its own
-    // process (out of the island, size capped, but not sandboxed; only
-    // ffmpeg and pdftoppm run in bubblewrap). The island only draws the
-    // core's own PNG.
+    // isla-files core, whose decoders all run in its sandbox. The island
+    // only draws the core's own PNG.
     Image {
         id: thumb
 

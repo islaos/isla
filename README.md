@@ -97,8 +97,8 @@ An Arch Linux package recipe lives in [`distro/arch/`](distro/arch).
 ## Development
 
 Read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) and the
-[docs index](docs/README.md), then [`INDEX.md`](INDEX.md) for the map of every
-source file. Everything is tested in `isla-sandbox`, a
+[docs index](docs/README.md), then [`INDEX.md`](INDEX.md) for the
+pages of each module. Everything is tested in `isla-sandbox`, a
 headless Hyprland harness ([`docs/sandbox.md`](docs/sandbox.md)):
 
 ```bash

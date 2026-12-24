@@ -36,13 +36,13 @@ list order is the cascade:
 |Folder|What|
 |---|---|
 |`system/tokens.css`|the token contract: the Dark theme's color tokens as defaults, then radii, spacing, shadows and rings built from the tokens, motion curves and times (`--isla-*`)|
-|`system/base.css`|sign-in pages, type, and Slack's own design tokens mapped to Isla's|
+|`system/base/`|sign-in pages, type, and Slack's own design tokens mapped to Isla's|
 |`components/`|Slack's shared widgets as Isla's: buttons, fields, tabs, menus, overlays, lists, feedback, tooltips|
 |`pages/`|whole Slack pages and dialogs (preferences, directories, search...)|
 |`client/`|the client's frame: top bar, tab rail, sidebar card, Activity, the switcher, the thread sheet, the island's own parts, the status menu|
 |`conversation/`|the conversation pane: header, messages, composer|
 |`calls/`|huddles inside the page|
-|`system/focus.css`, `system/motion.css`|last: one focus ring and Slack's own scroll bars hidden until hovered (the native ones are the shared `/apps/web/js/scrollbars.js`), then every transition and the overlay enter and exit motion|
+|`system/focus.css`, `system/motion/`|last: one focus ring and Slack's own scroll bars hidden until hovered (the native ones are the shared `/apps/web/js/scrollbars.js`), then every transition and the overlay enter and exit motion|
 
 Rules use only the custom properties of `system/tokens.css`, never raw
 colors: the theme's tokens (`--isla-sheet`, `--isla-raised`,
@@ -119,12 +119,12 @@ and tooltip. Measured in the sandbox with DevTools' tracing
 (`UpdateLayoutTree` events), a hover over a message cost about 17 ms
 as Slack ships; `js/perf/` brings it to about 6:
 
-- `perf/sheets.js` disables Slack's second link to the same stylesheet
+- `perf/sheets/` disables Slack's second link to the same stylesheet
   (it links its 42k rule client sheet twice) and deletes Slack's `:has()`
   rules whose argument reads the class attribute by substring
   (`:has([class*="focusedOption"])`): any class change anywhere may flip
   those, so the engine restyled whole subtrees on every hover.
-- `perf/sheets.js` also drops, from Slack's sheets, the selectors whose
+- `perf/sheets/` also drops, from Slack's sheets, the selectors whose
   subject (last compound) is a common tag or nothing at all behind a
   structural pseudo (`> :nth-child(3)`), a sibling combinator
   (`.x > * + *`, `div + div`) or a `:hover`/`[class*=]` ancestor

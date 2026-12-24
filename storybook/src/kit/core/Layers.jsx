@@ -22,7 +22,7 @@ export function StateFills({ hover = 0, press = 0, radius, hoverColor = 'var(--i
 
 // HubRing.qml: 2 px accent, 3 px outside the control, its radius the
 // control's plus 3, faded in 120 ms. One ring for every control (the
-// shell's Toggle and Chip drew an ink ring instead; see the kit README).
+// shell's Toggle and Chip drew an ink ring instead; see the kit's DESIGN.md).
 export function FocusRing({ level = 0, radius = 0, offset = 3, color = 'var(--isla-accent)' }) {
   if (level <= 0.001) return null;
   return (

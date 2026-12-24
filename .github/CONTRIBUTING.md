@@ -29,9 +29,8 @@ Please follow the [code of conduct](CODE_OF_CONDUCT.md). For questions, see
 
 ## Where to start
 
-- Read [`AGENTS.md`](../AGENTS.md) (the layout, the flake outputs and the
-  rules) and [`INDEX.md`](../INDEX.md), the map of every source file, one line
-  each.
+- Read [`AGENTS.md`](../AGENTS.md) (the rules) and [`INDEX.md`](../INDEX.md), the top of the module pages:
+  follow its links to the module you need.
 - [`docs/`](../docs/README.md) indexes the guides, among them
   [development](../docs/development.md) and
   [architecture](../docs/architecture.md).

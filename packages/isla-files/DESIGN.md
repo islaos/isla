@@ -1,7 +1,7 @@
 # Isla Files
 
 A file manager and file picker that lives inside the island. The UI is QML
-in `shell/files/`; everything that touches the
+in `shell/apps/files/`; everything that touches the
 file system, devices or the network is `isla-files`, the Rust core in this
 directory. QML stays thin: it renders what the core reports and sends user
 intent back.
@@ -100,8 +100,8 @@ intent back.
   page.
 - **Thumbnails** follow the freedesktop spec in `$XDG_CACHE_HOME/thumbnails`
   (`large` 256 px, `x-large` 512 px; PNG with `Thumb::URI`/`Thumb::MTime`),
-  so Nautilus and Isla share them. Images natively (`image` crate), video
-  through `ffmpeg`, PDF through `pdftoppm`, both sandboxed (PROTOCOL.md,
+  so Nautilus and Isla share them. Images through the `image` crate, video
+  through `ffmpeg`, PDF through `pdftoppm`, all sandboxed (PROTOCOL.md,
   "Thumbnails"); failures go to `fail/isla-files`.
 - **Trash** follows the freedesktop trash spec: home trash for the home
   file system, `$topdir/.Trash/$uid` (sticky, not a symlink) or

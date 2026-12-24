@@ -44,6 +44,8 @@ COMMENT_MARKERS = {
     "css": ("/*",),
     "qml": ("//", "/*"),
     "rust": ("//", "/*"),
+    "cpp": ("//", "/*"),
+    "glsl": ("//", "/*"),
 }
 PREAMBLE = re.compile(r"#!|pragma\s|//@ ?pragma\s|//go:build|// \+build|.*SPDX-License-Identifier|#\s*-\*-")
 

@@ -19,7 +19,7 @@ import qs.ui
 // the pill morphs; the input mask follows the pill, so everything around it
 // stays clickable.
 //
-// What the pill shows is decided by its activities (components/Activity):
+// What the pill shows is decided by its activities (Activity):
 // every Activity child of `body` is a state, and the wanted one with the
 // highest priority is on screen. At rest that is the glance pager, driven
 // by this monitor's Deck (pill/deck: the carousel, the open view, the rest

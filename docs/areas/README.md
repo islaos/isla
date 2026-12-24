@@ -32,7 +32,7 @@ other.
 ## Quality gates
 
 `.github/workflows/ci.yml` runs the whole repo on every pull request, with
-no path filters: see `docs/quality/README.md`. The baseline and INDEX.md are
+no path filters: see `docs/quality/README.md`. The baseline and the module pages are
 shared, so every area keeps them current.
 
 ## Adding an area
@@ -43,4 +43,4 @@ shared, so every area keeps them current.
    folder plus any core file it reads; exposed in `flake.nix` as a package
    and a check.
 3. Nothing in CI: `nix flake check` picks the new check up.
-4. A row in the table above, and in AGENTS.md's Layout.
+4. A row in the table above.

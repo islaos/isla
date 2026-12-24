@@ -1,4 +1,4 @@
-// The drawer's "Always play on Isla" row: a switch for Spotify.playHere, moved here from the player.
+// The drawer's "Always play on Isla" row: a switch for Spotify.playHere.
 import QtQuick
 import qs.apps.spotify
 import qs.services.state

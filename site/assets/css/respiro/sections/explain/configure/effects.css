@@ -1,0 +1,23 @@
+/* Below the sample: where to set all this. */
+.conf-where {
+  margin-top: 24px;
+  color: var(--dim);
+  max-width: 52em;
+}
+.conf-where a {
+  color: var(--link);
+}
+/* A tile that left, fading out where it was (sections/configure.js). */
+.launch {
+  position: relative;
+}
+.launch li.ghost {
+  position: absolute;
+}
+/* The one line sample is the code component: undo the older black block (pages/original.css). */
+.conf-orig .code pre {
+  padding: 6px 0 14px;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}

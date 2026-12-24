@@ -16,9 +16,6 @@ body {
   font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  transition:
-    background-color 0.3s var(--out-cubic),
-    color 0.3s var(--out-cubic);
 }
 img,
 svg {

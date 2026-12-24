@@ -1,0 +1,35 @@
+/* The replying pill once it is done (reply.css draws the message and the composer). */
+.replyx .rp-one {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.rp-one svg {
+  width: 18px;
+  height: 18px;
+  color: var(--lagoon);
+}
+.rp-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--lagoon);
+  border-radius: 50%;
+  animation: try-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-spin {
+    animation: none;
+  }
+}
+.rp-again {
+  position: absolute;
+  bottom: 16px;
+  z-index: 2;
+}
+.rp-again[hidden] {
+  display: none;
+}

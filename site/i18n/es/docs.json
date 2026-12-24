@@ -209,5 +209,8 @@
   "cfg.names": "Nombres de las apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (beta), <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> y <code>mail</code>. Los nombres de los atajos son los de las acciones en <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "El diseño de Isla en Slack, WhatsApp, Discord, Telegram (beta) y YouTube Music (beta). <code>false</code> muestra el servicio como lo dibuja su creador.",
   "cfg.origH": "Aspecto original",
-  "cfg.orig": "Cualquier servicio rediseñado se puede usar tal como lo dibuja su creador. Las notificaciones y los no leídos siguen funcionando. El mismo ajuste está en los Ajustes de Isla, en Apps."
+  "cfg.orig": "Cualquier servicio rediseñado se puede usar tal como lo dibuja su creador. Las notificaciones y los no leídos siguen funcionando. El mismo ajuste está en los Ajustes de Isla, en Apps.",
+  "kb.filter": "Filtrar los atajos",
+  "kb.none": "Ningún atajo coincide.",
+  "doc.link": "Copiar el enlace a esta sección"
 }

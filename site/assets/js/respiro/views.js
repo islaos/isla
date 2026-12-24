@@ -18,6 +18,8 @@
     drop: { w: 32, h: 32, r: 16, html: '' },
     rest: { w: 68, h: 32, r: 16, html: '<div class="v-rest"><b class="clk"></b></div>' },
     restmusic: { w: 120, h: 32, r: 16, html: `<div class="v-rest">${cover(18)}<b class="clk"></b>${wave()}</div>` },
+    // Scrolled: just the clock, low enough to sit over nothing being read.
+    tab: { w: 56, h: 20, r: 10, html: '<div class="v-rest v-tab"><b class="clk"></b></div>' },
     music: {
       w: 360,
       h: 56,

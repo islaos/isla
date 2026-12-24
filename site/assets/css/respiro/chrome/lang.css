@@ -14,7 +14,7 @@
   font: 600 13px/1 var(--font);
   color: var(--text);
   box-shadow: inset 0 0 0 1px var(--line2);
-  transition: background-color 0.3s var(--out-cubic);
+  transition: background-color var(--t-ui) var(--ease-out);
 }
 .lang summary::-webkit-details-marker {
   display: none;

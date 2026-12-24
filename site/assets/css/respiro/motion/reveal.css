@@ -1,0 +1,24 @@
+/* Scroll reveal. Markup carries data-reveal and is visible as it is; core/reveal.js adds .rv only to
+   what starts below the fold, so nothing is hidden without JavaScript and nothing on screen blinks.
+   Opacity and transform only: it can never shift the layout. */
+.rv {
+  opacity: 0;
+  transform: translateY(var(--rise));
+}
+.rv.rv-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--t-reveal) var(--ease-out) calc(var(--rv-i, 0) * var(--stagger)),
+    transform var(--t-reveal) var(--ease-out) calc(var(--rv-i, 0) * var(--stagger));
+}
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) .rv {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}

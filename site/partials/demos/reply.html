@@ -1,0 +1,32 @@
+<figure data-reveal class="shot demo replyx">
+  <div class="live" data-demo="reply">
+    <div class="scr wp-c" dir="ltr">
+      <div class="isl"></div>
+      <button type="button" class="btn btn-sm rp-again" data-again data-quiet hidden>{{demo.again}}</button>
+    </div>
+    <p class="sr" role="status"></p>
+    <template data-s="banner" data-h="132" data-r="28">
+      <div class="rp" dir="{{dir}}"><span class="rp-av" aria-hidden="true">AR</span><div>
+        <p class="rp-who"><b>Ana Ribeiro</b><span>{{demo.now}}</span></p>
+        <p>{{demo.replyMsg}}</p>
+        <p class="rp-acts"><button type="button" data-go="write" data-quiet>{{demo.reply}}</button><button type="button" data-go="read" data-quiet>{{demo.read}}</button></p>
+      </div></div>
+    </template>
+    <template data-s="write" data-h="126" data-r="28">
+      <form class="rp-form" dir="{{dir}}">
+        <p class="rp-who"><b>Ana Ribeiro</b></p>
+        <p class="rp-row"><input type="text" name="reply" autocomplete="off" aria-label="{{demo.replyField}}" value="{{demo.draft}}" /><button type="submit" data-quiet>{{demo.send}}</button></p>
+        <p class="rp-keys"><kbd>Enter</kbd> {{demo.send}} <kbd>Esc</kbd> {{demo.cancel}}</p>
+      </form>
+    </template>
+    <template data-s="sending" data-w="220" data-h="44" data-r="22"><p class="rp-one"><span class="rp-spin" aria-hidden="true"></span><span data-say>{{demo.sending}}</span></p></template>
+    <template data-s="sent" data-w="220" data-h="44" data-r="22"><p class="rp-one"><svg aria-hidden="true"><use href="#g-check" /></svg><span data-say>{{demo.sent}}</span></p></template>
+    <template data-s="read" data-w="260" data-h="44" data-r="22"><p class="rp-one"><svg aria-hidden="true"><use href="#g-check" /></svg><span data-say>{{demo.marked}}</span></p></template>
+    <template data-s="rest" data-w="68" data-h="32" data-r="16"><div class="v-rest"><b class="clk">09:41</b></div></template>
+  </div>
+  <div class="nojs scr wp-c" dir="ltr">
+    <img class="on-light" src="/assets/img/features/answer/banner-light.webp" width="440" height="102" loading="lazy" decoding="async" alt="{{feat.banner.alt}}" />
+    <img class="on-dark" src="/assets/img/features/answer/banner-dark.webp" width="440" height="102" loading="lazy" decoding="async" alt="{{feat.banner.alt}}" />
+  </div>
+  <figcaption><h4>{{feat.banner.t}}</h4><p>{{feat.banner.d}}</p></figcaption>
+</figure>

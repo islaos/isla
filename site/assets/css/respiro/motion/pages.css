@@ -1,0 +1,65 @@
+/* View transitions: between pages (cross-document) and for the theme change. assets/js/transitions.js
+   skips them on devices framebudget holds still and keeps off-screen elements out. The old page stays
+   opaque underneath while the new one fades in over it, so no frame is ever empty. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .top {
+    view-transition-name: vt-head;
+  }
+  .top nav > a.ln[aria-current] > .mark {
+    view-transition-name: vt-mark;
+  }
+  .fixisl {
+    view-transition-name: vt-pill;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: 180ms var(--ease-out) both vt-in;
+  mix-blend-mode: normal;
+}
+/* The header holds still: only the new one is painted, already in place. */
+::view-transition-group(vt-head),
+::view-transition-new(vt-head) {
+  animation: none;
+}
+::view-transition-old(vt-head) {
+  display: none;
+}
+/* The landing's pill tucks back into the edge when the next page has none, and drops from it. */
+::view-transition-old(vt-pill):only-child {
+  animation: 180ms var(--ease-out) both vt-tuck;
+}
+::view-transition-new(vt-pill):only-child {
+  animation: 200ms var(--ease-out) both vt-drop;
+}
+/* A theme change is the same crossfade, of the whole page in one piece. */
+html.vt-theme .top,
+html.vt-theme .top .mark,
+html.vt-theme .fixisl {
+  view-transition-name: none !important;
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-tuck {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes vt-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}

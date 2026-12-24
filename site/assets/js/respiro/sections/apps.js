@@ -9,6 +9,7 @@
   buttons.forEach((b) => {
     b.addEventListener('click', () => {
       box.dataset.mode = b.dataset.mode;
+      window.Motion.track('tab_select', { tab_group: 'engine', tab: b.dataset.mode });
       buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     });
   });

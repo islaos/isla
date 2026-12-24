@@ -55,5 +55,7 @@
   "f.logout": "Log out, with a countdown",
   "f.reboot": "Restart, with a countdown",
   "f.poweroff": "Shut down, with a countdown",
-  "f.media": "What is playing, and what comes next"
+  "f.media": "What is playing, and what comes next",
+  "apps.filter": "Filter by area",
+  "apps.filterAll": "All"
 }

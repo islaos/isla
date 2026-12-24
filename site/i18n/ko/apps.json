@@ -55,5 +55,7 @@
   "f.logout": "로그아웃(카운트다운)",
   "f.reboot": "다시 시작(카운트다운)",
   "f.poweroff": "시스템 종료(카운트다운)",
-  "f.media": "지금 재생 중인 곡과 다음 곡"
+  "f.media": "지금 재생 중인 곡과 다음 곡",
+  "apps.filter": "분야별 필터",
+  "apps.filterAll": "전체"
 }

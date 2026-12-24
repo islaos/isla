@@ -1,0 +1,27 @@
+<figure data-reveal class="shot s12 demo swx">
+  <div class="live" data-demo="switcher" data-done="{{demo.switched}}">
+    <div class="scr wp-flat" dir="ltr">
+      <div class="sw-front" data-win="notes" data-name="{{demo.notes}}" aria-hidden="true"></div>
+      <div class="sw-panel">
+        <p class="sw-title" data-title>{{demo.notes}}</p>
+        <div class="sw-tiles">
+          <span class="sw-ring" aria-hidden="true"></span>
+          <button type="button" class="sw-tile" data-win="log" data-quiet aria-pressed="false"><span class="sw-thumb log" aria-hidden="true"></span>{{demo.log}}</button>
+          <button type="button" class="sw-tile" data-win="notes" data-quiet aria-pressed="true"><span class="sw-thumb notes" aria-hidden="true"></span>{{demo.notes}}</button>
+          <button type="button" class="sw-tile" data-win="trip" data-quiet aria-pressed="false"><span class="sw-thumb notes" aria-hidden="true"></span>{{demo.trip}}</button>
+        </div>
+      </div>
+    </div>
+    <p class="demo-keys">
+      <button type="button" data-step="1" data-quiet><kbd>Tab</kbd> {{demo.next}}</button>
+      <button type="button" data-step="-1" data-quiet><span class="kset" dir="ltr"><kbd>Shift</kbd><kbd>Tab</kbd></span> {{demo.back}}</button>
+      <button type="button" data-release data-quiet>{{demo.release}} <kbd>Alt</kbd></button>
+    </p>
+    <p class="sr" role="status"></p>
+  </div>
+  <div class="nojs scr" dir="ltr">
+    <img class="on-light" src="/assets/img/features/open/switcher-light.webp" width="720" height="214" loading="lazy" decoding="async" alt="{{feat.switcher.alt}}" />
+    <img class="on-dark" src="/assets/img/features/open/switcher-dark.webp" width="720" height="214" loading="lazy" decoding="async" alt="{{feat.switcher.alt}}" />
+  </div>
+  <figcaption><h4>{{feat.switcher.t}} <span class="kset" dir="ltr"><kbd>Alt</kbd><kbd>Tab</kbd></span></h4><p>{{feat.switcher.d}}</p></figcaption>
+</figure>

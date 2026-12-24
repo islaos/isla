@@ -3,9 +3,16 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
+    <script src="/assets/js/pages/find.js" defer></script>
+    <script src="/assets/js/pages/spy.js" defer></script>
+    <script src="/assets/js/pages/apps.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">{{ui.skip}}</a>
@@ -35,7 +42,7 @@
           </div>
           <div class="chap">
             <div class="grid">
-              <figure class="shot s7 wide pan-mid">
+              <figure data-reveal class="shot s7 wide pan-mid">
                 <div class="scr wp-a" dir="ltr">
                   <img class="on-light" src="/assets/img/features/open/files-light.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.files.alt}}" />
                   <img class="on-dark" src="/assets/img/features/open/files-dark.webp" width="620" height="406" loading="lazy" decoding="async" alt="{{feat.files.alt}}" />
@@ -46,18 +53,18 @@
                   <p class="run">{{a.filesRun}}</p>
                 </figcaption>
               </figure>
-              <figure class="shot s5">
+              <figure data-reveal class="shot s5">
                 <div class="scr wp-c" dir="ltr">
                   <img class="on-light" src="/assets/img/features/play/spotify-light.webp" width="440" height="189" loading="lazy" decoding="async" alt="{{feat.spotify.alt}}" />
                   <img class="on-dark" src="/assets/img/features/play/spotify-dark.webp" width="440" height="190" loading="lazy" decoding="async" alt="{{feat.spotify.alt}}" />
                 </div>
                 <figcaption>
-                  <h3>Spotify <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>S</kbd></span></h3>
+                  <h3><span translate="no">Spotify</span> <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>S</kbd></span></h3>
                   <p>{{a.spotify}}</p>
                   <p class="run">{{a.spotifyRun}}</p>
                 </figcaption>
               </figure>
-              <figure class="shot s5">
+              <figure data-reveal class="shot s5">
                 <div class="scr wp-b" dir="ltr">
                   <img class="on-light" src="/assets/img/features/answer/mail-light.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.mail.alt}}" />
                   <img class="on-dark" src="/assets/img/features/answer/mail-dark.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.mail.alt}}" />
@@ -68,7 +75,7 @@
                   <p class="run">{{a.mailRun}}</p>
                 </figcaption>
               </figure>
-              <figure class="shot s7 wide pan-mid">
+              <figure data-reveal class="shot s7 wide pan-mid">
                 <div class="scr wp-b" dir="ltr">
                   <img class="on-light" src="/assets/img/features/run/settings-light.webp" width="620" height="409" loading="lazy" decoding="async" alt="{{feat.settings.alt}}" />
                   <img class="on-dark" src="/assets/img/features/run/settings-dark.webp" width="620" height="407" loading="lazy" decoding="async" alt="{{feat.settings.alt}}" />
@@ -79,7 +86,7 @@
                   <p class="run">{{a.settingsRun}}</p>
                 </figcaption>
               </figure>
-              <figure class="shot s5">
+              <figure data-reveal class="shot s5">
                 <div class="scr wp-c" dir="ltr">
                   <img class="on-light" src="/assets/img/features/answer/agenda-light.webp" width="500" height="327" loading="lazy" decoding="async" alt="{{feat.agenda.alt}}" />
                   <img class="on-dark" src="/assets/img/features/answer/agenda-dark.webp" width="500" height="327" loading="lazy" decoding="async" alt="{{feat.agenda.alt}}" />
@@ -90,7 +97,7 @@
                   <p class="run">{{a.calendarRun}}</p>
                 </figcaption>
               </figure>
-              <figure class="shot s7 wide pan-mid">
+              <figure data-reveal class="shot s7 wide pan-mid">
                 <div class="scr wp-a" dir="ltr">
                   <img class="on-light" src="/assets/img/features/capture/annotate-light.webp" width="720" height="219" loading="lazy" decoding="async" alt="{{feat.capture.alt}}" />
                   <img class="on-dark" src="/assets/img/features/capture/annotate-dark.webp" width="720" height="219" loading="lazy" decoding="async" alt="{{feat.capture.alt}}" />
@@ -104,8 +111,8 @@
             </div>
           </div>
           <ul class="more-apps">
-            <li><span class="glyph" aria-hidden="true"><svg><use href="#g-picture" /></svg></span><div><h3>Isla Viewer</h3><p>{{a.viewer}}</p><p class="run">{{a.viewerRun}}</p></div></li>
-            <li><span class="glyph" aria-hidden="true"><svg><use href="#g-camera" /></svg></span><div><h3>{{f.camera}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Alt</kbd><kbd>C</kbd></span></h3><p>{{a.camera}}</p><p class="run">{{a.cameraRun}}</p></div></li>
+            <li data-reveal><span class="glyph" aria-hidden="true"><svg><use href="#g-picture" /></svg></span><div><h3 translate="no">Isla Viewer</h3><p>{{a.viewer}}</p><p class="run">{{a.viewerRun}}</p></div></li>
+            <li data-reveal><span class="glyph" aria-hidden="true"><svg><use href="#g-camera" /></svg></span><div><h3>{{f.camera}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Alt</kbd><kbd>C</kbd></span></h3><p>{{a.camera}}</p><p class="run">{{a.cameraRun}}</p></div></li>
           </ul>
         </div>
       </section>
@@ -117,23 +124,23 @@
             <p>{{apps.webLede}}</p>
           </div>
           <ul class="hang-row three">
-            <li class="term">
+            <li class="term" data-reveal>
               <img src="/assets/img/icons/slack.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <h3>Slack</h3>
+              <h3 translate="no">Slack</h3>
               <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>A</kbd></span>
               <p>{{a.slack}}</p>
               <p class="run">{{a.slackRun}}</p>
             </li>
-            <li class="term">
+            <li class="term" data-reveal>
               <img src="/assets/img/icons/whatsapp.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <h3>WhatsApp</h3>
+              <h3 translate="no">WhatsApp</h3>
               <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>W</kbd></span>
               <p>{{a.whatsapp}}</p>
               <p class="run">{{a.whatsappRun}}</p>
             </li>
-            <li class="term">
+            <li class="term" data-reveal>
               <img src="/assets/img/icons/discord.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <h3>Discord</h3>
+              <h3 translate="no">Discord</h3>
               <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>G</kbd></span>
               <p>{{a.discord}}</p>
               <p class="run">{{a.discordRun}}</p>
@@ -149,6 +156,7 @@
             <h2 id="h-all" class="disp d-l">{{apps.allH2}}</h2>
             <p>{{apps.allLede}}</p>
           </div>
+{{apps.areas}}
           <div class="idx">
 {{apps.index}}
           </div>
@@ -162,16 +170,16 @@
             <p>{{apps.betaLede}}</p>
           </div>
           <ul class="hang-row two">
-            <li class="term">
+            <li class="term" data-reveal>
               <img src="/assets/img/icons/telegram.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <h3>Telegram <span class="tag soon">{{ui.beta}}</span></h3>
+              <h3><span translate="no">Telegram</span> <span class="tag soon">{{ui.beta}}</span></h3>
               <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>T</kbd></span>
               <p>{{a.telegram}}</p>
               <p class="run">{{a.telegramRun}}</p>
             </li>
-            <li class="term">
+            <li class="term" data-reveal>
               <img src="/assets/img/icons/youtube-music.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
-              <h3>YouTube Music <span class="tag soon">{{ui.beta}}</span></h3>
+              <h3><span translate="no">YouTube Music</span> <span class="tag soon">{{ui.beta}}</span></h3>
               <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Y</kbd></span>
               <p>{{a.ytmusic}}</p>
               <p class="run">{{a.ytmusicRun}}</p>
@@ -187,14 +195,11 @@
             <p>{{apps.origP1}}</p>
           </div>
           <div class="orig-code">
-            <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-restyle">{{ui.copy}}</button></div>
-<pre id="c-restyle" dir="ltr"><code><span class="c"># slack whatsapp discord telegram ytmusic</span>
+            <pre data-code="nix" data-name="home.nix" id="c-restyle"># slack whatsapp discord telegram ytmusic
 modules.isla.apps.slack.restyle = false;
 
-<span class="c"># or leave an app out altogether</span>
-modules.isla.apps.discord.enable = false;</code></pre>
-            </div>
+# or leave an app out altogether
+modules.isla.apps.discord.enable = false;</pre>
             <p>{{apps.origP2}}</p>
             <p>{{apps.origP3}}</p>
             <p class="more"><a href="{{base}}/docs/#options">{{apps.origDocs}}</a></p>

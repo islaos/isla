@@ -3,11 +3,18 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
-    <script src="/assets/js/docs/tabs.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
+    <script src="/assets/js/pages/find.js" defer></script>
+    <script src="/assets/js/pages/spy.js" defer></script>
     <script src="/assets/js/docs/toc.js" defer></script>
+    <script src="/assets/js/docs/keys.js" defer></script>
+    <script src="/assets/js/docs/links.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">{{ui.skip}}</a>
@@ -32,7 +39,7 @@
           </ol>
         </nav>
       </aside>
-      <article class="doc">
+      <article class="doc" data-link="{{doc.link}}">
         <header class="doc-head">
           <p class="eyebrow">{{docs.eyebrow}}</p>
           <h1 class="disp d-l">{{docs.title}}</h1>
@@ -52,64 +59,51 @@
           <h2 id="h-install">{{inst.h}}</h2>
           <p>{{inst.p1}}</p>
           <div class="cta cta-start"><a class="btn" href="{{base}}/releases/" data-track="docs_releases">{{inst.button}}</a></div>
-          <h3>{{inst.stepsH}}</h3>
+          <h3 id="write-usb">{{inst.stepsH}}</h3>
           <ol class="doc-steps">
             <li>{{inst.s1}}</li>
             <li>{{inst.s2}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-join">{{ui.copy}}</button></div>
-<pre id="c-join" dir="ltr"><code>cat islaos-X.Y.Z-x86_64.iso.part-* &gt; islaos-X.Y.Z-x86_64.iso</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-join">cat islaos-X.Y.Z-x86_64.iso.part-* &gt; islaos-X.Y.Z-x86_64.iso</pre></li>
             <li>{{inst.s3}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-sum">{{ui.copy}}</button></div>
-<pre id="c-sum" dir="ltr"><code>sha256sum -c SHA256SUMS</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-sum">sha256sum -c SHA256SUMS</pre></li>
             <li>{{inst.s4}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-dd">{{ui.copy}}</button></div>
-<pre id="c-dd" dir="ltr"><code>sudo dd if=islaos-X.Y.Z-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-dd">sudo dd if=islaos-X.Y.Z-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</pre></li>
             <li>{{inst.s5}}</li>
           </ol>
           <p>{{inst.live}}</p>
-          <h3>{{inst.chooseH}}</h3>
-          <div class="tabs" data-tabs>
-            <div class="tablist" role="tablist" aria-label="{{inst.tabs}}" hidden>
-              <button role="tab" type="button" id="t-gui" aria-controls="p-gui" aria-selected="true">{{inst.tabGui}}</button>
-              <button role="tab" type="button" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">{{inst.tabCli}}</button>
+          <h3 id="choose-installer">{{inst.chooseH}}</h3>
+          <div class="tabs" data-tabs="install">
+            <div class="seg" data-seg role="tablist" aria-label="{{inst.tabs}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="graphical" id="t-gui" aria-controls="p-gui" aria-selected="true">{{inst.tabGui}}</button>
+              <button role="tab" type="button" data-quiet data-tab="terminal" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">{{inst.tabCli}}</button>
             </div>
-            <div role="tabpanel" id="p-gui" aria-labelledby="t-gui">
+            <div class="tab-panels">
+            <div role="tabpanel" tabindex="0" id="p-gui" aria-labelledby="t-gui">
               <h4 class="tab-h">{{inst.tabGui}}</h4>
               <p>{{inst.gui1}}</p>
               <p>{{inst.gui2}}</p>
               <p class="note">{{inst.gui3}}</p>
             </div>
-            <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+            <div role="tabpanel" tabindex="0" id="p-cli" aria-labelledby="t-cli">
               <h4 class="tab-h">{{inst.tabCli}}</h4>
               <p>{{inst.cli1}}</p>
-              <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-cli">{{ui.copy}}</button></div>
-<pre id="c-cli" dir="ltr"><code>sudo islaos-install /dev/nvme0n1 --user alice --host mybox</code></pre>
-            </div>
+              <pre data-code="sh" data-wrap id="c-cli">sudo islaos-install /dev/nvme0n1 --user alice --host mybox</pre>
               <p>{{inst.cli2}}</p>
+            </div>
             </div>
           </div>
           <p>{{inst.net}}</p>
-          <h3>{{inst.afterH}}</h3>
+          <h3 id="after-install">{{inst.afterH}}</h3>
           <p>{{inst.after}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-rebuild">{{ui.copy}}</button></div>
-<pre id="c-rebuild" dir="ltr"><code>sudo nixos-rebuild switch --flake /etc/nixos#islaos</code></pre>
-            </div>
-          <h3>{{inst.inclH}}</h3>
+          <pre data-code="sh" data-wrap id="c-rebuild">sudo nixos-rebuild switch --flake /etc/nixos#islaos</pre>
+          <h3 id="included">{{inst.inclH}}</h3>
           <ul>
             <li>{{inst.i1}}</li>
             <li>{{inst.i2}}</li>
             <li>{{inst.i3}}</li>
             <li>{{inst.i4}}</li>
           </ul>
-          <h3>{{inst.notH}}</h3>
+          <h3 id="not-included">{{inst.notH}}</h3>
           <ul>
             <li>{{inst.n1}}</li>
             <li>{{inst.n2}}</li>
@@ -119,17 +113,12 @@
           </ul>
           <p>{{inst.wall}}</p>
           <p>{{inst.vm}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-vm">{{ui.copy}}</button></div>
-<pre id="c-vm" dir="ltr"><code>nix run .#islaos-vm</code></pre>
-            </div>
+          <pre data-code="sh" data-wrap id="c-vm">nix run .#islaos-vm</pre>
         </section>
         <section id="flake" aria-labelledby="h-flake">
           <h2 id="h-flake">{{flake.h}}</h2>
           <p>{{flake.p1}}</p>
-          <div class="code">
-              <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#c-flake">{{ui.copy}}</button></div>
-<pre id="c-flake" dir="ltr"><code>inputs.isla.url = &quot;github:islaos/isla&quot;;
+          <pre data-code="nix" data-name="flake.nix" data-mark="1" id="c-flake">inputs.isla.url = &quot;github:islaos/isla&quot;;
 
 home-manager.users.you = {
   imports = [ isla.homeManagerModules.default ];
@@ -139,120 +128,148 @@ home-manager.users.you = {
 
 # the system side, with Isla's binary cache
 imports = [ isla.nixosModules.default ];
-modules.isla.enable = true;</code></pre>
-            </div>
+modules.isla.enable = true;</pre>
           <p>{{flake.p2}}</p>
           <p>{{flake.cacheP}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-first">{{ui.copy}}</button></div>
-<pre id="c-first" dir="ltr"><code>sudo nixos-rebuild switch --flake .#HOST \
+          <pre data-code="sh" data-wrap id="c-first">sudo nixos-rebuild switch --flake .#HOST \
   --option extra-substituters https://cache.islaos.org \
-  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</code></pre>
+  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</pre>
+          <h3 id="flake-options">{{flake.optH}}</h3>
+          <div class="tabs" data-tabs="options">
+            <div class="seg" data-seg role="tablist" aria-label="{{flake.tabs}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="home-manager" id="t-hm" aria-controls="p-hm" aria-selected="true">Home Manager</button>
+              <button role="tab" type="button" data-quiet data-tab="nixos" id="t-nx" aria-controls="p-nx" aria-selected="false" tabindex="-1">NixOS</button>
             </div>
-          <h3>{{flake.optH}}</h3>
-          <div class="tabs" data-tabs>
-            <div class="tablist" role="tablist" aria-label="{{flake.tabs}}" hidden>
-              <button role="tab" type="button" id="t-hm" aria-controls="p-hm" aria-selected="true">Home Manager</button>
-              <button role="tab" type="button" id="t-nx" aria-controls="p-nx" aria-selected="false" tabindex="-1">NixOS</button>
-            </div>
-            <div role="tabpanel" id="p-hm" aria-labelledby="t-hm">
+            <div class="tab-panels">
+            <div role="tabpanel" tabindex="0" id="p-hm" aria-labelledby="t-hm">
               <h4 class="tab-h">Home Manager</h4>
               <p><code>isla.homeManagerModules.default</code></p>
               <div class="tbl"><table>
           <thead><tr><th scope="col">{{opt.hOption}}</th><th scope="col">{{opt.hDefault}}</th><th scope="col">{{opt.hWhat}}</th></tr></thead>
           <tbody>
-            <tr><td><code>modules.isla.enable</code></td><td><code>false</code></td><td>{{opt.enable}}</td></tr>
-            <tr><td><code>modules.isla.iconStyle</code></td><td><code>"tile"</code></td><td>{{opt.icon}}</td></tr>
-            <tr><td><code>modules.isla.clipboardPersist</code></td><td><code>true</code></td><td>{{opt.clip}}</td></tr>
-            <tr><td><code>modules.isla.palette.enable</code></td><td><code>true</code></td><td>{{opt.palette}}</td></tr>
-            <tr><td><code>modules.isla.wallpaper.enable</code></td><td><code>true</code></td><td>{{opt.wall}}</td></tr>
-            <tr><td><code>modules.isla.lock.enable</code></td><td><code>true</code></td><td>{{opt.lock}}</td></tr>
-            <tr><td><code>modules.isla.polkit.enable</code></td><td><code>true</code></td><td>{{opt.polkit}}</td></tr>
-            <tr><td><code>modules.isla.bluetooth.defaultAgent</code></td><td><code>true</code></td><td>{{opt.bt}}</td></tr>
-            <tr><td><code>modules.isla.apps.&lt;name&gt;.enable</code></td><td><code>true</code></td><td>{{opt.apps}}</td></tr>
-            <tr><td><code>modules.isla.apps.&lt;name&gt;.restyle</code></td><td><code>true</code></td><td>{{opt.restyle}}</td></tr>
-            <tr><td><code>modules.isla.keybinds.&lt;name&gt;</code></td><td><code>{ }</code></td><td>{{opt.keys}}</td></tr>
-            <tr><td><code>modules.isla.settings</code></td><td><code>{ }</code></td><td>{{opt.settings}}</td></tr>
+            <tr><td><code>modules.isla.enable</code></td><td data-label="{{opt.hDefault}}"><code>false</code></td><td>{{opt.enable}}</td></tr>
+            <tr><td><code>modules.isla.iconStyle</code></td><td data-label="{{opt.hDefault}}"><code>"tile"</code></td><td>{{opt.icon}}</td></tr>
+            <tr><td><code>modules.isla.clipboardPersist</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.clip}}</td></tr>
+            <tr><td><code>modules.isla.palette.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.palette}}</td></tr>
+            <tr><td><code>modules.isla.wallpaper.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.wall}}</td></tr>
+            <tr><td><code>modules.isla.lock.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.lock}}</td></tr>
+            <tr><td><code>modules.isla.polkit.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.polkit}}</td></tr>
+            <tr><td><code>modules.isla.bluetooth.defaultAgent</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.bt}}</td></tr>
+            <tr><td><code>modules.isla.apps.&lt;name&gt;.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.apps}}</td></tr>
+            <tr><td><code>modules.isla.apps.&lt;name&gt;.restyle</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.restyle}}</td></tr>
+            <tr><td><code>modules.isla.keybinds.&lt;name&gt;</code></td><td data-label="{{opt.hDefault}}"><code>{ }</code></td><td>{{opt.keys}}</td></tr>
+            <tr><td><code>modules.isla.settings</code></td><td data-label="{{opt.hDefault}}"><code>{ }</code></td><td>{{opt.settings}}</td></tr>
           </tbody>
         </table></div>
             </div>
-            <div role="tabpanel" id="p-nx" aria-labelledby="t-nx">
+            <div role="tabpanel" tabindex="0" id="p-nx" aria-labelledby="t-nx">
               <h4 class="tab-h">NixOS</h4>
               <p>{{flake.nixP}} <code>isla.nixosModules.default</code></p>
-              <div class="code">
-              <div class="code-top"><span>configuration.nix</span><button class="copy" type="button" data-copy="#c-nix">{{ui.copy}}</button></div>
-<pre id="c-nix" dir="ltr"><code>imports = [ isla.nixosModules.default ];
+              <pre data-code="nix" data-name="configuration.nix" id="c-nix">imports = [ isla.nixosModules.default ];
 modules.isla.enable = true;
 modules.isla.ddc.enable = true;
-modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
-            </div>
+modules.isla.ddc.users = [ &quot;you&quot; ];</pre>
               <div class="tbl"><table>
           <thead><tr><th scope="col">{{opt.hOption}}</th><th scope="col">{{opt.hDefault}}</th><th scope="col">{{opt.hWhat}}</th></tr></thead>
           <tbody>
-            <tr><td><code>modules.isla.enable</code></td><td><code>false</code></td><td>{{opt.nenable}}</td></tr>
-            <tr><td><code>modules.isla.cache.enable</code></td><td><code>true</code></td><td>{{opt.cache}}</td></tr>
-            <tr><td><code>modules.isla.ddc.enable</code></td><td><code>false</code></td><td>{{opt.ddc}}</td></tr>
-            <tr><td><code>modules.isla.ddc.users</code></td><td><code>[ ]</code></td><td>{{opt.ddcu}}</td></tr>
-            <tr><td><code>modules.isla.lock.enable</code></td><td><code>true</code></td><td>{{opt.nlock}}</td></tr>
-            <tr><td><code>modules.isla.recorder.enable</code></td><td><code>false</code></td><td>{{opt.rec}}</td></tr>
+            <tr><td><code>modules.isla.enable</code></td><td data-label="{{opt.hDefault}}"><code>false</code></td><td>{{opt.nenable}}</td></tr>
+            <tr><td><code>modules.isla.cache.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.cache}}</td></tr>
+            <tr><td><code>modules.isla.ddc.enable</code></td><td data-label="{{opt.hDefault}}"><code>false</code></td><td>{{opt.ddc}}</td></tr>
+            <tr><td><code>modules.isla.ddc.users</code></td><td data-label="{{opt.hDefault}}"><code>[ ]</code></td><td>{{opt.ddcu}}</td></tr>
+            <tr><td><code>modules.isla.lock.enable</code></td><td data-label="{{opt.hDefault}}"><code>true</code></td><td>{{opt.nlock}}</td></tr>
+            <tr><td><code>modules.isla.recorder.enable</code></td><td data-label="{{opt.hDefault}}"><code>false</code></td><td>{{opt.rec}}</td></tr>
           </tbody>
         </table></div>
+            </div>
             </div>
           </div>
         </section>
         <section id="features" aria-labelledby="h-features">
           <h2 id="h-features">{{ft.h}}</h2>
           <p>{{ft.p}}</p>
-          <h3>{{ft.apps}}</h3>
-          <ul>
-            <li>{{ft.apps.files}}</li>
-            <li>{{ft.apps.spotify}}</li>
-            <li>{{ft.apps.calendar}}</li>
-            <li>{{ft.apps.mail}}</li>
-            <li>{{ft.apps.chat}}</li>
-            <li>{{ft.apps.settings}}</li>
-          </ul>
-          <h3>{{ft.launcher}}</h3>
-          <ul>
-            <li>{{ft.launcher.launcher}}</li>
-            <li>{{ft.launcher.calc}}</li>
-          </ul>
-          <h3>{{ft.screen}}</h3>
-          <ul>
-            <li>{{ft.screen.capture}}</li>
-            <li>{{ft.screen.tools}}</li>
-          </ul>
-          <h3>{{ft.desktop}}</h3>
-          <ul>
-            <li>{{ft.desktop.overview}}</li>
-            <li>{{ft.desktop.wall}}</li>
-            <li>{{ft.desktop.theme}}</li>
-          </ul>
-          <h3>{{ft.system}}</h3>
-          <ul>
-            <li>{{ft.system.control}}</li>
-            <li>{{ft.system.night}}</li>
-            <li>{{ft.system.sys}}</li>
-            <li>{{ft.system.focus}}</li>
-          </ul>
-          <h3>{{ft.session}}</h3>
-          <ul>
-            <li>{{ft.session.lock}}</li>
-            <li>{{ft.session.emerg}}</li>
-          </ul>
-          <h3>{{ft.island}}</h3>
-          <ul>
-            <li>{{ft.island.glance}}</li>
-            <li>{{ft.island.feat}}</li>
-            <li>{{ft.island.misc}}</li>
-          </ul>
+          <div class="cards">
+            <div class="card">
+              <h3><span class="glyph" aria-hidden="true"><svg><use href="#g-folder" /></svg></span>{{ft.apps}}</h3>
+              <ul>
+                <li>{{ft.apps.files}}</li>
+                <li>{{ft.apps.spotify}}</li>
+                <li>{{ft.apps.calendar}}</li>
+                <li>{{ft.apps.mail}}</li>
+                <li>{{ft.apps.chat}}</li>
+                <li>{{ft.apps.settings}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph glyph-search" aria-hidden="true"></span>{{ft.launcher}}</h3>
+              <ul>
+                <li>{{ft.launcher.launcher}}</li>
+                <li>{{ft.launcher.calc}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph" aria-hidden="true"><svg><use href="#g-camera" /></svg></span>{{ft.screen}}</h3>
+              <ul>
+                <li>{{ft.screen.capture}}</li>
+                <li>{{ft.screen.tools}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph" aria-hidden="true"><svg><use href="#g-picture" /></svg></span>{{ft.desktop}}</h3>
+              <ul>
+                <li>{{ft.desktop.overview}}</li>
+                <li>{{ft.desktop.wall}}</li>
+                <li>{{ft.desktop.theme}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph" aria-hidden="true"><svg><use href="#g-snow" /></svg></span>{{ft.system}}</h3>
+              <ul>
+                <li>{{ft.system.control}}</li>
+                <li>{{ft.system.night}}</li>
+                <li>{{ft.system.sys}}</li>
+                <li>{{ft.system.focus}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph" aria-hidden="true"><svg><use href="#g-moon" /></svg></span>{{ft.session}}</h3>
+              <ul>
+                <li>{{ft.session.lock}}</li>
+                <li>{{ft.session.emerg}}</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3><span class="glyph glyph-pill" aria-hidden="true"></span>{{ft.island}}</h3>
+              <ul>
+                <li>{{ft.island.glance}}</li>
+                <li>{{ft.island.feat}}</li>
+                <li>{{ft.island.misc}}</li>
+              </ul>
+            </div>
+          </div>
         </section>
         <section id="keys" aria-labelledby="h-keys">
           <h2 id="h-keys">{{kb.h}}</h2>
           <p>{{kb.p}}</p>
           <p>{{kb.defaults}}</p>
-          <h3>{{kb.panelH}}</h3>
-        <div class="tbl"><table>
+          <div class="kbs">
+          <div class="kb-find" hidden>
+            <input id="kb-q" type="search" aria-label="{{kb.filter}}" placeholder="{{kb.filter}}" autocomplete="off" spellcheck="false" />
+          </div>
+          <p class="kb-none" role="status" data-text="{{kb.none}}"></p>
+          <div class="tabs" data-tabs="keys">
+            <div class="seg" data-seg role="tablist" aria-label="{{kb.h}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="panel" id="t-keys-panel" aria-controls="p-keys-panel" aria-selected="true">{{kb.panelH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="apps" id="t-keys-apps" aria-controls="p-keys-apps" aria-selected="false" tabindex="-1">{{kb.appsH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="calendar" id="t-keys-calendar" aria-controls="p-keys-calendar" aria-selected="false" tabindex="-1">{{kb.calH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="capture" id="t-keys-capture" aria-controls="p-keys-capture" aria-selected="false" tabindex="-1">{{kb.capH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="desktop" id="t-keys-desktop" aria-controls="p-keys-desktop" aria-selected="false" tabindex="-1">{{kb.deskH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="island" id="t-keys-island" aria-controls="p-keys-island" aria-selected="false" tabindex="-1">{{kb.islH}}</button>
+              <button role="tab" type="button" data-quiet data-tab="recovery" id="t-keys-recovery" aria-controls="p-keys-recovery" aria-selected="false" tabindex="-1">{{kb.recH}}</button>
+            </div>
+            <div class="tab-panels">
+            <div role="tabpanel" tabindex="0" id="p-keys-panel" aria-labelledby="t-keys-panel">
+              <h3 class="tab-h">{{kb.panelH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>I</kbd></span></td><td>{{kb.panel}}</td></tr>
@@ -263,8 +280,10 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Alt</kbd> <kbd>Tab</kbd></span> <span class="or">/</span> <span class="keys"><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Tab</kbd></span></td><td>{{kb.switch}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.appsH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-apps" aria-labelledby="t-keys-apps">
+              <h3 class="tab-h">{{kb.appsH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>E</kbd></span></td><td>{{kb.files}}</td></tr>
@@ -280,8 +299,10 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>,</kbd></span></td><td>{{kb.settings}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.calH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-calendar" aria-labelledby="t-keys-calendar">
+              <h3 class="tab-h">{{kb.calH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>C</kbd></span></td><td>{{kb.cal}}</td></tr>
@@ -289,8 +310,10 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>M</kbd></span></td><td>{{kb.mail}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.capH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-capture" aria-labelledby="t-keys-capture">
+              <h3 class="tab-h">{{kb.capH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Print</kbd></span> <span class="or">/</span> <span class="keys"><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>S</kbd></span></td><td>{{kb.shot}}</td></tr>
@@ -303,8 +326,10 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>D</kbd></span></td><td>{{kb.draw}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.deskH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-desktop" aria-labelledby="t-keys-desktop">
+              <h3 class="tab-h">{{kb.deskH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Alt</kbd> <kbd>W</kbd></span></td><td>{{kb.wallhaven}}</td></tr>
@@ -315,8 +340,10 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>L</kbd></span></td><td>{{kb.lock}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.islH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-island" aria-labelledby="t-keys-island">
+              <h3 class="tab-h">{{kb.islH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Alt</kbd> <kbd>]</kbd></span></td><td>{{kb.next}}</td></tr>
@@ -332,76 +359,73 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><span class="keys"><kbd>Super</kbd> <kbd>Alt</kbd> <kbd>P</kbd></span></td><td>{{kb.demo}}</td></tr>
           </tbody>
         </table></div>
-          <h3>{{kb.recH}}</h3>
-        <div class="tbl"><table>
+            </div>
+            <div role="tabpanel" tabindex="0" id="p-keys-recovery" aria-labelledby="t-keys-recovery">
+              <h3 class="tab-h">{{kb.recH}}</h3>
+              <div class="tbl"><table>
           <thead><tr><th scope="col">{{kb.hKeys}}</th><th scope="col">{{kb.hDoes}}</th></tr></thead>
           <tbody>
             <tr><td><span class="keys"><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Backspace</kbd></span></td><td>{{kb.emerg}}</td></tr>
           </tbody>
         </table></div>
+            </div>
+            </div>
+          </div>
+          </div>
         </section>
         <section id="config" aria-labelledby="h-config">
           <h2 id="h-config">{{cfg.h}}</h2>
-          <h3>{{cfg.setH}}</h3>
+          <h3 id="settings-app">{{cfg.setH}}</h3>
           <p>{{cfg.set}}</p>
-          <h3>{{cfg.themeH}}</h3>
+          <h3 id="themes">{{cfg.themeH}}</h3>
           <p>{{cfg.theme1}}</p>
           <p>{{cfg.theme2}}</p>
           <h3 id="options">{{cfg.ownH}}</h3>
           <p>{{cfg.own1}}</p>
           <p>{{cfg.hm}}</p>
-          <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-own">{{ui.copy}}</button></div>
-<pre id="c-own" dir="ltr"><code>modules.isla = {
+          <pre data-code="nix" data-name="home.nix" id="c-own">modules.isla = {
   apps.telegram.enable = false;        # slack whatsapp discord telegram spotify ytmusic files calendar mail
   keybinds = {
     slack = &quot;SUPER + SHIFT + A&quot;;       # a key, a list of keys, or null for none
     discord = null;
   };
   settings.uiScale = 1.1;              # any of Isla's settings
-};</code></pre>
-            </div>
+};</pre>
           <p>{{cfg.os}}</p>
-          <div class="code">
-              <div class="code-top"><span>/etc/nixos/local.nix</span><button class="copy" type="button" data-copy="#c-own-os">{{ui.copy}}</button></div>
-<pre id="c-own-os" dir="ltr"><code>home-manager.users.alice.modules.isla = {
+          <pre data-code="nix" data-name="/etc/nixos/local.nix" id="c-own-os">home-manager.users.alice.modules.isla = {
   apps.telegram.enable = false;
   keybinds.slack = &quot;SUPER + SHIFT + A&quot;;
   settings.uiScale = 1.1;
-};</code></pre>
-            </div>
+};</pre>
           <p>{{cfg.names}}</p>
           <h3 id="original">{{cfg.origH}}</h3>
           <p>{{cfg.orig}}</p>
-          <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-orig">{{ui.copy}}</button></div>
-<pre id="c-orig" dir="ltr"><code>modules.isla.apps.slack.restyle = false;   # slack whatsapp discord telegram ytmusic</code></pre>
-            </div>
-          <h3>{{cfg.sysH}}</h3>
+          <pre data-code="nix" data-name="home.nix" id="c-orig">modules.isla.apps.slack.restyle = false;   # slack whatsapp discord telegram ytmusic</pre>
+          <h3 id="system-settings">{{cfg.sysH}}</h3>
           <p>{{cfg.sys}}</p>
         </section>
         <section id="fix" aria-labelledby="h-fix">
           <h2 id="h-fix">{{fix.h}}</h2>
-          <h3>{{fix.freezeH}}</h3>
+          <h3 id="frozen">{{fix.freezeH}}</h3>
           <p>{{fix.freeze1}}</p>
           <p>{{fix.freeze2}}</p>
           <p class="note">{{fix.freeze3}}</p>
-          <h3>{{fix.wallH}}</h3>
+          <h3 id="black-wallpaper">{{fix.wallH}}</h3>
           <p>{{fix.wall}}</p>
-          <h3>{{fix.wifiH}}</h3>
+          <h3 id="wifi">{{fix.wifiH}}</h3>
           <p>{{fix.wifi}}</p>
-          <h3>{{fix.gpuH}}</h3>
+          <h3 id="gpu">{{fix.gpuH}}</h3>
           <p>{{fix.gpu}}</p>
-          <h3>{{fix.printH}}</h3>
+          <h3 id="printing">{{fix.printH}}</h3>
           <p>{{fix.print}}</p>
-          <h3>{{fix.apiH}}</h3>
+          <h3 id="api-keys">{{fix.apiH}}</h3>
           <p>{{fix.api}}</p>
         </section>
         <section id="contrib" aria-labelledby="h-contrib">
           <h2 id="h-contrib">{{con.h}}</h2>
           <p>{{con.p1}}</p>
           <p>{{con.p2}}</p>
-          <h3>{{con.licH}}</h3>
+          <h3 id="license">{{con.licH}}</h3>
           <p>{{con.lic}}</p>
           <div class="cta cta-start">
             <a class="btn" href="{{url.repo}}" data-track="docs_github">{{con.repo}}</a>

@@ -1,0 +1,80 @@
+/* Configuration: each option a full width switch over its line of Nix. The island beside them is
+   island.css. */
+.conf-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .conf-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  }
+}
+.conf-hint {
+  margin: 0 0 16px;
+  color: var(--dim);
+}
+.conf-code {
+  align-self: start;
+}
+.opt-brace {
+  margin: 0;
+  padding: 8px 18px;
+  font: 400 13px/1.75 var(--mono);
+}
+.opt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 18px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease;
+}
+.opt:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover {
+    background: var(--code-hl);
+  }
+}
+.opt:active {
+  background: var(--code-hl);
+}
+.opt:focus-visible {
+  outline-offset: -3px;
+}
+.opt-say {
+  font: 600 14px/20px var(--font);
+}
+.opt-code {
+  grid-column: 1 / -1;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font: 400 12.5px/1.7 var(--mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.conf-screen {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0 16px 64px;
+  border-radius: 20px;
+  background: var(--surf2) url('/assets/img/respiro/horizon-light-1200.webp') 70% 60% / cover;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+:root[data-theme='dark'] .conf-screen {
+  background-image: url('/assets/img/respiro/horizon-dark-1200.webp');
+}

@@ -42,5 +42,6 @@
   "coming.h": "قادم",
   "coming.arch": "نسخة Arch Linux",
   "coming.archText": "Isla لنظام Arch Linux قادم. لا يوجد موعد بعد.",
-  "coming.tag": "قريبًا"
+  "coming.tag": "قريبًا",
+  "rel.tabs": "عن هذا الإصدار"
 }

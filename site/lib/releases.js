@@ -21,19 +21,17 @@ function check(r) {
 const version = (s, r) => s.replaceAll('{version}', r.version);
 const list = (t, keys) => keys.map((k) => `<li>${text(t, k)}</li>`).join('\n');
 
-function code(t, id, command) {
-  return `<div class="code"><div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#${id}">${t['ui.copy']}</button></div>
-<pre id="${id}" dir="ltr"><code>${command}</code></pre></div>`;
-}
+// The code component (lib/code.js) builds the block.
+const code = (id, command) => `<pre data-code="sh" data-wrap id="${id}">${command}</pre>`;
 
 function steps(t, r) {
   const iso = `islaos-${r.version}-${r.arch}.iso`;
   const id = (n) => `c-${r.version.replaceAll('.', '-')}-${n}`;
   const rows = [
     ['step.get', ''],
-    ['step.join', code(t, id('join'), `cat ${iso}.part-* &gt; ${iso}`)],
-    ['step.check', code(t, id('sum'), 'sha256sum -c SHA256SUMS')],
-    ['step.write', code(t, id('dd'), `sudo dd if=${iso} of=/dev/sdX bs=4M conv=fsync status=progress`)],
+    ['step.join', code(id('join'), `cat ${iso}.part-* &gt; ${iso}`)],
+    ['step.check', code(id('sum'), 'sha256sum -c SHA256SUMS')],
+    ['step.write', code(id('dd'), `sudo dd if=${iso} of=/dev/sdX bs=4M conv=fsync status=progress`)],
     ['step.boot', ''],
   ];
   return rows.map(([key, block]) => `<li>${text(t, key)}${block}</li>`).join('\n');
@@ -67,6 +65,23 @@ function tag(t, r) {
   return `<span class="tag ${look}">${text(t, key)}</span>`;
 }
 
+// Highlights, known limits and install steps as tabs (core/tabs.js); without script, three titled blocks.
+function notes(t, r, id) {
+  const parts = [
+    ['highlights', 'rel.highlights', `<ul class="rel-list">\n${list(t, r.highlights)}\n</ul>`],
+    ['limits', 'rel.limits', `<ul class="rel-list">\n${list(t, r.limits)}\n</ul>`],
+    ['install', 'rel.install', `<ol class="rel-steps">\n${steps(t, r)}\n</ol>`],
+  ];
+  const tab = ([key, label], i) => `<button role="tab" type="button" data-quiet data-tab="${key}" id="t-${id}-${key}" aria-controls="p-${id}-${key}" ${i ? 'aria-selected="false" tabindex="-1"' : 'aria-selected="true"'}>${text(t, label)}</button>`;
+  const panel = ([key, label, body]) => `<div role="tabpanel" tabindex="0" id="p-${id}-${key}" aria-labelledby="t-${id}-${key}">\n<h3 class="tab-h">${text(t, label)}</h3>\n${body}\n</div>`;
+  return `<div class="tabs" data-tabs="release-${r.version}">
+<div class="seg" data-seg role="tablist" aria-label="${text(t, 'rel.tabs')}" hidden>${parts.map(tab).join('')}</div>
+<div class="tab-panels">
+${parts.map(panel).join('\n')}
+</div>
+</div>`;
+}
+
 function article(t, r, lang, repo) {
   check(r);
   const id = `v${r.version.replaceAll('.', '-')}`;
@@ -81,18 +96,7 @@ ${tag(t, r)}
 ${download(t, r, repo)}
 </div>
 <div class="rel-main">
-<h3>${text(t, 'rel.highlights')}</h3>
-<ul class="rel-list">
-${list(t, r.highlights)}
-</ul>
-<h3>${text(t, 'rel.limits')}</h3>
-<ul class="rel-list">
-${list(t, r.limits)}
-</ul>
-<h3>${text(t, 'rel.install')}</h3>
-<ol class="rel-steps">
-${steps(t, r)}
-</ol>
+${notes(t, r, id)}
 </div>
 </div>
 </article>`;
@@ -105,6 +109,6 @@ function releases(t, lang, repo) {
 }
 
 const coming = (t) =>
-  data.coming.map((c) => `<div class="term"><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`).join('\n');
+  data.coming.map((c) => `<div class="term" data-reveal><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`).join('\n');
 
 module.exports = { releases, coming };

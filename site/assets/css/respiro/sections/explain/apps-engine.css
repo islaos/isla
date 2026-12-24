@@ -28,19 +28,19 @@
 .own-engine,
 .engine-bar {
   transition:
-    opacity 0.3s var(--out-cubic),
-    transform 0.5s var(--site-ease),
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-move) var(--ease-drawer),
     visibility 0.3s;
 }
 .stackv[data-mode='isla'] .own-engine {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px) scale(0.9);
+  transform: translateY(8px);
 }
 .stackv[data-mode='each'] .engine-bar {
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.9, 0.7);
+  transform: translateY(-8px);
 }
 .stackv-say {
   display: grid;

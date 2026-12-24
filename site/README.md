@@ -46,21 +46,26 @@ All paths below are relative to `site/`.
   the font, the brand colors and the light and dark themes).
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
   `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
-  with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
-  section watcher), `sections.js` (the tagline, the memory bars and the copy
-  button, with `sections/pills.js`, the features' row of pills,
+  with `island/spring.js` and `island/contours.js`), `peek.js` (what the fixed
+  pill shows), `page.js` (layout), `sections.js` (the memory bars, with `sections/demos.js`,
+  which loads the features' demos,
   `sections/plot.js`, `sections/apps.js` (the engine switch),
   `sections/lanes.js` (the frame rate lanes) and `sections/configure.js`
   (the option lines)), `try.js` (the demo frame, see Try it)
-  and `docs/` scripts (`tabs.js`, `toc.js`) for the docs page; `core/` holds
-  the i18n, copy-button, language and header scripts every page loads.
+  and `docs/toc.js` for the docs page; `core/` holds the scripts every page
+  loads: i18n, the motion budget, code blocks, language, header, segmented
+  control, tabs and scroll reveal. `pages/` is shared by docs, apps and
+  releases (find in closed tabs, the section being read, the apps filter);
+  `docs/` holds the contents, the keybindings filter and the heading links.
   `core/nav.js` fits the header in every language: links that do not fit beside
   the brand and the pill move into a "More" menu, in `data-fold` order
   (`partials/header.html`); `page.js` sends it the pill's width (`isla:pill`).
 - `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
   area. It sets `data-theme` before the first paint (`?theme=light|dark`,
-  then localStorage `isla-theme`, then the system), preloads the hero
-  picture for that theme, and wires the header's theme button.
+  then the visitor's choice in localStorage `islaos-theme`, else Auto, which
+  follows the device live), preloads the hero picture for that theme, and
+  wires the header's Auto / Light / Dark control. `assets/js/transitions.js`,
+  blocking too, guards the page-to-page view transitions.
 - `assets/img/respiro/`: the art as WebP, 2x and 1x. `horizon-*` is the
   hero (the 3061x1162 window at +0+150 of the painted canvas) and
   `aerial-*-isle-*` the outro (the 1600x640 window at +730+191 of the
@@ -141,10 +146,34 @@ the index or give it a picture.
   `isla-sandbox` with invented windows (`art/shots/desk/`) and the mail
   fixtures. Retake them with `art/shots/shell.sh`, which starts and stops its
   own sandbox. The shell's words in them are English.
-- The pill's states are live (`sections/pills.js`).
+- Five pieces of the features are interactive: the pill explorer, the reply in
+  the pill, the launcher, the window switcher and Capture. Their markup is in
+  `partials/demos/`, their styles in `sections/demos/`, and each script is its
+  own file in `assets/js/demos/`, loaded only when the piece nears the view
+  (`sections/demos.js`). Without JavaScript the pictures show instead. They
+  follow `shell/services/guide/feature-list.js`: change them with the shell.
 - Below 600px a wide window is drawn larger and cut at one side (`wide` with
   `pan-start`, `pan-mid` or `pan-end`), and a whole-screen picture around its
   middle (`zoom` and `cap`, in `features/screens.css`).
+
+## Motion
+
+Tokens are in `assets/css/respiro/motion/tokens.css`; never write a curve or a
+duration by hand. Enter with `--ease-out`, move on screen with
+`--ease-in-out`, never ease in. Press 120 ms, colour 150 ms, UI 220 ms, panels
+280 ms. Only `transform` and `opacity` (the segmented pill's `clip-path` and
+the tabs' height are the two exceptions). Keyboard actions do not animate.
+Every effect works with `entrances` off and under reduced motion.
+
+## Components
+
+|Use|Markup|
+|---|---|
+|Code block|`<pre data-code="nix\|sh" id="c-x">` escaped source `</pre>`; `data-name="flake.nix"` names the file, `data-mark="2,4-6"` highlights lines, `data-wrap` wraps them. `lib/code.js` builds it, `lib/highlight.js` colours it|
+|Inline code, keys|`<code>`, `<kbd>`|
+|Segmented control|a `.seg[data-seg]` of buttons (`aria-pressed` or `aria-selected`) or radio labels|
+|Tabs|`.tabs[data-tabs="name"]` with a `.seg[data-seg][role=tablist][hidden]`, then `.tab-panels` holding the `role=tabpanel`s; each tab has `data-tab` and `data-quiet`|
+|Scroll reveal|`data-reveal` on a picture or card group, never on headings or prose|
 
 ## Run locally
 
@@ -226,7 +255,7 @@ the library's default registry:
 
 | Effect | Here |
 |---|---|
-| `entrances` | the page's motion: the pill's springs and state changes, the tagline's reveal, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still, the tagline lit |
+| `entrances` | the page's motion: the pill's springs and state changes, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still |
 | `shimmer` | the loops that run on their own, like the music wave in the pill; without it they hold still |
 | `blur` | the pill's content revealing out of a blur; without it it only fades |
 
@@ -270,7 +299,7 @@ The `#try` section embeds the Storybook story `Playground/Demo` (id `playground-
 `privacy.html` says what the site really does, and must change with it:
 the requests a page makes (its own origin, framebudget.dev, Google
 Analytics, the demo frame from design.islaos.org), the browser storage keys
-(`isla-theme`, `framebudget`, `islaos-share`, `analytics`), Google
+(`islaos-theme`, `framebudget`, `islaos-share`, `analytics`), Google
 Analytics' `_ga` / `_ga_*` cookies, Cloudflare's NEL failure reports, and
 that nothing else runs: no other cookies, no Worker logs. A change to any of
 those updates the policy and its date in the same commit. Requests go to
@@ -287,7 +316,15 @@ page views, one event per click on a link or button
 (`internal_link_click`, `outbound_link_click`, `button_click`, or the
 element's `data-track`, like the download button's `download_cta`) with
 `link_text`, `link_url`, `link_domain`, `location` (the landmark or
-feature section clicked in) and `page_path`. Never any personal data. Off under Global Privacy Control or
+feature section clicked in) and `page_path`. Then the events of use:
+`section_view` (`section`, once each, the landing page, `reach.js`),
+`code_copy` (`block`, the block's id, never its text), `tab_select`
+(`tab_group`, `tab`), `demo_start` (the Try it button), `demo_piece` (`piece`, the first use of a
+feature demo or of the configuration switches) and `demo_use`
+(first click into the demo), `theme_select` (`theme`) and `language_select`
+(`language`). Interest in the release is `download_cta`, `releases_cta` and
+`download_release`. A control with `data-quiet` sends no click event of its
+own. Never any personal data. Off under Global Privacy Control or
 with localStorage `analytics` = `off`, set by the switch on `/privacy`
 (which also sets GA's `ga-disable-<ID>` kill switch). Its origins are in
 the CSP (see Deploy).

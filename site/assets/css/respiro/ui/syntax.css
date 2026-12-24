@@ -1,0 +1,41 @@
+/* The code component's colours, light and dark, and what each highlighter class takes. */
+.code {
+  --code-bg: var(--surf);
+  --code-k: #1e65aa;
+  --code-a: #17497b;
+  --code-s: #a4461c;
+  --code-n: #0b6b5c;
+  --code-c: rgba(14, 17, 22, 0.62);
+  --code-p: rgba(14, 17, 22, 0.66);
+  --code-hl: rgba(73, 162, 254, 0.14);
+}
+:root[data-theme='dark'] .code {
+  --code-bg: #171717;
+  --code-k: #92ccff;
+  --code-a: #cfe8ff;
+  --code-s: #fb9769;
+  --code-n: #8fd6c4;
+  --code-c: rgba(255, 255, 255, 0.55);
+  --code-p: rgba(255, 255, 255, 0.6);
+  --code-hl: rgba(73, 162, 254, 0.2);
+}
+.code .c {
+  color: var(--code-c);
+}
+.code .k {
+  color: var(--code-k);
+  font-weight: 600;
+}
+.code .a {
+  color: var(--code-a);
+}
+.code .s {
+  color: var(--code-s);
+}
+.code .n {
+  color: var(--code-n);
+}
+.code .p,
+.code .f {
+  color: var(--code-p);
+}

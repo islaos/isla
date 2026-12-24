@@ -42,5 +42,6 @@
   "coming.h": "Скоро",
   "coming.arch": "Версия для Arch Linux",
   "coming.archText": "Isla для Arch Linux уже в планах. Даты пока нет.",
-  "coming.tag": "Скоро"
+  "coming.tag": "Скоро",
+  "rel.tabs": "Об этой версии"
 }

@@ -209,5 +209,8 @@
   "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (бета), <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "Дизайн Isla для Slack, WhatsApp, Discord, Telegram (бета) и YouTube Music (бета). <code>false</code> показывает сервис таким, каким его делает разработчик.",
   "cfg.origH": "Родной вид",
-  "cfg.orig": "Любой переодетый сервис можно использовать в том виде, в каком его делает разработчик. Уведомления и непрочитанное продолжают работать. Тот же переключатель есть в настройках Isla, в разделе «Приложения»."
+  "cfg.orig": "Любой переодетый сервис можно использовать в том виде, в каком его делает разработчик. Уведомления и непрочитанное продолжают работать. Тот же переключатель есть в настройках Isla, в разделе «Приложения».",
+  "kb.filter": "Фильтр сочетаний клавиш",
+  "kb.none": "Подходящих сочетаний нет.",
+  "doc.link": "Скопировать ссылку на раздел"
 }

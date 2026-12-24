@@ -1,0 +1,66 @@
+/* The header's theme control (partials/theme-picker.html) and the header popovers' entrance. */
+.themer {
+  position: relative;
+}
+.themer summary {
+  list-style: none;
+}
+.themer summary::-webkit-details-marker {
+  display: none;
+}
+html:not(.js) .themer {
+  display: none;
+}
+.theme-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gut));
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--surf);
+  box-shadow: var(--float-sh);
+}
+.theme-panel p {
+  margin: 8px 6px 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dim);
+  white-space: normal;
+  width: 0;
+  min-width: calc(100% - 12px);
+}
+/* Popovers grow from the button that opened them; closing is instant. */
+.pop[open] > :not(summary) {
+  transform-origin: top right;
+  transition:
+    opacity var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+[dir='rtl'] .pop[open] > :not(summary) {
+  transform-origin: top left;
+}
+/* The page you are on: a short bar under its link, which slides to the next one between pages
+   (motion/pages.css). Nothing else in the header changes size. */
+.top nav a.ln[aria-current] {
+  position: relative;
+  color: var(--text);
+}
+.top nav .mark {
+  display: none;
+}
+.top nav > a.ln[aria-current] > .mark {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lagoon);
+}

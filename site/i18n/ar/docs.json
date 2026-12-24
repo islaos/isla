@@ -209,5 +209,8 @@
   "cfg.names": "أسماء التطبيقات: <code>slack</code> و<code>whatsapp</code> و<code>discord</code> و<code>telegram</code> (تجريبي) و<code>spotify</code> و<code>ytmusic</code> (تجريبي) و<code>files</code> و<code>calendar</code> و<code>mail</code>. أسماء الاختصارات هي أسماء الإجراءات في <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "تصميم Isla على Slack وWhatsApp وDiscord وTelegram (تجريبي) وYouTube Music (تجريبي). القيمة <code>false</code> تعرض الخدمة كما رسمها صانعها.",
   "cfg.origH": "الشكل الأصلي",
-  "cfg.orig": "أي خدمة معاد تصميمها يمكن استخدامها كما رسمها صانعها. تظل الإشعارات وغير المقروء تعمل. المفتاح نفسه في إعدادات Isla تحت التطبيقات."
+  "cfg.orig": "أي خدمة معاد تصميمها يمكن استخدامها كما رسمها صانعها. تظل الإشعارات وغير المقروء تعمل. المفتاح نفسه في إعدادات Isla تحت التطبيقات.",
+  "kb.filter": "تصفية الاختصارات",
+  "kb.none": "لا يوجد اختصار مطابق.",
+  "doc.link": "انسخ رابط هذا القسم"
 }

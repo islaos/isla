@@ -209,5 +209,8 @@
   "cfg.names": "ऐप के नाम: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (बीटा), <code>spotify</code>, <code>ytmusic</code> (बीटा), <code>files</code>, <code>calendar</code> और <code>mail</code>। शॉर्टकट के नाम <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> में दिए क्रिया-नाम हैं।",
   "opt.restyle": "Slack, WhatsApp, Discord, Telegram (बीटा) और YouTube Music (बीटा) पर Isla का डिज़ाइन। <code>false</code> सेवा को उसके निर्माता के बनाए रूप में दिखाता है।",
   "cfg.origH": "मूल रूप",
-  "cfg.orig": "नए रूप वाली कोई भी सेवा उसके निर्माता के बनाए रूप में चल सकती है। सूचनाएँ और अनपढ़े संदेश चलते रहते हैं। यही स्विच Isla की सेटिंग्स में ऐप के नीचे है।"
+  "cfg.orig": "नए रूप वाली कोई भी सेवा उसके निर्माता के बनाए रूप में चल सकती है। सूचनाएँ और अनपढ़े संदेश चलते रहते हैं। यही स्विच Isla की सेटिंग्स में ऐप के नीचे है।",
+  "kb.filter": "शॉर्टकट फ़िल्टर करें",
+  "kb.none": "कोई शॉर्टकट मेल नहीं खाता।",
+  "doc.link": "इस सेक्शन का लिंक कॉपी करें"
 }

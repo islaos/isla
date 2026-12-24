@@ -26,3 +26,5 @@
     <!-- Blocking on purpose: sets data-theme before first paint (and, on the landing page, preloads the hero picture for that theme). -->
     <script src="/assets/js/theme.js"{{themeAttrs}}></script>
     <link rel="stylesheet" href="/assets/css/respiro.css" />
+    <!-- Blocking too: the page-to-page transition listeners must exist before the first render. -->
+    <script src="/assets/js/transitions.js"></script>

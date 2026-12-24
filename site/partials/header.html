@@ -4,8 +4,8 @@
         <img class="on-dark" src="/assets/img/logo/islaos/lockup-dark.svg" width="113" height="26" alt="" />
       </a>
       <nav aria-label="{{ui.navLabel}}">
-        <a class="ln keep" data-fold="4" href="{{base}}/apps/"{{cur.apps}}>{{ui.apps}}</a>
-        <a class="ln keep" data-fold="5" href="{{base}}/docs/"{{cur.docs}}>{{ui.docs}}</a>
+        <a class="ln keep" data-fold="4" href="{{base}}/apps/"{{cur.apps}}>{{ui.apps}}<i class="mark" aria-hidden="true"></i></a>
+        <a class="ln keep" data-fold="5" href="{{base}}/docs/"{{cur.docs}}>{{ui.docs}}<i class="mark" aria-hidden="true"></i></a>
         <a class="ln" data-fold="3" href="{{base}}/#try">{{ui.try}}</a>
         <a class="ln" data-fold="1" href="{{base}}/#install">{{ui.install}}</a>
         <a class="ln" data-fold="2" href="{{url.repo}}">GitHub</a>
@@ -16,10 +16,7 @@
           <ul class="lang-menu"></ul>
         </details>
         {{>lang-picker}}
-        <button class="theme" type="button" id="theme" aria-label="{{ui.useDark}}" data-label-light="{{ui.useLight}}" data-label-dark="{{ui.useDark}}">
-          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
-          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
-        </button>
+        {{>theme-picker}}
         <a class="btn btn-sm" data-fold="6" href="{{base}}/releases/"{{cur.releases}} data-track="releases_cta">{{ui.releases}}</a>
       </nav>
     </header>

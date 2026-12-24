@@ -26,8 +26,12 @@ fn prunes_once_a_week() {
     assert_eq!(status.state, "done");
 }
 
+/// The locks restic sees. It writes one as `<id>-tmp-<n>` and then renames
+/// it: until then the repository is not locked yet.
 fn locks(dir: &Path) -> usize {
-    std::fs::read_dir(dir.join("repo/locks")).map_or(0, |locks| locks.count())
+    let finished = |name: std::ffi::OsString| !name.to_string_lossy().contains("-tmp-");
+    std::fs::read_dir(dir.join("repo/locks"))
+        .map_or(0, |locks| locks.flatten().filter(|lock| finished(lock.file_name())).count())
 }
 
 /// A `restic backup --stdin` that holds a lock on the repository while it

@@ -1,0 +1,32 @@
+<div class="demo capx">
+  <div class="live" data-demo="capture">
+    <div class="cp-screen" dir="ltr">
+      <div class="seg cp-bar" data-seg role="group" aria-label="{{demo.tools}}">
+        <button type="button" data-quiet data-tool="area" aria-pressed="true" data-hint="{{demo.hArea}}">{{demo.tArea}}</button>
+        <button type="button" data-quiet data-tool="draw" aria-pressed="false" data-hint="{{demo.hDraw}}">{{demo.tDraw}}</button>
+        <button type="button" data-quiet data-tool="color" aria-pressed="false" data-hint="{{demo.hColor}}" data-chip="#FB9769">{{demo.tColor}}</button>
+        <button type="button" data-quiet data-tool="text" aria-pressed="false" data-hint="{{demo.hText}}" data-chip="{{ui.copied}}">{{demo.tText}}</button>
+        <button type="button" data-quiet data-tool="rec" aria-pressed="false" data-hint="{{demo.hRec}}">{{demo.tRec}}</button>
+      </div>
+      <div class="cp-stage" data-tool="area" data-win="log">
+        <div class="cp-win notes" data-win="notes" data-color="#FCFCFD" aria-hidden="true"><b data-color="#17497B"># Release notes</b><span>- The island opens the launcher</span><span>- Lyrics follow the song</span><span>- [x] Check the dark theme</span></div>
+        <div class="cp-win log" data-win="log" data-color="#161A20" aria-hidden="true"><span>running 24 tests</span><span data-color="#59D38C">ok  parses a tide table</span><span data-color="#59D38C">ok  draws the noon mark</span><span class="cp-pass" data-color="#FB9769">24 passed, 0 failed</span></div>
+        <div class="cp-sel" aria-hidden="true"></div>
+        <svg class="cp-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 34 L10 8 M10 8 L26 6 M10 8 L18 22" /></svg>
+        <p class="cp-chip" aria-live="polite"></p>
+        <p class="cp-rec" aria-hidden="true"><i></i><span class="cp-time num">0:00</span></p>
+      </div>
+    </div>
+    <p class="demo-hint cp-hint" aria-live="polite">{{demo.hArea}}</p>
+  </div>
+  <div class="nojs cap full" dir="ltr" role="img" aria-label="{{feat.capture.alt}}">
+  <div class="scr cap-strip">
+    <img class="on-light" src="/assets/img/features/capture/bar-light.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
+    <img class="on-dark" src="/assets/img/features/capture/bar-dark.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
+  </div>
+  <div class="scr cap-draw">
+    <img class="on-light" src="/assets/img/features/capture/annotate-light.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
+    <img class="on-dark" src="/assets/img/features/capture/annotate-dark.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
+  </div>
+  </div>
+</div>

@@ -32,7 +32,7 @@
   background: var(--lagoon);
   transform-origin: left;
   transform: scaleX(var(--w));
-  transition: transform 1.1s var(--ease-drawer);
+  transition: transform calc(var(--t-reveal) * 1.5) var(--ease-out);
 }
 .mem-row.them .track i {
   background: var(--line2);

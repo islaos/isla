@@ -1,0 +1,9 @@
+/* Pointing at a part answers on islaOS, the sum of them. */
+.term.os {
+  transition: box-shadow var(--t-ui) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .edge:has(.term:not(.os):hover) .term.os {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--lagoon) 45%, transparent);
+  }
+}

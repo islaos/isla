@@ -3,16 +3,7 @@
     <h3 id="h-capture" class="disp">{{feat.captureH}}</h3>
     <p>{{feat.captureP}}</p>
   </div>
-  <div class="cap full" dir="ltr" role="img" aria-label="{{feat.capture.alt}}">
-  <div class="scr cap-strip">
-    <img class="on-light" src="/assets/img/features/capture/bar-light.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
-    <img class="on-dark" src="/assets/img/features/capture/bar-dark.webp" width="720" height="57" loading="lazy" decoding="async" alt="" />
-  </div>
-  <div class="scr cap-draw">
-    <img class="on-light" src="/assets/img/features/capture/annotate-light.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
-    <img class="on-dark" src="/assets/img/features/capture/annotate-dark.webp" width="720" height="220" loading="lazy" decoding="async" alt="" />
-  </div>
-  </div>
+{{>demos/capture}}
   <ul class="cap-list">
     <li><span>{{feat.cap.shot}}</span> <span class="kset" dir="ltr"><kbd>Print</kbd><span class="or">/</span><kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd></span></li>
     <li><span>{{feat.cap.annot}}</span> <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Shift</kbd><kbd>D</kbd></span></li>

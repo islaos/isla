@@ -89,7 +89,8 @@ rewrite_html() {
         seen[area] = 1
         last = area
         match($0, /^ */)
-        printf "%s<script src=\"/assets/js/%s.js\" defer></script>\n", substr($0, 1, RLENGTH), area
+        # core fits the header (nav.js), so the first frame, the one a view transition takes, waits for it.
+        printf "%s<script src=\"/assets/js/%s.js\" defer%s></script>\n", substr($0, 1, RLENGTH), area, area == "core" ? " blocking=\"render\"" : ""
         next
       }
       { last = ""; print }
@@ -101,4 +102,9 @@ rewrite_html() {
 render_pages() {
   node "$here/lib/render.js" "$out/.tpl" "$out" || die "the pages were not rendered"
   rm -rf -- "$out/.tpl"
+}
+
+# The features' demos, each its own file, loaded by sections/demos.js when it nears the view.
+bundle_demos() {
+  (cd "$here" && esbuild assets/js/demos/*.js --minify --outdir="$out/assets/js/demos" --log-level=warning)
 }

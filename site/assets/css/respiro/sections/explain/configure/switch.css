@@ -1,0 +1,43 @@
+/* The option rows' switch, and how an option that is off reads (rows.css). */
+.opt-sw {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--lagoon);
+  transition: background-color var(--t-ui) ease;
+}
+.opt-sw::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translateX(16px);
+  transition: transform var(--t-move) var(--ease-out);
+}
+[dir='rtl'] .opt-sw {
+  transform: scaleX(-1);
+}
+.opt[aria-checked='false'] .opt-sw {
+  background: var(--line2);
+}
+.opt[aria-checked='false'] .opt-sw::after {
+  transform: none;
+}
+/* Off: the line is commented out, and says so. */
+.opt[aria-checked='false'] .opt-code,
+.opt[aria-checked='false'] .opt-code span {
+  color: var(--code-c);
+}
+.opt[aria-checked='false'] .opt-code::before {
+  content: '# ';
+}
+.opt[aria-checked='false'] .opt-say {
+  color: var(--dim);
+  font-weight: 400;
+}

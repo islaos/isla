@@ -46,12 +46,21 @@ html:not(.js) .themer {
 [dir='rtl'] .pop[open] > :not(summary) {
   transform-origin: top left;
 }
-/* The page you are on, marked with a quiet pill. */
+/* The page you are on: a short bar under its link, which slides to the next one between pages
+   (motion/pages.css). Nothing else in the header changes size. */
 .top nav a.ln[aria-current] {
-  margin: -5px -10px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--kbd);
+  position: relative;
   color: var(--text);
-  font-weight: 600;
+}
+.top nav .mark {
+  display: none;
+}
+.top nav > a.ln[aria-current] > .mark {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lagoon);
 }

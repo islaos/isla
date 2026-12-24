@@ -136,6 +136,7 @@ bundle_css
 while read -r area; do
   bundle_js "$area"
 done < <(areas)
+bundle_demos
 rewrite_html
 render_pages
 bundle_budget

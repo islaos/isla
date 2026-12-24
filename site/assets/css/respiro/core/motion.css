@@ -10,9 +10,6 @@ html[data-framebudget]:not([data-framebudget-effects~='entrances']) *::after {
   animation: none !important;
   transition: none !important;
 }
-html[data-framebudget]:not([data-framebudget-effects~='entrances']) .tagline .w {
-  opacity: 1;
-}
 html[data-framebudget]:not([data-framebudget-effects~='shimmer']) .wave i {
   animation: none;
   transform: scaleY(0.6);
@@ -33,9 +30,6 @@ html[data-framebudget]:not([data-framebudget-effects~='blur']) .isl-c {
   .isl-c.on {
     transform: none !important;
     filter: none !important;
-  }
-  .tagline .w {
-    opacity: 1;
   }
   .track i,
   .theme svg {

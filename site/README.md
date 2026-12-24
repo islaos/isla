@@ -46,9 +46,9 @@ All paths below are relative to `site/`.
   the font, the brand colors and the light and dark themes).
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
   `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
-  with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
-  section watcher), `sections.js` (the tagline, the memory bars and the copy
-  button, with `sections/pills.js`, the features' row of pills,
+  with `island/spring.js` and `island/contours.js`), `peek.js` (what the fixed
+  pill shows), `page.js` (layout), `sections.js` (the memory bars, with `sections/demos.js`,
+  which loads the features' demos,
   `sections/plot.js`, `sections/apps.js` (the engine switch),
   `sections/lanes.js` (the frame rate lanes) and `sections/configure.js`
   (the option lines)), `try.js` (the demo frame, see Try it)
@@ -144,7 +144,12 @@ the index or give it a picture.
   `isla-sandbox` with invented windows (`art/shots/desk/`) and the mail
   fixtures. Retake them with `art/shots/shell.sh`, which starts and stops its
   own sandbox. The shell's words in them are English.
-- The pill's states are live (`sections/pills.js`).
+- Five pieces of the features are interactive: the pill explorer, the reply in
+  the pill, the launcher, the window switcher and Capture. Their markup is in
+  `partials/demos/`, their styles in `sections/demos/`, and each script is its
+  own file in `assets/js/demos/`, loaded only when the piece nears the view
+  (`sections/demos.js`). Without JavaScript the pictures show instead. They
+  follow `shell/services/guide/feature-list.js`: change them with the shell.
 - Below 600px a wide window is drawn larger and cut at one side (`wide` with
   `pan-start`, `pan-mid` or `pan-end`), and a whole-screen picture around its
   middle (`zoom` and `cap`, in `features/screens.css`).
@@ -248,7 +253,7 @@ the library's default registry:
 
 | Effect | Here |
 |---|---|
-| `entrances` | the page's motion: the pill's springs and state changes, the tagline's reveal, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still, the tagline lit |
+| `entrances` | the page's motion: the pill's springs and state changes, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still |
 | `shimmer` | the loops that run on their own, like the music wave in the pill; without it they hold still |
 | `blur` | the pill's content revealing out of a blur; without it it only fades |
 
@@ -312,7 +317,8 @@ element's `data-track`, like the download button's `download_cta`) with
 feature section clicked in) and `page_path`. Then the events of use:
 `section_view` (`section`, once each, the landing page, `reach.js`),
 `code_copy` (`block`, the block's id, never its text), `tab_select`
-(`tab_group`, `tab`), `demo_start` (the Try it button) and `demo_use`
+(`tab_group`, `tab`), `demo_start` (the Try it button), `demo_piece` (`piece`, the first use of a
+feature demo or of the configuration switches) and `demo_use`
 (first click into the demo), `theme_select` (`theme`) and `language_select`
 (`language`). Interest in the release is `download_cta`, `releases_cta` and
 `download_release`. A control with `data-quiet` sends no click event of its

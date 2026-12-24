@@ -2,7 +2,7 @@
 // shoulders, moved by the shell's own springs (SwiftUI style response and damping fraction, as in
 // Spring.qml), solved at 240 Hz. Its views live in views.js, its springs in spring.js.
 // Adds the engine to window.Respiro for page.js
-// and sections/pills.js.
+// and the demos in assets/js/demos/.
 (function () {
   'use strict';
 
@@ -17,16 +17,17 @@
   }
 
   // The pill's frame and one layer per state, laid out once; set() shows the layer it needs.
-  function markup() {
+  function markup(states) {
     const W = MAXW + 2 * SH;
-    const views = Object.entries(STATES)
+    const views = Object.entries(states)
       .filter(([, s]) => s.html)
       .map(([id, s]) => `<div class="isl-c" data-s="${id}" style="left:${SH + (MAXW - s.w) / 2}px;width:${s.w}px;height:${s.h}px">${s.html}</div>`)
       .join('');
     return `<div class="isl-in" style="width:${W}px;height:${MAXH}px"><div class="isl-shape"><i class="isl-sh l"></i><i class="isl-sh r"></i><div class="isl-body" style="left:${SH}px;width:${MAXW}px;height:${MAXH}px"></div></div>${views}</div>`;
   }
 
-  // The signature open: edge, drop, island, inhale, exhale.
+  // The signature open: edge, drop, island, exhale. Short, and never wider than where it ends, so it
+  // covers nothing the resting pill would not.
   function breathe(isl, end) {
     isl.clear();
     if (still()) {
@@ -34,23 +35,18 @@
       return;
     }
     isl.set('edge', true);
-    isl.later(120, () => isl.set('drop'));
-    isl.later(420, () => isl.set('rest'));
-    isl.later(1400, () => isl.set('music'));
-    isl.opening = true;
-    isl.later(2150, () => {
-      isl.opening = false;
-      isl.set(end);
-    });
+    isl.later(80, () => isl.set('drop'));
+    isl.later(240, () => isl.set('rest'));
+    isl.later(560, () => isl.set(end));
   }
 
   class Island {
-    constructor(host) {
+    constructor(host, states = STATES) {
+      this.states = states;
       this.host = host;
       this.clock = null;
       this.busy = false;
-      this.opening = false;
-      host.innerHTML = markup();
+      host.innerHTML = markup(states);
       this.inner = $('.isl-in', host);
       this.body = $('.isl-body', host);
       this.shL = $('.isl-sh.l', host);
@@ -84,7 +80,6 @@
     clear() {
       this.timers.forEach(clearTimeout);
       this.timers = [];
-      this.opening = false;
     }
     later(ms, fn) {
       this.timers.push(setTimeout(fn, ms));
@@ -96,7 +91,7 @@
 
   // Outside the class: lizard (the quality gate) misreads a method named `set`.
   Island.prototype.set = function set(id, instant) {
-    const s = STATES[id];
+    const s = this.states[id];
     if (!s) return;
     this.state = id;
     const grow = s.w * s.h >= this.t.w * this.t.h;

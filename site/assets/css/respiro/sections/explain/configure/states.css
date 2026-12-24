@@ -1,0 +1,50 @@
+/* Each option, applied. A removed app closes its place; the rest of the row stays centred. */
+.conf:not(.off-tg) [data-app='tg'] {
+  display: none;
+}
+.conf:not(.off-slack) [data-app='slack'] .kd,
+.conf.off-slack [data-app='slack'] .kn,
+.conf:not(.off-discord) [data-app='discord'] .kd,
+.conf.off-discord [data-app='discord'] .kn {
+  display: none;
+}
+/* One column: the island comes first and compact, so it is on screen while the lines below are switched. */
+@media (max-width: 899px) {
+  .conf-screen {
+    order: -1;
+    padding-bottom: 20px;
+  }
+  .conf-screen {
+    padding-inline: 4px;
+  }
+  .launch {
+    max-width: 94%;
+    padding: 8px 2px;
+  }
+  .conf:not(.off-scale) .launch {
+    transform: scale(1.06);
+  }
+  .launch ul {
+    row-gap: 2px;
+  }
+  .launch li {
+    width: 25%;
+    gap: 2px;
+    padding: 4px 0;
+  }
+  .launch kbd {
+    padding: 2px 3px;
+    font-size: 10px;
+  }
+  .launch img,
+  .launch .glyph {
+    width: 30px;
+    height: 30px;
+  }
+  .launch .nm {
+    font-size: 12px;
+  }
+  .launch .ks {
+    min-height: 22px;
+  }
+}

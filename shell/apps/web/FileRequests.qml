@@ -97,12 +97,12 @@ Scope {
         if (pickRequest !== null)
             answerPick(null);
         const opens = request.mode === FileDialogRequest.FileModeOpen || request.mode === FileDialogRequest.FileModeOpenMultiple;
-        if (opens && Files.available) {
+        if (opens && Files.picks) {
             pickRequest = request;
             return;
         }
         pendingFile = request;
-        if (Files.available && (request.mode === FileDialogRequest.FileModeSave || request.mode === FileDialogRequest.FileModeUploadFolder))
+        if (Files.picks && (request.mode === FileDialogRequest.FileModeSave || request.mode === FileDialogRequest.FileModeUploadFolder))
             pickInFiles(request);
         else
             openDesktopDialog(request);

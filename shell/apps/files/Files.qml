@@ -51,10 +51,18 @@ FilesStore {
 
     core: coreProcess
 
+    // Nix turned the Files app off: the core still serves the Viewer and
+    // Capture (trash, copy, folders), started by their first request and
+    // off the file manager and file chooser D-Bus names.
+    readonly property bool appOff: IslaState.appsOffByNix.includes("files")
+
+    // Whether the shell's own file pickers may be used.
+    readonly property bool picks: available && !appOff
+
     // Starts the core if it is not running yet. Cheap to call often.
     function start() {
-        // Off by Nix, there is no core: pickers fall back to the desktop's.
-        if (IslaState.appsOffByNix.includes("files"))
+        // Off by Nix, nothing starts it ahead of a request.
+        if (appOff)
             return;
         coreProcess.wanted = true;
     }
@@ -63,8 +71,6 @@ FilesStore {
     // reply, and `onPart(items)` with each part before it (a paged
     // `list`). Requests made before the core is ready wait for it.
     function request(cmd, args, callback, onPart) {
-        if (IslaState.appsOffByNix.includes("files"))
-            return 0;
         return coreProcess.request(cmd, args, callback, onPart);
     }
 
@@ -126,6 +132,9 @@ FilesStore {
         id: coreProcess
 
         binary: root.binary
+        environment: root.appOff ? ({
+                "ISLA_FILES_NO_BUS": "1"
+            }) : ({})
         onEvent: message => router.handleEvent(message)
         onStopped: {
             thumbnails.forgetQueued();

@@ -527,8 +527,10 @@ in
             pkgs.xdg-utils
             # Terminal apps from the launcher (isla-launch).
             pkgs.xdg-terminal-exec
+            # Even with the Files app off: the Viewer and Capture trash,
+            # copy and list through it.
+            islaFiles
           ]
-          ++ lib.optional (appOn "files") islaFiles
           ++ lib.optional (appOn "calendar") islaCalendar
           ++ lib.optional (appOn "mail") islaMail
           ++ lib.optionals cfg.palette.enable [

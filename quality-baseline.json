@@ -386,7 +386,6 @@
     "shell/apps/spotify/view/keys/KeyModel.qml": 117,
     "shell/apps/spotify/view/keys/ShortcutSheet.qml": 101,
     "shell/apps/viewer/ViewerFrame.qml": 111,
-    "shell/apps/viewer/core/ViewerActions.qml": 109,
     "shell/apps/viewer/info/InfoPanel.qml": 112,
     "shell/apps/viewer/transport/Transport.qml": 108,
     "shell/apps/viewer/well/MediaWell.qml": 117,

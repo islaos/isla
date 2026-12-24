@@ -42,5 +42,6 @@
   "coming.h": "今後の予定",
   "coming.arch": "Arch Linux版",
   "coming.archText": "Arch Linux向けのIslaを予定しています。時期は未定です。",
-  "coming.tag": "近日公開"
+  "coming.tag": "近日公開",
+  "rel.tabs": "このバージョンについて"
 }

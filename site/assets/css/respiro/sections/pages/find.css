@@ -1,0 +1,5 @@
+/* A closed tab panel the browser's find can still search (assets/js/pages/find.js). */
+[role='tabpanel'][hidden='until-found'] {
+  display: block !important;
+  content-visibility: hidden;
+}

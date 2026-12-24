@@ -42,5 +42,6 @@
   "coming.h": "예정",
   "coming.arch": "Arch Linux 버전",
   "coming.archText": "Arch Linux용 Isla가 준비 중입니다. 날짜는 아직 없습니다.",
-  "coming.tag": "출시 예정"
+  "coming.tag": "출시 예정",
+  "rel.tabs": "이 버전 정보"
 }

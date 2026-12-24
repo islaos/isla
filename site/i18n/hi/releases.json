@@ -42,5 +42,6 @@
   "coming.h": "आगे",
   "coming.arch": "Arch Linux संस्करण",
   "coming.archText": "Arch Linux के लिए Isla आ रहा है। अभी कोई तारीख तय नहीं है।",
-  "coming.tag": "जल्द आ रहा है"
+  "coming.tag": "जल्द आ रहा है",
+  "rel.tabs": "इस संस्करण के बारे में"
 }

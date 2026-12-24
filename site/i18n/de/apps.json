@@ -55,5 +55,7 @@
   "f.logout": "Abmelden, mit Countdown",
   "f.reboot": "Neu starten, mit Countdown",
   "f.poweroff": "Herunterfahren, mit Countdown",
-  "f.media": "Was läuft und was als Nächstes kommt"
+  "f.media": "Was läuft und was als Nächstes kommt",
+  "apps.filter": "Nach Bereich filtern",
+  "apps.filterAll": "Alle"
 }

@@ -1,9 +1,8 @@
-// The docs page's table of contents: marks the section in view with aria-current, and scrolls to a section a tab hides.
+// The docs contents: aria-current and a sliding mark on the section being read; on a phone the current chip stays in sight.
 (function () {
   'use strict';
 
   const links = [...document.querySelectorAll('.toc a')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
   // Fades the edge of the phone strip that has more chips beyond it, whichever side that is.
   const strip = document.querySelector('.toc ol');
   const fade = () => {
@@ -17,31 +16,31 @@
   if (document.fonts) document.fonts.ready.then(fade);
   fade();
 
-  if (!('IntersectionObserver' in window)) return;
-
+  // Wide screens: one bar slides beside the list. It is 1px tall, stretched to the link's height.
+  const nav = document.querySelector('.toc nav');
+  const bar = nav.appendChild(Object.assign(document.createElement('span'), { className: 'toc-mark' }));
+  bar.setAttribute('aria-hidden', 'true');
   let current = null;
-  const mark = (id) => {
-    if (id === current) return;
-    current = id;
-    links.forEach((a) => {
-      if (a.getAttribute('href') === `#${id}`) {
-        a.setAttribute('aria-current', 'true');
-        // On a phone the contents are a strip that scrolls sideways: keep the current chip in sight.
-        const box = a.closest('ol');
-        // Measured from the boxes, so it holds in right-to-left too.
-        const off = a.getBoundingClientRect().left - box.getBoundingClientRect().left;
-        if (box.scrollWidth > box.clientWidth) box.scrollBy({ left: off - (box.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
-      } else a.removeAttribute('aria-current');
-    });
+  const place = (jump) => {
+    bar.classList.toggle('jump', jump);
+    bar.hidden = !current;
+    if (current) bar.style.transform = `translateY(${current.offsetTop}px) scaleY(${current.offsetHeight})`;
   };
-  const seen = new Set();
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
-      const first = sections.find((s) => seen.has(s.id));
-      if (first) mark(first.id);
-    },
-    { rootMargin: '-96px 0px -60% 0px' },
-  );
-  sections.forEach((s) => io.observe(s));
+  new ResizeObserver(() => place(true)).observe(nav);
+
+  // On a phone the contents are a strip that scrolls sideways.
+  const center = (a, byKey) => {
+    if (strip.scrollWidth <= strip.clientWidth) return;
+    // Measured from the boxes, so it holds in right-to-left too.
+    const off = a.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollBy({ left: off - (strip.clientWidth - a.offsetWidth) / 2, behavior: byKey || window.Motion.still() ? 'instant' : 'smooth' });
+  };
+
+  window.Spy(links, (on, byKey) => {
+    const first = !current;
+    current = on;
+    links.forEach((a) => (a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    place(byKey || first);
+    if (on) center(on, byKey);
+  });
 })();

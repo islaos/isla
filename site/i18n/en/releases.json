@@ -42,5 +42,6 @@
   "coming.h": "Coming",
   "coming.arch": "Arch Linux version",
   "coming.archText": "Isla for Arch Linux is coming. There is no date yet.",
-  "coming.tag": "Coming soon"
+  "coming.tag": "Coming soon",
+  "rel.tabs": "About this version"
 }

@@ -209,5 +209,8 @@
   "cfg.names": "App names: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (beta), <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> and <code>mail</code>. Shortcut names are the action names in <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "Isla's design on Slack, WhatsApp, Discord, Telegram (beta) and YouTube Music (beta). <code>false</code> shows the service as its maker draws it.",
   "cfg.origH": "Original look",
-  "cfg.orig": "Any restyled service can be used as its maker draws it. Notifications and unread counts keep working. The same switch is in Isla's Settings, under Apps."
+  "cfg.orig": "Any restyled service can be used as its maker draws it. Notifications and unread counts keep working. The same switch is in Isla's Settings, under Apps.",
+  "kb.filter": "Filter the shortcuts",
+  "kb.none": "No shortcut matches.",
+  "doc.link": "Copy link to this section"
 }

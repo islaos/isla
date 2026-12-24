@@ -56,34 +56,3 @@
 .doc .cta {
   margin-top: 20px;
 }
-
-.doc-steps {
-  padding: 0;
-  list-style: none;
-  counter-reset: d;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-.doc-steps > li {
-  min-width: 0;
-  counter-increment: d;
-  position: relative;
-  padding-inline-start: 40px;
-  margin: 0;
-}
-.doc-steps > li::before {
-  content: counter(d);
-  position: absolute;
-  inset-inline-start: 0;
-  top: 2px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 600 13px/1 var(--font);
-  background: var(--kbd);
-  color: var(--text);
-}
-

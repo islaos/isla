@@ -23,7 +23,7 @@ function label(t, f) {
     console.warn(`features.js: no site string for "${f.id}", showing English`);
     return english(f.name);
   }
-  if (key.startsWith('=')) return `<span dir="ltr">${key.slice(1)}</span>`;
+  if (key.startsWith('=')) return `<span dir="ltr" translate="no">${key.slice(1)}</span>`;
   if (!(key in t)) throw new Error(`features.js: no string ${key} for ${f.id}`);
   return t[key];
 }
@@ -35,6 +35,15 @@ function row(t, F, f) {
   return `<li><span>${label(t, f)}${beta}</span>${keys}</li>`;
 }
 
+const areaTitle = (t, area) => t[`idx.g.${area.id}`] || english(area.title);
+
+// The filter over the index: All, then one choice per area. Hidden until assets/js/pages/apps.js runs.
+function areaFilter(t) {
+  const choices = [{ id: '', title: t['apps.filterAll'] }, ...registry().areas().map((a) => ({ id: a.id, title: areaTitle(t, a) }))];
+  const radios = choices.map((c) => `<label><input type="radio" name="area" value="${c.id}"${c.id ? '' : ' checked'} />${c.title}</label>`);
+  return `<fieldset class="seg idx-filter" data-seg hidden><legend class="sr">${t['apps.filter']}</legend>${radios.join('')}</fieldset>`;
+}
+
 // `t` is one language's flat strings.
 function featureIndex(t) {
   const F = registry();
@@ -42,10 +51,10 @@ function featureIndex(t) {
   return F.areas()
     .map((area) => {
       const rows = all.filter((f) => f.area === area.id).map((f) => row(t, F, f));
-      const title = t[`idx.g.${area.id}`] || english(area.title);
-      return `<div class="idx-g"><h3>${title}</h3><ul>${rows.join('')}</ul></div>`;
+      const title = areaTitle(t, area);
+      return `<div class="idx-g" data-area="${area.id}"><h3>${title}</h3><ul>${rows.join('')}</ul></div>`;
     })
     .join('\n');
 }
 
-module.exports = { featureIndex };
+module.exports = { featureIndex, areaFilter };

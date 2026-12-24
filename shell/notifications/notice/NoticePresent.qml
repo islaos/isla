@@ -84,7 +84,7 @@ Singleton {
     // minimized), so focus would stay wherever it was. Isla's own apps
     // (desktop entry "isla-...", e.g. the Slack view) have no window: their
     // action opens them in the island. Says what it did: "invoked" (the
-    // default action ran), "focused", "launched" (hypr-focus-or-launch,
+    // default action ran), "focused", "launched" (isla-launch,
     // once no window matched) or "none".
     function open(n) {
         const fallback = n.actions.find(a => a.identifier === "default");

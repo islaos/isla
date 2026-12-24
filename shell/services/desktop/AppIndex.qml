@@ -10,7 +10,7 @@ import "../guide/features.js" as Registry
 import "rank.js" as Rank
 
 // Desktop entries, fuzzy search over them, and which ones already have a
-// window. "Has a window" mirrors hypr-focus-or-launch: a toplevel whose app
+// window. "Has a window" mirrors isla-launch: a toplevel whose app
 // id is the entry's desktop id or its StartupWMClass, case-insensitively.
 Singleton {
     id: root

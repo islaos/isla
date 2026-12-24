@@ -126,15 +126,17 @@ IslaStateViews {
         state: root
     }
 
-    // Focuses the app's existing window, or starts it, through the session
-    // helper so the launcher and the keybinds share one behavior. The
-    // entry's command is its Exec split into words, field codes removed.
+    // Focuses the app's existing window, or starts it, through
+    // isla-launch (packages/isla-launch). The
+    // entry's command is its Exec split into words, field codes removed;
+    // a terminal app runs in the default terminal.
     function launch(entry) {
         focusOrLaunch(entry);
         closeLauncher();
     }
 
     function focusOrLaunch(entry) {
-        AppLaunch.run(["hypr-focus-or-launch", ...entry.command]);
+        const terminal = entry.runInTerminal ? ["xdg-terminal-exec"] : [];
+        AppLaunch.run(["isla-launch", ...terminal, ...entry.command]);
     }
 }

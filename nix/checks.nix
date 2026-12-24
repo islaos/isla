@@ -69,6 +69,17 @@ system: pkgs: {
         python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
         cat $out
       '';
+  # isla-launch, the packaged command, with a fake hyprctl and systemd-run.
+  launch-tests =
+    pkgs.runCommand "isla-launch-tests"
+      {
+        nativeBuildInputs = [ pkgs.python3 ];
+        ISLA_LAUNCH_BIN = pkgs.lib.getExe (pkgs.callPackage ../packages/isla-launch { });
+      }
+      ''
+        python3 -B -m unittest discover -s ${../packages/isla-launch/tests} >$out 2>&1 || { cat $out; exit 1; }
+        cat $out
+      '';
   # The islaOS installer's answers, as the job writes them into local.nix.
   installer-tests =
     pkgs.runCommand "islaos-installer-tests" { nativeBuildInputs = [ pkgs.python3 ]; }

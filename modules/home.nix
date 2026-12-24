@@ -630,6 +630,7 @@ in
             islaMail
             islaSystem
             islaPlugin
+            islaPackages.isla-launch
             pkgs.cliphist
             pkgs.wl-clipboard
             pkgs.libqalculate

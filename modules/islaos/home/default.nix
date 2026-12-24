@@ -1,5 +1,12 @@
-# The home folder a new islaOS account starts with: the usual folders and a first wallpaper.
+# What a new islaOS account starts with: the usual folders, a first wallpaper and the default terminal.
+{ pkgs, ... }:
 {
+  # foot runs the terminal apps, and btop is what the System glance opens.
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "foot.desktop" ];
+  };
+  home.packages = [ pkgs.btop ];
   # Documents, Downloads and the rest.
   xdg.userDirs = {
     enable = true;

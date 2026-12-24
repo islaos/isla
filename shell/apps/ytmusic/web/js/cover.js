@@ -26,6 +26,9 @@ const showCover = url => {
     if (url === coverShown)
         return;
     coverShown = url;
+    // The site's own look draws its own cover; only media-art reads this.
+    if (window.__islaOriginal)
+        return;
     const root = document.documentElement;
     if (url)
         root.style.setProperty("--isla-cover", `url(${JSON.stringify(url)})`);

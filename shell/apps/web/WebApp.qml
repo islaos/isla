@@ -7,6 +7,7 @@ import Quickshell
 import qs.apps.web.notify
 import qs.apps.web.page
 import qs.services.core
+import qs.services.state
 
 // One web app in the island (WhatsApp.qml, Slack.qml are singletons built
 // on this): the page, shared by every monitor, and the profile under it.
@@ -35,6 +36,10 @@ Singleton {
     // Opened before and not quit (IslaState); the monitor it is open on.
     property bool running
     property string screen
+    // In the island's look, or (false) as the site draws itself: then only
+    // Demo mode's blur is injected, and the script keeps to what the island
+    // needs (window.__islaOriginal tells it). Each app picks its partials.
+    readonly property bool restyled: IslaState.appsRestyle[appId] !== false
     // JS run before the behavior on every load: the saved state it reads.
     property string pageState
     // JS run from the first frame on, before the styles.
@@ -142,16 +147,6 @@ Singleton {
     // opens the app on the focused monitor and what it came from.
     function present(notification) {
         notifier.present(notification, isQuiet(notification));
-    }
-
-    // Quit: the page goes away with its renderer (most of the app's memory).
-    // The profile stays, so the next open is signed in.
-    onRunningChanged: {
-        if (!running && view !== null) {
-            answerPick(null);
-            host.quit();
-            stopped();
-        }
     }
 
     WebSources {

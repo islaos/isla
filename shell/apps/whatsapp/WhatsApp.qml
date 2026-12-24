@@ -29,8 +29,9 @@ WebApp {
     // Whether the chat list is folded lives in IslaState (state.json).
     pageState: `window.__islaFolded = ${IslaState.whatsappFolded};`
     // Demo mode's blur (html.isla-demo) last, so it wins the cascade.
-    styles: ["css/palette.css", "css/layout.css", "css/header.css", "css/recents.css", "css/switcher.css", "css/login.css", "css/demo.css"]
-    scripts: ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "js/reply.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/start.js"]
+    styles: restyled ? ["css/palette.css", "css/layout.css", "css/header.css", "css/recents.css", "css/switcher.css", "css/login.css", "css/demo.css"] : ["css/demo.css"]
+    // In the site's own look, only what the island needs.
+    scripts: restyled ? ["js/core.js", "js/drawer.js", "js/switcher.js", "js/recents.js", "js/history.js", "js/menu.js", "js/sync.js", "js/keys.js", "js/reply.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/start.js"] : ["js/core.js", "js/switcher.js", "js/history.js", "js/reply.js", "/apps/web/js/zoom.js", "js/plain/watch.js"]
     zoom: IslaState.whatsappZoom
     // Calls and voice notes need the microphone and camera.
     permissions: [WebEnginePermission.PermissionType.Notifications, WebEnginePermission.PermissionType.MediaAudioCapture, WebEnginePermission.PermissionType.MediaVideoCapture, WebEnginePermission.PermissionType.MediaAudioVideoCapture, WebEnginePermission.PermissionType.ClipboardReadWrite]

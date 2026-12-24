@@ -21,6 +21,17 @@ IslaStateSettings {
             on[name] = !appsOffByNix.includes(name) && (name === "spotify" ? saved.spotifyEnabled : !saved.appsOff.includes(name));
         return on;
     }
+    // The apps that are their maker's site, which Isla restyles.
+    readonly property var siteApps: ["slack", "whatsapp", "discord", "telegram", "ytmusic"]
+    readonly property var appsOriginalByNix: NixConfig.appsOriginal
+    // {name: bool}, false: the site's own look. Nix's choice over the
+    // user's; Slack's saved one is the older slackRestyle.
+    readonly property var appsRestyle: {
+        const on = {};
+        for (const name of siteApps)
+            on[name] = !appsOriginalByNix.includes(name) && (name === "slack" ? saved.slackRestyle : !saved.appsOriginal.includes(name));
+        return on;
+    }
     // Isla's Spotify app: off, it is inert and hidden, and Media reads
     // MPRIS alone.
     readonly property bool spotifyEnabled: appsEnabled.spotify
@@ -42,6 +53,14 @@ IslaStateSettings {
             setIslandPref("spotifyEnabled", on);
         else
             setIslandPref("appsOff", saved.appsOff.filter(n => n !== name).concat(on ? [] : [name]));
+    }
+
+    // The user's choice of a site's look (Settings, Apps).
+    function setAppRestyle(name, on) {
+        if (name === "slack")
+            setIslandPref("slackRestyle", on);
+        else
+            setIslandPref("appsOriginal", saved.appsOriginal.filter(n => n !== name).concat(on ? [] : [name]));
     }
 
     // "Super+Shift+S", the keys of a Features entry as configured; "" for

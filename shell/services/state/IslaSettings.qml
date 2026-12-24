@@ -25,6 +25,8 @@ JsonAdapter {
     property bool spotifyEnabled: true
     // Apps turned off in Settings, Apps (Spotify's is the switch above).
     property var appsOff: []
+    // Web apps kept as their sites draw them (Slack's is slackRestyle).
+    property var appsOriginal: []
     property string sync: "monitor"
     property var glanceOrder: []
     property var glancePill: []

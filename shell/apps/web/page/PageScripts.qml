@@ -15,16 +15,47 @@ QtObject {
     required property var app
     required property string recorder
 
+    // The look the page was last loaded in. The other one means a reload:
+    // a reshaped page cannot be undone in place.
+    property bool loadedLook: true
+
+    // The first load's scripts.
+    function start() {
+        loadedLook = app.restyled;
+        return userScripts();
+    }
+
+    // Reloads the page in the other look once its partials are read (their
+    // changing calls this again until they are).
+    function switchLook() {
+        if (app.view === null || loadedLook === app.restyled || !app.sourcesLoaded)
+            return;
+        loadedLook = app.restyled;
+        app.view.userScripts.collection = userScripts();
+        app.reload();
+    }
+
+    // Whether the running page is in the other look: it is left alone
+    // until it reloads.
+    function switching() {
+        if (loadedLook === app.restyled)
+            return false;
+        Qt.callLater(root.switchLook);
+        return true;
+    }
+
     // The injected script with the saved state in front: the page's own
     // storage is not flushed reliably when the shell stops.
     function behaviorSource() {
         return app.behavior === "" ? "" : `${app.pageState}\n${app.behavior}`;
     }
 
-    // The styles, the palette and Demo mode's class on <html>, which turns
-    // the app's web/css/demo partials on.
+    // The styles, the palette (not in the site's own look, which it would
+    // recolor) and Demo mode's class on <html>, which turns the app's
+    // web/css/demo partials on.
     function styleSource() {
-        return WebPage.styleScript("isla-css", app.stylesheet) + WebPage.styleScript("isla-colors", PagePalette.css) + WebPage.classScript("isla-demo", Demo.active);
+        const palette = app.restyled ? WebPage.styleScript("isla-colors", PagePalette.css) : "";
+        return WebPage.styleScript("isla-css", app.stylesheet) + palette + WebPage.classScript("isla-demo", Demo.active);
     }
 
     // Injected into every load: the styles once as the document is created,
@@ -32,7 +63,7 @@ QtObject {
     // ready in case the page replaced <html>'s children meanwhile; the
     // behavior once it is ready (it waits for the app itself).
     function userScripts() {
-        const styles = recorder + app.earlyScript + styleSource();
+        const styles = `window.__islaOriginal = ${!app.restyled};\n` + recorder + app.earlyScript + styleSource();
         const scripts = [];
         for (const point of [WebEngineScript.DocumentCreation, WebEngineScript.DocumentReady]) {
             const script = WebEngine.script();
@@ -47,7 +78,7 @@ QtObject {
     }
 
     function restyle() {
-        if (app.view === null)
+        if (app.view === null || switching())
             return;
         app.view.userScripts.collection = userScripts();
         app.view.runJavaScript(styleSource());
@@ -56,7 +87,7 @@ QtObject {
     // The script disposes of its previous run, so a changed file applies
     // live.
     function rerunBehavior() {
-        if (app.view === null)
+        if (app.view === null || switching())
             return;
         app.view.userScripts.collection = userScripts();
         if (!app.view.loading && app.behavior !== "")
@@ -65,7 +96,7 @@ QtObject {
 
     // The running page already knows its state; the next load must too.
     function refreshState() {
-        if (app.view !== null)
+        if (app.view !== null && !switching())
             app.view.userScripts.collection = userScripts();
     }
 

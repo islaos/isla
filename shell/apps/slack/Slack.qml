@@ -38,8 +38,8 @@ WebApp {
         dev: Quickshell.env("ISLA_SLACK_DEV") === "1"
     })};`
     // The client marker, and the socket watch behind banner replies.
-    earlyScript: SlackPage.clientMarker + SlackReply.capture
-    // The island's look or Slack as it ships (IslaState.slackRestyle).
+    earlyScript: (restyled ? SlackPage.clientMarker : "") + SlackReply.capture
+    // The island's look or Slack as it ships (WebApp.restyled).
     styles: SlackSources.styles
     scripts: SlackSources.scripts
     zoom: IslaState.slackZoom
@@ -66,9 +66,6 @@ WebApp {
     // rail from this when there are several.
     property var teams: []
 
-    // The look was toggled while the page exists (see onBehaviorChanged).
-    property bool restylePending: false
-
     // The script reports through console messages: "isla:others:N" for the
     // other workspaces' mentions, "isla:teams:<json>" for the workspaces,
     // "isla:folded:N" for the sidebar, "isla:pref:<key>:N" for the island
@@ -90,14 +87,8 @@ WebApp {
         IslaState.slackUnread = 0;
     }
     onOpenRequested: IslaState.openWebApp("slack")
-    // The look toggled: the page loads again once the other set of
-    // partials is read, since a reshaped page cannot be undone in place.
-    onBehaviorChanged: {
-        if (restylePending && behavior !== "") {
-            restylePending = false;
-            reload();
-        }
-    }
+    // The reload ends any huddle without the page saying so.
+    onRestyledChanged: SlackCalls.reset()
     onCloseRequested: IslaState.closeWebApp("slack")
 
     function switchTeam(id) {
@@ -155,13 +146,5 @@ WebApp {
             startUrl = target;
         IslaState.openWebApp("slack");
         return true;
-    }
-
-    Connections {
-        target: IslaState
-
-        function onSlackRestyleChanged() {
-            root.restylePending = root.view !== null;
-        }
     }
 }

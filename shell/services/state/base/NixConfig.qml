@@ -13,6 +13,8 @@ Singleton {
     readonly property var data: parse(file.text())
     // Apps turned off by Nix, by name.
     readonly property var appsOff: data.appsOff ?? []
+    // Web apps Nix keeps in their own look, by name.
+    readonly property var appsOriginal: data.appsOriginal ?? []
     // Features' keys to replace: {"SUPER, S": ["SUPER, P"]} (features.js).
     readonly property var keys: data.keys ?? ({})
     // state.json keys Nix sets.

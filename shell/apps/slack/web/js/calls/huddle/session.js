@@ -49,6 +49,9 @@ const huddleClockText = () => {
 // The clock in the bar's header and the huddle window's title bar, before
 // their buttons.
 const tickHuddleClock = () => {
+    // Nothing is added to Slack in its own look.
+    if (window.__islaOriginal)
+        return;
     const text = huddleClockText();
     for (const header of huddleFindAll(HUDDLE.clock)) {
         let el = header.querySelector(".isla-huddle-time");

@@ -9,7 +9,8 @@ status menu behind the avatar, the thread sheet, huddles in the pill).
 
 ## Slack as it ships
 
-The settings' "Slack in Isla's look" (`slackRestyle`, on by default) turns
+The settings' "Slack in Isla's look" (`slackRestyle`, on by default; also
+on the Apps page, and `modules.isla.apps.slack.restyle = false` in Nix) turns
 the restyle off: the page reloads with only the partials the island itself
 needs (`plainScripts` in `SlackSources.qml`: the counts and workspaces for
 the pill, the mouse's side buttons, the workspace keys, huddles, zoom, the

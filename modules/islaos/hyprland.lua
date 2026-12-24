@@ -1,6 +1,9 @@
 -- islaOS's base Hyprland session: input, look and the few binds Isla's own (modules/hyprland.lua) does not bring.
 do
-  local mainMod = "SUPER"
+  -- What islaos.keybinds (modules/islaos/system.nix) changed: keys by action
+  -- name, and the browser modules.isla.browser names.
+  local nix = islaos_binds or {}
+  islaos_binds = nil
 
   hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
@@ -23,22 +26,71 @@ do
     ecosystem = { no_update_news = true, no_donation_nag = true },
   })
 
-  hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("foot"))
-  hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-  hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
-  hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
-  hl.bind(mainMod .. " + ALT + V", hl.dsp.window.float({ action = "toggle" }))
-  hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-  hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-  hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-  hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
-  hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-  hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
-  for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+  -- One action: its name (islaos.keybinds), its default keys, what it runs
+  -- and its flags. Read by Nix as text: one `bind("name", { "KEYS" }, ...`
+  -- a line.
+  local function bind(name, defaults, dispatch, flags)
+    for _, key in ipairs((nix.keys or {})[name] or defaults) do
+      if flags then
+        hl.bind(key, dispatch(), flags)
+      else
+        hl.bind(key, dispatch())
+      end
+    end
   end
+
+  local function exec(command)
+    return function()
+      return hl.dsp.exec_cmd(command)
+    end
+  end
+
+  local function dsp(call, arg)
+    return function()
+      return call(arg)
+    end
+  end
+
+  local mouse = { mouse = true }
+
+  bind("terminal", { "SUPER + Return" }, exec("foot"))
+  bind("close", { "SUPER + Q" }, dsp(hl.dsp.window.close))
+  bind("browser", { "SUPER + B" }, exec(nix.browser or "firefox"))
+  bind("fullscreen", { "SUPER + F" }, dsp(hl.dsp.window.fullscreen, { mode = "maximized" }))
+  bind("float", { "SUPER + ALT + V" }, dsp(hl.dsp.window.float, { action = "toggle" }))
+  bind("focusLeft", { "SUPER + left" }, dsp(hl.dsp.focus, { direction = "left" }))
+  bind("focusRight", { "SUPER + right" }, dsp(hl.dsp.focus, { direction = "right" }))
+  bind("focusUp", { "SUPER + up" }, dsp(hl.dsp.focus, { direction = "up" }))
+  bind("focusDown", { "SUPER + down" }, dsp(hl.dsp.focus, { direction = "down" }))
+  bind("windowDrag", { "SUPER + mouse:272" }, dsp(hl.dsp.window.drag), mouse)
+  bind("windowResize", { "SUPER + mouse:273" }, dsp(hl.dsp.window.resize), mouse)
+
+  local function workspace(i)
+    return dsp(hl.dsp.focus, { workspace = i })
+  end
+
+  local function send(i)
+    return dsp(hl.dsp.window.move, { workspace = i })
+  end
+
+  bind("workspace1", { "SUPER + 1" }, workspace(1))
+  bind("moveToWorkspace1", { "SUPER + SHIFT + 1" }, send(1))
+  bind("workspace2", { "SUPER + 2" }, workspace(2))
+  bind("moveToWorkspace2", { "SUPER + SHIFT + 2" }, send(2))
+  bind("workspace3", { "SUPER + 3" }, workspace(3))
+  bind("moveToWorkspace3", { "SUPER + SHIFT + 3" }, send(3))
+  bind("workspace4", { "SUPER + 4" }, workspace(4))
+  bind("moveToWorkspace4", { "SUPER + SHIFT + 4" }, send(4))
+  bind("workspace5", { "SUPER + 5" }, workspace(5))
+  bind("moveToWorkspace5", { "SUPER + SHIFT + 5" }, send(5))
+  bind("workspace6", { "SUPER + 6" }, workspace(6))
+  bind("moveToWorkspace6", { "SUPER + SHIFT + 6" }, send(6))
+  bind("workspace7", { "SUPER + 7" }, workspace(7))
+  bind("moveToWorkspace7", { "SUPER + SHIFT + 7" }, send(7))
+  bind("workspace8", { "SUPER + 8" }, workspace(8))
+  bind("moveToWorkspace8", { "SUPER + SHIFT + 8" }, send(8))
+  bind("workspace9", { "SUPER + 9" }, workspace(9))
+  bind("moveToWorkspace9", { "SUPER + SHIFT + 9" }, send(9))
 
   -- The plain arrow (Adwaita, the system's XCURSOR_THEME) for Wayland
   -- clients too, instead of Hyprland's own cursor.

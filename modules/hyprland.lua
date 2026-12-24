@@ -1,6 +1,75 @@
 -- Isla's Hyprland binds, window rules and layer rules, appended by modules/home.nix.
 do
-  local mainMod = "SUPER"
+  -- What Home Manager configured (modules/options/keybinds.nix): `keys` per
+  -- action name in place of the defaults below, and the binds of the parts
+  -- turned on (`palette`, `wallpaper`, `lock` with its command). Nil
+  -- elsewhere (the Arch package): the defaults.
+  local nix = isla_binds or {}
+  isla_binds = nil
+
+  local function exec(command)
+    return function()
+      return hl.dsp.exec_cmd(command)
+    end
+  end
+
+  local function call(args)
+    return exec("qs -c isla ipc call " .. args)
+  end
+
+  local function event(name)
+    return function()
+      return hl.dsp.event(name)
+    end
+  end
+
+  -- One action: its name (modules.isla.keybinds), its default keys, what it
+  -- runs and its flags. `unbind` first frees the key of a host bind. Read by
+  -- Nix and tools/guide as text: one `bind("name", { "KEYS" }, ...` a line.
+  local function bind(name, defaults, dispatch, flags, unbind)
+    return { keys = (nix.keys or {})[name] or defaults, dispatch = dispatch, flags = flags, unbind = unbind }
+  end
+
+  -- Binds a group of actions, every unbind of it first. A key Isla bound
+  -- already is never unbound again, so moving an action onto another's
+  -- default key keeps both binds.
+  local taken = {}
+  local function binds(...)
+    local group = { ... }
+    for _, b in ipairs(group) do
+      for _, key in ipairs(b.keys) do
+        if b.unbind and not taken[key] then
+          hl.unbind(key)
+        end
+      end
+    end
+    for _, b in ipairs(group) do
+      for _, key in ipairs(b.keys) do
+        taken[key] = true
+        local flags = b.flags
+        if type(flags) == "function" then
+          flags = flags(key)
+        end
+        if flags then
+          hl.bind(key, b.dispatch(), flags)
+        else
+          hl.bind(key, b.dispatch())
+        end
+      end
+    end
+  end
+
+  local locked = { locked = true }
+  local held = { repeating = true, locked = true }
+  -- A tap of a modifier alone fires on its release. Super is still held when
+  -- its own release is matched: Hyprland 0.56 wants it in the bind and 0.57
+  -- does not, so the bind ignores modifiers.
+  local function tap(key)
+    local last = key:match("[^+%s]+$") or ""
+    if last:match("_[LR]$") then
+      return { release = true, ignore_mods = true }
+    end
+  end
 
   -- WhatsApp calls, opened by the island's WhatsApp view.
   hl.window_rule({ match = { title = "^WhatsApp call$" }, float = true, center = true })
@@ -64,16 +133,29 @@ do
   -- Alt go up; a plain Alt tap emits nothing, and a commit with no switcher
   -- up does nothing. Esc, Enter and the arrows go to the overlay, which
   -- holds the keyboard while it shows. `qs -c isla ipc call isla-switcher
-  -- next` (prev, commit, cancel) does the same from a script.
-  hl.unbind("ALT + Tab")
-  hl.unbind("ALT + SHIFT + Tab")
-  hl.bind("ALT + Tab", hl.dsp.event("isla-switcher next"))
-  hl.bind("ALT + SHIFT + Tab", hl.dsp.event("isla-switcher prev"))
+  -- next` (prev, commit, cancel) does the same from a script. The commit
+  -- binds follow the modifier of the configured keys, which must be one of
+  -- Alt, Super or Ctrl (modules/options/keybinds.nix checks it).
+  local next_ = bind("switcherNext", { "ALT + Tab" }, event("isla-switcher next"), nil, true)
+  local prev_ = bind("switcherPrev", { "ALT + SHIFT + Tab" }, event("isla-switcher prev"), nil, true)
+  binds(next_, prev_)
   local switcherCommit = { release = true, transparent = true, non_consuming = true }
-  hl.bind("ALT + ALT_L", hl.dsp.event("isla-switcher commit"), switcherCommit)
-  hl.bind("ALT + SHIFT + ALT_L", hl.dsp.event("isla-switcher commit"), switcherCommit)
-  hl.bind("ALT + ALT_R", hl.dsp.event("isla-switcher commit"), switcherCommit)
-  hl.bind("ALT + SHIFT + ALT_R", hl.dsp.event("isla-switcher commit"), switcherCommit)
+  local releases = { ALT = "ALT", SUPER = "SUPER", CTRL = "Control" }
+  local done = {}
+  for _, b in ipairs({ next_, prev_ }) do
+    for _, key in ipairs(b.keys) do
+      for mod in key:gmatch("[^+%s]+") do
+        local keysym = releases[mod]
+        if keysym and not done[mod] then
+          done[mod] = true
+          for _, side in ipairs({ "_L", "_R" }) do
+            hl.bind(mod .. " + " .. keysym .. side, hl.dsp.event("isla-switcher commit"), switcherCommit)
+            hl.bind(mod .. " + SHIFT + " .. keysym .. side, hl.dsp.event("isla-switcher commit"), switcherCommit)
+          end
+        end
+      end
+    end
+  end
 
   -- The workspace overview: every workspace of every monitor at once, on
   -- the focused one. Super+Tab stays the host's minimized windows, so it
@@ -82,7 +164,7 @@ do
   -- so no process starts per press. Esc, Enter and the arrows go to the
   -- overlay while it shows; `qs -c isla ipc call isla-overview toggle` does
   -- the same from a script.
-  hl.bind(mainMod .. " + grave", hl.dsp.event("isla-overview toggle"))
+  binds(bind("overview", { "SUPER + grave" }, event("isla-overview toggle")))
 
   -- Features, every Isla feature with its keys, opened from here (the
   -- Features map, over the dimmed desktop; the Settings app has the same
@@ -92,11 +174,12 @@ do
   -- which an ANSI keyboard lacks. Like Super+grave it emits a custom event
   -- the island reads off Hyprland's socket; `qs -c isla ipc call isla-guide
   -- toggle` does the same from a script. Free on the host.
-  hl.bind(mainMod .. " + code:61", hl.dsp.event("isla-guide toggle"))
-  hl.bind(mainMod .. " + code:97", hl.dsp.event("isla-guide toggle"))
+  binds(
+    bind("features", { "SUPER + code:61", "SUPER + code:97" }, event("isla-guide toggle"))
+  )
 
   -- Isla Files, the island's file manager.
-  hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleFiles"))
+  binds(bind("files", { "SUPER + E" }, call("isla toggleFiles")))
 
   -- Capture (isla-capture): Print and Super+Shift+S freeze the screen and
   -- turn the island into Capture's bar with Area armed, so a drag (or a
@@ -113,91 +196,81 @@ do
   -- saved, no notification) and the island, once up, binds them back as below
   -- (modules/shot-fallback.sh, which must match them). A frozen island
   -- still holds them: Ctrl+Alt+Backspace (docs/freeze.md).
-  hl.bind(mainMod .. " + SHIFT + S", hl.dsp.event("isla-capture open screenshot"))
-  hl.bind("Print", hl.dsp.event("isla-capture open screenshot"))
-  hl.bind("SHIFT + Print", hl.dsp.event("isla-capture shot monitor"))
-  hl.bind("ALT + Print", hl.dsp.event("isla-capture shot window"))
+  binds(
+    bind("capture", { "SUPER + SHIFT + S", "Print" }, event("isla-capture open screenshot")),
+    bind("screenshotMonitor", { "SHIFT + Print" }, event("isla-capture shot monitor")),
+    bind("screenshotWindow", { "ALT + Print" }, event("isla-capture shot window"))
+  )
 
   -- Screen tools: pick a color (hyprpicker's zoom lens; the hex is copied,
   -- rgb and hsl in the island's result) and copy the text of a region (the
   -- screenshot's region selection, then tesseract). Free on the host; the
   -- unbind keeps a host bind from firing too.
-  hl.unbind(mainMod .. " + SHIFT + P")
-  hl.unbind(mainMod .. " + SHIFT + X")
-  hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("qs -c isla ipc call isla-picker pick"))
-  hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("qs -c isla ipc call isla-ocr grab"))
+  binds(
+    bind("pickColor", { "SUPER + SHIFT + P" }, call("isla-picker pick"), nil, true),
+    bind("textFromRegion", { "SUPER + SHIFT + X" }, call("isla-ocr grab"), nil, true)
+  )
 
   -- Annotate the screen: the pill becomes a toolbar to draw over the frozen
   -- monitor, then Copy or Done (copied, and saved to ~/Pictures/Screenshots).
   -- Free on the host; the unbind keeps a host bind from firing too.
-  hl.unbind(mainMod .. " + SHIFT + D")
-  hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("qs -c isla ipc call isla-annotate toggle"))
+  binds(bind("annotate", { "SUPER + SHIFT + D" }, call("isla-annotate toggle"), nil, true))
 
   -- The floating camera: opens it where it was left, or closes it.
   -- Super+Alt+C is free on the host.
-  hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd("qs -c isla ipc call isla-camera toggle"))
+  binds(bind("camera", { "SUPER + ALT + C" }, call("isla-camera toggle")))
 
   -- Launcher in the island (Super tap = open or close, two quick taps = Home's
   -- panel, Super+key = normal shortcut; the timing lives in Isla, superTap).
-  -- Super is still held when its own release is matched: Hyprland 0.56 wants it
-  -- in the bind and 0.57 does not, so the bind ignores modifiers.
-  hl.bind("Super_L", hl.dsp.exec_cmd("qs -c isla ipc call isla superTap"), { release = true, ignore_mods = true })
+  binds(bind("launcher", { "Super_L" }, call("isla superTap"), tap))
 
   -- Clipboard history in the launcher, like Windows' Super+V: Enter pastes
   -- into the window that had focus. Takes Super+V from the host, whose
   -- togglefloating moves to Super+Alt+V.
-  hl.unbind(mainMod .. " + V")
-  hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleClipboard"))
+  binds(bind("clipboard", { "SUPER + V" }, call("isla toggleClipboard"), nil, true))
 
   -- Spotify inside the island.
-  hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleSpotify"))
+  binds(bind("spotify", { "SUPER + S" }, call("isla toggleSpotify")))
 
   -- Media keys through Isla, which drives Spotify Connect wherever it plays
   -- (a phone too) and falls back to the MPRIS player; the unbinds keep a
   -- host bind from firing too. locked: they work on the lock screen too.
-  hl.unbind("XF86AudioPlay")
-  hl.unbind("XF86AudioPause")
-  hl.unbind("XF86AudioNext")
-  hl.unbind("XF86AudioPrev")
-  hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("qs -c isla ipc call isla spotify playPause"), { locked = true })
-  hl.bind("XF86AudioPause", hl.dsp.exec_cmd("qs -c isla ipc call isla spotify playPause"), { locked = true })
-  hl.bind("XF86AudioNext", hl.dsp.exec_cmd("qs -c isla ipc call isla spotify next"), { locked = true })
-  hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("qs -c isla ipc call isla spotify previous"), { locked = true })
+  binds(
+    bind("mediaPlay", { "XF86AudioPlay" }, call("isla spotify playPause"), locked, true),
+    bind("mediaPause", { "XF86AudioPause" }, call("isla spotify playPause"), locked, true),
+    bind("mediaNext", { "XF86AudioNext" }, call("isla spotify next"), locked, true),
+    bind("mediaPrevious", { "XF86AudioPrev" }, call("isla spotify previous"), locked, true)
+  )
 
   -- Volume and microphone keys through Isla, which shows their OSDs; the
   -- unbinds keep a host bind from firing too. repeating + locked repeats
   -- while held and works on the lock screen, locked only the latter.
-  hl.unbind("XF86AudioRaiseVolume")
-  hl.unbind("XF86AudioLowerVolume")
-  hl.unbind("XF86AudioMute")
-  hl.unbind("XF86AudioMicMute")
-  hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("qs -c isla ipc call isla volume up"), { repeating = true, locked = true })
-  hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("qs -c isla ipc call isla volume down"), { repeating = true, locked = true })
-  hl.bind("XF86AudioMute", hl.dsp.exec_cmd("qs -c isla ipc call isla volume mute"), { locked = true })
-  hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("qs -c isla ipc call isla mic mute"), { locked = true })
+  binds(
+    bind("volumeUp", { "XF86AudioRaiseVolume" }, call("isla volume up"), held, true),
+    bind("volumeDown", { "XF86AudioLowerVolume" }, call("isla volume down"), held, true),
+    bind("volumeMute", { "XF86AudioMute" }, call("isla volume mute"), locked, true),
+    bind("micMute", { "XF86AudioMicMute" }, call("isla mic mute"), locked, true)
+  )
 
   -- The Control center in the island (quick toggles, Sound).
-  hl.unbind(mainMod .. " + C")
-  hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleControl"))
+  binds(bind("control", { "SUPER + C" }, call("isla toggleControl"), nil, true))
 
   -- Clear the notifications on screen.
-  hl.unbind(mainMod .. " + SHIFT + N")
-  hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("qs -c isla ipc call isla-notifications clearActive"))
+  binds(bind("clearNotifications", { "SUPER + SHIFT + N" }, call("isla-notifications clearActive"), nil, true))
 
   -- The Settings app in the island.
-  hl.unbind(mainMod .. " + SHIFT + comma")
-  hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.exec_cmd("qs -c isla ipc call isla-settings toggle"))
+  binds(bind("settings", { "SUPER + SHIFT + comma" }, call("isla-settings toggle"), nil, true))
 
   -- Brightness keys through Isla: the focused monitor over DDC/CI, with its
   -- OSD, on monitors without a backlight too. Writes are debounced in Isla.
-  hl.unbind("XF86MonBrightnessUp")
-  hl.unbind("XF86MonBrightnessDown")
-  hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("qs -c isla ipc call isla-display up"), { repeating = true, locked = true })
-  hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("qs -c isla ipc call isla-display down"), { repeating = true, locked = true })
+  binds(
+    bind("brightnessUp", { "XF86MonBrightnessUp" }, call("isla-display up"), held, true),
+    bind("brightnessDown", { "XF86MonBrightnessDown" }, call("isla-display down"), held, true)
+  )
 
   -- Turn off monitors (the Display page's row). Any key or pointer motion
   -- wakes them: Hyprland's default is to stay off until dpms is enabled.
-  hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("qs -c isla ipc call isla-display monitorsOff"))
+  binds(bind("monitorsOff", { "SUPER + SHIFT + O" }, call("isla-display monitorsOff")))
   hl.config({
     misc = {
       key_press_enables_dpms = true,
@@ -207,84 +280,88 @@ do
 
   -- The System card in the island (CPU, GPU, memory, disks, network, top
   -- processes).
-  hl.unbind(mainMod .. " + M")
-  hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs -c isla ipc call isla-system toggle"))
+  binds(bind("system", { "SUPER + M" }, call("isla-system toggle"), nil, true))
 
   -- The screen recorder (gpu-screen-recorder, apart from the island): a
   -- region (drag, or click for the whole screen) or the focused monitor, with the
   -- remembered audio (system audio unless a launcher result chose another;
   -- the IPC records any). The same key again stops and saves to
   -- ~/Videos/Isla. Free on the host.
-  hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("qs -c isla ipc call isla-recorder toggle region last"))
-  hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("qs -c isla ipc call isla-recorder toggle monitor last"))
+  binds(
+    bind("recordRegion", { "SUPER + SHIFT + R" }, call("isla-recorder toggle region last")),
+    bind("recordMonitor", { "SUPER + ALT + R" }, call("isla-recorder toggle monitor last"))
+  )
 
   -- The Scratchpad: one plain text note in the island. Free on the host.
-  hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs -c isla ipc call isla-notes toggle"))
+  binds(bind("scratchpad", { "SUPER + N" }, call("isla-notes toggle")))
 
   -- WhatsApp inside the island.
-  hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleWhatsApp"))
+  binds(bind("whatsapp", { "SUPER + W" }, call("isla toggleWhatsApp")))
 
   -- Slack inside the island.
-  hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleSlack"))
+  binds(bind("slack", { "SUPER + A" }, call("isla toggleSlack")))
 
   -- Discord inside the island.
-  hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleDiscord"))
+  binds(bind("discord", { "SUPER + G" }, call("isla toggleDiscord")))
 
   -- Telegram inside the island.
-  hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleTelegram"))
+  binds(bind("telegram", { "SUPER + T" }, call("isla toggleTelegram")))
 
   -- YouTube Music inside the island.
-  hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("qs -c isla ipc call isla-ytmusic toggle"))
+  binds(bind("ytmusic", { "SUPER + Y" }, call("isla-ytmusic toggle")))
 
   -- The calendar in the island, and joining the meeting that is starting.
   -- Super+Shift+C is free on the host; the unbind keeps a host bind from
   -- firing too.
-  hl.unbind(mainMod .. " + SHIFT + C")
-  hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleCalendar"))
-  hl.bind(mainMod .. " + ALT + J", hl.dsp.exec_cmd("qs -c isla ipc call isla joinMeeting"))
+  binds(
+    bind("calendar", { "SUPER + SHIFT + C" }, call("isla toggleCalendar"), nil, true),
+    bind("joinMeeting", { "SUPER + ALT + J" }, call("isla joinMeeting"))
+  )
 
   -- Mail in the island. Super+Shift+M is free on the host; the unbind keeps
   -- a host bind from firing too.
-  hl.unbind(mainMod .. " + SHIFT + M")
-  hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleMail"))
+  binds(bind("mail", { "SUPER + SHIFT + M" }, call("isla toggleMail"), nil, true))
 
   -- The Wallhaven page in the Control center. The last words and filters
   -- stay.
-  hl.unbind(mainMod .. " + ALT + W")
-  hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd('qs -c isla ipc call isla-wallhaven open ""'))
+  binds(bind("wallhaven", { "SUPER + ALT + W" }, call('isla-wallhaven open ""'), nil, true))
 
   -- Home's panel on the focused monitor, as a click on Home opens it; again
   -- closes it. Pin expanded pill stays in Home's quick actions, unbound.
-  hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs -c isla ipc call isla toggleHome"))
+  binds(bind("panel", { "SUPER + I" }, call("isla toggleHome")))
 
   -- Demo mode for screen recordings: hides messages, names, events and file
   -- names (never saved, off after a restart).
-  hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("qs -c isla ipc call isla demo toggle"))
+  binds(bind("demo", { "SUPER + ALT + P" }, call("isla demo toggle")))
 
   -- The glance carousel of the focused monitor. Super+Alt+Left/Right stay the
   -- host's previous/next workspace on the monitor, so stepping between glances
   -- is on Super+Alt+[ and Super+Alt+].
-  hl.bind(mainMod .. " + ALT + bracketleft", hl.dsp.exec_cmd("qs -c isla ipc call isla glancePrev"))
-  hl.bind(mainMod .. " + ALT + bracketright", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceNext"))
-  hl.bind(mainMod .. " + ALT + down", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceOpen"))
-  hl.bind(mainMod .. " + ALT + up", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceDismiss"))
-  hl.bind(mainMod .. " + ALT + home", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceHome"))
-  hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceDetach"))
-  hl.bind(mainMod .. " + ALT + 1", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 1"))
-  hl.bind(mainMod .. " + ALT + 2", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 2"))
-  hl.bind(mainMod .. " + ALT + 3", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 3"))
-  hl.bind(mainMod .. " + ALT + 4", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 4"))
-  hl.bind(mainMod .. " + ALT + 5", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 5"))
-  hl.bind(mainMod .. " + ALT + 6", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 6"))
-  hl.bind(mainMod .. " + ALT + 7", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 7"))
-  hl.bind(mainMod .. " + ALT + 8", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 8"))
-  hl.bind(mainMod .. " + ALT + 9", hl.dsp.exec_cmd("qs -c isla ipc call isla glanceJump 9"))
+  binds(
+    bind("glancePrev", { "SUPER + ALT + bracketleft" }, call("isla glancePrev")),
+    bind("glanceNext", { "SUPER + ALT + bracketright" }, call("isla glanceNext")),
+    bind("glanceOpen", { "SUPER + ALT + down" }, call("isla glanceOpen")),
+    bind("glanceDismiss", { "SUPER + ALT + up" }, call("isla glanceDismiss")),
+    bind("glanceHome", { "SUPER + ALT + home" }, call("isla glanceHome")),
+    bind("glanceDetach", { "SUPER + ALT + B" }, call("isla glanceDetach")),
+    bind("glanceJump1", { "SUPER + ALT + 1" }, call("isla glanceJump 1")),
+    bind("glanceJump2", { "SUPER + ALT + 2" }, call("isla glanceJump 2")),
+    bind("glanceJump3", { "SUPER + ALT + 3" }, call("isla glanceJump 3")),
+    bind("glanceJump4", { "SUPER + ALT + 4" }, call("isla glanceJump 4")),
+    bind("glanceJump5", { "SUPER + ALT + 5" }, call("isla glanceJump 5")),
+    bind("glanceJump6", { "SUPER + ALT + 6" }, call("isla glanceJump 6")),
+    bind("glanceJump7", { "SUPER + ALT + 7" }, call("isla glanceJump 7")),
+    bind("glanceJump8", { "SUPER + ALT + 8" }, call("isla glanceJump 8")),
+    bind("glanceJump9", { "SUPER + ALT + 9" }, call("isla glanceJump 9"))
+  )
 
   -- The island's interface size (Island settings): a step bigger,
   -- smaller, or back to 100%.
-  hl.bind(mainMod .. " + ALT + equal", hl.dsp.exec_cmd("qs -c isla ipc call isla uiScale in"))
-  hl.bind(mainMod .. " + ALT + minus", hl.dsp.exec_cmd("qs -c isla ipc call isla uiScale out"))
-  hl.bind(mainMod .. " + ALT + 0", hl.dsp.exec_cmd("qs -c isla ipc call isla uiScale reset"))
+  binds(
+    bind("uiScaleIn", { "SUPER + ALT + equal" }, call("isla uiScale in")),
+    bind("uiScaleOut", { "SUPER + ALT + minus" }, call("isla uiScale out")),
+    bind("uiScaleReset", { "SUPER + ALT + 0" }, call("isla uiScale reset"))
+  )
 
   -- Emergency restart (docs/freeze.md): kills the island, a core dump in
   -- progress included, and starts it again. Hyprland matches binds before a
@@ -292,6 +369,19 @@ do
   -- keyboard; `dont_inhibit` keeps it through a window's shortcut inhibitor.
   -- Not `locked`: it does nothing while the session is locked, and never
   -- touches the lock.
-  hl.unbind("CTRL + ALT + BackSpace")
-  hl.bind("CTRL + ALT + BackSpace", hl.dsp.exec_cmd("isla-restart"), { dont_inhibit = true })
+  binds(bind("restart", { "CTRL + ALT + BackSpace" }, exec("isla-restart"), { dont_inhibit = true }, true))
+
+  -- The parts Home Manager turns on (and their keys with them).
+  if nix.palette then
+    -- Light and dark through Isla's palette writer (isla-theme IPC).
+    binds(bind("theme", { "SUPER + SHIFT + T" }, call("isla-theme toggle"), nil, true))
+  end
+  if nix.wallpaper then
+    -- The Wallpaper page.
+    binds(bind("wallpaper", { "SUPER + SHIFT + W" }, call("isla-wallpaper open"), nil, true))
+  end
+  if nix.lock then
+    -- Isla's lock.
+    binds(bind("lock", { "SUPER + L" }, exec(nix.lock), nil, true))
+  end
 end

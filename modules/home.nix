@@ -201,6 +201,7 @@ let
   # service's stop and given back to the island by its start.
   shotFallback = pkgs.writeShellApplication {
     name = "isla-shot-fallback";
+    runtimeEnv = chosen.shotEnv;
     runtimeInputs = [
       pkgs.grimblast
       pkgs.coreutils
@@ -256,12 +257,20 @@ let
     ${pkgs.coreutils}/bin/timeout 5 ${quickshellWebEngine}/bin/qs -c isla ipc call isla-theme reapply >/dev/null 2>&1 || true
   '';
   # Text from a region (../shell/services/tools/ScreenText.qml): tesseract
-  # with English and Portuguese only, not every language nixpkgs carries.
-  ocr = pkgs.tesseract.override {
-    enableLanguages = [
-      "eng"
-      "por"
-    ];
+  # with the configured languages only, not every one nixpkgs carries.
+  ocr = pkgs.tesseract.override { enableLanguages = cfg.ocr.languages; };
+  chosen = import ./options/resolve.nix { inherit cfg lib pkgs; };
+  inherit (chosen) appOn;
+  desktop = import ./desktop.nix {
+    inherit
+      cfg
+      lib
+      pkgs
+      appOn
+      islaOpen
+      islaFiles
+      viewerTypes
+      ;
   };
 in
 {
@@ -270,6 +279,7 @@ in
   imports = [
     ./clipboard.nix
     ./drive.nix
+    ./options
     (lib.modules.importApply ./lock { inherit self shell; })
   ];
 
@@ -408,137 +418,7 @@ in
     ++ lib.optional (!hasGnome) pkgs.gnome-control-center;
 
     xdg = {
-      # The island's Spotify, Slack, WhatsApp, Discord, Telegram and YouTube Music for the
-      # rest of the desktop: other launchers list them, and their links open in the
-      # island (isla-open). The island's own launcher skips isla-* entries,
-      # it lists these apps already. isla-viewer (hidden) opens pictures and
-      # videos in Isla Viewer, from Isla Files and any app's xdg-open.
-      desktopEntries = {
-        isla-spotify = {
-          name = "Spotify";
-          genericName = "Music Player";
-          exec = "${lib.getExe islaOpen} spotify %u";
-          icon = "spotify";
-          categories = [
-            "Audio"
-            "Music"
-            "Player"
-            "AudioVideo"
-          ];
-          mimeType = [ "x-scheme-handler/spotify" ];
-        };
-        isla-ytmusic = {
-          name = "YouTube Music";
-          genericName = "Music Player";
-          exec = "${lib.getExe islaOpen} ytmusic %u";
-          icon = "youtube-music";
-          categories = [
-            "Audio"
-            "Music"
-            "Player"
-            "AudioVideo"
-          ];
-        };
-        isla-slack = {
-          name = "Slack";
-          genericName = "Team Chat";
-          exec = "${lib.getExe islaOpen} slack %u";
-          icon = "slack";
-          categories = [
-            "Network"
-            "InstantMessaging"
-          ];
-          mimeType = [ "x-scheme-handler/slack" ];
-        };
-        isla-whatsapp = {
-          name = "WhatsApp";
-          genericName = "Messenger";
-          exec = "${lib.getExe islaOpen} whatsapp %u";
-          icon = "whatsapp";
-          categories = [
-            "Network"
-            "InstantMessaging"
-          ];
-          mimeType = [ "x-scheme-handler/whatsapp" ];
-        };
-        isla-discord = {
-          name = "Discord";
-          genericName = "Chat";
-          exec = "${lib.getExe islaOpen} discord %u";
-          icon = "discord";
-          categories = [
-            "Network"
-            "InstantMessaging"
-          ];
-          mimeType = [ "x-scheme-handler/discord" ];
-        };
-        isla-telegram = {
-          name = "Telegram";
-          genericName = "Messenger";
-          exec = "${lib.getExe islaOpen} telegram %u";
-          icon = "telegram";
-          categories = [
-            "Network"
-            "InstantMessaging"
-          ];
-          mimeType = [ "x-scheme-handler/tg" ];
-        };
-        # The default web browser (modules.isla.browser), but for the links above.
-        isla-browser = {
-          name = "${cfg.browser.name} (Isla links)";
-          exec = "${lib.getExe islaOpen} browser %U";
-          icon = cfg.browser.icon;
-          noDisplay = true;
-          mimeType = [
-            "x-scheme-handler/http"
-            "x-scheme-handler/https"
-          ];
-        };
-        isla-viewer = {
-          name = "Isla Viewer";
-          exec = "${lib.getExe islaOpen} viewer %f";
-          icon = "image-x-generic";
-          noDisplay = true;
-          mimeType = viewerTypes;
-        };
-      };
-
-      # Ahead of the apps the island replaces, and of Chrome for web links,
-      # which isla-browser falls back to. Folders (xdg-open, Chrome's
-      # Downloads) open in Isla Files, whose entry comes with its package
-      # (xdg.portal below). Pictures and videos open in Isla Viewer, before
-      # a host's own default for the same type (mkBefore and lists, as for
-      # http, so the two merge instead of clashing).
-      mimeApps.defaultApplications = {
-        "x-scheme-handler/spotify" = "isla-spotify.desktop";
-        "x-scheme-handler/slack" = "isla-slack.desktop";
-        "x-scheme-handler/whatsapp" = "isla-whatsapp.desktop";
-        "x-scheme-handler/discord" = "isla-discord.desktop";
-        "x-scheme-handler/tg" = "isla-telegram.desktop";
-        "x-scheme-handler/http" = lib.mkBefore [ "isla-browser.desktop" ];
-        "x-scheme-handler/https" = lib.mkBefore [ "isla-browser.desktop" ];
-        "inode/directory" = "isla-files.desktop";
-        "x-directory/normal" = "isla-files.desktop";
-      }
-      // lib.genAttrs viewerTypes (_: lib.mkBefore [ "isla-viewer.desktop" ]);
-
-      # Isla Files is the file manager and every app's file dialog. Its core
-      # owns org.freedesktop.FileManager1 ("Show in folder") and the portal
-      # FileChooser backend `isla` while the island runs; the package's D-Bus
-      # activation files wake the island when either is called first. The
-      # rest of the portal interfaces stay with Hyprland's and GTK's.
-      # x-d-p reads portals and this file at start: changes need a relogin
-      # (or `systemctl --user restart xdg-desktop-portal`).
-      portal = {
-        extraPortals = [ islaFiles ];
-        config.hyprland = {
-          default = [
-            "hyprland"
-            "gtk"
-          ];
-          "org.freedesktop.impl.portal.FileChooser" = [ "isla" ];
-        };
-      };
+      inherit (desktop) desktopEntries mimeApps portal;
 
       # Screen sharing (ScreenCast) goes to Hyprland's portal, which asks
       # through isla-share-picker. xdph reads this at start: after a change,
@@ -628,9 +508,6 @@ in
             pkgs.hyprsunset
             pkgs.util-linux
             pkgs.ddcutil
-            islaFiles
-            islaCalendar
-            islaMail
             islaSystem
             islaPlugin
             islaPackages.isla-launch
@@ -651,6 +528,9 @@ in
             # Terminal apps from the launcher (isla-launch).
             pkgs.xdg-terminal-exec
           ]
+          ++ lib.optional (appOn "files") islaFiles
+          ++ lib.optional (appOn "calendar") islaCalendar
+          ++ lib.optional (appOn "mail") islaMail
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen
             pkgs.dconf
@@ -679,6 +559,8 @@ in
       "ISLA_WALLPAPER_PLAYER=${lib.getExe islaWallpaperPlayer}"
       "ISLA_BWRAP=${lib.getExe pkgs.bubblewrap}"
     ]
+    ++ lib.optional (chosen.file != null) "ISLA_NIX_CONFIG=${chosen.file}"
+    ++ [ "ISLA_OCR_LANGS=${lib.concatStringsSep "+" cfg.ocr.languages}" ]
     ++ lib.optional cfg.palette.enable "ISLA_PALETTE_WRITER=1"
     ++ lib.optional cfg.wallpaper.enable "ISLA_WALLPAPER=1"
     ++ lib.optional cfg.bluetooth.defaultAgent "ISLA_BT_DEFAULT_AGENT=1"
@@ -725,7 +607,7 @@ in
     # `spotifyd authenticate --cache-path ~/.cache/spotifyd` (browser OAuth;
     # credentials stay in the cache dir, never here).
     services.spotifyd = {
-      enable = true;
+      enable = appOn "spotify";
       settings.global = {
         device_name = "Isla";
         device_type = "computer";
@@ -747,27 +629,10 @@ in
     };
 
     # The island's binds and window rules, after the host's own config so
-    # its unbinds override host binds in the default submap.
-    # With the palette writer, Super+Shift+T is Isla's light and dark toggle;
-    # with the wallpaper, Super+Shift+W its page.
+    # its unbinds override host binds in the default submap. The palette
+    # writer adds its light and dark key, the wallpaper its page's.
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter (
-      builtins.readFile ./hyprland.lua
-      + lib.optionalString cfg.palette.enable ''
-        do
-          local mainMod = "SUPER"
-          -- Light and dark through Isla's palette writer (isla-theme IPC).
-          hl.unbind(mainMod .. " + SHIFT + T")
-          hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c isla ipc call isla-theme toggle"))
-        end
-      ''
-      + lib.optionalString cfg.wallpaper.enable ''
-        do
-          local mainMod = "SUPER"
-          -- The Wallpaper page.
-          hl.unbind(mainMod .. " + SHIFT + W")
-          hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c isla ipc call isla-wallpaper open"))
-        end
-      ''
+      chosen.prelude + builtins.readFile ./hyprland.lua
     );
   };
 }

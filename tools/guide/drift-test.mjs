@@ -22,7 +22,7 @@ function fails(overrides, pattern, what) {
 assert.deepEqual(check(root), [], "the shell as it is has no drift");
 
 const bound = binds(read).map(b => b.combo);
-assert.ok(bound.includes("SUPER SHIFT, D") && bound.includes(", Print") && bound.includes("SUPER, L"), "binds from hyprland.lua and the lock module are read");
+assert.ok(bound.includes("SUPER SHIFT, D") && bound.includes(", Print") && bound.includes("SUPER, L"), "binds from the table of hyprland.lua are read");
 assert.equal(combo("$mainMod SHIFT", " comma"), "SUPER SHIFT, comma");
 assert.equal(combo("SHIFT ALT", "R"), "ALT SHIFT, R");
 

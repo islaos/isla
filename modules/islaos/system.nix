@@ -8,14 +8,6 @@
 }:
 let
   user = config.islaos.user;
-  inherit (config.services.xserver) xkb;
-  # The keyboard layout and variant the installer picked, for Hyprland as well as the
-  # console (services.xserver.xkb is only the setting, no X server runs).
-  hyprlandConfig =
-    builtins.replaceStrings
-      [ ''kb_layout = "us", kb_variant = ""'' ]
-      [ ''kb_layout = "${xkb.layout}", kb_variant = "${xkb.variant}"'' ]
-      (builtins.readFile ./hyprland.lua);
 in
 {
   imports = [
@@ -23,6 +15,7 @@ in
     self.nixosModules.default
     (import ../greeter { inherit self; })
     ./audio
+    ../options/islaos-keybinds.nix
   ];
 
   options.islaos.user = lib.mkOption {
@@ -131,7 +124,6 @@ in
           # The system's Hyprland (programs.hyprland) is the one that runs.
           package = null;
           portalPackage = null;
-          extraConfig = hyprlandConfig;
         };
       };
     };

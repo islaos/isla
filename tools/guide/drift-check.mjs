@@ -2,9 +2,8 @@
 //
 // Usage: node tools/guide/drift-check.mjs [ROOT] (the flake check
 // features-guide runs it, and drift-test.mjs plants each kind of drift).
-// It reads the files as text: the binds of modules/hyprland.lua and the
-// `''` blocks of modules/home.nix and modules/lock/default.nix, and every
-// IpcHandler under shell/ (dev targets aside).
+// It reads the files as text: the bind table of modules/hyprland.lua and
+// every IpcHandler under shell/ (dev targets aside).
 import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";

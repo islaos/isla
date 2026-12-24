@@ -52,11 +52,11 @@
     "shell/apps/settings/pages/location/CityField.qml": 17,
     "shell/apps/settings/pages/mail/RuleField.qml": 12,
     "shell/apps/settings/parts/SettingsField.qml": 29,
-    "shell/control/display/InfoRow.qml": 25,
+    "shell/control/display/InfoRow.qml": 16,
     "shell/control/display/scale/ResolutionRow.qml": 22,
     "shell/control/parts/CardToast.qml": 36,
     "shell/control/parts/RoundButton.qml": 17,
-    "shell/control/parts/SwitchRow.qml": 27,
+    "shell/control/parts/SwitchRow.qml": 18,
     "shell/control/sound/more/CardRow.qml": 22,
     "shell/glances/nixos/SwitchProgress.qml": 12,
     "shell/glances/nixos/card/IdleGroup.qml": 12,
@@ -86,7 +86,7 @@
     "tools/perf/theme-switch.sh": 18
   },
   "file-size": {
-    "modules/islaos/system.nix": 114,
+    "modules/islaos/system.nix": 108,
     "packages/isla-calendar/src/fake/reads.rs": 102,
     "packages/isla-calendar/src/fake/series.rs": 106,
     "packages/isla-calendar/src/fake/state.rs": 103,

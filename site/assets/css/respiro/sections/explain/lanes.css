@@ -1,0 +1,69 @@
+/* Frame lanes: a black island with one tenth of a second of motion at each rate, every frame marked. */
+.lanes {
+  --dot: 36px;
+  margin: 0;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--pill);
+  color: #fff;
+  display: grid;
+  gap: 32px;
+  overflow: hidden;
+}
+:root[data-theme='dark'] .lanes {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.lane {
+  --ink: #c9ced6;
+  display: grid;
+  gap: 12px;
+}
+.lane.fast {
+  --ink: var(--lagoon);
+}
+.lane-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.lane-h b {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 600;
+  font-stretch: 84%;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.lane-run {
+  position: relative;
+  height: var(--dot);
+  margin-inline-end: var(--dot);
+}
+.lane-run i,
+.lane-run b::after {
+  position: absolute;
+  top: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+}
+.lane-run i {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  opacity: 0.45;
+}
+/* The moving dot rides a box as wide as the run, so it moves by transform alone. */
+.lane-run b {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+}
+.lane-run b::after {
+  content: '';
+  left: 0;
+  background: var(--ink);
+}
+.lanes:not(.live) .lane-run b {
+  display: none;
+}

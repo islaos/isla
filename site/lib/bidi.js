@@ -6,7 +6,7 @@ const LRI = '\u2066';
 const PDI = '\u2069';
 const KEEP = /(<code>.*?<\/code>|<kbd>.*?<\/kbd>|<[^>]+>|&#?\w+;|\{\w+\})/;
 // A word ends on a letter, digit, % or +, so a sentence's full stop is never part of the run.
-const WORD = String.raw`[~$+./]?[A-Za-z0-9](?:[A-Za-z0-9._\-/:@%~'+]*[A-Za-z0-9%+])?`;
+const WORD = String.raw`[~$+./]?[A-Za-z0-9](?:[A-Za-z0-9._,\-/:@%~'+]*[A-Za-z0-9%+])?`;
 const RUN = new RegExp(String.raw`${WORD}(?: (?:[+&/|=] )?${WORD})*`, 'g');
 
 const isolate = (text) =>

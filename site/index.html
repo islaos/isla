@@ -13,6 +13,9 @@
     <script src="/assets/js/respiro/page.js" defer></script>
     <script src="/assets/js/respiro/sections/pills.js" defer></script>
     <script src="/assets/js/respiro/sections/plot.js" defer></script>
+    <script src="/assets/js/respiro/sections/apps.js" defer></script>
+    <script src="/assets/js/respiro/sections/lanes.js" defer></script>
+    <script src="/assets/js/respiro/sections/configure.js" defer></script>
     <script src="/assets/js/respiro/sections.js" defer></script>
     <script src="/assets/js/respiro/try.js" defer></script>
   </head>
@@ -138,30 +141,11 @@
         </div>
       </section>
 
-      <section class="sec numbers" aria-labelledby="h-nums" data-pill="restmusic">
-        <div class="wrap">
-          <div class="sec-head"><h2 id="h-nums" class="disp d-l">{{nums.title}}</h2></div>
-          <div class="nums">
-            <article class="fig">
-              <div class="big num">240<small>Hz</small></div>
-              <h3>{{nums.speedTitle}}</h3>
-              <p>{{nums.speedText}}</p>
-              <svg class="plot" id="plot" viewBox="0 0 520 180" role="img" aria-label="{{nums.plotLabel}}"></svg>
-              <div class="legend"><span><i></i>{{nums.open}}</span><span class="cl"><i></i>{{nums.close}}</span></div>
-            </article>
-            <article class="fig">
-              <!-- Instrument Sans has no fraction glyphs, so the half is set from plain digits. -->
-              <div class="big num"><span class="sr">{{nums.underHalf}}</span><span class="half" aria-hidden="true"><span class="lt">&lt;</span><span class="n">1</span><span class="s">/</span><span class="d">2</span></span></div>
-              <h3>{{nums.memTitle}}</h3>
-              <p>{{nums.memText}}</p>
-              <div class="mem" id="mem">
-                <div class="mem-row"><div class="lb"><span>{{nums.inPill}}</span><b class="num">{{nums.memIsla}}</b></div><div class="track"><i style="--w: 0.443"></i></div></div>
-                <div class="mem-row them"><div class="lb"><span>{{nums.theirs}}</span><b class="num">{{nums.memTheirs}}</b></div><div class="track"><i style="--w: 1"></i></div></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
+{{>apps}}
+
+{{>engine}}
+
+{{>configure}}
 
       <section class="sec install" id="install" aria-labelledby="h-install" data-pill="switch">
         <div class="wrap">

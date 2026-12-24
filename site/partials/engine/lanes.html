@@ -1,0 +1,14 @@
+          <figure class="lanes" id="lanes">
+            <div class="lane" data-fps="60" style="--n: 6">
+              <p class="lane-h"><b class="num">60</b><span>{{lanes.stock}}</span></p>
+              <div class="lane-run" dir="ltr" aria-hidden="true"></div>
+            </div>
+            <div class="lane fast" data-fps="240" style="--n: 24">
+              <p class="lane-h"><b class="num">240</b><span>{{lanes.isla}}</span></p>
+              <div class="lane-run" dir="ltr" aria-hidden="true"></div>
+            </div>
+            <figcaption>
+              <span>{{lanes.caption}}</span>
+              <button type="button" class="lane-pause" id="lane-pause" aria-pressed="false" hidden>{{lanes.pause}}</button>
+            </figcaption>
+          </figure>

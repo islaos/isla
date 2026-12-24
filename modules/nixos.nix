@@ -1,4 +1,4 @@
-# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, the lock screen's PAM service, the screen recorder's capture, and Focus (modules/focus).
+# Isla's system half: the Chrome policy behind the island's app links, i2c access for monitor brightness over DDC/CI, the lock screen's PAM service, the screen recorder's capture, the binary cache, and Focus (modules/focus).
 {
   config,
   lib,
@@ -12,6 +12,12 @@ in
 
   options.modules.isla = {
     enable = lib.mkEnableOption "the system side of Isla (Chrome link policy)";
+    # The patched Qt is a Chromium build, hours long: the cache has it built.
+    cache.enable =
+      lib.mkEnableOption "Isla's binary cache (cache.islaos.org), so Nix fetches the patched Qt instead of compiling it"
+      // {
+        default = true;
+      };
     # The Display page's brightness sliders and the brightness keys run
     # ddcutil, which needs the i2c devices: the kernel module and the
     # group that may open them.
@@ -77,6 +83,12 @@ in
           DefaultBrowserSettingEnabled = false;
         };
       }
+      (lib.mkIf cfg.cache.enable {
+        nix.settings = {
+          extra-substituters = [ "https://cache.islaos.org" ];
+          extra-trusted-public-keys = [ "isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=" ];
+        };
+      })
       (lib.mkIf cfg.ddc.enable {
         hardware.i2c.enable = true;
         users.users = lib.genAttrs cfg.ddc.users (_: {

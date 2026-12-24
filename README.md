@@ -62,7 +62,7 @@ and keep a backup of your files. To build the image yourself, see
   modules.isla.enable = true;
 }
 
-# configuration.nix (optional: brightness over DDC/CI)
+# configuration.nix (Isla's binary cache, the lock screen's password check)
 { inputs, ... }:
 {
   imports = [ inputs.isla.nixosModules.default ];
@@ -70,9 +70,15 @@ and keep a backup of your files. To build the image yourself, see
 }
 ```
 
-The patched Qt stack is pinned on its own nixpkgs (see
-[`docs/qt.md`](docs/qt.md)); without a binary cache, the first build
-compiles QtWebEngine, which takes hours.
+Isla's patched Qt comes built from `cache.islaos.org`, which the NixOS module
+adds to your system. Your first switch does not have it yet, so pass it once,
+or Nix compiles QtWebEngine for hours (see [`docs/qt.md`](docs/qt.md)):
+
+```bash
+sudo nixos-rebuild switch --flake .#HOST \
+  --option extra-substituters https://cache.islaos.org \
+  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=
+```
 
 An Arch Linux package recipe lives in [`distro/arch/`](distro/arch).
 

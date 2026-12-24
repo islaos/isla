@@ -50,8 +50,8 @@ nix run .#isla-sandbox -- start ./shell
 ```
 
 The Qt stack is patched (QtWebEngine and Qt Quick, see [`docs/qt.md`](../docs/qt.md)).
-Without the maintainer's binary cache, building it means compiling Chromium,
-which takes hours: check `nix build --dry-run` before building anything that
+It comes built from `https://cache.islaos.org`; without that substituter and its
+key, Nix compiles Chromium, which takes hours: check `nix build --dry-run` before building anything that
 lists `qtwebengine`.
 
 ## Quality gates

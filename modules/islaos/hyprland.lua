@@ -5,7 +5,7 @@ do
   hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
   hl.config({
-    input = { kb_layout = "us", follow_mouse = 2, touchpad = { natural_scroll = true } },
+    input = { kb_layout = "us", kb_variant = "", follow_mouse = 2, touchpad = { natural_scroll = true } },
     cursor = { no_warps = true },
     general = {
       gaps_in = 5,

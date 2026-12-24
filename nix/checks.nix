@@ -69,6 +69,15 @@ system: pkgs: {
         python3 -B -m unittest discover -s tests -t . >$out 2>&1 || { cat $out; exit 1; }
         cat $out
       '';
+  # The islaOS installer's answers, as the job writes them into local.nix.
+  installer-tests =
+    pkgs.runCommand "islaos-installer-tests" { nativeBuildInputs = [ pkgs.python3 ]; }
+      ''
+        cp -r ${../modules/islaos/calamares} calamares
+        cd calamares
+        python3 -B -m unittest discover -s tests >$out 2>&1 || { cat $out; exit 1; }
+        cat $out
+      '';
   # tools/ui's PNG codec and image diff (the UI checks' own tests).
   ui-tools = pkgs.runCommand "isla-ui-tools-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; } ''
     cp -r ${../tools/ui} ui

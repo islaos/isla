@@ -86,7 +86,7 @@
     "tools/perf/theme-switch.sh": 18
   },
   "file-size": {
-    "modules/islaos/system.nix": 117,
+    "modules/islaos/system.nix": 114,
     "packages/isla-calendar/src/fake/reads.rs": 102,
     "packages/isla-calendar/src/fake/series.rs": 106,
     "packages/isla-calendar/src/fake/state.rs": 103,

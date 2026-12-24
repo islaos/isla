@@ -76,7 +76,7 @@ manual, swap and LUKS. Nothing is partitioned by islaOS code.
 The `islaos` job is the Calamares twin of `install.sh`: it copies Isla's flake
 to `<root>/etc/islaos/flake`, writes `/etc/nixos/flake.nix` (the same file
 `install.sh` writes, with `hardware-configuration.nix` added) and `local.nix`
-(host name, `islaos.user`, time zone, locale, keyboard), runs
+(host name, `islaos.user` and the full name, time zone, locale, keyboard), runs
 `nixos-generate-config` for the hardware and filesystems (by UUID, with any
 LUKS and btrfs settings), locks the flake and runs `nixos-install --flake`.
 `installed.nix` declares its labelled filesystems with `mkDefault`, so the

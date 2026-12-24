@@ -20,6 +20,7 @@ FLAKE_NIX = """{
 LOCAL_NIX = """{{
   networking.hostName = "{host}";
   islaos.user = "{user}";
+  users.users."{user}".description = "{name}";
   time.timeZone = "{tz}";
   i18n.defaultLocale = "{locale}";
   services.xserver.xkb.layout = "{layout}";
@@ -32,13 +33,20 @@ def choose(value, pattern, default):
     return value if isinstance(value, str) and re.fullmatch(pattern, value) else default
 
 
+def full_name(value):
+    """The name typed in the installer, safe inside a Nix string and in /etc/passwd."""
+    name = "".join(c for c in value if c.isprintable() and c not in ':,') if isinstance(value, str) else ""
+    return re.sub(r'(["\\]|\$(?={))', r"\\\1", name.strip())
+
+
 def machine_choices(gs):
-    """Host, user, time zone, language and keyboard, validated like install.sh."""
+    """Host, user and full name, time zone, language and keyboard, validated like install.sh."""
     zone = "{}/{}".format(gs.value("locationRegion") or "", gs.value("locationZone") or "")
     lang = (gs.value("localeConf") or {}).get("LANG", "")
     return {
         "host": choose(gs.value("hostname"), r"[A-Za-z0-9][A-Za-z0-9-]{0,62}", "islaos"),
         "user": choose(gs.value("username"), r"[a-z][a-z0-9_-]*", "isla"),
+        "name": full_name(gs.value("fullname")),
         "tz": choose(zone, r"[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*", "UTC"),
         "locale": choose(lang.split("/")[0], r"[a-z]{2,3}_[A-Z]{2}\.UTF-8", "en_US.UTF-8"),
         "layout": choose(gs.value("keyboardLayout"), r"[a-z]{2,8}", "us"),

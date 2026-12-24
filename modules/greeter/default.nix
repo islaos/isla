@@ -57,6 +57,7 @@ let
       ISLA_GREETER_HYPR_CONFIG = "${./hyprland.lua}";
       ISLA_GREETER_RUN = lib.getExe run;
       ISLA_GREETER_KB = config.services.xserver.xkb.layout;
+      ISLA_GREETER_KB_VARIANT = config.services.xserver.xkb.variant;
       ISLA_GREETER_CACHE = cache;
       # The plain arrow, not Hyprland's own cursor.
       XCURSOR_THEME = "Adwaita";

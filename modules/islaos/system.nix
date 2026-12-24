@@ -8,12 +8,13 @@
 }:
 let
   user = config.islaos.user;
-  # The keyboard layout the installer picked, for Hyprland as well as the
+  inherit (config.services.xserver) xkb;
+  # The keyboard layout and variant the installer picked, for Hyprland as well as the
   # console (services.xserver.xkb is only the setting, no X server runs).
   hyprlandConfig =
     builtins.replaceStrings
-      [ ''kb_layout = "us"'' ]
-      [ ''kb_layout = "${config.services.xserver.xkb.layout}"'' ]
+      [ ''kb_layout = "us", kb_variant = ""'' ]
+      [ ''kb_layout = "${xkb.layout}", kb_variant = "${xkb.variant}"'' ]
       (builtins.readFile ./hyprland.lua);
 in
 {
@@ -21,6 +22,7 @@ in
     home-manager.nixosModules.home-manager
     self.nixosModules.default
     (import ../greeter { inherit self; })
+    ./audio
   ];
 
   options.islaos.user = lib.mkOption {
@@ -64,11 +66,6 @@ in
           inherit user;
           command = "${config.programs.hyprland.package}/bin/start-hyprland";
         };
-      };
-      pipewire = {
-        enable = true;
-        alsa.enable = true;
-        pulse.enable = true;
       };
       upower.enable = true;
       power-profiles-daemon.enable = true;
@@ -118,9 +115,8 @@ in
       useUserPackages = true;
       sharedModules = [ self.homeManagerModules.default ];
       users.${user} = {
+        imports = [ ./home ];
         home.stateVersion = lib.mkDefault config.system.stateVersion;
-        # A first wallpaper in Isla's folder, so a new session is not black.
-        home.file."Pictures/wallpapers/islaos.png".source = ../greeter/backdrop.png;
         modules.isla = {
           enable = true;
           browser = {

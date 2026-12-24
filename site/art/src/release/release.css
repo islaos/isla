@@ -1,0 +1,49 @@
+/* Release artworks: the painted horizon, the pill hanging over its own
+   reflection, and the release named on that same axis. */
+.release {
+  background: #eff0f4;
+  color: var(--abyss);
+}
+/* The kit's album art, filled with the brand's black island. */
+.release .cov {
+  background: url('../../../assets/img/respiro/aerial-light-isle-800.webp') 50% 47% / auto 190%;
+  font-size: 0 !important;
+}
+/* Cover crop around the painting's centre, where the reflection runs. */
+.release .sea {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 900px;
+  transform: translateX(-50%);
+}
+.release .name,
+.release .line {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+}
+.release .name img {
+  display: block;
+  height: 100%;
+}
+/* --cap is the wordmark's 74 unit cap height; its box adds 2 units of
+   overshoot above and below. */
+.release .name {
+  height: calc(var(--cap) * 78 / 74);
+}
+.release .ver {
+  margin: 0;
+  font-family: var(--heros);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #17497b;
+}
+.release .line {
+  left: 0;
+  right: 0;
+  text-align: center;
+  line-height: 1;
+  color: rgba(3, 16, 32, 0.82);
+}

@@ -74,6 +74,9 @@ QLineEdit#LE_TestKeyboard { min-width: 240px; }
 LocalePage QPushButton { background: transparent; color: {{inkDim}}; border: 1px solid {{line}}; }
 LocalePage QPushButton:hover { background-color: {{hoverFill}}; color: {{ink}}; }
 
+/* Partitions: the passphrase row is 30px high and cuts a taller field. */
+EncryptWidget QLineEdit { min-height: 24px; border-radius: 14px; }
+
 /* Users: roomier rows, wider fields. */
 UsersPage QLineEdit { min-width: 320px; margin-bottom: 8px; }
 UsersPage QLabel { padding: 4px 0 0 13px; color: {{inkDim}}; }

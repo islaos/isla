@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Hyprland
 
 // The first link of Windows' chain (Windows): matching mirrors
-// hypr-focus-or-launch, a window's class (its Wayland app id) compared
+// isla-launch, a window's class (its Wayland app id) compared
 // case-insensitively with the names, the desktop entries they resolve to,
 // and those entries' StartupWMClass.
 Singleton {

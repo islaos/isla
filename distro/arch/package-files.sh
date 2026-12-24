@@ -18,6 +18,7 @@ script "$mods/clip-store.sh" "$pkg/usr/lib/isla/isla-clip-store"
 script "$mods/lock/isla-lock.sh" "$pkg/usr/bin/isla-lock"
 script "$mods/lock/lock-bake.sh" "$pkg/usr/bin/isla-lock-bake"
 script "$mods/share-picker.sh" "$pkg/usr/bin/isla-share-picker"
+script "$src/packages/isla-launch/launch.sh" "$pkg/usr/bin/isla-launch"
 install -m755 "$mods/shot-fallback.sh" "$pkg/usr/bin/isla-shot-fallback"
 
 install -Dm644 "$arch"/units/* -t "$pkg/usr/lib/systemd/user/"

@@ -614,7 +614,10 @@ in
     # ISLA_CHROME_MAJOR is the installed Chrome's major version, which the
     # Slack view reports: Slack warns that QtWebEngine's older Chromium will
     # stop being supported. The web views spell check with the dictionaries
-    # under QTWEBENGINE_DICTIONARIES_PATH.
+    # under QTWEBENGINE_DICTIONARIES_PATH. The apps the launcher starts
+    # inherit this PATH, so it ends as a login's does: the setuid wrappers
+    # (sudo, pkexec) before the system profile's plain copies, and the
+    # user's own bin folders.
     systemd.user.services.quickshell.Service.Environment = [
       "PATH=${
         lib.makeBinPath (
@@ -630,6 +633,7 @@ in
             islaMail
             islaSystem
             islaPlugin
+            islaPackages.isla-launch
             pkgs.cliphist
             pkgs.wl-clipboard
             pkgs.libqalculate
@@ -644,13 +648,15 @@ in
             pkgs.jq
             pkgs.iproute2
             pkgs.xdg-utils
+            # Terminal apps from the launcher (isla-launch).
+            pkgs.xdg-terminal-exec
           ]
           ++ lib.optionals cfg.palette.enable [
             pkgs.matugen
             pkgs.dconf
           ]
         )
-      }:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
+      }:/run/wrappers/bin:${config.home.homeDirectory}/.local/bin:${config.home.homeDirectory}/.nix-profile/bin:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
       "ISLA_CHROME_MAJOR=${lib.versions.major pkgs.google-chrome.version}"
       # The screenshot keys' fallback, which Capture.start disarms.
       "ISLA_SHOT_FALLBACK=${lib.getExe shotFallback}"

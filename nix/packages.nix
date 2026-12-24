@@ -18,6 +18,8 @@ in
   isla-mail = pkgs.callPackage ../packages/isla-mail { };
   # Plugins: the CLI and the guard their helpers run under, docs/plugins.
   isla-plugin = pkgs.callPackage ../packages/isla-plugin { };
+  # How the island opens an app: its open window, or a new one.
+  isla-launch = pkgs.callPackage ../packages/isla-launch { };
   # The BlueZ pairing agent and the System glance's sampler, for
   # shell/services/core/IslaSystem.qml.
   isla-system = pkgs.callPackage ../packages/isla-system { };

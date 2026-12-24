@@ -10,7 +10,7 @@ import "windows"
 // Finding and raising an app's window by name, for things that know an app
 // only by a loose name: tray items, notifications, media players.
 //
-// Matching mirrors hypr-focus-or-launch: a window's class (its Wayland app
+// Matching mirrors isla-launch: a window's class (its Wayland app
 // id) compared case-insensitively with the names, the desktop entries they
 // resolve to, and those entries' StartupWMClass.
 WindowMatch {

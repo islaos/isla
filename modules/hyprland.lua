@@ -139,7 +139,9 @@ do
 
   -- Launcher in the island (Super tap = open or close, two quick taps = Home's
   -- panel, Super+key = normal shortcut; the timing lives in Isla, superTap).
-  hl.bind("Super_L", hl.dsp.exec_cmd("qs -c isla ipc call isla superTap"), { release = true })
+  -- Super is still held when its own release is matched: Hyprland 0.56 wants it
+  -- in the bind and 0.57 does not, so the bind ignores modifiers.
+  hl.bind("Super_L", hl.dsp.exec_cmd("qs -c isla ipc call isla superTap"), { release = true, ignore_mods = true })
 
   -- Clipboard history in the launcher, like Windows' Super+V: Enter pastes
   -- into the window that had focus. Takes Super+V from the host, whose

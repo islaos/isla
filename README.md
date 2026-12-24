@@ -41,11 +41,11 @@ one installable system.
 
 ### islaOS (ISO)
 
-The project is at 0.9.0, not yet 1.0. There is no ISO to download yet: a new
-one comes later, with no date set. It will be published on
-[GitHub Releases](https://github.com/islaos/isla/releases). Until then, build
-it from a checkout (`nix build .#islaos-iso`, see
-[`docs/islaos/islaos.md`](docs/islaos/islaos.md)).
+A live and install image for x86_64 machines that start with UEFI. Download it
+from [GitHub Releases](https://github.com/islaos/isla/releases); `INSTALL.txt`
+there has the steps. The project is at 0.9.0, not yet 1.0: expect rough edges
+and keep a backup of your files. To build the image yourself, see
+[`docs/islaos/islaos.md`](docs/islaos/islaos.md).
 
 ### Home Manager module (existing NixOS with Hyprland)
 

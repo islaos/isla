@@ -1,12 +1,11 @@
-/* The main features as cards, two across where there is room; the last one takes the row. */
+/* The main features as cards, packed down two columns where there is room, each as tall as its content. */
 .doc .cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  column-gap: 14px;
   margin-top: 24px;
 }
 .doc .card {
-  min-width: 0;
+  break-inside: avoid;
+  margin-bottom: 14px;
   padding: 20px;
   border-radius: 18px;
   background: var(--surf);
@@ -40,11 +39,35 @@
   border-radius: 999px;
   background: #fff;
 }
+/* The sprite has no magnifier: a ring and its handle. */
+.card .glyph-search {
+  position: relative;
+}
+.card .glyph-search::before,
+.card .glyph-search::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+}
+.card .glyph-search::before {
+  top: 9px;
+  left: 9px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: none;
+}
+.card .glyph-search::after {
+  top: 22px;
+  left: 20px;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
 @media (min-width: 900px) {
   .doc .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .doc .card:last-child {
-    grid-column: 1 / -1;
+    columns: 2;
   }
 }

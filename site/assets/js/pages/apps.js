@@ -8,6 +8,8 @@
     const apply = () => {
       const area = filter.querySelector(':checked').value;
       groups.forEach((g) => (g.hidden = area !== '' && g.dataset.area !== area));
+      // One area alone spreads its rows across the width.
+      filter.nextElementSibling.classList.toggle('one', area !== '');
     };
     filter.addEventListener('change', apply);
     filter.hidden = false;

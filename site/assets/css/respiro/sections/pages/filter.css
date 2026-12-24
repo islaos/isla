@@ -2,6 +2,16 @@
 .idx-filter {
   margin: 0 0 32px;
 }
+.idx.one {
+  columns: auto;
+}
+.idx.one ul {
+  columns: 3 260px;
+  column-gap: 32px;
+}
+.idx.one li {
+  break-inside: avoid;
+}
 .chips a[aria-current] {
   background: var(--pill);
   color: #fff;

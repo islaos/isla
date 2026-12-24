@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('./strings');
 const { isolate } = require('./bidi');
+const { codeBlocks } = require('./code');
 const { releases, coming } = require('./releases');
 const { featureIndex } = require('./features');
 
@@ -24,7 +25,7 @@ const PAGES = [
   { name: 'pages/apps', route: 'apps/', file: 'apps', extra: 'landing', headerClass: ' plain' },
   { name: 'pages/releases', route: 'releases/', file: 'releases', headerClass: ' plain' },
 ];
-const SHARED = ['ui.copy', 'ui.useLight', 'ui.useDark', 'try.fs'];
+const SHARED = ['ui.copy', 'try.fs'];
 const PRELOAD = (t) => `/assets/img/respiro/horizon-${t}-2400.webp 2400w, /assets/img/respiro/horizon-${t}-1200.webp 1200w`;
 
 const langs = JSON.parse(fs.readFileSync(path.join(site, 'i18n', 'langs.json'), 'utf8'));
@@ -85,8 +86,9 @@ const write = (file, text) => {
 };
 for (const l of langs) {
   for (const page of PAGES) {
+    const ctx = context(l, page);
     const tpl = fs.readFileSync(path.join(tplDir, `${page.name}.html`), 'utf8');
-    write(path.join(out, href(l, page), 'index.html'), fill(tpl, context(l, page)));
+    write(path.join(out, href(l, page), 'index.html'), codeBlocks(fill(tpl, ctx), ctx));
   }
 }
 

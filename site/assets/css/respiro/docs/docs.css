@@ -47,8 +47,8 @@
   color: var(--dim);
   text-decoration: none;
   transition:
-    color 0.3s var(--out-cubic),
-    background-color 0.3s var(--out-cubic);
+    color var(--t-ui) var(--ease-out),
+    background-color var(--t-ui) var(--ease-out);
 }
 .toc a[aria-current] {
   color: var(--text);

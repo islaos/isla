@@ -44,20 +44,6 @@
 .doc a:not(.btn) {
   color: var(--link);
 }
-.doc code {
-  font: 400 0.9em var(--mono);
-  color: var(--text);
-  background: var(--kbd);
-  padding: 2px 6px;
-  border-radius: 6px;
-  overflow-wrap: anywhere;
-}
-.doc .code code {
-  background: none;
-  padding: 0;
-  color: inherit;
-  overflow-wrap: normal;
-}
 .doc p kbd {
   margin-inline: 1px;
 }

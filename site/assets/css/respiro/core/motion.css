@@ -37,11 +37,8 @@ html[data-framebudget]:not([data-framebudget-effects~='blur']) .isl-c {
   .tagline .w {
     opacity: 1;
   }
-  .track i {
-    transition: none;
-  }
+  .track i,
   .theme svg {
-    transition: opacity 0.2s linear;
-    transform: none !important;
+    transition: none;
   }
 }

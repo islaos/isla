@@ -13,6 +13,9 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.conf-code .code pre > code {
+  width: auto;
+}
 .cfg-line {
   font: inherit;
   white-space: pre-wrap;
@@ -25,19 +28,19 @@
   margin-inline-start: -6px;
   border: 0;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--code-hl);
   cursor: pointer;
 }
 .cfg-line:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--lagoon) 26%, transparent);
 }
 .cfg-line[aria-pressed='false'] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px var(--line2);
 }
 .cfg-line[aria-pressed='false'],
 .cfg-line[aria-pressed='false'] span {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--code-c);
 }
 .conf-hint {
   margin-top: 12px;

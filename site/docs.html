@@ -3,10 +3,13 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
-    <script src="/assets/js/docs/tabs.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
     <script src="/assets/js/docs/toc.js" defer></script>
   </head>
   <body>
@@ -56,52 +59,39 @@
           <ol class="doc-steps">
             <li>{{inst.s1}}</li>
             <li>{{inst.s2}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-join">{{ui.copy}}</button></div>
-<pre id="c-join" dir="ltr"><code>cat islaos-X.Y.Z-x86_64.iso.part-* &gt; islaos-X.Y.Z-x86_64.iso</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-join">cat islaos-X.Y.Z-x86_64.iso.part-* &gt; islaos-X.Y.Z-x86_64.iso</pre></li>
             <li>{{inst.s3}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-sum">{{ui.copy}}</button></div>
-<pre id="c-sum" dir="ltr"><code>sha256sum -c SHA256SUMS</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-sum">sha256sum -c SHA256SUMS</pre></li>
             <li>{{inst.s4}}
-            <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-dd">{{ui.copy}}</button></div>
-<pre id="c-dd" dir="ltr"><code>sudo dd if=islaos-X.Y.Z-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
-            </div></li>
+            <pre data-code="sh" data-wrap id="c-dd">sudo dd if=islaos-X.Y.Z-x86_64.iso of=/dev/sdX bs=4M conv=fsync status=progress</pre></li>
             <li>{{inst.s5}}</li>
           </ol>
           <p>{{inst.live}}</p>
           <h3>{{inst.chooseH}}</h3>
-          <div class="tabs" data-tabs>
-            <div class="tablist" role="tablist" aria-label="{{inst.tabs}}" hidden>
-              <button role="tab" type="button" id="t-gui" aria-controls="p-gui" aria-selected="true">{{inst.tabGui}}</button>
-              <button role="tab" type="button" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">{{inst.tabCli}}</button>
+          <div class="tabs" data-tabs="install">
+            <div class="seg" data-seg role="tablist" aria-label="{{inst.tabs}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="graphical" id="t-gui" aria-controls="p-gui" aria-selected="true">{{inst.tabGui}}</button>
+              <button role="tab" type="button" data-quiet data-tab="terminal" id="t-cli" aria-controls="p-cli" aria-selected="false" tabindex="-1">{{inst.tabCli}}</button>
             </div>
-            <div role="tabpanel" id="p-gui" aria-labelledby="t-gui">
+            <div class="tab-panels">
+            <div role="tabpanel" tabindex="0" id="p-gui" aria-labelledby="t-gui">
               <h4 class="tab-h">{{inst.tabGui}}</h4>
               <p>{{inst.gui1}}</p>
               <p>{{inst.gui2}}</p>
               <p class="note">{{inst.gui3}}</p>
             </div>
-            <div role="tabpanel" id="p-cli" aria-labelledby="t-cli">
+            <div role="tabpanel" tabindex="0" id="p-cli" aria-labelledby="t-cli">
               <h4 class="tab-h">{{inst.tabCli}}</h4>
               <p>{{inst.cli1}}</p>
-              <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-cli">{{ui.copy}}</button></div>
-<pre id="c-cli" dir="ltr"><code>sudo islaos-install /dev/nvme0n1 --user alice --host mybox</code></pre>
-            </div>
+              <pre data-code="sh" data-wrap id="c-cli">sudo islaos-install /dev/nvme0n1 --user alice --host mybox</pre>
               <p>{{inst.cli2}}</p>
+            </div>
             </div>
           </div>
           <p>{{inst.net}}</p>
           <h3>{{inst.afterH}}</h3>
           <p>{{inst.after}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-rebuild">{{ui.copy}}</button></div>
-<pre id="c-rebuild" dir="ltr"><code>sudo nixos-rebuild switch --flake /etc/nixos#islaos</code></pre>
-            </div>
+          <pre data-code="sh" data-wrap id="c-rebuild">sudo nixos-rebuild switch --flake /etc/nixos#islaos</pre>
           <h3>{{inst.inclH}}</h3>
           <ul>
             <li>{{inst.i1}}</li>
@@ -119,17 +109,12 @@
           </ul>
           <p>{{inst.wall}}</p>
           <p>{{inst.vm}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-vm">{{ui.copy}}</button></div>
-<pre id="c-vm" dir="ltr"><code>nix run .#islaos-vm</code></pre>
-            </div>
+          <pre data-code="sh" data-wrap id="c-vm">nix run .#islaos-vm</pre>
         </section>
         <section id="flake" aria-labelledby="h-flake">
           <h2 id="h-flake">{{flake.h}}</h2>
           <p>{{flake.p1}}</p>
-          <div class="code">
-              <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#c-flake">{{ui.copy}}</button></div>
-<pre id="c-flake" dir="ltr"><code>inputs.isla.url = &quot;github:islaos/isla&quot;;
+          <pre data-code="nix" data-name="flake.nix" id="c-flake">inputs.isla.url = &quot;github:islaos/isla&quot;;
 
 home-manager.users.you = {
   imports = [ isla.homeManagerModules.default ];
@@ -139,23 +124,20 @@ home-manager.users.you = {
 
 # the system side, with Isla's binary cache
 imports = [ isla.nixosModules.default ];
-modules.isla.enable = true;</code></pre>
-            </div>
+modules.isla.enable = true;</pre>
           <p>{{flake.p2}}</p>
           <p>{{flake.cacheP}}</p>
-          <div class="code">
-              <div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#c-first">{{ui.copy}}</button></div>
-<pre id="c-first" dir="ltr"><code>sudo nixos-rebuild switch --flake .#HOST \
+          <pre data-code="sh" data-wrap id="c-first">sudo nixos-rebuild switch --flake .#HOST \
   --option extra-substituters https://cache.islaos.org \
-  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</code></pre>
-            </div>
+  --option extra-trusted-public-keys isla-cache-1:x8tKEMJ+tyYguvO1cp0aGk8xVKeakbuJvTBXegSnqz0=</pre>
           <h3>{{flake.optH}}</h3>
-          <div class="tabs" data-tabs>
-            <div class="tablist" role="tablist" aria-label="{{flake.tabs}}" hidden>
-              <button role="tab" type="button" id="t-hm" aria-controls="p-hm" aria-selected="true">Home Manager</button>
-              <button role="tab" type="button" id="t-nx" aria-controls="p-nx" aria-selected="false" tabindex="-1">NixOS</button>
+          <div class="tabs" data-tabs="options">
+            <div class="seg" data-seg role="tablist" aria-label="{{flake.tabs}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="home-manager" id="t-hm" aria-controls="p-hm" aria-selected="true">Home Manager</button>
+              <button role="tab" type="button" data-quiet data-tab="nixos" id="t-nx" aria-controls="p-nx" aria-selected="false" tabindex="-1">NixOS</button>
             </div>
-            <div role="tabpanel" id="p-hm" aria-labelledby="t-hm">
+            <div class="tab-panels">
+            <div role="tabpanel" tabindex="0" id="p-hm" aria-labelledby="t-hm">
               <h4 class="tab-h">Home Manager</h4>
               <p><code>isla.homeManagerModules.default</code></p>
               <div class="tbl"><table>
@@ -176,16 +158,13 @@ modules.isla.enable = true;</code></pre>
           </tbody>
         </table></div>
             </div>
-            <div role="tabpanel" id="p-nx" aria-labelledby="t-nx">
+            <div role="tabpanel" tabindex="0" id="p-nx" aria-labelledby="t-nx">
               <h4 class="tab-h">NixOS</h4>
               <p>{{flake.nixP}} <code>isla.nixosModules.default</code></p>
-              <div class="code">
-              <div class="code-top"><span>configuration.nix</span><button class="copy" type="button" data-copy="#c-nix">{{ui.copy}}</button></div>
-<pre id="c-nix" dir="ltr"><code>imports = [ isla.nixosModules.default ];
+              <pre data-code="nix" data-name="configuration.nix" id="c-nix">imports = [ isla.nixosModules.default ];
 modules.isla.enable = true;
 modules.isla.ddc.enable = true;
-modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
-            </div>
+modules.isla.ddc.users = [ &quot;you&quot; ];</pre>
               <div class="tbl"><table>
           <thead><tr><th scope="col">{{opt.hOption}}</th><th scope="col">{{opt.hDefault}}</th><th scope="col">{{opt.hWhat}}</th></tr></thead>
           <tbody>
@@ -197,6 +176,7 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
             <tr><td><code>modules.isla.recorder.enable</code></td><td><code>false</code></td><td>{{opt.rec}}</td></tr>
           </tbody>
         </table></div>
+            </div>
             </div>
           </div>
         </section>
@@ -350,33 +330,24 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
           <h3 id="options">{{cfg.ownH}}</h3>
           <p>{{cfg.own1}}</p>
           <p>{{cfg.hm}}</p>
-          <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-own">{{ui.copy}}</button></div>
-<pre id="c-own" dir="ltr"><code>modules.isla = {
+          <pre data-code="nix" data-name="home.nix" id="c-own">modules.isla = {
   apps.telegram.enable = false;        # slack whatsapp discord telegram spotify ytmusic files calendar mail
   keybinds = {
     slack = &quot;SUPER + SHIFT + A&quot;;       # a key, a list of keys, or null for none
     discord = null;
   };
   settings.uiScale = 1.1;              # any of Isla's settings
-};</code></pre>
-            </div>
+};</pre>
           <p>{{cfg.os}}</p>
-          <div class="code">
-              <div class="code-top"><span>/etc/nixos/local.nix</span><button class="copy" type="button" data-copy="#c-own-os">{{ui.copy}}</button></div>
-<pre id="c-own-os" dir="ltr"><code>home-manager.users.alice.modules.isla = {
+          <pre data-code="nix" data-name="/etc/nixos/local.nix" id="c-own-os">home-manager.users.alice.modules.isla = {
   apps.telegram.enable = false;
   keybinds.slack = &quot;SUPER + SHIFT + A&quot;;
   settings.uiScale = 1.1;
-};</code></pre>
-            </div>
+};</pre>
           <p>{{cfg.names}}</p>
           <h3 id="original">{{cfg.origH}}</h3>
           <p>{{cfg.orig}}</p>
-          <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-orig">{{ui.copy}}</button></div>
-<pre id="c-orig" dir="ltr"><code>modules.isla.apps.slack.restyle = false;   # slack whatsapp discord telegram ytmusic</code></pre>
-            </div>
+          <pre data-code="nix" data-name="home.nix" id="c-orig">modules.isla.apps.slack.restyle = false;   # slack whatsapp discord telegram ytmusic</pre>
           <h3>{{cfg.sysH}}</h3>
           <p>{{cfg.sys}}</p>
         </section>

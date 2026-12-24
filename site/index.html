@@ -3,9 +3,13 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
     <script src="/assets/js/respiro/views.js" defer></script>
     <script src="/assets/js/respiro/island/spring.js" defer></script>
     <script src="/assets/js/respiro/island.js" defer></script>
@@ -171,16 +175,13 @@
             <article class="path">
               <div class="path-h"><h3>{{install.hmTitle}}</h3><span class="tag live">{{install.hmTag}}</span></div>
               <p>{{install.hmText}}</p>
-              <div class="code">
-                <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#snippet">{{ui.copy}}</button></div>
-<pre id="snippet" dir="ltr"><code>inputs.isla.url = <span class="s">"github:islaos/isla"</span>;
+              <pre data-code="nix" data-name="flake.nix" id="snippet">inputs.isla.url = "github:islaos/isla";
 
 home-manager.users.you = {
-  <span class="k">imports</span> = [ isla.homeManagerModules.default ];
-  modules.isla.enable = <span class="k">true</span>;
-  modules.isla.iconStyle = <span class="s">"tile"</span>;
-};</code></pre>
-              </div>
+  imports = [ isla.homeManagerModules.default ];
+  modules.isla.enable = true;
+  modules.isla.iconStyle = "tile";
+};</pre>
               <ol class="steps">
                 <li>{{install.hm1}}</li>
                 <li>{{install.hm2}}</li>

@@ -21,19 +21,17 @@ function check(r) {
 const version = (s, r) => s.replaceAll('{version}', r.version);
 const list = (t, keys) => keys.map((k) => `<li>${text(t, k)}</li>`).join('\n');
 
-function code(t, id, command) {
-  return `<div class="code"><div class="code-top"><span>shell</span><button class="copy" type="button" data-copy="#${id}">${t['ui.copy']}</button></div>
-<pre id="${id}" dir="ltr"><code>${command}</code></pre></div>`;
-}
+// The code component (lib/code.js) builds the block.
+const code = (id, command) => `<pre data-code="sh" data-wrap id="${id}">${command}</pre>`;
 
 function steps(t, r) {
   const iso = `islaos-${r.version}-${r.arch}.iso`;
   const id = (n) => `c-${r.version.replaceAll('.', '-')}-${n}`;
   const rows = [
     ['step.get', ''],
-    ['step.join', code(t, id('join'), `cat ${iso}.part-* &gt; ${iso}`)],
-    ['step.check', code(t, id('sum'), 'sha256sum -c SHA256SUMS')],
-    ['step.write', code(t, id('dd'), `sudo dd if=${iso} of=/dev/sdX bs=4M conv=fsync status=progress`)],
+    ['step.join', code(id('join'), `cat ${iso}.part-* &gt; ${iso}`)],
+    ['step.check', code(id('sum'), 'sha256sum -c SHA256SUMS')],
+    ['step.write', code(id('dd'), `sudo dd if=${iso} of=/dev/sdX bs=4M conv=fsync status=progress`)],
     ['step.boot', ''],
   ];
   return rows.map(([key, block]) => `<li>${text(t, key)}${block}</li>`).join('\n');

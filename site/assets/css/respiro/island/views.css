@@ -33,7 +33,7 @@
   background: var(--lagoon);
   height: 100%;
   transform-origin: center;
-  animation: wv 0.7s var(--site-ease) infinite alternate;
+  animation: wv 0.7s var(--ease-in-out) infinite alternate;
 }
 .wave i:nth-child(1) {
   animation-duration: 0.54s;

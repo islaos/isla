@@ -16,10 +16,7 @@
           <ul class="lang-menu"></ul>
         </details>
         {{>lang-picker}}
-        <button class="theme" type="button" id="theme" aria-label="{{ui.useDark}}" data-label-light="{{ui.useLight}}" data-label-dark="{{ui.useDark}}">
-          <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
-          <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
-        </button>
+        {{>theme-picker}}
         <a class="btn btn-sm" data-fold="6" href="{{base}}/releases/"{{cur.releases}} data-track="releases_cta">{{ui.releases}}</a>
       </nav>
     </header>

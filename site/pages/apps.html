@@ -3,9 +3,13 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">{{ui.skip}}</a>
@@ -187,14 +191,11 @@
             <p>{{apps.origP1}}</p>
           </div>
           <div class="orig-code">
-            <div class="code">
-              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-restyle">{{ui.copy}}</button></div>
-<pre id="c-restyle" dir="ltr"><code><span class="c"># slack whatsapp discord telegram ytmusic</span>
+            <pre data-code="nix" data-name="home.nix" id="c-restyle"># slack whatsapp discord telegram ytmusic
 modules.isla.apps.slack.restyle = false;
 
-<span class="c"># or leave an app out altogether</span>
-modules.isla.apps.discord.enable = false;</code></pre>
-            </div>
+# or leave an app out altogether
+modules.isla.apps.discord.enable = false;</pre>
             <p>{{apps.origP2}}</p>
             <p>{{apps.origP3}}</p>
             <p class="more"><a href="{{base}}/docs/#options">{{apps.origDocs}}</a></p>

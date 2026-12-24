@@ -1,0 +1,78 @@
+/* View transitions: between pages (cross-document) and for the theme change. assets/js/transitions.js
+   skips them on devices framebudget holds still and keeps off-screen elements out. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .top .brand {
+    view-transition-name: vt-brand;
+  }
+  main h1 {
+    view-transition-name: vt-title;
+  }
+  .hero h1 {
+    view-transition-name: none;
+  }
+  .fixisl {
+    view-transition-name: vt-pill;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: var(--t-panel);
+  animation-timing-function: var(--ease-drawer);
+}
+::view-transition-old(root) {
+  animation: 120ms var(--ease-out) both vt-out;
+}
+::view-transition-new(root) {
+  /* Starts once the old text is mostly gone, so two pages of words never pile up. */
+  animation: var(--t-ui) var(--ease-out) 80ms both vt-in;
+}
+/* Titles are different words at different places: the old one fades where it was, the new one rises
+   where it is (transitions.js renames the old one so the two never pair). */
+::view-transition-old(vt-title-out) {
+  animation: 100ms var(--ease-out) both vt-out;
+}
+::view-transition-new(vt-title) {
+  animation: var(--t-panel) var(--ease-out) 80ms both vt-rise;
+}
+/* The landing's pill tucks back into the edge when the next page has none, and drops from it. */
+::view-transition-old(vt-pill):only-child {
+  animation: var(--t-ui) var(--ease-out) both vt-tuck;
+}
+::view-transition-new(vt-pill):only-child {
+  animation: var(--t-panel) var(--ease-out) both vt-drop;
+}
+/* A theme change is one plain crossfade of the whole page. */
+html.vt-theme::view-transition-old(root) {
+  animation: var(--t-panel) var(--ease-out) both vt-out;
+}
+html.vt-theme::view-transition-new(root) {
+  animation: var(--t-panel) var(--ease-out) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes vt-tuck {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes vt-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}

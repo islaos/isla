@@ -1,0 +1,18 @@
+/* Tabs (core/tabs.js): a segmented control over its panels, flush with the text column. */
+.tabs {
+  min-width: 0;
+  margin-top: 18px;
+}
+.tab-panels {
+  min-width: 0;
+}
+.tab-panels.moving {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+.tabs[data-on] .tab-h {
+  display: none;
+}
+.tabs [role='tabpanel'] > :first-child {
+  margin-top: 16px;
+}

@@ -9,14 +9,12 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { STATES, SH, MAXW, MAXH, SPR, kc, integrate, paint } = window.Respiro;
-  const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const { reduced: RM, still } = window.Motion;
 
-  // framebudget's decision (assets/js/budget/budget.js): an effect is allowed until the boot script says otherwise.
+  // The landing's scripts ask through window.Respiro.
   function allows(effect) {
-    const fx = document.documentElement.dataset.framebudgetEffects;
-    return fx === undefined || fx.split(/\s+/).includes(effect);
+    return window.Motion.allows(effect);
   }
-  const still = () => RM.matches || !allows('entrances');
 
   // The pill's frame and one layer per state, laid out once; set() shows the layer it needs.
   function markup() {
@@ -71,25 +69,6 @@
     scale(ps) {
       this.inner.style.transform = `translateX(-50%) scale(${ps})`;
     }
-    set(id, instant) {
-      const s = STATES[id];
-      if (!s) return;
-      this.state = id;
-      const grow = s.w * s.h >= this.t.w * this.t.h;
-      this.p = { w: kc(grow ? SPR.grow.w : SPR.tuck.w), h: kc(grow ? SPR.grow.h : SPR.tuck.h), r: kc(SPR.r) };
-      this.t = { w: s.w, h: s.h, r: s.r };
-      $$('.isl-c', this.host).forEach((c) => c.classList.toggle('on', c.dataset.s === id));
-      if (instant || still()) {
-        this.x = { ...this.t };
-        this.v = { w: 0, h: 0, r: 0 };
-        this.apply();
-        return;
-      }
-      if (!this.raf) {
-        this.last = performance.now();
-        this.raf = requestAnimationFrame((t) => this.tick(t));
-      }
-    }
     tick(now) {
       const moving = integrate(this, now);
       paint(this);
@@ -114,6 +93,27 @@
       breathe(this, end);
     }
   }
+
+  // Outside the class: lizard (the quality gate) misreads a method named `set`.
+  Island.prototype.set = function set(id, instant) {
+    const s = STATES[id];
+    if (!s) return;
+    this.state = id;
+    const grow = s.w * s.h >= this.t.w * this.t.h;
+    this.p = { w: kc(grow ? SPR.grow.w : SPR.tuck.w), h: kc(grow ? SPR.grow.h : SPR.tuck.h), r: kc(SPR.r) };
+    this.t = { w: s.w, h: s.h, r: s.r };
+    $$('.isl-c', this.host).forEach((c) => c.classList.toggle('on', c.dataset.s === id));
+    if (instant || still()) {
+      this.x = { ...this.t };
+      this.v = { w: 0, h: 0, r: 0 };
+      this.apply();
+      return;
+    }
+    if (!this.raf) {
+      this.last = performance.now();
+      this.raf = requestAnimationFrame((t) => this.tick(t));
+    }
+  };
 
   Object.assign(window.Respiro, { $, $$, RM, allows, still, Island });
 })();

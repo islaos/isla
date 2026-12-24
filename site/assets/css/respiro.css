@@ -1,8 +1,11 @@
 /* The site's one stylesheet, for every page (partials/head.html). build.sh bundles the imports in order. */
 @import './respiro/core/tokens.css';
+@import './respiro/motion/tokens.css';
 @import './respiro/core/base.css';
 @import './respiro/core/type.css';
 @import './respiro/core/controls.css';
+@import './respiro/ui/keys.css';
+@import './respiro/ui/seg.css';
 @import './respiro/island/island.css';
 @import './respiro/island/views.css';
 @import './respiro/island/burst.css';
@@ -51,5 +54,12 @@
 @import './respiro/docs/chips.css';
 @import './respiro/docs/blocks.css';
 @import './respiro/docs/tables.css';
+@import './respiro/ui/tabs.css';
+@import './respiro/ui/code.css';
+@import './respiro/ui/syntax.css';
+@import './respiro/ui/copy.css';
+@import './respiro/ui/theme.css';
+@import './respiro/motion/reveal.css';
+@import './respiro/motion/pages.css';
 @import './respiro/core/i18n.css';
 @import './respiro/core/motion.css';

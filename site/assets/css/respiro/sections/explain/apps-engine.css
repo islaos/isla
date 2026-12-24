@@ -28,8 +28,8 @@
 .own-engine,
 .engine-bar {
   transition:
-    opacity 0.3s var(--out-cubic),
-    transform 0.5s var(--site-ease),
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-move) var(--ease-drawer),
     visibility 0.3s;
 }
 .stackv[data-mode='isla'] .own-engine {

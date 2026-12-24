@@ -2,6 +2,9 @@
 (function () {
   'use strict';
 
+  document.querySelectorAll('.lang-menu a[hreflang]').forEach((a) => {
+    a.addEventListener('click', () => window.Motion.track('language_select', { language: a.hreflang }));
+  });
   const menus = [...document.querySelectorAll('details.pop')];
   document.addEventListener('click', (e) => {
     menus.forEach((m) => {

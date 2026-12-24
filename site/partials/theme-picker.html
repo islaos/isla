@@ -1,0 +1,15 @@
+<details class="pop themer">
+          <summary class="theme" aria-label="{{ui.theme}}">
+            <svg class="i-moon" aria-hidden="true"><use href="#g-moon" /></svg>
+            <svg class="i-sun" aria-hidden="true"><use href="#g-sun" /></svg>
+          </summary>
+          <div class="theme-panel">
+            <fieldset class="seg" data-seg>
+              <legend class="sr">{{ui.theme}}</legend>
+              <label><input type="radio" name="theme" value="auto" checked />{{ui.themeAuto}}</label>
+              <label><input type="radio" name="theme" value="light" />{{ui.themeLight}}</label>
+              <label><input type="radio" name="theme" value="dark" />{{ui.themeDark}}</label>
+            </fieldset>
+            <p>{{ui.themeHint}}</p>
+          </div>
+        </details>

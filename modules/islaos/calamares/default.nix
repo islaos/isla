@@ -7,16 +7,16 @@ let
   # `-c` points it at a config dir made here, as the user, before pkexec: the build's config with the
   # branding rendered in Isla's current colors (the shell's snapshot, else colors.json, else dark).
   installIsla = pkgs.writeShellScriptBin "install-islaos" ''
-    if [ ! -d /sys/firmware/efi ]; then
-      ${pkgs.libnotify}/bin/notify-send -u critical "islaOS" "This computer did not start in UEFI mode. islaOS installs on UEFI machines only."
-      exit 1
-    fi
     cfg="''${XDG_RUNTIME_DIR:-/tmp}/islaos-installer"
     rm -rf "$cfg"
     mkdir -p "$cfg"
-    for f in settings.conf modules qml; do
+    for f in settings.conf qml; do
       ln -s ${calamaresConfig}/etc/calamares/$f "$cfg/$f"
     done
+    # Legacy BIOS partitions differently (config/bios/partition.conf).
+    modules=modules
+    [ -d /sys/firmware/efi ] || modules=modules-bios
+    ln -s ${calamaresConfig}/etc/calamares/$modules "$cfg/modules"
     mkdir -p "$cfg/branding"
     snapshot="''${XDG_RUNTIME_DIR:-/tmp}/isla-installer-theme.json"
     colors="''${XDG_CONFIG_HOME:-$HOME/.config}/isla/colors.json"

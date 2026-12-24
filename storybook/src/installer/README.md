@@ -2,7 +2,7 @@
 
 A Storybook mock of the v1 graphical installer. No QML, no Nix. It fixes the flow, the copy, the states and the numbers in `installer.spec.json` so the real thing can be built against it.
 
-Stories: `Installer/Boot`, `Installer/Steps`, `Installer/States`, and the clickable `Installer/Flow` (Interactive, with a `scenario` control: normal, no-uefi, small-disk, install-fails).
+Stories: `Installer/Boot`, `Installer/Steps`, `Installer/States`, and the clickable `Installer/Flow` (Interactive, with a `scenario` control: normal, small-disk, install-fails).
 
 ## The flow
 
@@ -24,9 +24,9 @@ Keys: Left/Right choose on Welcome, Enter is Next, Escape is Back, arrows move i
 
 ## What the real implementation must do
 
-- Detect UEFI (`/sys/firmware/efi`). Without it show the no-UEFI blocking state. BIOS install is out of scope for v1.
+- Install on UEFI and on legacy BIOS (`/sys/firmware/efi` tells which): systemd-boot on UEFI, GRUB on the disk's boot sector under BIOS.
 - Probe disks with `lsblk -J` and partitions with `parted`/`sfdisk` JSON. Exclude the device holding the live medium. Minimum size 20 GB.
-- Partitioning: GPT, 512 MiB FAT32 ESP at /boot, root ext4 or btrfs, swap as a swap file. LUKS2 on root when encryption is on; the passphrase never reaches the log.
+- Partitioning (UEFI; BIOS takes a BIOS boot partition and an unencrypted /boot): GPT, 512 MiB FAT32 ESP at /boot, root ext4 or btrfs, swap as a swap file. LUKS2 on root when encryption is on; the passphrase never reaches the log.
 - Alongside: shrink the chosen filesystem first (ntfsresize, resize2fs), then create the new partitions. Refuse when the source is not clean.
 - Install by the `install.sh` stages (partition, copy, configure, bootloader) and stream its output to the log fold. Map each stage to a progress band.
 - Offline: the mock lets the install proceed without a network. The real flow must ship everything in the medium's store (see open questions).

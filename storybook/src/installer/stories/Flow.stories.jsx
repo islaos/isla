@@ -4,7 +4,7 @@ import { InstallerStory } from '../InstallerStory.jsx';
 export default {
   title: 'Installer/Flow',
   component: InstallerStory,
-  argTypes: { scenario: { control: 'select', options: ['normal', 'no-uefi', 'small-disk', 'install-fails'] }, phase: { table: { disable: true } }, initial: { table: { disable: true } } },
+  argTypes: { scenario: { control: 'select', options: ['normal', 'small-disk', 'install-fails'] }, phase: { table: { disable: true } }, initial: { table: { disable: true } } },
   parameters: { isla: { timeline: false } },
 };
 

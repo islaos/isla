@@ -818,6 +818,22 @@ Escape cancels either with no result. With `ISLA_DEV=1`, `isladevtools
 color "#FB9769"`, `text 12` (0: No text found) and `failed text` show
 the results without running the tools, for shots and `frame-rate.sh`.
 
+## Floating camera
+
+The sandbox has no camera and none of the window rules. A clip stands for
+one with `ISLA_DEV=1` and `ISLA_CAMERA_FAKE`; a path with no clip shows it
+as busy, and without the variable there is no camera at all:
+
+```bash
+isla-sandbox start ./shell --env ISLA_DEV=1 --env ISLA_CAMERA_FAKE=/path/clip.mp4
+$S hyprctl eval "dofile('$PWD/modules/hyprland.lua')"   # its rules; again after a start
+$S qs ipc call isla-camera open; $S qs ipc call isla-camera set shape wide
+$S qs ipc call isla-camera status
+```
+
+Move the pointer a few px between two drags: the compositor gives the
+window the pointer back only on a motion.
+
 ## Lock screen
 
 The lock screen is its own Quickshell process (`shell/lock.qml`) under a

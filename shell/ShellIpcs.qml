@@ -1,10 +1,11 @@
-// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes, guide, polkit) and the recording's corner marks, grouped for shell.qml, and the language's start.
+// The IPC targets of the small features (power, display, system, theme, wallpaper, notifications, settings, tools, annotate, camera, capture, viewer, ytmusic, wallhaven, workshop, recorder, notes, guide, polkit) the recording's corner marks and the floating camera, grouped for shell.qml, and the language's start.
 import QtQuick
 import Quickshell
 import qs.appearance
 import qs.apps.settings
 import qs.apps.viewer
 import qs.apps.ytmusic
+import qs.camera
 import qs.capture
 import qs.glances.notes
 import qs.glances.system
@@ -14,6 +15,7 @@ import qs.services.plugins
 import qs.notifications
 import qs.polkit
 import qs.services.annotate
+import qs.services.camera
 import qs.services.capture
 import qs.services.display
 import qs.services.power
@@ -57,6 +59,9 @@ Scope {
     // `isla-capture`: Print's bar and the direct shots.
     CaptureIpc {}
 
+    // `isla-camera`: the floating camera (Super+Alt+C).
+    CameraIpc {}
+
     // `isla-viewer`: Isla Viewer, for isla-open viewer and the pictures'
     // and videos' desktop entry.
     ViewerIpc {}
@@ -78,6 +83,9 @@ Scope {
 
     // The corners around a region being recorded.
     RecordMarks {}
+
+    // The floating camera, a window of its own while it is open.
+    FloatingCameraLoader {}
 
     // The Features map's IPC target.
     GuideIpc {}

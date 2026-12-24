@@ -155,6 +155,9 @@ JsonAdapter {
     property bool recordPointer: true
     property string captureFolder: "screenshots"
     property string recordFolder: "isla"
+    // The floating camera (services/camera/camera.js: its keys, defaults
+    // and limits); empty until the first change.
+    property var camera: ({})
     // The day of the last look at Features (services/guide/Guide,
     // "YYYY-MM-DD"): what landed after it is new. "" before the first.
     property string guideSeen: ""

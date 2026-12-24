@@ -645,6 +645,87 @@
     </message>
 </context>
 <context>
+    <name>CameraNotice</name>
+    <message>
+        <source>No camera found</source>
+        <translation>Nenhuma câmera encontrada</translation>
+    </message>
+    <message>
+        <source>No camera</source>
+        <translation>Sem câmera</translation>
+    </message>
+    <message>
+        <source>Camera unavailable</source>
+        <translation>Câmera indisponível</translation>
+    </message>
+    <message>
+        <source>Camera busy</source>
+        <translation>Câmera ocupada</translation>
+    </message>
+    <message>
+        <source>Starting camera</source>
+        <translation>Iniciando a câmera</translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation>Iniciando</translation>
+    </message>
+    <message>
+        <source>Plug one in and it shows here.</source>
+        <translation>Conecte uma e ela aparece aqui.</translation>
+    </message>
+    <message>
+        <source>Close the app using it. Trying again.</source>
+        <translation>Feche o app que a usa. Tentando de novo.</translation>
+    </message>
+</context>
+<context>
+    <name>CameraPage</name>
+    <message>
+        <source>Off. Super+Alt+C opens it too</source>
+        <translation>Desligada. Super+Alt+C também abre</translation>
+    </message>
+    <message>
+        <source>Open, but no camera was found</source>
+        <translation>Aberta, mas nenhuma câmera foi encontrada</translation>
+    </message>
+    <message>
+        <source>Open, but the camera is unavailable</source>
+        <translation>Aberta, mas a câmera está indisponível</translation>
+    </message>
+    <message>
+        <source>On screen. Super+Alt+C closes it too</source>
+        <translation>Na tela. Super+Alt+C também fecha</translation>
+    </message>
+    <message>
+        <source>Floating camera</source>
+        <translation>Câmera flutuante</translation>
+    </message>
+    <message>
+        <source>On the camera itself, drag to move it, drag its edge to resize it, scroll to zoom, and hold Ctrl while dragging to frame the picture.</source>
+        <translation>Na própria câmera, arraste para movê-la, arraste a borda para redimensionar, role para dar zoom e segure Ctrl ao arrastar para enquadrar a imagem.</translation>
+    </message>
+</context>
+<context>
+    <name>CameraPill</name>
+    <message>
+        <source>Next shape</source>
+        <translation>Próximo formato</translation>
+    </message>
+    <message>
+        <source>Mirror picture</source>
+        <translation>Espelhar a imagem</translation>
+    </message>
+    <message>
+        <source>Camera settings</source>
+        <translation>Configurações da câmera</translation>
+    </message>
+    <message>
+        <source>Close camera</source>
+        <translation>Fechar a câmera</translation>
+    </message>
+</context>
+<context>
     <name>CardHead</name>
     <message>
         <source>Close</source>
@@ -1475,6 +1556,57 @@
     <message>
         <source>Close</source>
         <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>FrameGroup</name>
+    <message>
+        <source>Frame</source>
+        <translation>Moldura</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Formato</translation>
+    </message>
+    <message>
+        <source>Circle</source>
+        <translation>Círculo</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Quadrado</translation>
+    </message>
+    <message>
+        <source>Tall</source>
+        <translation>Vertical</translation>
+    </message>
+    <message>
+        <source>Corners</source>
+        <translation>Cantos</translation>
+    </message>
+    <message>
+        <source>Round</source>
+        <translation>Redondo</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
+        <source>Border</source>
+        <translation>Borda</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Clara</translation>
+    </message>
+    <message>
+        <source>Accent</source>
+        <translation>Destaque</translation>
     </message>
 </context>
 <context>
@@ -3192,6 +3324,57 @@
     </message>
 </context>
 <context>
+    <name>PictureGroup</name>
+    <message>
+        <source>Picture</source>
+        <translation>Imagem</translation>
+    </message>
+    <message>
+        <source>Mirror</source>
+        <translation>Espelhar</translation>
+    </message>
+    <message>
+        <source>Shows you as a mirror does</source>
+        <translation>Mostra você como num espelho</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>Left to right</source>
+        <translation>Horizontal</translation>
+    </message>
+    <message>
+        <source>Top to bottom</source>
+        <translation>Vertical</translation>
+    </message>
+    <message>
+        <source>Brightness</source>
+        <translation>Brilho</translation>
+    </message>
+    <message>
+        <source>Contrast</source>
+        <translation>Contraste</translation>
+    </message>
+    <message>
+        <source>Saturation</source>
+        <translation>Saturação</translation>
+    </message>
+    <message>
+        <source>Reset picture</source>
+        <translation>Restaurar a imagem</translation>
+    </message>
+    <message>
+        <source>Zoom, framing and color, not the frame</source>
+        <translation>Zoom, enquadramento e cor, não a moldura</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Restaurar</translation>
+    </message>
+</context>
+<context>
     <name>PillGroup</name>
     <message>
         <source>The pill</source>
@@ -4121,6 +4304,33 @@
     <message>
         <source>Card profiles, sample rate</source>
         <translation>Perfis das placas de som, taxa de amostragem</translation>
+    </message>
+</context>
+<context>
+    <name>SourceGroup</name>
+    <message>
+        <source>Camera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <source>No camera found</source>
+        <translation>Nenhuma câmera encontrada</translation>
+    </message>
+    <message>
+        <source>Plug one in and it shows up here</source>
+        <translation>Conecte uma e ela aparece aqui</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Qualidade</translation>
+    </message>
+    <message>
+        <source>Auto asks for 720p</source>
+        <translation>Automática pede 720p</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automática</translation>
     </message>
 </context>
 <context>
@@ -5422,6 +5632,30 @@
     <message>
         <source>ocr text recognition read extract copy scan</source>
         <translation>ocr reconhecimento de texto ler extrair copiar escanear</translation>
+    </message>
+    <message>
+        <source>Floating camera</source>
+        <translation>Câmera flutuante</translation>
+    </message>
+    <message>
+        <source>Your camera in a corner, over every window</source>
+        <translation>Sua câmera num canto, sobre todas as janelas</translation>
+    </message>
+    <message>
+        <source>camera webcam picture in picture pip bubble circle floating</source>
+        <translation>câmera webcam picture in picture pip bolha círculo flutuante</translation>
+    </message>
+    <message>
+        <source>Camera settings</source>
+        <translation>Configurações da câmera</translation>
+    </message>
+    <message>
+        <source>Which camera, its shape, size and picture</source>
+        <translation>Qual câmera, formato, tamanho e imagem</translation>
+    </message>
+    <message>
+        <source>camera webcam settings shape mirror zoom brightness</source>
+        <translation>câmera webcam configurações formato espelhar zoom brilho</translation>
     </message>
     <message>
         <source>Workspace overview</source>
@@ -6777,6 +7011,14 @@
     <message>
         <source>Outputs, inputs and app volumes</source>
         <translation>Saídas, entradas e volumes dos apps</translation>
+    </message>
+    <message>
+        <source>Camera</source>
+        <translation>Câmera</translation>
+    </message>
+    <message>
+        <source>The floating camera, its shape and picture</source>
+        <translation>A câmera flutuante, seu formato e imagem</translation>
     </message>
     <message>
         <source>Displays</source>

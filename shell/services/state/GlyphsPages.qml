@@ -5,6 +5,10 @@ import QtQuick
 GlyphsBase {
     // The "In use" group: an app using a camera.
     readonly property string camera: String.fromCodePoint(0xF0100)
+    // The floating camera (camera/): no picture, its next shape, mirror.
+    readonly property string cameraOff: String.fromCodePoint(0xF05DF)
+    readonly property string shapes: String.fromCodePoint(0xF0832)
+    readonly property string flipHorizontal: String.fromCodePoint(0xF10E7)
     readonly property string swapHorizontal: String.fromCodePoint(0xF04E1)
     // The Network page (control/network): signal by strength, the lock
     // variants for secured networks (a bare lock means locking the screen).

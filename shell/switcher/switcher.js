@@ -15,9 +15,10 @@ function isMinimized(t) {
 }
 
 // A window the switcher lists: one on a regular workspace, or minimized.
-// Other special workspaces (scratchpads) stay out.
+// Other special workspaces (scratchpads) stay out, and so does the
+// floating camera, always on screen.
 function switchable(t) {
-    return t !== null && t.workspace !== null && (t.workspace.id > 0 || isMinimized(t));
+    return t !== null && t.title !== "Isla camera" && t.workspace !== null && (t.workspace.id > 0 || isMinimized(t));
 }
 
 // The Tab order from windows sorted most recent first: the minimized

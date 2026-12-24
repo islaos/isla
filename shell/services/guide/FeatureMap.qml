@@ -5,6 +5,7 @@ import qs.apps.calendar.live
 import qs.glances.system
 import qs.overview
 import qs.services.annotate
+import qs.services.camera
 import qs.services.capture
 import qs.services.demo
 import qs.services.display
@@ -46,6 +47,8 @@ QtObject {
             annotate: s => Annotate.open(s, ""),
             color: () => ScreenColor.pick(),
             text: () => ScreenText.grab(),
+            camera: () => FloatingCamera.toggle(),
+            "camera-settings": s => SettingsApp.open(s, "camera"),
             overview: () => Overview.open(),
             switcher: () => Switcher.step(1),
             wallpaper: s => host.control(s, "wallpaper"),
@@ -98,10 +101,7 @@ QtObject {
             bubbles: () => Decks.detach(),
             "quick-actions": () => Decks.menu(),
             edit: s => Decks.deck(s)?.edit.enter(),
-            pin: s => {
-                IslaState.togglePinned();
-                Decks.deck(s)?.home.pinHere();
-            },
+            pin: s => host.pin(s),
             size: s => SettingsApp.open(s, "island"),
             demo: () => Demo.toggle(),
             island: s => SettingsApp.open(s, "island")

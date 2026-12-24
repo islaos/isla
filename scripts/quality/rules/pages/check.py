@@ -25,7 +25,7 @@ def broken_links(repo: Repo, page: str) -> list[str]:
 def stale(tree: Tree, directory: str, page: str, write: bool) -> bool:
     """Whether the listing of `page` is out of date; with `write`, updates it instead."""
     text = tree.repo.text(page)
-    wanted = filled(text, listing(tree, directory))
+    wanted = filled(text, listing(tree, directory, text))
     if wanted == text:
         return False
     if write:
@@ -34,20 +34,33 @@ def stale(tree: Tree, directory: str, page: str, write: bool) -> bool:
     return not write
 
 
+def text_failures(tree: Tree, page: str) -> list[str]:
+    """What is wrong with the words of `page`, read after any update."""
+    repo, limit = tree.repo, tree.config["max_lines"]
+    text = repo.text(page)
+    length = len(text.splitlines())
+    failures = []
+    if "TODO: " in text:
+        failures.append("has a sentence still to write (TODO)")
+    if length > limit:
+        failures.append(f"has {length} lines, limit {limit}; move detail to a document it links to")
+    return failures + [f"links to {t}, which does not exist" for t in broken_links(repo, page)]
+
+
+def page_failures(tree: Tree, directory: str, page: str, write: bool) -> list[str]:
+    if not purpose(tree.repo.text(page)):
+        return ["needs a `# Title` and then a sentence saying what it holds"]
+    if not marked(tree.repo, page):
+        return []
+    late = stale(tree, directory, page, write)
+    outdated = ["is stale; run `nix run .#quality -- --write-index`"] if late else []
+    return outdated + text_failures(tree, page)
+
+
 def check(repo: Repo, write: bool) -> list[str]:
     """The failures of every page; only those with marks carry a listing."""
     tree = Tree(repo)
-    limit = tree.config["max_lines"]
-    failures = []
+    failures = [f"pages: {d} is big enough to need a README.md" for d in tree.unpaged()]
     for directory, page in tree.pages().items():
-        if not purpose(repo.text(page)):
-            failures.append(f"pages: {page} needs a `# Title` and then a sentence saying what it holds")
-        if not marked(repo, page):
-            continue
-        if stale(tree, directory, page, write):
-            failures.append(f"pages: {page} is stale; run `nix run .#quality -- --write-index`")
-        length = len(repo.text(page).splitlines())
-        if length > limit:
-            failures.append(f"pages: {page} has {length} lines, limit {limit}; split the module")
-        failures += [f"pages: {page} links to {t}, which does not exist" for t in broken_links(repo, page)]
+        failures += [f"pages: {page} {why}" for why in page_failures(tree, directory, page, write)]
     return failures

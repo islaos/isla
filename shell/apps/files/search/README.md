@@ -10,8 +10,8 @@ Find, the search panel of Isla Files, opened by typing anywhere on the Desk.
 
 ## Small folders
 
-- `logic/`: `search-actions.js`, `search-keys.js`, `search-requests.js`
-- `parts/`: `PreviewAction.qml`, `ResultRowText.qml`
+- `logic/`: The search requests, the key map and the actions on a hit.
+- `parts/`: The text of a result row and an action line of the preview card.
 
 ## Files
 

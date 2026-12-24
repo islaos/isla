@@ -9,8 +9,8 @@ A listing answers at once from the copy in `cache/` and is read again in the bac
 ## Small folders
 
 - `cache/`: The Drive listing cache (PROTOCOL.md, "Google Drive", "Listing cache"): a kept copy answers `list` at once and is read again in the background, with `dirChanged` when it differs; the subfolders of a listing are read ahead (both two at a time, prefetch.rs); writes drop the copies of the folders they touch; the copies live in `$XDG_CACHE_HOME/isla/drive`.
-- `connect/`: `process.rs`
-- `tests/`: `listing.rs`
+- `connect/`: The sign in process: its start, its events and its end.
+- `tests/`: Tests of Drive listings.
 
 ## Files
 

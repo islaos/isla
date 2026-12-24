@@ -20,12 +20,12 @@ It reads one JSON request per line from stdin and writes replies and events to s
 ## Small folders
 
 - `src/bus/`: The core on the session bus: `org.freedesktop.FileManager1` (other apps' "Show in folder") and the xdg-desktop-portal FileChooser backend (`org.freedesktop.impl.portal.FileChooser`, every app's file dialog).
-- `src/entry/`: `kind.rs`, `tests.rs`
+- `src/entry/`: The kind and MIME type of a file from its name, and the entry's tests.
 - `src/print/`: Printing over IPP to the local CUPS.
-- `src/proto/`: `tests.rs`
+- `src/proto/`: Tests of the protocol's lines.
 - `src/scan/`: Scanning over eSCL.
 - `src/search/`: Filename and content search.
-- `tests/`: `drive_packed.rs`, `drive_preview.rs`, `drive_run.rs` and 2 more
+- `tests/`: End to end tests: packed backups, Drive previews and backup runs.
 
 ## Files
 

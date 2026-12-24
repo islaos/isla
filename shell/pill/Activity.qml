@@ -7,7 +7,7 @@ import QtQuick
 // Every Activity placed directly in the island body is a candidate. Of those
 // that are `wanted`, the one with the highest `priority` is on screen, and
 // the pill springs to its implicit size and `radius`. A new state is one
-// more Activity child in IslaWindow's body; nothing else needs to know.
+// more Activity child in island/IslandViews; nothing else needs to know.
 Item {
     id: activity
 

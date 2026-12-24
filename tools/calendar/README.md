@@ -1,5 +1,7 @@
 # Calendar scenes: mock vs sandbox
 
+The scene driver that compares the calendar in the sandbox with the calendar mock.
+
 `tools/calendar/` plays the 66 scenes of the calendar mock
 (`~/isla-mocks/calendar-final`, SPEC sections 13 and 14) in
 `isla-sandbox`, shoots each end state, puts it beside the mock's reference
@@ -74,3 +76,20 @@ Compare the island region only (SPEC 14): same tier height and radius, same
 width within 4 px, same content and order. Text renders differently in
 Chromium and Qt; the sandbox wallpaper and windows differ from the mock's
 desk.
+
+<!-- pages:start -->
+
+## Small folders
+
+- `lib/`: The calendar's step words, the reset between scenes and the report's page and verdicts.
+- `scenes/`: One `.steps` file per group of the mock's scenes.
+
+## Files
+
+- `compare_report.py`: Writes /tmp/calendar-compare/index.html: per calendar mock scene the mock shot beside the sandbox shot, cropped to the island, with a status and reasons.
+- `compare_traces.py`: Compares the calendar's sandbox frame traces with the mock's per named motion (tools/gestures/compare_traces.py's metrics and SVG plots).
+- `run-scenes.sh`: Plays the calendar mock's scenes (scenes/*.steps) in a running isla sandbox and screenshots each end state for compare_report.py.
+- `trace-mock.sh`: Plays a calendar mock scene in live mode and records the island's and the bubbles' shapes on every animation frame as JSON lines.
+- `trace-shell.sh`: Plays named calendar motions (motions.steps) in a running isla sandbox while isladevtrace records DP-2's deck on every frame.
+
+<!-- pages:end -->

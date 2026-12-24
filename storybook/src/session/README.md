@@ -1,7 +1,9 @@
 # Session
 
 The Isla login screen (the greeter) and the lock screen, drawn as one card
-on the wallpaper in the visual language of `shell/lock/`. It is a mock for
+on the wallpaper in the visual language of `shell/lock/`.
+
+It is a mock for
 validation: nothing here is wired to greetd or PAM. The one password it
 accepts is `isla`.
 
@@ -73,3 +75,21 @@ Built here so the installer mock can reuse them rather than draw its own:
 - The card's grow spring uses one parameter set both ways; the QML opens
   and closes with different ones.
 - The clock is fixed at 9:41 so every frame is the same.
+
+<!-- pages:start -->
+
+## Small folders
+
+- `data/`: Fixtures, the stories' state, scripted scenes and actions.
+- `parts/`: The pieces of the card: clock, password field, account list, power menu and footer.
+
+## Files
+
+- `Greeter.stories.jsx`: Session/Greeter stories: the Isla login screen in every state, one account and several, dark and light.
+- `Interactive.stories.jsx`: Session/Interactive stories: both screens live.
+- `Lock.stories.jsx`: Session/Lock stories: the lock screen in every state, with its own extras (weather, media, notifications held back, the three power buttons).
+- `SessionCard.jsx`: The card both screens share (shell/lock/LockCard.qml, CardChrome.qml): clock, who, the slot (password form, account list or countdown) and the footer.
+- `SessionScreen.jsx`: One screen on its desk: the wallpaper, the card, the greeter's power menu, a toast, and what is left once the card has gone.
+- `SessionStory.jsx`: The wrapper every session story shares: a history over sessionBase, the screen on its desk scaled to fit, live handlers when interactive, and a caption.
+
+<!-- pages:end -->

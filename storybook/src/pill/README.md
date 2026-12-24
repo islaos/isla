@@ -1,6 +1,8 @@
 # Pill
 
-The pill is the island hanging from the top edge, mocked here as a fidelity reference of the Quickshell pill in `shell/`. It is not a redesign. `IslaShape.jsx` ports the body and its two shoulders exactly. `Pill.jsx` sizes the body with PillMotion's three springs and draws the pager or the open card inside it. The pager holds Home at rest (`RestForm`, with its media slots) and a notification banner. The open card is Now playing. Every number comes from `pill.spec.json`, and the table below says where each one is in the shell. "Guessed" means the shell does not state it, so the mock picked a value. All motion is in story time, using `useHistory` and `springStep`/`springAt`, so every frame link (`&globals=islaTime:0.3`) shows the same picture.
+The pill is the island hanging from the top edge, mocked here as a fidelity reference of the Quickshell pill in `shell/`.
+
+It is not a redesign. `IslaShape.jsx` ports the body and its two shoulders exactly. `Pill.jsx` sizes the body with PillMotion's three springs and draws the pager or the open card inside it. The pager holds Home at rest (`RestForm`, with its media slots) and a notification banner. The open card is Now playing. Every number comes from `pill.spec.json`, and the table below says where each one is in the shell. "Guessed" means the shell does not state it, so the mock picked a value. All motion is in story time, using `useHistory` and `springStep`/`springAt`, so every frame link (`&globals=islaTime:0.3`) shows the same picture.
 
 | Spec key | Value | Source |
 |---|---|---|
@@ -54,3 +56,22 @@ The pill is the island hanging from the top edge, mocked here as a fidelity refe
 | card sits at y 0 in the body, centred in x | | guessed for y; x from Activity.qml centring |
 
 Not reproduced: hover expand (IslaSettings hover defaults to "none"), the workspace pip, in-use dots and status marks, the far jump crossfade, the swallow kick, reduced motion, the app brand tones of the life ring (the mock keeps the accent so that no color is hardcoded), and real album art or app icons (the fallback glyphs stand in).
+
+<!-- pages:start -->
+
+## Modules
+
+- [`content/`](content/README.md): What sits inside the pill.
+- [`motion/`](motion/README.md): Motion for the pill, all pure functions of the story history and the story time.
+
+## Small folders
+
+- `story/`: The component behind the Pill stories.
+
+## Files
+
+- `IslaShape.jsx`: Port of shell/ui/IslaShape.qml: the island body hanging from the top edge, square on top, rounded below, with a concave shoulder on each side.
+- `Pill.jsx`: The island at the top of the screen: IslaShape sized by PillMotion's springs, its shadows, and the pager or the open card inside the clipped body.
+- `Pill.stories.jsx`: The pill's stories: each resting, playing, notifying and open state, a scripted tour through them, and one driven by clicks.
+
+<!-- pages:end -->

@@ -9,7 +9,7 @@ Guides by subject: how to work on Isla, how it is built, and the decisions behin
 - [Architecture](architecture.md): how the island, the glances, the services,
   the helpers and the Nix modules fit.
 - [Contributing](../.github/CONTRIBUTING.md), [`AGENTS.md`](../AGENTS.md) (the
-  layout and the rules) and [`INDEX.md`](../INDEX.md) (the module
+  rules) and [`INDEX.md`](../INDEX.md) (the module
   pages, from the top).
 
 ## Working on Isla
@@ -31,6 +31,15 @@ Guides by subject: how to work on Isla, how it is built, and the decisions behin
 - [Themes](themes.md)
 - [Slack's restyle](slack/README.md)
 - [Demo mode](demo/README.md)
+
+## Website
+
+- [The site](../site/README.md): [sources](site/sources.md), [build](site/build.md),
+  [deploy](site/deploy.md), [languages](site/languages.md),
+  [features](site/features.md), [claims](site/claims.md),
+  [Try it](site/try-it.md), [device budget](site/device-budget.md),
+  [analytics](site/analytics.md), [privacy](site/privacy.md) and the
+  [waitlist](site/waitlist.md).
 
 ## Installing and using
 

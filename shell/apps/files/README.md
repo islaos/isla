@@ -25,17 +25,17 @@ To add an action: the command goes in the Rust process and its protocol, the fun
 
 ## Small folders
 
-- `cloud/`: `BackupMark.qml`, `DeskTip.qml`, `DrivePanel.qml` and 3 more
-- `core/`: `DriveBackups.qml`, `DrivePacked.qml`, `JobList.qml` and 12 more
-- `desk/`: `DeskContent.qml`, `DeskFrame.qml`, `DeskOverlays.qml` and 12 more
-- `jobs/`: `JobLine.qml`, `JobStrip.qml`
-- `menus/`: `DeskMenus.qml`, `FolderItems.qml`, `ItemMenu.qml` and 3 more
-- `picker/`: `PickBud.qml`, `PickButton.qml`, `PickChip.qml` and 15 more
-- `quicklook/`: `QuickLook.qml`, `QuickLookCard.qml`, `QuickLookController.qml` and 12 more
-- `scan/`: `ScanController.qml`, `ScanView.qml`, `scan-caps.js` and 11 more
-- `sheets/`: `ConfirmSheet.qml`, `ConflictActions.qml`, `ConflictApplyAll.qml` and 6 more
-- `shelf/`: `ShelfActions.qml`, `ShelfPanel.qml`, `ShelfRow.qml`
-- `widgets/`: `DemoBlur.qml`, `DeskButton.qml`, `EmptyState.qml` and 4 more
+- `cloud/`: What Drive adds to the Desk's listing: backup badges, tips, the signed out and offline panels, and Drive paths.
+- `core/`: The parts of the `Files` singleton: Drive, picks, jobs, thumbnails and the words they use.
+- `desk/`: The drawn frame of the Desk: toolbar, content, status line, pick bar and the overlays over it.
+- `jobs/`: The strip of running file jobs, with progress and cancel.
+- `menus/`: The Desk's menus: on items, on the folder and for the view.
+- `picker/`: The file picker tray that opens under WhatsApp, and the small controls it shares with the print and scan sheets.
+- `quicklook/`: Quick Look, the large preview opened with Space.
+- `scan/`: The scan view: finding scanners, scanning pages and saving them.
+- `sheets/`: The modal cards: confirm, name conflict and properties, on a shared base.
+- `shelf/`: The shelf, where files wait to be moved, copied, sent or printed together.
+- `widgets/`: Buttons, thumbnails, empty states and key hints shared by the Desk's parts.
 
 ## Files
 

@@ -20,8 +20,8 @@ The lists are generated: `nix run .#quality -- --write-index`.
 - [`sandbox/`](sandbox/README.md): `isla-sandbox`, a headless Hyprland with fake system services, where every change is tried.
 - [`scripts/`](scripts/README.md): The quality checker that gates every change.
 - [`shell/`](shell/README.md): The Quickshell (QML) configuration that draws the whole desktop shell.
-- [`site/`](site/README.md): The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the Quickshell desktop, as one system.
-- [`storybook/`](storybook/README.md): Isla's component reference: each widget and view of the shell as a React story, drawn on the shell's own theme tokens and moved by a port of its spring.
+- [`site/`](site/README.md): The website of islaOS at https://islaos.org: the landing, apps, releases, docs and privacy pages in 11 languages.
+- [`storybook/`](storybook/README.md): Isla's component reference: the shell's widgets and views as React stories, public at design.islaos.org.
 - [`tools/`](tools/README.md): Test drivers, stand-ins for real services and measuring scripts, one folder per subject.
 
 ## Files

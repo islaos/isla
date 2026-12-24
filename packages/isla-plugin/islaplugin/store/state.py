@@ -1,5 +1,5 @@
 # plugins.json: the enabled ids, since which `rev`, and the settings values. isla-plugin is its
-# only writer; the shell watches it and reads it through `scan`.
+# only writer; the shell watches it and reads it through `isla-plugin list --json`.
 import contextlib
 import fcntl
 import json

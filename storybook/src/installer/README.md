@@ -1,6 +1,8 @@
 # islaOS installer (mock)
 
-A Storybook mock of the v1 graphical installer. No QML, no Nix. It fixes the flow, the copy, the states and the numbers in `installer.spec.json` so the real thing can be built against it.
+A Storybook mock of the v1 graphical installer of islaOS.
+
+There is no QML and no Nix. It fixes the flow, the copy, the states and the numbers in `installer.spec.json` so the real thing can be built against it.
 
 Stories: `Installer/Boot`, `Installer/Steps`, `Installer/States`, and the clickable `Installer/Flow` (Interactive, with a `scenario` control: normal, small-disk, install-fails).
 
@@ -34,9 +36,21 @@ Keys: Left/Right choose on Welcome, Enter is Next, Escape is Back, arrows move i
 - Live session entry points: a launcher entry and a pinned card that start the same installer, and a persistent live-session hint.
 - Language, keyboard and time zone chosen here are applied to the installed system and to the installer itself live.
 
+<!-- pages:start -->
+
+## Small folders
+
+- `boot/`: The first screen after boot and the live desktop.
+- `data/`: Steps, fixtures, state rules, the manual partition model, the install log and the copy.
+- `parts/`: The installer's shared pieces: stage, rail, page frame, lists and disk bars.
+- `steps/`: One page per step, with the partitioning modes.
+- `stories/`: The Boot, Steps, States and Flow stories.
+
 ## Files
 
-- `Installer.jsx`: phases and state machine. `InstallerStory.jsx`: story wrapper.
-- `data/`: steps, fixtures, state and derivations (`plan` is the summary of changes), manual editor model, log, copy.
-- `parts/`: Stage, Rail, Page, PasswordField, PickList, Cards, PartBar, SplitBar.
-- `steps/`, `steps/partitions/`, `boot/`, `stories/`.
+- `InstallWindow.jsx`: The installer window: the rail and the page of the current step, with Enter and Escape for Next and Back.
+- `Installer.jsx`: The whole installer as one interactive mock: boot choice, the live desktop, the install window and the restart.
+- `InstallerStory.jsx`: The wrapper every installer story shares: the Installer on its stage and a caption under it.
+- `use-installer.js`: The installer's state machine: the phase, the answers, the clock and the moves between steps.
+
+<!-- pages:end -->

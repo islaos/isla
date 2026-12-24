@@ -3,6 +3,7 @@ import posixpath
 from collections import Counter
 from dataclasses import dataclass, field
 
+from core.languages import language
 from core.repo import Repo, ancestors
 from rules.layout import README, hidden
 
@@ -19,11 +20,18 @@ class Children:
     files: list[str] = field(default_factory=list)
 
 
+def spoken(repo: Repo) -> dict[str, str]:
+    """Path -> language of every code file, also those no gate checks."""
+    found = {p: language(repo.root, p) for p in repo.files if not repo.exempt("pages", p)}
+    return {path: lang for path, lang in found.items() if lang}
+
+
 class Tree:
     def __init__(self, repo: Repo):
         self.repo = repo
         self.config = repo.config["pages"]
         self.listed = set(repo.files)
+        self.languages = spoken(repo)
         self.sizes = Counter(d for path in repo.files for d in ancestors(path)[1:])
         self.subfolders: dict[str, list[str]] = {}
         for directory in sorted(self.sizes):
@@ -39,11 +47,20 @@ class Tree:
         found = {d: self.page(d) for d in [ROOT, *sorted(self.sizes)]}
         return {d: path for d, path in found.items() if path}
 
-    def sources(self, directory: str) -> list[str]:
-        return [p for p in sorted(self.repo.sources) if (posixpath.dirname(p) or ROOT) == directory]
+    def unpaged(self) -> list[str]:
+        """Folders that need a page and have none; containers are shown through."""
+        return [
+            d
+            for d in sorted(self.sizes)
+            if self.needs_page(d) and not hidden(d) and not self.page(d) and not self.is_container(d)
+        ]
 
-    def files_below(self, directory: str) -> list[str]:
-        return [p for p in self.repo.files if p.startswith(f"{directory}/")]
+    def sources(self, directory: str) -> list[str]:
+        return [p for p in sorted(self.languages) if (posixpath.dirname(p) or ROOT) == directory]
+
+    def needs_page(self, directory: str) -> bool:
+        big = self.sizes[directory] >= self.config["min_files"]
+        return big and not self.repo.exempt("pages", directory)
 
     def is_container(self, directory: str) -> bool:
         return posixpath.basename(directory) in self.config.get("containers", []) and not self.page(directory)
@@ -57,7 +74,7 @@ class Tree:
                 self.show_through(child, found)
             elif self.page(child):
                 found.modules.append(child)
-            elif self.sizes[child] >= self.config["min_files"]:
+            elif self.needs_page(child):
                 found.unpaged.append(child)
             else:
                 found.folders.append(child)

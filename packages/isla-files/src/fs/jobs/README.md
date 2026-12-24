@@ -9,8 +9,8 @@ Long file operations, one thread each, with progress, cancel and conflicts that 
 ## Small folders
 
 - `archive/`: Archives as jobs: `extract` unpacks whatever libarchive reads (zip, tar with any filter, 7z, rar, iso, single compressed files) through a hidden staging folder, `compress` writes zip or tar.gz.
-- `tests/`: `conflicts.rs`
-- `transfer/`: `settle.rs`
+- `tests/`: Tests of conflicts, cancelling and moves.
+- `transfer/`: Putting a source at its target: conflicts, merges and moves.
 
 ## Files
 

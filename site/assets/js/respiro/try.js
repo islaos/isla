@@ -1,7 +1,7 @@
 // The "try it" section: the playground story (storybook/src/playground/Demo.stories.jsx) in a frame,
 // scaled to fit a 5:3 stage. The frame is built only when the section nears the viewport (or on a click
 // with data saver on), so the design system's bundle costs nothing before then. Below 900px the stage
-// keeps its poster and a note. Talks to the story by postMessage (README, Try it). Runs after page.js.
+// keeps its poster and a note. Talks to the story by postMessage (docs/site/try-it.md). Runs after page.js.
 (function () {
   'use strict';
 

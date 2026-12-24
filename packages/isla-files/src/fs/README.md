@@ -17,7 +17,7 @@ Local files: listing and sorting folders, places, trash, recents, the shelf, wat
 - `order/`: Listing order (PROTOCOL.md, "Order"): sorts Entries and keeps listings' keys for `sort`.
 - `places/`: The sidebar: home, recent, XDG user directories, GTK bookmarks, removable drives (udisks2 over D-Bus), other user mounts (mountinfo), Google Drive accounts (drive/) and the trash.
 - `recents/`: Recent files from `$XDG_DATA_HOME/recently-used.xbel` (the file GTK apps share), and recording the files the island opens in it.
-- `sys/`: `mounts.rs`
+- `sys/`: Reads the mounts from `/proc/self/mountinfo`.
 - `trash/`: The freedesktop Trash specification 1.0: the home trash for files on its own file system, `$topdir/.Trash/$uid` or `$topdir/.Trash-$uid` on other mounts.
 - `watch/`: Change events: `dirChanged` for the watched directories and the trash (inotify, straight through libc so no `notify` backend feature is needed), `placesChanged` when mounts, udisks2 drives or the GTK bookmarks change, `driveBackupsChanged` when Drive's backups config or a run's state file changes.
 

@@ -15,13 +15,13 @@ Every folder here is a QML module, `import qs.<path>`, so its name is one lowerc
 
 - [`annotate/`](annotate/README.md): Drawing over the screen, and the layer the screen capture runs on.
 - [`apps/`](apps/README.md): The full apps that open inside the island, one folder each.
-- [`control/`](control/README.md): The Control center: quick toggles and the sound, network and Bluetooth pages.
+- [`control/`](control/README.md): The Control center: quick toggles and the pages for sound, network, Bluetooth, display and power.
 - [`dev/`](dev/README.md): Test hooks, loaded only with `ISLA_DEV=1`.
 - [`glances/`](glances/README.md): The glances: the small live views the pill pages through, one folder per kind.
-- [`launcher/`](launcher/README.md): The app launcher.
+- [`launcher/`](launcher/README.md): The app launcher, with calculator, emoji and clipboard modes.
 - [`notifications/`](notifications/README.md): The notification service, its banners and history.
 - [`overview/`](overview/README.md): The workspace overview, with windows to drag between workspaces.
-- [`panel/`](panel/README.md): The panel a click on the pill opens: status, media, tray, glances and apps.
+- [`panel/`](panel/README.md): The panel that a click on Home or Super+I opens: status, media, glances, apps, tray and notifications.
 - [`pill/`](pill/README.md): The island window, and the state machine that decides what each monitor's pill shows.
 - [`services/`](services/README.md): The singletons that hold shared state and talk to the system.
 - [`ui/`](ui/README.md): Widgets shared by every view.
@@ -29,25 +29,25 @@ Every folder here is a QML module, `import qs.<path>`, so its name is one lowerc
 
 ## Small folders
 
-- `appearance/`: `AppearanceGroup.qml`, `AppearancePage.qml`, `ChoiceRow.qml` and 3 more
-- `camera/`: `CameraControls.qml`, `CameraNotice.qml`, `CameraPicture.qml` and 9 more
-- `capture/`: `CaptureAudio.qml`, `CaptureBar.qml`, `CaptureItems.qml` and 5 more
-- `greeter/`: `GreeterCard.qml`, `GreeterChip.qml`, `GreeterFooter.qml` and 8 more
-- `guide/`: `GuideCard.qml`, `GuideField.qml`, `GuideFoot.qml` and 6 more
-- `ipc/`: `IpcApps.qml`, `IpcShell.qml`, `IpcWork.qml`
-- `live/`: `InstallerTheme.qml`, `Live.qml`, `LiveCard.qml` and 3 more
-- `lock/`: `Backdrop.qml`, `CardChrome.qml`, `LockCard.qml` and 12 more
-- `osd/`: `BrightnessOsdView.qml`, `DemoOsdView.qml`, `LayoutOsdView.qml` and 2 more
-- `pairing/`: `CodeField.qml`, `PairingBody.qml`, `PairingButtons.qml` and 7 more
-- `plugin/`: `PluginCard.qml`, `PluginCommand.qml`, `PluginContext.qml` and 7 more
-- `polkit/`: `IdentityRow.qml`, `PolkitButtons.qml`, `PolkitCard.qml` and 7 more
-- `scrim/`: `Scrim.qml`
-- `session/`: `CountdownButtons.qml`, `CountdownDial.qml`, `CountdownRing.qml` and 7 more
-- `settings/`: `Chip.qml`, `Segmented.qml`, `SegmentedOption.qml` and 10 more
-- `share/`: `SharePicker.qml`, `SharePickerView.qml`, `nav.js` and 10 more
-- `switcher/`: `Keycap.qml`, `Switcher.qml`, `SwitcherCard.qml` and 11 more
-- `wallhaven/`: `SearchField.qml`, `WallhavenFilters.qml`, `WallhavenFooter.qml` and 12 more
-- `workshop/`: `WorkshopFoot.qml`, `WorkshopIpc.qml`, `WorkshopLinks.qml` and 8 more
+- `appearance/`: The Appearance page: theme, colours and what is recoloured.
+- `camera/`: The floating camera, a window of its own.
+- `capture/`: What the island shows while capturing the screen: the bar, the countdown and the recording's corner marks.
+- `greeter/`: The login screen that `greeter.qml` runs.
+- `guide/`: The Features map, a searchable window of everything Isla does.
+- `ipc/`: The parts of the `isla` IPC handler, grouped by subject.
+- `live/`: The welcome card and Install button of the islaOS live image.
+- `lock/`: The lock screen that `lock.qml` runs.
+- `osd/`: The short displays for volume, microphone, brightness and keyboard layout.
+- `pairing/`: The Bluetooth pairing card.
+- `plugin/`: The types a plugin builds on, the public `qs.plugin` API.
+- `polkit/`: The password dialog for administrator requests.
+- `scrim/`: The dimmed layer behind cards and overlays that open outside the island.
+- `session/`: The countdown before a restart or shutdown, and what is still unsaved.
+- `settings/`: The island's own settings and the rows and switches they share.
+- `share/`: The picker that asks which screen or window to share.
+- `switcher/`: The window switcher.
+- `wallhaven/`: The Wallhaven page: searching and picking wallpapers.
+- `workshop/`: The Steam Workshop page: searching Wallpaper Engine's videos.
 
 ## Files
 

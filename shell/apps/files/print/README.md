@@ -8,8 +8,8 @@ Printing from Isla Files: choosing a printer and its options, and following each
 
 ## Small folders
 
-- `lists/`: `FileList.qml`, `JobList.qml`, `JobRow.qml` and 2 more
-- `options/`: `CopiesOption.qml`, `OptionRow.qml`, `PagesOption.qml` and 2 more
+- `lists/`: The lists of printers, files and started jobs, and their rows.
+- `options/`: The option rows: copies, pages, paper, and the group that shows them.
 
 ## Files
 

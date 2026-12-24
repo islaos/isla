@@ -8,13 +8,13 @@ The folder on screen: its listing as a list or a grid, the path bar and the plac
 
 ## Small folders
 
-- `band/`: `BandRect.qml`, `BandScroll.qml`, `band-area.js`
-- `folder/`: `folder-io.js`, `folder-rows.js`
-- `grid/`: `GridTile.qml`, `grid-hits.js`
-- `list/`: `FileListHeader.qml`, `RowCell.qml`, `RowCells.qml` and 3 more
-- `path/`: `Crumb.qml`, `CrumbFade.qml`, `PathField.qml` and 1 more
-- `place/`: `PlaceGlyph.qml`, `PlaceName.qml`, `PlaceTips.qml` and 1 more
-- `sidebar/`: `UsageFoot.qml`, `places.js`
+- `band/`: The rubber band: its rectangle, its area and the scrolling at the edges.
+- `folder/`: How `FolderModel` reads a listing in parts and compares its rows.
+- `grid/`: The look of a grid tile, and which tiles a rubber band touches.
+- `list/`: The list's header and the cells of a row.
+- `path/`: The path bar's crumbs and its editing field.
+- `place/`: The parts of a row in the places column.
+- `sidebar/`: The groups of the places column, and the free space at its foot.
 
 ## Files
 

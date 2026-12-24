@@ -8,12 +8,12 @@ What the Desk does, with nothing drawn: navigation, selection, file operations, 
 
 ## Small folders
 
-- `history/`: `DeskReveal.qml`, `DeskSteps.qml`, `DeskWatch.qml`
-- `keys/`: `DeskCtrlKeys.qml`, `DeskPickKeys.qml`
-- `ops/`: `DeskOpsBase.qml`, `DeskOpsFiles.qml`, `DeskOpsMake.qml`
-- `pick/`: `DeskPickAnswer.qml`, `DeskPickSave.qml`
-- `selection/`: `DeskSelectionSync.qml`
-- `wiring/`: `DeskCore.qml`, `DeskFocus.qml`, `DeskInput.qml`
+- `history/`: Going back, forward and up, showing a file in its folder, and keeping the listing fresh.
+- `keys/`: The Alt and Ctrl shortcuts, and the keys during a pick.
+- `ops/`: The file operations by kind: trash and clipboard, and creating.
+- `pick/`: The answer of a pick, and the name to save as.
+- `selection/`: Keeping the selection right when the listing changes.
+- `wiring/`: Builds the controllers and connects them to each other and to the Desk.
 
 ## Files
 

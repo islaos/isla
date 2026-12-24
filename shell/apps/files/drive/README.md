@@ -12,10 +12,10 @@ These files only show and ask. The accounts, the backups and their commands are 
 
 ## Small folders
 
-- `connect/`: `ConnectBody.qml`, `ConnectButtons.qml`, `ConnectEvents.qml` and 4 more
-- `folders/`: `FolderAccounts.qml`, `FolderFooter.qml`, `FolderList.qml` and 1 more
-- `mirror/`: `MirrorCount.qml`, `MirrorKept.qml`, `MirrorLine.qml` and 1 more
-- `setup/`: `AccountCard.qml`, `DestBox.qml`, `ModeCard.qml` and 11 more
+- `connect/`: The parts of the sheet that connects an account.
+- `folders/`: The parts of the Drive folder picker.
+- `mirror/`: The parts of the sheet shown before Mirror removes files.
+- `setup/`: The sheet that sets up or changes a folder backup.
 
 ## Files
 

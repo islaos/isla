@@ -1,4 +1,4 @@
-// The chat family's numbers: panel sizes per app, the list card, rows, bubbles, flat messages, composer, reactions and motion, each tied to its shell source or marked proposed in the README.
+// The chat family's numbers: panel sizes per app, the list card, rows, bubbles, flat messages, composer, reactions and motion, each tied to its shell source or marked proposed in DESIGN.md.
 
 // WebAppView.qml: the page sits 10 px inside the island, radius 28. Base
 // sizes are each app's View.qml baseWidth and baseHeight; `zoom` is the

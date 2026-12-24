@@ -9,7 +9,7 @@ Requests wait in one queue for a few low priority workers. Files are untrusted: 
 ## Small folders
 
 - `sandbox/`: The sandbox the thumbnail tools (ffmpeg, ffprobe, pdftoppm and the image decoder, this binary's `image-thumb` mode) run in.
-- `tests/`: `images.rs`, `media.rs`
+- `tests/`: Tests of image, video and PDF thumbnails.
 
 ## Files
 

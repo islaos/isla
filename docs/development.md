@@ -11,7 +11,7 @@ nix build --dry-run .#isla-sandbox
 
 If it lists `qtwebengine-*.drv` as to be built, stop: that is a Chromium
 build. `nix develop` installs the pre-commit hook. Then read
-[`AGENTS.md`](../AGENTS.md) (layout and rules), find files through
+[`AGENTS.md`](../AGENTS.md) (the rules), find files through
 [`INDEX.md`](../INDEX.md) and see [architecture](architecture.md).
 
 ## The sandbox
@@ -162,7 +162,7 @@ CardBody {
 ### 2. Register it
 
 In `shell/glances/Glances.qml`, add `import qs.glances.today` and a
-`TodayGlance {},` line in `defs`.
+`TodayGlance {},` line in `builtin`.
 
 ### 3. Give it a place
 
@@ -185,8 +185,8 @@ A QML error shows in `$ISLA_SANDBOX/quickshell.log`.
 
 ### 5. Finish it
 
-Add the `today` folder to the `shell/glances/` row of the layout table in
-`AGENTS.md`, run the index and the gates, and attach screenshots to the pull
-request. To offer quick actions, override `actions(entry)`; to make it a live
+Run the gates with `--write-index`, which adds a line for the `today` folder to
+`shell/glances/README.md`; write its sentence there, and attach screenshots to
+the pull request. To offer quick actions, override `actions(entry)`; to make it a live
 activity at the front of the carousel, set `liveRank`
 (`shell/glances/kit/GlanceDef.qml` documents every property).

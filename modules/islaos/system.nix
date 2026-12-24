@@ -115,9 +115,8 @@ in
       useUserPackages = true;
       sharedModules = [ self.homeManagerModules.default ];
       users.${user} = {
+        imports = [ ./home ];
         home.stateVersion = lib.mkDefault config.system.stateVersion;
-        # A first wallpaper in Isla's folder, so a new session is not black.
-        home.file."Pictures/wallpapers/islaos.png".source = ../greeter/backdrop.png;
         modules.isla = {
           enable = true;
           browser = {

@@ -11,5 +11,5 @@ export function installBinds(sb, config) {
   bind("SUPER + I", "toggleHome");
   bind("SUPER + C", "toggleControl");
   bind("SUPER + V", "toggleClipboard");
-  bind("Super_L", "superTap", ", { release = true }");
+  bind("Super_L", "superTap", ", { release = true, ignore_mods = true }");
 }

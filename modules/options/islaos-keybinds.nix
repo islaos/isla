@@ -19,7 +19,7 @@ in
     inherit (binds) type;
     default = { };
     example = {
-      terminal = "SUPER + T";
+      terminal = "SUPER + SHIFT + Return";
       browser = null;
     };
     description = ''
@@ -30,11 +30,15 @@ in
     '';
   };
 
-  config.home-manager.users.${user}.wayland.windowManager.hyprland.extraConfig = ''
-    islaos_binds = {
-      keys = ${binds.luaKeys keys},
-      browser = ${binds.luaString browser.command},
-    }
-  ''
-  + hyprlandConfig;
+  # mkBefore: a user's own extraConfig (local.nix) comes after the base,
+  # so it can override it.
+  config.home-manager.users.${user}.wayland.windowManager.hyprland.extraConfig = lib.mkBefore (
+    ''
+      islaos_binds = {
+        keys = ${binds.luaKeys keys},
+        browser = ${binds.luaString browser.command},
+      }
+    ''
+    + hyprlandConfig
+  );
 }

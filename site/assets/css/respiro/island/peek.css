@@ -1,0 +1,17 @@
+/* Hover, focus or tap here to open the fixed pill. */
+.pill-peek {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 88px;
+  height: 36px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 0 0 18px 18px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.pill-peek:focus-visible {
+  outline-offset: 2px;
+}

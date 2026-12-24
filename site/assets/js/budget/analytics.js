@@ -66,7 +66,8 @@ function clickEvent(target) {
 
 function onClick(event) {
   const target = event.target instanceof Element ? event.target.closest('a[href], button') : null;
-  if (!target || !tracking()) return;
+  // `data-quiet` controls (tabs, copy) send their own, more useful event.
+  if (!target || 'quiet' in target.dataset || !tracking()) return;
   const { name, params } = clickEvent(target);
   // `beacon` keeps the hit alive when the click navigates away.
   gtag('event', name, { ...params, transport_type: 'beacon' });

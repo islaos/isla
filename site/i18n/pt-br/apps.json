@@ -55,5 +55,7 @@
   "f.logout": "Encerrar a sessão, com contagem regressiva",
   "f.reboot": "Reiniciar, com contagem regressiva",
   "f.poweroff": "Desligar, com contagem regressiva",
-  "f.media": "O que está tocando e o que vem depois"
+  "f.media": "O que está tocando e o que vem depois",
+  "apps.filter": "Filtrar por área",
+  "apps.filterAll": "Tudo"
 }

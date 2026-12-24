@@ -26,6 +26,7 @@ GitHub Releases, so deploy it only once a release carries one.
 - [Build](../docs/site/build.md) and [Deploy](../docs/site/deploy.md).
 - [Languages](../docs/site/languages.md): the catalogs and how to add one.
 - [Features](../docs/site/features.md) and [Claims](../docs/site/claims.md): what the pages show and promise.
+- [Components](../docs/site/components.md) and [Motion](../docs/site/motion.md): the shared markup, and the tokens every effect uses.
 - [Try it](../docs/site/try-it.md): the embedded [Storybook](../storybook/README.md) desktop.
 - [Device budget](../docs/site/device-budget.md), [Analytics](../docs/site/analytics.md) and [Privacy](../docs/site/privacy.md).
 - [Waitlist](../docs/site/waitlist.md): the addresses collected earlier.

@@ -12,6 +12,7 @@ per language: see [Languages](../../docs/site/languages.md).
 
 - `apps/`: The profile columns of the web apps diagram.
 - `configure/`: The app list of the configuration section.
+- `demos/`: The markup of the interactive feature demos.
 - `engine/`: The frame rate lanes and the patches of the engine section.
 - `features/`: The chapters of the features section and its index.
 

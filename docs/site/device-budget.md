@@ -9,7 +9,7 @@ the library's default registry:
 
 | Effect | Here |
 |---|---|
-| `entrances` | the page's motion: the pill's springs and state changes, the tagline's reveal, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still, the tagline lit |
+| `entrances` | the page's motion: the pill's springs and state changes, smooth scrolling, every transition and animation; without it the page moves as under reduced motion and holds still |
 | `shimmer` | the loops that run on their own, like the music wave in the pill; without it they hold still |
 | `blur` | the pill's content revealing out of a blur; without it it only fades |
 

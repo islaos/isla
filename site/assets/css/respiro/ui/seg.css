@@ -1,0 +1,91 @@
+/* The segmented control: tabs, a switch of pressed buttons or a radio group, in one [data-seg]. The
+   selection is a small black pill that slides (core/segmented.js); without JavaScript the selected
+   item is drawn as the pill itself. */
+.seg {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--kbd);
+}
+.seg > button,
+.seg > label,
+.seg-over > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 14px/20px var(--font);
+  white-space: nowrap;
+}
+.seg > button,
+.seg > label {
+  position: relative;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition:
+    color var(--t-fast) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.seg > :active {
+  transform: scale(0.97);
+}
+@media (pointer: coarse) {
+  .seg > button,
+  .seg > label {
+    min-height: 40px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg > button:hover,
+  .seg > label:hover {
+    color: var(--text);
+  }
+}
+.seg input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.seg > label:has(:focus-visible) {
+  outline: 2px solid var(--lagoon);
+  outline-offset: 2px;
+}
+.seg:not(.seg-on) > [aria-selected='true'],
+.seg:not(.seg-on) > [aria-pressed='true'],
+.seg:not(.seg-on) > label:has(:checked) {
+  background: var(--pill);
+  color: #fff;
+}
+.seg-over {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  visibility: hidden;
+  /* The pill is the overlay itself, so it travels as one piece across the gaps. */
+  background: var(--pill);
+  transition: clip-path var(--t-spring) var(--ease-spring);
+}
+.seg-on > .seg-over {
+  visibility: visible;
+}
+.seg-over > span {
+  position: absolute;
+  color: #fff;
+}
+.seg-over.jump,
+html[data-framebudget]:not([data-framebudget-effects~='entrances']) .seg-over {
+  transition: none;
+}

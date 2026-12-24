@@ -11,8 +11,9 @@
 # - the pages: the templates (index, docs, privacy, pages/apps, pages/releases) rendered per language
 #   from i18n/ (and pages/releases.json) by lib/render.js, each area's script tags folded into one tag,
 #   plus sitemap.xml and robots.txt.
-# - assets/js/theme.js as it is: every page loads it blocking in <head> to set
-#   the theme before the first paint, so it is not an area.
+# - assets/js/theme.js and transitions.js as they are: every page loads them
+#   blocking in <head> (the theme before the first paint, the view transition
+#   listeners before the first render), so they are not areas.
 # - assets/js/budget/: the device budget (assets/js/budget/budget.js) as
 #   an ES module with framebudget's core, its diagnostics panel a chunk
 #   loaded only on `?framebudget`.
@@ -99,7 +100,7 @@ copy_assets() {
   cp --no-preserve=mode "$here"/assets/fonts/instrument-sans.woff2 "$here"/assets/fonts/LICENSE-instrument-sans.txt "$out/assets/fonts/"
   cp -r --no-preserve=mode "$here/assets/img" "$here/assets/favicon" "$out/assets/"
   cp --no-preserve=mode "$here/assets/favicon/favicon.ico" "$out/"
-  cp --no-preserve=mode "$here/assets/js/theme.js" "$out/assets/js/"
+  cp --no-preserve=mode "$here/assets/js/theme.js" "$here/assets/js/transitions.js" "$out/assets/js/"
   cp --no-preserve=mode "$here"/art/*.png "$here"/art/*.svg "$out/art/"
   # The release headers GitHub release notes link to.
   mkdir -p "$out/art/release"
@@ -135,6 +136,7 @@ bundle_css
 while read -r area; do
   bundle_js "$area"
 done < <(areas)
+bundle_demos
 rewrite_html
 render_pages
 bundle_budget

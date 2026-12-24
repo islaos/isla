@@ -19,7 +19,12 @@ the index or give it a picture.
   `isla-sandbox` with invented windows (`art/shots/desk/`) and the mail
   fixtures. Retake them with `art/shots/shell.sh`, which starts and stops its
   own sandbox. The shell's words in them are English.
-- The pill's states are live (`sections/pills.js`).
+- Five pieces of the features are interactive: the pill explorer, the reply in
+  the pill, the launcher, the window switcher and Capture. Their markup is in
+  `partials/demos/`, their styles in `sections/demos/`, and each script is its
+  own file in `assets/js/demos/`, loaded only when the piece nears the view
+  (`sections/demos.js`). Without JavaScript the pictures show instead. They
+  follow `shell/services/guide/feature-list.js`: change them with the shell.
 - Below 600px a wide window is drawn larger and cut at one side (`wide` with
   `pan-start`, `pan-mid` or `pan-end`), and a whole-screen picture around its
   middle (`zoom` and `cap`, in `features/screens.css`).

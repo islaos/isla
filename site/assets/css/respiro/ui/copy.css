@@ -1,0 +1,77 @@
+/* The copy button and its confirmed state (core/copy.js). Both labels share one cell, so the button
+   never changes width; icon and label cross over with a little blur where the device affords it. */
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-block-start: 7px;
+  margin-inline-start: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kbd);
+  color: var(--text);
+  font: 600 13px/18px var(--font);
+  cursor: pointer;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background-color var(--t-fast) ease;
+}
+.copy:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: var(--line2);
+  }
+}
+@media (pointer: coarse) {
+  .copy {
+    min-height: 40px;
+    margin-block-start: 4px;
+  }
+}
+.copy-icons,
+.copy-labels {
+  display: grid;
+  justify-items: center;
+}
+.copy-icons > *,
+.copy-labels > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-ui) var(--ease-out),
+    filter var(--t-ui) var(--ease-out);
+}
+.copy-icons svg {
+  width: 15px;
+  height: 15px;
+}
+.copy-check,
+.copy-labels > :last-child,
+.copy[data-state] .copy-labels > :first-child,
+.copy[data-state='done'] .copy-copy {
+  opacity: 0;
+  filter: blur(2px);
+}
+.copy-check,
+.copy[data-state='done'] .copy-copy {
+  transform: scale(0.6);
+}
+.copy[data-state='done'] .copy-check,
+.copy[data-state] .copy-labels > :last-child {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.copy[data-state='done'] {
+  color: var(--link);
+}
+.copy[data-state='fail'] {
+  color: var(--err);
+}
+html[data-framebudget]:not([data-framebudget-effects~='blur']) .copy * {
+  filter: none;
+}

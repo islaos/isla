@@ -8,7 +8,7 @@
   color: #fff;
   transform-origin: top center;
   transform: scale(1);
-  transition: transform 0.5s var(--site-ease);
+  transition: transform var(--t-move) var(--ease-drawer);
 }
 .conf:not(.off-scale) .launch {
   transform: scale(1.1);
@@ -32,9 +32,9 @@
   border-radius: 16px;
   text-align: center;
   transition:
-    opacity 0.3s var(--out-cubic),
-    transform 0.5s var(--site-ease),
-    background-color 0.3s var(--out-cubic);
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-move) var(--ease-drawer),
+    background-color var(--t-ui) var(--ease-out);
 }
 @media (max-width: 480px) {
   .launch {
@@ -82,19 +82,4 @@
 }
 .nokey {
   color: rgba(255, 255, 255, 0.66);
-}
-/* Each option, applied. A removed app closes its place; the rest of the row stays centred. */
-.conf:not(.off-tg) [data-app='tg'] {
-  display: none;
-}
-.conf:not(.off-slack) [data-app='slack'] .kd,
-.conf.off-slack [data-app='slack'] .kn,
-.conf:not(.off-discord) [data-app='discord'] .kd,
-.conf.off-discord [data-app='discord'] .kn {
-  display: none;
-}
-.conf.at-tg [data-app='tg'],
-.conf.at-slack [data-app='slack'],
-.conf.at-discord [data-app='discord'] {
-  background: rgba(73, 162, 254, 0.28);
 }

@@ -21,9 +21,6 @@
   --desk: #1e1e1e;
   --stage: #242424;
   --window: #2c2c2c;
-  --out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
-  --in-quad: cubic-bezier(0.11, 0, 0.5, 0);
-  --site-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --font: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   --gut: 16px;

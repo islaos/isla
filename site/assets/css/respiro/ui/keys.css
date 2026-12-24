@@ -1,0 +1,35 @@
+/* Inline code and keys, plus the touch manners every control shares. */
+:not(pre) > code {
+  font: 400 0.875em var(--mono);
+  color: var(--text);
+  background: var(--kbd);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* A key cap: a lit top face on a darker base. */
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 4px 7px 5px;
+  border: 1px solid var(--line2);
+  border-radius: 7px;
+  background: var(--surf);
+  box-shadow: 0 2px 0 var(--line2);
+  color: var(--text);
+  font: 600 12px/1 var(--font);
+  text-align: center;
+  vertical-align: 1px;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+summary,
+label {
+  touch-action: manipulation;
+}

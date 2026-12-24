@@ -1,0 +1,46 @@
+/* The apps page's area filter and the chip of the section being read; the releases page's tabs. */
+.idx-filter {
+  margin: 0 0 32px;
+}
+.idx.one {
+  columns: auto;
+}
+.idx.one ul {
+  columns: 3 260px;
+  column-gap: 32px;
+}
+.idx.one li {
+  break-inside: avoid;
+}
+.chips a[aria-current] {
+  background: var(--pill);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--line2);
+}
+@media (hover: hover) {
+  .chips a[aria-current]:hover {
+    background: var(--pill);
+  }
+}
+.rel-main .tabs {
+  margin-top: 0;
+}
+.rel-main .tabs [role='tabpanel'] > :first-child {
+  margin-top: 0;
+}
+.rel-main .tabs[data-on] [role='tabpanel'] {
+  padding-top: 16px;
+}
+.rel-main .tabs[data-on] [role='tabpanel'][hidden='until-found'] {
+  padding: 0;
+}
+.rel-main .tabs:not([data-on]) [role='tabpanel'] + [role='tabpanel'] {
+  margin-top: 40px;
+}
+/* A long unbroken phrase (Japanese wraps by phrase) must not widen a narrow phone. */
+.pg .sec-head {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pg .sec-head h2 {
+  overflow-wrap: anywhere;
+}

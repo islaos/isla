@@ -1,10 +1,11 @@
-/* The header over the hero, and the theme toggle (assets/js/theme.js): it follows the system until you pick. */
+/* The header over the hero, and the round button of its theme control (ui/theme.css). */
 .top {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  z-index: 6;
+  /* Over the docs' sticky contents, so its popovers are never cut. */
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,7 +32,7 @@
   font-size: 14px;
   color: var(--dim);
   text-decoration: none;
-  transition: color 0.3s var(--out-cubic);
+  transition: color var(--t-ui) var(--ease-out);
 }
 @media (hover: hover) {
   .top nav a.ln:hover {
@@ -68,8 +69,8 @@
   color: var(--text);
   box-shadow: inset 0 0 0 1px var(--line2);
   transition:
-    transform 0.16s var(--out-cubic),
-    background-color 0.3s var(--out-cubic);
+    transform var(--t-press) var(--ease-out),
+    background-color var(--t-ui) var(--ease-out);
 }
 .theme:active {
   transform: scale(0.94);
@@ -84,8 +85,8 @@
   width: 18px;
   height: 18px;
   transition:
-    opacity 0.2s var(--out-cubic),
-    transform 0.3s var(--out-cubic);
+    opacity 0.2s var(--ease-out),
+    transform var(--t-ui) var(--ease-out);
 }
 .theme .i-sun {
   opacity: 0;

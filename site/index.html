@@ -3,15 +3,20 @@
   <head>
     {{>head}}
     <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/motion.js" defer></script>
     <script src="/assets/js/core/copy.js" defer></script>
     <script src="/assets/js/core/lang.js" defer></script>
     <script src="/assets/js/core/nav.js" defer></script>
+    <script src="/assets/js/core/segmented.js" defer></script>
+    <script src="/assets/js/core/tabs.js" defer></script>
+    <script src="/assets/js/core/reveal.js" defer></script>
     <script src="/assets/js/respiro/views.js" defer></script>
     <script src="/assets/js/respiro/island/spring.js" defer></script>
     <script src="/assets/js/respiro/island.js" defer></script>
     <script src="/assets/js/respiro/island/contours.js" defer></script>
+    <script src="/assets/js/respiro/peek.js" defer></script>
     <script src="/assets/js/respiro/page.js" defer></script>
-    <script src="/assets/js/respiro/sections/pills.js" defer></script>
+    <script src="/assets/js/respiro/sections/demos.js" defer></script>
     <script src="/assets/js/respiro/sections/plot.js" defer></script>
     <script src="/assets/js/respiro/sections/apps.js" defer></script>
     <script src="/assets/js/respiro/sections/lanes.js" defer></script>
@@ -26,8 +31,8 @@
 
     {{>header}}
 
-    <!-- The live pill, fixed at the top edge. It opens with the page and follows the section in view (assets/js/respiro/page.js). -->
-    <div class="fixisl" aria-hidden="true"><div class="isl" id="isl-fixed"></div></div>
+    <!-- The live pill, fixed at the top edge. It opens with the page, rests as a small tab once scrolled and says what the section in view is about on hover, focus or tap (assets/js/respiro/page.js). -->
+    <div class="fixisl"><div class="isl" id="isl-fixed" aria-hidden="true"></div><button type="button" class="pill-peek" id="pill-peek" aria-expanded="false" aria-label="{{demo.peek}}" data-quiet></button></div>
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="h-hero">
@@ -153,9 +158,15 @@
             <h2 id="h-install" class="disp d-l">{{install.title}}</h2>
             <p>{{install.lede}}</p>
           </div>
-          <div class="paths">
+          <div class="tabs ways" data-tabs="way">
+            <div class="seg" data-seg role="tablist" aria-label="{{install.title}}" hidden>
+              <button role="tab" type="button" data-quiet data-tab="image" id="t-image" aria-controls="p-image" aria-selected="true">{{install.isoTitle}}</button>
+              <button role="tab" type="button" data-quiet data-tab="nixos" id="t-flake" aria-controls="p-flake" aria-selected="false" tabindex="-1">{{install.hmTitle}}</button>
+            </div>
+            <div class="tab-panels">
+              <div role="tabpanel" tabindex="0" id="p-image" aria-labelledby="t-image">
             <article class="path">
-              <div class="path-h"><h3>{{install.isoTitle}}</h3><span class="tag live">{{install.isoTag}}</span></div>
+              <div class="path-h"><h3 class="tab-h">{{install.isoTitle}}</h3><span class="tag live">{{install.isoTag}}</span></div>
               <p>{{install.isoText}}</p>
               <ol class="steps">
                 <li>{{install.iso1}}</li>
@@ -168,25 +179,28 @@
               </div>
               <p class="note">{{install.isoNote}}</p>
             </article>
+              </div>
+              <div role="tabpanel" tabindex="0" id="p-flake" aria-labelledby="t-flake">
             <article class="path">
-              <div class="path-h"><h3>{{install.hmTitle}}</h3><span class="tag live">{{install.hmTag}}</span></div>
+              <div class="path-h"><h3 class="tab-h">{{install.hmTitle}}</h3><span class="tag live">{{install.hmTag}}</span></div>
               <p>{{install.hmText}}</p>
-              <div class="code">
-                <div class="code-top"><span>flake.nix</span><button class="copy" type="button" data-copy="#snippet">{{ui.copy}}</button></div>
-<pre id="snippet" dir="ltr"><code>inputs.isla.url = <span class="s">"github:islaos/isla"</span>;
+              <pre data-code="nix" data-name="flake.nix" data-mark="1" id="snippet">inputs.isla.url = "github:islaos/isla";
 
 home-manager.users.you = {
-  <span class="k">imports</span> = [ isla.homeManagerModules.default ];
-  modules.isla.enable = <span class="k">true</span>;
-  modules.isla.iconStyle = <span class="s">"tile"</span>;
-};</code></pre>
-              </div>
+  imports = [ isla.homeManagerModules.default ];
+  modules.isla.enable = true;
+  modules.isla.iconStyle = "tile";
+};</pre>
               <ol class="steps">
                 <li>{{install.hm1}}</li>
                 <li>{{install.hm2}}</li>
               </ol>
               <p class="note"><a href="{{base}}/docs/#flake">{{install.hmDocs}}</a></p>
             </article>
+              </div>
+            </div>
+          </div>
+          <div class="paths">
             <article class="path path-soon" aria-labelledby="h-arch">
               <div class="path-h"><h3 id="h-arch">{{install.archTitle}}</h3><span class="tag soon">{{install.archTag}}</span></div>
               <p>{{install.archText}}</p>

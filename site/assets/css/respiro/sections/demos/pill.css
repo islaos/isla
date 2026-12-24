@@ -1,0 +1,23 @@
+/* The pill explorer: one screen, one island, a state per radio. */
+.pillx {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.pillx .scr {
+  justify-self: stretch;
+  flex: none;
+  height: 220px;
+  cursor: pointer;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pillx .seg {
+  justify-content: center;
+}
+html:not(.js) .pillx .seg,
+html:not(.js) .pillx .demo-hint {
+  display: none;
+}

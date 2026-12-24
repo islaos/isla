@@ -1,4 +1,4 @@
-/* The docs page's tables of keys and options, key caps, and the tabs that switch between install paths. */
+/* The docs page's tables of keys and options, and combinations. */
 .tbl {
   overflow-x: auto;
   border-radius: 16px;
@@ -41,56 +41,62 @@
   margin-inline: 4px;
 }
 
-.doc .tabs {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  margin-top: 14px;
-  padding: 6px;
-  border-radius: 24px;
-  background: var(--surf);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.tablist {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--kbd);
-  max-width: 100%;
-}
-.tablist button {
-  font: 600 14px/20px var(--font);
-  padding: 7px 16px;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  background: transparent;
-  color: var(--dim);
-  transition:
-    background-color 0.3s var(--out-cubic),
-    color 0.3s var(--out-cubic);
-}
-.tablist button:active {
-  transform: scale(0.97);
-}
-@media (hover: hover) {
-  .tablist button:hover {
-    color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .tbl tbody tr:hover {
+    background: var(--kbd);
   }
 }
-.tablist button[aria-selected='true'] {
-  background: var(--surf);
-  color: var(--text);
-  box-shadow: 0 0 0 1px var(--line2);
+/* Wide enough for columns: the head of a long table stays in view. `clip` rounds the corners without
+   making the table its own scroller, which would pin the head to it. */
+@media (min-width: 720px) {
+  .tbl {
+    overflow: clip;
+  }
+  .tbl th {
+    position: sticky;
+    top: 0;
+    background: var(--surf);
+    box-shadow: 0 1px 0 var(--line);
+  }
 }
-.tabs[data-on] .tab-h {
-  display: none;
+@media (min-width: 720px) and (max-width: 899px) {
+  .tbl th {
+    top: 57px;
+  }
 }
-.tabs [role='tabpanel'] > :first-child {
-  margin-top: 16px;
-}
-.tabs[data-on] [role='tabpanel'] > :first-child {
-  margin-top: 16px;
+/* A phone: each row is a block (keys or option, default, what it does). */
+@media (max-width: 719px) {
+  .tbl table,
+  .tbl tbody,
+  .tbl tr,
+  .tbl td {
+    display: block;
+  }
+  .tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tbl tr {
+    padding: 12px 16px;
+  }
+  .tbl tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .tbl td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .tbl td:first-child {
+    white-space: normal;
+  }
+  .tbl td code {
+    white-space: normal;
+  }
+  .tbl td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--faint);
+  }
 }

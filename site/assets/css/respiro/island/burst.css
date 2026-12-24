@@ -55,5 +55,5 @@
   height: 100%;
   background: var(--lagoon);
   transform-origin: left;
-  transition: transform 0.3s var(--out-cubic);
+  transition: transform var(--t-ui) var(--ease-out);
 }

@@ -48,21 +48,26 @@ All paths below are relative to `site/`.
   the font, the brand colors and the light and dark themes).
 - `assets/js/respiro/`: the page's classic `defer` scripts, in tag order:
   `views.js` (the pill's views and `window.Respiro`), `island.js` (the pill,
-  with `island/spring.js` and `island/contours.js`), `page.js` (layout and the
-  section watcher), `sections.js` (the tagline, the memory bars and the copy
-  button, with `sections/pills.js`, the features' row of pills,
+  with `island/spring.js` and `island/contours.js`), `peek.js` (what the fixed
+  pill shows), `page.js` (layout), `sections.js` (the memory bars, with `sections/demos.js`,
+  which loads the features' demos,
   `sections/plot.js`, `sections/apps.js` (the engine switch),
   `sections/lanes.js` (the frame rate lanes) and `sections/configure.js`
   (the option lines)), `try.js` (the demo frame, see [Try it](try-it.md))
-  and `docs/` scripts (`tabs.js`, `toc.js`) for the docs page; `core/` holds
-  the i18n, copy-button, language and header scripts every page loads.
+  and `docs/toc.js` for the docs page; `core/` holds the scripts every page
+  loads: i18n, the motion budget, code blocks, language, header, segmented
+  control, tabs and scroll reveal. `pages/` is shared by docs, apps and
+  releases (find in closed tabs, the section being read, the apps filter);
+  `docs/` holds the contents, the keybindings filter and the heading links.
   `core/nav.js` fits the header in every language: links that do not fit beside
   the brand and the pill move into a "More" menu, in `data-fold` order
   (`partials/header.html`); `page.js` sends it the pill's width (`isla:pill`).
 - `assets/js/theme.js`: loaded blocking in each page's `<head>`, not an
   area. It sets `data-theme` before the first paint (`?theme=light|dark`,
-  then localStorage `isla-theme`, then the system), preloads the hero
-  picture for that theme, and wires the header's theme button.
+  then the visitor's choice in localStorage `islaos-theme`, else Auto, which
+  follows the device live), preloads the hero picture for that theme, and
+  wires the header's Auto / Light / Dark control. `assets/js/transitions.js`,
+  blocking too, guards the page-to-page view transitions.
 - `assets/img/respiro/`: the art as WebP, 2x and 1x. `horizon-*` is the
   hero (the 3061x1162 window at +0+150 of the painted canvas) and
   `aerial-*-isle-*` the outro (the 1600x640 window at +730+191 of the

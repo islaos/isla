@@ -1,0 +1,77 @@
+/* What the features' interactive pieces (partials/demos/) share. Without JavaScript the pictures show
+   (.nojs); with it, the live piece, whose markup is already there, so nothing moves when its script lands. */
+html.js .demo .nojs {
+  display: none;
+}
+html:not(.js) .demo .live {
+  display: none;
+}
+.demo {
+  min-width: 0;
+}
+.demo .live {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.demo-hint,
+.demo-tries,
+.demo-keys {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dim);
+}
+.demo-tries,
+.demo-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.demo-tries button,
+.demo-keys button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kbd);
+  color: var(--text);
+  font: 600 13px/1 var(--font);
+  cursor: pointer;
+  transition: transform var(--t-press) var(--ease-out);
+}
+.demo-tries button {
+  font-family: var(--mono);
+}
+.demo button:active {
+  transform: scale(0.97);
+}
+/* The island inside a demo: its views take the pointer, and the ones not showing leave the tab order. */
+.replyx .isl-in,
+.replyx .isl-c.on,
+.replyx .isl-c.on * {
+  pointer-events: auto;
+}
+.replyx .isl-c {
+  visibility: hidden;
+}
+.replyx .isl-c.on {
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .demo-tries button:hover,
+  .demo-keys button:hover {
+    background: var(--line2);
+  }
+  .demo .sw-tile:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .demo .rp-acts button:hover,
+  .demo .rp-row button:hover {
+    filter: brightness(1.2);
+  }
+}

@@ -55,5 +55,7 @@
   "f.logout": "Cerrar sesión, con cuenta atrás",
   "f.reboot": "Reiniciar, con cuenta atrás",
   "f.poweroff": "Apagar, con cuenta atrás",
-  "f.media": "Lo que suena y lo que viene"
+  "f.media": "Lo que suena y lo que viene",
+  "apps.filter": "Filtrar por área",
+  "apps.filterAll": "Todo"
 }

@@ -1,0 +1,92 @@
+/* The window switcher (demos/switcher.js): thumbnails by recency and a ring that moves between them. */
+.swx .scr {
+  flex: none;
+  height: 300px;
+  justify-content: center;
+  padding: 16px 12px;
+}
+.sw-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  padding: 14px;
+  border-radius: 26px;
+  background: var(--pill);
+  color: #fff;
+  transition:
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-move) var(--ease-drawer),
+    visibility var(--t-ui);
+}
+.sw-panel.away {
+  opacity: 0;
+  transform: scale(0.96);
+  visibility: hidden;
+}
+.sw-title {
+  margin: 0 0 10px;
+  font: 600 14px/20px var(--font);
+}
+.sw-tiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sw-tile {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  font: 500 12px/16px var(--font);
+  cursor: pointer;
+}
+.sw-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 2px solid var(--lagoon);
+  border-radius: 14px;
+  background: rgba(73, 162, 254, 0.16);
+  pointer-events: none;
+  transition: transform var(--t-ui) var(--ease-in-out);
+}
+.sw-ring.jump {
+  transition: none;
+}
+.sw-thumb,
+.sw-front {
+  background: #fcfcfd repeating-linear-gradient(transparent 0 7px, rgba(14, 17, 22, 0.28) 7px 9px) 8px 6px / 62% 70% no-repeat;
+}
+.sw-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+}
+.sw-thumb.log,
+.sw-front[data-win='log'] {
+  background-color: #161a20;
+  background-image: repeating-linear-gradient(transparent 0 7px, rgba(255, 255, 255, 0.3) 7px 9px);
+}
+.sw-front {
+  position: absolute;
+  inset: 20px;
+  border-radius: 12px;
+  background-size: 50% 60%;
+  background-position: 24px 48px;
+}
+.sw-front::before {
+  content: attr(data-name);
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  font: 700 14px/20px var(--font);
+  color: #0e1116;
+}
+.sw-front[data-win='log']::before {
+  color: #fff;
+}

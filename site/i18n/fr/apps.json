@@ -55,5 +55,7 @@
   "f.logout": "Fermer la session, avec compte à rebours",
   "f.reboot": "Redémarrer, avec compte à rebours",
   "f.poweroff": "Éteindre, avec compte à rebours",
-  "f.media": "Ce qui joue, et ce qui suit"
+  "f.media": "Ce qui joue, et ce qui suit",
+  "apps.filter": "Filtrer par domaine",
+  "apps.filterAll": "Tout"
 }

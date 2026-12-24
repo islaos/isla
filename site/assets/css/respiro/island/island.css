@@ -67,18 +67,18 @@
   transform: scale(0.96);
   transform-origin: top center;
   transition:
-    opacity 0.13s var(--in-quad),
-    filter 0.13s var(--in-quad),
-    transform 0.13s var(--in-quad);
+    opacity 0.1s var(--ease-out),
+    filter 0.1s var(--ease-out),
+    transform 0.1s var(--ease-out);
 }
 .isl-c.on {
   opacity: 1;
   filter: none;
   transform: none;
   transition:
-    opacity 0.3s var(--out-cubic) 0.11s,
-    filter 0.3s var(--out-cubic) 0.11s,
-    transform 0.3s var(--out-cubic) 0.11s;
+    opacity var(--t-fast) var(--ease-out) 0.04s,
+    filter var(--t-fast) var(--ease-out) 0.04s,
+    transform var(--t-fast) var(--ease-out) 0.04s;
 }
 .isl-c > * {
   pointer-events: none;
@@ -87,4 +87,7 @@
   font: 700 14px/1 var(--font);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
+}
+.isl .v-tab .clk {
+  font-size: 11px;
 }

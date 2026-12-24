@@ -1,0 +1,94 @@
+/* Capture (demos/capture.js): a frozen screen of two windows under the bar, one look per tool. */
+.cp-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #232a33;
+}
+.cp-bar.seg {
+  justify-content: center;
+  border-radius: 0 0 22px 22px;
+  background: var(--pill);
+}
+.cp-bar.seg > button {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0 12px;
+}
+.cp-bar .seg-over {
+  background: #fff;
+}
+.cp-bar .seg-over > span {
+  color: #000;
+  padding: 0 12px;
+}
+.cp-stage {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  height: 264px;
+  margin: 12px;
+  overflow: hidden;
+  font: 400 12px/1.7 var(--mono);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cp-stage[data-tool='area'],
+.cp-stage[data-tool='color'] {
+  cursor: crosshair;
+}
+.cp-stage[data-tool='area'] {
+  touch-action: none;
+}
+.cp-win {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cp-win.notes {
+  background: #fcfcfd;
+  color: #232a33;
+}
+.cp-win.notes b {
+  color: #17497b;
+}
+.cp-win.log {
+  background: #161a20;
+  color: #c9d1da;
+}
+.cp-pass {
+  align-self: start;
+  padding-inline: 3px;
+}
+.cp-stage[data-tool='text'] .cp-win {
+  cursor: text;
+}
+.cp-stage[data-tool='text'][data-win='log'] .cp-win.log span,
+.cp-stage[data-tool='text'][data-win='notes'] .cp-win.notes span {
+  background: rgba(73, 162, 254, 0.32);
+}
+@media (max-width: 599px) {
+  .cp-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 300px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 479px) {
+  .cp-bar.seg {
+    gap: 0;
+  }
+  .cp-bar.seg > button,
+  .cp-bar .seg-over > span {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}

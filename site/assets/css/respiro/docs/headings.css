@@ -1,0 +1,59 @@
+/* A heading and its # link (assets/js/docs/links.js): shown on hover or focus, always there on touch screens. */
+.hh {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.doc .hh-h3 {
+  margin-top: 36px;
+}
+.doc .hh > h3 {
+  margin: 0;
+}
+.doc .hh > h3[id] {
+  scroll-margin-top: 72px;
+}
+.doc a.hlink {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--dim);
+  font: 600 18px/1 var(--font);
+  text-decoration: none;
+}
+.hlink > * {
+  grid-area: 1 / 1;
+}
+.hlink svg {
+  width: 16px;
+  height: 16px;
+}
+.hlink svg,
+.hlink[data-state] > span {
+  visibility: hidden;
+}
+.hlink[data-state] svg {
+  visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hlink {
+    opacity: 0;
+  }
+  .hh:hover .hlink,
+  .hlink:focus-visible,
+  .hlink[data-state] {
+    opacity: 1;
+  }
+  .doc a.hlink:hover {
+    background: var(--kbd);
+  }
+}
+@media (pointer: coarse) {
+  .doc a.hlink {
+    width: 40px;
+    height: 40px;
+  }
+}

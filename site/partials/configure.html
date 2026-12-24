@@ -4,20 +4,36 @@
             <h2 id="h-conf" class="disp d-l">{{conf.title}}</h2>
             <p>{{conf.lede}}</p>
           </div>
+          <p class="conf-hint">{{conf.hint}}</p>
           <div class="conf-grid">
-            <div class="conf-code">
-              <div class="code">
-                <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-conf">{{ui.copy}}</button></div>
-<pre id="c-conf" dir="ltr"><code>modules.isla = {
-  <button type="button" class="cfg-line" data-cfg="tg" aria-pressed="true" aria-describedby="fx-tg">apps.telegram.enable = <span class="k">false</span>;         <span class="c"># slack whatsapp discord telegram spotify files calendar mail</span></button>
-  keybinds = {
-    <button type="button" class="cfg-line" data-cfg="slack" aria-pressed="true" aria-describedby="fx-slack">slack = <span class="s">"SUPER + SHIFT + A"</span>;       <span class="c"># a key, a list of keys, or null for none</span></button>
-    <button type="button" class="cfg-line" data-cfg="discord" aria-pressed="true" aria-describedby="fx-discord">discord = <span class="k">null</span>;</button>
-  };
-  <button type="button" class="cfg-line" data-cfg="scale" aria-pressed="true" aria-describedby="fx-scale">settings.uiScale = 1.1;              <span class="c"># any of Isla's settings</span></button>
-};</code></pre>
+            <div class="code conf-code">
+              <div class="code-top" dir="ltr"><span class="code-name">home.nix</span><button class="copy" type="button" data-copy="#c-conf">{{ui.copy}}</button></div>
+              <pre id="c-conf" hidden>modules.isla = {
+  apps.telegram.enable = false;
+  keybinds.slack = "SUPER + SHIFT + A";
+  keybinds.discord = null;
+  settings.uiScale = 1.1;
+};</pre>
+              <p class="opt-brace" dir="ltr" aria-hidden="true"><span class="a">modules.isla</span> = {</p>
+              <div class="opts">
+                <button type="button" class="opt" role="switch" aria-checked="true" data-cfg="tg" data-quiet>
+                  <span class="opt-say">{{conf.fxTg}}</span><span class="opt-sw" aria-hidden="true"></span>
+                  <code class="opt-code" dir="ltr"><span class="a">apps.telegram.enable</span> = <span class="n">false</span>;</code>
+                </button>
+                <button type="button" class="opt" role="switch" aria-checked="true" data-cfg="slack" data-quiet>
+                  <span class="opt-say">{{conf.fxSlack}}</span><span class="opt-sw" aria-hidden="true"></span>
+                  <code class="opt-code" dir="ltr"><span class="a">keybinds.slack</span> = <span class="s">"SUPER + SHIFT + A"</span>;</code>
+                </button>
+                <button type="button" class="opt" role="switch" aria-checked="true" data-cfg="discord" data-quiet>
+                  <span class="opt-say">{{conf.fxDiscord}}</span><span class="opt-sw" aria-hidden="true"></span>
+                  <code class="opt-code" dir="ltr"><span class="a">keybinds.discord</span> = <span class="n">null</span>;</code>
+                </button>
+                <button type="button" class="opt" role="switch" aria-checked="true" data-cfg="scale" data-quiet>
+                  <span class="opt-say">{{conf.fxScale}}</span><span class="opt-sw" aria-hidden="true"></span>
+                  <code class="opt-code" dir="ltr"><span class="a">settings.uiScale</span> = <span class="n">1.1</span>;</code>
+                </button>
               </div>
-              <p class="conf-hint">{{conf.hint}}</p>
+              <p class="opt-brace" dir="ltr" aria-hidden="true">};</p>
             </div>
             <div class="conf-screen" dir="ltr">
               <div class="launch" id="launch">
@@ -27,15 +43,9 @@
               </div>
             </div>
           </div>
-          <ul class="conf-effects">
-            <li data-fx="tg" id="fx-tg">{{conf.fxTg}}</li>
-            <li data-fx="slack" id="fx-slack">{{conf.fxSlack}}</li>
-            <li data-fx="discord" id="fx-discord">{{conf.fxDiscord}}</li>
-            <li data-fx="scale" id="fx-scale">{{conf.fxScale}}</li>
-          </ul>
           <div class="conf-orig">
             <p>{{conf.orig}} <a href="{{base}}/apps/#original">{{conf.origMore}}</a></p>
-            <pre dir="ltr"><code>modules.isla.apps.slack.restyle = false;</code></pre>
+            <pre data-code="nix" data-name="home.nix" id="c-conf-orig">modules.isla.apps.slack.restyle = false;</pre>
           </div>
           <p class="conf-where">{{conf.where}} <a href="{{base}}/docs/#options">{{conf.docs}}</a></p>
         </div>

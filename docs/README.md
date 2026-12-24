@@ -37,6 +37,7 @@ Guides by subject: how to work on Isla, how it is built, and the decisions behin
 - [The site](../site/README.md): [sources](site/sources.md), [build](site/build.md),
   [deploy](site/deploy.md), [languages](site/languages.md),
   [features](site/features.md), [claims](site/claims.md),
+  [components](site/components.md), [motion](site/motion.md),
   [Try it](site/try-it.md), [device budget](site/device-budget.md),
   [analytics](site/analytics.md), [privacy](site/privacy.md) and the
   [waitlist](site/waitlist.md).

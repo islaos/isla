@@ -1,0 +1,79 @@
+/* Capture: what each tool puts on the frozen screen (capture.css draws the screen). */
+.cp-sel,
+.cp-arrow,
+.cp-chip,
+.cp-rec {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-move) var(--ease-out),
+    visibility var(--t-ui);
+}
+.cp-sel {
+  /* The area demos/capture.js starts with, so its landing moves nothing. */
+  left: 12%;
+  top: 24%;
+  width: 42%;
+  height: 46%;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 100vmax rgba(3, 16, 32, 0.45);
+}
+.cp-arrow {
+  right: 4%;
+  bottom: 12%;
+  width: 96px;
+  fill: none;
+  stroke: #fb9769;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: translate(14px, 8px);
+}
+.cp-chip {
+  left: 50%;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--pill);
+  color: #fff;
+  font: 600 13px/1 var(--mono);
+  transform: translate(-50%, 6px);
+}
+.cp-rec {
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--pill);
+  color: #fff;
+}
+.cp-rec i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.cp-stage[data-tool='area'] .cp-sel,
+.cp-stage[data-tool='draw'] .cp-arrow,
+.cp-stage[data-tool='color'] .cp-chip,
+.cp-stage[data-tool='text'] .cp-chip,
+.cp-stage[data-tool='rec'] .cp-rec {
+  opacity: 1;
+  visibility: visible;
+}
+.cp-stage[data-tool='draw'] .cp-arrow {
+  transform: none;
+}
+.cp-stage[data-tool='draw'] .cp-pass {
+  box-shadow: 0 0 0 2px #fb9769;
+}
+.cp-stage[data-tool='color'] .cp-chip,
+.cp-stage[data-tool='text'] .cp-chip {
+  transform: translate(-50%, 0);
+}

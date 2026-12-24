@@ -1,0 +1,89 @@
+/* The code component (lib/code.js builds it from <pre data-code>). A sheet in the page's theme with
+   its file name hanging from the top edge in a small black pill, as Isla hangs from the screen's. */
+.code {
+  background: var(--code-bg);
+  color: var(--text);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line2);
+  overflow: hidden;
+  min-width: 0;
+}
+.code-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 8px 0 18px;
+  min-height: 46px;
+}
+.code-top > span:first-child {
+  position: relative;
+  max-width: 60%;
+  padding: 4px 12px 7px;
+  border-radius: 0 0 12px 12px;
+  background: var(--pill);
+  color: #fff;
+  font: 600 12px/16px var(--mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.code-top > .code-lang {
+  margin-top: 4px;
+  font: 500 12px/16px var(--font);
+  color: var(--code-c);
+}
+.code pre {
+  margin: 0;
+  padding: 6px 0 16px;
+  overflow-x: auto;
+  font: 400 13px/1.75 var(--mono);
+  tab-size: 2;
+}
+.code pre:focus-visible {
+  outline-offset: -3px;
+}
+.code pre > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.code .ln {
+  display: block;
+  padding: 0 18px;
+}
+.code .ln.hl {
+  background: var(--code-hl);
+  box-shadow: inset 2px 0 0 var(--lagoon);
+}
+/* A block written by hand (the configuration sample) has no lines: it pads the pre. */
+.code pre:not(:has(.ln)) {
+  padding-inline: 18px;
+}
+.code.code-wrap pre > code {
+  width: auto;
+}
+.code.code-wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code.code-wrap .ln {
+  padding-inline-start: calc(18px + 2ch);
+  text-indent: -2ch;
+}
+.code pre.fade-left,
+.code pre.fade-right {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+}
+.code pre.fade-left {
+  --fade-l: 28px;
+}
+.code pre.fade-right {
+  --fade-r: 36px;
+}

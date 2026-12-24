@@ -4,7 +4,7 @@ The glances: the small live views the pill pages through, one folder per kind.
 
 A glance is one `GlanceDef` (`kit/`): a row in the pill (`GlanceRow`), a mini for a bubble, a card (`GlanceCard`) and quick actions. `Glances.qml` lists them all, plus the plugins' ones. Each island's deck builds its carousel from that list: live activities by `liveRank`, then the ones the user put in the pill, with temporary ones beside them.
 
-Glance folders hold views. State and decisions belong in a service under [`shell/services`](../services/README.md).
+State shared with the rest of the shell belongs in a service under [`shell/services`](../services/README.md). State only the glance uses stays in its folder, like `call/Calls.qml`.
 
 - [Adding a glance](../../docs/development.md#adding-a-glance)
 - The deck that pages them: [`shell/pill`](../pill/README.md)

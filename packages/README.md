@@ -2,7 +2,7 @@
 
 The programs and native modules the shell needs besides QML, each built on its own by Nix.
 
-The Rust helpers are processes that exchange JSON lines with the shell over stdio, each described in its `PROTOCOL.md`. The C++ modules are for what runs every frame. The rest are patched dependencies and the packaged web pages.
+The shell's Rust helpers (`isla-files`, `isla-calendar`, `isla-mail` and `isla-system`) exchange JSON lines with it over stdio, each described in its `PROTOCOL.md`. `isla-idle` is a daemon of its own, `isla-wallpaper-player` a sandboxed C++ decoder, and `isla-plugin` and `isla-launch` are commands. `isla-native` and `isla-motion` are C++ QML modules, for what runs every frame. The rest are patched dependencies and the packaged web pages.
 
 <!-- pages:start -->
 

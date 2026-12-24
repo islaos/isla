@@ -12,7 +12,7 @@ FILES = {
     "INDEX.md": f"# Index\n\nThe top.\n{MARKS}",
     "app/README.md": f"# App\n\nAn app. More about it.\n{MARKS}",
     "app/main.js": "/*\n * Starts the app\n * and stops it. Not listed.\n */\n",
-    "app/src/deep/README.md": "# Deep\n\nA module inside a container.\n",
+    "app/src/deep/README.md": f"# Deep\n\nA module inside a container.\n{MARKS}",
     "app/src/deep/inner.js": "// Secret of the deep module.\n",
     "app/small/one.js": "// One.\n",
     "big/a.js": "// A.\n",
@@ -42,7 +42,6 @@ class PagesTests(unittest.TestCase):
         self.check(write=True)
         index, app = self.files["INDEX.md"], self.files["app/README.md"]
         self.assertIn("- [`app/`](app/README.md): An app.\n", index)
-        self.assertIn("- `big/`: no page yet.", index)
         self.assertNotIn("main.js", index)
         self.assertIn("- `main.js`: Starts the app and stops it.\n", app)
         self.assertIn("- [`src/deep/`](src/deep/README.md): A module inside a container.", app)
@@ -60,7 +59,35 @@ class PagesTests(unittest.TestCase):
     def test_a_big_folder_without_a_page_fails(self):
         self.check(write=True)
         self.write_sentence()
+        self.files["INDEX.md"] = self.files["INDEX.md"].replace(render.MISSING, "Big.")
         self.assertEqual(self.check(), ["pages: big is big enough to need a README.md"])
+
+    def test_text_after_adjacent_marks_survives(self):
+        self.files["app/README.md"] += "\nWritten below.\n"
+        self.check(write=True)
+        self.assertTrue(self.files["app/README.md"].endswith("\nWritten below.\n"))
+
+    def test_marks_missing_or_out_of_order_fail_and_change_nothing(self):
+        for marks in ("", "\n<!-- pages:end -->\n<!-- pages:start -->\nBelow.\n"):
+            page = f"# App\n\nAn app.\n{marks}"
+            self.files["app/README.md"] = page
+            self.assertIn("app/README.md needs the lines", "\n".join(self.check(write=True)))
+            self.assertEqual(self.files["app/README.md"], page)
+
+    def test_a_wrapped_sentence_is_joined(self):
+        self.check(write=True)
+        page = self.files["app/README.md"]
+        self.files["app/README.md"] = page.replace(render.MISSING, "One\n  thing.")
+        self.check(write=True)
+        self.assertIn("- `small/`: One thing.\n", self.files["app/README.md"])
+
+    def test_a_folder_that_grows_keeps_its_sentence(self):
+        self.check(write=True)
+        self.write_sentence()
+        self.files |= {"app/small/two.js": "// Two.\n", "app/small/three.js": "// Three.\n"}
+        found = "\n".join(self.check(write=True))
+        self.assertIn("app/small is big enough to need a README.md", found)
+        self.assertIn("- `small/`: One thing.\n", self.files["app/README.md"])
 
     def write_sentence(self) -> None:
         page = self.files["app/README.md"]

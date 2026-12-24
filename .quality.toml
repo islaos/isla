@@ -103,6 +103,16 @@ rules = ["naming"]
 reason = "GitHub only reads the pull request template under this name"
 
 [[exempt]]
+path = "docs"
+rules = ["pages"]
+reason = "docs/README.md groups the guides by hand, and each folder's README is itself a guide"
+
+[[exempt]]
+path = ".github"
+rules = ["pages"]
+reason = "GitHub's own files, read by GitHub and not part of the module tree"
+
+[[exempt]]
 path = "icons/*"
 rules = ["pages"]
 reason = "one SVG per app in every folder: icons/README.md says what each style is"

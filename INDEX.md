@@ -17,7 +17,7 @@ The lists are generated: `nix run .#quality -- --write-index`.
 - [`modules/`](modules/README.md): The Home Manager and NixOS modules that install Isla, and islaOS built on them.
 - [`nix/`](nix/README.md): The flake's parts: packages, apps, checks and the environment of the UI tests.
 - [`packages/`](packages/README.md): The programs and native modules the shell needs besides QML, each built on its own by Nix.
-- [`sandbox/`](sandbox/README.md): `isla-sandbox`, a headless Hyprland with fake system services, where every change is tried.
+- [`sandbox/`](sandbox/README.md): `isla-sandbox`, a headless Hyprland with optional fake system services, where every change is tried.
 - [`scripts/`](scripts/README.md): The quality checker that gates every change.
 - [`shell/`](shell/README.md): The Quickshell (QML) configuration that draws the whole desktop shell.
 - [`site/`](site/README.md): The website of islaOS at https://islaos.org: the landing, apps, releases, docs and privacy pages in 11 languages.

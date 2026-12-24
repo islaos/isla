@@ -2,7 +2,7 @@
 
 The island window, and the state machine that decides what each monitor's pill shows.
 
-`IslaWindow` is one monitor's layer surface. It is a fixed transparent canvas, and the pill changes size inside it. `island/IslandViews.qml` lists every `Activity`: the wanted one with the highest priority is on screen, and the priorities are written there. To add a view, add an `Activity` to that list.
+`IslaWindow` is one monitor's layer surface. It is a fixed transparent canvas, and the pill changes size inside it. `island/IslandViews.qml` lists every `Activity`. Each view sets its own `priority`, and the wanted one with the highest is on screen. To add a view, add an `Activity` to that list.
 
 At rest the activity is the glance pager, driven by `deck/Deck.qml`: the carousel, the open view, the return to rest, bubbles, temporary glances, menu and edit mode. Keys and IPC reach a deck through `services/island/Decks.qml`.
 

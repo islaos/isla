@@ -6,11 +6,14 @@ from rules.pages import summary
 from rules.pages.tree import ROOT, Tree
 
 # Each mark is alone on its line, so prose may name it.
-START = "\n<!-- pages:start -->\n"
-END = "\n<!-- pages:end -->\n"
+MARKED = re.compile(
+    r"\A(?P<before>.*?^<!-- pages:start -->\n)(?P<listing>.*?)(?P<after>^<!-- pages:end -->$.*)\Z",
+    re.MULTILINE | re.DOTALL,
+)
 
 MISSING = "TODO: say what this folder holds."
-FOLDER_LINE = re.compile(r"^- `([^`]+/)`: (.+)$", re.MULTILINE)
+# A sentence may be wrapped: its next lines are indented.
+FOLDER_LINE = re.compile(r"^- `([^`]+/)`: (.+(?:\n +\S.*)*)$", re.MULTILINE)
 
 
 def relative(path: str, directory: str) -> str:
@@ -40,18 +43,18 @@ def section(title: str, lines: list[str]) -> list[str]:
 
 def listing(tree: Tree, directory: str, text: str) -> str:
     """Everything between the marks of the page of `directory`, now `text`."""
-    kept = dict(FOLDER_LINE.findall(text))
+    kept = {name: " ".join(told.split()) for name, told in FOLDER_LINE.findall(text)}
     found = tree.children(directory)
     modules = [module_line(tree, m, directory) for m in found.modules]
-    modules += [f"- `{relative(d, directory)}/`: no page yet." for d in found.unpaged]
+    modules += [folder_line(tree, d, directory, kept) for d in found.unpaged]
     lines = section("Modules", sorted(modules, key=lambda line: line.split("`")[1]))
     lines += section("Small folders", [folder_line(tree, d, directory, kept) for d in found.folders])
     lines += section("Files", [file_line(tree, p, directory) for p in found.files])
-    return "\n".join(["", *lines]).rstrip() + "\n"
+    return "\n".join(["", *lines]).rstrip() + "\n\n"
 
 
-def filled(text: str, generated: str) -> str:
-    """`text` with what sits between its marks replaced by `generated`."""
-    before, _, rest = text.partition(START)
-    _, _, after = rest.partition(END)
-    return f"{before}{START}{generated}{END}{after}"
+def filled(text: str, generated: str) -> str | None:
+    """`text` with what sits between its marks replaced by `generated`, or None
+    when it has no pair of marks in order."""
+    found = MARKED.match(text)
+    return f"{found['before']}{generated}{found['after']}" if found else None

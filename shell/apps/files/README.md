@@ -30,7 +30,7 @@ To add an action: the command goes in the Rust process and its protocol, the fun
 - `desk/`: The drawn frame of the Desk: toolbar, content, status line, pick bar and the overlays over it.
 - `jobs/`: The strip of running file jobs, with progress and cancel.
 - `menus/`: The Desk's menus: on items, on the folder and for the view.
-- `picker/`: The file picker tray that opens under WhatsApp, and the small controls it shares with the print and scan sheets.
+- `picker/`: The file picker tray that opens under a web app, and the small controls it shares with the print and scan sheets.
 - `quicklook/`: Quick Look, the large preview opened with Space.
 - `scan/`: The scan view: finding scanners, scanning pages and saving them.
 - `sheets/`: The modal cards: confirm, name conflict and properties, on a shared base.

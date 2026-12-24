@@ -4,16 +4,11 @@ import re
 
 from core.repo import Repo
 from rules.layout import purpose
-from rules.pages.render import END, START, filled, listing
+from rules.pages.render import filled, listing
 from rules.pages.tree import Tree
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 EXTERNAL = re.compile(r"[a-z]+:|#")
-
-
-def marked(repo: Repo, page: str) -> bool:
-    text = repo.text(page)
-    return START in text and END in text
 
 
 def broken_links(repo: Repo, page: str) -> list[str]:
@@ -22,16 +17,19 @@ def broken_links(repo: Repo, page: str) -> list[str]:
     return [t for t in targets if not (repo.root / folder / t).exists()]
 
 
-def stale(tree: Tree, directory: str, page: str, write: bool) -> bool:
-    """Whether the listing of `page` is out of date; with `write`, updates it instead."""
+def listing_failures(tree: Tree, directory: str, page: str, write: bool) -> list[str]:
+    """Whether the listing of `page` is missing or out of date; with `write`, updates it."""
     text = tree.repo.text(page)
     wanted = filled(text, listing(tree, directory, text))
+    if wanted is None:
+        return ["needs the lines `<!-- pages:start -->` and `<!-- pages:end -->`, in this order"]
     if wanted == text:
-        return False
-    if write:
-        (tree.repo.root / page).write_text(wanted, encoding="utf-8")
-        print(f"wrote {page}")
-    return not write
+        return []
+    if not write:
+        return ["is stale; run `nix run .#quality -- --write-index`"]
+    (tree.repo.root / page).write_text(wanted, encoding="utf-8")
+    print(f"wrote {page}")
+    return []
 
 
 def text_failures(tree: Tree, page: str) -> list[str]:
@@ -50,15 +48,13 @@ def text_failures(tree: Tree, page: str) -> list[str]:
 def page_failures(tree: Tree, directory: str, page: str, write: bool) -> list[str]:
     if not purpose(tree.repo.text(page)):
         return ["needs a `# Title` and then a sentence saying what it holds"]
-    if not marked(tree.repo, page):
-        return []
-    late = stale(tree, directory, page, write)
-    outdated = ["is stale; run `nix run .#quality -- --write-index`"] if late else []
-    return outdated + text_failures(tree, page)
+    if tree.repo.exempt("pages", directory):
+        return [f"links to {t}, which does not exist" for t in broken_links(tree.repo, page)]
+    return listing_failures(tree, directory, page, write) + text_failures(tree, page)
 
 
 def check(repo: Repo, write: bool) -> list[str]:
-    """The failures of every page; only those with marks carry a listing."""
+    """The failures of every page; an exempt folder's README carries no listing."""
     tree = Tree(repo)
     failures = [f"pages: {d} is big enough to need a README.md" for d in tree.unpaged()]
     for directory, page in tree.pages().items():

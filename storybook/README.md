@@ -37,7 +37,8 @@ curl -sI https://design.islaos.org/ | head -1
 ```
 
 `public/_headers` lands in `dist/` and sets HSTS, `nosniff`, the referrer
-policy and same-origin framing (the manager frames `iframe.html`). The page
+policy and framing by itself and islaos.org only (the manager frames
+`iframe.html`, and the landing page embeds a story). The page
 is public and the repo is private: stories never link to code or GitHub.
 
 <!-- pages:start -->

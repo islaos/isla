@@ -4,7 +4,7 @@ The viewer for pictures and videos, with paging through the file's folder.
 
 `Viewer.qml` is the singleton, with its state and actions in `core/`. `ViewerView.qml` is the island's activity, which builds `ViewerFrame.qml` only while open. The folder listing and Move to Trash go through Isla Files' core.
 
-The shell never decodes a file. Pictures and videos are decoded only by the sandboxed player, through `Isla.Viewer`; keep it so for anything that shows or exports a file.
+The shell never decodes an original file. The sandboxed player does it, through `Isla.Viewer`, and the thumbnails come from the `isla-files` sandbox; keep it so for anything that shows or exports a file.
 
 - The player: [`packages/isla-wallpaper-player`](../../../packages/isla-wallpaper-player/README.md)
 - The QML module: [`packages/isla-native/viewer`](../../../packages/isla-native/viewer/README.md)

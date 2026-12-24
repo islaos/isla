@@ -1,8 +1,8 @@
 # Sandbox
 
-`isla-sandbox`, a headless Hyprland with fake system services, where every change is tried.
+`isla-sandbox`, a headless Hyprland with optional fake system services, where every change is tried.
 
-`isla-sandbox.sh` sources the parts and dispatches the command. `start` makes a directory for the sandbox, enters a namespace of its own, and starts the buses, the fakes, Hyprland, the input helper and Quickshell. The namespace hides the host's daemons and devices, but the network and `$HOME` are shared, so tests must not write to real folders.
+`isla-sandbox.sh` sources the parts and dispatches the command. `start` makes a directory for the sandbox, enters a namespace of its own, and starts the session bus, Hyprland, the input helper and Quickshell. `--with-system-fakes` adds the fake system services and `--with-audio` a private PipeWire. The namespace hides the host's daemons and devices, but the network and `$HOME` are shared, so tests must not write to real folders.
 
 `default.nix` copies `lib/`, `namespace/`, `fakes/` and some stand-ins from `tools/` into the package, and runs shellcheck on them.
 

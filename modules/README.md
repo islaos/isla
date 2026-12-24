@@ -4,7 +4,7 @@ The Home Manager and NixOS modules that install Isla, and islaOS built on them.
 
 - `home.nix` is the main one. It runs the shell as the `quickshell` user service and gives it its tools through `PATH` and `ISLA_*` variables, so a new tool or switch the shell needs is added there. It expects Hyprland in the same Home Manager config.
 - `modules.isla.enable` turns the whole shell on. `palette`, `wallpaper`, `lock`, `polkit`, `bluetooth.defaultAgent` and `clipboardPersist` default to on, so a host can turn one off.
-- `nixos.nix` holds what needs root. Its `ddc`, `recorder` and `focus` parts are off by default, `lock` and `cache` are on.
+- `nixos.nix` holds what needs root. Its `ddc`, `recorder` and `focus` parts are off by default, `lock` and `cache` are on. Focus needs `modules.isla.focus.enable` and `modules.isla.focus.user`, the user whose island edits it.
 
 What a user can set is in [`docs/configuration.md`](../docs/configuration.md). The Arch copy of this work is [`distro/arch`](../distro/arch/README.md).
 

@@ -31,6 +31,7 @@
 
 ## Installing and using
 
+- [Configuration](configuration.md): which apps run, their keys and the island's settings, from Nix.
 - [islaOS: ISO, VM and installed system](islaos/islaos.md)
 - [Arch Linux](distro/arch.md)
 - [If the island freezes](freeze.md)

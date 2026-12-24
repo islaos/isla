@@ -55,7 +55,7 @@ Row {
     }
 
     Repeater {
-        model: bar.shots ? [["area", Theme.glyph.selectionDrag, IslaState.withKey("Area", "capture")], ["window", Theme.glyph.window, IslaState.withKey("Window", "shot-window")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "shot-monitor")]] : [["region", Theme.glyph.selectionDrag, IslaState.withKey("Region", "record-region")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "record-monitor")]]
+        model: bar.shots ? [["area", Theme.glyph.selectionDrag, IslaState.withKey("Area", "capture", true)], ["window", Theme.glyph.window, IslaState.withKey("Window", "shot-window")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "shot-monitor")]] : [["region", Theme.glyph.selectionDrag, IslaState.withKey("Region", "record-region")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "record-monitor")]]
 
         ToolButton {
             required property var modelData

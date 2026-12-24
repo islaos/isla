@@ -45,15 +45,18 @@ IslaStateSettings {
     }
 
     // "Super+Shift+S", the keys of a Features entry as configured; "" for
-    // none.
-    function keyText(id) {
+    // none. `chord` prefers a bind with modifiers over a lone key (Print).
+    function keyText(id, chord) {
         const entry = Registry.byId(id, featureView);
-        return entry ? Registry.keyText(entry) : "";
+        if (!entry)
+            return "";
+        const first = chord ? entry.keys.find(k => !k.startsWith(",")) : undefined;
+        return Registry.keyText(first ? Object.assign({}, entry, { keys: [first] }) : entry);
     }
 
     // `label` with its keys in parentheses, when it has any.
-    function withKey(label, id) {
-        const keys = keyText(id);
+    function withKey(label, id, chord) {
+        const keys = keyText(id, chord);
         return keys ? label + " (" + keys + ")" : label; // i18n: not text
     }
 }

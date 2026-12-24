@@ -23,7 +23,7 @@
   "a.files": "A file manager. Folders, a shelf, Quick Look on Space, search as you type, and printing and scanning with no drivers.",
   "a.filesRun": "How it runs: Isla's own app, on a core written in Rust.",
   "a.spotify": "A Spotify client. Your library, search, synced lyrics and Spotify Connect.",
-  "a.spotifyRun": "How it runs: drawn by Isla itself, with sound from spotifyd. The official app is never installed.",
+  "a.spotifyRun": "How it runs: drawn by Isla itself, with sound from spotifyd. The official app is never installed. Needs Spotify Premium.",
   "a.mail": "An email app for Gmail. Read, triage and reply, and choose which new mail shows a banner.",
   "a.mailRun": "How it runs: Isla's own app, signed in through GNOME Online Accounts.",
   "a.settings": "One app for every setting: displays, lock and idle, keyboard, location, the island itself and which apps exist.",

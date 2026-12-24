@@ -23,7 +23,7 @@
   "a.files": "Un gestor de archivos. Carpetas, una bandeja, Quick Look con Espacio, búsqueda mientras escribes e impresión y escaneo sin controladores.",
   "a.filesRun": "Cómo se ejecuta: app propia de Isla, con un núcleo escrito en Rust.",
   "a.spotify": "Un cliente de Spotify. Tu biblioteca, búsqueda, letras sincronizadas y Spotify Connect.",
-  "a.spotifyRun": "Cómo se ejecuta: dibujado por Isla, con el sonido de spotifyd. La app oficial nunca se instala.",
+  "a.spotifyRun": "Cómo se ejecuta: dibujado por Isla, con el sonido de spotifyd. La app oficial nunca se instala. Requiere Spotify Premium.",
   "a.mail": "Una app de correo para Gmail. Lee, ordena y responde, y elige qué correos nuevos muestran aviso.",
   "a.mailRun": "Cómo se ejecuta: app propia de Isla, con inicio de sesión mediante Cuentas en línea de GNOME.",
   "a.settings": "Una sola app para todos los ajustes: pantallas, bloqueo e inactividad, teclado, ubicación, la isla y qué apps existen.",

@@ -23,7 +23,7 @@
   "a.files": "Un gestionnaire de fichiers. Dossiers, une étagère, Quick Look avec Espace, recherche à la frappe, impression et numérisation sans pilotes.",
   "a.filesRun": "Fonctionnement : une appli d'Isla, sur un cœur écrit en Rust.",
   "a.spotify": "Un client Spotify. Votre bibliothèque, la recherche, les paroles synchronisées et Spotify Connect.",
-  "a.spotifyRun": "Fonctionnement : dessiné par Isla, avec le son de spotifyd. L'appli officielle n'est jamais installée.",
+  "a.spotifyRun": "Fonctionnement : dessiné par Isla, avec le son de spotifyd. L'appli officielle n'est jamais installée. Nécessite Spotify Premium.",
   "a.mail": "Une appli de courrier pour Gmail. Lisez, triez, répondez et choisissez quels nouveaux messages affichent une alerte.",
   "a.mailRun": "Fonctionnement : une appli d'Isla, connectée via les Comptes en ligne GNOME.",
   "a.settings": "Une seule appli pour tous les réglages : écrans, verrouillage et veille, clavier, position, l'île et les applis présentes.",

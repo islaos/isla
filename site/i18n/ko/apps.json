@@ -23,7 +23,7 @@
   "a.files": "파일 관리자. 폴더, 선반, 스페이스 키 훑어보기, 입력하면서 검색, 드라이버 없는 인쇄와 스캔.",
   "a.filesRun": "동작 방식: Isla 자체 앱이며 핵심은 Rust로 작성했습니다.",
   "a.spotify": "Spotify 클라이언트. 내 라이브러리, 검색, 실시간 가사, Spotify Connect.",
-  "a.spotifyRun": "동작 방식: Isla가 직접 그리고 소리는 spotifyd에서 납니다. 공식 앱은 설치하지 않습니다.",
+  "a.spotifyRun": "동작 방식: Isla가 직접 그리고 소리는 spotifyd에서 납니다. 공식 앱은 설치하지 않습니다. Spotify Premium이 필요합니다.",
   "a.mail": "Gmail용 메일 앱. 읽고, 정리하고, 답장하고, 어떤 새 메일에 배너를 띄울지 고릅니다.",
   "a.mailRun": "동작 방식: Isla 자체 앱이며 GNOME 온라인 계정으로 로그인합니다.",
   "a.settings": "모든 설정을 한 앱에서: 디스플레이, 잠금과 대기, 키보드, 위치, 아일랜드, 사용할 앱.",

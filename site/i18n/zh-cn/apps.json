@@ -23,7 +23,7 @@
   "a.files": "文件管理器。文件夹、暂存架、按空格快速查看、边输入边搜索，打印和扫描无需驱动。",
   "a.filesRun": "运行方式：Isla 自己的应用，核心用 Rust 编写。",
   "a.spotify": "Spotify 客户端。你的曲库、搜索、同步歌词和 Spotify Connect。",
-  "a.spotifyRun": "运行方式：由 Isla 自己绘制，声音来自 spotifyd。从不安装官方应用。",
+  "a.spotifyRun": "运行方式：由 Isla 自己绘制，声音来自 spotifyd。从不安装官方应用。需要 Spotify Premium。",
   "a.mail": "Gmail 邮件应用。阅读、整理、回复，并选择哪些新邮件弹出提醒。",
   "a.mailRun": "运行方式：Isla 自己的应用，通过 GNOME 在线账户登录。",
   "a.settings": "所有设置在一个应用里：显示器、锁屏与空闲、键盘、位置、灵动岛本身以及启用哪些应用。",

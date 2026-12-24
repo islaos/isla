@@ -11,8 +11,15 @@ Scope {
     // The helper's name in log lines.
     property string name: "isla-files"
 
-    // Starts the process while true (and not failed).
+    // Starts the process while true (and allowed, not held and not failed).
     property bool wanted: false
+    // False for a helper whose app is off: it never starts, and requests
+    // are dropped. Bind it where the helper is declared.
+    property bool allowed: true
+    // True while that answer is not known yet: requests wait.
+    property bool held: false
+    // Variables added to the process' environment.
+    property var environment: ({})
     property bool available: false
     property bool failed: false
     property int restarts: 0

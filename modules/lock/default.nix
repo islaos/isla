@@ -45,6 +45,13 @@ let
   hasPam = osConfig != null && (osConfig.security.pam.services ? isla-lock);
 in
 {
+  options.modules.isla.lock.command = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    internal = true;
+    description = "isla-lock, for the lock key of ../hyprland.lua; null without Isla's lock.";
+  };
+
   options.modules.isla.lock.enable =
     lib.mkEnableOption ''
       Isla's lock screen (isla-lock) and idle (isla-idle): Super+L, lock on
@@ -68,6 +75,7 @@ in
         "modules.isla.lock.enable: make sure /etc/pam.d/isla-lock exists (the NixOS module's modules.isla.lock.enable adds it); without it nothing can unlock.";
 
     home.packages = [ islaLock ];
+    modules.isla.lock.command = lib.getExe islaLock;
 
     systemd.user = import ./units.nix {
       inherit
@@ -80,15 +88,11 @@ in
         islaIdle
         idleSettingsChanged
         ;
+      nixFile = (import ../options/resolve.nix { inherit cfg lib pkgs; }).file;
     };
 
     wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
       do
-        local mainMod = "SUPER"
-        -- Super+L locks with Isla's lock.
-        hl.unbind(mainMod .. " + L")
-        hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("${lib.getExe islaLock}"))
-
         -- A lock screen that dies leaves the session locked (ext-session-lock);
         -- a new one may then take the lock over, as isla-lock's supervisor
         -- does when it starts the lock screen again. The trade-off: any process

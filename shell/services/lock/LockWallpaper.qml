@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services.state.base
 import qs.services.wallpaper
 
 // Isla's wallpaper (modules.isla.wallpaper) keeps each output's image in
@@ -54,6 +55,8 @@ Singleton {
         } catch (e) {
             state = {};
         }
+        // What Nix sets wins over the file, as in the island.
+        state = Object.assign({}, state, NixConfig.settings);
         dir = sandbox !== "" ? defaultDir : state.wallpaperDir || defaultDir;
         const map = state.wallpapers ?? {};
         const monitors = {};
@@ -72,7 +75,7 @@ Singleton {
         watchChanges: true
         onFileChanged: reload()
         onLoaded: root.take(root.fromState(text()))
-        onLoadFailed: root.dir = root.defaultDir
+        onLoadFailed: root.take(root.fromState(""))
     }
 
     // Only with Isla's wallpaper: the images for no pick at all.

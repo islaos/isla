@@ -24,13 +24,13 @@ Scope {
     Binding {
         target: Calendar
         property: "today"
-        value: CalendarStore.today
+        value: IslaState.appsEnabled.calendar ? CalendarStore.today : []
     }
 
     Binding {
         target: Calendar
         property: "tomorrow"
-        value: CalendarStore.tomorrow
+        value: IslaState.appsEnabled.calendar ? CalendarStore.tomorrow : []
     }
 
     Binding {

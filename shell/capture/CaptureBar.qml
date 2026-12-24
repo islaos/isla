@@ -55,7 +55,7 @@ Row {
     }
 
     Repeater {
-        model: bar.shots ? [["area", Theme.glyph.selectionDrag, "Area (Super+Shift+S)"], ["window", Theme.glyph.window, "Window (Alt+Print)"], ["monitor", Theme.glyph.monitor, "Monitor (Shift+Print)"]] : [["region", Theme.glyph.selectionDrag, "Region (Super+Shift+R)"], ["monitor", Theme.glyph.monitor, "Monitor (Super+Alt+R)"]]
+        model: bar.shots ? [["area", Theme.glyph.selectionDrag, IslaState.withKey("Area", "capture", true)], ["window", Theme.glyph.window, IslaState.withKey("Window", "shot-window")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "shot-monitor")]] : [["region", Theme.glyph.selectionDrag, IslaState.withKey("Region", "record-region")], ["monitor", Theme.glyph.monitor, IslaState.withKey("Monitor", "record-monitor")]]
 
         ToolButton {
             required property var modelData
@@ -77,21 +77,21 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.pen
-        label: "Annotate the screen (Super+Shift+D)"
+        label: IslaState.withKey("Annotate the screen", "annotate")
         onClicked: bar.use(Capture.annotate)
     }
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.eyedropper
-        label: "Pick a color (Super+Shift+P)"
+        label: IslaState.withKey("Pick a color", "color")
         onClicked: Capture.pickColor()
     }
     ToolButton {
         anchors.verticalCenter: parent.verticalCenter
         visible: bar.shots
         glyph: Theme.glyph.textRecognition
-        label: "Text from a region (Super+Shift+X)"
+        label: IslaState.withKey("Text from a region", "text")
         on: Capture.target === "text"
         onClicked: bar.use(() => Capture.setTarget("text"))
     }

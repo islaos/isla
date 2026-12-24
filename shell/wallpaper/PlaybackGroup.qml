@@ -82,7 +82,7 @@ Group {
     ChoiceRow {
         visible: !group.videos
         glyph: Theme.glyph.wave
-        title: "Frame rate"
+        title: "Frame rate"; nixKey: "wallpaperShaderRate" // i18n: not text
         sub: "The higher, the more power it uses"
 
         Segmented {
@@ -99,7 +99,7 @@ Group {
     ChoiceRow {
         visible: !group.videos
         glyph: Theme.glyph.motionPlay
-        title: "Speed"
+        title: "Speed"; nixKey: "wallpaperShaderSpeed" // i18n: not text
         sub: "How fast the shaders move"
 
         Segmented {
@@ -116,7 +116,7 @@ Group {
     ChoiceRow {
         visible: group.videos
         glyph: Theme.glyph.movieCog
-        title: "Decoder"
+        title: "Decoder"; nixKey: "wallpaperVideoDecoder" // i18n: not text
         sub: Words.decoder(Videos.decoder, group.part)
 
         Segmented {
@@ -135,7 +135,7 @@ Group {
 
         visible: group.videos
         glyph: Theme.glyph.wave
-        title: "Limit to 30 fps"
+        title: "Limit to 30 fps"; nixKey: "wallpaperVideoCap" // i18n: not text
         sub: "60 fps videos play at half the rate, for less power"
         checked: Videos.cap30
         focused: group.focusIndex === 2 && group.videos
@@ -146,7 +146,7 @@ Group {
         id: behind
 
         glyph: Theme.glyph.windowMaximize
-        title: "Pause behind windows"
+        title: "Pause behind windows"; nixKey: "wallpaperPauseBehindWindows" // i18n: not text
         sub: "Windows filling the monitor, maximized or fullscreen"
         checked: IslaState.saved.wallpaperPauseBehindWindows
         focused: group.focusIndex === group.behindIndex

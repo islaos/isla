@@ -22,7 +22,7 @@ QtObject {
     readonly property ControlTiles tiles: ControlTiles {}
     readonly property var tileKeys: tiles.shown.map(t => t.key)
 
-    readonly property var features: Registry.all().filter(e => e.opens !== false && e.launcher !== false && !(e.tile && tileKeys.includes(e.tile))).map(e => ({
+    readonly property var features: Registry.all(IslaState.featureView).filter(e => e.opens !== false && e.launcher !== false && !(e.tile && tileKeys.includes(e.tile))).map(e => ({
                 title: Registry.text(e.name),
                 english: e.name,
                 sub: results.line(e),

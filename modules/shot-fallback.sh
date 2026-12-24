@@ -16,13 +16,24 @@ set -u
 
 self=$(readlink -f "$0")
 
+# The keys of each shot, `;` between them: Nix sets these when
+# modules.isla.keybinds changes them (empty: no key).
+area=${ISLA_SHOT_AREA-SUPER + SHIFT + S;Print}
+output=${ISLA_SHOT_OUTPUT-SHIFT + Print}
+active=${ISLA_SHOT_ACTIVE-ALT + Print}
+
 # The keys, Capture's event words, and the fallback's mode.
-keys=(
-  'SUPER + SHIFT + S|isla-capture open screenshot|area'
-  'Print|isla-capture open screenshot|area'
-  'SHIFT + Print|isla-capture shot monitor|output'
-  'ALT + Print|isla-capture shot window|active'
-)
+keys=()
+add() {
+  local list=() key
+  IFS=';' read -ra list <<<"$1"
+  for key in "${list[@]}"; do
+    keys+=("$key|$2|$3")
+  done
+}
+add "$area" 'isla-capture open screenshot' area
+add "$output" 'isla-capture shot monitor' output
+add "$active" 'isla-capture shot window' active
 
 rebind() {
   local lua="" entry key words mode
@@ -35,7 +46,7 @@ rebind() {
       lua+="hl.bind('$key', hl.dsp.event('$words')); "
     fi
   done
-  hyprctl eval "$lua" >/dev/null
+  [ -z "$lua" ] || hyprctl eval "$lua" >/dev/null
 }
 
 shot() {

@@ -40,6 +40,11 @@ static CONNECTION: OnceLock<Connection> = OnceLock::new();
 /// Takes the names on the session bus. Without a bus (tests, a bare TTY)
 /// the core still browses; it just cannot serve other apps.
 pub fn start() {
+    // Set when the Files app is off: the desktop's own file manager and
+    // chooser keep their names.
+    if std::env::var_os("ISLA_FILES_NO_BUS").is_some() {
+        return;
+    }
     match serve() {
         Ok(conn) => {
             let _ = CONNECTION.set(conn);

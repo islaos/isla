@@ -31,7 +31,7 @@ IpcShell {
     // "unsupported" (nothing done). isla-open is the handler that calls
     // it.
     function openSpotifyUri(uri: string): string {
-        const result = Spotify.openUri(uri);
+        const result = IslaState.spotifyEnabled ? Spotify.openUri(uri) : "unsupported";
         if (result !== "unsupported")
             IslaState.openSpotify();
         return result;
@@ -65,7 +65,7 @@ IpcShell {
     // invite) in the WhatsApp view: the chat with any text in the
     // composer, never sent. Prints "opened" or "unsupported".
     function openWhatsAppUrl(url: string): string {
-        return WhatsApp.openUrl(url) ? "opened" : "unsupported";
+        return IslaState.appsEnabled.whatsapp && WhatsApp.openUrl(url) ? "opened" : "unsupported";
     }
 
     // Stops the background WhatsApp page until the next open.
@@ -87,7 +87,7 @@ IpcShell {
     // archives link, app.slack.com/client) in the Slack view. Prints
     // "opened" or "unsupported".
     function openSlackUrl(url: string): string {
-        return Slack.openUrl(url) ? "opened" : "unsupported";
+        return IslaState.appsEnabled.slack && Slack.openUrl(url) ? "opened" : "unsupported";
     }
 
     function closeSlack(): void {
@@ -116,7 +116,7 @@ IpcShell {
     // Opens a Discord link (discord://, a channel, an invite) in the
     // Discord view. Prints "opened" or "unsupported".
     function openDiscordUrl(url: string): string {
-        return Discord.openUrl(url) ? "opened" : "unsupported";
+        return IslaState.appsEnabled.discord && Discord.openUrl(url) ? "opened" : "unsupported";
     }
 
     // Stops the background Discord page until the next open.
@@ -141,7 +141,7 @@ IpcShell {
     // Opens a Telegram link (tg://, t.me) in the Telegram view. Prints
     // "opened" or "unsupported".
     function openTelegramUrl(url: string): string {
-        return Telegram.openUrl(url) ? "opened" : "unsupported";
+        return IslaState.appsEnabled.telegram && Telegram.openUrl(url) ? "opened" : "unsupported";
     }
 
     // Stops the background Telegram page until the next open.

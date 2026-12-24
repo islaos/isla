@@ -3,6 +3,7 @@ pragma Singleton
 // Calendar provider for the island: agenda, next event, sync status and the live meeting; empty until a calendar implementation fills it.
 import QtQuick
 import Quickshell
+import qs.services.state
 import qs.services.system
 
 // The island's only door to calendar data. The Calendar glance (row,
@@ -18,6 +19,10 @@ import qs.services.system
 // glances are hidden.
 Singleton {
     id: root
+
+    // The keys the quick actions name, as configured ("" for none).
+    readonly property string joinKeys: IslaState.keyText("meeting")
+    readonly property string openKeys: IslaState.keyText("calendar")
 
     property bool ready: false
     // Today's and tomorrow's events (all day first, then by start).

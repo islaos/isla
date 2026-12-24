@@ -54,7 +54,7 @@ QtObject {
     ] : records("record-monitor", "monitor").concat(records("record-region", "region"))
 
     function records(id, kind) {
-        const e = Registry.byId(id);
+        const e = Registry.byId(id, IslaState.featureView);
         const last = Recorder.audio;
         const others = Recorder.audios.filter(a => a !== last).map(a => record(e, {
                     title: Fill.fill(titles[a], [Registry.text(e.name)]),
@@ -64,7 +64,7 @@ QtObject {
         return [record(e, {
                 title: Registry.text(e.name),
                 english: e.name,
-                sub: Registry.text(e.line) + kept[last] + " (" + Registry.keyText(e) + ")" // i18n: not text
+                sub: Registry.text(e.line) + kept[last] + (Registry.keyText(e) ? " (" + Registry.keyText(e) + ")" : "") // i18n: not text
             }, last, () => Recorder.start(kind, "last"))].concat(others);
     }
 

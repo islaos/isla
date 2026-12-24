@@ -15,6 +15,11 @@ Item {
     property string title
     property string sub
     property color subColor: Theme.inkDim
+    // The state.json key the control changes. Set by Nix (`byNix`), the row
+    // says so and the control takes no input.
+    property string nixKey
+    property bool byNix: IslaState.nixSets(nixKey)
+    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
     default property alias trailing: slot.data
     property alias below: under.data
 
@@ -56,8 +61,8 @@ Item {
         Text {
             width: parent.width
             elide: Text.ElideRight
-            visible: row.sub !== ""
-            text: row.sub
+            visible: row.line !== ""
+            text: row.line
             textFormat: Text.PlainText
             maximumLineCount: 1
             font.family: Theme.font
@@ -72,6 +77,8 @@ Item {
     Item {
         id: slot
 
+        enabled: !row.byNix
+        opacity: row.byNix ? 0.45 : 1
         x: row.width - 8 - width
         y: Math.round((Math.max(52, text.height + 16, height + 16) - height) / 2)
         width: childrenRect.width

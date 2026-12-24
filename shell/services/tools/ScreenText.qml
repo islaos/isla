@@ -1,6 +1,6 @@
 pragma Singleton
 
-// Text from a region: the screenshot's region selection on a frozen screen (or a region Capture already cut), tesseract (Portuguese, then English) at low priority, the text to the clipboard and "12 lines copied" on the island.
+// Text from a region: the screenshot's region selection on a frozen screen (or a region Capture already cut), tesseract (modules.isla.ocr.languages, Portuguese then English by default) at low priority, the text to the clipboard and "12 lines copied" on the island.
 import QtQuick
 import Quickshell
 import Quickshell.Io

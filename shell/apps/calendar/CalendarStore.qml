@@ -22,7 +22,7 @@ Singleton {
     readonly property bool available: helper.available
     // Started and not given up on: the island shows the calendar (its
     // loading skeletons too) while this holds, restarts included.
-    readonly property bool active: helper.wanted && !helper.failed
+    readonly property bool active: helper.allowed && helper.wanted && !helper.failed
     readonly property bool fake: db.fake
     readonly property string status: db.status
     readonly property var notice: db.notice
@@ -40,7 +40,7 @@ Singleton {
     readonly property var today: db.derived.today
     readonly property var tomorrow: db.derived.tomorrow
     readonly property var nextEvent: db.derived.nextEvent
-    readonly property var liveState: db.derived.live
+    readonly property var liveState: IslaState.appsEnabled.calendar ? db.derived.live : null
     readonly property var palette: Queries.palette
     // Any island not at rest (a view, an app, a card open): sync faster.
     readonly property int pollSeconds: Decks.all.some(d => d.busy) ? 120 : 300
@@ -58,8 +58,8 @@ Singleton {
     function start() { helper.wanted = true; }
 
     function eventsOn(date) { return db.derived.on(date); }
-    function eventsBetween(from, to) { return db.derived.between(from, to); }
-    function find(id) { return events.find(e => e.id === id) ?? null; }
+    function eventsBetween(from, to) { return IslaState.appsEnabled.calendar ? db.derived.between(from, to) : []; }
+    function find(id) { return IslaState.appsEnabled.calendar ? events.find(e => e.id === id) ?? null : null; }
     function byKey(key) { return db.derived.byKey[key] ?? null; }
     function liveOp(op, args) { helper.request("live", Object.assign({ op: op }, args || {}), null); }
     function conflicts(event) { return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : []; }

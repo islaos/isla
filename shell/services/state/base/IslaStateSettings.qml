@@ -31,9 +31,6 @@ Singleton {
     readonly property bool workspaces: saved.workspaces
     readonly property bool wsNumber: saved.wsNumber
     readonly property bool trackPeek: saved.trackPeek
-    // Isla's Spotify app (Spotify.qml, IslaAppList): off, it is inert and
-    // hidden, and Media reads MPRIS alone.
-    readonly property bool spotifyEnabled: saved.spotifyEnabled
     readonly property string sync: saved.sync
     // Keep awake's last duration in minutes (0: until turned off), and
     // what Game mode changed, to put back (GameMode).
@@ -51,7 +48,8 @@ Singleton {
     readonly property var glanceOrder: {
         const order = saved.glanceOrder.slice(), all = glanceNames.concat(glanceOptional);
         all.forEach((name, i) => order.includes(name) || order.splice(i > 0 ? order.indexOf(all[i - 1]) + 1 : 0, 0, name));
-        return order;
+        // The calendar's glance goes with the app.
+        return NixConfig.appsOff.includes("calendar") || saved.appsOff.includes("calendar") ? order.filter(n => n !== "calendar") : order;
     }
     // The static glances the user put in the pill; every other one is on
     // Home only. Home, live, temporary glances and Pending always show.
@@ -169,5 +167,6 @@ Singleton {
         dir: root.stateDir
         adapter: root.saved
         migrate: Migrate.apply
+        locked: NixConfig.settings
     }
 }

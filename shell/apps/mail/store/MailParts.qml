@@ -1,7 +1,7 @@
 // The parts behind MailStore: the isla-mail helper and the account, list, reader, act and send controllers it feeds.
 import QtQuick
 import Quickshell
-import qs.services.core
+import qs.apps.mail.helper
 
 // `store` is the MailStore singleton the parts read the current account
 // from and report to. Events from the helper route here: accounts and
@@ -78,11 +78,9 @@ Scope {
         }
     }
 
-    CoreProcess {
+    MailHelper {
         id: helper
 
-        binary: Quickshell.env("ISLA_MAIL_BIN") || "isla-mail"
-        name: "isla-mail"
         onEvent: m => {
             if (m.event !== "ready")
                 return root.handle(m);

@@ -45,7 +45,7 @@ Singleton {
     }
 
     // The ids that match `query`, in registry order (all with none).
-    readonly property var matched: Registry.all().filter(e => Registry.matches(e, query)).map(e => e.id)
+    readonly property var matched: Registry.all(IslaState.featureView).filter(e => Registry.matches(e, query)).map(e => e.id)
 
     // Today, "YYYY-MM-DD" in local time, read when asked.
     function today() {
@@ -57,7 +57,7 @@ Singleton {
     readonly property string cutoff: seen !== "" ? seen : Qt.formatDate(new Date(Date.now() - 14 * 86400000), "yyyy-MM-dd")
     // Something landed after the last look: the panel tool's and the
     // Settings sidebar's dot.
-    readonly property bool hasNew: Registry.newest() > cutoff
+    readonly property bool hasNew: Registry.newest(IslaState.featureView) > cutoff
     // The features new on this look, kept while it lasts.
     property var newIds: []
 
@@ -69,7 +69,7 @@ Singleton {
     // the next one starts from today.
     function markSeen() {
         const was = cutoff;
-        newIds = Registry.all().filter(e => e.added > was).map(e => e.id);
+        newIds = Registry.all(IslaState.featureView).filter(e => e.added > was).map(e => e.id);
         if (seen !== today())
             IslaState.file.batch(() => IslaState.setIslandPref("guideSeen", today()));
     }
@@ -110,7 +110,7 @@ Singleton {
 
     // Enter or a click: the row's feature, once the overlay let go.
     function run(id) {
-        const e = Registry.byId(id);
+        const e = Registry.byId(id, IslaState.featureView);
         if (!shown || !e || e.opens === false)
             return;
         const where = screen;

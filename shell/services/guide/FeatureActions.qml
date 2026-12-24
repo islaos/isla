@@ -94,6 +94,12 @@ Singleton {
         d.openScreen(view);
     }
 
+    // Pin expanded pill, on the island of `s`.
+    function pin(s) {
+        IslaState.togglePinned();
+        Decks.deck(s)?.home.pinHere();
+    }
+
     FeatureMap {
         id: map
 

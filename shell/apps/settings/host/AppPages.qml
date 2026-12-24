@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 // The Settings app's own pages (the ones the Control center does not have), by section id, each built with the app's PageHost as its view.
 import QtQuick
 import qs.apps.settings.pages.about
+import qs.apps.settings.pages.camera
 import qs.apps.settings.pages.features
 import qs.apps.settings.pages.focus
 import qs.apps.settings.pages.games
@@ -20,6 +21,7 @@ QtObject {
     required property var host
 
     readonly property var map: ({
+            camera: camera,
             games: games,
             location: location,
             lockidle: lockidle,
@@ -32,6 +34,12 @@ QtObject {
             plugins: plugins,
             about: about
         })
+
+    readonly property Component camera: Component {
+        CameraPage {
+            view: pages.host
+        }
+    }
 
     readonly property Component games: Component {
         GamesPage {

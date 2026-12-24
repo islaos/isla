@@ -18,6 +18,7 @@ running sandbox instead of booting one (not with `--update`: it has its own HOME
 Flows covered: Esc closes one layer at a time; Super tap opens the launcher;
 Super+I, Super+C and Super+V open the hub, control center and clipboard;
 Super+grave opens the overview; right click on the pill opens the glance menu;
+the floating camera opens in its corner, keeps it across shapes and comes back there;
 the language changes live on the open Control center and
 back (`i18n.mjs`, which also holds the pt-BR states; `i18n-settings.mjs` holds
 the pt-BR Settings pages);

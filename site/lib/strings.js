@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..', 'i18n');
-const FILES = ['common', 'landing', 'docs', 'privacy', 'app'];
+const FILES = ['common', 'landing', 'docs', 'privacy', 'apps', 'releases', 'app'];
 
 function read(code, file) {
   const p = path.join(root, code, `${file}.json`);

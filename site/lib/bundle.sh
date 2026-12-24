@@ -4,7 +4,7 @@
 # build.sh, which sets $here (the site directory), $out (the output) and die.
 
 # The page templates, whose script tags name the areas.
-pages="index docs privacy"
+pages="index docs privacy pages/apps pages/releases"
 
 # One template's split scripts in tag order: assets/js/<area>/....js, one a line.
 page_scripts() {
@@ -79,7 +79,7 @@ bundle_css() {
 # at the same place and indentation, into $out/.tpl for render.js.
 rewrite_html() {
   local page
-  mkdir -p "$out/.tpl"
+  mkdir -p "$out/.tpl/pages"
   for page in $pages; do
     awk '
       match($0, /<script src="\/assets\/js\/[a-z-]+\//) {

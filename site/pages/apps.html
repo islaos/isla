@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="{{htmlLang}}" dir="{{dir}}" data-theme="light">
+  <head>
+    {{>head}}
+    <script src="/assets/js/core/i18n.js" defer></script>
+    <script src="/assets/js/core/copy.js" defer></script>
+    <script src="/assets/js/core/lang.js" defer></script>
+    <script src="/assets/js/core/nav.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{{ui.skip}}</a>
+
+    {{>sprite}}
+
+    {{>header}}
+
+    <main id="main" class="pg">
+      <header class="wrap pg-head">
+        <h1 class="disp d-xl">{{apps.h}}</h1>
+        <p class="lede">{{apps.intro}}</p>
+        <nav class="chips" aria-label="{{apps.jump}}">
+          <a href="#own">{{apps.ownH2}}</a>
+          <a href="#web">{{apps.webH2}}</a>
+          <a href="#all">{{apps.allH2}}</a>
+          <a href="#beta">{{apps.betaH2}}</a>
+          <a href="#original">{{apps.origH2}}</a>
+        </nav>
+      </header>
+
+      <section class="sec feats" id="own" aria-labelledby="h-own">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-own" class="disp d-l">{{apps.ownH2}}</h2>
+            <p>{{apps.ownLede}}</p>
+          </div>
+          <div class="chap">
+            <div class="grid">
+              <figure class="shot s7 wide pan-mid">
+                <div class="scr wp-a" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/open/files-light.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.files.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/open/files-dark.webp" width="620" height="406" loading="lazy" decoding="async" alt="{{feat.files.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>{{feat.files.t}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>E</kbd></span></h3>
+                  <p>{{a.files}}</p>
+                  <p class="run">{{a.filesRun}}</p>
+                </figcaption>
+              </figure>
+              <figure class="shot s5">
+                <div class="scr wp-c" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/play/spotify-light.webp" width="440" height="189" loading="lazy" decoding="async" alt="{{feat.spotify.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/play/spotify-dark.webp" width="440" height="190" loading="lazy" decoding="async" alt="{{feat.spotify.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>Spotify <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>S</kbd></span></h3>
+                  <p>{{a.spotify}}</p>
+                  <p class="run">{{a.spotifyRun}}</p>
+                </figcaption>
+              </figure>
+              <figure class="shot s5">
+                <div class="scr wp-b" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/answer/mail-light.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.mail.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/answer/mail-dark.webp" width="620" height="405" loading="lazy" decoding="async" alt="{{feat.mail.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>{{feat.mail.t}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Shift</kbd><kbd>M</kbd></span></h3>
+                  <p>{{a.mail}}</p>
+                  <p class="run">{{a.mailRun}}</p>
+                </figcaption>
+              </figure>
+              <figure class="shot s7 wide pan-mid">
+                <div class="scr wp-b" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/run/settings-light.webp" width="620" height="409" loading="lazy" decoding="async" alt="{{feat.settings.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/run/settings-dark.webp" width="620" height="407" loading="lazy" decoding="async" alt="{{feat.settings.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>{{feat.settings.t}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Shift</kbd><kbd>,</kbd></span></h3>
+                  <p>{{a.settings}}</p>
+                  <p class="run">{{a.settingsRun}}</p>
+                </figcaption>
+              </figure>
+              <figure class="shot s5">
+                <div class="scr wp-c" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/answer/agenda-light.webp" width="500" height="327" loading="lazy" decoding="async" alt="{{feat.agenda.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/answer/agenda-dark.webp" width="500" height="327" loading="lazy" decoding="async" alt="{{feat.agenda.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>{{feat.agenda.t}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Shift</kbd><kbd>C</kbd></span></h3>
+                  <p>{{a.calendar}}</p>
+                  <p class="run">{{a.calendarRun}}</p>
+                </figcaption>
+              </figure>
+              <figure class="shot s7 wide pan-mid">
+                <div class="scr wp-a" dir="ltr">
+                  <img class="on-light" src="/assets/img/features/capture/annotate-light.webp" width="720" height="219" loading="lazy" decoding="async" alt="{{feat.capture.alt}}" />
+                  <img class="on-dark" src="/assets/img/features/capture/annotate-dark.webp" width="720" height="219" loading="lazy" decoding="async" alt="{{feat.capture.alt}}" />
+                </div>
+                <figcaption>
+                  <h3>{{a.captureName}} <span class="kset" dir="ltr"><kbd>Print</kbd><span class="or">/</span><kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd><span class="or">/</span><kbd>Super</kbd><kbd>Shift</kbd><kbd>D</kbd></span></h3>
+                  <p>{{a.capture}}</p>
+                  <p class="run">{{a.captureRun}}</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <ul class="more-apps">
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#g-picture" /></svg></span><div><h3>Isla Viewer</h3><p>{{a.viewer}}</p><p class="run">{{a.viewerRun}}</p></div></li>
+            <li><span class="glyph" aria-hidden="true"><svg><use href="#g-camera" /></svg></span><div><h3>{{f.camera}} <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Alt</kbd><kbd>C</kbd></span></h3><p>{{a.camera}}</p><p class="run">{{a.cameraRun}}</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="web" aria-labelledby="h-web">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-web" class="disp d-l">{{apps.webH2}}</h2>
+            <p>{{apps.webLede}}</p>
+          </div>
+          <ul class="hang-row three">
+            <li class="term">
+              <img src="/assets/img/icons/slack.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3>Slack</h3>
+              <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>A</kbd></span>
+              <p>{{a.slack}}</p>
+              <p class="run">{{a.slackRun}}</p>
+            </li>
+            <li class="term">
+              <img src="/assets/img/icons/whatsapp.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3>WhatsApp</h3>
+              <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>W</kbd></span>
+              <p>{{a.whatsapp}}</p>
+              <p class="run">{{a.whatsappRun}}</p>
+            </li>
+            <li class="term">
+              <img src="/assets/img/icons/discord.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3>Discord</h3>
+              <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>G</kbd></span>
+              <p>{{a.discord}}</p>
+              <p class="run">{{a.discordRun}}</p>
+            </li>
+          </ul>
+          <p class="pg-note">{{apps.namesP}}</p>
+        </div>
+      </section>
+
+      <section class="sec" id="all" aria-labelledby="h-all">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-all" class="disp d-l">{{apps.allH2}}</h2>
+            <p>{{apps.allLede}}</p>
+          </div>
+          <div class="idx">
+{{apps.index}}
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="beta" aria-labelledby="h-beta">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="h-beta" class="disp d-l">{{apps.betaH2}}</h2>
+            <p>{{apps.betaLede}}</p>
+          </div>
+          <ul class="hang-row two">
+            <li class="term">
+              <img src="/assets/img/icons/telegram.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3>Telegram <span class="tag soon">{{ui.beta}}</span></h3>
+              <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>T</kbd></span>
+              <p>{{a.telegram}}</p>
+              <p class="run">{{a.telegramRun}}</p>
+            </li>
+            <li class="term">
+              <img src="/assets/img/icons/youtube-music.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+              <h3>YouTube Music <span class="tag soon">{{ui.beta}}</span></h3>
+              <span class="kset" dir="ltr"><kbd>Super</kbd><kbd>Y</kbd></span>
+              <p>{{a.ytmusic}}</p>
+              <p class="run">{{a.ytmusicRun}}</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="original" aria-labelledby="h-orig">
+        <div class="wrap orig">
+          <div class="sec-head">
+            <h2 id="h-orig" class="disp d-l">{{apps.origH2}}</h2>
+            <p>{{apps.origP1}}</p>
+          </div>
+          <div class="orig-code">
+            <div class="code">
+              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-restyle">{{ui.copy}}</button></div>
+<pre id="c-restyle" dir="ltr"><code><span class="c"># slack whatsapp discord telegram ytmusic</span>
+modules.isla.apps.slack.restyle = false;
+
+<span class="c"># or leave an app out altogether</span>
+modules.isla.apps.discord.enable = false;</code></pre>
+            </div>
+            <p>{{apps.origP2}}</p>
+            <p>{{apps.origP3}}</p>
+            <p class="more"><a href="{{base}}/docs/#options">{{apps.origDocs}}</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {{>footer}}
+    {{i18nData}}
+  </body>
+</html>

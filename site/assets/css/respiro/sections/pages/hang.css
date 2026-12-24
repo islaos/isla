@@ -1,0 +1,69 @@
+/* Islands hanging from one edge (the .term of "made of"), for the web apps, the betas and what is coming. */
+.hang-row {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+.hang-row .term,
+.coming .term {
+  border-radius: 26px;
+  margin: 0;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.hang-row .term::before,
+.hang-row .term::after,
+.coming .term::before,
+.coming .term::after {
+  display: none;
+}
+.hang-row .term h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.hang-row .term .run {
+  color: var(--dim);
+}
+@media (min-width: 900px) {
+  .hang-row,
+  .coming {
+    border-top: 1px solid var(--line2);
+  }
+  .hang-row {
+    column-gap: 40px;
+    padding-inline: 20px;
+  }
+  .hang-row.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hang-row.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hang-row .term,
+  .coming .term {
+    border-radius: 0 0 26px 26px;
+    box-shadow: none;
+  }
+  .hang-row .term::before,
+  .hang-row .term::after,
+  .coming .term::before,
+  .coming .term::after {
+    display: block;
+  }
+}
+.hang-row .tag.soon,
+.coming .tag {
+  margin-top: 0;
+}
+.coming {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding-inline: 20px;
+}
+.coming .term {
+  max-width: 420px;
+}

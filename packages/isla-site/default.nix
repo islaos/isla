@@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation {
       (site + "/index.html")
       (site + "/docs.html")
       (site + "/privacy.html")
+      (site + "/pages")
       (site + "/partials")
       (site + "/i18n")
       (site + "/assets")

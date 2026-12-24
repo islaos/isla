@@ -84,7 +84,7 @@
   "ft.apps.spotify": "<b>Spotify</b> и <b>YouTube Music</b> (бета): ваша библиотека, тексты песен и Spotify Connect прямо в острове. Вход через Google внутри YouTube Music ещё не готов.",
   "ft.apps.calendar": "<b>Календарь</b>: ваши календари Google, события и встречи, с клавишей, чтобы войти во встречу, которая начинается сейчас.",
   "ft.apps.mail": "<b>Почта</b>: ваш Gmail, чтобы читать, разбирать и отвечать.",
-  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> и <b>Telegram</b>: ваши чаты и звонки прямо в острове.",
+  "ft.apps.chat": "<b>WhatsApp</b>, <b>Slack</b>, <b>Discord</b> и <b>Telegram</b> (бета): ваши чаты и звонки прямо в острове.",
   "ft.apps.settings": "<b>Настройки</b>: все параметры в одном приложении.",
   "ft.apps": "Приложения",
   "ft.launcher.launcher": "<b>Лаунчер</b>: нажмите Super, чтобы искать приложения и настройки.",
@@ -127,7 +127,7 @@
   "kb.wa": "WhatsApp.",
   "kb.slack": "Slack.",
   "kb.discord": "Discord.",
-  "kb.tg": "Telegram.",
+  "kb.tg": "Telegram (бета).",
   "kb.notes": "Блокнот, одна заметка простым текстом.",
   "kb.sys": "Система: процессор, GPU, память, диски и сеть.",
   "kb.ctrl": "Центр управления.",
@@ -190,7 +190,7 @@
   "fix.printH": "Принтеры",
   "fix.print": "В Isla нет страницы настроек принтеров. Принтеры без драйверов появляются в диалогах печати, а управлять ими можно на <code>http://localhost:631</code>.",
   "fix.apiH": "Приложение просит войти",
-  "fix.api": "WhatsApp, Slack, Discord, Telegram, Spotify, календари Google и Gmail работают внутри острова. Каждый, которым вы пользуетесь, в первый раз попросит ваш аккаунт.",
+  "fix.api": "WhatsApp, Slack, Discord, Telegram (бета), Spotify, календари Google и Gmail работают внутри острова. Каждый, которым вы пользуетесь, в первый раз попросит ваш аккаунт.",
   "con.h": "Участие и лицензия",
   "con.p1": "Isla это открытое ПО: код, задачи и pull request находятся на <a href=\"{{url.repo}}\">GitHub</a>. Баги, идеи и исправления приветствуются.",
   "con.p2": "В клоне репозитория <code>nix develop</code> устанавливает pre-commit хук, а <code>nix run .#quality</code> запускает проверки качества, по которым проект судит сам себя.",
@@ -206,5 +206,8 @@
   "cfg.own1": "Вы решаете, какие приложения есть, какое у каждого действия сочетание и какое значение у любой настройки. Приложения можно отключить и в Настройках Isla.",
   "cfg.hm": "Через Home Manager:",
   "cfg.os": "В установленном islaOS, в <code>/etc/nixos/local.nix</code>, с вашим именем пользователя вместо <code>alice</code>:",
-  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>, <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>."
+  "cfg.names": "Названия приложений: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (бета), <code>spotify</code>, <code>ytmusic</code> (бета), <code>files</code>, <code>calendar</code> и <code>mail</code>. Названия сочетаний это названия действий в <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
+  "opt.restyle": "Дизайн Isla для Slack, WhatsApp, Discord, Telegram (бета) и YouTube Music (бета). <code>false</code> показывает сервис таким, каким его делает разработчик.",
+  "cfg.origH": "Родной вид",
+  "cfg.orig": "Любой переодетый сервис можно использовать в том виде, в каком его делает разработчик. Уведомления и непрочитанное продолжают работать. Тот же переключатель есть в настройках Isla, в разделе «Приложения»."
 }

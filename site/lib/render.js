@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('./strings');
 const { isolate } = require('./bidi');
+const { releases, coming } = require('./releases');
+const { featureIndex } = require('./features');
 
 const site = path.join(__dirname, '..');
 const [tplDir, out] = process.argv.slice(2);
@@ -19,6 +21,8 @@ const PAGES = [
   { name: 'index', route: '', file: 'landing', headerClass: '', theme: true },
   { name: 'docs', route: 'docs/', file: 'docs', headerClass: ' plain' },
   { name: 'privacy', route: 'privacy/', file: 'privacy', headerClass: ' plain' },
+  { name: 'pages/apps', route: 'apps/', file: 'apps', extra: 'landing', headerClass: ' plain' },
+  { name: 'pages/releases', route: 'releases/', file: 'releases', headerClass: ' plain' },
 ];
 const SHARED = ['ui.copy', 'ui.useLight', 'ui.useDark', 'try.fs'];
 const PRELOAD = (t) => `/assets/img/respiro/horizon-${t}-2400.webp 2400w, /assets/img/respiro/horizon-${t}-1200.webp 1200w`;
@@ -49,7 +53,7 @@ function fill(text, ctx) {
 
 function context(l, page) {
   const s = strings[l.code];
-  const flat = { ...s.common, ...s[page.file], ...s.app };
+  const flat = { ...s.common, ...s[page.extra], ...s[page.file], ...s.app };
   const data = Object.fromEntries(Object.keys(s.app).concat(SHARED).map((k) => [k, flat[k]]));
   const items = langs.map((o) => {
     const cur = o.code === l.code ? ' aria-current="true"' : '';
@@ -57,8 +61,12 @@ function context(l, page) {
   });
   const alt = langs.map((o) => `<link rel="alternate" hreflang="${o.html}" href="${ORIGIN}${href(o, page)}" />`);
   alt.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${href(langs[0], page)}" />`);
+  const current = Object.fromEntries(['docs', 'apps', 'releases'].map((n) => [`cur.${n}`, n === page.file ? ' aria-current="page"' : '']));
+  const body = {};
+  if (page.file === 'apps') body['apps.index'] = featureIndex(flat);
+  if (page.file === 'releases') Object.assign(body, { 'releases.list': releases(flat, l, URLS['url.repo']), 'releases.coming': coming(flat) });
   return {
-    ...flat, ...URLS,
+    ...flat, ...URLS, ...current, ...body,
     base: l.code === 'en' ? '' : `/${l.code}`,
     htmlLang: l.html, dir: l.dir, ogLocale: l.locale,
     langShort: l.code.split('-')[0].toUpperCase(),

@@ -1,0 +1,67 @@
+/* The original look: its heading beside the Nix lines that ask for it (apps page), the landing's one-line version, and the beta tags. */
+.orig-code {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.orig-code p {
+  color: var(--dim);
+  max-width: 40em;
+}
+.orig-code .more {
+  margin: 0;
+  text-align: start;
+}
+@media (min-width: 900px) {
+  .orig {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 48px;
+    align-items: start;
+  }
+}
+.conf-orig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line2);
+}
+.conf-orig p {
+  color: var(--dim);
+  max-width: 40em;
+}
+.conf-orig a {
+  color: var(--link);
+}
+.conf-orig pre {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--pill);
+  color: #e8edf3;
+  font: 400 13px/1.7 var(--mono);
+}
+.profile h3 .tag,
+.nm .tag {
+  vertical-align: middle;
+  margin-inline-start: 4px;
+}
+.path-soon {
+  box-shadow: none;
+  border: 1px dashed var(--soon-ring);
+  background: transparent;
+}
+.path-soon .note a {
+  color: var(--link);
+}
+@media (min-width: 900px) {
+  .path-soon {
+    grid-column: 1 / -1;
+  }
+}

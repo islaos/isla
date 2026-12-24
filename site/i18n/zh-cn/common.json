@@ -19,5 +19,7 @@
   "ui.sponsor": "赞助",
   "ui.privacy": "隐私",
   "ui.llmsTitle": "写给 AI 智能体的 Isla 简介",
-  "ui.top": "回到顶部"
+  "ui.top": "回到顶部",
+  "ui.apps": "应用",
+  "ui.beta": "测试版"
 }

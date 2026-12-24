@@ -51,7 +51,7 @@
         <section id="install" aria-labelledby="h-install">
           <h2 id="h-install">{{inst.h}}</h2>
           <p>{{inst.p1}}</p>
-          <div class="cta cta-start"><a class="btn" href="{{url.releases}}" data-track="docs_releases">{{inst.button}}</a></div>
+          <div class="cta cta-start"><a class="btn" href="{{base}}/releases/" data-track="docs_releases">{{inst.button}}</a></div>
           <h3>{{inst.stepsH}}</h3>
           <ol class="doc-steps">
             <li>{{inst.s1}}</li>
@@ -170,6 +170,7 @@ modules.isla.enable = true;</code></pre>
             <tr><td><code>modules.isla.polkit.enable</code></td><td><code>true</code></td><td>{{opt.polkit}}</td></tr>
             <tr><td><code>modules.isla.bluetooth.defaultAgent</code></td><td><code>true</code></td><td>{{opt.bt}}</td></tr>
             <tr><td><code>modules.isla.apps.&lt;name&gt;.enable</code></td><td><code>true</code></td><td>{{opt.apps}}</td></tr>
+            <tr><td><code>modules.isla.apps.&lt;name&gt;.restyle</code></td><td><code>true</code></td><td>{{opt.restyle}}</td></tr>
             <tr><td><code>modules.isla.keybinds.&lt;name&gt;</code></td><td><code>{ }</code></td><td>{{opt.keys}}</td></tr>
             <tr><td><code>modules.isla.settings</code></td><td><code>{ }</code></td><td>{{opt.settings}}</td></tr>
           </tbody>
@@ -370,6 +371,12 @@ modules.isla.ddc.users = [ &quot;you&quot; ];</code></pre>
 };</code></pre>
             </div>
           <p>{{cfg.names}}</p>
+          <h3 id="original">{{cfg.origH}}</h3>
+          <p>{{cfg.orig}}</p>
+          <div class="code">
+              <div class="code-top"><span>home.nix</span><button class="copy" type="button" data-copy="#c-orig">{{ui.copy}}</button></div>
+<pre id="c-orig" dir="ltr"><code>modules.isla.apps.slack.restyle = false;   # slack whatsapp discord telegram ytmusic</code></pre>
+            </div>
           <h3>{{cfg.sysH}}</h3>
           <p>{{cfg.sys}}</p>
         </section>

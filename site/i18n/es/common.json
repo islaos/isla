@@ -19,5 +19,7 @@
   "ui.sponsor": "Patrocinar",
   "ui.privacy": "Privacidad",
   "ui.llmsTitle": "Qué es Isla, para agentes de IA",
-  "ui.top": "Volver arriba"
+  "ui.top": "Volver arriba",
+  "ui.apps": "Apps",
+  "ui.beta": "Beta"
 }

@@ -163,7 +163,7 @@
                 <li>{{install.iso3}}</li>
               </ol>
               <div class="cta cta-start">
-                <a class="btn" href="{{url.releases}}" data-track="download_iso">{{ui.releases}}</a>
+                <a class="btn" href="{{base}}/releases/" data-track="download_iso">{{ui.releases}}</a>
                 <a class="btn btn-ghost" href="{{base}}/docs/#install">{{install.isoDocs}}</a>
               </div>
               <p class="note">{{install.isoNote}}</p>
@@ -186,6 +186,11 @@ home-manager.users.you = {
                 <li>{{install.hm2}}</li>
               </ol>
               <p class="note"><a href="{{base}}/docs/#flake">{{install.hmDocs}}</a></p>
+            </article>
+            <article class="path path-soon" aria-labelledby="h-arch">
+              <div class="path-h"><h3 id="h-arch">{{install.archTitle}}</h3><span class="tag soon">{{install.archTag}}</span></div>
+              <p>{{install.archText}}</p>
+              <p class="note"><a href="{{base}}/releases/#coming">{{ui.releases}}</a></p>
             </article>
           </div>
         </div>

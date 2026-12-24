@@ -19,5 +19,7 @@
   "ui.sponsor": "スポンサー",
   "ui.privacy": "プライバシー",
   "ui.llmsTitle": "AIエージェント向け、Islaとは",
-  "ui.top": "ページの先頭へ"
+  "ui.top": "ページの先頭へ",
+  "ui.apps": "アプリ",
+  "ui.beta": "ベータ版"
 }

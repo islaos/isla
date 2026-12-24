@@ -22,7 +22,7 @@ Singleton {
     readonly property bool available: helper.available
     // Started and not given up on: the island shows the calendar (its
     // loading skeletons too) while this holds, restarts included.
-    readonly property bool active: helper.wanted && !helper.failed
+    readonly property bool active: helper.allowed && helper.wanted && !helper.failed
     readonly property bool fake: db.fake
     readonly property string status: db.status
     readonly property var notice: db.notice
@@ -55,7 +55,7 @@ Singleton {
     // devReset(): live state and notices start over.
     signal resetting
 
-    function start() { helper.wanted = Qt.binding(() => IslaState.appsEnabled.calendar); }
+    function start() { helper.wanted = true; }
 
     function eventsOn(date) { return db.derived.on(date); }
     function eventsBetween(from, to) { return IslaState.appsEnabled.calendar ? db.derived.between(from, to) : []; }

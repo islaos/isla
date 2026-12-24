@@ -76,7 +76,7 @@ Item {
             id: capture
 
             tipTitle: "Capture"
-            tipHint: "Print"
+            tipHint: IslaState.keyText("capture")
             glyph: Theme.glyph.capture
             focused: tools.focusIndex === 0
             onHoveredChanged: tips.track(capture, hovered)
@@ -87,7 +87,7 @@ Item {
 
             tipTitle: "Search apps"
             // One tap of Super searches, two open this panel (SuperTap).
-            tipHint: "Super, Super twice: panel"
+            tipHint: IslaState.keyText("launcher") ? IslaState.keyText("launcher") + ", " + IslaState.keyText("launcher") + " twice: panel" : ""
             label: "Search apps (Super; Super twice opens the panel)"
             glyph: Theme.glyph.search
             focused: tools.focusIndex === 1
@@ -98,7 +98,7 @@ Item {
             id: features
 
             tipTitle: "Features"
-            tipHint: "Super+/"
+            tipHint: IslaState.keyText("features")
             glyph: Theme.glyph.compassOutline
             focused: tools.focusIndex === 2
             onHoveredChanged: tips.track(features, hovered)
@@ -118,7 +118,7 @@ Item {
             id: settings
 
             tipTitle: "Settings"
-            tipHint: "Super+Shift+,"
+            tipHint: IslaState.keyText("settings")
             glyph: Theme.glyph.settings
             focused: tools.focusIndex === 3
             onHoveredChanged: tips.track(settings, hovered)

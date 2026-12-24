@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Text from a region: grimblast's frozen-screen selection into a private file (or a region already cut, inside DIR), tesseract (Portuguese, then English) on it at low priority; the text on stdout.
+# Text from a region: grimblast's frozen-screen selection into a private file (or a region already cut, inside DIR), tesseract (ISLA_OCR_LANGS, Portuguese then English by default) on it at low priority; the text on stdout.
 #
 # Usage: ocr.sh DIR [FILE] (DIR a directory under $XDG_RUNTIME_DIR; made
 # 0700. FILE, Capture's region of its frozen copy, must be a region.* file
@@ -73,4 +73,4 @@ fi
 # Tesseract's automatic page segmentation (--psm 3): it reads a window or
 # a single column the same as --psm 4, and keeps two columns apart (a
 # region over two windows), which --psm 4 merges line by line.
-run env OMP_THREAD_LIMIT=1 nice -n 19 tesseract "$f" - -l por+eng 2>/dev/null || exit 11
+run env OMP_THREAD_LIMIT=1 nice -n 19 tesseract "$f" - -l "${ISLA_OCR_LANGS:-por+eng}" 2>/dev/null || exit 11

@@ -40,7 +40,7 @@ GlanceDef {
             return [];
         return [
             {
-                label: qsTr("Show in Files"),
+                label: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Files"),
                 glyph: Theme.glyph.folder,
                 run: () => Files.show("items", [f])
             },

@@ -29,7 +29,7 @@ function eventRows(cal, g, nx, now) {
     const lead = nx.start.getTime() - now;
     const meet = Fmt.isMeet(nx);
     if (meet) {
-        rows.push({ label: qsTr("Join: %1").arg(Fmt.short(nx.title)), glyph: g.video, hint: "Super+Alt+J", on: true, run: () => cal.join(nx.id) }); // i18n: not text
+        rows.push({ label: qsTr("Join: %1").arg(Fmt.short(nx.title)), glyph: g.video, hint: cal.joinKeys, on: true, run: () => cal.join(nx.id) });
         rows.push({ label: qsTr("Copy Meet link"), glyph: g.copy, run: () => cal.copyLink(nx.id) });
     }
     if (meet && lead > 0 && lead < 60 * MIN)
@@ -47,6 +47,6 @@ function rows(cal, g, now) {
     const nx = next(cal, now);
     const list = nx && nx.start.getTime() - now < 12 * 3600000 ? eventRows(cal, g, nx, now) : [];
     list.push({ label: qsTr("New event"), glyph: g.calPlus, hint: "N", run: () => cal.newEvent() });
-    list.push({ label: qsTr("Open calendar"), glyph: g.calMonth, hint: "Super+Shift+C", run: () => cal.openApp() }); // i18n: not text
+    list.push({ label: qsTr("Open calendar"), glyph: g.calMonth, hint: cal.openKeys, run: () => cal.openApp() });
     return list;
 }

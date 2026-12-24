@@ -30,10 +30,28 @@ function f(id, area, name, line, glyph, keys, ipc, words, added, extra) {
 
 const FEATURES = List.build(f);
 
-// The registry, the areas and the map's columns (a library's top-level
-// const is not visible from QML).
-function all() {
-    return FEATURES;
+// The apps a user can turn off, and the features that need another of them.
+const APPS = ["slack", "whatsapp", "discord", "telegram", "spotify", "ytmusic", "files", "calendar", "mail"];
+const NEEDS = { meeting: "calendar", "mail-notifications": "mail" };
+
+function needs(entry) {
+    return NEEDS[entry.id] ?? (APPS.includes(entry.id) ? entry.id : "");
+}
+
+// `entry` with the configured keys in place of its defaults.
+function rebound(entry, keys) {
+    if (!entry.keys.some(k => k in keys))
+        return entry;
+    return Object.assign({}, entry, { keys: entry.keys.reduce((out, k) => out.concat(k in keys ? keys[k] : [k]), []) });
+}
+
+// The registry as `view` ({off: [app], keys: {default: [keys]}}) has it,
+// the whole of it with the default keys without one (IslaState.featureView;
+// the site reads the defaults).
+function all(view) {
+    if (!view)
+        return FEATURES;
+    return FEATURES.filter(e => !view.off.includes(needs(e))).map(e => rebound(e, view.keys));
 }
 
 function areas() {
@@ -50,13 +68,13 @@ function columns() {
     return COLUMNS;
 }
 
-function byId(id) {
-    return FEATURES.find(e => e.id === id) ?? null;
+function byId(id, view) {
+    return all(view).find(e => e.id === id) ?? null;
 }
 
 // The newest `added` day, "YYYY-MM-DD".
-function newest() {
-    return FEATURES.reduce((top, e) => e.added > top ? e.added : top, "");
+function newest(view) {
+    return all(view).reduce((top, e) => e.added > top ? e.added : top, "");
 }
 
 const MODS = { SUPER: "Super", CTRL: "Ctrl", ALT: "Alt", SHIFT: "Shift" }; // i18n: not text

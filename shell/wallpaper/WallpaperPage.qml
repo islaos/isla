@@ -24,7 +24,7 @@ ControlPage {
     cardWidth: 640
     title: "Wallpaper and theme"
     // Super+Shift+W is bound to this page only with Isla's wallpaper on.
-    sub: owner ? "Super+Shift+W" : "Isla's wallpaper is off"
+    sub: owner ? IslaState.keyText("wallpaper") : "Isla's wallpaper is off"
     glyph: Theme.glyph.image
     trailing: Component {
         RoundButton {

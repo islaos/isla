@@ -36,7 +36,7 @@ Singleton {
         })
 
     function run(id, screenName, from) {
-        const e = Registry.byId(id);
+        const e = Registry.byId(id, IslaState.featureView);
         const act = actions[id];
         if (!e || !act)
             return;

@@ -92,6 +92,7 @@ Group {
                     sub: cell.modelData.sub
                     checked: ThemePalette.targets[cell.modelData.id]
                     available: ThemePalette.writer
+                    nixKey: "paletteTargets" // i18n: not text
                     focused: group.focusIndex === cell.index
                     onToggled: value => ThemePalette.setTarget(cell.modelData.id, value)
                 }

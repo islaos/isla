@@ -10,6 +10,7 @@ SettingsCard {
 
     SettingRow {
         stacked: true
+        nixKey: "language" // i18n: not text
         title: qsTr("Language of the island")
         sub: qsTr("Text not translated yet stays in English")
 

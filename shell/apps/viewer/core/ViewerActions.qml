@@ -68,8 +68,12 @@ ViewerState {
 
     // Files on the folder with the file selected; opening it closes this.
     function showInFiles() {
-        if (entry !== null)
-            Files.show("items", [path]);
+        if (entry === null)
+            return;
+        Files.show("items", [path]);
+        // The desktop's file manager opens under the viewer's layer.
+        if (Files.appOff)
+            close();
     }
 
     function moveToTrash() {
@@ -84,45 +88,16 @@ ViewerState {
         }
     }
 
-    function drop(at) {
-        const rest = entries.slice(0, at).concat(entries.slice(at + 1));
-        if (rest.length === 0) {
-            close();
-            return;
-        }
-        publish(rest, Math.min(at, rest.length - 1));
-        path = rest[index].path;
-    }
-
-    function putBack(item, at) {
-        const i = Math.min(at, entries.length);
-        publish(entries.slice(0, i).concat([item], entries.slice(i)), i);
-        path = item.path;
-    }
-
     ViewerFolder {
         id: folderList
 
         onLoaded: (list, at) => root.publish(list, at)
     }
 
-    ViewerTrash {
+    ViewerRemoval {
         id: trash
 
-        onMoved: (item, at) => {
-            root.drop(at);
-            root.toast("Moved to Trash", true);
-        }
-        onFailed: (item, at, error) => {
-            if (root.screen === "" || Files.parentOf(item.path) !== root.folder)
-                return;
-            root.putBack(item, at);
-            root.toast(error, false);
-        }
-        onRestored: (item, at) => {
-            if (root.screen !== "" && Files.parentOf(item.path) === root.folder)
-                root.putBack(item, at);
-        }
+        viewer: root
     }
 
     ViewerEdit {

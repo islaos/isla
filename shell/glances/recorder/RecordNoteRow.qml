@@ -79,7 +79,7 @@ TempRow {
             anchors.verticalCenter: parent.verticalCenter
             visible: row.saved
             size: "sm"
-            text: qsTr("Show in Files")
+            text: Files.appOff ? qsTr("Show in folder") : qsTr("Show in Files")
             onClicked: {
                 Files.show("items", [row.note.file]);
                 row.done();

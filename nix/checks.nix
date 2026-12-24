@@ -139,6 +139,14 @@ system: pkgs: {
         bash tools/i18n/catalog-check.sh >>$out
       '';
 
+  # With nothing configured the Hyprland binds are the recorded ones.
+  binds = pkgs.runCommand "isla-binds-check" { nativeBuildInputs = [ pkgs.lua5_4 ]; } ''
+    mkdir tools
+    cp -r ${../modules} modules
+    cp -r ${../tools/binds} tools/binds
+    bash tools/binds/check.sh >$out
+    cat $out
+  '';
   features-guide =
     pkgs.runCommand "isla-features-guide-check" { nativeBuildInputs = [ pkgs.nodejs-slim ]; }
       ''

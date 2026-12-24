@@ -121,7 +121,7 @@ Rectangle {
 
         TextButton {
             glyph: Theme.glyph.folder
-            text: "Show in Isla Files"
+            text: Files.appOff ? qsTr("Show in folder") : "Show in Isla Files"
             onClicked: Viewer.showInFiles()
         }
         TextButton {

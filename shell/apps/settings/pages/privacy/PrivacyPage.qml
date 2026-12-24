@@ -55,6 +55,7 @@ ControlPage {
             }
 
             glyph: Theme.glyph.clipboard
+            nixKey: "clipHistory" // i18n: not text
             title: qsTr("Clipboard history")
             sub: qsTr("cliphist, 200 items, in ~/.cache")
             checked: IslaState.saved.clipHistory
@@ -76,6 +77,7 @@ ControlPage {
                 flip();
             }
 
+            nixKey: "clipSkipSecrets" // i18n: not text
             title: qsTr("Skip password managers")
             sub: qsTr("Copies marked secret are never stored")
             checked: IslaState.saved.clipSkipSecrets
@@ -107,6 +109,7 @@ ControlPage {
         SwitchRow {
             id: dots
 
+            nixKey: "inUseDots" // i18n: not text
             title: qsTr("Show in-use dots on the pill")
             sub: qsTr("Microphone, camera and screen sharing")
             checked: IslaState.saved.inUseDots

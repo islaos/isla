@@ -26,7 +26,7 @@ ControlPage {
     readonly property bool brightness: Ddc.usable.length > 0
 
     title: qsTr("Control center")
-    sub: "Super+C" // i18n: not text
+    sub: IslaState.keyText("control") // i18n: not text
     glyph: Theme.glyph.tune
     trailing: Component {
         LayoutChip {}

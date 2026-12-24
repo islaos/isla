@@ -21,6 +21,7 @@ SettingsCard {
 
     SettingRow {
         stacked: true
+        nixKey: "uiScale" // i18n: not text
         title: qsTr("Interface size")
 
         Segmented {
@@ -32,6 +33,7 @@ SettingsCard {
     }
     SettingRow {
         stacked: true
+        nixKey: "textScale" // i18n: not text
         title: qsTr("Text size")
 
         Segmented {
@@ -42,6 +44,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "noticeScale" // i18n: not text
         title: qsTr("Notifications")
 
         Segmented {
@@ -52,6 +55,7 @@ SettingsCard {
         }
     }
     SettingRow {
+        nixKey: "reducedMotion" // i18n: not text
         title: qsTr("Reduced motion")
         sub: qsTr("Fades instead of springs, everywhere")
 
@@ -74,6 +78,7 @@ SettingsCard {
     SettingRow {
         indent: true
         off: !Demo.active
+        nixKey: "demoHidesMusic" // i18n: not text
         title: qsTr("Hide music too")
 
         Toggle {

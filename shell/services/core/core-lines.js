@@ -30,6 +30,36 @@ function handle(core, line) {
     }
 }
 
+// CoreProcess's `request`: nothing for a helper that is off, else written
+// now or queued until it is ready.
+function request(core, cmd, args, callback, onPart) {
+    if (!core.allowed)
+        return 0;
+    core.wanted = true;
+    const id = core.nextId++;
+    const message = Object.assign({}, args || {}, {
+        "id": id,
+        "cmd": cmd
+    });
+    if (callback)
+        core.pending[id] = callback;
+    if (onPart)
+        core.parts[id] = onPart;
+    if (core.available)
+        core.write(message);
+    else
+        core.queue.push(message);
+    return id;
+}
+
+// `allowed` went false. A running process loses its requests when it stops.
+function disallow(core, running) {
+    core.available = false;
+    core.queue = [];
+    if (!running)
+        lose(core);
+}
+
 // Every request in flight is lost with the process.
 function lose(core) {
     const lost = core.pending;
@@ -56,7 +86,7 @@ function drain(core, all) {
 
 // After a stop: whether to start again. Five times in a row, then `failed`.
 function countRestart(core) {
-    if (!core.wanted || core.failed)
+    if (!core.wanted || !core.allowed || core.failed)
         return false;
     core.restarts++;
     core.failed = core.restarts > 5;

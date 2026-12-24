@@ -44,7 +44,7 @@ function callRows(m, cal, g, e) {
 // the browser.
 function waitRows(m, cal, g, e) {
     return [
-        { label: qsTr("Join"), glyph: g.video, hint: "Super+Alt+J", on: true, run: () => cal.join(e.id) }, // i18n: not text
+        { label: qsTr("Join"), glyph: g.video, hint: cal.joinKeys, on: true, run: () => cal.join(e.id) },
         copy(cal, g, e),
         { label: qsTr("Snooze 5 min"), glyph: g.alarmSnooze, hint: Fill.fill(qsTr("until %1"), [Fmt.hm(new Date(m.now + 5 * 60000))]), run: () => cal.snooze(e.id, 5) },
         {

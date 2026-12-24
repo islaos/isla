@@ -18,12 +18,16 @@ IslaStateViews {
     // its notifications arrive, and starts with the island again after a
     // restart; its menu's Quit item (quitWebApp) stops it until the next
     // open.
-    readonly property bool whatsappRunning: saved.whatsappRunning
+    readonly property bool whatsappRunning: saved.whatsappRunning && appsEnabled.whatsapp
     // Unread chats, from the page title; 0 while WhatsApp is not running.
     property int whatsappUnread: 0
 
     // Files on `screen` (an output name), or on the focused monitor.
     function openFiles(screen) {
+        // Only Nix takes the file picker and folder handler away: the
+        // Settings switch hides the app (toggleFiles).
+        if (appsOffByNix.includes("files"))
+            return;
         closeApps("files");
         filesScreen = targetScreen(screen);
     }
@@ -33,7 +37,10 @@ IslaStateViews {
     }
 
     function toggleFiles() {
-        filesScreen !== "" ? closeFiles() : openFiles();
+        if (filesScreen !== "")
+            closeFiles();
+        else if (appsEnabled.files)
+            openFiles();
     }
 
     function setFilesPref(key, value) {
@@ -45,6 +52,8 @@ IslaStateViews {
     // { day: Date|null, mode: ""|"agenda"|"week"|"month", eventId,
     // compose: ""|"quick"|"form", search }; missing fields are filled.
     function openCalendar(screen, request) {
+        if (!appsEnabled.calendar)
+            return;
         closeApps("calendar");
         calendarRequest = request ? Object.assign({ day: null, mode: "", eventId: "", compose: "", search: "" }, request) : null;
         calendarScreen = targetScreen(screen);
@@ -62,6 +71,8 @@ IslaStateViews {
     // none) is what MailView shows on open, consumed by it: { account,
     // box, category, query, thread }, all optional.
     function openMail(screen, request) {
+        if (!appsEnabled.mail)
+            return;
         closeApps("mail");
         mailRequest = request ?? null;
         mailScreen = targetScreen(screen);
@@ -77,7 +88,7 @@ IslaStateViews {
 
     // Slack runs in the background like WhatsApp: from its first open on,
     // until its status menu's Quit item (quitWebApp).
-    readonly property bool slackRunning: saved.slackRunning
+    readonly property bool slackRunning: saved.slackRunning && appsEnabled.slack
     // Mentions and direct messages waiting, read off the page; 0 while
     // Slack is not running.
     property int slackUnread: 0
@@ -90,14 +101,16 @@ IslaStateViews {
     // Discord, Telegram and YouTube Music run in the background like
     // WhatsApp (YouTube Music keeps playing). Discord's and Telegram's
     // unread counts are read off the page; 0 while it is not running.
-    readonly property bool discordRunning: saved.discordRunning
+    readonly property bool discordRunning: saved.discordRunning && appsEnabled.discord
     property int discordUnread: 0
-    readonly property bool telegramRunning: saved.telegramRunning
+    readonly property bool telegramRunning: saved.telegramRunning && appsEnabled.telegram
     property int telegramUnread: 0
-    readonly property bool ytmusicRunning: saved.ytmusicRunning
+    readonly property bool ytmusicRunning: saved.ytmusicRunning && appsEnabled.ytmusic
 
     // A web app (one of webApps) on `screen`, or the focused monitor.
     function openWebApp(appId, screen) {
+        if (!appsEnabled[appId])
+            return;
         closeApps(appId);
         saved[appId + "Running"] = true;
         root[appId + "Screen"] = targetScreen(screen);

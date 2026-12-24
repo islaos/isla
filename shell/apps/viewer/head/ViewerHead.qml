@@ -1,5 +1,6 @@
 // Isla Viewer's head, 40 tall and always there: the file's icon, name and "{n} of {total} in {folder}", the zoom in the centre, the actions and Close on the right.
 import QtQuick
+import qs.apps.files
 import qs.apps.viewer
 import qs.apps.viewer.parts
 import qs.services.state
@@ -55,7 +56,7 @@ Item {
         }
         ViewerButton {
             glyph: Theme.glyph.folder
-            tipTitle: "Show in Isla Files"
+            tipTitle: Files.appOff ? qsTr("Show in folder") : "Show in Isla Files"
             tipKey: "F"
             tips: head.frame.tips
             onClicked: Viewer.showInFiles()

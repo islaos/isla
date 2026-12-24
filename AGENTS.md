@@ -139,6 +139,8 @@ import; anything else needs one.
   `checks.x86_64-linux.monitors-layout` runs `tools/monitors/layout-test.mjs`,
   and `checks.x86_64-linux.features-guide` the Features drift check
   (`tools/guide/`): a new bind or IPC function needs its feature.
+  `checks.x86_64-linux.binds` diffs the Hyprland binds with nothing
+  configured against `tools/binds/*.golden`.
   `checks.x86_64-linux.i18n` is the translation gate (`docs/i18n/README.md`): text in
   a translated area goes through `qsTr`, and `nix run .#i18n-update` refreshes
   the catalogs.

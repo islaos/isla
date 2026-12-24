@@ -24,18 +24,19 @@ QtObject {
             name: "Spotify" // i18n: not text
             glyph: Theme.glyph.spotify
             icon: "spotify"
-            shortcut: "Super+S" // i18n: not text
+            shortcut: list.state.keyText("spotify")
+            available: list.state.appsEnabled.spotify
             description: qsTr("Music in the island")
             keywords: ["music", "player", qsTr("music player")]
             running: list.state.spotifyRunning
-            available: list.state.spotifyEnabled
             onOpenRequested: screen => list.state.openSpotify(screen)
         },
         IslaApp {
             name: "YouTube Music" // i18n: not text
             glyph: Theme.glyph.ytmusic
             icon: "youtube-music"
-            shortcut: "Super+Y" // i18n: not text
+            shortcut: list.state.keyText("ytmusic")
+            available: list.state.appsEnabled.ytmusic
             description: qsTr("Music in the island, without the videos")
             keywords: ["music", "player", "youtube", "songs", qsTr("music player songs")]
             running: list.state.ytmusicRunning
@@ -48,7 +49,8 @@ QtObject {
             title: qsTr("Files")
             glyph: String.fromCodePoint(0xF024B)
             icon: "org.gnome.Nautilus"
-            shortcut: "Super+E" // i18n: not text
+            shortcut: list.state.keyText("files")
+            available: list.state.appsEnabled.files
             description: qsTr("Browse, search and print files")
             keywords: ["files", "folders", "documents", qsTr("files folders documents")]
             onOpenRequested: screen => list.state.openFiles(screen)
@@ -58,7 +60,8 @@ QtObject {
             title: qsTr("Calendar")
             // nf-md-calendar: the icon theme has no calendar tile.
             glyph: String.fromCodePoint(0xF00ED)
-            shortcut: "Super+Shift+C" // i18n: not text
+            shortcut: list.state.keyText("calendar")
+            available: list.state.appsEnabled.calendar
             description: qsTr("Agenda, week and month")
             keywords: ["calendar", "events", "meetings", "agenda", qsTr("calendar events meetings agenda")]
             onOpenRequested: screen => list.state.openCalendar(screen)
@@ -67,7 +70,8 @@ QtObject {
             name: "Mail" // i18n: not text
             title: qsTr("Mail")
             glyph: Theme.glyph.mail
-            shortcut: "Super+Shift+M" // i18n: not text
+            shortcut: list.state.keyText("mail")
+            available: list.state.appsEnabled.mail
             description: qsTr("Gmail: read, triage and reply")
             keywords: ["mail", "email", "gmail", "inbox", "messages", qsTr("mail email inbox messages")]
             // The watched unread (docs/mail/README.md): what banners would show.
@@ -89,7 +93,7 @@ QtObject {
             name: "Settings" // i18n: not text
             title: qsTr("Settings")
             glyph: Theme.glyph.appCog
-            shortcut: "Super+Shift+," // i18n: not text
+            shortcut: list.state.keyText("settings")
             description: qsTr("Network, sound, displays, appearance and more")
             keywords: ["settings", "preferences", "system", "control", "displays", "keyboard", "location", "privacy", "about", qsTr("settings preferences system control displays keyboard location privacy about")]
             inHub: false

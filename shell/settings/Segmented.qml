@@ -40,7 +40,7 @@ Rectangle {
     Component.onCompleted: Qt.callLater(() => seg.ready = true)
 
     function move(dir) {
-        if (!available)
+        if (!available || !enabled)
             return;
         const i = Math.max(0, Math.min(options.length - 1, at + dir));
         if (i !== at)

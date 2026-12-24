@@ -20,7 +20,7 @@ ControlPage {
     id: page
 
     readonly property string query: search.query
-    readonly property var fresh: Registry.all().filter(e => Guide.newIds.includes(e.id))
+    readonly property var fresh: Registry.all(IslaState.featureView).filter(e => Guide.newIds.includes(e.id))
     readonly property var blocks: [{
             id: "new", // i18n: not text
             title: qsTr("New since you last looked"),
@@ -28,10 +28,10 @@ ControlPage {
         }].concat(Registry.areas().map(a => ({
                 id: a.id,
                 title: a.title,
-                rows: Registry.all().filter(e => e.area === a.id)
+                rows: Registry.all(IslaState.featureView).filter(e => e.area === a.id)
             })))
-    readonly property int total: Registry.all().length
-    readonly property int shownCount: query === "" ? total : Registry.all().filter(e => Registry.matches(e, query)).length
+    readonly property int total: Registry.all(IslaState.featureView).length
+    readonly property int shownCount: query === "" ? total : Registry.all(IslaState.featureView).filter(e => Registry.matches(e, query)).length
 
     // The rows of `block` the search leaves (the New group hides while
     // searching).

@@ -16,6 +16,11 @@ Item {
     property bool stacked: false
     property bool indent: false
     property bool off: false
+    // The state.json key the row changes. Set by Nix (`byNix`), the row
+    // says so and takes no input.
+    property string nixKey
+    property bool byNix: IslaState.nixSets(nixKey)
+    readonly property string line: byNix ? qsTr("Set in the Nix configuration") : sub
     default property alias control: slot.data
 
     readonly property int padLeft: indent ? 22 : 10
@@ -23,7 +28,8 @@ Item {
 
     width: parent ? parent.width : 0
     implicitHeight: stacked ? 4 + textHeight + 8 + slot.height + 8 : Math.max(48, 8 + textHeight, 8 + slot.height)
-    opacity: off ? 0.45 : 1
+    opacity: off || byNix ? 0.45 : 1
+    enabled: !byNix
 
     Column {
         id: text
@@ -48,12 +54,12 @@ Item {
             width: parent.width
             // Qt gives the last line its natural height; every line is 16.
             height: lineCount * lineHeight
-            // `row.sub`: a bare `text` here is the Column's id, never "".
-            visible: row.sub !== ""
+            // `row.line`: a bare `text` here is the Column's id, never "".
+            visible: row.line !== ""
             wrapMode: Text.WordWrap
             lineHeightMode: Text.FixedHeight
             lineHeight: Math.round(16 * Theme.text)
-            text: row.sub
+            text: row.line
             textFormat: Text.PlainText
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)

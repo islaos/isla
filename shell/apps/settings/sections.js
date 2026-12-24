@@ -26,8 +26,9 @@ const groups = [
         { id: "privacy", title: QT_TR_NOOP("Clipboard and privacy"), glyph: "clipboard", sub: QT_TR_NOOP("What is kept, and who is listening") } // i18n: not text
     ] },
     { title: "Isla", items: [ // i18n: not text
+        { id: "apps", title: QT_TR_NOOP("Apps"), glyph: "dashboard", sub: QT_TR_NOOP("Which apps the island runs") }, // i18n: not text
         { id: "island", title: QT_TR_NOOP("Island"), glyph: "island", sub: QT_TR_NOOP("How the pill looks and behaves") }, // i18n: not text
-        { id: "mail", title: QT_TR_NOOP("Mail"), glyph: "mail", sub: QT_TR_NOOP("Accounts, notifications and rules") }, // i18n: not text
+        { id: "mail", title: QT_TR_NOOP("Mail"), glyph: "mail", needs: "mail", sub: QT_TR_NOOP("Accounts, notifications and rules") }, // i18n: not text
         { id: "features", title: QT_TR_NOOP("Features"), glyph: "star", sub: QT_TR_NOOP("What Isla can do, and what is new") }, // i18n: not text
         { id: "plugins", title: QT_TR_NOOP("Plugins"), glyph: "puzzle", sub: QT_TR_NOOP("Add to Isla, and take away") }, // i18n: not text
         { id: "about", title: QT_TR_NOOP("About"), glyph: "information", sub: QT_TR_NOOP("Versions of everything underneath") } // i18n: not text

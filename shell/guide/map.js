@@ -17,8 +17,8 @@ function cardWidth() {
 }
 
 // The card's height with every column shown whole.
-function fullHeight() {
-    return FIXED + Math.max(...plan().map(c => c.height));
+function fullHeight(view) {
+    return FIXED + Math.max(...plan(view).map(c => c.height));
 }
 
 function fixedHeight() {
@@ -27,14 +27,14 @@ function fixedHeight() {
 
 // [{ areas: [{ id, title, rows: [entry] }], height }] in the registry's
 // column plan; read once by the card.
-function plan() {
+function plan(view) {
     const titles = {};
     Registry.areas().forEach(a => titles[a.id] = a.title);
     return Registry.columns().map(ids => {
         const areas = ids.map(id => ({
             id: id,
             title: titles[id],
-            rows: Registry.all().filter(e => e.area === id)
+            rows: Registry.all(view).filter(e => e.area === id)
         }));
         const height = areas.reduce((h, a, i) => h + (i > 0 ? AREA_GAP : 0) + LABEL + a.rows.length * ROW, 0);
         return { areas: areas, height: height };
@@ -42,9 +42,9 @@ function plan() {
 }
 
 // Every row's column and top, by id.
-function places() {
+function places(view) {
     const out = {};
-    plan().forEach((col, c) => {
+    plan(view).forEach((col, c) => {
         let y = 0;
         col.areas.forEach((a, i) => {
             y += (i > 0 ? AREA_GAP : 0) + LABEL;

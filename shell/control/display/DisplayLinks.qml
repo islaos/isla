@@ -71,7 +71,7 @@ Group {
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
-            keys: "Super+Shift+O" // i18n: not text
+            keys: IslaState.keyText("monitors-off")
         }
     }
 

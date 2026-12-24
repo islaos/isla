@@ -18,8 +18,8 @@ Rectangle {
     property real room: 984
     property bool up: false
 
-    readonly property var plan: Map.plan()
-    readonly property var places: Map.places()
+    readonly property var plan: Map.plan(IslaState.featureView)
+    readonly property var places: Map.places(IslaState.featureView)
 
     // Keeps the keyboard's row in view.
     function follow() {
@@ -33,7 +33,7 @@ Rectangle {
     }
 
     width: Map.cardWidth()
-    height: Math.min(room, Map.fullHeight())
+    height: Math.min(room, Map.fullHeight(IslaState.featureView))
     radius: 34
     color: Theme.sheet
     border.width: 1

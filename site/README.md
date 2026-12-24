@@ -66,6 +66,7 @@ All paths below are relative to `site/`.
 - `art/`: exported artwork: the OG image `art/og-1200x630.png` and the
   rest of the social and logo exports. `art/render.sh` re-renders every
   PNG from its source in `art/src/` with headless Chrome.
+  Release art: set `VERSION` in `art/src/release/release.js`, then `./art/render.sh release`.
 - `build.sh`: bundles the page into `dist/` (see below); `registry.sh`
   writes the feature registry `llms.txt` is built from.
 - `package.json`, `package-lock.json`: framebudget, the page's one npm

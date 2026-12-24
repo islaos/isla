@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>islaOS release, 1600x900</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../kit/tokens.css" />
+    <link rel="stylesheet" href="../kit/pill.css" />
+    <link rel="stylesheet" href="../art.css" />
+    <link rel="stylesheet" href="release.css" />
+    <style>
+      /* One line, centred on the reflection; the wordmark's viewBox ends on
+         its baseline, so name and number line up by it. */
+      .release .title {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 196px;
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 64px;
+      }
+      .release .name {
+        position: static;
+        height: 162px;
+      }
+      .release .ver {
+        font-size: 222px;
+      }
+      .release .line {
+        top: 434px;
+        font-size: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="art release" style="--w: 1600px; --h: 900px">
+      <img class="sea" src="../../../assets/img/respiro/horizon-light-2400.webp" alt="" />
+      <div class="hang" data-pill="music" data-k="3.4"></div>
+      <div class="title">
+        <h1 class="name"><img src="../wordmark-islaos-abyss.svg" alt="islaOS" /></h1>
+        <p class="ver" data-version></p>
+      </div>
+      <p class="line body" data-line></p>
+    </main>
+    <script src="../kit/geometry.js"></script>
+    <script src="../kit/marks.js"></script>
+    <script src="../kit/views.js"></script>
+    <script src="../kit/hydrate.js"></script>
+    <script src="../art.js"></script>
+    <script src="release.js"></script>
+  </body>
+</html>

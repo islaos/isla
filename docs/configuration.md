@@ -48,6 +48,13 @@ notifications, background process, key, desktop entry or link handler, and its
 links open in the browser. Its login data stays on disk. Without `files`, the
 file dialogs are GTK's and Isla is not the folder handler.
 
+`files` turns off the app, not its helper. Isla Viewer and Capture still use
+`isla-files` to trash, copy and page through a folder: it starts when they
+first ask and takes no D-Bus name, and Show in folder opens your own file
+manager. Google Drive backups already set up keep running on their schedule
+(the `isla-drive-backups` timer), since stopping them silently would be worse;
+to change them, turn `files` on again.
+
 The Settings app's Apps section turns an app off too. Nix wins: an app off
 here shows its switch off and disabled. Turning Files off there only hides the
 app; file dialogs and folders still open in it, since those are set by Nix.
@@ -132,7 +139,7 @@ needs exactly one of `ALT`, `SUPER` or `CTRL`, plus `SHIFT` if you like.
 ```nix
 {
   islaos.keybinds = {
-    terminal = "SUPER + T";
+    terminal = "SUPER + SHIFT + Return";
     browser = null;
   };
 }
@@ -161,8 +168,15 @@ needs exactly one of `ALT`, `SUPER` or `CTRL`, plus `SHIFT` if you like.
 `settings` takes the keys of the island's saved state
 (`shell/services/state/IslaSettings.qml`). The value wins over what was chosen
 in the island and is never written over it, so removing the option brings your
-own choice back. A row for a key set here says so and takes no input. An
-unknown key, or a value of the wrong type, fails the evaluation. Runtime state
+own choice back. An unknown key, or a value of the wrong type, fails the
+evaluation.
+
+Island settings, Appearance, the wallpaper's playback rows, Mail, Keyboard,
+Privacy and Capture's menus say a key is set here and take no input. The rest
+(the wallpaper picker, Control center tiles such as Dark mode and Do Not
+Disturb, the hub's and pill's menus and edit mode, Files' view options, zoom
+keys, the floating camera, VPN choices) take the click and snap back without a
+word. Runtime state
 (the `*Running` keys, `gameRestore`, `guideSeen`, `calendarSetUp`) and
 `appsOff` cannot be set.
 

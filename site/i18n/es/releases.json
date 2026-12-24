@@ -42,5 +42,6 @@
   "coming.h": "Próximamente",
   "coming.arch": "Versión para Arch Linux",
   "coming.archText": "Isla para Arch Linux está en camino. Todavía no hay fecha.",
-  "coming.tag": "Muy pronto"
+  "coming.tag": "Muy pronto",
+  "rel.tabs": "Sobre esta versión"
 }

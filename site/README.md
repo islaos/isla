@@ -54,7 +54,9 @@ All paths below are relative to `site/`.
   (the option lines)), `try.js` (the demo frame, see Try it)
   and `docs/toc.js` for the docs page; `core/` holds the scripts every page
   loads: i18n, the motion budget, code blocks, language, header, segmented
-  control, tabs and scroll reveal.
+  control, tabs and scroll reveal. `pages/` is shared by docs, apps and
+  releases (find in closed tabs, the section being read, the apps filter);
+  `docs/` holds the contents, the keybindings filter and the heading links.
   `core/nav.js` fits the header in every language: links that do not fit beside
   the brand and the pill move into a "More" menu, in `data-fold` order
   (`partials/header.html`); `page.js` sends it the pill's width (`isla:pill`).

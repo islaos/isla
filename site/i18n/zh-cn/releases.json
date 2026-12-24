@@ -42,5 +42,6 @@
   "coming.h": "即将推出",
   "coming.arch": "Arch Linux 版",
   "coming.archText": "面向 Arch Linux 的 Isla 即将推出，日期未定。",
-  "coming.tag": "即将推出"
+  "coming.tag": "即将推出",
+  "rel.tabs": "关于此版本"
 }

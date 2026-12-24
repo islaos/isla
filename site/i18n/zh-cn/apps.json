@@ -55,5 +55,7 @@
   "f.logout": "注销，带倒计时",
   "f.reboot": "重启，带倒计时",
   "f.poweroff": "关机，带倒计时",
-  "f.media": "正在播放和接下来播放"
+  "f.media": "正在播放和接下来播放",
+  "apps.filter": "按类别筛选",
+  "apps.filterAll": "全部"
 }

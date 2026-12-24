@@ -209,5 +209,8 @@
   "cfg.names": "应用名称：<code>slack</code>、<code>whatsapp</code>、<code>discord</code>、<code>telegram</code>（测试版）、<code>spotify</code>、<code>ytmusic</code>（测试版）、<code>files</code>、<code>calendar</code> 和 <code>mail</code>。快捷键名称即 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a> 中的动作名称。",
   "opt.restyle": "Slack、WhatsApp、Discord、Telegram（测试版） 和 YouTube Music（测试版）上的 Isla 设计。设为 <code>false</code> 则显示服务商原本的样子。",
   "cfg.origH": "原版外观",
-  "cfg.orig": "任何换过外观的服务都可以按服务商原本的样子使用。通知和未读照常工作。同样的开关在 Isla 设置的“应用”中。"
+  "cfg.orig": "任何换过外观的服务都可以按服务商原本的样子使用。通知和未读照常工作。同样的开关在 Isla 设置的“应用”中。",
+  "kb.filter": "筛选快捷键",
+  "kb.none": "没有匹配的快捷键。",
+  "doc.link": "复制本节链接"
 }

@@ -65,6 +65,23 @@ function tag(t, r) {
   return `<span class="tag ${look}">${text(t, key)}</span>`;
 }
 
+// Highlights, known limits and install steps as tabs (core/tabs.js); without script, three titled blocks.
+function notes(t, r, id) {
+  const parts = [
+    ['highlights', 'rel.highlights', `<ul class="rel-list">\n${list(t, r.highlights)}\n</ul>`],
+    ['limits', 'rel.limits', `<ul class="rel-list">\n${list(t, r.limits)}\n</ul>`],
+    ['install', 'rel.install', `<ol class="rel-steps">\n${steps(t, r)}\n</ol>`],
+  ];
+  const tab = ([key, label], i) => `<button role="tab" type="button" data-quiet data-tab="${key}" id="t-${id}-${key}" aria-controls="p-${id}-${key}" ${i ? 'aria-selected="false" tabindex="-1"' : 'aria-selected="true"'}>${text(t, label)}</button>`;
+  const panel = ([key, label, body]) => `<div role="tabpanel" tabindex="0" id="p-${id}-${key}" aria-labelledby="t-${id}-${key}">\n<h3 class="tab-h">${text(t, label)}</h3>\n${body}\n</div>`;
+  return `<div class="tabs" data-tabs="release-${r.version}">
+<div class="seg" data-seg role="tablist" aria-label="${text(t, 'rel.tabs')}" hidden>${parts.map(tab).join('')}</div>
+<div class="tab-panels">
+${parts.map(panel).join('\n')}
+</div>
+</div>`;
+}
+
 function article(t, r, lang, repo) {
   check(r);
   const id = `v${r.version.replaceAll('.', '-')}`;
@@ -79,18 +96,7 @@ ${tag(t, r)}
 ${download(t, r, repo)}
 </div>
 <div class="rel-main">
-<h3>${text(t, 'rel.highlights')}</h3>
-<ul class="rel-list">
-${list(t, r.highlights)}
-</ul>
-<h3>${text(t, 'rel.limits')}</h3>
-<ul class="rel-list">
-${list(t, r.limits)}
-</ul>
-<h3>${text(t, 'rel.install')}</h3>
-<ol class="rel-steps">
-${steps(t, r)}
-</ol>
+${notes(t, r, id)}
 </div>
 </div>
 </article>`;
@@ -103,6 +109,6 @@ function releases(t, lang, repo) {
 }
 
 const coming = (t) =>
-  data.coming.map((c) => `<div class="term"><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`).join('\n');
+  data.coming.map((c) => `<div class="term" data-reveal><h3>${text(t, c.title)}</h3><p>${text(t, c.text)}</p><span class="tag soon">${text(t, 'coming.tag')}</span></div>`).join('\n');
 
 module.exports = { releases, coming };

@@ -209,5 +209,8 @@
   "cfg.names": "앱 이름: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code>(베타), <code>spotify</code>, <code>ytmusic</code>(베타), <code>files</code>, <code>calendar</code>, <code>mail</code>. 단축키 이름은 <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>의 동작 이름입니다.",
   "opt.restyle": "Slack, WhatsApp, Discord, Telegram(베타), YouTube Music(베타)에 입히는 Isla 디자인. <code>false</code>면 제작사가 그린 그대로 보여줍니다.",
   "cfg.origH": "원래 모습",
-  "cfg.orig": "새로 꾸민 서비스는 모두 제작사가 그린 그대로 쓸 수 있습니다. 알림과 읽지 않음 표시는 계속 작동합니다. 같은 스위치가 Isla 설정의 앱 항목에도 있습니다."
+  "cfg.orig": "새로 꾸민 서비스는 모두 제작사가 그린 그대로 쓸 수 있습니다. 알림과 읽지 않음 표시는 계속 작동합니다. 같은 스위치가 Isla 설정의 앱 항목에도 있습니다.",
+  "kb.filter": "단축키 필터",
+  "kb.none": "일치하는 단축키가 없습니다.",
+  "doc.link": "이 섹션 링크 복사"
 }

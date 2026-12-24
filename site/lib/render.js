@@ -8,7 +8,7 @@ const { load } = require('./strings');
 const { isolate } = require('./bidi');
 const { codeBlocks } = require('./code');
 const { releases, coming } = require('./releases');
-const { featureIndex } = require('./features');
+const { featureIndex, areaFilter } = require('./features');
 
 const site = path.join(__dirname, '..');
 const [tplDir, out] = process.argv.slice(2);
@@ -64,7 +64,7 @@ function context(l, page) {
   alt.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${href(langs[0], page)}" />`);
   const current = Object.fromEntries(['docs', 'apps', 'releases'].map((n) => [`cur.${n}`, n === page.file ? ' aria-current="page"' : '']));
   const body = {};
-  if (page.file === 'apps') body['apps.index'] = featureIndex(flat);
+  if (page.file === 'apps') Object.assign(body, { 'apps.index': featureIndex(flat), 'apps.areas': areaFilter(flat) });
   if (page.file === 'releases') Object.assign(body, { 'releases.list': releases(flat, l, URLS['url.repo']), 'releases.coming': coming(flat) });
   return {
     ...flat, ...URLS, ...current, ...body,

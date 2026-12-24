@@ -209,5 +209,8 @@
   "cfg.names": "Noms des applis : <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (bêta), <code>spotify</code>, <code>ytmusic</code> (bêta), <code>files</code>, <code>calendar</code> et <code>mail</code>. Les noms des raccourcis sont ceux des actions dans <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "Le design d'Isla sur Slack, WhatsApp, Discord, Telegram (bêta) et YouTube Music (bêta). <code>false</code> montre le service tel que son éditeur le dessine.",
   "cfg.origH": "Apparence d'origine",
-  "cfg.orig": "Tout service rhabillé peut s'utiliser tel que son éditeur le dessine. Les notifications et les non lus continuent de fonctionner. Le même réglage se trouve dans les Réglages d'Isla, sous Applis."
+  "cfg.orig": "Tout service rhabillé peut s'utiliser tel que son éditeur le dessine. Les notifications et les non lus continuent de fonctionner. Le même réglage se trouve dans les Réglages d'Isla, sous Applis.",
+  "kb.filter": "Filtrer les raccourcis",
+  "kb.none": "Aucun raccourci ne correspond.",
+  "doc.link": "Copier le lien vers cette section"
 }

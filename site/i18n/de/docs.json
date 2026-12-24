@@ -209,5 +209,8 @@
   "cfg.names": "App-Namen: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (Beta), <code>spotify</code>, <code>ytmusic</code> (Beta), <code>files</code>, <code>calendar</code> und <code>mail</code>. Die Namen der Kürzel sind die Aktionsnamen in <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "Islas Design auf Slack, WhatsApp, Discord, Telegram (Beta) und YouTube Music (Beta). <code>false</code> zeigt den Dienst so, wie sein Anbieter ihn zeichnet.",
   "cfg.origH": "Original-Aussehen",
-  "cfg.orig": "Jeden eingekleideten Dienst kannst du so nutzen, wie sein Anbieter ihn zeichnet. Benachrichtigungen und Ungelesenes funktionieren weiter. Denselben Schalter gibt es in Islas Einstellungen unter Apps."
+  "cfg.orig": "Jeden eingekleideten Dienst kannst du so nutzen, wie sein Anbieter ihn zeichnet. Benachrichtigungen und Ungelesenes funktionieren weiter. Denselben Schalter gibt es in Islas Einstellungen unter Apps.",
+  "kb.filter": "Tastenkürzel filtern",
+  "kb.none": "Kein Tastenkürzel passt.",
+  "doc.link": "Link zu diesem Abschnitt kopieren"
 }

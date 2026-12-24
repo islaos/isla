@@ -21,6 +21,5 @@ export const Installing = at('installing', { ...typed }, 'The four stages, a bar
 export const InstallingLog = { name: 'Installing, log open', ...at('installing', { ...typed, logOpen: true }, 'The log, open.', { elapsed: 19 }) };
 export const InstallFailed = { name: 'Install failed', ...at('installing', { ...typed, failAt: 9 }, 'A failure stops on its stage, opens the log and offers Try again.', { elapsed: 12 }) };
 export const Done = at('done', { ...typed }, 'Restart now.');
-export const NoUefi = { name: 'No UEFI', ...at('language', { uefi: false }, 'Legacy firmware: the installer says why and stops, with nothing to click through.') };
 export const DiskTooSmall = { name: 'Disk too small', ...at('disk', { hide: ['nvme0n1', 'sda'], disk: 'mmcblk0' }, 'Every disk is too small or in use.') };
 export const DiskInUse = { name: 'Disk list with a disk too small', ...at('disk', { disk: 'sda' }, 'The tiny one and the install medium are listed but cannot be chosen.') };

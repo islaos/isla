@@ -12,6 +12,7 @@ import libcalamares
 # Calamares runs this file without its directory on the import path.
 sys.path.insert(0, "@moduleDir@")
 
+from islaos_bios import bios_line, bios_problem  # noqa: E402
 from islaos_flake import PATH, lock_flake, machine_choices, run_tool, write_flake  # noqa: E402
 
 GENERATE = "@nixosGenerateConfig@"
@@ -67,13 +68,26 @@ def install_system(root, flake):
         shutil.rmtree(build, ignore_errors=True)
 
 
+def point_at_etc(etc, root):
+    """The input was read at its mount location; on the new disk it is /etc."""
+    for name in ("flake.nix", "flake.lock"):
+        path = os.path.join(etc, name)
+        with open(path) as f:
+            text = f.read().replace(root + "/etc/", "/etc/")
+        with open(path, "w") as f:
+            f.write(text)
+
+
 def run():
     global status
     gs = libcalamares.globalstorage
     root = gs.value("rootMountPoint")
     if not root:
         return fail("Missing information", "The mount point is not set.")
-    choices = machine_choices(gs)
+    problem = bios_problem(gs)
+    if problem:
+        return fail(*problem)
+    choices = dict(machine_choices(gs), bios=bios_line(gs))
     status = "Writing the system configuration"
     libcalamares.job.setprogress(0.02)
     etc = write_flake(root, choices)
@@ -89,12 +103,6 @@ def run():
     code, tail = install_system(root, "path:{}#islaos".format(etc))
     if code != 0:
         return fail("nixos-install failed", tail)
-    # The input was read at its mount location; on the new disk it is /etc.
-    for name in ("flake.nix", "flake.lock"):
-        path = os.path.join(etc, name)
-        with open(path) as f:
-            text = f.read().replace(root + "/etc/", "/etc/")
-        with open(path, "w") as f:
-            f.write(text)
+    point_at_etc(etc, root)
     libcalamares.job.setprogress(1.0)
     return None

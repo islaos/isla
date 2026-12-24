@@ -25,7 +25,7 @@ LOCAL_NIX = """{{
   i18n.defaultLocale = "{locale}";
   services.xserver.xkb.layout = "{layout}";
   services.xserver.xkb.variant = "{variant}";
-}}
+{bios}}}
 """
 
 def choose(value, pattern, default):

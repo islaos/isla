@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "modules" / "islaos"))
 
+from islaos_bios import bios_line  # noqa: E402
 from islaos_flake import LOCAL_NIX, full_name, machine_choices  # noqa: E402
 
 
@@ -23,10 +24,11 @@ class Storage:
 class MachineChoicesTest(unittest.TestCase):
     def test_keeps_the_answers(self):
         answers = Storage(username="ana", fullname="Ana de Souza", keyboardLayout="us", keyboardVariant="intl")
-        local = LOCAL_NIX.format(**machine_choices(answers))
+        local = LOCAL_NIX.format(**machine_choices(answers), bios=bios_line(answers))
         self.assertIn('users.users."ana".description = "Ana de Souza";', local)
         self.assertIn('xkb.layout = "us";', local)
         self.assertIn('xkb.variant = "intl";', local)
+        self.assertNotIn("biosDisk", local)
 
     def test_defaults_what_is_missing(self):
         choices = machine_choices(Storage())

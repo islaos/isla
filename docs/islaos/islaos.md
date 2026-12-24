@@ -49,9 +49,9 @@ used when present.
 
 ## The ISO and installing
 
-Write it to a USB stick (`dd`) or boot it in a VM (UEFI). It logs the live
+Write it to a USB stick (`dd`) or boot it in a VM. It boots under UEFI and legacy BIOS. It logs the live
 user `nixos` into Hyprland with Isla: that is "Try islaOS". Wi-Fi is in
-Isla's panel. To install (UEFI only), open the launcher and run **Install
+Isla's panel. To install, open the launcher and run **Install
 islaOS** (`install-islaos`), or use the terminal installer below.
 
 ### The graphical installer (Calamares)
@@ -59,7 +59,6 @@ islaOS** (`install-islaos`), or use the terminal installer below.
 `install-islaos` starts nixpkgs' `calamares-nixos` as root through `pkexec`
 (the live user is a wheel member and polkit allows it, as on nixpkgs'
 graphical ISOs), passing `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` through.
-On a machine that did not boot in UEFI mode it shows a notification and stops.
 Pages: Welcome (storage, RAM and internet requirements), Location (language
 and time zone), Keyboard, Partitions, Account, Summary, Installing, Finished.
 Calamares' own `partition` module (kpmcore) does the disk: erase, alongside,
@@ -70,10 +69,11 @@ manual, swap and LUKS. Nothing is partitioned by islaOS code.
 
 |Part|What|
 |---|---|
-|`config/settings.conf`|the sequence: welcome, locale, keyboard, partition, users, summary, then exec (UEFI guard, partition, mount, `islaos`, users, umount), finished|
+|`config/settings.conf`|the sequence: welcome, locale, keyboard, partition, users, summary, then exec (partition, mount, `islaos`, users, umount), finished|
 |`config/modules/*.conf`|module settings: ext4 and btrfs, a 1 GiB ESP, swap choices, no root password|
+|`config/bios/partition.conf`|replaces `partition.conf` when the machine booted in legacy BIOS mode (below)|
 |`branding/islaos/`|`branding.desc`, `stylesheet.qss` (Isla's dark tokens), the QML rail and navigation, the slideshow, the Isla mark and wordmark|
-|`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`)|
+|`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`, `islaos_bios.py`)|
 
 The `islaos` job is the Calamares twin of `install.sh`: it copies Isla's flake
 to `<root>/etc/islaos/flake`, writes `/etc/nixos/flake.nix` (the same file
@@ -86,6 +86,26 @@ generated ones win. The account password is set by Calamares' `users` job
 after the install. The ISO closure has no `qtwebengine` (Calamares' webview
 module is not built by nixpkgs' package).
 
+### Legacy BIOS
+
+UEFI machines boot with systemd-boot from the ESP. A machine that booted the
+installer in BIOS mode gets GRUB on the disk's boot sector instead: the
+installer writes `islaos.biosDisk` (the disk, by its `/dev/disk/by-id/` name
+when it has one) into `local.nix`, and `installed.nix` switches the boot
+loader on it. A machine with no such line uses systemd-boot.
+
+Erase disk makes a GPT, so disks over 2 TiB work, with the 8 MiB BIOS boot
+partition GRUB needs, an unencrypted 1 GiB ext4 `/boot` (GRUB cannot open
+LUKS2 with argon2) and the root, encrypted or not. It also leaves a small,
+unused ESP at `/boot/efi`: Calamares only creates the BIOS boot partition
+together with one. The passphrase is asked once, by the initrd. Replace and
+alongside keep the disk's partition table and add `/boot` and the root.
+
+The installer stops before `nixos-install`, naming what to change, when no
+disk was picked for the boot loader, when `/boot` sits inside an encrypted
+root, or when a GPT disk has no BIOS boot partition. GRUB's menu does not
+list other systems on the disk (no os-prober).
+
 ### The terminal installer
 
 Open a terminal (Super+Return):
@@ -95,7 +115,8 @@ sudo islaos-install /dev/nvme0n1 --user alice --host mybox
 ```
 
 It lists the disk, asks you to retype its path, asks for the user's
-password, then makes a GPT (512 MiB ESP and an ext4 root labelled `islaos`),
+password, then makes a GPT (an ext4 root labelled `islaos`, with a 512 MiB
+ESP on UEFI or a 1 MiB BIOS boot partition and GRUB on legacy BIOS),
 copies Isla's flake to `/etc/islaos/flake`, writes `/etc/nixos/flake.nix`
 and `local.nix`, and runs `nixos-install`. The flake's inputs are on the
 ISO, so the install needs the network only for small derivations. Rebuild
@@ -160,7 +181,7 @@ time zone, language and keyboard layout and writes them to `local.nix`.
 Not included: Google Chrome (unfree, not cached), a printer settings page in Isla (printers are added at http://localhost:631), NVIDIA's driver (the image
 uses Mesa; on NVIDIA hardware add the driver in `local.nix`), any login
 (WhatsApp, Slack, Spotify, calendar and mail accounts are the user's to add),
-BIOS boot, secure boot. Disk encryption exists only in the graphical installer's guided erase flow.
+secure boot. Disk encryption exists only in the graphical installer's guided erase flow.
 
 ## Install notes (tested)
 

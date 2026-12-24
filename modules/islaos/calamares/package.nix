@@ -23,6 +23,8 @@ stdenv.mkDerivation {
     mkdir -p $out/{etc,lib,share}/calamares
     cp config/settings.conf $out/etc/calamares/settings.conf
     cp -r config/modules $out/etc/calamares/modules
+    cp -r config/modules $out/etc/calamares/modules-bios
+    cp config/bios/partition.conf $out/etc/calamares/modules-bios/partition.conf
     cp -r modules $out/lib/calamares/modules
     # The branding is a template of Isla's tokens: the dark defaults are rendered into
     # the config, and install-islaos renders the user's current colors at launch.
@@ -37,7 +39,8 @@ stdenv.mkDerivation {
     # @out@ in the branding is the config root, where QSS url() needs an absolute path.
     ${python3}/bin/python3 -I $out/share/calamares/theme/render.py \
       $out/share/calamares/theme/islaos $out/share/calamares/branding/islaos --root $out/etc/calamares
-    substituteInPlace $out/etc/calamares/modules/locale.conf --replace-fail @glibcLocales@ ${glibcLocales}
+    substituteInPlace $out/etc/calamares/modules{,-bios}/locale.conf \
+      --replace-fail @glibcLocales@ ${glibcLocales}
     for f in main.py islaos_flake.py; do
       substituteInPlace $out/lib/calamares/modules/islaos/$f \
         --replace-quiet @path@ ${

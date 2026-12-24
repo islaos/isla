@@ -7,7 +7,7 @@ export const initialState = {
   wifi: null, wifiOn: true, wifiAsk: null, wifiPass: '', wifiError: false,
   disk: 'nvme0n1', mode: 'erase', fs: 'ext4', swap: 4, crypt: false, passphrase: '', split: 120, manual: null, wiped: [], hide: [], sel: null,
   fullName: '', user: '', userEdited: false, host: 'islaos', pass: '', pass2: '', consent: false, test: '',
-  startedAt: null, attempt: 0, logOpen: false, uefi: true, failAt: null,
+  startedAt: null, attempt: 0, logOpen: false, failAt: null,
 };
 
 // The name a person types becomes a user name: ASCII lowercase, first word, no accents.

@@ -7,7 +7,6 @@ export const typed = { fullName: 'Ada Lovelace', user: 'ada', userEdited: false,
 
 export const scenarios = {
   normal: {},
-  'no-uefi': { uefi: false },
   'small-disk': { hide: ['nvme0n1', 'sda'], disk: 'mmcblk0' },
   'install-fails': { failAt: 9 },
 };

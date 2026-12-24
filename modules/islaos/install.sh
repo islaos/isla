@@ -1,4 +1,4 @@
-# islaos-install DISK [--user NAME] [--host NAME]: wipe DISK (UEFI, GPT: a 512 MiB ESP and ext4 root), ask the password, time zone, language and keyboard, write /etc/nixos/flake.nix and run nixos-install. Run it as root.
+# islaos-install DISK [--user NAME] [--host NAME]: wipe DISK (GPT and ext4 root, with a 512 MiB ESP on UEFI or a 1 MiB BIOS boot partition on legacy BIOS), ask the password, time zone, language and keyboard, write /etc/nixos/flake.nix and run nixos-install. Run it as root.
 # shellcheck shell=bash
 disk=${1:-}
 user=isla host=islaos
@@ -17,7 +17,6 @@ if [ -z "$disk" ] || [ ! -b "$disk" ]; then
   exit 2
 fi
 [ "$(id -u)" -eq 0 ] || { echo "run it as root: sudo islaos-install $disk" >&2; exit 1; }
-[ -d /sys/firmware/efi ] || { echo "islaOS installs on UEFI machines only" >&2; exit 1; }
 [[ $user =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "bad user name: $user" >&2; exit 2; }
 
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS "$disk"
@@ -44,17 +43,37 @@ layout=${layout:-us}
 # nvme0n1p1 and sda1 name their partitions differently.
 part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac; }
 
+# GRUB's disk under BIOS: the by-id name stays put when disks are reordered.
+stable_disk() {
+  local id
+  for id in /dev/disk/by-id/*; do
+    if [ "$(readlink -f "$id")" = "$(readlink -f "$1")" ]; then
+      echo "$id"
+      return
+    fi
+  done
+  echo "$1"
+}
+
+if [ -d /sys/firmware/efi ]; then
+  bios=
+  table=(mkpart ESP fat32 1MiB 513MiB set 1 esp on mkpart root ext4 513MiB 100%)
+else
+  bios="  islaos.biosDisk = \"$(stable_disk "$disk")\";"
+  table=(mkpart bios 1MiB 2MiB set 1 bios_grub on mkpart root ext4 2MiB 100%)
+fi
+
 umount -R /mnt 2>/dev/null || true
-parted -s "$disk" -- mklabel gpt \
-  mkpart ESP fat32 1MiB 513MiB set 1 esp on \
-  mkpart root ext4 513MiB 100%
+parted -s "$disk" -- mklabel gpt "${table[@]}"
 udevadm settle
-mkfs.fat -F 32 -n ESP "$(part 1)"
+[ -n "$bios" ] || mkfs.fat -F 32 -n ESP "$(part 1)"
 mkfs.ext4 -F -L islaos "$(part 2)"
 udevadm settle
 mount "$(part 2)" /mnt
-mkdir -p /mnt/boot
-mount "$(part 1)" /mnt/boot
+if [ -z "$bios" ]; then
+  mkdir -p /mnt/boot
+  mount "$(part 1)" /mnt/boot
+fi
 
 # The installed system's flake: the template plus this machine's choices. It
 # points at the flake on this image, copied to the new disk so the system
@@ -79,6 +98,7 @@ cat >/mnt/etc/nixos/local.nix <<EOF
   time.timeZone = "$tz";
   i18n.defaultLocale = "$locale";
   services.xserver.xkb.layout = "$layout";
+$bios
 }
 EOF
 # Flakes read tracked files only, and a path input needs a lock. The input is

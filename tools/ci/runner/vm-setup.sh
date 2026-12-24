@@ -6,8 +6,11 @@ set -euo pipefail
 
 [ -n "${CI:-}" ] || { echo "vm-setup.sh only runs in CI" >&2; exit 1; }
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-sudo apt-get update -qq
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "linux-modules-extra-$(uname -r)"
+# GitHub's kernels ship vkms; the generic Ubuntu one of VMX keeps it in an extra package.
+if ! modinfo vkms >/dev/null 2>&1; then
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "linux-modules-extra-$(uname -r)"
+fi
 sudo modprobe vkms
 sudo udevadm settle
 sudo chmod a+rw /dev/dri/*

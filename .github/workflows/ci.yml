@@ -1,8 +1,8 @@
 name: ci
 
 # Every pull request runs every job: no path filters, so `ci-ok`, the one
-# check to require, always reports. Each job is a cold microVM on the owner's
-# VMX runner, one at a time, hence few jobs, cheap failures first.
+# check to require, always reports. Each job is a cold machine, GitHub's or the
+# owner's VMX runner (one at a time), hence few jobs, cheap failures first.
 # policy.yml holds the other required check. docs/quality/README.md says
 # what each gate is.
 on:
@@ -13,20 +13,38 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on main finishes even when another push lands: it writes the cache.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
+# Only main writes the Nix cache (tools/ci/runner/nix-cache.sh).
+env:
+  NIX_CACHE_MODE: ${{ github.ref == 'refs/heads/main' && 'rw' || 'ro' }}
+
 jobs:
   check:
-    # A pull request from a fork never reaches the owner's machine.
+    # Only routing, which a pull request can edit: what keeps forks off the
+    # owner's machine is its runner, which refuses their runs (vmx watch).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 70
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+
+      # The only thing that carries over between runs: what main built.
+      - name: Restore the Nix cache
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-check-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nix-check-${{ hashFiles('flake.lock') }}-
+
+      - name: Use the Nix cache
+        run: tools/ci/runner/nix-cache.sh use
 
       - name: Flake evaluates
         run: nix flake check --no-build
@@ -55,17 +73,59 @@ jobs:
           nix build .#coverage-data -o coverage-data &&
             python3 tools/coverage/floor.py --data coverage-data --floors tools/coverage/floors.json >>"$GITHUB_STEP_SUMMARY"
 
+      # Last, so only a run whose every gate passed is saved.
+      - name: Add to the Nix cache
+        run: tools/ci/runner/nix-cache.sh save
+
+      - name: Save the Nix cache
+        if: runner.environment == 'github-hosted' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-check-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
   e2e:
     needs: check
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars[format('VMX_{0}', github.actor)] || 'ubuntu-latest' }}
-    timeout-minutes: 40
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
 
+      # The only thing that carries over between runs: what main built.
+      - name: Restore the Nix cache
+        if: runner.environment == 'github-hosted'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-e2e-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: nix-e2e-${{ hashFiles('flake.lock') }}-
+
+      - name: Use the Nix cache
+        run: tools/ci/runner/nix-cache.sh use
+
       - name: Virtual GPU and namespaces
-        run: tools/ci/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
+        run: tools/ci/runner/vm-setup.sh "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#mesa.out)"
+
+      # On its own, so building (about 40 minutes with no cache) never eats the
+      # flows' time. On GitHub's runners a failed flow also keeps the builds;
+      # VMX publishes its disk only when the whole job succeeds.
+      - name: Build
+        timeout-minutes: 65
+        run: |
+          nix run .#ci-ui-check -- --build
+          nix run .#ci-storybook-check -- --build
+
+      - name: Add to the Nix cache
+        run: tools/ci/runner/nix-cache.sh save
+
+      - name: Save the Nix cache
+        if: runner.environment == 'github-hosted' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nix-cache
+          key: nix-e2e-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # The behaviour flows only: the shell's goldens carry the maintainer's
       # theme and GPU, so they stay a local check (docs/quality/README.md).

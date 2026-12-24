@@ -78,6 +78,8 @@ export const FLOWS = [
     sb.sb("move", 2400, 1350);
     await sleep(1500);
     sb.ipc("isladevstate", "setPref", "hover", "expand");
+    // The date is always there; the default event and weather may not be, and the clock alone is as wide as the resting pill.
+    sb.ipc("isladevstate", "setPref", "expandWith", "clock date");
     sb.sb("move", ...PILL);
     await deckIs(sb, (d) => d.openView === "panel" || d.h > 32 || d.w > rest.w + 20,
       "with hover=expand the pill did not grow (the positive control)");

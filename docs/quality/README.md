@@ -13,6 +13,13 @@ CI runs on every pull request. Two checks are required:
 
 Pull requests from forks run on GitHub's runners, never on the owner's machine.
 
+Nix builds carry over between runs (`tools/ci/runner/nix-cache.sh`), through a
+cache disk on the owner's runner and GitHub's cache on GitHub's. It holds only
+what the public caches lack. Pull requests read what `main` built and cannot
+write to it. A check whose inputs did not change is then taken from the cache,
+not run again. On the owner's runner a single job writes the disk (the one
+`vmx watch --cache-job` names), so the other job's builds are not kept there.
+
 ## Gates
 
 - `nix run .#quality`: size (100 code lines a file, 30 a function),

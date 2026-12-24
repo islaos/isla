@@ -13,6 +13,7 @@ let
   fonts = import ./ui-fonts.nix stable;
   nodeFlags = import ./ui-node.nix;
   tools = import ./ui-path.nix { inherit own pkgs quickshell; };
+  # GALLIUM_DRIVER keeps Mesa off zink, its first fallback when it cannot open the card: that crashes Quickshell on GitHub's runners, whose vkms is not a PCI device.
   serviceEnv = pkgs.writeText "isla-ci-service-env" ''
     PATH=${lib.makeBinPath tools}
     QML_IMPORT_PATH=${native}/${stable.qt6.qtbase.qtQmlPrefix}
@@ -25,12 +26,18 @@ let
     FONTCONFIG_FILE=${fonts}
     XCURSOR_PATH=${pkgs.adwaita-icon-theme}/share/icons
     QV4_GC_TIMELIMIT=2
+    GALLIUM_DRIVER=llvmpipe
   '';
   app = name: inputs: text: {
     type = "app";
     program = lib.getExe (
       pkgs.writeShellApplication {
-        inherit name text;
+        inherit name;
+        # `--build` stops here: `nix run` has then built all the check needs.
+        text = ''
+          [ "''${1-}" != --build ] || exit 0
+        ''
+        + text;
         runtimeInputs = [
           pkgs.nodejs-slim
           pkgs.git

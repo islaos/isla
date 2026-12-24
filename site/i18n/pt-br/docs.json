@@ -209,5 +209,5 @@
   "cfg.names": "Nomes dos apps: <code>slack</code>, <code>whatsapp</code>, <code>discord</code>, <code>telegram</code> (beta), <code>spotify</code>, <code>ytmusic</code> (beta), <code>files</code>, <code>calendar</code> e <code>mail</code>. Os nomes dos atalhos são os das ações em <a href=\"{{url.repo}}/blob/main/docs/configuration.md\"><code>docs/configuration.md</code></a>.",
   "opt.restyle": "O design do Isla no Slack, WhatsApp, Discord, Telegram (beta) e YouTube Music (beta). <code>false</code> mostra o serviço como o dono dele desenha.",
   "cfg.origH": "Visual original",
-  "cfg.orig": "Qualquer serviço revestido pode ser usado do jeito que o dono dele desenhou. Notificações e não lidas continuam funcionando. A mesma opção está nos Ajustes do Isla, em Apps."
+  "cfg.orig": "Qualquer app que o Isla redesenha também pode ser usado com o visual original do site. Notificações e não lidas continuam funcionando. A mesma opção está nos Ajustes do Isla, em Apps."
 }

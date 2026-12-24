@@ -56,7 +56,7 @@ nix fmt
 ```
 
 New code keeps to 100 code lines per file and 30 per function. Every source
-file starts with a one-line comment; it becomes its `INDEX.md` entry.
+file starts with a one-line comment; it becomes its entry in the module's page.
 
 ## Adding a glance
 

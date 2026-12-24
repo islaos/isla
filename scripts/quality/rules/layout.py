@@ -25,7 +25,7 @@ def counted(repo: Repo, path: str) -> bool:
     name = posixpath.basename(path)
     if name.startswith("."):
         return False
-    return not (folder_readme(repo) and name == README)
+    return not (name == README and (folder_readme(repo) or "pages" in repo.config))
 
 
 def loose_files(repo: Repo) -> dict[str, int]:

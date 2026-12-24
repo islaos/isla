@@ -9,6 +9,7 @@ from linters import adapters as linters
 from rules import duplicates, index, layout, metrics, naming, patterns
 from rules.catalog import RULE_HELP, STRUCTURE_RULES
 
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="quality", description="Quality gates with a ratchet.")
     parser.add_argument("--fast", action="store_true", help="skip the config's slow_linters (pre-commit)")
@@ -40,19 +41,6 @@ def collect(repo: repo_model.Repo, fast: bool) -> tuple[ratchet.Violations, dict
     current |= patterns.run(repo, set(STRUCTURE_RULES) | set(repo.config.get("linters", [])))
     current |= linters.run(repo, linter_names(repo, fast))
     return current, found, purposes
-
-
-def check_index(repo: repo_model.Repo, found: dict, purposes: dict, write: bool) -> list[str]:
-    path = repo.path_of("index")
-    wanted = index.render(found, purposes, files=bool(repo.config.get("index_files", True)))
-    if write:
-        path.write_text(wanted, encoding="utf-8")
-        print(f"wrote {path.relative_to(repo.root)}")
-        return []
-    if not path.is_file() or path.read_text(encoding="utf-8") != wanted:
-        name = path.relative_to(repo.root)
-        return [f"index: {name} is stale; run `nix run .#quality -- --write-index`"]
-    return []
 
 
 def init_baseline(repo: repo_model.Repo, current: ratchet.Violations) -> int:
@@ -100,7 +88,7 @@ def main(argv: list[str]) -> int:
     except (repo_model.ConfigError, linters.LinterError) as err:
         print(f"quality: {err}", file=sys.stderr)
         return 2
-    failures = check_index(repo, found, purposes, opts.write_index)
+    failures = index.check(repo, found, purposes, opts.write_index)
     if opts.init_baseline or opts.update_baseline:
         report(failures)
         baseline = ratchet.load(repo.path_of("baseline"))

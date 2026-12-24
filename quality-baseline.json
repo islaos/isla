@@ -194,7 +194,6 @@
     "sandbox/fakes/templates/nm/nm_settings.py": 113,
     "sandbox/fakes/wallhaven_art.py": 109,
     "sandbox/lib/usage.sh": 104,
-    "scripts/quality/main.py": 102,
     "scripts/quality/rules/patterns.py": 113,
     "shell/annotate/AnnotateView.qml": 104,
     "shell/annotate/ink/InkLayer.qml": 121,

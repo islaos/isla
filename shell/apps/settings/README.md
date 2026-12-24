@@ -1,0 +1,3 @@
+# Settings
+
+The Settings app.

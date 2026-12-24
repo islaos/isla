@@ -1,3 +1,5 @@
+# Shell screens
+
 The shell area puts the island's own screens in Storybook under `Shell/<Screen>`: the closed island at rest, the hub it opens into, the app it launches, the launcher, the button layouts with their click effect, the right click menus, and the whole shell in one live story. Every screen is built from the kit (`src/kit`) and the pill's motion (`src/pill`, `src/motion/spring.js`). Every state is a history of `{at, state}` steps, so any frame can be linked with `&globals=islaTime:<s>`. All people, apps and content are fictional.
 
 ## Stories

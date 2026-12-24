@@ -1,3 +1,5 @@
+# Kit
+
 The kit is the set of base components every Isla screen in this Storybook is built from. Each one ports a QML part of the shell where one exists, and proposes one where the shell has none yet. Everything is React 19 with inline styles on the `--isla-*` tokens, fonts come from `useIslaTheme().fonts`, and every hover, press, fade and spring is replayed from story time (`useTrack`, `useTween`, `useSpring`), so a frozen `islaTime` always shows the same frame. Stories live under `Kit/<Component>`.
 
 Import from the barrel:

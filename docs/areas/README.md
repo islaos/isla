@@ -32,7 +32,7 @@ other.
 ## Quality gates
 
 `.github/workflows/ci.yml` runs the whole repo on every pull request, with
-no path filters: see `docs/quality/README.md`. The baseline and INDEX.md are
+no path filters: see `docs/quality/README.md`. The baseline and the module pages are
 shared, so every area keeps them current.
 
 ## Adding an area

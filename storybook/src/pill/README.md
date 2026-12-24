@@ -1,3 +1,5 @@
+# Pill
+
 The pill is the island hanging from the top edge, mocked here as a fidelity reference of the Quickshell pill in `shell/`. It is not a redesign. `IslaShape.jsx` ports the body and its two shoulders exactly. `Pill.jsx` sizes the body with PillMotion's three springs and draws the pager or the open card inside it. The pager holds Home at rest (`RestForm`, with its media slots) and a notification banner. The open card is Now playing. Every number comes from `pill.spec.json`, and the table below says where each one is in the shell. "Guessed" means the shell does not state it, so the mock picked a value. All motion is in story time, using `useHistory` and `springStep`/`springAt`, so every frame link (`&globals=islaTime:0.3`) shows the same picture.
 
 | Spec key | Value | Source |

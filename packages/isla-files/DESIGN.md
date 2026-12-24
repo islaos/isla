@@ -1,7 +1,7 @@
 # Isla Files
 
 A file manager and file picker that lives inside the island. The UI is QML
-in `shell/files/`; everything that touches the
+in `shell/apps/files/`; everything that touches the
 file system, devices or the network is `isla-files`, the Rust core in this
 directory. QML stays thin: it renders what the core reports and sends user
 intent back.

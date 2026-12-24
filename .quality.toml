@@ -20,6 +20,13 @@ qml_modules = { qs = "shell" }
 baseline = "quality-baseline.json"
 index = "INDEX.md"
 
+# INDEX.md and the README.md of each module form a tree, each page listing only
+# its own children (scripts/quality/rules/pages).
+[pages]
+min_files = 20
+max_lines = 100
+containers = ["src"]
+
 [limits]
 code_lines = 100
 function_lines = 30

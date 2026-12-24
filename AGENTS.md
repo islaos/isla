@@ -5,7 +5,9 @@ at the top center that is the bar, the app launcher, notifications, Spotify,
 YouTube Music, WhatsApp, Slack, Discord, Telegram and a file manager (Isla Files). An open source (MIT) flake: a Home Manager and NixOS module, and islaOS,
 the installable image built on it.
 
-Read `INDEX.md` first: the map of every source file, one line each.
+Start at `INDEX.md` and follow its links down to the module you need: each
+module's `README.md` explains it and lists only its own children. Do not read the
+pages of modules your task does not touch.
 
 ## Layout
 
@@ -34,7 +36,6 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`shell/apps/`|one folder per app (`calendar`, `discord`, `files`, `mail`, `settings`, `spotify`, `slack`, `telegram`, `viewer`, `whatsapp`, `ytmusic`): its singleton and view at the root, parts in subfolders; `mail/` is Mail (Super+Shift+M, `docs/mail/`): MailStore and its `store/` parts over `isla-mail`, `notify/` its banners, `view/` the app; `settings/` is the Settings app (Super+Shift+comma): its sidebar, the PageHost that lets it host the Control center's pages without their head and More settings rows, and its own pages (Games, Location, Keyboard, Clipboard and privacy, Island settings, Mail, About); `viewer/` is Isla Viewer (`isla-viewer`, `isla-open viewer`, the pictures' and videos' default), the island grown into a picture or a video with its folder, decoded only by the sandboxed player through `Isla.Viewer`; `ytmusic/` is YouTube Music (Super+Y, `isla-ytmusic`), its page rebuilt in the island's look with no video, played through the engine's own MPRIS player, which Media reads, signed in with youtube.com's cookies only (Google's account sign-in never loads there, `blocksNavigation`); `web/` is the shared base of the web apps (WebApp, WebAppView), and each web app's injected CSS and JS are partials in its `web/css/` and `web/js/`, listed in order in its singleton|
 |`icons/`|the "Isla" GTK icon theme and its generator (`generate.py`)|
 |`sandbox/`|`isla-sandbox`, a headless Hyprland harness for testing: `isla-sandbox.sh` picks the sandbox and dispatches, `lib/` holds one file per part (start, stop, compositor, input, slow CPU, ...), `namespace/` the user, mount and pid namespace everything runs in (its holder and entry, its private `/run` and `/dev`), `fakes/` the private system bus with its python-dbusmock services (`templates/`, and `polkit/`: polkitd and a fake agent helper), the private PipeWire, the in-use fakes (a recording app, cameras, a screen share), `tailscaled.py`, a fake tailscaled LocalAPI, `wallhaven.py`, a fake Wallhaven API and image host on a Unix socket, `steam/`, a fake Steam Web API and CDN on a Unix socket and a fake Steam library tree with Wallpaper Engine's items, `switch.py` and `switch/`, a recorded NixOS switch to replay, `switch_run.py`, the fake switch command the card's Switch runs, and `fake.py`, the driver of `isla-sandbox fake`|
-|`packages/isla-files/`|Rust core of Isla Files (see `DESIGN.md`, `PROTOCOL.md`)|
 |`packages/isla-calendar/`|Rust helper of the calendar: GNOME Online Accounts tokens, Google Calendar API, sync, cache, ICS, fake mode (see `PROTOCOL.md`)|
 |`packages/isla-mail/`|Rust helper of Mail: GNOME Online Accounts tokens, Gmail over IMAP (XOAUTH2, X-GM-THRID threads, X-GM-RAW searches, IDLE watchers evaluating the notification rules) and SMTP, sanitized HTML, first-page cache, fake mode (see `PROTOCOL.md`)|
 |`packages/isla-idle/`|Rust idle daemon (`isla-idle.service`, in place of hypridle): `config.rs` reads `idle.json`, `machine/` is the pure state machine (Lock after, Turn off monitors after, lock before sleep, the idle inhibitors), `login.rs` logind (Lock, LockedHint, PrepareForSleep, the sleep delay inhibitor, systemd's idle inhibitors), `screensaver.rs` the D-Bus `org.freedesktop.ScreenSaver` service, `wayland.rs` ext-idle-notify-v1 and wlr-output-power-management (no hyprctl)|
@@ -88,7 +89,7 @@ Read `INDEX.md` first: the map of every source file, one line each.
 |`scripts/quality/`|the quality checker (`nix run .#quality`)|
 |`.quality.toml`|its settings: languages, linters, limits, exemptions, qmllint filters|
 |`quality-baseline.json`|known violations, which may only shrink|
-|`INDEX.md`|generated map of the source files|
+|`INDEX.md`|the top of the tree of module pages (`scripts/quality/rules/pages/`)|
 
 Every directory under `shell/` is a QML module, `import qs.<path>` (for
 example `import qs.apps.files.quicklook`), so its name is one lowercase word:
@@ -233,7 +234,8 @@ repos; only `.quality.toml` differs.
 - Names: `PascalCase.qml`, `snake_case` for Rust and Python, `kebab-case`
   for everything else.
 - Every source file starts with a one-line comment saying what it does
-  (after any shebang or pragma). `INDEX.md` is built from these; run
+  (after any shebang or pragma). The module pages (`INDEX.md`, each
+  module's `README.md`) list their files with these; run
   `nix run .#quality -- --write-index` after adding, moving or
   re-describing a file.
 - Linters: qmllint, clippy, rustfmt, statix, deadnix, shellcheck (ratcheted

@@ -1,6 +1,9 @@
 # INDEX.md, the agent map: every directory's purpose and, unless the config turns it off, every source file's header.
 import posixpath
 
+from core.repo import Repo
+from rules.pages import check as pages
+
 INTRO = [
     "# Index",
     "",
@@ -57,3 +60,18 @@ def render(headers: dict[str, str | None], purposes: dict[str, str | None], file
         if lines[-1] == "":
             lines.pop()
     return "\n".join(lines) + "\n"
+
+
+def check(repo: Repo, found: dict, purposes: dict, write: bool) -> list[str]:
+    if "pages" in repo.config:
+        return pages.check(repo, write)
+    path = repo.path_of("index")
+    wanted = render(found, purposes, files=bool(repo.config.get("index_files", True)))
+    if write:
+        path.write_text(wanted, encoding="utf-8")
+        print(f"wrote {path.relative_to(repo.root)}")
+        return []
+    if not path.is_file() or path.read_text(encoding="utf-8") != wanted:
+        name = path.relative_to(repo.root)
+        return [f"index: {name} is stale; run `nix run .#quality -- --write-index`"]
+    return []

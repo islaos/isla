@@ -1,5 +1,7 @@
 # Docs
 
+Guides by subject: how to work on Isla, how it is built, and the decisions behind each feature.
+
 ## Start here
 
 - [Development](development.md): setup, the sandbox, tests, gates and adding
@@ -7,7 +9,8 @@
 - [Architecture](architecture.md): how the island, the glances, the services,
   the helpers and the Nix modules fit.
 - [Contributing](../.github/CONTRIBUTING.md), [`AGENTS.md`](../AGENTS.md) (the
-  layout and the rules) and [`INDEX.md`](../INDEX.md) (every source file).
+  layout and the rules) and [`INDEX.md`](../INDEX.md) (the module
+  pages, from the top).
 
 ## Working on Isla
 

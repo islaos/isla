@@ -34,3 +34,15 @@ html.isla-demo ytmusic-guide-section-renderer:not(:first-child) ytmusic-guide-en
   filter: var(--isla-demo-text) !important;
   opacity: var(--isla-demo-text-opacity);
 }
+
+/* The comments tab, which only the site's own look shows: who wrote, what,
+ * their pictures and yours beside the box. */
+html.isla-demo :is(ytd-comments, ytmusic-comments, ytd-comment-simplebox-renderer, ytd-comment-thread-renderer) img {
+  content: var(--isla-demo-disc) !important;
+  border-radius: 50%;
+}
+
+html.isla-demo :is(ytd-comment-simplebox-renderer, ytd-comment-thread-renderer) :is(#author-text, #content-text, [contenteditable="true"]) {
+  filter: var(--isla-demo-text) !important;
+  opacity: var(--isla-demo-text-opacity);
+}

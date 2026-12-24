@@ -20,11 +20,11 @@ html.isla-demo #main [data-testid="sticker-container"] img {
 }
 
 /* A picture with a status ring is an SVG <image>: hidden, its SVG a disc. */
-html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg image {
+html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-left"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg image {
   opacity: 0;
 }
 
-html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg:has(image) {
+html.isla-demo :is(#pane-side, [data-testid="conversation-header"], [data-testid="drawer-left"], [data-testid="drawer-right"], [data-testid="navbar-footer-section"]) svg:has(image) {
   border-radius: 50%;
   background: var(--isla-fill-hover, rgba(128, 128, 128, 0.35));
 }

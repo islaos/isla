@@ -41,7 +41,7 @@ Scope {
 
     // A Spotify mock cover as a file: URL (a picture to the server).
     function cover(name) {
-        return Qt.resolvedUrl("../apps/spotify/dev/mock/covers/" + name + "-300.png").toString();
+        return Qt.resolvedUrl("../apps/spotify/dev/mock/covers/" + name.split("-")[0] + "s/300px/" + name + "-300.png").toString();
     }
 
     function backdate(id, minutes) {

@@ -6,10 +6,12 @@ var coverBase = Qt.resolvedUrl("../covers/").toString().replace(/^qrc:|^qs:@\//,
 function images(name) {
     if (!name)
         return [];
-    return [
-        { url: coverBase + name + "-300.png", width: 300, height: 300 },
-        { url: coverBase + name + "-64.png", width: 64, height: 64 }
-    ];
+    // covers/<kind>s/<size>px/, the liked songs cover among the playlists.
+    var kind = name.split("-")[0];
+    var folder = coverBase + (kind === "liked" ? "playlist" : kind) + "s/";
+    return [300, 64].map(function (size) {
+        return { url: folder + size + "px/" + name + "-" + size + ".png", width: size, height: size };
+    });
 }
 
 function link(type, id) {

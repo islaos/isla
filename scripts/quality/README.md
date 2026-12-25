@@ -6,7 +6,7 @@ The baseline path is the one `.quality.toml` names. The checker is shared byte f
 
 ## Gates
 
-- Size: `file-size` (120 code lines), `loose-files`, `function-size` (60 lines), `complexity` (15), `params` (6), `nesting` (6), across QML, Rust, JS, JSX, CSS, Nix, shell and Python.
+- Size: `file-size`, `loose-files`, `function-size`, `complexity`, `params` and `nesting` (the limits are `[limits]` in `.quality.toml`), across QML, Rust, JS, JSX, CSS, Nix, shell and Python.
 - Content: `file-header`, `no-dash` (em and en dashes), `qml-hardcoded-color`, `story-hardcoded-color`, `duplicates` (12-line windows).
 - Linters: qmllint and clippy (slow, CI only), rustfmt, statix, deadnix, shellcheck.
 - `--fast` skips the slow linters (pre-commit). Update the ratchet with `--update-baseline`; never edit `quality-baseline.json` by hand.

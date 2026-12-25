@@ -10,9 +10,9 @@ larger glyph (tray, menus: 8-23 px), with every coordinate baked so the
 SVGs carry no transforms.
 
     python3 generate.py            # rewrites ./{tile,mono,color}
-    python3 generate.py <out-dir>  # writes <out-dir>/<style>/{scalable,small}
+    python3 generate.py <out-dir>  # writes <out-dir>/<style>/{scalable,small}/<kind>
 
-An app is one APPS entry; give it aliases in default.nix if it goes by
+An app is one APPS entry, its glyph in a folder of glyphs/; give it aliases in default.nix if it goes by
 other icon names. A tray app that names its icon per state (NordVPN) gets
 one entry per state, its tray's names as their aliases. Isla's own icon
 is generated too, not hand-drawn: its entry has `draw` (shapes.isla_mark,
@@ -55,9 +55,9 @@ def main(out):
     for style in STYLES:
         for master in MASTERS:
             d = os.path.join(out, style, master)
-            os.makedirs(d, exist_ok=True)
             for app in APPS:
-                with open(os.path.join(d, app["id"] + ".svg"), "w") as f:
+                os.makedirs(os.path.join(d, app["kind"]), exist_ok=True)
+                with open(os.path.join(d, app["kind"], app["id"] + ".svg"), "w") as f:
                     f.write(render(app, style, master))
 
 

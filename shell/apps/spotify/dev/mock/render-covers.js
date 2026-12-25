@@ -33,27 +33,34 @@ function magick(args) {
     execFileSync("magick", args, { stdio: ["ignore", "ignore", "inherit"] });
 }
 
+// covers/<kind>s/<size>px/<name>-<size>.png, the liked songs cover among the playlists.
+function coverFile(name, size) {
+    const kind = name.split("-")[0];
+    const dir = path.join(outDir, (kind === "liked" ? "playlist" : kind) + "s", size + "px");
+    fs.mkdirSync(dir, { recursive: true });
+    return path.join(dir, `${name}-${size}.png`);
+}
+
 // Writes <name>-300.png from an SVG data URI and the 64 px downscale.
 function render(tmp, name, dataUri) {
     const svg = path.join(tmp, name + ".svg");
     fs.writeFileSync(svg, svgOf(dataUri));
-    const big = path.join(outDir, name + "-300.png");
+    const big = coverFile(name, 300);
     magick(["-background", "none", svg, "-resize", "300x300!", "-strip", big]);
-    magick([big, "-resize", "64x64", "-strip", path.join(outDir, name + "-64.png")]);
+    magick([big, "-resize", "64x64", "-strip", coverFile(name, 64)]);
 }
 
 // Spotify's playlist mosaic: the first four distinct album covers in a 2x2 grid.
 function mosaic(name, albumIds) {
-    const tiles = albumIds.map((id) => path.join(outDir, "album-" + id + "-300.png"));
-    const big = path.join(outDir, name + "-300.png");
+    const tiles = albumIds.map((id) => coverFile("album-" + id, 300));
+    const big = coverFile(name, 300);
     magick([...tiles, "-resize", "150x150!", "-background", "none", "(", "-clone", "0,1", "+append", ")", "(", "-clone", "2,3", "+append", ")", "-delete", "0-3", "-append", "-strip", big]);
-    magick([big, "-resize", "64x64", "-strip", path.join(outDir, name + "-64.png")]);
+    magick([big, "-resize", "64x64", "-strip", coverFile(name, 64)]);
 }
 
 function main() {
     const D = loadData();
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "isla-covers-"));
-    fs.mkdirSync(outDir, { recursive: true });
     for (const a of Object.values(D.ALBUMS))
         render(tmp, "album-" + a.id, a.image);
     for (const a of Object.values(D.ARTISTS))

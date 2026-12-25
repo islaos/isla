@@ -1,11 +1,11 @@
-# Tests of naming, duplicate detection and the text check pattern rules rely on.
+# Tests of naming, the root's loose-file exemption, duplicate detection and the text check pattern rules rely on.
 import tempfile
 import unittest
 from pathlib import Path
 
 from core import languages
 from core import repo as repo_model
-from rules import duplicates, naming
+from rules import duplicates, layout, naming
 
 
 class NamingTests(unittest.TestCase):
@@ -19,6 +19,14 @@ class NamingTests(unittest.TestCase):
     def test_jsx_files_are_a_language(self):
         self.assertEqual(languages.EXTENSIONS[".jsx"], "jsx")
         self.assertIn("jsx", naming.COMMENT_MARKERS)
+
+
+class LooseFilesTests(unittest.TestCase):
+    def test_an_exemption_on_the_root_covers_the_root_alone(self):
+        files = [f"{d}{i}.js" for d in ("", "a/", "a/b/") for i in range(3)]
+        root_only = repo_model.Exemption(".", ["loose-files"], "tools look there")
+        repo = repo_model.Repo(Path("."), {}, files, {}, {"loose_files": 2}, [root_only])
+        self.assertEqual(layout.loose_files(repo), {"a": 3, "a/b": 3})
 
 
 def make_repo(root: Path, files: dict[str, str], window: int) -> repo_model.Repo:

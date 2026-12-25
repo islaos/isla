@@ -35,10 +35,10 @@ printf '#%%PAM-1.0\nauth include system-auth\naccount include system-auth\n' |
 # The icon theme: the tile style, with the mono glyphs again as isla-mono-*.
 theme=$pkg/usr/share/icons/Isla
 install -d "$theme/scalable/apps" "$theme/18x18/apps"
-cp "$src"/icons/tile/scalable/*.svg "$theme/scalable/apps/"
-cp "$src"/icons/tile/small/*.svg "$theme/18x18/apps/"
-for f in "$src"/icons/mono/scalable/*.svg; do cp "$f" "$theme/scalable/apps/isla-mono-${f##*/}"; done
-for f in "$src"/icons/mono/small/*.svg; do cp "$f" "$theme/18x18/apps/isla-mono-${f##*/}"; done
+cp "$src"/icons/tile/scalable/*/*.svg "$theme/scalable/apps/"
+cp "$src"/icons/tile/small/*/*.svg "$theme/18x18/apps/"
+for f in "$src"/icons/mono/scalable/*/*.svg; do cp "$f" "$theme/scalable/apps/isla-mono-${f##*/}"; done
+for f in "$src"/icons/mono/small/*/*.svg; do cp "$f" "$theme/18x18/apps/isla-mono-${f##*/}"; done
 install -m644 "$arch/icon-theme.index" "$theme/index.theme"
 
 # Spell checking for the web views, from the hunspell dictionaries installed at build time.

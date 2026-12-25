@@ -2,7 +2,7 @@
 
 The static files of the site: its stylesheet, scripts, pictures, icons and font.
 
-The [build](../../docs/site/build.md) bundles the stylesheet and the scripts, and
+The [build](../../docs/site/build/build.md) bundles the stylesheet and the scripts, and
 copies the pictures, the favicons and Instrument Sans as they are.
 
 <!-- pages:start -->

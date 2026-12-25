@@ -22,7 +22,8 @@ not run again. On the owner's runner a single job writes the disk (the one
 
 ## Gates
 
-- `nix run .#quality`: size (100 code lines a file, 30 a function),
+- `nix run .#quality`: size (100 code lines a file, 30 a function,
+  10 files directly in a folder, the root excepted),
   complexity, parameters, nesting, duplicates, names, headers, module pages and
   the linters (`.quality.toml`). `nix run .#quality-fast` skips qmllint and
   clippy and is the pre-commit hook.

@@ -13,6 +13,6 @@ Add a case here with every change to a rule or to the ratchet.
 - `test_end_to_end.py`: End to end: the checker on a throwaway git repo, proving the ratchet fails on growth and on new violations.
 - `test_pages.py`: Tests of the module pages: what a page lists, and the failures the check reports.
 - `test_ratchet.py`: Tests of the ratchet: what counts as worse, better, new or stray, and that shrinking never adds.
-- `test_rules.py`: Tests of naming, duplicate detection and the text check pattern rules rely on.
+- `test_rules.py`: Tests of naming, the root's loose-file exemption, duplicate detection and the text check pattern rules rely on.
 
 <!-- pages:end -->

@@ -1,5 +1,5 @@
 // The seccomp filter's metadata rules: with the filter on, every call that could change the video's inode through a read only fd fails with EPERM, and what the player needs still works.
-#include "../src/sys/seccomp.h"
+#include "../src/sys/seccomp/seccomp.h"
 
 #include <cerrno>
 #include <cstdio>

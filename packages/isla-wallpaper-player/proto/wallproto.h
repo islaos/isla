@@ -54,14 +54,16 @@ constexpr uint32_t kXbgr8888 = 0x34324258; // "XB24"
 
 enum Kind : uint32_t {
     // Isla to the player.
-    Open = 1,     // + 1 fd, the video, read only (+ a pipe's write end in Watch with kFlagAudio); mode, decoder, size, flags, device, timeUs
+    Open
+    = 1, // + 1 fd, the video, read only (+ a pipe's write end in Watch with kFlagAudio); mode, decoder, size, flags, device, timeUs
     Play = 2,     // Play and Watch: play (after a preroll)
     Release = 3,  // index: Isla no longer reads that buffer; + 0 or 1 fd, a sync_file its reads signal
     Fallback = 4, // the dmabufs did not import: send Play's frames through a memfd
     Quit = 5,     // exit now
     Control = 6,  // Watch, after Ready: code (ControlCode), index, timeUs
     // The player to Isla.
-    Ready = 32,    // the video: width, height (its own), code (Codec), decoder used, fpsMilli, timeUs (duration), flags (kReady*)
+    Ready
+    = 32, // the video: width, height (its own), code (Codec), decoder used, fpsMilli, timeUs (duration), flags (kReady*)
     Buffers = 33,  // mode (Transport), width, height, stride, offset, fourcc, modifier, index (count); + the fds
     Frame = 34,    // index: buffer or slot to show; timeUs: its time; + 0 or 1 fd, a sync_file its render signals
     Error = 35,    // code (ErrorCode); the player exits after it
@@ -137,16 +139,17 @@ struct Packet
     uint32_t decoder; // Open: Decoder asked; Ready: DecoderGpu or DecoderCpu, the one used
     uint32_t width;   // Open: output (View, Watch: the box; Export: 0); Ready: the video's; Buffers: each buffer's
     uint32_t height;
-    uint32_t index;   // Release, Frame: buffer or slot; Buffers: their count; Control: speed or loop
-    uint32_t flags;   // Open: kFlag*; Ready: kReady*
-    uint32_t device;  // Open: the render node's minor (Play, Watch), else 0
-    uint32_t fourcc;  // Buffers
-    uint32_t stride;  // Buffers: bytes per row
-    uint32_t offset;  // Buffers: bytes before the first row
-    uint32_t code;    // Ready: Codec; Error: ErrorCode; Control: ControlCode; Position: PlayState
+    uint32_t index;    // Release, Frame: buffer or slot; Buffers: their count; Control: speed or loop
+    uint32_t flags;    // Open: kFlag*; Ready: kReady*
+    uint32_t device;   // Open: the render node's minor (Play, Watch), else 0
+    uint32_t fourcc;   // Buffers
+    uint32_t stride;   // Buffers: bytes per row
+    uint32_t offset;   // Buffers: bytes before the first row
+    uint32_t code;     // Ready: Codec; Error: ErrorCode; Control: ControlCode; Position: PlayState
     uint32_t fpsMilli; // Ready: frames a second times 1000, 0 when unknown
     uint64_t modifier; // Buffers: the DRM format modifier (0, linear, for a memfd)
-    int64_t timeUs;    // Open: start position; Ready: duration (0 unknown); Frame: its time; Control: seek or delay; Position: the position
+    int64_t
+        timeUs; // Open: start position; Ready: duration (0 unknown); Frame: its time; Control: seek or delay; Position: the position
 };
 static_assert(sizeof(Packet) == 72, "the wire size is fixed");
 

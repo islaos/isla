@@ -30,7 +30,7 @@ struct Egl
     }
 
 private:
-    template<typename T>
+    template <typename T>
     static T fn(const char *name)
     {
         return reinterpret_cast<T>(eglGetProcAddress(name));

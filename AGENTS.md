@@ -91,8 +91,8 @@ repos; only `.quality.toml` differs.
   sentence, how it works, at most 100 lines); a smaller one has a sentence in
   its parent's page. When a change makes a page's text false, fix the page in
   the same pull request.
-- Linters: qmllint, clippy, rustfmt, statix, deadnix, shellcheck (ratcheted
-  per file), nixfmt (must be clean).
+- Linters: qmllint, clippy, rustfmt, clang-format, statix, deadnix, shellcheck
+  (ratcheted per file), nixfmt (must be clean).
 
 The ratchet: `quality-baseline.json` lists the violations that predate the
 gates. The check fails on any new violation, on a listed one getting worse,

@@ -107,7 +107,8 @@ double Timeline::fill(int i, int k, double ms) const
 
 // tidyLine: the line text trimmed; words with text kept, each trimmed, a
 // gap where its raw text ends or the next one starts with a space.
-void Timeline::addLine(double t, const QString &text, const QList<double> &ts, const QList<double> &es, const QStringList &texts)
+void Timeline::addLine(double t, const QString &text, const QList<double> &ts, const QList<double> &es,
+                       const QStringList &texts)
 {
     lineT.append(t);
     lineText.append(jstext::trim(text));

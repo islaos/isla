@@ -37,8 +37,8 @@ struct Decoded
 // What mpv's events said so far.
 struct MediaState
 {
-    uint64_t preloaded = 0;    // the on_preloaded hook waiting: the probe can be read
-    bool ended = false;        // END_FILE: nothing more will come
+    uint64_t preloaded = 0; // the on_preloaded hook waiting: the probe can be read
+    bool ended = false;     // END_FILE: nothing more will come
     bool endedInError = false;
     bool nvdec = false;        // hwdec-current is nvdec
     bool decoderKnown = false; // hwdec-current was reported

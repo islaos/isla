@@ -21,7 +21,7 @@ namespace {
 
 using TargetTexture = void (*)(GLenum target, void *image);
 
-template<typename F>
+template <typename F>
 F proc(const char *name)
 {
     return reinterpret_cast<F>(eglGetProcAddress(name));
@@ -62,9 +62,12 @@ int vendorMinor(EGLDisplay dpy)
 {
     const char *vendor = eglQueryString(dpy, EGL_VENDOR);
     const bool nvidia = vendor && std::strstr(vendor, "NVIDIA");
-    const QStringList nodes = QDir(QStringLiteral("/dev/dri")).entryList({QStringLiteral("renderD*")}, QDir::System, QDir::Name);
+    const QStringList nodes
+        = QDir(QStringLiteral("/dev/dri")).entryList({QStringLiteral("renderD*")}, QDir::System, QDir::Name);
     for (const QString &n : nodes) {
-        const QString driver = QFileInfo(QStringLiteral("/sys/class/drm/%1/device/driver").arg(n)).symLinkTarget().section(QLatin1Char('/'), -1);
+        const QString driver = QFileInfo(QStringLiteral("/sys/class/drm/%1/device/driver").arg(n))
+                                   .symLinkTarget()
+                                   .section(QLatin1Char('/'), -1);
         if ((driver == QLatin1String("nvidia")) == nvidia)
             return minorOf(QStringLiteral("/dev/dri/%1").arg(n).toLocal8Bit().constData());
     }
@@ -87,7 +90,8 @@ int renderMinor()
 bool canImport()
 {
     const EGLDisplay dpy = eglGetCurrentDisplay();
-    return hasExtension(dpy, "EGL_EXT_image_dma_buf_import") && hasExtension(dpy, "EGL_EXT_image_dma_buf_import_modifiers");
+    return hasExtension(dpy, "EGL_EXT_image_dma_buf_import")
+           && hasExtension(dpy, "EGL_EXT_image_dma_buf_import_modifiers");
 }
 
 unsigned importDmabuf(int fd, uint32_t width, uint32_t height, uint32_t fourcc, uint32_t stride, uint32_t offset,
@@ -99,10 +103,23 @@ unsigned importDmabuf(int fd, uint32_t width, uint32_t height, uint32_t fourcc, 
     *image = nullptr;
     if (!create || !target || !ctx)
         return 0;
-    const EGLint attrs[] = {EGL_WIDTH, EGLint(width), EGL_HEIGHT, EGLint(height), EGL_LINUX_DRM_FOURCC_EXT, EGLint(fourcc),
-                            EGL_DMA_BUF_PLANE0_FD_EXT, fd, EGL_DMA_BUF_PLANE0_OFFSET_EXT, EGLint(offset),
-                            EGL_DMA_BUF_PLANE0_PITCH_EXT, EGLint(stride), EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT,
-                            EGLint(modifier & 0xffffffff), EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT, EGLint(modifier >> 32), EGL_NONE};
+    const EGLint attrs[] = {EGL_WIDTH,
+                            EGLint(width),
+                            EGL_HEIGHT,
+                            EGLint(height),
+                            EGL_LINUX_DRM_FOURCC_EXT,
+                            EGLint(fourcc),
+                            EGL_DMA_BUF_PLANE0_FD_EXT,
+                            fd,
+                            EGL_DMA_BUF_PLANE0_OFFSET_EXT,
+                            EGLint(offset),
+                            EGL_DMA_BUF_PLANE0_PITCH_EXT,
+                            EGLint(stride),
+                            EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT,
+                            EGLint(modifier & 0xffffffff),
+                            EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT,
+                            EGLint(modifier >> 32),
+                            EGL_NONE};
     const EGLImageKHR img = create(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, nullptr, attrs);
     if (img == EGL_NO_IMAGE_KHR)
         return 0;

@@ -11,7 +11,8 @@ class QSGNode;
 // when `lit` is empty), a 2 px outline outside `lit` with a 1 px dark
 // edge (`accent` for a window, else `line`), the eight handles and the
 // thirds when asked. `shown` false draws nothing.
-struct SelectLook {
+struct SelectLook
+{
     bool shown = false;
     QSizeF size;
     QRectF lit;

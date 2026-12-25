@@ -38,8 +38,8 @@ void InkLatency::start(QQuickWindow *window, QObject *context)
     if (!window)
         return;
     m_window = window;
-    m_connection = QObject::connect(window, &QQuickWindow::frameSwapped, context, [this] { swapped(); },
-                                    Qt::DirectConnection);
+    m_connection
+        = QObject::connect(window, &QQuickWindow::frameSwapped, context, [this] { swapped(); }, Qt::DirectConnection);
 }
 
 void InkLatency::stop()

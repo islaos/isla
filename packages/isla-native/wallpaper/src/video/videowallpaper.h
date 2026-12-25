@@ -112,7 +112,8 @@ private:
     void setStatus(const QString &status);
     QSize pixels() const;
 
-    QString m_source, m_decoder = QStringLiteral("auto"), m_status = QStringLiteral("idle"), m_error, m_limit, m_decoderUsed;
+    QString m_source, m_decoder = QStringLiteral("auto"), m_status = QStringLiteral("idle"), m_error, m_limit,
+                      m_decoderUsed;
     QString m_identity;
     bool m_limited = true;
     bool m_playing = false, m_hold = false, m_cap30 = false, m_exposed = false, m_hasFrame = false;

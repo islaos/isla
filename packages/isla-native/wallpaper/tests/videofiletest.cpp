@@ -14,7 +14,11 @@ namespace {
 // The first bytes of an mp4: an ftyp box with brand isom.
 QByteArray mp4Head()
 {
-    QByteArray head("\x00\x00\x00\x18" "ftypisom" "\x00\x00\x02\x00" "isomiso2", 24);
+    QByteArray head("\x00\x00\x00\x18"
+                    "ftypisom"
+                    "\x00\x00\x02\x00"
+                    "isomiso2",
+                    24);
     head.append(QByteArray(40, '\0'));
     return head;
 }
@@ -48,8 +52,11 @@ private slots:
         writeFile(m_content + QStringLiteral("/123/sub/nested.mp4"), mp4Head());
         writeFile(m_outside + QStringLiteral("/secret.mp4"), mp4Head());
         const QByteArray secret = (m_outside + QStringLiteral("/secret.mp4")).toLocal8Bit();
-        QVERIFY(symlink(secret.constData(), (m_content + QStringLiteral("/123/link.mp4")).toLocal8Bit().constData()) == 0);
-        QVERIFY(symlink(m_outside.toLocal8Bit().constData(), (m_content + QStringLiteral("/456")).toLocal8Bit().constData()) == 0);
+        QVERIFY(symlink(secret.constData(), (m_content + QStringLiteral("/123/link.mp4")).toLocal8Bit().constData())
+                == 0);
+        QVERIFY(
+            symlink(m_outside.toLocal8Bit().constData(), (m_content + QStringLiteral("/456")).toLocal8Bit().constData())
+            == 0);
         QVERIFY(mkfifo((m_content + QStringLiteral("/123/fifo.mp4")).toLocal8Bit().constData(), 0600) == 0);
     }
 
@@ -68,7 +75,8 @@ private slots:
         QTest::addColumn<QString>("error");
         QTest::newRow("a symlinked file") << QStringLiteral("123/link.mp4") << QStringLiteral("not-video");
         QTest::newRow("a linked item folder") << QStringLiteral("456/secret.mp4") << QStringLiteral("not-video");
-        QTest::newRow("dot dot out") << QStringLiteral("123/../../../outside/secret.mp4") << QStringLiteral("not-video");
+        QTest::newRow("dot dot out") << QStringLiteral("123/../../../outside/secret.mp4")
+                                     << QStringLiteral("not-video");
         QTest::newRow("absolute") << m_outside + QStringLiteral("/secret.mp4") << QStringLiteral("not-video");
         QTest::newRow("a FIFO") << QStringLiteral("123/fifo.mp4") << QStringLiteral("not-video");
         QTest::newRow("a folder") << QStringLiteral("123/sub") << QStringLiteral("not-video");

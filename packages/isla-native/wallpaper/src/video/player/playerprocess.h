@@ -41,7 +41,10 @@ public:
     ChannelPtr channel() const { return m_channel; }
     // Whether it runs inside the systemd scope's caps (Scope).
     bool limited() const { return m_limited; }
-    bool send(const wallproto::Packet &p, const int *fds = nullptr, int count = 0) { return m_channel->send(p, fds, count); }
+    bool send(const wallproto::Packet &p, const int *fds = nullptr, int count = 0)
+    {
+        return m_channel->send(p, fds, count);
+    }
     // No more callbacks; the socket closed and the process reaped later.
     void stop();
     // SIGKILL now (a protocol breach), with a warning; onEnd follows.

@@ -13,7 +13,7 @@ namespace headless {
 
 namespace {
 
-template<typename T>
+template <typename T>
 T fn(const char *name)
 {
     return reinterpret_cast<T>(eglGetProcAddress(name));
@@ -49,8 +49,9 @@ bool Importer::open(uint32_t minor)
     if (d == EGL_NO_DISPLAY)
         return false;
     eglBindAPI(EGL_OPENGL_API);
-    const EGLint attributes[] = {EGL_CONTEXT_MAJOR_VERSION, 3, EGL_CONTEXT_MINOR_VERSION, 3,
-                                 EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT, EGL_NONE};
+    const EGLint attributes[]
+        = {EGL_CONTEXT_MAJOR_VERSION,           3,       EGL_CONTEXT_MINOR_VERSION, 3, EGL_CONTEXT_OPENGL_PROFILE_MASK,
+           EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT, EGL_NONE};
     EGLContext c = eglCreateContext(d, EGL_NO_CONFIG_KHR, EGL_NO_CONTEXT, attributes);
     m_display = d;
     return c != EGL_NO_CONTEXT && eglMakeCurrent(d, EGL_NO_SURFACE, EGL_NO_SURFACE, c);
@@ -67,11 +68,23 @@ bool Importer::import(const wallproto::Packet &b, const int *fds)
     bool ok = true;
     m_width = b.width;
     for (uint32_t i = 0; i < wallproto::kPool; i++) {
-        const EGLint a[] = {EGL_WIDTH, EGLint(b.width), EGL_HEIGHT, EGLint(b.height),
-                            EGL_LINUX_DRM_FOURCC_EXT, EGLint(b.fourcc), EGL_DMA_BUF_PLANE0_FD_EXT, fds[i],
-                            EGL_DMA_BUF_PLANE0_OFFSET_EXT, EGLint(b.offset), EGL_DMA_BUF_PLANE0_PITCH_EXT,
-                            EGLint(b.stride), EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT, EGLint(b.modifier & 0xffffffff),
-                            EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT, EGLint(b.modifier >> 32), EGL_NONE};
+        const EGLint a[] = {EGL_WIDTH,
+                            EGLint(b.width),
+                            EGL_HEIGHT,
+                            EGLint(b.height),
+                            EGL_LINUX_DRM_FOURCC_EXT,
+                            EGLint(b.fourcc),
+                            EGL_DMA_BUF_PLANE0_FD_EXT,
+                            fds[i],
+                            EGL_DMA_BUF_PLANE0_OFFSET_EXT,
+                            EGLint(b.offset),
+                            EGL_DMA_BUF_PLANE0_PITCH_EXT,
+                            EGLint(b.stride),
+                            EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT,
+                            EGLint(b.modifier & 0xffffffff),
+                            EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT,
+                            EGLint(b.modifier >> 32),
+                            EGL_NONE};
         EGLImageKHR image = createImage(m_display, EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, nullptr, a);
         close(fds[i]);
         if (image == EGL_NO_IMAGE_KHR) {

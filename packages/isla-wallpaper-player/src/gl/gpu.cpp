@@ -50,9 +50,12 @@ EGLContext createContext(EGLDisplay display)
     eglBindAPI(EGL_OPENGL_API);
     for (EGLint minor : {5, 3}) {
         const EGLint major = minor == 5 ? 4 : 3;
-        const EGLint attributes[] = {EGL_CONTEXT_MAJOR_VERSION,       major,
-                                     EGL_CONTEXT_MINOR_VERSION,       minor,
-                                     EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT,
+        const EGLint attributes[] = {EGL_CONTEXT_MAJOR_VERSION,
+                                     major,
+                                     EGL_CONTEXT_MINOR_VERSION,
+                                     minor,
+                                     EGL_CONTEXT_OPENGL_PROFILE_MASK,
+                                     EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT,
                                      EGL_NONE};
         EGLContext c = eglCreateContext(display, EGL_NO_CONFIG_KHR, EGL_NO_CONTEXT, attributes);
         if (c != EGL_NO_CONTEXT)
@@ -122,12 +125,12 @@ bool Gpu::exportPool()
         int fourcc = 0, planes = 0;
         EGLuint64KHR modifier = 0;
         EGLint stride = 0, offset = 0;
-        const bool ok = image != EGL_NO_IMAGE_KHR
-                        && egl.exportQuery(m_display, image, &fourcc, &planes, &modifier) && planes == 1
-                        && egl.exportImage(m_display, image, &m_dmabufs[i], &stride, &offset);
+        const bool ok = image != EGL_NO_IMAGE_KHR && egl.exportQuery(m_display, image, &fourcc, &planes, &modifier)
+                        && planes == 1 && egl.exportImage(m_display, image, &m_dmabufs[i], &stride, &offset);
         if (image != EGL_NO_IMAGE_KHR)
             egl.destroyImage(m_display, image);
-        if (!ok || (i > 0 && (fourcc != m_fourcc || modifier != m_modifier || stride != m_stride || offset != m_offset))) {
+        if (!ok
+            || (i > 0 && (fourcc != m_fourcc || modifier != m_modifier || stride != m_stride || offset != m_offset))) {
             logLine("dmabuf export failed (buffer %u, %d planes, 0x%x)", i, planes, eglGetError());
             return false;
         }

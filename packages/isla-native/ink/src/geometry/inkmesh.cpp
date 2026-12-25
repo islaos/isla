@@ -13,12 +13,9 @@ constexpr float miterFloor = 0.25f;
 } // namespace
 
 InkMesh::InkMesh(const QColor &color, float halfWidth, float aa)
-    : m_color(color)
-    , m_outer(halfWidth + aa / 2)
-    , m_core(std::max(0.0f, halfWidth - aa / 2))
-    , m_coreAlpha(std::min(1.0f, 2 * halfWidth / aa))
-{
-}
+    : m_color(color), m_outer(halfWidth + aa / 2), m_core(std::max(0.0f, halfWidth - aa / 2)),
+      m_coreAlpha(std::min(1.0f, 2 * halfWidth / aa))
+{}
 
 // The scene graph's vertex colours are premultiplied.
 quint32 InkMesh::vertex(Vec p, float alpha)

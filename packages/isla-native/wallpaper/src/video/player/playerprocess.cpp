@@ -52,8 +52,8 @@ PlayerPtr PlayerProcess::start(int renderMinor, const QString &tag, OnPacket onP
 }
 
 PlayerProcess::PlayerProcess(int pidfd, int sock, int log, const QString &tag, OnPacket onPacket, OnEnd onEnd)
-    : m_channel(std::make_shared<Channel>(sock)), m_pidfd(pidfd), m_log(log), m_tag(tag), m_onPacket(std::move(onPacket)),
-      m_onEnd(std::move(onEnd))
+    : m_channel(std::make_shared<Channel>(sock)), m_pidfd(pidfd), m_log(log), m_tag(tag),
+      m_onPacket(std::move(onPacket)), m_onEnd(std::move(onEnd))
 {
     m_sockWatch = new QSocketNotifier(sock, QSocketNotifier::Read, this);
     connect(m_sockWatch, &QSocketNotifier::activated, this, &PlayerProcess::readPackets);

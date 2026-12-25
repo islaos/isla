@@ -42,8 +42,7 @@ public:
     PlayLoop(Channel &channel, Media &media, Gpu &gpu, const Probe &probe, PoolSetup setup, PoolHook *hook)
         : m_channel(channel), m_session(channel.session()), m_media(media), m_gpu(gpu), m_probe(probe), m_setup(setup),
           m_hook(hook)
-    {
-    }
+    {}
     [[noreturn]] void run(bool playAsked);
 
 private:

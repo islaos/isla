@@ -35,10 +35,7 @@ QPointF blend(QPointF a, QPointF b, qreal ta, qreal tb, qreal t)
 } // namespace
 
 InkStroke::InkStroke(InkKind kind, const QColor &color, float width, QPointF at)
-    : m_kind(kind)
-    , m_color(color)
-    , m_width(width)
-    , m_input{at}
+    : m_kind(kind), m_color(color), m_width(width), m_input{at}
 {
     if (kind == InkKind::Arrow || kind == InkKind::Box || kind == InkKind::Pixel)
         m_input.push_back(at);
@@ -47,15 +44,8 @@ InkStroke::InkStroke(InkKind kind, const QColor &color, float width, QPointF at)
 }
 
 InkStroke::InkStroke(const QString &text, const QFont &font, const QColor &color, QPointF at)
-    : m_kind(InkKind::Text)
-    , m_color(color)
-    , m_width(0)
-    , m_input{at}
-    , m_finished(true)
-    , m_text(text)
-    , m_font(font)
-{
-}
+    : m_kind(InkKind::Text), m_color(color), m_width(0), m_input{at}, m_finished(true), m_text(text), m_font(font)
+{}
 
 bool InkStroke::append(QPointF p)
 {

@@ -78,8 +78,12 @@ void viewer(const std::string &dir, const Packet &dmabufs, uint8_t fenced, uint8
     slot.mode = TransportMemfd, slot.width = 2160, slot.height = 1440, slot.index = 1;
     slot.stride = softStride(2160), slot.fourcc = kXbgr8888;
     // fds bytes: 1 means 0 fds, 2 means 1, 3 means 2.
-    write(dir + "/view", {{0, 2, open(ModeView, 0)}, {1, 1, picture}, {2, 2, slot}, {1, 2, slot},
-                          {3, 1, indexed(Frame, 0)}, {0, 1, make(Quit)}});
+    write(dir + "/view", {{0, 2, open(ModeView, 0)},
+                          {1, 1, picture},
+                          {2, 2, slot},
+                          {1, 2, slot},
+                          {3, 1, indexed(Frame, 0)},
+                          {0, 1, make(Quit)}});
     write(dir + "/intake-view", {{3, 0, open(ModeView, 0)}, {0, 0, picture}, {1, 1, slot}, {2, bare, make(Frame)}});
     // Export: no box, the picture's own size with alpha.
     Packet exporting = make(Open);
@@ -95,15 +99,28 @@ void viewer(const std::string &dir, const Packet &dmabufs, uint8_t fenced, uint8
     fitted.width = 1920, fitted.height = 1080, fitted.stride = 7680;
     Packet memfd = fitted;
     memfd.mode = TransportMemfd;
-    write(dir + "/watch", {{0, 3, open(ModeWatch, kFlagPreroll | kFlagAudio | kFlagLoop)}, {1, 1, video},
-                           {2, 1, fitted}, {3, 1, indexed(Frame, 0)}, {0, 1, make(Play)},
-                           {0, 1, control(ControlSpeed, 1500, 0)}, {0, 1, control(ControlSeek, 0, 30000000)},
-                           {1, 1, position(StateSeeked, 30000000)}, {0, 1, control(ControlAudioDelay, 0, -120000)},
-                           {0, 2, indexed(Release, 0)}, {0, 1, control(ControlPause, 0, 0)}, {0, 1, make(Quit)}});
-    write(dir + "/intake-watch", {{4, 0, open(ModeWatch, kFlagPreroll)}, {0, 0, video}, {1, 3, fitted},
-                                  {2, fenced, indexed(Frame, 0)}, {5, bare, position(StatePaused, 0)},
-                                  {5, bare, position(StatePlaying, 250000)}, {4, 0, make(Quit)}, {1, 1, memfd},
-                                  {2, bare, indexed(Frame, 1)}, {5, bare, position(StateEnded, 60000000)}});
+    write(dir + "/watch", {{0, 3, open(ModeWatch, kFlagPreroll | kFlagAudio | kFlagLoop)},
+                           {1, 1, video},
+                           {2, 1, fitted},
+                           {3, 1, indexed(Frame, 0)},
+                           {0, 1, make(Play)},
+                           {0, 1, control(ControlSpeed, 1500, 0)},
+                           {0, 1, control(ControlSeek, 0, 30000000)},
+                           {1, 1, position(StateSeeked, 30000000)},
+                           {0, 1, control(ControlAudioDelay, 0, -120000)},
+                           {0, 2, indexed(Release, 0)},
+                           {0, 1, control(ControlPause, 0, 0)},
+                           {0, 1, make(Quit)}});
+    write(dir + "/intake-watch", {{4, 0, open(ModeWatch, kFlagPreroll)},
+                                  {0, 0, video},
+                                  {1, 3, fitted},
+                                  {2, fenced, indexed(Frame, 0)},
+                                  {5, bare, position(StatePaused, 0)},
+                                  {5, bare, position(StatePlaying, 250000)},
+                                  {4, 0, make(Quit)},
+                                  {1, 1, memfd},
+                                  {2, bare, indexed(Frame, 1)},
+                                  {5, bare, position(StateEnded, 60000000)}});
 }
 
 void bytes(const std::string &path, const std::vector<uint8_t> &data)
@@ -119,9 +136,9 @@ void bytes(const std::string &path, const std::vector<uint8_t> &data)
 // SOF0; one whose 12000x12000 SOF0 hides in a DQT's tail.
 void pictures(const std::string &dir)
 {
-    bytes(dir + "/webp-chunk", {'R', 'I', 'F', 'F', 36, 0, 0, 0, 'W', 'E', 'B', 'P', 'V', 'P', '8', 'X', 10, 0,
-                                0, 0, 0, 0, 0, 0, 15, 0, 0, 15, 0, 0, 'V', 'P', '8', 'L', 6, 0, 0, 0,
-                                0x2f, 0xdf, 0xee, 0xb7, 0x0b, 0});
+    bytes(dir + "/webp-chunk",
+          {'R', 'I', 'F', 'F', 36, 0,  0, 0, 'W', 'E', 'B', 'P', 'V', 'P', '8', 'X', 10,   0,    0,    0,    0,    0,
+           0,   0,   15,  0,   0,  15, 0, 0, 'V', 'P', '8', 'L', 6,   0,   0,   0,   0x2f, 0xdf, 0xee, 0xb7, 0x0b, 0});
     const std::vector<uint8_t> big = {0xff, 0xc0, 0, 11, 8, 0x2e, 0xe0, 0x2e, 0xe0, 1, 1, 0x11, 0};
     const std::vector<uint8_t> scan = {0xff, 0xda, 0, 8, 1, 1, 0, 0, 0x3f, 0, 0, 0, 0xff, 0xd9};
     std::vector<uint8_t> sof9 = {0xff, 0xd8, 0xff, 0xc9, 0, 11, 8, 0, 16, 0, 16, 1, 1, 0x11, 0};
@@ -159,14 +176,25 @@ int main(int argc, char **argv)
     memfd.mode = TransportMemfd;
     memfd.index = 3;
     // fds bytes: 1 means 0 fds, 2 means 1, 4 means 3.
-    write(dir + "/play", {{0, 2, open(ModePlay, kFlagPreroll | kFlagCap30)}, {1, 1, ready}, {2, 1, dmabufs},
-                          {1, 4, dmabufs}, {3, 1, indexed(Frame, 0)}, {0, 1, make(Play)}, {3, 1, indexed(Frame, 1)},
-                          {0, 2, indexed(Release, 0)}, {0, 1, make(Quit)}});
-    write(dir + "/fallback", {{0, 2, open(ModePlay, 0)}, {2, 1, dmabufs}, {3, 1, indexed(Frame, 0)},
-                              {0, 1, make(Fallback)}, {2, 2, memfd}, {1, 2, memfd}, {3, 1, indexed(Frame, 1)},
+    write(dir + "/play", {{0, 2, open(ModePlay, kFlagPreroll | kFlagCap30)},
+                          {1, 1, ready},
+                          {2, 1, dmabufs},
+                          {1, 4, dmabufs},
+                          {3, 1, indexed(Frame, 0)},
+                          {0, 1, make(Play)},
+                          {3, 1, indexed(Frame, 1)},
+                          {0, 2, indexed(Release, 0)},
+                          {0, 1, make(Quit)}});
+    write(dir + "/fallback", {{0, 2, open(ModePlay, 0)},
+                              {2, 1, dmabufs},
+                              {3, 1, indexed(Frame, 0)},
+                              {0, 1, make(Fallback)},
+                              {2, 2, memfd},
+                              {1, 2, memfd},
+                              {3, 1, indexed(Frame, 1)},
                               {0, 1, indexed(Release, 1)}});
-    write(dir + "/preview", {{0, 2, open(ModePreview, 0)}, {1, 1, ready}, {3, 1, indexed(Frame, 7)},
-                             {0, 1, make(Quit)}});
+    write(dir + "/preview",
+          {{0, 2, open(ModePreview, 0)}, {1, 1, ready}, {3, 1, indexed(Frame, 7)}, {0, 1, make(Quit)}});
     Packet error = make(Error);
     error.code = ErrorTooLarge;
     write(dir + "/still", {{0, 2, open(ModeStill, 0)}, {1, 1, error}, {4, 72, make(Quit)}});
@@ -177,14 +205,20 @@ int main(int argc, char **argv)
     Packet open1440 = open(ModePlay, 0);
     Packet slots = memfd;
     slots.stride = 2560 * 4;
-    write(dir + "/intake-play", {{0, 0, open1440}, {0, 0, ready}, {1, 3, dmabufs}, {2, fenced, indexed(Frame, 0)},
-                                 {2, fenced, indexed(Frame, 1)}, {4, 0, make(Quit)}, {1, 1, slots},
-                                 {2, bare, indexed(Frame, 2)}, {2, bare, indexed(Frame, 0)}});
+    write(dir + "/intake-play", {{0, 0, open1440},
+                                 {0, 0, ready},
+                                 {1, 3, dmabufs},
+                                 {2, fenced, indexed(Frame, 0)},
+                                 {2, fenced, indexed(Frame, 1)},
+                                 {4, 0, make(Quit)},
+                                 {1, 1, slots},
+                                 {2, bare, indexed(Frame, 2)},
+                                 {2, bare, indexed(Frame, 0)}});
     Packet preview = open(ModePreview, 0);
     Packet tiles = memfd;
     tiles.width = 320, tiles.height = 180, tiles.stride = 1280, tiles.index = 60;
-    write(dir + "/intake-preview", {{1, 0, preview}, {0, 0, ready}, {1, 1, tiles}, {2, bare, indexed(Frame, 0)},
-                                    {2, bare, indexed(Frame, 59)}});
+    write(dir + "/intake-preview",
+          {{1, 0, preview}, {0, 0, ready}, {1, 1, tiles}, {2, bare, indexed(Frame, 0)}, {2, bare, indexed(Frame, 59)}});
     pictures(dir);
     return 0;
 }

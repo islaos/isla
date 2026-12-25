@@ -30,8 +30,8 @@ void checkStep(const Session &s, const Packet &p, int fds, Step step)
     require(step != Step::None);
     const bool pooled = s.open().mode == ModePlay || s.open().mode == ModeWatch;
     if (step == Step::Open)
-        require(p.kind == Open && s.opened() && checkForPlayer(p, fds)
-                && fds == ((p.flags & kFlagAudio) != 0 ? 2 : 1) && (fds == 1 || p.mode == ModeWatch));
+        require(p.kind == Open && s.opened() && checkForPlayer(p, fds) && fds == ((p.flags & kFlagAudio) != 0 ? 2 : 1)
+                && (fds == 1 || p.mode == ModeWatch));
     if (step == Step::Release)
         require(p.index < kPool && s.free(p.index) && pooled);
     if (step == Step::Play)
@@ -63,8 +63,8 @@ void checkFit(const Packet &p)
 // rules: what it accepts, Isla accepts as Ready.
 void checkPolicy(const Packet &p)
 {
-    static const char *const names[] = {"h264", "hevc", "vp8",   "vp9",       "av1", "png", "mjpeg",
-                                        "webp", "gif",  "webp_anim", "mpeg2video", ""};
+    static const char *const names[]
+        = {"h264", "hevc", "vp8", "vp9", "av1", "png", "mjpeg", "webp", "gif", "webp_anim", "mpeg2video", ""};
     static const player::Accept accepts[] = {player::Accept::Video, player::Accept::Picture, player::Accept::Motion};
     const player::Accept accept = accepts[p.mode % 3];
     player::Probe probe;

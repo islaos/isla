@@ -29,7 +29,12 @@ void runPlay(Channel &channel, int videoFd)
     const Decoder decoder = chosen == DecoderGpu && !gpu.nvidia() ? DecoderCpu : chosen;
     if (!media.startGl(decoder, Gpu::procAddress))
         channel.fail(ErrorGpuUnavailable, probe);
-    const PoolSetup pool = {videoFd,     wakeFd, decoder, open.width, open.height, (open.flags & kFlagCap30) != 0,
+    const PoolSetup pool = {videoFd,
+                            wakeFd,
+                            decoder,
+                            open.width,
+                            open.height,
+                            (open.flags & kFlagCap30) != 0,
                             readyPacket(probe, decoder, Accept::Video)};
     PlayLoop(channel, media, gpu, probe, pool, nullptr).run(playAsked);
 }

@@ -41,5 +41,6 @@ struct Timeline
     double fill(int i, int k, double ms) const;
 
     // Appends line text with its words (raw, as the file spells them).
-    void addLine(double t, const QString &text, const QList<double> &ts, const QList<double> &es, const QStringList &texts);
+    void addLine(double t, const QString &text, const QList<double> &ts, const QList<double> &es,
+                 const QStringList &texts);
 };

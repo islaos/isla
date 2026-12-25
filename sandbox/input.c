@@ -40,8 +40,8 @@ static struct zwlr_virtual_pointer_v1 *pointer;
 static struct zwp_virtual_keyboard_v1 *keyboard;
 static struct xkb_keymap *keymap;
 
-static void global(void *data, struct wl_registry *registry, uint32_t name, const char *interface,
-                   uint32_t version) {
+static void global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version)
+{
     (void)data;
     (void)version;
     if (!seat && strcmp(interface, wl_seat_interface.name) == 0)
@@ -52,7 +52,8 @@ static void global(void *data, struct wl_registry *registry, uint32_t name, cons
         keyboard_manager = wl_registry_bind(registry, name, &zwp_virtual_keyboard_manager_v1_interface, 1);
 }
 
-static void global_remove(void *data, struct wl_registry *registry, uint32_t name) {
+static void global_remove(void *data, struct wl_registry *registry, uint32_t name)
+{
     (void)data;
     (void)registry;
     (void)name;
@@ -60,13 +61,15 @@ static void global_remove(void *data, struct wl_registry *registry, uint32_t nam
 
 static const struct wl_registry_listener registry_listener = {global, global_remove};
 
-static uint32_t now_ms(void) {
+static uint32_t now_ms(void)
+{
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return (uint32_t)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
 }
 
-static int upload_keymap(void) {
+static int upload_keymap(void)
+{
     struct xkb_context *context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
     struct xkb_rule_names names = {.layout = "us"};
     keymap = context ? xkb_keymap_new_from_names(context, &names, XKB_KEYMAP_COMPILE_NO_FLAGS) : NULL;
@@ -83,13 +86,15 @@ static int upload_keymap(void) {
     return 0;
 }
 
-static uint32_t mod_mask(const char *name) {
+static uint32_t mod_mask(const char *name)
+{
     xkb_mod_index_t index = xkb_keymap_mod_get_index(keymap, name);
     return index == XKB_MOD_INVALID ? 0 : 1u << index;
 }
 
 // The evdev code and shift level that type `sym` on the US keymap.
-static int find_key(xkb_keysym_t sym, uint32_t *code, int *shifted) {
+static int find_key(xkb_keysym_t sym, uint32_t *code, int *shifted)
+{
     for (xkb_keycode_t kc = xkb_keymap_min_keycode(keymap); kc <= xkb_keymap_max_keycode(keymap); kc++) {
         for (int level = 0; level < 2; level++) {
             const xkb_keysym_t *syms;
@@ -106,24 +111,25 @@ static int find_key(xkb_keysym_t sym, uint32_t *code, int *shifted) {
     return -1;
 }
 
-static void key_event(uint32_t code, int pressed) {
+static void key_event(uint32_t code, int pressed)
+{
     zwp_virtual_keyboard_v1_key(keyboard, now_ms(), code,
                                 pressed ? WL_KEYBOARD_KEY_STATE_PRESSED : WL_KEYBOARD_KEY_STATE_RELEASED);
 }
 
-static void set_mods(uint32_t mods) {
+static void set_mods(uint32_t mods)
+{
     zwp_virtual_keyboard_v1_modifiers(keyboard, mods, 0, 0, 0);
 }
 
-struct modifier {
+struct modifier
+{
     const char *name, *mod, *keysym;
 };
 
 static const struct modifier modifiers[] = {
-    {"ctrl", XKB_MOD_NAME_CTRL, "Control_L"},
-    {"alt", XKB_MOD_NAME_ALT, "Alt_L"},
-    {"ralt", XKB_MOD_NAME_ALT, "Alt_R"},
-    {"shift", XKB_MOD_NAME_SHIFT, "Shift_L"},
+    {"ctrl", XKB_MOD_NAME_CTRL, "Control_L"}, {"alt", XKB_MOD_NAME_ALT, "Alt_L"},
+    {"ralt", XKB_MOD_NAME_ALT, "Alt_R"},      {"shift", XKB_MOD_NAME_SHIFT, "Shift_L"},
     {"super", XKB_MOD_NAME_LOGO, "Super_L"},
 };
 
@@ -131,7 +137,8 @@ static const struct modifier modifiers[] = {
 static uint32_t held_mod_codes[4], held_mask;
 static int held_mods;
 
-static const struct modifier *modifier_named(const char *name) {
+static const struct modifier *modifier_named(const char *name)
+{
     for (size_t i = 0; i < sizeof modifiers / sizeof *modifiers; i++)
         if (strcmp(name, modifiers[i].name) == 0)
             return &modifiers[i];
@@ -139,7 +146,8 @@ static const struct modifier *modifier_named(const char *name) {
 }
 
 // Presses the held modifiers, taps the last key, releases in reverse.
-static const char *press_combo(char *combo) {
+static const char *press_combo(char *combo)
+{
     uint32_t held_codes[4], mods = held_mask;
     int held = 0;
     char *last = strrchr(combo, '+');
@@ -178,7 +186,8 @@ static const char *press_combo(char *combo) {
 
 // Lets go of the modifiers held before, then holds `mods` ("none" or
 // e.g. "ctrl+shift") until the next hold.
-static const char *hold_mods(char *mods) {
+static const char *hold_mods(char *mods)
+{
     while (held_mods > 0)
         key_event(held_mod_codes[--held_mods], 0);
     held_mask = 0;
@@ -201,7 +210,8 @@ static const char *hold_mods(char *mods) {
 
 // Presses (`down`) or releases one key, for a key held down: the client
 // sees a press, then repeats it itself, until the release.
-static const char *key_state(const char *name, int down) {
+static const char *key_state(const char *name, int down)
+{
     if (!name || !*name)
         return "usage: keydown|keyup KEY";
     xkb_keysym_t sym = xkb_keysym_from_name(name, XKB_KEYSYM_NO_FLAGS);
@@ -215,7 +225,8 @@ static const char *key_state(const char *name, int down) {
     return NULL;
 }
 
-static const char *type_text(const char *text) {
+static const char *type_text(const char *text)
+{
     uint32_t shift = mod_mask(XKB_MOD_NAME_SHIFT), shift_code;
     int shifted;
     if (find_key(XKB_KEY_Shift_L, &shift_code, &shifted) < 0)
@@ -241,7 +252,8 @@ static const char *type_text(const char *text) {
     return NULL;
 }
 
-static int button_code(const char *name, uint32_t *code) {
+static int button_code(const char *name, uint32_t *code)
+{
     if (!name || strcmp(name, "left") == 0)
         *code = BTN_LEFT;
     else if (strcmp(name, "right") == 0)
@@ -258,7 +270,8 @@ static int button_code(const char *name, uint32_t *code) {
     return 0;
 }
 
-static void button(uint32_t code, int pressed) {
+static void button(uint32_t code, int pressed)
+{
     zwlr_virtual_pointer_v1_button(pointer, now_ms(), code,
                                    pressed ? WL_POINTER_BUTTON_STATE_PRESSED : WL_POINTER_BUTTON_STATE_RELEASED);
     zwlr_virtual_pointer_v1_frame(pointer);
@@ -266,7 +279,8 @@ static void button(uint32_t code, int pressed) {
 
 // A drag along a path at a pointer's report rate: each motion is sent at
 // once (flushed), 1/HZ after the previous one.
-static const char *drag(char *rest) {
+static const char *drag(char *rest)
+{
     unsigned hz, w, h, x, y;
     int used = 0;
     if (!rest || sscanf(rest, "%u %u %u%n", &hz, &w, &h, &used) != 3 || hz == 0 || hz > 2000)
@@ -300,7 +314,8 @@ static const char *drag(char *rest) {
     return error;
 }
 
-static const char *run(char *line) {
+static const char *run(char *line)
+{
     char *rest = NULL, *cmd = strtok_r(line, " ", &rest);
     uint32_t code;
     if (!cmd)
@@ -347,7 +362,8 @@ static const char *run(char *line) {
     return NULL;
 }
 
-int main(void) {
+int main(void)
+{
     struct wl_display *display = wl_display_connect(NULL);
     if (!display) {
         fprintf(stderr, "isla-sandbox-input: cannot connect to $WAYLAND_DISPLAY\n");

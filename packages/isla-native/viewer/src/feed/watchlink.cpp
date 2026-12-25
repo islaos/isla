@@ -50,7 +50,8 @@ bool WatchLink::start(const VideoFile &file, const Options &options, int pipe)
     open.width = quint32(options.box.width());
     open.height = quint32(options.box.height());
     open.device = quint32(options.minor);
-    open.flags = wallproto::kFlagPreroll | (pipe >= 0 ? wallproto::kFlagAudio : 0) | (m_loop ? wallproto::kFlagLoop : 0);
+    open.flags
+        = wallproto::kFlagPreroll | (pipe >= 0 ? wallproto::kFlagAudio : 0) | (m_loop ? wallproto::kFlagLoop : 0);
     open.timeUs = std::clamp<qint64>(options.startUs, 0, wallproto::kMaxTimeUs);
     const int fds[2] = {file.fd(), pipe};
     m_player->send(open, fds, pipe >= 0 ? 2 : 1);

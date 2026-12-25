@@ -25,7 +25,8 @@ QThreadPool *pool()
 
 namespace FileOpen {
 
-void start(QObject *context, const QString &path, const VideoFile::Accept &accept, std::function<void(VideoFile &file)> done)
+void start(QObject *context, const QString &path, const VideoFile::Accept &accept,
+           std::function<void(VideoFile &file)> done)
 {
     QPointer<QObject> guard(context);
     pool()->start([guard, path, accept, done = std::move(done)] {

@@ -229,8 +229,9 @@ void InkCanvas::finish()
 
 void InkCanvas::erase(QPointF at)
 {
-    const auto gone = std::stable_partition(m_strokes.begin(), m_strokes.end(),
-                                            [at](const std::unique_ptr<InkStroke> &s) { return !s->hits(at, eraserReach); });
+    const auto gone
+        = std::stable_partition(m_strokes.begin(), m_strokes.end(),
+                                [at](const std::unique_ptr<InkStroke> &s) { return !s->hits(at, eraserReach); });
     if (gone == m_strokes.end())
         return;
     const bool pixel = std::any_of(gone, m_strokes.end(), isPixel);

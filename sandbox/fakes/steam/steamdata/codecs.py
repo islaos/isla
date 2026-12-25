@@ -16,7 +16,13 @@ def png(width, height, colors, pixels):
     rows = b"".join(b"\0" + pixels[y * width : (y + 1) * width] for y in range(height))
     header = struct.pack(">IIBBBBB", width, height, 8, 3, 0, 0, 0)
     plte = b"".join(bytes(c) for c in colors)
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"PLTE", plte) + chunk(b"IDAT", zlib.compress(rows, 6)) + chunk(b"IEND", b"")
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", header)
+        + chunk(b"PLTE", plte)
+        + chunk(b"IDAT", zlib.compress(rows, 6))
+        + chunk(b"IEND", b"")
+    )
 
 
 def lzw(pixels, min_size):
@@ -97,7 +103,11 @@ def jpeg(width, height, colors, pixels):
     for by in range(0, height, 8):
         for bx in range(0, width, 8):
             r, g, b = colors[pixels[min(height - 1, by + 4) * width + min(width - 1, bx + 4)]]
-            ycc = (0.299 * r + 0.587 * g + 0.114 * b, 128 - 0.168736 * r - 0.331264 * g + 0.5 * b, 128 + 0.5 * r - 0.418688 * g - 0.081312 * b)
+            ycc = (
+                0.299 * r + 0.587 * g + 0.114 * b,
+                128 - 0.168736 * r - 0.331264 * g + 0.5 * b,
+                128 + 0.5 * r - 0.418688 * g - 0.081312 * b,
+            )
             for c, value in enumerate(ycc):
                 level = round(value) - 128
                 diff, pred[c] = level - pred[c], level

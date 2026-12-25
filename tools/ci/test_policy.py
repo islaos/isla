@@ -16,9 +16,9 @@ def data(title="ci(a): b", labels=(), files=(), base=("{}", "{}"), head=("{}", "
 
 
 def judged(**parts):
-    with mock.patch("pull.from_environment", return_value=data(**parts)):
-        with contextlib.redirect_stdout(io.StringIO()) as out:
-            return policy.main(), out.getvalue()
+    answered = mock.patch("pull.from_environment", return_value=data(**parts))
+    with answered, contextlib.redirect_stdout(io.StringIO()) as out:
+        return policy.main(), out.getvalue()
 
 
 class PolicyTest(unittest.TestCase):
@@ -33,8 +33,10 @@ class PolicyTest(unittest.TestCase):
     def test_the_label_lists_what_it_excuses(self):
         code, out = judged(labels=["gate-change"], files=["flake.nix"], base=('{"a": 1}', "{}"))
         self.assertEqual(code, 0)
-        self.assertEqual(out, "excused by gate-change: flake.nix changed\n"
-                              "excused by gate-change: coverage floor a removed\npolicy: ok\n")
+        self.assertEqual(
+            out,
+            "excused by gate-change: flake.nix changed\nexcused by gate-change: coverage floor a removed\npolicy: ok\n",
+        )
 
     def test_only_the_default_branch_is_judged(self):
         code, out = judged(into="other", labels=["gate-change"])

@@ -13,6 +13,13 @@ def rustfmt(repo: Repo) -> Counter:
     return counts
 
 
+def ruff_format(repo: Repo) -> Counter:
+    files = files_for(repo, "ruff-format", "python")
+    argv = ["ruff", "format", "--no-cache", "--check", "--output-format", "concise", *files]
+    out = run_tool(repo, argv) if files else ""
+    return Counter(relative(repo, line.split(":", 1)[0]) for line in out.splitlines() if ": unformatted" in line)
+
+
 def clang_format(repo: Repo) -> Counter:
     """The C++ and shader files that .clang-format would change."""
     files = [path for lang in ("cpp", "glsl") for path in files_for(repo, "clang-format", lang)]

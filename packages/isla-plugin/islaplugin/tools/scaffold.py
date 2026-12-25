@@ -39,9 +39,15 @@ def new(name, parent="."):
     folder.mkdir(parents=True)
     label = name.split(".")[-1].replace("-", " ").capitalize()
     data = {
-        "$schema": SCHEMA, "id": name, "name": label, "version": "0.1.0",
-        "apiVersion": manifest.API_VERSION, "description": "What it does, in one line.",
-        "author": "", "license": "MIT", "permissions": [],
+        "$schema": SCHEMA,
+        "id": name,
+        "name": label,
+        "version": "0.1.0",
+        "apiVersion": manifest.API_VERSION,
+        "description": "What it does, in one line.",
+        "author": "",
+        "license": "MIT",
+        "permissions": [],
         "contributes": {"glances": [{"id": "main", "file": "Glance.qml"}]},
     }
     (folder / "plugin.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

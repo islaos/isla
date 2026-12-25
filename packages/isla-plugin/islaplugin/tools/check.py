@@ -31,6 +31,5 @@ def check(folder):
     for file in sorted([*root.rglob("*.qml"), *root.rglob("*.js")]):
         if file.is_file() and paths.inside(root, file):
             text = file.read_text(encoding="utf-8", errors="replace")
-            found += [f"{file.relative_to(root)}: import {n} is not plugin API"
-                      for n in bad_imports(text)]
+            found += [f"{file.relative_to(root)}: import {n} is not plugin API" for n in bad_imports(text)]
     return found

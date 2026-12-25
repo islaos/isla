@@ -22,9 +22,10 @@ from pathlib import Path
 
 # python -I leaves the script's directory off the path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from isla_tokens import derive, resolve  # noqa: E402
+from isla_tokens import derive, resolve
 
 TEXT_SUFFIXES = {".qss", ".qml", ".desc", ".svg"}
+
 
 def render(src: Path, dest: Path, root: str, tokens: dict) -> None:
     if dest.exists():

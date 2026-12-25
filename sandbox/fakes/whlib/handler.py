@@ -5,10 +5,10 @@ import time
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlsplit
 
-from whlib.full import FullMixin
-from whlib.state import ELSEWHERE, FULL_PATH, KEY, MODES, STATE, THUMB_PATH
 from wallhaven_art import BY_ID, image
 from wallhaven_search import search
+from whlib.full import FullMixin
+from whlib.state import ELSEWHERE, FULL_PATH, KEY, MODES, STATE, THUMB_PATH
 
 
 class Handler(FullMixin, BaseHTTPRequestHandler):
@@ -26,7 +26,9 @@ class Handler(FullMixin, BaseHTTPRequestHandler):
         # The search's query (never a key: that travels in a header) shows
         # which filters the helper sent.
         query = "?" + parts.query if parts.path.endswith("/search") and parts.query else ""
-        print("wallhaven-fake: %s %s%s%s %s" % (getattr(self, "command", "-"), host, parts.path, query, code), flush=True)
+        print(
+            "wallhaven-fake: %s %s%s%s %s" % (getattr(self, "command", "-"), host, parts.path, query, code), flush=True
+        )
 
     def head(self, code, kind, length=None, close=False):
         self.send_response(code)

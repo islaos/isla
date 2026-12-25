@@ -22,8 +22,17 @@ def _resolve(root, contributes, kind):
 
 
 def _missing(name, enabled):
-    return {"id": name, "name": name, "enabled": enabled, "source": "", "dir": "",
-            "permissions": [], "settings": [], "error": "the plugin folder is gone", "warning": ""}
+    return {
+        "id": name,
+        "name": name,
+        "enabled": enabled,
+        "source": "",
+        "dir": "",
+        "permissions": [],
+        "settings": [],
+        "error": "the plugin folder is gone",
+        "warning": "",
+    }
 
 
 def describe(name, place, saved):
@@ -35,9 +44,15 @@ def describe(name, place, saved):
     parts = ok.get("contributes", {})
     entry = {key: str(ok.get(key, "")) for key in ("version", "description", "author", "license")}
     entry.update(
-        id=name, name=ok.get("name", name), source=source, dir=str(path.resolve()),
-        enabled=name in saved["enabled"], since=saved["since"].get(name, 0), permissions=ok.get("permissions", []),
-        helper=ok.get("helper", []), error="; ".join(problems),
+        id=name,
+        name=ok.get("name", name),
+        source=source,
+        dir=str(path.resolve()),
+        enabled=name in saved["enabled"],
+        since=saved["since"].get(name, 0),
+        permissions=ok.get("permissions", []),
+        helper=ok.get("helper", []),
+        error="; ".join(problems),
         warning="the user folder overrides the one from Nix" if shadows else "",
         settings=settings.values(parts.get("settings", []), saved["settings"].get(name, {})),
     )

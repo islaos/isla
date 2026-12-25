@@ -1,5 +1,6 @@
 # The helper guard: runs a plugin's helper between the shell and its limits,
 # so a flood or a runaway never reaches the island's process.
+import contextlib
 import ctypes
 import json
 import os
@@ -19,15 +20,19 @@ def _die_with_parent():
 def _spawn(folder, argv):
     program = os.path.join(folder, argv[0]) if "/" in argv[0] else argv[0]
     return subprocess.Popen(
-        [program, *argv[1:]], cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, start_new_session=True, preexec_fn=_die_with_parent)
+        [program, *argv[1:]],
+        cwd=folder,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+        preexec_fn=_die_with_parent,
+    )
 
 
 def _kill(child):
-    try:
+    with contextlib.suppress(ProcessLookupError):
         os.killpg(child.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
 
 
 def _move(source, child, limiters):

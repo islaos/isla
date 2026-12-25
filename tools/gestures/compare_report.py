@@ -21,8 +21,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "lib"))
-from report_page import CSS, copy_img, row_html  # noqa: E402
-from report_verdict import judge, motion_links, read_tsv  # noqa: E402
+from report_page import CSS, copy_img, row_html
+from report_verdict import judge, motion_links, read_tsv
 
 HERE = pathlib.Path(__file__).resolve().parent
 GROUPS = {
@@ -70,7 +70,7 @@ def build(args):
     summary = "".join(f"<span>{html.escape(k)}: {v}</span>" for k, v in sorted(counts.items()))
     page = (
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>Isla gestures: mock vs sandbox</title>'
-        f"<style>{CSS}</style><h1>Isla gestures: mock vs sandbox</h1><p class=\"sum\">{summary}</p>"
+        f'<style>{CSS}</style><h1>Isla gestures: mock vs sandbox</h1><p class="sum">{summary}</p>'
         + "".join(parts)
         + "</html>"
     )

@@ -16,7 +16,19 @@ import dbus.service
 from gi.repository import GLib
 
 ITEM = "org.kde.StatusNotifierItem"
-ICONS = ["folder", "user-home", "network-wired", "audio-volume-high", "battery", "weather-clear", "mail-unread", "printer", "camera-web", "input-keyboard", "bluetooth"]
+ICONS = [
+    "folder",
+    "user-home",
+    "network-wired",
+    "audio-volume-high",
+    "battery",
+    "weather-clear",
+    "mail-unread",
+    "printer",
+    "camera-web",
+    "input-keyboard",
+    "bluetooth",
+]
 
 
 class Item(dbus.service.Object):

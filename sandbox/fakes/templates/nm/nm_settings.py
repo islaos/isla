@@ -19,7 +19,12 @@ REASON_USER_DISCONNECTED = 2
 
 def wifi_settings(ssid, psk):
     settings = {
-        "connection": {"id": ssid, "uuid": str(uuid.uuid4()), "type": "802-11-wireless", "timestamp": dbus.UInt64(1374828522)},
+        "connection": {
+            "id": ssid,
+            "uuid": str(uuid.uuid4()),
+            "type": "802-11-wireless",
+            "timestamp": dbus.UInt64(1374828522),
+        },
         "802-11-wireless": {"ssid": dbus.ByteArray(ssid.encode()), "mode": "infrastructure"},
         "ipv4": {"method": "auto"},
         "ipv6": {"method": "auto"},
@@ -58,7 +63,9 @@ def save(manager, settings):
     """A saved profile on the bus, listed in Settings and on its device's AvailableConnections."""
     path = path_for(settings)
     if path in dbusmock.get_objects():
-        raise dbus.exceptions.DBusException(f"a connection for {settings['connection']['id']} exists", name=nm.SETTINGS_IFACE + ".AlreadyExists")
+        raise dbus.exceptions.DBusException(
+            f"a connection for {settings['connection']['id']} exists", name=nm.SETTINGS_IFACE + ".AlreadyExists"
+        )
     settings["connection"].setdefault("uuid", str(uuid.uuid4()))
     manager.AddObject(path, nm.CSETTINGS_IFACE, {"Unsaved": False, "Flags": dbus.UInt32(0), "Filename": ""}, [])
     conn = dbusmock.get_object(path)
@@ -71,9 +78,17 @@ def save(manager, settings):
     conn.AddMethod(nm.CSETTINGS_IFACE, "ClearSecrets", "", "", clear_secrets)
     manager.object_manager_emit_added(path)
     dev = dbusmock.get_object(device_for(manager, settings))
-    dev.Set(nm.DEVICE_IFACE, "AvailableConnections", dbus.Array([*dev.Get(nm.DEVICE_IFACE, "AvailableConnections"), dbus.ObjectPath(path)], signature="o"))
+    dev.Set(
+        nm.DEVICE_IFACE,
+        "AvailableConnections",
+        dbus.Array([*dev.Get(nm.DEVICE_IFACE, "AvailableConnections"), dbus.ObjectPath(path)], signature="o"),
+    )
     store = dbusmock.get_object(nm.SETTINGS_OBJ)
-    store.Set(nm.SETTINGS_IFACE, "Connections", dbus.Array([*store.Get(nm.SETTINGS_IFACE, "Connections"), dbus.ObjectPath(path)], signature="o"))
+    store.Set(
+        nm.SETTINGS_IFACE,
+        "Connections",
+        dbus.Array([*store.Get(nm.SETTINGS_IFACE, "Connections"), dbus.ObjectPath(path)], signature="o"),
+    )
     store.EmitSignal(nm.SETTINGS_IFACE, "NewConnection", "o", [dbus.ObjectPath(path)])
     return path
 
@@ -103,7 +118,9 @@ def get_settings(conn):
     """The profile without its secrets, as NetworkManager answers everyone."""
     out = {}
     for name, setting in conn.settings.items():
-        out[name] = dbus.Dictionary({k: v for k, v in setting.items() if not (name == SECURITY and k == "psk")}, signature="sv")
+        out[name] = dbus.Dictionary(
+            {k: v for k, v in setting.items() if not (name == SECURITY and k == "psk")}, signature="sv"
+        )
     return out
 
 
@@ -136,10 +153,18 @@ def delete(conn):
         if active != "/" and str(dbusmock.get_object(active).Get(nm.ACTIVE_CONNECTION_IFACE, "Connection")) == path:
             end_active(manager, dev_path, REASON_USER_DISCONNECTED)
             set_device(dev_path, nm.DeviceState.DISCONNECTED, REASON_CONNECTION_REMOVED)
-        dev.Set(nm.DEVICE_IFACE, "AvailableConnections", dbus.Array([p for p in dev.Get(nm.DEVICE_IFACE, "AvailableConnections") if str(p) != path], signature="o"))
+        dev.Set(
+            nm.DEVICE_IFACE,
+            "AvailableConnections",
+            dbus.Array([p for p in dev.Get(nm.DEVICE_IFACE, "AvailableConnections") if str(p) != path], signature="o"),
+        )
     refresh_global(manager)
     store = dbusmock.get_object(nm.SETTINGS_OBJ)
-    store.Set(nm.SETTINGS_IFACE, "Connections", dbus.Array([p for p in store.Get(nm.SETTINGS_IFACE, "Connections") if str(p) != path], signature="o"))
+    store.Set(
+        nm.SETTINGS_IFACE,
+        "Connections",
+        dbus.Array([p for p in store.Get(nm.SETTINGS_IFACE, "Connections") if str(p) != path], signature="o"),
+    )
     store.EmitSignal(nm.SETTINGS_IFACE, "ConnectionRemoved", "o", [dbus.ObjectPath(path)])
     conn.EmitSignal(nm.CSETTINGS_IFACE, "Removed", "", [])
     manager.object_manager_emit_removed(path)

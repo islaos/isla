@@ -24,12 +24,20 @@ import os
 import sys
 
 import dbus
-
 from fakectl.network import bt, wifi, wired
 from fakectl.polkit import gamemode, polkit, wait
 from fakectl.power import power, session
 
-AREAS = {"wifi": wifi, "wired": wired, "bt": bt, "power": power, "session": session, "polkit": polkit, "gamemode": gamemode, "wait": wait}
+AREAS = {
+    "wifi": wifi,
+    "wired": wired,
+    "bt": bt,
+    "power": power,
+    "session": session,
+    "polkit": polkit,
+    "gamemode": gamemode,
+    "wait": wait,
+}
 
 
 def parser():

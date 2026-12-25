@@ -20,6 +20,7 @@ There are two nixpkgs pins. `nixpkgs-isla` is Isla's own Qt: `quickshell-webengi
 - `apps.nix`: Isla's `nix run` apps for one system: sandbox, quality, i18n-update, ui-check, storybook-check.
 - `checks.nix`: Isla's quick checks for one system: the pre-commit hook and the tests of scripts, tools and shell data.
 - `coverage.nix`: Line coverage of every suite, one lcov file per component: building `coverage-data` runs the tests, checks.coverage compares it with tools/coverage/floors.json.
+- `formatter.nix`: `nix fmt`: one command for every language that has a formatter; the quality gate checks the same ones.
 - `native-checks.nix`: Isla's heavier checks for one system: the native QML modules' tests and the crates' sandboxed runs.
 - `packages.nix`: Isla's packages for one system: apps' runtimes, the Qt scope, islaOS images and the quality gates.
 - `ui-env.nix`: The UI checks' environment in CI: Quickshell on the stock QtWebEngine (from the public binary cache, never the patched one) and what the quickshell service gets on a desktop.

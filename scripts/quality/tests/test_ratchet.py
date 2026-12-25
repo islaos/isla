@@ -39,11 +39,15 @@ class ImprovementTests(unittest.TestCase):
 
 class AdoptTests(unittest.TestCase):
     def test_only_the_adopted_files_enter(self):
-        current = {"file-size": {"a.qml": 300, "c.cpp": 150, "d.qml": 130}, "complexity": {"c.cpp:A::f": 20}, "params": {}}
-        self.assertEqual(ratchet.adopt(current, BASE, {"c.cpp"}), {
-            "file-size": {"a.qml": 300, "b.qml": 200, "c.cpp": 150},
+        current = {
+            "file-size": {"a.qml": 300, "c.cpp": 150, "d.qml": 130},
             "complexity": {"c.cpp:A::f": 20},
-        })
+            "params": {},
+        }
+        self.assertEqual(
+            ratchet.adopt(current, BASE, {"c.cpp"}),
+            {"file-size": {"a.qml": 300, "b.qml": 200, "c.cpp": 150}, "complexity": {"c.cpp:A::f": 20}},
+        )
 
     def test_a_language_is_adopted_once(self):
         with self.assertRaises(ValueError):
@@ -52,13 +56,21 @@ class AdoptTests(unittest.TestCase):
 
 class ParseTests(unittest.TestCase):
     def test_bad_baselines_are_refused(self):
-        bad = ['{"r": {"k": NaN}}', '{"r": {"k": Infinity}}', '{"r": {"k": 1.5}}', '{"r": {"k": -1}}',
-               '{"r": {"k": true}}', '{"r": {"k": "1"}}', '{"r": 1}', "[]", "{"]
+        bad = [
+            '{"r": {"k": NaN}}',
+            '{"r": {"k": Infinity}}',
+            '{"r": {"k": 1.5}}',
+            '{"r": {"k": -1}}',
+            '{"r": {"k": true}}',
+            '{"r": {"k": "1"}}',
+            '{"r": 1}',
+            "[]",
+            "{",
+        ]
         for text in bad:
             with self.assertRaises(ValueError, msg=text):
                 ratchet.parse(text)
         self.assertEqual(ratchet.parse('{"r": {"k": 0}}'), {"r": {"k": 0}})
-
 
     def test_a_repeated_key_is_refused(self):
         for text in ('{"r": {}, "r": {}}', '{"r": {"k": 1, "k": 9}}'):

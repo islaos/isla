@@ -20,17 +20,10 @@ from dbusmock.templates.bluez5 import *  # noqa: F403 (the stock Mock methods an
 
 # The helpers sit in bt/, next to this file, which dbusmock loads by path.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bt"))
-import bt_adapter  # noqa: E402
-import bt_pairing  # noqa: E402
-from bt_agents import IslaAgents, install, register_agent, request_default_agent, unregister_agent  # noqa: E402,F401
-from bt_devices import (  # noqa: E402,F401
-    IslaAddDevice,
-    IslaAsk,
-    IslaCancel,
-    IslaRemoveDevice,
-    IslaState,
-    IslaType,
-)
+import bt_adapter
+import bt_pairing
+from bt_agents import IslaAgents, install, register_agent, request_default_agent, unregister_agent  # noqa: F401
+from bt_devices import IslaAddDevice, IslaAsk, IslaCancel, IslaRemoveDevice, IslaState, IslaType  # noqa: F401
 
 ADAPTER = bt_pairing.ADAPTER
 
@@ -50,7 +43,9 @@ def load(mock, parameters):
     manager = mockobject.objects["/org/bluez"]
     manager.agent_owners = {}
     manager.default_requests = []
-    method = dbus.service.method(bluez5.AGENT_MANAGER_IFACE, in_signature="os", out_signature="", sender_keyword="sender")
+    method = dbus.service.method(
+        bluez5.AGENT_MANAGER_IFACE, in_signature="os", out_signature="", sender_keyword="sender"
+    )
     install(manager, bluez5.AGENT_MANAGER_IFACE, "RegisterAgent", method(register_agent))
     method = dbus.service.method(bluez5.AGENT_MANAGER_IFACE, in_signature="o", out_signature="")
     install(manager, bluez5.AGENT_MANAGER_IFACE, "UnregisterAgent", method(unregister_agent))

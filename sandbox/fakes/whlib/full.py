@@ -2,8 +2,8 @@
 
 import time
 
-from whlib.state import HTML, HUGE, STATE
 from wallhaven_art import image
+from whlib.state import HTML, HUGE, STATE
 
 
 class FullMixin:

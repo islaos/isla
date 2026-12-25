@@ -31,9 +31,7 @@ def counted(repo: Repo, path: str) -> bool:
 def loose_files(repo: Repo) -> dict[str, int]:
     counts = Counter(posixpath.dirname(p) or "." for p in repo.files if counted(repo, p))
     limit = repo.limits["loose_files"]
-    return {
-        d: n for d, n in counts.items() if n > limit and not repo.exempt("loose-files", d)
-    }
+    return {d: n for d, n in counts.items() if n > limit and not repo.exempt("loose-files", d)}
 
 
 def subdirs(repo: Repo) -> dict[str, int]:
@@ -42,15 +40,9 @@ def subdirs(repo: Repo) -> dict[str, int]:
     if not limit:
         return {}
     children = Counter(
-        posixpath.dirname(d) or "."
-        for d in directories(repo) - {"."}
-        if not posixpath.basename(d).startswith(".")
+        posixpath.dirname(d) or "." for d in directories(repo) - {"."} if not posixpath.basename(d).startswith(".")
     )
-    return {
-        d: n
-        for d, n in children.items()
-        if n > limit and not hidden(d) and not repo.exempt("subdirs", d)
-    }
+    return {d: n for d, n in children.items() if n > limit and not hidden(d) and not repo.exempt("subdirs", d)}
 
 
 def hidden(directory: str) -> bool:

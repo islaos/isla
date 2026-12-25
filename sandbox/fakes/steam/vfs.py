@@ -1,5 +1,6 @@
 # The fake Steam library's files: paths, the atomic writer, libraryfolders.vdf, the clips and the clips' copy.
 
+import contextlib
 import os
 import stat
 import subprocess
@@ -25,11 +26,27 @@ def paths(root):
 
 def vdf(p, we):
     """libraryfolders.vdf as Steam writes it, tabs and all."""
-    libraries = [(p["steam"], {"730": "0"}), (p["we"], {WE: "1048576000", "730": "73413231927"} if we else {"730": "73413231927"}), (p["drive"], {"228980": "157818239"})]
+    libraries = [
+        (p["steam"], {"730": "0"}),
+        (p["we"], {WE: "1048576000", "730": "73413231927"} if we else {"730": "73413231927"}),
+        (p["drive"], {"228980": "157818239"}),
+    ]
     out = ['"libraryfolders"', "{"]
     for k, (path, apps) in enumerate(libraries):
-        out += ['\t"%d"' % k, "\t{", '\t\t"path"\t\t"%s"' % path, '\t\t"label"\t\t""', '\t\t"contentid"\t\t"%d"' % (4954646577105591788 + k)]
-        out += ['\t\t"totalsize"\t\t"0"', '\t\t"update_clean_bytes_tally"\t\t"0"', '\t\t"time_last_update_verified"\t\t"1791948723"', '\t\t"apps"', "\t\t{"]
+        out += [
+            '\t"%d"' % k,
+            "\t{",
+            '\t\t"path"\t\t"%s"' % path,
+            '\t\t"label"\t\t""',
+            '\t\t"contentid"\t\t"%d"' % (4954646577105591788 + k),
+        ]
+        out += [
+            '\t\t"totalsize"\t\t"0"',
+            '\t\t"update_clean_bytes_tally"\t\t"0"',
+            '\t\t"time_last_update_verified"\t\t"1791948723"',
+            '\t\t"apps"',
+            "\t\t{",
+        ]
         out += ['\t\t\t"%s"\t\t"%s"' % app for app in apps.items()] + ["\t\t}", "\t}"]
     write(p["vdf"], ("\n".join(out + ["}"]) + "\n").encode())
 
@@ -39,10 +56,8 @@ def write(path, data):
     goes first, then O_EXCL|O_NOFOLLOW makes sure the file written is new."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
-    try:
+    with contextlib.suppress(FileNotFoundError):
         os.unlink(tmp)
-    except FileNotFoundError:
-        pass
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o644)
     with os.fdopen(fd, "wb") as f:
         f.write(data)
@@ -54,8 +69,15 @@ def clips(p, ffmpeg):
     os.makedirs(p["clips"], exist_ok=True)
     src = ["-f", "lavfi", "-i", "testsrc2=s=320x180:r=24:d=2"]
     jobs = [
-        ("clip.mp4", src + ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]),
-        ("clip.webm", src + ["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "300k", "-pix_fmt", "yuv420p"]),
+        (
+            "clip.mp4",
+            src + ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-movflags", "+faststart"],
+        ),
+        (
+            "clip.webm",
+            src
+            + ["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "300k", "-pix_fmt", "yuv420p"],
+        ),
         ("clip.mkv", ["-i", os.path.join(p["clips"], "clip.mp4"), "-c", "copy"]),
     ]
     for name, args in jobs:

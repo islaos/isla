@@ -28,13 +28,19 @@ def add_ip4(mock, n, address, gateway):
         path,
         IP4_IFACE,
         {
-            "Addresses": dbus.Array([dbus.Array([packed(address), dbus.UInt32(24), packed(gateway)], signature="u")], signature="au"),
-            "AddressData": dbus.Array([dbus.Dictionary({"address": address, "prefix": dbus.UInt32(24)}, signature="sv")], signature="a{sv}"),
+            "Addresses": dbus.Array(
+                [dbus.Array([packed(address), dbus.UInt32(24), packed(gateway)], signature="u")], signature="au"
+            ),
+            "AddressData": dbus.Array(
+                [dbus.Dictionary({"address": address, "prefix": dbus.UInt32(24)}, signature="sv")], signature="a{sv}"
+            ),
             "Gateway": gateway,
             "Routes": dbus.Array([], signature="au"),
             "RouteData": dbus.Array([], signature="a{sv}"),
             "Nameservers": dbus.Array([packed(d) for d in DNS], signature="u"),
-            "NameserverData": dbus.Array([dbus.Dictionary({"address": d}, signature="sv") for d in DNS], signature="a{sv}"),
+            "NameserverData": dbus.Array(
+                [dbus.Dictionary({"address": d}, signature="sv") for d in DNS], signature="a{sv}"
+            ),
             "Domains": dbus.Array([], signature="s"),
             "Searches": dbus.Array([], signature="s"),
             "DnsOptions": dbus.Array([], signature="s"),
@@ -56,7 +62,14 @@ def add_wired(mock, manager):
     """enp6s0, plugged at 1 Gb/s with "Wired connection 1" saved and activated."""
     mock.AddEthernetDevice("enp6s0", "enp6s0", nm.DeviceState.DISCONNECTED)
     dev = dbusmock.get_object(WIRED)
-    dev.AddProperties(nm.DEVICE_IFACE, {"HwAddress": dbus.String("02:00:00:D2:3D:43"), "Autoconnect": dbus.Boolean(True), "InterfaceFlags": dbus.UInt32(FLAGS_CARRIER)})
+    dev.AddProperties(
+        nm.DEVICE_IFACE,
+        {
+            "HwAddress": dbus.String("02:00:00:D2:3D:43"),
+            "Autoconnect": dbus.Boolean(True),
+            "InterfaceFlags": dbus.UInt32(FLAGS_CARRIER),
+        },
+    )
     add_ip_props(dev, add_ip4(mock, 2, "192.168.15.20", "192.168.15.1"))
     update(dev, WIRED_IFACE, {"Carrier": dbus.Boolean(True), "Speed": dbus.UInt32(1000)})
     dev.AddMethod(nm.DEVICE_IFACE, "Disconnect", "", "", disconnect)

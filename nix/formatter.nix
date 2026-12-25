@@ -1,0 +1,40 @@
+# `nix fmt`: one command for every language that has a formatter; the quality gate checks the same ones.
+pkgs:
+pkgs.nixfmt-tree.override {
+  runtimeInputs = [
+    pkgs.clang-tools
+    pkgs.ruff
+  ];
+  settings.formatter = {
+    clang-format = {
+      command = "clang-format";
+      options = [ "-i" ];
+      includes = [
+        "*.c"
+        "*.cpp"
+        "*.frag"
+        "*.h"
+      ];
+    };
+    ruff-imports = {
+      command = "ruff";
+      options = [
+        "check"
+        "--no-cache"
+        "--fix"
+        "--select=I"
+      ];
+      includes = [ "*.py" ];
+      priority = 1;
+    };
+    ruff-format = {
+      command = "ruff";
+      options = [
+        "format"
+        "--no-cache"
+      ];
+      includes = [ "*.py" ];
+      priority = 2;
+    };
+  };
+}

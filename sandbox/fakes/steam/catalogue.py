@@ -59,7 +59,9 @@ def matching(params, filtered):
     apps = {params.get(k, [""])[0] for k in ("appid", "creator_appid")} - {""}
     if not apps <= {str(APPID)}:
         return [], words
-    return [(n, d, sent) for n, (d, sent) in enumerate(CATALOGUE, 1) if wanted(d, required, excluded, match_all, words)], words
+    return [
+        (n, d, sent) for n, (d, sent) in enumerate(CATALOGUE, 1) if wanted(d, required, excluded, match_all, words)
+    ], words
 
 
 def query(params, filtered=True):

@@ -10,8 +10,34 @@ GENRES = [
     "Vehicle", "Relaxing", "Music", "Animal", "Space", "Technology", "Retro", "Cartoon", "Medieval",
 ]  # fmt: skip
 RESOLUTIONS = ["1920 x 1080", "2560 x 1440", "3840 x 2160", "Ultrawide 2560 x 1080", "Dual 3840 x 1080"]
-ADJECTIVES = ["Rainy", "Neon", "Quiet", "Endless", "Golden", "Frozen", "Drifting", "Crimson", "Lofi", "Starlit", "Misty", "Electric"]
-NOUNS = ["window", "city drive", "forest", "ocean waves", "train ride", "koi pond", "galaxy", "campfire", "rooftop", "lighthouse", "aurora", "waterfall"]
+ADJECTIVES = [
+    "Rainy",
+    "Neon",
+    "Quiet",
+    "Endless",
+    "Golden",
+    "Frozen",
+    "Drifting",
+    "Crimson",
+    "Lofi",
+    "Starlit",
+    "Misty",
+    "Electric",
+]
+NOUNS = [
+    "window",
+    "city drive",
+    "forest",
+    "ocean waves",
+    "train ride",
+    "koi pond",
+    "galaxy",
+    "campfire",
+    "rooftop",
+    "lighthouse",
+    "aurora",
+    "waterfall",
+]
 EXTRAS = ["", " (loop)", " 4K", " at night", " - 60 FPS", " in the rain", " with music visualizer"]
 FORMATS = ["jpg", "png", "gif"]
 IMAGES_HOST = "http://images.steamusercontent.com"
@@ -103,4 +129,6 @@ def harm(n, d):
 
 # (what the search matches, what it sends): a result 9 item still matches.
 CATALOGUE = [(item(n), harm(n, item(n))) for n in range(1, COUNT + 1)]
-PREVIEWS = {re.sub(r"^https?://[^/]+", "", d["preview_url"]): (n, FORMATS[n % 3]) for n, (d, _) in enumerate(CATALOGUE, 1)}
+PREVIEWS = {
+    re.sub(r"^https?://[^/]+", "", d["preview_url"]): (n, FORMATS[n % 3]) for n, (d, _) in enumerate(CATALOGUE, 1)
+}

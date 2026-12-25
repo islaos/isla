@@ -15,7 +15,9 @@ SWITCHES = ("signedOut", "offline", "uploadLimit", "denied")
 
 
 def home() -> pathlib.Path:
-    d = os.environ.get("ISLA_FAKE_DRIVE") or os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "isla-fake-drive")
+    d = os.environ.get("ISLA_FAKE_DRIVE") or os.path.join(
+        os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "isla-fake-drive"
+    )
     return pathlib.Path(d)
 
 

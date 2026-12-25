@@ -9,7 +9,7 @@ FILES_URL = "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28i
 ABOUT_URL = "https://www.googleapis.com/drive/v3/about?alt=json&fields=storageQuota&prettyPrint=false"
 UPLOAD_URL = "https://www.googleapis.com/upload/drive/v3/files?alt=json&uploadType=resumable"
 UPLOAD_LIMIT = "googleapi: Error 403: User rate limit exceeded., userRateLimitExceeded"
-DENIED = "failed to get token: oauth2: \"access_denied\" \"The user denied access\""
+DENIED = 'failed to get token: oauth2: "access_denied" "The user denied access"'
 LEVELS = {"debug": 0, "info": 1, "notice": 2, "error": 3, "critical": 4}
 
 

@@ -16,6 +16,7 @@ and gdrive-trabalho. Each call is appended to calls.log there. Switches (REMOTE 
   ctl plant REMOTE:PATH N   N files there, as if put in Drive from elsewhere (a Mirror's dry run then removes them)
   ctl status            the switches; ctl reset   delete the state and seed it again
 """
+
 import os
 import pathlib
 import shlex
@@ -44,11 +45,41 @@ VERSION = """rclone v1.68.2
 
 # Flags that take a value as the next word; any other flag is a switch.
 VALUE_FLAGS = {
-    "--stats", "--stats-log-level", "--backup-dir", "--max-delete", "--config", "--transfers", "--checkers",
-    "--log-level", "--log-file", "--files-from", "--include", "--exclude", "--filter", "--max-depth",
-    "--drive-chunk-size", "--bwlimit", "--retries", "--low-level-retries", "--contimeout", "--timeout",
-    "--suffix", "--user-agent", "--tpslimit", "--max-age", "--min-age", "--max-size", "--min-size", "--order-by",
-    "--addr", "--baseurl", "--vfs-cache-mode", "--count", "--offset", "--max-transfer", "--cutoff-mode",
+    "--stats",
+    "--stats-log-level",
+    "--backup-dir",
+    "--max-delete",
+    "--config",
+    "--transfers",
+    "--checkers",
+    "--log-level",
+    "--log-file",
+    "--files-from",
+    "--include",
+    "--exclude",
+    "--filter",
+    "--max-depth",
+    "--drive-chunk-size",
+    "--bwlimit",
+    "--retries",
+    "--low-level-retries",
+    "--contimeout",
+    "--timeout",
+    "--suffix",
+    "--user-agent",
+    "--tpslimit",
+    "--max-age",
+    "--min-age",
+    "--max-size",
+    "--min-size",
+    "--order-by",
+    "--addr",
+    "--baseurl",
+    "--vfs-cache-mode",
+    "--count",
+    "--offset",
+    "--max-transfer",
+    "--cutoff-mode",
 }
 
 
@@ -129,7 +160,10 @@ def main(argv: list) -> None:
     if cmd in ("copy", "copyto", "sync"):
         return run.transfer(log, cmd, words[1:], flags)
     if cmd not in COMMANDS:
-        log.fatal("execute", f'unknown command "{cmd}" for "rclone" (the fake knows {", ".join([*COMMANDS, "copy", "copyto", "sync"])})')
+        log.fatal(
+            "execute",
+            f'unknown command "{cmd}" for "rclone" (the fake knows {", ".join([*COMMANDS, "copy", "copyto", "sync"])})',
+        )
     COMMANDS[cmd](log, words[1:], flags)
 
 

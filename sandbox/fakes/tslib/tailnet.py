@@ -1,4 +1,5 @@
 # The fake tailnet for tailscaled.py: this desktop, its peers and its backend state, as the LocalAPI shows them.
+import contextlib
 import json
 import os
 import socket
@@ -42,16 +43,27 @@ class Tailnet:
             "Version": "1.102.5-fake",
             "BackendState": self.backend,
             "TailscaleIPs": ["100.101.102.103"],
-            "Self": {"ID": "n1FAKECNTRL", "HostName": "desktop", "DNSName": "desktop.example.ts.net.",
-                     "OS": "linux", "TailscaleIPs": ["100.101.102.103"], "Online": running},
+            "Self": {
+                "ID": "n1FAKECNTRL",
+                "HostName": "desktop",
+                "DNSName": "desktop.example.ts.net.",
+                "OS": "linux",
+                "TailscaleIPs": ["100.101.102.103"],
+                "Online": running,
+            },
             "CurrentTailnet": {"Name": "example.ts.net", "MagicDNSSuffix": "example.ts.net", "MagicDNSEnabled": True},
             "Peer": {"nodekey:%d" % i: dict(p, Online=p["Online"] and running) for i, p in enumerate(self.peers)},
         }
 
     def prefs(self):
         exit_id = next((p["ID"] for p in self.peers if p["ExitNode"]), "")
-        return {"WantRunning": self.backend == "Running", "ExitNodeID": exit_id, "ExitNodeIP": "",
-                "OperatorUser": os.environ.get("USER", "") if self.operator else "", "LoggedOut": False}
+        return {
+            "WantRunning": self.backend == "Running",
+            "ExitNodeID": exit_id,
+            "ExitNodeIP": "",
+            "OperatorUser": os.environ.get("USER", "") if self.operator else "",
+            "LoggedOut": False,
+        }
 
     def edit(self, masked):
         if masked.get("WantRunningSet"):
@@ -87,10 +99,8 @@ class Tailnet:
 
     def end_watches(self):
         for w in self.watchers:
-            try:
+            with contextlib.suppress(OSError):
                 w.connection.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass
         self.watchers = []
 
 

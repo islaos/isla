@@ -23,41 +23,60 @@ import os
 
 # appid, name, installdir, {path under it: bytes, or ("elf", size)}
 GAMES = [
-    ("949230", "Cities: Skylines II", "Cities Skylines II", {
-        "Cities2.exe": 700000,
-        "Cities2_Data/Managed/readme.txt": 10,
-        "UnityCrashHandler64.exe": 90000,
-        "_CommonRedist/vcredist/2022/VC_redist.x64.exe": 250000,
-    }),
-    ("1086940", "Baldur's Gate 3", "Baldurs Gate 3", {
-        "bin/bg3.exe": 900000,
-        "bin/bg3_dx11.exe": 880000,
-        "Launcher/LariLauncher.exe": 300000,
-        "bin/unins000.exe": 1000,
-    }),
-    ("427520", "Factorio", "Factorio", {
-        "bin/x64/factorio": ("elf", 400000),
-        "bin/x64/libsteam_api.so": ("elf", 300000),
-        "data/changelog.txt": 10,
-    }),
-    ("1145360", "Hades", "Hades", {
-        "x64/Hades.exe": 600000,
-        "x64Vk/Hades.exe": 600000,
-    }),
+    (
+        "949230",
+        "Cities: Skylines II",
+        "Cities Skylines II",
+        {
+            "Cities2.exe": 700000,
+            "Cities2_Data/Managed/readme.txt": 10,
+            "UnityCrashHandler64.exe": 90000,
+            "_CommonRedist/vcredist/2022/VC_redist.x64.exe": 250000,
+        },
+    ),
+    (
+        "1086940",
+        "Baldur's Gate 3",
+        "Baldurs Gate 3",
+        {
+            "bin/bg3.exe": 900000,
+            "bin/bg3_dx11.exe": 880000,
+            "Launcher/LariLauncher.exe": 300000,
+            "bin/unins000.exe": 1000,
+        },
+    ),
+    (
+        "427520",
+        "Factorio",
+        "Factorio",
+        {"bin/x64/factorio": ("elf", 400000), "bin/x64/libsteam_api.so": ("elf", 300000), "data/changelog.txt": 10},
+    ),
+    ("1145360", "Hades", "Hades", {"x64/Hades.exe": 600000, "x64Vk/Hades.exe": 600000}),
     ("2805730", "Proton 9.0", "Proton 9.0", {"proton": 100}),
     ("1628350", "Steam Linux Runtime 3.0 (sniper)", "SteamLinuxRuntime_sniper", {"run": 100}),
 ]
 
 RUNNING = {
     "default": [
-        {"appid": "949230", "name": "Cities: Skylines II", "exe": "Cities2", "wine": True, "pid": 4242,
-         "mangohud": True},
-        {"appid": "1086940", "name": "Baldur's Gate 3", "exe": "bg3", "wine": True, "pid": 4343,
-         "mangohud": False},
+        {
+            "appid": "949230",
+            "name": "Cities: Skylines II",
+            "exe": "Cities2",
+            "wine": True,
+            "pid": 4242,
+            "mangohud": True,
+        },
+        {"appid": "1086940", "name": "Baldur's Gate 3", "exe": "bg3", "wine": True, "pid": 4343, "mangohud": False},
     ],
     "one": [
-        {"appid": "949230", "name": "Cities: Skylines II", "exe": "Cities2", "wine": True, "pid": 4242,
-         "mangohud": True},
+        {
+            "appid": "949230",
+            "name": "Cities: Skylines II",
+            "exe": "Cities2",
+            "wine": True,
+            "pid": 4242,
+            "mangohud": True,
+        }
     ],
     "none": [],
 }
@@ -65,8 +84,14 @@ RUNNING = {
 
 def manifest(appid, name, installdir):
     """An appmanifest as Steam writes it, tabs and all (the fields read)."""
-    rows = [("appid", appid), ("universe", "1"), ("name", name), ("StateFlags", "4"),
-            ("installdir", installdir), ("SizeOnDisk", "1048576")]
+    rows = [
+        ("appid", appid),
+        ("universe", "1"),
+        ("name", name),
+        ("StateFlags", "4"),
+        ("installdir", installdir),
+        ("SizeOnDisk", "1048576"),
+    ]
     body = "".join('\t"%s"\t\t"%s"\n' % row for row in rows)
     return ('"AppState"\n{\n%s}\n' % body).encode()
 

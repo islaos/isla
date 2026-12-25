@@ -72,7 +72,10 @@ def items(p, count):
     for k in range(count):
         iid = str(SYNTHETIC + k)
         os.mkdir(os.path.join(p["content"], iid))
-        write(os.path.join(p["content"], iid, "project.json"), encode(project(iid, "Synthetic %d" % k, "clip.mp4", tags=["Abstract"])))
+        write(
+            os.path.join(p["content"], iid, "project.json"),
+            encode(project(iid, "Synthetic %d" % k, "clip.mp4", tags=["Abstract"])),
+        )
         place(p, os.path.join(p["content"], iid), "clip.mp4", "mp4")
 
 
@@ -84,7 +87,13 @@ def add(p):
     os.makedirs(p["downloads"], exist_ok=True)
     taken = {e.name for e in os.scandir(p["content"])}
     iid = next(str(ADDED + k) for k in range(1, 100000) if str(ADDED + k) not in taken)
-    make(p, p["downloads"], iid, project(iid, "New download %s" % iid[-3:], "clip.mp4", tags=["Nature"]), {"clip.mp4": "mp4"})
+    make(
+        p,
+        p["downloads"],
+        iid,
+        project(iid, "New download %s" % iid[-3:], "clip.mp4", tags=["Nature"]),
+        {"clip.mp4": "mp4"},
+    )
     os.rename(os.path.join(p["downloads"], iid), os.path.join(p["content"], iid))
     return iid
 

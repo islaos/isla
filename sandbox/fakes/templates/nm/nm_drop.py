@@ -24,5 +24,7 @@ def deactivate(manager, active_path):
     """Manager.DeactivateConnection: as Disconnect on the device that runs it."""
     dev_path = device_of_active(manager, active_path)
     if dev_path is None:
-        raise dbus.exceptions.DBusException(f"{active_path} is not active", name=nm.MANAGER_IFACE + ".ConnectionNotActive")
+        raise dbus.exceptions.DBusException(
+            f"{active_path} is not active", name=nm.MANAGER_IFACE + ".ConnectionNotActive"
+        )
     drop(manager, dev_path, REASON_USER_REQUESTED)

@@ -30,7 +30,9 @@ def row_html(scene, status, reasons, names, motions):
 
     sid, crop = scene["id"], scene["crop"]
     where = f"crop {crop[2]}x{crop[3]} at {crop[0]},{crop[1]}" if crop else "whole monitor"
-    links = "".join(f'<div>motion <a href="{svg}">{html.escape(m)}</a>: {html.escape(t)}</div>' for m, svg, t in motions)
+    links = "".join(
+        f'<div>motion <a href="{svg}">{html.escape(m)}</a>: {html.escape(t)}</div>' for m, svg, t in motions
+    )
     return (
         f'<div class="row" id="{sid}"><div class="head"><span class="id">{sid}</span>'
         f'<span class="title">{html.escape(scene["title"])} · at {scene["at"][11:]}</span>'

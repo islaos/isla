@@ -8,8 +8,8 @@
 # false); and it keeps an empty Alias, which bluetoothd turns back into the
 # adapter's Name. install() fixes all four on hci0.
 import dbus
-from gi.repository import GLib
 from dbusmock.templates import bluez5
+from gi.repository import GLib
 
 
 class AdapterProps(dict):
@@ -21,7 +21,12 @@ class AdapterProps(dict):
 
     def emit(self, changed):
         changed = dbus.Dictionary(changed, signature="sv")
-        self.adapter.EmitSignal(dbus.PROPERTIES_IFACE, "PropertiesChanged", "sa{sv}as", [bluez5.ADAPTER_IFACE, changed, dbus.Array([], signature="s")])
+        self.adapter.EmitSignal(
+            dbus.PROPERTIES_IFACE,
+            "PropertiesChanged",
+            "sa{sv}as",
+            [bluez5.ADAPTER_IFACE, changed, dbus.Array([], signature="s")],
+        )
 
     def __setitem__(self, name, value):
         if name == "Discoverable" and value and not self.get("Powered"):
@@ -56,4 +61,9 @@ def install(adapter, install_method):
     dict.__setitem__(props, "PowerState", dbus.String("on" if props.get("Powered") else "off"))
     adapter.props[bluez5.ADAPTER_IFACE] = props
     for name, fn in (("StartDiscovery", start_discovery), ("StopDiscovery", stop_discovery)):
-        install_method(adapter, bluez5.ADAPTER_IFACE, name, dbus.service.method(bluez5.ADAPTER_IFACE, in_signature="", out_signature="")(fn))
+        install_method(
+            adapter,
+            bluez5.ADAPTER_IFACE,
+            name,
+            dbus.service.method(bluez5.ADAPTER_IFACE, in_signature="", out_signature="")(fn),
+        )

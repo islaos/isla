@@ -31,7 +31,7 @@ def render(n, width, height):
     out = bytearray()
     for y in range(height):
         dy2 = (y - cy) ** 2
-        out += bytes(s + 8 * (int((d + dy2) ** 0.5) // band % 2) for s, d in zip(shade, dx2))
+        out += bytes(s + 8 * (int((d + dy2) ** 0.5) // band % 2) for s, d in zip(shade, dx2, strict=True))
     return out
 
 

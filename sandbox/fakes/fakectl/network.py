@@ -2,7 +2,6 @@
 import sys
 
 import dbus
-
 from fakectl.common import BLUEZ, NM, mock, print_json
 
 
@@ -28,7 +27,9 @@ def wired(bus, args):
 def bt(bus, args):
     bluez = mock(bus, BLUEZ)
     if args.action == "add":
-        bluez.IslaAddDevice(args.name, args.kind, args.paired, args.connected, args.battery, args.code, args.io, args.legacy)
+        bluez.IslaAddDevice(
+            args.name, args.kind, args.paired, args.connected, args.battery, args.code, args.io, args.legacy
+        )
     elif args.action == "type":
         bluez.IslaType(args.name, args.code)
     elif args.action == "cancel":

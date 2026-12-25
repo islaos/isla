@@ -23,8 +23,14 @@ POLKIT = ("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
 # What logind asks polkit when another user is logged in, and its message.
 ASKS = {
     "Reboot": ("org.freedesktop.login1.reboot-multiple-sessions", "reboot the system while other users are logged in"),
-    "PowerOff": ("org.freedesktop.login1.power-off-multiple-sessions", "power off the system while other users are logged in"),
-    "Suspend": ("org.freedesktop.login1.suspend-multiple-sessions", "suspend the system while other users are logged in"),
+    "PowerOff": (
+        "org.freedesktop.login1.power-off-multiple-sessions",
+        "power off the system while other users are logged in",
+    ),
+    "Suspend": (
+        "org.freedesktop.login1.suspend-multiple-sessions",
+        "suspend the system while other users are logged in",
+    ),
 }
 
 
@@ -49,12 +55,18 @@ def asking(name):
             ok()
             return
         action, what = ASKS[name]
-        pid = self.connection.get_object("org.freedesktop.DBus", "/org/freedesktop/DBus").GetConnectionUnixProcessID(sender)
+        pid = self.connection.get_object("org.freedesktop.DBus", "/org/freedesktop/DBus").GetConnectionUnixProcessID(
+            sender
+        )
         polkit = self.connection.get_object(*POLKIT, introspect=False)
         # As polkitd: the subject is the process asking logind, the caller logind.
-        details = dbus.Dictionary({"polkit.subject-pid": str(pid), "polkit.caller-pid": str(os.getpid())}, signature="ss")
+        details = dbus.Dictionary(
+            {"polkit.subject-pid": str(pid), "polkit.caller-pid": str(os.getpid())}, signature="ss"
+        )
         message = f"Authentication is required to {what}."
-        cookie = polkit.IslaBegin(action, message, details, dbus.Array([os.getuid()], signature="u"), dbus_interface=MOCK_IFACE)
+        cookie = polkit.IslaBegin(
+            action, message, details, dbus.Array([os.getuid()], signature="u"), dbus_interface=MOCK_IFACE
+        )
 
         def ended():
             requests = json.loads(polkit.IslaState(dbus_interface=MOCK_IFACE))["requests"]
@@ -71,5 +83,3 @@ def asking(name):
 
     call.__name__ = name
     return call
-
-

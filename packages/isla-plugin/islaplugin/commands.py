@@ -6,7 +6,9 @@ from .store import dirs, discover, install, state
 from .tools import check, guard, scaffold
 from .tools.printable import printable
 
-TRUST = "A plugin's QML runs inside the shell with your rights. Permissions are what its author declares, not a sandbox."
+TRUST = (
+    "A plugin's QML runs inside the shell with your rights. Permissions are what its author declares, not a sandbox."
+)
 
 
 def _permissions(entry):

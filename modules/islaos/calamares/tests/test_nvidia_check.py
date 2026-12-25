@@ -14,9 +14,9 @@ def accepted(*cards):
     """Whether the check passes on a machine with these (vendor, device, boot_vga) cards."""
     with tempfile.TemporaryDirectory() as root:
         for n, card in enumerate(cards):
-            folder = pathlib.Path(root, "0000:0{}:00.0".format(n))
+            folder = pathlib.Path(root, f"0000:0{n}:00.0")
             folder.mkdir()
-            for name, value in zip(("vendor", "device", "boot_vga"), card):
+            for name, value in zip(("vendor", "device", "boot_vga"), card, strict=True):
                 if value is not None:
                     (folder / name).write_text(value + "\n")
         env = dict(os.environ, ISLAOS_PCI_DEVICES=root)

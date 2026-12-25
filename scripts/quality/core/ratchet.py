@@ -76,6 +76,7 @@ def stray_rules(baseline: Violations, known_rules: set[str]) -> list[str]:
 def adopt(current: Violations, baseline: Violations, paths: set[str]) -> Violations:
     """The baseline plus every violation of `paths`, the files of a language it has never
     seen: its debt goes in once, and ValueError if any of them is already there."""
+
     def of_paths(rules: Violations) -> Violations:
         return {
             rule: {key: value for key, value in entries.items() if key.split(":", 1)[0] in paths}

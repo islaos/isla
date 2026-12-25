@@ -38,8 +38,12 @@ class FakeAccounts(BaseHTTPRequestHandler):
         if form.get("grant_type") == "refresh_token" and FakeAccounts.revoke:
             self.reply(400, {"error": "invalid_grant", "error_description": "Refresh token revoked"})
             return
-        body = {"access_token": "access-" + form["grant_type"], "token_type": "Bearer",
-                "scope": "user-read-playback-state", "expires_in": 3600}
+        body = {
+            "access_token": "access-" + form["grant_type"],
+            "token_type": "Bearer",
+            "scope": "user-read-playback-state",
+            "expires_in": 3600,
+        }
         if form["grant_type"] == "authorization_code" or FakeAccounts.rotate:
             body["refresh_token"] = "refresh-" + form["grant_type"]
         self.reply(200, body)
@@ -58,6 +62,7 @@ class FakeAccounts(BaseHTTPRequestHandler):
 
 def free_port():
     import socket
+
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
@@ -65,7 +70,6 @@ def free_port():
 
 class AuthBase(unittest.TestCase):
     """Shared fixture: a fake accounts server, a temp token file and helper runners."""
-
 
     @classmethod
     def setUpClass(cls):
@@ -102,9 +106,13 @@ class AuthBase(unittest.TestCase):
         self.assertEqual(first["event"], "url")
         params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(first["url"]).query))
         query = callback_query(params)
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/callback?{urllib.parse.urlencode(query)}", timeout=10) as page:
+        with urllib.request.urlopen(
+            f"http://127.0.0.1:{port}/callback?{urllib.parse.urlencode(query)}", timeout=10
+        ) as page:
             self.assertEqual(page.status, 200)
         return proc, params, self.events(proc)
 
     def write_token(self, **fields):
-        auth.write_token(self.token_file, {"access_token": "old", "refresh_token": "keep-me", "expires_at": 0, **fields})
+        auth.write_token(
+            self.token_file, {"access_token": "old", "refresh_token": "keep-me", "expires_at": 0, **fields}
+        )

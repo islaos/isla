@@ -1,6 +1,7 @@
 # Path builders for generate.py: the continuous-corner tile and Isla's own notch icon.
 """Shapes generate.py draws on the canvas itself rather than from a glyph:
 the tile squircle every style shares and Isla's icon, the hanging pill."""
+
 import math
 
 import svgpath as P

@@ -5,10 +5,7 @@ from shapes import squircle
 # ---------------------------------------------------------------- styles
 
 # Per master: canvas, tile radius, glyph box on a tile, glyph box bare.
-MASTERS = {
-    "scalable": dict(S=48, R=10.8, box=30, bare=38),
-    "small": dict(S=18, R=4.1, box=14, bare=16),
-}
+MASTERS = {"scalable": dict(S=48, R=10.8, box=30, bare=38), "small": dict(S=18, R=4.1, box=14, bare=16)}
 
 
 class Doc:
@@ -39,9 +36,13 @@ class Doc:
 
     def svg(self):
         defs = "<defs>%s</defs>" % "".join(self.defs) if self.defs else ""
-        return (
-            '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">%s%s</svg>\n'
-            % (self.S, self.S, self.S, self.S, defs, "".join(self.body))
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">%s%s</svg>\n' % (
+            self.S,
+            self.S,
+            self.S,
+            self.S,
+            defs,
+            "".join(self.body),
         )
 
 

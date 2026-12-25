@@ -53,7 +53,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         raw = urllib.parse.urlsplit(self.path).path
         if raw != base.rstrip("/") and not raw.startswith(base):
             return None
-        parts = [urllib.parse.unquote(p) for p in raw[len(base):].split("/") if p]
+        parts = [urllib.parse.unquote(p) for p in raw[len(base) :].split("/") if p]
         # An encoded slash ("..%2F") must not smuggle a step out of the root.
         if any(p in (".", "..") or "/" in p or "\\" in p or "\0" in p for p in parts):
             return None

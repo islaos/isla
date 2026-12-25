@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "modules" / "islaos"))
 
-from islaos_bios import bios_line  # noqa: E402
-from islaos_flake import LOCAL_NIX, NVIDIA_CHOICE, full_name, machine_choices, nvidia_line  # noqa: E402
+from islaos_bios import bios_line
+from islaos_flake import LOCAL_NIX, NVIDIA_CHOICE, full_name, machine_choices, nvidia_line
 
 
 class Storage:
@@ -43,8 +43,8 @@ class NvidiaLineTest(unittest.TestCase):
 
     def test_the_page_offers_and_starts_on_that_choice(self):
         base = pathlib.Path(__file__).parents[1]
-        self.assertIn('choice: "{}"'.format(NVIDIA_CHOICE), (base / "branding/islaos/graphics.qml").read_text())
-        self.assertIn('packageChoice: "{}"'.format(NVIDIA_CHOICE), (base / "config/modules/graphics.conf").read_text())
+        self.assertIn(f'choice: "{NVIDIA_CHOICE}"', (base / "branding/islaos/graphics.qml").read_text())
+        self.assertIn(f'packageChoice: "{NVIDIA_CHOICE}"', (base / "config/modules/graphics.conf").read_text())
 
 
 class FullNameTest(unittest.TestCase):

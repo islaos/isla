@@ -12,6 +12,7 @@ BASELINE = "quality-baseline.json"
 
 def getter(root, token):
     """get(path) -> the body, or None for a 404. Raw bytes for file contents."""
+
     def get(path):
         headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw+json"}
         try:

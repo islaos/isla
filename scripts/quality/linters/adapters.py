@@ -8,7 +8,7 @@ from pathlib import Path
 
 from core.repo import Repo
 from linters import qml_imports
-from linters.formatters import clang_format, rustfmt
+from linters.formatters import clang_format, ruff_format, rustfmt
 from linters.tools import LinterError, args, crates, files_for, json_stream, relative, run_tool
 
 
@@ -32,6 +32,13 @@ def shellcheck(repo: Repo) -> Counter:
     out = run_tool(repo, ["shellcheck", "-f", "json1", *args(repo, "shellcheck"), *files]) if files else ""
     comments = json.loads(out)["comments"] if out else []
     return Counter(relative(repo, c["file"]) for c in comments)
+
+
+def ruff(repo: Repo) -> Counter:
+    files = files_for(repo, "ruff", "python")
+    argv = ["ruff", "check", "--no-cache", "--output-format", "json", *args(repo, "ruff"), *files]
+    found = json.loads(run_tool(repo, argv)) if files else []
+    return Counter(relative(repo, finding["filename"]) for finding in found)
 
 
 def qmllint(repo: Repo) -> Counter:
@@ -96,6 +103,8 @@ LINTERS = {
     "qmllint": qmllint,
     "clippy": clippy,
     "rustfmt": rustfmt,
+    "ruff": ruff,
+    "ruff-format": ruff_format,
     "clang-format": clang_format,
 }
 
@@ -106,7 +115,5 @@ def run(repo: Repo, names: list[str]) -> dict[str, dict[str, int]]:
         if name not in LINTERS:
             raise LinterError(f"unknown linter `{name}` in config (known: {', '.join(LINTERS)})")
         counts = LINTERS[name](repo)
-        results[name] = {
-            p: n for p, n in counts.items() if p in repo.sources and not repo.exempt(name, p)
-        }
+        results[name] = {p: n for p, n in counts.items() if p in repo.sources and not repo.exempt(name, p)}
     return results

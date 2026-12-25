@@ -73,7 +73,7 @@ manual, swap and LUKS. Nothing is partitioned by islaOS code.
 |`config/modules/*.conf`|module settings: ext4 and btrfs, a 1 GiB ESP, swap choices, no root password|
 |`config/bios/partition.conf`|replaces `partition.conf` when the machine booted in legacy BIOS mode (below)|
 |`branding/islaos/`|`branding.desc`, `stylesheet.qss` (Isla's dark tokens), the QML rail and navigation, the Graphics page, the slideshow, the Isla mark and wordmark|
-|`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`, `islaos_bios.py`)|
+|`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`, `islaos_bios.py`, `islaos_builds.py`)|
 
 The `islaos` job is the Calamares twin of `install.sh`: it copies Isla's flake
 to `<root>/etc/islaos/flake`, writes `/etc/nixos/flake.nix` (the same file

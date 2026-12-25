@@ -48,11 +48,16 @@ def build(args):
             group = scene["group"]
             parts.append(f"<h2>{html.escape(group)}</h2>")
         names = []
-        for src, name in ((mock / "shots" / f"{sid}.png", f"mock-{sid}.png"), (shell_dir / f"shell-{sid}.png", f"shell-{sid}.png")):
+        for src, name in (
+            (mock / "shots" / f"{sid}.png", f"mock-{sid}.png"),
+            (shell_dir / f"shell-{sid}.png", f"shell-{sid}.png"),
+        ):
             names.append(name if src.is_file() and crop_to(src, img / name, scene["crop"]) else None)
         status, reasons = judge(scene, [img / n if n else None for n in names], results, verdicts)
         counts[status] = counts.get(status, 0) + 1
-        index.append(f'<tr><td><a href="#{sid}">{sid}</a></td><td class="st {status}">{status}</td><td>{html.escape(reasons[0][:160])}</td></tr>')
+        index.append(
+            f'<tr><td><a href="#{sid}">{sid}</a></td><td class="st {status}">{status}</td><td>{html.escape(reasons[0][:160])}</td></tr>'
+        )
         parts.append(row_html(scene, status, reasons, names, motions.get(sid, [])))
     summary = "".join(f"<span>{html.escape(k)}: {v}</span>" for k, v in sorted(counts.items()))
     page = (

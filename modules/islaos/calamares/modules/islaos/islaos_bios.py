@@ -53,14 +53,23 @@ def bios_problem(gs, info=disk_info):
     device = boot_device(gs)
     disk = info(device) if device else None
     if not disk or disk.get("type") != "disk":
-        return (TITLE, "No disk was picked for the boot loader. Go to Partitions and set the boot "
-                "loader location to the Master Boot Record of the disk you install to.")
+        return (
+            TITLE,
+            "No disk was picked for the boot loader. Go to Partitions and set the boot "
+            "loader location to the Master Boot Record of the disk you install to.",
+        )
     if encrypted_boot(gs.value("partitions")):
-        return (TITLE, "/boot is inside the encrypted root, which the boot loader cannot open. Add an "
-                "unencrypted ext4 partition of about 1 GiB mounted at /boot, or use Erase disk.")
+        return (
+            TITLE,
+            "/boot is inside the encrypted root, which the boot loader cannot open. Add an "
+            "unencrypted ext4 partition of about 1 GiB mounted at /boot, or use Erase disk.",
+        )
     if lacks_bios_boot(disk):
-        return (TITLE, device + " has a GPT without a BIOS boot partition. Add an unformatted 8 MiB "
-                "partition with the bios-grub flag, or use Erase disk.")
+        return (
+            TITLE,
+            device + " has a GPT without a BIOS boot partition. Add an unformatted 8 MiB "
+            "partition with the bios-grub flag, or use Erase disk.",
+        )
     return None
 
 
@@ -68,4 +77,4 @@ def bios_line(gs, by_id=BY_ID):
     """The local.nix line that selects GRUB, empty on UEFI."""
     if gs.value("firmwareType") != "bios" or not boot_device(gs):
         return ""
-    return '  islaos.biosDisk = "{}";\n'.format(stable_disk(boot_device(gs), by_id))
+    return f'  islaos.biosDisk = "{stable_disk(boot_device(gs), by_id)}";\n'

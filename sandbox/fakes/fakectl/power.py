@@ -2,7 +2,6 @@
 import json
 
 import dbus
-
 from fakectl.common import LOGIND, PPD, PROPS, mock, on_off, print_json
 
 
@@ -18,7 +17,14 @@ def power(bus, args):
     elif args.action == "release":
         obj.ReleaseProfile(dbus.UInt32(int(args.name)), dbus_interface=iface)
     holds = obj.Get(iface, "ActiveProfileHolds", dbus_interface=PROPS)
-    print(json.dumps({"profile": str(obj.Get(iface, "ActiveProfile", dbus_interface=PROPS)), "holds": [{str(k): str(v) for k, v in h.items()} for h in holds]}))
+    print(
+        json.dumps(
+            {
+                "profile": str(obj.Get(iface, "ActiveProfile", dbus_interface=PROPS)),
+                "holds": [{str(k): str(v) for k, v in h.items()} for h in holds],
+            }
+        )
+    )
 
 
 SESSION_FLAGS = {"idle": "IdleHint", "active": "Active", "locked-hint": "LockedHint"}

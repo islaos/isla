@@ -39,7 +39,10 @@ class CopyMixin:
         self.fail_if_blocked(self.remote, UPLOAD_URL, obj, "Failed to copy: ")
         hit = self.bytes >= LIMIT_AT * self.total
         if self.remote and hit and self.plan.copies and state.switch_on("uploadLimit", self.remote):
-            self.log.error(f"Received upload limit error: {UPLOAD_LIMIT}", obj=f"Google drive root '{state.split(self.dst_spec)[1]}'")
+            self.log.error(
+                f"Received upload limit error: {UPLOAD_LIMIT}",
+                obj=f"Google drive root '{state.split(self.dst_spec)[1]}'",
+            )
             self.log.error(f"Failed to copy: {UPLOAD_LIMIT}", obj=obj)
             self.stats(active)
             self.log.fatal(self.cmd, UPLOAD_LIMIT, 7)

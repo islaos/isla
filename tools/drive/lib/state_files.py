@@ -1,4 +1,5 @@
 # The fake rclone's file helpers: sparse or real files, tree sizes, timestamps and fake OAuth tokens.
+import contextlib
 import datetime
 import hashlib
 import json
@@ -15,10 +16,8 @@ def tree_bytes(path: pathlib.Path) -> int:
     total = 0
     for dirpath, _, files in os.walk(path):
         for f in files:
-            try:
+            with contextlib.suppress(OSError):
                 total += os.lstat(os.path.join(dirpath, f)).st_size
-            except OSError:
-                pass
     return total
 
 
@@ -43,7 +42,7 @@ def stamp(text: str) -> float:
 
 
 def token() -> str:
-    expiry = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)
+    expiry = datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=1)
     salt = hashlib.sha1(str(time.time()).encode()).hexdigest()
     return json.dumps(
         {

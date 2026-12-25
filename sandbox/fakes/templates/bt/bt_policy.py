@@ -22,7 +22,9 @@ KIND_IO = {"keyboard": "KeyboardOnly", "phone": "DisplayYesNo", "computer": "Key
 def device_io(kind, io):
     if io:
         if io not in IO_NAMES:
-            raise dbus.exceptions.DBusException(f"io is one of {', '.join(IO_NAMES)}", name="org.freedesktop.DBus.Mock.BadIo")
+            raise dbus.exceptions.DBusException(
+                f"io is one of {', '.join(IO_NAMES)}", name="org.freedesktop.DBus.Mock.BadIo"
+            )
         return IO_NAMES[io]
     return KIND_IO.get(kind, "NoInputNoOutput")
 

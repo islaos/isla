@@ -28,6 +28,7 @@ EXTENSIONS = {
 
 SHEBANGS = {"sh": "shell", "bash": "shell", "python": "python", "python3": "python"}
 
+
 def shebang_language(root: Path, path: str) -> str | None:
     with open(root / path, "rb") as handle:
         first = handle.readline(200).decode("utf-8", errors="replace")

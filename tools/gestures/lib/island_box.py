@@ -62,4 +62,4 @@ def pill_of(boxes, centre=800):
 
 if __name__ == "__main__":
     for b in components(sys.argv[1]):
-        print(f'{b["x"]},{b["y"]} {b["w"]}x{b["h"]} area {b["area"]}')
+        print(f"{b['x']},{b['y']} {b['w']}x{b['h']} area {b['area']}")

@@ -19,7 +19,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "gestures"))
-import compare_traces as gestures
+import compare_traces as gestures  # noqa: E402
 
 
 def motions():

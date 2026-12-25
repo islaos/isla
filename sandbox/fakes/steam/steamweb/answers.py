@@ -41,7 +41,11 @@ class AnswerMixin:
                 STATE.mode = arg("set")
             elif what == "filter" and arg("set") in ("on", "off"):
                 STATE.filtered = arg("set") == "on"
-            elif what == "delay" and arg("seconds").isdigit() and (arg("sort") in SORTS or arg("sort").isdigit() or arg("sort") == "preview"):
+            elif (
+                what == "delay"
+                and arg("seconds").isdigit()
+                and (arg("sort") in SORTS or arg("sort").isdigit() or arg("sort") == "preview")
+            ):
                 sort = SORTS.get(arg("sort"), arg("sort"))
                 STATE.delays[sort] = int(arg("seconds"))
                 if not STATE.delays[sort]:
@@ -50,5 +54,11 @@ class AnswerMixin:
                 STATE.throttle = int(arg("page")) if arg("page").isdigit() else 0
             elif what != "stats":
                 return self.reply(400, {"error": "modes: " + ", ".join(MODES)})
-            state = {**STATE.counts, "mode": STATE.mode, "filter": STATE.filtered, "delays": STATE.delays, "throttle": STATE.throttle}
+            state = {
+                **STATE.counts,
+                "mode": STATE.mode,
+                "filter": STATE.filtered,
+                "delays": STATE.delays,
+                "throttle": STATE.throttle,
+            }
         self.reply(200, state)

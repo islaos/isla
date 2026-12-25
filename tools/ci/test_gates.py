@@ -8,16 +8,33 @@ import gates
 
 class GatesTest(unittest.TestCase):
     def test_protected_paths_and_renames(self):
-        files = [{"filename": "scripts/quality/core/ratchet.py"}, {"filename": "a.py", "previous_filename": "tools/ci/a.py"},
-                 {"filename": "tools/coverage/floors.json"}, {"filename": "docs/.quality.toml"}]
+        files = [
+            {"filename": "scripts/quality/core/ratchet.py"},
+            {"filename": "a.py", "previous_filename": "tools/ci/a.py"},
+            {"filename": "tools/coverage/floors.json"},
+            {"filename": "docs/.quality.toml"},
+        ]
         self.assertEqual(gates.touched_rules(files), ["scripts/quality/core/ratchet.py", "tools/ci/a.py"])
 
     def test_the_wiring_is_protected_and_ordinary_files_are_not(self):
-        wiring = [".github/CODEOWNERS", "flake.nix", "nix/apps.nix", "nix/checks.nix", "nix/native-checks.nix",
-                  "nix/packages.nix", "nix/ui-env.nix", "nix/ui-fonts.nix", "nix/ui-node.nix", "nix/ui-path.nix", "packages/a/.clippy.toml",
-                  "packages/isla-files/clippy.toml"]
+        wiring = [
+            ".github/CODEOWNERS",
+            "flake.nix",
+            "nix/apps.nix",
+            "nix/checks.nix",
+            "nix/native-checks.nix",
+            "nix/packages.nix",
+            "nix/ui-env.nix",
+            "nix/ui-fonts.nix",
+            "nix/ui-node.nix",
+            "nix/ui-path.nix",
+            "packages/a/.clippy.toml",
+            "packages/isla-files/clippy.toml",
+        ]
         self.assertEqual(gates.touched_rules([{"filename": f} for f in wiring]), wiring)
-        self.assertEqual(gates.touched_rules([{"filename": f} for f in ("flake.lock", "nix/greeter.nix", "a/clippy.toml.md")]), [])
+        self.assertEqual(
+            gates.touched_rules([{"filename": f} for f in ("flake.lock", "nix/greeter.nix", "a/clippy.toml.md")]), []
+        )
 
     def test_a_repeated_key_is_refused(self):
         for text in ('{"a": 1, "a": 0}', '{"r": {"k": 1, "k": 9}}'):

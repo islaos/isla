@@ -1,6 +1,5 @@
 # islaOS install job: the Calamares twin of islaos-install (modules/islaos/install.sh).
 # Partitioning and mounting are done by Calamares' own modules before this runs.
-import contextlib
 import json
 import os
 import shutil
@@ -13,12 +12,12 @@ import libcalamares
 # Calamares runs this file without its directory on the import path.
 sys.path.insert(0, "@moduleDir@")
 
-from islaos_bios import bios_line, bios_problem  # noqa: E402
-from islaos_flake import PATH, lock_flake, machine_choices, nvidia_line, run_tool, write_flake  # noqa: E402
+from islaos_bios import bios_line, bios_problem
+from islaos_builds import BUILDS, builds_on_disk
+from islaos_flake import PATH, lock_flake, machine_choices, nvidia_line, run_tool, write_flake
 
 GENERATE = "@nixosGenerateConfig@"
 INSTALL = "@nixosInstall@"
-BUILDS = "/var/lib/islaos-install"
 
 status = "Installing islaOS"
 
@@ -47,30 +46,25 @@ def nix_progress(line):
     return 1 if msg.get("action") == "start" and msg.get("type") in (100, 101, 104, 105) else 0
 
 
-@contextlib.contextmanager
-def builds_on_disk(root):
-    """BUILDS, backed by the new disk: the live system's own files are in RAM."""
-    # Calamares mounts the target under /tmp, and Nix refuses a build dir below
-    # a world-writable dir, hence the bind mount.
-    disk = root + BUILDS
-    for path in (disk, BUILDS):
-        os.makedirs(path, mode=0o755, exist_ok=True)
-    bound = run_tool(["mount", "--bind", disk, BUILDS]).returncode == 0
-    try:
-        yield
-    finally:
-        if bound:
-            run_tool(["umount", BUILDS])
-        shutil.rmtree(disk, ignore_errors=True)
-
-
 def install_system(root, flake):
     # o+x, as Nix's build users need.
     build = tempfile.mkdtemp(dir=BUILDS)
     os.chmod(build, 0o755)
     env = dict(os.environ, PATH=PATH, HOME="/root", TMPDIR=build)
-    cmd = [INSTALL, "--root", root, "--no-root-passwd", "--log-format", "internal-json",
-           "-v", "--option", "build-dir", build, "--flake", flake]
+    cmd = [
+        INSTALL,
+        "--root",
+        root,
+        "--no-root-passwd",
+        "--log-format",
+        "internal-json",
+        "-v",
+        "--option",
+        "build-dir",
+        build,
+        "--flake",
+        flake,
+    ]
     try:
         proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         seen, tail = 0, []
@@ -116,7 +110,7 @@ def run():
         return fail("The flake could not be locked", problem)
     status = "Installing islaOS"
     with builds_on_disk(root):
-        code, tail = install_system(root, "path:{}#islaos".format(etc))
+        code, tail = install_system(root, f"path:{etc}#islaos")
     if code != 0:
         return fail("nixos-install failed", tail)
     point_at_etc(etc, root)

@@ -8,10 +8,7 @@ CLIENT = {
 }
 
 # remote -> total, used (Drive), other (Gmail and Photos), as `rclone about` reports them.
-QUOTAS = {
-    "gdrive-pessoal": (2 * TIB, 64 * GIB, 120 * GIB),
-    "gdrive-trabalho": (2 * TIB, 300 * GIB, 40 * GIB),
-}
+QUOTAS = {"gdrive-pessoal": (2 * TIB, 64 * GIB, 120 * GIB), "gdrive-trabalho": (2 * TIB, 300 * GIB, 40 * GIB)}
 # A Google account connected in the fake: 15 GB of free storage.
 NEW_QUOTA = (15 * GIB, 0, int(2.1 * GIB))
 

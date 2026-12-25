@@ -76,8 +76,14 @@ class StoreTest(Sandboxed):
         self.assertEqual(cli.main(["set", "demo", "x", "1"]), 1)
 
     def test_the_listing_carries_only_known_spec_keys(self):
-        spec = {"key": "c", "type": "choice", "label": "C", "default": "a", "junk": 1,
-                "choices": [{"value": "a", "label": "A", "more": 2}]}
+        spec = {
+            "key": "c",
+            "type": "choice",
+            "label": "C",
+            "default": "a",
+            "junk": 1,
+            "choices": [{"value": "a", "label": "A", "more": 2}],
+        }
         install.install(str(self.plugin(contributes={"settings": [spec]})))
         shown = discover.get("demo")["settings"][0]
         self.assertNotIn("junk", shown)

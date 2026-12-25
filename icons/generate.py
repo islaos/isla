@@ -19,14 +19,16 @@ is generated too, not hand-drawn: its entry has `draw` (shapes.isla_mark,
 the notch laid on the canvas instead of a 24-unit glyph) and `tile`, a
 fill for the dark tile in place of black.
 """
+
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from apps import APPS, W, light_of  # noqa: E402
-from svgdoc import MASTERS, Doc, place_glyph, tile_dark, tile_light  # noqa: E402
+from apps import APPS, W, light_of
+from svgdoc import MASTERS, Doc, place_glyph, tile_dark, tile_light
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
 
 def render(app, style, master):
     m = MASTERS[master]

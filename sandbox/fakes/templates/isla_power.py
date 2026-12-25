@@ -17,21 +17,12 @@ from dbusmock.templates.upower_power_profiles_daemon import *  # noqa: F403 (bus
 def load(mock, parameters):
     ppd.load(mock, parameters)
     mock.isla_before = None
-    mock.AddMethods(
-        ppd.MAIN_IFACE,
-        [
-            ("HoldProfile", "sss", "u", hold),
-            ("ReleaseProfile", "u", "", release),
-        ],
-    )
+    mock.AddMethods(ppd.MAIN_IFACE, [("HoldProfile", "sss", "u", hold), ("ReleaseProfile", "u", "", release)])
     mock.AddMethod(dbus.PROPERTIES_IFACE, "Set", "ssv", "", set_property)
 
 
 def holds_value(mock):
-    return dbus.Array(
-        [dbus.Dictionary(h, signature="sv") for h in mock.holds.values()],
-        signature="a{sv}",
-    )
+    return dbus.Array([dbus.Dictionary(h, signature="sv") for h in mock.holds.values()], signature="a{sv}")
 
 
 def held_profile(mock):
@@ -47,8 +38,7 @@ def announce(mock):
     if not mock.holds:
         mock.isla_before = None
     mock.UpdateProperties(
-        ppd.MAIN_IFACE,
-        {"ActiveProfile": dbus.String(wanted), "ActiveProfileHolds": holds_value(mock)},
+        ppd.MAIN_IFACE, {"ActiveProfile": dbus.String(wanted), "ActiveProfileHolds": holds_value(mock)}
     )
 
 
@@ -79,13 +69,13 @@ def set_property(mock, interface, name, value):
         return
     names = [str(p["Profile"]) for p in mock.Get(ppd.MAIN_IFACE, "Profiles")]
     if str(value) not in names:
-        raise dbus.exceptions.DBusException(f"Invalid profile name '{value}'", name="org.freedesktop.DBus.Error.InvalidArgs")
+        raise dbus.exceptions.DBusException(
+            f"Invalid profile name '{value}'", name="org.freedesktop.DBus.Error.InvalidArgs"
+        )
     for cookie in list(mock.holds):
         mock.holds.pop(cookie)
         mock.EmitSignal(ppd.MAIN_IFACE, "ProfileReleased", "u", [dbus.UInt32(cookie)])
     mock.isla_before = None
     mock.UpdateProperties(
-        ppd.MAIN_IFACE,
-        {"ActiveProfile": dbus.String(value), "ActiveProfileHolds": holds_value(mock)},
+        ppd.MAIN_IFACE, {"ActiveProfile": dbus.String(value), "ActiveProfileHolds": holds_value(mock)}
     )
-

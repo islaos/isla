@@ -30,7 +30,9 @@ def game_path(pid):
 
 
 def list_games(mock):
-    return dbus.Array([dbus.Struct((dbus.Int32(pid), game_path(pid)), signature="io") for pid in mock.isla_games], signature="(io)")
+    return dbus.Array(
+        [dbus.Struct((dbus.Int32(pid), game_path(pid)), signature="io") for pid in mock.isla_games], signature="(io)"
+    )
 
 
 def add_game(mock, exe):

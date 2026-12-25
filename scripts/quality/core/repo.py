@@ -13,12 +13,7 @@ CONFIG_NAME = ".quality.toml"
 # Vendored or generated trees: never checked, even when tracked.
 VENDORED_DIRS = {"node_modules", "dist", "vendor", "target"}
 
-DEFAULT_LIMITS = {
-    "code_lines": 120,
-    "function_lines": 60,
-    "complexity": 15,
-    "loose_files": 10,
-}
+DEFAULT_LIMITS = {"code_lines": 120, "function_lines": 60, "complexity": 15, "loose_files": 10}
 
 
 class ConfigError(Exception):
@@ -92,9 +87,7 @@ def list_files(root: Path) -> list[str]:
     return [
         p
         for p in paths
-        if (root / p).is_file()
-        and not (root / p).is_symlink()
-        and VENDORED_DIRS.isdisjoint(p.split("/")[:-1])
+        if (root / p).is_file() and not (root / p).is_symlink() and VENDORED_DIRS.isdisjoint(p.split("/")[:-1])
     ]
 
 

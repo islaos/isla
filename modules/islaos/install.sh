@@ -40,6 +40,13 @@ read -r -p "Keyboard layout (e.g. br, us) [us]: " layout
 layout=${layout:-us}
 [[ $layout =~ ^[a-z]{2,8}$ ]] || { echo "bad keyboard layout: $layout" >&2; exit 2; }
 
+# NVIDIA's own driver, offered only for a card it supports.
+nvidia=
+if islaos-nvidia-check; then
+  read -r -p "Install NVIDIA's own driver? It is not open source. [Y/n]: " answer
+  [[ $answer =~ ^[Nn] ]] || nvidia="  islaos.nvidia.enable = true;"
+fi
+
 # nvme0n1p1 and sda1 name their partitions differently.
 part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac; }
 
@@ -99,6 +106,7 @@ cat >/mnt/etc/nixos/local.nix <<EOF
   i18n.defaultLocale = "$locale";
   services.xserver.xkb.layout = "$layout";
 $bios
+$nvidia
 }
 EOF
 # Flakes read tracked files only, and a path input needs a lock. The input is

@@ -12,7 +12,7 @@ Rectangle {
     readonly property string curName: labels[cur] !== undefined ? labels[cur] : ""
     property var labels: []
     function groupOf(n) {
-        if (n === "Welcome" || n === "Location" || n === "Keyboard") return "Setup"
+        if (n === "Welcome" || n === "Location" || n === "Keyboard" || n === "Graphics") return "Setup"
         if (n === "Partitions") return "Disk"
         if (n === "Users") return "You"
         return "Install"

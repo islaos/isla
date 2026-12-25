@@ -13,11 +13,11 @@ import libcalamares
 sys.path.insert(0, "@moduleDir@")
 
 from islaos_bios import bios_line, bios_problem
-from islaos_flake import PATH, lock_flake, machine_choices, run_tool, write_flake
+from islaos_builds import BUILDS, builds_on_disk
+from islaos_flake import PATH, lock_flake, machine_choices, nvidia_line, run_tool, write_flake
 
 GENERATE = "@nixosGenerateConfig@"
 INSTALL = "@nixosInstall@"
-BUILDS = "/var/lib/islaos-install"
 
 status = "Installing islaOS"
 
@@ -47,10 +47,7 @@ def nix_progress(line):
 
 
 def install_system(root, flake):
-    # Calamares mounts the target under /tmp, and Nix refuses a build dir below
-    # a world-writable dir, so the builds go to the live system (o+x, as its
-    # build users need).
-    os.makedirs(BUILDS, mode=0o755, exist_ok=True)
+    # o+x, as Nix's build users need.
     build = tempfile.mkdtemp(dir=BUILDS)
     os.chmod(build, 0o755)
     env = dict(os.environ, PATH=PATH, HOME="/root", TMPDIR=build)
@@ -99,7 +96,7 @@ def run():
     problem = bios_problem(gs)
     if problem:
         return fail(*problem)
-    choices = dict(machine_choices(gs), bios=bios_line(gs))
+    choices = dict(machine_choices(gs), bios=bios_line(gs), nvidia=nvidia_line(gs))
     status = "Writing the system configuration"
     libcalamares.job.setprogress(0.02)
     etc = write_flake(root, choices)
@@ -112,7 +109,8 @@ def run():
     if problem:
         return fail("The flake could not be locked", problem)
     status = "Installing islaOS"
-    code, tail = install_system(root, f"path:{etc}#islaos")
+    with builds_on_disk(root):
+        code, tail = install_system(root, f"path:{etc}#islaos")
     if code != 0:
         return fail("nixos-install failed", tail)
     point_at_etc(etc, root)

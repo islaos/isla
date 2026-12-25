@@ -1,10 +1,18 @@
 # The `islaos-install` command and the flake source it installs from (/etc/islaos/flake).
 { self, pkgs, ... }:
+let
+  nvidiaCheck = pkgs.writeShellApplication {
+    name = "islaos-nvidia-check";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = builtins.readFile ./nvidia/check.sh;
+  };
+in
 {
   # The flake the installed system's /etc/nixos/flake.nix points at.
   environment.etc."islaos/flake".source = self;
 
   environment.systemPackages = [
+    nvidiaCheck
     (pkgs.writeShellApplication {
       name = "islaos-install";
       runtimeInputs = with pkgs; [
@@ -16,6 +24,7 @@
         nix
         mkpasswd
         nixos-install-tools
+        nvidiaCheck
         parted
         util-linux
       ];

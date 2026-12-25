@@ -1,5 +1,6 @@
 # islaOS install job: the Calamares twin of islaos-install (modules/islaos/install.sh).
 # Partitioning and mounting are done by Calamares' own modules before this runs.
+import contextlib
 import json
 import os
 import shutil
@@ -13,7 +14,7 @@ import libcalamares
 sys.path.insert(0, "@moduleDir@")
 
 from islaos_bios import bios_line, bios_problem  # noqa: E402
-from islaos_flake import PATH, lock_flake, machine_choices, run_tool, write_flake  # noqa: E402
+from islaos_flake import PATH, lock_flake, machine_choices, nvidia_line, run_tool, write_flake  # noqa: E402
 
 GENERATE = "@nixosGenerateConfig@"
 INSTALL = "@nixosInstall@"
@@ -46,11 +47,25 @@ def nix_progress(line):
     return 1 if msg.get("action") == "start" and msg.get("type") in (100, 101, 104, 105) else 0
 
 
-def install_system(root, flake):
+@contextlib.contextmanager
+def builds_on_disk(root):
+    """BUILDS, backed by the new disk: the live system's own files are in RAM."""
     # Calamares mounts the target under /tmp, and Nix refuses a build dir below
-    # a world-writable dir, so the builds go to the live system (o+x, as its
-    # build users need).
-    os.makedirs(BUILDS, mode=0o755, exist_ok=True)
+    # a world-writable dir, hence the bind mount.
+    disk = root + BUILDS
+    for path in (disk, BUILDS):
+        os.makedirs(path, mode=0o755, exist_ok=True)
+    bound = run_tool(["mount", "--bind", disk, BUILDS]).returncode == 0
+    try:
+        yield
+    finally:
+        if bound:
+            run_tool(["umount", BUILDS])
+        shutil.rmtree(disk, ignore_errors=True)
+
+
+def install_system(root, flake):
+    # o+x, as Nix's build users need.
     build = tempfile.mkdtemp(dir=BUILDS)
     os.chmod(build, 0o755)
     env = dict(os.environ, PATH=PATH, HOME="/root", TMPDIR=build)
@@ -87,7 +102,7 @@ def run():
     problem = bios_problem(gs)
     if problem:
         return fail(*problem)
-    choices = dict(machine_choices(gs), bios=bios_line(gs))
+    choices = dict(machine_choices(gs), bios=bios_line(gs), nvidia=nvidia_line(gs))
     status = "Writing the system configuration"
     libcalamares.job.setprogress(0.02)
     etc = write_flake(root, choices)
@@ -100,7 +115,8 @@ def run():
     if problem:
         return fail("The flake could not be locked", problem)
     status = "Installing islaOS"
-    code, tail = install_system(root, "path:{}#islaos".format(etc))
+    with builds_on_disk(root):
+        code, tail = install_system(root, "path:{}#islaos".format(etc))
     if code != 0:
         return fail("nixos-install failed", tail)
     point_at_etc(etc, root)

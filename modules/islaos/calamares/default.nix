@@ -10,9 +10,10 @@ let
     cfg="''${XDG_RUNTIME_DIR:-/tmp}/islaos-installer"
     rm -rf "$cfg"
     mkdir -p "$cfg"
-    for f in settings.conf qml; do
-      ln -s ${calamaresConfig}/etc/calamares/$f "$cfg/$f"
-    done
+    ln -s ${calamaresConfig}/etc/calamares/qml "$cfg/qml"
+    settings=settings.conf
+    islaos-nvidia-check && settings=settings-nvidia.conf
+    ln -s ${calamaresConfig}/etc/calamares/$settings "$cfg/settings.conf"
     # Legacy BIOS partitions differently (config/bios/partition.conf).
     modules=modules
     [ -d /sys/firmware/efi ] || modules=modules-bios

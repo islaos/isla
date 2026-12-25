@@ -72,7 +72,7 @@ manual, swap and LUKS. Nothing is partitioned by islaOS code.
 |`config/settings.conf`|the sequence: welcome, locale, keyboard, partition, users, summary, then exec (partition, mount, `islaos`, users, umount), finished|
 |`config/modules/*.conf`|module settings: ext4 and btrfs, a 1 GiB ESP, swap choices, no root password|
 |`config/bios/partition.conf`|replaces `partition.conf` when the machine booted in legacy BIOS mode (below)|
-|`branding/islaos/`|`branding.desc`, `stylesheet.qss` (Isla's dark tokens), the QML rail and navigation, the slideshow, the Isla mark and wordmark|
+|`branding/islaos/`|`branding.desc`, `stylesheet.qss` (Isla's dark tokens), the QML rail and navigation, the Graphics page, the slideshow, the Isla mark and wordmark|
 |`modules/islaos/`|the `islaos` Python job (`main.py`, `islaos_flake.py`, `islaos_bios.py`)|
 
 The `islaos` job is the Calamares twin of `install.sh`: it copies Isla's flake
@@ -103,8 +103,47 @@ alongside keep the disk's partition table and add `/boot` and the root.
 
 The installer stops before `nixos-install`, naming what to change, when no
 disk was picked for the boot loader, when `/boot` sits inside an encrypted
-root, or when a GPT disk has no BIOS boot partition. GRUB's menu does not
-list other systems on the disk (no os-prober).
+root, or when a GPT disk has no BIOS boot partition. GRUB's menu also
+lists the other systems os-prober finds.
+
+### NVIDIA
+
+The image starts on Mesa on every card. NVIDIA's own driver is a choice at
+install time, in both installers, when `islaos-nvidia-check` finds that the
+card that drives the screens is a GTX 16, an RTX 20 or newer: the
+cards its open kernel module supports. The graphical installer then
+shows a Graphics page (`settings-nvidia.conf` and `branding/islaos/graphics.qml`).
+Older cards, and laptops whose built-in graphics drive the screen, stay on Mesa.
+
+The choice is one line of `/etc/nixos/local.nix`, which can also be added or
+removed later:
+
+```nix
+islaos.nvidia.enable = true;
+```
+
+```bash
+sudo nixos-rebuild switch --flake /etc/nixos#islaos   # then restart
+```
+
+It selects the driver and allows its unfree packages, and no others
+(`modules/islaos/nvidia/`). The driver, about 400 MB, comes from NVIDIA's
+servers; its open kernel module comes built from the NixOS cache.
+
+The `hardware.nvidia` options stay yours to set. If the card hangs the whole
+machine, try the closed kernel module without the GSP firmware (up to RTX 40;
+newer cards need the open one). That module is compiled on the machine:
+
+```nix
+hardware.nvidia.open = false;
+boot.kernelParams = [ "nvidia.NVreg_EnableGpuFirmware=0" ];
+```
+
+A laptop with two graphics cards needs its own setup instead
+([NixOS wiki](https://wiki.nixos.org/wiki/NVIDIA)).
+
+On your own NixOS with Isla's modules, set up the driver as usual: Isla finds
+it in `services.xserver.videoDrivers`.
 
 ### The terminal installer
 
@@ -179,7 +218,7 @@ NetworkManager, PipeWire, Bluetooth, CUPS with driverless network printers
 time zone, language and keyboard layout and writes them to `local.nix`.
 
 Not included: Google Chrome (unfree, not cached), a printer settings page in Isla (printers are added at http://localhost:631), NVIDIA's driver (the image
-uses Mesa; on NVIDIA hardware add the driver in `local.nix`), any login
+uses Mesa; the installer offers it, see [NVIDIA](#nvidia)), any login
 (WhatsApp, Slack, Spotify, calendar and mail accounts are the user's to add),
 secure boot. Disk encryption exists only in the graphical installer's guided erase flow.
 

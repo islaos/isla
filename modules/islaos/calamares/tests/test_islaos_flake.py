@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "modules" / "islaos"))
 
 from islaos_bios import bios_line  # noqa: E402
-from islaos_flake import LOCAL_NIX, full_name, machine_choices  # noqa: E402
+from islaos_flake import LOCAL_NIX, NVIDIA_CHOICE, full_name, machine_choices, nvidia_line  # noqa: E402
 
 
 class Storage:
@@ -24,15 +24,27 @@ class Storage:
 class MachineChoicesTest(unittest.TestCase):
     def test_keeps_the_answers(self):
         answers = Storage(username="ana", fullname="Ana de Souza", keyboardLayout="us", keyboardVariant="intl")
-        local = LOCAL_NIX.format(**machine_choices(answers), bios=bios_line(answers))
+        local = LOCAL_NIX.format(**machine_choices(answers), bios=bios_line(answers), nvidia=nvidia_line(answers))
         self.assertIn('users.users."ana".description = "Ana de Souza";', local)
         self.assertIn('xkb.layout = "us";', local)
         self.assertIn('xkb.variant = "intl";', local)
         self.assertNotIn("biosDisk", local)
+        self.assertNotIn("nvidia", local)
 
     def test_defaults_what_is_missing(self):
         choices = machine_choices(Storage())
         self.assertEqual((choices["user"], choices["name"], choices["layout"]), ("isla", "", "us"))
+
+
+class NvidiaLineTest(unittest.TestCase):
+    def test_only_the_nvidia_choice_installs_it(self):
+        self.assertEqual(nvidia_line(Storage(packagechooser_graphics="Mesa (open source)")), "")
+        self.assertIn("islaos.nvidia.enable = true;", nvidia_line(Storage(packagechooser_graphics=NVIDIA_CHOICE)))
+
+    def test_the_page_offers_and_starts_on_that_choice(self):
+        base = pathlib.Path(__file__).parents[1]
+        self.assertIn('choice: "{}"'.format(NVIDIA_CHOICE), (base / "branding/islaos/graphics.qml").read_text())
+        self.assertIn('packageChoice: "{}"'.format(NVIDIA_CHOICE), (base / "config/modules/graphics.conf").read_text())
 
 
 class FullNameTest(unittest.TestCase):

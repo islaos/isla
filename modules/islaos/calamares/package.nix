@@ -36,6 +36,10 @@ stdenv.mkDerivation {
     ln -s ${calamares}/share/calamares/qml $out/etc/calamares/qml
 
     substituteInPlace $out/etc/calamares/settings.conf --replace-fail @out@ $out
+    # The same steps plus the Graphics page, for a machine NVIDIA's driver supports.
+    sed 's/^  - keyboard$/&\n  - packagechooserq@graphics/' $out/etc/calamares/settings.conf \
+      >$out/etc/calamares/settings-nvidia.conf
+    grep -q packagechooserq@graphics$ $out/etc/calamares/settings-nvidia.conf
     # @out@ in the branding is the config root, where QSS url() needs an absolute path.
     ${python3}/bin/python3 -I $out/share/calamares/theme/render.py \
       $out/share/calamares/theme/islaos $out/share/calamares/branding/islaos --root $out/etc/calamares

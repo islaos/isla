@@ -9,7 +9,7 @@ bundles, `theme.js` and `transitions.js` load blocking in `<head>`, and each fil
 `demos/` loads on its own when its demo nears the view. No inline `<script>`: the CSP
 does not allow it.
 
-- [Build](../../../docs/site/build.md), [Device budget](../../../docs/site/device-budget.md) and [Try it](../../../docs/site/try-it.md).
+- [Build](../../../docs/site/build/build.md), [Device budget](../../../docs/site/design/device-budget.md) and [Try it](../../../docs/site/content/try-it.md).
 
 <!-- pages:start -->
 

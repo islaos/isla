@@ -20,4 +20,4 @@ feature demo or of the configuration switches) and `demo_use`
 own. Never any personal data. Off under Global Privacy Control or
 with localStorage `analytics` = `off`, set by the switch on `/privacy`
 (which also sets GA's `ga-disable-<ID>` kill switch). Its origins are in
-the CSP (see [Deploy](deploy.md)).
+the CSP (see [Deploy](../build/deploy.md)).

@@ -19,17 +19,17 @@ Run it from `site/`, then open http://127.0.0.1:8765/:
 
 `nix build .#site` (from the repo root) runs the same build from a clean tree.
 Both Workers are deployed by hand with `wrangler deploy` from `site/`, never from
-CI: read [Deploy](../docs/site/deploy.md) first. The page says the image is on
+CI: read [Deploy](../docs/site/build/deploy.md) first. The page says the image is on
 GitHub Releases, so deploy it only once a release carries one.
 
-- [Sources](../docs/site/sources.md): what each page and source file holds.
-- [Build](../docs/site/build.md) and [Deploy](../docs/site/deploy.md).
-- [Languages](../docs/site/languages.md): the catalogs and how to add one.
-- [Features](../docs/site/features.md) and [Claims](../docs/site/claims.md): what the pages show and promise.
-- [Components](../docs/site/components.md) and [Motion](../docs/site/motion.md): the shared markup, and the tokens every effect uses.
-- [Try it](../docs/site/try-it.md): the embedded [Storybook](../storybook/README.md) desktop.
-- [Device budget](../docs/site/device-budget.md), [Analytics](../docs/site/analytics.md) and [Privacy](../docs/site/privacy.md).
-- [Waitlist](../docs/site/waitlist.md): the addresses collected earlier.
+- [Sources](../docs/site/build/sources.md): what each page and source file holds.
+- [Build](../docs/site/build/build.md) and [Deploy](../docs/site/build/deploy.md).
+- [Languages](../docs/site/content/languages.md): the catalogs and how to add one.
+- [Features](../docs/site/content/features.md) and [Claims](../docs/site/content/claims.md): what the pages show and promise.
+- [Components](../docs/site/design/components.md) and [Motion](../docs/site/design/motion.md): the shared markup, and the tokens every effect uses.
+- [Try it](../docs/site/content/try-it.md): the embedded [Storybook](../storybook/README.md) desktop.
+- [Device budget](../docs/site/design/device-budget.md), [Analytics](../docs/site/visitor-data/analytics.md) and [Privacy](../docs/site/visitor-data/privacy.md).
+- [Waitlist](../docs/site/visitor-data/waitlist.md): the addresses collected earlier.
 
 <!-- pages:start -->
 

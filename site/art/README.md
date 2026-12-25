@@ -7,7 +7,7 @@ and the ones in `src/release/` to `release/`. The site's build copies the PNG an
 SVG files of this folder and of `release/` into `dist/art/`, so keep sources in
 `src/`.
 
-- [Features section](../../docs/site/features.md): how to retake its pictures.
+- [Features section](../../docs/site/content/features.md): how to retake its pictures.
 
 <!-- pages:start -->
 

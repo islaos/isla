@@ -30,7 +30,7 @@ fails the build. Then it writes:
 - every page in every language (`render.js`): the templates with the area's
   run of script tags replaced in place by one tag for its bundle, and
   framebudget's boot script inlined at the `<!-- framebudget: ... -->`
-  marker, first in `<head>` (see [Device budget](device-budget.md)); plus `sitemap.xml` and
+  marker, first in `<head>` (see [Device budget](../design/device-budget.md)); plus `sitemap.xml` and
   `robots.txt`.
 - `assets/js/theme.js` as it is.
 - `assets/js/budget/`: `budget.js` bundled by esbuild as an ES module

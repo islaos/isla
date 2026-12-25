@@ -1,11 +1,8 @@
 // What the language checks share: choosing a language and waiting for the screen to read a certain way.
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { distance } from "./lib/golden.mjs";
+import { distance, goldenFile } from "./lib/golden.mjs";
 import { until } from "./lib/run.mjs";
 import { WINDOW } from "./states.mjs";
-
-const GOLDENS = fileURLToPath(new URL("goldens/shell/", import.meta.url));
 
 export const language = (sb, code) => sb.ipc("isladevstate", "setPref", "language", code);
 
@@ -23,5 +20,5 @@ export async function looks(sb, reference, max, message, differs = false) {
 
 // Goldens match only the maintainer's machine: CI sets ISLA_UI_GOLDENS=skip.
 export async function golden(sb, name, message) {
-  if (process.env.ISLA_UI_GOLDENS !== "skip") await looks(sb, join(GOLDENS, `${name}.png`), 0.8, message);
+  if (process.env.ISLA_UI_GOLDENS !== "skip") await looks(sb, goldenFile("shell", name), 0.8, message);
 }

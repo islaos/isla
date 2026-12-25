@@ -46,7 +46,7 @@ let
     genericName = "System Installer";
     comment = "Install islaOS on this computer";
     exec = "install-islaos";
-    icon = "${../../../icons/color/scalable/isla.svg}";
+    icon = "${../../../icons/color/scalable/system/isla.svg}";
     categories = [ "System" ];
     keywords = [
       "install"

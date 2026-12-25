@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Question
+    url: https://github.com/islaos/isla/discussions/new?category=q-a
+    about: Ask how to install, configure or use Isla and islaOS.
+  - name: Early idea
+    url: https://github.com/islaos/isla/discussions/new?category=ideas
+    about: Talk about an idea that is not a concrete request yet.
   - name: Documentation
     url: https://islaos.org/docs/
     about: Read the install, configuration and troubleshooting docs before opening an issue.

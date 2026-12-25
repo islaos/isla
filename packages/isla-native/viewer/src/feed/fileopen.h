@@ -14,6 +14,7 @@ namespace FileOpen {
 // then (the file closes unseen). The caller drops an answer it no longer
 // wants (a generation counter); the file closes when `done` returns
 // unless `done` took its fd.
-void start(QObject *context, const QString &path, const VideoFile::Accept &accept, std::function<void(VideoFile &file)> done);
+void start(QObject *context, const QString &path, const VideoFile::Accept &accept,
+           std::function<void(VideoFile &file)> done);
 
 } // namespace FileOpen

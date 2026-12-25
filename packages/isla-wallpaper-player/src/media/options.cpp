@@ -82,10 +82,9 @@ Whitelist whitelistOf(Accept accept, bool audio)
     case Accept::Picture:
         return {"png_pipe,jpeg_pipe,webp_pipe,webp_anim,gif,mov", "png,mjpeg,webp,webp_anim,gif,av1,libdav1d"};
     case Accept::Motion:
-        return {"mov,matroska,gif,webp_anim",
-                audio ? "h264,hevc,vp8,vp9,libvpx,libvpx-vp9,av1,libdav1d,gif,webp_anim,"
-                        "aac,opus,libopus,vorbis,libvorbis,mp3float,mp3,flac"
-                      : "h264,hevc,vp8,vp9,libvpx,libvpx-vp9,av1,libdav1d,gif,webp_anim"};
+        return {"mov,matroska,gif,webp_anim", audio ? "h264,hevc,vp8,vp9,libvpx,libvpx-vp9,av1,libdav1d,gif,webp_anim,"
+                                                      "aac,opus,libopus,vorbis,libvorbis,mp3float,mp3,flac"
+                                                    : "h264,hevc,vp8,vp9,libvpx,libvpx-vp9,av1,libdav1d,gif,webp_anim"};
     default:
         return {"mov,matroska", "h264,hevc,vp8,vp9,libvpx,libvpx-vp9,av1,libdav1d"};
     }
@@ -108,7 +107,7 @@ bool setDemuxerOptions(mpv_handle *mpv, const Whitelist &list)
     return mpv_set_option(mpv, "demuxer-lavf-o", MPV_FORMAT_NODE, &map) >= 0;
 }
 
-template<size_t N>
+template <size_t N>
 bool setAll(mpv_handle *mpv, const char *const (&options)[N][2])
 {
     for (const auto &kv : options)

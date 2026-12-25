@@ -15,10 +15,10 @@ struct Probe
     const char *codecName = ""; // mpv's codec name (track-list/N/codec)
     uint32_t width = 0;         // as stored, before the rotation
     uint32_t height = 0;
-    uint32_t rotate = 0;        // the container's rotation, clockwise degrees (0, 90, 180, 270)
+    uint32_t rotate = 0; // the container's rotation, clockwise degrees (0, 90, 180, 270)
     uint32_t fpsMilli = 0;
     int64_t durationUs = 0;
-    bool hasAudio = false;      // an allowlisted audio track (Watch with sound)
+    bool hasAudio = false; // an allowlisted audio track (Watch with sound)
 };
 
 // What a mode plays: Play, Preview and Still videos; View pictures (still

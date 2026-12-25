@@ -17,7 +17,8 @@ namespace {
 
 QString postersDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/isla/wallpaper/posters");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)
+           + QStringLiteral("/isla/wallpaper/posters");
 }
 
 // Opaque RGB: a wallpaper has no alpha, and the PNG is a third smaller.
@@ -91,7 +92,8 @@ void PosterWriter::save(QQuickItem *item, const QString &key, const QSize &size)
         QMetaObject::invokeMethod(this, [this, key, path] { emit saved(key, path); }, Qt::QueuedConnection);
         return;
     }
-    const QSharedPointer<QQuickItemGrabResult> grab = item && size.isValid() && !size.isEmpty() ? item->grabToImage(size) : nullptr;
+    const QSharedPointer<QQuickItemGrabResult> grab
+        = item && size.isValid() && !size.isEmpty() ? item->grabToImage(size) : nullptr;
     if (!grab) {
         QMetaObject::invokeMethod(this, [this, key] { emit failed(key); }, Qt::QueuedConnection);
         return;
@@ -112,7 +114,8 @@ void PosterWriter::save(QQuickItem *item, const QString &key, const QSize &size)
         inFlight()[path].grab.reset();
         QThreadPool::globalInstance()->start([image, key, path] {
             const bool ok = !image.isNull() && writePng(image, path);
-            QMetaObject::invokeMethod(QCoreApplication::instance(), [key, path, ok] { finish(key, path, ok); }, Qt::QueuedConnection);
+            QMetaObject::invokeMethod(
+                QCoreApplication::instance(), [key, path, ok] { finish(key, path, ok); }, Qt::QueuedConnection);
         });
     });
     const auto drop = [result, key, path] {

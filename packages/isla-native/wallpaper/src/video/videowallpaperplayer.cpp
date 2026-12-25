@@ -139,7 +139,8 @@ void VideoWallpaper::onFrame(const wallproto::Packet &p, FdList &fds)
         // A Drop: a dmabuf frame after the Fallback, before the memfd's
         // Buffers; the player let go of those buffers with the Fallback.
         if (verdict != wallproto::Verdict::Drop)
-            breach(fence >= 0 && verdict == wallproto::Verdict::Accept ? "a fence that is no sync_file" : "a Frame out of order, unfenced or too fast");
+            breach(fence >= 0 && verdict == wallproto::Verdict::Accept ? "a fence that is no sync_file"
+                                                                       : "a Frame out of order, unfenced or too fast");
         return;
     }
     // The newest frame goes to the render thread once its render is done
@@ -151,10 +152,11 @@ void VideoWallpaper::onFrame(const wallproto::Packet &p, FdList &fds)
     }
     const quint32 index = p.index;
     const qint64 timeUs = p.timeUs;
-    auto wait = std::make_unique<FenceWait>(fence, m_intake->memfd() ? -1 : m_dmabufs.at(int(index)), [this, index, timeUs] {
-        m_wait.reset();
-        deliver(index, timeUs);
-    });
+    auto wait
+        = std::make_unique<FenceWait>(fence, m_intake->memfd() ? -1 : m_dmabufs.at(int(index)), [this, index, timeUs] {
+              m_wait.reset();
+              deliver(index, timeUs);
+          });
     if (!wait->pending())
         return deliver(index, timeUs);
     m_wait = std::move(wait);

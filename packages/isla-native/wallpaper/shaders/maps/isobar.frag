@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -62,10 +63,8 @@ void main()
     vec2 h2 = vec2(a * 0.82 + 0.14 * sin(t * 0.61 + 2.0), 0.28 + 0.10 * sin(t * 0.83 + 1.0));
     vec2 l1 = vec2(a * 0.60 + 0.16 * cos(t * 0.53 + 0.5), 0.80 + 0.09 * sin(t * 0.97 + 2.5));
     vec2 l2 = vec2(a * 0.10 + 0.09 * sin(t * 0.71 + 4.0), 0.14 + 0.07 * cos(t * 0.59 + 3.0));
-    float P = 1.00 * gauss(p, h1, 0.40)
-            + 0.80 * gauss(p, h2, 0.34)
-            - 0.95 * gauss(p, l1, 0.30)
-            - 0.65 * gauss(p, l2, 0.36);
+    float P
+        = 1.00 * gauss(p, h1, 0.40) + 0.80 * gauss(p, h2, 0.34) - 0.95 * gauss(p, l1, 0.30) - 0.65 * gauss(p, l2, 0.36);
     vec2 o = vec2(sin(t * 0.37), cos(t * 0.29)) * 3.0;
     P += 0.12 * (noise(p * 1.5 + o) - 0.5) + 0.05 * (noise(p * 3.6 - o.yx) - 0.5);
     P += 0.10 * (p.y - 0.5);

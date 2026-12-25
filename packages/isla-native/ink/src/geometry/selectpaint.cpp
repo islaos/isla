@@ -28,7 +28,7 @@ std::array<QRectF, 4> around(const QRectF &outer, const QRectF &inner)
 std::array<QPointF, 8> handlePoints(const QRectF &r)
 {
     const QPointF c = r.center();
-    return {r.topLeft(), QPointF(c.x(), r.top()), r.topRight(), QPointF(r.right(), c.y()),
+    return {r.topLeft(),     QPointF(c.x(), r.top()),    r.topRight(),   QPointF(r.right(), c.y()),
             r.bottomRight(), QPointF(c.x(), r.bottom()), r.bottomLeft(), QPointF(r.left(), c.y())};
 }
 

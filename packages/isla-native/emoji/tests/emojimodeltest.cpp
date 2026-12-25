@@ -33,10 +33,11 @@ private slots:
         });
         connect(&m_model, &QAbstractItemModel::rowsRemoved, this,
                 [this](const QModelIndex &, int first, int last) { m_view.remove(first, last - first + 1); });
-        connect(&m_model, &QAbstractItemModel::dataChanged, this, [this](const QModelIndex &from, const QModelIndex &to) {
-            for (int i = from.row(); i <= to.row(); ++i)
-                m_view[i] = m_model.emojiAt(i);
-        });
+        connect(&m_model, &QAbstractItemModel::dataChanged, this,
+                [this](const QModelIndex &from, const QModelIndex &to) {
+                    for (int i = from.row(); i <= to.row(); ++i)
+                        m_view[i] = m_model.emojiAt(i);
+                });
         connect(&m_model, &QAbstractItemModel::modelReset, this, [] { QFAIL("a reset"); });
     }
 

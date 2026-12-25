@@ -64,8 +64,7 @@ void waitFrame(Channel &channel, Media &media, int wakeFd, const Probe &probe)
         Packet p;
         int fd;
         // Only Quit is valid here, and it exits.
-        while (w.socket && channel.next(false, &p, &fd) != Step::None) {
-        }
+        while (w.socket && channel.next(false, &p, &fd) != Step::None) {}
         if (!w.media)
             continue;
         media.drain();
@@ -190,7 +189,8 @@ void send(Channel &channel, const Probe &probe, Size upright, Size fit, int memf
         refuseSize(channel, d.size, "the decoder");
     const bool turned = d.rotate == 90 || d.rotate == 270;
     const Size upright = turned ? Size{d.size.height, d.size.width} : d.size;
-    const Size fit = exporting ? upright : fitInside(upright.width, upright.height, open.width, open.height, kMaxViewPixels);
+    const Size fit
+        = exporting ? upright : fitInside(upright.width, upright.height, open.width, open.height, kMaxViewPixels);
     Slots slots;
     if (!slots.create(1, softStride(fit.width), fit.height, Slots::Seal::Later))
         channel.fail(ErrorInternal, probe);
@@ -199,8 +199,8 @@ void send(Channel &channel, const Probe &probe, Size upright, Size fit, int memf
     if (!slots.freeze())
         channel.fail(ErrorInternal, probe);
     send(channel, probe, upright, fit, slots.fd(), exporting);
-    logLine("%s: %ux%u%s turned %u into %ux%u, frame %lld ms after start", exporting ? "export" : "view",
-            upright.width, upright.height, d.alpha ? " with alpha" : "", d.rotate, fit.width, fit.height,
+    logLine("%s: %ux%u%s turned %u into %ux%u, frame %lld ms after start", exporting ? "export" : "view", upright.width,
+            upright.height, d.alpha ? " with alpha" : "", d.rotate, fit.width, fit.height,
             static_cast<long long>((nowUs() - startedUs()) / 1000));
     quit(0);
 }

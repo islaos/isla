@@ -13,8 +13,8 @@
 #include <csignal>
 #include <fcntl.h>
 #include <spawn.h>
-#include <sys/syscall.h>
 #include <sys/socket.h>
+#include <sys/syscall.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -42,7 +42,9 @@ QString bwrap()
 // The kernel driver behind /dev/dri/renderD<minor> ("nvidia", "i915", ...).
 QString driverOf(int minor)
 {
-    return QFileInfo(QStringLiteral("/sys/dev/char/226:%1/device/driver").arg(minor)).symLinkTarget().section(QLatin1Char('/'), -1);
+    return QFileInfo(QStringLiteral("/sys/dev/char/226:%1/device/driver").arg(minor))
+        .symLinkTarget()
+        .section(QLatin1Char('/'), -1);
 }
 
 void bind(QStringList &a, const QString &flag, const QString &path)
@@ -54,7 +56,8 @@ void gpuArgs(QStringList &a, int minor)
 {
     if (QFileInfo::exists(QStringLiteral("/run/opengl-driver"))) {
         bind(a, QStringLiteral("--ro-bind"), QStringLiteral("/run/opengl-driver"));
-        a << QStringLiteral("--setenv") << QStringLiteral("LD_LIBRARY_PATH") << QStringLiteral("/run/opengl-driver/lib");
+        a << QStringLiteral("--setenv") << QStringLiteral("LD_LIBRARY_PATH")
+          << QStringLiteral("/run/opengl-driver/lib");
     }
     bind(a, QStringLiteral("--dev-bind"), QStringLiteral("/dev/dri/renderD%1").arg(minor));
     if (driverOf(minor) != QLatin1String("nvidia")) {
@@ -70,7 +73,8 @@ void gpuArgs(QStringList &a, int minor)
     }
     // nvidia0..N, nvidiactl and nvidia-uvm (CUDA, so NVDEC): never
     // nvidia-uvm-tools (profiling) or nvidia-modeset.
-    const QStringList nodes = QDir(QStringLiteral("/dev")).entryList({QStringLiteral("nvidia*")}, QDir::System | QDir::NoDotAndDotDot);
+    const QStringList nodes
+        = QDir(QStringLiteral("/dev")).entryList({QStringLiteral("nvidia*")}, QDir::System | QDir::NoDotAndDotDot);
     for (const QString &n : nodes) {
         if (n == QLatin1String("nvidia-uvm-tools") || n == QLatin1String("nvidia-modeset"))
             continue;
@@ -91,11 +95,12 @@ QStringList argv(int renderMinor)
 {
     QStringList a;
     a << Scope::prefix();
-    a << bwrap() << QStringLiteral("--unshare-all") << QStringLiteral("--die-with-parent") << QStringLiteral("--new-session")
-      << QStringLiteral("--cap-drop") << QStringLiteral("ALL") << QStringLiteral("--clearenv");
+    a << bwrap() << QStringLiteral("--unshare-all") << QStringLiteral("--die-with-parent")
+      << QStringLiteral("--new-session") << QStringLiteral("--cap-drop") << QStringLiteral("ALL")
+      << QStringLiteral("--clearenv");
     bind(a, QStringLiteral("--ro-bind"), QStringLiteral("/nix/store"));
-    a << QStringLiteral("--dev") << QStringLiteral("/dev") << QStringLiteral("--proc") << QStringLiteral("/proc") << QStringLiteral("--tmpfs")
-      << QStringLiteral("/tmp");
+    a << QStringLiteral("--dev") << QStringLiteral("/dev") << QStringLiteral("--proc") << QStringLiteral("/proc")
+      << QStringLiteral("--tmpfs") << QStringLiteral("/tmp");
     if (renderMinor > 0)
         gpuArgs(a, renderMinor);
     a << QStringLiteral("--") << player();

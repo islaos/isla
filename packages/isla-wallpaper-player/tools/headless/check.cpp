@@ -22,8 +22,8 @@ long counter(const uint8_t *row, uint32_t width)
     return v;
 }
 
-constexpr double kExpected[9][3] = {{255, 0, 0},     {0, 255, 0},   {0, 0, 255},   {255, 255, 255}, {0, 0, 0},
-                                    {255, 255, 0},   {0, 255, 255}, {255, 0, 255}, {128, 128, 128}};
+constexpr double kExpected[9][3] = {{255, 0, 0},   {0, 255, 0},   {0, 0, 255},   {255, 255, 255}, {0, 0, 0},
+                                    {255, 255, 0}, {0, 255, 255}, {255, 0, 255}, {128, 128, 128}};
 
 // The worst channel error over the nine patches' centres.
 double patchError(const uint8_t *row, uint32_t width)

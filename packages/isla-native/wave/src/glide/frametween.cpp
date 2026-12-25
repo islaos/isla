@@ -110,10 +110,13 @@ void FrameTween::windowGone()
 // would come back into that binding (a binding loop).
 void FrameTween::restLater()
 {
-    QMetaObject::invokeMethod(this, [this] {
-        if (!m_window && m_running)
-            finish();
-    }, Qt::QueuedConnection);
+    QMetaObject::invokeMethod(
+        this,
+        [this] {
+            if (!m_window && m_running)
+                finish();
+        },
+        Qt::QueuedConnection);
 }
 
 qreal FrameTween::valueAt(qreal from, qreal ms) const

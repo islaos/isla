@@ -40,7 +40,8 @@ class BufferSet
 public:
     // Null when a dmabuf does not import (Isla then asks for the memfd)
     // or the memfd does not map. Takes the fds it keeps.
-    static std::unique_ptr<BufferSet> create(const Layout &layout, FdList &fds, QQuickWindow *window, ChannelPtr channel);
+    static std::unique_ptr<BufferSet> create(const Layout &layout, FdList &fds, QQuickWindow *window,
+                                             ChannelPtr channel);
     ~BufferSet();
 
     bool dmabuf() const { return m_layout.dmabuf; }

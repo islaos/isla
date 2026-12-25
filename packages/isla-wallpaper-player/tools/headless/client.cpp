@@ -24,7 +24,7 @@ void closeAll(int *fds, int count)
 constexpr int kPacketsPerWakeup = 16;
 
 // Ready, Buffers or Frame through one intake.
-template<typename Intake>
+template <typename Intake>
 Verdict route(Intake &in, const Packet &p, bool fenced, int64_t nowNs)
 {
     if (p.kind == Ready)

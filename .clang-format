@@ -1,0 +1,27 @@
+# The C++ and shader style: Qt's, at 120 columns, set to what the code already used.
+BasedOnStyle: WebKit
+Standard: c++17
+ColumnLimit: 120
+PointerAlignment: Right
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterClass: true
+  AfterStruct: true
+  AfterEnum: false
+  AfterNamespace: false
+  AfterUnion: true
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+NamespaceIndentation: None
+Cpp11BracedListStyle: true
+SpaceBeforeCpp11BracedList: false
+SpaceInEmptyBlock: false
+AlignAfterOpenBracket: Align
+AlignOperands: Align
+AlignTrailingComments: true
+BreakConstructorInitializers: BeforeColon
+AllowShortFunctionsOnASingleLine: Inline
+FixNamespaceComments: true
+ReflowComments: Never
+BreakTemplateDeclarations: Yes

@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -89,8 +90,7 @@ void main()
 
     // Atmospheric perspective: far layers sit in the haze, near ones go deep.
     float lf = 0.14 + 0.86 * max(layer, 0.0);
-    vec3 tone = mix(mix(c1.rgb, c2.rgb, clamp(lf * 2.0, 0.0, 1.0)), c3.rgb,
-                    clamp(lf * 2.0 - 1.0, 0.0, 1.0));
+    vec3 tone = mix(mix(c1.rgb, c2.rgb, clamp(lf * 2.0, 0.0, 1.0)), c3.rgb, clamp(lf * 2.0 - 1.0, 0.0, 1.0));
     // Mist pooling at the foot of each layer, a quiet supporting gradient.
     float mist = smoothstep(0.02, 0.22, d) * (0.22 - lf * 0.12);
     tone = mix(tone, c1.rgb, mist);

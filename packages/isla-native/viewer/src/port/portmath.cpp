@@ -35,7 +35,8 @@ double stepZoom(double zoom, bool in, double fit, double max, double step)
     const double lo = std::min(fit, max);
     double next = in ? zoom * step : zoom / step;
     for (const double stop : {fit, 1.0}) {
-        const bool crosses = in ? zoom < stop - kSame && next > stop + kSame : zoom > stop + kSame && next < stop - kSame;
+        const bool crosses
+            = in ? zoom < stop - kSame && next > stop + kSame : zoom > stop + kSame && next < stop - kSame;
         if (crosses)
             next = stop;
     }

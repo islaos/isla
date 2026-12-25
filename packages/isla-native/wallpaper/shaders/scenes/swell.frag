@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -65,9 +66,8 @@ void main()
     // Scalloped crests: pointed peaks lifting each row's top edge, each row
     // offset from the last, travelling sideways a little as they come in.
     float sc = 1.0 - abs(sin(xw * 2.3 + u * 2.1 + t * 0.3));
-    float w = 0.42 * sc * sc
-            + 0.16 * sin(xw * 0.7 - u * 0.9 + t * 0.2)
-            + 0.22 * (noise(vec2(xw * 0.5, u * 0.35)) - 0.5);
+    float w
+        = 0.42 * sc * sc + 0.16 * sin(xw * 0.7 - u * 0.9 + t * 0.2) + 0.22 * (noise(vec2(xw * 0.5, u * 0.35)) - 0.5);
     // Far rows flatten out: the sea calms into plain lines toward the horizon.
     w *= smoothstep(0.03, 0.2, dz);
     float k = u - w;

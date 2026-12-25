@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -79,7 +80,8 @@ void main()
     // Planets on four of the orbits, slower further out.
     for (int i = 0; i < 6; i++) {
         float fi = float(i);
-        if (i == 1 || i == 4) continue;
+        if (i == 1 || i == 4)
+            continue;
         float ri = R0 * pow(RATIO, fi);
         float w = 0.025 * pow(RATIO, -1.5 * fi);
         float a = 6.2831 * fract(fi * 0.618 + 0.13) + time * w;

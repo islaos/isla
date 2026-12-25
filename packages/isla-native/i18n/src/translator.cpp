@@ -6,8 +6,7 @@
 #include <QDir>
 #include <QQmlEngine>
 
-Translator::Translator(QObject *parent)
-    : QObject(parent)
+Translator::Translator(QObject *parent) : QObject(parent)
 {
     connect(this, &Translator::languageChanged, this, &Translator::apply);
     connect(this, &Translator::catalogDirChanged, this, &Translator::apply);

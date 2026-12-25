@@ -32,7 +32,7 @@ if(ISLA_PLAYER_BUILD)
         src/sys/memfd.cpp
         src/sys/landlock.cpp
         src/sys/limits.cpp
-        src/sys/seccomp.cpp
+        src/sys/seccomp/seccomp.cpp
         src/media/media.cpp
         src/media/options.cpp
         src/media/probe.cpp

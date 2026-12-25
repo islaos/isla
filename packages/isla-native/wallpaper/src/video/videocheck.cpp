@@ -43,7 +43,8 @@ VideoCheck *&running()
 
 QString cacheDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/isla/wallpaper/videos");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation)
+           + QStringLiteral("/isla/wallpaper/videos");
 }
 
 bool save(const QString &path, const QByteArray &bytes)
@@ -57,7 +58,8 @@ bool save(const QString &path, const QByteArray &bytes)
 VideoCheck::VideoCheck(QObject *parent) : QObject(parent)
 {
     m_timeout.setSingleShot(true);
-    connect(&m_timeout, &QTimer::timeout, this, [this] { finish(QStringLiteral("failed"), QStringLiteral("crashed"), {}, false); });
+    connect(&m_timeout, &QTimer::timeout, this,
+            [this] { finish(QStringLiteral("failed"), QStringLiteral("crashed"), {}, false); });
 }
 
 VideoCheck::~VideoCheck()
@@ -106,12 +108,13 @@ void VideoCheck::begin()
     }
     const VideoFile file = VideoFile::open(m_source);
     if (!file.error().isEmpty()) {
-        finish(QStringLiteral("failed"), file.error(), file.error() == QLatin1String("too-large") ? QStringLiteral("size") : QString(),
-               false);
+        finish(QStringLiteral("failed"), file.error(),
+               file.error() == QLatin1String("too-large") ? QStringLiteral("size") : QString(), false);
         return;
     }
     m_key = QString::fromLatin1(
-        QCryptographicHash::hash((m_source + QLatin1Char('\n') + file.identity()).toUtf8(), QCryptographicHash::Sha256).toHex());
+        QCryptographicHash::hash((m_source + QLatin1Char('\n') + file.identity()).toUtf8(), QCryptographicHash::Sha256)
+            .toHex());
     if (loadCached())
         return;
     m_status = QStringLiteral("checking");
@@ -227,7 +230,8 @@ void VideoCheck::thumbnail()
         finish(QStringLiteral("failed"), QStringLiteral("crashed"), {}, false);
         return;
     }
-    const QImage image = QImage(static_cast<const uchar *>(map), kWidth, kHeight, int(m_stride), QImage::Format_RGBX8888).copy();
+    const QImage image
+        = QImage(static_cast<const uchar *>(map), kWidth, kHeight, int(m_stride), QImage::Format_RGBX8888).copy();
     munmap(map, bytes);
     store(image);
 }
@@ -238,7 +242,9 @@ void VideoCheck::store(const QImage &image)
     m_player.reset();
     m_timeout.stop();
     const QString base = cacheDir() + QLatin1Char('/') + m_key;
-    const QJsonObject facts{{QStringLiteral("width"), m_width}, {QStringLiteral("height"), m_height}, {QStringLiteral("fps"), m_fps},
+    const QJsonObject facts{{QStringLiteral("width"), m_width},
+                            {QStringLiteral("height"), m_height},
+                            {QStringLiteral("fps"), m_fps},
                             {QStringLiteral("durationUs"), double(m_durationUs)}};
     QPointer<VideoCheck> self(this);
     const QString key = m_key;
@@ -254,7 +260,8 @@ void VideoCheck::store(const QImage &image)
             if (!self || self->m_key != key)
                 return;
             self->m_thumb = ok ? base + QStringLiteral(".png") : QString();
-            self->finish(ok ? QStringLiteral("ready") : QStringLiteral("failed"), ok ? QString() : QStringLiteral("crashed"), {}, false);
+            self->finish(ok ? QStringLiteral("ready") : QStringLiteral("failed"),
+                         ok ? QString() : QStringLiteral("crashed"), {}, false);
         });
     });
 }
@@ -271,7 +278,8 @@ void VideoCheck::finish(const QString &status, const QString &error, const QStri
     m_limit = limit;
     if (cache && !m_key.isEmpty() && QDir().mkpath(cacheDir())) {
         const QJsonObject o{{QStringLiteral("error"), error}, {QStringLiteral("limit"), limit}};
-        save(cacheDir() + QLatin1Char('/') + m_key + QStringLiteral(".json"), QJsonDocument(o).toJson(QJsonDocument::Compact));
+        save(cacheDir() + QLatin1Char('/') + m_key + QStringLiteral(".json"),
+             QJsonDocument(o).toJson(QJsonDocument::Compact));
     }
     emit changed();
     if (running() == this) {

@@ -24,6 +24,7 @@ let
       pkgs.cargo
       pkgs.rustfmt
     ];
+    clang-format = [ pkgs.clang-tools ];
   };
 in
 pkgs.writeShellApplication {

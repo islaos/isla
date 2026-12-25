@@ -54,7 +54,8 @@ void ViewImage::startView()
 void ViewImage::onViewFile(const VideoFile &file)
 {
     if (!file.error().isEmpty())
-        return fail(file.error(), file.error() == QLatin1String("too-large") ? ViewErrors::fileLimit(file.size()) : QString());
+        return fail(file.error(),
+                    file.error() == QLatin1String("too-large") ? ViewErrors::fileLimit(file.size()) : QString());
     m_view = PlayerProcess::start(
         0, QStringLiteral("view"), [this](const wallproto::Packet &p, FdList &fds) { onViewPacket(p, fds); },
         [this](bool malformed) {

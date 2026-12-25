@@ -151,8 +151,7 @@ void PcmSink::flush()
 void PcmSink::drainPipe()
 {
     char buf[4096];
-    for (int i = 0; i < kPipeBytes / int(sizeof buf) + 1 && read(m_fd, buf, sizeof buf) > 0; i++) {
-    }
+    for (int i = 0; i < kPipeBytes / int(sizeof buf) + 1 && read(m_fd, buf, sizeof buf) > 0; i++) {}
 }
 
 void PcmSink::pump()

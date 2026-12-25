@@ -16,8 +16,8 @@ const QString kSpace = QStringLiteral(
 
 const QRegularExpression &entryPattern()
 {
-    static const QRegularExpression pattern(QStringLiteral("#[%1]([^%1]+)[%1]E\\d+\\.\\d+[%1]([^\\n\\r\\x{2028}\\x{2029}]+)\\z")
-                                                .arg(kSpace));
+    static const QRegularExpression pattern(
+        QStringLiteral("#[%1]([^%1]+)[%1]E\\d+\\.\\d+[%1]([^\\n\\r\\x{2028}\\x{2029}]+)\\z").arg(kSpace));
     return pattern;
 }
 

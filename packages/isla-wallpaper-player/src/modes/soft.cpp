@@ -63,8 +63,7 @@ struct Soft
             Packet p;
             int fd;
             // Only Quit is valid here, and it exits.
-            while (w.socket && channel.next(false, &p, &fd) != Step::None) {
-            }
+            while (w.socket && channel.next(false, &p, &fd) != Step::None) {}
             if (!w.media)
                 continue;
             media.drain();
@@ -117,8 +116,7 @@ struct Soft
             Packet p;
             int fd;
             if (waitFor(soft.channel, soft.wakeFd, int((left + 999) / 1000)).socket)
-                while (soft.channel.next(false, &p, &fd) != Step::None) {
-                }
+                while (soft.channel.next(false, &p, &fd) != Step::None) {}
         }
         soft.sendFrame(uint32_t(i), times[i]);
         if (i == n - 1)

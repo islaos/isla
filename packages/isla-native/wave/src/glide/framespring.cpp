@@ -95,10 +95,13 @@ void FrameSpring::windowGone()
 // would come back into that binding (a binding loop).
 void FrameSpring::restLater()
 {
-    QMetaObject::invokeMethod(this, [this] {
-        if (!m_window && m_moving)
-            snap();
-    }, Qt::QueuedConnection);
+    QMetaObject::invokeMethod(
+        this,
+        [this] {
+            if (!m_window && m_moving)
+                snap();
+        },
+        Qt::QueuedConnection);
 }
 
 // A start times its first step from now, however late the first frame.

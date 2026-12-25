@@ -91,6 +91,22 @@
         }
       );
 
-      formatter = forAllSystems (_: pkgs: pkgs.nixfmt-tree);
+      # `nix fmt` formats every language that has a formatter; the gate checks the same ones.
+      formatter = forAllSystems (
+        _: pkgs:
+        pkgs.nixfmt-tree.override {
+          runtimeInputs = [ pkgs.clang-tools ];
+          settings.formatter.clang-format = {
+            command = "clang-format";
+            options = [ "-i" ];
+            includes = [
+              "*.c"
+              "*.cpp"
+              "*.frag"
+              "*.h"
+            ];
+          };
+        }
+      );
     };
 }

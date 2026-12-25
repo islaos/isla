@@ -70,7 +70,8 @@ private slots:
         for (int i = 0; i <= 40; ++i) {
             const qreal p = i / 40.0;
             QVERIFY2(std::abs(valueAt(c, 800 * p) - halo(p / 2)) < 0.006, qPrintable(u"swell at %1"_s.arg(p)));
-            QVERIFY2(std::abs(valueAt(c, 800 + 800 * p) - halo(0.5 + p / 2)) < 0.006, qPrintable(u"settle at %1"_s.arg(p)));
+            QVERIFY2(std::abs(valueAt(c, 800 + 800 * p) - halo(0.5 + p / 2)) < 0.006,
+                     qPrintable(u"settle at %1"_s.arg(p)));
         }
         // Linear would be -1.5 here.
         QVERIFY(std::abs(valueAt(c, 200) - halo(0.125)) < 0.006);

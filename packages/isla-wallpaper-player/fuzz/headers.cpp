@@ -32,7 +32,8 @@ void mediaMagic(const uint8_t *data, size_t size)
     // Exactly the bytes sniff is given, on the heap: ASan sees any read past them.
     const int n = int(std::min<size_t>(size, 64));
     const std::vector<unsigned char> head(data, data + n);
-    const auto starts = [&](const char *magic, int len) { return n >= len && std::memcmp(head.data(), magic, size_t(len)) == 0; };
+    const auto starts
+        = [&](const char *magic, int len) { return n >= len && std::memcmp(head.data(), magic, size_t(len)) == 0; };
     using MediaMagic::Kind;
     const Kind k = MediaMagic::sniff(head.data(), n);
     require((k == Kind::Png) == starts("\x89PNG\r\n\x1a\n", 8));
@@ -40,7 +41,8 @@ void mediaMagic(const uint8_t *data, size_t size)
     require(k != Kind::Gif || starts("GIF87a", 6) || starts("GIF89a", 6));
     require(k != Kind::Webp || (starts("RIFF", 4) && std::memcmp(head.data() + 8, "WEBP", 4) == 0));
     require(k != Kind::Avif || (n >= 16 && std::memcmp(head.data() + 4, "ftyp", 4) == 0));
-    require(k != Kind::Video || starts("\x1a\x45\xdf\xa3", 4) || (n >= 16 && std::memcmp(head.data() + 4, "ftyp", 4) == 0));
+    require(k != Kind::Video || starts("\x1a\x45\xdf\xa3", 4)
+            || (n >= 16 && std::memcmp(head.data() + 4, "ftyp", 4) == 0));
     require(MediaMagic::picture(k) == (k != Kind::None && k != Kind::Video));
 }
 

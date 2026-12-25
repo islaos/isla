@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 
 from core.repo import Repo
-from rules.patterns import split_comments
+from rules.comments import split_comments
 
 SIGNIFICANT = re.compile(r"[A-Za-z0-9_]{3}")
 SKIPPED = re.compile(r"(import|pragma|from|use|mod|pub use)\b")

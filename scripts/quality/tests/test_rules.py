@@ -5,7 +5,8 @@ from pathlib import Path
 
 from core import languages
 from core import repo as repo_model
-from rules import duplicates, layout, naming
+from rules import duplicates, layout, metrics, naming
+from rules.comments import split_comments
 
 
 class NamingTests(unittest.TestCase):
@@ -38,6 +39,22 @@ def make_repo(root: Path, files: dict[str, str], window: int) -> repo_model.Repo
 
 def lines(prefix: str, count: int) -> str:
     return "".join(f"const {prefix}{i} = compute({prefix}{i}, {i});\n" for i in range(count))
+
+
+class NativeLanguageTests(unittest.TestCase):
+    def test_cpp_methods_and_shader_functions_are_measured(self):
+        body = "(int a, int b)\n{\n    if (a > b)\n        return a;\n    return b;\n}\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = make_repo(Path(tmp), {"a.cpp": "int Box::widest" + body, "a.frag": "#version 440\nint widest" + body}, 5)
+            method = list(metrics.file_functions(repo, "a.cpp", "cpp"))
+            shader = list(metrics.file_functions(repo, "a.frag", "glsl"))
+        self.assertEqual([(f.name, f.ccn, f.params) for f in method], [("Box::widest", 2, 2)])
+        self.assertEqual([(f.name, f.ccn, f.params) for f in shader], [("widest", 2, 2)])
+
+    def test_block_comments_are_not_code(self):
+        for lang in ("cpp", "glsl"):
+            code = [line for line, _ in split_comments("int a; /* one\ntwo */ int b; // three", lang)]
+            self.assertEqual([part.strip() for part in code], ["int a;", "int b;"], lang)
 
 
 class DuplicateTests(unittest.TestCase):

@@ -9,7 +9,7 @@ from core.repo import Repo
 from rules.qml_blocks import qml_blocks
 from rules.shell_blocks import shell_blocks
 
-LIZARD_LANGUAGES = {"python", "lua", "js", "jsx", "ts", "go", "rust"}
+LIZARD_LANGUAGES = {"python", "lua", "js", "jsx", "ts", "go", "rust", "cpp", "glsl"}
 ANALYZER = lizard.FileAnalyzer(lizard.get_extensions(["nd"]))
 
 # Rule name -> (limit name in the config, Func field it measures).
@@ -56,6 +56,11 @@ def lizard_funcs(filename: str, code: str):
         yield Func(func.name, func.nloc, func.cyclomatic_complexity, func.parameter_count, depth)
 
 
+def parsed_as(path: str, lang: str) -> str:
+    """The file name lizard picks its reader by: it knows GLSL only as C."""
+    return "shader.c" if lang == "glsl" else path
+
+
 def qml_functions(text: str):
     """Each QML function or handler, measured as JavaScript."""
     for name, params, body in qml_blocks(text):
@@ -76,7 +81,7 @@ def file_functions(repo: Repo, path: str, lang: str):
         for name, _, nloc, ccn in shell_blocks(repo.text(path)):
             yield Func(name, nloc, ccn, 0, 0)
     elif lang in LIZARD_LANGUAGES:
-        for func in lizard_funcs(path, repo.text(path)):
+        for func in lizard_funcs(parsed_as(path, lang), repo.text(path)):
             yield component(func) if lang == "jsx" else func
 
 

@@ -3,6 +3,7 @@
 import argparse
 import sys
 
+from core import baseline as baselines
 from core import ratchet
 from core import repo as repo_model
 from linters import adapters as linters
@@ -17,6 +18,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--update-baseline", action="store_true", help="shrink the baseline (never grows)")
     mode.add_argument("--init-baseline", action="store_true", help="create the baseline from scratch")
+    mode.add_argument("--adopt", metavar="LANGUAGE", help="baseline the debt of a newly listed language, once")
     return parser.parse_args(argv)
 
 
@@ -43,41 +45,18 @@ def collect(repo: repo_model.Repo, fast: bool) -> tuple[ratchet.Violations, dict
     return current, found, purposes
 
 
-def init_baseline(repo: repo_model.Repo, current: ratchet.Violations) -> int:
-    path = repo.path_of("baseline")
-    if path.exists():
-        print(f"{path.name} already exists; --init-baseline only creates it", file=sys.stderr)
-        return 1
-    ratchet.save(path, current)
-    print(f"wrote {path.name} with {sum(map(len, current.values()))} entries")
-    return 0
-
-
-def update_baseline(repo: repo_model.Repo, current: ratchet.Violations, baseline) -> int:
-    """Shrink the rules the baseline knows; seed the ones it has never seen, so adding a
-    rule to the config baselines its existing debt once instead of failing forever."""
-    known = {rule: entries for rule, entries in current.items() if rule in baseline}
-    seeded = {rule: entries for rule, entries in current.items() if rule not in baseline}
-    worse = ratchet.regressions(known, baseline)
-    if worse:
-        report(["--update-baseline never adds or raises entries; fix these first:", *worse])
-        return 1
-    ratchet.save(repo.path_of("baseline"), ratchet.shrink(known, baseline) | seeded)
-    for rule, entries in sorted(seeded.items()):
-        print(f"seeded new rule `{rule}` with {len(entries)} entries")
-    print("baseline updated")
-    return 0
-
-
-def report(failures: list[str]) -> None:
-    for line in failures:
-        print(line, file=sys.stderr)
-
-
 def summary(current: ratchet.Violations, help_for: dict[str, str]) -> None:
     for rule, entries in sorted(current.items()):
         hint = help_for.get(rule, "linter findings per file")
         print(f"  {rule}: {len(entries)} baselined ({hint})")
+
+
+def write_baseline(repo: repo_model.Repo, opts: argparse.Namespace, current: ratchet.Violations, baseline) -> int:
+    if opts.init_baseline:
+        return baselines.init_baseline(repo, current)
+    if opts.adopt:
+        return baselines.adopt_language(repo, current, baseline, opts.adopt)
+    return baselines.update_baseline(repo, current, baseline)
 
 
 def main(argv: list[str]) -> int:
@@ -89,19 +68,16 @@ def main(argv: list[str]) -> int:
         print(f"quality: {err}", file=sys.stderr)
         return 2
     failures = index.check(repo, found, purposes, opts.write_index)
-    if opts.init_baseline or opts.update_baseline:
-        report(failures)
-        baseline = ratchet.load(repo.path_of("baseline"))
-        if opts.init_baseline:
-            return init_baseline(repo, current) or int(bool(failures))
-        return update_baseline(repo, current, baseline) or int(bool(failures))
-    known = set(STRUCTURE_RULES) | set(repo.config.get("linters", [])) | set(patterns.help_lines(repo))
     baseline = ratchet.load(repo.path_of("baseline"))
+    if opts.init_baseline or opts.update_baseline or opts.adopt:
+        baselines.report(failures)
+        return write_baseline(repo, opts, current, baseline) or int(bool(failures))
+    known = set(STRUCTURE_RULES) | set(repo.config.get("linters", [])) | set(patterns.help_lines(repo))
     failures += ratchet.regressions(current, baseline)
     failures += ratchet.improvements(current, baseline)
     failures += ratchet.stray_rules(baseline, known)
     if failures:
-        report(["quality: FAILED", *failures])
+        baselines.report(["quality: FAILED", *failures])
         return 1
     print("quality: ok")
     summary(current, RULE_HELP | patterns.help_lines(repo))

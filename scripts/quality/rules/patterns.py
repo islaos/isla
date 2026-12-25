@@ -4,20 +4,7 @@ import re
 from dataclasses import dataclass
 
 from core.repo import ConfigError, Repo
-from rules.naming import COMMENT_MARKERS
-
-# Block comment delimiters per language; the line markers come from COMMENT_MARKERS.
-BLOCK_COMMENTS = {
-    "nix": ("/*", "*/"),
-    "js": ("/*", "*/"),
-    "jsx": ("/*", "*/"),
-    "ts": ("/*", "*/"),
-    "go": ("/*", "*/"),
-    "css": ("/*", "*/"),
-    "qml": ("/*", "*/"),
-    "rust": ("/*", "*/"),
-    "lua": ("--[[", "]]"),
-}
+from rules.comments import split_comments
 
 SCOPES = ("all", "code", "comments")
 
@@ -52,54 +39,6 @@ def parse(repo: Repo, reserved: set[str] = frozenset()) -> list[Pattern]:
         except re.error as err:
             raise ConfigError(f"pattern `{name}`: invalid regex: {err}") from None
         out.append(Pattern(name, regex, paths, scope, reason))
-    return out
-
-
-def next_marker(line: str, start: int, markers: tuple[str, ...]) -> tuple[int, str] | None:
-    """The first marker at or after `start` that opens the line or follows whitespace,
-    so `#` inside `github:owner/repo#attr` or `//` inside a URL is not a comment."""
-    for pos in range(start, len(line)):
-        if pos and not line[pos - 1].isspace():
-            continue
-        for marker in markers:
-            if line.startswith(marker, pos):
-                return pos, marker
-    return None
-
-
-def split_comments(text: str, lang: str | None) -> list[tuple[str, str]]:
-    """Each line as (code, comment), following block comments across lines.
-
-    A heuristic, not a parser: a marker inside a string literal that follows
-    whitespace (`"a # b"`) is taken for a comment."""
-    block = BLOCK_COMMENTS.get(lang or "")
-    line_markers = tuple(m for m in COMMENT_MARKERS.get(lang or "", ()) if not block or m != block[0])
-    markers = ((block[0],) if block else ()) + line_markers
-    out, in_block = [], False
-    for line in text.splitlines():
-        code, comment, i = [], [], 0
-        while i < len(line):
-            if in_block:
-                end = line.find(block[1], i)
-                if end < 0:
-                    comment.append(line[i:])
-                    break
-                comment.append(line[i : end + len(block[1])])
-                i, in_block = end + len(block[1]), False
-                continue
-            found = next_marker(line, i, markers)
-            if found is None:
-                code.append(line[i:])
-                break
-            pos, marker = found
-            code.append(line[i:pos])
-            if block and marker == block[0]:
-                comment.append(marker)
-                i, in_block = pos + len(marker), True
-                continue
-            comment.append(line[pos:])
-            break
-        out.append(("".join(code), "".join(comment)))
     return out
 
 

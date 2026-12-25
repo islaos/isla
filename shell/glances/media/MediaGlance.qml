@@ -28,17 +28,38 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return { glyph: glyph, text: "", bold: Media.title, tail: Media.artist ? ", " + Media.artist : "" };
+        return {
+            glyph: glyph,
+            text: "",
+            bold: Media.title,
+            tail: Media.artist ? ", " + Media.artist : ""
+        };
     }
 
     function actions(entry) {
         const rows = [
-            { label: Media.playing ? qsTr("Pause") : qsTr("Play"), glyph: String.fromCodePoint(Media.playing ? 0xF03E4 : 0xF040A), keep: true, run: () => Media.togglePlaying() }
+            {
+                label: Media.playing ? qsTr("Pause") : qsTr("Play"),
+                glyph: String.fromCodePoint(Media.playing ? 0xF03E4 : 0xF040A),
+                keep: true,
+                run: () => Media.togglePlaying()
+            }
         ];
         if (Media.canGoNext)
-            rows.push({ label: qsTr("Next"), glyph: String.fromCodePoint(0xF04AD), hint: nextTitle(), run: () => Media.next() });
+            rows.push({
+                label: qsTr("Next"),
+                glyph: String.fromCodePoint(0xF04AD),
+                hint: nextTitle(),
+                run: () => Media.next()
+            });
         if (Media.canLike)
-            rows.push({ label: Media.liked ? qsTr("Liked") : qsTr("Like"), glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5), on: Media.liked, keep: true, run: () => Media.toggleLike() });
+            rows.push({
+                label: Media.liked ? qsTr("Liked") : qsTr("Like"),
+                glyph: String.fromCodePoint(Media.liked ? 0xF02D1 : 0xF02D5),
+                on: Media.liked,
+                keep: true,
+                run: () => Media.toggleLike()
+            });
         return rows;
     }
 }

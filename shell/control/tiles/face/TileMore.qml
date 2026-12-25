@@ -79,4 +79,3 @@ Item {
         Accessible.name: area.def.detailLabel
     }
 }
-

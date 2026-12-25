@@ -65,7 +65,6 @@ Item {
     readonly property bool hovered: pillHovered || bubbles.hovered || menu.hovered
     property bool gesture: false
 
-
     readonly property DeckHome home: DeckHome {
         deck: deck
     }
@@ -105,29 +104,69 @@ Item {
     signal spoke(string text)
 
     // Navigation (nav/DeckNav) and the open view (nav/DeckOpen), forwarded.
-    readonly property DeckNav nav: DeckNav { deck: deck }
-    readonly property DeckOpen opener: DeckOpen { deck: deck }
+    readonly property DeckNav nav: DeckNav {
+        deck: deck
+    }
+    readonly property DeckOpen opener: DeckOpen {
+        deck: deck
+    }
     readonly property var pos: nav.pos
     readonly property var awake: nav.awake
     readonly property int jumpDuration: nav.jumpDuration
 
-    function go(i, velocity) { nav.go(i, velocity); }
-    function step(dir) { nav.go(Math.round(pos.target) + dir); }
-    function scrub(p) { nav.scrub(p); }
-    function jump(i, ms) { nav.jump(i, ms); }
-    function jumpTo(key, ms) { const i = indexOf(key); if (i >= 0) nav.jump(i, ms); }
-    function settle(at) { nav.settle(at); }
-    function follow(key) { nav.follow(key); }
-    function resolve() { nav.resolve(); }
-    function activate(how) { opener.activate(how); }
-    function open(entry) { opener.open(entry); }
-    function openScreen(view, entry) { opener.openScreen(view, entry); }
-    function prepareOpen() { opener.prepareOpen(); }
-    function close(how) { opener.close(how); }
-    function dismissLayer() { return opener.dismissLayer(); }
-    function pressEscape() { opener.pressEscape(); }
-    function say(text) { opener.say(text); }
-    function closeForApp() { opener.closeForApp(); }
+    function go(i, velocity) {
+        nav.go(i, velocity);
+    }
+    function step(dir) {
+        nav.go(Math.round(pos.target) + dir);
+    }
+    function scrub(p) {
+        nav.scrub(p);
+    }
+    function jump(i, ms) {
+        nav.jump(i, ms);
+    }
+    function jumpTo(key, ms) {
+        const i = indexOf(key);
+        if (i >= 0)
+            nav.jump(i, ms);
+    }
+    function settle(at) {
+        nav.settle(at);
+    }
+    function follow(key) {
+        nav.follow(key);
+    }
+    function resolve() {
+        nav.resolve();
+    }
+    function activate(how) {
+        opener.activate(how);
+    }
+    function open(entry) {
+        opener.open(entry);
+    }
+    function openScreen(view, entry) {
+        opener.openScreen(view, entry);
+    }
+    function prepareOpen() {
+        opener.prepareOpen();
+    }
+    function close(how) {
+        opener.close(how);
+    }
+    function dismissLayer() {
+        return opener.dismissLayer();
+    }
+    function pressEscape() {
+        opener.pressEscape();
+    }
+    function say(text) {
+        opener.say(text);
+    }
+    function closeForApp() {
+        opener.closeForApp();
+    }
 
     function entryAt(i) {
         return i >= 0 && i < entries.length ? entries[i] : null;
@@ -164,5 +203,4 @@ Item {
     // Later, not inside the change: closing the view while ActivityStage
     // picks the current activity would make a binding loop.
     onAppOpenChanged: Qt.callLater(closeForApp)
-
 }

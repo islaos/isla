@@ -65,7 +65,9 @@ Scope {
         const target = Math.round(Math.max(0, Math.min(playback.track.durationMs - 500, ms)));
         playback.pinPosition(target);
         playback.hold();
-        commands.command("PUT", "/me/player/seek", { position_ms: target }, null);
+        commands.command("PUT", "/me/player/seek", {
+            position_ms: target
+        }, null);
     }
 
     function seekBy(deltaMs) {
@@ -85,7 +87,9 @@ Scope {
             return;
         playback.shuffle = !playback.shuffle;
         playback.hold();
-        commands.command("PUT", "/me/player/shuffle", { state: playback.shuffle }, null);
+        commands.command("PUT", "/me/player/shuffle", {
+            state: playback.shuffle
+        }, null);
     }
 
     function cycleRepeat() {
@@ -94,7 +98,9 @@ Scope {
         const repeat = playback.repeat;
         playback.repeat = repeat === "off" ? "context" : repeat === "context" ? "track" : "off";
         playback.hold();
-        commands.command("PUT", "/me/player/repeat", { state: playback.repeat }, null);
+        commands.command("PUT", "/me/player/repeat", {
+            state: playback.repeat
+        }, null);
     }
 
     // Saves or removes the track (Liked Songs) or the episode (Your Episodes).

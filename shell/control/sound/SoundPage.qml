@@ -26,12 +26,7 @@ ControlPage {
             onClicked: page.view.front()
         }
     }
-    sections: [
-        view.keys.group("output", outGroup.stops, 1, i => outGroup.activate(i), (i, dir) => outGroup.adjust(i, dir)),
-        view.keys.group("input", inGroup.stops, 1, i => inGroup.activate(i), (i, dir) => inGroup.adjust(i, dir)),
-        view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir)),
-        view.keys.group("more", more.stops, 1, () => more.clicked())
-    ].concat(embedded ? [view.keys.group("cards", page.extra?.stops ?? 0, 1, i => page.extra.activate(i), (i, dir) => page.extra.adjust(i, dir))] : [])
+    sections: [view.keys.group("output", outGroup.stops, 1, i => outGroup.activate(i), (i, dir) => outGroup.adjust(i, dir)), view.keys.group("input", inGroup.stops, 1, i => inGroup.activate(i), (i, dir) => inGroup.adjust(i, dir)), view.keys.group("apps", Audio.streams.length * 2, 1, i => page.pressApp(i), (i, dir) => page.adjustApp(i, dir)), view.keys.group("more", more.stops, 1, () => more.clicked())].concat(embedded ? [view.keys.group("cards", page.extra?.stops ?? 0, 1, i => page.extra.activate(i), (i, dir) => page.extra.adjust(i, dir))] : [])
     // The Settings app's cards group, untyped: its stops and keys.
     readonly property var extra: cards.item
 

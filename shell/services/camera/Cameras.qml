@@ -13,7 +13,19 @@ Singleton {
     id: root
 
     readonly property string fake: Quickshell.env("ISLA_DEV") === "1" ? Quickshell.env("ISLA_CAMERA_FAKE") ?? "" : ""
-    readonly property var list: fake !== "" ? [{ id: "fake0", name: "Test camera" }, { id: "fake1", name: "Second test camera" }] : media.videoInputs.map(d => ({ id: String(d.id), name: d.description })) // i18n: not text
+    readonly property var list: fake !== "" ? [
+        {
+            id: "fake0",
+            name: "Test camera"
+        },
+        {
+            id: "fake1",
+            name: "Second test camera"
+        }
+    ] : media.videoInputs.map(d => ({
+                id: String(d.id),
+                name: d.description
+            })) // i18n: not text
 
     // The camera `id` names, or the default one when it is gone or "".
     function device(id) {

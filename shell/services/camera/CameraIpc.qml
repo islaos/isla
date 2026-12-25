@@ -31,6 +31,11 @@ IpcHandler {
 
     function status(): string {
         const c = FloatingCamera;
-        return JSON.stringify({ open: c.open, live: c.live, problem: c.problem, settings: c.settings });
+        return JSON.stringify({
+            open: c.open,
+            live: c.live,
+            problem: c.problem,
+            settings: c.settings
+        });
     }
 }

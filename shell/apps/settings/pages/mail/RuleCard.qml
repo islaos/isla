@@ -91,7 +91,8 @@ Column {
         placeholder: qsTr("From: a name or an address")
         value: card.modelData.from ?? ""
         focused: card.focusAt === 1
-        onCommitted: text => card.changed("from", text) // i18n: not text
+        // i18n: not text
+        onCommitted: text => card.changed("from", text)
         onLeave: card.leave()
     }
 
@@ -105,7 +106,8 @@ Column {
         placeholder: qsTr("Gmail search, optional (has:attachment, subject:invoice)")
         value: card.modelData.query ?? ""
         focused: card.focusAt === 2
-        onCommitted: text => card.changed("query", text) // i18n: not text
+        // i18n: not text
+        onCommitted: text => card.changed("query", text)
         onLeave: card.leave()
     }
 }

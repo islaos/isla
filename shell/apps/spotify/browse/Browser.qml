@@ -60,35 +60,83 @@ Item {
 
     implicitHeight: 380
 
-    function reset(sec) { nav.reset(sec); }
-    function setSection(sec) { nav.setSection(sec); }
-    function cycleSection(delta) { nav.reset(Pages.cycle(Pages.TABS, section, delta)); }
-    function setFilter(id) { nav.setFilter(id); }
-    function cycleSort() { return nav.cycleSort(); }
-    function refreshLive() { nav.refreshLive(); }
-    function retry() { pages.load(page, true); }
-    function openPage(kind, arg) { return nav.openPage(kind, arg); }
-    function back() { return nav.back(); }
+    function reset(sec) {
+        nav.reset(sec);
+    }
+    function setSection(sec) {
+        nav.setSection(sec);
+    }
+    function cycleSection(delta) {
+        nav.reset(Pages.cycle(Pages.TABS, section, delta));
+    }
+    function setFilter(id) {
+        nav.setFilter(id);
+    }
+    function cycleSort() {
+        return nav.cycleSort();
+    }
+    function refreshLive() {
+        nav.refreshLive();
+    }
+    function retry() {
+        pages.load(page, true);
+    }
+    function openPage(kind, arg) {
+        return nav.openPage(kind, arg);
+    }
+    function back() {
+        return nav.back();
+    }
     // The place as data (place/place.js), for SpotifyPlace.
-    function place() { return where.snapshot(); }
+    function place() {
+        return where.snapshot();
+    }
     // Puts a saved place back; false when it holds no pages.
-    function restorePlace(saved) { return where.restorePlace(saved); }
+    function restorePlace(saved) {
+        return where.restorePlace(saved);
+    }
 
-    function select(i, keyboard) { pick.select(i, keyboard); }
-    function move(delta) { pick.move(delta); }
-    function jump(toEnd) { pick.jump(toEnd); }
-    function open(index) { return pick.open(index); }
-    function activate(index) { return pick.activate(index); }
-    function pickCard(card) { pick.pickCard(card); }
-    function queueSelected() { pick.queueSelected(); }
-    function moveQueued(delta) { return pick.moveQueued(delta); }
-    function removeSelected() { pick.removeSelected(); }
+    function select(i, keyboard) {
+        pick.select(i, keyboard);
+    }
+    function move(delta) {
+        pick.move(delta);
+    }
+    function jump(toEnd) {
+        pick.jump(toEnd);
+    }
+    function open(index) {
+        return pick.open(index);
+    }
+    function activate(index) {
+        return pick.activate(index);
+    }
+    function pickCard(card) {
+        pick.pickCard(card);
+    }
+    function queueSelected() {
+        pick.queueSelected();
+    }
+    function moveQueued(delta) {
+        return pick.moveQueued(delta);
+    }
+    function removeSelected() {
+        pick.removeSelected();
+    }
 
-    function flashQueueCount() { tabs.flashCount(); }
-    function focusField(text) { field.focusField(text); }
-    function clearField() { field.text = ""; }
+    function flashQueueCount() {
+        tabs.flashCount();
+    }
+    function focusField(text) {
+        field.focusField(text);
+    }
+    function clearField() {
+        field.text = "";
+    }
     // Browse-only keys (browse-keys.js), ahead of the view's key model.
-    function handleKey(event, inField) { return BrowseKeys.handle(browser, event, inField); }
+    function handleKey(event, inField) {
+        return BrowseKeys.handle(browser, event, inField);
+    }
 
     onShownChanged: if (shown)
         pages.refreshStale()

@@ -42,7 +42,9 @@ Scope {
         interval: 220
         onTriggered: {
             const value = root.playback.pendingVolume;
-            root.commands.command("PUT", "/me/player/volume", { volume_percent: value }, null, () => {
+            root.commands.command("PUT", "/me/player/volume", {
+                volume_percent: value
+            }, null, () => {
                 if (root.playback.pendingVolume === value)
                     root.playback.pendingVolume = -1;
                 return false;

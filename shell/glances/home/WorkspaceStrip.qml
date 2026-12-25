@@ -19,9 +19,7 @@ Item {
 
     readonly property int cell: 20
     readonly property int gap: 1
-    readonly property var workspaces: Hyprland.workspaces.values
-        .filter(w => w.id > 0 && w.monitor === strip.monitor)
-        .sort((a, b) => a.id - b.id)
+    readonly property var workspaces: Hyprland.workspaces.values.filter(w => w.id > 0 && w.monitor === strip.monitor).sort((a, b) => a.id - b.id)
     readonly property int activeIndex: {
         const active = monitor ? monitor.activeWorkspace : null;
         return workspaces.findIndex(w => w === active);

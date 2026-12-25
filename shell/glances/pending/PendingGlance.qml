@@ -19,7 +19,9 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return Object.assign({ glyph: glyph }, Emphasis.split(qsTr("*%n* pending", "", Pending.count)));
+        return Object.assign({
+            glyph: glyph
+        }, Emphasis.split(qsTr("*%n* pending", "", Pending.count)));
     }
 
     function actions(entry) {

@@ -34,8 +34,7 @@ PanePopover {
                 "text": "Duplicate",
                 "glyph": G.copy,
                 "action": () => popover.view.compose("form", DraftOut.duplicate(popover.event))
-            }
-        ].filter(Boolean) : []
+            }].filter(Boolean) : []
         onDone: popover.close()
     }
 }

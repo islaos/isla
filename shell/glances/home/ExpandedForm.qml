@@ -96,7 +96,9 @@ Item {
 
         // Today, short ("Tue, Oct 27" in English).
         //: A short date format: weekday, month, day.
-        ModuleLabel { text: I18n.locale.toString(Clock.now, qsTr("ddd, MMM d")) }
+        ModuleLabel {
+            text: I18n.locale.toString(Clock.now, qsTr("ddd, MMM d"))
+        }
     }
 
     Component {

@@ -35,20 +35,37 @@ Item {
 
     function keep(at, frame) {
         home = Rules.screenAt(Quickshell.screens, at.x + frame.width / 2, at.y + frame.height / 2) ?? home;
-        FloatingCamera.set("place", { x: at.x, y: at.y, width: frame.width, height: frame.height });
+        FloatingCamera.set("place", {
+            x: at.x,
+            y: at.y,
+            width: frame.width,
+            height: frame.height
+        });
     }
 
     // The place the user left it at; a change of shape under way says it
     // itself.
     function remember() {
         if (settled && !hypr.reading)
-            hypr.read(win => keep({ x: win.at[0], y: win.at[1] }, { width: win.size[0], height: win.size[1] }));
+            hypr.read(win => keep({
+                    x: win.at[0],
+                    y: win.at[1]
+                }, {
+                    width: win.size[0],
+                    height: win.size[1]
+                }));
     }
 
     // The settings changed its frame: the new one from the same corner.
     function reshape() {
         if (settled && !fits(size.width, size.height))
-            hypr.read(win => put(win, Rules.anchored({ x: win.at[0], y: win.at[1] }, { width: win.size[0], height: win.size[1] }, wanted, home)));
+            hypr.read(win => put(win, Rules.anchored({
+                    x: win.at[0],
+                    y: win.at[1]
+                }, {
+                    width: win.size[0],
+                    height: win.size[1]
+                }, wanted, home)));
     }
 
     // The user resized it: the settings follow.

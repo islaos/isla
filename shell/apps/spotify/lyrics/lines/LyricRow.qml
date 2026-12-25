@@ -18,7 +18,11 @@ Item {
 
     // { t, text, words } of a timed line (line `lineIndex` of the
     // lyrics), or { text } of a plain one.
-    property var line: ({ t: 0, text: "", words: null })
+    property var line: ({
+            t: 0,
+            text: "",
+            words: null
+        })
     property int lineIndex: -1
     property bool plain: false
     property bool current: false

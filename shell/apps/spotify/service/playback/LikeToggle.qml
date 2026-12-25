@@ -17,7 +17,11 @@ Scope {
         const want = !playback.liked;
         const episode = track.kind === "episode";
         playback.liked = want;
-        api.request(want ? "PUT" : "DELETE", "/me/library", { query: { uris: track.uri } }, (status, body, err) => {
+        api.request(want ? "PUT" : "DELETE", "/me/library", {
+            query: {
+                uris: track.uri
+            }
+        }, (status, body, err) => {
             if (status >= 300) {
                 playback.liked = !want;
                 commands.say(err, true);

@@ -53,7 +53,9 @@ Item {
     visible: false
     Component.onCompleted: {
         Control.setLibrary(Quickshell.env("ISLA_SPOTIFY_MOCK_LIBRARY") || "");
-        serving = Control.register(hostName, Object.assign({ view: view }, controls || monitorControls(hostName)));
+        serving = Control.register(hostName, Object.assign({
+            view: view
+        }, controls || monitorControls(hostName)));
     }
     Component.onDestruction: Control.unregister(hostName)
 
@@ -66,15 +68,23 @@ Item {
             return JSON.stringify(Control.mockState());
         }
 
-        function scenario(name: string): void { Spotify.setMockScenario(name, name === "connecting"); }
-
-        function reset(): void { Control.reset(Spotify, Theme); }
-
-        function auth(name: string): void {
-            Control.apply(Spotify, { auth: name });
+        function scenario(name: string): void {
+            Spotify.setMockScenario(name, name === "connecting");
         }
 
-        function latency(ms: int): void { Spotify.mockLatency = ms; }
+        function reset(): void {
+            Control.reset(Spotify, Theme);
+        }
+
+        function auth(name: string): void {
+            Control.apply(Spotify, {
+                auth: name
+            });
+        }
+
+        function latency(ms: int): void {
+            Spotify.mockLatency = ms;
+        }
 
         function poll(on: bool): void {
             if (on)
@@ -83,11 +93,17 @@ Item {
                 Spotify.release(hook);
         }
 
-        function reduced(on: bool): void { Theme.reducedMotion = on; }
+        function reduced(on: bool): void {
+            Theme.reducedMotion = on;
+        }
 
-        function lyricStrip(on: bool): string { return Control.answer(Control.call(Spotify, "setLyricStrip", [on])); }
+        function lyricStrip(on: bool): string {
+            return Control.answer(Control.call(Spotify, "setLyricStrip", [on]));
+        }
 
-        function lyrics(mode: string): string { return Control.answer(Control.call(Spotify, "setMockLyrics", [mode])); }
+        function lyrics(mode: string): string {
+            return Control.answer(Control.call(Spotify, "setMockLyrics", [mode]));
+        }
 
         function open(): void {
             const h = Control.preferredHost();
@@ -121,11 +137,17 @@ Item {
             return "ok";
         }
 
-        function devices(on: bool): string { return Control.answer(Control.call(Control.view(), "openDevices", [on])); }
+        function devices(on: bool): string {
+            return Control.answer(Control.call(Control.view(), "openDevices", [on]));
+        }
 
-        function browse(section: string): void { Control.view().showSection(section); }
+        function browse(section: string): void {
+            Control.view().showSection(section);
+        }
 
-        function search(text: string): void { Control.view().openSearch(text); }
+        function search(text: string): void {
+            Control.view().openSearch(text);
+        }
 
         // `qs ipc` takes "show" as its own subcommand: spell the show page "podcast".
         function page(kind: string, arg: string): string {
@@ -143,20 +165,32 @@ Item {
             return Control.answer(Control.call(b ? b.list : null, "scrollTo", [y, false]));
         }
 
-        function notice(text: string, kind: string): void { Spotify.say(text, kind === "error"); }
+        function notice(text: string, kind: string): void {
+            Spotify.say(text, kind === "error");
+        }
 
         // The client's own transport, as media keys drive it.
-        function next(): void { Spotify.next(); }
+        function next(): void {
+            Spotify.next();
+        }
 
-        function previous(): void { Spotify.previous(); }
+        function previous(): void {
+            Spotify.previous();
+        }
 
-        function playPause(): void { Spotify.togglePlay(); }
+        function playPause(): void {
+            Spotify.togglePlay();
+        }
 
         // Feeds the view's key handler a synthetic key, as if typed. Prefix with
         // "shift+", "ctrl+" or "alt+"; a single character types it.
-        function key(name: string): string { return DevKeys.press(Control.view(), name); }
+        function key(name: string): string {
+            return DevKeys.press(Control.view(), name);
+        }
 
-        function state(): string { return JSON.stringify(Control.state(Spotify, Theme)); }
+        function state(): string {
+            return JSON.stringify(Control.state(Spotify, Theme));
+        }
 
         // Records the island body (the first clipping ancestor), the flying
         // cover and the lyrics scroll every frame for `ms`; `traced` returns
@@ -168,7 +202,9 @@ Item {
             hook.tracer.running = true;
         }
 
-        function traced(): string { return JSON.stringify(hook.tracer.samples); }
+        function traced(): string {
+            return JSON.stringify(hook.tracer.samples);
+        }
     }
 
     Loader {

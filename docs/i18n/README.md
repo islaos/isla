@@ -83,8 +83,8 @@ label: qsTr("Keep")
   strings. Check the catalogs after `nix run .#i18n-update`: it drops strings
   that no longer exist.
 - A literal that looks like text but is not (a unit, a key name, a value that
-  is compared) ends its line with `// i18n: not text`; the marker counts only
-  there.
+  is compared) ends its line with `// i18n: not text`, or has the marker alone
+  on the line above; it counts for that one line.
 - For two or more values where one is a name (a device, a network, an app), use
   `fill(qsTr("%1 and %2"), values)` from `shell/services/i18n/fill.js`.
   Chained `.arg` lets a name containing `%2` take the next value, and QML

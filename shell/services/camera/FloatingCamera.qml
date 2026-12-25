@@ -40,7 +40,9 @@ Singleton {
         if (next === undefined)
             return false;
         if (JSON.stringify(next) !== JSON.stringify(settings[key]))
-            IslaState.setIslandPref("camera", Object.assign({}, settings, { [key]: next }));
+            IslaState.setIslandPref("camera", Object.assign({}, settings, {
+                [key]: next
+            }));
         return true;
     }
 
@@ -58,7 +60,14 @@ Singleton {
     // The picture as the camera gives it; the frame stays.
     function resetPicture() {
         const d = Rules.defaults();
-        assign({ zoom: d.zoom, x: d.x, y: d.y, brightness: d.brightness, contrast: d.contrast, saturation: d.saturation });
+        assign({
+            zoom: d.zoom,
+            x: d.x,
+            y: d.y,
+            brightness: d.brightness,
+            contrast: d.contrast,
+            saturation: d.saturation
+        });
     }
 
     // Circle, square, 4:3, 16:9, tall, and round again.

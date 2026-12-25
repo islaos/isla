@@ -28,7 +28,9 @@ GlanceDef {
 
     function menuHead(entry) {
         if (Calls.state !== "live")
-            return Object.assign({ glyph: LiveStyle.hangup }, Emphasis.split(qsTr("Call ended, *%1 min*"), [Calls.endedMin]));
+            return Object.assign({
+                glyph: LiveStyle.hangup
+            }, Emphasis.split(qsTr("Call ended, *%1 min*"), [Calls.endedMin]));
         return {
             glyph: LiveStyle.inTalk,
             text: Calls.title + ", ",
@@ -57,7 +59,6 @@ GlanceDef {
                 glyph: LiveStyle.hangup,
                 run: (deck, e) => SlackCalls.action("leave")
             },
-            open
-        ];
+            open];
     }
 }

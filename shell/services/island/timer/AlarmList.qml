@@ -13,7 +13,9 @@ QtObject {
         const next = list.slice();
         if (index < 0 || index >= next.length)
             return;
-        next[index] = Object.assign({}, next[index], { on: on });
+        next[index] = Object.assign({}, next[index], {
+            on: on
+        });
         list = next;
     }
 

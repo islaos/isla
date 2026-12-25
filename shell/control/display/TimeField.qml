@@ -64,7 +64,9 @@ Row {
             selectByMouse: true
             font.family: Theme.font
             font.pixelSize: Theme.fs(14)
-            font.features: { "tnum": 1 }
+            font.features: {
+                "tnum": 1
+            }
             color: Theme.ink
             selectionColor: Theme.accentTint
             selectedTextColor: Theme.ink

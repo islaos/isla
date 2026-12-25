@@ -31,13 +31,10 @@ ControlPage {
     trailing: Component {
         LayoutChip {}
     }
-    sections: [
-        view.keys.group("inuse", inUse ? Captures.streams.length : 0, 1, () => inUseGroup.toggleMic()),
-        view.keys.group("tiles", grid.stops, grid.cols * 2, i => grid.activate(i)),
+    sections: [view.keys.group("inuse", inUse ? Captures.streams.length : 0, 1, () => inUseGroup.toggleMic()), view.keys.group("tiles", grid.stops, grid.cols * 2, i => grid.activate(i)),
         // One per row for the arrows: Up and Down walk mute, slider and
         // link; Left and Right move the slider.
-        view.keys.group("sliders", brightness ? 6 : 3, 1, i => page.pressSlider(i), (i, dir) => page.adjustSlider(i, dir))
-    ]
+        view.keys.group("sliders", brightness ? 6 : 3, 1, i => page.pressSlider(i), (i, dir) => page.adjustSlider(i, dir))]
 
     function pressSlider(i) {
         if (i === 0)

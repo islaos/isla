@@ -43,7 +43,9 @@ FocusScope {
     signal done
     signal navigate(string target, string accountId)
 
-    function toggleCal(calendarId) { Actions.toggleCal(CalendarStore, calendarId); }
+    function toggleCal(calendarId) {
+        Actions.toggleCal(CalendarStore, calendarId);
+    }
 
     function openPicker(calendarId) {
         picking = picking === calendarId ? "" : calendarId;
@@ -51,7 +53,9 @@ FocusScope {
         defMenu = false;
     }
 
-    function pick(calendarId, color) { CalendarStore.setCalendarColor(calendarId, color); }
+    function pick(calendarId, color) {
+        CalendarStore.setCalendarColor(calendarId, color);
+    }
 
     function menu(accountId) {
         menuFor = menuFor === accountId ? "" : accountId;
@@ -59,13 +63,21 @@ FocusScope {
         defMenu = false;
     }
 
-    function fix(a) { Actions.fix(panel, CalendarStore, a); }
+    function fix(a) {
+        Actions.fix(panel, CalendarStore, a);
+    }
 
-    function setDefault(accountId) { Actions.setDefault(panel, CalendarStore, accountId); }
+    function setDefault(accountId) {
+        Actions.setDefault(panel, CalendarStore, accountId);
+    }
 
-    function menuAction(a, what) { Actions.menuAction(panel, CalendarStore, a, what); }
+    function menuAction(a, what) {
+        Actions.menuAction(panel, CalendarStore, a, what);
+    }
 
-    function confirmDisconnect(accountId) { Actions.confirmDisconnect(panel, accountId); }
+    function confirmDisconnect(accountId) {
+        Actions.confirmDisconnect(panel, accountId);
+    }
 
     function addAnother() {
         seen = accounts.map(a => a.id).join(",");
@@ -78,9 +90,13 @@ FocusScope {
         added = accountId;
     }
 
-    function accountsMoved() { Actions.accountsMoved(panel); }
+    function accountsMoved() {
+        Actions.accountsMoved(panel);
+    }
 
-    function dismiss() { Actions.dismiss(panel); }
+    function dismiss() {
+        Actions.dismiss(panel);
+    }
 
     implicitWidth: panelWidth
     implicitHeight: inApp ? Math.min(600, fullHeight) : Math.max(fullHeight, confirming !== "" ? 330 : 0)
@@ -122,7 +138,6 @@ FocusScope {
 
                 host: panel
             }
-
 
             EdgeScroll {}
         }

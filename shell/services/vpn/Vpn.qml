@@ -118,14 +118,14 @@ Singleton {
         id: nord
 
         onOnChanged: if (nord.on && !pritunl.on && !pritunl.busy && root.provider !== "nordvpn")
-            IslaState.setIslandPref("vpnProvider", "nordvpn");
+            IslaState.setIslandPref("vpnProvider", "nordvpn")
     }
 
     Pritunl {
         id: pritunl
 
         onOnChanged: if (pritunl.on && !nord.on && !nord.busy && root.provider !== "pritunl")
-            IslaState.setIslandPref("vpnProvider", "pritunl");
+            IslaState.setIslandPref("vpnProvider", "pritunl")
     }
 
     VpnLinks {

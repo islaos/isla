@@ -33,14 +33,22 @@ QtObject {
     readonly property RecorderResults recorder: RecorderResults {}
     // The toggles' English titles, by tile key.
     readonly property var tileNames: ({
-            wifi: "Wi-Fi", // i18n: not text
-            bluetooth: "Bluetooth", // i18n: not text
-            dnd: "Do not disturb", // i18n: not text
-            night: "Night light", // i18n: not text
-            awake: "Keep awake", // i18n: not text
-            vpn: "VPN", // i18n: not text
-            dark: "Dark mode", // i18n: not text
-            game: "Game mode" // i18n: not text
+            // i18n: not text
+            wifi: "Wi-Fi",
+            // i18n: not text
+            bluetooth: "Bluetooth",
+            // i18n: not text
+            dnd: "Do not disturb",
+            // i18n: not text
+            night: "Night light",
+            // i18n: not text
+            awake: "Keep awake",
+            // i18n: not text
+            vpn: "VPN",
+            // i18n: not text
+            dark: "Dark mode",
+            // i18n: not text
+            game: "Game mode"
         })
     // The glyph and line stay on the tile (the row reads them), so a flip
     // never rebuilds the results under the selection. Only the on and off
@@ -50,7 +58,8 @@ QtObject {
                 title: t.title,
                 english: results.tileNames[t.key],
                 //: Search words of a quick toggle.
-                words: "toggle switch " + qsTr("toggle switch") + " " + t.key, // i18n: not text
+                // i18n: not text
+                words: "toggle switch " + qsTr("toggle switch") + " " + t.key,
                 tile: t
             }))
 
@@ -59,7 +68,7 @@ QtObject {
     function line(e) {
         const keys = Registry.keyText(e);
         const text = Registry.text(e.line);
-        return keys !== "" ? text + " (" + keys + ")" : text; // i18n: not text
+        return keys !== "" ? text + " (" + keys + ")" : text;
     }
 
     // A def's score: its title in either language, else its words.

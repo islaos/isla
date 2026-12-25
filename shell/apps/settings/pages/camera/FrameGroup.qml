@@ -55,7 +55,8 @@ Group {
         title: qsTr("Size")
         whole: true
         focused: group.focusAt === 2
-        format: value => value + " px" // i18n: not text
+        // i18n: not text
+        format: value => value + " px"
     }
 
     InfoRow {

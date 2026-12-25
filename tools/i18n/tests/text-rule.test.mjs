@@ -49,6 +49,11 @@ test("a unit glued to a value is text", () => {
   assert.deepEqual(found('text: n + " h"'), [" h"]);
 });
 
+test("a marker alone on its line covers the line below, and no further", () => {
+  assert.deepEqual(found('// i18n: not text\ntext: "NixOS"\ntitle: "Night light"'), ["Night light"]);
+  assert.deepEqual(found('run() // i18n: not text\ntext: "Night light"'), ["Night light"]);
+});
+
 test("the marker counts only at the end of its line", () => {
   assert.deepEqual(found('text: "Night light" // i18n: not textual'), ["Night light"]);
 });

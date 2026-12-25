@@ -107,7 +107,11 @@ Scope {
             return;
         }
         const uri = track.uri;
-        api.request("GET", "/me/library/contains", { query: { uris: uri } }, (status, body) => {
+        api.request("GET", "/me/library/contains", {
+            query: {
+                uris: uri
+            }
+        }, (status, body) => {
             if (status === 200 && Array.isArray(body) && playback.track && playback.track.uri === uri)
                 playback.liked = body[0] === true;
         });

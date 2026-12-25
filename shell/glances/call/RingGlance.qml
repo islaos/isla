@@ -29,7 +29,9 @@ GlanceDef {
 
     function menuHead(entry) {
         const sentence = Calls.inviteChannel !== "" ? qsTr("*%1*, huddle in %2") : qsTr("*%1*, huddle in Slack");
-        return Object.assign({ glyph: LiveStyle.inTalk }, Emphasis.split(sentence, [Calls.caller, Calls.inviteChannel]));
+        return Object.assign({
+            glyph: LiveStyle.inTalk
+        }, Emphasis.split(sentence, [Calls.caller, Calls.inviteChannel]));
     }
 
     function actions(entry) {

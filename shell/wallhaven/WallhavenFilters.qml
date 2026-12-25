@@ -20,4 +20,3 @@ Loader {
         onDone: loader.page.backToKeys("filters", 6)
     }
 }
-

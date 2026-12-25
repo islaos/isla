@@ -19,9 +19,23 @@ Scope {
 
     function event(id, span, title, where, color, meet) {
         return {
-            id: id, title: title, start: dev.at(span[0]), end: dev.at(span[1]), allDay: false, calendar: "Trabalho", color: color,
-            location: meet ? "" : where, meetUrl: meet ? "https://meet.google.com/xkp-qwrt-tyu" : "", meetCode: meet ? "xkp-qwrt-tyu" : "",
-            account: "Trabalho", organizer: { name: "Carla", avatar: "" }, attendees: [], response: "accepted"
+            id: id,
+            title: title,
+            start: dev.at(span[0]),
+            end: dev.at(span[1]),
+            allDay: false,
+            calendar: "Trabalho",
+            color: color,
+            location: meet ? "" : where,
+            meetUrl: meet ? "https://meet.google.com/xkp-qwrt-tyu" : "",
+            meetCode: meet ? "xkp-qwrt-tyu" : "",
+            account: "Trabalho",
+            organizer: {
+                name: "Carla",
+                avatar: ""
+            },
+            attendees: [],
+            response: "accepted"
         };
     }
 
@@ -57,16 +71,8 @@ Scope {
 
         function fill(): string {
             Calendar.backend = fakeBackend;
-            Calendar.today = [
-                dev.event("rev", [-252, -222], "Revis\u00e3o de design", "Sala 2", "#c08ef0", false),
-                dev.event("daily", [18, 33], "Daily do squad", "", "#5fb4f0", true),
-                dev.event("ana", [168, 198], "1:1 com Ana", "Sala 4", "#5fb4f0", false),
-                dev.event("pilates", [258, 303], "Pilates", "Est\u00fadio Leve", "#5ccf8f", false)
-            ];
-            Calendar.tomorrow = [
-                dev.event("ciclo", [[1, "10:00"], [1, "11:00"]], "Planejamento do ciclo", "", "#5fb4f0", true),
-                dev.event("jantar", [[1, "19:30"], [1, "21:00"]], "Jantar com a Elisa", "Centro", "#f6a04d", false)
-            ];
+            Calendar.today = [dev.event("rev", [-252, -222], "Revis\u00e3o de design", "Sala 2", "#c08ef0", false), dev.event("daily", [18, 33], "Daily do squad", "", "#5fb4f0", true), dev.event("ana", [168, 198], "1:1 com Ana", "Sala 4", "#5fb4f0", false), dev.event("pilates", [258, 303], "Pilates", "Est\u00fadio Leve", "#5ccf8f", false)];
+            Calendar.tomorrow = [dev.event("ciclo", [[1, "10:00"], [1, "11:00"]], "Planejamento do ciclo", "", "#5fb4f0", true), dev.event("jantar", [[1, "19:30"], [1, "21:00"]], "Jantar com a Elisa", "Centro", "#f6a04d", false)];
             Calendar.ready = true;
             return "ok";
         }

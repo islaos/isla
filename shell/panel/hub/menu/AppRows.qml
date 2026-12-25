@@ -12,7 +12,13 @@ import qs.ui
 QtObject {
     // `menu`: the HubMenu (for its screen name).
     function list(app, menu) {
-        const page = ({ whatsapp: WhatsApp, slack: Slack, discord: Discord, telegram: Telegram, ytmusic: YouTubeMusic })[app.webApp] ?? null;
+        const page = ({
+                whatsapp: WhatsApp,
+                slack: Slack,
+                discord: Discord,
+                telegram: Telegram,
+                ytmusic: YouTubeMusic
+            })[app.webApp] ?? null;
         const rows = [
             {
                 header: app.name

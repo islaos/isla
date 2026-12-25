@@ -112,8 +112,13 @@ Singleton {
     function setProfile(card, index) {
         error = "";
         const at = ++writes;
-        cards = cards.map(c => c.id === card.id ? Object.assign({}, c, { current: index }) : c);
-        cmd.run("\"$1\" set-param \"$2\" Profile \"$3\"", [cliCommand, String(card.id), JSON.stringify({ index: index, save: true })], code => { // i18n: not text
+        cards = cards.map(c => c.id === card.id ? Object.assign({}, c, {
+                current: index
+            }) : c);
+        cmd.run("\"$1\" set-param \"$2\" Profile \"$3\"", [cliCommand, String(card.id), JSON.stringify({ // i18n: not text
+                index: index,
+                save: true
+            })], code => { // i18n: not text
             if (code !== 0)
                 root.error = qsTr("PipeWire did not take that profile.");
             root.afterWrite(at);

@@ -93,6 +93,7 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: menuRow.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-        onClicked: if (menuRow.enabled) menuRow.clicked()
+        onClicked: if (menuRow.enabled)
+            menuRow.clicked()
     }
 }

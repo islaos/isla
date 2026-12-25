@@ -78,18 +78,34 @@ Item {
 
     // A page swap slides the pane in from the side it came from; results of
     // an older query dim to 0.55 until the new ones land.
-    function swap(direction) { swapper.run(direction); }
-    function scrollTo(v, snap) { Api.scrollTo(pane, scroll, v, snap); }
-    function ensureVisible(i) { Api.ensureVisible(pane, scroll, i); }
+    function swap(direction) {
+        swapper.run(direction);
+    }
+    function scrollTo(v, snap) {
+        Api.scrollTo(pane, scroll, v, snap);
+    }
+    function ensureVisible(i) {
+        Api.ensureVisible(pane, scroll, i);
+    }
     // Where Down (or Up) starts with nothing selected: just above the top
     // row in view (below the bottom one).
-    function edgeRow(down) { return Api.edgeRow(pane, down); }
+    function edgeRow(down) {
+        return Api.edgeRow(pane, down);
+    }
     // The scroll offset now: read on demand, never bound (it moves every frame).
-    function offset(): real { return scroll.value; }
+    function offset(): real {
+        return scroll.value;
+    }
     // The slot showing row i, if it is in view.
-    function slotAt(i) { return Api.slotAt(pane, content.repeater, i); }
-    function flashRow(i) { Api.flashRow(slotAt(i)); }
-    function isPlaying(row) { return Api.isPlaying(row, playingUri, Spotify.contextUri); }
+    function slotAt(i) {
+        return Api.slotAt(pane, content.repeater, i);
+    }
+    function flashRow(i) {
+        Api.flashRow(slotAt(i));
+    }
+    function isPlaying(row) {
+        return Api.isPlaying(row, playingUri, Spotify.contextUri);
+    }
 
     clip: true
     opacity: fade * dim

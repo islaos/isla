@@ -58,7 +58,13 @@ Scope {
         }
         function state(): string {
             const t = TimerService;
-            return JSON.stringify({ state: t.state, mode: t.mode, label: t.label, remaining: Math.round(t.remaining), duration: t.duration });
+            return JSON.stringify({
+                state: t.state,
+                mode: t.mode,
+                label: t.label,
+                remaining: Math.round(t.remaining),
+                duration: t.duration
+            });
         }
     }
 }

@@ -13,7 +13,6 @@ Rectangle {
     // The loader holding the current body.
     property alias body: body
 
-
     readonly property real margin: Math.max(12, Math.min(22, card.host.height * 0.03))
 
     anchors.centerIn: parent

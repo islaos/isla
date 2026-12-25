@@ -43,11 +43,26 @@ QtObject {
     function anchor() {
         // Nothing playing: the idle state has no cover, as in the mock.
         if (owner.mode === "player")
-            return Spotify.track === null && Spotify.stateKnown ? null : { x: 20, y: 18, size: 72, r: 14 };
+            return Spotify.track === null && Spotify.stateKnown ? null : {
+                x: 20,
+                y: 18,
+                size: 72,
+                r: 14
+            };
         if (owner.mode === "lyrics")
-            return { x: 20, y: 12, size: 44, r: 9 };
+            return {
+                x: 20,
+                y: 12,
+                size: 44,
+                r: 9
+            };
         if (owner.mode === "browse")
-            return { x: 18, y: owner.preferredHeight - 62, size: 44, r: 9 };
+            return {
+                x: 18,
+                y: owner.preferredHeight - 62,
+                size: 44,
+                r: 9
+            };
         return null;
     }
 }

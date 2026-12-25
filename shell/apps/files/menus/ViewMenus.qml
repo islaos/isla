@@ -17,20 +17,17 @@ QtObject {
         const key = IslaState.filesSort;
         const desc = IslaState.filesSortDesc;
         const by = (k, label) => ({
-                "text": label,
-                "checked": key === k,
-                "action": () => {
-                    IslaState.setFilesPref("filesSort", k);
-                }
-            });
+                    "text": label,
+                    "checked": key === k,
+                    "action": () => {
+                        IslaState.setFilesPref("filesSort", k);
+                    }
+                });
         menu.popup(x, y, [
             {
                 "header": "Sort by"
             },
-            by("name", "Name"),
-            by("modified", "Modified"),
-            by("size", "Size"),
-            by("kind", "Kind"),
+            by("name", "Name"), by("modified", "Modified"), by("size", "Size"), by("kind", "Kind"),
             {
                 "separator": true
             },
@@ -47,8 +44,7 @@ QtObject {
             {
                 "separator": true
             },
-            root.folder.hiddenItem()
-        ]);
+            root.folder.hiddenItem()]);
     }
 
     // The pick's filter list, right-aligned over the chip at (x, y) in the

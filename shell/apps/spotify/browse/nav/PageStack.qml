@@ -21,7 +21,12 @@ QtObject {
     property var cache: ({})
     // The sort of each list that has one: added (Recently added), order
     // (Spotify's own, "Your order") or name (A to Z). Artists are A to Z only.
-    property var sorts: ({ liked: "added", playlists: "order", albums: "added", artists: "name" })
+    property var sorts: ({
+            liked: "added",
+            playlists: "order",
+            albums: "added",
+            artists: "name"
+        })
 
     readonly property var page: stack.length > 0 ? stack[stack.length - 1] : null
     readonly property var rows: {
@@ -40,7 +45,11 @@ QtObject {
 
     readonly property var cacheable: ["home", "playlists", "albums", "artists", "liked", "playlist", "album", "artist", "show", "search"]
     // Sortable lists offer two sorts; artists only A to Z.
-    readonly property var choices: ({ liked: ["added", "name"], albums: ["added", "name"], playlists: ["order", "name"] })
+    readonly property var choices: ({
+            liked: ["added", "name"],
+            albums: ["added", "name"],
+            playlists: ["order", "name"]
+        })
 
     // A page got its rows, from the cache or from Spotify, while still on
     // the stack. `first` says it had none before.
@@ -63,7 +72,12 @@ QtObject {
     // the top one loads; the others load when you go back to them.
     function restore(specs) {
         // Pages under the top one are not loading until they show (pop()).
-        stack = specs.map((s, i) => Object.assign(Model.make(s, sorts), { scrollY: s.scrollY || 0, lastSelected: s.selected === undefined ? -1 : s.selected, loading: i === specs.length - 1, restored: true }));
+        stack = specs.map((s, i) => Object.assign(Model.make(s, sorts), {
+                scrollY: s.scrollY || 0,
+                lastSelected: s.selected === undefined ? -1 : s.selected,
+                loading: i === specs.length - 1,
+                restored: true
+            }));
         if (page)
             load(page, page.kind === "queue" || page.kind === "recent");
     }
@@ -105,7 +119,15 @@ QtObject {
         const hit = cache[p.key];
         const first = p.rows.length === 0;
         if (!force && Model.fresh(hit) && hit.page.sort === p.sort) {
-            Object.assign(p, hit.page, { lastSelected: p.lastSelected, scrollY: p.scrollY, pendingPlace: p.pendingPlace === true, fetched: Object.assign({}, hit.page.fetched), pending: {}, gen: p.gen + 1, run: p.run + 1 });
+            Object.assign(p, hit.page, {
+                lastSelected: p.lastSelected,
+                scrollY: p.scrollY,
+                pendingPlace: p.pendingPlace === true,
+                fetched: Object.assign({}, hit.page.fetched),
+                pending: {},
+                gen: p.gen + 1,
+                run: p.run + 1
+            });
             // An A to Z run left part way carries on from what it had.
             if (p.sort === "name" && p.paged && !p.natural)
                 fill.arrange(p);
@@ -144,7 +166,9 @@ QtObject {
 
     // Sets the sort of `kind` (and of the page on top when it is that list).
     function setSort(kind, sort) {
-        sorts = Object.assign({}, sorts, { [kind]: sort });
+        sorts = Object.assign({}, sorts, {
+            [kind]: sort
+        });
         const p = page;
         if (!p || p.kind !== kind || p.sort === sort)
             return;

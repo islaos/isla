@@ -18,9 +18,7 @@ Singleton {
     // Isla's own entries (isla-*: Spotify and the web apps for the rest
     // of the desktop) are left out: the launcher lists those apps from
     // IslaState.apps.
-    readonly property var entries: DesktopEntries.applications.values
-        .filter(e => !e.noDisplay && !e.id.startsWith("isla-"))
-        .sort((a, b) => a.name.localeCompare(b.name))
+    readonly property var entries: DesktopEntries.applications.values.filter(e => !e.noDisplay && !e.id.startsWith("isla-")).sort((a, b) => a.name.localeCompare(b.name))
     // The entries an island app stands for (IslaApp's desktopEntry): a
     // search finds the app instead, an open window still lists the entry.
     readonly property var claimed: IslaState.apps.map(a => a.desktopEntry).filter(id => id !== "")
@@ -35,8 +33,7 @@ Singleton {
 
     function isOpen(entry) {
         const ids = openAppIds;
-        return ids[entry.id.toLowerCase()] === true
-            || (entry.startupClass !== "" && ids[entry.startupClass.toLowerCase()] === true);
+        return ids[entry.id.toLowerCase()] === true || (entry.startupClass !== "" && ids[entry.startupClass.toLowerCase()] === true);
     }
 
     // Ranks one string (or list of strings) against the query; 0 is no match.
@@ -62,16 +59,19 @@ Singleton {
                 // only as a prefix: every Chrome web app runs google-chrome.
                 const exec = entry.command.length > 0 ? entry.command[0] : "";
                 const bin = exec.substring(exec.lastIndexOf("/") + 1).toLowerCase();
-                score = Math.max(
-                    rank(entry.name, q),
-                    0.6 * rank(entry.genericName, q),
-                    0.55 * rank(entry.keywords, q),
-                    bin.startsWith(q) ? 0.5 * rank(bin, q) : 0);
+                score = Math.max(rank(entry.name, q), 0.6 * rank(entry.genericName, q), 0.55 * rank(entry.keywords, q), bin.startsWith(q) ? 0.5 * rank(bin, q) : 0);
                 if (score <= 0)
                     continue;
             }
             // Open apps win ties.
-            scored.push({ entry: entry, app: null, name: entry.name, detail: entry.genericName || entry.comment, open: open, score: score + (open ? 40 : 0) });
+            scored.push({
+                entry: entry,
+                app: null,
+                name: entry.name,
+                detail: entry.genericName || entry.comment,
+                open: open,
+                score: score + (open ? 40 : 0)
+            });
         }
         if (q !== "") {
             for (const app of IslaState.apps) {
@@ -79,7 +79,14 @@ Singleton {
                 // Ahead of a desktop entry of the same name, even an open
                 // one: the island's app is what its keybind opens too.
                 if (score > 0)
-                    scored.push({ entry: null, app: app, name: app.title, detail: [app.description, app.shortcut].filter(s => s).join(", "), open: false, score: score + 50 });
+                    scored.push({
+                        entry: null,
+                        app: app,
+                        name: app.title,
+                        detail: [app.description, app.shortcut].filter(s => s).join(", "),
+                        open: false,
+                        score: score + 50
+                    });
             }
         }
         scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));

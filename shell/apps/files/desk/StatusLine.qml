@@ -79,16 +79,84 @@ Item {
             "text": "Search"
         };
         if (desk.rename.path !== "")
-            return [{"keys": ["Enter"], "text": "Keep"}, {"keys": ["Esc"], "text": "Cancel"}];
+            return [
+                {
+                    "keys": ["Enter"],
+                    "text": "Keep"
+                },
+                {
+                    "keys": ["Esc"],
+                    "text": "Cancel"
+                }
+            ];
         if (folder.isDrive)
-            return [{"keys": ["Space"], "text": "Quick Look", "hidden": !driveFile}, {"keys": ["Enter"], "text": driveFile ? "Preview" : "Open"}].filter(h => !h.hidden);
+            return [
+                {
+                    "keys": ["Space"],
+                    "text": "Quick Look",
+                    "hidden": !driveFile
+                },
+                {
+                    "keys": ["Enter"],
+                    "text": driveFile ? "Preview" : "Open"
+                }
+            ].filter(h => !h.hidden);
         if (folder.isTrash && n > 0)
-            return [{"keys": ["Enter"], "text": "Restore"}, {"keys": ["Shift", "Del"], "text": "Delete forever"}];
+            return [
+                {
+                    "keys": ["Enter"],
+                    "text": "Restore"
+                },
+                {
+                    "keys": ["Shift", "Del"],
+                    "text": "Delete forever"
+                }
+            ];
         if (n > 1)
-            return [{"keys": ["Enter"], "text": "Open"}, {"keys": ["Ctrl", "C"], "text": "Copy"}, {"keys": ["Del"], "text": "Trash"}, {"keys": ["Esc"], "text": "Clear"}];
+            return [
+                {
+                    "keys": ["Enter"],
+                    "text": "Open"
+                },
+                {
+                    "keys": ["Ctrl", "C"],
+                    "text": "Copy"
+                },
+                {
+                    "keys": ["Del"],
+                    "text": "Trash"
+                },
+                {
+                    "keys": ["Esc"],
+                    "text": "Clear"
+                }
+            ];
         if (n === 1)
-            return [{"keys": ["Space"], "text": "Look"}, {"keys": ["Enter"], "text": "Open"}].concat(folder.isPacked || folder.isRecent ? [] : [{"keys": ["F2"], "text": "Rename"}, {"keys": ["Del"], "text": "Trash"}]);
-        return desk.ops.canMakeFolder() ? [search, {"keys": ["Ctrl", "Shift", "N"], "text": "New folder"}, view] : [search, view];
+            return [
+                {
+                    "keys": ["Space"],
+                    "text": "Look"
+                },
+                {
+                    "keys": ["Enter"],
+                    "text": "Open"
+                }
+            ].concat(folder.isPacked || folder.isRecent ? [] : [
+                {
+                    "keys": ["F2"],
+                    "text": "Rename"
+                },
+                {
+                    "keys": ["Del"],
+                    "text": "Trash"
+                }
+            ]);
+        return desk.ops.canMakeFolder() ? [search,
+            {
+                "keys": ["Ctrl", "Shift", "N"],
+                "text": "New folder"
+            },
+            view] : [search, view];
     }
 
     Row {

@@ -12,7 +12,8 @@ Row {
 
     spacing: 4
 
-    onCopiedChanged: if (copied && !Theme.reducedMotion) pop.restart()
+    onCopiedChanged: if (copied && !Theme.reducedMotion)
+        pop.restart()
 
     Glyph {
         anchors.verticalCenter: parent.verticalCenter

@@ -106,9 +106,15 @@ QtObject {
         });
     }
 
-    function update(eventId, draft, scope, cb) { edits.update(eventId, draft, scope, cb); }
-    function move(eventId, calendarId, cb) { edits.move(eventId, calendarId, cb); }
-    function remove(eventId, scope, notify, cb) { edits.remove(eventId, scope, notify, cb); }
+    function update(eventId, draft, scope, cb) {
+        edits.update(eventId, draft, scope, cb);
+    }
+    function move(eventId, calendarId, cb) {
+        edits.move(eventId, calendarId, cb);
+    }
+    function remove(eventId, scope, notify, cb) {
+        edits.remove(eventId, scope, notify, cb);
+    }
 
     function undo(token, cb) {
         if (blocked(cb))

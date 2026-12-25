@@ -38,13 +38,7 @@ ControlPage {
             onClicked: page.toggleKey()
         }
     }
-    sections: [
-        view.keys.group("search", search.stops, search.stops, i => search.activate(i), (i, dir) => search.adjust(i, dir)),
-        view.keys.group("key", page.keyItem?.stops ?? 0, 1, i => page.keyItem?.activate(i)),
-        view.keys.group("tiles", Workshop.results.count, 4, i => page.choose(i)),
-        view.keys.group("retry", results.canRetry ? 1 : 0, 1, () => Workshop.loadMore()),
-        view.keys.group("buttons", selectedIndex >= 0 ? 1 : 0, 1, () => page.get())
-    ]
+    sections: [view.keys.group("search", search.stops, search.stops, i => search.activate(i), (i, dir) => search.adjust(i, dir)), view.keys.group("key", page.keyItem?.stops ?? 0, 1, i => page.keyItem?.activate(i)), view.keys.group("tiles", Workshop.results.count, 4, i => page.choose(i)), view.keys.group("retry", results.canRetry ? 1 : 0, 1, () => Workshop.loadMore()), view.keys.group("buttons", selectedIndex >= 0 ? 1 : 0, 1, () => page.get())]
     onShownChanged: if (shown)
         Qt.callLater(search.focusInput)
 

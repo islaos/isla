@@ -29,11 +29,7 @@ ControlPage {
         }
     }
     // The "scale" group exists only in the Settings app (DisplayExtras).
-    sections: (embedded ? [view.keys.group("scale", page.extra?.stops ?? 0, 1, i => page.extra.activate(i), (i, dir) => page.extra.adjust(i, dir))] : []).concat([
-        view.keys.group("bright", bright.stops.length, 1, () => {}, (i, dir) => bright.adjust(i, dir)),
-        view.keys.group("night", night.stops, 1, i => night.activate(i), (i, dir) => night.adjust(i, dir)),
-        view.keys.group("links", links.stops, 1, i => links.activate(i))
-    ])
+    sections: (embedded ? [view.keys.group("scale", page.extra?.stops ?? 0, 1, i => page.extra.activate(i), (i, dir) => page.extra.adjust(i, dir))] : []).concat([view.keys.group("bright", bright.stops.length, 1, () => {}, (i, dir) => bright.adjust(i, dir)), view.keys.group("night", night.stops, 1, i => night.activate(i), (i, dir) => night.adjust(i, dir)), view.keys.group("links", links.stops, 1, i => links.activate(i))])
     // The Settings app's monitors group, untyped: its stops and keys.
     readonly property var extra: extras.item
 

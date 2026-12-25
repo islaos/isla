@@ -12,7 +12,14 @@ Scope {
         target: "isladevrecorder"
 
         function record(monitor: string): string {
-            Recorder.info = { file: "/tmp/isla-fake.mp4", monitor: monitor, region: true, target: "", audio: "both", started: Date.now() };
+            Recorder.info = {
+                file: "/tmp/isla-fake.mp4",
+                monitor: monitor,
+                region: true,
+                target: "",
+                audio: "both",
+                started: Date.now()
+            };
             Recorder.phase = "recording";
             for (const d of Decks.all)
                 if (d.temps.passive)
@@ -20,10 +27,17 @@ Scope {
             return "ok";
         }
         function saved(): string {
-            return dev.end({ saved: true, early: false, file: "/tmp/isla-fake.mp4" });
+            return dev.end({
+                saved: true,
+                early: false,
+                file: "/tmp/isla-fake.mp4"
+            });
         }
         function failed(): string {
-            return dev.end({ saved: false, error: "The recording ended" });
+            return dev.end({
+                saved: false,
+                error: "The recording ended"
+            });
         }
     }
 

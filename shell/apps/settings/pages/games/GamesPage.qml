@@ -23,14 +23,7 @@ ControlPage {
     readonly property var exceptions: settings.exceptions
     property bool holding: false
 
-    sections: [
-        view.keys.group("running", Games.running.length, 1, i => page.exceptionFor(Games.running[i])),
-        view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => limit.adjust(i, dir)),
-        view.keys.group("exceptions", exceptions.length * 2, 2, i => exceptionsGroup.pressCard(i), (i, dir) => exceptionsGroup.adjustCard(i, dir)),
-        view.keys.group("add", 1, 1, () => exceptionsGroup.pressAdd()),
-        view.keys.group("picker", exceptionsGroup.pickerStops, 1, i => exceptionsGroup.pressPicker(i)),
-        view.keys.group("overlay", 3, 1, i => overlay.press(i), (i, dir) => overlay.adjust(i, dir))
-    ]
+    sections: [view.keys.group("running", Games.running.length, 1, i => page.exceptionFor(Games.running[i])), view.keys.group("limit", 2, 1, i => i === 0 && limit.edit(), (i, dir) => limit.adjust(i, dir)), view.keys.group("exceptions", exceptions.length * 2, 2, i => exceptionsGroup.pressCard(i), (i, dir) => exceptionsGroup.adjustCard(i, dir)), view.keys.group("add", 1, 1, () => exceptionsGroup.pressAdd()), view.keys.group("picker", exceptionsGroup.pickerStops, 1, i => exceptionsGroup.pressPicker(i)), view.keys.group("overlay", 3, 1, i => overlay.press(i), (i, dir) => overlay.adjust(i, dir))]
 
     function watch(on) {
         if (on === holding)

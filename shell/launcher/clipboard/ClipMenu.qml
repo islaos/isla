@@ -11,7 +11,8 @@ QtObject {
             {
                 text: qsTr("Paste"),
                 glyph: Theme.glyph.clipboard,
-                shortcut: "Enter", // i18n: not text
+                // i18n: not text
+                shortcut: "Enter",
                 action: () => {
                     pick();
                     paste();
@@ -32,7 +33,8 @@ QtObject {
                 text: qsTr("Forget"),
                 glyph: Theme.glyph.deleteOutline,
                 danger: true,
-                shortcut: "Delete", // i18n: not text
+                // i18n: not text
+                shortcut: "Delete",
                 action: () => {
                     pick();
                     forget();

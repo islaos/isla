@@ -45,9 +45,9 @@ QtObject {
         function onPrintJob(job) {
             if (controller.jobs.some(j => j.job === job.job))
                 controller.jobs = controller.jobs.map(j => j.job === job.job ? Object.assign({}, j, {
-                            "state": job.state,
-                            "reasons": job.reasons || []
-                        }) : j);
+                        "state": job.state,
+                        "reasons": job.reasons || []
+                    }) : j);
         }
     }
 

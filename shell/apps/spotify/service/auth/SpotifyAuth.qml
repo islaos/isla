@@ -41,10 +41,7 @@ Scope {
     property bool justSignedIn: false
     property string _lastState: ""
 
-    readonly property string authState: mock ? mockAuth
-        : clientId === "" ? "unconfigured"
-        : authorizing ? "authorizing"
-        : token && token.refresh_token ? "ready" : "signedOut"
+    readonly property string authState: mock ? mockAuth : clientId === "" ? "unconfigured" : authorizing ? "authorizing" : token && token.refresh_token ? "ready" : "signedOut"
     // Island settings' Spotify switch: off, Isla's Spotify is not ready,
     // so nothing polls or plays, and SpotifyApi sends nothing.
     readonly property bool enabled: IslaState.spotifyEnabled

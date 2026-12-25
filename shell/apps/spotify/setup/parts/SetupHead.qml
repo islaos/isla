@@ -24,9 +24,7 @@ Column {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.stage === "unconfigured" ? "Set up Spotify"
-                : root.stage === "authorizing" ? "Finish in your browser"
-                : "Connect Spotify"
+            text: root.stage === "unconfigured" ? "Set up Spotify" : root.stage === "authorizing" ? "Finish in your browser" : "Connect Spotify"
             font.family: Theme.font
             font.pixelSize: Theme.fs(17)
             font.weight: Font.Bold
@@ -40,9 +38,7 @@ Column {
         wrapMode: Text.WordWrap
         lineHeight: Math.round(18 * Theme.text)
         lineHeightMode: Text.FixedHeight
-        text: root.stage === "unconfigured" ? "Isla talks to Spotify through an app of your own. Three steps, once."
-            : root.stage === "authorizing" ? "Approve Isla on the Spotify page that just opened. This card moves on by itself."
-            : "Sign in once in your browser. Isla stays signed in after that."
+        text: root.stage === "unconfigured" ? "Isla talks to Spotify through an app of your own. Three steps, once." : root.stage === "authorizing" ? "Approve Isla on the Spotify page that just opened. This card moves on by itself." : "Sign in once in your browser. Isla stays signed in after that."
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         color: Theme.inkDim

@@ -18,8 +18,7 @@ Singleton {
     readonly property var playingPlayer: players.find(p => p.isPlaying) ?? null
     property var lastPlayer: null
 
-    readonly property var player: playingPlayer
-        ?? (lastPlayer !== null && players.includes(lastPlayer) && lastPlayer.playbackState !== MprisPlaybackState.Stopped ? lastPlayer : null)
+    readonly property var player: playingPlayer ?? (lastPlayer !== null && players.includes(lastPlayer) && lastPlayer.playbackState !== MprisPlaybackState.Stopped ? lastPlayer : null)
     // The MPRIS player is spotifyd or the Spotify app.
     readonly property bool playerIsSpotify: player !== null && /(^|[^a-z])spotifyd?([^a-z]|$)/i.test([player.identity, player.desktopEntry, player.dbusName].join(" "))
     // The MPRIS player is the island's own engine playing YouTube Music's
@@ -29,10 +28,7 @@ Singleton {
 
     // Spotify's state came from a poll made since polling (re)started.
     property bool spotifyFresh: false
-    readonly property bool fromSpotify: spotifyFresh && Spotify.ready && Spotify.track !== null
-        && (playerIsSpotify
-            ? (player.trackTitle === "" || player.trackTitle === Spotify.track.title)
-            : playingPlayer === null && Spotify.device !== null && (Spotify.isPlaying || player === null))
+    readonly property bool fromSpotify: spotifyFresh && Spotify.ready && Spotify.track !== null && (playerIsSpotify ? (player.trackTitle === "" || player.trackTitle === Spotify.track.title) : playingPlayer === null && Spotify.device !== null && (Spotify.isPlaying || player === null))
 
     readonly property bool active: player !== null || fromSpotify
     readonly property bool playing: fromSpotify ? Spotify.isPlaying : active && player.isPlaying

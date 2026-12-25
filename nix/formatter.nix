@@ -4,6 +4,7 @@ pkgs.nixfmt-tree.override {
   runtimeInputs = [
     pkgs.clang-tools
     pkgs.prettier
+    pkgs.qt6.qtdeclarative
     pkgs.ruff
     pkgs.shfmt
     pkgs.stylua
@@ -60,6 +61,11 @@ pkgs.nixfmt-tree.override {
         "*.jsx"
         "*.mjs"
       ];
+    };
+    qmlformat = {
+      command = "qmlformat";
+      options = [ "--inplace" ];
+      includes = [ "*.qml" ];
     };
     stylua = {
       command = "stylua";

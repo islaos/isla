@@ -18,16 +18,10 @@ import qs.services.state
 ControlPage {
     id: page
 
-    sections: [
-        view.keys.group("off", timeOff.stops, timeOff.stops, i => timeOff.press(i), (i, dir) => timeOff.step(i, dir)),
-        view.keys.group("times", 2, 2, i => schedule.edit(i), (i, dir) => {
+    sections: [view.keys.group("off", timeOff.stops, timeOff.stops, i => timeOff.press(i), (i, dir) => timeOff.step(i, dir)), view.keys.group("times", 2, 2, i => schedule.edit(i), (i, dir) => {
             schedule.step(i, dir);
             return true;
-        }),
-        view.keys.group("sites", sites.count + 1, 1, i => sites.press(i)),
-        view.keys.group("apps", apps.count + 1, 1, i => apps.press(i)),
-        view.keys.group("picker", apps.pickerStops, 1, i => apps.pickerPress(i))
-    ]
+        }), view.keys.group("sites", sites.count + 1, 1, i => sites.press(i)), view.keys.group("apps", apps.count + 1, 1, i => apps.press(i)), view.keys.group("picker", apps.pickerStops, 1, i => apps.pickerPress(i))]
 
     function back() {
         page.view.keys.forceActiveFocus();

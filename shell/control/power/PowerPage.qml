@@ -25,11 +25,7 @@ ControlPage {
             onClicked: page.view.front()
         }
     }
-    sections: [
-        page.view.keys.group("mode", modes.stops.length, modes.stops.length, i => modes.activate(i)),
-        page.view.keys.group("awake", awake.stops, 1, i => awake.activate(i), (i, dir) => awake.adjust(i, dir)),
-        page.view.keys.group("session", 5, 5, i => session.activate(i))
-    ]
+    sections: [page.view.keys.group("mode", modes.stops.length, modes.stops.length, i => modes.activate(i)), page.view.keys.group("awake", awake.stops, 1, i => awake.activate(i), (i, dir) => awake.adjust(i, dir)), page.view.keys.group("session", 5, 5, i => session.activate(i))]
 
     ModeGroup {
         id: modes

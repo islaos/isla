@@ -23,7 +23,12 @@ Scope {
                 return;
             root.client.lookup(next, false, result => {
                 if (result.kind !== "offline")
-                    root.cache.write(id, { kind: result.kind, record: result.record, fetchedAt: Date.now(), offsetMs: 0 });
+                    root.cache.write(id, {
+                        kind: result.kind,
+                        record: result.record,
+                        fetchedAt: Date.now(),
+                        offsetMs: 0
+                    });
             });
         });
     }

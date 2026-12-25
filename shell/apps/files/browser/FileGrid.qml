@@ -51,16 +51,16 @@ Item {
             desk: root.desk
             bandEnabled: root.bandEnabled
             indexesIn: (x, y, w, h) => GridHits.indexesIn({
-                "x": x,
-                "y": y,
-                "w": w,
-                "h": h
-            }, {
-                "n": root.desk.folder.entries.length,
-                "cw": grid.cellWidth,
-                "ch": grid.cellHeight,
-                "cols": root.columns
-            })
+                    "x": x,
+                    "y": y,
+                    "w": w,
+                    "h": h
+                }, {
+                    "n": root.desk.folder.entries.length,
+                    "cw": grid.cellWidth,
+                    "ch": grid.cellHeight,
+                    "cols": root.columns
+                })
         }
 
         delegate: Item {

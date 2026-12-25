@@ -23,6 +23,11 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return { glyph: glyph, text: "", bold: Media.title, tail: Media.artist ? ", " + Media.artist : "" };
+        return {
+            glyph: glyph,
+            text: "",
+            bold: Media.title,
+            tail: Media.artist ? ", " + Media.artist : ""
+        };
     }
 }

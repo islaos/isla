@@ -87,5 +87,4 @@ Item {
             Keys.onEscapePressed: back()
         }
     }
-
 }

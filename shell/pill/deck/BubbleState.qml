@@ -80,11 +80,21 @@ QtObject {
     }
 
     // Moves between the carousel and the bubbles (bubble/BubbleMoves).
-    readonly property BubbleMoves moves: BubbleMoves { bubbles: state }
-    function detach(key, how) { return moves.detach(key, how); }
-    function pullEnd(cancelled) { return moves.pullEnd(cancelled); }
-    function merge(key, opening) { moves.merge(key, opening); }
-    function openOnIsland(key) { moves.openOnIsland(key); }
+    readonly property BubbleMoves moves: BubbleMoves {
+        bubbles: state
+    }
+    function detach(key, how) {
+        return moves.detach(key, how);
+    }
+    function pullEnd(cancelled) {
+        return moves.pullEnd(cancelled);
+    }
+    function merge(key, opening) {
+        moves.merge(key, opening);
+    }
+    function openOnIsland(key) {
+        moves.openOnIsland(key);
+    }
 
     // Announces why `key` was refused (the pill's own stretch is the motion).
     function refuse(key) {

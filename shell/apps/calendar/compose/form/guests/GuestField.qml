@@ -23,10 +23,12 @@ Column {
 
     function addGuest(p) {
         if (!guests.some(g => g.email === p.email))
-            changed(guests.concat([{
+            changed(guests.concat([
+                {
                     name: p.name,
                     email: p.email
-                }]));
+                }
+            ]));
         input.text = "";
         input.forceActiveFocus();
     }

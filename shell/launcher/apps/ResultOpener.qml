@@ -13,7 +13,11 @@ QtObject {
             else
                 result.system.act(IslaState.launcherScreen);
         } else if (result.app) {
-            Flight.mark(result.app, "launcher", item, IslaState.launcherScreen, {x: 10, y: 12, size: 28});
+            Flight.mark(result.app, "launcher", item, IslaState.launcherScreen, {
+                x: 10,
+                y: 12,
+                size: 28
+            });
             result.app.openRequested(IslaState.launcherScreen);
             IslaState.closeLauncher();
         } else {

@@ -81,7 +81,6 @@ Singleton {
         return output ? (outputs.includes(output) ? [output] : []) : outputs;
     }
 
-
     // The shaders' frame rate, one of `rates`.
     function setShaderRate(rate) {
         if (rates.includes(rate))
@@ -104,7 +103,6 @@ Singleton {
             wallpaperPauseBehindWindows: on
         });
     }
-
 
     // Every change to the wallpaper's settings ({key: value}), written
     // together (SettingsFile.batch): key by key, a change landing while
@@ -130,7 +128,6 @@ Singleton {
         delete next[output];
         layers = next;
     }
-
 
     readonly property var set: picks.set
     readonly property var setMotion: picks.setMotion

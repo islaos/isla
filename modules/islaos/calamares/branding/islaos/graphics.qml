@@ -13,9 +13,14 @@ Rectangle {
         required property string choice
         required property string body
         readonly property bool on: config.packageChoice === choice
-        width: parent.width; height: words.height + 36; radius: 20
+        width: parent.width
+        height: words.height + 36
+        radius: 20
         color: on ? "{{selected}}" : (area.containsMouse ? "{{hoverFill}}" : "{{raised}}")
-        border { width: activeFocus ? 2 : 0; color: "{{accent}}" }
+        border {
+            width: activeFocus ? 2 : 0
+            color: "{{accent}}"
+        }
         activeFocusOnTab: true
         Accessible.role: Accessible.RadioButton
         Accessible.name: choice
@@ -24,43 +29,85 @@ Rectangle {
         Accessible.checked: on
         Accessible.onPressAction: pick()
         Keys.onSpacePressed: pick()
-        function pick() { config.packageChoice = choice }
+        function pick() {
+            config.packageChoice = choice;
+        }
 
         Rectangle {
-            x: 18; anchors.verticalCenter: parent.verticalCenter
-            width: 22; height: 22; radius: 11
+            x: 18
+            anchors.verticalCenter: parent.verticalCenter
+            width: 22
+            height: 22
+            radius: 11
             color: option.on ? "{{accent}}" : "transparent"
-            border { width: option.on ? 0 : 2; color: "{{disabled}}" }
+            border {
+                width: option.on ? 0 : 2
+                color: "{{disabled}}"
+            }
             Rectangle {
                 visible: option.on
-                anchors.centerIn: parent; width: 8; height: 8; radius: 4; color: "{{inkOnAccent}}"
+                anchors.centerIn: parent
+                width: 8
+                height: 8
+                radius: 4
+                color: "{{inkOnAccent}}"
             }
         }
         Column {
             id: words
-            x: 58; width: parent.width - x - 20; spacing: 4
+            x: 58
+            width: parent.width - x - 20
+            spacing: 4
             anchors.verticalCenter: parent.verticalCenter
-            Text { text: option.choice; color: "{{ink}}"; font { pixelSize: 15; bold: true } }
             Text {
-                width: parent.width; wrapMode: Text.WordWrap; lineHeight: 1.2
-                text: option.body; color: "{{inkDim}}"; font.pixelSize: 14
+                text: option.choice
+                color: "{{ink}}"
+                font {
+                    pixelSize: 15
+                    bold: true
+                }
+            }
+            Text {
+                width: parent.width
+                wrapMode: Text.WordWrap
+                lineHeight: 1.2
+                text: option.body
+                color: "{{inkDim}}"
+                font.pixelSize: 14
             }
         }
         MouseArea {
             id: area
-            anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
             onClicked: option.pick()
         }
     }
 
     Column {
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 24 }
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: parent.top
+            margins: 24
+        }
         spacing: 12
-        Text { text: qsTr("Graphics driver"); color: "{{ink}}"; font { pixelSize: 24; bold: true } }
         Text {
-            width: parent.width; bottomPadding: 8; wrapMode: Text.WordWrap
+            text: qsTr("Graphics driver")
+            color: "{{ink}}"
+            font {
+                pixelSize: 24
+                bold: true
+            }
+        }
+        Text {
+            width: parent.width
+            bottomPadding: 8
+            wrapMode: Text.WordWrap
             text: qsTr("This computer has an NVIDIA card. Pick what runs it on the installed system.")
-            color: "{{inkDim}}"; font.pixelSize: 14
+            color: "{{inkDim}}"
+            font.pixelSize: 14
         }
         Option {
             choice: "NVIDIA driver"
@@ -71,9 +118,12 @@ Rectangle {
             body: qsTr("What is running now. Games are slower and there is no CUDA.")
         }
         Text {
-            width: parent.width; topPadding: 4; wrapMode: Text.WordWrap
+            width: parent.width
+            topPadding: 4
+            wrapMode: Text.WordWrap
             text: qsTr("You can change this later in /etc/nixos/local.nix.")
-            color: "{{inkDim}}"; font.pixelSize: 13
+            color: "{{inkDim}}"
+            font.pixelSize: 13
         }
     }
 }

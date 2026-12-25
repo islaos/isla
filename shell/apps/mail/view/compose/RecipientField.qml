@@ -22,10 +22,12 @@ Item {
 
     function add(p) {
         if (p && p.email && !people.some(x => Draft.same(x.email, p.email)))
-            changed(people.concat([{
+            changed(people.concat([
+                {
                     name: p.name || "",
                     email: p.email
-                }]));
+                }
+            ]));
         input.text = "";
         matches = [];
     }
@@ -44,7 +46,9 @@ Item {
         return true;
     }
 
-    function drop(email) { changed(people.filter(p => !Draft.same(p.email, email))); }
+    function drop(email) {
+        changed(people.filter(p => !Draft.same(p.email, email)));
+    }
 
     function onKey(event) {
         const k = event.key;

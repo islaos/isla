@@ -110,7 +110,7 @@ Rectangle {
         const end = Plan.now() + 1.5;
         do
             built++;
-        while (built < total && Plan.now() < end);
+        while (built < total && Plan.now() < end)
     }
 
     // The open has settled (OverlayMotion.settled): the captures start,

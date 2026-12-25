@@ -7,12 +7,14 @@ PluginSource {
         const found = query.match(/^hello\s+(\S.*)$/i);
         if (!found)
             return [];
-        return [{
+        return [
+            {
                 title: "Say hello to " + found[1],
                 sub: "Hello plugin",
                 glyph: "\u{F1CB}",
                 who: found[1]
-            }];
+            }
+        ];
     }
 
     function activate(result) {

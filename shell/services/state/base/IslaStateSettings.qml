@@ -111,7 +111,15 @@ Singleton {
     readonly property bool filesHidden: saved.filesHidden
     // The calendar's choices (IslaSettings' calendar keys, without the
     // prefix), for CalendarStore; changed through setIslandPref.
-    readonly property var calendarPrefs: ({ accounts: saved.calendarAccounts, setUp: saved.calendarSetUp, defaultId: saved.calendarDefault, hidden: saved.calendarHidden, shown: saved.calendarShown, colors: saved.calendarColors, labels: saved.calendarLabels })
+    readonly property var calendarPrefs: ({
+            accounts: saved.calendarAccounts,
+            setUp: saved.calendarSetUp,
+            defaultId: saved.calendarDefault,
+            hidden: saved.calendarHidden,
+            shown: saved.calendarShown,
+            colors: saved.calendarColors,
+            labels: saved.calendarLabels
+        })
     // The VPN's provider, NordVPN country/recents and Pritunl profile (Vpn);
     // changed through setIslandPref.
     readonly property string vpnProvider: saved.vpnProvider
@@ -144,7 +152,9 @@ Singleton {
 
     // Pins an app to the hub (`on`) or takes it off, whatever its own `inHub` says.
     function setHubApp(name, on) {
-        setIslandPref("hubApps", Object.assign({}, hubApps, { [name]: on }));
+        setIslandPref("hubApps", Object.assign({}, hubApps, {
+            [name]: on
+        }));
     }
 
     // Shows a glance's tile in the hub again, or hides it.

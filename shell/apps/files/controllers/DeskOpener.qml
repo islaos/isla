@@ -106,7 +106,12 @@ QtObject {
         // A lone picture or video opens in the island Viewer, not the system app.
         if (!app && paths.length === 1 && Viewer.open(paths[0], IslaState.filesScreen, true) === "opened")
             return;
-        const args = app ? { "paths": paths, "app": app } : { "paths": paths };
+        const args = app ? {
+            "paths": paths,
+            "app": app
+        } : {
+            "paths": paths
+        };
         Files.request("open", args, (ok, result) => ok || root.toast("Could not open: " + result));
     }
 

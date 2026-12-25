@@ -20,10 +20,12 @@ QtObject {
         if (stacked && to.spoken)
             t.deck.say(to.spoken);
         if (from && from.kind === "temp")
-            away = away.concat([{
+            away = away.concat([
+                {
                     entry: from,
                     stacked: stacked
-                }]);
+                }
+            ]);
         rest();
     }
 

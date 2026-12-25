@@ -19,7 +19,9 @@ Rectangle {
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
         font.weight: Font.Bold
-        font.features: { "tnum": 1 }
+        font.features: {
+            "tnum": 1
+        }
         color: Theme.inkDim
         renderType: Theme.textRendering
     }

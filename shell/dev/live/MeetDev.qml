@@ -95,17 +95,17 @@ Scope {
             event: daily,
             phase: name,
             options: name === "conflict" ? [daily, event("interview", "Entrevista técnica", lead, 45, {
-                        color: "#f6a04d",
-                        location: "Sala 3, presencial",
-                        meetUrl: "",
-                        meetCode: "",
-                        attendees: ["Hugo", "Ana"].map(n => ({
-                                    name: n,
-                                    avatar: "",
-                                    response: "accepted",
-                                    self: false
-                                }))
-                    })] : [],
+                    color: "#f6a04d",
+                    location: "Sala 3, presencial",
+                    meetUrl: "",
+                    meetCode: "",
+                    attendees: ["Hugo", "Ana"].map(n => ({
+                                name: n,
+                                avatar: "",
+                                response: "accepted",
+                                self: false
+                            }))
+                })] : [],
             joinedAt: name === "call" ? now - 47000 : name === "ended" ? now - 1920000 : 0,
             endedAt: name === "ended" ? now : 0
         };

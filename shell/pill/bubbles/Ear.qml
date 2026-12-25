@@ -49,7 +49,9 @@ Item {
     readonly property real w: Math.ceil(row.implicitWidth) + padStart + Math.round(14 * k)
     readonly property real hiddenAt: -(w + Math.round(12 * k))
 
-    readonly property EarSprings springs: EarSprings { ear: ear }
+    readonly property EarSprings springs: EarSprings {
+        ear: ear
+    }
     readonly property Spring o: springs.o
     readonly property Spring s: springs.s
     readonly property Spring ink: springs.ink
@@ -58,7 +60,12 @@ Item {
     readonly property real drawX: side === "r" ? anchor.r + hang + o.value : anchor.l - hang - w - o.value
     readonly property real vw: w * s.value
     readonly property real vl: side === "r" ? drawX : drawX + w - vw
-    readonly property var visRect: ({ l: vl, r: vl + vw, t: 0, b: bodyHeight })
+    readonly property var visRect: ({
+            l: vl,
+            r: vl + vw,
+            t: 0,
+            b: bodyHeight
+        })
     readonly property bool hovered: hover.hovered && phase !== "out"
     onHoveredChanged: host.updateHover()
 
@@ -71,7 +78,12 @@ Item {
             h: bodyHeight * s.value + 40,
             r: bodyRadius * s.value
         })
-    readonly property string gooNeck: Geometry.path(anchor, { l: vl, r: vl + vw, t: 0, b: bodyHeight * s.value }, neckWidth, 0, 48)
+    readonly property string gooNeck: Geometry.path(anchor, {
+        l: vl,
+        r: vl + vw,
+        t: 0,
+        b: bodyHeight * s.value
+    }, neckWidth, 0, 48)
 
     x: drawX
     width: w

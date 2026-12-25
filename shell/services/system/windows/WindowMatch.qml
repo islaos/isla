@@ -21,9 +21,7 @@ Singleton {
             if (!label)
                 continue;
             const raw = String(label).toLowerCase().trim();
-            const bare = raw.replace(/_status_icon_\d+$/, "")
-                .replace(/^(indicator|appindicator)[-_]/, "")
-                .replace(/[-_](client|indicator|tray|tray-icon|desktop)$/, "");
+            const bare = raw.replace(/_status_icon_\d+$/, "").replace(/^(indicator|appindicator)[-_]/, "").replace(/[-_](client|indicator|tray|tray-icon|desktop)$/, "");
             add(raw);
             add(bare);
             add(bare.split(/[\s\-_.]+/)[0]);

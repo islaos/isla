@@ -70,7 +70,9 @@ IslaStateSettings {
         if (!entry)
             return "";
         const first = chord ? entry.keys.find(k => !k.startsWith(",")) : undefined;
-        return Registry.keyText(first ? Object.assign({}, entry, { keys: [first] }) : entry);
+        return Registry.keyText(first ? Object.assign({}, entry, {
+            keys: [first]
+        }) : entry);
     }
 
     // `label` with its keys in parentheses, when it has any.

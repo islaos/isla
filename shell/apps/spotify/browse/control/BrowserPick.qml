@@ -50,9 +50,19 @@ QtObject {
             owner.selected = -1;
     }
 
-    function activate(index) { return RowActions.activate(owner, Spotify, index); }
-    function pickCard(card) { RowActions.pickCard(owner, Spotify, card); }
-    function queueSelected() { RowActions.queueSelected(owner, Spotify); }
-    function moveQueued(delta) { return RowActions.moveQueued(owner, Spotify, delta); }
-    function removeSelected() { owner.results.queue.removeAt(owner.selected); }
+    function activate(index) {
+        return RowActions.activate(owner, Spotify, index);
+    }
+    function pickCard(card) {
+        RowActions.pickCard(owner, Spotify, card);
+    }
+    function queueSelected() {
+        RowActions.queueSelected(owner, Spotify);
+    }
+    function moveQueued(delta) {
+        return RowActions.moveQueued(owner, Spotify, delta);
+    }
+    function removeSelected() {
+        owner.results.queue.removeAt(owner.selected);
+    }
 }

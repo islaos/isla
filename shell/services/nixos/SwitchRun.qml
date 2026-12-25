@@ -79,7 +79,8 @@ Singleton {
             } else {
                 phase = "idle";
                 ended({
-                    code: -1, cancelled: false,
+                    code: -1,
+                    cancelled: false,
                     ended: Date.now(),
                     error: Result.NOT_STARTED
                 });

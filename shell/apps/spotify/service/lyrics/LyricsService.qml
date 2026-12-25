@@ -73,7 +73,12 @@ Scope {
                 show(stale ? fromEntry(stale) : Rec.empty("offline"));
             return;
         }
-        const entry = { kind: result.kind, record: result.record, fetchedAt: Date.now(), offsetMs: id === _trackId ? offsetMs : stale ? stale.offsetMs : 0 };
+        const entry = {
+            kind: result.kind,
+            record: result.record,
+            fetchedAt: Date.now(),
+            offsetMs: id === _trackId ? offsetMs : stale ? stale.offsetMs : 0
+        };
         cache.write(id, entry);
         if (id === _trackId)
             apply(id, entry);
@@ -116,7 +121,8 @@ Scope {
     }
 
     onTrackChanged: resolve(false)
-    onActiveChanged: if (active && lyrics.state === "offline") retry()
+    onActiveChanged: if (active && lyrics.state === "offline")
+        retry()
     Component.onCompleted: resolve(true)
 
     Binding {

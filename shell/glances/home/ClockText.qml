@@ -9,7 +9,9 @@ Text {
     font.family: Theme.font
     font.pixelSize: Theme.fs(14)
     font.weight: Font.Bold
-    font.features: { "tnum": 1 }
+    font.features: {
+        "tnum": 1
+    }
     color: Theme.ink
     renderType: Theme.textRendering
 }

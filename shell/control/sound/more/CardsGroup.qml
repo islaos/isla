@@ -31,7 +31,10 @@ Group {
         let at = i;
         for (let n = 0; n < spans.length; n++) {
             if (at < spans[n])
-                return { n: n, at: at };
+                return {
+                    n: n,
+                    at: at
+                };
             at -= spans[n];
         }
         return null;

@@ -15,7 +15,12 @@ import "../../../services/monitors/monitors.js" as Rules
 Reveal {
     id: arrange
 
-    readonly property var boxes: MonitorConfig.monitors.map(m => Object.assign({ name: m.name, x: m.x, y: m.y, mode: m.width + "x" + m.height }, Rules.logical(m)))
+    readonly property var boxes: MonitorConfig.monitors.map(m => Object.assign({
+            name: m.name,
+            x: m.x,
+            y: m.y,
+            mode: m.width + "x" + m.height
+        }, Rules.logical(m)))
     readonly property real minX: boxes.length > 0 ? Math.min(...boxes.map(b => b.x)) : 0
     readonly property real minY: boxes.length > 0 ? Math.min(...boxes.map(b => b.y)) : 0
     readonly property real spanW: boxes.length > 0 ? Math.max(1, Math.max(...boxes.map(b => b.x + b.w)) - minX) : 1

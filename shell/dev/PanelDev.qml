@@ -69,7 +69,9 @@ IpcHandler {
         const d = Decks.deck(screen);
         if (!d)
             return "no deck";
-        if (!d.defOf({ id: name }))
+        if (!d.defOf({
+            id: name
+        }))
             return "no glance";
         d.hub.open({
             key: name,

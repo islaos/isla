@@ -15,15 +15,60 @@ ControlPage {
 
     // [{ id, name, glyph, line }]; names are brands but Files, Calendar and Mail.
     readonly property var apps: [
-        { id: "whatsapp", name: "WhatsApp", glyph: Theme.glyph.whatsapp, line: qsTr("Chats in the island") }, // i18n: not text
-        { id: "slack", name: "Slack", glyph: Theme.glyph.slack, line: qsTr("Workspaces in the island") }, // i18n: not text
-        { id: "discord", name: "Discord", glyph: Theme.glyph.discord, line: qsTr("Servers and friends in the island") }, // i18n: not text
-        { id: "telegram", name: "Telegram", glyph: Theme.glyph.telegram, line: qsTr("Chats and channels in the island") }, // i18n: not text
-        { id: "spotify", name: "Spotify", glyph: Theme.glyph.spotify, line: qsTr("Music in the island") }, // i18n: not text
-        { id: "ytmusic", name: "YouTube Music", glyph: Theme.glyph.ytmusic, line: qsTr("Music in the island, without the videos") }, // i18n: not text
-        { id: "files", name: qsTr("Files"), glyph: Theme.glyph.folder, line: qsTr("Browse, search and print files") },
-        { id: "calendar", name: qsTr("Calendar"), glyph: Theme.glyph.calendarToday, line: qsTr("Agenda, week and month") },
-        { id: "mail", name: qsTr("Mail"), glyph: Theme.glyph.mail, line: qsTr("Gmail: read, triage and reply") }
+        {
+            id: "whatsapp",
+            name: "WhatsApp",
+            glyph: Theme.glyph.whatsapp,
+            line: qsTr("Chats in the island")
+        },
+        {
+            id: "slack",
+            name: "Slack",
+            glyph: Theme.glyph.slack,
+            line: qsTr("Workspaces in the island")
+        },
+        {
+            id: "discord",
+            name: "Discord",
+            glyph: Theme.glyph.discord,
+            line: qsTr("Servers and friends in the island")
+        },
+        {
+            id: "telegram",
+            name: "Telegram",
+            glyph: Theme.glyph.telegram,
+            line: qsTr("Chats and channels in the island")
+        },
+        {
+            id: "spotify",
+            name: "Spotify",
+            glyph: Theme.glyph.spotify,
+            line: qsTr("Music in the island")
+        },
+        {
+            id: "ytmusic",
+            name: "YouTube Music",
+            glyph: Theme.glyph.ytmusic,
+            line: qsTr("Music in the island, without the videos")
+        },
+        {
+            id: "files",
+            name: qsTr("Files"),
+            glyph: Theme.glyph.folder,
+            line: qsTr("Browse, search and print files")
+        },
+        {
+            id: "calendar",
+            name: qsTr("Calendar"),
+            glyph: Theme.glyph.calendarToday,
+            line: qsTr("Agenda, week and month")
+        },
+        {
+            id: "mail",
+            name: qsTr("Mail"),
+            glyph: Theme.glyph.mail,
+            line: qsTr("Gmail: read, triage and reply")
+        }
     ]
 
     readonly property var sites: apps.filter(a => IslaState.siteApps.includes(a.id))

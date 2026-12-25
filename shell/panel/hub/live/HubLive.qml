@@ -29,11 +29,11 @@ Item {
     property int focusIndex: -1
 
     readonly property var entries: (deck ? deck.entries.filter(e => e.kind === "live" || e.kind === "temp") : []).concat(NightLight.active ? [
-            {
-                key: "night",
-                page: "display"
-            }
-        ] : [])
+        {
+            key: "night",
+            page: "display"
+        }
+    ] : [])
     readonly property int count: entries.length
     // Every chip's width by entry key, for `shown`.
     property var widths: ({})
@@ -99,7 +99,9 @@ Item {
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(13)
                 font.weight: Font.Bold
-                font.features: { "tnum": 1 }
+                font.features: {
+                    "tnum": 1
+                }
                 color: Theme.inkDim
                 renderType: Theme.textRendering
             }

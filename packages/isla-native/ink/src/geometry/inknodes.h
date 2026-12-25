@@ -16,7 +16,7 @@ class QQuickWindow;
 class InkStrokeNode : public QSGNode
 {
 public:
-    explicit InkStrokeNode(quint64 id) : id(id) {}
+    explicit InkStrokeNode(quint64 strokeId) : id(strokeId) {}
 
     const quint64 id;
     // Leading pieces that will never change.

@@ -185,8 +185,8 @@ void Cycle::build()
 qreal Cycle::total() const
 {
     qreal sum = 0;
-    for (int d : m_durations)
-        sum += d;
+    for (int duration : m_durations)
+        sum += duration;
     return sum;
 }
 
@@ -196,12 +196,12 @@ qreal Cycle::valueAt(qreal ms) const
         return 0;
     qreal start = 0;
     for (qsizetype i = 0; i < m_durations.size(); ++i) {
-        const qreal d = m_durations.at(i);
-        if (ms < start + d || i == m_durations.size() - 1) {
-            const qreal p = d > 0 ? std::clamp((ms - start) / d, 0.0, 1.0) : 1.0;
+        const qreal duration = m_durations.at(i);
+        if (ms < start + duration || i == m_durations.size() - 1) {
+            const qreal p = duration > 0 ? std::clamp((ms - start) / duration, 0.0, 1.0) : 1.0;
             return m_keys.at(i) + (m_keys.at(i + 1) - m_keys.at(i)) * m_curves.at(i).valueForProgress(p);
         }
-        start += d;
+        start += duration;
     }
     return m_keys.last();
 }

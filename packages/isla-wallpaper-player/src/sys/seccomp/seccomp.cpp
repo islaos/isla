@@ -59,12 +59,13 @@ bool addArgumentRules(scmp_filter_ctx ctx)
                                SCMP_A0(SCMP_CMP_MASKED_EQ, CLONE_THREAD, 0))
                   == 0
            && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(ENOSYS), SCMP_SYS(clone3), 0) == 0
-           && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EAFNOSUPPORT), SCMP_SYS(socket), 1, SCMP_A0(SCMP_CMP_NE, AF_UNIX))
+           && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EAFNOSUPPORT), SCMP_SYS(socket), 1, SCMP_A0(SCMP_CMP_NE, AF_UNIX, 0))
                   == 0
            && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EAFNOSUPPORT), SCMP_SYS(socketpair), 1,
-                               SCMP_A0(SCMP_CMP_NE, AF_UNIX))
+                               SCMP_A0(SCMP_CMP_NE, AF_UNIX, 0))
                   == 0
-           && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(personality), 1, SCMP_A0(SCMP_CMP_NE, 0xffffffffu))
+           && seccomp_rule_add(ctx, SCMP_ACT_ERRNO(EPERM), SCMP_SYS(personality), 1,
+                               SCMP_A0(SCMP_CMP_NE, 0xffffffffu, 0))
                   == 0;
 }
 

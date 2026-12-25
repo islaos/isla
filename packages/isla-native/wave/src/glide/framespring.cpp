@@ -132,8 +132,8 @@ void FrameSpring::step(qreal dt)
     const qreal v0 = m_velocity;
     const qreal w0 = 2 * M_PI / std::max(m_response, 0.01);
     const qreal z = m_dampingFraction;
-    qreal d;
-    qreal v;
+    qreal distance;
+    qreal speed;
     if (z < 1) {
         const qreal a = z * w0;
         const qreal wd = w0 * std::sqrt(1 - z * z);
@@ -141,20 +141,20 @@ void FrameSpring::step(qreal dt)
         const qreal e = std::exp(-a * dt);
         const qreal c = std::cos(wd * dt);
         const qreal s = std::sin(wd * dt);
-        d = e * (d0 * c + b * s);
-        v = e * ((b * wd - a * d0) * c - (a * b + d0 * wd) * s);
+        distance = e * (d0 * c + b * s);
+        speed = e * ((b * wd - a * d0) * c - (a * b + d0 * wd) * s);
     } else {
         const qreal k = v0 + w0 * d0;
         const qreal e = std::exp(-w0 * dt);
-        d = (d0 + k * dt) * e;
-        v = (k - w0 * (d0 + k * dt)) * e;
+        distance = (d0 + k * dt) * e;
+        speed = (k - w0 * (d0 + k * dt)) * e;
     }
-    if (std::abs(d) < m_epsilon && std::abs(v) < m_epsilon * 20) {
+    if (std::abs(distance) < m_epsilon && std::abs(speed) < m_epsilon * 20) {
         snap();
         return;
     }
-    setVelocity(v);
-    setValue(m_target + d);
+    setVelocity(speed);
+    setValue(m_target + distance);
 }
 
 void FrameSpring::frame(qint64 nowNs)

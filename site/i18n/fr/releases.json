@@ -31,7 +31,7 @@
   "hl.cache": "Un cache précompilé, pour que personne n'ait à compiler Qt.",
   "lim.vm": "Utilisée chaque jour sur l'ordinateur du mainteneur et testée dans des machines virtuelles. D'autres matériels peuvent se comporter différemment.",
   "lim.secureboot": "Pas de Secure Boot.",
-  "lim.nvidia": "Les cartes NVIDIA utilisent le pilote libre Mesa.",
+  "lim.nvidia": "Le pilote de NVIDIA est proposé à l'installation, pour les cartes GTX 16, RTX 20 et plus récentes. Les plus anciennes utilisent le pilote libre Mesa.",
   "lim.english": "Certaines parties sont encore uniquement en anglais.",
   "lim.i18n": "L'interface est en anglais, avec un portugais du Brésil partiel.",
   "step.get": "Téléchargez toutes les parties de l'ISO et SHA256SUMS dans un même dossier.",

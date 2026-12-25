@@ -31,7 +31,7 @@
   "hl.cache": "Um cache pronto, para ninguém ter que compilar o Qt.",
   "lim.vm": "Usada todo dia no computador do mantenedor e testada em máquinas virtuais. Outros equipamentos podem se comportar diferente.",
   "lim.secureboot": "Sem Secure Boot.",
-  "lim.nvidia": "Placas NVIDIA usam o driver aberto Mesa.",
+  "lim.nvidia": "O driver da própria NVIDIA é oferecido na instalação, para placas GTX 16, RTX 20 e mais novas. As mais antigas usam o driver aberto Mesa.",
   "lim.english": "Algumas partes ainda estão só em inglês.",
   "lim.i18n": "A interface é em inglês, com português do Brasil parcial.",
   "step.get": "Baixe todas as partes da ISO e o SHA256SUMS para a mesma pasta.",

@@ -32,7 +32,7 @@ in
   isoImage = {
     edition = "islaos";
     volumeID = "ISLAOS";
-    # xz at the largest dictionary: the release asset limit is 2 GiB per file.
+    # xz at the largest dictionary: every download pays for the size.
     squashfsCompression = "xz -Xdict-size 100%";
   };
   # The release version (the VERSION file) names the ISO.

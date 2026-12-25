@@ -25,8 +25,8 @@ The Qt stack comes from Isla's public binary cache (`docs/qt.md`): without the
 substituter and key configured, Nix would compile QtWebEngine for hours.
 If `--dry-run` lists `qtwebengine` as "will be built", stop and fix the cache.
 
-Measured at 0.9.0: the ISO is about 2.85 GiB (xz squashfs), over the
-2 GiB-per-asset limit, so a release carries it in parts. It boots under UEFI
+Measured at 0.9.0: the ISO is about 2.85 GiB (xz squashfs), over
+GitHub's 2 GiB per file, so it is served from R2 (see Releasing). It boots under UEFI
 (OVMF, KVM, software video) to the Isla desktop in about 80 s.
 
 ## The VM
@@ -168,15 +168,34 @@ reads it into the ISO's file name (`islaos-<version>-x86_64.iso`) and the
 system label. To cut a release:
 
 1. Set `VERSION` (for example `0.9.0`) and merge it to `main`.
-2. Tag and publish: `gh release create v0.9.0 --generate-notes`.
-3. `.github/workflows/iso.yml` runs on the published release, builds
-   `.#islaos-iso`, and attaches the ISO (split into `.iso.part-aa`, `-ab`, ...
-   if it exceeds the 2 GiB asset limit), `SHA256SUMS` and `INSTALL.txt`.
-   To rebuild an existing release, run the workflow by hand with its tag.
+2. Build `.#islaos-iso` from that commit, then install it in the VM and boot
+   the installed disk.
+3. Upload the ISO and its checksum to the public `islaos-releases` R2 bucket,
+   served at `https://download.islaos.org`. GitHub caps a release file at
+   2 GiB, so the ISO cannot live there in one piece. The upload needs an R2
+   token scoped to that bucket, kept on the build host and never committed:
 
-To use a downloaded release: `cat islaos-<version>-x86_64.iso.part-* >
-islaos-<version>-x86_64.iso` (only when in parts), `sha256sum -c SHA256SUMS`,
-then `sudo dd if=<iso> of=/dev/sdX bs=4M conv=fsync status=progress`.
+   ```bash
+   v=$(cat VERSION) iso=islaos-$v-x86_64.iso
+   cd result/iso && sha256sum "$iso" >/tmp/SHA256SUMS
+   endpoint=https://c4c6b9a48d0af8cbf5b00546b388b78c.r2.cloudflarestorage.com
+   aws s3 cp --endpoint-url "$endpoint" --region auto "$iso" "s3://islaos-releases/$v/"
+   aws s3 cp --endpoint-url "$endpoint" --region auto /tmp/SHA256SUMS "s3://islaos-releases/$v/"
+   curl -s "https://download.islaos.org/$v/$iso" | sha256sum   # must match
+   ```
+
+4. Create the release as a draft with `SHA256SUMS` attached and the ISO's link
+   in its notes, then publish it. A published release is immutable: its files
+   and its tag can no longer change, only its notes.
+5. Mark the version `published` in `site/pages/releases.json` and deploy the
+   site (`docs/site/build/deploy.md`).
+
+The bucket holds only release ISOs and their checksums. R2 is free up to 10 GB
+across the account, about three ISOs, so remove old ones as new ones land.
+0.9.0 also carries its ISO in two parts on GitHub, from before the bucket.
+
+To use a downloaded release: `sha256sum -c SHA256SUMS`, then
+`sudo dd if=<iso> of=/dev/sdX bs=4M conv=fsync status=progress`.
 
 ## The login screen
 

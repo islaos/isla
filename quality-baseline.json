@@ -135,6 +135,7 @@
     "modules/hyprland.lua": 196,
     "modules/islaos/calamares/branding/islaos/calamares-navigation.qml": 101,
     "modules/islaos/calamares/branding/islaos/calamares-sidebar.qml": 153,
+    "modules/islaos/calamares/branding/islaos/graphics.qml": 124,
     "modules/islaos/system.nix": 108,
     "packages/isla-calendar/src/fake/reads.rs": 102,
     "packages/isla-calendar/src/fake/series.rs": 106,

@@ -37,6 +37,19 @@ class ImprovementTests(unittest.TestCase):
         self.assertEqual(ratchet.improvements({"file-size": {"a.qml": 300, "b.qml": 200}}, BASE), [])
 
 
+class AdoptTests(unittest.TestCase):
+    def test_only_the_adopted_files_enter(self):
+        current = {"file-size": {"a.qml": 300, "c.cpp": 150, "d.qml": 130}, "complexity": {"c.cpp:A::f": 20}, "params": {}}
+        self.assertEqual(ratchet.adopt(current, BASE, {"c.cpp"}), {
+            "file-size": {"a.qml": 300, "b.qml": 200, "c.cpp": 150},
+            "complexity": {"c.cpp:A::f": 20},
+        })
+
+    def test_a_language_is_adopted_once(self):
+        with self.assertRaises(ValueError):
+            ratchet.adopt({"file-size": {"a.qml": 400}}, BASE, {"a.qml"})
+
+
 class ParseTests(unittest.TestCase):
     def test_bad_baselines_are_refused(self):
         bad = ['{"r": {"k": NaN}}', '{"r": {"k": Infinity}}', '{"r": {"k": 1.5}}', '{"r": {"k": -1}}',

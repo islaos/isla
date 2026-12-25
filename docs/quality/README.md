@@ -52,7 +52,9 @@ not run again. On the owner's runner a single job writes the disk (the one
 `quality-baseline.json` lists the debt that existed when a rule arrived. A
 new violation, or a listed one that grows, fails. Entries only shrink:
 `nix run .#quality -- --update-baseline` drops what was fixed. It never adds
-an entry to a rule the file already has.
+an entry to a rule the file already has. A language new to `languages` in
+`.quality.toml` enters with `--adopt <language>`, which lists its debt once
+and refuses a language the baseline already holds.
 
 ## Running each level
 

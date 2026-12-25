@@ -2,7 +2,7 @@
 # The checker is shared with other repos; only this file differs between them.
 
 # Source languages: file size, naming, header and index rules apply to these.
-languages = ["qml", "rust", "js", "jsx", "css", "nix", "shell", "python"]
+languages = ["qml", "rust", "js", "jsx", "css", "nix", "shell", "python", "cpp", "glsl", "lua"]
 
 # Linters run and ratcheted per file. `slow_linters` are skipped by `--fast`
 # (the pre-commit hook) and only run in CI. nixfmt runs as its own hook.

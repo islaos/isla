@@ -73,6 +73,21 @@ def stray_rules(baseline: Violations, known_rules: set[str]) -> list[str]:
     ]
 
 
+def adopt(current: Violations, baseline: Violations, paths: set[str]) -> Violations:
+    """The baseline plus every violation of `paths`, the files of a language it has never
+    seen: its debt goes in once, and ValueError if any of them is already there."""
+    def of_paths(rules: Violations) -> Violations:
+        return {
+            rule: {key: value for key, value in entries.items() if key.split(":", 1)[0] in paths}
+            for rule, entries in rules.items()
+        }
+
+    if any(of_paths(baseline).values()):
+        raise ValueError("the baseline already holds files of that language")
+    debt = {rule: entries for rule, entries in of_paths(current).items() if entries}
+    return {rule: baseline.get(rule, {}) | debt.get(rule, {}) for rule in baseline | debt}
+
+
 def shrink(current: Violations, baseline: Violations) -> Violations:
     """Lower or drop baselined entries for the rules that ran; never add or raise."""
     updated = {rule: dict(entries) for rule, entries in baseline.items()}

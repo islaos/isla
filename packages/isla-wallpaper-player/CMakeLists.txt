@@ -9,7 +9,7 @@ option(ISLA_PLAYER_BUILD "the player itself" ON)
 option(ISLA_PLAYER_TOOLS "the headless test client (isla-wallpaper-headless)" OFF)
 option(ISLA_PLAYER_FUZZ "the libFuzzer harness and its run as a test (clang only)" OFF)
 
-add_compile_options(-Wall -Wextra -Wno-unused-parameter)
+add_compile_options(-Wall -Wextra -Wshadow -Wnon-virtual-dtor -Wformat=2 -Wimplicit-fallthrough -Wcast-qual)
 
 # The protocol (shared with isla-native) and the player's pure core: no
 # mpv, no GPU, so the fuzz harness links them alone.

@@ -220,14 +220,13 @@ void Sparkline::build(QSGGeometry *geometry, int held) const
     }
 
     quint16 *index = geometry->indexDataAsUShort();
-    auto quad = [&index](int a, int b, int c, int d) {
-        // a-b on one point, c-d on the next.
-        *index++ = quint16(a);
-        *index++ = quint16(b);
-        *index++ = quint16(c);
-        *index++ = quint16(b);
-        *index++ = quint16(d);
-        *index++ = quint16(c);
+    auto quad = [&index](int fromTop, int fromBottom, int toTop, int toBottom) {
+        *index++ = quint16(fromTop);
+        *index++ = quint16(fromBottom);
+        *index++ = quint16(toTop);
+        *index++ = quint16(fromBottom);
+        *index++ = quint16(toBottom);
+        *index++ = quint16(toTop);
     };
     for (int j = 0; j + 1 < m; ++j)
         quad(2 * j, 2 * j + 1, 2 * j + 2, 2 * j + 3);

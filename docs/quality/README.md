@@ -28,6 +28,8 @@ not run again. On the owner's runner a single job writes the disk (the one
   the linters (`.quality.toml`). `nix run .#quality-fast` skips qmllint and
   clippy and is the pre-commit hook.
 - `nix fmt` leaves no diff.
+- The C++ compiles without a warning: the flake check `native-warnings` turns
+  every warning into an error, which a normal build of a package does not.
 - PR title: `type(scope): description`, 50 characters, lowercase, no period.
 - Without the `gate-change` label, which only people with write access can
   add (it is not tied to a revision: the ruleset dismisses approvals on every

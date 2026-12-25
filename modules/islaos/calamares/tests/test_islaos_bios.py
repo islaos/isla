@@ -28,7 +28,7 @@ def disk(pttype="gpt", parttypes=(BIOS_BOOT_TYPE,), kind="disk"):
 
 class LocalNixTest(unittest.TestCase):
     def local(self, gs, by_id):
-        return LOCAL_NIX.format(**machine_choices(gs), bios=bios_line(gs, by_id))
+        return LOCAL_NIX.format(**machine_choices(gs), bios=bios_line(gs, by_id), nvidia="")
 
     def test_prefers_the_by_id_name(self):
         with tempfile.TemporaryDirectory() as by_id:

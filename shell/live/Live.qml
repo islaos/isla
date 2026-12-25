@@ -4,6 +4,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 
 // ISLA_LIVE_INSTALLER (set only on the live ISO, by
 // modules/islaos/calamares) is the command that starts the installer.
@@ -16,12 +17,12 @@ Singleton {
     readonly property bool enabled: command !== ""
     // The welcome opens as the session starts and stays until Install or Try.
     property bool welcoming: enabled
-    // The installer is open (the command has not exited).
-    readonly property bool installing: run.running
+    // The installer is open: started here, or its window came from the launcher or a terminal.
+    readonly property bool installing: run.running || (enabled && ToplevelManager.toplevels.values.some(t => t.appId === "io.calamares.calamares"))
 
     function install() {
         welcoming = false;
-        if (enabled && !run.running)
+        if (enabled && !installing)
             run.running = true;
     }
 

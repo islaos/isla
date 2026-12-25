@@ -1,0 +1,17 @@
+# Python's style: Ruff's formatter at 120 columns, and the lint rules that find mistakes or older idioms.
+line-length = 120
+target-version = "py312"
+
+[lint]
+# pyflakes, pycodestyle, import order, bugbear, comprehensions, simplify, pyupgrade, stale noqa.
+select = ["F", "E", "W", "I", "B", "C4", "SIM", "UP", "RUF100"]
+# E501: the formatter owns the width, and a string or comment it cannot break stays.
+# C408, UP031: `dict(k=v)` tables and `%` in SVG and shell text, full of braces, read better as they are.
+ignore = ["E501", "C408", "UP031"]
+
+[format]
+# A list is one line when it fits: a trailing comma does not force one item per line.
+skip-magic-trailing-comma = true
+
+[lint.isort]
+split-on-trailing-comma = false

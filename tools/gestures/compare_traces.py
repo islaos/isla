@@ -59,7 +59,9 @@ def compare(name, spec, tdir, odir):
         else:
             segs[side], shift = aligned(seg, fields, segs["mock"])
     head = f"{name} ({subject}; mock {scene}; align {align}{f', window {window} ms' if window else ''}; shell shifted {shift:+d} ms)"
-    lead = f"starts {leads['shell']:.0f}/{leads['mock']:.0f} ms after the first movement" if sseg > 1 or mseg > 1 else ""
+    lead = (
+        f"starts {leads['shell']:.0f}/{leads['mock']:.0f} ms after the first movement" if sseg > 1 or mseg > 1 else ""
+    )
     lines, cells = [head + (f"; {lead}" if lead else "") + ":"], [lead] if lead else []
     for f in fields:
         s, m = stats(segs["shell"][f]), stats(segs["mock"][f])
@@ -70,7 +72,9 @@ def compare(name, spec, tdir, odir):
             f"  {f:>2}: settle shell {s['settle']:4.0f} ms mock {m['settle']:4.0f} ms | overshoot shell {s['over']:5.1f} mock {m['over']:5.1f} px"
             f" | {s['start']:6.1f} -> {s['final']:6.1f} shell, {m['start']:6.1f} -> {m['final']:6.1f} mock | rms {e:5.1f} px, of the travel {en:5.1f} px"
         )
-        cells.append(f"{f} settle {s['settle']:.0f}/{m['settle']:.0f} ms, over {s['over']:.1f}/{m['over']:.1f}, rms {e:.1f} (travel {en:.1f})")
+        cells.append(
+            f"{f} settle {s['settle']:.0f}/{m['settle']:.0f} ms, over {s['over']:.1f}/{m['over']:.1f}, rms {e:.1f} (travel {en:.1f})"
+        )
     (odir / f"{name}.svg").write_text(svg(name, fields, segs["shell"], segs["mock"]))
     return f"{name}\t{scene}\t(shell/mock) " + "; ".join(cells), "\n".join(lines)
 

@@ -10,6 +10,7 @@
 # does. Writes assets/img/logo/islaos/lockup-dark.svg and lockup-light.svg, and
 # art/src/wordmark-islaos-abyss.svg.
 import os
+import pathlib
 import re
 
 from fontTools.pens.boundsPen import BoundsPen
@@ -77,13 +78,17 @@ def main():
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {13 - OVERSHOOT} {w} {CAP + 2 * OVERSHOOT:g}" width="{w}" height="{CAP + 2 * OVERSHOOT:g}" role="img" aria-label="islaOS">'
         f'<path d="{bold}" fill="#031020"/><path d="{regular}" fill="#031020" fill-opacity="0.72"/></svg>\n',
     )
-    mark = open(os.path.join(LOGO, "mark.svg")).read()
+    mark = pathlib.Path(LOGO, "mark.svg").read_text()
     bold, regular, right = wordmark(124, 87)
     w = f"{right:.3f}"
     # The dark lockup sits on dark pages (white letters), the light one on light pages.
     for mode, ink in (("dark", "#ffffff"), ("light", "#0e1116")):
         clip = f"islaos-lh-{mode}c"
-        inner = re.sub(r"^<svg [^>]*>", '<svg x="0" y="0" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">', mark.strip())
+        inner = re.sub(
+            r"^<svg [^>]*>",
+            '<svg x="0" y="0" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true">',
+            mark.strip(),
+        )
         inner = inner.replace('id="isla-markc"', f'id="{clip}"').replace("#isla-markc", f"#{clip}")
         write(
             f"assets/img/logo/islaos/lockup-{mode}.svg",

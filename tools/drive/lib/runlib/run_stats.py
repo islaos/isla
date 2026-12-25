@@ -10,11 +10,26 @@ class StatsMixin:
         rate = self.bytes / elapsed if elapsed > 0 else 0
         eta = int((self.total - self.bytes) / rate) if rate > 0 and self.total > self.bytes else None
         stats = {
-            "bytes": int(self.bytes), "checks": self.checks, "deletedDirs": 0, "deletes": self.deletes,
-            "elapsedTime": round(elapsed, 3), "errors": 0, "eta": eta, "fatalError": False, "renames": 0,
-            "retryError": False, "serverSideCopies": 0, "serverSideCopyBytes": 0, "serverSideMoveBytes": 0,
-            "serverSideMoves": 0, "speed": rate, "totalBytes": self.total, "totalChecks": self.checks,
-            "totalTransfers": len(self.plan.copies), "transferTime": round(elapsed, 3), "transfers": self.transfers,
+            "bytes": int(self.bytes),
+            "checks": self.checks,
+            "deletedDirs": 0,
+            "deletes": self.deletes,
+            "elapsedTime": round(elapsed, 3),
+            "errors": 0,
+            "eta": eta,
+            "fatalError": False,
+            "renames": 0,
+            "retryError": False,
+            "serverSideCopies": 0,
+            "serverSideCopyBytes": 0,
+            "serverSideMoveBytes": 0,
+            "serverSideMoves": 0,
+            "speed": rate,
+            "totalBytes": self.total,
+            "totalChecks": self.checks,
+            "totalTransfers": len(self.plan.copies),
+            "transferTime": round(elapsed, 3),
+            "transfers": self.transfers,
         }
         if active:
             stats["transferring"] = [self.transferring(i) for i in active]
@@ -29,7 +44,14 @@ class StatsMixin:
     def transferring(self, item: list) -> dict:
         c, sent, speed = item
         return {
-            "bytes": int(sent), "dstFs": self.dst_spec, "eta": int((c.size - sent) / speed) if speed > 0 else None,
-            "group": "global_stats", "name": c.rel, "percentage": int(100 * sent / c.size) if c.size else 100,
-            "size": c.size, "speed": speed, "speedAvg": speed, "srcFs": self.src_spec,
+            "bytes": int(sent),
+            "dstFs": self.dst_spec,
+            "eta": int((c.size - sent) / speed) if speed > 0 else None,
+            "group": "global_stats",
+            "name": c.rel,
+            "percentage": int(100 * sent / c.size) if c.size else 100,
+            "size": c.size,
+            "speed": speed,
+            "speedAvg": speed,
+            "srcFs": self.src_spec,
         }

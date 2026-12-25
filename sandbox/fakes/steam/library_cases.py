@@ -85,7 +85,12 @@ REFUSED = [
     bad(ident(24), "Control character in file", "clip\n.mp4", {"clip\n.mp4": "mp4"}),
     bad(ident(25), "File links out of the item", "clip.mp4", {"clip.mp4": ("link", "../2183485629/rain.mp4")}),
     bad(ident(26), "File links to a device", "clip.mp4", {"clip.mp4": ("link", "/dev/null")}),
-    bad(ident(27), "A folder on the way links out", "media/clips/aurora.mp4", {"media": ("link", "../" + ident(3) + "/media")}),
+    bad(
+        ident(27),
+        "A folder on the way links out",
+        "media/clips/aurora.mp4",
+        {"media": ("link", "../" + ident(3) + "/media")},
+    ),
     (ident(28), ("dirlink", "2183485629"), {}),
     (ident(29), ("link", "../2183485629/project.json"), {"clip.mp4": "mp4"}),
     bad(ident(30), "Missing file", "gone.mp4"),

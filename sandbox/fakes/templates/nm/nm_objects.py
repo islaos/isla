@@ -34,7 +34,10 @@ def is_wifi(dev):
 
 def refresh_global(manager):
     """The manager's State and Connectivity (FULL or NONE) from its devices: online while any is ACTIVATED."""
-    up = any(dbusmock.get_object(p).Get(nm.DEVICE_IFACE, "State") == nm.DeviceState.ACTIVATED for p in manager.Get(nm.MANAGER_IFACE, "Devices"))
+    up = any(
+        dbusmock.get_object(p).Get(nm.DEVICE_IFACE, "State") == nm.DeviceState.ACTIVATED
+        for p in manager.Get(nm.MANAGER_IFACE, "Devices")
+    )
     state = nm.NMState.NM_STATE_CONNECTED_GLOBAL if up else nm.NMState.NM_STATE_DISCONNECTED
     connectivity = nm.NMConnectivityState.NM_CONNECTIVITY_FULL if up else nm.NMConnectivityState.NM_CONNECTIVITY_NONE
     if manager.Get(nm.MANAGER_IFACE, "State") == state:
@@ -46,7 +49,9 @@ def refresh_global(manager):
 def update(obj, interface, props):
     """UpdateProperties without its variant wrapping, which fails on object paths in dbusmock 0.37."""
     obj.props[interface].update(props)
-    obj.EmitSignal(dbus.PROPERTIES_IFACE, "PropertiesChanged", "sa{sv}as", [interface, dbus.Dictionary(props, signature="sv"), []])
+    obj.EmitSignal(
+        dbus.PROPERTIES_IFACE, "PropertiesChanged", "sa{sv}as", [interface, dbus.Dictionary(props, signature="sv"), []]
+    )
 
 
 def set_device(dev_path, state, reason, active="/"):
@@ -74,7 +79,7 @@ def set_device(dev_path, state, reason, active="/"):
 
 
 def set_actives(manager, change):
-    actives = [p for p in manager.Get(nm.MANAGER_IFACE, "ActiveConnections")]
+    actives = list(manager.Get(nm.MANAGER_IFACE, "ActiveConnections"))
     change(actives)
     update(manager, nm.MANAGER_IFACE, {"ActiveConnections": dbus.Array(actives, signature="o")})
 

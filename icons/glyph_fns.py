@@ -2,6 +2,7 @@
 import glob
 import math
 import os
+import pathlib
 
 import svgpath as P
 
@@ -11,7 +12,7 @@ SI = os.path.join(HERE, "glyphs")
 
 def si(name):
     [path] = glob.glob(os.path.join(SI, "*", name + ".svg"))
-    s = open(path).read()
+    s = pathlib.Path(path).read_text()
     d = s.split(' d="', 1)[1].split('"', 1)[0]
     return P.parse(d)
 
@@ -19,8 +20,7 @@ def si(name):
 def circle(cx, cy, r, cw=True):
     sw = 1 if cw else 0
     return P.parse(
-        "M%s %sA%s %s 0 1 %d %s %sA%s %s 0 1 %d %s %sZ"
-        % (cx - r, cy, r, r, sw, cx + r, cy, r, r, sw, cx - r, cy)
+        "M%s %sA%s %s 0 1 %d %s %sA%s %s 0 1 %d %s %sZ" % (cx - r, cy, r, r, sw, cx + r, cy, r, r, sw, cx - r, cy)
     )
 
 
@@ -48,8 +48,7 @@ def g_files():
         "A2.5 2.5 0 0 1 19.5 20H4.5A2.5 2.5 0 0 1 2 17.5Z"
     )
     front = P.parse(
-        "M2 10A1.5 1.5 0 0 1 3.5 8.5H20.5A1.5 1.5 0 0 1 22 10V17.5A2.5 2.5 0 0 1 19.5 20H4.5"
-        "A2.5 2.5 0 0 1 2 17.5Z"
+        "M2 10A1.5 1.5 0 0 1 3.5 8.5H20.5A1.5 1.5 0 0 1 22 10V17.5A2.5 2.5 0 0 1 19.5 20H4.5A2.5 2.5 0 0 1 2 17.5Z"
     )
     return [(back, "fill"), (front, "fill")]
 

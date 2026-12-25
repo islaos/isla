@@ -2,13 +2,12 @@
 import hashlib
 import json
 
+import bt_pairing
 import dbus
 import dbus.service
+from bt_agents import install
 from dbusmock import MOCK_IFACE, mockobject
 from dbusmock.templates import bluez5
-
-import bt_pairing
-from bt_agents import install
 
 ADAPTER = bt_pairing.ADAPTER
 BATTERY_IFACE = "org.bluez.Battery1"
@@ -26,8 +25,11 @@ KINDS = {
     "computer": ("computer", 0x10010C),
 }
 
+
 def install_device_methods(device):
-    pair = dbus.service.method(bluez5.DEVICE_IFACE, in_signature="", out_signature="", sender_keyword="sender", async_callbacks=("ok", "fail"))
+    pair = dbus.service.method(
+        bluez5.DEVICE_IFACE, in_signature="", out_signature="", sender_keyword="sender", async_callbacks=("ok", "fail")
+    )
     install(device, bluez5.DEVICE_IFACE, "Pair", pair(bt_pairing.pair))
     plain = dbus.service.method(bluez5.DEVICE_IFACE, in_signature="", out_signature="")
     install(device, bluez5.DEVICE_IFACE, "CancelPairing", plain(lambda d: bt_pairing.cancel(d, False)))
@@ -57,7 +59,9 @@ def IslaAddDevice(self, name, kind, paired, connected, battery, code, io, legacy
     icon, cls = KINDS[kind]
     # The stock device has no Bonded; bluetoothd sets it once a pairing stores its keys.
     device.AddProperty(bluez5.DEVICE_IFACE, "Bonded", dbus.Boolean(False))
-    device.UpdateProperties(bluez5.DEVICE_IFACE, {"Icon": dbus.String(icon), "Class": dbus.UInt32(cls), "Bonded": dbus.Boolean(paired)})
+    device.UpdateProperties(
+        bluez5.DEVICE_IFACE, {"Icon": dbus.String(icon), "Class": dbus.UInt32(cls), "Bonded": dbus.Boolean(paired)}
+    )
     device.isla_code, device.isla_io, device.isla_legacy = code, device_io, bool(legacy)
     install_device_methods(device)
     if paired:
@@ -71,7 +75,9 @@ def IslaAddDevice(self, name, kind, paired, connected, battery, code, io, legacy
     # of the device from the stock InterfacesAdded (Icon "phone") may not
     # watch it yet when the changes above go out.
     interfaces = {iface: device.props[iface] for iface in (bluez5.DEVICE_IFACE, BATTERY_IFACE) if iface in device.props}
-    self.EmitSignal("org.freedesktop.DBus.ObjectManager", "InterfacesAdded", "oa{sa{sv}}", [dbus.ObjectPath(path), interfaces])
+    self.EmitSignal(
+        "org.freedesktop.DBus.ObjectManager", "InterfacesAdded", "oa{sa{sv}}", [dbus.ObjectPath(path), interfaces]
+    )
     return path
 
 
@@ -135,5 +141,3 @@ def IslaState(self):
             }
         )
     return json.dumps(out)
-
-

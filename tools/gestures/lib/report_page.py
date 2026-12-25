@@ -36,7 +36,9 @@ def row_html(sid, status, reasons, mock, shell, motions):
         return f"<figure>{body}<figcaption>{label} (island area 1:1; click for the full shot)</figcaption></figure>"
 
     cls = status.replace(" ", "-")
-    links = "".join(f'<div>motion <a href="{svg}">{html.escape(m)}</a>: {html.escape(t)}</div>' for m, svg, t in motions)
+    links = "".join(
+        f'<div>motion <a href="{svg}">{html.escape(m)}</a>: {html.escape(t)}</div>' for m, svg, t in motions
+    )
     why = html.escape("\n".join(reasons))
     return (
         f'<div class="row" id="{sid}"><div class="head"><span class="id">{sid}</span>'

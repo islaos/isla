@@ -32,7 +32,9 @@ def radio_off(manager):
     """Wi-Fi off: the device goes UNAVAILABLE, its connection drops, its access points go (kept for radio_on)."""
     device = dbusmock.get_object(DEVICE)
     active = str(device.Get(nm.DEVICE_IFACE, "ActiveConnection"))
-    current = str(dbusmock.get_object(active).Get(nm.ACTIVE_CONNECTION_IFACE, "SpecificObject")) if active != "/" else ""
+    current = (
+        str(dbusmock.get_object(active).Get(nm.ACTIVE_CONNECTION_IFACE, "SpecificObject")) if active != "/" else ""
+    )
     end_active(manager, DEVICE, nm_activation.REASON_USER_DISCONNECTED)
     set_device(DEVICE, nm.DeviceState.UNAVAILABLE, 0)
     refresh_global(manager)
@@ -69,7 +71,9 @@ def add_network(manager, ssid, strength, psk, save, kind):
     rate = 866700 if strength >= 70 else 540000
     path = manager.AddAccessPoint(DEVICE, "ap_" + key(ssid), ssid, hw, 2, 5180, rate, dbus.Byte(strength), rsn)
     if rsn:
-        dbusmock.get_object(path).UpdateProperties(nm.ACCESS_POINT_IFACE, {"WpaFlags": dbus.UInt32(0), "RsnFlags": dbus.UInt32(rsn)})
+        dbusmock.get_object(path).UpdateProperties(
+            nm.ACCESS_POINT_IFACE, {"WpaFlags": dbus.UInt32(0), "RsnFlags": dbus.UInt32(rsn)}
+        )
     if kind == "unreachable":
         manager.isla_unreachable.add(ssid)
     manager.isla_psks[ssid] = psk

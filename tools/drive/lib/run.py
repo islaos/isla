@@ -65,7 +65,7 @@ class Transfer(CopyMixin, StatsMixin):
         except Stopped as stop:
             self.log.notice(f"Signal received: {stop}")
             self.stats([])
-            raise SystemExit(128 + (signal.SIGINT if str(stop) == "interrupt" else signal.SIGTERM))
+            raise SystemExit(128 + (signal.SIGINT if str(stop) == "interrupt" else signal.SIGTERM)) from stop
         if self.cmd == "sync" and self.src.is_dir():
             plan.prune(self.plan.dst, self.src)
         self.stats([])
@@ -75,13 +75,17 @@ class Transfer(CopyMixin, StatsMixin):
 
     def dry_run(self) -> None:
         for c in self.plan.copies:
-            self.log.notice(f"Skipped copy as --dry-run is set (size {suffix(c.size)})", obj=c.rel, skipped="copy", size=c.size)
+            self.log.notice(
+                f"Skipped copy as --dry-run is set (size {suffix(c.size)})", obj=c.rel, skipped="copy", size=c.size
+            )
             self.transfers += 1
             self.bytes += c.size
         action = "move into backup dir" if self.backup else "delete"
         for rel, size in self.plan.deletes:
             self.count_delete(rel)
-            self.log.notice(f"Skipped {action} as --dry-run is set (size {suffix(size)})", obj=rel, skipped=action, size=size)
+            self.log.notice(
+                f"Skipped {action} as --dry-run is set (size {suffix(size)})", obj=rel, skipped=action, size=size
+            )
         self.stats([])
 
     def count_delete(self, rel: str) -> None:

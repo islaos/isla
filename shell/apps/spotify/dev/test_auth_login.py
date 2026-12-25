@@ -8,12 +8,11 @@ import stat
 import sys
 import time
 import unittest
-import urllib.parse
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from auth_fixture import FakeAccounts, AuthBase, auth  # noqa: E402
+from auth_fixture import AuthBase, FakeAccounts, auth  # noqa: E402
 
 
 class LoginTests(AuthBase):

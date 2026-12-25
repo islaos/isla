@@ -6,14 +6,12 @@ import json
 import os
 import stat
 import sys
-import time
 import unittest
-import urllib.parse
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from auth_fixture import FakeAccounts, AuthBase, auth  # noqa: E402
+from auth_fixture import AuthBase, FakeAccounts  # noqa: E402
 
 
 class RefreshTests(AuthBase):
@@ -24,7 +22,9 @@ class RefreshTests(AuthBase):
         events = self.events(proc)
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(events[-1]["event"], "token")
-        self.assertEqual(FakeAccounts.forms[-1], {"grant_type": "refresh_token", "refresh_token": "keep-me", "client_id": "abc123"})
+        self.assertEqual(
+            FakeAccounts.forms[-1], {"grant_type": "refresh_token", "refresh_token": "keep-me", "client_id": "abc123"}
+        )
         with open(self.token_file) as f:
             token = json.load(f)
         self.assertEqual(token["access_token"], "access-refresh_token")

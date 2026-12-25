@@ -10,9 +10,9 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "modules" / "islaos"))
 
-from islaos_bios import BIOS_BOOT_TYPE, bios_line, bios_problem, disk_info  # noqa: E402
-from islaos_flake import LOCAL_NIX, machine_choices  # noqa: E402
-from test_islaos_flake import Storage  # noqa: E402
+from islaos_bios import BIOS_BOOT_TYPE, bios_line, bios_problem, disk_info
+from islaos_flake import LOCAL_NIX, machine_choices
+from test_islaos_flake import Storage
 
 ROOT = {"mountPoint": "/", "luksMapperName": "luks-1"}
 
@@ -34,7 +34,7 @@ class LocalNixTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as by_id:
             link = os.path.join(by_id, "ata-disk")
             os.symlink("/dev/vda", link)
-            self.assertIn('  islaos.biosDisk = "{}";\n}}'.format(link), self.local(bios(), by_id))
+            self.assertIn(f'  islaos.biosDisk = "{link}";\n}}', self.local(bios(), by_id))
 
     def test_falls_back_to_the_plain_name(self):
         with tempfile.TemporaryDirectory() as by_id:

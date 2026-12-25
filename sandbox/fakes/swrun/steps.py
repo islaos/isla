@@ -1,4 +1,5 @@
 # The steps of a fake switch for switch_run.py: plain progress lines, the build with nix's recorded log replayed into the socket, and the activation.
+import contextlib
 import os
 import threading
 import time
@@ -15,20 +16,28 @@ def say(line, wait=0.0):
 
 
 def replay_quietly(*args):
-    try:
+    with contextlib.suppress(OSError):
         switch.replay(*args)
-    except OSError:
-        pass
 
 
 def build(sock, fixture, fail):
     """The build: nix's recorded log into the socket on a thread, while
     stdout gets the lines nixos-rebuild and nix print without a terminal."""
-    replay = threading.Thread(target=replay_quietly, args=(sock, os.path.join(switch.HERE, "switch", fixture), 120.0, 2.0), daemon=True)
+    replay = threading.Thread(
+        target=replay_quietly, args=(sock, os.path.join(switch.HERE, "switch", fixture), 120.0, 2.0), daemon=True
+    )
     replay.start()
     say("building the system configuration...", 1.0)
     say("evaluating flake .#nixosConfigurations.desk", 1.5)
-    names = ["isla-shell", "isla-system-0.4.0", "quickshell-config", "unit-quickshell.service", "home-manager-files", "etc", "system-path"]
+    names = [
+        "isla-shell",
+        "isla-system-0.4.0",
+        "quickshell-config",
+        "unit-quickshell.service",
+        "home-manager-files",
+        "etc",
+        "system-path",
+    ]
     say("these %d derivations will be built:" % len(names))
     for n in names:
         say("  /nix/store/%s-%s.drv" % ("0" * 32, n))

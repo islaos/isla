@@ -59,7 +59,10 @@ def sign_in(log: Log, what: str, remote: str, custom_client: bool) -> None:
     log.notice("Waiting for code...")
     time.sleep(SIGN_IN_SECONDS)
     if state.switch_on("offline", remote):
-        log.fatal(what, 'failed to get token: Post "https://oauth2.googleapis.com/token": dial tcp: lookup oauth2.googleapis.com: no such host')
+        log.fatal(
+            what,
+            'failed to get token: Post "https://oauth2.googleapis.com/token": dial tcp: lookup oauth2.googleapis.com: no such host',
+        )
     if state.switch_on("denied", remote):
         log.fatal(what, DENIED)
     log.notice("Got code")

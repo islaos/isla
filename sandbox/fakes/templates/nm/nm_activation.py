@@ -10,8 +10,20 @@ import dbus
 import dbusmock
 from dbusmock.templates import networkmanager as nm
 from gi.repository import GLib
-from nm_objects import DEVICE, SECURITY, WIRED, WIRED_IFACE, end_active, find_ap, find_connection, new_active, refresh_global, set_device, ssid_of
 from nm_drop import REASON_USER_DISCONNECTED, REASON_USER_REQUESTED, deactivate, disconnect  # noqa: F401
+from nm_objects import (
+    DEVICE,
+    SECURITY,
+    WIRED,
+    WIRED_IFACE,
+    end_active,
+    find_ap,
+    find_connection,
+    new_active,
+    refresh_global,
+    set_device,
+    ssid_of,
+)
 from nm_settings import delete, save, wifi_settings
 
 CONNECT_MS = 800
@@ -43,7 +55,9 @@ def activate(manager, conn_path, dev_path, _specific, volatile):
     psk = str(conn.settings.get(SECURITY, {}).get("psk", ""))
     wanted = manager.isla_psks.get(ssid, "")  # None: enterprise, no PSK takes it
     lost = ap_path == "/" or ssid in manager.isla_unreachable
-    reason = REASON_SSID_NOT_FOUND if lost else (REASON_NO_SECRETS if wanted is None or (wanted and psk != wanted) else 0)
+    reason = (
+        REASON_SSID_NOT_FOUND if lost else (REASON_NO_SECRETS if wanted is None or (wanted and psk != wanted) else 0)
+    )
     return start(manager, conn_path, dev_path, ap_path, conn_path if volatile else None, reason)
 
 

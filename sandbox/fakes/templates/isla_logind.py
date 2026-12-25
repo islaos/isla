@@ -32,7 +32,7 @@ from dbusmock.templates.logind import *  # noqa: F403 (the stock Mock methods an
 
 # logind_asking sits in logind/, next to this file, which dbusmock loads by path.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "logind"))
-from logind_asking import (  # noqa: E402
+from logind_asking import (
     ASKS,
     MANAGER_CALLS,
     SESSION,

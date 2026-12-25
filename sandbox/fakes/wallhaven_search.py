@@ -50,7 +50,7 @@ def matches(w, q, categories, purities, filters):
 
 def bits(text, names, default):
     text = text if re.fullmatch(r"[01]{3}", text or "") else default
-    return {name for bit, name in zip(text, names) if bit == "1"}
+    return {name for bit, name in zip(text, names, strict=True) if bit == "1"}
 
 
 def arrange(found, arg):
@@ -82,6 +82,13 @@ def search(params, keyed):
     seed = arrange(found, arg)
     last = max(1, -(-len(found) // PER_PAGE))
     page = max(1, int(arg("page", "1")) if arg("page", "1").isdigit() else 1)
-    meta = {"current_page": page, "last_page": last, "per_page": PER_PAGE, "total": len(found), "query": arg("q") or None, "seed": seed}
+    meta = {
+        "current_page": page,
+        "last_page": last,
+        "per_page": PER_PAGE,
+        "total": len(found),
+        "query": arg("q") or None,
+        "seed": seed,
+    }
     data = [entry(w) for w in found[(page - 1) * PER_PAGE : page * PER_PAGE]]
     return {"data": data, "meta": meta}

@@ -47,9 +47,9 @@ class SafetyTest(Sandboxed):
         with state.edit() as saved:
             saved["enabled"] = ["demo"]
         source = self.plugin()
-        with mock.patch("islaplugin.store.install.os.rename", side_effect=OSError("no")):
-            with self.assertRaises(OSError):
-                install.install(str(source))
+        failing = mock.patch("islaplugin.store.install.os.rename", side_effect=OSError("no"))
+        with failing, self.assertRaises(OSError):
+            install.install(str(source))
         self.assertEqual((state.read()["enabled"], list(dirs.user_plugins().iterdir())), ([], []))
 
     def test_it_is_off_on_disk_before_it_appears(self):
@@ -71,15 +71,30 @@ class SafetyTest(Sandboxed):
         for name in names:
             self.plugin(f"config/isla/plugins/{name}", id=name)
         env = dict(os.environ, PYTHONPATH=str(ROOT))
-        running = [subprocess.Popen([sys.executable, "-B", "-m", "islaplugin", "enable", n],
-                                    env=env, cwd=ROOT, stdout=subprocess.DEVNULL) for n in names]
+        running = [
+            subprocess.Popen(
+                [sys.executable, "-B", "-m", "islaplugin", "enable", n], env=env, cwd=ROOT, stdout=subprocess.DEVNULL
+            )
+            for n in names
+        ]
         self.assertEqual([p.wait(timeout=60) for p in running], [0] * len(names))
         self.assertEqual(state.read()["enabled"], names)
 
     def test_install_from_a_git_repository(self):
         source = self.plugin()
-        git = ["git", "-C", str(source), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
-               "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+        git = [
+            "git",
+            "-C",
+            str(source),
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "core.hooksPath=/dev/null",
+        ]
         for args in (["init", "--quiet"], ["add", "."], ["commit", "--quiet", "-m", "x"]):
             subprocess.run([*git, *args], check=True)
         install.install(f"file://{source}")

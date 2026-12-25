@@ -19,6 +19,7 @@ switch-run.mode` (`isla-sandbox fake switch next KIND`), else ok. Runs
 only inside a sandbox; SIGTERM (the card's Cancel) exits 143.
 """
 
+import contextlib
 import os
 import signal
 import sys
@@ -33,10 +34,8 @@ KINDS = ("ok", "units", "fail")
 def mark(sock, line):
     """A marker into the socket; a restarted isla-system may have lost it
     for a moment, and the real script carries on without it too."""
-    try:
+    with contextlib.suppress(OSError):
         switch.send_line(sock, line)
-    except OSError:
-        pass
 
 
 def kind_of(args):

@@ -9,6 +9,7 @@ import dbus.service
 from dbusmock import MOCK_IFACE, mockobject
 from dbusmock.templates import bluez5
 
+
 def install(obj, interface, name, fn):
     """Puts a dbus-python method (sender or async callbacks) where dbusmock's dispatch finds it.
 
@@ -46,7 +47,6 @@ def request_default_agent(manager, agent_path):
     bluez5.RequestDefaultAgent(manager, agent_path)
     path = str(agent_path)
     manager.default_requests = [p for p in manager.default_requests if p != path] + [path]
-
 
 
 @dbus.service.method(MOCK_IFACE, in_signature="", out_signature="s")

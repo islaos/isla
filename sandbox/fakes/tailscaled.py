@@ -38,7 +38,10 @@ def ctl(path, args):
     body = json.dumps(args).encode()
     with socket.socket(socket.AF_UNIX) as s:
         s.connect(path)
-        s.sendall(b"POST /isla-fake/ctl HTTP/1.0\r\nHost: local-tailscaled.sock\r\nContent-Length: %d\r\n\r\n" % len(body) + body)
+        s.sendall(
+            b"POST /isla-fake/ctl HTTP/1.0\r\nHost: local-tailscaled.sock\r\nContent-Length: %d\r\n\r\n" % len(body)
+            + body
+        )
         answer = b"".join(iter(lambda: s.recv(4096), b""))
     status = answer.split(b"\r\n", 1)[0]
     if b" 200 " not in status:

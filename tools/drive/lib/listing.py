@@ -28,7 +28,7 @@ def open_remote(log: Log, what: str, spec: str, url: str):
 
 
 def mod_time(t: float) -> str:
-    dt = datetime.datetime.fromtimestamp(t, datetime.timezone.utc)
+    dt = datetime.datetime.fromtimestamp(t, datetime.UTC)
     return dt.strftime("%Y-%m-%dT%H:%M:%S.") + f"{dt.microsecond // 1000:03d}Z"
 
 

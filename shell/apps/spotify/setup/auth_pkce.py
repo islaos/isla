@@ -41,13 +41,15 @@ def redirect_uri(port):
 
 
 def authorize_url(client_id, port, challenge, state, scopes=SCOPES):
-    query = urllib.parse.urlencode({
-        "client_id": client_id,
-        "response_type": "code",
-        "redirect_uri": redirect_uri(port),
-        "code_challenge_method": "S256",
-        "code_challenge": challenge,
-        "state": state,
-        "scope": " ".join(scopes),
-    })
+    query = urllib.parse.urlencode(
+        {
+            "client_id": client_id,
+            "response_type": "code",
+            "redirect_uri": redirect_uri(port),
+            "code_challenge_method": "S256",
+            "code_challenge": challenge,
+            "state": state,
+            "scope": " ".join(scopes),
+        }
+    )
     return f"{ACCOUNTS_URL}/authorize?{query}"

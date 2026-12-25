@@ -18,7 +18,7 @@ def read_tsv(path):
 
 
 def fmt(b):
-    return f'{b["w"]}x{b["h"]} at x {b["x"]}' if b else "none"
+    return f"{b['w']}x{b['h']} at x {b['x']}" if b else "none"
 
 
 def auto_verdict(mock_png, shell_png, crop):
@@ -30,10 +30,12 @@ def auto_verdict(mock_png, shell_png, crop):
         return "differs", f"island: mock {fmt(mp)}, shell {fmt(sp)}"
     dw, dh = sp["w"] - mp["w"], sp["h"] - mp["h"]
     hint = f"island: mock {fmt(mp)}, shell {fmt(sp)} (dw {dw:+d}, dh {dh:+d}); shapes: mock {len(m)}, shell {len(s)}"
-    others = [f"{fmt(a)} vs {fmt(b)}" for a, b in zip(m, s) if a is not mp]
+    others = [f"{fmt(a)} vs {fmt(b)}" for a, b in zip(m, s, strict=False) if a is not mp]
     if others:
         hint += "\nother shapes, mock vs shell: " + "; ".join(others)
-    close = len(m) == len(s) and all(abs(a["w"] - b["w"]) <= 4 and abs(a["h"] - b["h"]) <= 2 for a, b in zip(m, s))
+    close = len(m) == len(s) and all(
+        abs(a["w"] - b["w"]) <= 4 and abs(a["h"] - b["h"]) <= 2 for a, b in zip(m, s, strict=True)
+    )
     return ("ok" if close else "differs"), hint
 
 

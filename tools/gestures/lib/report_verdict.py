@@ -13,7 +13,7 @@ def read_tsv(path):
 
 
 def fmt(b):
-    return f'{b["w"]}x{b["h"]} at x {b["x"]}' if b else "none"
+    return f"{b['w']}x{b['h']} at x {b['x']}" if b else "none"
 
 
 def auto_verdict(mock_png, shell_png):
@@ -24,10 +24,12 @@ def auto_verdict(mock_png, shell_png):
         return "not matched", f"island: mock {fmt(mp)}, shell {fmt(sp)}"
     dw, dh = sp["w"] - mp["w"], sp["h"] - mp["h"]
     hint = f"pill: mock {fmt(mp)}, shell {fmt(sp)} (dw {dw:+d}, dh {dh:+d}); shapes: mock {len(m)}, shell {len(s)}"
-    others = [f"{fmt(a)} vs {fmt(b)}" for a, b in zip(m, s) if a is not mp]
+    others = [f"{fmt(a)} vs {fmt(b)}" for a, b in zip(m, s, strict=False) if a is not mp]
     if others:
         hint += "\nall shapes, mock vs shell: " + "; ".join(others)
-    close = len(m) == len(s) and all(abs(a["w"] - b["w"]) <= 2 and abs(a["h"] - b["h"]) <= 1 for a, b in zip(m, s))
+    close = len(m) == len(s) and all(
+        abs(a["w"] - b["w"]) <= 2 and abs(a["h"] - b["h"]) <= 1 for a, b in zip(m, s, strict=True)
+    )
     if close:
         return "matched", hint
     if abs(dw) <= 8 and abs(dh) <= 2:
@@ -60,7 +62,9 @@ def judge(sid, mock_dir, shell_dir, results, verdicts):
 def motion_links(out):
     """scene id -> [(motion, svg, summary line)] from compare_traces.py."""
     links = {}
-    for line in (out / "motion" / "summary.tsv").read_text().splitlines() if (out / "motion" / "summary.tsv").is_file() else []:
+    for line in (
+        (out / "motion" / "summary.tsv").read_text().splitlines() if (out / "motion" / "summary.tsv").is_file() else []
+    ):
         cells = line.split("\t")
         if len(cells) >= 3 and cells[0] != "motion":
             links.setdefault(cells[1], []).append((cells[0], f"motion/{cells[0]}.svg", " ".join(cells[2:])))

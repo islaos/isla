@@ -1,6 +1,7 @@
 # Minimal SVG path parser for generate.py: subpaths and baked affine transforms.
 """Minimal SVG path parser: split into subpaths and bake an affine
 (scale + translate, optional y flip) into the coordinates."""
+
 from svgtok import tokenize
 
 ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}

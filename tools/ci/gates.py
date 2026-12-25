@@ -34,7 +34,9 @@ PROTECTED_NAMES = ("clippy.toml", ".clippy.toml")
 
 
 def protected(path):
-    return path.rsplit("/", 1)[-1] in PROTECTED_NAMES or any(path == p or (p.endswith("/") and path.startswith(p)) for p in PROTECTED)
+    return path.rsplit("/", 1)[-1] in PROTECTED_NAMES or any(
+        path == p or (p.endswith("/") and path.startswith(p)) for p in PROTECTED
+    )
 
 
 def touched_rules(files):

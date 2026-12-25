@@ -20,8 +20,8 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-from expect import EXPECT, TOGGLES  # noqa: E402
-from probe import LOCK_MARK, SCREEN, as_json, ipc, sb, shots, state  # noqa: E402
+from expect import EXPECT, TOGGLES
+from probe import LOCK_MARK, SCREEN, as_json, ipc, sb, shots, state
 
 
 def prepare(fid):
@@ -98,7 +98,11 @@ def first_look():
     after = as_json(ipc("isla-guide", "status"), {})
     ipc("isla-guide", "close")
     ok = before.get("hasNew") is True and "annotate" in after.get("newIds", []) and after.get("hasNew") is False
-    print(("ok   " if ok else "FAIL ") + "first look marks the last fourteen days" + ("" if ok else "  " + json.dumps(after)))
+    print(
+        ("ok   " if ok else "FAIL ")
+        + "first look marks the last fourteen days"
+        + ("" if ok else "  " + json.dumps(after))
+    )
     return ok
 
 
@@ -107,7 +111,7 @@ def main():
     only = None
     if "--only" in args:
         only = args[args.index("--only") + 1].split(",")
-        args = args[:args.index("--only")]
+        args = args[: args.index("--only")]
     views = args or ["map", "settings"]
     ipc("isladevpower", "locker", "touch " + LOCK_MARK)
     ipc("isladevstate", "setPref", "glancePill", "notes")
@@ -116,7 +120,9 @@ def main():
     for view in views:
         for fid in ids:
             ok, said, after = run(view, fid)
-            print(("ok   " if ok else "FAIL ") + view + " " + fid + ("" if ok else "  " + said + " " + json.dumps(after)))
+            print(
+                ("ok   " if ok else "FAIL ") + view + " " + fid + ("" if ok else "  " + said + " " + json.dumps(after))
+            )
             if not ok:
                 failed.append(view + ":" + fid)
     ipc("isladevguide", "reset", SCREEN)

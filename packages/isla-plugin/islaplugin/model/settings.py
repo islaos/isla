@@ -33,10 +33,7 @@ def _choices_ok(choices):
     if not isinstance(choices, list) or not choices:
         return False
     return all(
-        isinstance(c, dict)
-        and isinstance(c.get("value"), str)
-        and isinstance(c.get("label"), str)
-        for c in choices
+        isinstance(c, dict) and isinstance(c.get("value"), str) and isinstance(c.get("label"), str) for c in choices
     )
 
 

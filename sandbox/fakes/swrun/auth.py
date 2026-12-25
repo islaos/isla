@@ -5,7 +5,6 @@ import subprocess
 import time
 
 import dbus
-
 from swrun.steps import say
 
 
@@ -25,10 +24,17 @@ def ask_password():
 
 
 def wait_request(subject):
-    authority = dbus.Interface(dbus.SystemBus().get_object("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority"), "org.freedesktop.DBus.Mock")
+    authority = dbus.Interface(
+        dbus.SystemBus().get_object("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority"),
+        "org.freedesktop.DBus.Mock",
+    )
     details = dbus.Dictionary({"polkit.subject-pid": str(subject), "polkit.caller-pid": str(subject)}, signature="ss")
     message = "Authentication is required to switch the system to the new configuration."
-    cookie = str(authority.IslaBegin("org.example.update-sys.activate", message, details, dbus.Array([os.getuid()], signature="u")))
+    cookie = str(
+        authority.IslaBegin(
+            "org.example.update-sys.activate", message, details, dbus.Array([os.getuid()], signature="u")
+        )
+    )
     deadline = time.monotonic() + 600
     while time.monotonic() < deadline:
         for r in json.loads(authority.IslaState())["requests"]:

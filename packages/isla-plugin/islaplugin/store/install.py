@@ -11,8 +11,17 @@ from . import dirs, state
 
 GIT_URL = ("https://", "ssh://", "git@", "file://")
 # No hooks, no submodules, no helper protocols: cloning runs nothing.
-GIT = ["git", "-c", "core.hooksPath=/dev/null", "-c", "protocol.ext.allow=never",
-       "clone", "--depth=1", "--no-recurse-submodules", "--quiet"]
+GIT = [
+    "git",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "protocol.ext.allow=never",
+    "clone",
+    "--depth=1",
+    "--no-recurse-submodules",
+    "--quiet",
+]
 
 
 def _fetch(source, staging):

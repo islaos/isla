@@ -53,6 +53,7 @@ def raised(measured, floors):
 
 def table(rows):
     """The rows as a Markdown table."""
+
     def cell(value):
         return "-" if value is None else f"{value:.1f}%"
 

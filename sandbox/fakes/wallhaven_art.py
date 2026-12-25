@@ -34,7 +34,10 @@ def wallpaper(n):
     ext, mime = ("png", "image/png") if n % 2 else ("jpg", "image/jpeg")
     xx = wid[:2]
     hue = hue_of(n)
-    colors = ["#%02x%02x%02x" % tuple(int(c * 255) for c in colorsys.hsv_to_rgb((hue + k / 5) % 1, 0.6, 0.8)) for k in range(5)]
+    colors = [
+        "#%02x%02x%02x" % tuple(int(c * 255) for c in colorsys.hsv_to_rgb((hue + k / 5) % 1, 0.6, 0.8))
+        for k in range(5)
+    ]
     return {
         "id": wid,
         "url": "http://wallhaven.cc/w/" + wid,

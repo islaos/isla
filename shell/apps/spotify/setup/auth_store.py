@@ -36,7 +36,11 @@ def post_token(form):
             body = json.load(err)
         except ValueError:
             body = {}
-        fail(body.get("error", f"http_{err.code}"), body.get("error_description", f"Token request failed ({err.code})"), 2)
+        fail(
+            body.get("error", f"http_{err.code}"),
+            body.get("error_description", f"Token request failed ({err.code})"),
+            2,
+        )
     except (urllib.error.URLError, TimeoutError) as err:
         fail("network", f"Could not reach Spotify: {getattr(err, 'reason', err)}")
 

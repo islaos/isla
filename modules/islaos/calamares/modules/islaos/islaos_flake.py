@@ -28,6 +28,7 @@ LOCAL_NIX = """{{
 {bios}}}
 """
 
+
 def choose(value, pattern, default):
     """A user choice, or the default when it is missing or not shaped like one."""
     return value if isinstance(value, str) and re.fullmatch(pattern, value) else default
@@ -35,7 +36,7 @@ def choose(value, pattern, default):
 
 def full_name(value):
     """The name typed in the installer, safe inside a Nix string and in /etc/passwd."""
-    name = "".join(c for c in value if c.isprintable() and c not in ':,') if isinstance(value, str) else ""
+    name = "".join(c for c in value if c.isprintable() and c not in ":,") if isinstance(value, str) else ""
     return re.sub(r'(["\\]|\$(?={))', r"\\\1", name.strip())
 
 
@@ -87,5 +88,3 @@ def lock_flake(etc):
         if done.returncode != 0:
             return done.stderr[-600:]
     return None
-
-

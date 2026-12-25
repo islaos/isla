@@ -48,7 +48,7 @@ def hexed(c: tuple[float, float, float]) -> str:
 
 def mix(a: str, b: str, t: float) -> str:
     """`a` moved toward `b` by `t`."""
-    return hexed(tuple(x + (y - x) * t for x, y in zip(rgb(a), rgb(b))))
+    return hexed(tuple(x + (y - x) * t for x, y in zip(rgb(a), rgb(b), strict=True)))
 
 
 def load(path: str | None) -> dict:

@@ -30,9 +30,11 @@ from http.server import HTTPServer
 # Run by path (and loaded by path in tests): the sibling modules sit next to this file.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from auth_callback import Callback  # noqa: E402
-from auth_pkce import SCOPES, authorize_url, challenge_for, make_verifier, redirect_uri  # noqa: E402,F401
-from auth_store import emit, fail, post_token, store, write_token  # noqa: E402,F401
+import contextlib
+
+from auth_callback import Callback
+from auth_pkce import SCOPES, authorize_url, challenge_for, make_verifier, redirect_uri  # noqa: F401
+from auth_store import emit, fail, post_token, store, write_token  # noqa: F401
 
 LOGIN_TIMEOUT = 300
 
@@ -45,7 +47,11 @@ def login(args):
     server.timeout = 1
     verifier = make_verifier()
     state = secrets.token_urlsafe(24)
-    emit("url", url=authorize_url(args.client_id, args.port, challenge_for(verifier), state), redirect_uri=redirect_uri(args.port))
+    emit(
+        "url",
+        url=authorize_url(args.client_id, args.port, challenge_for(verifier), state),
+        redirect_uri=redirect_uri(args.port),
+    )
 
     deadline = time.monotonic() + args.timeout
     try:
@@ -60,15 +66,22 @@ def login(args):
     if params.get("state") != state:
         fail("state_mismatch", "The browser returned an unexpected sign-in state; start again")
     if "code" not in params:
-        fail(params.get("error", "denied"), "Spotify sign-in was cancelled" if params.get("error") == "access_denied" else f"Spotify returned {params.get('error', 'no code')}")
+        fail(
+            params.get("error", "denied"),
+            "Spotify sign-in was cancelled"
+            if params.get("error") == "access_denied"
+            else f"Spotify returned {params.get('error', 'no code')}",
+        )
 
-    response = post_token({
-        "grant_type": "authorization_code",
-        "code": params["code"],
-        "redirect_uri": redirect_uri(args.port),
-        "client_id": args.client_id,
-        "code_verifier": verifier,
-    })
+    response = post_token(
+        {
+            "grant_type": "authorization_code",
+            "code": params["code"],
+            "redirect_uri": redirect_uri(args.port),
+            "client_id": args.client_id,
+            "code_verifier": verifier,
+        }
+    )
     store(args.token_file, response)
 
 
@@ -80,19 +93,15 @@ def refresh(args):
         fail("no_token", "No stored Spotify sign-in", 2)
     if not current.get("refresh_token"):
         fail("no_token", "The stored sign-in has no refresh token", 2)
-    response = post_token({
-        "grant_type": "refresh_token",
-        "refresh_token": current["refresh_token"],
-        "client_id": args.client_id,
-    })
+    response = post_token(
+        {"grant_type": "refresh_token", "refresh_token": current["refresh_token"], "client_id": args.client_id}
+    )
     store(args.token_file, response, previous_refresh=current["refresh_token"])
 
 
 def logout(args):
-    try:
+    with contextlib.suppress(FileNotFoundError):
         os.unlink(args.token_file)
-    except FileNotFoundError:
-        pass
     emit("logout")
 
 

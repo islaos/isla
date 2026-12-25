@@ -9,10 +9,9 @@
 # cancel or a failure never completes it. A display ends with the agent's
 # Cancel, as BlueZ dismisses it.
 import dbus
+from bt_policy import ADAPTER, agent_for, code_of, device_io, method_for  # noqa: F401
 from dbusmock import mockobject
 from dbusmock.templates import bluez5
-
-from bt_policy import ADAPTER, agent_for, code_of, device_io, method_for  # noqa: F401
 
 AGENT_IFACE = "org.bluez.Agent1"
 CALL_TIMEOUT_S = 60
@@ -83,11 +82,15 @@ def ask(device, state, code):
     method = state["method"]
     rejected = lambda _e: finish(device, state, False, "AuthenticationRejected")  # noqa: E731
     if method == "RequestConfirmation":
-        agent_call(device, state, method, "ou", (path, dbus.UInt32(code)), lambda: finish(device, state, True), rejected)
+        agent_call(
+            device, state, method, "ou", (path, dbus.UInt32(code)), lambda: finish(device, state, True), rejected
+        )
     elif method == "RequestPasskey":
         agent_call(device, state, method, "o", (path,), lambda key: finish(device, state, int(key) == code), rejected)
     elif method == "RequestPinCode":
-        agent_call(device, state, method, "o", (path,), lambda pin: finish(device, state, str(pin) == str(code)), rejected)
+        agent_call(
+            device, state, method, "o", (path,), lambda pin: finish(device, state, str(pin) == str(code)), rejected
+        )
     elif method == "DisplayPasskey":
         agent_call(device, state, method, "ouq", (path, dbus.UInt32(code), dbus.UInt16(0)))
     else:
@@ -131,7 +134,15 @@ def incoming(device, what):
     path = dbus.ObjectPath(device.path)
     log = lambda result: lambda *_: print(f"isla-fake: {what} {device.path}: {result}", flush=True)  # noqa: E731
     if what == "authorize":
-        agent_call(device, state, "RequestAuthorization", "o", (path,), lambda: (complete(device), log("accepted")()), log("rejected"))
+        agent_call(
+            device,
+            state,
+            "RequestAuthorization",
+            "o",
+            (path,),
+            lambda: (complete(device), log("accepted")()),
+            log("rejected"),
+        )
     elif what == "service":
         agent_call(device, state, "AuthorizeService", "os", (path, AUDIO_SINK), log("accepted"), log("rejected"))
     else:

@@ -26,7 +26,10 @@ class Handler(AnswerMixin, BaseHTTPRequestHandler):
 
     def log_request(self, code="-", size="-"):
         host = self.headers.get("Host", "") if getattr(self, "headers", None) else ""
-        print("steam-fake: %s %s%s %s" % (getattr(self, "command", "-"), host, redact(getattr(self, "path", "")), code), flush=True)
+        print(
+            "steam-fake: %s %s%s %s" % (getattr(self, "command", "-"), host, redact(getattr(self, "path", "")), code),
+            flush=True,
+        )
 
     def reply(self, code, body, kind="application/json; charset=UTF-8", length=None):
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
@@ -61,7 +64,9 @@ class Handler(AnswerMixin, BaseHTTPRequestHandler):
             return self.search(parse_qs(raw))
         if host in IMAGE_HOSTS and path in PREVIEWS:
             return self.preview(path, mode)
-        self.reply(404, b"<html><head><title>Not Found</title></head><body><h1>Not Found</h1></body></html>", "text/html")
+        self.reply(
+            404, b"<html><head><title>Not Found</title></head><body><h1>Not Found</h1></body></html>", "text/html"
+        )
 
     def watch(self, host, path, raw):
         """Counts a request off Steam's hosts and paths, or the key off the API's query."""

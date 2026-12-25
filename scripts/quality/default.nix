@@ -24,6 +24,8 @@ let
       pkgs.cargo
       pkgs.rustfmt
     ];
+    ruff = [ pkgs.ruff ];
+    ruff-format = [ pkgs.ruff ];
     clang-format = [ pkgs.clang-tools ];
   };
 in

@@ -6,7 +6,6 @@ import sys
 import time
 
 import dbus
-
 from fakectl.common import GAMEMODE, NAMES, POLKIT, mock, on_off, print_json, session_bus
 
 
@@ -17,7 +16,11 @@ def polkit_begin(authority, args):
     if args.pid:
         details["polkit.subject-pid"] = str(args.pid)
     uids = [pwd.getpwnam(u).pw_uid for u in args.user] or [os.getuid()]
-    print(authority.IslaBegin(args.name, args.message, dbus.Dictionary(details, signature="ss"), dbus.Array(uids, signature="u")))
+    print(
+        authority.IslaBegin(
+            args.name, args.message, dbus.Dictionary(details, signature="ss"), dbus.Array(uids, signature="u")
+        )
+    )
 
 
 def polkit(bus, args):
@@ -37,7 +40,9 @@ def polkit(bus, args):
     elif args.action == "list":
         print(json.dumps(json.loads(authority.IslaState()), indent=1))
     else:
-        sys.exit("fake: polkit [list] | allow ACTION... | allow-all on|off | begin ACTION [...] | cancel COOKIE | restart | pam MODE")
+        sys.exit(
+            "fake: polkit [list] | allow ACTION... | allow-all on|off | begin ACTION [...] | cancel COOKIE | restart | pam MODE"
+        )
 
 
 def polkit_pam(stack):

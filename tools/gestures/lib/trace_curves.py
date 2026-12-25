@@ -36,7 +36,7 @@ def stats(vals):
 def rms(a, b):
     n = max(len(a), len(b))
     pad = lambda v: v + [v[-1]] * (n - len(v))  # noqa: E731
-    return math.sqrt(sum((x - y) ** 2 for x, y in zip(pad(a), pad(b))) / n) if n else 0.0
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(pad(a), pad(b), strict=True)) / n) if n else 0.0
 
 
 def progress(vals):
@@ -65,8 +65,12 @@ def svg(name, fields, shell, mock):
     hi = hi if hi > lo else lo + 1
     sx = lambda i: M + i * (W - 2 * M) / max(1, n - 1)  # noqa: E731
     sy = lambda v: H - M - (v - lo) * (H - 2 * M) / (hi - lo)  # noqa: E731
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="sans-serif" font-size="11">']
-    parts.append(f'<rect width="{W}" height="{H}" fill="#15161c"/><text x="{M}" y="20" fill="#d8dbe6" font-size="13">{name}: mock solid, shell dashed</text>')
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="sans-serif" font-size="11">'
+    ]
+    parts.append(
+        f'<rect width="{W}" height="{H}" fill="#15161c"/><text x="{M}" y="20" fill="#d8dbe6" font-size="13">{name}: mock solid, shell dashed</text>'
+    )
     for v in (lo, hi):
         parts.append(f'<text x="4" y="{sy(v) + 4:.1f}" fill="#8b8fa3">{v:.0f}</text>')
     parts.append(f'<text x="{W - M - 60}" y="{H - 12}" fill="#8b8fa3">{(n - 1) * STEP:.0f} ms</text>')

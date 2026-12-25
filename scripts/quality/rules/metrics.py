@@ -4,7 +4,6 @@ import subprocess
 from typing import NamedTuple
 
 import lizard
-
 from core.repo import Repo
 from rules.qml_blocks import qml_blocks
 from rules.shell_blocks import shell_blocks

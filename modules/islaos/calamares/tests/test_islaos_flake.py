@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "modules" / "islaos"))
 
-from islaos_bios import bios_line  # noqa: E402
-from islaos_flake import LOCAL_NIX, full_name, machine_choices  # noqa: E402
+from islaos_bios import bios_line
+from islaos_flake import LOCAL_NIX, full_name, machine_choices
 
 
 class Storage:

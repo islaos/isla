@@ -15,11 +15,16 @@ def guard(script):
     read, write = os.pipe()
     try:
         with tempfile.TemporaryDirectory() as folder:
-            argv = [sys.executable, "-B", "-m", "islaplugin", "helper", folder,
-                    sys.executable, "-c", script]
-            return subprocess.run(argv, cwd=ROOT, stdin=read, capture_output=True,
-                                  env=dict(os.environ, PYTHONPATH=str(ROOT)),
-                                  text=True, timeout=20)
+            argv = [sys.executable, "-B", "-m", "islaplugin", "helper", folder, sys.executable, "-c", script]
+            return subprocess.run(
+                argv,
+                cwd=ROOT,
+                stdin=read,
+                capture_output=True,
+                env=dict(os.environ, PYTHONPATH=str(ROOT)),
+                text=True,
+                timeout=20,
+            )
     finally:
         os.close(read)
         os.close(write)

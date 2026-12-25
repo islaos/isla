@@ -40,7 +40,12 @@ class LaunchTest(unittest.TestCase):
 
     def launch(self, command, windows=()):
         (self.root / "clients.json").write_text(json.dumps(list(windows)))
-        env = {"PATH": f"{self.root}:{os.environ['PATH']}", "HOME": str(self.root), "XDG_DATA_HOME": str(self.root), "XDG_DATA_DIRS": str(self.root / "none")}
+        env = {
+            "PATH": f"{self.root}:{os.environ['PATH']}",
+            "HOME": str(self.root),
+            "XDG_DATA_HOME": str(self.root),
+            "XDG_DATA_DIRS": str(self.root / "none"),
+        }
         subprocess.run([LAUNCH, *command], env=env, check=True)
         return self.wait_calls()
 

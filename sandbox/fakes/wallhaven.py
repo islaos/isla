@@ -26,6 +26,7 @@ ctl SOCKET stats      request counts by kind (search, thumb, full), requests
                       that named another host (`foreign`) or carried the key
                       outside the API (`keyOutsideApi`), and the settings.
 """
+
 import os
 import socketserver
 import sys
@@ -36,15 +37,6 @@ from whlib.handler import Handler
 
 class Server(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
     daemon_threads = True
-
-
-def serve(path):
-    if os.path.exists(path):
-        os.unlink(path)
-    with Server(path, Handler) as server:
-        os.chmod(path, 0o666)
-        print("wallhaven-fake: serving on " + path, flush=True)
-        server.serve_forever()
 
 
 def serve(path):

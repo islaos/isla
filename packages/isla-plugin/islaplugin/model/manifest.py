@@ -8,8 +8,7 @@ API_VERSION = 1
 ID = re.compile(r"^[a-z0-9]+([.-][a-z0-9]+)*$")
 VERSION = re.compile(r"^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$")
 TEXT = ("description", "author", "license")
-KEYS = {"$schema", "id", "name", "version", "apiVersion", "permissions",
-        "contributes", "helper", *TEXT}
+KEYS = {"$schema", "id", "name", "version", "apiVersion", "permissions", "contributes", "helper", *TEXT}
 
 
 def is_id(value):
@@ -26,9 +25,8 @@ def _helper_problem(argv, root):
     if not all(isinstance(a, str) and a and "\0" not in a for a in argv):
         return "helper arguments must be non empty strings"
     program = argv[0]
-    if "/" in program:
-        if not paths.is_safe_relative(program) or not Path(root, program).is_file():
-            return f"helper: {program} is not a file in the plugin folder"
+    if "/" in program and (not paths.is_safe_relative(program) or not Path(root, program).is_file()):
+        return f"helper: {program} is not a file in the plugin folder"
     return None
 
 

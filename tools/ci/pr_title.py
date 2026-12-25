@@ -1,9 +1,7 @@
 # Checks a pull request title against the commit title rule (part of policy.py).
-"""Fails a pull request title that breaks the commit title rule: `type(scope): description`, 50 characters at most, lowercase, no period.
-"""
+"""Fails a pull request title that breaks the commit title rule: `type(scope): description`, 50 characters at most, lowercase, no period."""
 
 import re
-import sys
 
 LIMIT = 50
 SHAPE = re.compile(r"[a-z]+\([a-z0-9._/-]+\)!?: \S.*")

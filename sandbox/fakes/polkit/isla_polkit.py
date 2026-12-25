@@ -22,8 +22,8 @@ import uuid
 import dbus
 from dbusmock import MOCK_IFACE
 from dbusmock.templates import polkitd
-from gi.repository import GLib
 from dbusmock.templates.polkitd import *  # noqa: F403 (the stock CheckAuthorization and Mock methods, bus names)
+from gi.repository import GLib
 
 AGENT_IFACE = "org.freedesktop.PolicyKit1.AuthenticationAgent"
 ERROR = "org.freedesktop.PolicyKit1.Error."
@@ -64,7 +64,8 @@ def typed(message, expected):
     got = message.get_signature()
     if got != expected:
         raise dbus.exceptions.DBusException(
-            f"Type of message, '({got})', does not match the expected type '({expected})'", name="org.freedesktop.DBus.Error.InvalidArgs"
+            f"Type of message, '({got})', does not match the expected type '({expected})'",
+            name="org.freedesktop.DBus.Error.InvalidArgs",
         )
 
 
@@ -73,7 +74,9 @@ def RegisterAuthenticationAgent(self, subject, locale, object_path, sender=None,
     typed(message, "(sa{sv})ss")
     session = session_of(subject)
     if session in self.isla_agents:
-        raise dbus.exceptions.DBusException("An authentication agent already exists for the given subject", name=ERROR + "Failed")
+        raise dbus.exceptions.DBusException(
+            "An authentication agent already exists for the given subject", name=ERROR + "Failed"
+        )
     self.isla_agents[session] = {"session": session, "sender": sender, "path": str(object_path), "locale": str(locale)}
     self.connection.watch_name_owner(sender, lambda owner: owner or forget(self, sender))
     changed(self)
@@ -144,7 +147,14 @@ def IslaCancel(self, cookie):
     """polkitd's CancelAuthentication(cookie) on the registered agent."""
     for agent in self.isla_agents.values():
         self.connection.call_async(
-            agent["sender"], agent["path"], AGENT_IFACE, "CancelAuthentication", "s", (cookie,), lambda *_: None, lambda _e: None
+            agent["sender"],
+            agent["path"],
+            AGENT_IFACE,
+            "CancelAuthentication",
+            "s",
+            (cookie,),
+            lambda *_: None,
+            lambda _e: None,
         )
 
 

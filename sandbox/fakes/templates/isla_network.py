@@ -20,21 +20,23 @@ from gi.repository import GLib
 
 # The nm_* modules sit in nm/, next to this file, which dbusmock loads by path.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "nm"))
-import nm_activation  # noqa: E402
-import nm_settings  # noqa: E402
-import nm_wired  # noqa: E402
-from nm_methods import IslaAddNetwork, IslaRemoveNetwork, IslaSetStrength, IslaState, IslaWired  # noqa: E402,F401 (the Mock methods)
-from nm_objects import DEVICE, find_connection, update  # noqa: E402
-from nm_radio import set_property  # noqa: E402
+import nm_activation
+import nm_settings
+import nm_wired
+from nm_methods import (  # noqa: F401 (the Mock methods)
+    IslaAddNetwork,
+    IslaRemoveNetwork,
+    IslaSetStrength,
+    IslaState,
+    IslaWired,
+)
+from nm_objects import DEVICE, find_connection, update
+from nm_radio import set_property
 
 SCAN_MS = 300
 
 # ssid, strength, psk ("" is open), known (a saved connection, connected at start)
-SEED = [
-    ("Isla Home", 82, "islandlife", True),
-    ("Cafe Aurora", 64, "", False),
-    ("Neighbor 5G", 35, "letmein123", False),
-]
+SEED = [("Isla Home", 82, "islandlife", True), ("Cafe Aurora", 64, "", False), ("Neighbor 5G", 35, "letmein123", False)]
 
 
 def load(mock, parameters):

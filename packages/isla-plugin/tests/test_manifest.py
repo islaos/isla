@@ -15,8 +15,12 @@ class ManifestTest(Sandboxed):
         return manifest.load(self.plugin(files=files, **changes))[1]
 
     def test_minimal_and_full(self):
-        self.assertEqual(self.problems(files=[("Main.qml", "")], contributes=GLANCE,
-                                       helper=["python3", "h.py"], permissions=["network"]), [])
+        self.assertEqual(
+            self.problems(
+                files=[("Main.qml", "")], contributes=GLANCE, helper=["python3", "h.py"], permissions=["network"]
+            ),
+            [],
+        )
 
     def test_ids(self):
         for good in ("demo", "my-plugin", "org.example.demo"):

@@ -26,9 +26,7 @@ def parse(repo: Repo, reserved: set[str] = frozenset()) -> list[Pattern]:
         reason = str(entry.get("reason", "")).strip()
         paths = entry.get("paths", ["*"])
         if not name or not entry.get("regex") or not reason or scope not in SCOPES:
-            raise ConfigError(
-                f"pattern needs `name`, `regex`, a one-line `reason` and a scope in {SCOPES}: {entry}"
-            )
+            raise ConfigError(f"pattern needs `name`, `regex`, a one-line `reason` and a scope in {SCOPES}: {entry}")
         if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
             raise ConfigError(f"pattern `{name}`: `paths` must be a list of globs, got {paths!r}")
         if name in reserved or any(p.name == name for p in out):

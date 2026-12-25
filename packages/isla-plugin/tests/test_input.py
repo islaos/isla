@@ -36,8 +36,7 @@ class InputTest(Sandboxed):
     def test_a_path_too_long_breaks_its_plugin_only(self):
         long = "a" * 5000
         self.plugin("config/isla/plugins/demo", helper=[f"./{long}"])
-        self.plugin("config/isla/plugins/fine", id="fine",
-                    contributes={"ipc": [{"id": "a", "file": f"{long}/A.qml"}]})
+        self.plugin("config/isla/plugins/fine", id="fine", contributes={"ipc": [{"id": "a", "file": f"{long}/A.qml"}]})
         self.plugin("config/isla/plugins/good", id="good")
         errors = {e["id"]: e["error"] for e in discover.scan()}
         self.assertTrue(errors["demo"] and errors["fine"])

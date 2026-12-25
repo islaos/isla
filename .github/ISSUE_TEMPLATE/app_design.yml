@@ -1,0 +1,48 @@
+name: App design request
+description: Ask for a new app in the island, or for a web app to get Isla's look
+title: "design: "
+labels: ["design", "area: apps", "needs-triage"]
+type: Design
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app?
+      description: Its name, and its address if it is a website.
+      placeholder: Notion, https://www.notion.so
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of design?
+      options:
+        - A website restyled to look like Isla (like WhatsApp or Slack)
+        - A new app made for Isla (like Files or Calendar)
+        - A redesign of an app Isla already has
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for in the island?
+      description: The two or three things you do most, and what should show in the pill or as a notification.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Screenshots of the app today, mockups, or other designs you like. Hide anything private.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I can design it
+        - I can build it
+        - I can test it with my account
+        - I am only asking for it
+    validations:
+      required: true

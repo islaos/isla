@@ -1,9 +1,9 @@
 {
   "page.title": "Doku: islaOS und Isla installieren und nutzen",
-  "page.desc": "So installierst du islaOS von GitHub Releases, nutzt Isla auf deinem eigenen NixOS mit Home Manager und findest dich zurecht: Funktionen, Tastenkürzel, Konfiguration und Fehlerbehebung.",
+  "page.desc": "So installierst du islaOS von islaos.org, nutzt Isla auf deinem eigenen NixOS mit Home Manager und findest dich zurecht: Funktionen, Tastenkürzel, Konfiguration und Fehlerbehebung.",
   "page.ogTitle": "Dokumentation zu islaOS und Isla",
   "page.ogDesc": "Installiere islaOS, füge Isla zu NixOS und Hyprland hinzu und lerne die Tasten.",
-  "page.ogAlt": "Der islaOS-Schriftzug unter einer schwarzen Pill auf einer blauen Fläche.",
+  "page.ogAlt": "Ein gemaltes Meer mit einer kleinen Felseninsel und windgebeugten Bäumen, darüber der islaOS-Schriftzug und eine schwarze Pille am oberen Rand.",
   "p.h": "Datenschutz",
   "p.lede": "Was islaos.org mit deinen Daten macht. Kurz gesagt: Google Analytics zählt Besuche und Klicks, und du kannst es unten abschalten; keine Werbung. Die Seite selbst speichert nichts über dich.",
   "p.date": "Zuletzt aktualisiert am 24. Dezember 2026.",

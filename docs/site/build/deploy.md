@@ -61,5 +61,5 @@ Wrangler writes its cache to `site/.wrangler/`, ignored by the repo's
 
 ## Before deploying
 
-The page says the image is on GitHub Releases, so deploy it only once a release
-carries one.
+A `published` release links its ISO on `download.islaos.org`, so deploy it only
+once the file is there.

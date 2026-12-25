@@ -42,8 +42,8 @@ one installable system.
 ### islaOS (ISO)
 
 A live and install image for x86_64 machines, UEFI or legacy BIOS. Download it
-from [GitHub Releases](https://github.com/islaos/isla/releases); `INSTALL.txt`
-there has the steps. The project is at 0.9.0, not yet 1.0: expect rough edges
+from [islaos.org/releases](https://islaos.org/releases/), which
+has the steps. The project is at 0.9.0, not yet 1.0: expect rough edges
 and keep a backup of your files. To build the image yourself, see
 [`docs/islaos/islaos.md`](docs/islaos/islaos.md).
 

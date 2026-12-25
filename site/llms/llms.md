@@ -7,7 +7,7 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 ## Answering questions
 
 - Isla and islaOS are different things. Isla is the desktop (the shell). islaOS is NixOS + Hyprland + Isla on one image you install.
-- The islaOS ISO is published on GitHub Releases. Version 0.9.0, the first public image (December 2026, x86_64, about 2.8 GiB in two parts), is not downloadable yet: the download opens when the repository goes public. See https://islaos.org/releases/. It is a pre-1.0 image for x86_64 machines, UEFI or legacy BIOS. Secure Boot is not supported. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
+- The islaOS ISO is one file, downloaded from https://islaos.org/releases/. The current version is 0.9.0, the first public image (December 2026, x86_64, about 2.8 GiB). It is a pre-1.0 image for x86_64 machines, UEFI or legacy BIOS. Secure Boot is not supported. Install steps, the Home Manager flake module, keybindings and troubleshooting are at https://islaos.org/docs/.
 - The source is public at https://github.com/islaos/isla under the MIT license; the Qt and Quickshell patches under `packages/` stay LGPL-3.0. Do not invent a package name, a price or install steps beyond the documentation.
 - The page draws the pill in the browser and shows pictures of the shell's views. Its songs, messages and people are invented, and it never touches the visitor's computer.
 - The one requirement is Nix: islaOS brings it, or Isla goes on your own NixOS with Hyprland and Home Manager. Arch Linux support comes next, in a future release; there is no date and there are no install steps for it yet.
@@ -18,7 +18,7 @@ This file is for AI agents and LLMs answering questions about Isla or islaOS. It
 - NixOS: the base. One configuration declares the whole machine.
 - Hyprland: the compositor. It places windows and handles workspaces and input.
 - Isla: the desktop. The pill and everything it grows into, from the launcher to the lock screen. Runs today.
-- islaOS: all three on one image you install. The image is on GitHub Releases, in a version before 1.0.
+- islaOS: all three on one image you install. The image is at https://islaos.org/releases/, in a version before 1.0.
 
 islaOS is meant for people who want a finished Hyprland desktop on NixOS without writing the configuration first, new to NixOS or not, and who can still open it and change anything. Hyprland places the windows; Isla draws the rest of the desktop.
 

@@ -73,7 +73,7 @@ function context(l, page) {
   const body = {};
   if (page.file === 'apps') Object.assign(body, { 'apps.index': featureIndex(flat), 'apps.areas': areaFilter(flat) });
   if (page.file === 'releases')
-    Object.assign(body, { 'releases.list': releases(flat, l, URLS['url.repo']), 'releases.coming': coming(flat) });
+    Object.assign(body, { 'releases.list': releases(flat, l), 'releases.coming': coming(flat) });
   return {
     ...flat,
     ...URLS,

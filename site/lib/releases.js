@@ -26,35 +26,36 @@ const list = (t, keys) => keys.map((k) => `<li>${text(t, k)}</li>`).join('\n');
 // The code component (lib/code.js) builds the block.
 const code = (id, command) => `<pre data-code="sh" data-wrap id="${id}">${command}</pre>`;
 
+const isoName = (r) => `islaos-${r.version}-${r.arch}.iso`;
+const fileUrl = (r, name) => `https://download.islaos.org/${r.version}/${name}`;
+
 function steps(t, r) {
-  const iso = `islaos-${r.version}-${r.arch}.iso`;
+  const iso = isoName(r);
+  const sums = `<a href="${fileUrl(r, 'SHA256SUMS')}" data-track="download_sums">SHA256SUMS</a>`;
   const id = (n) => `c-${r.version.replaceAll('.', '-')}-${n}`;
   const rows = [
     ['step.get', ''],
-    ['step.join', code(id('join'), `cat ${iso}.part-* &gt; ${iso}`)],
     ['step.check', code(id('sum'), 'sha256sum -c SHA256SUMS')],
     ['step.write', code(id('dd'), `sudo dd if=${iso} of=/dev/sdX bs=4M conv=fsync status=progress`)],
     ['step.boot', ''],
   ];
-  return rows.map(([key, block]) => `<li>${text(t, key)}${block}</li>`).join('\n');
+  return rows.map(([key, block]) => `<li>${text(t, key).replace('SHA256SUMS', sums)}${block}</li>`).join('\n');
 }
 
-function download(t, r, repo) {
+function download(t, r) {
   if (r.status === 'soon') return `<p class="rel-soon">${text(t, 'rel.soon')}</p>`;
-  return `<a class="btn" href="${repo}/releases/tag/v${r.version}" data-track="download_release">${version(text(t, 'rel.download'), r)}</a>`;
+  return `<a class="btn" href="${fileUrl(r, isoName(r))}" data-track="download_release">${text(t, 'rel.download')}</a>`;
 }
 
 function facts(t, r, lang) {
   const month = new Intl.DateTimeFormat(lang.html, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(`${r.date}-15T00:00:00Z`),
   );
-  const size = `${new Intl.NumberFormat(lang.html).format(r.sizeGiB)} GiB`;
   const ltr = (s) => (lang.dir === 'rtl' ? isolate(s) : s);
   const rows = [
     ['rel.date', month],
     ['rel.arch', `<bdi dir="ltr">${r.arch}</bdi>`],
-    ['rel.size', ltr(size)],
-    ['rel.files', text(t, 'rel.parts').replace('{n}', r.parts)],
+    ['rel.size', ltr(`${new Intl.NumberFormat(lang.html).format(r.sizeGiB)} GiB`)],
   ];
   return rows.map(([k, v]) => `<div><dt>${text(t, k)}</dt><dd>${v}</dd></div>`).join('');
 }
@@ -88,7 +89,7 @@ ${parts.map(panel).join('\n')}
 </div>`;
 }
 
-function article(t, r, lang, repo) {
+function article(t, r, lang) {
   check(r);
   const id = `v${r.version.replaceAll('.', '-')}`;
   return `<article class="rel" id="${id}" aria-labelledby="h-${id}">
@@ -99,7 +100,7 @@ ${art(t, r)}
 <p class="rel-name">${text(t, r.title)}</p>
 ${tag(t, r)}
 <dl class="rel-facts">${facts(t, r, lang)}</dl>
-${download(t, r, repo)}
+${download(t, r)}
 </div>
 <div class="rel-main">
 ${notes(t, r, id)}
@@ -109,9 +110,9 @@ ${notes(t, r, id)}
 }
 
 // `t` is one language's flat strings.
-function releases(t, lang, repo) {
+function releases(t, lang) {
   const newest = [...data.releases].sort((a, b) => b.version.localeCompare(a.version, 'en', { numeric: true }));
-  return newest.map((r) => article(t, r, lang, repo)).join('\n');
+  return newest.map((r) => article(t, r, lang)).join('\n');
 }
 
 const coming = (t) =>

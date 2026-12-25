@@ -5,8 +5,8 @@ Isla runs as part of your desktop session and talks to system services
 
 ## Reporting a vulnerability
 
-Report privately through
-[GitHub's security advisories](https://github.com/islaos/isla/security/advisories/new).
+Report privately by email to
+[security@islaos.org](mailto:security@islaos.org).
 Please do not open a public issue for a vulnerability.
 
 Include what an attacker can do, the steps to reproduce, and the version or

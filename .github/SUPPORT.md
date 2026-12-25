@@ -7,6 +7,7 @@ Isla is maintained by one person, so help is best-effort.
    [`docs/freeze.md`](../docs/freeze.md).
 2. Search the [existing issues](https://github.com/islaos/isla/issues).
 3. Open a [new issue](https://github.com/islaos/isla/issues/new/choose) with
-   the form that fits: bug, feature, documentation, translation or plugin API.
+   the form that fits: bug, visual bug, ISO or installer problem, feature, app
+   design, documentation, translation or plugin API.
 
 Security problems never go in a public issue: see [SECURITY](SECURITY.md).

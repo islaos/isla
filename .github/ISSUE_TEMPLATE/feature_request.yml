@@ -1,7 +1,8 @@
-name: Feature Request
+name: Feature request
 description: Propose a new feature or improvement for Isla or islaOS
 title: "feat: "
 labels: ["enhancement", "needs-triage"]
+type: Feature
 body:
   - type: textarea
     id: problem

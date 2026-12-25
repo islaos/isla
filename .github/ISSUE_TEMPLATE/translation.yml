@@ -2,6 +2,7 @@ name: New translation
 description: Ask for a new language, or offer to translate one
 title: "i18n: "
 labels: ["area: i18n", "enhancement", "needs-triage"]
+type: Feature
 body:
   - type: input
     id: language

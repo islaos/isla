@@ -1,0 +1,91 @@
+name: ISO, installer or boot problem
+description: The islaOS image does not download, boot or install, or the installed system does not start
+title: "bug(islaos): "
+labels: ["bug", "area: islaos", "needs-triage"]
+type: Bug
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - Downloading, joining or verifying the ISO
+        - Booting the ISO
+        - Using the live session (Try islaOS)
+        - In the graphical installer
+        - In the terminal installer (islaos-install)
+        - First boot after installing
+        - Updating or rebuilding an installed system
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: How bad is it?
+      options:
+        - I lost data, or another system on the disk no longer boots
+        - I cannot boot or install islaOS
+        - It works, but only with a workaround
+        - Minor
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: The steps, the last thing on the screen and the exact error. A photo of the screen is fine.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ISO version
+      description: The file name you downloaded, or the commit you built it from.
+      placeholder: islaos-0.9.0-x86_64.iso
+    validations:
+      required: true
+  - type: dropdown
+    id: checksum
+    attributes:
+      label: Does the ISO match SHA256SUMS?
+      description: Run `sha256sum -c SHA256SUMS` beside the ISO. A damaged download causes many boot errors.
+      options:
+        - "Yes"
+        - "No"
+        - Not checked
+        - I built the ISO myself
+    validations:
+      required: true
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: Firmware
+      options:
+        - UEFI
+        - UEFI with Secure Boot on (not supported yet)
+        - Legacy BIOS
+        - I do not know
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Machine
+      placeholder: |
+        Computer model, or the virtual machine program:
+        CPU:
+        GPU:
+        How the ISO was written (dd, Ventoy, Rufus):
+    validations:
+      required: true
+  - type: textarea
+    id: disk
+    attributes:
+      label: Disk choices
+      description: "If it fails while or after installing: erase, alongside or manual, encryption, and other systems on the disk."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The installer's output, or `journalctl -b -p warning`. Remove passwords and anything private.
+      render: shell

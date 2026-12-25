@@ -1,8 +1,44 @@
-name: Bug Report
-description: Report a bug or unexpected behavior in Isla or islaOS
+name: Bug report
+description: Something crashes, freezes or does not do what it should
 title: "bug: "
 labels: ["bug", "needs-triage"]
+type: Bug
 body:
+  - type: dropdown
+    id: impact
+    attributes:
+      label: How bad is it?
+      options:
+        - I lost data, or cannot use the session (crash, freeze, locked out)
+        - A feature does not work at all
+        - It works, but only with a workaround
+        - Minor
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - The pill, a glance or a notification
+        - Launcher, panel or Control center
+        - Settings
+        - Lock screen or login screen
+        - Wallpaper
+        - Capture
+        - Files or Viewer
+        - Calendar or Mail
+        - Spotify
+        - YouTube Music
+        - WhatsApp
+        - Slack
+        - Discord
+        - Telegram
+        - A plugin
+        - The whole island
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: description
     attributes:

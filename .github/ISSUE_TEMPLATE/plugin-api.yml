@@ -2,6 +2,7 @@ name: Plugin or API request
 description: Ask for a way to extend Isla (a plugin, a hook or an IPC call)
 title: "feat(plugins): "
 labels: ["area: plugins", "enhancement", "needs-triage"]
+type: Feature
 body:
   - type: textarea
     id: goal

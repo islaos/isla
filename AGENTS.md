@@ -72,8 +72,9 @@ each. The pre-commit hook runs nixfmt and `quality --fast` (everything but
 qmllint and clippy). The checker in `scripts/quality` is shared with other
 repos; only `.quality.toml` differs.
 
-- Files: at most 100 code lines (tokei) and 10 loose files per directory
-  (icon directories exempt, see `.quality.toml`).
+- Files: at most 100 code lines (tokei) and 10 files directly in a folder
+  (the repository root excepted); group more into subfolders named after what
+  they hold.
 - Functions: at most 30 code lines and complexity 15 (lizard for Rust, JS,
   JSX, Python; QML `function` bodies and `onFoo: { ... }` handlers, and
   shell functions too), at most 6 parameters and nesting depth 6.

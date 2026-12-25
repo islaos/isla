@@ -8,6 +8,8 @@ The Isla GTK icon theme and the scripts that generate it.
 - `mono`: white glyphs with no tile
 - `color`: full color marks on a light tile
 
+In every style and size, and in `glyphs/`, the SVGs are grouped by kind of app: `chat` (messaging and mail), `dev` (editors, terminal, notes), `media` (music and games), `web` (browsers and web apps) and `system` (devices, VPN, files and Isla itself). An app's folder is `kind` in `apps.py`; the built theme is flat.
+
 The SVG files are committed and the Nix build only copies them. After a change run `python3 icons/generate.py` and never edit an SVG by hand. Other names of an app are aliases in `default.nix`, which builds the theme in the style of `modules.isla.iconStyle`.
 
 <!-- pages:start -->

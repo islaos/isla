@@ -59,7 +59,8 @@ lists `qtwebengine`.
 installs it) runs `nix fmt` and `quality --fast`. New code meets the size
 limits below; older files over them are listed in `quality-baseline.json`.
 
-- Files: at most 100 code lines, and 10 loose files per directory.
+- Files: at most 100 code lines, and 10 files directly in a folder (the repository
+  root excepted).
 - Functions: at most 30 code lines and complexity 15.
 - Names: `PascalCase.qml`, `snake_case` for Rust and Python, `kebab-case`
   for everything else.

@@ -1,4 +1,5 @@
 # Isla icon glyphs: the 24-unit layers (Simple Icons paths, a potrace trace, drawn marks) generate.py composes.
+import glob
 import math
 import os
 
@@ -9,7 +10,8 @@ SI = os.path.join(HERE, "glyphs")
 
 
 def si(name):
-    s = open(os.path.join(SI, name + ".svg")).read()
+    [path] = glob.glob(os.path.join(SI, "*", name + ".svg"))
+    s = open(path).read()
     d = s.split(' d="', 1)[1].split('"', 1)[0]
     return P.parse(d)
 

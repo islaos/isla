@@ -34,13 +34,13 @@ Guides by subject: how to work on Isla, how it is built, and the decisions behin
 
 ## Website
 
-- [The site](../site/README.md): [sources](site/sources.md), [build](site/build.md),
-  [deploy](site/deploy.md), [languages](site/languages.md),
-  [features](site/features.md), [claims](site/claims.md),
-  [components](site/components.md), [motion](site/motion.md),
-  [Try it](site/try-it.md), [device budget](site/device-budget.md),
-  [analytics](site/analytics.md), [privacy](site/privacy.md) and the
-  [waitlist](site/waitlist.md).
+- [The site](../site/README.md): [sources](site/build/sources.md), [build](site/build/build.md),
+  [deploy](site/build/deploy.md), [languages](site/content/languages.md),
+  [features](site/content/features.md), [claims](site/content/claims.md),
+  [components](site/design/components.md), [motion](site/design/motion.md),
+  [Try it](site/content/try-it.md), [device budget](site/design/device-budget.md),
+  [analytics](site/visitor-data/analytics.md), [privacy](site/visitor-data/privacy.md) and the
+  [waitlist](site/visitor-data/waitlist.md).
 
 ## Installing and using
 

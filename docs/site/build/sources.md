@@ -6,7 +6,7 @@ The site at https://islaos.org for islaOS: NixOS, Hyprland and Isla, the
 Quickshell desktop, as one system. The project is below 1.0; its images
 are on GitHub Releases. The repo is MIT and will be public; the pages already link to
 GitHub: the repo, the releases and the sponsor page. The site has five pages (the landing page,
-`/apps/`, `/releases/`, `/docs/` and `/privacy/`), each in 11 languages (see [Languages](languages.md)). Static
+`/apps/`, `/releases/`, `/docs/` and `/privacy/`), each in 11 languages (see [Languages](../content/languages.md)). Static
 files: the repo keeps them split into small sources, and `build.sh`
 bundles and renders them into `dist/` for deploy. The "Try it" frame embeds
 our own design site. The privacy policy links to the policies of the
@@ -30,10 +30,10 @@ All paths below are relative to `site/`.
   renders it. `status` is `soon` (no download button) or `published` (links
   `releases/tag/v<version>` on GitHub).
 - `index.html`, `docs.html`, `privacy.html`: page templates. Text is
-  `{{key}}` and shared pieces are `{{>partial}}` (see [Languages](languages.md)). `index.html`
+  `{{key}}` and shared pieces are `{{>partial}}` (see [Languages](../content/languages.md)). `index.html`
   is the landing ("Respiro"): a painted horizon behind the hero, the live
-  pill fixed at the top edge, the tagline, the features (see [Features](features.md)), a
-  live demo desktop ("Try it", see [Try it](try-it.md)), what islaOS is made of, how
+  pill fixed at the top edge, the tagline, the features (see [Features](../content/features.md)), a
+  live demo desktop ("Try it", see [Try it](../content/try-it.md)), what islaOS is made of, how
   the apps run (`partials/apps.html`), the patched engine and its numbers
   (`partials/engine.html`), configuration (`partials/configure.html`),
   the install paths, and the outro. The pill follows the section
@@ -42,7 +42,7 @@ All paths below are relative to `site/`.
 - `partials/`: head (meta, hreflang), sprite, header, language picker, footer,
   and the features section's chapters (`features/`, subfolders included:
   a partial's name is its path, like `{{>features/pill}}`).
-- `i18n/`: the strings, one folder per language (see [Languages](languages.md)).
+- `i18n/`: the strings, one folder per language (see [Languages](../content/languages.md)).
 - `assets/css/respiro.css`: the one stylesheet entry, `@import`s of its
   partials in `assets/css/respiro/` in cascade order (`tokens.css` holds
   the font, the brand colors and the light and dark themes).
@@ -53,7 +53,7 @@ All paths below are relative to `site/`.
   which loads the features' demos,
   `sections/plot.js`, `sections/apps.js` (the engine switch),
   `sections/lanes.js` (the frame rate lanes) and `sections/configure.js`
-  (the option lines)), `try.js` (the demo frame, see [Try it](try-it.md))
+  (the option lines)), `try.js` (the demo frame, see [Try it](../content/try-it.md))
   and `docs/toc.js` for the docs page; `core/` holds the scripts every page
   loads: i18n, the motion budget, code blocks, language, header, segmented
   control, tabs and scroll reveal. `pages/` is shared by docs, apps and
@@ -75,7 +75,7 @@ All paths below are relative to `site/`.
   canvases, so they line up exactly; both sit in the markup with
   `.on-light` / `.on-dark` and CSS shows the one for the theme.
 - `assets/img/respiro/try-light-1200.webp`, `try-dark-1200.webp`: posters of the demo desktop (screenshots of the Storybook story at 1200x720, taken a couple of seconds after load, before the first message). Retake them when the story's look changes.
-- `privacy.html`: the privacy policy at `/privacy` (see [Privacy](privacy.md)), styled
+- `privacy.html`: the privacy policy at `/privacy` (see [Privacy](../visitor-data/privacy.md)), styled
   by `assets/css/respiro/privacy.css`, linked from the footer.
 - `assets/img/icons/`: tiles from the Isla icon theme (the pill's message
   state uses `slack.svg`).
@@ -93,8 +93,8 @@ All paths below are relative to `site/`.
 - `build.sh`: bundles the page into `dist/` (see [Build](build.md)); `registry.sh`
   writes the feature registry `llms.txt` is built from.
 - `package.json`, `package-lock.json`: framebudget, the page's one npm
-  dependency, inlined and bundled by the build (see [Device budget](device-budget.md)).
-- `assets/js/budget/`: the device budget and analytics (see [Device budget](device-budget.md)).
+  dependency, inlined and bundled by the build (see [Device budget](../design/device-budget.md)).
+- `assets/js/budget/`: the device budget and analytics (see [Device budget](../design/device-budget.md)).
 - `lib/`: the build's parts: `bundle.sh` (bundling), `render.js` (renders
   the templates into pages, the sitemap and robots.txt), `strings.js` (loads
   and validates the locale files).

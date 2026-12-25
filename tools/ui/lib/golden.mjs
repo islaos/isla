@@ -1,10 +1,27 @@
 // Golden images: compare a fresh shot against the stored one, write a diff image, or update the golden.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { decode, encode } from "./png.mjs";
 import { compare } from "./diff.mjs";
 
 export const TOLERANCE = 12;
+
+const GOLDENS = fileURLToPath(new URL("../goldens/", import.meta.url));
+const APPS = ["calendar", "files", "mail", "settings"];
+const PT_BR = { card: "cards", control: "control", filled: "filled", settings: "settings" };
+
+/**
+ * The golden PNG of a shell state or a story (`set`: "shell" or "storybook"). A story sits
+ * under its title's first word; a shell state under apps/ or island/, a pt-BR one under
+ * pt-br/ and its group.
+ */
+export function goldenFile(set, name) {
+  let folder = name.split("-")[0];
+  if (set === "shell") folder = APPS.includes(name) ? "apps" : "island";
+  if (set === "shell" && name.startsWith("pt-br-")) folder = `pt-br/${PT_BR[name.split("-")[2]] ?? "island"}`;
+  return join(GOLDENS, set, folder, `${name}.png`);
+}
 
 const load = (file) => decode(readFileSync(file));
 

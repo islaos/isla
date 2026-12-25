@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { Browser } from "./lib/browser.mjs";
 import { serve } from "./lib/server.mjs";
 import { parseArgs, run } from "./lib/run.mjs";
-import { checkGolden } from "./lib/golden.mjs";
+import { checkGolden, goldenFile } from "./lib/golden.mjs";
 import { annotate } from "./lib/report.mjs";
 import { SNAPSHOTS } from "./snapshots.mjs";
 import { VIEWPORT } from "./states.mjs";
@@ -43,7 +43,7 @@ async function snapshot(br, base, id, o) {
   const shot = join(o.out, `${id}.png`);
   await br.openStory(base, id);
   if (!br.screenshot(shot)) return ["screenshot failed"];
-  const golden = join(HERE, "goldens", "storybook", `${id}.png`);
+  const golden = goldenFile("storybook", id);
   const g = checkGolden({ name: id, shot, golden, diffDir: o.out, maxPercent: MAX_PERCENT, update: o.update });
   return g.ok ? [] : [g.note];
 }

@@ -30,6 +30,10 @@ Not covered: the Alt+Tab switcher (the sandbox has no windows), the web apps
 
 ## Goldens
 
+A story's golden is in `goldens/storybook/<first word of its title>/`; a shell state's is in
+`goldens/shell/apps/` or `goldens/shell/island/`, a pt-BR one in `goldens/shell/pt-br/<group>/`.
+`goldenFile` in `lib/golden.mjs` holds the rule.
+
 After a change that moves the UI on purpose, regenerate the goldens with
 `nix run .#ui-check -- --update` and `nix run .#ci-storybook-check -- --update`,
 then review the PNG diff in git.

@@ -38,34 +38,9 @@ loose_files = 10
 
 # Every exemption carries a one-line reason. `rules` defaults to every rule.
 [[exempt]]
-path = "docs"
+path = "."
 rules = ["loose-files"]
-reason = "one page per subject at a stable path: the code, the other docs and the site link to them"
-
-[[exempt]]
-path = "icons/glyphs"
-rules = ["loose-files"]
-reason = "icon assets: one SVG glyph per app"
-
-[[exempt]]
-path = "icons/*/scalable"
-rules = ["loose-files"]
-reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
-
-[[exempt]]
-path = "icons/*/small"
-rules = ["loose-files"]
-reason = "icon theme assets: one SVG per app, laid out as the icon theme spec wants"
-
-[[exempt]]
-path = "shell/apps/spotify/dev/mock/covers"
-rules = ["loose-files"]
-reason = "mock assets: one generated PNG per cover and size, rendered by dev/mock/render-covers.js"
-
-[[exempt]]
-path = "screenshots"
-rules = ["loose-files"]
-reason = "reference screenshots of the island: image assets, not sources"
+reason = "the root holds the files tools look for there"
 
 [[exempt]]
 path = "shell/lock.qml"
@@ -203,11 +178,6 @@ reason = "Storybook draws on the --isla-* theme variables, never colour literals
 path = "storybook/src/theme"
 rules = ["story-hardcoded-color"]
 reason = "the theme provider defines the --isla-* variables"
-
-[[exempt]]
-path = "tools/ui/goldens"
-rules = ["loose-files"]
-reason = "golden screenshots: one PNG per state or story"
 
 [[exempt]]
 path = "modules/islaos/calamares/branding/islaos"

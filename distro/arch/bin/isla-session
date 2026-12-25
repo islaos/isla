@@ -2,18 +2,18 @@
 # isla-session: starts or stops Isla's session target from Hyprland, after handing the session's environment to the user manager and D-Bus.
 set -euo pipefail
 case "${1:-start}" in
-  start)
-    vars=(WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DISPLAY
-      HYPRLAND_INSTANCE_SIGNATURE XCURSOR_THEME XCURSOR_SIZE)
-    set_vars=()
-    for v in "${vars[@]}"; do [ -n "${!v:-}" ] && set_vars+=("$v"); done
-    systemctl --user import-environment "${set_vars[@]}"
-    dbus-update-activation-environment "${set_vars[@]}" 2>/dev/null || true
-    exec systemctl --user start isla-session.target
-    ;;
-  stop) exec systemctl --user stop isla-session.target ;;
-  *)
-    echo "usage: isla-session start|stop" >&2
-    exit 2
-    ;;
+start)
+  vars=(WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP DISPLAY
+    HYPRLAND_INSTANCE_SIGNATURE XCURSOR_THEME XCURSOR_SIZE)
+  set_vars=()
+  for v in "${vars[@]}"; do [ -n "${!v:-}" ] && set_vars+=("$v"); done
+  systemctl --user import-environment "${set_vars[@]}"
+  dbus-update-activation-environment "${set_vars[@]}" 2>/dev/null || true
+  exec systemctl --user start isla-session.target
+  ;;
+stop) exec systemctl --user stop isla-session.target ;;
+*)
+  echo "usage: isla-session start|stop" >&2
+  exit 2
+  ;;
 esac

@@ -120,7 +120,7 @@
   },
   "file-size": {
     "icons/apps.py": 174,
-    "modules/hyprland.lua": 198,
+    "modules/hyprland.lua": 196,
     "modules/islaos/system.nix": 108,
     "packages/isla-calendar/src/fake/reads.rs": 102,
     "packages/isla-calendar/src/fake/series.rs": 106,
@@ -679,8 +679,7 @@
     "tools/gestures/lib/steps.sh": 110,
     "tools/guide/lib/expect.py": 107,
     "tools/guide/rows.py": 103,
-    "tools/polkit/real-polkitd-check.sh": 103,
-    "tools/vpn/fake-nordvpn.sh": 104
+    "tools/polkit/real-polkitd-check.sh": 103
   },
   "folder-readme": {},
   "function-size": {
@@ -1262,6 +1261,7 @@
   "ruff-format": {},
   "rustfmt": {},
   "shellcheck": {},
+  "shfmt": {},
   "statix": {},
   "story-hardcoded-color": {
     "storybook/src/clock/Timeline.jsx": 5,
@@ -1283,5 +1283,6 @@
     "storybook/src/settings/app/SettingsApp.jsx": 1,
     "storybook/src/settings/app/Sidebar.jsx": 1
   },
+  "stylua": {},
   "subdirs": {}
 }

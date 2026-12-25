@@ -1,13 +1,26 @@
 # islaos-install DISK [--user NAME] [--host NAME]: wipe DISK (GPT and ext4 root, with a 512 MiB ESP on UEFI or a 1 MiB BIOS boot partition on legacy BIOS), ask the password, time zone, language and keyboard, write /etc/nixos/flake.nix and run nixos-install. Run it as root.
 # shellcheck shell=bash
+die() {
+  echo "$2" >&2
+  exit "$1"
+}
+
 disk=${1:-}
 user=isla host=islaos
 [ "$#" -gt 0 ] && shift
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --user) user=${2:?--user needs a name}; shift 2 ;;
-    --host) host=${2:?--host needs a name}; shift 2 ;;
-    *) echo "unknown option $1" >&2; exit 2 ;;
+  --user)
+    user=${2:?--user needs a name}
+    shift 2
+    ;;
+  --host)
+    host=${2:?--host needs a name}
+    shift 2
+    ;;
+  *)
+    die 2 "unknown option $1"
+    ;;
   esac
 done
 
@@ -16,41 +29,40 @@ if [ -z "$disk" ] || [ ! -b "$disk" ]; then
   lsblk -d -o NAME,SIZE,MODEL,TRAN
   exit 2
 fi
-[ "$(id -u)" -eq 0 ] || { echo "run it as root: sudo islaos-install $disk" >&2; exit 1; }
-[[ $user =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "bad user name: $user" >&2; exit 2; }
+[ "$(id -u)" -eq 0 ] || die 1 "run it as root: sudo islaos-install $disk"
+[[ $user =~ ^[a-z][a-z0-9_-]*$ ]] || die 2 "bad user name: $user"
 
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS "$disk"
 echo
 echo "This ERASES $disk and installs islaOS for user '$user' on host '$host'."
 read -r -p "Type the disk path again to continue: " again
-[ "$again" = "$disk" ] || { echo "not confirmed, nothing changed" >&2; exit 1; }
-read -r -s -p "Password for $user: " pass; echo
-read -r -s -p "Again: " pass2; echo
-[ -n "$pass" ] && [ "$pass" = "$pass2" ] || { echo "passwords differ or are empty" >&2; exit 1; }
+[ "$again" = "$disk" ] || die 1 "not confirmed, nothing changed"
+read -r -s -p "Password for $user: " pass
+echo
+read -r -s -p "Again: " pass2
+echo
+[ -n "$pass" ] && [ "$pass" = "$pass2" ] || die 1 "passwords differ or are empty"
 hash=$(mkpasswd -m sha-512 "$pass")
 
 # Time zone, language and keyboard, each with a default on Enter.
 read -r -p "Time zone (e.g. America/Sao_Paulo) [UTC]: " tz
 tz=${tz:-UTC}
-[[ $tz != *..* ]] && [ -f "/etc/zoneinfo/$tz" ] || { echo "unknown time zone: $tz" >&2; exit 2; }
+[[ $tz != *..* ]] && [ -f "/etc/zoneinfo/$tz" ] || die 2 "unknown time zone: $tz"
 read -r -p "Language (e.g. pt_BR.UTF-8) [en_US.UTF-8]: " locale
 locale=${locale:-en_US.UTF-8}
-[[ $locale =~ ^[a-z]{2,3}_[A-Z]{2}\.UTF-8$ ]] || { echo "bad locale: $locale" >&2; exit 2; }
+[[ $locale =~ ^[a-z]{2,3}_[A-Z]{2}\.UTF-8$ ]] || die 2 "bad locale: $locale"
 read -r -p "Keyboard layout (e.g. br, us) [us]: " layout
 layout=${layout:-us}
-[[ $layout =~ ^[a-z]{2,8}$ ]] || { echo "bad keyboard layout: $layout" >&2; exit 2; }
+[[ $layout =~ ^[a-z]{2,8}$ ]] || die 2 "bad keyboard layout: $layout"
 
 # nvme0n1p1 and sda1 name their partitions differently.
-part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac; }
+part() { case "$disk" in *[0-9]) echo "${disk}p$1" ;; *) echo "${disk}$1" ;; esac }
 
 # GRUB's disk under BIOS: the by-id name stays put when disks are reordered.
 stable_disk() {
   local id
   for id in /dev/disk/by-id/*; do
-    if [ "$(readlink -f "$id")" = "$(readlink -f "$1")" ]; then
-      echo "$id"
-      return
-    fi
+    if [ "$(readlink -f "$id")" = "$(readlink -f "$1")" ]; then echo "$id" && return; fi
   done
   echo "$1"
 }
@@ -70,10 +82,7 @@ udevadm settle
 mkfs.ext4 -F -L islaos "$(part 2)"
 udevadm settle
 mount "$(part 2)" /mnt
-if [ -z "$bios" ]; then
-  mkdir -p /mnt/boot
-  mount "$(part 1)" /mnt/boot
-fi
+[ -n "$bios" ] || mount --mkdir "$(part 1)" /mnt/boot
 
 # The installed system's flake: the template plus this machine's choices. It
 # points at the flake on this image, copied to the new disk so the system

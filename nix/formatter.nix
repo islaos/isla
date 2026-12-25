@@ -4,6 +4,8 @@ pkgs.nixfmt-tree.override {
   runtimeInputs = [
     pkgs.clang-tools
     pkgs.ruff
+    pkgs.shfmt
+    pkgs.stylua
   ];
   settings.formatter = {
     clang-format = {
@@ -35,6 +37,18 @@ pkgs.nixfmt-tree.override {
       ];
       includes = [ "*.py" ];
       priority = 2;
+    };
+    shfmt = {
+      command = "shfmt";
+      options = [
+        "--write"
+        "--indent=2"
+      ];
+      includes = [ "*.sh" ];
+    };
+    stylua = {
+      command = "stylua";
+      includes = [ "*.lua" ];
     };
   };
 }

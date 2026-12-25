@@ -19,49 +19,49 @@ printf '%q ' "$@" >>"$dir/calls.log"
 printf '\n' >>"$dir/calls.log"
 
 if [ -e "$dir/off" ]; then
-    echo "secret-tool: The name org.freedesktop.secrets was not provided by any .service files" >&2
-    exit 1
+  echo "secret-tool: The name org.freedesktop.secrets was not provided by any .service files" >&2
+  exit 1
 fi
 
 die() {
-    echo "fake-secret-tool: $*" >&2
-    exit 2
+  echo "fake-secret-tool: $*" >&2
+  exit 2
 }
 
 cmd="${1:-}"
 if [ $# -gt 0 ]; then
-    shift
+  shift
 fi
 if [ "$cmd" = store ]; then
-    if [ "${1:-}" != --label ] || [ $# -lt 2 ]; then
-        die "store needs --label LABEL"
-    fi
-    shift 2
+  if [ "${1:-}" != --label ] || [ $# -lt 2 ]; then
+    die "store needs --label LABEL"
+  fi
+  shift 2
 fi
 if [ $# -ne 2 ] || [ "$1" != service ]; then
-    die "expected: service NAME"
+  die "expected: service NAME"
 fi
 if [[ ! $2 =~ ^[A-Za-z0-9._-]+$ ]]; then
-    die "bad service name"
+  die "bad service name"
 fi
 file="$dir/$2"
 
 case "$cmd" in
 store)
-    cat >"$file.tmp"
-    chmod 600 "$file.tmp"
-    mv "$file.tmp" "$file"
-    ;;
+  cat >"$file.tmp"
+  chmod 600 "$file.tmp"
+  mv "$file.tmp" "$file"
+  ;;
 lookup)
-    if [ ! -s "$file" ]; then
-        exit 1
-    fi
-    cat "$file"
-    ;;
+  if [ ! -s "$file" ]; then
+    exit 1
+  fi
+  cat "$file"
+  ;;
 clear)
-    rm -f "$file"
-    ;;
+  rm -f "$file"
+  ;;
 *)
-    die "unknown command: $cmd (store, lookup, clear)"
-    ;;
+  die "unknown command: $cmd (store, lookup, clear)"
+  ;;
 esac

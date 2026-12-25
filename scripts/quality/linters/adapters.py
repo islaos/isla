@@ -8,7 +8,7 @@ from pathlib import Path
 
 from core.repo import Repo
 from linters import qml_imports
-from linters.formatters import clang_format, ruff_format, rustfmt
+from linters.formatters import clang_format, ruff_format, rustfmt, shfmt, stylua
 from linters.tools import LinterError, args, crates, files_for, json_stream, relative, run_tool
 
 
@@ -105,6 +105,8 @@ LINTERS = {
     "rustfmt": rustfmt,
     "ruff": ruff,
     "ruff-format": ruff_format,
+    "shfmt": shfmt,
+    "stylua": stylua,
     "clang-format": clang_format,
 }
 

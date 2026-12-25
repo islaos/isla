@@ -14,7 +14,7 @@ IPC_VERBS=" reset poll scenario auth latency reduced lyricStrip lyrics open open
 # The mock's static frames stop its clock; the default position when a scene sets none.
 DEFAULT_PROGRESS_MS=65900
 # Where `park` leaves the pointer: on the desktop, away from the island, per monitor.
-declare -A PARK=([DP-2]="200 1300" [DP-4]="2760 1000")
+declare -A PARK=([DP - 2]="200 1300" [DP - 4]="2760 1000")
 
 die() {
   echo "error: $*" >&2

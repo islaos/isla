@@ -73,5 +73,5 @@ ns_prefix() {
   check+="{ echo '$prog: not in the sandbox namespace' >&2; exit 125; }; exec \"\$@\""
   # shellcheck disable=SC2034 # the callers run it
   ns_enter=("$(resolve nsenter)" --target "$pid" --user --mount --pid --ipc --preserve-credentials --wd="$PWD"
-    "$(resolve setpriv)" --no-new-privs "$(resolve env)" -i "${vars[@]}" "$@" "$(resolve bash)" -c "$check" "$ns")
+  "$(resolve setpriv)" --no-new-privs "$(resolve env)" -i "${vars[@]}" "$@" "$(resolve bash)" -c "$check" "$ns")
 }

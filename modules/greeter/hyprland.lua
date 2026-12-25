@@ -3,7 +3,12 @@ do
   hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
   hl.config({
-    input = { kb_layout = os.getenv("ISLA_GREETER_KB") or "us", kb_variant = os.getenv("ISLA_GREETER_KB_VARIANT") or "", follow_mouse = 2, touchpad = { natural_scroll = true } },
+    input = {
+      kb_layout = os.getenv("ISLA_GREETER_KB") or "us",
+      kb_variant = os.getenv("ISLA_GREETER_KB_VARIANT") or "",
+      follow_mouse = 2,
+      touchpad = { natural_scroll = true },
+    },
     cursor = { no_warps = true },
     animations = { enabled = false },
     misc = {

@@ -20,6 +20,18 @@ def ruff_format(repo: Repo) -> Counter:
     return Counter(relative(repo, line.split(":", 1)[0]) for line in out.splitlines() if ": unformatted" in line)
 
 
+def shfmt(repo: Repo) -> Counter:
+    files = files_for(repo, "shfmt", "shell")
+    out = run_tool(repo, ["shfmt", "--list", "--indent", "2", *files]) if files else ""
+    return Counter(relative(repo, line) for line in out.splitlines())
+
+
+def stylua(repo: Repo) -> Counter:
+    files = files_for(repo, "stylua", "lua")
+    out = run_tool(repo, ["stylua", "--check", "--output-format", "summary", *files]) if files else ""
+    return Counter(relative(repo, line) for line in out.splitlines() if line.endswith(".lua"))
+
+
 def clang_format(repo: Repo) -> Counter:
     """The C++ and shader files that .clang-format would change."""
     files = [path for lang in ("cpp", "glsl") for path in files_for(repo, "clang-format", lang)]

@@ -7,7 +7,10 @@ arch=$src/distro/arch
 mods=$src/modules
 
 # A script of modules/ as an executable: its header comment alone has no shebang.
-script() { { printf '#!/usr/bin/env bash\nset -euo pipefail\n'; cat "$1"; } >"$2" && chmod 755 "$2"; }
+script() { {
+  printf '#!/usr/bin/env bash\nset -euo pipefail\n'
+  cat "$1"
+} >"$2" && chmod 755 "$2"; }
 
 install -d "$pkg/usr/bin" "$pkg/usr/lib/isla" "$pkg/usr/share/isla"
 install -m755 "$arch"/bin/* "$pkg/usr/bin/"

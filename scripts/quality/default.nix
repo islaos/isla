@@ -26,6 +26,8 @@ let
     ];
     ruff = [ pkgs.ruff ];
     ruff-format = [ pkgs.ruff ];
+    shfmt = [ pkgs.shfmt ];
+    stylua = [ pkgs.stylua ];
     clang-format = [ pkgs.clang-tools ];
   };
 in

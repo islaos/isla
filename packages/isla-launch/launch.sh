@@ -50,7 +50,10 @@ focus() {
   hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })" >/dev/null
 }
 
-[ "$#" -gt 0 ] || { echo "usage: isla-launch COMMAND [ARG...]" >&2; exit 2; }
+[ "$#" -gt 0 ] || {
+  echo "usage: isla-launch COMMAND [ARG...]" >&2
+  exit 2
+}
 
 IFS=$'\t' read -r id wm <<<"$(entry_of "$*")" || true
 if [ -n "$id" ]; then

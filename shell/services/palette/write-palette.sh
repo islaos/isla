@@ -19,7 +19,10 @@ config=${XDG_CONFIG_HOME:-$HOME/.config}
 # compares, so no cmp is needed on PATH.
 while [ $# -ge 2 ]; do
   path=$config/$1
-  if [ ! -f "$path" ] || [ "$(cat "$path"; printf x)" != "$2"x ]; then
+  if [ ! -f "$path" ] || [ "$(
+    cat "$path"
+    printf x
+  )" != "$2"x ]; then
     mkdir -p "$(dirname "$path")"
     printf '%s' "$2" >"$path.isla-tmp" && mv -f "$path.isla-tmp" "$path"
   fi

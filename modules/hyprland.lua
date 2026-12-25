@@ -174,9 +174,7 @@ do
   -- which an ANSI keyboard lacks. Like Super+grave it emits a custom event
   -- the island reads off Hyprland's socket; `qs -c isla ipc call isla-guide
   -- toggle` does the same from a script. Free on the host.
-  binds(
-    bind("features", { "SUPER + code:61", "SUPER + code:97" }, event("isla-guide toggle"))
-  )
+  binds(bind("features", { "SUPER + code:61", "SUPER + code:97" }, event("isla-guide toggle")))
 
   -- Isla Files, the island's file manager.
   binds(bind("files", { "SUPER + E" }, call("isla toggleFiles")))

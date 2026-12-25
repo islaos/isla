@@ -8,7 +8,10 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp "$catalogs"/isla_*.ts "$work"
 chmod u+w "$work"/*
-bash tools/i18n/lupdate.sh "$work" >"$work/log" 2>&1 || { cat "$work/log"; exit 1; }
+bash tools/i18n/lupdate.sh "$work" >"$work/log" 2>&1 || {
+  cat "$work/log"
+  exit 1
+}
 rm "$work/log"
 if ! diff -ru "$catalogs" "$work"; then
   echo "The catalogs are behind the sources: run nix run .#i18n-update and commit them."

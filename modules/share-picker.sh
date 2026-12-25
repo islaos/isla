@@ -56,15 +56,15 @@ selection() {
   local answer out x y w h
   answer=$1
   case "$answer" in
-    screen:?* | window:?*)
-      printf '[SELECTION]%s/%s\n' "$flags" "$answer"
-      ;;
-    region)
-      read -r out x y w h < <(slurp -f '%o %X %Y %W %H' 2>/dev/null) || true
-      if [ -n "${h:-}" ]; then
-        printf '[SELECTION]%s/region:%s@%s,%s,%s,%s\n' "$flags" "$out" "$x" "$y" "$w" "$h"
-      fi
-      ;;
+  screen:?* | window:?*)
+    printf '[SELECTION]%s/%s\n' "$flags" "$answer"
+    ;;
+  region)
+    read -r out x y w h < <(slurp -f '%o %X %Y %W %H' 2>/dev/null) || true
+    if [ -n "${h:-}" ]; then
+      printf '[SELECTION]%s/region:%s@%s,%s,%s,%s\n' "$flags" "$out" "$x" "$y" "$w" "$h"
+    fi
+    ;;
   esac
 }
 

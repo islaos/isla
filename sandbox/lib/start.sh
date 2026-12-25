@@ -45,8 +45,8 @@ start_quickshell() {
     # (weather, LRCLIB). qmlprofiler joins it (tools/perf/binding-rate.sh).
     # shellcheck disable=SC2016 # expanded by the inner bash
     netns=("$(resolve unshare)" --user --map-current-user --keep-caps --net
-      "$(resolve bash)" -c '"$0" link set lo up && exec "$1" --inh-caps=-all --ambient-caps=-all -- "${@:2}"'
-      "$(resolve ip)" "$(resolve setpriv)")
+    "$(resolve bash)" -c '"$0" link set lo up && exec "$1" --inh-caps=-all --ambient-caps=-all -- "${@:2}"'
+    "$(resolve ip)" "$(resolve setpriv)")
   fi
   "$run" setsid "${netns[@]}" "$(cat "$sandbox/quickshell")" -p "$(cat "$sandbox/configdir")" "${debug[@]}" \
     >>"$sandbox/quickshell.log" 2>&1 </dev/null &

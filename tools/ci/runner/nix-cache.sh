@@ -18,7 +18,10 @@ else
 fi
 
 use() {
-  [ -f "$store/nix-cache-info" ] || { echo "nix cache: empty, building everything"; return; }
+  [ -f "$store/nix-cache-info" ] || {
+    echo "nix cache: empty, building everything"
+    return
+  }
   # The paths are unsigned: what vouches for them is who could write the cache.
   {
     echo "NIX_CONFIG<<NIX_CACHE_END"
@@ -32,7 +35,10 @@ use() {
 }
 
 save() {
-  [ "$mode" = rw ] || { echo "nix cache: read-only, nothing saved"; return; }
+  [ "$mode" = rw ] || {
+    echo "nix cache: read-only, nothing saved"
+    return
+  }
   # Paths already there are skipped. A full disk costs the update, not the job.
   python3 "$(dirname "$0")/nix_cache_copy.py" "$store" ||
     echo "::warning::the nix cache was not fully updated"
@@ -40,6 +46,9 @@ save() {
 }
 
 case "${1:-}" in
-  use | save) "$1" ;;
-  *) echo "usage: nix-cache.sh use|save" >&2; exit 2 ;;
+use | save) "$1" ;;
+*)
+  echo "usage: nix-cache.sh use|save" >&2
+  exit 2
+  ;;
 esac

@@ -1,0 +1,61 @@
+name: Visual bug
+description: Something looks wrong (layout, colors, text, an animation) but still works
+title: "bug(ui): "
+labels: ["bug", "visual", "needs-triage"]
+type: Bug
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it look wrong?
+      multiple: true
+      options:
+        - The pill, a glance or a notification
+        - Launcher, panel or Control center
+        - Settings
+        - Lock screen or login screen
+        - Wallpaper
+        - Files or Viewer
+        - Calendar or Mail
+        - Spotify
+        - YouTube Music
+        - WhatsApp
+        - Slack
+        - Discord
+        - Telegram
+        - A plugin
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot or recording
+      description: Drop the file here. For an animation, a recording. Hide names, messages and anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What is wrong, and how should it look?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to get there
+      description: The steps to see it, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: display
+    attributes:
+      label: Display and appearance
+      description: Whatever may change the look.
+      placeholder: |
+        Isla version or commit:
+        Resolution and monitor scale:
+        Interface and text size in Settings:
+        Theme:
+    validations:
+      required: true

@@ -29,7 +29,7 @@
   "hl.nix": "Jede App und jedes Kürzel lässt sich mit Nix festlegen.",
   "hl.original": "Die Option Original-Aussehen: einen eingekleideten Dienst so nutzen, wie sein Anbieter ihn zeichnet.",
   "hl.cache": "Ein fertig gebauter Cache, damit niemand Qt kompilieren muss.",
-  "lim.vm": "Nur in virtuellen Maschinen getestet.",
+  "lim.vm": "Täglich auf dem Rechner des Maintainers im Einsatz und in virtuellen Maschinen getestet. Andere Hardware kann sich anders verhalten.",
   "lim.secureboot": "Kein Secure Boot.",
   "lim.nvidia": "NVIDIA-Karten nutzen den offenen Mesa-Treiber.",
   "lim.english": "Einige Teile gibt es noch nur auf Englisch.",

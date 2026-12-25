@@ -29,7 +29,7 @@
   "hl.nix": "Configura cada app y cada atajo desde Nix.",
   "hl.original": "La opción de aspecto original: usa un servicio rediseñado tal como lo dibuja su creador.",
   "hl.cache": "Una caché ya compilada, para que nadie tenga que compilar Qt.",
-  "lim.vm": "Probada solo en máquinas virtuales.",
+  "lim.vm": "Se usa a diario en el equipo del mantenedor y se prueba en máquinas virtuales. Otros equipos pueden comportarse de forma distinta.",
   "lim.secureboot": "Sin Secure Boot.",
   "lim.nvidia": "Las tarjetas NVIDIA usan el controlador abierto Mesa.",
   "lim.english": "Algunas partes siguen solo en inglés.",

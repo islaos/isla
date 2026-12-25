@@ -3,10 +3,20 @@ import QtQuick
 import qs.services.state
 
 Rectangle {
-    anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+    anchors {
+        left: parent.left
+        right: parent.right
+        bottom: parent.bottom
+    }
     height: 40
     gradient: Gradient {
-        GradientStop { position: 0; color: Qt.alpha(Theme.scrim, 0) }
-        GradientStop { position: 1; color: Qt.alpha(Theme.scrim, 0.45) }
+        GradientStop {
+            position: 0
+            color: Qt.alpha(Theme.scrim, 0)
+        }
+        GradientStop {
+            position: 1
+            color: Qt.alpha(Theme.scrim, 0.45)
+        }
     }
 }

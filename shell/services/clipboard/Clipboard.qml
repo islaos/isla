@@ -99,7 +99,16 @@ ClipboardBase {
         const key = String(Date.now());
         cmd.run("umask 077; mkdir -p \"$2\" && cliphist decode \"$1\" > \"$2/$3\"", [item.id, pins.blobs, key], code => {
             if (code === 0)
-                pins.add({ key: key, kind: item.kind, title: item.title, ext: item.ext, swatch: item.swatch || "", preview: item.preview, at: item.at || Date.now(), pinnedAt: Date.now() });
+                pins.add({
+                    key: key,
+                    kind: item.kind,
+                    title: item.title,
+                    ext: item.ext,
+                    swatch: item.swatch || "",
+                    preview: item.preview,
+                    at: item.at || Date.now(),
+                    pinnedAt: Date.now()
+                });
         });
     }
 

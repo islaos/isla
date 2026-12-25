@@ -29,21 +29,60 @@ Item {
     }
 
     readonly property var tabs: [
-        { id: "home", label: "Home" },
-        { id: "playlists", label: "Playlists" },
-        { id: "albums", label: "Albums" },
-        { id: "artists", label: "Artists" },
-        { id: "liked", label: "Liked" },
-        { id: "recent", label: "Recent" },
-        { id: "queue", label: "Queue" }
+        {
+            id: "home",
+            label: "Home"
+        },
+        {
+            id: "playlists",
+            label: "Playlists"
+        },
+        {
+            id: "albums",
+            label: "Albums"
+        },
+        {
+            id: "artists",
+            label: "Artists"
+        },
+        {
+            id: "liked",
+            label: "Liked"
+        },
+        {
+            id: "recent",
+            label: "Recent"
+        },
+        {
+            id: "queue",
+            label: "Queue"
+        }
     ]
     readonly property var filters: [
-        { id: "all", label: "All" },
-        { id: "track", label: "Songs" },
-        { id: "artist", label: "Artists" },
-        { id: "album", label: "Albums" },
-        { id: "playlist", label: "Playlists" },
-        { id: "show", label: "Podcasts" }
+        {
+            id: "all",
+            label: "All"
+        },
+        {
+            id: "track",
+            label: "Songs"
+        },
+        {
+            id: "artist",
+            label: "Artists"
+        },
+        {
+            id: "album",
+            label: "Albums"
+        },
+        {
+            id: "playlist",
+            label: "Playlists"
+        },
+        {
+            id: "show",
+            label: "Podcasts"
+        }
     ]
 
     signal sectionPicked(string id)
@@ -117,7 +156,8 @@ Item {
         count: bar.queueCount
     }
 
-    onQueueCountChanged: if (countShown) countChip.bump()
+    onQueueCountChanged: if (countShown)
+        countChip.bump()
 
     Timer {
         id: countTimer

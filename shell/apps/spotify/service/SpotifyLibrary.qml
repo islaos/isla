@@ -65,13 +65,20 @@ Scope {
             return;
         api.request("GET", "/me", {}, (status, body) => {
             if (status === 200 && body)
-                library.me = { id: body.id, name: body.display_name || body.id };
+                library.me = {
+                    id: body.id,
+                    name: body.display_name || body.id
+                };
         });
     }
 
     // What the loaders in library/ work with.
     function env() {
-        return { api: library.api, me: library.me, contexts: library.contexts };
+        return {
+            api: library.api,
+            me: library.me,
+            contexts: library.contexts
+        };
     }
 
     function load(kind, arg, cb) {
@@ -92,13 +99,17 @@ Scope {
         }[kind];
         // Drill kinds also take a bare id (the dev IPC's `page <kind> <id>`).
         if (loader)
-            loader(env(), typeof arg === "string" ? { id: arg } : arg, cb);
+            loader(env(), typeof arg === "string" ? {
+                id: arg
+            } : arg, cb);
     }
 
     // The page of a paged kind at item `offset`: cb({ rows, error }), the
     // items only, without the header or hero.
     function loadAt(kind, arg, offset, cb) {
-        Lists.loadAt(env(), kind, typeof arg === "string" ? { id: arg } : arg, offset, cb);
+        Lists.loadAt(env(), kind, typeof arg === "string" ? {
+            id: arg
+        } : arg, offset, cb);
     }
 
     // Saves (on) or removes an album, playlist, artist or show; cb(ok).

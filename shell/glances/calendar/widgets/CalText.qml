@@ -14,7 +14,9 @@ Text {
     font.family: Theme.font
     font.pointSize: Theme.pt(size)
     font.weight: bold ? Font.Bold : Font.Normal
-    font.features: tnum ? { "tnum": 1 } : {}
+    font.features: tnum ? {
+        "tnum": 1
+    } : {}
     color: Theme.ink
     renderType: Theme.textRendering
 }

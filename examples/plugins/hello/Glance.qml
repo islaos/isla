@@ -54,12 +54,14 @@ PluginGlance {
     }
 
     function actions(entry) {
-        return [{
+        return [
+            {
                 label: "Greet the world",
                 glyph: glance.glyph,
                 run: () => glance.plugin.helper.request("greet", {
                         who: "world"
                     })
-            }];
+            }
+        ];
     }
 }

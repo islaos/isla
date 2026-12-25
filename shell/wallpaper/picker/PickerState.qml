@@ -118,5 +118,4 @@ Reveal {
         else
             Wallpaper.random(target);
     }
-
 }

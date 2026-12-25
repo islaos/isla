@@ -67,7 +67,10 @@ Singleton {
             key: "focusblock:" + serial,
             id: "focusblock",
             kind: "temp",
-            data: { name: app.name, until: until },
+            data: {
+                name: app.name,
+                until: until
+            },
             dwell: 5000,
             spoken: Fill.fill(qsTr("%1 is blocked until %2"), [app.name, until])
         }, {

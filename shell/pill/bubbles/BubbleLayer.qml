@@ -26,7 +26,12 @@ Item {
     readonly property real pillR: pillL + shape.bodyWidth
     readonly property real pillB: shape.bodyHeight
     readonly property real cx: pillL + shape.bodyWidth / 2
-    readonly property var pillRect: ({ l: pillL, r: pillR, t: 0, b: pillB })
+    readonly property var pillRect: ({
+            l: pillL,
+            r: pillR,
+            t: 0,
+            b: pillB
+        })
     // Bubbles tuck away while the island has a view open, an app, the
     // launcher, edit mode or the pairing card, and park beside the pill's
     // last resting width.
@@ -47,7 +52,12 @@ Item {
     readonly property string earSide: !parkedR || parkedL ? "r" : "l"
     readonly property var earBubble: earSide === "r" ? parkedR : parkedL
     readonly property bool earAtPill: earBubble === null
-    readonly property var earAnchor: earBubble ? ({ l: earBubble.drawX, r: earBubble.drawX + earBubble.bw.value, t: 0, b: 32 }) : pillRect
+    readonly property var earAnchor: earBubble ? ({
+            l: earBubble.drawX,
+            r: earBubble.drawX + earBubble.bw.value,
+            t: 0,
+            b: 32
+        }) : pillRect
     // Beside a pill this wide (Isla Viewer) a second ear would hang off the
     // monitor: only the newest arrival hangs, the others wait in
     // BubbleState.ears and come out as it goes back.
@@ -76,7 +86,12 @@ Item {
 
     function rectOf(key) {
         const b = bubbles[key];
-        return b ? { x: b.rect.x, y: b.rect.y, w: b.rect.w, h: b.rect.h } : null;
+        return b ? {
+            x: b.rect.x,
+            y: b.rect.y,
+            w: b.rect.w,
+            h: b.rect.h
+        } : null;
     }
 
     // Monitor-coordinate geometry for frame traces (tools/gestures).
@@ -85,11 +100,21 @@ Item {
         return Geometry.trace(bubbleItems, earItems, m ? (m.width / (m.scale || 1) - width) / 2 : 0);
     }
 
-    function syncBubbles() { flow.syncBubbles(); }
-    function syncEars() { flow.syncEars(); }
-    function removeBubble(it) { flow.removeBubble(it); }
-    function removeEar(it, swallow) { flow.removeEar(it, swallow); }
-    function clickEar(it) { flow.clickEar(it); }
+    function syncBubbles() {
+        flow.syncBubbles();
+    }
+    function syncEars() {
+        flow.syncEars();
+    }
+    function removeBubble(it) {
+        flow.removeBubble(it);
+    }
+    function removeEar(it, swallow) {
+        flow.removeEar(it, swallow);
+    }
+    function clickEar(it) {
+        flow.clickEar(it);
+    }
 
     onBubbleItemsChanged: updateHover()
     onEarItemsChanged: updateHover()
@@ -116,8 +141,16 @@ Item {
     }
 
     // The pill's shoulder facing a parked bubble or an ear at its edge.
-    Binding { target: layer.shape; property: "rightShoulder"; value: layer.near("r") ? 4 : 9 }
-    Binding { target: layer.shape; property: "leftShoulder"; value: layer.near("l") ? 4 : 9 }
+    Binding {
+        target: layer.shape
+        property: "rightShoulder"
+        value: layer.near("r") ? 4 : 9
+    }
+    Binding {
+        target: layer.shape
+        property: "leftShoulder"
+        value: layer.near("l") ? 4 : 9
+    }
 
     Item {
         id: pullZone
@@ -173,5 +206,4 @@ Item {
             host: layer
         }
     }
-
 }

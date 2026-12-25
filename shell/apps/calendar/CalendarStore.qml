@@ -55,57 +55,140 @@ Singleton {
     // devReset(): live state and notices start over.
     signal resetting
 
-    function start() { helper.wanted = true; }
+    function start() {
+        helper.wanted = true;
+    }
 
-    function eventsOn(date) { return db.derived.on(date); }
-    function eventsBetween(from, to) { return IslaState.appsEnabled.calendar ? db.derived.between(from, to) : []; }
-    function find(id) { return IslaState.appsEnabled.calendar ? events.find(e => e.id === id) ?? null : null; }
-    function byKey(key) { return db.derived.byKey[key] ?? null; }
-    function liveOp(op, args) { helper.request("live", Object.assign({ op: op }, args || {}), null); }
-    function conflicts(event) { return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : []; }
-    function freeAfter(date) { return Queries.freeAfter(eventsOn(date)); }
-    function search(query) { return Queries.search(events, query, Clock.ms()); }
-    function guests(accountId) { return db.guests(accountId); }
-    function account(id) { return accounts.find(a => a.id === id) ?? null; }
-    function calendar(id) { return calendars.find(c => c.id === id) ?? null; }
+    function eventsOn(date) {
+        return db.derived.on(date);
+    }
+    function eventsBetween(from, to) {
+        return IslaState.appsEnabled.calendar ? db.derived.between(from, to) : [];
+    }
+    function find(id) {
+        return IslaState.appsEnabled.calendar ? events.find(e => e.id === id) ?? null : null;
+    }
+    function byKey(key) {
+        return db.derived.byKey[key] ?? null;
+    }
+    function liveOp(op, args) {
+        helper.request("live", Object.assign({
+            op: op
+        }, args || {}), null);
+    }
+    function conflicts(event) {
+        return event ? Queries.conflicts(eventsBetween(event.start, event.end), event) : [];
+    }
+    function freeAfter(date) {
+        return Queries.freeAfter(eventsOn(date));
+    }
+    function search(query) {
+        return Queries.search(events, query, Clock.ms());
+    }
+    function guests(accountId) {
+        return db.guests(accountId);
+    }
+    function account(id) {
+        return accounts.find(a => a.id === id) ?? null;
+    }
+    function calendar(id) {
+        return calendars.find(c => c.id === id) ?? null;
+    }
     // New events go to the default account's primary calendar.
-    function defaultCalendar() { return Queries.defaultCalendar(connected, calendars); }
+    function defaultCalendar() {
+        return Queries.defaultCalendar(connected, calendars);
+    }
 
     // Makes sure [from, to) is synced; the snapshot that follows brings it.
-    function widen(from, to) { if (!Queries.covered(db.snapshots, +from, +to)) helper.request("window", { from: +from, to: +to }, null); }
+    function widen(from, to) {
+        if (!Queries.covered(db.snapshots, +from, +to))
+            helper.request("window", {
+                from: +from,
+                to: +to
+            }, null);
+    }
 
     // `text` (optional) replaces the toast; false skips it.
-    function rsvp(eventId, response, comment, accountId, cb, text) { writes.rsvp(eventId, response, comment, accountId, cb, text); }
-    function create(draft, cb) { writes.create(draft, cb); }
-    function update(eventId, draft, scope, cb) { writes.update(eventId, draft, scope, cb); }
-    function move(eventId, calendarId, cb) { writes.move(eventId, calendarId, cb); }
-    function remove(eventId, scope, notify, cb) { writes.remove(eventId, scope, notify, cb); }
-    function undo(token, cb) { writes.undo(token, cb); }
+    function rsvp(eventId, response, comment, accountId, cb, text) {
+        writes.rsvp(eventId, response, comment, accountId, cb, text);
+    }
+    function create(draft, cb) {
+        writes.create(draft, cb);
+    }
+    function update(eventId, draft, scope, cb) {
+        writes.update(eventId, draft, scope, cb);
+    }
+    function move(eventId, calendarId, cb) {
+        writes.move(eventId, calendarId, cb);
+    }
+    function remove(eventId, scope, notify, cb) {
+        writes.remove(eventId, scope, notify, cb);
+    }
+    function undo(token, cb) {
+        writes.undo(token, cb);
+    }
 
-    function join(eventId) { if (links.join(eventId)) joined(eventId); }
-    function copyLink(eventId) { links.copyLink(eventId); }
-    function openMaps(eventId) { links.openMaps(eventId); }
-    function openInBrowser(eventId) { links.openInBrowser(eventId); }
-    function refresh() { refresher.run(); }
+    function join(eventId) {
+        if (links.join(eventId))
+            joined(eventId);
+    }
+    function copyLink(eventId) {
+        links.copyLink(eventId);
+    }
+    function openMaps(eventId) {
+        links.openMaps(eventId);
+    }
+    function openInBrowser(eventId) {
+        links.openInBrowser(eventId);
+    }
+    function refresh() {
+        refresher.run();
+    }
 
-    function openPanel(accountId) { accountsCtl.openPanel(accountId); }
-    function scan(cb) { accountsCtl.scan(cb); }
-    function setConnected(accountId, on) { accountsCtl.setConnected(accountId, on); }
-    function setDefault(accountId) { accountsCtl.setDefault(accountId); }
-    function setHidden(accountId, hidden) { accountsCtl.setHidden(accountId, hidden); }
-    function setCalendarVisible(calendarId, visible) { accountsCtl.setCalendarVisible(calendarId, visible); }
-    function setCalendarColor(calendarId, color) { accountsCtl.setCalendarColor(calendarId, color); }
-    function setLabel(accountId, label, glyphName) { accountsCtl.setLabel(accountId, label, glyphName); }
-    function setIcs(accountId, url, cb) { accountsCtl.setIcs(accountId, url, cb); }
-    function clearIcs(accountId) { accountsCtl.clearIcs(accountId); }
+    function openPanel(accountId) {
+        accountsCtl.openPanel(accountId);
+    }
+    function scan(cb) {
+        accountsCtl.scan(cb);
+    }
+    function setConnected(accountId, on) {
+        accountsCtl.setConnected(accountId, on);
+    }
+    function setDefault(accountId) {
+        accountsCtl.setDefault(accountId);
+    }
+    function setHidden(accountId, hidden) {
+        accountsCtl.setHidden(accountId, hidden);
+    }
+    function setCalendarVisible(calendarId, visible) {
+        accountsCtl.setCalendarVisible(calendarId, visible);
+    }
+    function setCalendarColor(calendarId, color) {
+        accountsCtl.setCalendarColor(calendarId, color);
+    }
+    function setLabel(accountId, label, glyphName) {
+        accountsCtl.setLabel(accountId, label, glyphName);
+    }
+    function setIcs(accountId, url, cb) {
+        accountsCtl.setIcs(accountId, url, cb);
+    }
+    function clearIcs(accountId) {
+        accountsCtl.clearIcs(accountId);
+    }
 
     // Dev only (fake helper): a raw request, cb(ok, result | { error }); see store/CalendarDev.qml.
-    function devRequest(cmd, args, cb) { return dev.request(cmd, args, cb); }
-    function devReset(delayMs) { dev.restart(delayMs); }
+    function devRequest(cmd, args, cb) {
+        return dev.request(cmd, args, cb);
+    }
+    function devReset(delayMs) {
+        dev.restart(delayMs);
+    }
 
     onStatusChanged: dev.flush()
 
-    onPollSecondsChanged: helper.request("poll", { seconds: pollSeconds }, null)
+    onPollSecondsChanged: helper.request("poll", {
+        seconds: pollSeconds
+    }, null)
 
     CalendarHelper {
         id: helper
@@ -113,7 +196,10 @@ Singleton {
         model: db
         devHooks: dev
         pollSeconds: root.pollSeconds
-        onHandshake: { feed.send(); accountsCtl.start(); }
+        onHandshake: {
+            feed.send();
+            accountsCtl.start();
+        }
     }
 
     CalendarModel {
@@ -165,6 +251,9 @@ Singleton {
         store: root
         core: helper
         model: db
-        onReset: { accountsCtl.reset(); root.resetting(); }
+        onReset: {
+            accountsCtl.reset();
+            root.resetting();
+        }
     }
 }

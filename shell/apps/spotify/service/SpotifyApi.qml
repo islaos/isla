@@ -76,7 +76,12 @@ Scope {
             const done = cb;
             cb = (status, body, err) => {
                 if (status >= 200 && status < 300)
-                    api.lastWrite = { serial: api.lastWrite.serial + 1, keys: stale, uris: String(query.uris || "").split(",").filter(u => u), removed: method === "DELETE" };
+                    api.lastWrite = {
+                        serial: api.lastWrite.serial + 1,
+                        keys: stale,
+                        uris: String(query.uris || "").split(",").filter(u => u),
+                        removed: method === "DELETE"
+                    };
                 done(status, body, err);
             };
         }
@@ -86,14 +91,24 @@ Scope {
             return;
         }
         if (mock) {
-            mockRunner.push({ due: Date.now() + (method === "GET" ? mockLatency : 60), method: method, path: split.path, query: query, body: opts.body || null, cb: cb, reply: null });
+            mockRunner.push({
+                due: Date.now() + (method === "GET" ? mockLatency : 60),
+                method: method,
+                path: split.path,
+                query: query,
+                body: opts.body || null,
+                cb: cb,
+                reply: null
+            });
             return;
         }
         if (!auth.token) {
             cb(401, null, "Not signed in to Spotify.");
             return;
         }
-        const retry = () => request(method, path, Object.assign({}, opts, { retried: true }), cb);
+        const retry = () => request(method, path, Object.assign({}, opts, {
+                retried: true
+            }), cb);
         if (!opts.retried && Date.now() / 1000 > (auth.token.expires_at || 0) - 30) {
             auth.refreshToken(retry, err => cb(401, null, err));
             return;
@@ -102,7 +117,12 @@ Scope {
     }
 
     function send(method, path, query, opts, cb, retry) {
-        Transport.xhrSend(base, { method: method, path: path, query: query, body: opts.body }, auth.token.access_token, (status, body, retryAfter) => {
+        Transport.xhrSend(base, {
+            method: method,
+            path: path,
+            query: query,
+            body: opts.body
+        }, auth.token.access_token, (status, body, retryAfter) => {
             if (status === 401 && !opts.retried) {
                 auth.refreshToken(retry, err => cb(401, body, err));
                 return;

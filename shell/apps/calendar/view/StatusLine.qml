@@ -103,15 +103,39 @@ Item {
 
         Repeater {
             model: status.selected ? [
-                { keys: ["E"], text: "Edit" },
-                { keys: ["Del"], text: "Delete" },
-                { keys: ["J"], text: "Join" },
-                { keys: ["Esc"], text: "Deselect" }
+                {
+                    keys: ["E"],
+                    text: "Edit"
+                },
+                {
+                    keys: ["Del"],
+                    text: "Delete"
+                },
+                {
+                    keys: ["J"],
+                    text: "Join"
+                },
+                {
+                    keys: ["Esc"],
+                    text: "Deselect"
+                }
             ] : [
-                { keys: ["N"], text: "New" },
-                { keys: ["T"], text: "Today" },
-                { keys: ["1", "2", "3"], text: "Views" },
-                { keys: ["Esc"], text: "Close" }
+                {
+                    keys: ["N"],
+                    text: "New"
+                },
+                {
+                    keys: ["T"],
+                    text: "Today"
+                },
+                {
+                    keys: ["1", "2", "3"],
+                    text: "Views"
+                },
+                {
+                    keys: ["Esc"],
+                    text: "Close"
+                }
             ]
 
             KeyHint {

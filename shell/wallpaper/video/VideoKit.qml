@@ -30,12 +30,14 @@ Singleton {
     function makeTile(owner, parent, props, done) {
         if (!ok)
             return;
-        jobs = jobs.concat([{
+        jobs = jobs.concat([
+            {
                 owner: owner,
                 parent: parent,
                 props: props,
                 done: done
-            }]);
+            }
+        ]);
         if (jobs.length === 1)
             Qt.callLater(root.makeNext);
     }

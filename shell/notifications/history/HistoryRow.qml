@@ -92,7 +92,9 @@ Item {
         text: Qt.formatTime(NotificationCenter.arrivedAt(row.n), "HH:mm") // i18n: not text
         font.family: Theme.font
         font.pixelSize: Theme.fs(11)
-        font.features: { "tnum": 1 }
+        font.features: {
+            "tnum": 1
+        }
         color: Theme.inkFaint
         renderType: Theme.textRendering
     }
@@ -123,4 +125,5 @@ Item {
         label: qsTr("Dismiss")
         glyph: Theme.glyph.close
         onClicked: NotificationCenter.dismiss(row.n)
-    }}
+    }
+}

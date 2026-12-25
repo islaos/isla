@@ -45,11 +45,7 @@ WeatherState {
     function refresh() {
         if (fake || isNaN(latitude) || isNaN(longitude))
             return;
-        get("https://api.open-meteo.com/v1/forecast?latitude=" + latitude.toFixed(3)
-            + "&longitude=" + longitude.toFixed(3)
-            + "&current=temperature_2m,weather_code,is_day"
-            + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day"
-            + "&daily=temperature_2m_min,temperature_2m_max&forecast_days=2&timezone=auto", data => {
+        get("https://api.open-meteo.com/v1/forecast?latitude=" + latitude.toFixed(3) + "&longitude=" + longitude.toFixed(3) + "&current=temperature_2m,weather_code,is_day" + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day" + "&daily=temperature_2m_min,temperature_2m_max&forecast_days=2&timezone=auto", data => {
             if (fake || !data || !data.current)
                 return;
             temperature = data.current.temperature_2m;

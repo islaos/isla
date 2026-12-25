@@ -36,8 +36,14 @@ Rectangle {
 
         Repeater {
             model: [
-                { label: "Redirect URI", value: Spotify.redirectUri },
-                { label: "Client ID file", value: Spotify.configPath.replace(Quickshell.env("HOME"), "~") }
+                {
+                    label: "Redirect URI",
+                    value: Spotify.redirectUri
+                },
+                {
+                    label: "Client ID file",
+                    value: Spotify.configPath.replace(Quickshell.env("HOME"), "~")
+                }
             ]
 
             delegate: Item {

@@ -26,11 +26,7 @@ ControlPage {
             onClicked: page.view.front()
         }
     }
-    sections: [
-        view.keys.group("wired", wired.link ? 1 : 0, 1, () => wired.toggle()),
-        view.keys.group("wifi", Networks.wifi ? wifi.stopKeys.length : 0, 1, i => wifi.activate(i)),
-        view.keys.group("links", links.stops, 1, i => links.activate(i))
-    ]
+    sections: [view.keys.group("wired", wired.link ? 1 : 0, 1, () => wired.toggle()), view.keys.group("wifi", Networks.wifi ? wifi.stopKeys.length : 0, 1, i => wifi.activate(i)), view.keys.group("links", links.stops, 1, i => links.activate(i))]
 
     WiredGroup {
         id: wired

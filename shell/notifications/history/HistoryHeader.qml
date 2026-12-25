@@ -41,9 +41,7 @@ Item {
         x: 16
         height: 40
         verticalAlignment: Text.AlignVCenter
-        text: IslaState.dnd ? qsTr("Do not disturb is on")
-            : header.count > 0 ? qsTr("%n new notification(s)", "", header.count)
-            : qsTr("No notifications")
+        text: IslaState.dnd ? qsTr("Do not disturb is on") : header.count > 0 ? qsTr("%n new notification(s)", "", header.count) : qsTr("No notifications")
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)
         font.weight: Font.Bold

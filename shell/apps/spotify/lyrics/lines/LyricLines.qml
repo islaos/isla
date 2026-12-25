@@ -16,7 +16,9 @@ Item {
 
     readonly property var lyrics: Spotify.lyrics
     readonly property bool plain: lyrics.state === "plain"
-    readonly property var rows: plain ? lyrics.plain.split("\n").map(text => ({ text: text })) : lyrics.lines
+    readonly property var rows: plain ? lyrics.plain.split("\n").map(text => ({
+                text: text
+            })) : lyrics.lines
     readonly property int current: Spotify.currentLine
     property bool following: true
     property int focusLine: -1
@@ -95,7 +97,8 @@ Item {
     }
 
     onLyricsChanged: rebuild()
-    onCurrentChanged: if (following && !plain) scroll.target = targetFor(current)
+    onCurrentChanged: if (following && !plain)
+        scroll.target = targetFor(current)
     onHeightChanged: place()
 
     Spring {

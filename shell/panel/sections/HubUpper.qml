@@ -88,5 +88,4 @@ Item {
             onMenuRequested: (app, button) => part.panel.appMenu.showApp(app, button)
         }
     }
-
 }

@@ -14,8 +14,10 @@ import "words.js" as Words
 // A switch starts only from the card, beside its last result: the quick
 // actions hold Cancel switch while it builds and Dismiss after a failure.
 GlanceDef {
-    name: "nixos" // i18n: not text
-    label: "NixOS" // i18n: not text
+    // i18n: not text
+    name: "nixos"
+    // i18n: not text
+    label: "NixOS"
     glyph: Theme.glyph.nix
     available: NixSwitch.shown || SwitchRun.available
     liveRank: NixSwitch.shown ? 5 : 0
@@ -33,7 +35,8 @@ GlanceDef {
     function menuHead(entry) {
         return {
             glyph: Theme.glyph.nix,
-            text: "NixOS ", // i18n: not text
+            // i18n: not text
+            text: "NixOS ",
             bold: Words.title(NixSwitch)
         };
     }

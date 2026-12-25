@@ -50,5 +50,4 @@ Item {
             onPageRequested: page => part.panel.deck.hub.run(() => ControlCenter.open(part.panel.deck, page))
         }
     }
-
 }

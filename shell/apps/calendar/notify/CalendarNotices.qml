@@ -93,10 +93,12 @@ Singleton {
             CalendarStore.openMaps(eventId);
         else if (key === "snooze") {
             const at = Clock.ms() + 10 * 60000;
-            snoozed = snoozed.concat([{
+            snoozed = snoozed.concat([
+                {
                     id: eventId,
                     at: at
-                }]);
+                }
+            ]);
             CalendarStore.saved("I'll remind you at " + Dates.hm(at));
             check();
         } else if (key === "accepted" || key === "tentative" || key === "declined")

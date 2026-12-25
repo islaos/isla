@@ -23,11 +23,12 @@ Item {
 
     readonly property bool active: device.isActive
     readonly property bool lit: selected && byKeyboard
-    readonly property string sub: device.isRestricted ? "Can\u2019t be controlled"
-        : active ? (here ? "Playing here" : "Playing now")
-        : busy ? "Connecting\u2026"
-        : here ? "This computer"
-        : ({ Smartphone: "Phone", Speaker: "Speaker", TV: "TV", Computer: "Computer" })[device.type] || device.type
+    readonly property string sub: device.isRestricted ? "Can\u2019t be controlled" : active ? (here ? "Playing here" : "Playing now") : busy ? "Connecting\u2026" : here ? "This computer" : ({
+            Smartphone: "Phone",
+            Speaker: "Speaker",
+            TV: "TV",
+            Computer: "Computer"
+        })[device.type] || device.type
 
     signal picked
     signal hovered
@@ -104,7 +105,9 @@ Item {
             text: row.device.supportsVolume ? row.device.volume + "%" : "Fixed volume"
             font.family: Theme.font
             font.pixelSize: Theme.fs(12)
-            font.features: { "tnum": 1 }
+            font.features: {
+                "tnum": 1
+            }
             color: row.lit ? Theme.inkDim : Theme.inkFaint
             renderType: Theme.textRendering
         }

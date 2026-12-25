@@ -92,10 +92,16 @@ Item {
     }
 
     // The cover opens the album (or the show) from the player, and goes back to the player elsewhere.
-    function coverClicked() { covers.clicked(); }
-    function openArtist() { covers.openArtist(); }
+    function coverClicked() {
+        covers.clicked();
+    }
+    function openArtist() {
+        covers.openArtist();
+    }
     // The flying cover's rect in the presentation on screen.
-    function coverAnchor() { return covers.anchor(); }
+    function coverAnchor() {
+        return covers.anchor();
+    }
 
     onShownChanged: {
         showKeys = false;

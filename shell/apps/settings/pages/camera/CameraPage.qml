@@ -14,13 +14,7 @@ import qs.services.state
 ControlPage {
     id: page
 
-    sections: [
-        view.keys.group("open", 1, 1, () => power.flip()),
-        view.keys.group("device", source.count, 1, i => source.pick(i)),
-        view.keys.group("quality", 1, 1, () => {}, (i, dir) => source.adjust(dir)),
-        view.keys.group("frame", 4, 1, () => {}, (i, dir) => frame.adjust(i, dir)),
-        view.keys.group("picture", 8, 1, i => picture.press(i), (i, dir) => picture.adjust(i, dir))
-    ]
+    sections: [view.keys.group("open", 1, 1, () => power.flip()), view.keys.group("device", source.count, 1, i => source.pick(i)), view.keys.group("quality", 1, 1, () => {}, (i, dir) => source.adjust(dir)), view.keys.group("frame", 4, 1, () => {}, (i, dir) => frame.adjust(i, dir)), view.keys.group("picture", 8, 1, i => picture.press(i), (i, dir) => picture.adjust(i, dir))]
 
     function stateLine() {
         if (!FloatingCamera.open)

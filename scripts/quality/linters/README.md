@@ -1,6 +1,6 @@
 # Checker linters
 
-Adapters that run external linters (statix, deadnix, shellcheck, qmllint, clippy, rustfmt, clang-format, ruff, shfmt, stylua, prettier) and count findings per file.
+Adapters that run external linters (statix, deadnix, shellcheck, qmllint, clippy, rustfmt, clang-format, ruff, shfmt, stylua, prettier, qmlformat) and count findings per file.
 
 `.quality.toml` names the linters that run, and `--fast` skips the ones it lists as slow. An adapter only counts findings, so run the linter itself to read them.
 

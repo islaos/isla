@@ -14,10 +14,7 @@ ControlPage {
     title: "Appearance"
     sub: "Light or dark, the palette, the apps it recolors"
     glyph: Theme.glyph.themeLightDark
-    sections: [
-        view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir)),
-        view.keys.group("recolor", recolor.stops, 2, i => recolor.activate(i))
-    ]
+    sections: [view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir)), view.keys.group("recolor", recolor.stops, 2, i => recolor.activate(i))]
 
     AppearanceGroup {
         id: look

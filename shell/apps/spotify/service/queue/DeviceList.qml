@@ -58,6 +58,8 @@ Scope {
         });
     }
 
-    onActiveChanged: if (active) refresh()
-    onPlayingOnChanged: if (active) refresh()
+    onActiveChanged: if (active)
+        refresh()
+    onPlayingOnChanged: if (active)
+        refresh()
 }

@@ -118,7 +118,10 @@ Singleton {
     function plan(now) {
         return Schedule.plan(now, {
             schedule: schedule,
-            place: { latitude: Weather.latitude, longitude: Weather.longitude },
+            place: {
+                latitude: Weather.latitude,
+                longitude: Weather.longitude
+            },
             from: from,
             to: to
         });

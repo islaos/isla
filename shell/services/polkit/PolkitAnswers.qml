@@ -91,7 +91,6 @@ QtObject {
         }, null);
     }
 
-
     property Timer escGuard: Timer {
         interval: 600
     }

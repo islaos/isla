@@ -66,17 +66,34 @@ Scope {
     function command(method, path, query, body, done) {
         query = query || {};
         if (api.rateLimited) {
-            hold({ method: method, path: path, query: query, body: body, done: done });
+            hold({
+                method: method,
+                path: path,
+                query: query,
+                body: body,
+                done: done
+            });
             return;
         }
-        api.request(method, path, { query: query, body: body }, (status, resp, err) => {
+        api.request(method, path, {
+            query: query,
+            body: body
+        }, (status, resp, err) => {
             const reason = resp && resp.error ? resp.error.reason : "";
             if (status === 404 && reason === "NO_ACTIVE_DEVICE" && !query.device_id) {
-                commands.withDevice(id => commands.command(method, path, Object.assign({}, query, { device_id: id }), body, done));
+                commands.withDevice(id => commands.command(method, path, Object.assign({}, query, {
+                        device_id: id
+                    }), body, done));
                 return;
             }
             if (status === 429) {
-                commands.hold({ method: method, path: path, query: query, body: body, done: done });
+                commands.hold({
+                    method: method,
+                    path: path,
+                    query: query,
+                    body: body,
+                    done: done
+                });
                 return;
             }
             const ok = status >= 200 && status < 300;
@@ -113,9 +130,14 @@ Scope {
     // follows the transfer itself.
     function transfer(deviceId, resume, quiet, done) {
         const play = resume !== undefined ? resume : (playback.isPlaying || !playback.track);
-        command("PUT", "/me/player", {}, { device_ids: [deviceId], play: play }, ok => {
+        command("PUT", "/me/player", {}, {
+            device_ids: [deviceId],
+            play: play
+        }, ok => {
             if (ok && play)
-                commands.command("PUT", "/me/player/play", { device_id: deviceId }, null);
+                commands.command("PUT", "/me/player/play", {
+                    device_id: deviceId
+                }, null);
             if (ok && !quiet)
                 commands.say("Playing on the selected device", "ok", "castConnected");
             if (done)

@@ -40,7 +40,9 @@ Scope {
     function commit(next, undoable) {
         _before = undoable ? rows : null;
         rows = next;
-        file.setText(JSON.stringify({ rows: next }));
+        file.setText(JSON.stringify({
+            rows: next
+        }));
         schedule();
     }
 
@@ -85,7 +87,9 @@ Scope {
     function feed(then) {
         const head = rows[0];
         _fedDuring = trackUri;
-        commands.command("POST", "/me/player/queue", { uri: head.uri }, null, ok => {
+        commands.command("POST", "/me/player/queue", {
+            uri: head.uri
+        }, null, ok => {
             if (ok)
                 store.commit(store.rows.filter(r => r.key !== head.key), false);
             if (then)

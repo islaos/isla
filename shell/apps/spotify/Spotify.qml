@@ -32,8 +32,12 @@ Singleton {
     readonly property bool active: svc.active
 
     // `owner`: any object or string; holding twice counts once.
-    function hold(owner) { svc.hold(owner); }
-    function release(owner) { svc.release(owner); }
+    function hold(owner) {
+        svc.hold(owner);
+    }
+    function release(owner) {
+        svc.release(owner);
+    }
 
     readonly property string configPath: svc.auth.configPath
     readonly property string tokenPath: svc.auth.tokenPath
@@ -118,88 +122,158 @@ Singleton {
     // A play found no device online: the view opens the device drawer.
     signal deviceNeeded
 
-    function login() { svc.auth.login(); }
+    function login() {
+        svc.auth.login();
+    }
 
-    function cancelLogin() { svc.auth.cancelLogin(); }
+    function cancelLogin() {
+        svc.auth.cancelLogin();
+    }
 
-    function reopenAuthPage() { svc.auth.reopenAuthPage(); }
+    function reopenAuthPage() {
+        svc.auth.reopenAuthPage();
+    }
 
-    function logout() { svc.logout(); }
+    function logout() {
+        svc.logout();
+    }
 
     // say(text, isError) or say(text, kind, glyph, ms): see PlayerCommands.say.
-    function say(text, kind, glyph, ms) { svc.commands.say(text, kind, glyph, ms); }
+    function say(text, kind, glyph, ms) {
+        svc.commands.say(text, kind, glyph, ms);
+    }
 
-    function formatTime(ms) { return Format.formatTime(ms); }
+    function formatTime(ms) {
+        return Format.formatTime(ms);
+    }
 
-    function togglePlay() { svc.controls.togglePlay(); }
+    function togglePlay() {
+        svc.controls.togglePlay();
+    }
 
-    function next() { svc.queueArea.queue.next(() => svc.controls.next()); }
+    function next() {
+        svc.queueArea.queue.next(() => svc.controls.next());
+    }
 
-    function previous() { svc.controls.previous(); }
+    function previous() {
+        svc.controls.previous();
+    }
 
-    function seek(ms) { svc.controls.seek(ms); }
+    function seek(ms) {
+        svc.controls.seek(ms);
+    }
 
-    function seekBy(deltaMs) { svc.controls.seekBy(deltaMs); }
+    function seekBy(deltaMs) {
+        svc.controls.seekBy(deltaMs);
+    }
 
-    function setVolume(percent) { svc.controls.setVolume(percent); }
+    function setVolume(percent) {
+        svc.controls.setVolume(percent);
+    }
 
-    function toggleShuffle() { svc.controls.toggleShuffle(); }
+    function toggleShuffle() {
+        svc.controls.toggleShuffle();
+    }
 
-    function cycleRepeat() { svc.controls.cycleRepeat(); }
+    function cycleRepeat() {
+        svc.controls.cycleRepeat();
+    }
 
-    function toggleLike() { svc.controls.toggleLike(); }
+    function toggleLike() {
+        svc.controls.toggleLike();
+    }
 
-    function setPlayHere(on) { svc.controls.setPlayHere(on); }
+    function setPlayHere(on) {
+        svc.controls.setPlayHere(on);
+    }
 
-    function play(spec) { svc.controls.play(spec); }
+    function play(spec) {
+        svc.controls.play(spec);
+    }
 
     // IPC (IslaIpc openSpotifyUri): "playing", "signed-out" or "unsupported".
-    function openUri(link) { return svc.controls.openUri(link); }
+    function openUri(link) {
+        return svc.controls.openUri(link);
+    }
 
-    function addToQueue(row) { svc.queueArea.queue.append(row); }
+    function addToQueue(row) {
+        svc.queueArea.queue.append(row);
+    }
 
-    function activate(row) { return svc.controls.activate(row); }
+    function activate(row) {
+        return svc.controls.activate(row);
+    }
 
-    function load(kind, arg, cb) { svc.library.load(kind, arg, cb); }
+    function load(kind, arg, cb) {
+        svc.library.load(kind, arg, cb);
+    }
 
-    function loadAt(kind, arg, offset, cb) { svc.library.loadAt(kind, arg, offset, cb); }
+    function loadAt(kind, arg, offset, cb) {
+        svc.library.loadAt(kind, arg, offset, cb);
+    }
 
     // Browse area.
     // Saves (on) or removes an album, playlist, artist or show; cb(ok).
-    function saveToLibrary(uri, on, cb) { svc.library.saveToLibrary(uri, on, cb); }
+    function saveToLibrary(uri, on, cb) {
+        svc.library.saveToLibrary(uri, on, cb);
+    }
 
     // Player area.
-    function toggleMute() { svc.controls.toggleMute(); }
+    function toggleMute() {
+        svc.controls.toggleMute();
+    }
 
     // Lyrics area.
-    function setLyricStrip(on) { svc.lyricsService.setLyricStrip(on); }
+    function setLyricStrip(on) {
+        svc.lyricsService.setLyricStrip(on);
+    }
 
-    function retryLyrics() { svc.lyricsService.retry(); }
+    function retryLyrics() {
+        svc.lyricsService.retry();
+    }
 
-    function nudgeLyrics(deltaMs) { svc.lyricsService.nudge(deltaMs); }
+    function nudgeLyrics(deltaMs) {
+        svc.lyricsService.nudge(deltaMs);
+    }
 
     // Harness hook (mock mode): LRCLIB answers ok | offline | hang.
-    function setMockLyrics(mode) { svc.lyricsService.setMockMode(mode); }
+    function setMockLyrics(mode) {
+        svc.lyricsService.setMockMode(mode);
+    }
 
     // Queue and devices area.
-    function queueMove(index, delta) { return svc.queueArea.queue.move(index, delta); }
+    function queueMove(index, delta) {
+        return svc.queueArea.queue.move(index, delta);
+    }
 
-    function queueRemove(index) { svc.queueArea.queue.remove(index); }
+    function queueRemove(index) {
+        svc.queueArea.queue.remove(index);
+    }
 
-    function queueUndo() { svc.queueArea.queue.undo(); }
+    function queueUndo() {
+        svc.queueArea.queue.undo();
+    }
 
     // One-call delegates kept on one line: this file is the whole service
     // contract of every area and stays under the size limit.
-    function refreshDevices() { svc.queueArea.devices.refresh(); }
-    function transfer(deviceId) { svc.queueArea.devices.transfer(deviceId); }
+    function refreshDevices() {
+        svc.queueArea.devices.refresh();
+    }
+    function transfer(deviceId) {
+        svc.queueArea.devices.transfer(deviceId);
+    }
     // Harness hook: replace Isla's queue with these rows (no undo, no notice).
-    function setMockQueue(rows) { svc.queueArea.queue.replace(rows); }
+    function setMockQueue(rows) {
+        svc.queueArea.queue.replace(rows);
+    }
 
     // Harness hook: switch the mock account situation (a name, or a JSON
     // patch of store fields, see dev/mock/state/player-state.js) and refetch the
     // state and the liked flag; `forget` drops what the client knew, as at
     // startup (the connecting state).
-    function setMockScenario(name, forget) { svc.setMockScenario(name, forget); }
+    function setMockScenario(name, forget) {
+        svc.setMockScenario(name, forget);
+    }
 
     SpotifyServices {
         id: svc

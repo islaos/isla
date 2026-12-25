@@ -109,4 +109,3 @@ Rectangle {
         onClicked: field.wifi.showPassword = !field.wifi.showPassword
     }
 }
-

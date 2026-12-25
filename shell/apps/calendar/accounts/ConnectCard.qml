@@ -53,7 +53,9 @@ CardFrame {
     }
 
     function pick(id, on) {
-        picks = Object.assign({}, picks, { [id]: on });
+        picks = Object.assign({}, picks, {
+            [id]: on
+        });
     }
 
     function finish() {

@@ -23,9 +23,17 @@ Item {
     readonly property var lines: {
         const out = [];
         if (shownStage === "signedOut" && Spotify.authReason === "expired")
-            out.push({ danger: false, glyph: Icons.lockOutline, text: "Your session ended. Sign in again." });
+            out.push({
+                danger: false,
+                glyph: Icons.lockOutline,
+                text: "Your session ended. Sign in again."
+            });
         if (shownStage === "signedOut" && Spotify.authError !== "")
-            out.push({ danger: true, glyph: Icons.alert, text: Spotify.authError });
+            out.push({
+                danger: true,
+                glyph: Icons.alert,
+                text: Spotify.authError
+            });
         return out;
     }
 
@@ -127,9 +135,7 @@ Item {
 
                 SetupPill {
                     filled: true
-                    text: setup.shownStage === "unconfigured" ? "Open the dashboard"
-                        : setup.shownStage === "authorizing" ? "Open the page again"
-                        : "Sign in with Spotify"
+                    text: setup.shownStage === "unconfigured" ? "Open the dashboard" : setup.shownStage === "authorizing" ? "Open the page again" : "Sign in with Spotify"
                     onClicked: setup.primary()
                 }
                 SetupPill {

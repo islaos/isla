@@ -24,4 +24,3 @@ Loader {
         onLeave: dir => loader.page.backToKeys("key", dir > 0 ? 1 : 0)
     }
 }
-

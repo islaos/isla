@@ -87,22 +87,22 @@ QtObject {
             "text": "Copy to Google Drive",
             "glyph": FileIcons.gdrive,
             "sub": () => [
-                {
-                    "header": "Copy " + what + ", once to"
-                }
-            ].concat(Files.drive.accounts.map(place => ({
-                        "text": place.name,
-                        "glyph": FileIcons.gdrive,
-                        "shortcut": place.total > 0 ? Files.formatSize(place.free) + " free" : "",
-                        "enabled": place.state !== "signedOut",
-                        "action": () => root.desk.overlays.drive.copyTo(paths, place.path)
-                    })), {
-                "separator": true
-            }, {
-                "text": "Choose a folder in Drive",
-                "glyph": FileIcons.kinds.folder,
-                "action": () => root.desk.overlays.drive.copyTo(paths, "")
-            })
+                    {
+                        "header": "Copy " + what + ", once to"
+                    }
+                ].concat(Files.drive.accounts.map(place => ({
+                            "text": place.name,
+                            "glyph": FileIcons.gdrive,
+                            "shortcut": place.total > 0 ? Files.formatSize(place.free) + " free" : "",
+                            "enabled": place.state !== "signedOut",
+                            "action": () => root.desk.overlays.drive.copyTo(paths, place.path)
+                        })), {
+                    "separator": true
+                }, {
+                    "text": "Choose a folder in Drive",
+                    "glyph": FileIcons.kinds.folder,
+                    "action": () => root.desk.overlays.drive.copyTo(paths, "")
+                })
         };
     }
 }

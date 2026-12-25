@@ -108,7 +108,6 @@ Scope {
         ready: root.ready
     }
 
-
     PlayerCommands {
         id: commands
 

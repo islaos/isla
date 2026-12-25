@@ -60,11 +60,21 @@ ActivityStage {
         screenName: views.screenName
     }
 
-    VolumeOsdView { screenName: views.screenName }
-    MicOsdView { screenName: views.screenName }
-    LayoutOsdView { screenName: views.screenName }
-    BrightnessOsdView { screenName: views.screenName }
-    DemoOsdView { screenName: views.screenName }
+    VolumeOsdView {
+        screenName: views.screenName
+    }
+    MicOsdView {
+        screenName: views.screenName
+    }
+    LayoutOsdView {
+        screenName: views.screenName
+    }
+    BrightnessOsdView {
+        screenName: views.screenName
+    }
+    DemoOsdView {
+        screenName: views.screenName
+    }
 
     ExpandedView {
         id: expanded
@@ -81,7 +91,9 @@ ActivityStage {
     }
 
     // Edit mode's chips row (48) while the deck edits.
-    GlanceEditor { deck: views.deck }
+    GlanceEditor {
+        deck: views.deck
+    }
 
     NotificationsView {
         deck: views.deck
@@ -100,7 +112,9 @@ ActivityStage {
         screenName: views.screenName
     }
 
-    SpotifyActivity { screenName: views.screenName }
+    SpotifyActivity {
+        screenName: views.screenName
+    }
 
     // WhatsApp Web, opened from IPC (toggleWhatsApp). Keyboard
     // activity like Spotify; the page stays loaded while hidden.
@@ -138,7 +152,9 @@ ActivityStage {
     }
 
     // YouTube Music, opened from IPC (isla-ytmusic toggle, Super+Y).
-    YouTubeMusicView { output: views.output }
+    YouTubeMusicView {
+        output: views.output
+    }
 
     // Isla Files, opened from IPC (toggleFiles, Super+E).
     FilesView {
@@ -149,11 +165,15 @@ ActivityStage {
 
     // Isla's calendar, opened from IPC (openCalendar, Super+Shift+C)
     // and the Calendar glance.
-    CalendarView { output: views.output }
+    CalendarView {
+        output: views.output
+    }
 
     // Mail, opened from IPC (toggleMail, Super+Shift+M), Home's
     // Mail button and a mail banner's Open.
-    MailView { output: views.output }
+    MailView {
+        output: views.output
+    }
 
     // The Settings app (SettingsApp: the launcher,
     // Super+Shift+comma, isla-settings, More settings).
@@ -164,13 +184,19 @@ ActivityStage {
 
     // Isla Viewer (Viewer: the screenshot notification's Open,
     // isla-viewer, isla-open viewer for pictures and videos).
-    ViewerView { output: views.output }
+    ViewerView {
+        output: views.output
+    }
 
-    LauncherView { wanted: views.launcherHere }
+    LauncherView {
+        wanted: views.launcherHere
+    }
 
     // The screen share picker, asked through IPC (pickShare) by
     // isla-share-picker when an app starts a screen share.
-    SharePickerView { screenName: views.screenName }
+    SharePickerView {
+        screenName: views.screenName
+    }
 
     // The countdown before Log out, Restart and Shut down
     // (services/power/Session) on the monitor it was asked on.
@@ -187,5 +213,7 @@ ActivityStage {
     // The Bluetooth pairing card, asked by isla-system's agent
     // (services/bluetooth/Pairing) on the monitor that had the
     // focus; whatever it covers comes back after the answer.
-    PairingView { screenName: views.screenName }
+    PairingView {
+        screenName: views.screenName
+    }
 }

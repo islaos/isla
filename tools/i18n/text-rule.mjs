@@ -1,7 +1,8 @@
 // Which literals are user-facing text written outside the translation layer.
 import { literals } from "./literals.mjs";
 
-// A line ending in this comment names something that is not text: a brand, a unit, a protocol word.
+// A line ending in this comment, or right below a line that is only it, names something that is
+// not text: a brand, a unit, a protocol word.
 const marker = "// i18n: not text";
 const textProperty =
   /(^|[\s{,.])(text|title|sub|body|label|buttonLabel|sliderLabel|detailLabel|toggleLabel|actionText|trailText|valueText|placeholder|link|state|name|description):/;
@@ -18,6 +19,10 @@ const compared = /(===|!==|==|!=)\s*$|\bcase\s+$|\b(includes|indexOf|startsWith|
 // Words: two letters in a row, once placeholders, entities and escapes are gone.
 function words(value) {
   return /\p{L}{2}/u.test(value.replace(/\$\{[^}]*\}|&\w+;|\\./g, ""));
+}
+
+function marked(lines, index) {
+  return lines[index].trimEnd().endsWith(marker) || lines[index - 1]?.trim() === marker;
 }
 
 // The start of the statement the literal belongs to, up to the literal.
@@ -54,11 +59,7 @@ export function untranslated(source) {
       wrapped = literal;
       return false;
     }
-    if (
-      /^\s*(import|pragma|\.pragma|\.import)\b/.test(literal.lead) ||
-      lines[literal.line - 1].trimEnd().endsWith(marker)
-    )
-      return false;
+    if (/^\s*(import|pragma|\.pragma|\.import)\b/.test(literal.lead) || marked(lines, literal.line - 1)) return false;
     return looksLikeText(literal, lines);
   });
 }

@@ -21,58 +21,17 @@ Singleton {
     readonly property list<string> styles: IslaState.appsRestyle.slack ? SlackStyles.island : SlackStyles.demo
     readonly property list<string> scripts: IslaState.appsRestyle.slack ? islaScripts : plainScripts
 
-    readonly property list<string> islaScripts: [
-        "js/core.js",
-        "js/teams.js",
-        "js/input/nav.js",
-        "js/drawer.js",
-        "js/recents/list.js",
-        "js/recents/bar.js",
-        "js/status-menu/rows.js",
-        "js/status-menu/enhance.js",
-        "js/avatar.js",
-        "js/conversation.js",
+    readonly property list<string> islaScripts: ["js/core.js", "js/teams.js", "js/input/nav.js", "js/drawer.js", "js/recents/list.js", "js/recents/bar.js", "js/status-menu/rows.js", "js/status-menu/enhance.js", "js/avatar.js", "js/conversation.js",
         // layout
         "js/layout/columns.js",
         // perf
-        "js/perf/sheets/parse.js",
-        "js/perf/sheets/prune.js",
-        "js/perf/selectors.js",
+        "js/perf/sheets/parse.js", "js/perf/sheets/prune.js", "js/perf/selectors.js",
         // motion
-        "js/motion/anchor.js",
-        "js/motion/overlays.js",
+        "js/motion/anchor.js", "js/motion/overlays.js",
         // calls
-        "js/calls/huddle-read/find.js",
-        "js/calls/huddle-read/state.js",
-        "js/calls/huddle/session.js",
-        "js/calls/huddle/invites.js",
-        "js/calls/huddle/observers.js",
-        "js/calls/fake-dom.js",
-        "js/calls/fake.js",
+        "js/calls/huddle-read/find.js", "js/calls/huddle-read/state.js", "js/calls/huddle/session.js", "js/calls/huddle/invites.js", "js/calls/huddle/observers.js", "js/calls/fake-dom.js", "js/calls/fake.js",
         // health
-        "js/health/hooks.js",
-        "js/health/check.js",
-        "js/sync.js",
-        "js/input/keys.js",
-        "/apps/web/js/zoom.js",
-        "/apps/web/js/scrollbars.js",
-        "js/start.js"
-    ]
+        "js/health/hooks.js", "js/health/check.js", "js/sync.js", "js/input/keys.js", "/apps/web/js/zoom.js", "/apps/web/js/scrollbars.js", "js/start.js"]
 
-    readonly property list<string> plainScripts: [
-        "js/core.js",
-        "js/teams.js",
-        "js/input/nav.js",
-        "js/layout/columns.js",
-        "js/calls/huddle-read/find.js",
-        "js/calls/huddle-read/state.js",
-        "js/calls/huddle/session.js",
-        "js/calls/huddle/invites.js",
-        "js/calls/huddle/observers.js",
-        "js/calls/fake-dom.js",
-        "js/calls/fake.js",
-        "js/plain/watch.js",
-        "/apps/web/js/zoom.js",
-        "js/plain/start.js"
-    ]
+    readonly property list<string> plainScripts: ["js/core.js", "js/teams.js", "js/input/nav.js", "js/layout/columns.js", "js/calls/huddle-read/find.js", "js/calls/huddle-read/state.js", "js/calls/huddle/session.js", "js/calls/huddle/invites.js", "js/calls/huddle/observers.js", "js/calls/fake-dom.js", "js/calls/fake.js", "js/plain/watch.js", "/apps/web/js/zoom.js", "js/plain/start.js"]
 }

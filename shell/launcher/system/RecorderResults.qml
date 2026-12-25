@@ -33,10 +33,14 @@ QtObject {
             both: qsTr("system audio sound desktop speakers microphone mic voice")
         })
     readonly property var english: ({
-            none: "silent mute", // i18n: not text
-            mic: "microphone mic voice sound", // i18n: not text
-            system: "system audio sound desktop speakers", // i18n: not text
-            both: "system audio sound desktop speakers microphone mic voice" // i18n: not text
+            // i18n: not text
+            none: "silent mute",
+            // i18n: not text
+            mic: "microphone mic voice sound",
+            // i18n: not text
+            system: "system audio sound desktop speakers",
+            // i18n: not text
+            both: "system audio sound desktop speakers microphone mic voice"
         })
     readonly property var defs: Recorder.recording ? [
         {
@@ -45,7 +49,8 @@ QtObject {
             sub: qsTr("Saves it to Videos/Isla"),
             glyph: Theme.glyph.stop,
             //: Search words of Stop recording.
-            words: "record recording screen video capture stop save " + qsTr("record recording screen video capture stop save"), // i18n: not text
+            // i18n: not text
+            words: "record recording screen video capture stop save " + qsTr("record recording screen video capture stop save"),
             act: () => {
                 IslaState.closeLauncher();
                 Recorder.stop();
@@ -57,21 +62,21 @@ QtObject {
         const e = Registry.byId(id, IslaState.featureView);
         const last = Recorder.audio;
         const others = Recorder.audios.filter(a => a !== last).map(a => record(e, {
-                    title: Fill.fill(titles[a], [Registry.text(e.name)]),
-                    english: Names.english(e.name, a),
-                    sub: qsTr("%1; the record keys keep this audio").arg(Registry.text(e.line))
-                }, a, () => Recorder.choose(kind, a)));
+                title: Fill.fill(titles[a], [Registry.text(e.name)]),
+                english: Names.english(e.name, a),
+                sub: qsTr("%1; the record keys keep this audio").arg(Registry.text(e.line))
+            }, a, () => Recorder.choose(kind, a)));
         return [record(e, {
                 title: Registry.text(e.name),
                 english: e.name,
-                sub: Registry.text(e.line) + kept[last] + (Registry.keyText(e) ? " (" + Registry.keyText(e) + ")" : "") // i18n: not text
+                sub: Registry.text(e.line) + kept[last] + (Registry.keyText(e) ? " (" + Registry.keyText(e) + ")" : "")
             }, last, () => Recorder.start(kind, "last"))].concat(others);
     }
 
     function record(e, names, audio, act) {
         return Object.assign(names, {
             glyph: Theme.glyph[e.glyph],
-            words: [e.words, Registry.text(e.words), english[audio], words[audio]].join(" "), // i18n: not text
+            words: [e.words, Registry.text(e.words), english[audio], words[audio]].join(" "),
             act: act
         });
     }

@@ -27,16 +27,15 @@ QtObject {
         host: pages.host
     }
 
-    readonly property var map: Object.assign({},
-        app.map, {
-            network: network,
-            bluetooth: bluetooth,
-            sound: sound,
-            displays: displays,
-            power: power,
-            appearance: appearance,
-            wallpaper: wallpaper
-        })
+    readonly property var map: Object.assign({}, app.map, {
+        network: network,
+        bluetooth: bluetooth,
+        sound: sound,
+        displays: displays,
+        power: power,
+        appearance: appearance,
+        wallpaper: wallpaper
+    })
 
     readonly property Component network: Component {
         NetworkPage {

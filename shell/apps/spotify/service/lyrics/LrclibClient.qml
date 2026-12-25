@@ -20,7 +20,7 @@ Scope {
 
     property var _jobs: []
     property var _current: null
-    
+
     function lookup(track, urgent, cb) {
         const queued = _jobs.find(j => j.id === track.id);
         if (_current && _current.id === track.id) {
@@ -33,7 +33,11 @@ Scope {
                 _jobs = [queued].concat(_jobs.filter(j => j !== queued));
             return;
         }
-        const job = { id: track.id, track: track, waiters: [cb] };
+        const job = {
+            id: track.id,
+            track: track,
+            waiters: [cb]
+        };
         _jobs = urgent ? [job].concat(_jobs) : _jobs.concat([job]);
         pump();
     }
@@ -89,24 +93,42 @@ Scope {
         };
         http.request(job, "/api/get", query, (status, body) => {
             if (status === 200 && body)
-                client.finish(job, { kind: "hit", record: body });
+                client.finish(job, {
+                    kind: "hit",
+                    record: body
+                });
             else if (status === 404)
                 client.searchRecord(job);
             else
-                client.finish(job, { kind: "offline", record: null });
+                client.finish(job, {
+                    kind: "offline",
+                    record: null
+                });
         });
     }
 
     function searchRecord(job) {
         const t = job.track;
-        const query = { track_name: t.title, artist_name: firstArtist(t) };
+        const query = {
+            track_name: t.title,
+            artist_name: firstArtist(t)
+        };
         http.request(job, "/api/search", query, (status, body) => {
             if (status !== 200) {
-                client.finish(job, { kind: "offline", record: null });
+                client.finish(job, {
+                    kind: "offline",
+                    record: null
+                });
                 return;
             }
             const match = client.pickMatch(body, Math.round((t.durationMs || 0) / 1000));
-            client.finish(job, match ? { kind: "hit", record: match } : { kind: "miss", record: null });
+            client.finish(job, match ? {
+                kind: "hit",
+                record: match
+            } : {
+                kind: "miss",
+                record: null
+            });
         });
     }
 

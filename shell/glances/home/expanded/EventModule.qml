@@ -20,7 +20,9 @@ Row {
         text: eventRow.next ? Qt.formatTime(eventRow.next.start, "HH:mm") : "" // i18n: not text
         bold: true
         color: Theme.accent
-        font.features: { "tnum": 1 }
+        font.features: {
+            "tnum": 1
+        }
     }
     ModuleLabel {
         text: eventRow.next ? eventRow.next.title : ""

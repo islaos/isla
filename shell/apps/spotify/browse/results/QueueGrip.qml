@@ -48,7 +48,9 @@ Rectangle {
 
         target: null
         xAxis.enabled: false
-        onTranslationChanged: if (active) grip.moved(translation.y)
-        onActiveChanged: if (!active) grip.dropped()
+        onTranslationChanged: if (active)
+            grip.moved(translation.y)
+        onActiveChanged: if (!active)
+            grip.dropped()
     }
 }

@@ -70,7 +70,9 @@ PanelWindow {
     }
 
     // A log line on whether this island animates at its monitor's rate.
-    FrameRateCheck { screenName: win.screenName }
+    FrameRateCheck {
+        screenName: win.screenName
+    }
 
     screen: modelData
     anchors.top: true
@@ -131,10 +133,15 @@ PanelWindow {
         scale: Theme.ui
         transformOrigin: Item.TopLeft
 
-        IslandShadow { shape: shape }
+        IslandShadow {
+            shape: shape
+        }
 
         // A meeting's start: the island breathes an accent ring and glow.
-        MeetingBreath { deck: deck; shape: shape }
+        MeetingBreath {
+            deck: deck
+            shape: shape
+        }
 
         WebAppPick {
             id: pick
@@ -145,7 +152,12 @@ PanelWindow {
 
         // Bubbles, ears and the quick actions card, drawn under the pill so
         // their necks tuck under its edge.
-        IslandAround { id: around; anchors.fill: parent; deck: deck; shape: shape }
+        IslandAround {
+            id: around
+            anchors.fill: parent
+            deck: deck
+            shape: shape
+        }
 
         // Keep open, hung left of an open app.
         KeepOpen {
@@ -172,16 +184,25 @@ PanelWindow {
 
         // Takes Esc while a glance card or a deck layer (menu, bubble card,
         // edit) holds the keyboard, and the resting pill's keys when hovered.
-        RestKeys { id: keys; deck: deck; live: kb.restKeys }
+        RestKeys {
+            id: keys
+            deck: deck
+            live: kb.restKeys
+        }
 
         // Screen reader (gestures SPEC 7): a focusable group over the pill
         // with the deck's polite live region.
-        DeckVoice { deck: deck; shape: shape }
+        DeckVoice {
+            deck: deck
+            shape: shape
+        }
     }
 
     // Annotate's blank pointer over the whole window (AnnotateView), a
     // child of the window from the start.
-    IslandBlank { active: shape.body.annotate.blanking }
+    IslandBlank {
+        active: shape.body.annotate.blanking
+    }
 
     DeckFocus {
         window: win

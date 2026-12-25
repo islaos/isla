@@ -22,14 +22,10 @@ ControlPage {
     // "auto" or "manual": Manual shows the field before any city is set.
     property string mode: Weather.manual ? "manual" : "auto"
 
-    sections: [
-        view.keys.group("mode", 1, 1, () => {}, (i, dir) => {
+    sections: [view.keys.group("mode", 1, 1, () => {}, (i, dir) => {
             choice.move(dir);
             return true;
-        }),
-        view.keys.group("city", mode === "manual" ? 1 : 0, 1, () => finder.edit()),
-        view.keys.group("matches", mode === "manual" ? Places.results.length : 0, 1, i => page.pick(Places.results[i]))
-    ]
+        }), view.keys.group("city", mode === "manual" ? 1 : 0, 1, () => finder.edit()), view.keys.group("matches", mode === "manual" ? Places.results.length : 0, 1, i => page.pick(Places.results[i]))]
 
     function pickMode(value) {
         mode = value;

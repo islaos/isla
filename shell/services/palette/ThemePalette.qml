@@ -30,7 +30,16 @@ Singleton {
 
     // The apps recolored, in the settings' order, with their defaults.
     readonly property var targetIds: ["hyprland", "isla", "gtk", "ghostty", "qt", "btop", "kitty", "helix"]
-    readonly property var defaultTargets: ({ hyprland: true, isla: true, gtk: true, ghostty: true, qt: false, btop: true, kitty: false, helix: false })
+    readonly property var defaultTargets: ({
+            hyprland: true,
+            isla: true,
+            gtk: true,
+            ghostty: true,
+            qt: false,
+            btop: true,
+            kitty: false,
+            helix: false
+        })
     readonly property var targets: {
         const out = {};
         const on = saved.paletteTargets ?? {};

@@ -149,5 +149,6 @@ QtObject {
     }
 
     onContentChanged: run()
-    onRootChanged: if (!pathMode && !blank) run()
+    onRootChanged: if (!pathMode && !blank)
+        run()
 }

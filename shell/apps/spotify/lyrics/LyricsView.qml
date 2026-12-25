@@ -125,11 +125,41 @@ Item {
             anchors.bottomMargin: 10
             visible: copy !== null
             readonly property var copy: ({
-                    instrumental: { glyph: Icons.note, title: "Instrumental", text: "This track has no words. Enjoy the music.", action: "", primary: false },
-                    missing: { glyph: Icons.lyricsMissing, title: "No lyrics for this song", text: "LRCLIB doesn\u2019t have them yet. They may show up later.", action: "Try again", primary: false },
-                    offline: { glyph: Icons.lyricsOffline, title: "Can\u2019t reach LRCLIB", text: "Lyrics come back when the connection does.", action: "Try again", primary: true },
-                    unavailable: { glyph: Icons.lyricsMissing, title: "Lyrics are unavailable", text: "Isla\u2019s playback module didn\u2019t load.", action: "", primary: false },
-                    none: { glyph: Icons.lyricsEpisode, title: "Episodes have no lyrics", text: "Lyrics come back with the next song.", action: "", primary: false }
+                    instrumental: {
+                        glyph: Icons.note,
+                        title: "Instrumental",
+                        text: "This track has no words. Enjoy the music.",
+                        action: "",
+                        primary: false
+                    },
+                    missing: {
+                        glyph: Icons.lyricsMissing,
+                        title: "No lyrics for this song",
+                        text: "LRCLIB doesn\u2019t have them yet. They may show up later.",
+                        action: "Try again",
+                        primary: false
+                    },
+                    offline: {
+                        glyph: Icons.lyricsOffline,
+                        title: "Can\u2019t reach LRCLIB",
+                        text: "Lyrics come back when the connection does.",
+                        action: "Try again",
+                        primary: true
+                    },
+                    unavailable: {
+                        glyph: Icons.lyricsMissing,
+                        title: "Lyrics are unavailable",
+                        text: "Isla\u2019s playback module didn\u2019t load.",
+                        action: "",
+                        primary: false
+                    },
+                    none: {
+                        glyph: Icons.lyricsEpisode,
+                        title: "Episodes have no lyrics",
+                        text: "Lyrics come back with the next song.",
+                        action: "",
+                        primary: false
+                    }
                 })[lyricsView.lyricsState === "none" && !Spotify.track ? "" : lyricsView.lyricsState] || null
             glyph: copy ? copy.glyph : ""
             title: copy ? copy.title : ""

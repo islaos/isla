@@ -33,17 +33,33 @@ Scope {
             album.tracks[1][0] = "Vento Sul";
             Catalog.artists[album.artist].name = artist;
             const text = dev.lrc(214);
-            MockLyrics.RECORDS.push(MockLyrics.record(90001 + MockLyrics.RECORDS.length, title, artist, album.name, 214, { syncedLyrics: text, plainLyrics: MockLyrics.stripStamps(text) }));
+            MockLyrics.RECORDS.push(MockLyrics.record(90001 + MockLyrics.RECORDS.length, title, artist, album.name, 214, {
+                syncedLyrics: text,
+                plainLyrics: MockLyrics.stripStamps(text)
+            }));
             Spotify.hold(media);
-            Control.apply(Spotify, { track: album.id + "-1", progressMs: 75000, isPlaying: true, liked: false, queue: { fromYou: [album.id + "-2"] } });
+            Control.apply(Spotify, {
+                track: album.id + "-1",
+                progressMs: 75000,
+                isPlaying: true,
+                liked: false,
+                queue: {
+                    fromYou: [album.id + "-2"]
+                }
+            });
             return "ok";
         }
         function pause(): string {
-            Control.apply(Spotify, { isPlaying: false });
+            Control.apply(Spotify, {
+                isPlaying: false
+            });
             return "ok";
         }
         function stop(): string {
-            Control.apply(Spotify, { track: null, isPlaying: false });
+            Control.apply(Spotify, {
+                track: null,
+                isPlaying: false
+            });
             Spotify.release(media);
             return "ok";
         }

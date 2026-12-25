@@ -1,4 +1,5 @@
-# Tests of the formatter adapters: what clang-format's report turns into.
+# Tests of the formatter adapters: what clang-format's report and qmlformat's copies turn into.
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -29,6 +30,24 @@ class ClangFormatTests(unittest.TestCase):
     def test_nothing_to_format_runs_nothing(self):
         self.assertEqual(self.counts({"c.qml": "qml"}), {})
         self.assertIsNone(self.asked)
+
+
+class QmlFormatTests(unittest.TestCase):
+    def test_only_changed_files_count_and_the_originals_stay(self):
+        def tidy(_repo, argv):
+            for path in map(Path, argv[argv.index("--inplace") + 1 :]):
+                path.write_text(path.read_text(encoding="utf-8").replace("  ", " "), encoding="utf-8")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ui").mkdir()
+            (root / "ui/Loose.qml").write_text("Item  {}\n", encoding="utf-8")
+            (root / "Tidy.qml").write_text("Item {}\n", encoding="utf-8")
+            sources = {"ui/Loose.qml": "qml", "Tidy.qml": "qml"}
+            repo = repo_model.Repo(root, {}, sorted(sources), sources, {}, [])
+            with mock.patch.object(formatters, "run_tool", side_effect=tidy):
+                self.assertEqual(dict(formatters.qmlformat(repo)), {"ui/Loose.qml": 1})
+            self.assertEqual((root / "ui/Loose.qml").read_text(encoding="utf-8"), "Item  {}\n")
 
 
 if __name__ == "__main__":

@@ -28,8 +28,7 @@ Singleton {
                 reply: reply === true
             },
             dwell: n.urgency === NotificationUrgency.Critical ? 0 : 5000,
-            spoken: NotificationCenter.bodyOf(n) ? Fill.fill(qsTr("Notification, %1: %2"), [who, NotificationCenter.bodyOf(n)])
-                : qsTr("Notification, %1").arg(who)
+            spoken: NotificationCenter.bodyOf(n) ? Fill.fill(qsTr("Notification, %1: %2"), [who, NotificationCenter.bodyOf(n)]) : qsTr("Notification, %1").arg(who)
         };
     }
 

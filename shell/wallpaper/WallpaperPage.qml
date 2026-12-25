@@ -33,21 +33,13 @@ ControlPage {
             onClicked: page.view.openSettings("appearance")
         }
     }
-    sections: [
-        view.keys.group("source", picker.canShade || picker.canPlay ? 1 : 0, 1, () => {}, (i, dir) => {
+    sections: [view.keys.group("source", picker.canShade || picker.canPlay ? 1 : 0, 1, () => {}, (i, dir) => {
             picker.stepSource(dir);
             return true;
-        }),
-        view.keys.group("target", owner ? 1 : 0, 1, () => {}, (i, dir) => {
+        }), view.keys.group("target", owner ? 1 : 0, 1, () => {}, (i, dir) => {
             picker.stepTarget(dir);
             return true;
-        }),
-        view.keys.group("find", 1, 1, () => picker.findField.focusInput()),
-        view.keys.group("tiles", owner ? picker.count : 0, 3, i => picker.pick(i)),
-        view.keys.group("play", picker.shading || picker.moving ? 4 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)),
-        view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])),
-        view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))
-    ]
+        }), view.keys.group("find", 1, 1, () => picker.findField.focusInput()), view.keys.group("tiles", owner ? picker.count : 0, 3, i => picker.pick(i)), view.keys.group("play", picker.shading || picker.moving ? 4 : 0, 1, i => picker.playback.press(i), (i, dir) => picker.playback.adjust(i, dir)), view.keys.group("buttons", picker.buttons.length, 4, i => picker.press(picker.buttons[i])), view.keys.group("appearance", look.stops, 1, () => {}, (i, dir) => look.adjust(i, dir))]
     onShownChanged: if (shown)
         Wallpaper.refresh()
 

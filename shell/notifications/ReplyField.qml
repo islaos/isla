@@ -93,7 +93,6 @@ Item {
         onCancelled: field.cancelled()
     }
 
-
     Text {
         id: statusLabel
 
@@ -138,7 +137,8 @@ Item {
             to: 360
             duration: 900
             loops: Animation.Infinite
-            onRunningChanged: if (!running) sendButton.rotation = 0
+            onRunningChanged: if (!running)
+                sendButton.rotation = 0
         }
     }
 

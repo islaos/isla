@@ -124,7 +124,8 @@ TempRow {
         radius: 12
         color: Theme.fillHover
 
-        onKeyChanged: if (key !== "" && !Theme.reducedMotion) pop.restart()
+        onKeyChanged: if (key !== "" && !Theme.reducedMotion)
+            pop.restart()
 
         NumberAnimation {
             id: pop

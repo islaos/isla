@@ -57,7 +57,10 @@ Scope {
         const answer = MockLyrics.handle(path, query);
         if (answer === null)
             return;
-        mockReply.pending = { job: job, run: () => cb(answer.status, answer.body) };
+        mockReply.pending = {
+            job: job,
+            run: () => cb(answer.status, answer.body)
+        };
         mockReply.restart();
     }
 

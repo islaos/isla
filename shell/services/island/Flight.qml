@@ -27,7 +27,11 @@ Singleton {
         const win = item ? item.Window.window : null;
         if (!win)
             return;
-        const spot = at ?? {x: 0, y: 0, size: item.width};
+        const spot = at ?? {
+            x: 0,
+            y: 0,
+            size: item.width
+        };
         const pos = item.mapToItem(null, spot.x, spot.y);
         root.app = app;
         root.from = from;

@@ -46,7 +46,6 @@ Item {
             onMoreRequested: anchor => more.open(anchor)
         }
 
-
         EdgeScroll {}
     }
 

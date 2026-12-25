@@ -28,7 +28,16 @@ Row {
             spacing: 2
 
             Repeater {
-                model: [{ value: "grid", label: "Grid" }, { value: "list", label: "List" }]
+                model: [
+                    {
+                        value: "grid",
+                        label: "Grid"
+                    },
+                    {
+                        value: "list",
+                        label: "List"
+                    }
+                ]
 
                 delegate: Rectangle {
                     id: option

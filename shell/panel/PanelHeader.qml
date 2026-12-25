@@ -52,7 +52,9 @@ Column {
                 text: Weather.temperatureLabel
                 font.family: Theme.font
                 font.pixelSize: Theme.fs(17)
-                font.features: { "tnum": 1 }
+                font.features: {
+                    "tnum": 1
+                }
                 color: Theme.inkDim
                 renderType: Theme.textRendering
             }
@@ -67,10 +69,9 @@ Column {
     Text {
         width: 220
         elide: Text.ElideRight
-        text: header.statusHovered ? header.statusCaption
-            : weatherHover.hovered && Weather.ready ? (Weather.place ? Fill.fill(qsTr("%1 in %2"), [Weather.condition, Weather.place]) : Weather.condition)
-            //: A date format: weekday, month, day.
-            : I18n.locale.toString(Clock.now, qsTr("dddd, MMMM d"))
+        text: header.statusHovered ? header.statusCaption : weatherHover.hovered && Weather.ready ? (Weather.place ? Fill.fill(qsTr("%1 in %2"), [Weather.condition, Weather.place]) : Weather.condition) :
+        //: A date format: weekday, month, day.
+        I18n.locale.toString(Clock.now, qsTr("dddd, MMMM d"))
         textFormat: Text.PlainText
         font.family: Theme.font
         font.pixelSize: Theme.fs(13)

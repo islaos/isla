@@ -27,20 +27,17 @@ QtObject {
 
     function audio() {
         const pick = (a, text, glyph, size) => keyed("recordAudio", {
-                    text: text,
-                    glyph: glyph,
-                    glyphSize: size || 16,
-                    checked: Recorder.audio === a,
-                    action: () => Recorder.remember(a)
-                });
+                text: text,
+                glyph: glyph,
+                glyphSize: size || 16,
+                checked: Recorder.audio === a,
+                action: () => Recorder.remember(a)
+            });
         return [
             {
                 header: "Audio"
             },
-            pick("none", "No sound", Theme.glyph.volumeOff),
-            pick("mic", "Microphone", Theme.glyph.microphone),
-            pick("system", "System audio", Theme.glyph.volumeHigh),
-            pick("both", "System audio and microphone", Theme.glyph.speakerMic, 10),
+            pick("none", "No sound", Theme.glyph.volumeOff), pick("mic", "Microphone", Theme.glyph.microphone), pick("system", "System audio", Theme.glyph.volumeHigh), pick("both", "System audio and microphone", Theme.glyph.speakerMic, 10),
             {
                 header: "System audio is what the speakers play."
             },
@@ -73,10 +70,10 @@ QtObject {
             text: "Save to " + Capture.folderLabel,
             glyph: Theme.glyph.folder,
             sub: () => Folders.keys(Capture.folderKind).map(k => ({
-                        text: Folders.label(Capture.folderKind, k),
-                        checked: k === Capture.folderKey,
-                        action: () => Capture.setPref(key, k)
-                    }))
+                            text: Folders.label(Capture.folderKind, k),
+                            checked: k === Capture.folderKey,
+                            action: () => Capture.setPref(key, k)
+                        }))
         });
     }
 
@@ -103,8 +100,9 @@ QtObject {
                 header: "Delay"
             },
             delayItem(0, "Off"), delayItem(3, "3 seconds"), delayItem(10, "10 seconds"),
-            { separator: true },
-            pointerItem(pointer), folderItem(folder)
-        ].concat(note(["captureDelay", pointer, folder]), lastItems(recording));
+            {
+                separator: true
+            },
+            pointerItem(pointer), folderItem(folder)].concat(note(["captureDelay", pointer, folder]), lastItems(recording));
     }
 }

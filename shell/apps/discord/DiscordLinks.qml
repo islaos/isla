@@ -14,12 +14,7 @@ Singleton {
 
     // The web links the desktop app would take, in the order they are
     // tried: [pattern, the page for its match].
-    readonly property var webLinks: [
-        [new RegExp(`^https?:\\/\\/${hosts}\\/(channels\\/[^?#\\s]+?)\\/?(?:[?#].*)?$`, "i"), m => root.page(m[1])],
-        [new RegExp(`^https?:\\/\\/${hosts}\\/invite\\/([\\w-]+)\\/?(?:[?#].*)?$`, "i"), m => root.invitePage(m[1])],
-        [/^https?:\/\/(?:www\.)?discord\.gg\/([\w-]+)\/?(?:[?#].*)?$/i, m => root.invitePage(m[1])],
-        [new RegExp(`^https?:\\/\\/${hosts}\\/(?:app|channels\\/@me)?\\/?(?:[?#].*)?$`, "i"), m => ""]
-    ]
+    readonly property var webLinks: [[new RegExp(`^https?:\\/\\/${hosts}\\/(channels\\/[^?#\\s]+?)\\/?(?:[?#].*)?$`, "i"), m => root.page(m[1])], [new RegExp(`^https?:\\/\\/${hosts}\\/invite\\/([\\w-]+)\\/?(?:[?#].*)?$`, "i"), m => root.invitePage(m[1])], [/^https?:\/\/(?:www\.)?discord\.gg\/([\w-]+)\/?(?:[?#].*)?$/i, m => root.invitePage(m[1])], [new RegExp(`^https?:\\/\\/${hosts}\\/(?:app|channels\\/@me)?\\/?(?:[?#].*)?$`, "i"), m => ""]]
 
     // The Discord web page for a link the desktop app would take:
     // discord://-/channels/<server>/<channel>[/<message>] and

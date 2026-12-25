@@ -67,18 +67,13 @@ PickMenu {
             "glyph": G.video,
             "hint": "J",
             "action": () => CalendarStore.join(event.id)
-        } : null,
-        call ? {
+        } : null, call ? {
             "text": "Copy call link",
             "glyph": G.copy,
             "action": () => CalendarStore.copyLink(event.id)
-        } : null,
-        answers ? {
+        } : null, answers ? {
             "separator": true
-        } : null,
-        answers ? row("Going", "accepted") : null,
-        answers ? row("Maybe", "tentative") : null,
-        answers ? row("Not going", "declined") : null,
+        } : null, answers ? row("Going", "accepted") : null, answers ? row("Maybe", "tentative") : null, answers ? row("Not going", "declined") : null,
         {
             "separator": true
         },
@@ -90,21 +85,18 @@ PickMenu {
                 view.select(event.id);
                 view.edit();
             }
-        } : null,
-        editable ? {
+        } : null, editable ? {
             "text": "Duplicate",
             "glyph": G.copy,
             "hint": "Ctrl D",
             "action": () => view.compose("form", DraftOut.duplicate(event))
-        } : null,
-        editable && targets.length > 1 ? {
+        } : null, editable && targets.length > 1 ? {
             "text": "Move to calendar",
             "glyph": G.calBlank,
             "more": true,
             "keep": true,
             "action": () => menu.moving = true
-        } : null,
-        editable ? {
+        } : null, editable ? {
             "text": "Delete",
             "glyph": G.trash,
             "hint": "Del",
@@ -113,7 +105,6 @@ PickMenu {
                 view.select(event.id);
                 view.remove();
             }
-        } : null
-    ].filter(Boolean)
+        } : null].filter(Boolean)
     onDone: view.closePopover()
 }

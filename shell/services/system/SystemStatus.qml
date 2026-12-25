@@ -36,10 +36,7 @@ Singleton {
     readonly property bool audioReady: sink !== null && sink.audio !== null
     readonly property real volume: audioReady ? sink.audio.volume : 0
     readonly property bool muted: audioReady && sink.audio.muted
-    readonly property string volumeGlyph: !audioReady || muted || volume <= 0.001 ? Theme.glyph.volumeOff
-        : volume < 0.34 ? Theme.glyph.volumeLow
-        : volume < 0.67 ? Theme.glyph.volumeMedium
-        : Theme.glyph.volumeHigh
+    readonly property string volumeGlyph: !audioReady || muted || volume <= 0.001 ? Theme.glyph.volumeOff : volume < 0.34 ? Theme.glyph.volumeLow : volume < 0.67 ? Theme.glyph.volumeMedium : Theme.glyph.volumeHigh
     readonly property string volumeLabel: !audioReady ? "No output" : muted ? "Muted" : Math.round(volume * 100) + "%"
 
     // `level` moved by `steps` 5% notches, snapped to the grid. Down from

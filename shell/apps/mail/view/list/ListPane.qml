@@ -110,15 +110,51 @@ Item {
         const q = (MailStore.view || {}).query || "";
         const k = kind;
         if (k === "unavailable")
-            return { glyph: G.emailOff, title: "Mail isn't running", text: "Isla couldn't start its mail helper (isla-mail).", warn: true, run: () => {} };
+            return {
+                glyph: G.emailOff,
+                title: "Mail isn't running",
+                text: "Isla couldn't start its mail helper (isla-mail).",
+                warn: true,
+                run: () => {}
+            };
         if (k === "noAccount")
-            return { glyph: G.person, title: "No Google account yet", text: "Add one in Online Accounts, with Mail turned on.", action: "Open Online Accounts", run: () => MailStore.openAccounts() };
+            return {
+                glyph: G.person,
+                title: "No Google account yet",
+                text: "Add one in Online Accounts, with Mail turned on.",
+                action: "Open Online Accounts",
+                run: () => MailStore.openAccounts()
+            };
         if (k === "problem")
-            return { glyph: problem.glyph, title: problem.title, text: problem.text, action: problem.fixText, warn: true, run: () => MailStore.openAccounts() };
+            return {
+                glyph: problem.glyph,
+                title: problem.title,
+                text: problem.text,
+                action: problem.fixText,
+                warn: true,
+                run: () => MailStore.openAccounts()
+            };
         if (k === "error")
-            return { glyph: G.alert, title: "Couldn't load this list", text: errors[MailStore.error] || "Gmail answered with an error.", action: "Try again", warn: true, run: () => MailStore.refresh() };
+            return {
+                glyph: G.alert,
+                title: "Couldn't load this list",
+                text: errors[MailStore.error] || "Gmail answered with an error.",
+                action: "Try again",
+                warn: true,
+                run: () => MailStore.refresh()
+            };
         if (q !== "")
-            return { glyph: G.magnify, title: "No messages match", text: "Try other words, or Gmail's search words such as from: or has:attachment.", run: () => {} };
-        return { glyph: G.inbox, title: "Nothing in " + head.title, text: "New mail shows here as it arrives.", run: () => {} };
+            return {
+                glyph: G.magnify,
+                title: "No messages match",
+                text: "Try other words, or Gmail's search words such as from: or has:attachment.",
+                run: () => {}
+            };
+        return {
+            glyph: G.inbox,
+            title: "Nothing in " + head.title,
+            text: "New mail shows here as it arrives.",
+            run: () => {}
+        };
     }
 }

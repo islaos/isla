@@ -23,13 +23,15 @@ Scope {
         for (const k of ["context_uri", "offset", "uris", "position_ms"])
             if (spec[k] !== undefined)
                 body[k] = spec[k];
-        const go = deviceId => commands.command("PUT", "/me/player/play", deviceId ? { device_id: deviceId } : {}, body, (ok, status, resp) => {
-            const reason = resp && resp.error ? resp.error.reason : "";
-            if (ok || !spec.fallback || (status !== 400 && status !== 404) || reason === "NO_ACTIVE_DEVICE")
-                return false;
-            root.play(spec.fallback);
-            return true;
-        });
+        const go = deviceId => commands.command("PUT", "/me/player/play", deviceId ? {
+                device_id: deviceId
+            } : {}, body, (ok, status, resp) => {
+                const reason = resp && resp.error ? resp.error.reason : "";
+                if (ok || !spec.fallback || (status !== 400 && status !== 404) || reason === "NO_ACTIVE_DEVICE")
+                    return false;
+                root.play(spec.fallback);
+                return true;
+            });
         playback.isPlaying = true;
         playback.hold();
         if (auth.playHere && !deviceIsHere)
@@ -52,7 +54,11 @@ Scope {
         if (!ready)
             return "signed-out";
         const kind = uri.split(":")[1];
-        play(kind === "track" || kind === "episode" ? { uris: [uri] } : { context_uri: uri });
+        play(kind === "track" || kind === "episode" ? {
+            uris: [uri]
+        } : {
+            context_uri: uri
+        });
         SpotifyPlace.openOn("player");
         return "playing";
     }

@@ -42,12 +42,20 @@ Scope {
     }
 
     function write(id, entry) {
-        const clean = { kind: entry.kind, record: entry.record || null, fetchedAt: entry.fetchedAt || Date.now(), offsetMs: entry.offsetMs || 0 };
+        const clean = {
+            kind: entry.kind,
+            record: entry.record || null,
+            fetchedAt: entry.fetchedAt || Date.now(),
+            offsetMs: entry.offsetMs || 0
+        };
         if (memoryOnly) {
             _memory[id] = clean;
             return;
         }
-        _pending.push({ path: pathFor(id), text: JSON.stringify(clean) });
+        _pending.push({
+            path: pathFor(id),
+            text: JSON.stringify(clean)
+        });
         if (_dirMade)
             flush();
         else if (!mkdir.running)

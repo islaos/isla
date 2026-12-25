@@ -101,7 +101,8 @@ Item {
                 }
             }
             onHovered: i => chrome.browser.select(i, false)
-            onPointerLeft: if (!chrome.browser.byKeyboard) chrome.browser.selected = -1
+            onPointerLeft: if (!chrome.browser.byKeyboard)
+                chrome.browser.selected = -1
             onPicked: i => chrome.browser.activate(i)
             onOpened: i => chrome.browser.open(i)
             onCardPicked: card => chrome.browser.pickCard(card)

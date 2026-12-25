@@ -19,21 +19,50 @@ Row {
         const ev = event;
         const out = [];
         if (now >= ev.start && now < ev.end)
-            out.push({ text: "now", tone: "accent", bold: true });
+            out.push({
+                text: "now",
+                tone: "accent",
+                bold: true
+            });
         if (ev.invite)
-            out.push({ text: "invite", tone: "accent" });
+            out.push({
+                text: "invite",
+                tone: "accent"
+            });
         if (ev.meetUrl)
-            out.push({ glyph: G.videoOutline, text: "Meet" });
+            out.push({
+                glyph: G.videoOutline,
+                text: "Meet"
+            });
         else if (ev.location)
-            out.push({ glyph: G.mapMarker, text: ev.location.split(",")[0] });
+            out.push({
+                glyph: G.mapMarker,
+                text: ev.location.split(",")[0]
+            });
         else if (ev.focus)
-            out.push({ glyph: G.target, text: "Focus" });
+            out.push({
+                glyph: G.target,
+                text: "Focus"
+            });
         if (ev.room)
-            out.push({ text: "·", tone: "faint" }, { text: ev.room.split(",")[0] });
+            out.push({
+                text: "·",
+                tone: "faint"
+            }, {
+                text: ev.room.split(",")[0]
+            });
         if ((ev.overlaps || []).length > 0)
-            out.push({ text: "·", tone: "faint" }, { text: "overlap", tone: "warn" });
+            out.push({
+                text: "·",
+                tone: "faint"
+            }, {
+                text: "overlap",
+                tone: "warn"
+            });
         if (!out.length)
-            out.push({ text: Dates.dur(Days.lengthMin(ev)) });
+            out.push({
+                text: Dates.dur(Days.lengthMin(ev))
+            });
         return out;
     }
 

@@ -12,9 +12,7 @@ Scope {
     function withDevice(cb) {
         commands.api.request("GET", "/me/player/devices", {}, (status, body) => {
             const list = (body && body.devices) || [];
-            const pick = list.find(d => d.is_active && !d.is_restricted)
-                || list.find(d => d.name === root.commands.deviceName && !d.is_restricted)
-                || list.find(d => !d.is_restricted);
+            const pick = list.find(d => d.is_active && !d.is_restricted) || list.find(d => d.name === root.commands.deviceName && !d.is_restricted) || list.find(d => !d.is_restricted);
             if (pick)
                 cb(pick.id);
             else if (status === 200)

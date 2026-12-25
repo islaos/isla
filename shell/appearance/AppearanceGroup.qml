@@ -33,7 +33,8 @@ Group {
 
     ChoiceRow {
         glyph: Theme.glyph.themeLightDark
-        title: "Appearance"; nixKey: "appearance" // i18n: not text
+        title: "Appearance"
+        nixKey: "appearance" // i18n: not text
         sub: group.owner ? (IslaState.keyText("dark") ? IslaState.keyText("dark") + " switches; " : "") + "GTK and apps follow" : "The island's own mode"
 
         Segmented {
@@ -49,7 +50,8 @@ Group {
 
     ChoiceRow {
         glyph: Theme.glyph.palette
-        title: "Colors from"; nixKey: "paletteSource" // i18n: not text
+        title: "Colors from"
+        nixKey: "paletteSource" // i18n: not text
         sub: group.owner ? group.sourceSubs[ThemePalette.source] : "colors.json, as it is"
 
         Segmented {
@@ -93,7 +95,8 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "wallpaper"
-        title: "Scheme"; nixKey: "paletteScheme" // i18n: not text
+        title: "Scheme"
+        nixKey: "paletteScheme" // i18n: not text
         sub: "How matugen reads the wallpaper"
 
         Segmented {
@@ -109,7 +112,8 @@ Group {
 
     ChoiceRow {
         visible: group.owner && ThemePalette.source === "builtin"
-        title: "Palette"; nixKey: "paletteBuiltin" // i18n: not text
+        title: "Palette"
+        nixKey: "paletteBuiltin" // i18n: not text
         sub: "Isla's own palettes"
 
         Segmented {

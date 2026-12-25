@@ -20,9 +20,13 @@ Item {
 
     required property var deck
 
-    IdleHover { idle: idle }
+    IdleHover {
+        idle: idle
+    }
 
-    IdleAlerts { idle: idle }
+    IdleAlerts {
+        idle: idle
+    }
 
     // Every guard of SPEC 3.1.
     readonly property bool wanted: {

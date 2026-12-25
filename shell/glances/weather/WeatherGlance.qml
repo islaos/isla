@@ -28,13 +28,26 @@ GlanceDef {
     }
 
     function menuHead(entry) {
-        return { glyph: Weather.glyph, text: Weather.place ? Weather.place + ", " : "", bold: Weather.temperatureLabel };
+        return {
+            glyph: Weather.glyph,
+            text: Weather.place ? Weather.place + ", " : "",
+            bold: Weather.temperatureLabel
+        };
     }
 
     function actions(entry) {
         return [
-            { label: qsTr("Refresh"), glyph: String.fromCodePoint(0xF0450), hint: updatedLine(), run: () => Weather.refresh() },
-            { label: qsTr("Open forecast"), glyph: String.fromCodePoint(0xF03CC), run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e) }
+            {
+                label: qsTr("Refresh"),
+                glyph: String.fromCodePoint(0xF0450),
+                hint: updatedLine(),
+                run: () => Weather.refresh()
+            },
+            {
+                label: qsTr("Open forecast"),
+                glyph: String.fromCodePoint(0xF03CC),
+                run: (deck, e) => e && e.side ? deck.bubbles.openCard(e.key) : deck.open(e)
+            }
         ];
     }
 }

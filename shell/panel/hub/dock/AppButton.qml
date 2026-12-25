@@ -132,7 +132,9 @@ Item {
             font.family: Theme.font
             font.pixelSize: Theme.fs(10)
             font.weight: Font.Bold
-            font.features: { "tnum": 1 }
+            font.features: {
+                "tnum": 1
+            }
             color: Theme.inkOnAccent
             renderType: Theme.textRendering
         }

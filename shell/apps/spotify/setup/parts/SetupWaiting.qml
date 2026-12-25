@@ -27,7 +27,9 @@ Item {
         text: "listening on 127.0.0.1:" + Spotify.redirectPort
         font.family: Theme.font
         font.pixelSize: Theme.fs(12)
-        font.features: { "tnum": 1 }
+        font.features: {
+            "tnum": 1
+        }
         color: Theme.inkFaint
         renderType: Theme.textRendering
     }

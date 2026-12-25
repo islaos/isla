@@ -15,7 +15,8 @@ QtObject {
             {
                 text: word,
                 glyph: Theme.glyph.enter,
-                shortcut: "Enter", // i18n: not text
+                // i18n: not text
+                shortcut: "Enter",
                 action: open
             }
         ];

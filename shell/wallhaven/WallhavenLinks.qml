@@ -26,5 +26,4 @@ Scope {
                 links.results.reveal(i);
         }
     }
-
 }

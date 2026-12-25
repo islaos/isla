@@ -27,7 +27,10 @@ Scope {
             });
             return;
         }
-        _refreshWaiters.push({ ok: ok, fail: fail });
+        _refreshWaiters.push({
+            ok: ok,
+            fail: fail
+        });
         if (!refreshP.running) {
             refreshP.lastError = "";
             refreshP.lastMessage = "";

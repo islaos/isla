@@ -31,7 +31,6 @@ Rectangle {
     opacity: timer.running ? 1 : 0
     visible: opacity > 0.01
 
-
     transform: Translate {
         y: toast.lift
     }

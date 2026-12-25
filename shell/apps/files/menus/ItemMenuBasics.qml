@@ -74,8 +74,6 @@ QtObject {
                 "danger": true,
                 "action": () => root.desk.ops.deleteForever(paths)
             },
-            separator(),
-            propertiesItem(entries.length === 1 ? entries[0] : null, "")
-        ];
+            separator(), propertiesItem(entries.length === 1 ? entries[0] : null, "")];
     }
 }

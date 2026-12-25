@@ -7,7 +7,9 @@ Text {
     width: 38
     font.family: Theme.font
     font.pixelSize: Theme.fs(11)
-    font.features: { "tnum": 1 }
+    font.features: {
+        "tnum": 1
+    }
     color: Theme.inkDim
     renderType: Theme.textRendering
 }

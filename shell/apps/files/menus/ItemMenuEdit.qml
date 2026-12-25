@@ -30,19 +30,19 @@ QtObject {
                 "text": "Compress",
                 "glyph": FileIcons.kinds.archive,
                 "sub": () => [
-                    {
-                        "text": "Zip archive",
-                        "glyph": FileIcons.kinds.archive,
-                        "shortcut": ".zip",
-                        "action": () => root.desk.ops.compress(paths, "zip")
-                    },
-                    {
-                        "text": "Tar archive",
-                        "glyph": FileIcons.kinds.archive,
-                        "shortcut": ".tar.gz",
-                        "action": () => root.desk.ops.compress(paths, "tar.gz")
-                    }
-                ]
+                        {
+                            "text": "Zip archive",
+                            "glyph": FileIcons.kinds.archive,
+                            "shortcut": ".zip",
+                            "action": () => root.desk.ops.compress(paths, "zip")
+                        },
+                        {
+                            "text": "Tar archive",
+                            "glyph": FileIcons.kinds.archive,
+                            "shortcut": ".tar.gz",
+                            "action": () => root.desk.ops.compress(paths, "tar.gz")
+                        }
+                    ]
             });
         return list;
     }

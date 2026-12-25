@@ -17,7 +17,13 @@ Scope {
             w.temperature = 20;
             w.code = 3;
             w.day = true;
-            w.hours = [[14, 3, 20], [15, 3, 21], [16, 2, 21], [17, 61, 18], [18, 65, 17], [19, 61, 16]].map(h => ({ hour: h[0], code: h[1], day: true, temp: h[2], chance: h[0] >= 17 ? 80 : 20 }));
+            w.hours = [[14, 3, 20], [15, 3, 21], [16, 2, 21], [17, 61, 18], [18, 65, 17], [19, 61, 16]].map(h => ({
+                        hour: h[0],
+                        code: h[1],
+                        day: true,
+                        temp: h[2],
+                        chance: h[0] >= 17 ? 80 : 20
+                    }));
             w.rainHour = 17;
             w.rainChance = 80;
             w.min = 14;

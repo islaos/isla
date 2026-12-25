@@ -100,8 +100,10 @@ Activity {
     // arrive before the first open. It waits for the injected style and
     // script, or the page would load without them.
     readonly property bool preload: app.running && app.sourcesLoaded && outputName === IslaState.primaryScreen
-    onPreloadChanged: if (preload && app.view === null) app.attach(frameItem)
-    Component.onCompleted: if (preload && app.view === null) app.attach(frameItem)
+    onPreloadChanged: if (preload && app.view === null)
+        app.attach(frameItem)
+    Component.onCompleted: if (preload && app.view === null)
+        app.attach(frameItem)
 
     WebFrame {
         id: frameItem

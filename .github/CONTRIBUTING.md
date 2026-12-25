@@ -67,7 +67,7 @@ limits below; older files over them are listed in `quality-baseline.json`.
 - Every source file starts with a one-line comment saying what it does; run
   `nix run .#quality -- --write-index` after adding, moving or re-describing a
   file.
-- Linters: qmllint, clippy, rustfmt, clang-format, ruff, shfmt, stylua, prettier, statix, deadnix, shellcheck, nixfmt.
+- Linters: qmllint, clippy, rustfmt, clang-format, ruff, shfmt, stylua, prettier, qmlformat, statix, deadnix, shellcheck, nixfmt.
 - `quality-baseline.json` may only shrink: fix the code, never add to it.
 
 ## Language

@@ -148,5 +148,4 @@ Activity {
             travel: pager.shape.w * 0.6
         }
     }
-
 }

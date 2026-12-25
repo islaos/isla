@@ -37,8 +37,12 @@ Item {
     readonly property real miniW: Math.max(32, Math.ceil(content.miniWidth) + 20)
     readonly property real slotX: innerLeft ? host.cx + host.restW / 2 + 8 : host.cx - host.restW / 2 - 8 - bw.value
 
-    readonly property BubbleSprings springs: BubbleSprings { owner: bubble }
-    readonly property BubbleMotion moves: BubbleMotion { owner: bubble }
+    readonly property BubbleSprings springs: BubbleSprings {
+        owner: bubble
+    }
+    readonly property BubbleMotion moves: BubbleMotion {
+        owner: bubble
+    }
     readonly property Spring xs: springs.xs
     readonly property Spring ys: springs.ys
     readonly property Spring ss: springs.ss
@@ -57,14 +61,18 @@ Item {
     property real inkHold: 1
     property real tHold: 0
 
-
     // The drawn pose: hidden bubbles tuck towards the pill's centre.
     readonly property real v01: Geometry.clamp(vis.value, 0, 1)
     readonly property real drawX: Geometry.lerp(host.cx - bw.value / 2, parkLike ? slotX : xs.value, v01)
     readonly property real drawY: Math.max(0, ys.value)
     readonly property real sc: Math.max(0.05, ss.value * Geometry.lerp(0.6, 1, v01))
     // The visible (scaled) rect, scaled from the top centre.
-    readonly property var rect: ({ x: drawX + bw.value * (1 - sc) / 2, y: drawY, w: bw.value * sc, h: bh.value * sc })
+    readonly property var rect: ({
+            x: drawX + bw.value * (1 - sc) / 2,
+            y: drawY,
+            w: bw.value * sc,
+            h: bh.value * sc
+        })
     readonly property real neckWidth: v01 > 0.5 ? 18 * Geometry.clamp(tether.value, 0, 1) : 0
 
     x: drawX
@@ -87,8 +95,12 @@ Item {
             h: Math.min(drawY + rect.h - (drawY <= 1 ? -40 : drawY), 160),
             r: Math.min(br.value * sc, rect.w / 2)
         })
-    readonly property string gooNeck: Geometry.path(host.pillRect, { l: rect.x, r: rect.x + rect.w, t: drawY, b: drawY + Math.min(rect.h, 32) }, neckWidth, 0, 48)
-
+    readonly property string gooNeck: Geometry.path(host.pillRect, {
+        l: rect.x,
+        r: rect.x + rect.w,
+        t: drawY,
+        b: drawY + Math.min(rect.h, 32)
+    }, neckWidth, 0, 48)
 
     onCardOnChanged: {
         if (cardOn) {
@@ -99,7 +111,6 @@ Item {
             Qt.callLater(moves.landed);
         }
     }
-
 
     BubbleBody {
         anchors.fill: parent

@@ -21,11 +21,13 @@ ControlPage {
 
     readonly property string query: search.query
     readonly property var fresh: Registry.all(IslaState.featureView).filter(e => Guide.newIds.includes(e.id))
-    readonly property var blocks: [{
-            id: "new", // i18n: not text
+    readonly property var blocks: [
+        {
+            id: "new",
             title: qsTr("New since you last looked"),
             rows: fresh
-        }].concat(Registry.areas().map(a => ({
+        }
+    ].concat(Registry.areas().map(a => ({
                 id: a.id,
                 title: a.title,
                 rows: Registry.all(IslaState.featureView).filter(e => e.area === a.id)
@@ -57,7 +59,7 @@ ControlPage {
         view.keys.forceActiveFocus();
     }
 
-    sections: [view.keys.group("find", 1, 1, () => search.focusInput())].concat(blocks.map(b => view.keys.group(b.id, lit(b).length, 1, i => page.open(lit(b)[i])))) // i18n: not text
+    sections: [view.keys.group("find", 1, 1, () => search.focusInput())].concat(blocks.map(b => view.keys.group(b.id, lit(b).length, 1, i => page.open(lit(b)[i]))))
 
     onShownChanged: {
         if (!shown)

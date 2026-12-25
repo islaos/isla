@@ -124,5 +124,4 @@ Item {
             card.mprisPosition = seconds;
         }
     }
-
 }

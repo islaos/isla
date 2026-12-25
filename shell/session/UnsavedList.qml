@@ -13,9 +13,9 @@ Reveal {
     property bool active: false
     // Each {cls, file} (Unsaved.scan).
     readonly property var apps: active ? Unsaved.scan(Hyprland.toplevels.values.map(t => ({
-                    title: t.title,
-                    cls: t.wayland && t.wayland.appId ? t.wayland.appId : t.lastIpcObject?.class ?? ""
-                }))) : []
+                title: t.title,
+                cls: t.wayland && t.wayland.appId ? t.wayland.appId : t.lastIpcObject?.class ?? ""
+            }))) : []
     // The room the list takes under the line: its height and a 16 px gap, or none.
     readonly property real room: apps.length > 0 ? rows.implicitHeight + 16 : 0
 

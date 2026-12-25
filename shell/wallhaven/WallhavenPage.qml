@@ -44,14 +44,7 @@ ControlPage {
             onClicked: page.toggleKey()
         }
     }
-    sections: [
-        view.keys.group("search", search.stops, search.stops, i => search.activate(i), (i, dir) => search.adjust(i, dir)),
-        view.keys.group("key", page.keyItem?.stops ?? 0, 1, i => page.keyItem?.activate(i)),
-        view.keys.group("filters", page.filtersItem?.stops ?? 0, 1, i => page.filtersItem?.activate(i), (i, dir) => page.filtersItem?.adjust(i, dir) ?? false),
-        view.keys.group("tiles", Wallhaven.results.count, 4, i => page.choose(i)),
-        view.keys.group("retry", results.canRetry ? 1 : 0, 1, () => Wallhaven.loadMore()),
-        view.keys.group("buttons", canAct ? 2 : 0, 2, i => page.act(i === 1))
-    ]
+    sections: [view.keys.group("search", search.stops, search.stops, i => search.activate(i), (i, dir) => search.adjust(i, dir)), view.keys.group("key", page.keyItem?.stops ?? 0, 1, i => page.keyItem?.activate(i)), view.keys.group("filters", page.filtersItem?.stops ?? 0, 1, i => page.filtersItem?.activate(i), (i, dir) => page.filtersItem?.adjust(i, dir) ?? false), view.keys.group("tiles", Wallhaven.results.count, 4, i => page.choose(i)), view.keys.group("retry", results.canRetry ? 1 : 0, 1, () => Wallhaven.loadMore()), view.keys.group("buttons", canAct ? 2 : 0, 2, i => page.act(i === 1))]
     onShownChanged: {
         if (shown) {
             Wallhaven.show();

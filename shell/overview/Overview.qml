@@ -162,5 +162,4 @@ Singleton {
         onTriggered: if (root.shown)
             WindowPlaces.fetch()
     }
-
 }

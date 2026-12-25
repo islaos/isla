@@ -15,6 +15,7 @@ let
     deadnix = [ pkgs.deadnix ];
     shellcheck = [ pkgs.shellcheck ];
     qmllint = [ pkgs.qt6.qtdeclarative ];
+    qmlformat = [ pkgs.qt6.qtdeclarative ];
     clippy = [
       pkgs.cargo
       pkgs.clippy

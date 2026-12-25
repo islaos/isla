@@ -18,7 +18,11 @@ Scope {
         if (!playback.ready || _inFlight || Date.now() < api.backoffUntil)
             return;
         _inFlight = true;
-        api.request("GET", "/me/player", { query: { additional_types: "episode" } }, (status, body) => {
+        api.request("GET", "/me/player", {
+            query: {
+                additional_types: "episode"
+            }
+        }, (status, body) => {
             root._inFlight = false;
             if (status === 204 || (status === 200 && !body))
                 root.playback.applyState(null);

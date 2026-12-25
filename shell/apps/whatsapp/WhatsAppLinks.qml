@@ -11,12 +11,9 @@ Singleton {
 
     // The web links the desktop app would take, in the order they are
     // tried: [pattern, the page for its match].
-    readonly property var webLinks: [
-        [/^https?:\/\/(?:www\.)?wa\.me\/(\d*)\/?(?:\?([^#]*))?(?:#.*)?$/i, m => root.sendPage(Object.assign(WebPage.queryOf(m[2] || ""), { phone: m[1] }))],
-        [/^https?:\/\/(?:api|web)\.whatsapp\.com\/send\/?(?:\?([^#]*))?(?:#.*)?$/i, m => root.sendPage(WebPage.queryOf(m[1] || ""))],
-        [/^https?:\/\/web\.whatsapp\.com\/?(?:[?#].*)?$/i, m => ""],
-        [/^https?:\/\/chat\.whatsapp\.com\/(?:invite\/)?([A-Za-z0-9]+)\/?(?:[?#].*)?$/i, m => root.joinPage(m[1])]
-    ]
+    readonly property var webLinks: [[/^https?:\/\/(?:www\.)?wa\.me\/(\d*)\/?(?:\?([^#]*))?(?:#.*)?$/i, m => root.sendPage(Object.assign(WebPage.queryOf(m[2] || ""), {
+                    phone: m[1]
+                }))], [/^https?:\/\/(?:api|web)\.whatsapp\.com\/send\/?(?:\?([^#]*))?(?:#.*)?$/i, m => root.sendPage(WebPage.queryOf(m[1] || ""))], [/^https?:\/\/web\.whatsapp\.com\/?(?:[?#].*)?$/i, m => ""], [/^https?:\/\/chat\.whatsapp\.com\/(?:invite\/)?([A-Za-z0-9]+)\/?(?:[?#].*)?$/i, m => root.joinPage(m[1])]]
 
     // The WhatsApp Web page for a link the desktop app would take:
     // whatsapp://send?phone=&text=, wa.me/<phone>?text= and

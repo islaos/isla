@@ -55,7 +55,13 @@ IslaStateViews {
         if (!appsEnabled.calendar)
             return;
         closeApps("calendar");
-        calendarRequest = request ? Object.assign({ day: null, mode: "", eventId: "", compose: "", search: "" }, request) : null;
+        calendarRequest = request ? Object.assign({
+            day: null,
+            mode: "",
+            eventId: "",
+            compose: "",
+            search: ""
+        }, request) : null;
         calendarScreen = targetScreen(screen);
     }
 

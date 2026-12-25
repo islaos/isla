@@ -8,7 +8,8 @@ from pathlib import Path
 
 from core.repo import Repo
 from linters import qml_imports
-from linters.tools import LinterError, args, files_for, json_stream, relative, run_tool
+from linters.formatters import clang_format, rustfmt
+from linters.tools import LinterError, args, crates, files_for, json_stream, relative, run_tool
 
 
 def statix(repo: Repo) -> Counter:
@@ -67,10 +68,6 @@ def qmllint_filters(repo: Repo) -> list[re.Pattern]:
     return out
 
 
-def crates(repo: Repo) -> list[str]:
-    return list(repo.config.get("rust_crates", []))
-
-
 def clippy_output(repo: Repo, crate: str) -> str:
     """A report built by Nix (QUALITY_CLIPPY_REPORTS=crate=file;...), else a live run."""
     env = os.environ.get("QUALITY_CLIPPY_REPORTS", "")
@@ -92,14 +89,6 @@ def clippy(repo: Repo) -> Counter:
     return counts
 
 
-def rustfmt(repo: Repo) -> Counter:
-    counts: Counter = Counter()
-    for crate in crates(repo):
-        out = run_tool(repo, ["cargo", "fmt", "--", "--check", "-l"], cwd=repo.root / crate)
-        counts.update(relative(repo, line, repo.root / crate) for line in out.splitlines() if line.strip())
-    return counts
-
-
 LINTERS = {
     "statix": statix,
     "deadnix": deadnix,
@@ -107,6 +96,7 @@ LINTERS = {
     "qmllint": qmllint,
     "clippy": clippy,
     "rustfmt": rustfmt,
+    "clang-format": clang_format,
 }
 
 

@@ -1,9 +1,9 @@
 // WindowClock: one window's frames as a clock, for motion that must wake only the window it draws in.
 #pragma once
 
+#include <QtCore/qhash.h>
 #include <QtCore/qlist.h>
 #include <QtCore/qobject.h>
-#include <QtCore/qhash.h>
 #include <QtCore/qpointer.h>
 #include <QtCore/qtimer.h>
 

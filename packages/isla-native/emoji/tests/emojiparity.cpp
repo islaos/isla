@@ -47,9 +47,11 @@ private:
     {
         const QString expected = m_run.call({query, kAll}).toString();
         const QString actual = joinEmoji(*m_index, EmojiRank::search(*m_index, query, kAll));
-        QVERIFY2(actual == expected, qPrintable(u"query \"%1\"\nexpected %2\nactual   %3"_s.arg(query, expected.left(400), actual.left(400))));
+        QVERIFY2(actual == expected, qPrintable(u"query \"%1\"\nexpected %2\nactual   %3"_s.arg(
+                                         query, expected.left(400), actual.left(400))));
         const QString top = joinEmoji(*m_index, EmojiRank::search(*m_index, query, 400));
-        QVERIFY2(top == expected.split(u'\n').mid(0, 400).join(u'\n'), qPrintable(u"query \"%1\" cut at 400"_s.arg(query)));
+        QVERIFY2(top == expected.split(u'\n').mid(0, 400).join(u'\n'),
+                 qPrintable(u"query \"%1\" cut at 400"_s.arg(query)));
     }
 
     // Every prefix of every word of every name; every 8th name whole,
@@ -87,7 +89,8 @@ private slots:
     {
         const QString data = readText(qEnvironmentVariable("ISLA_EMOJI_TEST"));
         m_index = parseEmojiTest(data);
-        const QJSValue result = m_engine.evaluate(readText(QStringLiteral(EMOJI_REFERENCE)), QStringLiteral(EMOJI_REFERENCE));
+        const QJSValue result
+            = m_engine.evaluate(readText(QStringLiteral(EMOJI_REFERENCE)), QStringLiteral(EMOJI_REFERENCE));
         QVERIFY2(!result.isError(), qPrintable(result.toString()));
         const QJSValue parsed = m_engine.globalObject().property(u"load"_s).call({data});
         QVERIFY2(!parsed.isError(), qPrintable(parsed.toString()));
@@ -101,15 +104,17 @@ private slots:
 
     void samples()
     {
-        for (const char *q : {"smile", "fire", "heart", "cat face", "thumbs up", "rocket", "flag br", "sea", "hands", "party", "moon", "red",
-                              "face with", "star", "", "tree", "car", "clock", "smiling", "hearts"})
+        for (const char *q :
+             {"smile", "fire", "heart",     "cat face", "thumbs up", "rocket", "flag br", "sea",   "hands",   "party",
+              "moon",  "red",  "face with", "star",     "",          "tree",   "car",     "clock", "smiling", "hearts"})
             check(QString::fromUtf8(q));
     }
 
     void blanksAndCase()
     {
-        for (const QString &q : {u" "_s, u"\t"_s, u"\u00a0"_s, u"\ufeff"_s, u"\u2028"_s, u"\u0085"_s, u" fire  "_s, u"FiRe\u3000TRUCK"_s,
-                                 u"\ufeffsmile"_s, u"\u0085smile"_s, u"ing"_s, u"es"_s, u"ses"_s, u"singing"_s, u"flag:"_s, u"o\u2019clock"_s})
+        for (const QString &q : {u" "_s, u"\t"_s, u"\u00a0"_s, u"\ufeff"_s, u"\u2028"_s, u"\u0085"_s, u" fire  "_s,
+                                 u"FiRe\u3000TRUCK"_s, u"\ufeffsmile"_s, u"\u0085smile"_s, u"ing"_s, u"es"_s, u"ses"_s,
+                                 u"singing"_s, u"flag:"_s, u"o\u2019clock"_s})
             check(q);
     }
 

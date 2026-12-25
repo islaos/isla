@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -54,8 +55,7 @@ void main()
     // The westerly dominates so most lines run across the screen, with a few eddies closing off.
     const float U = 0.62;
     float psi = U * p.y + 0.20 * sin(a1) + 0.13 * sin(a2) + 0.07 * sin(a3) + 0.04 * sin(a4);
-    vec2 g = vec2(0.0, U) + k1 * 0.20 * cos(a1) + k2 * 0.13 * cos(a2)
-           + k3 * 0.07 * cos(a3) + k4 * 0.04 * cos(a4);
+    vec2 g = vec2(0.0, U) + k1 * 0.20 * cos(a1) + k2 * 0.13 * cos(a2) + k3 * 0.07 * cos(a3) + k4 * 0.04 * cos(a4);
     float speed = length(g);
 
     // Flat wind-speed bands, calm water darkest, the jets lifting toward c2.

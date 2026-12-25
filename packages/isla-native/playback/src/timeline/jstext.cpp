@@ -38,16 +38,34 @@ bool readEscape(QStringView s, qsizetype &i, QString &out)
     const char16_t e = s[i].unicode();
     ++i;
     switch (e) {
-    case '"': out += u'"'; return true;
-    case '\\': out += u'\\'; return true;
-    case '/': out += u'/'; return true;
-    case 'b': out += u'\b'; return true;
-    case 'f': out += u'\f'; return true;
-    case 'n': out += u'\n'; return true;
-    case 'r': out += u'\r'; return true;
-    case 't': out += u'\t'; return true;
-    case 'u': break;
-    default: return false;
+    case '"':
+        out += u'"';
+        return true;
+    case '\\':
+        out += u'\\';
+        return true;
+    case '/':
+        out += u'/';
+        return true;
+    case 'b':
+        out += u'\b';
+        return true;
+    case 'f':
+        out += u'\f';
+        return true;
+    case 'n':
+        out += u'\n';
+        return true;
+    case 'r':
+        out += u'\r';
+        return true;
+    case 't':
+        out += u'\t';
+        return true;
+    case 'u':
+        break;
+    default:
+        return false;
     }
     if (s.size() - i < 4)
         return false;

@@ -4,7 +4,7 @@
 #include "sys/channel.h"
 #include "sys/landlock.h"
 #include "sys/limits.h"
-#include "sys/seccomp.h"
+#include "sys/seccomp/seccomp.h"
 
 #include <clocale>
 #include <csignal>

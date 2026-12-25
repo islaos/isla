@@ -19,9 +19,7 @@ VideoWallpaper::VideoWallpaper(QQuickItem *parent) : QQuickItem(parent)
     // A player that shows nothing this long after its start is stuck.
     m_firstFrame.setSingleShot(true);
     m_firstFrame.setInterval(15000);
-    connect(&m_firstFrame, &QTimer::timeout, this, [this] {
-        breach("no frame in 15 s");
-    });
+    connect(&m_firstFrame, &QTimer::timeout, this, [this] { breach("no frame in 15 s"); });
 }
 
 VideoWallpaper::~VideoWallpaper()
@@ -245,7 +243,8 @@ void VideoWallpaper::onReport(const RenderReport &r)
     }
     if (r.failedGen && r.failedGen == m_lastBuffers && m_player) {
         // A memfd set failing too leaves nothing to show.
-        qInfo("isla: a video wallpaper's buffers did not import (%s)", m_fellBack ? "memfd" : "dmabuf, asking for a memfd");
+        qInfo("isla: a video wallpaper's buffers did not import (%s)",
+              m_fellBack ? "memfd" : "dmabuf, asking for a memfd");
         if (m_fellBack) {
             fail(QStringLiteral("gpu-unavailable"));
             return;

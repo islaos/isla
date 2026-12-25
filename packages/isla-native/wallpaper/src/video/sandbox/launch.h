@@ -12,10 +12,10 @@ namespace Launch {
 
 struct Spawned
 {
-    int pidfd = -1; // the player's (bwrap's) pidfd, for Reaper; -1 when it did not start
+    int pidfd = -1;       // the player's (bwrap's) pidfd, for Reaper; -1 when it did not start
     bool limited = false; // inside the systemd scope's caps
-    int sock = -1;  // Isla's end, close-on-exec, non-blocking
-    int log = -1;   // the read end of the player's stderr, non-blocking
+    int sock = -1;        // Isla's end, close-on-exec, non-blocking
+    int log = -1;         // the read end of the player's stderr, non-blocking
 };
 
 bool available();
@@ -34,4 +34,4 @@ namespace Reaper {
 void adopt(int pidfd, int graceMs);
 // SIGKILL through the pidfd (no pid reuse race).
 void kill(int pidfd);
-}
+} // namespace Reaper

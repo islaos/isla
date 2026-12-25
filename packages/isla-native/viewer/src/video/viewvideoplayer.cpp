@@ -44,7 +44,8 @@ void ViewVideo::start()
 void ViewVideo::onFile(const VideoFile &file)
 {
     if (!file.error().isEmpty())
-        return fail(file.error(), file.error() == QLatin1String("too-large") ? ViewErrors::fileLimit(file.size()) : QString());
+        return fail(file.error(),
+                    file.error() == QLatin1String("too-large") ? ViewErrors::fileLimit(file.size()) : QString());
     if (pixels().isEmpty())
         return refresh(); // shrunk to nothing meanwhile: wait for a size
     closePcm();
@@ -141,7 +142,8 @@ void ViewVideo::onPosition(quint32 state, qint64 timeUs)
     if (state == wallproto::StateSeeked) {
         // The sound restarts at the new time; what waits is the old one's.
         m_sink.flush();
-        state = m_state == wallproto::StateEnded ? (m_playing ? wallproto::StatePlaying : wallproto::StatePaused) : m_state;
+        state = m_state == wallproto::StateEnded ? (m_playing ? wallproto::StatePlaying : wallproto::StatePaused)
+                                                 : m_state;
     }
     setPosition(timeUs, state);
     const bool playing = state == wallproto::StatePlaying;

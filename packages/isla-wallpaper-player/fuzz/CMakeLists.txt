@@ -22,6 +22,6 @@ add_test(NAME player-fuzz
 # mode, owner, times, xattrs and inode flags stay out of reach, System V
 # shared memory too, and what the player's modes need still works.
 pkg_check_modules(SECCOMP REQUIRED IMPORTED_TARGET libseccomp)
-add_executable(player-seccomp seccomp-test.cpp ../src/sys/seccomp.cpp)
+add_executable(player-seccomp seccomp-test.cpp ../src/sys/seccomp/seccomp.cpp)
 target_link_libraries(player-seccomp PRIVATE PkgConfig::SECCOMP)
 add_test(NAME player-seccomp COMMAND player-seccomp)

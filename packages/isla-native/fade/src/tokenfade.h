@@ -67,7 +67,8 @@ signals:
 private:
     friend class TokenFadeClock;
     using Rgba = std::array<float, 4>;
-    struct Slot {
+    struct Slot
+    {
         QString name;
         QMetaProperty property;
         Rgba from{};

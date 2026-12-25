@@ -5,8 +5,8 @@
 #include <cstdio>
 #include <cstring>
 #include <fcntl.h>
-#include <sys/socket.h>
 #include <linux/magic.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/statfs.h>
 #include <sys/uio.h>
@@ -50,8 +50,7 @@ bool openOk(const Packet &p, int fds)
 {
     const bool audio = (p.flags & kFlagAudio) != 0;
     const bool sized = openSizeOk(p);
-    if (fds != (audio ? 2 : 1) || (p.flags & ~kOpenFlags) != 0 || !sized || !timeOk(p.timeUs)
-        || p.decoder > DecoderCpu)
+    if (fds != (audio ? 2 : 1) || (p.flags & ~kOpenFlags) != 0 || !sized || !timeOk(p.timeUs) || p.decoder > DecoderCpu)
         return false;
     const bool device = p.device >= kMinRenderMinor && p.device <= kMaxRenderMinor;
     switch (p.mode) {
@@ -113,7 +112,7 @@ bool layoutOk(const Packet &p)
     const uint64_t row = uint64_t(p.width) * 4;
     const uint64_t most = p.fourcc == kAbgr8888 ? kMaxImagePixels : kMaxViewPixels;
     const bool sized = p.mode == TransportMemfd && p.index == 1 ? pictureOk(p.width, p.height, 1, most)
-                                                                 : sizeOk(p.width, p.height, 1);
+                                                                : sizeOk(p.width, p.height, 1);
     return sized && p.stride >= row && p.stride <= row * 2 + 4096 && p.offset <= 4096
            && (p.fourcc == kAbgr8888 || p.fourcc == kXbgr8888);
 }

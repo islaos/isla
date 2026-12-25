@@ -17,4 +17,4 @@ QString pickCatalog(const QString &choice, const QString &systemLocale, const QS
 // A catalog's own name for its language: "English", "Português (Brasil)".
 QString catalogName(const QString &code);
 
-}
+} // namespace isla

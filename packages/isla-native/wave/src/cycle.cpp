@@ -155,13 +155,16 @@ static QEasingCurve curveFor(QVariant e)
         e = e.value<QJSValue>().toVariant();
     // A number is an Easing type; any sequence (a JS array, a list<real>
     // property as QList<double>) is a bezier spline.
-    const bool number = e.typeId() == QMetaType::Int || e.typeId() == QMetaType::Double || e.typeId() == QMetaType::LongLong;
+    const bool number
+        = e.typeId() == QMetaType::Int || e.typeId() == QMetaType::Double || e.typeId() == QMetaType::LongLong;
     if (!e.isValid() || number || !e.canConvert<QVariantList>())
         return QEasingCurve(e.isValid() ? QEasingCurve::Type(e.toInt()) : QEasingCurve::Linear);
     const QVariantList p = e.toList();
     QEasingCurve curve(QEasingCurve::BezierSpline);
     for (qsizetype j = 0; j + 5 < p.size(); j += 6)
-        curve.addCubicBezierSegment(QPointF(p[j].toReal(), p[j + 1].toReal()), QPointF(p[j + 2].toReal(), p[j + 3].toReal()), QPointF(p[j + 4].toReal(), p[j + 5].toReal()));
+        curve.addCubicBezierSegment(QPointF(p[j].toReal(), p[j + 1].toReal()),
+                                    QPointF(p[j + 2].toReal(), p[j + 3].toReal()),
+                                    QPointF(p[j + 4].toReal(), p[j + 5].toReal()));
     return curve;
 }
 
@@ -169,7 +172,7 @@ void Cycle::build()
 {
     m_curves.clear();
     m_valid = !m_durations.isEmpty() && m_keys.size() == m_durations.size() + 1
-        && (m_easings.isEmpty() || m_easings.size() == m_durations.size());
+              && (m_easings.isEmpty() || m_easings.size() == m_durations.size());
     if (!m_valid) {
         if (m_ready)
             qmlWarning(this) << "needs one more key than durations, and one easing per duration";

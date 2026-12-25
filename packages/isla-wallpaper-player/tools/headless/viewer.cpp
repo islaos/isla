@@ -25,9 +25,9 @@ struct Word
 };
 // "mute" sends nothing: the client closes the PCM pipe's read end.
 constexpr uint32_t kMute = 0;
-constexpr Word kWords[] = {{"pause", ControlPause}, {"resume", ControlResume},     {"seek", ControlSeek},
-                           {"speed", ControlSpeed}, {"loop", ControlLoop},         {"delay", ControlAudioDelay},
-                           {"mute", kMute}};
+constexpr Word kWords[]
+    = {{"pause", ControlPause}, {"resume", ControlResume},    {"seek", ControlSeek}, {"speed", ControlSpeed},
+       {"loop", ControlLoop},   {"delay", ControlAudioDelay}, {"mute", kMute}};
 
 // "SECONDS:WORD[=VALUE]" as a Control: seek in ms, delay in us, speed in
 // permille, loop 0 or 1.

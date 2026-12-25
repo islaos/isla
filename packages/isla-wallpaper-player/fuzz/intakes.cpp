@@ -23,7 +23,7 @@ struct Shadow
     bool memfd = false;
     bool fallback = false;
     uint32_t count = 0;
-    uint32_t limit = 0; // frames per window
+    uint32_t limit = 0;             // frames per window
     uint32_t width = 0, height = 0; // the dmabufs'
     int64_t durationUs = 0;
     int stage = 0; // View: 0 Open, 1 Ready, 2 Buffers, 3 the frame

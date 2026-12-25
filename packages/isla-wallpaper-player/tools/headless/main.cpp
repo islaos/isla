@@ -17,10 +17,11 @@ using namespace wallproto;
 
 namespace {
 
-const char kUsage[] = "usage: isla-wallpaper-headless [--mode play|preview|still|view|watch|export] [--decoder auto|gpu|cpu]\n"
-                      "  [--size WxH] [--device MINOR] [--cap30] [--preroll] [--fallback] [--check]\n"
-                      "  [--audio] [--loop] [--script 'S:pause|resume|seek=MS|speed=PERMILLE|loop=0|1|delay=US|mute,...']\n"
-                      "  [--dump FILE.ppm|FILE.pam] [--seconds S] [--timeout S] [--wrap 'ARGV PREFIX'] PLAYER VIDEO\n";
+const char kUsage[]
+    = "usage: isla-wallpaper-headless [--mode play|preview|still|view|watch|export] [--decoder auto|gpu|cpu]\n"
+      "  [--size WxH] [--device MINOR] [--cap30] [--preroll] [--fallback] [--check]\n"
+      "  [--audio] [--loop] [--script 'S:pause|resume|seek=MS|speed=PERMILLE|loop=0|1|delay=US|mute,...']\n"
+      "  [--dump FILE.ppm|FILE.pam] [--seconds S] [--timeout S] [--wrap 'ARGV PREFIX'] PLAYER VIDEO\n";
 
 uint32_t pick(const char *value, const char *const names[], uint32_t first)
 {

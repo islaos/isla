@@ -13,9 +13,12 @@
 
 namespace {
 
-const QStringList kArgs = {QStringLiteral("--user"), QStringLiteral("--scope"), QStringLiteral("--quiet"), QStringLiteral("--collect"),
-                           QStringLiteral("-p"), QStringLiteral("MemoryMax=1G"), QStringLiteral("-p"), QStringLiteral("MemorySwapMax=0"),
-                           QStringLiteral("-p"), QStringLiteral("CPUQuota=200%"), QStringLiteral("-p"), QStringLiteral("TasksMax=64"),
+const QStringList kArgs = {QStringLiteral("--user"),  QStringLiteral("--scope"),
+                           QStringLiteral("--quiet"), QStringLiteral("--collect"),
+                           QStringLiteral("-p"),      QStringLiteral("MemoryMax=1G"),
+                           QStringLiteral("-p"),      QStringLiteral("MemorySwapMax=0"),
+                           QStringLiteral("-p"),      QStringLiteral("CPUQuota=200%"),
+                           QStringLiteral("-p"),      QStringLiteral("TasksMax=64"),
                            QStringLiteral("--")};
 constexpr qint64 kFirstRetryMs = 60 * 1000;
 constexpr qint64 kLastRetryMs = 15 * 60 * 1000;
@@ -50,7 +53,8 @@ void answer(const QString &run, const char *why)
     else if (s.decided)
         s.retryMs = std::min(s.retryMs * 2, kLastRetryMs);
     if (why)
-        qWarning("isla: the wallpaper player runs WITHOUT its memory and CPU limits (%s): bubblewrap and seccomp only", why);
+        qWarning("isla: the wallpaper player runs WITHOUT its memory and CPU limits (%s): bubblewrap and seccomp only",
+                 why);
     s.decided = true;
     auto waiters = std::move(s.waiters);
     s.waiters.clear();
@@ -68,7 +72,8 @@ void probe()
         s.never = true;
         s.running = true;
         // Answered from the event loop, never inside the caller's call.
-        const char *why = qEnvironmentVariableIsSet("ISLA_SANDBOX_OWNED") ? "isla-sandbox has no user manager" : "no systemd user manager";
+        const char *why = qEnvironmentVariableIsSet("ISLA_SANDBOX_OWNED") ? "isla-sandbox has no user manager"
+                                                                          : "no systemd user manager";
         QTimer::singleShot(0, [why] { answer({}, why); });
         return;
     }

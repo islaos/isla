@@ -39,4 +39,4 @@ QString catalogName(const QString &code)
     return name.section(u' ', 0, 0) + u" (" + locale.nativeTerritoryName() + u')';
 }
 
-}
+} // namespace isla

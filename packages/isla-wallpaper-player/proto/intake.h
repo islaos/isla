@@ -44,10 +44,7 @@ public:
 protected:
     // `within`: the buffers' size fits inside width x height (Watch's
     // box) instead of equalling it; the memfd's then equals the dmabufs'.
-    PlayIntake(uint32_t width, uint32_t height, bool within)
-        : m_width(width), m_height(height), m_within(within)
-    {
-    }
+    PlayIntake(uint32_t width, uint32_t height, bool within) : m_width(width), m_height(height), m_within(within) {}
 
 private:
     uint32_t m_width, m_height;
@@ -87,8 +84,7 @@ class SoftIntake
 public:
     SoftIntake(uint32_t width, uint32_t height, uint32_t maxSlots, bool exact)
         : m_width(width), m_height(height), m_maxSlots(maxSlots), m_exact(exact)
-    {
-    }
+    {}
 
     Verdict ready(const Packet &p);
     Verdict buffers(const Packet &p);

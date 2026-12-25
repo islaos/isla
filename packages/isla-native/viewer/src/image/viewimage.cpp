@@ -9,7 +9,8 @@
 
 #include <QtCore/qdebug.h>
 
-ViewImage::ViewImage(QQuickItem *parent) : QQuickItem(parent), m_feed(this), m_watch(&m_feed, QStringLiteral("animation"))
+ViewImage::ViewImage(QQuickItem *parent)
+    : QQuickItem(parent), m_feed(this), m_watch(&m_feed, QStringLiteral("animation"))
 {
     setFlag(ItemHasContents, true);
     m_viewTimeout.setSingleShot(true);
@@ -31,9 +32,7 @@ ViewImage::ViewImage(QQuickItem *parent) : QQuickItem(parent), m_feed(this), m_w
         refresh();
     });
     // The still stays: the animation alone is given up.
-    const auto giveUp = [this] {
-        m_watchGaveUp = true;
-    };
+    const auto giveUp = [this] { m_watchGaveUp = true; };
     connect(&m_watch, &WatchLink::failed, this, giveUp);
     connect(&m_watch, &WatchLink::crashed, this, giveUp);
 }

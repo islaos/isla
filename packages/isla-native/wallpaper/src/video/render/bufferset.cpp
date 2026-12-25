@@ -42,7 +42,8 @@ Layout Layout::from(const wallproto::Packet &p, const FdList &fds, QSize asked, 
 
 BufferSet::BufferSet(const Layout &layout, ChannelPtr channel) : m_layout(layout), m_channel(std::move(channel)) {}
 
-std::unique_ptr<BufferSet> BufferSet::create(const Layout &layout, FdList &fds, QQuickWindow *window, ChannelPtr channel)
+std::unique_ptr<BufferSet> BufferSet::create(const Layout &layout, FdList &fds, QQuickWindow *window,
+                                             ChannelPtr channel)
 {
     QOpenGLContext *ctx = QOpenGLContext::currentContext();
     if (!ctx || !window)
@@ -58,13 +59,14 @@ std::unique_ptr<BufferSet> BufferSet::create(const Layout &layout, FdList &fds, 
             return nullptr;
         for (quint32 i = 0; i < layout.count; i++) {
             void *image = nullptr;
-            const unsigned tex = EglKit::importDmabuf(fds.at(int(i)), layout.width, layout.height, layout.fourcc, layout.stride,
-                                                      layout.offset, layout.modifier, &image);
+            const unsigned tex = EglKit::importDmabuf(fds.at(int(i)), layout.width, layout.height, layout.fourcc,
+                                                      layout.stride, layout.offset, layout.modifier, &image);
             if (!tex)
                 return nullptr;
             set->m_gl.push_back(tex);
             set->m_images.push_back(image);
-            set->m_textures.push_back(QNativeInterface::QSGOpenGLTexture::fromNative(tex, window, size, QQuickWindow::TextureIsOpaque));
+            set->m_textures.push_back(
+                QNativeInterface::QSGOpenGLTexture::fromNative(tex, window, size, QQuickWindow::TextureIsOpaque));
         }
         // The EGLImages hold the buffers now; the fds close with `fds`.
         return set;
@@ -128,7 +130,8 @@ QSGTexture *BufferSet::show(quint32 i)
     f->glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
     f->glPixelStorei(GL_UNPACK_ROW_LENGTH, GLint(m_layout.stride / 4));
     const unsigned char *slot = m_map + quint64(m_layout.stride) * m_layout.height * i;
-    f->glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, GLsizei(m_layout.width), GLsizei(m_layout.height), GL_RGBA, GL_UNSIGNED_BYTE, slot);
+    f->glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, GLsizei(m_layout.width), GLsizei(m_layout.height), GL_RGBA,
+                       GL_UNSIGNED_BYTE, slot);
     if (m_layout.mipmaps)
         f->glGenerateMipmap(GL_TEXTURE_2D);
     f->glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);

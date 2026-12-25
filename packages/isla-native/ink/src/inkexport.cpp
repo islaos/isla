@@ -20,7 +20,7 @@ const QString kChanged = QStringLiteral("the file changed since it was saved");
 
 QString identity(const QString &path)
 {
-    struct stat st {};
+    struct stat st{};
     const QByteArray local = QFile::encodeName(path);
     if (local.isEmpty() || fstatat(AT_FDCWD, local.constData(), &st, AT_SYMLINK_NOFOLLOW) != 0 || !S_ISREG(st.st_mode))
         return {};

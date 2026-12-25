@@ -24,8 +24,8 @@ inline qreal read(const QObject *source, const QMetaProperty &property)
 
 // Connects the property's notify signal to `receiver`'s slot `slot` (a
 // normalized signature such as "sourceMoved()"); empty when it has none.
-inline QMetaObject::Connection connect(const QObject *source, const QMetaProperty &property,
-                                       const QObject *receiver, const char *slot)
+inline QMetaObject::Connection connect(const QObject *source, const QMetaProperty &property, const QObject *receiver,
+                                       const char *slot)
 {
     if (!source || !property.hasNotifySignal())
         return {};

@@ -6,7 +6,7 @@ languages = ["qml", "rust", "js", "jsx", "css", "nix", "shell", "python", "cpp",
 
 # Linters run and ratcheted per file. `slow_linters` are skipped by `--fast`
 # (the pre-commit hook) and only run in CI. nixfmt runs as its own hook.
-linters = ["qmllint", "clippy", "rustfmt", "statix", "deadnix", "shellcheck"]
+linters = ["qmllint", "clippy", "rustfmt", "statix", "deadnix", "shellcheck", "clang-format"]
 slow_linters = ["qmllint", "clippy"]
 
 # Cargo crates for clippy and rustfmt. The flake builds the clippy report

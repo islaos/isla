@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -51,10 +52,8 @@ void main()
     // y up from the bottom edge.
     vec2 p = vec2(qt_TexCoord0.x * aspect, 1.0 - qt_TexCoord0.y);
     float t = time * 0.06;
-    float h = p.y
-            + 0.06 * sin(p.x * 2.1 + t)
-            + 0.035 * sin(p.x * 4.7 - t * 1.3 + 1.7)
-            + 0.14 * (noise(p * 1.4 + vec2(t * 0.35, -t * 0.2)) - 0.5);
+    float h = p.y + 0.06 * sin(p.x * 2.1 + t) + 0.035 * sin(p.x * 4.7 - t * 1.3 + 1.7)
+              + 0.14 * (noise(p * 1.4 + vec2(t * 0.35, -t * 0.2)) - 0.5);
     const float layers = 9.0;
     float k = h * layers;
     float band = floor(k) / layers;

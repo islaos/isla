@@ -35,7 +35,7 @@ bool getFlag(mpv_handle *mpv, const char *name)
 
 // A double in [0, limit] scaled to an integer, saturating above the limit
 // (the probe's checks then refuse it).
-template<typename T>
+template <typename T>
 T scaled(double value, double scale, T limit)
 {
     const double v = value * scale;

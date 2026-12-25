@@ -187,7 +187,8 @@ void InkSelect::mouseMoveEvent(QMouseEvent *event)
         // A drag begun outside the bounds (the margin around an image)
         // starts at their edge.
         const QRectF lim = limits();
-        const QPointF a(std::clamp(m_anchor.x(), lim.left(), lim.right()), std::clamp(m_anchor.y(), lim.top(), lim.bottom()));
+        const QPointF a(std::clamp(m_anchor.x(), lim.left(), lim.right()),
+                        std::clamp(m_anchor.y(), lim.top(), lim.bottom()));
         m_start = QRectF(a, QSizeF(0, 0));
         m_edges = (p.x() < a.x() ? 1 : 2) | (p.y() < a.y() ? 4 : 8);
         resizeTo(p);
@@ -250,7 +251,8 @@ void InkSelect::mouseReleaseEvent(QMouseEvent *event)
 {
     const Drag drag = m_drag;
     setDrag(Drag::None);
-    const QRectF r(std::round(m_rect.x()), std::round(m_rect.y()), std::round(m_rect.width()), std::round(m_rect.height()));
+    const QRectF r(std::round(m_rect.x()), std::round(m_rect.y()), std::round(m_rect.width()),
+                   std::round(m_rect.height()));
     if (m_mode == QLatin1String("adjust")) {
         if (drag == Drag::New && (r.width() < minSide || r.height() < minSide || !m_moved)) {
             const QRectF w = windowAt(event->position());
@@ -261,7 +263,8 @@ void InkSelect::mouseReleaseEvent(QMouseEvent *event)
         emit adjusted();
         return;
     }
-    if (drag == Drag::New && m_moved && m_mode == QLatin1String("pick") && r.width() >= minSide && r.height() >= minSide) {
+    if (drag == Drag::New && m_moved && m_mode == QLatin1String("pick") && r.width() >= minSide
+        && r.height() >= minSide) {
         setRect(r);
         emit picked(r, false);
         return;
@@ -302,9 +305,9 @@ void InkSelect::pointCursor(QPointF p)
         const int h = handleAt(p);
         const bool diag = (h & 3) && (h & 12);
         const bool falling = h == 5 || h == 10;
-        setCursor(diag ? (falling ? Qt::SizeFDiagCursor : Qt::SizeBDiagCursor)
-                  : (h & 3) ? Qt::SizeHorCursor
-                  : (h & 12) ? Qt::SizeVerCursor
+        setCursor(diag                 ? (falling ? Qt::SizeFDiagCursor : Qt::SizeBDiagCursor)
+                  : (h & 3)            ? Qt::SizeHorCursor
+                  : (h & 12)           ? Qt::SizeVerCursor
                   : m_rect.contains(p) ? Qt::SizeAllCursor
                                        : Qt::CrossCursor);
         return;

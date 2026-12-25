@@ -4,7 +4,8 @@
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 
-layout(std140, binding = 0) uniform buf {
+layout(std140, binding = 0) uniform buf
+{
     mat4 qt_Matrix;
     float qt_Opacity;
     float time;
@@ -46,8 +47,8 @@ float noise(float x)
 // below, its brightness rippling along it.
 float curtain(vec2 p, float base, float speed, float seed, float t)
 {
-    float line = base + 0.07 * sin(p.x * 1.3 + t * speed + seed)
-                      + 0.035 * sin(p.x * 3.1 - t * speed * 1.4 + seed * 2.0);
+    float line
+        = base + 0.07 * sin(p.x * 1.3 + t * speed + seed) + 0.035 * sin(p.x * 3.1 - t * speed * 1.4 + seed * 2.0);
     float d = p.y - line;
     float glow = d > 0.0 ? exp(-d * d * 14.0) : exp(-d * d * 220.0);
     float ripple = 0.55 + 0.45 * noise(p.x * 5.0 + t * 0.6 + seed * 7.0);

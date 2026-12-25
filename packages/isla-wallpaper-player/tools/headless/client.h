@@ -36,12 +36,12 @@ struct Options
 
 struct Result
 {
-    std::string error;          // empty when the conversation went right
-    uint32_t readyDecoder = 0;  // Ready's
+    std::string error;         // empty when the conversation went right
+    uint32_t readyDecoder = 0; // Ready's
     uint32_t readyWidth = 0, readyHeight = 0, readyFlags = 0;
-    uint32_t transport = 0;     // the last Buffers'
+    uint32_t transport = 0; // the last Buffers'
     uint32_t bufferWidth = 0, bufferHeight = 0;
-    uint32_t playerError = 0;   // Error's code
+    uint32_t playerError = 0; // Error's code
     long frames = 0;
     double firstFrameMs = 0;
     double fps = 0;

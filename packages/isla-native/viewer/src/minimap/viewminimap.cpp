@@ -77,8 +77,8 @@ QSGNode *ViewMinimap::updatePaintNode(QSGNode *old, UpdatePaintNodeData *)
     auto *node = old ? static_cast<MinimapNode *>(old) : new MinimapNode(window());
     node->setProvider(m_source->textureProvider());
     const QRectF v = m_port->viewRect();
-    const QRectF view(picture.left() + v.left() * picture.width(), picture.top() + v.top() * picture.height(), v.width() * picture.width(),
-                      v.height() * picture.height());
+    const QRectF view(picture.left() + v.left() * picture.width(), picture.top() + v.top() * picture.height(),
+                      v.width() * picture.width(), v.height() * picture.height());
     node->layout(picture, view, m_dimColor, m_frameColor, 2);
     return node;
 }

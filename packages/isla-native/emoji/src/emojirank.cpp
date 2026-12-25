@@ -54,7 +54,8 @@ int wordScore(const EmojiEntry &entry, const QString &q, const QString &s)
     // Inside a word only for longer words: "sea" is no "nauseated".
     if (q.size() >= 4 && entry.name.contains(q))
         return 2;
-    const bool kind = std::any_of(entry.kinds.cbegin(), entry.kinds.cend(), [&q](const QString &k) { return k.startsWith(q); });
+    const bool kind
+        = std::any_of(entry.kinds.cbegin(), entry.kinds.cend(), [&q](const QString &k) { return k.startsWith(q); });
     return kind ? 1 : 0;
 }
 

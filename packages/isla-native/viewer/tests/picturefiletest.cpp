@@ -19,9 +19,13 @@ QByteArray padded(QByteArray head)
 
 QByteArray ftyp(const char *brand)
 {
-    QByteArray head("\x00\x00\x00\x18" "ftyp", 8);
+    QByteArray head("\x00\x00\x00\x18"
+                    "ftyp",
+                    8);
     head.append(brand, 4);
-    head.append("\x00\x00\x00\x00" "mif1miaf", 12);
+    head.append("\x00\x00\x00\x00"
+                "mif1miaf",
+                12);
     return padded(head);
 }
 
@@ -61,7 +65,8 @@ private slots:
         QTest::newRow("mif1") << ftyp("mif1") << int(MediaMagic::Kind::Avif);
         QTest::newRow("mp4") << ftyp("isom") << int(MediaMagic::Kind::Video);
         QTest::newRow("heic") << ftyp("heic") << int(MediaMagic::Kind::None);
-        QTest::newRow("riff-wave") << padded(QByteArray("RIFF\x10\x00\x00\x00WAVEfmt ", 16)) << int(MediaMagic::Kind::None);
+        QTest::newRow("riff-wave") << padded(QByteArray("RIFF\x10\x00\x00\x00WAVEfmt ", 16))
+                                   << int(MediaMagic::Kind::None);
         QTest::newRow("gif-short") << QByteArray("GIF8") << int(MediaMagic::Kind::None);
         QTest::newRow("bmp") << padded("BM") << int(MediaMagic::Kind::None);
         QTest::newRow("text") << padded("hello, world") << int(MediaMagic::Kind::None);
@@ -77,7 +82,8 @@ private slots:
 
     void picturesOnly()
     {
-        const VideoFile png = VideoFile::open(write(QStringLiteral("a.png"), padded(QByteArray("\x89PNG\r\n\x1a\n", 8))), ViewErrors::pictures());
+        const VideoFile png = VideoFile::open(
+            write(QStringLiteral("a.png"), padded(QByteArray("\x89PNG\r\n\x1a\n", 8))), ViewErrors::pictures());
         QCOMPARE(png.error(), QString());
         QVERIFY(png.fd() >= 0);
         QCOMPARE(int(png.kind()), int(MediaMagic::Kind::Png));
@@ -86,7 +92,8 @@ private slots:
         QCOMPARE(mp4.fd(), -1);
         const VideoFile text = VideoFile::open(write(QStringLiteral("c.png"), padded("plain")), ViewErrors::pictures());
         QCOMPARE(text.error(), QStringLiteral("not-image"));
-        QCOMPARE(VideoFile::open(m_tmp.path() + QStringLiteral("/none.png"), ViewErrors::pictures()).error(), QStringLiteral("missing"));
+        QCOMPARE(VideoFile::open(m_tmp.path() + QStringLiteral("/none.png"), ViewErrors::pictures()).error(),
+                 QStringLiteral("missing"));
     }
 
     void mediaTakesBoth()
@@ -116,9 +123,11 @@ private slots:
     void caps()
     {
         const QByteArray png = padded(QByteArray("\x89PNG\r\n\x1a\n", 8));
-        const VideoFile atCap = VideoFile::open(write(QStringLiteral("h.png"), png, ViewErrors::kMaxPictureBytes), ViewErrors::pictures());
+        const VideoFile atCap = VideoFile::open(write(QStringLiteral("h.png"), png, ViewErrors::kMaxPictureBytes),
+                                                ViewErrors::pictures());
         QCOMPARE(atCap.error(), QString());
-        const VideoFile over = VideoFile::open(write(QStringLiteral("i.png"), png, ViewErrors::kMaxPictureBytes + 1), ViewErrors::media());
+        const VideoFile over = VideoFile::open(write(QStringLiteral("i.png"), png, ViewErrors::kMaxPictureBytes + 1),
+                                               ViewErrors::media());
         QCOMPARE(over.error(), QStringLiteral("too-large"));
         QCOMPARE(ViewErrors::fileLimit(over.size()), QStringLiteral("256 MiB"));
         const QString big = write(QStringLiteral("j.mp4"), ftyp("isom"), ViewErrors::kMaxVideoBytes + 1);

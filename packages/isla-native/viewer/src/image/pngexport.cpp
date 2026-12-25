@@ -22,7 +22,8 @@ bool write(int memfd, QSize size, quint32 stride, const QString &path)
     bool ok = false;
     {
         // AB24: R, G, B, A, straight; the image never owns the map.
-        const QImage image(static_cast<const uchar *>(map), size.width(), size.height(), qsizetype(stride), QImage::Format_RGBA8888);
+        const QImage image(static_cast<const uchar *>(map), size.width(), size.height(), qsizetype(stride),
+                           QImage::Format_RGBA8888);
         QDir().mkpath(QFileInfo(path).absolutePath());
         QSaveFile file(path);
         ok = file.open(QIODevice::WriteOnly) && image.save(&file, "PNG") && file.commit();

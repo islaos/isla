@@ -30,10 +30,7 @@ QString typeName(const QMetaObject *meta)
 
 } // namespace
 
-HandlerProbe::HandlerProbe(QObject *parent)
-    : QObject(parent)
-{
-}
+HandlerProbe::HandlerProbe(QObject *parent) : QObject(parent) {}
 
 QVariantList HandlerProbe::handlers(QObject *item) const
 {

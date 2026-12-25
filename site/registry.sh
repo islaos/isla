@@ -17,10 +17,22 @@ list="$here/../shell/services/guide/feature-list.js"
 glyphs=("$here"/../shell/services/state/Glyphs*.qml)
 out=${1:-$here/llms/registry.js}
 
-[ -f "$list" ] || { echo "registry.sh: $list is missing" >&2; exit 1; }
-[ -f "$features" ] || { echo "registry.sh: $features is missing" >&2; exit 1; }
-[ -f "${glyphs[0]}" ] || { echo "registry.sh: ${glyphs[0]} is missing" >&2; exit 1; }
-grep -q '^\.pragma library$' "$features" || { echo "registry.sh: features.js has no .pragma line" >&2; exit 1; }
+[ -f "$list" ] || {
+  echo "registry.sh: $list is missing" >&2
+  exit 1
+}
+[ -f "$features" ] || {
+  echo "registry.sh: $features is missing" >&2
+  exit 1
+}
+[ -f "${glyphs[0]}" ] || {
+  echo "registry.sh: ${glyphs[0]} is missing" >&2
+  exit 1
+}
+grep -q '^\.pragma library$' "$features" || {
+  echo "registry.sh: features.js has no .pragma line" >&2
+  exit 1
+}
 
 # `name: '\u{F05A9}'` for every Theme.glyph key the registry quotes; a glyph
 # of two code points (speakerMic) keeps both.
@@ -39,7 +51,12 @@ mkdir -p "$(dirname "$out")"
   # The shell's translation calls, as identities: llms.txt stays English.
   printf '%s\n' '    const QT_TR_NOOP = s => s, qsTr = s => s, qsTranslate = (context, s) => s;'
   # feature-list.js is features.js's `.import "feature-list.js" as List`.
-  { printf '%s\n' 'const List = (function () {'; grep -v '^\.pragma library$' "$list"; printf '%s\n' 'return { build };' '})();'; grep -v '^\.\(pragma library\|import \)' "$features"; } | sed 's/^/    /; s/^ *$//'
+  {
+    printf '%s\n' 'const List = (function () {'
+    grep -v '^\.pragma library$' "$list"
+    printf '%s\n' 'return { build };' '})();'
+    grep -v '^\.\(pragma library\|import \)' "$features"
+  } | sed 's/^/    /; s/^ *$//'
   printf '%s\n' '    return { all, areas, columns, byId, newest, keycaps, keyText, matches };' '  })();' ''
   printf '%s\n' '  api.glyphs = {'
   glyph_table

@@ -64,9 +64,9 @@ if [ -z "$given" ]; then
   s=$?
   grabbing=0
   case $s in
-    0) ;;
-    1) exit 10 ;;
-    *) exit 11 ;;
+  0) ;;
+  1) exit 10 ;;
+  *) exit 11 ;;
   esac
 fi
 [ -s "$f" ] || exit 11

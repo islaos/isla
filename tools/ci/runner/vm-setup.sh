@@ -4,7 +4,10 @@
 # Usage: vm-setup.sh MESA_STORE_PATH   (needs sudo; never run it on a desktop)
 set -euo pipefail
 
-[ -n "${CI:-}" ] || { echo "vm-setup.sh only runs in CI" >&2; exit 1; }
+[ -n "${CI:-}" ] || {
+  echo "vm-setup.sh only runs in CI" >&2
+  exit 1
+}
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 # GitHub's kernels ship vkms; the generic Ubuntu one of VMX keeps it in an extra package.
 if ! modinfo vkms >/dev/null 2>&1; then

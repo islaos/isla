@@ -16,6 +16,7 @@ islaOS is NixOS, Hyprland and Isla as one system, built as a live install ISO an
 ## Small folders
 
 - `audio/`: islaOS's audio: PipeWire for every client, with the realtime priority it asks RTKit for.
+- `disk/`: The `islaos-stable-disk` command: the name of a disk that stays put when disks are reordered.
 - `home/`: What a new islaOS account starts with: the usual folders, a first wallpaper and the default terminal.
 - `nvidia/`: NVIDIA's own driver on an installed islaOS, one switch (`islaos.nvidia.enable`) that the installers write into local.nix.
 

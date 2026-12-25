@@ -6,6 +6,11 @@ let
     runtimeInputs = [ pkgs.coreutils ];
     text = builtins.readFile ./nvidia/check.sh;
   };
+  stableDisk = pkgs.writeShellApplication {
+    name = "islaos-stable-disk";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = builtins.readFile ./disk/stable.sh;
+  };
 in
 {
   # The flake the installed system's /etc/nixos/flake.nix points at.
@@ -26,6 +31,7 @@ in
         nixos-install-tools
         nvidiaCheck
         parted
+        stableDisk
         util-linux
       ];
       text = builtins.readFile ./install.sh;

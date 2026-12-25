@@ -40,7 +40,10 @@ desk() {
   sleep 8
 }
 
-open_text() { box run sh "$here/desk/open.sh" "$@" >/dev/null; sleep 1; }
+open_text() {
+  box run sh "$here/desk/open.sh" "$@" >/dev/null
+  sleep 1
+}
 
 windows_first() {
   open_text 1 "Release notes" notes light

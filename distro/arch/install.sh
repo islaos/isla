@@ -11,18 +11,24 @@ state=${XDG_STATE_HOME:-$HOME/.local/state}/isla-arch
 mode=install setup=1
 for arg in "$@"; do
   case $arg in
-    --uninstall) mode=uninstall ;;
-    --no-setup) setup=0 ;;
-    --build-only) mode=build ;;
-    *)
-      echo "usage: install.sh [--no-setup] [--build-only] | --uninstall" >&2
-      exit 2
-      ;;
+  --uninstall) mode=uninstall ;;
+  --no-setup) setup=0 ;;
+  --build-only) mode=build ;;
+  *)
+    echo "usage: install.sh [--no-setup] [--build-only] | --uninstall" >&2
+    exit 2
+    ;;
   esac
 done
 
-[ "$(id -u)" -ne 0 ] || { echo "install.sh: run it as your user, it asks for sudo itself" >&2; exit 1; }
-command -v pacman >/dev/null || { echo "install.sh: this is for Arch Linux (pacman not found)" >&2; exit 1; }
+[ "$(id -u)" -ne 0 ] || {
+  echo "install.sh: run it as your user, it asks for sudo itself" >&2
+  exit 1
+}
+command -v pacman >/dev/null || {
+  echo "install.sh: this is for Arch Linux (pacman not found)" >&2
+  exit 1
+}
 
 uninstall() {
   isla-setup disable || true
@@ -53,11 +59,11 @@ install_packages() {
 }
 
 case $mode in
-  uninstall) uninstall ;;
-  build) build_packages ;;
-  install)
-    build_packages
-    install_packages
-    if [ "$setup" -eq 1 ]; then isla-setup enable --now; fi
-    ;;
+uninstall) uninstall ;;
+build) build_packages ;;
+install)
+  build_packages
+  install_packages
+  if [ "$setup" -eq 1 ]; then isla-setup enable --now; fi
+  ;;
 esac

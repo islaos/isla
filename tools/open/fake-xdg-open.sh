@@ -9,8 +9,8 @@ set -euo pipefail
 line="$*"
 line=${line//[$'\n\r']/ }
 if [ -z "${ISLA_SANDBOX_OWNED:-}" ]; then
-    echo "fake-xdg-open: not in an isla-sandbox, nothing logged: $line" >&2
-    exit 0
+  echo "fake-xdg-open: not in an isla-sandbox, nothing logged: $line" >&2
+  exit 0
 fi
 mkdir -p "$ISLA_SANDBOX_OWNED/fakes"
 printf '%s\n' "$line" >>"$ISLA_SANDBOX_OWNED/fakes/xdg-open.log"

@@ -57,19 +57,25 @@ shot() {
 }
 
 case "${1:-run}" in
-  run) start window ;;
-  headless) start headless ;;
-  wait) wait_ready "${2:-}" ;;
-  shot) shot "${2:-}" ;;
-  ssh) shift; guest "$@" ;;
-  ipc) shift; session "qs -c isla ipc call $*" ;;
-  key) monitor "sendkey ${2:?usage: islaos-vm key super-i}" ;;
-  stop)
-    monitor quit || true
-    rm -f "$dir/pid"
-    ;;
-  *)
-    echo "usage: islaos-vm run|headless|wait [polls]|shot FILE|ssh CMD|ipc ARGS|key KEYS|stop" >&2
-    exit 2
-    ;;
+run) start window ;;
+headless) start headless ;;
+wait) wait_ready "${2:-}" ;;
+shot) shot "${2:-}" ;;
+ssh)
+  shift
+  guest "$@"
+  ;;
+ipc)
+  shift
+  session "qs -c isla ipc call $*"
+  ;;
+key) monitor "sendkey ${2:?usage: islaos-vm key super-i}" ;;
+stop)
+  monitor quit || true
+  rm -f "$dir/pid"
+  ;;
+*)
+  echo "usage: islaos-vm run|headless|wait [polls]|shot FILE|ssh CMD|ipc ARGS|key KEYS|stop" >&2
+  exit 2
+  ;;
 esac

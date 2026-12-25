@@ -17,5 +17,7 @@ do
   -- A lock screen that dies may be taken over by a new one (isla-lock's supervisor).
   hl.config({ misc = { allow_session_lock_restore = true } })
   -- Starts the island and its helpers once Hyprland is up.
-  hl.on("hyprland.start", function() hl.exec_cmd("isla-session start") end)
+  hl.on("hyprland.start", function()
+    hl.exec_cmd("isla-session start")
+  end)
 end

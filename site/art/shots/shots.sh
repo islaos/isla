@@ -41,4 +41,3 @@ while read -r -u 3 name story width; do
   done
 done 3<"$here/shots.list"
 agent-browser close >/dev/null
-

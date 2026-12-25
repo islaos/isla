@@ -3,10 +3,10 @@
 set -euo pipefail
 read -ra qs <<<"${ISLA_QS:-qs -c isla}"
 case "${1:-}" in
-  on | off | toggle | status) exec "${qs[@]}" ipc call isla demo "$1" ;;
-  notify) exec "${qs[@]}" ipc call isla demoNotify "${2:-generic}" ;;
-  *)
-    echo "usage: isla-demo on|off|toggle|status | isla-demo notify slack|whatsapp|discord|telegram|calendar|generic" >&2
-    exit 2
-    ;;
+on | off | toggle | status) exec "${qs[@]}" ipc call isla demo "$1" ;;
+notify) exec "${qs[@]}" ipc call isla demoNotify "${2:-generic}" ;;
+*)
+  echo "usage: isla-demo on|off|toggle|status | isla-demo notify slack|whatsapp|discord|telegram|calendar|generic" >&2
+  exit 2
+  ;;
 esac

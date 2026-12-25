@@ -11,7 +11,10 @@ tag='# managed by isla-setup'
 mime_types=(x-scheme-handler/{spotify,slack,whatsapp,discord,tg} inode/directory x-directory/normal
   image/{png,jpeg,webp,gif,avif} video/{mp4,webm,x-matroska,quicktime})
 
-die() { echo "isla-setup: $*" >&2; exit 1; }
+die() {
+  echo "isla-setup: $*" >&2
+  exit 1
+}
 
 # The managed block removed from a file, whatever it held.
 strip_block() { sed -i "\|^$begin\$|,\|^$end\$|d" "$1"; }
@@ -67,13 +70,12 @@ org.freedesktop.impl.portal.FileChooser=isla"
   for t in "${mime_types[@]}"; do
     entry=isla-viewer.desktop
     case $t in
-      x-scheme-handler/http*) continue ;;
-      x-scheme-handler/spotify) entry=isla-spotify.desktop ;;
-      x-scheme-handler/slack) entry=isla-slack.desktop ;;
-      x-scheme-handler/whatsapp) entry=isla-whatsapp.desktop ;;
-      x-scheme-handler/discord) entry=isla-discord.desktop ;;
-      x-scheme-handler/tg) entry=isla-telegram.desktop ;;
-      inode/directory | x-directory/normal) entry=isla-files.desktop ;;
+    x-scheme-handler/spotify) entry=isla-spotify.desktop ;;
+    x-scheme-handler/slack) entry=isla-slack.desktop ;;
+    x-scheme-handler/whatsapp) entry=isla-whatsapp.desktop ;;
+    x-scheme-handler/discord) entry=isla-discord.desktop ;;
+    x-scheme-handler/tg) entry=isla-telegram.desktop ;;
+    inode/directory | x-directory/normal) entry=isla-files.desktop ;;
     esac
     xdg-mime default "$entry" "$t"
   done
@@ -96,9 +98,8 @@ disable() {
     sed -i '/=isla-[a-z]*\.desktop;\?$/d' "$conf/mimeapps.list"
     grep -q '=' "$conf/mimeapps.list" || rm -f "$conf/mimeapps.list"
   fi
-  if [ "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "'Isla'" ]; then
+  [ "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" != "'Isla'" ] ||
     gsettings reset org.gnome.desktop.interface icon-theme || true
-  fi
   rmdir "$conf/hypr" "$conf/xdg-desktop-portal" 2>/dev/null || true
   systemctl --user stop isla-session.target isla-lock.service 2>/dev/null || true
   echo "Isla disabled for $(id -un)."
@@ -110,8 +111,8 @@ status() {
 }
 
 case "${1:-}" in
-  enable) enable "${2:-}" ;;
-  disable) disable ;;
-  status) status ;;
-  *) die "usage: isla-setup enable|disable|status [--now]" ;;
+enable) enable "${2:-}" ;;
+disable) disable ;;
+status) status ;;
+*) die "usage: isla-setup enable|disable|status [--now]" ;;
 esac

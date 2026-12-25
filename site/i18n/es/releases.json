@@ -31,7 +31,7 @@
   "hl.cache": "Una caché ya compilada, para que nadie tenga que compilar Qt.",
   "lim.vm": "Se usa a diario en el equipo del mantenedor y se prueba en máquinas virtuales. Otros equipos pueden comportarse de forma distinta.",
   "lim.secureboot": "Sin Secure Boot.",
-  "lim.nvidia": "Las tarjetas NVIDIA usan el controlador abierto Mesa.",
+  "lim.nvidia": "El controlador propio de NVIDIA se ofrece al instalar, para tarjetas GTX 16, RTX 20 y más nuevas. Las más antiguas usan el controlador abierto Mesa.",
   "lim.english": "Algunas partes siguen solo en inglés.",
   "lim.i18n": "La interfaz está en inglés, con portugués de Brasil parcial.",
   "step.get": "Descarga todas las partes de la ISO y SHA256SUMS en una misma carpeta.",

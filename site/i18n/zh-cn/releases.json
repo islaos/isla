@@ -31,7 +31,7 @@
   "hl.cache": "预编译缓存，没人需要自己编译 Qt。",
   "lim.vm": "维护者每天在自己的电脑上使用，并在虚拟机中测试过。在其他硬件上的表现可能不同。",
   "lim.secureboot": "不支持安全启动（Secure Boot）。",
-  "lim.nvidia": "NVIDIA 显卡使用开源的 Mesa 驱动。",
+  "lim.nvidia": "安装时会为 GTX 16、RTX 20 及更新的显卡提供 NVIDIA 官方驱动。更旧的显卡使用开源的 Mesa 驱动。",
   "lim.english": "部分内容仍只有英文。",
   "lim.i18n": "界面为英文，巴西葡萄牙语仅部分翻译。",
   "step.get": "把所有 ISO 分卷和 SHA256SUMS 下载到同一个文件夹。",
